@@ -1,6 +1,6 @@
 {
  "_comment": "WRITTEN by scripts/gen-committees.mjs --fetch from the official membership files — do not edit by hand. house: the House Clerk's MemberData.xml (assignments [code, rank, leadership title as printed]); senate: the Senate LIS cvc_member_data.xml (assignments [code, null, null]; the file carries no titles). Members keyed by bioguide id.",
- "fetchedOn": "2026-11-19",
+ "fetchedOn": "2026-11-28",
  "house": {
   "committees": {
    "AG00": {
@@ -14421,6 +14421,11 @@
   "members": {
    "A000382": [
     [
+     "SSHR00",
+     null,
+     null
+    ],
+    [
      "SSEV00",
      null,
      null
@@ -14434,21 +14439,16 @@
      "SSBK00",
      null,
      null
-    ],
-    [
-     "SSHR00",
-     null,
-     null
     ]
    ],
    "A000383": [
     [
-     "SLIA00",
+     "SSHR00",
      null,
      null
     ],
     [
-     "SSHR00",
+     "SLIA00",
      null,
      null
     ]
@@ -14460,24 +14460,34 @@
      null
     ],
     [
-     "SSCM00",
+     "SSAP00",
      null,
      null
     ],
     [
-     "SSAP00",
+     "SSCM00",
      null,
      null
     ]
    ],
    "B001236": [
     [
+     "SSVA00",
+     null,
+     null
+    ],
+    [
      "SSEV00",
      null,
      null
     ],
     [
-     "JCSE00",
+     "SSRA00",
+     null,
+     null
+    ],
+    [
+     "SSAP00",
      null,
      null
     ],
@@ -14487,17 +14497,7 @@
      null
     ],
     [
-     "SSAP00",
-     null,
-     null
-    ],
-    [
-     "SSVA00",
-     null,
-     null
-    ],
-    [
-     "SSRA00",
+     "JCSE00",
      null,
      null
     ]
@@ -14509,7 +14509,12 @@
      null
     ],
     [
-     "JSEC00",
+     "SSFI00",
+     null,
+     null
+    ],
+    [
+     "SSVA00",
      null,
      null
     ],
@@ -14519,17 +14524,17 @@
      null
     ],
     [
-     "SSFI00",
-     null,
-     null
-    ],
-    [
-     "SSVA00",
+     "JSEC00",
      null,
      null
     ]
    ],
    "B001261": [
+    [
+     "SSFI00",
+     null,
+     null
+    ],
     [
      "SSFR00",
      null,
@@ -14539,24 +14544,9 @@
      "SSEG00",
      null,
      null
-    ],
-    [
-     "SSFI00",
-     null,
-     null
     ]
    ],
    "B001267": [
-    [
-     "SLIN00",
-     null,
-     null
-    ],
-    [
-     "SSAF00",
-     null,
-     null
-    ],
     [
      "SSFI00",
      null,
@@ -14564,6 +14554,16 @@
     ],
     [
      "SSRA00",
+     null,
+     null
+    ],
+    [
+     "SLIN00",
+     null,
+     null
+    ],
+    [
+     "SSAF00",
      null,
      null
     ]
@@ -14575,7 +14575,7 @@
      null
     ],
     [
-     "SCNC00",
+     "SSVA00",
      null,
      null
     ],
@@ -14585,24 +14585,29 @@
      null
     ],
     [
-     "SSAS00",
+     "SCNC00",
      null,
      null
     ],
     [
-     "SSVA00",
+     "SSAS00",
      null,
      null
     ]
    ],
    "B001288": [
     [
+     "SSJU00",
+     null,
+     null
+    ],
+    [
      "SSFR00",
      null,
      null
     ],
     [
-     "SSJU00",
+     "SSSB00",
      null,
      null
     ],
@@ -14610,26 +14615,11 @@
      "SSAF00",
      null,
      null
-    ],
-    [
-     "SSSB00",
-     null,
-     null
     ]
    ],
    "B001299": [
     [
-     "SSBK00",
-     null,
-     null
-    ],
-    [
      "SSHR00",
-     null,
-     null
-    ],
-    [
-     "SSAS00",
      null,
      null
     ],
@@ -14637,11 +14627,9 @@
      "SSVA00",
      null,
      null
-    ]
-   ],
-   "B001303": [
+    ],
     [
-     "SSEV00",
+     "SSAS00",
      null,
      null
     ],
@@ -14649,31 +14637,38 @@
      "SSBK00",
      null,
      null
-    ],
+    ]
+   ],
+   "B001303": [
     [
      "SSHR00",
      null,
      null
     ],
     [
+     "SSEV00",
+     null,
+     null
+    ],
+    [
      "SSCM00",
+     null,
+     null
+    ],
+    [
+     "SSBK00",
      null,
      null
     ]
    ],
    "B001305": [
     [
+     "SSSB00",
+     null,
+     null
+    ],
+    [
      "SLIN00",
-     null,
-     null
-    ],
-    [
-     "JSEC00",
-     null,
-     null
-    ],
-    [
-     "SSCM00",
      null,
      null
     ],
@@ -14683,7 +14678,12 @@
      null
     ],
     [
-     "SSSB00",
+     "SSCM00",
+     null,
+     null
+    ],
+    [
+     "JSEC00",
      null,
      null
     ]
@@ -14695,12 +14695,7 @@
      null
     ],
     [
-     "JCSE00",
-     null,
-     null
-    ],
-    [
-     "SSBK00",
+     "SSRA00",
      null,
      null
     ],
@@ -14710,14 +14705,29 @@
      null
     ],
     [
-     "SSRA00",
+     "SSBK00",
+     null,
+     null
+    ],
+    [
+     "JCSE00",
      null,
      null
     ]
    ],
    "C000127": [
     [
-     "SLIA00",
+     "SSFI00",
+     null,
+     null
+    ],
+    [
+     "SSEG00",
+     null,
+     null
+    ],
+    [
+     "SSSB00",
      null,
      null
     ],
@@ -14732,24 +14742,14 @@
      null
     ],
     [
-     "SSEG00",
-     null,
-     null
-    ],
-    [
-     "SSFI00",
-     null,
-     null
-    ],
-    [
-     "SSSB00",
+     "SLIA00",
      null,
      null
     ]
    ],
    "C000880": [
     [
-     "SSBU00",
+     "SSFI00",
      null,
      null
     ],
@@ -14759,24 +14759,24 @@
      null
     ],
     [
-     "SSBK00",
+     "SSBU00",
      null,
      null
     ],
     [
-     "SSFI00",
+     "SSBK00",
      null,
      null
     ]
    ],
    "C001035": [
     [
-     "SLIN00",
+     "SSHR00",
      null,
      null
     ],
     [
-     "SSHR00",
+     "SLIN00",
      null,
      null
     ],
@@ -14793,7 +14793,7 @@
      null
     ],
     [
-     "SSCM00",
+     "SSRA00",
      null,
      null
     ],
@@ -14803,34 +14803,24 @@
      null
     ],
     [
-     "SSRA00",
+     "SSCM00",
      null,
      null
     ]
    ],
    "C001056": [
     [
-     "SSFR00",
-     null,
-     null
-    ],
-    [
      "SSJU00",
      null,
      null
     ],
     [
-     "SSBU00",
+     "SSFI00",
      null,
      null
     ],
     [
-     "SLIN00",
-     null,
-     null
-    ],
-    [
-     "SCNC00",
+     "SSFR00",
      null,
      null
     ],
@@ -14840,24 +14830,29 @@
      null
     ],
     [
-     "SSFI00",
+     "SLIN00",
+     null,
+     null
+    ],
+    [
+     "SSBU00",
+     null,
+     null
+    ],
+    [
+     "SCNC00",
      null,
      null
     ]
    ],
    "C001075": [
     [
-     "SSHR00",
-     null,
-     null
-    ],
-    [
-     "SSEG00",
-     null,
-     null
-    ],
-    [
      "SSFI00",
+     null,
+     null
+    ],
+    [
+     "SSHR00",
      null,
      null
     ],
@@ -14865,16 +14860,26 @@
      "SSVA00",
      null,
      null
+    ],
+    [
+     "SSEG00",
+     null,
+     null
     ]
    ],
    "C001088": [
+    [
+     "SSJU00",
+     null,
+     null
+    ],
     [
      "SSFR00",
      null,
      null
     ],
     [
-     "SSJU00",
+     "SSSB00",
      null,
      null
     ],
@@ -14887,21 +14892,77 @@
      "SSAP00",
      null,
      null
-    ],
-    [
-     "SSSB00",
-     null,
-     null
     ]
    ],
    "C001095": [
+    [
+     "SSEG00",
+     null,
+     null
+    ],
     [
      "SLIN00",
      null,
      null
     ],
     [
+     "SSAS00",
+     null,
+     null
+    ],
+    [
      "JSEC00",
+     null,
+     null
+    ]
+   ],
+   "C001096": [
+    [
+     "SSVA00",
+     null,
+     null
+    ],
+    [
+     "SSEV00",
+     null,
+     null
+    ],
+    [
+     "SSAS00",
+     null,
+     null
+    ],
+    [
+     "SSBK00",
+     null,
+     null
+    ]
+   ],
+   "C001098": [
+    [
+     "SSJU00",
+     null,
+     null
+    ],
+    [
+     "SSFR00",
+     null,
+     null
+    ],
+    [
+     "SSRA00",
+     null,
+     null
+    ],
+    [
+     "SSCM00",
+     null,
+     null
+    ]
+   ],
+   "C001113": [
+    [
+     "SSFI00",
      null,
      null
     ],
@@ -14910,57 +14971,6 @@
      null,
      null
     ],
-    [
-     "SSAS00",
-     null,
-     null
-    ]
-   ],
-   "C001096": [
-    [
-     "SSEV00",
-     null,
-     null
-    ],
-    [
-     "SSBK00",
-     null,
-     null
-    ],
-    [
-     "SSAS00",
-     null,
-     null
-    ],
-    [
-     "SSVA00",
-     null,
-     null
-    ]
-   ],
-   "C001098": [
-    [
-     "SSFR00",
-     null,
-     null
-    ],
-    [
-     "SSJU00",
-     null,
-     null
-    ],
-    [
-     "SSCM00",
-     null,
-     null
-    ],
-    [
-     "SSRA00",
-     null,
-     null
-    ]
-   ],
-   "C001113": [
     [
      "SLIA00",
      null,
@@ -14970,36 +14980,26 @@
      "SSBK00",
      null,
      null
-    ],
-    [
-     "SSEG00",
-     null,
-     null
-    ],
-    [
-     "SSFI00",
-     null,
-     null
     ]
    ],
    "C001114": [
-    [
-     "SSEV00",
-     null,
-     null
-    ],
     [
      "SSFR00",
      null,
      null
     ],
     [
-     "SSCM00",
+     "SSEV00",
      null,
      null
     ],
     [
      "SSSB00",
+     null,
+     null
+    ],
+    [
+     "SSCM00",
      null,
      null
     ]
@@ -15011,24 +15011,24 @@
      null
     ],
     [
-     "SSAF00",
+     "SSAP00",
      null,
      null
     ],
     [
-     "SSAP00",
+     "SSAF00",
      null,
      null
     ]
    ],
    "D000618": [
     [
-     "SSFR00",
+     "SSFI00",
      null,
      null
     ],
     [
-     "SLIA00",
+     "SSFR00",
      null,
      null
     ],
@@ -15038,14 +15038,24 @@
      null
     ],
     [
-     "SSFI00",
+     "SLIA00",
      null,
      null
     ]
    ],
    "D000622": [
     [
+     "SSVA00",
+     null,
+     null
+    ],
+    [
      "SSFR00",
+     null,
+     null
+    ],
+    [
+     "SSAS00",
      null,
      null
     ],
@@ -15053,36 +15063,26 @@
      "SSCM00",
      null,
      null
-    ],
-    [
-     "SSAS00",
-     null,
-     null
-    ],
-    [
-     "SSVA00",
-     null,
-     null
     ]
    ],
    "E000295": [
-    [
-     "SSAF00",
-     null,
-     null
-    ],
     [
      "SSGA00",
      null,
      null
     ],
     [
+     "SSSB00",
+     null,
+     null
+    ],
+    [
      "SSAS00",
      null,
      null
     ],
     [
-     "SSSB00",
+     "SSAF00",
      null,
      null
     ]
@@ -15094,27 +15094,12 @@
      null
     ],
     [
-     "JSLC00",
-     null,
-     null
-    ],
-    [
-     "JSPR00",
+     "SSRA00",
      null,
      null
     ],
     [
      "SLET00",
-     null,
-     null
-    ],
-    [
-     "SSAF00",
-     null,
-     null
-    ],
-    [
-     "SSCM00",
      null,
      null
     ],
@@ -15129,14 +15114,7 @@
      null
     ],
     [
-     "SSRA00",
-     null,
-     null
-    ]
-   ],
-   "F000479": [
-    [
-     "JCSE00",
+     "SSCM00",
      null,
      null
     ],
@@ -15146,6 +15124,18 @@
      null
     ],
     [
+     "JSPR00",
+     null,
+     null
+    ],
+    [
+     "JSLC00",
+     null,
+     null
+    ]
+   ],
+   "F000479": [
+    [
      "SSGA00",
      null,
      null
@@ -15154,11 +15144,31 @@
      "SSCM00",
      null,
      null
+    ],
+    [
+     "SSAF00",
+     null,
+     null
+    ],
+    [
+     "JCSE00",
+     null,
+     null
     ]
    ],
    "G000386": [
     [
      "SSJU00",
+     null,
+     null
+    ],
+    [
+     "SSFI00",
+     null,
+     null
+    ],
+    [
+     "JSTX00",
      null,
      null
     ],
@@ -15173,17 +15183,7 @@
      null
     ],
     [
-     "JSTX00",
-     null,
-     null
-    ],
-    [
      "SSAF00",
-     null,
-     null
-    ],
-    [
-     "SSFI00",
      null,
      null
     ]
@@ -15212,12 +15212,7 @@
    ],
    "G000574": [
     [
-     "JCSE00",
-     null,
-     null
-    ],
-    [
-     "SSBK00",
+     "SSVA00",
      null,
      null
     ],
@@ -15232,19 +15227,24 @@
      null
     ],
     [
-     "SSVA00",
+     "SSBK00",
+     null,
+     null
+    ],
+    [
+     "JCSE00",
      null,
      null
     ]
    ],
    "G000608": [
     [
-     "SSEV00",
+     "SSJU00",
      null,
      null
     ],
     [
-     "SSJU00",
+     "SSEV00",
      null,
      null
     ],
@@ -15266,17 +15266,17 @@
      null
     ],
     [
-     "SSCM00",
-     null,
-     null
-    ],
-    [
      "SSEG00",
      null,
      null
     ],
     [
      "SSSB00",
+     null,
+     null
+    ],
+    [
+     "SSCM00",
      null,
      null
     ]
@@ -15288,12 +15288,7 @@
      null
     ],
     [
-     "JSPR00",
-     null,
-     null
-    ],
-    [
-     "SSBK00",
+     "SSRA00",
      null,
      null
     ],
@@ -15303,7 +15298,12 @@
      null
     ],
     [
-     "SSRA00",
+     "SSBK00",
+     null,
+     null
+    ],
+    [
+     "JSPR00",
      null,
      null
     ]
@@ -15315,17 +15315,12 @@
      null
     ],
     [
-     "SSEG00",
-     null,
-     null
-    ],
-    [
-     "SSAS00",
-     null,
-     null
-    ],
-    [
      "SSVA00",
+     null,
+     null
+    ],
+    [
+     "SSEG00",
      null,
      null
     ],
@@ -15333,11 +15328,26 @@
      "SSSB00",
      null,
      null
+    ],
+    [
+     "SSAS00",
+     null,
+     null
     ]
    ],
    "H001046": [
     [
+     "SSEG00",
+     null,
+     null
+    ],
+    [
      "SLIN00",
+     null,
+     null
+    ],
+    [
+     "SSAP00",
      null,
      null
     ],
@@ -15345,7 +15355,9 @@
      "JSEC00",
      null,
      null
-    ],
+    ]
+   ],
+   "H001061": [
     [
      "SSEG00",
      null,
@@ -15355,9 +15367,7 @@
      "SSAP00",
      null,
      null
-    ]
-   ],
-   "H001061": [
+    ],
     [
      "SLIA00",
      null,
@@ -15367,26 +15377,11 @@
      "SSAF00",
      null,
      null
-    ],
-    [
-     "SSEG00",
-     null,
-     null
-    ],
-    [
-     "SSAP00",
-     null,
-     null
     ]
    ],
    "H001076": [
     [
-     "JSEC00",
-     null,
-     null
-    ],
-    [
-     "SSGA00",
+     "SSFI00",
      null,
      null
     ],
@@ -15396,29 +15391,29 @@
      null
     ],
     [
-     "SSFI00",
+     "SSVA00",
      null,
      null
     ],
     [
-     "SSVA00",
+     "SSGA00",
+     null,
+     null
+    ],
+    [
+     "JSEC00",
      null,
      null
     ]
    ],
    "H001079": [
     [
-     "JSLC00",
-     null,
-     null
-    ],
-    [
-     "SSAF00",
-     null,
-     null
-    ],
-    [
      "SSEG00",
+     null,
+     null
+    ],
+    [
+     "SSRA00",
      null,
      null
     ],
@@ -15428,7 +15423,12 @@
      null
     ],
     [
-     "SSRA00",
+     "SSAF00",
+     null,
+     null
+    ],
+    [
+     "JSLC00",
      null,
      null
     ]
@@ -15440,12 +15440,12 @@
      null
     ],
     [
-     "SSGA00",
+     "SSHR00",
      null,
      null
     ],
     [
-     "SSHR00",
+     "SSGA00",
      null,
      null
     ],
@@ -15457,22 +15457,12 @@
    ],
    "H001104": [
     [
-     "SSEV00",
-     null,
-     null
-    ],
-    [
-     "SPAG00",
-     null,
-     null
-    ],
-    [
      "SSHR00",
      null,
      null
     ],
     [
-     "SSAP00",
+     "SSEV00",
      null,
      null
     ],
@@ -15480,16 +15470,21 @@
      "SSSB00",
      null,
      null
-    ]
-   ],
-   "J000293": [
+    ],
     [
-     "SSBU00",
+     "SPAG00",
      null,
      null
     ],
     [
-     "SPAG00",
+     "SSAP00",
+     null,
+     null
+    ]
+   ],
+   "J000293": [
+    [
+     "SSFI00",
      null,
      null
     ],
@@ -15499,22 +15494,17 @@
      null
     ],
     [
-     "SSFI00",
+     "SSBU00",
+     null,
+     null
+    ],
+    [
+     "SPAG00",
      null,
      null
     ]
    ],
    "J000312": [
-    [
-     "SPAG00",
-     null,
-     null
-    ],
-    [
-     "SSAF00",
-     null,
-     null
-    ],
     [
      "SSEG00",
      null,
@@ -15522,6 +15512,16 @@
     ],
     [
      "SSSB00",
+     null,
+     null
+    ],
+    [
+     "SPAG00",
+     null,
+     null
+    ],
+    [
+     "SSAF00",
      null,
      null
     ]
@@ -15538,17 +15538,7 @@
      null
     ],
     [
-     "JSEC00",
-     null,
-     null
-    ],
-    [
-     "JSLC00",
-     null,
-     null
-    ],
-    [
-     "SSAF00",
+     "SSRA00",
      null,
      null
     ],
@@ -15558,7 +15548,17 @@
      null
     ],
     [
-     "SSRA00",
+     "SSAF00",
+     null,
+     null
+    ],
+    [
+     "JSEC00",
+     null,
+     null
+    ],
+    [
+     "JSLC00",
      null,
      null
     ]
@@ -15580,19 +15580,19 @@
      null
     ],
     [
-     "JSEC00",
+     "SSAS00",
      null,
      null
     ],
     [
-     "SSAS00",
+     "JSEC00",
      null,
      null
     ]
    ],
    "K000383": [
     [
-     "SLIN00",
+     "SSVA00",
      null,
      null
     ],
@@ -15602,17 +15602,22 @@
      null
     ],
     [
-     "SSAS00",
+     "SLIN00",
      null,
      null
     ],
     [
-     "SSVA00",
+     "SSAS00",
      null,
      null
     ]
    ],
    "K000384": [
+    [
+     "SSHR00",
+     null,
+     null
+    ],
     [
      "SSFR00",
      null,
@@ -15620,11 +15625,6 @@
     ],
     [
      "SSBU00",
-     null,
-     null
-    ],
-    [
-     "SSHR00",
      null,
      null
     ],
@@ -15646,24 +15646,19 @@
      null
     ],
     [
-     "SSBK00",
+     "SSAP00",
      null,
      null
     ],
     [
-     "SSAP00",
+     "SSBK00",
      null,
      null
     ]
    ],
    "K000394": [
     [
-     "SPAG00",
-     null,
-     null
-    ],
-    [
-     "SSBK00",
+     "SSHR00",
      null,
      null
     ],
@@ -15673,7 +15668,7 @@
      null
     ],
     [
-     "SSHR00",
+     "SPAG00",
      null,
      null
     ],
@@ -15681,16 +15676,21 @@
      "SSCM00",
      null,
      null
+    ],
+    [
+     "SSBK00",
+     null,
+     null
     ]
    ],
    "L000570": [
     [
-     "SSBU00",
+     "SSFI00",
      null,
      null
     ],
     [
-     "SLIA00",
+     "SSBU00",
      null,
      null
     ],
@@ -15700,17 +15700,17 @@
      null
     ],
     [
-     "SSAF00",
-     null,
-     null
-    ],
-    [
      "SSCM00",
      null,
      null
     ],
     [
-     "SSFI00",
+     "SLIA00",
+     null,
+     null
+    ],
+    [
+     "SSAF00",
      null,
      null
     ]
@@ -15722,24 +15722,19 @@
      null
     ],
     [
-     "SSBK00",
+     "SSCM00",
      null,
      null
     ],
     [
-     "SSCM00",
+     "SSBK00",
      null,
      null
     ]
    ],
    "L000575": [
     [
-     "SLIN00",
-     null,
-     null
-    ],
-    [
-     "SLET00",
+     "SSFI00",
      null,
      null
     ],
@@ -15749,24 +15744,24 @@
      null
     ],
     [
-     "SSFI00",
+     "SLIN00",
+     null,
+     null
+    ],
+    [
+     "SLET00",
      null,
      null
     ]
    ],
    "L000577": [
     [
-     "SSFR00",
-     null,
-     null
-    ],
-    [
      "SSJU00",
      null,
      null
     ],
     [
-     "SSBU00",
+     "SSFR00",
      null,
      null
     ],
@@ -15774,21 +15769,21 @@
      "SSEG00",
      null,
      null
+    ],
+    [
+     "SSBU00",
+     null,
+     null
     ]
    ],
    "M000133": [
-    [
-     "SSEV00",
-     null,
-     null
-    ],
     [
      "SSHR00",
      null,
      null
     ],
     [
-     "SSCM00",
+     "SSEV00",
      null,
      null
     ],
@@ -15796,11 +15791,26 @@
      "SSSB00",
      null,
      null
+    ],
+    [
+     "SSCM00",
+     null,
+     null
     ]
    ],
    "M000355": [
     [
-     "JSLC00",
+     "SSRA00",
+     null,
+     null
+    ],
+    [
+     "SSAP00",
+     null,
+     null
+    ],
+    [
+     "SSAF00",
      null,
      null
     ],
@@ -15810,34 +15820,24 @@
      null
     ],
     [
-     "SSAF00",
-     null,
-     null
-    ],
-    [
-     "SSAP00",
-     null,
-     null
-    ],
-    [
-     "SSRA00",
+     "JSLC00",
      null,
      null
     ]
    ],
    "M000934": [
     [
+     "SSVA00",
+     null,
+     null
+    ],
+    [
      "SLIN00",
      null,
      null
     ],
     [
-     "SLIA00",
-     null,
-     null
-    ],
-    [
-     "SSAF00",
+     "SSAP00",
      null,
      null
     ],
@@ -15847,29 +15847,19 @@
      null
     ],
     [
-     "SSAP00",
+     "SLIA00",
      null,
      null
     ],
     [
-     "SSVA00",
+     "SSAF00",
      null,
      null
     ]
    ],
    "M001111": [
     [
-     "SSBU00",
-     null,
-     null
-    ],
-    [
      "SSHR00",
-     null,
-     null
-    ],
-    [
-     "SSAP00",
      null,
      null
     ],
@@ -15877,14 +15867,19 @@
      "SSVA00",
      null,
      null
-    ]
-   ],
-   "M001153": [
+    ],
     [
-     "SLIA00",
+     "SSBU00",
      null,
      null
     ],
+    [
+     "SSAP00",
+     null,
+     null
+    ]
+   ],
+   "M001153": [
     [
      "SSHR00",
      null,
@@ -15899,16 +15894,21 @@
      "SSAP00",
      null,
      null
+    ],
+    [
+     "SLIA00",
+     null,
+     null
     ]
    ],
    "M001169": [
     [
-     "SSFR00",
+     "SSHR00",
      null,
      null
     ],
     [
-     "SSHR00",
+     "SSFR00",
      null,
      null
     ],
@@ -15920,22 +15920,22 @@
    ],
    "M001176": [
     [
-     "SSEV00",
-     null,
-     null
-    ],
-    [
      "SSFR00",
      null,
      null
     ],
     [
-     "SSBU00",
+     "SSEV00",
      null,
      null
     ],
     [
-     "JSPR00",
+     "SSRA00",
+     null,
+     null
+    ],
+    [
+     "SSBU00",
      null,
      null
     ],
@@ -15945,19 +15945,14 @@
      null
     ],
     [
-     "SSRA00",
+     "JSPR00",
      null,
      null
     ]
    ],
    "M001198": [
     [
-     "SSBU00",
-     null,
-     null
-    ],
-    [
-     "SSAF00",
+     "SSFI00",
      null,
      null
     ],
@@ -15967,12 +15962,22 @@
      null
     ],
     [
-     "SSFI00",
+     "SSBU00",
+     null,
+     null
+    ],
+    [
+     "SSAF00",
      null,
      null
     ]
    ],
    "M001242": [
+    [
+     "SSGA00",
+     null,
+     null
+    ],
     [
      "SSBU00",
      null,
@@ -15984,17 +15989,12 @@
      null
     ],
     [
-     "SSBK00",
-     null,
-     null
-    ],
-    [
-     "SSGA00",
-     null,
-     null
-    ],
-    [
      "SSCM00",
+     null,
+     null
+    ],
+    [
+     "SSBK00",
      null,
      null
     ]
@@ -16006,12 +16006,12 @@
      null
     ],
     [
-     "SPAG00",
+     "SSEG00",
      null,
      null
     ],
     [
-     "JSEC00",
+     "SPAG00",
      null,
      null
     ],
@@ -16021,7 +16021,7 @@
      null
     ],
     [
-     "SSEG00",
+     "JSEC00",
      null,
      null
     ]
@@ -16033,12 +16033,7 @@
      null
     ],
     [
-     "SPAG00",
-     null,
-     null
-    ],
-    [
-     "JSEC00",
+     "SSHR00",
      null,
      null
     ],
@@ -16048,7 +16043,7 @@
      null
     ],
     [
-     "SSHR00",
+     "SPAG00",
      null,
      null
     ],
@@ -16056,9 +16051,19 @@
      "SSAS00",
      null,
      null
+    ],
+    [
+     "JSEC00",
+     null,
+     null
     ]
    ],
    "O000174": [
+    [
+     "SSRA00",
+     null,
+     null
+    ],
     [
      "SLIN00",
      null,
@@ -16068,36 +16073,11 @@
      "SSAP00",
      null,
      null
-    ],
-    [
-     "SSRA00",
-     null,
-     null
     ]
    ],
    "P000145": [
     [
-     "SSEV00",
-     null,
-     null
-    ],
-    [
      "SSJU00",
-     null,
-     null
-    ],
-    [
-     "SSBU00",
-     null,
-     null
-    ],
-    [
-     "JSLC00",
-     null,
-     null
-    ],
-    [
-     "JSPR00",
      null,
      null
     ],
@@ -16107,7 +16087,27 @@
      null
     ],
     [
+     "SSEV00",
+     null,
+     null
+    ],
+    [
      "SSRA00",
+     null,
+     null
+    ],
+    [
+     "SSBU00",
+     null,
+     null
+    ],
+    [
+     "JSPR00",
+     null,
+     null
+    ],
+    [
+     "JSLC00",
      null,
      null
     ]
@@ -16119,11 +16119,6 @@
      null
     ],
     [
-     "SSCM00",
-     null,
-     null
-    ],
-    [
      "SSAP00",
      null,
      null
@@ -16132,11 +16127,16 @@
      "SSAS00",
      null,
      null
+    ],
+    [
+     "SSCM00",
+     null,
+     null
     ]
    ],
    "P000603": [
     [
-     "SSFR00",
+     "SSHR00",
      null,
      null
     ],
@@ -16146,7 +16146,7 @@
      null
     ],
     [
-     "SSHR00",
+     "SSFR00",
      null,
      null
     ],
@@ -16163,11 +16163,6 @@
      null
     ],
     [
-     "SSBK00",
-     null,
-     null
-    ],
-    [
      "SSAP00",
      null,
      null
@@ -16176,26 +16171,16 @@
      "SSAS00",
      null,
      null
+    ],
+    [
+     "SSBK00",
+     null,
+     null
     ]
    ],
    "R000584": [
     [
      "SSFR00",
-     null,
-     null
-    ],
-    [
-     "SLIN00",
-     null,
-     null
-    ],
-    [
-     "SCNC00",
-     null,
-     null
-    ],
-    [
-     "SLET00",
      null,
      null
     ],
@@ -16208,26 +16193,26 @@
      "SSSB00",
      null,
      null
-    ]
-   ],
-   "R000605": [
+    ],
     [
      "SLIN00",
      null,
      null
     ],
     [
-     "SLIA00",
+     "SLET00",
      null,
      null
     ],
     [
-     "JCSE00",
+     "SCNC00",
      null,
      null
-    ],
+    ]
+   ],
+   "R000605": [
     [
-     "SSBK00",
+     "SLIN00",
      null,
      null
     ],
@@ -16240,6 +16225,21 @@
      "SSAS00",
      null,
      null
+    ],
+    [
+     "SLIA00",
+     null,
+     null
+    ],
+    [
+     "SSBK00",
+     null,
+     null
+    ],
+    [
+     "JCSE00",
+     null,
+     null
     ]
    ],
    "R000608": [
@@ -16249,7 +16249,7 @@
      null
     ],
     [
-     "SSCM00",
+     "SSSB00",
      null,
      null
     ],
@@ -16259,19 +16259,19 @@
      null
     ],
     [
-     "SSSB00",
+     "SSCM00",
      null,
      null
     ]
    ],
    "R000618": [
     [
-     "SSEV00",
+     "SSFR00",
      null,
      null
     ],
     [
-     "SSFR00",
+     "SSEV00",
      null,
      null
     ],
@@ -16288,12 +16288,7 @@
    ],
    "S000033": [
     [
-     "SSEV00",
-     null,
-     null
-    ],
-    [
-     "SSBU00",
+     "SSFI00",
      null,
      null
     ],
@@ -16303,12 +16298,17 @@
      null
     ],
     [
-     "SSFI00",
+     "SSVA00",
      null,
      null
     ],
     [
-     "SSVA00",
+     "SSEV00",
+     null,
+     null
+    ],
+    [
+     "SSBU00",
      null,
      null
     ]
@@ -16320,34 +16320,34 @@
      null
     ],
     [
-     "SLIN00",
+     "SSRA00",
      null,
      null
     ],
     [
-     "SSRA00",
+     "SLIN00",
      null,
      null
     ]
    ],
    "S001150": [
     [
-     "SSEV00",
-     null,
-     null
-    ],
-    [
      "SSJU00",
      null,
      null
     ],
     [
-     "SSAF00",
+     "SSEV00",
      null,
      null
     ],
     [
      "SSSB00",
+     null,
+     null
+    ],
+    [
+     "SSAF00",
      null,
      null
     ]
@@ -16359,7 +16359,7 @@
      null
     ],
     [
-     "JCSE00",
+     "SSSB00",
      null,
      null
     ],
@@ -16379,14 +16379,14 @@
      null
     ],
     [
-     "SSSB00",
+     "JCSE00",
      null,
      null
     ]
    ],
    "S001184": [
     [
-     "SSBK00",
+     "SSFI00",
      null,
      null
     ],
@@ -16396,12 +16396,12 @@
      null
     ],
     [
-     "SSFI00",
+     "SSSB00",
      null,
      null
     ],
     [
-     "SSSB00",
+     "SSBK00",
      null,
      null
     ]
@@ -16413,17 +16413,7 @@
      null
     ],
     [
-     "SLIA00",
-     null,
-     null
-    ],
-    [
      "SLET00",
-     null,
-     null
-    ],
-    [
-     "SSCM00",
      null,
      null
     ],
@@ -16431,16 +16421,26 @@
      "SSAP00",
      null,
      null
-    ]
-   ],
-   "S001198": [
+    ],
     [
-     "SSEV00",
+     "SSCM00",
      null,
      null
     ],
     [
-     "SSCM00",
+     "SLIA00",
+     null,
+     null
+    ]
+   ],
+   "S001198": [
+    [
+     "SSVA00",
+     null,
+     null
+    ],
+    [
+     "SSEV00",
      null,
      null
     ],
@@ -16450,14 +16450,24 @@
      null
     ],
     [
-     "SSVA00",
+     "SSCM00",
      null,
      null
     ]
    ],
    "S001203": [
     [
+     "SSFI00",
+     null,
+     null
+    ],
+    [
      "SLIA00",
+     null,
+     null
+    ],
+    [
+     "SSAF00",
      null,
      null
     ],
@@ -16465,21 +16475,11 @@
      "SSBK00",
      null,
      null
-    ],
-    [
-     "SSAF00",
-     null,
-     null
-    ],
-    [
-     "SSFI00",
-     null,
-     null
     ]
    ],
    "S001208": [
     [
-     "SSAF00",
+     "SSVA00",
      null,
      null
     ],
@@ -16494,12 +16494,17 @@
      null
     ],
     [
-     "SSVA00",
+     "SSAF00",
      null,
      null
     ]
    ],
    "S001217": [
+    [
+     "SSGA00",
+     null,
+     null
+    ],
     [
      "SSFR00",
      null,
@@ -16512,11 +16517,6 @@
     ],
     [
      "SPAG00",
-     null,
-     null
-    ],
-    [
-     "SSGA00",
      null,
      null
     ],
@@ -16533,7 +16533,7 @@
      null
     ],
     [
-     "JSEC00",
+     "SSAS00",
      null,
      null
     ],
@@ -16543,14 +16543,14 @@
      null
     ],
     [
-     "SSAS00",
+     "JSEC00",
      null,
      null
     ]
    ],
    "S001232": [
     [
-     "SSCM00",
+     "SSVA00",
      null,
      null
     ],
@@ -16560,19 +16560,19 @@
      null
     ],
     [
-     "SSVA00",
+     "SSCM00",
      null,
      null
     ]
    ],
    "T000250": [
     [
-     "SLIN00",
+     "SSFI00",
      null,
      null
     ],
     [
-     "SSAF00",
+     "SLIN00",
      null,
      null
     ],
@@ -16582,24 +16582,24 @@
      null
     ],
     [
-     "SSFI00",
+     "SSAF00",
      null,
      null
     ]
    ],
    "T000278": [
     [
-     "SPAG00",
-     null,
-     null
-    ],
-    [
-     "SSAF00",
-     null,
-     null
-    ],
-    [
      "SSHR00",
+     null,
+     null
+    ],
+    [
+     "SSVA00",
+     null,
+     null
+    ],
+    [
+     "SPAG00",
      null,
      null
     ],
@@ -16609,7 +16609,7 @@
      null
     ],
     [
-     "SSVA00",
+     "SSAF00",
      null,
      null
     ]
@@ -16621,7 +16621,12 @@
      null
     ],
     [
-     "JCSE00",
+     "SSFI00",
+     null,
+     null
+    ],
+    [
+     "SSVA00",
      null,
      null
     ],
@@ -16631,12 +16636,7 @@
      null
     ],
     [
-     "SSFI00",
-     null,
-     null
-    ],
-    [
-     "SSVA00",
+     "JCSE00",
      null,
      null
     ]
@@ -16653,12 +16653,12 @@
      null
     ],
     [
-     "SSBK00",
+     "SSAP00",
      null,
      null
     ],
     [
-     "SSAP00",
+     "SSBK00",
      null,
      null
     ]
@@ -16670,17 +16670,12 @@
      null
     ],
     [
+     "SSRA00",
+     null,
+     null
+    ],
+    [
      "SLIN00",
-     null,
-     null
-    ],
-    [
-     "JCSE00",
-     null,
-     null
-    ],
-    [
-     "SSCM00",
      null,
      null
     ],
@@ -16690,24 +16685,19 @@
      null
     ],
     [
-     "SSRA00",
+     "SSCM00",
+     null,
+     null
+    ],
+    [
+     "JCSE00",
      null,
      null
     ]
    ],
    "W000779": [
     [
-     "SSBU00",
-     null,
-     null
-    ],
-    [
-     "SLIN00",
-     null,
-     null
-    ],
-    [
-     "JSTX00",
+     "SSFI00",
      null,
      null
     ],
@@ -16717,19 +16707,29 @@
      null
     ],
     [
-     "SSFI00",
+     "JSTX00",
+     null,
+     null
+    ],
+    [
+     "SLIN00",
+     null,
+     null
+    ],
+    [
+     "SSBU00",
      null,
      null
     ]
    ],
    "W000790": [
     [
-     "SPAG00",
+     "SSFI00",
      null,
      null
     ],
     [
-     "SSBK00",
+     "SPAG00",
      null,
      null
     ],
@@ -16739,7 +16739,7 @@
      null
     ],
     [
-     "SSFI00",
+     "SSBK00",
      null,
      null
     ]
@@ -16751,7 +16751,24 @@
      null
     ],
     [
+     "SSFI00",
+     null,
+     null
+    ],
+    [
+     "SSRA00",
+     null,
+     null
+    ],
+    [
      "SSAF00",
+     null,
+     null
+    ]
+   ],
+   "W000802": [
+    [
+     "SSJU00",
      null,
      null
     ],
@@ -16761,19 +16778,7 @@
      null
     ],
     [
-     "SSRA00",
-     null,
-     null
-    ]
-   ],
-   "W000802": [
-    [
      "SSEV00",
-     null,
-     null
-    ],
-    [
-     "SSJU00",
      null,
      null
     ],
@@ -16791,29 +16796,9 @@
      "JCSE00",
      null,
      null
-    ],
-    [
-     "SSFI00",
-     null,
-     null
     ]
    ],
    "W000805": [
-    [
-     "SSBU00",
-     null,
-     null
-    ],
-    [
-     "SLIN00",
-     null,
-     null
-    ],
-    [
-     "SSBK00",
-     null,
-     null
-    ],
     [
      "SSFI00",
      null,
@@ -16823,11 +16808,14 @@
      "SSRA00",
      null,
      null
-    ]
-   ],
-   "W000817": [
+    ],
     [
-     "SPAG00",
+     "SLIN00",
+     null,
+     null
+    ],
+    [
+     "SSBU00",
      null,
      null
     ],
@@ -16835,9 +16823,16 @@
      "SSBK00",
      null,
      null
-    ],
+    ]
+   ],
+   "W000817": [
     [
      "SSFI00",
+     null,
+     null
+    ],
+    [
+     "SPAG00",
      null,
      null
     ],
@@ -16845,19 +16840,14 @@
      "SSAS00",
      null,
      null
+    ],
+    [
+     "SSBK00",
+     null,
+     null
     ]
    ],
    "Y000064": [
-    [
-     "SLIN00",
-     null,
-     null
-    ],
-    [
-     "SSCM00",
-     null,
-     null
-    ],
     [
      "SSFI00",
      null,
@@ -16867,10 +16857,20 @@
      "SSSB00",
      null,
      null
+    ],
+    [
+     "SLIN00",
+     null,
+     null
+    ],
+    [
+     "SSCM00",
+     null,
+     null
     ]
    ]
   },
-  "updated": "Wednesday, November 18, 2026 5:00:10 AM EST",
+  "updated": "Friday, November 27, 2026 5:00:10 AM EST",
   "url": "https://www.senate.gov/legislative/LIS_MEMBER/cvc_member_data.xml"
  }
 }
