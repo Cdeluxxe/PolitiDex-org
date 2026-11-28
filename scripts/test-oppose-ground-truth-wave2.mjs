@@ -16,9 +16,10 @@
 //     stance-rule file or stance test;
 //   · the re-score report (scripts/rescore-oppose-ground-truth-wave2-2026-11.mjs)
 //     is current; the scorer never calls support on these oppose labels;
-//     outside KNOWN_MISSES it calls oppose within tolerance, and every logged
-//     miss still misses for the logged reason (a new miss fails, and so does a
-//     fixed one until it leaves the list);
+//     outside KNOWN_MISSES (empty since the oppose-gt-wave2 rules pass) it calls
+//     oppose within tolerance, and every logged miss still misses for the
+//     logged reason (a new miss fails, and so does a fixed one until it leaves
+//     the list);
 //   · the first batch, the Talarico record and every stance-ground-truth file
 //     are unchanged.
 // Read-only: nothing is written to the stance store or the Evidence Locker.
@@ -46,26 +47,14 @@ const file = JSON.parse(readFileSync(RS.GT_PATH, 'utf8'));
 const recs = file.records;
 const batchOne = JSON.parse(readFileSync(path.join(root, 'db', BATCH_ONE), 'utf8')).records;
 
-// Misses under rules phase9-v3 when the batch was added (2026-11-28), logged
-// for a later rules pass. Labels only: no rule was changed for these.
-//   topic not found — the key's mention vocabulary misses the words:
-//     Crapo / Arrington: "a new tax on wealth", "28 percent", "corporate taxes";
-//     Angie Craig: "SNAP … required to work", "paperwork requirements" (SNAP);
-//     Dingell: bare "work requirements" without "Medicaid" in the sentence.
-//   recognized, no clear position (R3) — an oppose read on a pointer:
-//     Schumer: "fiercely oppose this package" (no rescissions object);
-//     Lieu: "strongly oppose … the REINS Act" (REINS is a support object only);
-//     Raskin: condemnation without an oppose verb ("handcuff the agencies").
-// Shrink this list when one is fixed; never add to it to pass.
-export const KNOWN_MISSES = {
-  'schumer|cut_spending|gt-308': 'topic mention(s), none states a clear position (R3)',
-  'crapo|wealth_inequality_tax_fairness|gt-309': 'topic not found in source',
-  'arrington|wealth_inequality_tax_fairness|gt-310': 'topic not found in source',
-  'ted_lieu|gov_regulation|gt-311': 'topic mention(s), none states a clear position (R3)',
-  'raskin|gov_regulation|gt-312': 'topic mention(s), none states a clear position (R3)',
-  'angie_craig|safety_net_work_requirements|gt-313': 'topic not found in source',
-  'debbie_dingell|safety_net_work_requirements|gt-314': 'topic not found in source',
-};
+// Misses under rules phase9-v3 when the batch was added (2026-11-28): seven of
+// eight read no clear position — four vocabulary gaps (Crapo, Arrington, Angie
+// Craig, Dingell: topic not found) and three recognized without an oppose rule
+// (Schumer "oppose this package", Lieu "oppose … the REINS Act", Raskin's
+// condemnation). The oppose-gt-wave2 rules pass (same day) added those mention
+// terms and oppose phrases to the four keys only, so all eight now read oppose
+// within tolerance and the list is empty. Never add to it to pass.
+export const KNOWN_MISSES = {};
 
 const RECORD_FIELDS = ['stance_id', 'politician_id', 'topic', 'position', 'confidence', 'confidence_reason', 'sources', 'last_updated', 'status', 'locked', 'locked_on'];
 const SOURCE_FIELDS = ['type', 'date', 'link', 'excerpt', 'weight', 'note', 'takes_clear_position'];
@@ -149,6 +138,13 @@ await t('outside the logged misses, the scorer calls oppose with confidence with
     assert.equal(r.scorer.position, 'oppose', `${r.stance_id}: new oppose miss (${r.scorer.position}: ${r.scorer.reason})`);
     assert.ok(Math.abs(r.scorer.confidence - r.human.confidence) <= S.CONFIDENCE_TOLERANCE + 1e-9,
       `${r.stance_id}: confidence ${r.scorer.confidence} vs label ${r.human.confidence}`);
+  }
+});
+await t('all eight records read oppose within tolerance after the oppose-gt-wave2 rules pass', () => {
+  assert.equal(rows.length, 8);
+  for (const r of rows) {
+    assert.equal(r.scorer.position, 'oppose', `${r.stance_id}: ${r.scorer.reason}`);
+    assert.ok(Math.abs(r.scorer.confidence - r.human.confidence) <= S.CONFIDENCE_TOLERANCE + 1e-9, `${r.stance_id}: ${r.scorer.confidence} vs ${r.human.confidence}`);
   }
 });
 await t('every logged miss is still a miss, for the logged reason (shrink KNOWN_MISSES when one is fixed)', () => {

@@ -325,7 +325,18 @@ t('the register sweep and every existing key\'s rules are unchanged', () => {
   // rescissions (cut_spending), protecting efficiency standards and "vote no on
   // this bill" (gov_regulation). The other 139 keys fingerprint the same before
   // and after (verified against the prior commit when the pin moved).
-  assert.equal(fingerprint(S.TOPIC_RULES, existing), 'b37137656cfe9c63e2040a09cf6d1d39aae2e412717b1ca2274e5e91d8786363');
+  // It was b37137656cfe9c63e2040a09cf6d1d39aae2e412717b1ca2274e5e91d8786363 after
+  // that pass; the oppose-gt-wave2 rules pass (2026-11-28) changed the same four
+  // keys on purpose: new mention terms (a tax on wealth, unrealized gains,
+  // corporate taxes / rate, bare work requirements, SNAP / Medicaid paperwork
+  // requirements), "oppose this package" beside a rescissions package and a
+  // negative verdict on one (cut_spending), opposing the REINS Act by name and
+  // destructive-deregulatory condemnation beside it (gov_regulation), tax-on-wealth
+  // and job-creator condemnation frames (wealth_inequality_tax_fairness), and
+  // rebuttal frames for the work-requirement rationale
+  // (safety_net_work_requirements). The other 139 keys fingerprint the same
+  // before and after (verified against the prior commit when the pin moved).
+  assert.equal(fingerprint(S.TOPIC_RULES, existing), '3153a46ef27d0490633ee300b4d4f828087201b4fc837397bf9970b2757053f9');
   const POLARITY_KEYS = ['deportations', 'birthright_citizenship', 'pro_life', 'pro_choice', 'gun_safety', 'gun_rights'];
   const untouched = existing.filter((k) => !POLARITY_KEYS.includes(k) && !FIX_AN_KEYS.includes(k) && !OPPOSE_GT_VOCAB_KEYS.includes(k));
   assert.equal(fingerprint(S.TOPIC_RULES, untouched), UNTOUCHED_FINGERPRINT);
