@@ -26,6 +26,11 @@
 //   problems  R6(a): a remedy verb aimed at one of these → implied support
 //   protects  R6(a): a repeal verb aimed at one of these → implied oppose
 //   outcome   R6(b): an outcome the speaker wants changed (support when repeated)
+//   linkedCon / linkedObj  LINKED OPPOSE (oppose-gt-rules, opt-in): an oppose
+//             fragment aimed at "this legislation" / "these tax increases"
+//             (linkedCon) reads as an explicit oppose only when a sentence
+//             within LINKED_WINDOW of it names the specific thing opposed
+//             (linkedObj). Keys without both fields read exactly as before.
 //
 // A verb and its object must sit in one clause: the gap between them may not
 // cross "and / but / while / or …", so "cut taxes and protect Social Security"
@@ -217,7 +222,15 @@ export const ISSUE_TOPIC_VOCAB = {
     terms: String.raw`red tape|regulations?|regulatory|bureaucra\w+|REINS|(?:energy )?efficiency standards?|laundry[- ]machine (?:efficiency )?standards?`,
     down: [String.raw`(?:federal |job-killing |burdensome |unnecessary )?(?:red tape|regulations|regulatory burdens?)`, String.raw`(?:the )?regulatory state`],
     up: [String.raw`(?:the )?REINS Act`, String.raw`regulatory (?:relief|reform)`],
-    upCon: [String.raw`(?:new |stronger )?(?:federal )?(?:regulations|consumer protections) on`],
+    upCon: [String.raw`(?:new |stronger )?(?:federal )?(?:regulations|consumer protections) on`, String.raw`(?:the |these |our )?(?:(?:popular|appliance|energy|laundry[- ]machine) ){0,3}efficiency standards`],
+    // oppose-gt-rules (2026-11-28): "I oppose this legislation" reads oppose when
+    // a sentence within LINKED_WINDOW names the rollback of efficiency standards
+    // the legislation would make (see LINKED OPPOSE).
+    linkedCon: [String.raw`\bhid(?:e|es|ing) the most destructive deregulatory (?:votes|actions|measures)\b`, String.raw`\b(?:the )?most destructive deregulatory\b`, String.raw`\boppos(?:e|es|ed|ing)\b${GAP}\b(?:this|that|the) (?:legislation|bill|measure)\b`, String.raw`\b(?:urg|ask)\w{0,3} (?:all )?(?:of )?my colleagues to vote no\b`, String.raw`\bvot(?:e|ed|ing) no on (?:this|the|that) (?:bill|legislation|measure)\b`],
+    linkedObj: [String.raw`\bREINS Act\b`, String.raw`\bMidnight Rules Relief Act\b`, String.raw`\b(?:gut(?:s|ted|ting)?|roll(?:s|ed|ing)? back|rollbacks? of|repeal\w{0,3}|weaken\w{0,3}|eliminat\w{0,3}|scrap(?:s|ped|ping)?)\b${GAP}\b(?:(?:popular|appliance|energy|laundry[- ]machine) ){0,3}efficiency standards?\b`],
+    // oppose-gt-wave2 (2026-11-28): opposing the REINS Act by name, a bill number
+    // allowed between ("I strongly oppose H.R. 427, the so-called … (REINS) Act").
+    con: [String.raw`\b(?:strongly |firmly )?(?:oppos(?:e|es|ed|ing)|reject\w{0,3}|vot(?:e|es|ed|ing) against|block\w{0,3}|fight(?:s|ing)? against)\b (?:(?:H\.\s?R\.|S\.)\s?\d+,? )?(?:the )?(?:so-called )?(?:REINS Act|Regulations from the Executive in Need of Scrutiny(?: \(REINS\))? Act)`],
     problems: [String.raw`(?:job-killing |burdensome |costly )?(?:red tape|regulations)`, String.raw`regulatory overreach`],
     outcome: String.raw`(?:drowning|buried|strangled) in (?:red tape|regulations)` },
   gov_balance: { label: "Balance the Budget", pos: "Balance the budget using both targeted spending cuts and closing tax loopholes",
@@ -870,7 +883,21 @@ export const ISSUE_TOPIC_VOCAB = {
     down: [String.raw`(?:federal |government |wasteful |reckless |out-of-control |discretionary )?spending`, String.raw`(?:the )?size of (?:the federal )?government`, String.raw`big government`, String.raw`(?:bloated )?(?:federal )?bureaucracy`, String.raw`(?:the )?omnibus`],
     pro: [String.raw`\bshrink\w{0,3}\b${GAP}\b(?:the )?(?:federal )?government\b`],
     upCon: [String.raw`(?:federal )?spending (?:on|for)`],
+    // oppose-gt-rules (2026-11-28): opposing / blocking a rescissions bill is
+    // against the spending cut it makes.
+    downCon: [String.raw`(?:this |that |the |these |any )?rescissions? (?:bills?|packages?|act|requests?)`, String.raw`(?:this |that |the |any |an? )?(?:illegal |unlawful )?pocket rescissions?`],
     con: [String.raw`\bvot\w{0,3} for\b${GAP}\b(?:the )?omnibus\b`],
+    // oppose-gt-expansion (2026-11-28): opposing spending cuts is the oppose side
+    // (a frame, so "oppose … spending" in the support list no longer wins).
+    // oppose-gt-wave2 (2026-11-28): a negative verdict on a named rescissions
+    // package ("They know this rescissions package is bad, bad news"); "know"
+    // is factive, so the verdict is the speaker's and the frame opens on it.
+    frameOppose: [String.raw`\b(?:(?:they|we|Republicans|everyone|[A-Z][\w'’-]+) (?:all )?know (?:that )?)?(?:this|the|that) (?:partisan )?rescissions? (?:bill|package) is (?:bad(?:, bad)? news|a disaster|devastating|reckless|cruel|dangerous|a mistake)\b`, String.raw`\b(?:oppos(?:e|es|ed|ing)|reject\w{0,3}|fight(?:s|ing)? (?:back )?against|fought (?:back )?against|vot(?:e|es|ed|ing) against|stand(?:s|ing)? against|block\w{0,3}|stop(?:s|ped|ping)?)\s+(?:these |those |the |this |any |such )?(?:(?:devastating|draconian|cruel|reckless|harmful|deep|drastic|proposed|partisan) ){0,2}(?:federal |budget )?spending cuts\b`],
+    // oppose-gt-wave2 (2026-11-28): an oppose verb on "this / the package" reads
+    // oppose only within LINKED_WINDOW of a sentence naming a rescissions package
+    // ("… fiercely oppose this package").
+    linkedCon: [String.raw`\b(?:oppos(?:e|es|ed|ing)|reject\w{0,3}|vot(?:e|es|ed|ing) against|defeat\w{0,3})\b${GAP}\b(?:this|the|that) (?:partisan )?package\b`],
+    linkedObj: [String.raw`\b(?:partisan )?rescissions? (?:bills?|packages?|act|requests?)\b`, String.raw`\bpocket rescissions?\b`],
     problems: [String.raw`(?:reckless|runaway|out-of-control|wasteful) spending`, String.raw`(?:bloated )?bureaucracy`],
     outcome: String.raw`(?:spending|government) (?:is )?out of control|(?:reckless|runaway) spending` },
   stock_trading_ban: { label: "Ban Congressional Stock Trading", pos: "Ban members of Congress from trading individual stocks while in office",
@@ -907,11 +934,29 @@ export const ISSUE_TOPIC_VOCAB = {
   // reads (tax_middle_class, edu_college_cost) do not move.
   // oppose-gt-vocab (2026-11-28): mention terms only, from db/oppose-ground-truth-2026-11.json; the side lists are unchanged.
   wealth_inequality_tax_fairness: { label: "Wealth Inequality & Tax Fairness", pos: "Make the wealthiest households and largest corporations pay a fairer share of taxes",
-    terms: String.raw`wealth inequality|tax fairness|wealth tax|billionaire(?:s'?)? (?:minimum )?tax|corporate (?:income )?tax (?:rates?|increases?|hikes?)|(?:from )?21 (?:percent|%) to 28 (?:percent|%)`,
+    terms: String.raw`(?:new )?tax on wealth|billionaire(?:s['’]?)? minimum (?:income )?tax|minimum income tax on [“"]?billionaires|tax(?:es|ing)? (?:on )?unrealized (?:capital |asset )?gains|corporate taxes|corporate (?:income )?(?:tax )?rate|(?:corporate|business(?:es)?|incorporated businesses)\b[^.!?;]{0,40}?\b(?:21|28) (?:percent|%)|tax (?:American |America['’]s )?job creators|wealth inequality|tax fairness|wealth tax|billionaire(?:s'?)? (?:minimum )?tax|corporate (?:income )?tax (?:rates?|increases?|hikes?)|(?:from )?21 (?:percent|%) to 28 (?:percent|%)`,
     up: [String.raw`(?:a )?wealth tax`, String.raw`(?:a )?billionaire(?:s'?)? (?:minimum )?tax`, String.raw`tax fairness`],
     pro: [String.raw`\b(?:enact|impos|implement|pass)\w{0,3}\b${GAP}\b(?:a |an )?(?:annual )?wealth tax\b`],
     down: [String.raw`wealth inequality`],
-    downCon: [String.raw`(?:a )?wealth tax`],
+    // oppose-gt-expansion (2026-11-28): keeping / protecting the 21% corporate rate.
+    upCon: [String.raw`(?:the |our )?21(?: percent|%) corporate (?:income )?(?:tax )?rate`, String.raw`(?:the )?corporate (?:income )?(?:tax )?rate at 21(?: percent|%)`],
+    downCon: [String.raw`(?:a )?wealth tax`, String.raw`(?:any |an? |the )?(?:increases?|hikes?) (?:in|to|of) (?:the )?corporate (?:income )?tax rate`, String.raw`(?:any |an? |the )?corporate (?:income )?tax (?:rate )?(?:increases?|hikes?)`, String.raw`(?:rais|increas|hik)(?:e|es|ed|ing) (?:the )?corporate (?:income )?tax rate`],
+    // oppose-gt-rules (2026-11-28): "these tax increases … are dead on arrival" /
+    // "stop the … tax hike" reads oppose when a sentence within LINKED_WINDOW
+    // names a corporate tax rate increase (see LINKED OPPOSE).
+    linkedCon: [String.raw`\b(?:this|that|these|those) (?:proposed )?tax (?:increases?|hikes?)\b[^.!?;]{0,40}?\bdead on arrival\b`, String.raw`\b(?:stop|block|oppos(?:e|es|ed|ing)|reject\w{0,3}|defeat\w{0,3})\b${GAP}\b(?:the|this|these|that) (?:[$\w.-]+ ){0,3}?tax (?:increases?|hikes?)\b`],
+    // oppose-gt-attribution (2026-11-28): stopping the "$7 trillion Biden-Harris
+    // tax hike" (the administration's corporate / top-rate package) reads oppose
+    // on its own. Needs the dollar figure AND the named proposal, so a generic
+    // "stop the tax hike" or a TCJA-expiry "tax hike on families" does not.
+    con: [String.raw`\b(?:stop|block|oppos(?:e|es|ed|ing)|reject\w{0,3}|defeat\w{0,3}|fight(?:s|ing)? against|vot(?:e|ed|ing) against)\b${GAP}\b(?:the |this |that )?(?:unprecedented |massive |proposed )?\$\d+(?:\.\d+)? trillion (?:Biden|Harris|Biden-Harris|Harris-Biden|Biden administration['’]s|Harris administration['’]s)(?:['’]s)? tax (?:hikes?|increases?)\b`],
+    linkedObj: [String.raw`\b(?:increas|rais|hik)(?:e|es|ed|ing) (?:the )?corporate (?:income )?tax rate\b`, String.raw`\bcorporate (?:income )?tax (?:rate )?(?:increases?|hikes?)\b`, String.raw`\b21 (?:percent|%) to 28 (?:percent|%)`],
+    // oppose-gt-wave2 (2026-11-28): criticism of a named tax on wealth or on
+    // job creators, in the speaker's own words: "his attempt to tax unrealized
+    // capital gains, even though it would hurt taxpayers and the economy", "The
+    // Left's plan to tax American job creators … into oblivion". Frames, so the
+    // plan's author is what is opposed, not the actor.
+    frameOppose: [String.raw`\b(?:(?:[A-Z][\w'’.-]+ ){1,3}(?:continues|keeps|renews) (?:his|her|their|its) )?(?:attempts?|efforts?|plans?|push|proposals?) to tax (?:unrealized (?:capital |asset )?gains|wealth)\b(?=[^.!?;]{0,40}?\b(?:would|will) (?:hurt|harm|damage|kill|crush)\b)`, String.raw`\b(?:[\w'’-]+['’]s )?(?:plans?|schemes?|agenda|push|proposals?) to tax (?:American |America['’]s )?job creators\b[^.!?;]{0,60}?\binto oblivion\b`],
     problems: [String.raw`wealth inequality`] },
   student_debt_college_access: { label: "Student Debt & College Access", pos: "Relieve student debt and widen access to college for students who could not otherwise attend",
     terms: String.raw`student (?:debt|loan) (?:relief|forgiveness|cancellation)|college access`,
@@ -948,9 +993,23 @@ export const ISSUE_TOPIC_VOCAB = {
     ] },
   // oppose-gt-vocab (2026-11-28): mention terms only, from db/oppose-ground-truth-2026-11.json; the side lists are unchanged.
   safety_net_work_requirements: { label: "Medicaid & SNAP Work Requirements", pos: "Require adults who are able to work to work, train or volunteer to keep Medicaid or SNAP benefits",
-    terms: String.raw`(?:medicaid|snap|food stamp) work requirements?|work requirements? (?:for|on|in) (?:medicaid|snap|food stamps)|community engagement requirements?|medicaid (?:paperwork|work reporting) requirements?|paperwork\b[^.!?;]{0,40}?\b(?:health care|health insurance)|(?:health care|health insurance)\b[^.!?;]{0,40}?\bpaperwork`,
+    terms: String.raw`work requirements?|(?:snap|medicaid|food stamps?)\b[^.!?;]{0,40}?\brequired to work|required to work\b[^.!?;]{0,40}?\b(?:snap|medicaid|food stamps?|food assistance|benefits|coverage)|(?:snap|medicaid|food assistance)\b[^.!?;]{0,60}?\bpaperwork requirements?|paperwork requirements?\b[^.!?;]{0,60}?\b(?:snap|medicaid|food assistance|health care|health insurance|coverage)|(?:medicaid|snap|food stamp) work requirements?|work requirements? (?:for|on|in) (?:medicaid|snap|food stamps)|community engagement requirements?|medicaid (?:paperwork|work reporting) requirements?|paperwork\b[^.!?;]{0,40}?\b(?:health care|health insurance)|(?:health care|health insurance)\b[^.!?;]{0,40}?\bpaperwork`,
     up: [String.raw`(?:medicaid|snap|food stamp) work requirements?`, String.raw`work requirements? (?:for|on|in) (?:medicaid|snap|food stamps)`],
-    downCon: [String.raw`(?:medicaid|snap|food stamp) work requirements?`, String.raw`work requirements? (?:for|on|in) (?:medicaid|snap|food stamps)`] },
+    downCon: [String.raw`(?:medicaid|snap|food stamp) work requirements?`, String.raw`work requirements? (?:for|on|in) (?:medicaid|snap|food stamps)`, String.raw`(?:the |these |this )?(?:medicaid )?work reporting requirements?`, String.raw`(?:these |those |the |any |such )(?:(?:cruel|harsh|punitive|burdensome|onerous|new|proposed) ){1,2}work requirements?`],
+    // oppose-gt-rules (2026-11-28): paperwork named as the way coverage is taken
+    // away ("kick … off their health insurance by placing a mountain of
+    // paperwork", "paperwork designed to take away their health care"). A frame,
+    // so the generic BURDEN flip (removing paperwork helps the program) does not
+    // turn it around.
+    // oppose-gt-attribution (2026-11-28): "the dark heart of the Republican plan
+    // to kick … off their health insurance … paperwork" — the speaker condemns
+    // the plan; the frame opens on the condemnation, so the plan's author is what
+    // is opposed, not the actor of the sentence.
+    // oppose-gt-wave2 (2026-11-28): rebutting the rationale for work
+    // requirements ("dispel the myth that SNAP discourages work", "a
+    // misrepresentation of reality to say that Americans are 'refusing to work'")
+    // and work requirements that force people into impossible positions.
+    frameOppose: [String.raw`\bdispel\w{0,3} the myth that (?:snap|medicaid|food stamps?)(?: recipients| enrollees| beneficiaries)? discourag\w+ work\b`, String.raw`\b(?:misrepresentation of reality|false narrative|myth)\b[^.!?;]{0,40}?\b(?:refus\w+|unwilling|don['’]t want) to work\b`, String.raw`\bwork requirements?\b[^.!?;]{0,20}?\b(?:will|would) force\b[^.!?;]{0,120}?\bimpossible positions?\b`, String.raw`\b(?:(?:dark )?heart|centerpiece|cornerstone|core) of (?:the |this |their )?(?:[\w'’-]+ ){0,3}?(?:plan|scheme|agenda|bill|law|proposal)s? to kick\b[^.!?;]{0,60}?\boff (?:of )?(?:their |the )?(?:health insurance|health care|health coverage|coverage|medicaid)\b[^.!?;]{0,40}?\bpaperwork\b`, String.raw`\bkick(?:s|ed|ing)?\b[^.!?;]{0,60}?\boff (?:of )?(?:their |the )?(?:health insurance|health care|health coverage|coverage|medicaid)\b[^.!?;]{0,40}?\bpaperwork\b`, String.raw`\b(?:burdensome|unnecessary|mountains? of)\b[^.!?;]{0,40}?\bpaperwork\b[^.!?;]{0,30}?\b(?:designed|meant|intended) to (?:take away|strip)\b[^.!?;]{0,20}?\b(?:health care|health insurance|health coverage|coverage|medicaid)\b`] },
   fed_independence: { label: "Federal Reserve Independence", pos: "Keep the Federal Reserve independent, so presidents cannot fire its governors or dictate interest rates",
     terms: String.raw`(?:fed|federal reserve)(?:'s)? independence|independence of the (?:fed|federal reserve)|independent (?:fed|federal reserve)`,
     up: [String.raw`(?:the )?(?:fed|federal reserve)(?:'s)? independence`, String.raw`(?:the )?independence of the (?:fed|federal reserve)`, String.raw`(?:an )?independent (?:fed|federal reserve)`],
@@ -1180,6 +1239,8 @@ export function compileTopicRules(spec) {
     ...(spec.frameOppose ? { frameOppose: re(anyOf(spec.frameOppose)) } : {}),
     ...(spec.vetoSupport ? { vetoSupport: re(anyOf(spec.vetoSupport)) } : {}),
     ...(spec.vetoOppose ? { vetoOppose: re(anyOf(spec.vetoOppose)) } : {}),
+    // LINKED OPPOSE (oppose-gt-rules): present only on the keys that define it.
+    ...(spec.linkedCon && spec.linkedObj ? { linkedOppose: re(anyOf(spec.linkedCon)), linkedObject: re(anyOf(spec.linkedObj)) } : {}),
   };
 }
 
