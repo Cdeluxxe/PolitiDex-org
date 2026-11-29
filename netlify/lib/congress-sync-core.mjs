@@ -30,9 +30,11 @@
 // is ~550 members and the bill record ~200 measures, several reads each. So a
 // job runs as a daily PASS worked off over several invocations inside its
 // window: each invocation reads as many units as fit in its budget, saves what
-// it read to state/<job> (staging only — nothing a reader sees), and the
+// it read as one staged part (stage/<job>/…) named by a small checkpoint
+// manifest at state/<job> (staging only — nothing a reader sees), and the
 // invocation that reads the last unit builds the files, checks them and
-// publishes them. Then the pass is done for the UTC day, and later invocations
+// publishes them (or, when it is already late in its budget, leaves that to
+// the next invocation). Then the pass is done for the UTC day, and later invocations
 // that day only log that it is current.
 //
 // WRITE NOTHING ON FAILURE. Any API error, a non-JSON answer, an answer
@@ -70,14 +72,15 @@ export const JOBS = ["bill-record", "cosponsorships", "committees"];
 
 // Schedules, UTC. Each job has its own hour so the two Congress.gov pulls never
 // share the key's hourly allowance, and all three finish before the 07:00
-// voting-record ingest and the 09:17 generator-freshness run. A window of
-// every-10-minutes slices gives a pass 6 invocations (a full pass measured at
-// 2–3); a done pass makes the rest a few-millisecond no-op. 13 invocations a
-// day for the three, ~400 a month.
+// voting-record ingest and the 09:17 generator-freshness run. The bill
+// record's every-10-minutes window gives a pass 6 invocations; the co-sponsor
+// pull (~540 members, plus a slice to build and publish when the last read
+// lands late) gets every 8 minutes, 06:00–06:56, so 8. A done pass makes the
+// rest a few-millisecond no-op. 15 invocations a day for the three.
 export const SCHEDULES = {
   committees: "40 4 * * *",
   "bill-record": "*/10 5 * * *",
-  cosponsorships: "*/10 6 * * *",
+  cosponsorships: "*/8 6 * * *",
 };
 
 // The key the Congress.gov jobs read. Netlify carries it as
@@ -88,6 +91,8 @@ export const apiKey = (env = process.env) => String(env.CONGRESS_GOV_API_KEY || 
 export const fileKey = (repoPath) => `files/${repoPath}`;
 export const stateKey = (job) => `state/${job}`;
 export const lastKey = (job) => `last/${job}`;
+// One slice's staged reads (see runSlice: THE CHECKPOINT).
+export const partKey = (job, passId, slice) => `stage/${job}/${passId}/${slice}`;
 
 // A unit cut off by the slice budget: read again next slice, not a failure.
 export class Deferred extends Error { constructor(m) { super(m); this.name = "Deferred"; } }
@@ -218,6 +223,24 @@ export const JOB_DEFS = {
       return (src.members?.[unit] || []).filter((k) => src.bills?.[k]).map((k) => [k, src.bills[k]]);
     },
     units: ({ memberMap, shareIndex }) => [...bioguideMapFrom(memberMap, shareIndex).keys()].sort(),
+    // A staged part stores each bill's record once, not once per co-sponsor;
+    // a row whose record differs from the stored one is kept whole. unpack
+    // returns exactly the rows read, so build sees what it always saw.
+    pack(results) {
+      const b = {};
+      const m = {};
+      for (const [bg, rows] of Object.entries(results)) {
+        m[bg] = (rows || []).map(([k, rec]) => {
+          const j = JSON.stringify(rec);
+          if (!Object.prototype.hasOwnProperty.call(b, k)) { b[k] = rec; return k; }
+          return JSON.stringify(b[k]) === j ? k : [k, rec];
+        });
+      }
+      return { b, m };
+    },
+    unpack({ b = {}, m = {} } = {}) {
+      return Object.fromEntries(Object.entries(m).map(([bg, rows]) => [bg, rows.map((x) => (Array.isArray(x) ? x : [x, b[x]]))]));
+    },
     async read(unit, { cg, inputs }) {
       return memberCosponsored(cg, unit, congressOf(inputs));
     },
@@ -299,9 +322,26 @@ function sortKeys(o) {
 }
 
 // ── One invocation ──────────────────────────────────────────────────────────
-// deps: { store, inputs, env, fetch, now(): number, budgetMs, hardMs, retries, log }
-// Returns { status, line, state }. `store` is a Netlify Blobs store (or any
-// object with get(key, {type:"json"}), setJSON, set(key, text, {metadata})).
+// deps: { store, inputs, env, fetch, now(): number, budgetMs, hardMs,
+//         publishAfterMs, retries, log, trace }
+// Returns { status, line, state, outcome, stoppedEarly, progress, elapsedMs }.
+// `store` is a Netlify Blobs store (or any object with get(key, {type:"json"}),
+// setJSON, set(key, text, {metadata}); list/delete are used when present).
+//
+// THE CHECKPOINT. state/<job> is a small manifest: the pass's units, which of
+// them are read, the staged-part keys, timeouts and carry-overs. The reads
+// themselves go to one part blob per slice (partKey), holding only what that
+// slice read. So a slice's checkpoint I/O is proportional to its own work, not
+// to the whole pass. (A single state blob holding every result grew to ~34 MB
+// for the co-sponsor pull; late slices spent their budget reading and
+// rewriting it, were killed, and never advanced the pass.)
+//
+// THE END STEPS. Every slice that does not fail saves its checkpoint before it
+// returns, including one cut short by the time budget, so the next slice picks
+// up from it. The slice that reads the last unit builds and publishes only if
+// it is still inside publishAfterMs. Otherwise it saves the checkpoint and
+// leaves the build for the next slice, which starts it with the full budget.
+const noop = () => {};
 export async function runSlice(job, deps) {
   const def = JOB_DEFS[job];
   if (!def) throw new Error(`unknown job ${job}`);
@@ -309,16 +349,22 @@ export async function runSlice(job, deps) {
   const started = now();
   const today = new Date(started).toISOString().slice(0, 10);
   const log = deps.log || console.log;
+  const trace = deps.trace || noop;
   const budgetMs = deps.budgetMs ?? 18_000; // stop starting units after this
   const hardMs = deps.hardMs ?? 25_000; // no request may run past this
+  const publishAfterMs = deps.publishAfterMs ?? 12_000; // past this, the build waits for the next slice
   const tag = `congress-sync ${job}`;
-  const fail = async (state, msg) => {
+  const pack = def.pack || ((r) => r);
+  const unpack = def.unpack || ((r) => r);
+  const progressOf = (st, read = 0) => ({ done: (st?.read || []).length, total: (st?.units || []).length, read });
+  const out = (o) => ({ elapsedMs: now() - started, stoppedEarly: false, ...o });
+  const fail = async (state, msg, read = 0) => {
     // Drop the staged reads; nothing under files/ was touched.
     const failed = { day: state?.day || today, status: "failed", error: redact(msg), failedAt: new Date(now()).toISOString(), passId: state?.passId || "" };
     try { await deps.store.setJSON(stateKey(job), failed); } catch { /* the pass restarts either way */ }
     const l = `${tag} FAIL — ${redact(msg)} (nothing written)`;
     log(l);
-    return { status: 502, line: l, state: failed };
+    return out({ status: 502, line: l, state: failed, outcome: "failed", progress: progressOf(state, read) });
   };
 
   const key = apiKey(deps.env);
@@ -326,24 +372,31 @@ export async function runSlice(job, deps) {
 
   let state = null;
   try { state = await deps.store.get(stateKey(job), { type: "json" }); }
-  catch (e) { const l = `${tag} FAIL — state unreadable (${e?.message || e}) (nothing written)`; log(l); return { status: 502, line: l, state: null }; }
+  catch (e) { const l = `${tag} FAIL — state unreadable (${e?.message || e}) (nothing written)`; log(l); return out({ status: 502, line: l, state: null, outcome: "failed", progress: progressOf(null) }); }
 
   if (state?.status === "done" && state.day === today) {
     const l = `${tag} OK — already current for ${today} (${state.summary || "published"})`;
     log(l);
-    return { status: 200, line: l, state };
+    return out({ status: 200, line: l, state, outcome: "current", progress: { done: 0, total: 0, read: 0 } });
   }
   // A running pass continues (even past midnight) unless it is stale; a failed
-  // or finished-yesterday pass is replaced by a fresh one.
+  // or finished-yesterday pass is replaced by a fresh one. So is a running pass
+  // checkpointed in the old single-blob format (`results` inline).
   const stale = state?.status === "running" && started - Date.parse(state.startedAt || 0) > 36 * 3600_000;
-  if (!state || state.status !== "running" || stale) {
+  const legacy = state?.status === "running" && (state.results || !Array.isArray(state.read) || !Array.isArray(state.parts));
+  if (!state || state.status !== "running" || stale || legacy) {
     let units;
     try { units = def.units(deps.inputs); }
     catch (e) { return fail(null, e?.message || String(e)); }
     if (!units.length) return fail(null, "no units to read");
-    state = { day: today, status: "running", passId: `${today}-${started}`, startedAt: new Date(started).toISOString(), units, results: {}, slices: 0 };
+    if (legacy) trace(`${tag} checkpoint — replacing a pass checkpointed in the old single-blob format with a fresh pass`);
+    await dropStaged(deps.store, job, trace, tag);
+    state = { day: today, status: "running", passId: `${today}-${started}`, startedAt: new Date(started).toISOString(), units, read: [], parts: [], slices: 0 };
   }
   state.slices = (state.slices || 0) + 1;
+  const readSet = new Set(state.read);
+  const pending = state.units.filter((u) => !readSet.has(u));
+  trace(`${tag} checkpoint — pass ${state.passId}, slice ${state.slices}: ${state.read.length}/${state.units.length} read, ${pending.length} to go`);
 
   const deadline = started + hardMs;
   const retries = deps.retries ?? 2;
@@ -353,22 +406,23 @@ export async function runSlice(job, deps) {
     getText: httpClient({ fetch: deps.fetch, now, deadline, retries, text: true, perRequestMs: 15000, headers: { "user-agent": "PolitiDex committee sync (public records reader)" } }),
     inputs: deps.inputs,
   };
-  const pending = state.units.filter((u) => !Object.prototype.hasOwnProperty.call(state.results, u));
+  const fresh = {};
   let error = null;
   let read = 0;
   let next = 0;
+  let deferred = 0;
   const worker = async () => {
     while (!error && next < pending.length && now() - started < budgetMs) {
       const u = pending[next++];
-      try { state.results[u] = await def.read(u, ctx); read++; }
+      try { fresh[u] = await def.read(u, ctx); read++; }
       catch (e) {
-        if (e instanceof Deferred) continue;
+        if (e instanceof Deferred) { deferred++; continue; }
         if (e instanceof TimedOut && def.timeoutAttempts) {
           // Skip this unit, keep the pass: a later slice reads it again.
           const timeouts = (state.timeouts ||= {});
           const n = (timeouts[u] = (timeouts[u] || 0) + 1);
           if (n >= def.timeoutAttempts && def.carryOver) {
-            try { state.results[u] = def.carryOver(u, deps.inputs); (state.carried ||= []).push(u); }
+            try { fresh[u] = def.carryOver(u, deps.inputs); (state.carried ||= []).push(u); }
             catch (c) { error = error || `${u}: ${c?.message || c}`; continue; }
             log(`${tag} SKIP — ${u}: ${redact(e.message)} (timeout ${n}/${def.timeoutAttempts}); carried over the committed rows`);
           } else {
@@ -381,20 +435,50 @@ export async function runSlice(job, deps) {
     }
   };
   await Promise.all(Array.from({ length: Math.max(1, def.concurrency || 1) }, worker));
-  if (error) return fail(state, error);
+  if (error) return fail(state, error, read);
 
-  const done = state.units.filter((u) => Object.prototype.hasOwnProperty.call(state.results, u)).length;
-  if (done < state.units.length) {
-    try { await deps.store.setJSON(stateKey(job), state); }
-    catch (e) { return fail(state, `could not save progress (${e?.message || e})`); }
+  // Save the checkpoint: this slice's reads as their own part, then the
+  // manifest that names it. A kill between the two leaves an unnamed part
+  // (ignored, dropped by the next fresh pass) and those units are read again.
+  const got = Object.keys(fresh);
+  if (got.length) {
+    const pk = partKey(job, state.passId, state.slices);
+    try { await deps.store.setJSON(pk, pack(fresh)); }
+    catch (e) { return fail(state, `could not save progress (${e?.message || e})`, read); }
+    state.parts.push(pk);
+    state.read.push(...got);
+  }
+  const done = state.read.length;
+  const remaining = state.units.length - done;
+  const stoppedEarly = remaining > 0 && (deferred > 0 || next < pending.length);
+  try { await deps.store.setJSON(stateKey(job), state); }
+  catch (e) { return fail(state, `could not save progress (${e?.message || e})`, read); }
+
+  if (remaining > 0) {
     const l = `${tag} OK — in progress: ${done}/${state.units.length} read (slice ${state.slices}, +${read}); nothing published yet`;
     log(l);
-    return { status: 202, line: l, state };
+    return out({ status: 202, line: l, state, outcome: "in-progress", stoppedEarly, progress: progressOf(state, read) });
+  }
+  if (got.length && now() - started > publishAfterMs) {
+    const l = `${tag} OK — in progress: ${done}/${state.units.length} read (slice ${state.slices}, +${read}); all read, publishing next slice`;
+    log(l);
+    return out({ status: 202, line: l, state, outcome: "in-progress", stoppedEarly: true, progress: progressOf(state, read) });
   }
 
+  let results = {};
+  try {
+    for (const pk of state.parts) {
+      const part = await deps.store.get(pk, { type: "json" });
+      if (!part) throw new Error(`staged part ${pk} is missing`);
+      Object.assign(results, unpack(part));
+    }
+  } catch (e) { return fail(state, `could not load staged reads (${e?.message || e})`, read); }
+  // Build from the units in the pass's own order, as the single-blob state did.
+  results = Object.fromEntries(state.units.filter((u) => Object.prototype.hasOwnProperty.call(results, u)).map((u) => [u, results[u]]));
+
   let built;
-  try { built = def.build(state.results, deps.inputs, today); }
-  catch (e) { return fail(state, e?.message || String(e)); }
+  try { built = def.build(results, deps.inputs, today); }
+  catch (e) { return fail(state, e?.message || String(e), read); }
   if (state.carried?.length) built.summary += `; ${state.carried.length} member${state.carried.length === 1 ? "" : "s"} carried over after timeouts (${state.carried.slice(0, 5).join(", ")}${state.carried.length > 5 ? ", …" : ""})`;
 
   // Publish: every file of the pass, tagged with the pass id, then the state.
@@ -402,7 +486,7 @@ export async function runSlice(job, deps) {
     for (const [p, text] of Object.entries(built.files)) {
       await deps.store.set(fileKey(p), text, { metadata: { passId: state.passId, fetchedOn: today, job } });
     }
-  } catch (e) { return fail(state, `could not publish (${e?.message || e})`); }
+  } catch (e) { return fail(state, `could not publish (${e?.message || e})`, read); }
   const fin = { day: today, status: "done", passId: state.passId, startedAt: state.startedAt, finishedAt: new Date(now()).toISOString(), slices: state.slices, summary: built.summary, files: Object.keys(built.files) };
   // The last-finished-pass record first: the snapshot copy reads it, and it
   // survives the next pass starting (or failing) in state/<job>.
@@ -410,5 +494,36 @@ export async function runSlice(job, deps) {
   try { await deps.store.setJSON(stateKey(job), fin); } catch { /* files are published; the next tick re-runs a pass */ }
   const l = `${tag} OK — published ${Object.keys(built.files).join(", ")}: ${built.summary} (${state.slices} slice${state.slices === 1 ? "" : "s"})`;
   log(l);
-  return { status: 200, line: l, state: fin };
+  return out({ status: 200, line: l, state: fin, outcome: "published", progress: { done, total: state.units.length, read } });
+}
+
+// The staged parts of earlier passes, dropped when a fresh pass starts. Best
+// effort: a store without list/delete (or a failing call) leaves them, and
+// nothing reads a part that the current manifest does not name.
+async function dropStaged(store, job, trace, tag) {
+  if (typeof store?.list !== "function" || typeof store?.delete !== "function") return;
+  try {
+    const { blobs = [] } = (await store.list({ prefix: `stage/${job}/` })) || {};
+    for (const b of blobs) await store.delete(b.key);
+    if (blobs.length) trace(`${tag} checkpoint — dropped ${blobs.length} staged part(s) of earlier passes`);
+  } catch (e) { trace(`${tag} checkpoint — could not drop old staged parts (${e?.message || e}); continuing`); }
+}
+
+// The START / END lines a scheduled handler logs around runSlice, so the
+// function log shows whether a run finished cleanly, stopped at its time
+// budget with the checkpoint saved, or failed.
+export function startLine(job, at = Date.now()) {
+  return `congress-sync ${job} START — ${new Date(at).toISOString()}`;
+}
+export function endLine(job, r, elapsedMs) {
+  const secs = `${(elapsedMs / 1000).toFixed(1)} s`;
+  const p = r?.progress;
+  const where = p && p.total ? `; ${p.done}/${p.total} read, +${p.read} this run` : "";
+  const how = !r ? "ended without a result"
+    : r.outcome === "failed" ? "failed (staged reads dropped; the next run starts a fresh pass)"
+    : r.outcome === "published" ? "finished cleanly: pass published"
+    : r.outcome === "current" ? "finished cleanly: already current"
+    : r.stoppedEarly ? "stopped at its time budget; checkpoint saved, the next run continues"
+    : "finished cleanly: checkpoint saved, the next run continues";
+  return `congress-sync ${job} END — ${how} (status ${r?.status ?? "?"}, ${secs}${where})`;
 }
