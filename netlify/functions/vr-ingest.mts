@@ -13,6 +13,8 @@
 //
 // Routes (all under /api/vr-ingest):
 //   GET  /verify        integrity report (row counts + source/issue-key checks)
+//   GET  /status        the scheduled ingest's progress: per-chamber cursor, the
+//                       latest run summary, and recent run history (from Blobs)
 //   POST /              run an ingest
 //        body: { congress?, chamber?: "house"|"senate", limit?, offset?, recent?, classifyIssues? }
 //   POST /seed-issues   apply the curated measure→issue mappings (db/vr-issue-seed.json)
@@ -29,10 +31,12 @@
 //   POST /propose-issues            propose for named measures that have no mapping yet
 //   POST /reconcile                 vr_member_votes ← pdx_vote_actions ({"dryRun": true} to preview)
 //        body: { measureIds: number[] }   (the ingest does this automatically per run)
-// Each proposal carries a 0..100 confidence; those at or above 60 are auto-approved
-// at write time (reviewed_by 'auto'; yea_opposes when the text has a reversal/restriction
-// cue, else yea_supports), so the default queue holds only the
-// low-confidence ones. Only rows in status 'proposed' can be reviewed or rejected; curated and reviewed
+//        body: { measureIds: number[], autoApprove?: boolean }
+// Each proposal carries a 0..100 confidence. Auto-approval is OPT-IN: by default
+// every proposal waits in the queue, and a confident one names its machine-suggested
+// direction in its rationale, labelled as automatic. Only when asked (autoApprove:
+// true here, VR_AUTO_APPROVE=1 for the scheduled ingest) are those at or above 60
+// promoted at write time (reviewed_by 'auto', rationale "auto-approved …"). Only rows in status 'proposed' can be reviewed or rejected; curated and reviewed
 // mappings are never edited here. Each review/proposal re-packs the affected members.
 
 import type { Config } from "@netlify/functions";
@@ -44,6 +48,8 @@ import {
   reviewIssueProposal,
 } from "../lib/vr-issue-proposals-db.js";
 import { REVIEW_STATUSES } from "../lib/vr-review-status.js";
+import { getStore } from "@netlify/blobs";
+import { INGEST_STATE_KEY, INGEST_STATE_STORE, RUN_HISTORY_KEY, RUN_SUMMARY_KEY } from "../lib/vr-ingest-cursor.js";
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -73,6 +79,17 @@ export default async (req: Request): Promise<Response> => {
   try {
     if (method === "GET" && (path === "/verify" || path === "")) {
       return json(await verify());
+    }
+
+    if (method === "GET" && path === "/status") {
+      const store = getStore(INGEST_STATE_STORE);
+      const [state, latest, history] = await Promise.all([
+        store.get(INGEST_STATE_KEY, { type: "json" }),
+        store.get(RUN_SUMMARY_KEY, { type: "json" }),
+        store.get(RUN_HISTORY_KEY, { type: "json" }),
+      ]);
+      const limit = Math.min(Math.max(Number(url.searchParams.get("history")) || 10, 0), 30);
+      return json({ state: state ?? null, latest: latest ?? null, history: Array.isArray(history) ? history.slice(0, limit) : [] });
     }
 
     if (method === "POST" && path === "/seed-issues") {
@@ -109,7 +126,7 @@ export default async (req: Request): Promise<Response> => {
         : [];
       if (!ids.length) return json({ error: "measureIds must be a non-empty array of measure ids" }, 400);
       if (ids.length > 500) return json({ error: "at most 500 measureIds per call" }, 400);
-      return json({ ran: true, proposals: await proposeIssuesForMeasures(ids) });
+      return json({ ran: true, proposals: await proposeIssuesForMeasures(ids, { autoApprove: body.autoApprove === true }) });
     }
 
     // Bring vr_member_votes into line with pdx_vote_actions (the source of truth

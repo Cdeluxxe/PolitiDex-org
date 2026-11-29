@@ -26,9 +26,11 @@
 // that drive the stance-vs-record verdict, so they stay a CURATION step (the seed).
 // After each run, measures the run touched that have NO mapping row at all get
 // automatic PROPOSALS (netlify/lib/vr-issue-proposals.ts): low weight, rationale
-// "auto — review", review_status 'proposed', each with a 0..100 confidence. Those at
-// or above the cutoff (60) are auto-approved (reviewed_by 'auto'); the rest wait
-// in the manual queue. Proposals never overwrite a curated
+// "auto — review", review_status 'proposed', each with a 0..100 confidence. They
+// all wait in the manual queue — a confident one names its machine-suggested
+// direction in its rationale, labelled as automatic. Only with VR_AUTO_APPROVE=1
+// are those at or above the cutoff (60) auto-approved (reviewed_by 'auto',
+// rationale "auto-approved …"). Proposals never overwrite a curated
 // or reviewed mapping and are skipped by every public read until a reviewer
 // promotes them (POST /api/vr-ingest/proposals/:id/review), so the read path is
 // never polluted with an unreviewed verdict signal.
@@ -61,6 +63,18 @@ import { fetchSenateRollcalls } from "./vr-senate-source.js";
 import { readHouseMembers } from "./vr-house-members-source.js";
 import { RAW_VOTES_STORE_NAME, type RawStore } from "./vote-actions-core.js";
 import { overlayFromVoteActions, senateRollcallsFromVoteActions } from "./vr-vote-source-db.js";
+import {
+  advanceState,
+  budget,
+  fetchWithTimeout,
+  planBatch,
+  rollId,
+  rollKeyOf,
+  type BatchOutcome,
+  type ChamberState,
+  type RetryEntry,
+  type RollKey,
+} from "./vr-ingest-cursor.js";
 import {
   ISSUE_KEYS,
   canonicalMeasureNumber,
@@ -122,7 +136,25 @@ export type IngestReport = {
   packsWritten: number;
   skipped: number;
   errors: string[];
+  // Of the upserts above, how many actually changed a stored row (insert or a
+  // real difference). updatedAt only moves for these.
+  measuresChanged?: number;
+  rollcallsChanged?: number;
+  memberVotesChanged?: number;
+  // Packs not rewritten because the time budget ran out. Safe: the read path
+  // rebuilds a missing pack under the current mapping version on demand.
+  packsDeferred?: number;
+  // The run stopped at its time budget before finishing the batch.
+  stoppedEarly?: boolean;
+  // Per-roll-call outcome ("session:roll"), for the incremental cursor.
+  rollsDone?: string[];
+  rollsFailed?: Array<{ id: string; error: string }>;
 };
+
+// Every Congress.gov request gets a hard timeout, so one hung call cannot hold the
+// run until the platform kills it (a killed run saves no progress).
+const FETCH_TIMEOUT_MS = Math.max(1000, Number(process.env.VR_INGEST_FETCH_TIMEOUT_MS) || 8000);
+const timedFetch = (ms = FETCH_TIMEOUT_MS) => fetchWithTimeout((...a: Parameters<typeof fetch>) => fetch(...a), ms);
 
 // ── Congress.gov fetcher (key-gated, no-op + defensive) ──────────────────────
 // Returns [] (and logs) when unconfigured or on any error, so a flaky upstream or
@@ -163,15 +195,16 @@ async function fetchVoteListPage(
   congress: number,
   apiKey: string,
   limit: number,
-  offset: number
-): Promise<{ rows: any[]; count: number }> {
+  offset: number,
+  fetchImpl: typeof fetch = timedFetch()
+): Promise<{ rows: any[]; count: number; ok: boolean }> {
   const url =
     `${CONGRESS_API_BASE}/${chamber}-vote/${congress}` +
     `?format=json&limit=${limit}&offset=${offset}&api_key=${encodeURIComponent(apiKey)}`;
-  const res = await fetch(url, { headers: { accept: "application/json" } });
+  const res = await fetchImpl(url, { headers: { accept: "application/json" } });
   if (!res.ok) {
     console.warn(`vr-ingest: Congress.gov ${res.status} for ${chamber}/${congress} @${offset}`);
-    return { rows: [], count: 0 };
+    return { rows: [], count: 0, ok: false };
   }
   const data: any = await res.json();
   const rows: any[] =
@@ -180,7 +213,47 @@ async function fetchVoteListPage(
     data?.senateRollCallVotes ||
     data?.votes ||
     [];
-  return { rows, count: Number(data?.pagination?.count ?? rows.length) };
+  return { rows, count: Number(data?.pagination?.count ?? rows.length), ok: true };
+}
+
+// Every summary row of a chamber's vote list (cheap: one request per 250 roll
+// calls, no member sub-fetches). Stops at the budget; `complete` says whether the
+// whole list was read. A partial list is still safe for the cursor — it only
+// means this run sees fewer of the newest roll calls, never a wrong one.
+export async function listAllRollcalls(opts: {
+  chamber: string; congress: number; apiKey: string; fetchImpl?: typeof fetch;
+  expired?: () => boolean; maxRows?: number;
+}): Promise<{ rows: any[]; complete: boolean; error: string | null }> {
+  const all: any[] = [];
+  let seen = 0;
+  let total = Infinity;
+  const max = opts.maxRows ?? 5000;
+  try {
+    while (seen < total && all.length < max) {
+      if (opts.expired?.()) return { rows: all, complete: false, error: "time budget reached while listing" };
+      const page = await fetchVoteListPage(opts.chamber, opts.congress, opts.apiKey, LIST_PAGE, seen, opts.fetchImpl);
+      if (!page.ok) return { rows: all, complete: false, error: `vote list request failed at offset ${seen}` };
+      if (!page.rows.length) break;
+      all.push(...page.rows);
+      seen += page.rows.length;
+      total = page.count || seen;
+    }
+    return { rows: all, complete: true, error: null };
+  } catch (e: any) {
+    return { rows: all, complete: false, error: `vote list: ${e?.name === "TimeoutError" ? "timed out" : e?.message || String(e)}` };
+  }
+}
+
+// One list row + its members read → a RawVote (null when it cannot be normalized).
+function buildHouseRawVote(row: any, container: Record<string, any> | null, chamber: string): RawVote | null {
+  const c = container || {};
+  const members: any[] = Array.isArray(c?.results) ? c.results : [];
+  const { results: _drop, ...rest } = c as Record<string, any>;
+  // The members sub-resource ALSO returns per-vote metadata the list endpoint omits
+  // entirely — voteQuestion, amendmentNumber/amendmentType. `meta` is spread AFTER
+  // `row` so the richer sub-resource fields win, but only where present.
+  const meta = container ? rest || {} : {};
+  return normalizeCongressVote({ ...row, ...meta, members, voteTotals: tallyMemberPositions(members) }, chamber);
 }
 
 export async function fetchRollcallsFromCongress(opts: {
@@ -201,26 +274,18 @@ export async function fetchRollcallsFromCongress(opts: {
   const chamber = opts.chamber === "senate" ? "senate" : "house";
   const limit = Math.min(Math.max(opts.limit || 20, 1), 250);
   const offset = Math.max(Number(opts.offset) || 0, 0);
+  const fetchImpl = timedFetch();
   try {
     let rows: any[];
     if (opts.recent) {
-      // Walk every summary page (1 request per 250 roll calls — no member sub-fetches),
-      // then take the newest `limit` after `offset`. This is the only way to get a
-      // date-ordered window out of an endpoint that returns no documented order.
-      const all: any[] = [];
-      let seen = 0;
-      let total = Infinity;
-      while (seen < total && all.length < 5000) {
-        const page = await fetchVoteListPage(chamber, opts.congress, apiKey, LIST_PAGE, seen);
-        if (!page.rows.length) break;
-        all.push(...page.rows);
-        seen += page.rows.length;
-        total = page.count || seen;
-      }
+      // Walk every summary page, then take the newest `limit` after `offset`. This
+      // is the only way to get a date-ordered window out of an endpoint that returns
+      // no documented order.
+      const all = (await listAllRollcalls({ chamber, congress: opts.congress, apiKey, fetchImpl })).rows;
       all.sort((a, b) => voteDateOf(b).localeCompare(voteDateOf(a)));
       rows = all.slice(offset, offset + limit);
     } else {
-      rows = (await fetchVoteListPage(chamber, opts.congress, apiKey, limit, offset)).rows;
+      rows = (await fetchVoteListPage(chamber, opts.congress, apiKey, limit, offset, fetchImpl)).rows;
     }
 
     const out: RawVote[] = [];
@@ -231,30 +296,15 @@ export async function fetchRollcallsFromCongress(opts: {
       // Pull the per-member positions (sequentially, so a bulk run doesn't hammer the
       // API). A failed sub-fetch degrades to no member votes rather than dropping the
       // roll call — the measure + roll call are still worth recording.
-      let members: any[] = [];
-      // The members sub-resource ALSO returns per-vote metadata the list endpoint omits
-      // entirely — voteQuestion ("On Motion to Recommit"), amendmentNumber/amendmentType
-      // — which is what lets a vote be classified as procedural vs substantive and lets
-      // an amendment become its own measure. We already make this call for the
-      // positions, so merging its metadata costs no extra request.
-      let meta: Record<string, any> = {};
+      let container: Record<string, any> | null = null;
       if (Number.isFinite(session) && Number.isFinite(num)) {
         // Raw store first (the vote-actions cron's unmodified copy of this exact
         // response), Congress.gov only when none is stored. See vr-house-members-source.ts.
-        const read = await readHouseMembers({ store: opts.rawStore, fetch, apiKey, chamber, congress: opts.congress, session, roll: num });
+        const read = await readHouseMembers({ store: opts.rawStore, fetch: fetchImpl, apiKey, chamber, congress: opts.congress, session, roll: num });
         sources[read.source]++;
-        const container = read.container || {};
-        members = Array.isArray(container?.results) ? container.results : [];
-        const { results: _drop, ...rest } = container as Record<string, any>;
-        meta = read.container ? rest || {} : {};
+        container = read.container;
       }
-      // Explicit chamber (list items don't carry one) + derived totals (summary has none).
-      // `meta` is spread AFTER `row` so the richer sub-resource fields win, but only
-      // where present — a failed sub-fetch leaves `meta` empty and the row stands alone.
-      const normalized = normalizeCongressVote(
-        { ...row, ...meta, members, voteTotals: tallyMemberPositions(members) },
-        chamber
-      );
+      const normalized = buildHouseRawVote(row, container, chamber);
       if (normalized) out.push(normalized);
     }
     console.log(`vr-ingest: ${chamber} member votes — ${sources.raw_store} from ${RAW_VOTES_STORE_NAME}, ${sources.congress_gov} from Congress.gov, ${sources.none} unavailable`);
@@ -289,7 +339,7 @@ export async function fetchMeasureActions(m: {
     `${CONGRESS_API_BASE}/bill/${m.congress}/${parts.billType}/${parts.num}/actions` +
     `?format=json&limit=250&api_key=${encodeURIComponent(apiKey)}`;
   try {
-    const res = await fetch(url, { headers: { accept: "application/json" } });
+    const res = await timedFetch()(url, { headers: { accept: "application/json" } });
     if (!res.ok) return [];
     const data: any = await res.json();
     return normalizeCongressActions(data?.actions || [], { fallbackSourceUrl: billPage });
@@ -384,9 +434,30 @@ function isProvisionalTitle(title: string | null | undefined, number: string | n
   return !!number && t === String(number).trim();
 }
 
-async function upsertMeasure(m: RawVote["measure"]): Promise<number> {
+// What a re-ingest would change on an existing measure — or null when nothing
+// differs. updated_at is the digest's "this measure changed" signal (netlify/lib/
+// digest.ts reads it as a correction when the row is older than the watermark), so
+// it must move ONLY when a stored value really changes. Re-reading the same roll
+// call every day used to stamp every measure it touched, and every follower got a
+// "record corrected" alert for a bill nobody had touched.
+export function measureUpdatePatch(
+  existing: { title: string | null; sourceUrl: string | null; sourceLabel: string | null },
+  m: { title: string; number: string | null; sourceUrl: string; sourceLabel?: string | null }
+): Record<string, unknown> | null {
+  const keepTitle = isProvisionalTitle(m.title, m.number) && !isProvisionalTitle(existing.title, m.number);
+  const patch: Record<string, unknown> = {};
+  if (!keepTitle && m.title !== existing.title) patch.title = m.title;
+  if (m.sourceUrl !== existing.sourceUrl) patch.sourceUrl = m.sourceUrl;
+  const label = m.sourceLabel || "Congress.gov";
+  if (label !== existing.sourceLabel) patch.sourceLabel = label;
+  if (!Object.keys(patch).length) return null;
+  patch.updatedAt = new Date();
+  return patch;
+}
+
+async function upsertMeasure(m: RawVote["measure"]): Promise<{ id: number; changed: boolean }> {
   const existing = await db
-    .select({ id: vrMeasures.id, title: vrMeasures.title })
+    .select({ id: vrMeasures.id, title: vrMeasures.title, sourceUrl: vrMeasures.sourceUrl, sourceLabel: vrMeasures.sourceLabel })
     .from(vrMeasures)
     .where(
       and(
@@ -400,18 +471,9 @@ async function upsertMeasure(m: RawVote["measure"]): Promise<number> {
     )
     .limit(1);
   if (existing.length) {
-    const keepTitle =
-      isProvisionalTitle(m.title, m.number) && !isProvisionalTitle(existing[0].title, m.number);
-    await db
-      .update(vrMeasures)
-      .set({
-        ...(keepTitle ? {} : { title: m.title }),
-        sourceUrl: m.sourceUrl,
-        sourceLabel: m.sourceLabel || "Congress.gov",
-        updatedAt: new Date(),
-      })
-      .where(eq(vrMeasures.id, existing[0].id));
-    return existing[0].id;
+    const patch = measureUpdatePatch(existing[0], m);
+    if (patch) await db.update(vrMeasures).set(patch).where(eq(vrMeasures.id, existing[0].id));
+    return { id: existing[0].id, changed: !!patch };
   }
   const [row] = await db
     .insert(vrMeasures)
@@ -427,7 +489,7 @@ async function upsertMeasure(m: RawVote["measure"]): Promise<number> {
       status: "pending",
     })
     .returning({ id: vrMeasures.id });
-  return row.id;
+  return { id: row.id, changed: true };
 }
 
 // ── Curated measure identity (what the bill IS; keyed by natural identity) ────
@@ -465,6 +527,26 @@ type CuratedMeasureIdentity = {
 };
 
 const MEASURE_IDENTITY = (measureIdentityData as CuratedMeasureIdentity).measures || [];
+
+// The identity fields an entry would still add to a row, or null when the row
+// already carries all of them. Existing externalIds keys win (as before), so the
+// merge only changes the row when the provenance has a key the row lacks.
+export function identityPatch(
+  row: { title: string | null; summary: string | null; introducedAt: Date | string | null; externalIds: unknown },
+  entry: { title: string; summary?: string; introducedAt?: string },
+  number: string,
+  provenance: Record<string, unknown>
+): Record<string, unknown> | null {
+  const patch: Record<string, unknown> = {};
+  const ext = (row.externalIds as Record<string, unknown>) || {};
+  if (Object.keys(provenance).some((k) => !(k in ext))) patch.externalIds = { ...provenance, ...ext };
+  if (isProvisionalTitle(row.title, number) && entry.title !== row.title) patch.title = entry.title;
+  if (entry.summary && !String(row.summary || "").trim()) patch.summary = entry.summary;
+  if (entry.introducedAt && !row.introducedAt) patch.introducedAt = new Date(`${entry.introducedAt}T00:00:00Z`);
+  if (!Object.keys(patch).length) return null;
+  patch.updatedAt = new Date();
+  return patch;
+}
 
 export async function applyCuratedMeasureIdentity(
   seed: CuratedMeasureIdentity["measures"] = MEASURE_IDENTITY
@@ -504,16 +586,10 @@ export async function applyCuratedMeasureIdentity(
     if (entry.laws?.length) provenance.laws = entry.laws;
 
     for (const row of found) {
-      const takeTitle = isProvisionalTitle(row.title, number);
-      const patch: Record<string, unknown> = {
-        externalIds: { ...provenance, ...((row.externalIds as Record<string, unknown>) || {}) },
-        updatedAt: new Date(),
-      };
-      if (takeTitle) patch.title = entry.title;
-      if (entry.summary && !String(row.summary || "").trim()) patch.summary = entry.summary;
-      if (entry.introducedAt && !row.introducedAt) patch.introducedAt = new Date(`${entry.introducedAt}T00:00:00Z`);
+      const patch = identityPatch(row, entry, number, provenance);
+      if (!patch) continue; // already applied on an earlier run — leave updated_at alone
       await db.update(vrMeasures).set(patch).where(eq(vrMeasures.id, row.id));
-      if (takeTitle) out.titlesResolved++;
+      if (patch.title) out.titlesResolved++;
     }
   }
   return out;
@@ -551,8 +627,9 @@ const ISSUE_SEED = (issueSeedData as CuratedIssueSeed).measures || [];
 
 export async function applyCuratedIssueSeed(
   seed: CuratedIssueSeed["measures"] = ISSUE_SEED
-): Promise<{ measuresMatched: number; measuresSkipped: number; issuesUpserted: number; badKeys: string[]; matchedMeasureIds: number[] }> {
-  const out = { measuresMatched: 0, measuresSkipped: 0, issuesUpserted: 0, badKeys: [] as string[], matchedMeasureIds: [] as number[] };
+): Promise<{ measuresMatched: number; measuresSkipped: number; issuesUpserted: number; issuesChanged: number; badKeys: string[]; matchedMeasureIds: number[]; changedMeasureIds: number[] }> {
+  const out = { measuresMatched: 0, measuresSkipped: 0, issuesUpserted: 0, issuesChanged: 0, badKeys: [] as string[], matchedMeasureIds: [] as number[], changedMeasureIds: [] as number[] };
+  const changed = new Set<number>();
   for (const entry of seed) {
     const number = canonicalMeasureNumber(entry.number);
     // Match on (congress, chamber, canonical number) — NOT measureType, and NOT
@@ -601,7 +678,7 @@ export async function applyCuratedIssueSeed(
         if (!ISSUE_KEYS.has(iss.issueKey)) { out.badKeys.push(iss.issueKey); continue; }
         const supportMeaning = iss.supportMeaning === "yea_opposes" ? "yea_opposes" : "yea_supports";
         if (dirs.get(iss.issueKey)!.size === 1) {
-          await db
+          const flipped = await db
             .update(vrMeasureIssues)
             .set({ supportMeaning })
             .where(and(
@@ -611,7 +688,9 @@ export async function applyCuratedIssueSeed(
               sql`NOT EXISTS (SELECT 1 FROM vr_measure_issues x
                    WHERE x.measure_id = ${measureId} AND x.issue_key = ${iss.issueKey}
                      AND x.support_meaning = ${supportMeaning})`,
-            ));
+            ))
+            .returning({ id: vrMeasureIssues.id });
+          if (flipped.length) changed.add(measureId);
         }
         const values = {
           measureId,
@@ -625,7 +704,10 @@ export async function applyCuratedIssueSeed(
         // proposal on this same (measure, issue) pair, the seed's upsert replaces
         // its values below and must also take it out of the review queue —
         // otherwise the curated mapping would stay hidden as 'proposed'.
-        await db
+        // Re-applying an unchanged seed is a no-op: the conflict branch only fires
+        // (and RETURNING only yields a row) on an insert or a real difference, so
+        // the caller can refresh packs for the measures that actually moved.
+        const wrote = await db
           .insert(vrMeasureIssues)
           .values(values)
           .onConflictDoUpdate({
@@ -636,11 +718,18 @@ export async function applyCuratedIssueSeed(
               sourceUrl: values.sourceUrl,
               reviewStatus: "curated",
             },
-          });
+            setWhere: sql`${vrMeasureIssues.weight} IS DISTINCT FROM excluded.weight
+              OR ${vrMeasureIssues.rationale} IS DISTINCT FROM excluded.rationale
+              OR ${vrMeasureIssues.sourceUrl} IS DISTINCT FROM excluded.source_url
+              OR ${vrMeasureIssues.reviewStatus} IS DISTINCT FROM 'curated'`,
+          })
+          .returning({ id: vrMeasureIssues.id });
         out.issuesUpserted++;
+        if (wrote.length) { out.issuesChanged++; changed.add(measureId); }
       }
     }
   }
+  out.changedMeasureIds = [...changed];
   return out;
 }
 
@@ -656,6 +745,11 @@ export async function ingestVotes(
     memberMap?: Record<string, string>;
     applyIssueSeed?: boolean;
     ingestActions?: boolean;
+    // Epoch ms. Past it (minus a small reserve) the loader stops taking new roll
+    // calls, skips the global curated re-apply, and defers pack writes — so it
+    // returns cleanly instead of being killed mid-write.
+    deadline?: number | null;
+    now?: () => number;
   } = {}
 ): Promise<IngestReport> {
   const report: IngestReport = {
@@ -663,17 +757,24 @@ export async function ingestVotes(
     memberVotesUpserted: 0, membersUnmapped: 0, issuesSuggested: 0,
     issuesProposed: 0, issuesAutoApproved: 0, issuesQueuedForReview: 0, measuresProposed: [], proposalKeysRejected: [], actionsUpserted: 0,
     curatedTitlesResolved: 0, curatedMeasuresMatched: 0, curatedIssuesUpserted: 0, packsWritten: 0, skipped: 0, errors: [],
+    measuresChanged: 0, rollcallsChanged: 0, memberVotesChanged: 0, packsDeferred: 0, stoppedEarly: false,
+    rollsDone: [], rollsFailed: [],
   };
+  const clock = budget(opts.deadline, opts.now);
   const memberMap = opts.memberMap || (await loadMemberMap());
   const affectedMembers = new Set<string>();
   const touchedMeasures = new Set<number>();
 
   for (const v of rawVotes) {
+    // Stop taking new roll calls with a little room left for proposals + packs.
+    if (clock.expired(INGEST_RESERVE_MS)) { report.stoppedEarly = true; break; }
+    const rid = rollId({ session: v.session, roll: v.rollNumber });
     try {
-      if (!v.sourceUrl || !v.measure?.sourceUrl) { report.skipped++; continue; } // verifiability gate
+      if (!v.sourceUrl || !v.measure?.sourceUrl) { report.skipped++; report.rollsDone!.push(rid); continue; } // verifiability gate
 
-      const measureId = await upsertMeasure(v.measure);
+      const { id: measureId, changed: measureChanged } = await upsertMeasure(v.measure);
       report.measuresUpserted++;
+      if (measureChanged) report.measuresChanged!++;
       touchedMeasures.add(measureId);
 
       // Optional: backfill the legislative-action timeline from Congress.gov for this
@@ -717,6 +818,21 @@ export async function ingestVotes(
       // came from the incoming record.
       const storedQ = sql`coalesce(btrim(${vrRollcalls.question}), '')`;
       const incomingQ = sql`coalesce(btrim(excluded.question), '')`;
+      const nextQuestion = sql`CASE WHEN ${storedQ} = '' AND ${incomingQ} <> ''
+                               THEN excluded.question
+                               ELSE ${vrRollcalls.question} END`;
+      const nextActionType = sql`CASE
+                 WHEN ${incomingQ} = '' THEN ${vrRollcalls.actionType}
+                 WHEN ${storedQ} = '' THEN excluded.action_type
+                 WHEN ${vrRollcalls.actionType} = 'unknown' THEN excluded.action_type
+                 WHEN ${vrRollcalls.actionType} = 'passage'
+                  AND lower(${storedQ}) = lower(${incomingQ})
+                  AND excluded.action_type <> 'passage' THEN excluded.action_type
+                 ELSE ${vrRollcalls.actionType} END`;
+      // updated_at moves only when one of the values this branch writes really
+      // differs from what is stored (every SET expression reads the OLD row).
+      // `stamp` is written on insert too, so RETURNING tells us which happened.
+      const stamp = new Date();
       const [rc] = await db
         .insert(vrRollcalls)
         .values({
@@ -724,6 +840,7 @@ export async function ingestVotes(
           rollNumber: v.rollNumber, voteDate: new Date(v.voteDate), question: v.question,
           actionType: v.actionType, result: v.result, requiredMajority: v.requiredMajority || "simple",
           totals: v.totals || {}, sourceUrl: v.sourceUrl, sourceLabel: v.sourceLabel || "Congress.gov",
+          updatedAt: stamp,
         })
         .onConflictDoUpdate({
           target: [vrRollcalls.chamber, vrRollcalls.congress, vrRollcalls.session, vrRollcalls.rollNumber],
@@ -731,47 +848,60 @@ export async function ingestVotes(
             result: v.result,
             totals: v.totals || {},
             measureId,
-            question: sql`CASE WHEN ${storedQ} = '' AND ${incomingQ} <> ''
-                               THEN excluded.question
-                               ELSE ${vrRollcalls.question} END`,
-            actionType: sql`CASE
-                 WHEN ${incomingQ} = '' THEN ${vrRollcalls.actionType}
-                 WHEN ${storedQ} = '' THEN excluded.action_type
-                 WHEN ${vrRollcalls.actionType} = 'unknown' THEN excluded.action_type
-                 WHEN ${vrRollcalls.actionType} = 'passage'
-                  AND lower(${storedQ}) = lower(${incomingQ})
-                  AND excluded.action_type <> 'passage' THEN excluded.action_type
-                 ELSE ${vrRollcalls.actionType} END`,
-            updatedAt: new Date(),
+            question: nextQuestion,
+            actionType: nextActionType,
+            updatedAt: sql`CASE WHEN ${vrRollcalls.result} IS DISTINCT FROM excluded.result
+                  OR ${vrRollcalls.totals} IS DISTINCT FROM excluded.totals
+                  OR ${vrRollcalls.measureId} IS DISTINCT FROM excluded.measure_id
+                  OR ${vrRollcalls.question} IS DISTINCT FROM (${nextQuestion})
+                  OR ${vrRollcalls.actionType} IS DISTINCT FROM (${nextActionType})
+                THEN ${stamp.toISOString()}::timestamptz ELSE ${vrRollcalls.updatedAt} END`,
           },
         })
-        .returning({ id: vrRollcalls.id });
+        .returning({ id: vrRollcalls.id, updatedAt: vrRollcalls.updatedAt });
       report.rollcallsUpserted++;
+      const rollcallChanged = new Date(rc.updatedAt as any).getTime() === stamp.getTime();
+      if (rollcallChanged) report.rollcallsChanged!++;
 
-      // Member votes — only for resolvable members (never guess an attribution).
-      const flags = crossoverFlags(v.memberVotes);
-      for (const mv of v.memberVotes) {
-        const pid = mv.bioguideId ? memberMap[mv.bioguideId] : null;
-        if (!pid) { report.membersUnmapped++; continue; }
-        await db
+      // Member votes — only for resolvable members (never guess an attribution),
+      // written in batches instead of one round trip per member. The conflict
+      // branch fires only on a real difference, so RETURNING yields exactly the
+      // inserted + changed rows: only those members' packs need rewriting —
+      // unless the roll call or its measure itself changed, which every voter's
+      // pack shows.
+      const { rows, unmapped } = memberVoteRows(rc.id, v.memberVotes, memberMap, crossoverFlags(v.memberVotes));
+      report.membersUnmapped += unmapped;
+      for (let i = 0; i < rows.length; i += MEMBER_VOTE_BATCH) {
+        const chunk = rows.slice(i, i + MEMBER_VOTE_BATCH);
+        const wrote = await db
           .insert(vrMemberVotes)
-          .values({ rollcallId: rc.id, politicianId: pid, position: mv.position, isParty: flags.get(mv) ?? null })
+          .values(chunk)
           .onConflictDoUpdate({
             target: [vrMemberVotes.rollcallId, vrMemberVotes.politicianId],
-            set: { position: mv.position, isParty: flags.get(mv) ?? null },
-          });
-        report.memberVotesUpserted++;
-        affectedMembers.add(pid);
+            set: { position: sql`excluded.position`, isParty: sql`excluded.is_party` },
+            setWhere: sql`${vrMemberVotes.position} IS DISTINCT FROM excluded.position
+              OR ${vrMemberVotes.isParty} IS DISTINCT FROM excluded.is_party`,
+          })
+          .returning({ pid: vrMemberVotes.politicianId });
+        report.memberVotesUpserted += chunk.length;
+        report.memberVotesChanged! += wrote.length;
+        for (const r of wrote) affectedMembers.add(r.pid);
       }
+      if (rollcallChanged || measureChanged) for (const r of rows) affectedMembers.add(r.politicianId);
+      report.rollsDone!.push(rid);
     } catch (e: any) {
       report.errors.push(e?.message || String(e));
+      report.rollsFailed!.push({ id: rid, error: e?.message || String(e) });
     }
   }
 
   // Apply the curated measure→issue mappings (H.R. 1 above all) onto the measures
   // that now exist, and refresh the packs of everyone whose verdict-bearing issue
   // data therefore changed. Idempotent; skip only when a caller opts out (unit tests).
-  if (opts.applyIssueSeed !== false) {
+  if (opts.applyIssueSeed !== false && clock.expired(INGEST_RESERVE_MS)) {
+    // Global and idempotent: the next run re-applies it. Nothing is lost by skipping.
+    report.errors.push("curated identity/issue seed skipped: time budget reached (re-applied next run)");
+  } else if (opts.applyIssueSeed !== false) {
     try {
       // Identity first, mapping second: a curated mapping is only reviewable once the
       // measure has a real name, and applyCuratedMeasureIdentity() writes no mappings.
@@ -787,12 +917,14 @@ export async function ingestVotes(
       if (seedRes.badKeys.length) {
         report.errors.push(`curated issue seed had unknown keys: ${[...new Set(seedRes.badKeys)].join(", ")}`);
       }
-      if (seedRes.matchedMeasureIds.length) {
+      // Only measures whose mapping the seed actually changed: re-applying an
+      // unchanged seed used to re-pack every voter on every matched measure, daily.
+      if (seedRes.changedMeasureIds.length) {
         const voters = await db
           .selectDistinct({ pid: vrMemberVotes.politicianId })
           .from(vrMemberVotes)
           .innerJoin(vrRollcalls, eq(vrMemberVotes.rollcallId, vrRollcalls.id))
-          .where(inArray(vrRollcalls.measureId, seedRes.matchedMeasureIds));
+          .where(inArray(vrRollcalls.measureId, seedRes.changedMeasureIds));
         for (const r of voters) affectedMembers.add(r.pid);
       }
     } catch (e: any) {
@@ -806,7 +938,12 @@ export async function ingestVotes(
   // voters join the pack refresh below because the mapping version moves.
   if (opts.proposeIssues !== false && touchedMeasures.size) {
     try {
-      const prop = await proposeIssuesForMeasures([...touchedMeasures], { refreshPacks: false });
+      // Machine-chosen directions are NOT auto-approved unless an operator opts in;
+      // otherwise confident proposals wait in the queue, labelled as automatic.
+      const prop = await proposeIssuesForMeasures([...touchedMeasures], {
+        refreshPacks: false,
+        autoApprove: process.env.VR_AUTO_APPROVE === "1",
+      });
       report.issuesProposed = prop.proposalsWritten;
       report.issuesSuggested = prop.proposalsWritten;
       report.issuesAutoApproved = prop.autoApproved;
@@ -833,11 +970,39 @@ export async function ingestVotes(
   resetMappingVersionMemo();
 
   for (const pid of affectedMembers) {
+    // Out of time: leave the rest to the read path's lazy rebuild (never stale —
+    // the pack key carries the mapping version).
+    if (clock.expired(PACK_RESERVE_MS)) { report.packsDeferred!++; report.stoppedEarly = true; continue; }
     try { await writeMemberPack(pid); report.packsWritten++; }
     catch (e: any) { report.errors.push(`pack ${pid}: ${e?.message || String(e)}`); }
   }
 
   return report;
+}
+
+const MEMBER_VOTE_BATCH = 500;
+const INGEST_RESERVE_MS = 2500;
+const PACK_RESERVE_MS = 500;
+
+// The vr_member_votes rows for one roll call: mapped members only, ONE row per
+// politician (a single INSERT … ON CONFLICT cannot touch the same row twice, and a
+// feed or a pid alias can list one member twice — the last listing wins, as the
+// old row-at-a-time loop's final write did).
+export function memberVoteRows(
+  rollcallId: number,
+  memberVotes: RawMemberVote[],
+  memberMap: Record<string, string>,
+  flags: Map<RawMemberVote, string | null>
+): { rows: Array<{ rollcallId: number; politicianId: string; position: string; isParty: string | null }>; unmapped: number } {
+  const byPid = new Map<string, { rollcallId: number; politicianId: string; position: string; isParty: string | null }>();
+  let unmapped = 0;
+  for (const mv of memberVotes || []) {
+    const pid = mv.bioguideId ? memberMap[mv.bioguideId] : null;
+    if (!pid) { unmapped++; continue; }
+    byPid.delete(pid);
+    byPid.set(pid, { rollcallId, politicianId: pid, position: mv.position, isParty: flags.get(mv) ?? null });
+  }
+  return { rows: [...byPid.values()], unmapped };
 }
 
 // ── Top-level: fetch from the chamber's source, then load. ────────────────────
@@ -986,4 +1151,194 @@ export async function verify(): Promise<{
   }
 
   return { ok: problems.length === 0, counts, issues: problems };
+}
+
+// ── Incremental (cursor-driven) ingest — what the scheduled cron runs ─────────
+// runIngest() above takes "a slice"; this takes "what is new since last time".
+// It lists the chamber's roll calls, plans a batch against the stored cursor
+// (netlify/lib/vr-ingest-cursor.ts: retries first, then everything after the
+// cursor, oldest first, capped at `limit`), fetches member positions only for
+// that batch, loads it, and returns the advanced cursor for the caller to save.
+//
+// Stops cleanly at `deadline`: the batch is handled in ascending order, so what
+// got done is a prefix and the cursor moves past exactly that prefix. The next
+// run starts at the first roll call this one did not reach.
+//
+// Every dependency is injectable, so scripts/test-vr-ingest-cursor.mjs runs two
+// consecutive runs end to end with no network and no database.
+export type IncrementalReport = IngestReport & {
+  chamber: string;
+  mode: "bootstrap" | "resume" | "none";
+  listed: number;
+  batchSize: number;
+  retrying: number;
+  backlog: number;
+  membersMissing: number;
+  cursorBefore: RollKey | null;
+  cursorAfter: RollKey | null;
+  newestListed: RollKey | null;
+  retryPending: number;
+  gaveUp: RetryEntry[];
+  durationMs: number;
+};
+
+export type IncrementalDeps = {
+  fetch?: typeof fetch;
+  apiKey?: string | null;
+  rawStore?: RawStore | null;
+  now?: () => number;
+  overlay?: (votes: RawVote[]) => Promise<RawVote[]>;
+  ingest?: typeof ingestVotes;
+  senate?: () => Promise<RawVote[]>;
+  fetchTimeoutMs?: number;
+};
+
+function emptyReport(): IngestReport {
+  return {
+    configured: true, fetched: 0, measuresUpserted: 0, rollcallsUpserted: 0,
+    memberVotesUpserted: 0, membersUnmapped: 0, issuesSuggested: 0,
+    issuesProposed: 0, issuesAutoApproved: 0, issuesQueuedForReview: 0, measuresProposed: [], proposalKeysRejected: [], actionsUpserted: 0,
+    curatedTitlesResolved: 0, curatedMeasuresMatched: 0, curatedIssuesUpserted: 0, packsWritten: 0, skipped: 0, errors: [],
+    measuresChanged: 0, rollcallsChanged: 0, memberVotesChanged: 0, packsDeferred: 0, stoppedEarly: false, rollsDone: [], rollsFailed: [],
+  };
+}
+
+export async function runIncrementalIngest(
+  opts: {
+    congress: number;
+    chamber: string;
+    limit: number;
+    state: ChamberState | null;
+    deadline?: number | null;
+    applyIssueSeed?: boolean;
+  },
+  deps: IncrementalDeps = {}
+): Promise<{ report: IncrementalReport; state: ChamberState | null }> {
+  const now = deps.now || Date.now;
+  const started = now();
+  const clock = budget(opts.deadline, now);
+  const chamber = String(opts.chamber).toLowerCase() === "senate" ? "senate" : "house";
+  const prev = opts.state;
+  const base = (): IncrementalReport => ({
+    ...emptyReport(), chamber, mode: "none", listed: 0, batchSize: 0, retrying: 0, backlog: 0, membersMissing: 0,
+    cursorBefore: prev?.cursor ? { session: prev.cursor.session, roll: prev.cursor.roll } : null,
+    cursorAfter: prev?.cursor ? { session: prev.cursor.session, roll: prev.cursor.roll } : null,
+    newestListed: null, retryPending: prev?.retry.length || 0, gaveUp: [], durationMs: 0,
+  });
+  const finish = (r: IncrementalReport, state: ChamberState | null) => {
+    r.durationMs = now() - started;
+    return { report: r, state };
+  };
+
+  let rawStore = deps.rawStore;
+  if (rawStore === undefined) {
+    try { rawStore = getStore(RAW_VOTES_STORE_NAME) as unknown as RawStore; } catch { rawStore = null; }
+  }
+
+  // 1. LIST + PLAN
+  type Item = { key: RollKey; voteDate: string | null; row?: any; vote?: RawVote | null };
+  let items: Item[] = [];
+  const report = base();
+  const apiKey = deps.apiKey !== undefined ? deps.apiKey : process.env.CONGRESS_GOV_API_KEY || null;
+  const fetchImpl = fetchWithTimeout(deps.fetch || ((...a: Parameters<typeof fetch>) => fetch(...a)), deps.fetchTimeoutMs ?? FETCH_TIMEOUT_MS);
+
+  if (chamber === "house") {
+    if (!apiKey) {
+      report.configured = false;
+      report.errors.push("CONGRESS_GOV_API_KEY not configured — House ingest skipped");
+      return finish(report, prev);
+    }
+    const list = await listAllRollcalls({ chamber, congress: opts.congress, apiKey, fetchImpl, expired: () => clock.expired(INGEST_RESERVE_MS) });
+    report.listed = list.rows.length;
+    // A partial list is NOT safe to plan from: the API's order is arbitrary, so a
+    // missing page could hold a roll call between the cursor and the ones we can
+    // see, and advancing past it would skip it for good. Keep the cursor; retry.
+    if (!list.complete) {
+      report.errors.push(`${list.error || "vote list incomplete"} — cursor kept, next run retries`);
+      report.stoppedEarly = clock.expired(INGEST_RESERVE_MS);
+      return finish(report, prev);
+    }
+    for (const row of list.rows) {
+      const key = rollKeyOf(row);
+      if (key) items.push({ key, voteDate: voteDateOf(row) || null, row });
+    }
+  } else {
+    try {
+      const votes = deps.senate
+        ? await deps.senate()
+        : await fetchSenateRollcalls({
+            congress: opts.congress, limit: 250,
+            stored: () => senateRollcallsFromVoteActions({ store: rawStore ?? null, congress: opts.congress, limit: 250 }),
+          });
+      for (const v of votes) {
+        const key = rollKeyOf(v);
+        if (key) items.push({ key, voteDate: v.voteDate || null, vote: v });
+      }
+      report.listed = items.length;
+    } catch (e: any) {
+      report.errors.push(`senate source: ${e?.message || String(e)} — cursor kept`);
+      return finish(report, prev);
+    }
+  }
+
+  const plan = planBatch(items, (i) => i.key, prev, { limit: opts.limit });
+  Object.assign(report, { mode: plan.mode, batchSize: plan.batch.length, retrying: plan.retrying, backlog: plan.backlog, newestListed: plan.newest });
+
+  // 2. MEMBER POSITIONS for the batch only (House; the Senate source carries them).
+  const reached: Item[] = [];
+  for (const item of plan.batch) {
+    if (chamber === "house") {
+      if (clock.expired(INGEST_RESERVE_MS)) { report.stoppedEarly = true; break; }
+      const read = await readHouseMembers({
+        store: rawStore, fetch: fetchImpl, apiKey: apiKey!, chamber, congress: opts.congress,
+        session: item.key.session, roll: item.key.roll,
+      });
+      item.vote = buildHouseRawVote(item.row, read.container, chamber);
+    }
+    reached.push(item);
+  }
+
+  // 3. LOAD
+  const raw = reached.map((i) => i.vote).filter((v): v is RawVote => !!v);
+  const overlay = deps.overlay || (async (v: RawVote[]) => (await overlayFromVoteActions(v)).votes);
+  const votes = raw.length ? await overlay(raw) : [];
+  const ingest = deps.ingest || ingestVotes;
+  const loaded = await ingest(votes, {
+    ingestActions: !!apiKey,
+    applyIssueSeed: opts.applyIssueSeed !== false,
+    deadline: opts.deadline ?? null,
+    now,
+  });
+  Object.assign(report, loaded, {
+    chamber, mode: report.mode, listed: report.listed, batchSize: report.batchSize, retrying: report.retrying,
+    backlog: report.backlog, newestListed: report.newestListed,
+    stoppedEarly: !!(report.stoppedEarly || loaded.stoppedEarly),
+    errors: [...report.errors, ...loaded.errors],
+  });
+
+  // 4. OUTCOME → CURSOR. Walk the batch in order; the first roll call the loader
+  // did not reach ends the handled prefix.
+  const done = new Set(loaded.rollsDone || []);
+  const failed = new Map((loaded.rollsFailed || []).map((f) => [f.id, f.error]));
+  const byId = new Map(votes.map((v) => [rollId({ session: v.session, roll: v.rollNumber }), v]));
+  const outcome: BatchOutcome = { done: [], incomplete: [] };
+  for (const item of reached) {
+    const id = rollId(item.key);
+    const v = byId.get(id);
+    if (!item.vote || !v) { outcome.done.push({ ...item.key, voteDate: item.voteDate }); continue; } // nothing loadable — never will be
+    if (failed.has(id)) { outcome.incomplete.push({ ...item.key, voteDate: item.voteDate, reason: `error: ${failed.get(id)}`.slice(0, 200) }); continue; }
+    if (!done.has(id)) break; // not reached — stays ahead of the cursor
+    if (!v.memberVotes?.length) {
+      report.membersMissing++;
+      outcome.incomplete.push({ ...item.key, voteDate: item.voteDate, reason: "no member positions yet" });
+    } else {
+      outcome.done.push({ ...item.key, voteDate: item.voteDate });
+    }
+  }
+  const adv = advanceState(prev, opts.congress, outcome, new Date(now()));
+  report.cursorAfter = adv.state.cursor ? { session: adv.state.cursor.session, roll: adv.state.cursor.roll } : null;
+  report.retryPending = adv.state.retry.length;
+  report.gaveUp = adv.gaveUp;
+  report.fetched = reached.length;
+  return finish(report, adv.state);
 }
