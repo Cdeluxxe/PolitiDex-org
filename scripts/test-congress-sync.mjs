@@ -280,6 +280,78 @@ for (const [label, over, want] of [
   eq(store.files(), {}, "cosponsorships: no key → nothing written");
 }
 
+{
+  // The checkpoint stays small: each slice stages only its own reads, so no
+  // slice rewrites the whole pass (the single-blob state grew to ~34 MB and
+  // late slices ran out the function's time on it). The manifest names every
+  // part, and the parts together hold every unit.
+  const store = memStore();
+  const now = clock(`${csSource.fetchedOn}T06:00:00Z`, 2);
+  let r, slices = 0, maxState = 0;
+  const partsSeen = new Set();
+  do {
+    r = await FN.cosponsorships.run(csDeps(store, { fetch: congressFetch(), now }));
+    slices++;
+    const raw = store.m.get(C.stateKey("cosponsorships"))?.v || "";
+    maxState = Math.max(maxState, raw.length);
+    if (r.status === 202) {
+      const st = JSON.parse(raw);
+      ok(!st.results && Array.isArray(st.parts) && Array.isArray(st.read), "cosponsorships checkpoint: the manifest carries no inline results");
+      for (const p of st.parts) partsSeen.add(p);
+      ok(r.progress && r.progress.done === st.read.length && r.progress.total === st.units.length, "cosponsorships checkpoint: the run reports its progress");
+    }
+  } while (r.status === 202 && slices < 200);
+  eq(r.status, 200, "cosponsorships checkpoint: the pass publishes");
+  ok(maxState < 200_000, `cosponsorships checkpoint: the manifest stays small (${maxState} bytes)`);
+  ok(partsSeen.size >= slices - 1 && [...partsSeen].every((p) => p.startsWith("stage/cosponsorships/")), "cosponsorships checkpoint: one staged part per reading slice");
+  const sizes = [...partsSeen].map((p) => store.m.get(p).v.length);
+  const whole = JSON.stringify(Object.fromEntries(Object.keys(csSource.members).map((bg) => [bg, C.JOB_DEFS.cosponsorships.carryOver(bg, { cosponsorshipSource: csSource })]))).length;
+  ok(Math.max(...sizes) * 10 < whole, `cosponsorships checkpoint: a slice writes a fraction of the pass (largest part ${Math.max(...sizes)} bytes; a whole-pass state ${whole})`);
+  ok(store.files()["files/db/cosponsorship-source.json"] === R("db/cosponsorship-source.json"), "cosponsorships checkpoint: the staged parts rebuild the byte-identical file");
+  eq(r.outcome, "published", "cosponsorships checkpoint: the publishing run says so");
+}
+{
+  // Pack/unpack is lossless, including a bill whose record differs between
+  // two members' answers.
+  const D = C.JOB_DEFS.cosponsorships;
+  const rows = { A000001: [["119|H.R. 1", ["t", "2025-01-01", "x", "u"]], ["119|H.R. 2", ["t2", "2025-01-02", "", "u2"]]], B000002: [["119|H.R. 1", ["t", "2025-01-01", "x", "u"]], ["119|H.R. 2", ["other", "2025-01-02", "", "u2"]]], C000003: [] };
+  eq(D.unpack(JSON.parse(JSON.stringify(D.pack(rows)))), rows, "cosponsorships checkpoint: pack/unpack returns exactly the rows read");
+}
+{
+  // A last read that lands late saves the checkpoint and leaves the build to
+  // the next run, which publishes without reading anything again.
+  const store = memStore();
+  const now = clock(`${csSource.fetchedOn}T06:00:00Z`, 2);
+  const lines = [];
+  let r, slices = 0;
+  do { r = await FN.cosponsorships.run(csDeps(store, { fetch: congressFetch(), now, budgetMs: 60_000, hardMs: 120_000, publishAfterMs: 100, log: (l) => lines.push(l) })); slices++; } while (r.status === 202 && slices < 5);
+  ok(/all read, publishing next slice/.test(lines[0] || "") && r.stoppedEarly === false, "cosponsorships late finish: the reading run defers the publish");
+  eq(slices, 2, "cosponsorships late finish: the next run publishes");
+  eq(r.status, 200, "cosponsorships late finish: published (200)");
+  eq(r.progress.read, 0, "cosponsorships late finish: the publishing run reads nothing again");
+  ok(store.files()["files/db/cosponsorships.json"] === R("db/cosponsorships.json"), "cosponsorships late finish: byte-identical file");
+}
+{
+  // A run cut short by its read budget still saves its checkpoint, and says it stopped early.
+  const store = memStore();
+  const r = await FN.cosponsorships.run(csDeps(store, { fetch: congressFetch(), now: clock(`${csSource.fetchedOn}T06:00:00Z`, 2) }));
+  ok(r.status === 202 && r.stoppedEarly === true && r.progress.done > 0, "cosponsorships budget stop: reported as stopped early with progress");
+  const st = await store.get(C.stateKey("cosponsorships"), { type: "json" });
+  eq(st.read.length, r.progress.done, "cosponsorships budget stop: the checkpoint advanced");
+  const r2 = await FN.cosponsorships.run(csDeps(store, { fetch: congressFetch(), now: clock(`${csSource.fetchedOn}T06:08:00Z`, 2) }));
+  ok(r2.progress.done > r.progress.done && r2.state.passId === r.state.passId, "cosponsorships budget stop: the next run continues the same pass");
+  ok(/stopped at its time budget; checkpoint saved/.test(C.endLine("cosponsorships", r, 18_000)), "cosponsorships END line: names a time-budget stop");
+  ok(/finished cleanly: pass published/.test(C.endLine("cosponsorships", { status: 200, outcome: "published", progress: { done: 1, total: 1, read: 1 } }, 1000)), "cosponsorships END line: names a clean finish");
+  ok(/failed/.test(C.endLine("cosponsorships", { status: 502, outcome: "failed" }, 1000)), "cosponsorships END line: names a failure");
+}
+{
+  // A pass checkpointed in the old single-blob format is replaced by a fresh pass.
+  const store = memStore();
+  await store.setJSON(C.stateKey("cosponsorships"), { day: csSource.fetchedOn, status: "running", passId: "old", startedAt: `${csSource.fetchedOn}T06:00:00Z`, units: ["A000001"], results: { A000001: [] }, slices: 4 });
+  const r = await FN.cosponsorships.run(csDeps(store, { fetch: congressFetch(), now: clock(`${csSource.fetchedOn}T06:10:00Z`, 2) }));
+  ok(r.status === 202 && r.state.passId !== "old" && !r.state.results, "cosponsorships legacy checkpoint: a fresh pass replaces it");
+}
+
 // ── 4 · bill-record ─────────────────────────────────────────────────────────
 section("4 · bill-record");
 const BR = J("db/bill-record.json");
