@@ -32,6 +32,8 @@ export const RUN_BUDGET_MS = 20_000;
 
 export default async (): Promise<Response> => {
   const log = (l: string) => console.log(l);
+  const started = Date.now();
+  log(`locker-rescore: job start — ${new Date(started).toISOString()}`);
   const lockerStore = getStore(LOCKER_STORE_NAME);
   const rawStore = getStore(RAW_STORE_NAME);
   const stateStore = getStore(ROTATION_STORE_NAME);
@@ -41,7 +43,10 @@ export default async (): Promise<Response> => {
   if (state?.complete) {
     // Finished under the current rules: rescoreStep returns at once unless the rules moved.
     const next = await rescoreStep(state, { lockerStore, rawStore, retiredStore, flags, gt: groundTruth, budgetMs: 0, log });
-    if (next.complete) return Response.json({ complete: true, rules_version: next.rules_version });
+    if (next.complete) {
+      log(`locker-rescore: job finish — pass already complete under ${next.rules_version}, 0 item(s) to re-score (${Date.now() - started}ms)`);
+      return Response.json({ complete: true, rules_version: next.rules_version });
+    }
   }
   let db: any = null;
   try {
@@ -64,6 +69,7 @@ export default async (): Promise<Response> => {
   log(line);
   try { await stateStore.setJSON(RESCORE_STATE_KEY, { ...next, summary: line }); }
   catch (e: any) { log(`locker-rescore: cursor not saved — ${e?.message || e}`); }
+  log(`locker-rescore: job finish — ${next?.complete ? "pass complete" : "pass continues next run"} · politician cursor ${next?.pid_index ?? "?"} (${Date.now() - started}ms)`);
   return Response.json({ complete: next.complete, pid_index: next.pid_index, tallies: next.tallies });
 };
 

@@ -514,10 +514,13 @@ export async function run(deps: {
         if (typeof deps.wordGaps === "function") step(`loading word gaps for ${pids.length} politician(s) (limit ${WORD_GAP_TIMEOUT_MS}ms)`);
         // Hard ceiling at the call site too: it also covers the database module
         // import, which happens before loadWordGapData's own timer starts.
+        const wgStarted = Date.now();
         const data = typeof deps.wordGaps === "function" ? await withTimeout(deps.wordGaps(pids), WORD_GAP_TIMEOUT_MS, "word gap load") : deps.wordGaps;
         const allowed = new Set(pids);
         const only = (m: any) => Object.fromEntries(Object.entries(m || {}).filter(([pid]) => allowed.has(pid) && inScope(scope, pid)));
         wordGaps = buildWordGaps({ formal: only(data?.formal), stated: only(data?.stated) });
+        const wg = Object.values(wordGaps);
+        log(`raw-ingest: word gap — loaded in ${Date.now() - wgStarted}ms · ${wg.length} politician(s) with record / stated data · ${wg.filter((g) => g.gap.size).length} with at least one gap issue · ${wg.reduce((n, g) => n + g.gap.size, 0)} gap issue(s) in all`);
       } catch (e: any) {
         wordGaps = null;
         log(`raw-ingest: word gap — unavailable, pull order unchanged (${e?.message || e})`);
@@ -627,7 +630,10 @@ export async function run(deps: {
     // word-gap order, inside the slots that politician already holds.
     if (wordGaps) {
       sources = orderPullListByWordGap(sources, wordGaps);
-      log(wordGapLine(wordGaps, sources));
+      // Detail only for the politicians this run pulls: the gap data covers the
+      // whole roster (8,000+ members), and naming every one of them made a
+      // ~1 MB log line on each run. The summary line above has the totals.
+      log(wordGapLine(wordGapsPulled(wordGaps, sources, plan?.politicians), sources));
     }
     if (deps.rotationStore) {
       try { await deps.rotationStore.setJSON(rotationKey, { ...plan.state, pool_version: POOL_VERSION, updated_at: (deps.now ?? (() => new Date()))().toISOString(), last_politicians: plan.politicians }); }
@@ -831,7 +837,7 @@ export async function run(deps: {
     log(youtubeUnitsLine(m));
   }
   if (wordGaps) {
-    report.word_gap = Object.fromEntries(Object.entries(wordGaps).map(([pid, g]) => [pid, {
+    report.word_gap = Object.fromEntries(Object.entries(wordGapsPulled(wordGaps, sources, plan?.politicians)).map(([pid, g]) => [pid, {
       gap: [...g.gap].sort(), stated: [...g.stated].sort(),
       pull_order: sources.filter((s: any) => s.politician_id === pid).map((s: any) => ({ url: s.url, topic: s.topic, rank: wordGapRank(s, wordGaps) })),
     }]));
@@ -941,6 +947,8 @@ export async function scheduled(deps: { run?: typeof run; suggestionsStore?: any
   const lines: string[] = [];
   const log = (l: string) => { lines.push(l); console.log(l); };
   const { run: runFn = run, suggestionsStore, now, triggerTranscriber, ...rest } = deps;
+  const jobStarted = Date.now();
+  log(`raw-ingest: job start — ${new Date(jobStarted).toISOString()}`);
   // The production stores, built only when a caller (a test) has not injected all three.
   const productionStores = () => ({
     store: getStore(RAW_STORE_NAME),
@@ -977,6 +985,15 @@ export async function scheduled(deps: { run?: typeof run; suggestionsStore?: any
     ...rest,
     log,
   } as any);
+  // One closing line: how much this run produced for the Locker and the gap lane.
+  try {
+    const r = await res.clone().json();
+    const results = Array.isArray(r?.results) ? r.results : [];
+    const wg = r?.word_gap ? Object.keys(r.word_gap).length : null;
+    log(`raw-ingest: job finish — HTTP ${res.status} in ${Date.now() - jobStarted}ms · ${results.filter((x: any) => x?.ok).length} of ${results.length} source(s) stored as raw records · ${(r?.locker_writes || []).length} Locker item(s) written · ${r?.stated_positions ? `${r.stated_positions.checked} politician(s) recomputed` : "no stance recompute"} · word gap ${wg == null ? "not used" : `applied to ${wg} pulled politician(s)`}${r?.baseline_refreshed ? " · baseline refresh run (no pulls)" : ""}`);
+  } catch (e: any) {
+    log(`raw-ingest: job finish — HTTP ${res.status} in ${Date.now() - jobStarted}ms (report unreadable: ${e?.message || e})`);
+  }
   // Videos queued this run: wake the background transcriber (video-transcribe.mts).
   // It answers 202 at once and holds a worker lock, so an extra wake is harmless.
   try {
@@ -992,6 +1009,13 @@ export async function scheduled(deps: { run?: typeof run; suggestionsStore?: any
     console.log(`raw-ingest-suggestions: not written — ${e?.message || e}`);
   }
   return res;
+}
+
+// The word-gap entries of the politicians this run plans or pulls (the report
+// and the detail log line), so neither grows with the whole roster.
+function wordGapsPulled(wordGaps: Record<string, any>, sources: any[], planned: string[] = []): Record<string, any> {
+  const ids = new Set<string>([...(planned || []), ...(sources || []).map((s: any) => s?.politician_id)].filter(Boolean).map(String));
+  return Object.fromEntries(Object.entries(wordGaps || {}).filter(([pid]) => ids.has(pid)));
 }
 
 export async function wakeTranscriber(): Promise<void> {

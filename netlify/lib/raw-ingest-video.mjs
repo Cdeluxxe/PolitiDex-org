@@ -792,10 +792,25 @@ export function normaliseVideoLaneState(doc) {
   return { focus: doc?.focus ? String(doc.focus) : null, given };
 }
 
+// The politicians with at least one strong / weak Locker item, built once per
+// counts object. Scanning every "pid|issue" pair once per roster member was
+// O(roster × pairs) — 8,000+ members × ~10,000 pairs — and kept the planner
+// busy past the function's time limit. Same answer, one pass.
+const evidencePidsCache = new WeakMap();
 const evidenceIn = (counts, pid) => {
-  const pre = `${pid}|`;
-  for (const [k, c] of Object.entries(counts || {})) if (k.startsWith(pre) && ((Number(c?.strong) || 0) + (Number(c?.weak) || 0)) > 0) return true;
-  return false;
+  if (!counts || typeof counts !== "object") return false;
+  let pids = evidencePidsCache.get(counts);
+  if (!pids) {
+    pids = new Set();
+    for (const [k, c] of Object.entries(counts)) {
+      if (((Number(c?.strong) || 0) + (Number(c?.weak) || 0)) <= 0) continue;
+      // A key is "pid|issue"; every prefix ending at a "|" is a candidate pid
+      // (matches the old `k.startsWith(pid + "|")` test even if a pid held a "|").
+      for (let i = k.indexOf("|"); i !== -1; i = k.indexOf("|", i + 1)) pids.add(k.slice(0, i));
+    }
+    evidencePidsCache.set(counts, pids);
+  }
+  return pids.has(String(pid));
 };
 const videoItemsOf = (videoItems, pid) => {
   const v = videoItems?.[pid];
