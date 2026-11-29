@@ -331,7 +331,7 @@ import { discoverVideoSpeech, addVideoSpeechSources, isVideoSpeechEntry, buildVi
 import VS_MEMBER_MAP from "../../db/vr-member-map.json" with { type: "json" };
 import PERSON_COMMITTEES from "../../db/person-committees.json" with { type: "json" };
 import { INGEST_ALLOW_LIST, scopeIds, inScope, filterToScope, scopedRotationKey, scopeLine } from "../lib/raw-ingest-scope.mjs";
-import { buildWordGaps, orderPullListByWordGap, wordGapLine, wordGapRank, loadWordGapData, GAP_RANK } from "../lib/raw-ingest-word-gap.mjs";
+import { buildWordGaps, orderPullListByWordGap, wordGapLine, wordGapRank, loadWordGapData, GAP_RANK, withTimeout, WORD_GAP_TIMEOUT_MS } from "../lib/raw-ingest-word-gap.mjs";
 // Every locked ground-truth label (not only Talarico | cost of living): a clear
 // read that contradicts one is never written to the Locker.
 import { LOCKED_GROUND_TRUTH_INDEX as groundTruth } from "../lib/locked-ground-truth.mjs";
@@ -483,7 +483,13 @@ export async function run(deps: {
     roster = filterToScope(scope, fullRoster);
     if (scope) log(`raw-ingest: scope — planning ${roster.length} of ${fullRoster.length} roster politician(s) (allow-list: ${[...scope].sort().join(", ")}); the rest are skipped this run`);
     const pids = roster.map((r: any) => r.politician_id);
+    // Pre-planning progress: one line before each await between here and the
+    // "raw-ingest: roster —" line, so a run killed at the function limit shows
+    // the exact step it was stuck on (the last "step —" line it printed).
+    const step = (s: string) => log(`raw-ingest: step — ${s} (+${Date.now() - startedAt}ms)`);
+    if (ro.state === undefined) step("reading rotation state");
     const state = ro.state !== undefined ? normaliseRotationState(ro.state) : await readRotationState(deps.rotationStore, log, rotationKey);
+    if (!ro.counts) step(`reading baseline counts (${deps.baselineCache ? "cache" : "Locker"})`);
     if (ro.counts) { counts = ro.counts; videoItems = ro.videoItems || {}; }
     else if (deps.baselineCache) {
       // Cached counts (see cachedBaselineCounts): the whole-Locker read runs at
@@ -505,7 +511,10 @@ export async function run(deps: {
     // (the allow-list already applied to `roster`).
     if (deps.wordGaps) {
       try {
-        const data = typeof deps.wordGaps === "function" ? await deps.wordGaps(pids) : deps.wordGaps;
+        if (typeof deps.wordGaps === "function") step(`loading word gaps for ${pids.length} politician(s) (limit ${WORD_GAP_TIMEOUT_MS}ms)`);
+        // Hard ceiling at the call site too: it also covers the database module
+        // import, which happens before loadWordGapData's own timer starts.
+        const data = typeof deps.wordGaps === "function" ? await withTimeout(deps.wordGaps(pids), WORD_GAP_TIMEOUT_MS, "word gap load") : deps.wordGaps;
         const allowed = new Set(pids);
         const only = (m: any) => Object.fromEntries(Object.entries(m || {}).filter(([pid]) => allowed.has(pid) && inScope(scope, pid)));
         wordGaps = buildWordGaps({ formal: only(data?.formal), stated: only(data?.stated) });
@@ -522,9 +531,11 @@ export async function run(deps: {
       ? ((typeof deps.videoSpeech === "object" && typeof (deps.videoSpeech as any).lane === "object") ? (deps.videoSpeech as any).lane : {}) : null;
     if (lo) {
       let laneState: any = lo.state;
+      if (laneState === undefined && deps.rotationStore) step("reading video-lane state");
       if (laneState === undefined) { try { laneState = deps.rotationStore ? await deps.rotationStore.get(VIDEO_LANE_STATE_KEY, { type: "json" }) : null; } catch { laneState = null; } }
       const pendingVideoIds = new Set<string>();
       if (deps.transcriptStore) {
+        step("listing the transcript queue");
         try { for (const b of ((await deps.transcriptStore.list({ prefix: "queue/" }))?.blobs || [])) pendingVideoIds.add(String(b.key).replace(/^queue\//, "").replace(/\.json$/, "")); }
         catch (e: any) { log(`video-lane: transcript queue unreadable — ${e?.message || e} (queued videos may take a lane slot)`); }
       }
@@ -995,7 +1006,7 @@ function productionWordGaps(log: (l: string) => void): (pids: string[]) => Promi
     let curated: any = null;
     try { curated = loadCuratedStances(); }
     catch (e: any) { log(`raw-ingest: word gap — curated stances unreadable, promoted positions only (${e?.message || e})`); }
-    return loadWordGapData(pids, { db, sql, curated });
+    return loadWordGapData(pids, { db, sql, curated, log, timeoutMs: WORD_GAP_TIMEOUT_MS });
   };
 }
 
