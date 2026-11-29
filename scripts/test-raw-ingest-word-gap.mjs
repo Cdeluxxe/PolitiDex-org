@@ -181,6 +181,63 @@ await t('a failing gap loader leaves the pull order unchanged and the run going'
   assert.ok(l2.some((l) => /word gap — unavailable, pull order unchanged \(db down\)/.test(l)));
 });
 
+// ── Timeout: a stuck word-gap load must never hold the run ─────────────────
+// (The scheduled cron hung at its 60 s limit with nothing logged after the
+// baseline counts; the gap loader was the first database call in that window
+// and had no deadline.)
+await t('withTimeout: resolves when the work is quick, rejects with WordGapTimeout when it is not', async () => {
+  assert.equal(await wg.withTimeout(Promise.resolve(7), 50), 7);
+  await assert.rejects(wg.withTimeout(new Promise(() => {}), 20, 'x'), (e) => e instanceof wg.WordGapTimeout && /timed out after 20ms \(x\)/.test(e.message));
+  await assert.rejects(wg.withTimeout(Promise.reject(new Error('boom')), 50), /boom/);
+  assert.equal(wg.WORD_GAP_TIMEOUT_MS, 8000);
+});
+
+await t('loadWordGapData: a hanging query rejects at the deadline and names the step it was on', async () => {
+  const sql = (strings, ...vals) => ({ strings, vals });
+  sql.join = (xs) => xs;
+  const logged = [];
+  const started = Date.now();
+  await assert.rejects(
+    wg.loadWordGapData(['massie'], { db: { execute: () => new Promise(() => {}) }, sql, timeoutMs: 40, log: (l) => logged.push(l) }),
+    (e) => e instanceof wg.WordGapTimeout && /timed out after 40ms \(querying formal record for 1 politician\(s\)\)/.test(e.message));
+  assert.ok(Date.now() - started < 2000, 'rejects promptly');
+  assert.deepEqual(logged, ['raw-ingest: word gap — querying formal record for 1 politician(s)']);
+});
+
+await t('loadWordGapData: a quick database still returns the gap data under the deadline', async () => {
+  const sql = (strings, ...vals) => ({ text: strings.join('?'), vals });
+  sql.join = (xs) => xs;
+  const db = { execute: async (q) => /pdx_stated_positions/.test(q.text)
+    ? [{ politician_id: 'massie', issue_key: 'gov_regulation' }]
+    : { rows: [{ politician_id: 'massie', issue_key: 'privacy_rights' }] } };
+  const logged = [];
+  const out = await wg.loadWordGapData(['massie'], { db, sql, timeoutMs: 500, log: (l) => logged.push(l) });
+  assert.deepEqual(out, { formal: { massie: ['privacy_rights'] }, stated: { massie: ['gov_regulation'] } });
+  assert.equal(logged.length, 2);
+});
+
+await t('a gap loader that never answers: the run logs "word gap — unavailable" at the deadline and keeps pulling', async () => {
+  const started = Date.now();
+  const { value: r4, lines: l4 } = await quiet(() => cron.scheduled({
+    fetch: fakeFetch, store: memStore(), lockerStore: memStore(), rotationStore: memStore(), transcriptStore: memStore(),
+    suggestionsStore: memStore(), statedDb: null, now: NOW, triggerTranscriber: async () => {}, curatedStances: {},
+    wordGaps: () => new Promise(() => {}),
+  }));
+  const elapsed = Date.now() - started;
+  const rep = await r4.json();
+  assert.equal(rep.word_gap, undefined);
+  assert.ok(rep.results.length > 0, 'the run still pulls pages');
+  assert.ok(elapsed >= wg.WORD_GAP_TIMEOUT_MS - 50 && elapsed < wg.WORD_GAP_TIMEOUT_MS + 20_000, `stopped waiting at the deadline (${elapsed}ms)`);
+  assert.ok(l4.some((l) => /word gap — unavailable, pull order unchanged \(timed out after 8000ms/.test(l)), 'logs the timeout as unavailable');
+  // Progress lines: the last "step —" line before the roster line is the gap load.
+  const rosterAt = l4.findIndex((l) => l.startsWith('raw-ingest: roster —'));
+  const steps = l4.slice(0, rosterAt).filter((l) => l.startsWith('raw-ingest: step — '));
+  assert.ok(rosterAt > 0 && steps.length >= 3, 'step lines precede the roster line');
+  assert.ok(steps.some((l) => /step — reading rotation state/.test(l)));
+  assert.ok(steps.some((l) => /step — reading baseline counts/.test(l)));
+  assert.ok(steps.some((l) => /step — loading word gaps for \d+ politician\(s\) \(limit 8000ms\)/.test(l)));
+});
+
 await t('injected stores without gap data: no word-gap step (earlier suites unchanged)', async () => {
   const { value: r3 } = await quiet(() => cron.scheduled({
     fetch: fakeFetch, store: memStore(), lockerStore: memStore(), rotationStore: memStore(), transcriptStore: memStore(),

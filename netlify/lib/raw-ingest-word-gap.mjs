@@ -119,6 +119,27 @@ export function curatedIssueKeys(curated, pids) {
   return out;
 }
 
+// Hard ceiling on the production loader. The cron has a 60 s limit and this
+// load is only a pull-ORDER preference, so a slow or stuck database must never
+// hold the run: past this the loader rejects and the caller logs
+// "word gap — unavailable" and plans in the default order.
+export const WORD_GAP_TIMEOUT_MS = 8_000;
+
+export class WordGapTimeout extends Error {
+  constructor(ms, step) { super(`timed out after ${ms}ms${step ? ` (${step})` : ""}`); this.name = "WordGapTimeout"; }
+}
+
+/**
+ * Races `promise` against a timer. The timer is cleared when the promise
+ * settles. The underlying work is not cancelled, only abandoned.
+ */
+export function withTimeout(promise, ms, step) {
+  if (!(ms > 0)) return Promise.resolve(promise);
+  let timer;
+  const t = new Promise((_, reject) => { timer = setTimeout(() => reject(new WordGapTimeout(ms, step)), ms); });
+  return Promise.race([Promise.resolve(promise), t]).finally(() => clearTimeout(timer));
+}
+
 /**
  * Production loader (database). Formal record = verdict-bearing issue mappings
  * on measures the politician voted on (roll call) or took a formal position on
@@ -126,12 +147,24 @@ export function curatedIssueKeys(curated, pids) {
  * curated stance cards when `curated` is given. Read-only.
  * Returns { formal: { pid: string[] }, stated: { pid: string[] } }.
  */
-export async function loadWordGapData(pids, { db, sql, curated = null } = {}) {
+export async function loadWordGapData(pids, { db, sql, curated = null, timeoutMs = WORD_GAP_TIMEOUT_MS, log = null } = {}) {
+  // One deadline for the whole load (both queries), not one per query.
+  let step = "start";
+  const mark = (s) => { step = s; if (log) log(`raw-ingest: word gap — ${s}`); };
+  const work = loadWordGapRows(pids, { db, sql, curated, mark });
+  return withTimeout(work, timeoutMs).catch((e) => {
+    if (e instanceof WordGapTimeout) throw new WordGapTimeout(timeoutMs, step);
+    throw e;
+  });
+}
+
+async function loadWordGapRows(pids, { db, sql, curated, mark }) {
   const list = [...new Set((pids || []).map(String).filter(Boolean))];
   const formal = {}, stated = {};
   if (!list.length) return { formal, stated };
   const rowsOf = (r) => (Array.isArray(r) ? r : r?.rows || []);
   const push = (m, pid, key) => { if (pid && key) (m[pid] ||= []).push(String(key)); };
+  mark(`querying formal record for ${list.length} politician(s)`);
   const formalRows = rowsOf(await db.execute(sql`
     SELECT DISTINCT x.politician_id, mi.issue_key FROM (
       SELECT mv.politician_id, rc.measure_id FROM vr_member_votes mv
@@ -144,6 +177,7 @@ export async function loadWordGapData(pids, { db, sql, curated = null } = {}) {
     JOIN vr_measure_issues mi ON mi.measure_id = x.measure_id
     WHERE mi.review_status NOT IN ('proposed', 'rejected')`));
   for (const r of formalRows) push(formal, r.politician_id, r.issue_key);
+  mark(`querying stated positions for ${list.length} politician(s)`);
   const statedRows = rowsOf(await db.execute(sql`
     SELECT politician_id, issue_key FROM pdx_stated_positions
     WHERE status = 'active' AND politician_id IN (${sql.join(list.map((p) => sql`${p}`), sql`, `)})`));
