@@ -243,7 +243,13 @@ export async function runRawIngest(deps, sources = SOURCES) {
   // Results (and the summary) keep source order.
   // `probeHosts` (the cron): pages on one host go probe-first, so a host that is
   // down costs one fetch (raw-ingest-hosts.mjs pullProbeFirst).
-  const pull = (src) => pullOne(src, deps);
+  // `onResult(result, src)` (optional) hears each pull as it finishes, so a
+  // caller that stops waiting early (the cron's hard stop) knows what landed.
+  const pull = async (src) => {
+    const r = await pullOne(src, deps);
+    if (deps.onResult) { try { deps.onResult(r, src); } catch { /* a listener never stops a pull */ } }
+    return r;
+  };
   const results = deps.probeHosts
     ? await pullProbeFirst(sources, pull, { log: deps.log ?? console.log })
     : await Promise.all(sources.map(pull));
