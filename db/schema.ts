@@ -1099,6 +1099,122 @@ export const vrExecActionStatus = pgTable(
 );
 
 // ─────────────────────────────────────────────────────────────────────────────
+// ✒️ EXECUTIVE ENACTMENT RECORD — Federal Register draft queue (review-only)
+// ─────────────────────────────────────────────────────────────────────────────
+// Written ONLY by the Federal Register pull (netlify/functions/exec-fr-cron.mts,
+// logic in netlify/lib/exec-fr-core.mjs). One row per presidential document the
+// register publishes as an executive order or a proclamation.
+//
+// NOT PUBLIC. No public endpoint reads these tables. The live record is
+// vr_measures / vr_positions / vr_exec_action_status, and public reads join those
+// directly, so a draft written there would be published the moment it landed.
+// A draft therefore carries the exact rows it WOULD write (`proposed`), and only
+// the review endpoint (/api/exec-fr/drafts/:id/approve) copies them in.
+//
+// Hand-seeded rows are never touched: a draft whose instrument already has a
+// vr_measures row is filed as `on_file` and is never promoted.
+export const vrExecActionDrafts = pgTable(
+  "vr_exec_action_drafts",
+  {
+    id: serial().primaryKey(),
+    // The register's own document number, e.g. "2025-02636". The draft identity.
+    documentNumber: text("document_number").notNull(),
+    // executive_order | proclamation — the vr_measures.measure_type it would get.
+    measureType: text("measure_type").notNull(),
+    // The instrument's own number ("14206"), and the display number used by the
+    // hand-seeded rows ("Executive Order 14206", "Proclamation 11038").
+    instrumentNumber: text("instrument_number"),
+    number: text(),
+    title: text().notNull().default(""),
+    // Roster slug of the signer (trump | biden | obama …), null when unmapped.
+    presidentId: text("president_id"),
+    presidentName: text("president_name"),
+    signingDate: timestamp("signing_date", { withTimezone: true }),
+    publicationDate: timestamp("publication_date", { withTimezone: true }),
+    citation: text(), // "90 FR 9503"
+    sourceUrl: text("source_url").notNull(), // federalregister.gov html_url
+    pdfUrl: text("pdf_url"),
+    // The register's disposition / executive-order notes, verbatim.
+    dispositionNotes: text("disposition_notes").notNull().default(""),
+    // The unmodified API record for this document.
+    rawDocument: jsonb("raw_document").$type<Record<string, unknown>>().notNull(),
+    // Blobs key (store "exec-fr-raw") of the document's raw text, null if not fetched.
+    rawTextRef: text("raw_text_ref"),
+    // { measure, position, statuses[] } — the vr_* rows approval would write.
+    proposed: jsonb().$type<Record<string, unknown>>().notNull(),
+    // proposed | approved | rejected | on_file
+    reviewStatus: text("review_status").notNull().default("proposed"),
+    // The hand-seeded (or previously promoted) vr_measures row for this instrument.
+    existingMeasureId: integer("existing_measure_id"),
+    promotedMeasureId: integer("promoted_measure_id"),
+    promotedPositionId: integer("promoted_position_id"),
+    reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+    reviewedBy: text("reviewed_by"),
+    reviewNote: text("review_note"),
+    draftVersion: text("draft_version").notNull(),
+    fetchedAt: timestamp("fetched_at", { withTimezone: true }).defaultNow().notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("vr_exec_action_drafts_document_unique").on(t.documentNumber),
+    index("vr_exec_action_drafts_review_status_idx").on(t.reviewStatus),
+    index("vr_exec_action_drafts_number_idx").on(t.number),
+    check(
+      "vr_exec_action_drafts_review_status_check",
+      sql`${t.reviewStatus} in ('proposed', 'approved', 'rejected', 'on_file')`
+    ),
+  ]
+);
+
+// One relation a draft's document declares to another instrument: it revokes,
+// amends or supersedes it, or the register notes it was revoked / amended /
+// superseded BY it. Read from the register's disposition notes and from the
+// document's own operative text ("… is hereby revoked").
+//
+// A revocation of an instrument already on file carries `proposedStatus` — the
+// vr_exec_action_status row (rescinded / superseded) it would append to the
+// target's position. That row is written only by /api/exec-fr/links/:id/apply.
+// Amendments have no standing token, so they are recorded and never applied.
+export const vrExecActionLinks = pgTable(
+  "vr_exec_action_links",
+  {
+    id: serial().primaryKey(),
+    draftId: integer("draft_id")
+      .notNull()
+      .references(() => vrExecActionDrafts.id, { onDelete: "cascade" }),
+    // revokes | amends | supersedes | revoked_by | amended_by | superseded_by
+    relation: text().notNull(),
+    // executive_order | proclamation
+    targetType: text("target_type").notNull(),
+    targetNumber: text("target_number").notNull(), // "13985"
+    targetDate: text("target_date"), // as written: "January 20, 2021"
+    partial: boolean().notNull().default(false),
+    // register_notes | document_text
+    detectedFrom: text("detected_from").notNull(),
+    // The note line or sentence the link was read from, verbatim.
+    evidence: text().notNull().default(""),
+    // Resolved on every run: the vr_measures row / issued position the link points at.
+    targetMeasureId: integer("target_measure_id"),
+    targetPositionId: integer("target_position_id"),
+    targetDraftId: integer("target_draft_id"),
+    proposedStatus: jsonb("proposed_status").$type<Record<string, unknown> | null>(),
+    // proposed | applied | dismissed | record_only
+    reviewStatus: text("review_status").notNull().default("proposed"),
+    appliedStatusId: integer("applied_status_id"),
+    reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+    reviewedBy: text("reviewed_by"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("vr_exec_action_links_unique").on(t.draftId, t.relation, t.targetType, t.targetNumber),
+    index("vr_exec_action_links_target_idx").on(t.targetType, t.targetNumber),
+    index("vr_exec_action_links_review_status_idx").on(t.reviewStatus),
+  ]
+);
+
+// ─────────────────────────────────────────────────────────────────────────────
 // Write-rate limits — fixed-window counters for anonymous write endpoints
 // ─────────────────────────────────────────────────────────────────────────────
 // The People's Mandate write routes accept a client-minted participant key, which
