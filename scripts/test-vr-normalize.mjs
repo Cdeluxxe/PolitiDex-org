@@ -257,31 +257,41 @@ ok(!/mapActionType\([^)]*voteType/.test(NORM_SRC),
 //                      AND coalesce(btrim(excluded.question), '') <> ''
 //                     THEN excluded.question ELSE "vr_rollcalls"."question" END
 const ING_SRC = readFileSync(join(ROOT, "netlify/lib/vr-ingest.ts"), "utf8");
-const conflict = ING_SRC.slice(
-  ING_SRC.indexOf("onConflictDoUpdate", ING_SRC.indexOf(".insert(vrRollcalls)")),
-  ING_SRC.indexOf(".returning({ id: vrRollcalls.id })")
+// The guarded CASE expressions are named once (nextQuestion / nextActionType) so
+// the conflict branch's updated_at can compare against exactly what it writes.
+const caseDefs = ING_SRC.slice(
+  ING_SRC.indexOf("const storedQ = sql`"),
+  ING_SRC.indexOf("const [rc] = await db", ING_SRC.indexOf("const storedQ = sql`"))
 );
-ok(conflict.length > 0 && conflict.length < 3000, "ingest source: located the roll-call conflict branch");
-ok(/question: sql`CASE/.test(conflict), "ingest source: question is written through a guarded CASE");
-ok(/actionType: sql`CASE/.test(conflict), "ingest source: action_type is written through a guarded CASE");
+const conflictSet = ING_SRC.slice(
+  ING_SRC.indexOf("onConflictDoUpdate", ING_SRC.indexOf(".insert(vrRollcalls)")),
+  ING_SRC.indexOf(".returning({ id: vrRollcalls.id, updatedAt: vrRollcalls.updatedAt })")
+);
+const conflict = caseDefs + conflictSet;
+ok(caseDefs.length > 0 && conflictSet.length > 0 && conflict.length < 4000, "ingest source: located the roll-call conflict branch");
+ok(/question: nextQuestion,/.test(conflictSet) && /const nextQuestion = sql`CASE/.test(caseDefs), "ingest source: question is written through a guarded CASE");
+ok(/actionType: nextActionType,/.test(conflictSet) && /const nextActionType = sql`CASE/.test(caseDefs), "ingest source: action_type is written through a guarded CASE");
 ok(conflict.includes("excluded.question") && conflict.includes("excluded.action_type"),
    "ingest source: the repair reads the incoming record, inventing nothing");
 // Never blank a stored question, and never overwrite one: both directions are the
 // same guard — fill only when stored is empty AND incoming is not.
 const flatConflict = conflict.replace(/\s+/g, " ");
 ok(flatConflict.includes(
-     "question: sql`CASE WHEN ${storedQ} = '' AND ${incomingQ} <> '' " +
+     "nextQuestion = sql`CASE WHEN ${storedQ} = '' AND ${incomingQ} <> '' " +
      "THEN excluded.question ELSE ${vrRollcalls.question} END`"),
    "ingest source: question is filled only when stored is blank and incoming is present");
-ok(!/question: v\.question/.test(conflict) && !/question: excluded/.test(conflict),
+ok(!/question: v\.question/.test(conflictSet) && !/question: excluded/.test(conflictSet),
    "ingest source: no unconditional question overwrite in the conflict branch");
 // action_type only ever moves off a value that came from no information.
-ok(conflict.indexOf("'unknown'") < conflict.indexOf("= 'passage'"),
+ok(caseDefs.indexOf("'unknown'") < caseDefs.indexOf("= 'passage'"),
    "ingest source: the explicit unknown yields before the weak passage default is touched");
-ok(/lower\([\s\S]*?\) = lower\(/.test(conflict),
+ok(/lower\([\s\S]*?\) = lower\(/.test(caseDefs),
    "ingest source: the passage re-derivation requires identical question text");
-ok(!/requiredMajority:|sourceUrl:|voteDate:/.test(conflict),
+ok(!/requiredMajority:|sourceUrl:|voteDate:/.test(conflictSet),
    "ingest source: the conflict branch stays narrow — no fields beyond the repair set");
+// updated_at moves only when a value the branch writes actually differs.
+ok(/updatedAt: sql`CASE WHEN[\s\S]*IS DISTINCT FROM \(\$\{nextQuestion\}\)[\s\S]*IS DISTINCT FROM \(\$\{nextActionType\}\)[\s\S]*ELSE \$\{vrRollcalls\.updatedAt\} END`/.test(conflictSet),
+   "ingest source: the conflict branch keeps updated_at unless something changed");
 
 // ── Committed seed integrity ──────────────────────────────────────────────────
 const memberMap = JSON.parse(readFileSync(join(ROOT, "db/vr-member-map.json"), "utf8"));

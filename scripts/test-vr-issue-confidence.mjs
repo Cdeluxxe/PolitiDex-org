@@ -139,7 +139,7 @@ section("1. confidence is scored by the documented rules");
 section("2–3. high/medium auto-reviewed and out of the queue; low stays queued");
 {
   const repo = memRepo({ measures: ALL, votes: VOTES });
-  const rep = await P.proposeForMeasures(repo, ALL.map((m) => m.id));
+  const rep = await P.proposeForMeasures(repo, ALL.map((m) => m.id), { autoApprove: true });
   const row = (mid) => repo.state.mappings.find((r) => r.measureId === mid);
   for (const [mid, name, dir] of [[1, "high", "yea_supports"], [2, "medium", "yea_supports"], [4, "strong + reversal cue", "yea_opposes"]]) {
     const r = row(mid);
@@ -202,10 +202,10 @@ section("4. auto-approved rows refresh packs and reach public reads like manual 
 {
   // Packs: the same refresh path a manual review triggers.
   const repo = memRepo({ measures: [HIGH, MED, LOW], votes: VOTES });
-  const rep = await P.proposeForMeasures(repo, [1, 2, 3]);
+  const rep = await P.proposeForMeasures(repo, [1, 2, 3], { autoApprove: true });
   eq(repo.state.packs.sort().join(","), "alice,bob,carol", "every proposed measure's voters are re-packed, auto-approved included");
   const r2 = memRepo({ measures: [HIGH], votes: VOTES });
-  const ing = await P.proposeForMeasures(r2, [1], { refreshPacks: false });
+  const ing = await P.proposeForMeasures(r2, [1], { refreshPacks: false, autoApprove: true });
   eq(ing.affectedMembers.join(","), "alice", "in ingest mode an auto-approved measure's voters join the ingest pack loop");
 
   const manualRepo = memRepo({ measures: [LOW], votes: VOTES });
@@ -241,13 +241,13 @@ section("5. unknown issue keys are still refused");
   ok(rejected.some((r) => r.issueKey === "israel_offensive_arms"), "israel_offensive_arms (pattern key, not an issue key) is refused");
   ok(accepted.every((a) => ISSUE_KEYS.has(a.issueKey)), "nothing unknown is accepted");
   const repo = memRepo({ measures: [ISR_ARMS] });
-  await P.proposeForMeasures(repo, [5]);
+  await P.proposeForMeasures(repo, [5], { autoApprove: true });
   ok(repo.state.mappings.every((r) => ISSUE_KEYS.has(r.issueKey)), "no unknown key is written, proposed or reviewed");
   eq(P.shouldAutoApprove({ issueKey: "not_a_real_key", confidence: 99, directionClear: true }), false, "a confident unknown key is never auto-approved");
   eq(P.shouldAutoApprove({ issueKey: "housing", confidence: 99, directionClear: false }), true, "a reversal cue no longer blocks a strong match");
   eq(P.shouldAutoApprove({ issueKey: "not_a_real_key", confidence: 99, directionClear: false }), false, "…but an unknown key with a cue is still refused");
   const unk = memRepo({ measures: [{ ...ISR_ARMS, id: 15, title: "Repeal the Ukraine Security Supplemental Appropriations Act — aid to Ukraine" }] });
-  await P.proposeForMeasures(unk, [15]);
+  await P.proposeForMeasures(unk, [15], { autoApprove: true });
   ok(unk.state.mappings.every((r) => ISSUE_KEYS.has(r.issueKey) && !(r.reviewedBy === "auto" && !ISSUE_KEYS.has(r.issueKey))), "an unknown key + reversal cue is neither written nor auto-approved");
   eq(P.shouldAutoApprove({ issueKey: "housing", confidence: 59, directionClear: true }), false, "59 is below the cutoff");
   eq(P.shouldAutoApprove({ issueKey: "housing", confidence: 60, directionClear: true }), true, "60 meets it");
@@ -260,7 +260,7 @@ section("6. curated and already-reviewed rows are untouched");
   const reviewed = { id: 11, measureId: 2, issueKey: "border_security", weight: 70, isPrimary: false, supportMeaning: "yea_opposes", rationale: "human", sourceUrl: MED.sourceUrl, reviewStatus: "reviewed", reviewedAt: new Date(0), reviewedBy: "editor" };
   const repo = memRepo({ measures: [HIGH, MED], mappings: [curated, reviewed], votes: VOTES });
   const snap = JSON.stringify(repo.state.mappings);
-  const rep = await P.proposeForMeasures(repo, [1, 2]);
+  const rep = await P.proposeForMeasures(repo, [1, 2], { autoApprove: true });
   eq(JSON.stringify(repo.state.mappings), snap, "high-confidence measures that are already mapped are not touched");
   eq(rep.autoApproved + rep.proposalsWritten, 0, "nothing proposed or approved over them");
   eq(repo.state.packs.length, 0, "and no pack refresh is triggered");
@@ -278,7 +278,7 @@ section("7. auto-approved oppose rows read exactly like manual oppose rows");
 {
   // Auto lane: strong + cue.
   const autoRepo = memRepo({ measures: [SAVE], votes: VOTES });
-  await P.proposeForMeasures(autoRepo, [4]);
+  await P.proposeForMeasures(autoRepo, [4], { autoApprove: true });
   const auto = autoRepo.state.mappings[0];
   eq(auto.supportMeaning, "yea_opposes", "auto row is yea_opposes");
   eq(autoRepo.state.packs.join(","), "dan", "auto oppose row re-packs its voters");
@@ -304,6 +304,24 @@ section("7. auto-approved oppose rows read exactly like manual oppose rows");
   await P.proposeForMeasures(still, [7]);
   eq(still.state.mappings[0].reviewStatus, "proposed", "unreviewed weak + cue row stays proposed");
   eq(P.isVerdictBearingStatus(still.state.mappings[0].reviewStatus), false, "…and is never public");
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+section("8. auto-approval is opt-in; without it a confident proposal is labelled automatic");
+{
+  const repo = memRepo({ measures: [HIGH, SAVE, LOW], votes: VOTES });
+  const rep = await P.proposeForMeasures(repo, [1, 4, 3], { refreshPacks: false });
+  eq(rep.autoApproved, 0, "default: nothing is auto-approved");
+  ok(repo.state.mappings.every((r) => r.reviewStatus === "proposed" && r.reviewedBy === null), "default: every row stays proposed with no reviewer");
+  ok(repo.state.mappings.every((r) => !P.isVerdictBearingStatus(r.reviewStatus)), "default: no machine-chosen direction is verdict-bearing");
+  const save = repo.state.mappings.find((r) => r.measureId === 4);
+  ok(save && /^auto — review · automatic suggestion yea_opposes — confidence \d+ .*not approved$/.test(save.rationale), `confident row names its suggested direction as automatic (${save && save.rationale})`);
+  eq(save && save.supportMeaning, P.PROPOSAL_PLACEHOLDER_SUPPORT, "the suggested direction is not written into support_meaning");
+  const low = repo.state.mappings.find((r) => r.measureId === 3);
+  eq(low && low.rationale, "auto — review", "a low-confidence row keeps the plain proposal label");
+  eq(rep.queuedForReview, repo.state.mappings.length, "every written proposal is queued for review");
+  const ING = read("netlify/lib/vr-ingest.ts");
+  ok(/autoApprove: process\.env\.VR_AUTO_APPROVE === "1"/.test(ING), "the ingest auto-approves only when VR_AUTO_APPROVE=1");
 }
 
 rmSync(TMP, { recursive: true, force: true });

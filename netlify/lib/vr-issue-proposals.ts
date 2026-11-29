@@ -25,14 +25,20 @@
 //      safe there — the client's verdict code would read ANY unknown value as
 //      "yea_supports", so the guard has to be server-side and it is.
 //
-//   2b. SCORE AND AUTO-APPROVE. Each proposed key gets a 0..100 confidence
-//      (see "Confidence" below). At or above AUTO_APPROVE_CUTOFF (60) — and only
-//      for a key in db/issue-keys.json — the row is promoted at once through the
-//      same guarded proposed→reviewed transition a manual review uses, with
-//      reviewed_by 'auto' and the support_meaning the direction rule picks:
-//      'yea_opposes' when the measure's text carries a reversal/restriction cue,
-//      'yea_supports' otherwise. Below the cutoff it stays 'proposed'
-//      ("auto — review"), cue or no cue.
+//   2b. SCORE (AND, ONLY WHEN ASKED, AUTO-APPROVE). Each proposed key gets a
+//      0..100 confidence (see "Confidence" below). Auto-approval is OPT-IN
+//      (`autoApprove: true`; the scheduled ingest passes it only when
+//      VR_AUTO_APPROVE=1). Without it every proposal stays 'proposed' for a
+//      human, and a confident one carries its machine-suggested direction in its
+//      rationale, labelled as automatic (see suggestedRationale) — so a reviewer
+//      sees the suggestion, and nothing machine-chosen becomes verdict-bearing.
+//      With it, at or above AUTO_APPROVE_CUTOFF (60) — and only for a key in
+//      db/issue-keys.json — the row is promoted at once through the same
+//      guarded proposed→reviewed transition a manual review uses, with
+//      reviewed_by 'auto', a rationale that starts "auto-approved", and the
+//      support_meaning the direction rule picks: 'yea_opposes' when the
+//      measure's text carries a reversal/restriction cue, 'yea_supports'
+//      otherwise. Below the cutoff it stays 'proposed' ("auto — review").
 //
 //   3. REVIEW. An authenticated operator (POST /api/vr-ingest/proposals/:id/review)
 //      confirms or edits the issue key, sets the final weight and support_meaning,
@@ -248,6 +254,14 @@ export function shouldAutoApprove(c: Pick<ProposalCandidate, "issueKey" | "confi
   return ISSUE_KEYS.has(c.issueKey) && c.confidence >= AUTO_APPROVE_CUTOFF;
 }
 
+// The rationale a confident proposal carries when auto-approval is off. It starts
+// with PROPOSAL_RATIONALE ("auto — review") so it reads as a machine proposal
+// everywhere that label is shown, then names the direction the machine would have
+// chosen — explicitly as automatic, never as a decision.
+export function suggestedRationale(p: Pick<ProposalCandidate, "supportMeaning" | "confidence" | "signals">): string {
+  return `${PROPOSAL_RATIONALE} · automatic suggestion ${p.supportMeaning} — confidence ${p.confidence} (${confidenceBand(p.confidence)}: ${p.signals.join(", ")}); not approved`;
+}
+
 // Validate a proposal row against the guard before it is ever written. Exported
 // so the write path and the tests check the exact same thing.
 export function validateProposalRow(row: { issueKey: string; weight: number }): string | null {
@@ -325,8 +339,10 @@ export type ProposeReport = {
 export async function proposeForMeasures(
   repo: ProposalRepo,
   measureIds: number[],
-  opts: { refreshPacks?: boolean } = {}
+  opts: { refreshPacks?: boolean; autoApprove?: boolean } = {}
 ): Promise<ProposeReport> {
+  // Off unless the caller asks: a machine-chosen direction is not a review.
+  const autoApprove = opts.autoApprove === true;
   const ids = [...new Set(measureIds.filter((n) => Number.isInteger(n) && n > 0))];
   const out: ProposeReport = {
     considered: 0, skippedMapped: 0, proposalsWritten: 0, autoApproved: 0, queuedForReview: 0, measuresProposed: [],
@@ -351,7 +367,9 @@ export async function proposeForMeasures(
           weight: p.weight,
           isPrimary: false,
           supportMeaning: PROPOSAL_PLACEHOLDER_SUPPORT,
-          rationale: PROPOSAL_RATIONALE,
+          // A confident proposal that is NOT being auto-approved keeps its
+          // machine-suggested direction visible to the reviewer, labelled as such.
+          rationale: !autoApprove && shouldAutoApprove(p) ? suggestedRationale(p) : PROPOSAL_RATIONALE,
           sourceUrl: m.sourceUrl ?? null,
           reviewStatus: REVIEW_STATUS.proposed,
           confidence: p.confidence,
@@ -366,7 +384,7 @@ export async function proposeForMeasures(
         // (proposed → reviewed, only while the row is still 'proposed'), with
         // the reviewer recorded as "auto". Below the cutoff the row stays in
         // the manual queue exactly as written above.
-        if (shouldAutoApprove(p)) {
+        if (autoApprove && shouldAutoApprove(p)) {
           const promoted = await repo.updateMapping(id, REVIEW_STATUS.proposed, {
             supportMeaning: SUPPORT_MEANINGS.has(p.supportMeaning) ? p.supportMeaning : "yea_supports",
             rationale: `auto-approved ${p.supportMeaning} — confidence ${p.confidence} (${confidenceBand(p.confidence)}: ${p.signals.join(", ")})`,

@@ -121,7 +121,7 @@ export async function listProposalQueue(status: string | null, limit: number) {
   return rows.map((r) => ({ ...r, measure: byId.get(r.measureId) ?? null }));
 }
 
-export const proposeIssuesForMeasures = (ids: number[], opts?: { refreshPacks?: boolean }) =>
+export const proposeIssuesForMeasures = (ids: number[], opts?: { refreshPacks?: boolean; autoApprove?: boolean }) =>
   proposeForMeasures(dbProposalRepo, ids, opts);
 export const reviewIssueProposal = (id: number, body: any) => reviewProposal(dbProposalRepo, id, body);
 export const rejectIssueProposal = (id: number, body: any) => rejectProposal(dbProposalRepo, id, body);
