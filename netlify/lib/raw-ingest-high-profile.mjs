@@ -19,6 +19,7 @@
 import HIGH_PROFILE_FILE from "../../db/high-profile-sources.json" with { type: "json" };
 import { pullOne } from "./raw-ingest-core.mjs";
 import { scoreRecordCandidates } from "./video-transcripts.mjs";
+import { gateForScoring, gateLine } from "./raw-ingest-score-gate.mjs";
 import { filterToScope } from "./raw-ingest-scope.mjs";
 import { statementDateFor, statementDateLine, ownWordsCheck } from "./evidence-statement.mjs";
 import { isOwnPage } from "./evidence-locker-core.mjs";
@@ -119,7 +120,14 @@ export async function runHighProfile(deps = {}) {
     }
     const candidates = [];
     // Log-only scoring: the same scorer the crawler uses, nothing written.
-    const onRecord = async (rec) => {
+    const onRecord = async (stored) => {
+      // Same score gate as the crawler: binary / PDF content is not scored, an
+      // oversized page is scored on a bounded copy (raw-ingest-score-gate.mjs).
+      const g = gateForScoring(stored);
+      const gl = gateLine("high-profile: stance-score", stored, g);
+      if (gl) log(gl);
+      if (g.skip) return;
+      const rec = g.rec;
       // The scorer's own lines are prefixed so nothing downstream that reads
       // "stance-score: …" lines (the suggestions log) mistakes them for crawler finds.
       const scored = scoreRecordCandidates(rec, { log: (l) => log(`high-profile: ${l}`) });

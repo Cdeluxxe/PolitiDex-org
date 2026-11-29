@@ -310,13 +310,14 @@ import {
   RESOLUTION, hasAnyEvidence,
 } from "../lib/raw-ingest-core.mjs";
 import { resolutionLine } from "../lib/raw-ingest-resolve.mjs";
+import { gateForScoring, gateLine, MAX_SCORE_BODY_CHARS } from "../lib/raw-ingest-score-gate.mjs";
 import { runHighProfile, HIGH_PROFILE_TIMEOUT_MS, HIGH_PROFILE_MIN_TIMEOUT_MS } from "../lib/raw-ingest-high-profile.mjs";
 import { SCORED_TOPICS } from "../lib/stance-score-core.mjs";
 import { maybeWriteLockerItem, loadReviewFlags, lockerBaselineCounts, cachedBaselineCounts, bumpBaselineCounts, LOCKER_STORE_NAME } from "../lib/evidence-locker-core.mjs";
 import { appendRunSuggestions, SUGGESTIONS_STORE_NAME } from "../lib/raw-ingest-suggestions.mjs";
 import { lockerEntriesFor, syncPolitician, promotableWrite } from "../lib/stated-positions-core.mjs";
 import {
-  readFreshState, saveFreshState, harvestLinks, mergeFrontier, markSeen, addFreshSources, targetTopic,
+  readFreshState, saveFreshState, saveSeenLedger, harvestLinks, mergeFrontier, markSeen, addFreshSources, targetTopic,
   isHarvestable, sharedHosts, normUrl, normaliseFreshState, FRESH_PER_POLITICIAN,
   FRESH_SPARE_PER_RUN, noteFreshFailures, droppedSummary,
 } from "../lib/raw-ingest-fresh.mjs";
@@ -336,6 +337,19 @@ import { buildWordGaps, orderPullListByWordGap, wordGapLine, wordGapRank, loadWo
 // read that contradicts one is never written to the Locker.
 import { LOCKED_GROUND_TRUTH_INDEX as groundTruth } from "../lib/locked-ground-truth.mjs";
 import reviewFile from "../../db/evidence-locker-review.json" with { type: "json" };
+
+// HARD STOP. The scheduled function is killed at 60 s, and a run killed there
+// never reaches its end steps (seen ledger + frontier save, stance recompute,
+// host health, the transcriber wake-up). On 2026-11-28/29 every run died that
+// way. At RUN_HARD_STOP_MS from the run's start, the run stops waiting for
+// pulls still in flight and does not score a page that lands after it. Those
+// pages stay out of the seen ledger, so a later run reads them again. Then the
+// end steps run with ~18 s to spare.
+export const RUN_HARD_STOP_MS = 42_000;
+// SEEN LEDGER CHECKPOINT. Each page is marked fetched as soon as it is
+// processed, and the ledger is saved at most every SEEN_CHECKPOINT_MS during
+// the pull. A run cut off anyway then still remembers what it already read.
+export const SEEN_CHECKPOINT_MS = 8_000;
 
 // Retired sources (raw-ingest-retired.mjs): logged ONCE per RETIRED_VERSION —
 // a tiny marker doc in the rotation store remembers that the line was written.
@@ -429,6 +443,9 @@ export async function run(deps: {
   // and the fetch ceiling (tests). Omitted → off; the scheduled entry point
   // turns it on, so every scheduled run pulls the list.
   highProfile?: boolean | { sources?: any[]; config?: any; timeoutMs?: number };
+  // Hard stop and seen-ledger checkpoint interval (ms); defaults above (tests override).
+  hardStopMs?: number;
+  seenCheckpointMs?: number;
 }) {
   const log = deps.log ?? ((l: string) => console.log(l));
   const startedAt = Date.now();
@@ -695,18 +712,64 @@ export async function run(deps: {
   const topicsScored: Record<string, number> = {};
   const targeted: any[] = [];
   const srcByUrl = new Map(sources.map((x: any) => [x.url, x]));
-  const onRecord = async (incoming: any) => {
-    if (!inScope(scope, incoming?.politician_id)) return;
-    let rec = incoming;
+  // Hard stop, score gate and seen-ledger checkpoint (see RUN_HARD_STOP_MS).
+  const hardStopMs = deps.hardStopMs ?? RUN_HARD_STOP_MS;
+  const hardStopAt = startedAt + hardStopMs;
+  const pastHardStop = () => Date.now() >= hardStopAt;
+  const unscored = new Set<string>(); // stored after the hard stop, not scored: not marked fetched
+  const gateTally = { unreadable: 0, trimmed: 0, truncated: 0 };
+  const seenCheckpointMs = deps.seenCheckpointMs ?? SEEN_CHECKPOINT_MS;
+  let lastCheckpoint = 0;
+  let checkpoints = 0;
+  let checkpointing: Promise<void> | null = null;
+  const noteFetched = (url: string) => {
+    // The same rule as the end of the run: a YouTube pull counts as fetched
+    // only when it is a video / speech entry read to the end (a queued video
+    // never reaches onRecord). A channel pull is never marked.
+    const src: any = srcByUrl.get(url);
+    if (!fresh || !src) return;
+    if (String(src.source_class || "").startsWith("youtube") && !isVideoSpeechEntry(src)) return;
+    markSeen(fresh, [url], nowFn().toISOString());
+    if (fo.state || !freshStore || checkpointing || Date.now() - lastCheckpoint < seenCheckpointMs) return;
+    lastCheckpoint = Date.now();
+    checkpointing = saveSeenLedger(freshStore, fresh, { now: nowFn(), log })
+      .then((ok: boolean) => { if (ok) checkpoints++; })
+      .finally(() => { checkpointing = null; });
+  };
+  const scorePage = async (incoming: any): Promise<"held" | void> => {
+    if (!inScope(scope, incoming?.politician_id)) return "held";
+    const pageId = `${incoming?.politician_id}|${incoming?.topic}${incoming?.source_id ? "|" + incoming.source_id : ""}`;
+    if (pastHardStop()) {
+      unscored.add(incoming.url);
+      log(`stance-score: DEFERRED ${pageId} ${incoming.url} — landed after the run's ${Math.round(hardStopMs / 1000)} s hard stop; stored, not scored, not marked fetched (a later run reads it again)`);
+      return "held";
+    }
+    // Score gate (raw-ingest-score-gate.mjs): binary / PDF content is not
+    // scored; an oversized page is scored on a bounded copy. The stored raw
+    // record is untouched.
+    const g = gateForScoring(incoming);
+    const gl = gateLine("stance-score", incoming, g);
+    if (gl) log(gl);
+    if (g.skip) {
+      gateTally.unreadable++;
+      if (String(incoming?.source_id || "").startsWith("fresh-")) {
+        const o = freshOutcome.get(incoming.url) || freshOutcome.set(incoming.url, { written: [], reasons: [] }).get(incoming.url)!;
+        o.reasons.push(`not scored — ${g.skip}`);
+      }
+      return;
+    }
+    if (g.note) { if (g.rec.scored_body?.truncated) gateTally.truncated++; else gateTally.trimmed++; }
+    const page = g.rec;
+    let rec = page;
     if (fresh) {
       const src = srcByUrl.get(incoming.url) || {};
       // Harvest this page's links for later runs (the frontier).
-      try { harvestFrom({ ...src, ...incoming }, incoming.body, incoming.final_url); }
+      try { harvestFrom({ ...src, ...incoming }, page.body, incoming.final_url); }
       catch (e: any) { log(`discovery: harvest error for ${incoming.url} — ${e?.message || e}`); }
       // Score a default-topic page under the topic it signals.
-      const tg = targetTopic(incoming, { counts });
+      const tg = targetTopic(page, { counts });
       if (tg.moved) {
-        rec = Object.freeze({ ...incoming, topic: tg.topic });
+        rec = Object.freeze({ ...page, topic: tg.topic });
         targeted.push({ politician_id: incoming.politician_id, url: incoming.url, from: tg.from, topic: tg.topic, ...(tg.via ? { via: tg.via } : {}) });
         log(`stance-score: TARGET${tg.via === "headline" ? " (headline override)" : ""} ${incoming.politician_id}|${tg.from}${incoming.source_id ? "|" + incoming.source_id : ""} → ${tg.topic} — ${tg.reason}`);
       }
@@ -730,12 +793,38 @@ export async function run(deps: {
       if (w.written) lockerWrites.push({ key: w.key, politician_id: candidate.politician_id, topic: candidate.topic, strength: w.item?.strength, source_tier: sourceTierOf(w.item), confidence: w.item?.confidence, ...(candidate.topic !== rec.topic ? { page_topic: rec.topic } : {}) });
     }
   };
-  const report: any = await runRawIngest({ ...deps, onRecord, log, probeHosts: plan ? true : (deps as any).probeHosts }, sources);
+  // A page is marked fetched (and the ledger checkpointed) once it has been
+  // read to the end here: scored, gated out as unreadable, or nothing to write.
+  const onRecord = async (incoming: any) => {
+    if ((await scorePage(incoming)) !== "held") noteFetched(incoming?.url);
+  };
+  // The pull, bounded by the hard stop: pulls still in flight at hardStopAt are
+  // left for a later run, and the finished ones are kept (onResult).
+  const landed = new Map<string, any>();
+  const pulling = runRawIngest({
+    ...deps, onRecord, log, probeHosts: plan ? true : (deps as any).probeHosts,
+    onResult: (r: any, s: any) => { landed.set(s?.url ?? r?.url, r); },
+  }, sources);
+  pulling.catch(() => {});
+  let stopTimer: any;
+  const stopped = new Promise<null>((res) => { stopTimer = setTimeout(() => res(null), Math.max(0, hardStopAt - Date.now())); });
+  let report: any = await Promise.race([pulling, stopped]);
+  clearTimeout(stopTimer);
+  if (!report) {
+    const results = sources.map((s: any) => landed.get(s.url)).filter(Boolean);
+    const pending = sources.length - results.length;
+    report = { ok: false, results, hard_stop: { at_ms: Date.now() - startedAt, limit_ms: hardStopMs, pending } };
+    log(`raw-ingest: HARD STOP — ${Math.round((Date.now() - startedAt) / 1000)} s into the run (limit ${Math.round(hardStopMs / 1000)} s): ${pending} page(s) still in flight are left for a later run (not marked fetched); ${results.length} finished page(s) kept; running the end steps now`);
+  }
+  report.score_gate = { ...gateTally, deferred: unscored.size, seen_checkpoints: checkpoints, max_body_chars: MAX_SCORE_BODY_CHARS };
+  log(`raw-ingest: score gate — ${gateTally.unreadable} unreadable (binary / PDF) page(s) not scored · ${gateTally.trimmed + gateTally.truncated} oversized page(s) bounded (${gateTally.truncated} cut at ${MAX_SCORE_BODY_CHARS} chars, ${gateTally.trimmed} only stripped of scripts / styles) · ${unscored.size} deferred by the hard stop · seen ledger checkpointed ${checkpoints} time(s) during the pull`);
   // High-profile sources: after the crawler's own sources, every URL in the
   // explicit list (db/high-profile-sources.json) — stored like any raw record,
   // scored log-only, kept out of report.results so the crawler's host health,
   // frontier and seen ledger are untouched. Never stops the run.
-  if (deps.highProfile) {
+  if (deps.highProfile && pastHardStop()) {
+    log(`high-profile: SKIP pass — the run is past its ${Math.round(hardStopMs / 1000)} s hard stop; the list is pulled again next run`);
+  } else if (deps.highProfile) {
     const ho: any = typeof deps.highProfile === "object" ? deps.highProfile : {};
     try {
       const left = RUN_BUDGET_MS - (Date.now() - startedAt);
@@ -784,9 +873,11 @@ export async function run(deps: {
     // A video / speech source counts as fetched once it was read to the end
     // (scored, no words by the politician, or its transcription failed); one
     // still waiting on the background transcriber stays in the frontier.
-    markSeen(fresh, report.results.filter((r: any) => r.ok && (!r.youtube || (isVideoSpeechEntry(srcByUrl.get(r.url)) && !r.queued))).map((r: any) => r.url), nowFn().toISOString());
+    markSeen(fresh, report.results.filter((r: any) => r.ok && !unscored.has(r.url) && (!r.youtube || (isVideoSpeechEntry(srcByUrl.get(r.url)) && !r.queued))).map((r: any) => r.url), nowFn().toISOString());
     const retired = noteFreshFailures(fresh, report.results, { at: nowFn().toISOString(), outage, hostLevel: HOST_LEVEL });
     if (retired.length) log(`discovery: ${retired.length} failing fresh page(s) retired from the frontier: ${retired.join(", ")}`);
+    // A checkpoint still in flight must land before the final save, never after it.
+    if (checkpointing) await checkpointing;
     if (!fo.state) await saveFreshState(freshStore, fresh, { now: nowFn(), log });
     const frontierSize = Object.values(fresh.frontier).reduce((n: number, l: any) => n + l.length, 0);
     const headlineOverrides = targeted.filter((x) => x.via === "headline").length;

@@ -352,12 +352,32 @@ export async function readFreshState(store, log = console.log) {
 export async function saveFreshState(store, state, { now = new Date(), log = console.log } = {}) {
   if (!store) return false;
   try {
-    const seenEntries = Object.entries(state.seen || {}).sort((a, b) => String(b[1]).localeCompare(String(a[1]))).slice(0, MAX_SEEN);
-    await store.setJSON(SEEN_KEY, { version: FRESH_VERSION, updated_at: now.toISOString(), urls: Object.fromEntries(seenEntries) });
+    await store.setJSON(SEEN_KEY, seenDoc(state, now));
     await store.setJSON(FRONTIER_KEY, { version: FRESH_VERSION, updated_at: now.toISOString(), items: state.frontier || {} });
     return true;
   } catch (e) {
     log(`discovery: fresh-page state not saved — ${e?.message || e}`);
+    return false;
+  }
+}
+
+function seenDoc(state, now) {
+  const seenEntries = Object.entries(state.seen || {}).sort((a, b) => String(b[1]).localeCompare(String(a[1]))).slice(0, MAX_SEEN);
+  return { version: FRESH_VERSION, updated_at: now.toISOString(), urls: Object.fromEntries(seenEntries) };
+}
+
+/**
+ * Mid-run checkpoint: the seen ledger alone (the frontier is saved at the end
+ * of the run). A run killed before its end still remembers what it fetched,
+ * because the planner skips any URL the ledger holds (addFreshSources).
+ */
+export async function saveSeenLedger(store, state, { now = new Date(), log = console.log } = {}) {
+  if (!store) return false;
+  try {
+    await store.setJSON(SEEN_KEY, seenDoc(state, now));
+    return true;
+  } catch (e) {
+    log(`discovery: seen ledger checkpoint not saved — ${e?.message || e}`);
     return false;
   }
 }
