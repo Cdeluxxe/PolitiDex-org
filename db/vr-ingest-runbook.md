@@ -3500,3 +3500,33 @@ wrong direction is corrected by a roll-forward migration like any other reviewed
 No migration came with the direction rule. It writes the existing `support_meaning`,
 `review_status`, `reviewed_by` and `confidence` columns, and leaves every existing row as
 it was.
+
+## § Derived member votes on mapped measures (`vr-derive-cron`)
+
+`netlify/functions/vr-derive-cron.mts` runs every 15 minutes and joins `pdx_vote_actions`
+(how every member voted, written hourly by vote-actions) with `vr_measure_issues` (which
+side of a measure supports an issue). For every roll call vote-actions holds on a measure
+that is already mapped, it writes the missing `vr_rollcalls` row and the missing
+`vr_member_votes` cells, then rewrites the affected members' offline packs. A new vote on a
+mapped bill is on the record within the hour, with **no seed migration**. Logic:
+`netlify/lib/vr-derive.ts` (pure, tested by `scripts/test-vr-derive.mjs`); database half:
+`netlify/lib/vr-derive-db.ts`.
+
+- **Mapped means a human set the direction.** A measure qualifies only through a
+  `curated` row, or a `reviewed` row whose `reviewed_by` is not `auto`. A measure mapped
+  only by a `proposed`, `rejected` or auto-promoted row is not derived. The deriver never
+  writes `vr_measure_issues`, so proposals stay in the review queue.
+- **Insert-only.** Existing roll calls and cells are never changed (`ON CONFLICT DO
+  NOTHING`). Position disagreements stay with the reconcile step, which honours approved
+  corrections.
+- **Never guessed.** A member is attributed only through the bioguide → politician member
+  map. An unresolved LIS id or an off-roster bioguide is counted and skipped. A bill key two
+  `vr_measures` rows claim gets no new roll call.
+- **Lanes.** *new*: roll calls with no `vr_rollcalls` row yet, newest first (also backfills
+  every old vote of a newly mapped measure). *changed*: roll calls that exist, after a
+  keyset cursor on `pdx_vote_actions.updated_at`, to fill late-posted or newly resolved
+  members. The first run walks the full history.
+- **State** in Blobs `vr-config`: `derive-state` (cursor + pending pack queue) and
+  `derive-runs/latest` (last run summary). `VR_DERIVE_DISABLED=1` turns it off;
+  `VR_DERIVE_LIMIT` (default 60 roll calls per lane) and `VR_DERIVE_BUDGET_MS` (default
+  22000) tune a run. It needs no Congress.gov key.
