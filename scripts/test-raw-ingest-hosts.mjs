@@ -62,6 +62,37 @@ await t("probe-first: a dead host costs one fetch, healthy hosts pull everything
   assert.deepEqual(res.map((r) => r.url), srcs.map((s) => s.url));
 });
 
+await t("run-level host skip: a host failing on a later page stops costing fetches", async () => {
+  const calls = [];
+  // govinfo.gov: the probe page succeeds, the next one times out — the rest are skipped.
+  const pull = async (s) => { calls.push(s.url); await new Promise((r) => setTimeout(r, 2)); return /govinfo\.gov\/2$/.test(s.url) ? { ok: false, url: s.url, error_class: "timeout", error: "x" } : { ok: true, url: s.url }; };
+  const srcs = [1, 2, 3, 4, 5, 6, 7].map((i) => ({ url: `https://www.govinfo.gov/${i}` })).concat([1, 2, 3].map((i) => ({ url: `https://ok.gov/${i}` })));
+  const failedHosts = new Map(), skippedSeen = [], lines = [];
+  const res = await H.pullProbeFirst(srcs, pull, { log: (l) => lines.push(l), failedHosts, concurrency: 1, onSkip: (r) => skippedSeen.push(r.url) });
+  assert.equal(calls.filter((u) => u.includes("govinfo")).length, 2);
+  assert.equal(res.filter((r) => r.host_skipped).length, 5);
+  assert.equal(skippedSeen.length, 5);
+  assert.equal(failedHosts.get("govinfo.gov").skipped, 5);
+  assert.equal(failedHosts.get("govinfo.gov").cls, "timeout");
+  assert.ok(lines.some((l) => /^raw-ingest: HOST-SKIP \(this run\) govinfo\.gov — a page failed \(timeout/.test(l)));
+  assert.equal(res.filter((r) => r.ok).length, 4);
+  assert.deepEqual(res.map((r) => r.url), srcs.map((s) => s.url));
+  // A page-level failure (404) never skips the host.
+  const f2 = new Map();
+  const r2 = await H.pullProbeFirst([1, 2, 3].map((i) => ({ url: `https://clerk.house.gov/${i}` })), async (s) => ({ ok: false, url: s.url, error_class: "http_404", error: "HTTP 404" }), { log: () => {}, failedHosts: f2 });
+  assert.equal(r2.filter((r) => r.host_skipped).length, 0);
+  assert.equal(f2.size, 0);
+});
+
+await t("run-level host skip: no pull starts once shouldStart() says stop", async () => {
+  let open = true; const calls = [];
+  const pull = async (s) => { calls.push(s.url); open = false; return { ok: true, url: s.url }; };
+  const srcs = [1, 2, 3].map((i) => ({ url: `https://a.gov/${i}` }));
+  const res = await H.pullProbeFirst(srcs, pull, { log: () => {}, shouldStart: () => open });
+  assert.equal(calls.length, 1);
+  assert.equal(res.filter(Boolean).length, 1);
+});
+
 await t("Locker reads are bounded and keep order", async () => {
   let inflight = 0, peak = 0;
   const store = { async get(k) { inflight++; peak = Math.max(peak, inflight); await new Promise((r) => setTimeout(r, 2)); inflight--; return { k }; } };

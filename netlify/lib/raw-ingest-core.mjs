@@ -250,16 +250,29 @@ export async function runRawIngest(deps, sources = SOURCES) {
     if (deps.onResult) { try { deps.onResult(r, src); } catch { /* a listener never stops a pull */ } }
     return r;
   };
-  const results = deps.probeHosts
-    ? await pullProbeFirst(sources, pull, { log: deps.log ?? console.log })
+  // `shouldStart()` (optional, probe-first only): false → no new pull begins
+  // (the cron's hard stop). `failedHosts` (optional Map) collects the hosts
+  // skipped for the rest of the run. A host-skipped page is reported through
+  // `onResult` too, so the caller knows it is settled, not in flight.
+  const all = deps.probeHosts
+    ? await pullProbeFirst(sources, pull, {
+      log: deps.log ?? console.log,
+      ...(deps.shouldStart ? { shouldStart: deps.shouldStart } : {}),
+      ...(deps.failedHosts ? { failedHosts: deps.failedHosts } : {}),
+      onSkip: deps.onResult ? (r, src) => deps.onResult(r, src) : null,
+    })
     : await Promise.all(sources.map(pull));
+  // A page the hard stop kept from starting has no result: left for a later run.
+  const notStarted = all.filter((r) => !r).length;
+  const results = all.filter(Boolean);
   const failed = results.filter((r) => !r.ok).length;
   const skipped = results.filter((r) => r.host_skipped).length;
   const classes = {};
   for (const r of results) if (!r.ok && !r.host_skipped) classes[r.error_class || "other"] = (classes[r.error_class || "other"] || 0) + 1;
   console.log(`raw-ingest: run complete — ${results.length - failed} ok, ${failed} failed`);
   if (failed) console.log(`raw-ingest: failures by class — ${Object.entries(classes).map(([c, n]) => `${c} ×${n}`).join(", ") || "none"}${skipped ? ` · ${skipped} page(s) skipped (host failed earlier in this run)` : ""}`);
-  return { ok: failed === 0, results };
+  if (notStarted) console.log(`raw-ingest: ${notStarted} page(s) not started — the run's hard stop came first; left for a later run`);
+  return { ok: failed === 0 && !notStarted, results, ...(notStarted ? { not_started: notStarted } : {}) };
 }
 
 // ── Roster rotation + official sources ──────────────────────────────────────

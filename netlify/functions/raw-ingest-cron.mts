@@ -342,10 +342,17 @@ import reviewFile from "../../db/evidence-locker-review.json" with { type: "json
 // never reaches its end steps (seen ledger + frontier save, stance recompute,
 // host health, the transcriber wake-up). On 2026-11-28/29 every run died that
 // way. At RUN_HARD_STOP_MS from the run's start, the run stops waiting for
-// pulls still in flight and does not score a page that lands after it. Those
-// pages stay out of the seen ledger, so a later run reads them again. Then the
-// end steps run with ~18 s to spare.
-export const RUN_HARD_STOP_MS = 42_000;
+// pulls still in flight, starts no new pull, and does not score a page that
+// lands after it. Those pages stay out of the seen ledger, so a later run reads
+// them again. At 42 s most runs still reached the stop with pages landing late
+// (DEFERRED), so the stop sits at 36 s: the end steps (seen ledger, stance
+// recompute, frontier save, transcriber wake-up) always get ~24 s.
+// With it, a host that fails at host level on any page (govinfo.gov and
+// clerk.house.gov timeouts, or any other host) is skipped for the rest of the
+// run (raw-ingest-hosts.mjs pullProbeFirst), so its pages stop burning the
+// budget; "raw-ingest: HOST-SKIP (this run) …" per host and one
+// "raw-ingest: run host skips — …" summary line show them.
+export const RUN_HARD_STOP_MS = 36_000;
 // SEEN LEDGER CHECKPOINT. Each page is marked fetched as soon as it is
 // processed, and the ledger is saved at most every SEEN_CHECKPOINT_MS during
 // the pull. A run cut off anyway then still remembers what it already read.
@@ -801,8 +808,11 @@ export async function run(deps: {
   // The pull, bounded by the hard stop: pulls still in flight at hardStopAt are
   // left for a later run, and the finished ones are kept (onResult).
   const landed = new Map<string, any>();
+  const failedHosts = new Map<string, { cls: string; error: string; url: string; skipped: number }>();
+  log(`raw-ingest: hard stop set at ${Math.round(hardStopMs / 1000)} s into the run (function limit 60 s) — no pull starts and no page is scored after it; hosts failing at host level are skipped for the rest of the run`);
   const pulling = runRawIngest({
     ...deps, onRecord, log, probeHosts: plan ? true : (deps as any).probeHosts,
+    shouldStart: () => !pastHardStop(), failedHosts,
     onResult: (r: any, s: any) => { landed.set(s?.url ?? r?.url, r); },
   }, sources);
   pulling.catch(() => {});
@@ -814,7 +824,15 @@ export async function run(deps: {
     const results = sources.map((s: any) => landed.get(s.url)).filter(Boolean);
     const pending = sources.length - results.length;
     report = { ok: false, results, hard_stop: { at_ms: Date.now() - startedAt, limit_ms: hardStopMs, pending } };
-    log(`raw-ingest: HARD STOP — ${Math.round((Date.now() - startedAt) / 1000)} s into the run (limit ${Math.round(hardStopMs / 1000)} s): ${pending} page(s) still in flight are left for a later run (not marked fetched); ${results.length} finished page(s) kept; running the end steps now`);
+    log(`raw-ingest: HARD STOP — ${Math.round((Date.now() - startedAt) / 1000)} s into the run (limit ${Math.round(hardStopMs / 1000)} s): ${pending} page(s) still in flight are left for a later run (not marked fetched); ${results.length} finished page(s) kept; running the end steps now with ~${Math.max(0, Math.round((60_000 - (Date.now() - startedAt)) / 1000))} s left before the function limit`);
+  }
+  // Hosts skipped for the rest of this run (any page failed at host level).
+  {
+    const hs = [...failedHosts.entries()].map(([host, f]) => ({ host, error_class: f.cls, failed_url: f.url, pages_skipped: f.skipped }));
+    report.run_host_skips = hs;
+    log(hs.length
+      ? `raw-ingest: run host skips — ${hs.length} host(s) failed and were skipped for the rest of this run, ${hs.reduce((n, h) => n + h.pages_skipped, 0)} page(s) not fetched: ${hs.map((h) => `${h.host} (${h.error_class}, ${h.pages_skipped} skipped)`).join(", ")}`
+      : "raw-ingest: run host skips — none (no host failed at host level this run)");
   }
   report.score_gate = { ...gateTally, deferred: unscored.size, seen_checkpoints: checkpoints, max_body_chars: MAX_SCORE_BODY_CHARS };
   log(`raw-ingest: score gate — ${gateTally.unreadable} unreadable (binary / PDF) page(s) not scored · ${gateTally.trimmed + gateTally.truncated} oversized page(s) bounded (${gateTally.truncated} cut at ${MAX_SCORE_BODY_CHARS} chars, ${gateTally.trimmed} only stripped of scripts / styles) · ${unscored.size} deferred by the hard stop · seen ledger checkpointed ${checkpoints} time(s) during the pull`);
