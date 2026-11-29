@@ -212,6 +212,48 @@ const csDeps = (store, extra = {}) => ({ store, env: { CONGRESS_GOV_API_KEY: "te
   const fresh = await FN.cosponsorships.run(csDeps(store, { fetch: congressFetch(), now }));
   ok(fresh.status === 202 && /in progress: \d+\//.test(fresh.line), "cosponsorships: the next invocation starts a fresh pass");
 }
+{
+  // A member timeout skips that member (logged) instead of failing the pass;
+  // it is read again later, and after repeated timeouts its committed rows
+  // carry over so the pass still finishes with the committed bytes.
+  const store = memStore();
+  const slow = Object.keys(csSource.members).sort()[3];
+  const timeout = async (u) => { if (u.pathname.includes(`/member/${slow}/`)) { const e = new Error("The operation was aborted due to timeout"); e.name = "TimeoutError"; throw e; } return null; };
+  const now = clock(`${csSource.fetchedOn}T06:00:00Z`, 2);
+  const lines = [];
+  let r, slices = 0, failed = false;
+  do {
+    r = await FN.cosponsorships.run(csDeps(store, { fetch: congressFetch(timeout), now, retries: 0, log: (l) => lines.push(l) }));
+    slices++;
+    if (r.status >= 500) failed = true;
+  } while (r.status === 202 && slices < 200);
+  ok(!failed, "cosponsorships timeout: no slice fails the pass");
+  ok(lines.some((l) => l.startsWith(`congress-sync cosponsorships SKIP — ${slow}:`) && /timed out/.test(l)), "cosponsorships timeout: the skipped member is logged");
+  ok(!lines.some((l) => /test-key/.test(l)), "cosponsorships timeout: the SKIP line does not print the key");
+  eq(lines.filter((l) => l.includes(`SKIP — ${slow}:`)).length, C.JOB_DEFS.cosponsorships.timeoutAttempts, "cosponsorships timeout: retried up to timeoutAttempts, then carried over");
+  eq(r.status, 200, "cosponsorships timeout: the pass still publishes");
+  ok(/1 member carried over after timeouts/.test(r.line), "cosponsorships timeout: the summary names the carried-over member");
+  ok(store.files()["files/db/cosponsorship-source.json"] === R("db/cosponsorship-source.json"), "cosponsorships timeout: carried-over rows keep the file byte-identical");
+}
+{
+  // The last finished pass is recorded apart from the pass in progress, and
+  // the sync script still copies its file once a new pass has started.
+  const store = memStore();
+  const now = clock(`${csSource.fetchedOn}T06:00:00Z`, 2);
+  let r, slices = 0;
+  do { r = await FN.cosponsorships.run(csDeps(store, { fetch: congressFetch(), now })); slices++; } while (r.status === 202 && slices < 200);
+  const last = await store.get(C.lastKey("cosponsorships"), { type: "json" });
+  ok(last?.status === "done" && last.passId === r.state.passId, "cosponsorships: the finished pass is recorded under last/<job>");
+  const next = clock("2099-01-01T06:00:00Z", 2);
+  const r2 = await FN.cosponsorships.run(csDeps(store, { fetch: congressFetch(), now: next }));
+  eq(r2.status, 202, "cosponsorships: a new pass starts the next day");
+  eq((await store.get(C.lastKey("cosponsorships"), { type: "json" })).passId, last.passId, "cosponsorships: a new pass leaves last/<job> alone");
+  const root = join(dir, "root-last");
+  mkdirSync(join(root, "db"), { recursive: true });
+  writeFileSync(join(root, "db/cosponsorship-source.json"), JSON.stringify({ fetchedOn: "2000-01-01" }));
+  const plan = await S.planJob(store, "cosponsorships", root);
+  ok(plan.action === "write" && plan.text === R("db/cosponsorship-source.json"), `sync: the last finished pass is copied while a new pass runs (${plan.reason})`);
+}
 for (const [label, over, want] of [
   ["non-JSON answer", async () => res(200, "<html>maintenance</html>"), /not JSON/],
   ["answer without its list", async () => res(200, { error: "rate limited" }), /no cosponsoredLegislation list/],
