@@ -42,6 +42,19 @@
 // pass. A unit cut off by the time budget is not a failure — it is read again
 // by the next slice.
 //
+// ONE SLOW MEMBER IS NOT A FAILED PASS (cosponsorships). A request that times
+// out after its retries does not drop the pass: the member is skipped, logged
+// (SKIP) and left unread, the slice carries on with the next member, and a
+// later slice reads it again. After `timeoutAttempts` timeouts in one pass the
+// member's rows are carried over from the committed db/cosponsorship-source.json
+// so the pass can still finish; the published summary names how many were.
+// Every other error (HTTP 4xx/5xx, a bad answer) still fails the pass.
+//
+// THE LAST FINISHED PASS. state/<job> is the pass in progress; last/<job> is
+// the record of the most recent pass that published, written alongside the
+// files. scripts/sync-congress-snapshots.mjs reads last/<job>, so a finished
+// file can be copied even after the next pass has started (or failed).
+//
 // IDEMPOTENT. A pass reads everything again from the source; its files are
 // rendered deterministically (sorted keys, the generators' own renderers), so
 // two passes over unchanged data publish identical bytes. Re-running a done
@@ -74,9 +87,12 @@ export const apiKey = (env = process.env) => String(env.CONGRESS_GOV_API_KEY || 
 
 export const fileKey = (repoPath) => `files/${repoPath}`;
 export const stateKey = (job) => `state/${job}`;
+export const lastKey = (job) => `last/${job}`;
 
 // A unit cut off by the slice budget: read again next slice, not a failure.
 export class Deferred extends Error { constructor(m) { super(m); this.name = "Deferred"; } }
+// A request that timed out after its retries (as opposed to an HTTP or answer error).
+export class TimedOut extends Error { constructor(m) { super(m); this.name = "TimedOut"; } }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const redact = (s) => String(s).replace(/api_key=[^&\s]+/g, "api_key=…");
@@ -96,7 +112,8 @@ export function httpClient({ fetch: f = globalThis.fetch, now = Date.now, deadli
       } catch (e) {
         if (deadline - now() < 1500) throw new Deferred("slice budget spent");
         if (attempt < retries) { await sleep(800 * (attempt + 1)); continue; }
-        throw new Error(`${redact(url)}: ${e?.name === "TimeoutError" ? "timed out" : "network error"}`);
+        if (e?.name === "TimeoutError") throw new TimedOut(`${redact(url)}: timed out`);
+        throw new Error(`${redact(url)}: network error`);
       }
       if (res.status === 404) return null;
       if ((res.status === 429 || res.status >= 500) && attempt < retries) { await sleep(1000 * (attempt + 1)); continue; }
@@ -193,6 +210,13 @@ export const JOB_DEFS = {
   cosponsorships: {
     needsKey: true,
     concurrency: 8,
+    // A member whose read times out is skipped and retried by a later slice;
+    // after this many timeouts in one pass, its committed rows are carried over.
+    timeoutAttempts: 3,
+    carryOver(unit, inputs) {
+      const src = inputs?.cosponsorshipSource || {};
+      return (src.members?.[unit] || []).filter((k) => src.bills?.[k]).map((k) => [k, src.bills[k]]);
+    },
     units: ({ memberMap, shareIndex }) => [...bioguideMapFrom(memberMap, shareIndex).keys()].sort(),
     async read(unit, { cg, inputs }) {
       return memberCosponsored(cg, unit, congressOf(inputs));
@@ -337,7 +361,23 @@ export async function runSlice(job, deps) {
     while (!error && next < pending.length && now() - started < budgetMs) {
       const u = pending[next++];
       try { state.results[u] = await def.read(u, ctx); read++; }
-      catch (e) { if (!(e instanceof Deferred)) { error = error || `${u}: ${e?.message || e}`; } }
+      catch (e) {
+        if (e instanceof Deferred) continue;
+        if (e instanceof TimedOut && def.timeoutAttempts) {
+          // Skip this unit, keep the pass: a later slice reads it again.
+          const timeouts = (state.timeouts ||= {});
+          const n = (timeouts[u] = (timeouts[u] || 0) + 1);
+          if (n >= def.timeoutAttempts && def.carryOver) {
+            try { state.results[u] = def.carryOver(u, deps.inputs); (state.carried ||= []).push(u); }
+            catch (c) { error = error || `${u}: ${c?.message || c}`; continue; }
+            log(`${tag} SKIP — ${u}: ${redact(e.message)} (timeout ${n}/${def.timeoutAttempts}); carried over the committed rows`);
+          } else {
+            log(`${tag} SKIP — ${u}: ${redact(e.message)} (timeout ${n}/${def.timeoutAttempts}); read again next slice`);
+          }
+          continue;
+        }
+        error = error || `${u}: ${e?.message || e}`;
+      }
     }
   };
   await Promise.all(Array.from({ length: Math.max(1, def.concurrency || 1) }, worker));
@@ -355,6 +395,7 @@ export async function runSlice(job, deps) {
   let built;
   try { built = def.build(state.results, deps.inputs, today); }
   catch (e) { return fail(state, e?.message || String(e)); }
+  if (state.carried?.length) built.summary += `; ${state.carried.length} member${state.carried.length === 1 ? "" : "s"} carried over after timeouts (${state.carried.slice(0, 5).join(", ")}${state.carried.length > 5 ? ", …" : ""})`;
 
   // Publish: every file of the pass, tagged with the pass id, then the state.
   try {
@@ -363,6 +404,9 @@ export async function runSlice(job, deps) {
     }
   } catch (e) { return fail(state, `could not publish (${e?.message || e})`); }
   const fin = { day: today, status: "done", passId: state.passId, startedAt: state.startedAt, finishedAt: new Date(now()).toISOString(), slices: state.slices, summary: built.summary, files: Object.keys(built.files) };
+  // The last-finished-pass record first: the snapshot copy reads it, and it
+  // survives the next pass starting (or failing) in state/<job>.
+  try { await deps.store.setJSON(lastKey(job), fin); } catch { /* the snapshot copy falls back to state/<job> */ }
   try { await deps.store.setJSON(stateKey(job), fin); } catch { /* files are published; the next tick re-runs a pass */ }
   const l = `${tag} OK — published ${Object.keys(built.files).join(", ")}: ${built.summary} (${state.slices} slice${state.slices === 1 ? "" : "s"})`;
   log(l);

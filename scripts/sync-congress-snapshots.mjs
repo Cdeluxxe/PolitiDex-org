@@ -19,8 +19,9 @@
 // the /changes feed's committee, co-sponsorship and bill-status lanes). Commit
 // the result.
 //
-// A file is copied only when its pass finished (state/<job> is "done"), the
-// file carries that pass's id, it parses, and it is not older than the copy
+// A file is copied only when its pass finished — the last-finished-pass record
+// (last/<job>), so a new pass in progress does not hide it, or else state/<job>
+// when it is "done" — the file carries that pass's id, it parses, and it is not older than the copy
 // already in db/. Anything else is reported and skipped; nothing is half-written.
 //
 // USAGE
@@ -34,7 +35,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
-import { STORE_NAME, JOBS, fileKey, stateKey } from "../netlify/lib/congress-sync-core.mjs";
+import { STORE_NAME, JOBS, fileKey, stateKey, lastKey } from "../netlify/lib/congress-sync-core.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -49,7 +50,9 @@ const fetchedOnOf = (text) => { try { return String(JSON.parse(text).fetchedOn |
 // One job: store → { action: "write" | "current" | "skip", reason, text }
 export async function planJob(store, job, root = ROOT) {
   const path = SOURCE_FILES[job];
-  const state = await store.get(stateKey(job), { type: "json" });
+  const current = await store.get(stateKey(job), { type: "json" });
+  const last = await store.get(lastKey(job), { type: "json" });
+  const state = last?.status === "done" && last.passId ? last : current;
   if (!state || state.status !== "done") return { job, path, action: "skip", reason: `no finished pass (${state?.status || "never run"}${state?.error ? `: ${state.error}` : ""})` };
   const got = await store.getWithMetadata(fileKey(path), { type: "text" });
   if (!got || got.data == null) return { job, path, action: "skip", reason: "pass finished but its file is missing" };
