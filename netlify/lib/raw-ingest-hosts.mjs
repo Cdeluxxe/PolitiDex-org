@@ -22,8 +22,9 @@
 //    not at the sites.
 //
 // 3. PROBE (inside one run). Pages on one host are pulled probe-first: the
-//    first page goes alone and the rest follow concurrently only if it did not
-//    fail at host level, so a dead host costs one fetch, not six.
+//    first page goes alone and the rest follow (a few at a time) only if it did
+//    not fail at host level, so a dead host costs one fetch, not six. A host
+//    that fails at host level on any page is skipped for the rest of the run.
 //
 // Pure apart from the injected store.
 
@@ -137,13 +138,29 @@ export function recordHostResults(health, results, { at = new Date().toISOString
   return { outage, newlySkipped };
 }
 
+// RUN-LEVEL HOST SKIP. Inside one run, a host that fails at host level
+// (timeout, reset, 5xx, 403, 429 …) on ANY page — its probe page or a later
+// one — is skipped for the rest of that run: its pages not yet started are
+// left out instead of each waiting out its own fetch timeout. After the probe,
+// a host's remaining pages go at most HOST_RUN_CONCURRENCY at a time, so a
+// host that starts failing midway stops costing fetches at once. Applies to
+// every host (govinfo.gov, clerk.house.gov and any other); the cross-run host
+// health above is unchanged and never counts these skipped pages.
+export const HOST_RUN_CONCURRENCY = 3;
+
 /**
  * Pull `sources` with `pull(src)` (never throws), probe-first per host: the
- * first page of each host goes alone, the rest concurrently once it did not
- * fail at host level. A page left out gets { ok: false, host_skipped: true }.
- * Results keep source order.
+ * first page of each host goes alone, the rest (≤ HOST_RUN_CONCURRENCY at a
+ * time) once it did not fail at host level. Once any page on a host fails at
+ * host level, the host's pages not yet started get
+ * { ok: false, host_skipped: true, error_class: "host_skipped" }.
+ * `shouldStart()` (optional; the cron's hard stop): when it returns false, no
+ * new pull begins — those pages get no result (left for a later run).
+ * `onSkip(result, src)` (optional) hears each host-skipped page.
+ * `failedHosts` (optional Map host → { cls, error, url, skipped }) is filled
+ * in for the caller's run summary. Results keep source order.
  */
-export async function pullProbeFirst(sources, pull, { log = console.log } = {}) {
+export async function pullProbeFirst(sources, pull, { log = console.log, shouldStart = () => true, onSkip = null, failedHosts = new Map(), concurrency = HOST_RUN_CONCURRENCY } = {}) {
   const results = new Array(sources.length);
   const groups = new Map();
   sources.forEach((s, i) => {
@@ -151,16 +168,47 @@ export async function pullProbeFirst(sources, pull, { log = console.log } = {}) 
     const key = /^youtube/.test(s.source_class || "") ? `#yt${i}` : (hostOf(s.url) || `#${i}`);
     (groups.get(key) || groups.set(key, []).get(key)).push(i);
   });
+  const skip = (host, i) => {
+    const f = failedHosts.get(host);
+    f.skipped++;
+    results[i] = { ok: false, url: sources[i].url, host_skipped: true, error_class: "host_skipped", error: `host skipped — ${host} failed (${f.cls}) earlier in this run` };
+    if (onSkip) { try { onSkip(results[i], sources[i]); } catch { /* a listener never stops the pull */ } }
+  };
+  const pullAt = async (host, i) => {
+    const r = await pull(sources[i]);
+    results[i] = r;
+    if (!r.ok && HOST_LEVEL.has(r.error_class) && !host.startsWith("#") && !failedHosts.has(host)) {
+      failedHosts.set(host, { cls: r.error_class, error: r.error, url: sources[i].url, skipped: 0 });
+    }
+    return r;
+  };
   await Promise.all([...groups.entries()].map(async ([host, idx]) => {
     const [first, ...rest] = idx;
-    results[first] = await pull(sources[first]);
-    const r = results[first];
-    if (rest.length && !r.ok && HOST_LEVEL.has(r.error_class)) {
-      log(`raw-ingest: HOST-SKIP ${host} — first page failed (${r.error_class}); ${rest.length} more page(s) on it left out of this run`);
-      for (const i of rest) results[i] = { ok: false, url: sources[i].url, host_skipped: true, error_class: "host_skipped", error: `host skipped — ${host} failed (${r.error_class}) earlier in this run` };
+    if (!shouldStart()) return;
+    await pullAt(host, first);
+    if (!rest.length) return;
+    if (failedHosts.has(host)) {
+      log(`raw-ingest: HOST-SKIP (this run) ${host} — first page failed (${failedHosts.get(host).cls}); ${rest.length} more page(s) on it left out of this run`);
+      for (const i of rest) skip(host, i);
       return;
     }
-    await Promise.all(rest.map(async (i) => { results[i] = await pull(sources[i]); }));
+    let next = 0;
+    const lane = async () => {
+      while (next < rest.length) {
+        const i = rest[next++];
+        if (failedHosts.has(host)) {
+          const left = [i, ...rest.slice(next)];
+          next = rest.length;
+          const f = failedHosts.get(host);
+          log(`raw-ingest: HOST-SKIP (this run) ${host} — a page failed (${f.cls}: ${f.url}); ${left.length} more page(s) on it left out of this run`);
+          for (const j of left) skip(host, j);
+          return;
+        }
+        if (!shouldStart()) { next = rest.length; return; }
+        await pullAt(host, i);
+      }
+    };
+    await Promise.all(Array.from({ length: Math.max(1, Math.min(concurrency, rest.length)) }, lane));
   }));
   return results;
 }
