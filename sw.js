@@ -12643,7 +12643,15 @@
 //   the closed lines read as before. Precached file changed (finance-lane.js),
 //   so the shell moves; the precache list is unchanged.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v616';
+// v617 - STOCK ACT TRANSACTIONS. The "Trades in office" line of Money at a
+//   glance gains the same "more" control (closed by default) listing every
+//   STOCK Act transaction on file in the window, newest first. A job record
+//   with no readable trade no longer hides the hand-checked rows, and the
+//   empty state reads "No STOCK Act transactions found". No new fetch.
+//   Precached file changed (finance-lane.js), so the shell moves; the
+//   precache list is unchanged.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v617';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

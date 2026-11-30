@@ -548,7 +548,8 @@ await t('roster: priority flags are true to the data, and prioritised people com
       // Step 4 (own sites / direct sources, test-raw-ingest-direct-sources.mjs)
       // may attach an interview or caucus page typed as what it is; the Locker
       // applies its own campaign/official gate to those, unchanged.
-      assert.ok(r.sources.every((s) => s.resolved_by && s.politician_id === r.politician_id && SCORED.has(s.topic)
+      // A newly elected member's own campaign page (NEWLY_ELECTED_SOURCES) is the one configured exception.
+      assert.ok(r.sources.every((s) => (s.newly_elected_batch && s.politician_id === r.politician_id && SCORED.has(s.topic) && locker.isCampaignOrOfficial(s.source_type, s.url)) || s.resolved_by && s.politician_id === r.politician_id && SCORED.has(s.topic)
         && (s.resolved_by === "direct_source" ? s.source_class in resolveMod.DIRECT_CLASSES
           // Step 5 (discovered, test-raw-ingest-discovery.mjs): a reviewable entry of a discovery class.
           : s.resolved_by === "discovered" ? resolveMod.DISCOVERED_CLASSES.includes(s.source_class) && s.accepted_because?.length > 0
@@ -924,8 +925,9 @@ await t('requested national expansion: all 212 unique names, known URLs or expli
       // A retired page leaves whatever other (non-failing) sources the row has.
       if (retired) assert.ok(![...row.sources, row.official].some((s) => s && retired.has(s.url)), `${person.name}: retired page is gone`);
       // Only the offline discovery step (resolver step 5) may give such a row pages.
-      // …or an own-site newsroom index added on request (OWN_SITE_NEWSROOMS).
-      else assert.ok(row.sources.every((s) => s.resolved_by === "discovered" || core.isPriorityNewsroom(s)), `${person.name}: no page but discovered ones or an own-site newsroom`);
+      // …or an own-site newsroom index added on request (OWN_SITE_NEWSROOMS),
+      // …or a newly elected member's own campaign page (NEWLY_ELECTED_SOURCES).
+      else assert.ok(row.sources.every((s) => s.resolved_by === "discovered" || core.isPriorityNewsroom(s) || s.newly_elected_batch), `${person.name}: no page but discovered ones, an own-site newsroom or a newly elected batch page`);
     }
   }
   const noSourceIds = core.ROSTER.filter((r) => !r.sources.length && !r.official).map((r) => r.politician_id);
@@ -1334,7 +1336,8 @@ await t('full roster: a politician previously absent is now present and tier 3; 
     }
     // No page is guessed: a full-roster row carries only pages the URL resolver
     // attached on a clean official match (raw-ingest-resolve.mjs).
-    assert.ok(r.sources.every((s) => s.resolved_by), 'no configured page; resolved pages only');
+    // …or a newly elected member's own campaign page (NEWLY_ELECTED_SOURCES).
+    assert.ok(r.sources.every((s) => s.resolved_by || s.newly_elected_batch), 'no configured page; resolved or newly elected batch pages only');
     assert.equal(r.has_board, hasBoard(r.politician_id), `${r.politician_id}: has_board matches SEAT_HOLDERS`);
     assert.equal(r.has_stances, hasStances(r.politician_id), `${r.politician_id}: has_stances matches the stance data`);
   }
