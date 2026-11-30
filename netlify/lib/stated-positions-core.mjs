@@ -331,17 +331,52 @@ export function describeDbError(e) {
   return causes.length ? `${head} — cause: ${causes.join(" ← ")}` : head;
 }
 
+// KILL SWITCH (2026-11-30). STANCE_PROMOTION_ENABLED gates every write of a
+// new or changed stance to the live store (pdx_stated_positions). Unset → on
+// (the default); set → on only when it is exactly "true". When off, each
+// candidate that would have been promoted is still computed and logged with
+// the reason it was skipped, and nothing is upserted. Withdrawals (an active
+// pipeline row that no longer qualifies) are not new stances and still run.
+export const STANCE_PROMOTION_ENV = "STANCE_PROMOTION_ENABLED";
+export function stancePromotionEnabled(env = typeof process !== "undefined" ? process.env : {}) {
+  const v = env ? env[STANCE_PROMOTION_ENV] : undefined;
+  return v === undefined || v === null || v === "true";
+}
+export const PROMOTION_DISABLED_REASON = `${STANCE_PROMOTION_ENV} is not "true" (stance promotion kill switch)`;
+
+/** Support / oppose / mixed counts of a list of candidates ({ stance } or { position }) and the oppose share. */
+export function sideRatio(cands) {
+  const out = { support: 0, oppose: 0, mixed: 0, other: 0 };
+  for (const c of cands || []) {
+    const s = c?.stance ?? c?.position;
+    out[s === "support" || s === "oppose" || s === "mixed" ? s : "other"]++;
+  }
+  const clear = out.support + out.oppose;
+  return { ...out, oppose_share: clear ? Math.round((out.oppose / clear) * 1000) / 1000 : null };
+}
+export const sideRatioText = (r) => `support ${r.support}, oppose ${r.oppose}, mixed ${r.mixed}` +
+  ` — support:oppose ${r.support}:${r.oppose}${r.oppose_share == null ? "" : ` (oppose share ${(r.oppose_share * 100).toFixed(1)}%)`}`;
+
 /**
  * Recompute and sync one politician. `entries` = that politician's Locker
  * entries (spotlight shape). `db` = { rowsFor(pid), upsert(pid, rec, now),
  * withdraw(pid, issueKeys, now) }. Never throws; logs one line.
+ * `promotionEnabled` (default: stancePromotionEnabled()) — the kill switch.
+ * Returns the plan; when the switch is off `upserts` is empty and the
+ * candidates that were not written are in `skipped` ({ issueKey, stance, strength, reason }).
  */
-export async function syncPolitician(pid, entries, { db, now = () => new Date(), log = console.log } = {}) {
+export async function syncPolitician(pid, entries, { db, now = () => new Date(), log = console.log, promotionEnabled = stancePromotionEnabled() } = {}) {
   try {
     const promotions = promoteEntries(entries, { pid });
     const rows = await db.rowsFor(pid);
     const plan = planSync(promotions, rows, { reviewedKeys: reviewedKeysOf(entries) });
     const at = now();
+    if (!promotionEnabled) {
+      const skipped = plan.upserts.map((u) => ({ issueKey: u.issueKey, stance: u.stance, strength: u.strength, confidence: u.confidence ?? null, reason: PROMOTION_DISABLED_REASON }));
+      for (const c of skipped) log(`stated-positions: PROMOTION SKIPPED ${pid} — candidate ${c.issueKey}:${c.stance}/${c.strength}${c.confidence == null ? "" : `@${c.confidence}`} not written — ${c.reason}`);
+      plan.skipped = skipped;
+      plan.upserts = [];
+    }
     for (const rec of plan.upserts) await db.upsert(pid, rec, at);
     if (plan.withdraw.length) await db.withdraw(pid, plan.withdraw, at);
     if (plan.upserts.length || plan.withdraw.length) {
@@ -352,7 +387,7 @@ export async function syncPolitician(pid, entries, { db, now = () => new Date(),
   } catch (e) {
     const error = describeDbError(e);
     log(`stated-positions: ERROR ${pid} — ${error}`);
-    return { pid, upserts: [], withdraw: [], unchanged: [], held: [], error };
+    return { pid, upserts: [], withdraw: [], unchanged: [], held: [], ...(promotionEnabled ? {} : { skipped: [] }), error };
   }
 }
 

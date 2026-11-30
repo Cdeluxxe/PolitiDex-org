@@ -68,6 +68,7 @@ import { scoreRecordCandidates, lockerRawFor } from "./video-transcripts.mjs";
 import { lockerKey, lockerDecision, buildLockerItem, storedStrength, reviewFor, withRescore, ownEvidenceRows, collapseRestatedItems, regradeStatedPosition } from "./evidence-locker-core.mjs";
 import { itemOwnership, OWNERSHIP_VERSION } from "./page-ownership.mjs";
 import { readLockerDocs, mapLimit } from "./locker-read.mjs";
+import { sideRatio, sideRatioText } from "./stated-positions-core.mjs";
 
 // v2 (locker-own-v1): every item whose page is not the politician's own is
 // retired, whatever its rules version or strength, and every politician whose
@@ -297,6 +298,8 @@ export async function rescoreStep(state, deps) {
   // A cursor written before page_after existed resumes at the start of its politician (nothing is skipped).
   if (st.page_after === undefined) st.page_after = null;
   const T = st.tallies;
+  // Sides of the candidates this run's re-reads produced (logged per run; also summed over the pass).
+  const runCands = [];
   const CU = st.catch_up && st.catch_up.recompute_all ? (st.catch_up = { ...st.catch_up }) : null;
 
   // Catch-up: politicians holding a live pipeline card but no Locker items are recomputed too.
@@ -409,6 +412,7 @@ export async function rescoreStep(state, deps) {
         catch (e) { log(`locker-rescore: ERROR ${key} — ${e?.message || e}`); bump(T.skipped, "error"); continue; }
         const kind = changeKind(r);
         bump(T.outcomes[was], kind);
+        if (r.action === "rewrite" && r.to) runCands.push({ position: r.to.position });
         if (kind !== "unchanged") log(`locker-rescore: ${kind.toUpperCase()} ${key} — ${r.from.position}/${r.from.strength}@${r.from.confidence} (${r.from.rules_version || "unversioned"}) → ${r.to ? `${r.to.position}/${r.to.strength || "-"}@${r.to.confidence}` : "retired"} — ${r.reason}`);
         if (dry) continue;
         if (r.action === "rewrite") {
@@ -440,12 +444,19 @@ export async function rescoreStep(state, deps) {
     st.page_index = 0;
     st.page_after = null;
   }
+  const ratio = sideRatio(runCands);
+  st.run_candidates = ratio;
+  const PC = (T.candidates ||= { support: 0, oppose: 0, mixed: 0, other: 0 });
+  for (const k of ["support", "oppose", "mixed", "other"]) PC[k] = (PC[k] || 0) + ratio[k];
+  if (runCands.length) log(`locker-rescore: candidates this run — ${sideRatioText(ratio)}`);
   st.complete = st.pid_index >= pids.length && !st.pending_sync.length && !(CU && !CU.live_queued && sync && !dry && deps.livePids);
   // The catch-up is done once its pass completes: later passes recompute only touched politicians again.
   if (st.complete && CU && !dry) st.catch_up = { ...CU, recompute_all: false, completed_at: now().toISOString() };
   st.updated_at = now().toISOString();
   return st;
 }
+
+const countsRatio = (c) => { const clear = (c.support || 0) + (c.oppose || 0); return { support: c.support || 0, oppose: c.oppose || 0, mixed: c.mixed || 0, other: c.other || 0, oppose_share: clear ? Math.round(((c.oppose || 0) / clear) * 1000) / 1000 : null }; };
 
 /** One summary line for the run log. */
 export function rescoreSummaryLine(st) {
@@ -457,5 +468,7 @@ export function rescoreSummaryLine(st) {
     ` · skipped ${Object.entries(T.skipped).map(([k, n]) => `${k} ${n}`).join(", ") || "none"}` +
     (T.ownership ? ` · not own page retired: strong ${T.ownership.retired.strong}, weak ${T.ownership.retired.weak}, mention ${T.ownership.retired.mention}` +
       ` · site menu ${T.ownership.site_menu} · repeated ${T.ownership.repeated} · recomputed ${T.ownership.politicians_recomputed}` : "") +
+    (T.candidates ? ` · candidates this pass: ${sideRatioText(countsRatio(T.candidates))}` : "") +
+    (st.run_candidates ? ` · this run: support ${st.run_candidates.support}, oppose ${st.run_candidates.oppose}` : "") +
     (st.catch_up ? ` · ${st.catch_up.id}: ${st.catch_up.recompute_all ? "in progress" : "done"}, ${st.catch_up.recomputed || 0} politician(s) recomputed` : "");
 }
