@@ -445,6 +445,9 @@ export function buildLockerItem(candidate, raw, strength = lockerStrength(candid
     source_tier: sourceTierOf(raw),
     // Scored from a page filed under another topic (multi-topic pass).
     ...(candidate.page_topic && candidate.page_topic !== candidate.topic ? { page_topic: candidate.page_topic } : {}),
+    // Congressional Record floor remark the item was promoted from
+    // (crec-floor-promote.mjs): remark id, Record date, chamber, speaker, URL.
+    ...(raw?.floor_remark ? { floor_remark: raw.floor_remark } : {}),
     // Clear-position items (support / oppose) carry a full citation record.
     // Mentions ("no clear position" / "mixed" / low confidence) do not.
     ...(isClear(candidate.position) ? citationFields(candidate, raw, { link, source_type, date }) : {}),
