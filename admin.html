@@ -220,7 +220,8 @@
        document and a lock naming nothing is a lock nobody maintains. -->
   <style id="pdx-admin-gate-css">
     html:not(.pdx-admin) #database-expansion,
-    html:not(.pdx-admin) #politician-manager { display: none !important; }
+    html:not(.pdx-admin) #politician-manager,
+    html:not(.pdx-admin) #vr-health { display: none !important; }
   </style>
 
   <!-- ══ THE FLAG — ONE DECLARATION, READ THROUGH ONE MODULE ══════════════
@@ -1023,6 +1024,64 @@ Maria Lopez" class="w-full bg-navy-950 border-2 border-blue-500/20 rounded-xl p-
     </div>
   </section>
 
+  <!-- ═══════════════════ ADMIN: VOTING-RECORD ENGINE HEALTH ═══════════════════
+       Read-only view of the `health` section of GET /api/vr-ingest/status, served
+       to this page by /api/admin/vr-health with the curator's Firebase login (the
+       ingest bearer token never reaches the browser). Lives inside the admin
+       template like the two tools above, so it exists only for the curator; its
+       controller (/admin-vr-health.js) is inside it too and is fetched only when
+       the gate mounts the template.
+       ───────────────────────────────────────────────────────────────────────── -->
+  <section id="vr-health" class="py-14 md:py-20 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(8,18,28,0.92) 0%,rgba(5,8,20,0.95) 100%);">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center gap-2 bg-crimson-600/25 border border-crimson-500/50 rounded-full px-4 py-1.5 mb-4" style="box-shadow:0 0 18px rgba(220,38,38,0.35);">
+          <span aria-hidden="true">🔒</span>
+          <span class="font-condensed text-xs font-700 tracking-widest uppercase text-crimson-200">ADMIN: Voting-Record Engine Health</span>
+        </div>
+        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl tracking-wider mb-4">ENGINE <span class="text-crimson-400">HEALTH</span></h2>
+        <p class="text-steel-300 font-body max-w-2xl mx-auto leading-relaxed">
+          Failures, stale cursors and the nightly parity sample for the voting-record ingest and the executive-action (Federal Register) jobs.
+        </p>
+        <div class="mt-5">
+          <button type="button" id="vrh-refresh"
+            class="inline-flex items-center gap-2 bg-navy-800/80 hover:bg-navy-700/80 border border-gold-500/30 hover:border-gold-400/60 text-gold-300 hover:text-gold-200 font-condensed text-xs font-700 tracking-widest uppercase px-4 py-2 rounded-full transition-all">
+            <span aria-hidden="true">🔄</span> <span>Refresh</span>
+          </button>
+          <div id="vrh-meta" class="mt-2 font-condensed text-[10px] font-700 tracking-widest uppercase text-steel-500">Loading…</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+          <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Last successful runs</h4>
+          <div id="vrh-runs" class="text-sm text-steel-200 font-body">—</div>
+        </div>
+        <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+          <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Latest parity sample</h4>
+          <div id="vrh-parity-counts" class="text-sm text-steel-200 font-body">—</div>
+          <p class="mt-3 text-xs text-steel-400 font-body leading-relaxed">Parity mismatches are reported only. Nothing is corrected automatically: a difference can be a deliberate curation, so a person reviews each one.</p>
+        </div>
+      </div>
+
+      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 mb-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+        <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Current failures</h4>
+        <div id="vrh-failures" class="text-sm text-steel-200 font-body">—</div>
+      </div>
+
+      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 mb-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+        <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Parity results</h4>
+        <div id="vrh-parity" class="text-sm text-steel-200 font-body">—</div>
+      </div>
+
+      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+        <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Recent failure onsets</h4>
+        <div id="vrh-onsets" class="text-sm text-steel-200 font-body">—</div>
+      </div>
+    </div>
+    <script src="/admin-vr-health.js"></script>
+  </section>
+
   </template>
 
   </main>
@@ -1108,7 +1167,7 @@ Maria Lopez" class="w-full bg-navy-950 border-2 border-blue-500/20 rounded-xl p-
         // not leave the tools standing. REMOVED, not re-hidden: hidden admin
         // markup in a non-admin document is the defect, not the remedy.
         if (!adminMounted) return;
-        var ids = ['database-expansion', 'politician-manager'];
+        var ids = ['database-expansion', 'politician-manager', 'vr-health'];
         for (var i = 0; i < ids.length; i++) {
           var el = document.getElementById(ids[i]);
           if (el && el.parentNode) el.parentNode.removeChild(el);
@@ -1140,7 +1199,7 @@ Maria Lopez" class="w-full bg-navy-950 border-2 border-blue-500/20 rounded-xl p-
         // what paints that list on a first admin load.
         if (allowed) {
           mountAdminTools();
-          var sectionIds = ['database-expansion', 'politician-manager'];
+          var sectionIds = ['database-expansion', 'politician-manager', 'vr-health'];
           for (var s = 0; s < sectionIds.length; s++) {
             var section = document.getElementById(sectionIds[s]);
             if (section) section.style.display = '';

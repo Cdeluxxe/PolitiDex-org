@@ -23,13 +23,37 @@ import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { runExecFrPull, summaryLine } from "../lib/exec-fr-core.mjs";
 import { execFrRepo } from "../lib/exec-fr-db.js";
+import { checkHealth, recordRun } from "../lib/vr-health-run.js";
+import { HEALTH_STORE } from "../lib/vr-health.js";
 
 const STATE_STORE = "exec-fr-state";
 const STATE_KEY = "cursor-v1";
 const RAW_STORE = "exec-fr-raw";
 const REFRESH_DAYS = 60;
 
+// Failure visibility (vr-config / health/runs/exec-fr-cron + health/failures, see
+// netlify/lib/vr-health.ts). Bookkeeping around the pull only — it never changes
+// what the pull reads or writes, and a failure here is logged and ignored.
+async function recordHealth(rec: { at: string; ok: boolean; error?: string | null; errors?: string[]; complete?: boolean; cursorBefore?: string | null; cursorAfter?: string | null }) {
+  try {
+    const store = getStore(HEALTH_STORE) as any;
+    await recordRun(store, { job: "exec-fr-cron", ...rec });
+    await checkHealth({ store, execStateStore: getStore(STATE_STORE) as any });
+  } catch (e: any) {
+    console.log(`exec-fr: health record not saved — ${e?.message || e}`);
+  }
+}
+
 export default async (): Promise<void> => {
+  try {
+    await run();
+  } catch (e: any) {
+    await recordHealth({ at: new Date().toISOString(), ok: false, error: e?.message || String(e) });
+    throw e;
+  }
+};
+
+async function run(): Promise<void> {
   const startedAt = Date.now();
   if (process.env.EXEC_FR_DISABLED === "1") {
     console.log("exec-fr: disabled (EXEC_FR_DISABLED=1) — no-op.");
@@ -63,7 +87,11 @@ export default async (): Promise<void> => {
   }
   console.log(`${summaryLine(report)} since=${since} cursor=${next || "-"} complete=${report.complete}`);
   for (const err of report.errors.slice(0, 10)) console.log(`exec-fr: ERROR ${err}`);
-};
+  await recordHealth({
+    at: new Date().toISOString(), ok: true, errors: report.errors.slice(0, 10), complete: !!report.complete,
+    cursorBefore: cursor, cursorAfter: next || null,
+  });
+}
 
 export const config: Config = {
   schedule: "41 14 * * *",

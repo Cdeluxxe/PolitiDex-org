@@ -14,7 +14,13 @@
 // Routes (all under /api/vr-ingest):
 //   GET  /verify        integrity report (row counts + source/issue-key checks)
 //   GET  /status        the scheduled ingest's progress: per-chamber cursor, the
-//                       latest run summary, and recent run history (from Blobs)
+//                       latest run summary, and recent run history (from Blobs),
+//                       plus `health`: the current failure check (failed / missing
+//                       runs, stale cursors — netlify/lib/vr-health.ts) and the
+//                       latest nightly parity sample (vr-health-cron)
+//   POST /reingest      re-run ONE item through the insert-only load (creates what is
+//                       missing, never updates an existing row; no cursor is touched)
+//        body: { rollcall: "house:119:1:123" }  or  { bill: "H.R. 1234", congress?: 119 }
 //   POST /              run an ingest
 //        body: { congress?, chamber?: "house"|"senate", limit?, offset?, recent?, classifyIssues? }
 //   POST /backfill      run ONE pass of the roll-call backfill (older roll calls the
@@ -63,6 +69,8 @@ import {
   RUN_HISTORY_KEY,
   RUN_SUMMARY_KEY,
 } from "../lib/vr-ingest-cursor.js";
+import { healthSection } from "../lib/vr-health-run.js";
+import { parseRollcallRef, reingestBill, reingestRollcall } from "../lib/vr-reingest.js";
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -103,11 +111,33 @@ export default async (req: Request): Promise<Response> => {
         store.get(BACKFILL_STATE_KEY, { type: "json" }),
         store.get(BACKFILL_SUMMARY_KEY, { type: "json" }),
       ]);
+      // Current failures, recent onsets, latest parity sample, last successful runs.
+      const health = await healthSection({ store: store as any });
       const limit = Math.min(Math.max(Number(url.searchParams.get("history")) || 10, 0), 30);
       return json({
         state: state ?? null, latest: latest ?? null, history: Array.isArray(history) ? history.slice(0, limit) : [],
         backfill: { enabled: process.env.VR_BACKFILL_ENABLED === "1", state: backfillState ?? null, latest: backfillLatest ?? null },
+        health,
       });
+    }
+
+    if (method === "POST" && path === "/reingest") {
+      let body: any = {};
+      try { body = await req.json(); } catch { body = {}; }
+      const hasRoll = body.rollcall != null && String(body.rollcall).trim() !== "";
+      const hasBill = body.bill != null && String(body.bill).trim() !== "";
+      if (hasRoll === hasBill) return json({ error: "send exactly one of rollcall (\"house:119:1:123\") or bill (\"H.R. 1234\")" }, 400);
+      const deadline = Date.now() + Number(process.env.VR_INGEST_BUDGET_MS || 20000);
+      if (hasRoll) {
+        const ref = parseRollcallRef(body.rollcall);
+        if (!ref) return json({ error: "rollcall must look like \"house:119:1:123\" (chamber:congress:session:roll)" }, 400);
+        return json({ ran: true, insertOnly: true, ...(await reingestRollcall(ref, { deadline })) });
+      }
+      const congress = Number(body.congress || process.env.VR_INGEST_CONGRESS || 119);
+      if (!Number.isInteger(congress) || congress < 80 || congress > 200) return json({ error: "congress must be a Congress number, e.g. 119" }, 400);
+      const result = await reingestBill({ bill: String(body.bill), congress }, { deadline });
+      if (result.ok === false) return json({ error: result.error }, result.status);
+      return json({ ran: true, insertOnly: true, ...result });
     }
 
     if (method === "POST" && path === "/backfill") {
