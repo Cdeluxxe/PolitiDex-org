@@ -1771,9 +1771,10 @@
    scheduled OpenFEC engine's record — netlify/functions/fec-engine-cron.mts):
 
      chipMount(pid)       THE letterhead money chip. One chip only: the FEC
-                          raised total when the engine holds a record, or the
-                          words "No campaign money file on hand". Opens the
-                          Money stage.
+                          raised total when the engine holds a record; else the
+                          hand-reviewed file's raised total, labelled
+                          "Hand file"; else the words "No campaign money file
+                          on hand". Opens the Money stage.
      blockMount(pid, p)   "Money at a glance", at the top of the Money stage:
                           one short line each for
                             Raised / spent / cash on hand
@@ -2189,10 +2190,31 @@
   }
 
   // ── The chip ───────────────────────────────────────────────────────────────
-  function chipHtml(pid, fec) {
+  // The chip follows the glance's source order: the engine's FEC record,
+  // then (no engine record, or a failed engine read) the hand-reviewed file's
+  // raised total, then the always-on empty state. Never a $0.
+  function chipHand(pid) {
+    var h = null;
+    try { h = handRead(pid, null); } catch (e) { h = null; }
+    return h && h.totals && n(h.totals.raised) > 0 ? h.totals : null;
+  }
+  function chipStateOf(pid, fec) {
     var st = stateOf(fec);
+    if ((st === 'empty' || st === 'error') && chipHand(pid)) return 'hand';
+    return st;
+  }
+  function chipHtml(pid, fec) {
+    var st = chipStateOf(pid, fec);
     var fig, hi = '', label;
-    if (st === 'file') {
+    if (st === 'hand') {
+      var ht = chipHand(pid);
+      fig = money(ht.raised) + ' raised';
+      hi = 'Hand file';
+      label = 'Campaign money: raised ' + fullMoney(ht.raised) + (ht.cycle ? ' in the ' + ht.cycle + ' cycle' : '') +
+        ', from PolitiDex’s hand-reviewed file (' + ht.meta + '). ' +
+        (fec === 'error' ? 'The FEC engine file could not be loaded right now.' : 'The FEC engine holds no record for this person yet.') +
+        ' Opens Money at a glance.';
+    } else if (st === 'file') {
       fig = money(fec.totals.raised) + ' raised';
       hi = 'FEC ' + fec.cycle;
       label = 'Campaign money: raised ' + fullMoney(fec.totals.raised) + ' in the ' + fec.cycle + ' cycle' +
@@ -2263,7 +2285,7 @@
       var cp = chips[i].getAttribute('data-pdx-fec-chip');
       var cf = known(cp);
       var first = chips[i].firstChild;
-      if (first && first.getAttribute && first.getAttribute('data-pdx-mchip-state') === stateOf(cf)) continue;
+      if (first && first.getAttribute && first.getAttribute('data-pdx-mchip-state') === chipStateOf(cp, cf)) continue;
       chips[i].innerHTML = chipHtml(cp, cf);
     }
     var blocks = doc.querySelectorAll('[data-pdx-glance]');
@@ -2340,6 +2362,7 @@
     chipMount: chipMount,
     blockMount: blockMount,
     chipHtml: chipHtml,
+    chipStateOf: chipStateOf,
     glanceHtml: glanceHtml,
     lines: lines,
     fecLines: fecLines,

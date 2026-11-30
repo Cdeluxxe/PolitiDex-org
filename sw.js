@@ -12601,7 +12601,13 @@
 //   (finance-lane.js, ftm-data.js), so the shell moves; the precache list is
 //   unchanged.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v610';
+// v611 - THE MONEY CHIP FOLLOWS THE GLANCE. The letterhead money chip prefers
+//   the FEC engine's raised total, falls back to the hand-reviewed file's
+//   ("$X raised · Hand file"), and otherwise keeps "No campaign money file on
+//   hand". Precached file changed (finance-lane.js), so the shell moves; the
+//   precache list is unchanged.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v611';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

@@ -337,6 +337,25 @@ const AGL = AG.lines("test_person", rec, {}, null);
 ok(AGL.every((l) => !l.check), "both, agreeing: no confirmation lines");
 ok(strip(AG.glanceHtml("test_person", rec, {}, null)).includes("no differences in the figures both carry"), "both, agreeing: the block says the figures agree");
 
+// ── 6c. The chip: engine figure, hand fallback, neither ─────────────────────
+section("6c. chip: engine figure, hand fallback, neither");
+const CE = HG.chipHtml("test_person", rec);
+eq(strip(CE), "|💰|$2.68M raised|·|FEC 2026|", "chip, engine figure: the engine wins even with a hand figure on file");
+ok(/data-pdx-mchip-state="file"/.test(CE), "chip, engine figure: state file");
+const CH = HG.chipHtml("hand_person", null);
+eq(strip(CH), "|💰|$2.71M raised|·|Hand file|", "chip, hand fallback: the hand figure, labelled Hand file");
+ok(/data-pdx-mchip-state="hand"/.test(CH), "chip, hand fallback: state hand");
+ok(/aria-label="Campaign money: raised \$2,710,000 in the 2026 cycle, from PolitiDex’s hand-reviewed file \(FEC committee summary, 2026 cycle, reports through Sep 30, 2026\)\. The FEC engine holds no record for this person yet\./.test(CH), "chip, hand fallback: the accessible name says hand-reviewed and why");
+const CHE = HG.chipHtml("hand_person", "error");
+eq(strip(CHE), "|💰|$2.71M raised|·|Hand file|", "chip, failed engine read: the hand figure stands in");
+ok(/could not be loaded right now/.test(CHE), "chip, failed engine read: the accessible name says the engine read failed");
+eq(strip(HG.chipHtml("bucket_person", null)), "|💰|$8.6M raised|·|Hand file|", "chip, hand fallback: a hand filing's raised total");
+eq(strip(HG.chipHtml("nobody", null)), "|💰|No campaign money file on hand|", "chip, neither: the always-on empty state");
+ok(!/\$0\b/.test(strip(HG.chipHtml("nobody", null))), "chip, neither: never $0");
+const ZERO_HAND = glanceBox({ filing: { zero_person: { id: "zero_person", totalRaised: 0, topDonors: [], sectors: {}, funding: null, fecSummary: { receipts: 0, cycle: 2026 } } } });
+eq(strip(ZERO_HAND.chipHtml("zero_person", null)), "|💰|No campaign money file on hand|", "chip, a hand row with no raised total: empty state, not $0");
+eq(strip(HG.chipHtml("hand_person", undefined)), "|💰|Checking the FEC file…|", "chip, loading: still checking the FEC file");
+
 section("7. one chip, and the stage layout");
 const chip = G.chipHtml("test_person", rec);
 eq(strip(chip), "|💰|$2.68M raised|·|FEC 2026|", "the chip: FEC raised total and cycle");
@@ -374,7 +393,7 @@ const PCJ = R("person-coverage.js");
 ok(/querySelector\('\.pdxsp-stage-money \.pdx-money-full'\)/.test(PCJ), "Committee money is placed under Full breakdown");
 ok(!/FTM_FUNDING|FTM_FEC_SUMMARY|_FTM_BY_ID/.test(GLANCE_SRC.replace(/\/\*[\s\S]*?\*\//g, "")), "the glance reaches the hand file only through accessors, never the raw tables");
 const SW = R("sw.js");
-ok(/const CACHE_VERSION = 'v610';/.test(SW) && !SW.includes("money-glance"), "the shell moved; the precache list is unchanged");
+ok(/const CACHE_VERSION = 'v611';/.test(SW) && !SW.includes("money-glance"), "the shell moved; the precache list is unchanged");
 for (const doc of ["person.html", "index.html"]) ok(R(doc).includes('<script defer src="/finance-lane.js"></script>'), `${doc} loads the money lane that carries the glance`);
 ok(GLANCE_SRC.length > 5000 && GLANCE_SRC.startsWith("/*"), "the glance block is found inside finance-lane.js");
 
