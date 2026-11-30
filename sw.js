@@ -12636,7 +12636,14 @@
 //   file changed (finance-lane.js), so the shell moves; the precache list is
 //   unchanged.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v615';
+// v616 - GLANCE EXPANDERS. The Raised / spent, Lobbying and Outside groups
+//   lines of Money at a glance gain a "more" control (closed by default) that
+//   shows the detail the record already holds: top givers and spending
+//   categories, the top LD-2 clients, the top outside groups. No new fetch;
+//   the closed lines read as before. Precached file changed (finance-lane.js),
+//   so the shell moves; the precache list is unchanged.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v616';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

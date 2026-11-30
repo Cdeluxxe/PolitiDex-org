@@ -446,6 +446,58 @@ eq(noOG(OGL).map((l) => JSON.parse(l).key), ["totals", "from", "givers", "outsid
 eq(T.outside, OGL.find((l) => l.key === "outside").text, "the existing Outside line is unchanged");
 eq(OG.chipHtml("test_person", rec), G.chipHtml("test_person", rec), "outside groups: the chip is unchanged");
 
+// ── 6f. "more" expanders ────────────────────────────────────────────────────
+section("6f. more expanders");
+const MX = glanceBox({ tracker: { state: "accepted", amount: 1234567 }, imeu: { state: "notaligned" }, fd: { state: "file", kind: "FD", year: "2025", archive: "House Clerk" } });
+const LDA_REC = { v: 1, source: "LDA", pid: "test_person", cycle: "2025–26", reports: 7, amounts: true, asOf: "2026-11-30T05:00:00Z",
+  search: "https://lda.gov/filings/public/filing/search/?lobbyist_covered_position=Test",
+  clients: [
+    { name: "ALPHA CO", firm: "FIRM ONE", reports: 3, amount: 350000 }, { name: "BETA CO", firm: "", reports: 1, amount: null },
+    { name: "GAMMA CO", firm: "FIRM TWO", reports: 1, amount: 20000 }, { name: "DELTA CO", firm: "FIRM ONE", reports: 1, amount: 0 },
+    { name: "EPSILON CO", firm: "FIRM THREE", reports: 1, amount: 5000 }],
+  issues: [{ label: "Taxation", reports: 4 }] };
+MX._setKnown("test_person", rec, null, null, LDA_REC);
+const ML = MX.lines("test_person", rec, {});
+const MH = MX.glanceHtml("test_person", rec, {});
+const moreKeys = [...MH.matchAll(/data-pdx-glance-more="([^"]+)"/g)].map((m) => m[1]);
+eq(moreKeys, ["totals", "lobbying", "outsidegroups"], "the control appears on Raised / spent, Lobbying and Outside groups — and nowhere else");
+ok(!/<details class="pdx-glance-more"[^>]*\sopen/.test(MH), "collapsed by default");
+eq((MH.match(/<summary>more<\/summary>/g) || []).length, 3, "each control is a one-click “more”");
+const blockOf = (h, k) => { const m = new RegExp('<details class="pdx-glance-more" data-pdx-glance-more="' + k + '">([\\s\\S]*?)</details>').exec(h); return m ? m[1] : ""; };
+const itemsOf = (h) => [...h.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1].replace(/&amp;/g, "&").replace(/&quot;/g, '"'));
+const titlesOf = (h) => [...h.matchAll(/<div class="pdx-glance-more-h">([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+const whole = (v) => "$" + Math.round(v).toLocaleString("en-US");
+// Raised / spent: the stored top givers and spending categories, exactly.
+const mtb = blockOf(MH, "totals");
+eq(titlesOf(mtb), [`Raised — top ${rec.topCommittees.length} committee givers (FEC Schedule A)`, `Spent — top ${rec.spending.length} categories (FEC Schedule B)`], "totals: givers and spending categories, titled by source");
+eq(itemsOf(mtb), [
+  ...rec.topCommittees.map((c) => `${c.name} ${whole(c.amount)} (${c.gifts} gift${c.gifts === 1 ? "" : "s"})`),
+  ...rec.spending.map((c) => `${c.label} ${whole(c.amount)}`),
+], "totals: the items match the stored record, in its order");
+// Lobbying: the full stored client list.
+const mlb = blockOf(MH, "lobbying");
+eq(titlesOf(mlb), ["Top 5 clients (LD-2 reports)"], "lobbying: titled");
+eq(itemsOf(mlb), ["ALPHA CO (via FIRM ONE) — 3 reports, $350,000 reported", "BETA CO — 1 report", "GAMMA CO (via FIRM TWO) — 1 report, $20,000 reported", "DELTA CO (via FIRM ONE) — 1 report", "EPSILON CO (via FIRM THREE) — 1 report, $5,000 reported"], "lobbying: all five stored clients, as filed");
+// Outside groups: the full stored group list.
+const mob = blockOf(MH, "outsidegroups");
+eq(itemsOf(mob), rec.outside.groups.map((g) => `${g.name} ${MX.exactMoney(g.amount)} ${g.side === "oppose" ? "against" : "for"}`), "outside groups: the three stored groups, exact, with side");
+// The closed line is untouched: without the expander, every line renders as it did.
+const noMore = (h) => h.replace(/<details class="pdx-glance-more"[\s\S]*?<\/details>/g, "");
+const bare = ML.map((l) => { const c = { ...l }; c.more = undefined; return c; });
+eq(noMore(ML.map(MX.lineHtml).join("")), bare.map(MX.lineHtml).join(""), "collapsed, every line renders exactly as it does without detail");
+eq(ML.map((l) => [l.key, l.label, l.state, l.text, l.meta, l.href, l.check]), bare.map((l) => [l.key, l.label, l.state, l.text, l.meta, l.href, l.check]), "the closed wording, source and link of every line are unchanged");
+eq(ML.find((l) => l.key === "totals").text, T.totals, "totals: the closed line reads as before");
+eq(ML.find((l) => l.key === "lobbying").text, "7 reports · ALPHA CO · Taxation", "lobbying: the closed line reads as before");
+eq(ML.find((l) => l.key === "outsidegroups").text, og.text, "outside groups: the closed line reads as before");
+// Empty lines stay empty: no control.
+for (const [what, h] of [["no record", MX.glanceHtml("nobody", null, {})], ["loading", MX.glanceHtml("nobody2", undefined, {})], ["failed", MX.glanceHtml("nobody", "error", {})], ["zero", MX.glanceHtml("zeroish", zero, {})]]) {
+  ok(!/pdx-glance-more/.test(h), `${what}: no line shows the control`);
+}
+eq(MX.moreHtml({ key: "x", state: "none", more: [{ title: "t", items: ["a"] }] }), "", "a line without a file never shows the control");
+eq(MX.moreHtml({ key: "x", state: "file", more: [{ title: "t", items: [] }] }), "", "a file line with no stored detail shows no control");
+ok(!/pdx-glance-more/.test(HG.glanceHtml("hand_person", null, {})), "hand file: no control (the engine holds no detail)");
+ok(!/fetch\(/.test(MX.moreHtml.toString()), "opening it fetches nothing");
+
 section("7. one chip, and the stage layout");
 const chip = G.chipHtml("test_person", rec);
 eq(strip(chip), "|💰|$2.68M raised|·|FEC 2026|", "the chip: FEC raised total and cycle");
@@ -483,7 +535,7 @@ const PCJ = R("person-coverage.js");
 ok(/querySelector\('\.pdxsp-stage-money \.pdx-money-full'\)/.test(PCJ), "Committee money is placed under Full breakdown");
 ok(!/FTM_FUNDING|FTM_FEC_SUMMARY|_FTM_BY_ID/.test(GLANCE_SRC.replace(/\/\*[\s\S]*?\*\//g, "")), "the glance reaches the hand file only through accessors, never the raw tables");
 const SW = R("sw.js");
-ok(/const CACHE_VERSION = 'v615';/.test(SW) && !SW.includes("money-glance"), "the shell moved; the precache list is unchanged");
+ok(/const CACHE_VERSION = 'v616';/.test(SW) && !SW.includes("money-glance"), "the shell moved; the precache list is unchanged");
 for (const doc of ["person.html", "index.html"]) ok(R(doc).includes('<script defer src="/finance-lane.js"></script>'), `${doc} loads the money lane that carries the glance`);
 ok(GLANCE_SRC.length > 5000 && GLANCE_SRC.startsWith("/*"), "the glance block is found inside finance-lane.js");
 

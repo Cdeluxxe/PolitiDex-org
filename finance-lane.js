@@ -1908,8 +1908,19 @@
     var filed = 'FEC candidate totals, ' + cyc + ' cycle' + (through ? ', reports through ' + through : '');
     var out = [];
     var t = fec.totals;
-    out.push({ key: 'totals', label: 'Raised / spent / cash on hand', state: 'file', href: httpUrl(S.candidate), meta: filed,
-      text: 'Raised ' + money(t.raised) + ' · Spent ' + money(t.spent) + ' · Cash on hand ' + money(t.cashOnHand) });
+    var totalsLine = { key: 'totals', label: 'Raised / spent / cash on hand', state: 'file', href: httpUrl(S.candidate), meta: filed,
+      text: 'Raised ' + money(t.raised) + ' · Spent ' + money(t.spent) + ' · Cash on hand ' + money(t.cashOnHand) };
+    // Expander: the engine's stored top givers (Schedule A) and spending
+    // categories (Schedule B), up to five each, as the record holds them.
+    var moreT = [];
+    var tc = (fec.topCommittees || []).filter(function (c) { return c && c.name; }).slice(0, 5);
+    if (tc.length) moreT.push({ title: 'Raised — top ' + tc.length + ' committee givers (FEC Schedule A)',
+      items: tc.map(function (c) { return c.name + ' ' + fullMoney(c.amount) + (n(c.gifts) ? ' (' + n(c.gifts) + ' gift' + (n(c.gifts) === 1 ? '' : 's') + ')' : ''); }) });
+    var sc = (fec.spending || []).filter(function (c) { return c && c.label; }).slice(0, 5);
+    if (sc.length) moreT.push({ title: 'Spent — top ' + sc.length + ' categories (FEC Schedule B)',
+      items: sc.map(function (c) { return c.label + ' ' + fullMoney(c.amount); }) });
+    if (moreT.length) totalsLine.more = moreT;
+    out.push(totalsLine);
 
     var fr = t.from || {};
     var anyFrom = n(fr.individuals) || n(fr.pacs) || n(fr.party) || n(fr.self) || n(fr.selfLoans);
@@ -2132,7 +2143,10 @@
       (clients.length ? ' · top clients: ' + clients.map(function (c) { return clientText(c, withAmount); }).join('; ') : '') +
       (issues.length ? ' · issues most often listed: ' + issues.slice(0, 3).map(function (i) { return i.label + ' (' + n(i.reports) + ')'; }).join(', ') : '') +
       (withAmount ? ' · amounts are what each report lists as lobbying income or spending for that client, not money to the member' : '');
-    return { key: 'lobbying', label: 'Lobbying', state: 'file', href: href, text: text, meta: meta };
+    var ln = { key: 'lobbying', label: 'Lobbying', state: 'file', href: href, text: text, meta: meta };
+    if (clients.length) ln.more = [{ title: 'Top ' + clients.length + ' client' + (clients.length === 1 ? '' : 's') + ' (LD-2 reports)',
+      items: clients.map(function (c) { return clientText(c, withAmount); }) }];
+    return ln;
   }
 
   // ── Outside groups (FEC independent expenditures) ──────────────────────────
@@ -2168,7 +2182,10 @@
     var gText = function (g, full) { return (full ? g.name : shortName(g.name)) + ' ' + exactMoney(g.amount) + ' ' + sideWord(g.side); };
     var text = exactMoney(o.support) + ' for · ' + exactMoney(o.oppose) + ' against' + (gs[0] ? ' · ' + gText(gs[0]) : '');
     var meta = base + (gs.length ? ' · top ' + (gs.length === 1 ? 'group' : 'groups') + ': ' + gs.map(function (g) { return gText(g, true); }).join('; ') : '');
-    return { key: k, label: label, state: 'file', href: href, text: text, meta: meta };
+    var gl = { key: k, label: label, state: 'file', href: href, text: text, meta: meta };
+    if (gs.length) gl.more = [{ title: 'Top ' + gs.length + ' outside group' + (gs.length === 1 ? '' : 's') + ' (FEC Schedule E)',
+      items: gs.map(function (g) { return gText(g, true); }) }];
+    return gl;
   }
 
   // ── The hand-reviewed file ────────────────────────────────────────────────
@@ -2351,7 +2368,19 @@
         ? '<a href="' + esc(l.href) + '" target="_blank" rel="noopener noreferrer">' + esc(l.meta) + '</a>'
         : esc(l.meta)) + '</span>' : '') +
       (l.check ? '<span class="pdx-glance-check" data-pdx-glance-check="' + esc(l.key) + '">' + esc(l.check) + '</span>' : '') +
+      moreHtml(l) +
       '</li>';
+  }
+  // The "more" expander: a native <details>, closed by default, only on a line
+  // with a file and stored detail. Opening it fetches nothing.
+  function moreHtml(l) {
+    var m = l && l.state === 'file' && Array.isArray(l.more) ? l.more.filter(function (g) { return g && g.items && g.items.length; }) : [];
+    if (!m.length) return '';
+    return '<details class="pdx-glance-more" data-pdx-glance-more="' + esc(l.key) + '"><summary>more</summary>' +
+      m.map(function (g) {
+        return '<div class="pdx-glance-more-h">' + esc(g.title) + '</div><ol class="pdx-glance-more-list">' +
+          g.items.map(function (it) { return '<li>' + esc(it) + '</li>'; }).join('') + '</ol>';
+      }).join('') + '</details>';
   }
 
   function stateOf(fec) { return fec === undefined ? 'loading' : fec === 'error' ? 'error' : isRecord(fec) ? 'file' : 'empty'; }
@@ -2532,6 +2561,12 @@
       '.pdx-glance-list+.pdx-glance-note{margin:0.45rem 0 0;}' +
       '.pdx-glance-src a:hover,.pdx-glance-src a:focus-visible{text-decoration:underline;}' +
       '@media (max-width:480px){.pdx-glance-row{grid-template-columns:1fr;}.pdx-glance-src,.pdx-glance-check{grid-column:1;}}' +
+      '.pdx-glance-more{grid-column:2;font-size:0.74rem;color:#c9d8f2;}' +
+      '.pdx-glance-more>summary{cursor:pointer;color:#9fdbff;font-size:0.7rem;width:max-content;}' +
+      '.pdx-glance-more>summary:focus-visible{outline:2px solid #9fdbff;outline-offset:2px;}' +
+      '.pdx-glance-more-h{margin:0.3rem 0 0.1rem;color:#8ea3c4;font-size:0.7rem;}' +
+      '.pdx-glance-more-list{margin:0;padding-left:1.2rem;}' +
+      '@media (max-width:480px){.pdx-glance-more{grid-column:1;}}' +
       '.pdx-money-full{margin:0.4rem 0 0;}' +
       '.pdx-money-full>summary{cursor:pointer;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;color:#9fdbff;padding:0.35rem 0;}';
     (doc.head || doc.documentElement).appendChild(st);
@@ -2569,6 +2604,8 @@
     isLobbyingRecord: isLobbyingRecord,
     outsideGroupsLine: outsideGroupsLine,
     exactMoney: exactMoney,
+    lineHtml: lineHtml,
+    moreHtml: moreHtml,
     PTR_AS_OF: PTR_AS_OF,
     modeOf: modeOf,
     isRecord: isRecord,
