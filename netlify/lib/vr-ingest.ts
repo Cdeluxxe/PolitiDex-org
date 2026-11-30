@@ -251,7 +251,7 @@ export async function listAllRollcalls(opts: {
 }
 
 // One list row + its members read → a RawVote (null when it cannot be normalized).
-function buildHouseRawVote(row: any, container: Record<string, any> | null, chamber: string): RawVote | null {
+export function buildHouseRawVote(row: any, container: Record<string, any> | null, chamber: string): RawVote | null {
   const c = container || {};
   const members: any[] = Array.isArray(c?.results) ? c.results : [];
   const { results: _drop, ...rest } = c as Record<string, any>;

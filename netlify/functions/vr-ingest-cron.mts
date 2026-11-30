@@ -43,12 +43,17 @@
 // of truth for how a member voted) are corrected to match it, and the affected
 // members' packs are refreshed. Cells with an approved correction overlay are
 // left alone. See netlify/lib/vr-vote-source.ts.
+//
+// HEALTH. After each run (or when it throws) a run record is written to
+// vr-config / health/runs/vr-ingest-cron and health/failures is refreshed (see
+// netlify/lib/vr-health.ts). This is bookkeeping only; the ingest is unchanged.
 
 import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { runIncrementalIngest } from "../lib/vr-ingest.js";
 import { reconcileAndRefresh } from "../lib/vr-reconcile.js";
 import { runCron, type CronDeps } from "../lib/vr-ingest-run.js";
+import { checkHealth, recordRun } from "../lib/vr-health-run.js";
 
 async function reconcile(): Promise<any> {
   if (process.env.VR_RECONCILE_DISABLED === "1") return { skipped: "VR_RECONCILE_DISABLED=1" };
@@ -65,16 +70,27 @@ export default async (): Promise<Response> => {
   try { store = getStore("vr-config") as unknown as CronDeps["store"]; }
   catch (e: any) { console.warn("vr-ingest-cron: vr-config store unavailable — cursor cannot be saved", e?.message || e); }
 
-  const summary = await runCron({
-    store,
-    ingest: runIncrementalIngest,
-    reconcile,
-    hasKey: !!process.env.CONGRESS_GOV_API_KEY,
-    congress: Number(process.env.VR_INGEST_CONGRESS || 119),
-    limit: Number(process.env.VR_INGEST_LIMIT || 40),
-    budgetMs: Number(process.env.VR_INGEST_BUDGET_MS || 20000),
-  });
+  let summary: Awaited<ReturnType<typeof runCron>>;
+  try {
+    summary = await runCron({
+      store,
+      ingest: runIncrementalIngest,
+      reconcile,
+      hasKey: !!process.env.CONGRESS_GOV_API_KEY,
+      congress: Number(process.env.VR_INGEST_CONGRESS || 119),
+      limit: Number(process.env.VR_INGEST_LIMIT || 40),
+      budgetMs: Number(process.env.VR_INGEST_BUDGET_MS || 20000),
+    });
+  } catch (e: any) {
+    // Failure visibility only: record the throw, refresh health/failures, rethrow.
+    await recordRun(store as any, { job: "vr-ingest-cron", at: new Date().toISOString(), ok: false, error: e?.message || String(e) });
+    try { await checkHealth({ store: store as any }); } catch { /* best effort */ }
+    throw e;
+  }
   console.log("vr-ingest-cron:", JSON.stringify(summary));
+  // Failure visibility (vr-config / health/*): never affects the run above.
+  await recordRun(store as any, { job: "vr-ingest-cron", at: summary.finishedAt, ok: true });
+  try { await checkHealth({ store: store as any }); } catch (e: any) { console.warn("vr-ingest-cron: health check failed", e?.message || e); }
   return new Response(JSON.stringify(summary), {
     status: 200,
     headers: { "content-type": "application/json" },
