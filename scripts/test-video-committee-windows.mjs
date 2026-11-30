@@ -192,7 +192,9 @@ await t("a committee item is named for the committee (not the member's own chann
 console.log(" 2 · long videos scored in time windows");
 const FILL = ["Thank you, Mr. Chairman, for holding this session today.", "I want to welcome our witnesses to the committee.", "The witness has been very generous with her time this morning.", "I appreciate the work of the staff on both sides.", "Let me ask about the timeline for the agency's report.", "When will the committee receive the final documents?", "I look forward to working with my colleagues on this.", "We will have more questions for the record."];
 const SUPPORT = "I will fight to lower prices for working families in my district.";
-const NOTE = "Some people want to repeal the child tax credit.";
+// The counter-note is the speaker's own (R22c: "Some people want to repeal …" is
+// someone else's view, zero weight, so it would not be a counter-note at all).
+const NOTE = "I want to repeal the child tax credit.";
 const docOf = (parts) => ({ status: "ok", time_format: "seconds", segments: parts.map(([t, text, own = true]) => ({ t, text, own })) });
 function longParts({ fill = 44, step = 20, extra = [] } = {}) {
   const p = [[10, SUPPORT]];

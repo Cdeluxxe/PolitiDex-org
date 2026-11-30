@@ -250,6 +250,18 @@
 //         (e) R14 reads procedural opposition to a named measure in the lead
 //             ("rise today in opposition to", "led the opposition to", a veto,
 //             "returning … without my approval") as a vote against it.
+//   R22 Oppose polarity (2026-11-30, rules version unchanged like R21) — see the
+//       R22 block above classify:
+//         (a) a plain opposition verb aimed at the issue's own goal ("I oppose
+//             universal child care", "voted against the infrastructure package",
+//             "will not support more spending on infrastructure") is oppose, not
+//             a down-verb support read or a mention (opposedObject);
+//         (b) a plain opposition verb right before a noun-led read turns it
+//             around ("vote against the stock trading ban") (opposeDirect);
+//         (c) political / advocacy groups as the subject ("The radical left
+//             wants to …") and "Critics say we must …" are someone else's view;
+//         (d) "fight every attempt to <harm>" is a counter verb.
+//       Both (a) and (b) need a plain own-voice clause (plainOwnClause).
 //
 
 // Calibration: the ground truth (0.85) rests on first-party campaign pages
@@ -496,6 +508,17 @@ const OPPONENT_FRAMING = /\b(?:my|our|his|her|their)\s+(?:\w+\s+)?opponents?\b|\
 const THIRD_PARTY_PRONOUN = /\b(they|they're|they’re|they've|they’ve|they'll|they’ll)\b/gi;
 const THIRD_PARTY_GROUP = /\b(corporations?|corporate (?:landlords|interests|executives|giants|America)|companies|retailers?|billionaires?|millionaires?|the (?:wealthy|rich)|lobbyists?|special interests|donors?|insurers?|insurance companies|landlords?|banks?|Wall Street|big (?:pharma|food|oil|tech|retailers?|banks?|insurance)|(?:drug|oil|tech|credit card) (?:companies|makers|giants)|monopolies|middlemen|PBMs?)(?=\s+(?:\w+ly\s+)?(?:are|is|was|were|have|has|had|will|would|can|could|keep|keeps|kept|use|uses|used|lobby|lobbies|lobbied|charge|charges|raise|raises|raised|jack|jacks|hike|hikes|hiked|set|sets|want|wants|get|gets|pay|pays|paid|make|makes|made|buy|buys|bought|refuse|refuses|try|tries|tried|continue|continues|rip|rips|profit|profits|gouge|gouges|squeeze|squeezes)\b)/gi;
 const ACCORDING_TO = /\baccording to\b(?!\s+(?:me|my|our|us)\b)/gi;
+// R22(c) (2026-11-30): political and advocacy groups as the subject of a want /
+// say / push verb ("The radical left wants to …", "Liberals keep pushing to …",
+// "Supporters of the bill say it will …", "Washington bureaucrats want to …"),
+// or right before the read ("Activists demand we expand …" is theirs, not ours —
+// see REPORTED_WE). Lower-case or capitalised; "some of us" is never a group.
+const POLITICAL_GROUP = String.raw`(?:critics|activists|advocates|supporters|backers|proponents|liberals|conservatives|progressives|socialists|leftists|the (?:radical |far[- ]|extreme )?(?:left|right)|bureaucrats|(?:career )?politicians|elites|insiders|the establishment|extremists|(?:some|many|other) (?:people|folks|lawmakers|politicians|members)|others|experts|pundits|skeptics|naysayers|detractors)`;
+const GROUP_VERB = String.raw`(?:want(?:s|ed)?|say|says|said|claim(?:s|ed)?|argu(?:e|es|ed)|insist(?:s|ed)?|demand(?:s|ed)?|believ(?:e|es|ed)|think|thinks|thought|push(?:es|ed)?|keep(?:s)?|kept|propos(?:e|es|ed)|plan(?:s|ned)?|call(?:s|ed)? (?:for|on)|urg(?:e|es|ed)|tr(?:y|ies|ied)|would|will|are|is|were|have|has)`;
+const POLITICAL_GROUP_SUBJECT = new RegExp(String.raw`\b${POLITICAL_GROUP}\b(?:\s+(?!(?:us|you)\b)(?:of|in|on|from|at)\s+(?:the\s+)?[\w'’-]+(?:\s+[\w'’-]+)?)?(?:\s+\w+ly)?(?=\s+${GROUP_VERB}\b|\s*$)`, "gi");
+// "Critics say we must …", "Activists demand we …", "Many people believe we should …":
+// the first person sits inside someone else's claim.
+const REPORTED_WE = new RegExp(String.raw`\b${POLITICAL_GROUP}\b(?:\s+[\w'’-]+){0,3}?\s+(?:say|says|said|claim(?:s|ed)?|argu(?:e|es|ed)|insist(?:s|ed)?|demand(?:s|ed)?|believ(?:e|es|ed)|think|thinks|thought|tell us|told us|want us to)\s+(?:that\s+)?$`, "i");
 // phase9-v1: reporting and decision verbs ("Donald Trump claimed …", "the
 // Supreme Court overturned …", "Elon Musk dismantles …") name an actor too.
 const ACTION_VERB = "(?:has|have|had|is|are|was|were|will|would|wants?|voted|votes|promised|promises|refused|refuses|refuse|tried|tries|blocked|blocks|keeps?|kept|used|uses|took|takes|plans?|planned|pushed|pushes|passed|signed|lowered|cut|raised|raises|raise|claim(?:s|ed)?|said|says|insist(?:s|ed)?|argu(?:es|ed)|announc(?:es|ed)|overturn(?:s|ed)|ruled|rules|eliminat(?:es|ed)|bann?(?:s|ed)|dismantl(?:es|ed)|slash(?:es|ed)|gutt?(?:s|ed)|threaten(?:s|ed)|propos(?:es|ed)|reinstat(?:es|ed)|order(?:s|ed)|decid(?:es|ed)|issu(?:es|ed)|moved?|moves|end(?:s|ed)|determin(?:es|ed)|found|finds|conclud(?:es|ed)|estimat(?:es|ed)|warn(?:s|ed)|report(?:s|ed)|releas(?:es|ed)|expand(?:s|ed)|finaliz(?:es|ed)|mandat(?:es|ed))";
@@ -599,7 +622,13 @@ export function actorFor(prefix, politicianId) {
   const push = (kind, m, end = m.index + m[0].length) => m && hits.push({ kind, end, text: m[0] });
   let m;
   FIRST_PERSON_SUBJECT.lastIndex = 0;
-  while ((m = FIRST_PERSON_SUBJECT.exec(prefix))) push("self", m);
+  while ((m = FIRST_PERSON_SUBJECT.exec(prefix))) {
+    // R22(c): "Critics say we must …" — the first person is inside their claim.
+    if (REPORTED_WE.test(prefix.slice(0, m.index))) push("third", m);
+    else push("self", m);
+  }
+  POLITICAL_GROUP_SUBJECT.lastIndex = 0;
+  while ((m = POLITICAL_GROUP_SUBJECT.exec(prefix))) push("third", m);
   SECOND_PERSON_ACTOR.lastIndex = 0;
   while ((m = SECOND_PERSON_ACTOR.exec(prefix))) push("opponent", m);
   OTHER_INSTRUMENT.lastIndex = 0;
@@ -897,7 +926,8 @@ function participleSubject(prefix, match, politicianId) {
 //     paraphrase, not the politician's own words: zero weight.
 const NEG_STRIP = /(?:\b(?:not|never|no longer|cannot|nor)\b|\b\w+n['’]t\b)/gi;
 const NEG_TAIL = /(?:\b(?:not|never|no longer|cannot|nor|refus(?:e|es|ed|ing) to|declin(?:e|es|ed|ing) to)\b|n['’]t\b)(?:\s+[\w'’-]+){0,3}\s*$/i;
-const COUNTER_OP = String.raw`(?:oppos(?:e|es|ed|ing)|block(?:s|ed|ing)?|stop(?:s|ped|ping)?|fight(?:s|ing)? (?:back )?against|fought (?:back )?against|reject(?:s|ed|ing)?|rescind(?:s|ed|ing)?|overturn(?:s|ed|ing)?|revers(?:e|es|ed|ing)|undo(?:es|ing)?|undid|prevent(?:s|ed|ing)?|condemn(?:s|ed|ing)?|slam(?:s|med|ming)?|blast(?:s|ed|ing)?|denounc(?:e|es|ed|ing)|challeng(?:e|es|ed|ing)|resist(?:s|ed|ing)?|push(?:es|ed|ing)? back (?:on|against)|stand(?:s|ing)? against|stood against|vot(?:e|es|ed|ing) against|disturbed by|alarmed by|outraged by|withdraw(?:s|n|ing)?|repeal(?:s|ed|ing)?|end(?:s|ed|ing)?|protect\w{0,3} [\w'’ -]{1,40}? (?:from|against)|sound(?:s|ed|ing)? the alarm (?:on|about|over)|rais(?:e|es|ed|ing) (?:serious |grave )?(?:concerns?|alarm) (?:about|over|with)|warn(?:s|ed|ing)? against|speak(?:s|ing)? out against|spoke out against|criticiz(?:e|es|ed|ing)|decr(?:y|ies|ied|ying))`;
+// R22 (2026-11-30): "fight every attempt to privatize …" — a bare fight aimed at someone's effort is a counter verb.
+const COUNTER_OP = String.raw`(?:(?:fight(?:s|ing)?|fought)(?= (?:any|all|every|each|these|those|this|the|their|his|her|its) (?:[\w'’-]+ )?(?:efforts?|attempts?|plans?|push(?:es)?|bids?|schemes?|moves?|proposals?)\b)|oppos(?:e|es|ed|ing)|block(?:s|ed|ing)?|stop(?:s|ped|ping)?|fight(?:s|ing)? (?:back )?against|fought (?:back )?against|reject(?:s|ed|ing)?|rescind(?:s|ed|ing)?|overturn(?:s|ed|ing)?|revers(?:e|es|ed|ing)|undo(?:es|ing)?|undid|prevent(?:s|ed|ing)?|condemn(?:s|ed|ing)?|slam(?:s|med|ming)?|blast(?:s|ed|ing)?|denounc(?:e|es|ed|ing)|challeng(?:e|es|ed|ing)|resist(?:s|ed|ing)?|push(?:es|ed|ing)? back (?:on|against)|stand(?:s|ing)? against|stood against|vot(?:e|es|ed|ing) against|disturbed by|alarmed by|outraged by|withdraw(?:s|n|ing)?|repeal(?:s|ed|ing)?|end(?:s|ed|ing)?|protect\w{0,3} [\w'’ -]{1,40}? (?:from|against)|sound(?:s|ed|ing)? the alarm (?:on|about|over)|rais(?:e|es|ed|ing) (?:serious |grave )?(?:concerns?|alarm) (?:about|over|with)|warn(?:s|ed|ing)? against|speak(?:s|ing)? out against|spoke out against|criticiz(?:e|es|ed|ing)|decr(?:y|ies|ied|ying))`;
 const BRIDGE = String.raw`(?:efforts?|attempts?|practices?|plans?|push(?:es)?|bids?|schemes?|mission|moves?|decisions?|proposals?|polic(?:y|ies)|rules?|regulations?|orders?|bans?|agenda|threats?|actions?|directives?|memo(?:randum)?|guidance|rulings?|legislation|bills?|measures?)`;
 // Between the counter verb and the bridge noun: no clause break and no verb of
 // support ("oppose X and support efforts to protect …" is not a counter-frame).
@@ -1109,6 +1139,86 @@ export function criticizedObject(sentence, r) {
   }
   return null;
 }
+// ── R22 OPPOSE POLARITY (2026-11-30) ────────────────────────────────────────
+// The vocabulary gives the support side far more explicit forms than the oppose
+// side: 61 of the 132 poled keys define no oppose fragment at all, and the
+// down-verb list (cut / end / stop …) also holds the plain opposition verbs
+// (oppose / reject / vote against / fight against), so "I oppose universal
+// child care" read as SUPPORT (a down verb aimed at a child-care object).
+// Two general forms now read as oppose, in the speaker's own voice only:
+//   (a) a plain opposition verb aimed squarely at the thing the issue's own
+//       position wants kept or expanded (the objects of its pro verbs,
+//       `objSupport`), through determiners / plain modifiers, an optional pro
+//       gerund ("oppose building more affordable housing") or a funding noun
+//       ("vote against federal funding for Head Start"), optionally followed by
+//       an instrument noun ("the infrastructure bill"), and ending the clause.
+//       "I oppose Medicaid cuts" / "fight against child care costs" do not
+//       qualify (the object does not end the clause), nor does a harm noun in
+//       the gap ("oppose the elimination of Head Start") — those keep their
+//       existing reads. A negated opposition verb is a mention as before.
+//   (b) a plain opposition verb right before a noun-led read ("vote against the
+//       stock trading ban", "am against limits on super PACs") turns it around,
+//       as a counter verb already did before a gerund or a cut / ban noun.
+// Polarity-frame keys keep their frames (R19); the two core topics have no
+// objSupport and read exactly as before.
+const OPP_PLAIN = String.raw`oppos(?:e|es|ed)|reject(?:s|ed)?|vot(?:e|es|ed) against|stand(?:s)? against|stood against|fight(?:s)? against|fought against|speak(?:s)? out against|spoke out against|(?:am|are|is|was|were|remain|remains)\s+(?:(?:firmly|strongly|adamantly|staunchly|completely|absolutely|still|always)\s+)?(?:opposed to|against)`;
+const OPP_NOT_SUPPORT = String.raw`(?:will|would|can|could|do|does|did)\s+not\s+support|(?:won|don|doesn|didn|can)['’]t\s+support|cannot\s+support|refus(?:e|es|ed)\s+to\s+support`;
+const OPP_GAP_WORD = String.raw`(?:the|a|an|any|this|that|these|those|his|her|their|its|your|so-called|proposed|new|more|further|additional|expanded|massive|federal|government|government-run|taxpayer-funded|state|national|radical|socialist|partisan|universal|mandatory|[A-Z][\w-]*['’]s)`;
+const OPP_GERUND = String.raw`(?:(?:building|expanding|funding|creating|subsidizing|passing|increasing|extending|mandating|investing in|spending (?:more )?on|bringing back|reinstating|making)|(?:push(?:es)?|efforts?|attempts?|plans?|proposals?|bids?|schemes?|calls?|moves?)\s+to\s+(?:expand|fund|create|build|pass|increase|extend|mandate|make|provide|guarantee|subsidize|establish|bring back|reinstate|invest in))`;
+const OPP_FUNDING = String.raw`(?:funding|spending|money|subsidies|subsidy|handouts?|expansion|investments?|mandates?|programs?|takeover|dollars)\s+(?:for|on|of|in|to)`;
+const OPP_INSTRUMENT = String.raw`(?:bills?|packages?|plans?|programs?|proposals?|legislation|funding|spending|subsidies|subsidy|mandates?|expansions?|schemes?|agenda|initiatives?|amendments?|deals?|laws?|polic(?:y|ies)|money|dollars|handouts?|giveaways?|boondoggles?|takeover)`;
+const OPP_CLAUSE_END = String.raw`(?=\s*(?:[.,;:!?—–)”"]|$)|\s+(?:and|but|because|which|that|as|so|since|when|while|if|unless|at|by|with|without|in|for|from|until)\b)`;
+const OPPOSED_OBJECT_RES = new WeakMap();
+function opposedObjectRe(r) {
+  if (!r.objSupport) return null;
+  let re = OPPOSED_OBJECT_RES.get(r);
+  if (re === undefined) {
+    re = new RegExp(String.raw`\b(${OPP_PLAIN}|${OPP_NOT_SUPPORT})\s+(?:${OPP_GAP_WORD}\s+){0,3}(?:${OPP_GERUND}\s+(?:${OPP_GAP_WORD}\s+){0,3})?(?:${OPP_FUNDING}\s+(?:${OPP_GAP_WORD}\s+){0,3})?(?:${r.objSupport.source})(?:\s+${OPP_INSTRUMENT})?${OPP_CLAUSE_END}`, "i");
+    OPPOSED_OBJECT_RES.set(r, re);
+  }
+  return re;
+}
+/** R22(a): a plain opposition verb aimed at the issue's own goal → the match (oppose), or null. */
+export function opposedObject(sentence, r) {
+  const re = opposedObjectRe(r);
+  if (!re) return null;
+  const g = asGlobal(re);
+  g.lastIndex = 0;
+  let m;
+  while ((m = g.exec(sentence))) {
+    // The verb inside a bill's name is a title, not an action.
+    if (!IN_TITLE.test(m[0])) return m;
+    g.lastIndex = m.index + 1;
+  }
+  return null;
+}
+// R22(b): a plain opposition verb right before a noun-led read (no verb, pronoun or clause word between).
+const OPP_DIRECT = new RegExp(String.raw`\b(${OPP_PLAIN})\s+(?:(?!(?:and|but|or|so|then|that|which|who|to|I|we|you|they|he|she|it|us|them|me|not|never)\b)[\w'’$-]+\s+){0,3}$`, "i");
+// A base or finite verb after it ("… against hate, protect …") is a new predicate, not its object.
+const VERB_LED = /^(?!\w+(?:ing|ed|ions?|ments?|ance|ence)\b)(?:protect|defend|support|expand|fund|secur|keep|build|pass|restor|save|rais|lower|reduc|repeal|eliminat|fix|make|bring|creat|increas|invest|strengthen|improv|help|hold|put|giv|deliver|guarantee|requir|enforc|back|champion|fight|fought|stand|vot|oppos|reject)\w*\b/i;
+export function opposeDirect(prefix, match) {
+  if (VERB_LED.test(match)) return null;
+  const d = OPP_DIRECT.exec(prefix);
+  if (!d || IN_TITLE.test(prefix.slice(d.index)) || NEGATED_OP.test(prefix.slice(0, d.index))) return null;
+  return { opStart: d.index, via: d[1] };
+}
+
+// R22 reads only a plain statement by the speaker: the clause before the verb
+// names them (first person or their own name, or nothing at all on a bare
+// line), and is not a condition ("If we do not support …") or a relative
+// clause about other people ("those who oppose …").
+const OPP_CONDITION = /\b(?:if|unless|whether|without|until)\b[^,;:]*$/i;
+const OPP_RELATIVE = /\b(?:who|whom|whoever|which|that)\s+(?:[\w'’-]+\s+){0,2}$/i;
+export function plainOwnClause(prefix, politicianId = null) {
+  if (OPP_CONDITION.test(prefix) || OPP_RELATIVE.test(prefix)) return false;
+  if (!prefix.trim()) return true;
+  const clause = prefix.slice(Math.max(prefix.lastIndexOf(","), prefix.lastIndexOf(";"), prefix.lastIndexOf(":"), prefix.lastIndexOf(" but "), prefix.lastIndexOf("—"), prefix.lastIndexOf("–")) + 1);
+  FIRST_PERSON_SUBJECT.lastIndex = 0;
+  if (FIRST_PERSON_SUBJECT.test(clause)) return true;
+  const selfName = selfNamePattern(politicianId);
+  return !!selfName && (selfName.lastIndex = 0, selfName.test(clause));
+}
+
 /** polarity-v1: does the topic's veto for `side` (vetoSupport / vetoOppose) cover this sentence? */
 const polarityVeto = (r, side, sentence) => !!(side === "support" ? r.vetoSupport : side === "oppose" ? r.vetoOppose : null)?.test(sentence);
 
@@ -1150,6 +1260,19 @@ export function classify(sentence, topic, politicianId = null, { claims = false,
     if (fsm && fom && fsm.index !== fom.index) { if (fsm.index < fom.index) fom = null; else fsm = null; }
     if ((fsm || fom) && !(fsm && fom)) { sm = fsm; om = fom; framed = true; }
   }
+  // R22(a): a plain opposition verb aimed at the issue's own goal is oppose —
+  // it replaces a down-verb read of the same words ("I oppose universal child
+  // care" is not a call to bring child-care costs down).
+  let opposed = false;
+  if (inContext && !framed && !reversal && r.objSupport) {
+    const oo = opposedObject(sentence, r);
+    if (oo && plainOwnClause(sentence.slice(0, oo.index), politicianId)) {
+      const end = oo.index + oo[0].length;
+      const overlaps = (x) => !!x && x.index < end && x.index + x[0].length > oo.index;
+      if (overlaps(sm)) sm = null;
+      if (!om || overlaps(om)) { om = oo; opposed = !sm; }
+    }
+  }
   if (!sm && !om && claims) {
     const cm = claimMatch(sentence, topic);
     if (cm) { if (cm.side === "support") sm = cm.m; else om = cm.m; via = "claim"; }
@@ -1175,7 +1298,12 @@ export function classify(sentence, topic, politicianId = null, { claims = false,
     // R21a (2026-11-26): a polarity frame keeps its side against a counter verb
     // INSIDE it, but a counter verb on an effort BEFORE it turns it around —
     // "fight every attempt to overturn <a protection>" is not a call to overturn it.
-    let cf = reversal ? null : framed ? frameCounter(prefix) : counterFrame(prefix, m[0]);
+    let cf = reversal || opposed ? null : framed ? frameCounter(prefix) : counterFrame(prefix, m[0]);
+    // R22(b): "vote against the stock trading ban", "am against limits on super PACs".
+    if (!cf && !reversal && !framed && !opposed) {
+      const od = opposeDirect(prefix, m[0]);
+      if (od && plainOwnClause(prefix.slice(0, od.opStart), politicianId)) cf = od;
+    }
     // "voted against every bill that does NOT uphold …" — a double negative: the
     // counter verb and the negation cancel out, the side stands as written.
     if (cf && negatedMatch(prefix)) cf = null;
@@ -1189,8 +1317,8 @@ export function classify(sentence, topic, politicianId = null, { claims = false,
     if (cf) side = side === "support" ? "oppose" : "support";
     // R21c: "<the policy> does nothing to lower costs" — the speaker judges it.
     let criticized = false;
-    if (!cf && !reversal && criticizedAfter(sentence, m)) { side = side === "support" ? "oppose" : "support"; criticized = true; }
-    if (!framed && om && !sm && burdenObject(m[0])) side = side === "support" ? "oppose" : "support";
+    if (!cf && !reversal && !opposed && criticizedAfter(sentence, m)) { side = side === "support" ? "oppose" : "support"; criticized = true; }
+    if (!framed && !opposed && om && !sm && burdenObject(m[0])) side = side === "support" ? "oppose" : "support";
     const actorPrefix = cf ? prefix.slice(0, cf.opStart) : prefix;
     // phase9-v1: "<subject> banning / cutting …" names who acts on either side.
     // On the support side only a decision noun ("policy banning …") names the
@@ -1227,7 +1355,7 @@ export function classify(sentence, topic, politicianId = null, { claims = false,
     // polarity-v1: criticism of the policy or a description of an event never reads this side.
     if (!reversal && polarityVeto(r, side, sentence)) return { kind: "mention", side: null, reversal: false, actor: null, framing: "polarity_veto" };
     if (actor.kind === "self" || reversal) {
-      return { kind: "clear", side, reversal, actor, ...(via ? { via } : {}), ...(cf ? { framing: "counter", counter_via: cf.via } : {}), ...(criticized ? { framing: "criticized" } : {}), ...(framed ? { polarity: "frame" } : {}) };
+      return { kind: "clear", side, reversal, actor, ...(via ? { via } : {}), ...(cf ? { framing: "counter", counter_via: cf.via } : {}), ...(criticized ? { framing: "criticized" } : {}), ...(opposed ? { framing: "opposed_object" } : {}), ...(framed ? { polarity: "frame" } : {}) };
     }
     return { kind: "mention", side: null, reversal: false, actor };
   }

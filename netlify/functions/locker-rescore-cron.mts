@@ -21,7 +21,7 @@ import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { rescoreStep, rescoreSummaryLine, RESCORE_STATE_KEY, RETIRED_STORE_NAME } from "../lib/locker-rescore.mjs";
 import { loadReviewFlags, LOCKER_STORE_NAME } from "../lib/evidence-locker-core.mjs";
-import { lockerEntriesFor, syncPolitician } from "../lib/stated-positions-core.mjs";
+import { lockerEntriesFor, syncPolitician, stancePromotionEnabled, sideRatio, sideRatioText, STANCE_PROMOTION_ENV } from "../lib/stated-positions-core.mjs";
 import { RAW_STORE_NAME, ROTATION_STORE_NAME } from "../lib/raw-ingest-core.mjs";
 // Every locked ground-truth label (not only Talarico | cost of living): a clear
 // read that contradicts one is never written to the Locker.
@@ -57,7 +57,15 @@ export default async (): Promise<Response> => {
   } catch (e: any) {
     log(`locker-rescore: database unavailable — items are re-scored, promotions recompute on a later run (${e?.message || e})`);
   }
-  const sync = db ? async (pid: string) => { await syncPolitician(pid, await lockerEntriesFor(lockerStore, pid, flags), { db, log }); } : null;
+  // Kill switch: with STANCE_PROMOTION_ENABLED not "true", promotions are computed and
+  // logged but no new stance is written to the live store (see syncPolitician).
+  const promotionEnabled = stancePromotionEnabled();
+  if (!promotionEnabled) log(`locker-rescore: stance promotion is OFF (${STANCE_PROMOTION_ENV} is not "true") — candidates are logged, no new stance is written to the live store`);
+  const promoted: any[] = [];
+  const sync = db ? async (pid: string) => {
+    const r: any = await syncPolitician(pid, await lockerEntriesFor(lockerStore, pid, flags), { db, log, promotionEnabled });
+    promoted.push(...(r.upserts || []), ...(r.skipped || []));
+  } : null;
   const next = await rescoreStep(state, {
     lockerStore, rawStore, retiredStore, flags, gt: groundTruth, budgetMs: RUN_BUDGET_MS, log,
     // Without the database, politicians are queued so their stances recompute later.
@@ -67,6 +75,7 @@ export default async (): Promise<Response> => {
   }).catch((e: any) => { log(`locker-rescore: ERROR — ${e?.message || e}`); return state; });
   const line = rescoreSummaryLine(next);
   log(line);
+  if (promoted.length) log(`locker-rescore: promotion candidates this run (${promotionEnabled ? "written" : "NOT written — kill switch"}) — ${sideRatioText(sideRatio(promoted))}`);
   try { await stateStore.setJSON(RESCORE_STATE_KEY, { ...next, summary: line }); }
   catch (e: any) { log(`locker-rescore: cursor not saved — ${e?.message || e}`); }
   log(`locker-rescore: job finish — ${next?.complete ? "pass complete" : "pass continues next run"} · politician cursor ${next?.pid_index ?? "?"} (${Date.now() - started}ms)`);
