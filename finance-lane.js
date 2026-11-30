@@ -1789,6 +1789,17 @@
                           disclosure on hand"), never left blank and never $0.
                           Every number line names its source and its date.
 
+   WHICH SOURCE. The engine's `fec` record is always preferred.
+     · Engine record on hand → the engine's numbers are the glance lines.
+     · No engine record → the same lines are drawn from the hand-reviewed
+       file (ftm-data.js's filings and FEC committee summaries, the
+       `funding` field of the same response — db/person-funding.json — and
+       PDXAipac.AIPAC_PAC), each line's source starting "Hand-reviewed file"
+       and the block saying so under its heading.
+     · Both → the engine's lines, and under a line a short "Hand file: …"
+       confirmation naming the hand figure wherever it differs.
+     · Neither → the always-on empty states, as before.
+
    The full breakdowns (Campaign filings, Committee money, the disclosure
    range bands) sit under "Full breakdown" below this block (ftm-data.js).
    Nothing here feeds a score, a ranking or Direction Match.
@@ -1811,7 +1822,14 @@
     noProIsrael: 'No pro-Israel PAC gifts or outside spending reported to the FEC this cycle',
     noSpending: 'No spending categories reported to the FEC this cycle',
     noTracker: 'No tracker reading on hand',
-    noFd: 'No in-office disclosure on hand'
+    noFd: 'No in-office disclosure on hand',
+    handLabel: 'Hand-reviewed file',
+    handNone: 'Not in the hand-reviewed file',
+    handNoSpending: 'No spending categories in the hand-reviewed file',
+    handNote: 'Hand-reviewed file — PolitiDex’s FEC engine holds no record for this person yet, so these lines come from the hand-reviewed file.',
+    handNoteFailed: 'Hand-reviewed file — the FEC engine file could not be loaded right now, so these lines come from the hand-reviewed file.',
+    checkDiffers: 'Cross-checked against the hand-reviewed file: where it differs, the hand figure is named under the line.',
+    checkAgrees: 'Cross-checked against the hand-reviewed file: no differences in the figures both carry.'
   };
 
   function esc(s) {
@@ -1820,6 +1838,8 @@
     });
   }
   function httpUrl(u) { return /^https:\/\/www\.fec\.gov\//.test(String(u || '')) ? String(u) : ''; }
+  // Hand-file sources are curated links (fec.gov, OpenSecrets, state portals).
+  function anyHttps(u) { return /^https:\/\/[^\s"<>]+$/.test(String(u || '')) ? String(u) : ''; }
   function n(v) { var x = Number(v); return isFinite(x) ? x : 0; }
 
   // $2,682,266 → "$2.68M"; $577,963 → "$578K"; $950 → "$950".
@@ -1961,8 +1981,174 @@
       meta: 'Personal financial disclosure, not campaign money · missing data on our side, not a disclosure of zero' };
   }
 
-  function lines(pid, fec, p) {
-    var f = fecLines(fec);
+  // ── The hand-reviewed file ────────────────────────────────────────────────
+  // Fallback and cross-check only. Read from: ftm-data.js's filing accessor
+  // (hand filings with their FEC buckets, or the FEC committee summary rows),
+  // `funding` from /api/person-coverage (db/person-funding.json, PAC gifts from
+  // the FEC bulk files) and PDXAipac's pro-Israel PAC table. Returns null when
+  // none of them carries anything for this person.
+  var PI_KEYS = ['aipac', 'norpac', 'proisrael'];
+  var PI_NAMES = { aipac: 'AIPAC PAC', norpac: 'NORPAC', proisrael: 'Pro-Israel America PAC' };
+  function titleName(s) {
+    s = String(s || '');
+    if (s !== s.toUpperCase()) return s;
+    return s.toLowerCase().replace(/(^|[\s(\-/&'])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); })
+      .replace(/\bPac\b/g, 'PAC').replace(/\bPolitical Action Committee\b/g, 'PAC');
+  }
+  function cycleList(c) { return (c || []).map(String).filter(Boolean).join(' + '); }
+
+  function handRead(pid, funding) {
+    var h = { totals: null, from: null, givers: null, outside: null, proIsrael: null };
+    var fil = null;
+    try { if (typeof W._pdxFinanceFiling === 'function') fil = W._pdxFinanceFiling(pid); } catch (e) { fil = null; }
+    var reviewed = typeof W.FTM_AS_OF === 'string' ? W.FTM_AS_OF : '';
+    if (fil) {
+      var fs = fil.fecSummary, fb = fil.funding;
+      if (fs && n(fs.receipts) > 0) {
+        h.totals = { raised: n(fs.receipts), spent: fs.disbursements != null ? n(fs.disbursements) : null,
+          cash: fs.cashOnHand != null ? n(fs.cashOnHand) : null, cycle: String(fs.cycle || ''),
+          meta: 'FEC committee summary, ' + (fs.cycle ? fs.cycle + ' cycle' : 'cycle on source') + (day(fs.coverageEnd) ? ', reports through ' + day(fs.coverageEnd) : ''),
+          href: anyHttps(fs.source) };
+      } else if ((fb && n(fb.receipts) > 0) || n(fil.totalRaised) > 0) {
+        var cy = String((fb && fb.cycle) || '');
+        h.totals = { raised: n(fb && fb.receipts) || n(fil.totalRaised), spent: null, cash: null, cycle: cy,
+          meta: (cy ? cy + ' cycle filing' : 'Filing') + (reviewed ? ', reviewed ' + reviewed : ''),
+          href: anyHttps((fb && fb.source) || fil.source) };
+      }
+      if (fb) {
+        var ind = n(fb.smallDollar) + n(fb.largeIndividual);
+        if (ind || n(fb.pac) || n(fb.party) || n(fb.selfFunded)) {
+          h.from = { individuals: ind, pacs: n(fb.pac), party: n(fb.party), self: n(fb.selfFunded), cycle: String(fb.cycle || ''),
+            meta: (fb.cycle ? fb.cycle + ' cycle filing' : 'Filing') + ', by source' + (reviewed ? ', reviewed ' + reviewed : ''),
+            href: anyHttps(fb.source) };
+        }
+        if (fb.outside && fb.outside.level) {
+          h.outside = { level: String(fb.outside.level), note: String(fb.outside.note || ''), cycle: String(fb.cycle || ''),
+            href: anyHttps(fb.outside.source) };
+        }
+      }
+    }
+    if (funding && typeof funding === 'object' && Array.isArray(funding.top) && funding.top.length) {
+      h.givers = { top: funding.top.slice(0, 3), cycles: cycleList(funding.cycles), asOf: day(funding.asOf), href: anyHttps(funding.source) };
+    }
+    var A = W.PDXAipac, row = null;
+    try {
+      var tab = A && A.AIPAC_PAC;
+      row = tab && Object.prototype.hasOwnProperty.call(tab, pid) ? tab[pid] : null;
+    } catch (e) { row = null; }
+    if (row) {
+      var parts = [], total = 0, byCycle = {}, cycles = {};
+      PI_KEYS.forEach(function (k) {
+        var cyc = row[k];
+        if (!cyc) return;
+        var sum = 0;
+        for (var c in cyc) if (Object.prototype.hasOwnProperty.call(cyc, c)) {
+          sum += n(cyc[c]); byCycle[c] = (byCycle[c] || 0) + n(cyc[c]); cycles[c] = 1;
+        }
+        if (sum > 0) { parts.push({ name: (A.PACS && A.PACS[k] && A.PACS[k].name) || PI_NAMES[k], amount: sum }); total += sum; }
+      });
+      if (total > 0) h.proIsrael = { total: total, committees: parts, byCycle: byCycle, cycles: cycleList(Object.keys(cycles).sort()) };
+    }
+    return (h.totals || h.from || h.givers || h.outside || h.proIsrael) ? h : null;
+  }
+
+  function handMeta(m) { return COPY.handLabel + ' · ' + m; }
+  function handLines(h) {
+    var none = function (key, label, word) {
+      return { key: key, label: label, state: 'none', href: '', text: word || COPY.handNone, meta: COPY.handLabel };
+    };
+    var out = [];
+    var t = h.totals;
+    out.push(t ? { key: 'totals', label: 'Raised / spent / cash on hand', state: 'hand', href: t.href, meta: handMeta(t.meta),
+      text: 'Raised ' + money(t.raised) + (t.spent != null ? ' · Spent ' + money(t.spent) : '') + (t.cash != null ? ' · Cash on hand ' + money(t.cash) : '') }
+      : none('totals', 'Raised / spent / cash on hand'));
+    var fr = h.from;
+    out.push(fr ? { key: 'from', label: 'From', state: 'hand', href: fr.href, meta: handMeta(fr.meta),
+      text: 'Individuals ' + money(fr.individuals) + ' · PACs ' + money(fr.pacs) + ' · Party ' + money(fr.party) + ' · Self ' + money(fr.self) }
+      : none('from', 'From'));
+    var gv = h.givers;
+    out.push(gv ? { key: 'givers', label: 'Top givers', state: 'hand', href: gv.href,
+      meta: handMeta('FEC bulk files, PAC gifts to the campaign' + (gv.cycles ? ', ' + gv.cycles + ' cycles' : '') + (gv.asOf ? ', as of ' + gv.asOf : '')),
+      text: 'Gave directly: ' + gv.top.map(function (g) { return shortName(titleName(g.name)) + ' ' + money(g.total); }).join(' · ') }
+      : none('givers', 'Top givers'));
+    var o = h.outside;
+    out.push(o ? { key: 'outside', label: 'Outside', state: 'hand', href: o.href,
+      meta: handMeta('a level, not a dollar figure' + (o.cycle ? ', ' + o.cycle + ' cycle' : '')),
+      text: 'Outside spending level: ' + o.level + (o.note ? ' — ' + o.note : '') }
+      : none('outside', 'Outside'));
+    var pi = h.proIsrael;
+    out.push(pi ? { key: 'proisrael', label: 'Pro-Israel', state: 'hand', href: '',
+      meta: handMeta('FEC bulk files, direct gifts' + (pi.cycles ? ', ' + pi.cycles + ' cycles' : '') + ' · counts AIPAC PAC, NORPAC and Pro-Israel America PAC; outside spending is not in this file'),
+      text: 'Pro-Israel PACs gave directly ' + money(pi.total) + ' (' + pi.committees.map(function (c) { return c.name + ' ' + money(c.amount); }).join(', ') + ')' }
+      : none('proisrael', 'Pro-Israel'));
+    out.push(none('spending', 'Spent on', COPY.handNoSpending));
+    return out;
+  }
+
+  // Engine lines + hand record → each engine line gains `check` ("Hand file:
+  // …") where the hand figure differs at the precision the glance prints.
+  function crossCheck(fl, fec, h) {
+    var by = {};
+    fl.forEach(function (l) { by[l.key] = l; });
+    var cyc = String(fec.cycle || '');
+    var t = h.totals, et = fec.totals || {};
+    if (t && by.totals) {
+      var d = [];
+      if (money(t.raised) !== money(et.raised)) d.push(money(t.raised) + ' raised');
+      if (t.spent != null && money(t.spent) !== money(et.spent)) d.push(money(t.spent) + ' spent');
+      if (t.cash != null && money(t.cash) !== money(et.cashOnHand)) d.push(money(t.cash) + ' cash on hand');
+      if (d.length) by.totals.check = 'Hand file: ' + d.join(' · ') + (t.cycle && t.cycle !== cyc ? ' (' + t.cycle + ' cycle)' : '') + '.';
+    }
+    var fr = h.from, ef = et.from || {};
+    if (fr && by.from) {
+      var df = [];
+      if (money(fr.individuals) !== money(ef.individuals)) df.push('Individuals ' + money(fr.individuals));
+      if (money(fr.pacs) !== money(ef.pacs)) df.push('PACs ' + money(fr.pacs));
+      if (money(fr.party) !== money(ef.party)) df.push('Party ' + money(fr.party));
+      if (money(fr.self) !== money(ef.self)) df.push('Self ' + money(fr.self));
+      if (df.length) by.from.check = 'Hand file: ' + df.join(' · ') + (fr.cycle && fr.cycle !== cyc ? ' (' + fr.cycle + ' cycle)' : '') + '.';
+    }
+    var gv = h.givers, etop = (fec.topCommittees || [])[0];
+    if (gv && by.givers && gv.top[0] && (!etop || String(etop.id || '') !== String(gv.top[0].id || ''))) {
+      by.givers.check = 'Hand file: largest giver ' + shortName(titleName(gv.top[0].name)) + ' ' + money(gv.top[0].total) +
+        (gv.cycles ? ' (' + gv.cycles + ' cycles)' : '') + '.';
+    }
+    var pi = h.proIsrael, edir = ((fec.proIsrael || {}).direct || {});
+    if (pi && by.proisrael) {
+      var hc = n(pi.byCycle[cyc]);
+      if (money(hc) !== money(edir.total)) {
+        by.proisrael.check = hc
+          ? 'Hand file: pro-Israel PACs gave directly ' + money(hc) + ' in the ' + cyc + ' cycle.'
+          : 'Hand file: no pro-Israel PAC gifts in the ' + cyc + ' cycle.';
+      }
+    }
+    return fl;
+  }
+
+  // Which source the block is drawn from: 'file' (engine), 'hand', 'empty',
+  // 'loading' or 'error'.
+  function modeOf(pid, fec, funding) {
+    if (fec === undefined) return 'loading';
+    if (isRecord(fec)) return 'file';
+    if (handRead(pid, funding)) return 'hand';
+    return fec === 'error' ? 'error' : 'empty';
+  }
+
+  function moneyLines(pid, fec, funding) {
+    if (isRecord(fec)) {
+      var h = handRead(pid, funding);
+      return h ? crossCheck(fecLines(fec), fec, h) : fecLines(fec);
+    }
+    if (fec !== undefined) {
+      var hh = handRead(pid, funding);
+      if (hh) return handLines(hh);
+    }
+    return fecLines(fec);
+  }
+
+  function lines(pid, fec, p, funding) {
+    if (funding === undefined) funding = knownFunding(pid);
+    var f = moneyLines(pid, fec, funding);
     // Raised / From / Top givers / Outside / Pro-Israel / Spent on / Trackers / In office
     return f.concat([trackerLine(pid), fdLine(pid, p)]);
   }
@@ -1974,18 +2160,32 @@
       (l.meta ? '<span class="pdx-glance-src">' + (l.href
         ? '<a href="' + esc(l.href) + '" target="_blank" rel="noopener noreferrer">' + esc(l.meta) + '</a>'
         : esc(l.meta)) + '</span>' : '') +
+      (l.check ? '<span class="pdx-glance-check" data-pdx-glance-check="' + esc(l.key) + '">' + esc(l.check) + '</span>' : '') +
       '</li>';
   }
 
   function stateOf(fec) { return fec === undefined ? 'loading' : fec === 'error' ? 'error' : isRecord(fec) ? 'file' : 'empty'; }
 
-  function glanceInner(pid, fec, p) {
-    return '<div class="pdx-glance-h">Money at a glance</div>' +
-      '<ul class="pdx-glance-list">' + lines(pid, fec, p).map(lineHtml).join('') + '</ul>';
+  function glanceInner(pid, fec, p, funding) {
+    if (funding === undefined) funding = knownFunding(pid);
+    var mode = modeOf(pid, fec, funding);
+    var ls = lines(pid, fec, p, funding);
+    var note = '';
+    if (mode === 'hand') {
+      note = '<div class="pdx-glance-note" data-pdx-glance-note="hand">' + esc(fec === 'error' ? COPY.handNoteFailed : COPY.handNote) + '</div>';
+    }
+    var foot = '';
+    if (mode === 'file' && handRead(pid, funding)) {
+      var differs = ls.some(function (l) { return !!l.check; });
+      foot = '<div class="pdx-glance-note" data-pdx-glance-note="check">' + esc(differs ? COPY.checkDiffers : COPY.checkAgrees) + '</div>';
+    }
+    return '<div class="pdx-glance-h">Money at a glance</div>' + note +
+      '<ul class="pdx-glance-list">' + ls.map(lineHtml).join('') + '</ul>' + foot;
   }
-  function glanceHtml(pid, fec, p) {
-    return '<div class="pdx-glance" id="pdx-money-glance" data-pdx-glance="' + esc(pid) + '" data-pdx-glance-state="' + stateOf(fec) + '">' +
-      glanceInner(pid, fec, p) + '</div>';
+  function glanceHtml(pid, fec, p, funding) {
+    if (funding === undefined) funding = knownFunding(pid);
+    return '<div class="pdx-glance" id="pdx-money-glance" data-pdx-glance="' + esc(pid) + '" data-pdx-glance-state="' + modeOf(pid, fec, funding) + '">' +
+      glanceInner(pid, fec, p, funding) + '</div>';
   }
 
   // ── The chip ───────────────────────────────────────────────────────────────
@@ -2018,6 +2218,7 @@
   // One request per person, shared with person-coverage.js.
   var _req = {};
   var _got = {};   // pid → fec record | null | 'error', once the read settles
+  var _fund = {};  // pid → the response's `funding` (hand file), once settled
   var _people = {};
   function load(pid) {
     if (!_req[pid]) {
@@ -2028,12 +2229,14 @@
         : Promise.resolve(null));
       _req[pid].then(function (data) {
         _got[pid] = data ? (isRecord(data.fec) ? data.fec : null) : 'error';
+        _fund[pid] = data && data.funding && typeof data.funding === 'object' ? data.funding : null;
         paint();
       });
     }
     return _req[pid];
   }
   function known(pid) { return Object.prototype.hasOwnProperty.call(_got, pid) ? _got[pid] : undefined; }
+  function knownFunding(pid) { return Object.prototype.hasOwnProperty.call(_fund, pid) ? _fund[pid] : null; }
 
   function chipMount(pid) {
     try {
@@ -2067,8 +2270,9 @@
     for (var j = 0; j < blocks.length; j++) {
       var bp = blocks[j].getAttribute('data-pdx-glance');
       var bf = known(bp);
-      if (blocks[j].getAttribute('data-pdx-glance-state') === stateOf(bf)) continue;
-      blocks[j].setAttribute('data-pdx-glance-state', stateOf(bf));
+      var bm = modeOf(bp, bf, knownFunding(bp));
+      if (blocks[j].getAttribute('data-pdx-glance-state') === bm) continue;
+      blocks[j].setAttribute('data-pdx-glance-state', bm);
       blocks[j].innerHTML = glanceInner(bp, bf, _people[bp]);
     }
   }
@@ -2106,8 +2310,11 @@
       '[data-pdx-glance-line-state="empty"] .pdx-glance-v,[data-pdx-glance-line-state="none"] .pdx-glance-v,[data-pdx-glance-line-state="error"] .pdx-glance-v,[data-pdx-glance-line-state="loading"] .pdx-glance-v{color:#c9d8f2;font-style:italic;}' +
       '.pdx-glance-src{grid-column:2;font-size:0.7rem;color:#8ea3c4;}' +
       '.pdx-glance-src a{color:#9fdbff;text-decoration:none;}' +
+      '.pdx-glance-check{grid-column:2;font-size:0.7rem;color:#e8d08a;}' +
+      '.pdx-glance-note{font-size:0.74rem;color:#c9d8f2;margin:0 0 0.4rem;}' +
+      '.pdx-glance-list+.pdx-glance-note{margin:0.45rem 0 0;}' +
       '.pdx-glance-src a:hover,.pdx-glance-src a:focus-visible{text-decoration:underline;}' +
-      '@media (max-width:480px){.pdx-glance-row{grid-template-columns:1fr;}.pdx-glance-src{grid-column:1;}}' +
+      '@media (max-width:480px){.pdx-glance-row{grid-template-columns:1fr;}.pdx-glance-src,.pdx-glance-check{grid-column:1;}}' +
       '.pdx-money-full{margin:0.4rem 0 0;}' +
       '.pdx-money-full>summary{cursor:pointer;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;color:#9fdbff;padding:0.35rem 0;}';
     (doc.head || doc.documentElement).appendChild(st);
@@ -2136,6 +2343,9 @@
     glanceHtml: glanceHtml,
     lines: lines,
     fecLines: fecLines,
+    handRead: handRead,
+    handLines: handLines,
+    modeOf: modeOf,
     isRecord: isRecord,
     money: money,
     open: open,
@@ -2143,6 +2353,9 @@
     COPY: COPY,
     scored: false,
     NEVER_FEEDS: ['directionMatch', 'wordVsAction', 'formalPatternTier', 'publicationFloor', 'ballotSort', 'yourMatch', 'anyCrossPersonRanking'],
-    _setKnown: function (pid, fec) { _got[pid] = fec; _req[pid] = Promise.resolve({ fec: fec }); }
+    _setKnown: function (pid, fec, funding) {
+      _got[pid] = fec; _fund[pid] = funding || null;
+      _req[pid] = Promise.resolve({ fec: fec, funding: funding || null });
+    }
   };
 })();

@@ -196,14 +196,17 @@ ok(/CREATE TABLE "pdx_fec_money"/.test(R("netlify/database/migrations/2026121900
 
 // ── 5–6. Glance rendering + empty states ─────────────────────────────────────
 section("5. glance rendering");
-function glanceBox({ tracker = null, imeu = null, fd = null } = {}) {
+function glanceBox({ tracker = null, imeu = null, fd = null, filing = null, pac = null } = {}) {
   const win = makeSandbox();
   const ctx = vm.createContext(win);
   win.PDXAipac = {
     TRACKER_AS_OF: "2026-11-05",
     trackerRead: () => tracker || { state: "nodata" },
     readingRead: (pid, key) => (key === "imeu" ? imeu : null),
+    AIPAC_PAC: pac || {},
+    PACS: { aipac: { name: "AIPAC PAC" }, norpac: { name: "NORPAC" }, proisrael: { name: "Pro-Israel America PAC" } },
   };
+  if (filing) { win._pdxFinanceFiling = (pid) => filing[pid] || null; win.FTM_AS_OF = "July 2026"; }
   win.PDXFinanceLane = { wealthRead: () => fd || { state: "empty" }, openSection: () => false };
   vm.runInContext(GLANCE_SRC, ctx, { filename: "finance-lane.js#glance" });
   ok(win.PDXMoneyGlance, "the glance block installs PDXMoneyGlance");
@@ -262,6 +265,78 @@ eq([Z.from, Z.givers, Z.outside, Z.proisrael, Z.spending], [
   "No spending categories reported to the FEC this cycle",
 ], "a record with empty parts says which part is empty");
 
+// ── 6b. Engine only / hand only / both ──────────────────────────────────────
+section("6b. source: engine only, hand only, both");
+const HAND_FILING = {
+  hand_person: { id: "hand_person", totalRaised: 2710000, topDonors: [], sectors: {}, funding: null, source: "https://www.fec.gov/data/committee/C00000002/",
+    fecSummary: { receipts: 2710000, disbursements: 2400000, cashOnHand: 310000, coverageEnd: "2026-09-30", cycle: 2026, source: "https://www.fec.gov/data/committee/C00000002/" } },
+  bucket_person: { id: "bucket_person", totalRaised: 8600000, topDonors: [], sectors: {}, fecSummary: null, source: "https://www.opensecrets.org/x",
+    funding: { cycle: "2022", receipts: 8600000, smallDollar: 3270000, largeIndividual: 3440000, pac: 1290000, selfFunded: 0, party: 600000,
+      source: "https://www.opensecrets.org/x", outside: { level: "moderate", note: "Backed by outside conservative groups.", source: "https://www.fec.gov/data/candidate/S0UT00089/" } } },
+};
+HAND_FILING.test_person = { ...HAND_FILING.hand_person, id: "test_person" };
+const HAND_PAC = { hand_person: { fec: "H2XX00002", aipac: { "2024": 10000, "2026": 5000 }, norpac: { "2026": 2500 } } };
+HAND_PAC.test_person = { fec: "H2XX00001", aipac: { "2024": 10000, "2026": 10000 } };
+const HAND_FUNDING = { cycles: ["2024", "2026"], asOf: "2026-11-19", source: "https://www.fec.gov/data/browse-data/?tab=bulk-data", total: 40000, committees: 4,
+  top: [{ id: "C00999999", name: "NATIONAL ASSOCIATION OF REALTORS POLITICAL ACTION COMMITTEE", total: 15000 }, { id: "C00525063", name: "ALKERMES INC. POLITICAL ACTION COMMITTEE", total: 10000 }] };
+const HG = glanceBox({ filing: HAND_FILING, pac: HAND_PAC });
+
+// Engine only: engine lines, no hand label, no confirmation.
+const EO = E.lines("test_person", rec, {}, null);
+ok(EO.slice(0, 6).every((l) => !l.check && !/Hand/.test(l.meta) && /^FEC /.test(l.meta)), "engine only: FEC lines, nothing from the hand file");
+const EOH = E.glanceHtml("test_person", rec, {}, null);
+ok(/data-pdx-glance-state="file"/.test(EOH) && !/data-pdx-glance-note|pdx-glance-check/.test(EOH), "engine only: no hand note, no confirmation lines");
+eq(E.modeOf("test_person", rec, null), "file", "engine only: mode is the engine file");
+
+// Hand only: the same lines from the hand file, clearly labelled.
+const HO = HG.lines("hand_person", null, {}, HAND_FUNDING);
+eq(HO.map((l) => l.label), ["Raised / spent / cash on hand", "From", "Top givers", "Outside", "Pro-Israel", "Spent on", "Trackers", "In office"], "hand only: the same eight lines, in order");
+const HT = Object.fromEntries(HO.map((l) => [l.key, l.text]));
+eq(HT.totals, "Raised $2.71M · Spent $2.4M · Cash on hand $310K", "hand only: raised / spent / cash from the FEC committee summary");
+eq(HT.givers, "Gave directly: National Association Of Realtors PAC $15K · Alkermes Inc. PAC $10K", "hand only: top givers from person-funding.json");
+eq(HT.proisrael, "Pro-Israel PACs gave directly $18K (AIPAC PAC $15K, NORPAC $2,500)", "hand only: pro-Israel from the AIPAC PAC table");
+eq([HT.from, HT.outside, HT.spending], ["Not in the hand-reviewed file", "Not in the hand-reviewed file", "No spending categories in the hand-reviewed file"], "hand only: parts the hand file lacks say so");
+for (const l of HO.slice(0, 6)) ok(/^Hand-reviewed file/.test(l.meta), `hand only: ${l.label} is labelled Hand-reviewed file (${l.meta})`);
+eq(HO[0].meta, "Hand-reviewed file · FEC committee summary, 2026 cycle, reports through Sep 30, 2026", "hand only: the totals line's source and date");
+ok(/^Hand-reviewed file · FEC bulk files, PAC gifts to the campaign, 2024 \+ 2026 cycles, as of Nov 19, 2026$/.test(HO[2].meta), "hand only: top givers' source and date");
+const HOH = HG.glanceHtml("hand_person", null, {}, HAND_FUNDING);
+ok(/data-pdx-glance-state="hand"/.test(HOH), "hand only: the block reports the hand state");
+ok(strip(HOH).includes("Hand-reviewed file — PolitiDex’s FEC engine holds no record for this person yet"), "hand only: the block says it is the hand-reviewed file");
+ok(!/\$0\b/.test(strip(HOH)), "hand only: missing is never $0");
+eq((HOH.match(/data-pdx-glance-line=/g) || []).length, 8, "hand only: every line renders");
+const BK = Object.fromEntries(HG.lines("bucket_person", null, {}, null).map((l) => [l.key, l.text]));
+eq([BK.totals, BK.from, BK.outside], ["Raised $8.6M", "Individuals $6.71M · PACs $1.29M · Party $600K · Self $0",
+  "Outside spending level: moderate — Backed by outside conservative groups."], "hand only: FTM_FUNDING buckets fill raised, from and outside");
+ok(/^Hand-reviewed file · 2022 cycle filing, reviewed July 2026$/.test(HG.lines("bucket_person", null, {}, null)[0].meta), "hand only: a hand filing names its cycle and review date");
+ok(strip(HG.glanceHtml("hand_person", "error", {}, null)).includes("the FEC engine file could not be loaded right now, so these lines come from the hand-reviewed file"), "hand only, failed engine read: the hand file stands in and says why");
+eq(HG.modeOf("nobody", null, null), "empty", "neither source: empty");
+const NB = Object.fromEntries(HG.lines("nobody", null, {}, null).map((l) => [l.key, l.text]));
+for (const k of ["totals", "from", "givers", "outside", "proisrael", "spending"]) eq(NB[k], "No campaign money file on hand", `neither source: ${k} keeps the always-on empty state`);
+ok(HG.lines("hand_person", undefined, {}, HAND_FUNDING).slice(0, 6).every((l) => l.state === "loading"), "while the engine read is pending, the lines say loading");
+
+// Both: engine lines lead; a hand figure that differs is named under its line.
+const BO = HG.lines("test_person", rec, {}, HAND_FUNDING);
+const BT = Object.fromEntries(BO.map((l) => [l.key, l.text]));
+eq(BT.totals, T.totals, "both: the engine's numbers are the main line");
+eq([BT.givers, BT.proisrael], [T.givers, T.proisrael], "both: engine givers and pro-Israel lines lead");
+ok(BO.slice(0, 6).every((l) => /^FEC /.test(l.meta)), "both: every main line cites the FEC engine");
+const BC = Object.fromEntries(BO.filter((l) => l.check).map((l) => [l.key, l.check]));
+eq(BC.totals, "Hand file: $2.71M raised · $2.4M spent · $310K cash on hand.", "both: the totals confirmation names the differing hand figures");
+eq(BC.givers, "Hand file: largest giver National Association Of Realtors PAC $15K (2024 + 2026 cycles).", "both: a different largest giver is named");
+eq(BC.proisrael, "Hand file: pro-Israel PACs gave directly $10K in the 2026 cycle.", "both: pro-Israel compares the engine's cycle");
+ok(!HG.lines("test_person", rec, {}, null).find((l) => l.key === "givers").check, "both: no hand givers on file, no givers confirmation");
+const BH = HG.glanceHtml("test_person", rec, {}, HAND_FUNDING);
+ok(/data-pdx-glance-state="file"/.test(BH), "both: the block reports the engine state");
+ok(/<span class="pdx-glance-check" data-pdx-glance-check="totals">Hand file: \$2\.71M raised/.test(BH), "both: the confirmation renders under the line");
+ok(strip(BH).includes("where it differs, the hand figure is named under the line"), "both: the block says it was cross-checked");
+ok(!/data-pdx-glance-note="hand"/.test(BH), "both: not labelled as the hand fallback");
+// Agreeing figures: no confirmation, an agreement note instead.
+const AGREE = { test_person: { ...HAND_FILING.hand_person, fecSummary: { receipts: 2682266, disbursements: 2579023, cashOnHand: 577963, coverageEnd: "2026-10-14", cycle: 2026 } } };
+const AG = glanceBox({ filing: AGREE });
+const AGL = AG.lines("test_person", rec, {}, null);
+ok(AGL.every((l) => !l.check), "both, agreeing: no confirmation lines");
+ok(strip(AG.glanceHtml("test_person", rec, {}, null)).includes("no differences in the figures both carry"), "both, agreeing: the block says the figures agree");
+
 section("7. one chip, and the stage layout");
 const chip = G.chipHtml("test_person", rec);
 eq(strip(chip), "|💰|$2.68M raised|·|FEC 2026|", "the chip: FEC raised total and cycle");
@@ -297,9 +372,9 @@ ok(full.includes('data-pdx-money-block="filings"') && full.includes('id="pdxsec-
 ok(/Raised \$2\.68M/.test(strip(sec.slice(gAt, dAt))), "the stage's glance reads the engine record");
 const PCJ = R("person-coverage.js");
 ok(/querySelector\('\.pdxsp-stage-money \.pdx-money-full'\)/.test(PCJ), "Committee money is placed under Full breakdown");
-ok(!/FTM_FUNDING|FTM_FEC_SUMMARY|_FTM_BY_ID|AIPAC_PAC|person-funding/.test(GLANCE_SRC.replace(/\/\*[\s\S]*?\*\//g, "")), "the glance reads the engine's fec field, not the hand-carried tables");
+ok(!/FTM_FUNDING|FTM_FEC_SUMMARY|_FTM_BY_ID/.test(GLANCE_SRC.replace(/\/\*[\s\S]*?\*\//g, "")), "the glance reaches the hand file only through accessors, never the raw tables");
 const SW = R("sw.js");
-ok(/const CACHE_VERSION = 'v609';/.test(SW) && !SW.includes("money-glance"), "the shell moved; the precache list is unchanged");
+ok(/const CACHE_VERSION = 'v610';/.test(SW) && !SW.includes("money-glance"), "the shell moved; the precache list is unchanged");
 for (const doc of ["person.html", "index.html"]) ok(R(doc).includes('<script defer src="/finance-lane.js"></script>'), `${doc} loads the money lane that carries the glance`);
 ok(GLANCE_SRC.length > 5000 && GLANCE_SRC.startsWith("/*"), "the glance block is found inside finance-lane.js");
 
