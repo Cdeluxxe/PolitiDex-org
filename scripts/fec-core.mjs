@@ -1,5 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // fec-core.mjs — FEC bulk-file reading shared by the funding generators
+//                and the roster → FEC id map the scheduled OpenFEC engine reads
 // ─────────────────────────────────────────────────────────────────────────────
 // Lifted out of gen-aipac-pac.mjs so the AIPAC lane and the broader funding
 // generator (gen-funding.mjs) read FEC's files by ONE set of rules:
@@ -51,15 +52,33 @@ export function rosterBioguide(root) {
 // FEC candidate id → pid.
 export function fecCandidates(legislatorFiles, pidBg) {
   const fecPid = new Map();
-  const bgPid = new Map([...pidBg].map(([p, b]) => [b, p]));
-  for (const f of legislatorFiles) {
-    for (const L of JSON.parse(readFileSync(f, "utf8"))) {
-      const pid = bgPid.get(L.id && L.id.bioguide);
-      if (!pid) continue;
-      for (const c of L.id.fec || []) fecPid.set(c, pid);
-    }
+  for (const [pid, p] of fecIdsByPid(legislatorFiles.map((f) => JSON.parse(readFileSync(f, "utf8"))), pidBg)) {
+    for (const c of p.fec) fecPid.set(c, pid);
   }
   return fecPid;
+}
+
+// pid → { bioguide, fec: [candidate ids, as the legislators file lists them],
+// office: "H" | "S" | "" (the latest term's chamber), state }. The same
+// roster → bioguide → FEC walk fecCandidates() makes, kept per person, so the
+// scheduled OpenFEC engine (netlify/functions/fec-engine-cron.mts) reads the
+// one mapping the bulk-file generators read. `legislatorLists` are the parsed
+// congress-legislators arrays; a later list wins for a person on both.
+export function fecIdsByPid(legislatorLists, pidBg) {
+  const out = new Map();
+  const bgPid = new Map([...pidBg].map(([p, b]) => [b, p]));
+  for (const list of legislatorLists) {
+    for (const L of list || []) {
+      const bg = L && L.id && L.id.bioguide;
+      const pid = bgPid.get(bg);
+      if (!pid) continue;
+      const fec = (L.id.fec || []).filter((c) => /^[HSP][0-9A-Z]{8}$/.test(c));
+      if (!fec.length) continue;
+      const last = (L.terms || [])[(L.terms || []).length - 1] || {};
+      out.set(pid, { bioguide: bg, fec, office: last.type === "sen" ? "S" : last.type === "rep" ? "H" : "", state: last.state || "" });
+    }
+  }
+  return out;
 }
 
 // One itpas2.txt row → { cmte, cand, amount } when it counts, else null.

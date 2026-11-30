@@ -255,21 +255,20 @@ console.log(`   johnson file: ${PID} · ${Object.keys(ROSTER).length} rostered �
 {
   section("3 · the letterhead mounts two money pills and pill 2 is the shared empty-document copy");
 
-  // THE TEMPLATE MOUNTS EXACTLY TWO, IN ORDER, BEFORE THE PARTY CHIP. Counted
-  // rather than eyeballed, because "do not add a third money chip" is a count.
+  // THE TEMPLATE MOUNTS EXACTLY ONE MONEY CHIP NOW, BEFORE THE PARTY CHIP: the
+  // FEC raised total (PDXMoneyGlance). The receipts and disclosures pills are
+  // still module surfaces, read below, but no longer mounted on the letterhead.
   const heroAt = PFF.indexOf("<!-- Hero header");
   const HERO = PFF.slice(heroAt, PFF.indexOf("<!-- WHAT USED TO BE HERE.", heroAt));
-  const mounts = HERO.match(/PDXFinanceLane\.\w+ChipMount\(/g) || [];
-  eq(mounts.length, 2, "the letterhead mounts two money chips and no third");
-  const r1 = HERO.indexOf("letterheadChipMount(id)");
-  const r2 = HERO.indexOf("wealthLetterheadChipMount(id, p)");
+  const mounts = HERO.match(/PDXFinanceLane\.\w+ChipMount\(|PDXMoneyGlance\.chipMount\(/g) || [];
+  eq(mounts.length, 1, "the letterhead mounts one money chip and no second");
+  const r1 = HERO.indexOf("PDXMoneyGlance.chipMount(id)");
   const rc = HERO.indexOf("_recChipsMount()");
   const wa = HERO.indexOf("PDXWordAction.compactBadgeMount");
   const party = HERO.indexOf("${p.party ?");
   ok(rc > 0 && wa > rc, "the record chips and the ⚖️ chip come first");
-  ok(r1 > wa, "…then receipts");
-  ok(r2 > r1, "…then disclosures, adjacent to its twin");
-  ok(party > r2, "…and the party pill last");
+  ok(r1 > wa, "…then the one money chip");
+  ok(party > r1, "…and the party pill last");
 
   const pill1 = W.PDXFinanceLane.letterheadChipMount(PID);
   const pill2 = W.PDXFinanceLane.wealthLetterheadChipMount(PID, P);

@@ -1,0 +1,307 @@
+#!/usr/bin/env node
+// ─────────────────────────────────────────────────────────────────────────────
+// test-money-glance.mjs — the scheduled OpenFEC engine, the `fec` field it
+// serves, and the "Money at a glance" layout it feeds
+// ─────────────────────────────────────────────────────────────────────────────
+//   1. ENGINE RECORD SHAPE. runEngine() against canned OpenFEC responses writes
+//      ONE record per person with exactly the audited keys (totals,
+//      topCommittees, outside, proIsrael, spending, coverageEnd, asOf, …), the
+//      figures folded the way the record promises (earmarks and memo rows out,
+//      own-committee transfers out, support / oppose split).
+//   2. FAILURES NEVER WIPE. A failing run (HTTP 500, 429, a no-totals reply)
+//      writes only the attempt; the good record stays byte-identical.
+//   3. LIMITS. A run stops at RUN_MAX_PEOPLE, at its time budget and at the
+//      rate-limit floor; the queue goes never-tried first, then oldest.
+//   4. SERVED. servedFec() passes an engine record through untouched and turns
+//      anything else into null; /api/person-coverage carries it as `fec` next
+//      to `funding`, on the routes it already had, and the cron is scheduled.
+//   5. GLANCE RENDERING. PDXMoneyGlance (finance-lane.js) in a vm: eight lines in a fixed order,
+//      plain verbs, every number line with its source and date.
+//   6. EMPTY STATES. No record, a failed read and a loading read each say so in
+//      words on every line; "No campaign money file on hand" and "No in-office
+//      disclosure on hand" are always visible; never "$0" for missing.
+//   7. ONE CHIP. The letterhead mounts the one FEC chip and none of the three
+//      pills it replaced; the Money stage opens on the glance with the old
+//      blocks under "Full breakdown".
+//
+//   node scripts/test-money-glance.mjs
+// ─────────────────────────────────────────────────────────────────────────────
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+import {
+  runEngine, buildRecord, servedFec, isRecord, currentCycle, queueOrder, summaryLine,
+  RUN_MAX_PEOPLE, PRO_ISRAEL_DIRECT,
+} from "../netlify/lib/fec-engine-core.mjs";
+import { makeSandbox } from "./gen-hero-showcase.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const R = (f) => readFileSync(join(ROOT, f), "utf8");
+// PDXMoneyGlance ships at the end of finance-lane.js (no new script tag on the
+// person shell); this is that block on its own.
+const LANE = R("finance-lane.js");
+const GLANCE_SRC = LANE.slice(LANE.lastIndexOf("/*", LANE.indexOf("PDXMoneyGlance — the person file's money")));
+
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) pass++; else { fail++; console.error("  ✗ " + m); } };
+const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), `${m}\n      got  ${JSON.stringify(a)}\n      want ${JSON.stringify(b)}`);
+const section = (t) => console.log("── " + t);
+
+// ── Canned OpenFEC ───────────────────────────────────────────────────────────
+const CAND = "H2XX00001", CMTE = "C00000001";
+const TOTALS = {
+  candidate_id: CAND, cycle: 2026, receipts: 2682266.58, disbursements: 2579023.86,
+  last_cash_on_hand_end_period: 577963.71, last_debts_owed_by_committee: 0,
+  individual_contributions: 1073231.6, other_political_committee_contributions: 1426900.01,
+  political_party_committee_contributions: 200, candidate_contribution: 0, loans_made_by_candidate: 5000,
+  coverage_end_date: "2026-10-14T00:00:00",
+};
+const SCHED_A = [
+  { contributor_id: "C00525063", contributor_name: "ALKERMES INC. POLITICAL ACTION COMMITTEE", contribution_receipt_amount: 5000, line_number: "11C" },
+  { contributor_id: "C00525063", contributor_name: "ALKERMES INC. POLITICAL ACTION COMMITTEE", contribution_receipt_amount: 5000, line_number: "11C" },
+  { contributor_id: "C00797670", contributor_name: "AMERICAN ISRAEL PUBLIC AFFAIRS COMMITTEE POLITICAL ACTION COMMITTEE", contribution_receipt_amount: 7500, line_number: "11C" },
+  { contributor_id: "C00111111", contributor_name: "SMALL PAC", contribution_receipt_amount: 1000, line_number: "11C" },
+  { contributor_id: "C00222222", contributor_name: "MEMO PAC", contribution_receipt_amount: 99999, line_number: "11C", memo_code: "X" },
+  { contributor_id: CMTE, contributor_name: "OWN COMMITTEE", contribution_receipt_amount: 88888, line_number: "11C" },
+];
+const PI_A = [
+  { contributor_id: "C00797670", contribution_receipt_amount: 5000, line_number: "11C", entity_type: "PAC" },
+  { contributor_id: "C00797670", contribution_receipt_amount: 2500, line_number: "11C", entity_type: "PAC" },
+  { contributor_id: "C00797670", contribution_receipt_amount: 1000, line_number: "11AI", entity_type: "IND", receipt_type: "15E" },
+  { contributor_id: "C00797670", contribution_receipt_amount: 1000, line_number: "11C", memo_code: "X", entity_type: "PAC" },
+  { contributor_id: "C00247403", contribution_receipt_amount: 2000, line_number: "11C", entity_type: "PAC", memo_text: "EARMARK" },
+];
+const SCHED_E = [
+  { committee_id: "C00799031", committee_name: "UNITED DEMOCRACY PROJECT ('UDP')", support_oppose_indicator: "S", total: 1500000 },
+  { committee_id: "C00541433", committee_name: "HUNTER ACTION FUND", support_oppose_indicator: "S", total: 275.3 },
+  { committee_id: "C00333333", committee_name: "OPPO SUPER PAC", support_oppose_indicator: "O", total: 40000 },
+];
+const SCHED_B = [
+  { purpose: "ADVERTISING", total: 900000 }, { purpose: "ADMINISTRATIVE", total: 193489.46 },
+  { purpose: "TRAVEL", total: 14887.66 }, { purpose: "FUNDRAISING", total: 3000 }, { purpose: "REFUNDS", total: 1000 }, { purpose: "OTHER", total: 0 },
+];
+
+function fakeFetch({ status = 200, noTotals = false, remaining = 900, log = [] } = {}) {
+  return async (url) => {
+    const u = new URL(url);
+    log.push(u.pathname.replace(/^\/v1/, "") + "?" + [...u.searchParams].filter(([k]) => k !== "api_key").map(([k, v]) => `${k}=${v}`).join("&"));
+    const headers = { get: (h) => (h.toLowerCase() === "x-ratelimit-remaining" ? String(remaining) : null) };
+    if (status !== 200) return { ok: false, status, headers, json: async () => ({}) };
+    const p = u.pathname.replace(/^\/v1/, "");
+    let results = [];
+    if (p === "/candidates/totals/") results = u.searchParams.getAll("candidate_id").map((c, i) => ({ candidate_id: c, receipts: i ? 10 : 5, name: "X", office: "H" }));
+    else if (/\/candidate\/[^/]+\/totals\/$/.test(p)) results = noTotals ? [] : [{ ...TOTALS, candidate_id: p.split("/")[2] }];
+    else if (/\/candidate\/[^/]+\/committees\/$/.test(p)) results = [{ committee_id: CMTE, name: "TEST FOR CONGRESS", last_file_date: "2026-10-20" }];
+    else if (p === "/schedules/schedule_a/") results = u.searchParams.getAll("contributor_id").length ? PI_A : SCHED_A;
+    else if (p === "/schedules/schedule_e/by_candidate/") results = SCHED_E;
+    else if (p === "/schedules/schedule_b/by_purpose/") results = SCHED_B;
+    return { ok: true, status: 200, headers, json: async () => ({ results, pagination: { count: results.length } }) };
+  };
+}
+function memRepo(seed = {}) {
+  const rows = new Map(Object.entries(seed).map(([pid, r]) => [pid, { ...r }]));
+  return {
+    rows,
+    listState: async () => [...rows].map(([pid, r]) => ({ pid, lastAttemptAt: r.lastAttemptAt || null })),
+    getRecords: async (pids) => new Map(pids.filter((p) => rows.get(p) && rows.get(p).record).map((p) => [p, rows.get(p).record])),
+    saveRecord: async (pid, record) => rows.set(pid, { ...(rows.get(pid) || {}), record, status: "ok", error: null, lastAttemptAt: new Date() }),
+    saveAttempt: async (pid, status, error) => rows.set(pid, { ...(rows.get(pid) || {}), status, error, lastAttemptAt: new Date() }),
+  };
+}
+const NOW = new Date("2026-11-30T05:00:00Z");
+const IDS = { test_person: { bioguide: "T000001", fec: [CAND], office: "H", state: "UT" } };
+
+// ── 1. Engine record shape ───────────────────────────────────────────────────
+section("1. engine record shape");
+const calls = [];
+const repo = memRepo();
+const rep = await runEngine({ ids: IDS, repo, fetch: fakeFetch({ log: calls }), apiKey: "k", now: NOW });
+eq([rep.attempted, rep.ok, rep.failed], [1, 1, 0], "one person attempted, one ok");
+const rec = repo.rows.get("test_person").record;
+eq(Object.keys(rec), ["v", "pid", "cycle", "candidateId", "candidateName", "office", "committeeId", "committeeName", "totals", "topCommittees", "outside", "proIsrael", "spending", "coverageEnd", "asOf", "sources"], "the record's keys, in order");
+eq(rec.totals, { raised: 2682266.58, spent: 2579023.86, cashOnHand: 577963.71, debts: 0, from: { individuals: 1073231.6, pacs: 1426900.01, party: 200, self: 0, selfLoans: 5000 } }, "totals");
+eq(rec.topCommittees.map((c) => [c.id, c.amount, c.gifts]), [["C00525063", 10000, 2], ["C00797670", 7500, 1], ["C00111111", 1000, 1]], "top committees: summed per committee, memo rows and own-committee transfers out");
+eq(rec.outside, { support: 1500275.3, oppose: 40000, spenders: 3, largest: { id: "C00799031", name: "United Democracy Project ('Udp')", amount: 1500000, side: "support" } }, "outside: support / oppose + largest");
+eq(rec.proIsrael.direct, { total: 7500, committees: [{ id: "C00797670", name: "AIPAC PAC", amount: 7500 }] }, "pro-Israel direct: committee gifts only — earmarks, memos and individuals out");
+eq(rec.proIsrael.outside, { support: 1500000, oppose: 0, committees: [{ id: "C00799031", name: "United Democracy Project", amount: 1500000, side: "support" }] }, "pro-Israel outside: the pro-Israel spenders' Schedule E rows");
+eq(rec.proIsrael.counted.direct, Object.keys(PRO_ISRAEL_DIRECT), "the PACs counted are named in the record");
+eq(rec.spending.map((s) => [s.label, s.amount]), [["Advertising", 900000], ["Administrative", 193489.46], ["Travel", 14887.66], ["Fundraising", 3000], ["Refunds", 1000]], "spending: top five Schedule B categories, zero rows out");
+eq([rec.coverageEnd, rec.asOf, rec.cycle, rec.candidateId, rec.committeeId], ["2026-10-14", NOW.toISOString(), 2026, CAND, CMTE], "coverage end, as-of, cycle and ids");
+ok(/^https:\/\/www\.fec\.gov\/data\/candidate\/H2XX00001\//.test(rec.sources.candidate), "sources link to fec.gov");
+ok(isRecord(rec), "isRecord accepts what the engine wrote");
+ok(calls.every((c) => /cycle=2026|two_year_transaction_period=2026/.test(c)), "every call is for the current cycle");
+ok(calls.some((c) => c.startsWith("/schedules/schedule_a/") && c.includes("line_number=F3-11C")), "Schedule A asks for committee gifts (line 11C)");
+eq(rep.calls, 6, "a single-id person costs six calls on a first pull");
+eq(currentCycle(new Date("2025-03-01T00:00:00Z")), 2026, "odd years belong to the next even cycle");
+eq(currentCycle(new Date("2026-11-30T00:00:00Z")), 2026, "even years are their own cycle");
+eq(buildRecord({ pid: "x", cycle: 2026, totalsRow: {}, asOf: NOW }), null, "no receipts figure, no record");
+
+// Second pull reuses the principal committee (one call fewer).
+const rep2 = await runEngine({ ids: IDS, repo, fetch: fakeFetch(), apiKey: "k", now: NOW });
+eq(rep2.calls, 5, "a refresh reuses the stored principal committee");
+
+// Multi-id person: the candidate with the most receipts this cycle wins.
+const repoM = memRepo();
+await runEngine({ ids: { two: { fec: ["H1AA00001", "S2AA00002"], office: "S" } }, repo: repoM, fetch: fakeFetch(), apiKey: "k", now: NOW });
+eq(repoM.rows.get("two").record.candidateId, "S2AA00002", "several FEC ids: the one with the most receipts this cycle");
+
+// ── 2. Failures never wipe ───────────────────────────────────────────────────
+section("2. failures never wipe a good record");
+const before = JSON.stringify(repo.rows.get("test_person").record);
+for (const [label, opts] of [["HTTP 500", { status: 500 }], ["HTTP 429", { status: 429 }], ["no totals", { noTotals: true }]]) {
+  const r = await runEngine({ ids: IDS, repo, fetch: fakeFetch(opts), apiKey: "k", now: NOW });
+  const row = repo.rows.get("test_person");
+  eq(JSON.stringify(row.record), before, `${label}: the stored record is unchanged`);
+  ok(row.status === "error" && row.error, `${label}: the attempt is logged as an error (${row.error})`);
+  ok(r.ok === 0, `${label}: nothing counted as ok`);
+}
+const fresh = memRepo();
+await runEngine({ ids: IDS, repo: fresh, fetch: fakeFetch({ noTotals: true }), apiKey: "k", now: NOW });
+eq([fresh.rows.get("test_person").status, fresh.rows.get("test_person").record], ["no_data", undefined], "no totals and no prior record: no_data, nothing written as a record");
+const noKey = await runEngine({ ids: IDS, repo: memRepo(), fetch: fakeFetch(), apiKey: "", now: NOW });
+eq([noKey.attempted, noKey.stoppedBy], [0, "no FEC_API_KEY"], "no key, no calls");
+ok(/1 attempted · 1 ok · 0 no data · 0 failed/.test(summaryLine(rep)), "the summary line logs successes and failures");
+
+// ── 3. Limits ────────────────────────────────────────────────────────────────
+section("3. run limits");
+const many = {};
+for (let i = 0; i < 20; i++) many["p" + String(i).padStart(2, "0")] = { fec: [CAND] };
+const rl = await runEngine({ ids: many, repo: memRepo(), fetch: fakeFetch(), apiKey: "k", now: NOW });
+eq(rl.attempted, RUN_MAX_PEOPLE, "a run takes at most RUN_MAX_PEOPLE people");
+const low = await runEngine({ ids: many, repo: memRepo(), fetch: fakeFetch({ remaining: 3 }), apiKey: "k", now: NOW });
+eq([low.attempted, /rate limit/.test(low.stoppedBy)], [1, true], "the run stops when the rate limit runs low");
+const tb = await runEngine({ ids: many, repo: memRepo(), fetch: fakeFetch(), apiKey: "k", now: NOW, budgetMs: -1 });
+eq([tb.attempted, tb.stoppedBy], [0, "time budget"], "the run stops at its time budget");
+eq(queueOrder(["a", "b", "c"], [{ pid: "a", lastAttemptAt: "2026-11-30T01:00:00Z" }, { pid: "c", lastAttemptAt: "2026-11-29T01:00:00Z" }]), ["b", "c", "a"], "queue: never-tried first, then oldest attempt");
+
+// ── 4. Served ────────────────────────────────────────────────────────────────
+section("4. served as `fec` on /api/person-coverage");
+ok(servedFec(rec) === rec, "servedFec passes the engine record through untouched");
+for (const bad of [null, undefined, {}, { v: 2 }, { ...rec, totals: null }, "x"]) ok(servedFec(bad) === null, `servedFec(${JSON.stringify(bad)?.slice(0, 30)}) is null`);
+const PC = R("netlify/functions/person-coverage.mts");
+ok(/import \{ fecRecordFor \} from "\.\.\/lib\/fec-engine-db\.js";/.test(PC), "person-coverage imports the engine's reader");
+ok(/funding: fundingFor\(pid, fundingFile\),\n\s+fec,\n/.test(PC), "`fec` sits next to `funding` in the response body");
+ok(/fec = await fecRecordFor\(pid\);[\s\S]*?catch[\s\S]*?fec record unavailable/.test(PC), "a database failure serves fec: null and the rest of the response");
+ok(/path: \["\/api\/person-coverage", "\/api\/bill-cosponsors"\]/.test(PC), "no new route");
+const DBL = R("netlify/lib/fec-engine-db.ts");
+ok(/return row \? servedFec\(row\.record\) : null;/.test(DBL), "the reader serves through servedFec");
+ok(/async saveAttempt[\s\S]*?set: \{ lastAttemptAt: now, lastStatus: status, lastError: error \|\| null, updatedAt: now \}/.test(DBL), "saveAttempt's update never sets `record`");
+const CRON = R("netlify/functions/fec-engine-cron.mts");
+ok(/schedule: "\*\/6 \* \* \* \*"/.test(CRON), "the engine runs every 6 minutes");
+ok(/person-fec-ids\.json/.test(CRON) && /fecIdsByPid/.test(R("scripts/gen-fec-ids.mjs")), "the engine reads the fec-core.mjs mapping");
+const IDMAP = JSON.parse(R("db/person-fec-ids.json")).people;
+ok(Object.keys(IDMAP).length > 400 && Object.values(IDMAP).every((p) => p.fec.length && p.fec.every((c) => /^[HSP][0-9A-Z]{8}$/.test(c))), "db/person-fec-ids.json maps the roster to FEC candidate ids");
+ok(/CREATE TABLE "pdx_fec_money"/.test(R("netlify/database/migrations/20261219000000_create_pdx_fec_money_tables/migration.sql")), "the table has a migration");
+
+// ── 5–6. Glance rendering + empty states ─────────────────────────────────────
+section("5. glance rendering");
+function glanceBox({ tracker = null, imeu = null, fd = null } = {}) {
+  const win = makeSandbox();
+  const ctx = vm.createContext(win);
+  win.PDXAipac = {
+    TRACKER_AS_OF: "2026-11-05",
+    trackerRead: () => tracker || { state: "nodata" },
+    readingRead: (pid, key) => (key === "imeu" ? imeu : null),
+  };
+  win.PDXFinanceLane = { wealthRead: () => fd || { state: "empty" }, openSection: () => false };
+  vm.runInContext(GLANCE_SRC, ctx, { filename: "finance-lane.js#glance" });
+  ok(win.PDXMoneyGlance, "the glance block installs PDXMoneyGlance");
+  return win.PDXMoneyGlance;
+}
+const strip = (h) => String(h).replace(/<[^>]+>/g, "|").replace(/\|+/g, "|").replace(/&amp;/g, "&").replace(/&quot;/g, '"');
+const G = glanceBox({ tracker: { state: "accepted", amount: 1234567 }, imeu: { state: "notaligned" }, fd: { state: "file", kind: "FD", year: "2025", archive: "House Clerk" } });
+const L = G.lines("test_person", rec, {});
+eq(L.map((l) => l.label), ["Raised / spent / cash on hand", "From", "Top givers", "Outside", "Pro-Israel", "Spent on", "Trackers", "In office"], "eight lines, in order");
+const T = Object.fromEntries(L.map((l) => [l.key, l.text]));
+eq(T.totals, "Raised $2.68M · Spent $2.58M · Cash on hand $578K", "raised / spent / cash");
+eq(T.from, "Individuals $1.07M · PACs $1.43M · Party $200 · Self $0 (plus $5,000 lent)", "from");
+eq(T.givers, "Gave directly: Alkermes Inc. PAC $10K · American Israel Public Affairs Committee PAC $7,500 · Small PAC $1,000", "top givers");
+eq(T.outside, "Outside groups spent $1.5M to support and $40K to oppose · Largest: United Democracy Project $1.5M to support", "outside");
+eq(T.proisrael, "Pro-Israel PACs gave directly $7,500 (AIPAC PAC $7,500) · pro-Israel groups spent $1.5M to support and $0 to oppose", "pro-Israel: FEC dollar amounts");
+eq(T.spending, "Advertising $900K · Administrative $193K · Travel $14.89K".replace("$14.89K", "$15K"), "spent on");
+eq(T.trackers, "AIPAC Tracker: accepted $1,234,567 · IMEU reading: votes mostly on the side IMEU credits", "trackers");
+eq(T.office, "FD on file for 2025", "in office");
+for (const l of L.slice(0, 6)) ok(/^FEC /.test(l.meta) && /2026 cycle/.test(l.meta) && /(Oct 14, 2026|Nov 30, 2026)/.test(l.meta), `${l.label}: names its FEC source and date (${l.meta})`);
+eq(L[0].meta, "FEC candidate totals, 2026 cycle, reports through Oct 14, 2026", "the totals line's source and coverage date");
+ok(/^Third-party readings, not FEC filings · AIPAC Tracker as of 2026-11-05; IMEU Policy Project/.test(L[6].meta), "trackers are labelled third-party, with their dates");
+ok(/not campaign money/.test(L[7].meta), "in office says it is not campaign money");
+const H = G.glanceHtml("test_person", rec, {});
+ok(/^<div class="pdx-glance" id="pdx-money-glance" data-pdx-glance="test_person" data-pdx-glance-state="file">/.test(H), "the block's host");
+ok(strip(H).startsWith("|Money at a glance|"), "headed “Money at a glance”");
+eq((H.match(/data-pdx-glance-line=/g) || []).length, 8, "eight rendered lines");
+ok(/href="https:\/\/www\.fec\.gov\/data\/candidate\/H2XX00001\/\?cycle=2026"/.test(H), "number lines link their FEC source");
+ok(!/\bscore\b|\bgrade\b|%/i.test(strip(H)), "no score, grade or percentage");
+ok(/^(?!.*(contributions from|expenditures in favor)).*$/s.test(strip(H)), "plain verbs only");
+
+section("6. empty states");
+const E = glanceBox();
+const none = Object.fromEntries(E.lines("nobody", null, {}).map((l) => [l.key, l.text]));
+for (const k of ["totals", "from", "givers", "outside", "proisrael", "spending"]) eq(none[k], "No campaign money file on hand", `no record: ${k} says so`);
+eq(none.trackers, "No tracker reading on hand", "no tracker reading");
+eq(none.office, "No in-office disclosure on hand", "no in-office disclosure");
+const EH = E.glanceHtml("nobody", null, {});
+eq((EH.match(/data-pdx-glance-line=/g) || []).length, 8, "every line still renders when empty");
+ok(!/\$0\b/.test(strip(EH)), "missing is never $0");
+ok(/data-pdx-glance-state="empty"/.test(EH), "the block reports its empty state");
+const loading = E.lines("nobody", undefined, {});
+ok(loading.slice(0, 6).every((l) => l.text === "Checking the FEC file…" && l.state === "loading"), "while loading, the FEC lines say so");
+const failed = E.lines("nobody", "error", {});
+ok(failed.slice(0, 6).every((l) => l.text === "The campaign money file could not be loaded right now"), "a failed read is not reported as no file");
+const zero = JSON.parse(JSON.stringify(rec));
+zero.totals.from = { individuals: 0, pacs: 0, party: 0, self: 0, selfLoans: 0 };
+zero.topCommittees = []; zero.outside = { support: 0, oppose: 0, spenders: 0, largest: null };
+zero.proIsrael = { direct: { total: 0, committees: [] }, outside: { support: 0, oppose: 0, committees: [] }, counted: rec.proIsrael.counted };
+zero.spending = [];
+const Z = Object.fromEntries(E.lines("z", zero, {}).map((l) => [l.key, l.text]));
+eq([Z.from, Z.givers, Z.outside, Z.proisrael, Z.spending], [
+  "No breakdown by source reported to the FEC yet",
+  "No PAC gifts reported to the FEC this cycle",
+  "No outside spending reported to the FEC this cycle",
+  "No pro-Israel PAC gifts or outside spending reported to the FEC this cycle",
+  "No spending categories reported to the FEC this cycle",
+], "a record with empty parts says which part is empty");
+
+section("7. one chip, and the stage layout");
+const chip = G.chipHtml("test_person", rec);
+eq(strip(chip), "|💰|$2.68M raised|·|FEC 2026|", "the chip: FEC raised total and cycle");
+ok(/data-pdx-mchip-lane="fec" data-pdx-mchip-state="file"/.test(chip), "the chip's lane and state");
+ok(/aria-label="Campaign money: raised \$2,682,267 in the 2026 cycle, reports through Oct 14, 2026, as filed with the FEC\./.test(chip), "the chip's accessible name carries the full figure and date");
+eq(strip(G.chipHtml("nobody", null)), "|💰|No campaign money file on hand|", "the chip's empty state");
+eq(strip(G.chipHtml("nobody", undefined)), "|💰|Checking the FEC file…|", "the chip's loading state");
+const PFF = R("profiles-full.js");
+eq((PFF.match(/PDXMoneyGlance\.chipMount\(id\)/g) || []).length, 1, "the letterhead mounts the FEC chip, once");
+ok(/\(window\.PDXMoneyGlance && typeof window\.PDXMoneyGlance\.chipMount === 'function'\) \? window\.PDXMoneyGlance\.chipMount\(id\) : ''/.test(PFF), "the mount is guarded");
+for (const gone of ["PDXFinanceLane.letterheadChipMount(id)", "PDXFinanceLane.wealthLetterheadChipMount(id, p)", "PDXAipac.chipMount(id)", "PDXAipac.trackerHtml(id)"]) {
+  ok(!PFF.includes(gone), `the letterhead no longer mounts ${gone}`);
+}
+ok(PFF.indexOf("PDXMoneyGlance.chipMount(id)") < PFF.indexOf('<span class="profile-party">'), "the chip sits in the pill row, before the party");
+
+// The Money stage: glance first, every old block under Full breakdown.
+const win = makeSandbox();
+const ctx = vm.createContext(win);
+vm.runInContext(R("cmp-data.js"), ctx, { filename: "cmp-data.js" });
+win.PROFILES = win.CMP_DATA;
+win._FTM_BY_ID = {};
+vm.runInContext(R("pdx-finance.js"), ctx, { filename: "pdx-finance.js" });
+vm.runInContext(R("finance-lane.js"), ctx, { filename: "finance-lane.js" });
+vm.runInContext(R("ftm-data.js"), ctx, { filename: "ftm-data.js" });
+const pid = Object.keys(win.CMP_DATA)[0];
+win.PDXMoneyGlance._setKnown(pid, rec);
+const sec = String(win._pdxFundingSection(pid, win.CMP_DATA[pid]) || "");
+const gAt = sec.indexOf('id="pdx-money-glance"'), dAt = sec.indexOf('<details class="pdx-money-full"');
+ok(gAt > 0 && dAt > gAt, "the glance leads the Money stage, the Full breakdown follows");
+ok(/<summary>Full breakdown<\/summary>/.test(sec), "the disclosure is labelled “Full breakdown”");
+const full = sec.slice(dAt);
+ok(full.includes('data-pdx-money-block="filings"') && full.includes('id="pdxsec-wealth"'), "Campaign filings and the disclosures block sit under Full breakdown");
+ok(/Raised \$2\.68M/.test(strip(sec.slice(gAt, dAt))), "the stage's glance reads the engine record");
+const PCJ = R("person-coverage.js");
+ok(/querySelector\('\.pdxsp-stage-money \.pdx-money-full'\)/.test(PCJ), "Committee money is placed under Full breakdown");
+ok(!/FTM_FUNDING|FTM_FEC_SUMMARY|_FTM_BY_ID|AIPAC_PAC|person-funding/.test(GLANCE_SRC.replace(/\/\*[\s\S]*?\*\//g, "")), "the glance reads the engine's fec field, not the hand-carried tables");
+const SW = R("sw.js");
+ok(/const CACHE_VERSION = 'v609';/.test(SW) && !SW.includes("money-glance"), "the shell moved; the precache list is unchanged");
+for (const doc of ["person.html", "index.html"]) ok(R(doc).includes('<script defer src="/finance-lane.js"></script>'), `${doc} loads the money lane that carries the glance`);
+ok(GLANCE_SRC.length > 5000 && GLANCE_SRC.startsWith("/*"), "the glance block is found inside finance-lane.js");
+
+console.log(`\n${fail ? "FAIL" : "OK"} — ${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

@@ -1672,6 +1672,16 @@
     chipMount: chipMount,
     trackerRead: trackerRead,
     trackerHtml: trackerHtml,
+    // One publisher's vote reading for one person — { state, source, reading }
+    // or null below MIN_SCORED. Read by the Trackers line of PDXMoneyGlance (finance-lane.js), which
+    // prints it as the publisher's reading, never as a figure.
+    readingRead: function (pid, key) {
+      try {
+        var all = scorecardReads(pid);
+        for (var i = 0; i < all.length; i++) if (all[i].reading === key) return all[i];
+      } catch (e) {}
+      return null;
+    },
     TRACKER: AIPAC_TRACKER,
     TRACKER_PAGES: AIPAC_TRACKER_PAGES,
     TRACKER_AS_OF: TRACKER_AS_OF,

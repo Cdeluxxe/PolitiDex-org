@@ -321,7 +321,11 @@ t('no migration, no new function, and the worker precache list is untouched', ()
     // Phase 7: the three scheduled Congress.gov / chamber-file pulls.
     'netlify/functions/congress-sync-bill-record.mts',
     'netlify/functions/congress-sync-cosponsorships.mts',
-    'netlify/functions/congress-sync-committees.mts'];
+    'netlify/functions/congress-sync-committees.mts',
+    // The scheduled OpenFEC engine and its table (Money at a glance).
+    'netlify/functions/fec-engine-cron.mts',
+    'netlify/database/migrations/20261219000000_create_pdx_fec_money_tables/migration.sql',
+    'netlify/database/migrations/20261219000000_create_pdx_fec_money_tables/snapshot.json'];
   if (added != null) assert.deepEqual(added.split('\n').filter((l) => /^(?:\?\?|A)/.test(l) && !LATER.some((f) => l.endsWith(' ' + f))), [], 'no new function or migration file');
   const sw = R('sw.js');
   for (const f of ['person-directional-keys.js', 'person-directional-keys-auto.json', 'person-directional-keys.json']) assert.ok(!sw.includes(`'/${f}'`), `${f} is not precached`);

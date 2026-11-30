@@ -2176,3 +2176,44 @@ export const crecWrongReadFlags = pgTable(
     index("crec_wrong_read_flags_flagged_at_idx").on(t.flaggedAt),
   ]
 );
+
+// ── Scheduled OpenFEC engine (netlify/functions/fec-engine-cron.mts) ─────────
+// One row per roster person the fec-core.mjs mapping gives an FEC candidate id.
+// `record` is the engine's one clean record (netlify/lib/fec-engine-core.mjs:
+// totals, topCommittees, outside, proIsrael, spending, coverageEnd, asOf),
+// served as the `fec` field of /api/person-coverage. A failed pull writes only
+// the attempt columns, so a good record is never wiped by a bad run.
+export const pdxFecMoney = pgTable(
+  "pdx_fec_money",
+  {
+    pid: text().primaryKey(),
+    candidateId: text("candidate_id"),
+    cycle: integer(),
+    record: jsonb(), // null until the first good pull
+    asOf: timestamp("as_of", { withTimezone: true }), // when `record` was pulled
+    lastAttemptAt: timestamp("last_attempt_at", { withTimezone: true }),
+    lastStatus: text("last_status"), // ok | no_data | error
+    lastError: text("last_error"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("pdx_fec_money_last_attempt_idx").on(t.lastAttemptAt)]
+);
+
+// One row per engine run: what it attempted, what worked, what failed.
+export const pdxFecRuns = pgTable(
+  "pdx_fec_runs",
+  {
+    id: serial().primaryKey(),
+    ranAt: timestamp("ran_at", { withTimezone: true }).defaultNow().notNull(),
+    cycle: integer(),
+    attempted: integer().notNull().default(0),
+    ok: integer().notNull().default(0),
+    noData: integer("no_data").notNull().default(0),
+    failed: integer().notNull().default(0),
+    calls: integer().notNull().default(0),
+    stoppedBy: text("stopped_by"),
+    errors: jsonb(),
+    summary: text().notNull().default(""),
+  },
+  (t) => [index("pdx_fec_runs_ran_at_idx").on(t.ranAt)]
+);

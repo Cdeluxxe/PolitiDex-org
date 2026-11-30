@@ -1480,6 +1480,29 @@
         + '</div>';
     }
 
+    // ── MONEY AT A GLANCE, THEN THE FULL BREAKDOWN ─────────────────────────
+    // The section opens on PDXMoneyGlance's "Money at a glance" (finance-lane.js) block — one
+    // short line per question, read from the scheduled OpenFEC engine's record
+    // (the `fec` field of /api/person-coverage), every line always drawn, with
+    // its source and date. Everything this section used to lead with (Campaign
+    // filings, Committee money, the disclosure range bands) is unchanged and
+    // sits beneath it inside one closed "Full breakdown" disclosure.
+    //   The glance never reads FTM_FUNDING / FTM_FEC_SUMMARY: those hand-carried
+    // tables still feed the full breakdown below, and nothing else.
+    function _pdxGlance(pid, p) {
+      var G = window.PDXMoneyGlance;
+      if (G && typeof G.blockMount === 'function') {
+        try { var h = G.blockMount(pid, p); if (h) return h; } catch (e) {}
+      }
+      return '';
+    }
+    function _pdxFullBreakdown(inner) {
+      return '<details class="pdx-money-full" data-pdx-money-full>'
+        + '<summary>Full breakdown</summary>'
+        + inner
+        + '</details>';
+    }
+
     window._pdxFundingSection = function (pid, p) {
       p = p || {};
       var first = p.name ? String(p.name).split(' ')[0] : 'this official';
@@ -1511,6 +1534,8 @@
           ? window.PDXFinanceLane.coverageHtml() : '';
         return head
           + '<p class="modal-section-sub">Who bankrolls ' + _pdxFEsc(first) + ' — from public disclosure filings. This is a coverage statement, not a finding.</p>'
+          + _pdxGlance(pid, p)
+          + _pdxFullBreakdown(''
           + '<div class="pdx-money-block" data-pdx-money-block="filings">'
           +   '<h4 class="pdx-money-block-h">Campaign filings</h4>'
           +   '<div class="pdx-fund-none">'
@@ -1523,7 +1548,7 @@
           +   '</div>'
           +   _cov
           + '</div>'
-          + _pdxWealthBlock(pid, p)
+          + _pdxWealthBlock(pid, p))
           + '</div>';
       }
 
@@ -1558,10 +1583,10 @@
         ? window.PDXFinanceLane.countsHtml(f.signal, _ftmRec) : '';
 
       var topBlock = f.topFunder
-        ? '<div class="pdx-fund-stat"><div class="pdx-fund-stat-label">Top Funder</div>'
+        ? '<div class="pdx-fund-stat"><div class="pdx-fund-stat-label">Gave the most</div>'
           + '<div class="pdx-fund-top-name">' + _pdxFEsc(f.topFunder.name) + '</div>'
           + '<div class="pdx-fund-top-amt">' + _pdxFEsc(f.topFunder.amountFmt) + (f.topFunder.type ? ' · ' + _pdxFEsc(f.topFunder.type) : '') + '</div></div>'
-        : '<div class="pdx-fund-stat"><div class="pdx-fund-stat-label">Top Funder</div><div class="pdx-fund-top-name pdx-fund-dim">Not itemized</div></div>';
+        : '<div class="pdx-fund-stat"><div class="pdx-fund-stat-label">Gave the most</div><div class="pdx-fund-top-name pdx-fund-dim">Not itemized</div></div>';
 
       // Coverage rides in the filings block now as well as the empty state's. It
       // used to appear only where there was nothing on file, which is precisely
@@ -1574,10 +1599,12 @@
 
       return head
         + '<p class="modal-section-sub">Who bankrolls ' + _pdxFEsc(first) + ' — from public FEC / OpenSecrets filings. Donations are legal and don\'t imply corruption; this is about <em>who has financial access</em>.</p>'
+        + _pdxGlance(pid, p)
+        + _pdxFullBreakdown(''
         + '<div class="pdx-money-block" data-pdx-money-block="filings">'
         +   '<h4 class="pdx-money-block-h">Campaign filings</h4>'
         +   '<div class="pdx-fund-grid">'
-        +     '<div class="pdx-fund-stat"><div class="pdx-fund-stat-label">Total Raised</div>'
+        +     '<div class="pdx-fund-stat"><div class="pdx-fund-stat-label">Raised</div>'
         +       '<div class="pdx-fund-raised">' + _pdxFEsc(f.raisedFmt) + '</div></div>'
         +     topBlock
         +   '</div>'
@@ -1603,7 +1630,7 @@
         +   '</div>'
         +   _covOn
         + '</div>'
-        + _pdxWealthBlock(pid, p)
+        + _pdxWealthBlock(pid, p))
         + '</div>';
     };
 

@@ -200,7 +200,9 @@ section("3. the letterhead is unchanged around it");
   ok(f.meta.querySelectorAll("[data-pdx-sponsored-jump]").length === 1, "a re-scan added a second jump");
   // profiles-full.js is no longer frozen here (the report-card line edits the
   // letterhead template); the .profile-meta row is still checked node-for-node above.
-  for (const file of ["finance-lane.js", "finance-lane.css"]) {
+  // finance-lane.js is no longer frozen here: it carries PDXMoneyGlance, the
+  // letterhead's one FEC money chip and the Money at a glance block.
+  for (const file of ["finance-lane.css"]) {
     const h = HEAD(file);
     if (h != null) ok(h === R(file), `${file} changed`);
   }
