@@ -15,11 +15,13 @@
 //   4. SERVED. servedFec() passes an engine record through untouched and turns
 //      anything else into null; /api/person-coverage carries it as `fec` next
 //      to `funding`, on the routes it already had, and the cron is scheduled.
-//   5. GLANCE RENDERING. PDXMoneyGlance (finance-lane.js) in a vm: eight lines in a fixed order,
+//   5. GLANCE RENDERING. PDXMoneyGlance (finance-lane.js) in a vm: nine lines in a fixed order,
 //      plain verbs, every number line with its source and date.
 //   6. EMPTY STATES. No record, a failed read and a loading read each say so in
 //      words on every line; "No campaign money file on hand" and "No in-office
 //      disclosure on hand" are always visible; never "$0" for missing.
+//   6d. STOCK ACT TRADES. The "Trades in office" line: a person with trades,
+//      a checked person with none, an unchecked person; the other lines unchanged.
 //   7. ONE CHIP. The letterhead mounts the one FEC chip and none of the three
 //      pills it replaced; the Money stage opens on the glance with the old
 //      blocks under "Full breakdown".
@@ -215,7 +217,7 @@ function glanceBox({ tracker = null, imeu = null, fd = null, filing = null, pac 
 const strip = (h) => String(h).replace(/<[^>]+>/g, "|").replace(/\|+/g, "|").replace(/&amp;/g, "&").replace(/&quot;/g, '"');
 const G = glanceBox({ tracker: { state: "accepted", amount: 1234567 }, imeu: { state: "notaligned" }, fd: { state: "file", kind: "FD", year: "2025", archive: "House Clerk" } });
 const L = G.lines("test_person", rec, {});
-eq(L.map((l) => l.label), ["Raised / spent / cash on hand", "From", "Top givers", "Outside", "Pro-Israel", "Spent on", "Trackers", "In office"], "eight lines, in order");
+eq(L.map((l) => l.label), ["Raised / spent / cash on hand", "From", "Top givers", "Outside", "Pro-Israel", "Spent on", "Trades in office", "Trackers", "In office"], "nine lines, in order");
 const T = Object.fromEntries(L.map((l) => [l.key, l.text]));
 eq(T.totals, "Raised $2.68M · Spent $2.58M · Cash on hand $578K", "raised / spent / cash");
 eq(T.from, "Individuals $1.07M · PACs $1.43M · Party $200 · Self $0 (plus $5,000 lent)", "from");
@@ -227,12 +229,12 @@ eq(T.trackers, "AIPAC Tracker: accepted $1,234,567 · IMEU reading: votes mostly
 eq(T.office, "FD on file for 2025", "in office");
 for (const l of L.slice(0, 6)) ok(/^FEC /.test(l.meta) && /2026 cycle/.test(l.meta) && /(Oct 14, 2026|Nov 30, 2026)/.test(l.meta), `${l.label}: names its FEC source and date (${l.meta})`);
 eq(L[0].meta, "FEC candidate totals, 2026 cycle, reports through Oct 14, 2026", "the totals line's source and coverage date");
-ok(/^Third-party readings, not FEC filings · AIPAC Tracker as of 2026-11-05; IMEU Policy Project/.test(L[6].meta), "trackers are labelled third-party, with their dates");
-ok(/not campaign money/.test(L[7].meta), "in office says it is not campaign money");
+ok(/^Third-party readings, not FEC filings · AIPAC Tracker as of 2026-11-05; IMEU Policy Project/.test(L[7].meta), "trackers are labelled third-party, with their dates");
+ok(/not campaign money/.test(L[8].meta), "in office says it is not campaign money");
 const H = G.glanceHtml("test_person", rec, {});
 ok(/^<div class="pdx-glance" id="pdx-money-glance" data-pdx-glance="test_person" data-pdx-glance-state="file">/.test(H), "the block's host");
 ok(strip(H).startsWith("|Money at a glance|"), "headed “Money at a glance”");
-eq((H.match(/data-pdx-glance-line=/g) || []).length, 8, "eight rendered lines");
+eq((H.match(/data-pdx-glance-line=/g) || []).length, 9, "nine rendered lines");
 ok(/href="https:\/\/www\.fec\.gov\/data\/candidate\/H2XX00001\/\?cycle=2026"/.test(H), "number lines link their FEC source");
 ok(!/\bscore\b|\bgrade\b|%/i.test(strip(H)), "no score, grade or percentage");
 ok(/^(?!.*(contributions from|expenditures in favor)).*$/s.test(strip(H)), "plain verbs only");
@@ -244,7 +246,7 @@ for (const k of ["totals", "from", "givers", "outside", "proisrael", "spending"]
 eq(none.trackers, "No tracker reading on hand", "no tracker reading");
 eq(none.office, "No in-office disclosure on hand", "no in-office disclosure");
 const EH = E.glanceHtml("nobody", null, {});
-eq((EH.match(/data-pdx-glance-line=/g) || []).length, 8, "every line still renders when empty");
+eq((EH.match(/data-pdx-glance-line=/g) || []).length, 9, "every line still renders when empty");
 ok(!/\$0\b/.test(strip(EH)), "missing is never $0");
 ok(/data-pdx-glance-state="empty"/.test(EH), "the block reports its empty state");
 const loading = E.lines("nobody", undefined, {});
@@ -290,7 +292,7 @@ eq(E.modeOf("test_person", rec, null), "file", "engine only: mode is the engine 
 
 // Hand only: the same lines from the hand file, clearly labelled.
 const HO = HG.lines("hand_person", null, {}, HAND_FUNDING);
-eq(HO.map((l) => l.label), ["Raised / spent / cash on hand", "From", "Top givers", "Outside", "Pro-Israel", "Spent on", "Trackers", "In office"], "hand only: the same eight lines, in order");
+eq(HO.map((l) => l.label), ["Raised / spent / cash on hand", "From", "Top givers", "Outside", "Pro-Israel", "Spent on", "Trades in office", "Trackers", "In office"], "hand only: the same nine lines, in order");
 const HT = Object.fromEntries(HO.map((l) => [l.key, l.text]));
 eq(HT.totals, "Raised $2.71M · Spent $2.4M · Cash on hand $310K", "hand only: raised / spent / cash from the FEC committee summary");
 eq(HT.givers, "Gave directly: National Association Of Realtors PAC $15K · Alkermes Inc. PAC $10K", "hand only: top givers from person-funding.json");
@@ -303,7 +305,7 @@ const HOH = HG.glanceHtml("hand_person", null, {}, HAND_FUNDING);
 ok(/data-pdx-glance-state="hand"/.test(HOH), "hand only: the block reports the hand state");
 ok(strip(HOH).includes("Hand-reviewed file — PolitiDex’s FEC engine holds no record for this person yet"), "hand only: the block says it is the hand-reviewed file");
 ok(!/\$0\b/.test(strip(HOH)), "hand only: missing is never $0");
-eq((HOH.match(/data-pdx-glance-line=/g) || []).length, 8, "hand only: every line renders");
+eq((HOH.match(/data-pdx-glance-line=/g) || []).length, 9, "hand only: every line renders");
 const BK = Object.fromEntries(HG.lines("bucket_person", null, {}, null).map((l) => [l.key, l.text]));
 eq([BK.totals, BK.from, BK.outside], ["Raised $8.6M", "Individuals $6.71M · PACs $1.29M · Party $600K · Self $0",
   "Outside spending level: moderate — Backed by outside conservative groups."], "hand only: FTM_FUNDING buckets fill raised, from and outside");
@@ -356,6 +358,56 @@ const ZERO_HAND = glanceBox({ filing: { zero_person: { id: "zero_person", totalR
 eq(strip(ZERO_HAND.chipHtml("zero_person", null)), "|💰|No campaign money file on hand|", "chip, a hand row with no raised total: empty state, not $0");
 eq(strip(HG.chipHtml("hand_person", undefined)), "|💰|Checking the FEC file…|", "chip, loading: still checking the FEC file");
 
+// ── 6d. STOCK Act trades ────────────────────────────────────────────────────
+section("6d. STOCK Act trades in office");
+const TR = glanceBox({ tracker: { state: "accepted", amount: 1234567 }, imeu: { state: "notaligned" }, fd: { state: "file", kind: "FD", year: "2025", archive: "House Clerk" } });
+const SOURCE_RE = /^STOCK Act periodic transaction reports, as of Nov 30, 2026\b/;
+// A person with trades (fixture: six trades, one outside the window).
+TR._setTrades("trader", { total: 6, trades: [
+  { ticker: "AAA", asset: "A Co", type: "buy", amount: "$1,001–$15,000", date: "2026-03-01", filed: "2026-03-20", owner: "", url: "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/1.pdf" },
+  { ticker: "BBB", asset: "B Co", type: "sell", amount: "$15,001–$50,000", date: "2026-09-10", filed: "2026-09-30", owner: "spouse", url: "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/2.pdf" },
+  { ticker: "", asset: "SOME CNTY BOND", type: "sell", amount: "$1,001–$15,000", date: "2026-01-05", filed: "2026-02-01", owner: "joint", url: "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/3.pdf" },
+  { ticker: "DDD", asset: "D Co", type: "buy", amount: "$50,001–$100,000", date: "2025-11-11", filed: "2025-12-01", owner: "", url: "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/4.pdf" },
+  { ticker: "EEE", asset: "E Co", type: "buy", amount: "$1,001–$15,000", date: "2025-06-01", filed: "2025-07-01", owner: "", url: "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/5.pdf" },
+  { ticker: "FFF", asset: "F Co", type: "sell", amount: "$1,001–$15,000", date: "2025-02-01", filed: "2025-03-01", owner: "", url: "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/6.pdf" },
+  { ticker: "OLD", asset: "Old Co", type: "buy", amount: "$1,001–$15,000", date: "2024-06-01", filed: "2024-07-01", owner: "", url: "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2024/7.pdf" },
+] }, "House Clerk");
+const TL = TR.lines("trader", rec, {});
+eq(TL.map((l) => l.label), ["Raised / spent / cash on hand", "From", "Top givers", "Outside", "Pro-Israel", "Spent on", "Trades in office", "Trackers", "In office"], "trades: the line sits after Spent on, before Trackers");
+const tl = TL.find((l) => l.key === "trades");
+eq(tl.text, "BBB sell $15,001–$50,000 (spouse) · AAA buy $1,001–$15,000 · SOME CNTY BOND sell $1,001–$15,000 · DDD buy $50,001–$100,000 · EEE buy $1,001–$15,000", "trades: the five most recent, newest first, ranges as filed");
+ok(!/OLD|FFF/.test(tl.text), "trades: capped at five, nothing before the window");
+ok(SOURCE_RE.test(tl.meta), `trades: source wording (${tl.meta})`);
+ok(/latest trade Sep 10, 2026, filed Sep 30, 2026 · 5 most recent of 6 since Jan 1, 2025$/.test(tl.meta), "trades: the source names the latest trade and the cap");
+eq(tl.href, "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/2.pdf", "trades: the line links the newest trade's filing");
+eq(tl.state, "file", "trades: state file");
+const TH = TR.glanceHtml("trader", rec, {});
+ok(/data-pdx-glance-line="trades" data-pdx-glance-line-state="file"><span class="pdx-glance-k">Trades in office<\/span>/.test(TH), "trades: rendered with its label");
+ok(/<a href="https:\/\/disclosures-clerk\.house\.gov\/public_disc\/ptr-pdfs\/2026\/2\.pdf"[^>]*>STOCK Act periodic transaction reports, as of Nov 30, 2026/.test(TH), "trades: the source line links the filing");
+// The shipped rows: real filings, rendered as filed.
+eq(TR.tradesLine("kennedy").text, "BRK.B buy $1,001–$15,000", "shipped: Rep. Mike Kennedy's PTR");
+eq(TR.tradesLine("jim_jordan").text, "CBSI sell $50,001–$100,000 (spouse)", "shipped: Rep. Jim Jordan's PTR, spouse-owned");
+ok(/5 most recent of 25/.test(TR.tradesLine("curtis").meta) && /^https:\/\/efdsearch\.senate\.gov\/search\/view\/ptr\//.test(TR.tradesLine("curtis").href), "shipped: Sen. Curtis's Senate eFD PTR, capped at five");
+// A person with no trades: always-on empty state.
+const NT = TR.tradesLine("lee");
+eq(NT.text, "No stock trades reported in office", "no trades (checked): the empty state");
+ok(SOURCE_RE.test(NT.meta) && /Senate eFD filings checked, none since Jan 1, 2025$/.test(NT.meta), "no trades (checked): source wording says it was checked");
+eq(NT.href, "", "no trades: no link");
+const UT = TR.tradesLine("nobody");
+eq(UT.text, "No stock trades reported in office", "never checked: the same always-on empty state");
+eq(UT.meta, "STOCK Act periodic transaction reports · not yet checked for this person; missing data on our side, not a finding of zero", "never checked: the source says the data is missing, not zero (no as-of date: nothing was read)");
+ok(!/\$0\b/.test(UT.text + UT.meta), "no trades: never $0");
+eq((TR.glanceHtml("nobody", null, {}).match(/data-pdx-glance-line="trades"/g) || []).length, 1, "no trades: the line still renders");
+// Trades in the record but all before the window → empty state.
+TR._setTrades("stale", { total: 1, trades: [{ ticker: "OLD", asset: "Old", type: "buy", amount: "$1,001–$15,000", date: "2024-01-02", filed: "2024-02-01", url: "" }] }, "House Clerk");
+eq(TR.tradesLine("stale").text, "No stock trades reported in office", "none in the window: the empty state");
+// No other line changes: every other line is identical with or without trades.
+const strip9 = (ls) => ls.filter((l) => l.key !== "trades").map((l) => JSON.stringify(l));
+eq(strip9(TL), strip9(TR.lines("nobody_else", rec, {})), "trades: the other eight lines are byte-identical (engine)");
+eq(strip9(TR.lines("trader", null, {})), strip9(TR.lines("nobody_else", null, {})), "trades: the other eight lines are byte-identical (empty)");
+eq(strip9(TR.lines("trader", rec, {})).length, 8, "trades: eight other lines");
+eq(TR.chipHtml("trader", rec).replace(/trader/g, "X"), TR.chipHtml("nobody_else", rec).replace(/nobody_else/g, "X"), "trades: the chip is unchanged");
+
 section("7. one chip, and the stage layout");
 const chip = G.chipHtml("test_person", rec);
 eq(strip(chip), "|💰|$2.68M raised|·|FEC 2026|", "the chip: FEC raised total and cycle");
@@ -393,7 +445,7 @@ const PCJ = R("person-coverage.js");
 ok(/querySelector\('\.pdxsp-stage-money \.pdx-money-full'\)/.test(PCJ), "Committee money is placed under Full breakdown");
 ok(!/FTM_FUNDING|FTM_FEC_SUMMARY|_FTM_BY_ID/.test(GLANCE_SRC.replace(/\/\*[\s\S]*?\*\//g, "")), "the glance reaches the hand file only through accessors, never the raw tables");
 const SW = R("sw.js");
-ok(/const CACHE_VERSION = 'v611';/.test(SW) && !SW.includes("money-glance"), "the shell moved; the precache list is unchanged");
+ok(/const CACHE_VERSION = 'v613';/.test(SW) && !SW.includes("money-glance"), "the shell moved; the precache list is unchanged");
 for (const doc of ["person.html", "index.html"]) ok(R(doc).includes('<script defer src="/finance-lane.js"></script>'), `${doc} loads the money lane that carries the glance`);
 ok(GLANCE_SRC.length > 5000 && GLANCE_SRC.startsWith("/*"), "the glance block is found inside finance-lane.js");
 

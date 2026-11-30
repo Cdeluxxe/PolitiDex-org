@@ -2217,3 +2217,41 @@ export const pdxFecRuns = pgTable(
   },
   (t) => [index("pdx_fec_runs_ran_at_idx").on(t.ranAt)]
 );
+
+// ── STOCK Act trades (netlify/functions/ptr-trades-cron.mts) ────────────────
+// One record per sitting federal member: the trades from their periodic
+// transaction reports since the window opens (shape: netlify/lib/ptr-core.mjs
+// buildRecord), served as the `trades` field of /api/person-coverage. A failed
+// read only touches the attempt columns — `record` keeps its last good value.
+export const pdxPtrTrades = pgTable(
+  "pdx_ptr_trades",
+  {
+    pid: text().primaryKey(),
+    chamber: text(), // H | S
+    record: jsonb(), // null until the first complete read
+    asOf: timestamp("as_of", { withTimezone: true }),
+    lastAttemptAt: timestamp("last_attempt_at", { withTimezone: true }),
+    lastStatus: text("last_status"), // ok | error
+    lastError: text("last_error"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("pdx_ptr_trades_last_attempt_idx").on(t.lastAttemptAt)]
+);
+
+// Every PTR filing the job has read, by its official id ("H:<docId>",
+// "S:<uuid>"). Filings are immutable, so a filing is fetched once.
+// `trades` is null when the filing could not be read row by row.
+export const pdxPtrFilings = pgTable(
+  "pdx_ptr_filings",
+  {
+    key: text().primaryKey(),
+    pid: text().notNull(),
+    chamber: text().notNull(),
+    url: text().notNull(),
+    filed: text(), // YYYY-MM-DD
+    kind: text().notNull(), // electronic | paper
+    trades: jsonb(),
+    parsedAt: timestamp("parsed_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("pdx_ptr_filings_pid_idx").on(t.pid)]
+);
