@@ -29,6 +29,7 @@ import {
   HEALTH_FAILURES_KEY,
   HEALTH_FAILURE_LOG_KEY,
   HEALTH_FAILURE_LOG_MAX,
+  HEALTH_STORE,
   PARITY_HISTORY_KEY,
   PARITY_HISTORY_MAX,
   PARITY_LATEST_KEY,
@@ -37,6 +38,7 @@ import {
   evaluateHealth,
   frDocumentNumberOf,
   healthRunKey,
+  lastSuccessfulRuns,
   mismatchLine,
   nextRunRecord,
   pickSample,
@@ -355,4 +357,41 @@ export async function checkHealth(deps: HealthCheckDeps) {
     }
   }
   return record;
+}
+
+// ── The health section (status endpoint + admin page) ────────────────────────
+// One builder for both readers: GET /api/vr-ingest/status (bearer) and
+// GET /api/admin/vr-health (the curator's Firebase login). Re-evaluates the
+// failure check so the answer is current between nightly runs.
+export async function healthSection(deps: { store?: JsonStore | null; execStateStore?: JsonStore | null; now?: () => number } = {}) {
+  let store = deps.store;
+  if (store === undefined) {
+    try { store = getStore(HEALTH_STORE) as unknown as JsonStore; } catch { store = null; }
+  }
+  let execStateStore = deps.execStateStore;
+  if (execStateStore === undefined) {
+    try { execStateStore = getStore(EXEC_FR_STATE_STORE) as unknown as JsonStore; } catch { execStateStore = null; }
+  }
+  const get = async (s: JsonStore | null | undefined, key: string) => {
+    if (!s) return null;
+    try { return await s.get(key, { type: "json" }); } catch { return null; }
+  };
+  let check: any;
+  try { check = await checkHealth({ store: store ?? null, execStateStore, now: deps.now }); }
+  catch (e: any) { check = { error: `health check failed: ${e?.message || e}` }; }
+  const [failureLog, parity, vrLatest, vrHistory, vrRun, execRun, execCursor] = await Promise.all([
+    get(store, HEALTH_FAILURE_LOG_KEY),
+    get(store, PARITY_LATEST_KEY),
+    get(store, RUN_SUMMARY_KEY),
+    get(store, RUN_HISTORY_KEY),
+    get(store, healthRunKey("vr-ingest-cron")),
+    get(store, healthRunKey("exec-fr-cron")),
+    get(execStateStore, EXEC_FR_STATE_KEY),
+  ]);
+  return {
+    ...check,
+    recentFailures: Array.isArray(failureLog) ? failureLog.slice(0, 10) : [],
+    parity: parity ?? null,
+    lastSuccessfulRuns: lastSuccessfulRuns({ vrLatest, vrHistory, vrRun, execRun, execCursor }),
+  };
 }

@@ -230,6 +230,31 @@ const r2 = H.nextRunRecord(r1, { job: "exec-fr-cron", at: hAgo(24), ok: true, cu
 const r3 = H.nextRunRecord(r2, { job: "exec-fr-cron", at: hAgo(1), ok: false, error: "x" });
 eq([r2.lastAdvancedAt, r3.lastAdvancedAt, r3.cursorAfter], [hAgo(48), hAgo(48), "2026-11-01"], "lastAdvancedAt only moves with the cursor; a throw keeps the cursor");
 
+section("last successful runs + the health section the admin page reads");
+eq([r1.lastSuccessAt, r2.lastSuccessAt, r3.lastSuccessAt], [hAgo(48), hAgo(24), hAgo(24)], "lastSuccessAt moves only on a run that succeeded");
+const failedRun = { ...run(1, { house: { error: "boom" } }), finishedAt: hAgo(1) };
+const okRun = { ...run(26, { house: ch(c(1), c(2)) }), finishedAt: hAgo(26) };
+const lsr = H.lastSuccessfulRuns({ vrLatest: failedRun, vrHistory: [failedRun, okRun], vrRun: null, execRun: r3, execCursor: { cursor: "2026-11-01", ranAt: hAgo(30) } });
+eq(lsr["vr-ingest-cron"], { lastSuccessAt: hAgo(26), lastRunAt: hAgo(1) }, "voting record: last success skips a failed latest run");
+eq(lsr["exec-fr-cron"].lastSuccessAt, hAgo(24), "executive actions: from the run record");
+eq(H.lastSuccessfulRuns({ vrLatest: null, vrHistory: [], vrRun: null, execRun: null, execCursor: { ranAt: hAgo(30) } })["exec-fr-cron"].lastSuccessAt, hAgo(30), "…falls back to the register cursor's ranAt");
+const sec = await RUN.healthSection({ store: hs, execStateStore: null, now: () => NOW });
+await hs.setJSON("health/parity/latest", latest);
+const sec2 = await RUN.healthSection({ store: hs, execStateStore: null, now: () => NOW });
+ok(Array.isArray(sec.failures) && Array.isArray(sec.recentFailures) && sec.lastSuccessfulRuns && "parity" in sec, "health section has failures, onsets, parity, last successful runs");
+eq([sec2.parity?.matched, sec2.parity?.mismatched], [2, 2], "…and the latest parity sample");
+{
+  const { readFileSync } = await import("node:fs");
+  const js = readFileSync(join(ROOT, "admin-vr-health.js"), "utf8");
+  ok(js.includes("'/api/admin/vr-health'") && !/api\/vr-ingest|VR_INGEST_TOKEN/.test(js), "the admin page calls the curator-gated route, never the bearer route");
+  const fn = readFileSync(join(ROOT, "netlify/functions/vr-health-admin.mts"), "utf8");
+  ok(/requireAdmin\(req\)/.test(fn) && fn.indexOf("requireAdmin(req)") < fn.indexOf("healthSection()"), "the admin route checks the curator login before reading anything");
+  const html = readFileSync(join(ROOT, "admin.html"), "utf8");
+  const tpl = html.indexOf('<template id="pdx-admin-tools">'), end = html.indexOf("</template>", tpl), at = html.indexOf('<section id="vr-health"');
+  ok(at > tpl && at < end && html.indexOf('src="/admin-vr-health.js"') < end && html.indexOf('src="/admin-vr-health.js"') > at, "the health block and its script are inside the admin template");
+  ok(/reported only/i.test(html.slice(at, end)), "the block says parity mismatches are reported only");
+}
+
 // ── 7. re-ingest ─────────────────────────────────────────────────────────────
 section("re-ingest: one item through the insert-only load");
 eq(RE.parseRollcallRef("house:119:1:17"), { chamber: "house", congress: 119, session: 1, roll: 17 }, "chamber:congress:session:roll");

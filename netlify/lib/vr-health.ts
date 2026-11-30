@@ -233,6 +233,7 @@ export type RunRecord = {
   cursorBefore?: unknown;
   cursorAfter?: unknown;
   lastAdvancedAt?: string | null;
+  lastSuccessAt?: string | null; // newest run that finished without failing
 };
 
 export type HealthInput = {
@@ -382,5 +383,39 @@ export function nextRunRecord(prev: RunRecord | null, r: Omit<RunRecord, "lastAd
   const moved = r.cursorAfter != null && JSON.stringify(r.cursorAfter) !== JSON.stringify(r.cursorBefore ?? null);
   // A run that threw reports no cursor; keep the last known one.
   const cursorAfter = r.cursorAfter !== undefined ? r.cursorAfter : prev?.cursorAfter;
-  return { ...r, ...(cursorAfter !== undefined ? { cursorAfter } : {}), lastAdvancedAt: moved ? r.at : prev?.lastAdvancedAt ?? r.at };
+  const succeeded = r.ok && r.complete !== false;
+  return {
+    ...r, ...(cursorAfter !== undefined ? { cursorAfter } : {}),
+    lastAdvancedAt: moved ? r.at : prev?.lastAdvancedAt ?? r.at,
+    lastSuccessAt: succeeded ? r.at : prev?.lastSuccessAt ?? null,
+  };
+}
+
+// A voting-record run summary (ingest-runs/*) that succeeded: the ingest ran, no
+// chamber threw or kept its cursor because the source was unreadable, and the
+// cursor was saved. Per-roll-call warnings do not make a run unsuccessful.
+export function isSuccessfulVrRun(r: any): boolean {
+  if (!r || typeof r !== "object" || !r.configured || r.stateSaved === false) return false;
+  for (const c of Object.values<any>(r.chambers || {})) {
+    if (c?.error) return false;
+    if (Array.isArray(c?.errors) && c.errors.some((e: string) => /cursor kept/i.test(e))) return false;
+  }
+  return true;
+}
+
+// Last successful run time per job, from what the jobs already store.
+export function lastSuccessfulRuns(input: {
+  vrLatest: any | null; vrHistory: any[] | null; vrRun: RunRecord | null;
+  execRun: RunRecord | null; execCursor: { cursor?: string; ranAt?: string } | null;
+}) {
+  const runs = [input.vrLatest, ...(Array.isArray(input.vrHistory) ? input.vrHistory : [])].filter(Boolean);
+  const vrOk = runs.filter(isSuccessfulVrRun).map((r) => r.finishedAt || r.ranAt).filter(Boolean).sort().pop() || null;
+  const vrLast = input.vrLatest ? input.vrLatest.finishedAt || input.vrLatest.ranAt || null : null;
+  // exec-fr-cron saves its cursor (with ranAt) only after a pull, so that is the
+  // fallback for runs recorded before the health run record existed.
+  const execOk = input.execRun?.lastSuccessAt || input.execCursor?.ranAt || null;
+  return {
+    "vr-ingest-cron": { lastSuccessAt: vrOk, lastRunAt: vrLast && input.vrRun?.at && input.vrRun.at > vrLast ? input.vrRun.at : vrLast || input.vrRun?.at || null },
+    "exec-fr-cron": { lastSuccessAt: execOk, lastRunAt: input.execRun?.at || input.execCursor?.ranAt || null, cursor: input.execCursor?.cursor ?? (input.execRun?.cursorAfter as string | undefined) ?? null },
+  };
 }

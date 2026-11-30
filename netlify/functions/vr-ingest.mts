@@ -69,8 +69,7 @@ import {
   RUN_HISTORY_KEY,
   RUN_SUMMARY_KEY,
 } from "../lib/vr-ingest-cursor.js";
-import { checkHealth } from "../lib/vr-health-run.js";
-import { HEALTH_FAILURE_LOG_KEY, PARITY_LATEST_KEY } from "../lib/vr-health.js";
+import { healthSection } from "../lib/vr-health-run.js";
 import { parseRollcallRef, reingestBill, reingestRollcall } from "../lib/vr-reingest.js";
 
 function json(body: unknown, status = 200): Response {
@@ -105,29 +104,20 @@ export default async (req: Request): Promise<Response> => {
 
     if (method === "GET" && path === "/status") {
       const store = getStore(INGEST_STATE_STORE);
-      const [state, latest, history, backfillState, backfillLatest, parity, failureLog] = await Promise.all([
+      const [state, latest, history, backfillState, backfillLatest] = await Promise.all([
         store.get(INGEST_STATE_KEY, { type: "json" }),
         store.get(RUN_SUMMARY_KEY, { type: "json" }),
         store.get(RUN_HISTORY_KEY, { type: "json" }),
         store.get(BACKFILL_STATE_KEY, { type: "json" }),
         store.get(BACKFILL_SUMMARY_KEY, { type: "json" }),
-        store.get(PARITY_LATEST_KEY, { type: "json" }).catch(() => null),
-        store.get(HEALTH_FAILURE_LOG_KEY, { type: "json" }).catch(() => null),
       ]);
-      // Re-evaluated on every call (and saved to vr-config / health/failures) so the
-      // answer is current even between the nightly checks.
-      let health: any;
-      try { health = await checkHealth({ store: store as any }); }
-      catch (e: any) { health = { error: `health check failed: ${e?.message || e}` }; }
+      // Current failures, recent onsets, latest parity sample, last successful runs.
+      const health = await healthSection({ store: store as any });
       const limit = Math.min(Math.max(Number(url.searchParams.get("history")) || 10, 0), 30);
       return json({
         state: state ?? null, latest: latest ?? null, history: Array.isArray(history) ? history.slice(0, limit) : [],
         backfill: { enabled: process.env.VR_BACKFILL_ENABLED === "1", state: backfillState ?? null, latest: backfillLatest ?? null },
-        health: {
-          ...health,
-          recentFailures: Array.isArray(failureLog) ? failureLog.slice(0, 10) : [],
-          parity: parity ?? null,
-        },
+        health,
       });
     }
 
