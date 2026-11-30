@@ -36,6 +36,12 @@ export const INGEST_STATE_KEY = "ingest-state";
 export const RUN_SUMMARY_KEY = "ingest-runs/latest";
 export const RUN_HISTORY_KEY = "ingest-runs/history";
 export const RUN_HISTORY_MAX = 30;
+// The backfill (netlify/lib/vr-ingest-run.ts runBackfill) keeps its own cursor and
+// summary under separate keys in the same store, so it never moves the daily
+// incremental cursor above.
+export const BACKFILL_STATE_KEY = "backfill-state";
+export const BACKFILL_SUMMARY_KEY = "backfill-runs/latest";
+export const BACKFILL_HISTORY_KEY = "backfill-runs/history";
 // A roll call whose member positions are still missing is retried this many times
 // (one per run) before the ingest stops waiting for them; reconcile still fills
 // them from pdx_vote_actions later.
@@ -82,7 +88,9 @@ export function planBatch<T>(
   items: T[],
   keyOf: (t: T) => RollKey | null,
   state: ChamberState | null,
-  opts: { limit: number }
+  // fromOldest: with no cursor yet, start at the OLDEST roll call instead of the
+  // newest `limit` (the backfill walks history; the daily ingest never sets this).
+  opts: { limit: number; fromOldest?: boolean }
 ): Plan<T> {
   const limit = Math.max(1, Math.floor(opts.limit || 1));
   // One entry per roll call (a source can list the same one twice), ascending.
@@ -94,14 +102,14 @@ export function planBatch<T>(
   const sorted = [...byId.values()].sort((a, b) => cmpRoll(a.key, b.key));
   const newest = sorted.length ? sorted[sorted.length - 1].key : null;
 
-  if (!state?.cursor) {
+  if (!state?.cursor && !opts.fromOldest) {
     const window = sorted.slice(-limit);
     return { mode: "bootstrap", batch: window.map((e) => e.item), retrying: 0, backlog: 0, newest };
   }
-  const cursor = state.cursor;
-  const retryIds = new Set(state.retry.filter((r) => r.attempts < MAX_RETRY_ATTEMPTS).map(rollId));
-  const retries = sorted.filter((e) => retryIds.has(rollId(e.key)) && cmpRoll(e.key, cursor) <= 0);
-  const fresh = sorted.filter((e) => cmpRoll(e.key, cursor) > 0);
+  const cursor = state?.cursor ?? null;
+  const retryIds = new Set((state?.retry || []).filter((r) => r.attempts < MAX_RETRY_ATTEMPTS).map(rollId));
+  const retries = cursor ? sorted.filter((e) => retryIds.has(rollId(e.key)) && cmpRoll(e.key, cursor) <= 0) : [];
+  const fresh = cursor ? sorted.filter((e) => cmpRoll(e.key, cursor) > 0) : sorted;
   const eligible = [...retries, ...fresh];
   const batch = eligible.slice(0, limit);
   return {

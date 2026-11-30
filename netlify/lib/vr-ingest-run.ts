@@ -10,6 +10,9 @@
 // write), the work already done is never redone.
 
 import {
+  BACKFILL_HISTORY_KEY,
+  BACKFILL_STATE_KEY,
+  BACKFILL_SUMMARY_KEY,
   INGEST_STATE_KEY,
   RUN_HISTORY_KEY,
   RUN_HISTORY_MAX,
@@ -18,6 +21,7 @@ import {
   emptyState,
   type ChamberState,
   type IngestState,
+  type RollKey,
 } from "./vr-ingest-cursor.js";
 import type { IncrementalReport } from "./vr-ingest.js";
 
@@ -164,6 +168,228 @@ export async function runCron(deps: CronDeps) {
       await deps.store.setJSON(RUN_HISTORY_KEY, [summary, ...history].slice(0, RUN_HISTORY_MAX));
     } catch (e: any) {
       log(`vr-ingest-cron: could not save run summary (${e?.message || e})`);
+    }
+  }
+  return summary;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// BACKFILL — walk older roll calls the daily cron will never reach
+// ─────────────────────────────────────────────────────────────────────────────
+// The daily cron bootstraps on the newest roll calls and only moves forward, so
+// everything before its first window (the 118th Congress, the start of the 119th)
+// is never ingested. runBackfill walks those, per target (congress + chamber), in
+// order and oldest first by (session, roll number), with the SAME cursor, retry
+// and time-budget machinery as the daily run — but:
+//   • its cursor lives under its own key (vr-config / backfill-state), so the daily
+//     cursor is never read for planning and never written;
+//   • the load is insert-only: missing measures, roll calls and member votes are
+//     created; nothing that exists is updated;
+//   • roll calls already stored with member votes are skipped without a fetch;
+//   • for the Congress the daily cron is on, it stops at the daily cursor
+//     (inclusive) — everything after that is the daily cron's job.
+// Targets are taken one at a time: the next target starts only once the current
+// one has nothing left, so progress is always "everything before the position".
+//
+// Off by default: the scheduled function needs VR_BACKFILL_ENABLED=1, and the
+// bearer-gated POST /api/vr-ingest/backfill runs one pass on demand.
+
+export type BackfillTarget = { congress: number; chamber: "house" | "senate" };
+export const DEFAULT_BACKFILL_TARGETS = "118:house,118:senate,119:house,119:senate";
+export const targetId = (t: BackfillTarget) => `${t.congress}:${t.chamber}`;
+
+// "118:house,118:senate,119:house" → targets, de-duplicated, ordered oldest
+// Congress first (House before Senate within a Congress).
+export function parseBackfillTargets(spec: string | null | undefined): BackfillTarget[] {
+  const out = new Map<string, BackfillTarget>();
+  for (const part of String(spec || DEFAULT_BACKFILL_TARGETS).split(",")) {
+    const m = part.trim().toLowerCase().match(/^(\d{2,3})\s*:\s*(house|senate)$/);
+    if (!m) continue;
+    const t: BackfillTarget = { congress: Number(m[1]), chamber: m[2] as "house" | "senate" };
+    out.set(targetId(t), t);
+  }
+  return [...out.values()].sort((a, b) => a.congress - b.congress || (a.chamber === b.chamber ? 0 : a.chamber === "house" ? -1 : 1));
+}
+
+export type TargetProgress = {
+  complete: boolean;
+  processedTotal: number;
+  rollcallsInserted: number;
+  memberVotesInserted: number;
+  remaining: number | null;
+  alreadyPresent: number | null;
+  ceiling: RollKey | null;
+  runs: number;
+  lastRunAt: string | null;
+  lastError: string | null;
+};
+export type BackfillState = {
+  version: 1;
+  chambers: Record<string, ChamberState>; // keyed by targetId
+  progress: Record<string, TargetProgress>;
+};
+
+export type BackfillDeps = {
+  store: SummaryStore | null;
+  ingest: (opts: {
+    congress: number; chamber: string; limit: number; state: ChamberState | null;
+    deadline?: number | null; applyIssueSeed?: boolean; backfill: { ceiling: RollKey | null };
+  }) => Promise<{ report: IncrementalReport; state: ChamberState | null }>;
+  hasKey: boolean;
+  targets: BackfillTarget[];
+  limit: number;
+  budgetMs: number;
+  trigger: "cron" | "endpoint" | "test";
+  reset?: boolean;
+  now?: () => number;
+  log?: (l: string) => void;
+};
+
+// Don't start a target with less than this left; it could not list and load anything.
+const BACKFILL_MIN_START_MS = 4000;
+
+const emptyProgress = (): TargetProgress => ({
+  complete: false, processedTotal: 0, rollcallsInserted: 0, memberVotesInserted: 0,
+  remaining: null, alreadyPresent: null, ceiling: null, runs: 0, lastRunAt: null, lastError: null,
+});
+
+export async function runBackfill(deps: BackfillDeps) {
+  const now = deps.now || Date.now;
+  const log = deps.log || ((l: string) => console.log(l));
+  const started = now();
+  const deadline = started + Math.max(1000, deps.budgetMs || 20000);
+
+  // Same rule as the daily run: an unreadable state is not an empty one — run, but
+  // never save over it (that would restart the walk from the oldest roll call).
+  let state: BackfillState = { version: 1, chambers: {}, progress: {} };
+  let stateReadable = !!deps.store;
+  let daily: IngestState = emptyState();
+  if (deps.store) {
+    try {
+      const got = deps.reset ? null : await deps.store.get(BACKFILL_STATE_KEY, { type: "json" });
+      if (got && typeof got === "object") {
+        state = { version: 1, chambers: { ...(got.chambers || {}) }, progress: { ...(got.progress || {}) } };
+      }
+    } catch (e: any) {
+      stateReadable = false;
+      log(`vr-ingest-backfill: backfill-state unreadable — running without saving progress (${e?.message || e})`);
+    }
+    try {
+      const d = await deps.store.get(INGEST_STATE_KEY, { type: "json" });
+      if (d && typeof d === "object" && d.chambers) daily = { version: 1, chambers: { ...d.chambers } };
+    } catch { /* no ceiling: insert-only makes overlap with the daily window harmless */ }
+  }
+  let stateSaved = false;
+  const saveState = async () => {
+    if (!deps.store || !stateReadable) return;
+    try { await deps.store.setJSON(BACKFILL_STATE_KEY, state); stateSaved = true; }
+    catch (e: any) { log(`vr-ingest-backfill: could not save backfill-state (${e?.message || e})`); }
+  };
+
+  const runs: Record<string, ChamberSummary> = {};
+  let processed = 0, rollcallsInserted = 0, memberVotesInserted = 0;
+  for (const t of deps.targets) {
+    const id = targetId(t);
+    const prog: TargetProgress = { ...emptyProgress(), ...(state.progress[id] || {}) };
+    if (prog.complete) continue;
+    if (deadline - now() < BACKFILL_MIN_START_MS) break;
+    if (t.chamber === "house" && !deps.hasKey) {
+      runs[id] = { skipped: "CONGRESS_GOV_API_KEY not set" };
+      continue; // a Senate target can still make progress without the key
+    }
+    // Daily cursor for this Congress = where the daily cron took over.
+    const dailyCursor = chamberStateFor(daily, t.chamber, t.congress)?.cursor || null;
+    const ceiling = dailyCursor ? { session: dailyCursor.session, roll: dailyCursor.roll } : null;
+    let ran = false;
+    try {
+      const { report, state: next } = await deps.ingest({
+        congress: t.congress, chamber: t.chamber, limit: deps.limit,
+        state: chamberStateFor(state as unknown as IngestState, id, t.congress),
+        deadline, applyIssueSeed: false, backfill: { ceiling },
+      });
+      ran = true;
+      if (next) state.chambers[id] = next;
+      const done = (report.rollsDone || []).length;
+      processed += done;
+      rollcallsInserted += report.rollcallsInserted || 0;
+      memberVotesInserted += report.memberVotesInserted || 0;
+      prog.processedTotal += done;
+      prog.rollcallsInserted += report.rollcallsInserted || 0;
+      prog.memberVotesInserted += report.memberVotesInserted || 0;
+      prog.remaining = report.remaining ?? prog.remaining;
+      prog.alreadyPresent = report.alreadyPresent ?? prog.alreadyPresent;
+      prog.ceiling = ceiling;
+      prog.lastError = report.errors[0] || null;
+      // Done when the plan had nothing left ahead of the cursor and no roll call is
+      // waiting on a positions retry. (A failed list returns no `remaining`.)
+      prog.complete = report.remaining === 0 && (next?.retry.length || 0) === 0;
+      runs[id] = {
+        ...compactReport(report),
+        remaining: report.remaining ?? null,
+        alreadyPresent: report.alreadyPresent ?? null,
+        rollcallsInserted: report.rollcallsInserted || 0,
+        memberVotesInserted: report.memberVotesInserted || 0,
+        ceiling,
+      };
+    } catch (e: any) {
+      prog.lastError = e?.message || String(e);
+      runs[id] = { error: prog.lastError };
+    }
+    prog.runs++;
+    prog.lastRunAt = new Date(now()).toISOString();
+    state.progress[id] = prog;
+    await saveState();
+    // Strict order: never start the next target while this one has work left.
+    if (!ran || !prog.complete) break;
+  }
+
+  const targets = deps.targets.map((t) => {
+    const id = targetId(t);
+    const p = state.progress[id] || emptyProgress();
+    const c = state.chambers[id]?.cursor;
+    return {
+      target: id, complete: p.complete, cursor: c ? { session: c.session, roll: c.roll } : null,
+      processedTotal: p.processedTotal, rollcallsInserted: p.rollcallsInserted, memberVotesInserted: p.memberVotesInserted,
+      remaining: p.remaining, alreadyPresent: p.alreadyPresent, retryPending: state.chambers[id]?.retry?.length || 0,
+      ceiling: p.ceiling, runs: p.runs, lastRunAt: p.lastRunAt, lastError: p.lastError,
+    };
+  });
+  const current = targets.find((t) => !t.complete) || null;
+  const finished = now();
+  const summary = {
+    kind: "backfill",
+    ranAt: new Date(started).toISOString(),
+    finishedAt: new Date(finished).toISOString(),
+    durationMs: finished - started,
+    trigger: deps.trigger,
+    reset: !!deps.reset,
+    configured: deps.hasKey,
+    limit: deps.limit,
+    budgetMs: deps.budgetMs,
+    stateSaved,
+    // This run.
+    processed,
+    rollcallsInserted,
+    memberVotesInserted,
+    // Overall.
+    processedTotal: targets.reduce((n, t) => n + t.processedTotal, 0),
+    remaining: current ? current.remaining : 0,
+    position: current ? { target: current.target, cursor: current.cursor, remaining: current.remaining } : null,
+    done: !current,
+    targets,
+    runs,
+  };
+  if (deps.store) {
+    try {
+      await deps.store.setJSON(BACKFILL_SUMMARY_KEY, summary);
+      let history: any[] = [];
+      try {
+        const h = await deps.store.get(BACKFILL_HISTORY_KEY, { type: "json" });
+        if (Array.isArray(h)) history = h;
+      } catch { /* start a fresh history */ }
+      await deps.store.setJSON(BACKFILL_HISTORY_KEY, [summary, ...history].slice(0, RUN_HISTORY_MAX));
+    } catch (e: any) {
+      log(`vr-ingest-backfill: could not save run summary (${e?.message || e})`);
     }
   }
   return summary;

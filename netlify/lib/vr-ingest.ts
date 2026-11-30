@@ -66,6 +66,7 @@ import { overlayFromVoteActions, senateRollcallsFromVoteActions } from "./vr-vot
 import {
   advanceState,
   budget,
+  cmpRoll,
   fetchWithTimeout,
   planBatch,
   rollId,
@@ -149,6 +150,11 @@ export type IngestReport = {
   // Per-roll-call outcome ("session:roll"), for the incremental cursor.
   rollsDone?: string[];
   rollsFailed?: Array<{ id: string; error: string }>;
+  // Insert-only (backfill) runs: rows that did not exist and were created. Existing
+  // rows are never updated in that mode.
+  measuresInserted?: number;
+  rollcallsInserted?: number;
+  memberVotesInserted?: number;
 };
 
 // Every Congress.gov request gets a hard timeout, so one hung call cannot hold the
@@ -750,6 +756,10 @@ export async function ingestVotes(
     // returns cleanly instead of being killed mid-write.
     deadline?: number | null;
     now?: () => number;
+    // Backfill: create only what is missing — measures, roll calls and member votes
+    // that do not exist yet. An existing row is never updated (no repair, no
+    // refresh); the daily ingest owns that. See insertMissingVote() below.
+    insertOnly?: boolean;
   } = {}
 ): Promise<IngestReport> {
   const report: IngestReport = {
@@ -760,6 +770,7 @@ export async function ingestVotes(
     measuresChanged: 0, rollcallsChanged: 0, memberVotesChanged: 0, packsDeferred: 0, stoppedEarly: false,
     rollsDone: [], rollsFailed: [],
   };
+  if (opts.insertOnly) Object.assign(report, { measuresInserted: 0, rollcallsInserted: 0, memberVotesInserted: 0 });
   const clock = budget(opts.deadline, opts.now);
   const memberMap = opts.memberMap || (await loadMemberMap());
   const affectedMembers = new Set<string>();
@@ -771,6 +782,12 @@ export async function ingestVotes(
     const rid = rollId({ session: v.session, roll: v.rollNumber });
     try {
       if (!v.sourceUrl || !v.measure?.sourceUrl) { report.skipped++; report.rollsDone!.push(rid); continue; } // verifiability gate
+
+      if (opts.insertOnly) {
+        await insertMissingVote(v, memberMap, report, affectedMembers, touchedMeasures, !!opts.ingestActions);
+        report.rollsDone!.push(rid);
+        continue;
+      }
 
       const { id: measureId, changed: measureChanged } = await upsertMeasure(v.measure);
       report.measuresUpserted++;
@@ -1005,6 +1022,126 @@ export function memberVoteRows(
   return { rows: [...byPid.values()], unmapped };
 }
 
+// ── Insert-only load (backfill) ──────────────────────────────────────────────
+// One roll call, written without touching anything that already exists:
+//   • the measure is looked up by the same identity upsertMeasure uses and created
+//     only when absent — an existing measure is never patched;
+//   • the roll call is INSERT … ON CONFLICT DO NOTHING on its natural key; when it
+//     already exists its id is read back so missing member votes can still be added;
+//   • member votes are INSERT … ON CONFLICT DO NOTHING per (roll call, member) — a
+//     stored position is never replaced.
+// Action timelines and issue proposals are only attempted for measures this run
+// created, so an existing (possibly curated) measure is left exactly as it was.
+async function insertMissingVote(
+  v: RawVote,
+  memberMap: Record<string, string>,
+  report: IngestReport,
+  affectedMembers: Set<string>,
+  touchedMeasures: Set<number>,
+  ingestActions: boolean
+): Promise<void> {
+  const m = v.measure;
+  const found = await db
+    .select({ id: vrMeasures.id })
+    .from(vrMeasures)
+    .where(
+      and(
+        eq(vrMeasures.measureType, m.measureType),
+        eq(vrMeasures.congress, m.congress),
+        eq(vrMeasures.chamber, m.chamber),
+        m.number ? eq(vrMeasures.number, m.number) : and(sql`${vrMeasures.number} IS NULL`, eq(vrMeasures.title, m.title))
+      )
+    )
+    .limit(1);
+  let measureId: number;
+  if (found.length) {
+    measureId = found[0].id;
+  } else {
+    const [row] = await db
+      .insert(vrMeasures)
+      .values({
+        measureType: m.measureType, congress: m.congress, chamber: m.chamber, number: m.number, title: m.title,
+        sourceUrl: m.sourceUrl, sourceLabel: m.sourceLabel || "Congress.gov", externalIds: m.externalIds || {}, status: "pending",
+      })
+      .returning({ id: vrMeasures.id });
+    measureId = row.id;
+    report.measuresInserted!++;
+    report.measuresChanged!++;
+    touchedMeasures.add(measureId);
+    if (ingestActions) {
+      try {
+        const acts = await fetchMeasureActions({ measureType: m.measureType, congress: m.congress, number: m.number });
+        if (acts.length) report.actionsUpserted += await upsertMeasureActions(measureId, acts);
+      } catch (e: any) {
+        report.errors.push(`actions ${m.number ?? measureId}: ${e?.message || String(e)}`);
+      }
+    }
+  }
+  report.measuresUpserted++;
+
+  const inserted = await db
+    .insert(vrRollcalls)
+    .values({
+      measureId, chamber: v.chamber, congress: v.congress, session: v.session,
+      rollNumber: v.rollNumber, voteDate: new Date(v.voteDate), question: v.question,
+      actionType: v.actionType, result: v.result, requiredMajority: v.requiredMajority || "simple",
+      totals: v.totals || {}, sourceUrl: v.sourceUrl, sourceLabel: v.sourceLabel || "Congress.gov",
+    })
+    .onConflictDoNothing({ target: [vrRollcalls.chamber, vrRollcalls.congress, vrRollcalls.session, vrRollcalls.rollNumber] })
+    .returning({ id: vrRollcalls.id });
+  let rollcallId: number;
+  if (inserted.length) {
+    rollcallId = inserted[0].id;
+    report.rollcallsInserted!++;
+    report.rollcallsChanged!++;
+  } else {
+    const [ex] = await db
+      .select({ id: vrRollcalls.id })
+      .from(vrRollcalls)
+      .where(and(
+        eq(vrRollcalls.chamber, v.chamber), eq(vrRollcalls.congress, v.congress),
+        eq(vrRollcalls.session, v.session), eq(vrRollcalls.rollNumber, v.rollNumber),
+      ))
+      .limit(1);
+    if (!ex) throw new Error(`roll call ${v.session}:${v.rollNumber} neither inserted nor found`);
+    rollcallId = ex.id;
+  }
+  report.rollcallsUpserted++;
+
+  const { rows, unmapped } = memberVoteRows(rollcallId, v.memberVotes, memberMap, crossoverFlags(v.memberVotes));
+  report.membersUnmapped += unmapped;
+  for (let i = 0; i < rows.length; i += MEMBER_VOTE_BATCH) {
+    const chunk = rows.slice(i, i + MEMBER_VOTE_BATCH);
+    const wrote = await db
+      .insert(vrMemberVotes)
+      .values(chunk)
+      .onConflictDoNothing({ target: [vrMemberVotes.rollcallId, vrMemberVotes.politicianId] })
+      .returning({ pid: vrMemberVotes.politicianId });
+    report.memberVotesUpserted += chunk.length;
+    report.memberVotesInserted! += wrote.length;
+    report.memberVotesChanged! += wrote.length;
+    for (const r of wrote) affectedMembers.add(r.pid);
+  }
+}
+
+// Roll calls already stored for one chamber + Congress, with how many member votes
+// each has ("session:roll" → count). The backfill skips any with at least one.
+export async function existingRollcallCounts(congress: number, chamber: string): Promise<Map<string, number>> {
+  const rows = await db
+    .select({
+      session: vrRollcalls.session,
+      roll: vrRollcalls.rollNumber,
+      n: sql<number>`count(${vrMemberVotes.politicianId})::int`,
+    })
+    .from(vrRollcalls)
+    .leftJoin(vrMemberVotes, eq(vrMemberVotes.rollcallId, vrRollcalls.id))
+    .where(and(eq(vrRollcalls.chamber, chamber), eq(vrRollcalls.congress, congress)))
+    .groupBy(vrRollcalls.session, vrRollcalls.rollNumber);
+  const out = new Map<string, number>();
+  for (const r of rows) out.set(rollId({ session: Number(r.session), roll: Number(r.roll) }), Number(r.n) || 0);
+  return out;
+}
+
 // ── Top-level: fetch from the chamber's source, then load. ────────────────────
 // The House pull requires a Congress.gov API key and is a clean no-op without one.
 // The Senate pull is served by the curated seed (netlify/lib/vr-senate-source.ts),
@@ -1168,7 +1305,7 @@ export async function verify(): Promise<{
 // consecutive runs end to end with no network and no database.
 export type IncrementalReport = IngestReport & {
   chamber: string;
-  mode: "bootstrap" | "resume" | "none";
+  mode: "bootstrap" | "resume" | "backfill" | "none";
   listed: number;
   batchSize: number;
   retrying: number;
@@ -1180,6 +1317,10 @@ export type IncrementalReport = IngestReport & {
   retryPending: number;
   gaveUp: RetryEntry[];
   durationMs: number;
+  // Backfill only: roll calls skipped because they are already stored with member
+  // votes, and the missing roll calls still ahead of the cursor after this run.
+  alreadyPresent?: number;
+  remaining?: number;
 };
 
 export type IncrementalDeps = {
@@ -1191,6 +1332,8 @@ export type IncrementalDeps = {
   ingest?: typeof ingestVotes;
   senate?: () => Promise<RawVote[]>;
   fetchTimeoutMs?: number;
+  // Backfill: what is already stored (defaults to existingRollcallCounts).
+  existing?: (congress: number, chamber: string) => Promise<Map<string, number>>;
 };
 
 function emptyReport(): IngestReport {
@@ -1211,6 +1354,11 @@ export async function runIncrementalIngest(
     state: ChamberState | null;
     deadline?: number | null;
     applyIssueSeed?: boolean;
+    // BACKFILL MODE (off unless passed; the daily cron never passes it). Walks the
+    // chamber's roll calls OLDEST first from the cursor instead of bootstrapping on
+    // the newest, skips roll calls already stored with member votes, stops at
+    // `ceiling` (inclusive) when given, and loads insert-only.
+    backfill?: { ceiling?: RollKey | null } | null;
   },
   deps: IncrementalDeps = {}
 ): Promise<{ report: IncrementalReport; state: ChamberState | null }> {
@@ -1281,8 +1429,24 @@ export async function runIncrementalIngest(
     }
   }
 
-  const plan = planBatch(items, (i) => i.key, prev, { limit: opts.limit });
-  Object.assign(report, { mode: plan.mode, batchSize: plan.batch.length, retrying: plan.retrying, backlog: plan.backlog, newestListed: plan.newest });
+  const backfill = opts.backfill || null;
+  if (backfill) {
+    const ceiling = backfill.ceiling || null;
+    if (ceiling) items = items.filter((i) => cmpRoll(i.key, ceiling) <= 0);
+    let existing: Map<string, number>;
+    try {
+      existing = await (deps.existing || existingRollcallCounts)(opts.congress, chamber);
+    } catch (e: any) {
+      report.errors.push(`existing roll calls unreadable: ${e?.message || String(e)} — cursor kept`);
+      return finish(report, prev);
+    }
+    const before = items.length;
+    items = items.filter((i) => !((existing.get(rollId(i.key)) || 0) > 0));
+    report.alreadyPresent = before - items.length;
+  }
+
+  const plan = planBatch(items, (i) => i.key, prev, { limit: opts.limit, fromOldest: !!backfill });
+  Object.assign(report, { mode: backfill ? "backfill" : plan.mode, batchSize: plan.batch.length, retrying: plan.retrying, backlog: plan.backlog, newestListed: plan.newest });
 
   // 2. MEMBER POSITIONS for the batch only (House; the Senate source carries them).
   const reached: Item[] = [];
@@ -1305,9 +1469,12 @@ export async function runIncrementalIngest(
   const ingest = deps.ingest || ingestVotes;
   const loaded = await ingest(votes, {
     ingestActions: !!apiKey,
-    applyIssueSeed: opts.applyIssueSeed !== false,
+    // The curated seed re-applies (updates) mappings; a backfill writes nothing
+    // but missing rows, so it never runs the seed.
+    applyIssueSeed: backfill ? false : opts.applyIssueSeed !== false,
     deadline: opts.deadline ?? null,
     now,
+    ...(backfill ? { insertOnly: true } : {}),
   });
   Object.assign(report, loaded, {
     chamber, mode: report.mode, listed: report.listed, batchSize: report.batchSize, retrying: report.retrying,
@@ -1340,5 +1507,9 @@ export async function runIncrementalIngest(
   report.retryPending = adv.state.retry.length;
   report.gaveUp = adv.gaveUp;
   report.fetched = reached.length;
+  if (backfill) {
+    const handled = outcome.done.length + outcome.incomplete.length;
+    report.remaining = plan.backlog + Math.max(0, plan.batch.length - handled);
+  }
   return finish(report, adv.state);
 }
