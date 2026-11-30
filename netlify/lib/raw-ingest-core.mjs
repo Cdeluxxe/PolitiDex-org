@@ -1,6 +1,6 @@
 import { REQUESTED_POLITICIANS } from "./raw-ingest-expansion.mjs";
 import { describeFetchError, pullProbeFirst } from "./raw-ingest-hosts.mjs";
-import { EXTRA_SOURCES, NEW_STATE_LEGISLATORS, SOURCE_CLASSES, NEW_SOCIAL_ROSTER, SOCIAL_SOURCES, OWN_SITE_NEWSROOMS } from "./raw-ingest-source-types.mjs";
+import { EXTRA_SOURCES, NEW_STATE_LEGISLATORS, SOURCE_CLASSES, NEW_SOCIAL_ROSTER, SOCIAL_SOURCES, OWN_SITE_NEWSROOMS, NEWLY_ELECTED_SOURCES } from "./raw-ingest-source-types.mjs";
 import { pullYouTube, pullYouTubeVideo, isSocial, SOCIAL_CLASSES } from "./raw-ingest-social.mjs";
 import { pullSpeechTranscript } from "./raw-ingest-video.mjs";
 import { preferWordGaps } from "./raw-ingest-word-gap.mjs";
@@ -622,6 +622,30 @@ if (OWN_SITE_NEWSROOMS_APPLIED) {
     const have = (row.sources || []).find((s) => normUrl(s.url) === normUrl(page.url));
     if (have) { have.priority_newsroom = true; continue; }
     (row.sources ||= []).push({ ...page });
+  }
+}
+
+// Newly elected (November 3, 2026), first batch (NEWLY_ELECTED_SOURCES,
+// raw-ingest-source-types.mjs): pages on each winner's own campaign site the
+// rotation was not pulling yet. Each joins its member's row as one more
+// tier-1 curated page with its own source_id, so its raw record key never collides;
+// a URL the row already has is skipped. Applied after the pool expansion and
+// full roster (every listed member's row exists by then) and before URL
+// resolution (a row that now has pages is left alone by the resolver).
+// Like the full roster, it rides on the pool expansion: the pool build script
+// reads the roster without either.
+export const NEWLY_ELECTED_APPLIED = POOL_EXPANSION_APPLIED && !(typeof process !== "undefined" && process.env?.PDX_RAW_INGEST_NO_NEWLY_ELECTED);
+export const NEWLY_ELECTED_MISSING = [];
+if (NEWLY_ELECTED_APPLIED) {
+  for (const ne of NEWLY_ELECTED_SOURCES) {
+    const row = ROSTER.find((r) => r.politician_id === ne.politician_id);
+    if (!row) { NEWLY_ELECTED_MISSING.push(ne.politician_id); continue; }
+    row.sources ||= [];
+    if ([...row.sources, row.official].some((x) => x && normUrl(x.url) === normUrl(ne.url))) continue;
+    const n = row.sources.filter((x) => String(x.source_id || "").startsWith("newly-elected-")).length + 1;
+    // Same class as the pool's curated pages: a page cited for curated keys.
+    row.sources.push({ politician_id: row.politician_id, topic: ne.topic, source_type: ne.source_type,
+      source_class: "curated_page", source_id: `newly-elected-${n}`, source_tier: 1, newly_elected_batch: ne.newly_elected_batch, url: ne.url });
   }
 }
 

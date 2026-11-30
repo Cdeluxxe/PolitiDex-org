@@ -1831,7 +1831,7 @@
     noSpending: 'No spending categories reported to the FEC this cycle',
     noTracker: 'No tracker reading on hand',
     noFd: 'No in-office disclosure on hand',
-    noTrades: 'No stock trades reported in office',
+    noTrades: 'No STOCK Act transactions found',
     noLobbying: 'No lobbying reports naming this office',
     noIE: 'No independent expenditures reported',
     handLabel: 'Hand-reviewed file',
@@ -2011,8 +2011,8 @@
   //     each PTR PDF under disclosures-clerk.house.gov/public_disc/ptr-pdfs/.
   //   · Senate — efdsearch.senate.gov, report type Periodic Transaction.
   // PTR_CHECKED is every person whose reports were looked up in that pass; a
-  // checked person with no trade in the window gets "No stock trades reported
-  // in office" as a finding. Anyone else gets the same always-on words, with
+  // checked person with no trade in the window gets "No STOCK Act transactions found"
+  // as a finding. Anyone else gets the same always-on words, with
   // a source line that says we have not checked (missing data, not zero).
   // Amounts are the ranges as filed; nothing is turned into a point figure.
   var PTR_AS_OF = '2026-11-30';
@@ -2067,33 +2067,54 @@
     var u = rec && Array.isArray(rec.unread) ? rec.unread.length : 0;
     return u ? ' · ' + u + ' paper or unreadable filing' + (u === 1 ? '' : 's') + ' not transcribed' : '';
   }
-  // served: the job's record for this person, when the read returned one.
-  // Without it, the hand-checked table above stands in.
-  function tradesLine(pid, served) {
-    var job = isTradesRecord(served) ? served : null;
-    var asOf = job ? day(job.asOf) : day(PTR_AS_OF);
-    var base = 'STOCK Act periodic transaction reports, as of ' + asOf;
-    var rec = job || (has(PTR_TRADES, pid) ? PTR_TRADES[pid] : null);
-    var since = job && /^\d{4}-\d{2}-\d{2}$/.test(String(job.since || '')) ? job.since : PTR_SINCE;
-    var ts = (rec && Array.isArray(rec.trades) ? rec.trades : [])
+  // The trades a record holds inside its window, newest first (every stored
+  // row; the line itself shows the first PTR_MAX).
+  function windowTrades(rec, since) {
+    return (rec && Array.isArray(rec.trades) ? rec.trades : [])
       .filter(function (t) { return t && String(t.date || '') >= since && t.type && t.amount; })
       .slice()
-      .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; })
-      .slice(0, PTR_MAX);
+      .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+  }
+  // One transaction per row of the "more" list: the line's own columns
+  // (ticker or asset, type, range as filed, owner), then trade and filing dates.
+  function tradeRow(t) {
+    return tradeText(t) + ' — traded ' + day(t.date) + (t.filed ? ', filed ' + day(t.filed) : '');
+  }
+  // served: the job's record for this person, when the read returned one.
+  // Without it, the hand-checked table above stands in. A job record with no
+  // readable trade in the window never hides hand-checked trades: when the job
+  // has rows they are used, else the hand table's rows, else the empty state.
+  function tradesLine(pid, served) {
+    var job = isTradesRecord(served) ? served : null;
+    var hand = has(PTR_TRADES, pid) ? PTR_TRADES[pid] : null;
+    var jobSince = job && /^\d{4}-\d{2}-\d{2}$/.test(String(job.since || '')) ? job.since : PTR_SINCE;
+    var all = job ? windowTrades(job, jobSince) : [];
+    var fromJob = all.length > 0;
+    if (!fromJob) all = windowTrades(hand, PTR_SINCE);
+    var src = fromJob ? job : null;
+    var since = fromJob ? jobSince : PTR_SINCE;
+    var asOf = src ? day(src.asOf) : day(PTR_AS_OF);
+    var base = 'STOCK Act periodic transaction reports, as of ' + asOf;
+    var ts = all.slice(0, PTR_MAX);
     if (ts.length) {
-      var total = Math.max(n(rec.total), ts.length);
+      var rec = src || hand;
+      var total = Math.max(n(rec.total), all.length);
       return { key: 'trades', label: 'Trades in office', state: 'file', href: anyHttps(ts[0].url),
         text: ts.map(tradeText).join(' · '),
         meta: base + ' · latest trade ' + day(ts[0].date) + ', filed ' + day(ts[0].filed) +
-          (total > ts.length ? ' · ' + ts.length + ' most recent of ' + total + ' since ' + day(since) : '') + unreadNote(job) };
+          (total > ts.length ? ' · ' + ts.length + ' most recent of ' + total + ' since ' + day(since) : '') + unreadNote(src),
+        more: [{ title: 'STOCK Act transactions on file — ' + all.length + (total > all.length ? ' of ' + total : '') + ', newest first',
+          items: all.map(tradeRow) }] };
     }
+    asOf = job ? day(job.asOf) : day(PTR_AS_OF);
+    base = 'STOCK Act periodic transaction reports, as of ' + asOf;
     var checked = job ? job.checked : has(PTR_CHECKED, pid) ? PTR_CHECKED[pid] : '';
     var firstUnread = job && Array.isArray(job.unread) && job.unread[0] ? anyHttps(job.unread[0].url) : '';
     return { key: 'trades', label: 'Trades in office', state: checked ? 'none' : 'empty', href: firstUnread,
       text: COPY.noTrades,
       // An unchecked person gets no "as of" date: there is no reading to date.
       meta: checked
-        ? base + ' · ' + checked + ' filings checked, none since ' + day(since) + unreadNote(job)
+        ? base + ' · ' + checked + ' filings checked, none since ' + day(job ? jobSince : PTR_SINCE) + unreadNote(job)
         : 'STOCK Act periodic transaction reports · not yet checked for this person; missing data on our side, not a finding of zero' };
   }
 

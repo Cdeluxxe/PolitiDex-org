@@ -220,10 +220,10 @@ for (const p of ["kennedy", "jim_jordan", "curtis", "lee"]) {
 eq(job.kennedy.text, "BRK.B buy $1,001–$15,000", "Kennedy's line");
 eq(job.jim_jordan.text, "CBSI sell $50,001–$100,000 (spouse)", "Jordan's line");
 ok(/5 most recent of 25 since Jan 1, 2025/.test(job.curtis.meta) && job.curtis.href === CURL, "Curtis: capped at five of 25, linked to the filing");
-eq(job.lee.text, "No stock trades reported in office", "Lee: the empty state");
+eq(job.lee.text, "No STOCK Act transactions found", "Lee: the empty state");
 ok(/^STOCK Act periodic transaction reports, as of [A-Z][a-z]{2} \d+, 2026 · Senate eFD filings checked, none since Jan 1, 2025$/.test(job.lee.meta), `Lee: checked, none (${job.lee.meta})`);
 const cole = G.tradesLine("tom_cole", servedTrades(repo.records.get("tom_cole")));
-eq(cole.text, "No stock trades reported in office", "Cole: no readable trade, the same empty-state words");
+eq(cole.text, "No STOCK Act transactions found", "Cole: no readable trade, the same empty-state words");
 ok(/House Clerk filings checked, none since Jan 1, 2025 · 1 paper or unreadable filing not transcribed$/.test(cole.meta) && /9116249\.pdf$/.test(cole.href), "Cole: the source line says a paper filing was not transcribed, and links it");
 eq(G.tradesLine("nobody", null).meta, "STOCK Act periodic transaction reports · not yet checked for this person; missing data on our side, not a finding of zero", "unchecked: the note stays");
 ok(!G.isTradesRecord({ v: 1, pid: "x", trades: "no" }), "a malformed record is ignored");

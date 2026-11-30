@@ -391,17 +391,36 @@ eq(TR.tradesLine("jim_jordan").text, "CBSI sell $50,001–$100,000 (spouse)", "s
 ok(/5 most recent of 25/.test(TR.tradesLine("curtis").meta) && /^https:\/\/efdsearch\.senate\.gov\/search\/view\/ptr\//.test(TR.tradesLine("curtis").href), "shipped: Sen. Curtis's Senate eFD PTR, capped at five");
 // A person with no trades: always-on empty state.
 const NT = TR.tradesLine("lee");
-eq(NT.text, "No stock trades reported in office", "no trades (checked): the empty state");
+eq(NT.text, "No STOCK Act transactions found", "no trades (checked): the empty state");
 ok(SOURCE_RE.test(NT.meta) && /Senate eFD filings checked, none since Jan 1, 2025$/.test(NT.meta), "no trades (checked): source wording says it was checked");
 eq(NT.href, "", "no trades: no link");
 const UT = TR.tradesLine("nobody");
-eq(UT.text, "No stock trades reported in office", "never checked: the same always-on empty state");
+eq(UT.text, "No STOCK Act transactions found", "never checked: the same always-on empty state");
 eq(UT.meta, "STOCK Act periodic transaction reports · not yet checked for this person; missing data on our side, not a finding of zero", "never checked: the source says the data is missing, not zero (no as-of date: nothing was read)");
 ok(!/\$0\b/.test(UT.text + UT.meta), "no trades: never $0");
 eq((TR.glanceHtml("nobody", null, {}).match(/data-pdx-glance-line="trades"/g) || []).length, 1, "no trades: the line still renders");
 // Trades in the record but all before the window → empty state.
 TR._setTrades("stale", { total: 1, trades: [{ ticker: "OLD", asset: "Old", type: "buy", amount: "$1,001–$15,000", date: "2024-01-02", filed: "2024-02-01", url: "" }] }, "House Clerk");
-eq(TR.tradesLine("stale").text, "No stock trades reported in office", "none in the window: the empty state");
+eq(TR.tradesLine("stale").text, "No STOCK Act transactions found", "none in the window: the empty state");
+// The transactions table: every in-window row behind "more", newest first;
+// the empty state shows the words, never an empty table.
+const TRH = TR.glanceHtml("trader", rec, {});
+const trBlock = (/<details class="pdx-glance-more" data-pdx-glance-more="trades">([\s\S]*?)<\/details>/.exec(TRH) || [])[1] || "";
+const trItems = [...trBlock.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1].replace(/&amp;/g, "&"));
+eq(trItems.length, 6, "transactions: all six in-window rows are listed (the line shows five)");
+eq(trItems[0], "BBB sell $15,001–$50,000 (spouse) — traded Sep 10, 2026, filed Sep 30, 2026", "transactions: same columns as the line, then the trade and filing dates");
+ok(!trItems.some((t) => /^OLD /.test(t)), "transactions: nothing before the window");
+ok(/STOCK Act transactions on file — 6, newest first/.test(trBlock), "transactions: titled with the count");
+for (const [who, h] of [["checked, none", TR.glanceHtml("lee", null, {})], ["never checked", TR.glanceHtml("nobody", null, {})], ["stale", TR.glanceHtml("stale", null, {})]]) {
+  ok(!/data-pdx-glance-more="trades"/.test(h), `${who}: no transactions table`);
+  ok(/data-pdx-glance-line="trades"[^>]*>[\s\S]*?<span class="pdx-glance-v">No STOCK Act transactions found<\/span>/.test(h), `${who}: the empty state reads "No STOCK Act transactions found"`);
+}
+// A job record with no readable row never hides hand-checked trades.
+const emptyJob = { v: 1, pid: "kennedy", chamber: "H", checked: "House Clerk", since: "2025-01-01", asOf: "2026-11-30T06:00:00.000Z", filings: 1, total: 0, trades: [], unread: [{ url: "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/1.pdf", filed: "2025-06-20", reason: "unreadable" }] };
+const kj = TR.tradesLine("kennedy", emptyJob);
+eq([kj.state, kj.text], ["file", "BRK.B buy $1,001–$15,000"], "an empty job record falls back to the hand-checked rows");
+eq(kj.more[0].items, ["BRK.B buy $1,001–$15,000 — traded May 9, 2025, filed Jun 20, 2025"], "the fallback rows fill the transactions table");
+eq(TR.tradesLine("nobody", emptyJob).text, "No STOCK Act transactions found", "an empty job record with no hand rows: the empty state");
 // No other line changes: every other line is identical with or without trades.
 const strip9 = (ls) => ls.filter((l) => l.key !== "trades").map((l) => JSON.stringify(l));
 eq(strip9(TL), strip9(TR.lines("nobody_else", rec, {})), "trades: the other eight lines are byte-identical (engine)");
@@ -535,7 +554,7 @@ const PCJ = R("person-coverage.js");
 ok(/querySelector\('\.pdxsp-stage-money \.pdx-money-full'\)/.test(PCJ), "Committee money is placed under Full breakdown");
 ok(!/FTM_FUNDING|FTM_FEC_SUMMARY|_FTM_BY_ID/.test(GLANCE_SRC.replace(/\/\*[\s\S]*?\*\//g, "")), "the glance reaches the hand file only through accessors, never the raw tables");
 const SW = R("sw.js");
-ok(/const CACHE_VERSION = 'v616';/.test(SW) && !SW.includes("money-glance"), "the shell moved; the precache list is unchanged");
+ok(/const CACHE_VERSION = 'v617';/.test(SW) && !SW.includes("money-glance"), "the shell moved; the precache list is unchanged");
 for (const doc of ["person.html", "index.html"]) ok(R(doc).includes('<script defer src="/finance-lane.js"></script>'), `${doc} loads the money lane that carries the glance`);
 ok(GLANCE_SRC.length > 5000 && GLANCE_SRC.startsWith("/*"), "the glance block is found inside finance-lane.js");
 

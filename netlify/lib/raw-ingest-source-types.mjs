@@ -300,3 +300,70 @@ export const SOCIAL_SOURCES = OFFICIAL_YOUTUBE.map((s) => ({
   ...s, source_class: "youtube", source_id: "youtube-channel",
   url: `https://www.youtube.com/feeds/videos.xml?channel_id=${s.channel_id}`,
 }));
+
+// ── Newly elected (November 3, 2026) — first batch into the engine (2026-11-30) ──
+// Winners whose stated positions were hand-seeded from their own campaign pages.
+// Each entry is a page on the member's OWN campaign site that the rotation was
+// not pulling yet, so the scorer reads it every cycle from now on. The
+// hand-seeded positions are untouched; this only adds pages to score.
+//   · `known_from` is the site file that already cites the page (`url`) or, for
+//     a page found one step away, the page it was found on (`found_on`: a link
+//     on it, or where it redirects). Nothing was searched for or guessed.
+//   · `topic` is a key the member's curated positions already use (the raw
+//     record key; scoring still reads every topic).
+//   · Every page answered HTTP 200 with HTML on 2026-11-30, and an offline read
+//     with the current rules produced at least one candidate from its text.
+// Merged into ROSTER by raw-ingest-core.mjs (deduplicated by URL), tagged
+// `newly_elected_batch` with source_tier 1 and its own source_id.
+export const NEWLY_ELECTED_BATCH = "2026-11-30";
+export const NEWLY_ELECTED_SOURCES = [
+  // Nevada Assembly District 41 — no page in the rotation before this batch.
+  { politician_id: "vinny_spotleson", topic: "transit", source_type: "campaign issues page",
+    url: "https://winwithvin.org/issues/", known_from: "db/newly-elected-state-legislative-gap-fill-2026-11.json" },
+  // U.S. House, Michigan 7th — no page in the rotation before this batch.
+  { politician_id: "william_lawrence", topic: "housing_build", source_type: "campaign homepage",
+    url: "https://wewill2026.com/", known_from: "politician-stances.js" },
+  { politician_id: "william_lawrence", topic: "healthcare", source_type: "campaign platform page",
+    url: "https://wewill2026.com/platform/", found_on: "https://wewill2026.com/", known_from: "politician-stances.js" },
+  // U.S. Senate, South Carolina — the three issue pages cited beside the one already pulled.
+  { politician_id: "annie_andrews", topic: "gun_safety", source_type: "campaign issue page",
+    url: "https://drannieandrews.com/issue/an-end-to-gun-violence/", known_from: "politician-stances.js" },
+  { politician_id: "annie_andrews", topic: "stock_trading_ban", source_type: "campaign issue page",
+    url: "https://drannieandrews.com/issue/fighting-political-corruption/", known_from: "politician-stances.js" },
+  { politician_id: "annie_andrews", topic: "pro_choice", source_type: "campaign issue page",
+    url: "https://drannieandrews.com/issue/reproductive-freedom-trust-women/", known_from: "politician-stances.js" },
+  // U.S. House, Michigan 10th — the campaign's own issue posts (only the homepage was pulled).
+  { politician_id: "christina_hines", topic: "healthcare", source_type: "campaign issue post",
+    url: "https://christinahinesforcongress.substack.com/p/my-plan-to-fix-healthcare-lessons", known_from: "politician-stances.js" },
+  { politician_id: "christina_hines", topic: "social_security", source_type: "campaign issue post",
+    url: "https://christinahinesforcongress.substack.com/p/keeping-promises-for-generations", known_from: "politician-stances.js" },
+  { politician_id: "christina_hines", topic: "campaign_finance", source_type: "campaign issue post",
+    url: "https://christinahinesforcongress.substack.com/p/end-citizens-united-democracy-is", known_from: "politician-stances.js" },
+  // U.S. House, North Carolina 9th — the three issue pages cited beside the one already pulled.
+  { politician_id: "richard_ojeda", topic: "social_security", source_type: "campaign issue page",
+    url: "https://ojedafornc.com/saving-social-security-2/", known_from: "politician-stances.js" },
+  { politician_id: "richard_ojeda", topic: "public_schools", source_type: "campaign issue page",
+    url: "https://ojedafornc.com/protecting-education/", known_from: "politician-stances.js" },
+  { politician_id: "richard_ojeda", topic: "econ_workers", source_type: "campaign issue page",
+    url: "https://ojedafornc.com/standing-up-for-working-families/", known_from: "politician-stances.js" },
+  // U.S. House, Kentucky 6th — single priority pages linked from the priorities index already pulled.
+  { politician_id: "zach_dembo", topic: "tariffs_prices", source_type: "campaign priority page",
+    url: "https://zachdembo.com/priority/end-the-trade-war-and-get-costs-down-for-kentucky-families/", found_on: "https://zachdembo.com/priorities/", known_from: "politician-stances.js" },
+  { politician_id: "zach_dembo", topic: "healthcare", source_type: "campaign priority page",
+    url: "https://zachdembo.com/priority/make-healthcare-affordable-for-everyone/", found_on: "https://zachdembo.com/priorities/", known_from: "politician-stances.js" },
+  { politician_id: "zach_dembo", topic: "public_schools", source_type: "campaign priority page",
+    url: "https://zachdembo.com/priority/strengthen-our-schools-and-invest-in-the-next-generation/", found_on: "https://zachdembo.com/priorities/", known_from: "politician-stances.js" },
+  // U.S. Senate, Iowa — the platform page on the host the cited URL redirects to.
+  { politician_id: "josh_turek", topic: "healthcare", source_type: "campaign platform page",
+    url: "https://www.joshturek.com/platform/", found_on: "https://turek4iowa.com/platform/", known_from: "politician-stances.js" },
+  // California Assembly District 7 — the priorities page linked from the homepage already pulled.
+  { politician_id: "amy_slavensky", topic: "cost_living", source_type: "campaign priorities page",
+    url: "https://www.amyslavensky.com/amy-priorities", found_on: "https://www.amyslavensky.com/", known_from: "politician-stances.js" },
+].map((s) => ({ ...s, newly_elected_batch: NEWLY_ELECTED_BATCH }));
+
+// Considered for this batch and left out (see the batch's summary):
+//   jeff_livingston — the linked /our-vision page carries no readable text (script-rendered).
+//   stefany_shaheen — /priorities redirects to the homepage; no separate issue page.
+//   troy_jackson, juliana_stratton, adam_hamilton, sean_mccann, mitchell_berman,
+//   rebecca_cooke — their one issues page is already pulled and links no sub-pages.
+export const NEWLY_ELECTED_SKIPPED = ["jeff_livingston", "stefany_shaheen", "troy_jackson", "juliana_stratton", "adam_hamilton", "sean_mccann", "mitchell_berman", "rebecca_cooke"];
