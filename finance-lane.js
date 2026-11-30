@@ -1783,6 +1783,7 @@
                             Outside      spent to support / oppose + largest
                             Pro-Israel   FEC direct gifts + outside spending
                             Spent on     top Schedule B categories
+                            Trades in office  STOCK Act PTR trades (own table)
                             Trackers     AIPAC Tracker + IMEU (third-party)
                             In office    financial disclosure status
                           Every line always renders. Missing data is said in
@@ -1824,6 +1825,7 @@
     noSpending: 'No spending categories reported to the FEC this cycle',
     noTracker: 'No tracker reading on hand',
     noFd: 'No in-office disclosure on hand',
+    noTrades: 'No stock trades reported in office',
     handLabel: 'Hand-reviewed file',
     handNone: 'Not in the hand-reviewed file',
     handNoSpending: 'No spending categories in the hand-reviewed file',
@@ -1980,6 +1982,81 @@
     }
     return { key: 'office', label: 'In office', state: 'empty', href: '', text: COPY.noFd,
       meta: 'Personal financial disclosure, not campaign money · missing data on our side, not a disclosure of zero' };
+  }
+
+  // ── STOCK Act trades ───────────────────────────────────────────────────────
+  // Independent of the FEC engine and the hand file: its own table, its own
+  // source line, its own empty state. Transcribed from the filings themselves,
+  // never from a search page or a news story:
+  //   · House — the Clerk's yearly index (2025FD / 2026FD, FilingType "P"),
+  //     each PTR PDF under disclosures-clerk.house.gov/public_disc/ptr-pdfs/.
+  //   · Senate — efdsearch.senate.gov, report type Periodic Transaction.
+  // PTR_CHECKED is every person whose reports were looked up in that pass; a
+  // checked person with no trade in the window gets "No stock trades reported
+  // in office" as a finding. Anyone else gets the same always-on words, with
+  // a source line that says we have not checked (missing data, not zero).
+  // Amounts are the ranges as filed; nothing is turned into a point figure.
+  var PTR_AS_OF = '2026-11-30';
+  var PTR_SINCE = '2025-01-01';   // the 2025–26 cycle
+  var PTR_MAX = 5;
+  var CLERK_PTR = 'https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/';
+  var PTR_CHECKED = {
+    bmoore: 'House Clerk', maloy: 'House Clerk', kennedy: 'House Clerk', owens: 'House Clerk',
+    mike_johnson: 'House Clerk', jeffries: 'House Clerk', scalise: 'House Clerk', jim_jordan: 'House Clerk', aoc: 'House Clerk',
+    lee: 'Senate eFD', curtis: 'Senate eFD'
+  };
+  // pid → { total: trades in the window on file, trades: newest first, at most PTR_MAX }.
+  var PTR_TRADES = {
+    kennedy: { total: 1, trades: [
+      { ticker: 'BRK.B', asset: 'Berkshire Hathaway Inc. New Common Stock', type: 'buy', amount: '$1,001–$15,000',
+        date: '2025-05-09', filed: '2025-06-20', owner: '', url: CLERK_PTR + '2025/20030542.pdf' }
+    ] },
+    jim_jordan: { total: 1, trades: [
+      { ticker: 'CBSI', asset: 'Central Bancshares, Inc. New', type: 'sell', amount: '$50,001–$100,000',
+        date: '2025-10-27', filed: '2026-01-14', owner: 'spouse', url: CLERK_PTR + '2026/20033803.pdf' }
+    ] },
+    // One PTR (filed Jun 30, 2026) with 25 bond trades dated Jun 2, 2026; the
+    // five shown are the filing's last five rows. Bonds carry no ticker, so the
+    // asset name is shown as filed. The Aug 2025 PTR's trades are dated 2024.
+    curtis: { total: 25, trades: [
+      { ticker: '', asset: 'UBS AG LONDON BRH TRIGGER CONTIN CYN', type: 'buy', amount: '$100,001–$250,000',
+        date: '2026-06-02', filed: '2026-06-30', owner: 'joint', url: 'https://efdsearch.senate.gov/search/view/ptr/96d0794e-fb53-495f-9137-fff88d0885e6/' },
+      { ticker: '', asset: 'JPMORGAN CHASE FINL CO CONTIN INT', type: 'buy', amount: '$100,001–$250,000',
+        date: '2026-06-02', filed: '2026-06-30', owner: 'joint', url: 'https://efdsearch.senate.gov/search/view/ptr/96d0794e-fb53-495f-9137-fff88d0885e6/' },
+      { ticker: '', asset: 'CITIGROUP GLBL MKTS HLDG CONTIN EQTY SECS', type: 'buy', amount: '$250,001–$500,000',
+        date: '2026-06-02', filed: '2026-06-30', owner: 'joint', url: 'https://efdsearch.senate.gov/search/view/ptr/96d0794e-fb53-495f-9137-fff88d0885e6/' },
+      { ticker: '', asset: 'WEST CENTRAL IN SCH BLDG AD VALOREM PPTY', type: 'sell', amount: '$1,001–$15,000',
+        date: '2026-06-02', filed: '2026-06-30', owner: 'joint', url: 'https://efdsearch.senate.gov/search/view/ptr/96d0794e-fb53-495f-9137-fff88d0885e6/' },
+      { ticker: '', asset: 'UTAH CNTY UT TRANSN SALES TAX RFDG', type: 'sell', amount: '$1,001–$15,000',
+        date: '2026-06-02', filed: '2026-06-30', owner: 'joint', url: 'https://efdsearch.senate.gov/search/view/ptr/96d0794e-fb53-495f-9137-fff88d0885e6/' }
+    ] }
+  };
+  function has(o, k) { return !!o && Object.prototype.hasOwnProperty.call(o, k); }
+  function tradeText(t) {
+    return (t.ticker || t.asset) + ' ' + t.type + ' ' + t.amount + (t.owner === 'spouse' ? ' (spouse)' : '');
+  }
+  function tradesLine(pid) {
+    var base = 'STOCK Act periodic transaction reports, as of ' + day(PTR_AS_OF);
+    var rec = has(PTR_TRADES, pid) ? PTR_TRADES[pid] : null;
+    var ts = (rec && Array.isArray(rec.trades) ? rec.trades : [])
+      .filter(function (t) { return t && String(t.date || '') >= PTR_SINCE && t.type && t.amount; })
+      .slice()
+      .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; })
+      .slice(0, PTR_MAX);
+    if (ts.length) {
+      var total = Math.max(n(rec.total), ts.length);
+      return { key: 'trades', label: 'Trades in office', state: 'file', href: anyHttps(ts[0].url),
+        text: ts.map(tradeText).join(' · '),
+        meta: base + ' · latest trade ' + day(ts[0].date) + ', filed ' + day(ts[0].filed) +
+          (total > ts.length ? ' · ' + ts.length + ' most recent of ' + total + ' since ' + day(PTR_SINCE) : '') };
+    }
+    var checked = has(PTR_CHECKED, pid) ? PTR_CHECKED[pid] : '';
+    return { key: 'trades', label: 'Trades in office', state: checked ? 'none' : 'empty', href: '',
+      text: COPY.noTrades,
+      // An unchecked person gets no "as of" date: there is no reading to date.
+      meta: checked
+        ? base + ' · ' + checked + ' filings checked, none since ' + day(PTR_SINCE)
+        : 'STOCK Act periodic transaction reports · not yet checked for this person; missing data on our side, not a finding of zero' };
   }
 
   // ── The hand-reviewed file ────────────────────────────────────────────────
@@ -2150,8 +2227,8 @@
   function lines(pid, fec, p, funding) {
     if (funding === undefined) funding = knownFunding(pid);
     var f = moneyLines(pid, fec, funding);
-    // Raised / From / Top givers / Outside / Pro-Israel / Spent on / Trackers / In office
-    return f.concat([trackerLine(pid), fdLine(pid, p)]);
+    // Raised / From / Top givers / Outside / Pro-Israel / Spent on / Trades in office / Trackers / In office
+    return f.concat([tradesLine(pid), trackerLine(pid), fdLine(pid, p)]);
   }
 
   function lineHtml(l) {
@@ -2368,6 +2445,8 @@
     fecLines: fecLines,
     handRead: handRead,
     handLines: handLines,
+    tradesLine: tradesLine,
+    PTR_AS_OF: PTR_AS_OF,
     modeOf: modeOf,
     isRecord: isRecord,
     money: money,
@@ -2376,6 +2455,10 @@
     COPY: COPY,
     scored: false,
     NEVER_FEEDS: ['directionMatch', 'wordVsAction', 'formalPatternTier', 'publicationFloor', 'ballotSort', 'yourMatch', 'anyCrossPersonRanking'],
+    _setTrades: function (pid, rec, checked) {
+      if (rec) PTR_TRADES[pid] = rec; else delete PTR_TRADES[pid];
+      if (checked) PTR_CHECKED[pid] = checked; else if (checked === false) delete PTR_CHECKED[pid];
+    },
     _setKnown: function (pid, fec, funding) {
       _got[pid] = fec; _fund[pid] = funding || null;
       _req[pid] = Promise.resolve({ fec: fec, funding: funding || null });

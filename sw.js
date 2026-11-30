@@ -12607,7 +12607,13 @@
 //   hand". Precached file changed (finance-lane.js), so the shell moves; the
 //   precache list is unchanged.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v611';
+// v612 - STOCK ACT TRADES AT A GLANCE. Money at a glance gains one line,
+//   "Trades in office", between Spent on and Trackers: up to the five most
+//   recent trades from STOCK Act periodic transaction reports (ranges as
+//   filed), or "No stock trades reported in office". Precached file changed
+//   (finance-lane.js), so the shell moves; the precache list is unchanged.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v612';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
