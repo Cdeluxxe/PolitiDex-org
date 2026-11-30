@@ -124,7 +124,8 @@ const rec = repo.rows.get("test_person").record;
 eq(Object.keys(rec), ["v", "pid", "cycle", "candidateId", "candidateName", "office", "committeeId", "committeeName", "totals", "topCommittees", "outside", "proIsrael", "spending", "coverageEnd", "asOf", "sources"], "the record's keys, in order");
 eq(rec.totals, { raised: 2682266.58, spent: 2579023.86, cashOnHand: 577963.71, debts: 0, from: { individuals: 1073231.6, pacs: 1426900.01, party: 200, self: 0, selfLoans: 5000 } }, "totals");
 eq(rec.topCommittees.map((c) => [c.id, c.amount, c.gifts]), [["C00525063", 10000, 2], ["C00797670", 7500, 1], ["C00111111", 1000, 1]], "top committees: summed per committee, memo rows and own-committee transfers out");
-eq(rec.outside, { support: 1500275.3, oppose: 40000, spenders: 3, largest: { id: "C00799031", name: "United Democracy Project ('Udp')", amount: 1500000, side: "support" } }, "outside: support / oppose + largest");
+eq(rec.outside, { support: 1500275.3, oppose: 40000, spenders: 3, largest: { id: "C00799031", name: "United Democracy Project ('Udp')", amount: 1500000, side: "support" },
+  groups: [{ id: "C00799031", name: "United Democracy Project ('Udp')", amount: 1500000, side: "support" }, { id: "C00333333", name: "Oppo Super PAC", amount: 40000, side: "oppose" }, { id: "C00541433", name: "Hunter Action Fund", amount: 275.3, side: "support" }] }, "outside: support / oppose + largest + top three groups with their side");
 eq(rec.proIsrael.direct, { total: 7500, committees: [{ id: "C00797670", name: "AIPAC PAC", amount: 7500 }] }, "pro-Israel direct: committee gifts only — earmarks, memos and individuals out");
 eq(rec.proIsrael.outside, { support: 1500000, oppose: 0, committees: [{ id: "C00799031", name: "United Democracy Project", amount: 1500000, side: "support" }] }, "pro-Israel outside: the pro-Israel spenders' Schedule E rows");
 eq(rec.proIsrael.counted.direct, Object.keys(PRO_ISRAEL_DIRECT), "the PACs counted are named in the record");
@@ -217,7 +218,7 @@ function glanceBox({ tracker = null, imeu = null, fd = null, filing = null, pac 
 const strip = (h) => String(h).replace(/<[^>]+>/g, "|").replace(/\|+/g, "|").replace(/&amp;/g, "&").replace(/&quot;/g, '"');
 const G = glanceBox({ tracker: { state: "accepted", amount: 1234567 }, imeu: { state: "notaligned" }, fd: { state: "file", kind: "FD", year: "2025", archive: "House Clerk" } });
 const L = G.lines("test_person", rec, {});
-eq(L.map((l) => l.label), ["Raised / spent / cash on hand", "From", "Top givers", "Outside", "Pro-Israel", "Spent on", "Trades in office", "Lobbying", "Trackers", "In office"], "ten lines, in order");
+eq(L.map((l) => l.label), ["Raised / spent / cash on hand", "From", "Top givers", "Outside", "Pro-Israel", "Spent on", "Trades in office", "Lobbying", "Outside groups", "Trackers", "In office"], "eleven lines, in order");
 const T = Object.fromEntries(L.map((l) => [l.key, l.text]));
 eq(T.totals, "Raised $2.68M · Spent $2.58M · Cash on hand $578K", "raised / spent / cash");
 eq(T.from, "Individuals $1.07M · PACs $1.43M · Party $200 · Self $0 (plus $5,000 lent)", "from");
@@ -234,7 +235,7 @@ ok(/not campaign money/.test(L.find((l) => l.key === "office").meta), "in office
 const H = G.glanceHtml("test_person", rec, {});
 ok(/^<div class="pdx-glance" id="pdx-money-glance" data-pdx-glance="test_person" data-pdx-glance-state="file">/.test(H), "the block's host");
 ok(strip(H).startsWith("|Money at a glance|"), "headed “Money at a glance”");
-eq((H.match(/data-pdx-glance-line=/g) || []).length, 10, "ten rendered lines");
+eq((H.match(/data-pdx-glance-line=/g) || []).length, 11, "eleven rendered lines");
 ok(/href="https:\/\/www\.fec\.gov\/data\/candidate\/H2XX00001\/\?cycle=2026"/.test(H), "number lines link their FEC source");
 ok(!/\bscore\b|\bgrade\b|%/i.test(strip(H)), "no score, grade or percentage");
 ok(/^(?!.*(contributions from|expenditures in favor)).*$/s.test(strip(H)), "plain verbs only");
@@ -246,7 +247,7 @@ for (const k of ["totals", "from", "givers", "outside", "proisrael", "spending"]
 eq(none.trackers, "No tracker reading on hand", "no tracker reading");
 eq(none.office, "No in-office disclosure on hand", "no in-office disclosure");
 const EH = E.glanceHtml("nobody", null, {});
-eq((EH.match(/data-pdx-glance-line=/g) || []).length, 10, "every line still renders when empty");
+eq((EH.match(/data-pdx-glance-line=/g) || []).length, 11, "every line still renders when empty");
 ok(!/\$0\b/.test(strip(EH)), "missing is never $0");
 ok(/data-pdx-glance-state="empty"/.test(EH), "the block reports its empty state");
 const loading = E.lines("nobody", undefined, {});
@@ -292,7 +293,7 @@ eq(E.modeOf("test_person", rec, null), "file", "engine only: mode is the engine 
 
 // Hand only: the same lines from the hand file, clearly labelled.
 const HO = HG.lines("hand_person", null, {}, HAND_FUNDING);
-eq(HO.map((l) => l.label), ["Raised / spent / cash on hand", "From", "Top givers", "Outside", "Pro-Israel", "Spent on", "Trades in office", "Lobbying", "Trackers", "In office"], "hand only: the same ten lines, in order");
+eq(HO.map((l) => l.label), ["Raised / spent / cash on hand", "From", "Top givers", "Outside", "Pro-Israel", "Spent on", "Trades in office", "Lobbying", "Outside groups", "Trackers", "In office"], "hand only: the same ten lines, in order");
 const HT = Object.fromEntries(HO.map((l) => [l.key, l.text]));
 eq(HT.totals, "Raised $2.71M · Spent $2.4M · Cash on hand $310K", "hand only: raised / spent / cash from the FEC committee summary");
 eq(HT.givers, "Gave directly: National Association Of Realtors PAC $15K · Alkermes Inc. PAC $10K", "hand only: top givers from person-funding.json");
@@ -305,7 +306,7 @@ const HOH = HG.glanceHtml("hand_person", null, {}, HAND_FUNDING);
 ok(/data-pdx-glance-state="hand"/.test(HOH), "hand only: the block reports the hand state");
 ok(strip(HOH).includes("Hand-reviewed file — PolitiDex’s FEC engine holds no record for this person yet"), "hand only: the block says it is the hand-reviewed file");
 ok(!/\$0\b/.test(strip(HOH)), "hand only: missing is never $0");
-eq((HOH.match(/data-pdx-glance-line=/g) || []).length, 10, "hand only: every line renders");
+eq((HOH.match(/data-pdx-glance-line=/g) || []).length, 11, "hand only: every line renders");
 const BK = Object.fromEntries(HG.lines("bucket_person", null, {}, null).map((l) => [l.key, l.text]));
 eq([BK.totals, BK.from, BK.outside], ["Raised $8.6M", "Individuals $6.71M · PACs $1.29M · Party $600K · Self $0",
   "Outside spending level: moderate — Backed by outside conservative groups."], "hand only: FTM_FUNDING buckets fill raised, from and outside");
@@ -373,7 +374,7 @@ TR._setTrades("trader", { total: 6, trades: [
   { ticker: "OLD", asset: "Old Co", type: "buy", amount: "$1,001–$15,000", date: "2024-06-01", filed: "2024-07-01", owner: "", url: "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2024/7.pdf" },
 ] }, "House Clerk");
 const TL = TR.lines("trader", rec, {});
-eq(TL.map((l) => l.label), ["Raised / spent / cash on hand", "From", "Top givers", "Outside", "Pro-Israel", "Spent on", "Trades in office", "Lobbying", "Trackers", "In office"], "trades: the line sits after Spent on, before Lobbying and Trackers");
+eq(TL.map((l) => l.label), ["Raised / spent / cash on hand", "From", "Top givers", "Outside", "Pro-Israel", "Spent on", "Trades in office", "Lobbying", "Outside groups", "Trackers", "In office"], "trades: the line sits after Spent on, before Lobbying and Trackers");
 const tl = TL.find((l) => l.key === "trades");
 eq(tl.text, "BBB sell $15,001–$50,000 (spouse) · AAA buy $1,001–$15,000 · SOME CNTY BOND sell $1,001–$15,000 · DDD buy $50,001–$100,000 · EEE buy $1,001–$15,000", "trades: the five most recent, newest first, ranges as filed");
 ok(!/OLD|FFF/.test(tl.text), "trades: capped at five, nothing before the window");
@@ -405,8 +406,97 @@ eq(TR.tradesLine("stale").text, "No stock trades reported in office", "none in t
 const strip9 = (ls) => ls.filter((l) => l.key !== "trades").map((l) => JSON.stringify(l));
 eq(strip9(TL), strip9(TR.lines("nobody_else", rec, {})), "trades: the other eight lines are byte-identical (engine)");
 eq(strip9(TR.lines("trader", null, {})), strip9(TR.lines("nobody_else", null, {})), "trades: the other eight lines are byte-identical (empty)");
-eq(strip9(TR.lines("trader", rec, {})).length, 9, "trades: nine other lines");
+eq(strip9(TR.lines("trader", rec, {})).length, 10, "trades: ten other lines");
 eq(TR.chipHtml("trader", rec).replace(/trader/g, "X"), TR.chipHtml("nobody_else", rec).replace(/nobody_else/g, "X"), "trades: the chip is unchanged");
+
+// ── 6e. Outside groups (FEC independent expenditures) ───────────────────────
+section("6e. Outside groups");
+const OG = glanceBox({ tracker: { state: "accepted", amount: 1234567 }, imeu: { state: "notaligned" }, fd: { state: "file", kind: "FD", year: "2025", archive: "House Clerk" } });
+const IE_SRC = /^FEC independent expenditures, as of Nov 30, 2026\b/;
+// A person with outside spending: the engine record above.
+const OGL = OG.lines("test_person", rec, {});
+const og = OGL.find((l) => l.key === "outsidegroups");
+eq(OGL.map((l) => l.key).slice(7, 10), ["lobbying", "outsidegroups", "trackers"], "outside groups: after Lobbying, before Trackers");
+eq([og.label, og.state], ["Outside groups", "file"], "outside groups: label and state");
+eq(og.text, "$1,500,275.30 for · $40,000 against · United Democracy Project $1,500,000 for", "outside groups: '$X for · $Y against · top group', exact figures as the FEC totals them");
+eq(og.meta, "FEC independent expenditures, as of Nov 30, 2026 · 2026 cycle, Schedule E · top groups: United Democracy Project ('Udp') $1,500,000 for; Oppo Super PAC $40,000 against; Hunter Action Fund $275.30 for", "outside groups: source wording and the top three groups with their side");
+ok(IE_SRC.test(og.meta), "outside groups: source line starts with the FEC wording and date");
+eq(og.href, "https://www.fec.gov/data/independent-expenditures/?candidate_id=H2XX00001&two_year_transaction_period=2026", "outside groups: links the FEC independent-expenditure search");
+const OGH = OG.glanceHtml("test_person", rec, {});
+ok(/data-pdx-glance-line="outsidegroups" data-pdx-glance-line-state="file"><span class="pdx-glance-k">Outside groups<\/span><span class="pdx-glance-v">\$1,500,275\.30 for · \$40,000 against · United Democracy Project \$1,500,000 for<\/span><span class="pdx-glance-src"><a href="https:\/\/www\.fec\.gov\/data\/independent-expenditures\/[^"]*"[^>]*>FEC independent expenditures, as of Nov 30, 2026/.test(OGH), "outside groups: rendered with its label, text and linked source");
+// A record from before `groups` existed: the largest spender stands in.
+const old = JSON.parse(JSON.stringify(rec)); delete old.outside.groups;
+eq(OG.outsideGroupsLine(old).text, og.text, "an older record without `groups`: the largest spender stands in");
+ok(/top group: United Democracy Project \('Udp'\) \$1,500,000 for$/.test(OG.outsideGroupsLine(old).meta), "an older record: one group named");
+// A person with zero: the empty state.
+const ogz = OG.outsideGroupsLine(zero);
+eq([ogz.state, ogz.text], ["none", "No independent expenditures reported"], "zero: the empty state");
+eq(ogz.meta, "FEC independent expenditures, as of Nov 30, 2026 · 2026 cycle, Schedule E", "zero: the source wording and date");
+ok(!/\$0\b/.test(ogz.text), "zero: words, not $0");
+// No record, loading, failed.
+eq([OG.outsideGroupsLine(null).state, OG.outsideGroupsLine(null).text], ["empty", "No campaign money file on hand"], "no record: says the file is missing, not zero");
+eq(OG.outsideGroupsLine(undefined).text, "Checking the FEC file…", "loading");
+eq(OG.outsideGroupsLine("error").text, "The campaign money file could not be loaded right now", "failed read");
+eq([OG.exactMoney(1500000), OG.exactMoney(275.3), OG.exactMoney(1234.05), OG.exactMoney(0)], ["$1,500,000", "$275.30", "$1,234.05", "$0"], "exact figures, never rounded beyond the source");
+// No other line changes: the line is new, every other line reads as before.
+const noOG = (ls) => ls.filter((l) => l.key !== "outsidegroups").map((l) => JSON.stringify(l));
+eq(noOG(OGL).length, 10, "outside groups: ten other lines");
+eq(noOG(OG.lines("test_person", old, {})), noOG(OGL), "outside groups: the other lines are byte-identical with or without `groups`");
+eq(noOG(OGL).map((l) => JSON.parse(l).key), ["totals", "from", "givers", "outside", "proisrael", "spending", "trades", "lobbying", "trackers", "office"], "outside groups: every other line is still there, in its order");
+eq(T.outside, OGL.find((l) => l.key === "outside").text, "the existing Outside line is unchanged");
+eq(OG.chipHtml("test_person", rec), G.chipHtml("test_person", rec), "outside groups: the chip is unchanged");
+
+// ── 6f. "more" expanders ────────────────────────────────────────────────────
+section("6f. more expanders");
+const MX = glanceBox({ tracker: { state: "accepted", amount: 1234567 }, imeu: { state: "notaligned" }, fd: { state: "file", kind: "FD", year: "2025", archive: "House Clerk" } });
+const LDA_REC = { v: 1, source: "LDA", pid: "test_person", cycle: "2025–26", reports: 7, amounts: true, asOf: "2026-11-30T05:00:00Z",
+  search: "https://lda.gov/filings/public/filing/search/?lobbyist_covered_position=Test",
+  clients: [
+    { name: "ALPHA CO", firm: "FIRM ONE", reports: 3, amount: 350000 }, { name: "BETA CO", firm: "", reports: 1, amount: null },
+    { name: "GAMMA CO", firm: "FIRM TWO", reports: 1, amount: 20000 }, { name: "DELTA CO", firm: "FIRM ONE", reports: 1, amount: 0 },
+    { name: "EPSILON CO", firm: "FIRM THREE", reports: 1, amount: 5000 }],
+  issues: [{ label: "Taxation", reports: 4 }] };
+MX._setKnown("test_person", rec, null, null, LDA_REC);
+const ML = MX.lines("test_person", rec, {});
+const MH = MX.glanceHtml("test_person", rec, {});
+const moreKeys = [...MH.matchAll(/data-pdx-glance-more="([^"]+)"/g)].map((m) => m[1]);
+eq(moreKeys, ["totals", "lobbying", "outsidegroups"], "the control appears on Raised / spent, Lobbying and Outside groups — and nowhere else");
+ok(!/<details class="pdx-glance-more"[^>]*\sopen/.test(MH), "collapsed by default");
+eq((MH.match(/<summary>more<\/summary>/g) || []).length, 3, "each control is a one-click “more”");
+const blockOf = (h, k) => { const m = new RegExp('<details class="pdx-glance-more" data-pdx-glance-more="' + k + '">([\\s\\S]*?)</details>').exec(h); return m ? m[1] : ""; };
+const itemsOf = (h) => [...h.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1].replace(/&amp;/g, "&").replace(/&quot;/g, '"'));
+const titlesOf = (h) => [...h.matchAll(/<div class="pdx-glance-more-h">([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+const whole = (v) => "$" + Math.round(v).toLocaleString("en-US");
+// Raised / spent: the stored top givers and spending categories, exactly.
+const mtb = blockOf(MH, "totals");
+eq(titlesOf(mtb), [`Raised — top ${rec.topCommittees.length} committee givers (FEC Schedule A)`, `Spent — top ${rec.spending.length} categories (FEC Schedule B)`], "totals: givers and spending categories, titled by source");
+eq(itemsOf(mtb), [
+  ...rec.topCommittees.map((c) => `${c.name} ${whole(c.amount)} (${c.gifts} gift${c.gifts === 1 ? "" : "s"})`),
+  ...rec.spending.map((c) => `${c.label} ${whole(c.amount)}`),
+], "totals: the items match the stored record, in its order");
+// Lobbying: the full stored client list.
+const mlb = blockOf(MH, "lobbying");
+eq(titlesOf(mlb), ["Top 5 clients (LD-2 reports)"], "lobbying: titled");
+eq(itemsOf(mlb), ["ALPHA CO (via FIRM ONE) — 3 reports, $350,000 reported", "BETA CO — 1 report", "GAMMA CO (via FIRM TWO) — 1 report, $20,000 reported", "DELTA CO (via FIRM ONE) — 1 report", "EPSILON CO (via FIRM THREE) — 1 report, $5,000 reported"], "lobbying: all five stored clients, as filed");
+// Outside groups: the full stored group list.
+const mob = blockOf(MH, "outsidegroups");
+eq(itemsOf(mob), rec.outside.groups.map((g) => `${g.name} ${MX.exactMoney(g.amount)} ${g.side === "oppose" ? "against" : "for"}`), "outside groups: the three stored groups, exact, with side");
+// The closed line is untouched: without the expander, every line renders as it did.
+const noMore = (h) => h.replace(/<details class="pdx-glance-more"[\s\S]*?<\/details>/g, "");
+const bare = ML.map((l) => { const c = { ...l }; c.more = undefined; return c; });
+eq(noMore(ML.map(MX.lineHtml).join("")), bare.map(MX.lineHtml).join(""), "collapsed, every line renders exactly as it does without detail");
+eq(ML.map((l) => [l.key, l.label, l.state, l.text, l.meta, l.href, l.check]), bare.map((l) => [l.key, l.label, l.state, l.text, l.meta, l.href, l.check]), "the closed wording, source and link of every line are unchanged");
+eq(ML.find((l) => l.key === "totals").text, T.totals, "totals: the closed line reads as before");
+eq(ML.find((l) => l.key === "lobbying").text, "7 reports · ALPHA CO · Taxation", "lobbying: the closed line reads as before");
+eq(ML.find((l) => l.key === "outsidegroups").text, og.text, "outside groups: the closed line reads as before");
+// Empty lines stay empty: no control.
+for (const [what, h] of [["no record", MX.glanceHtml("nobody", null, {})], ["loading", MX.glanceHtml("nobody2", undefined, {})], ["failed", MX.glanceHtml("nobody", "error", {})], ["zero", MX.glanceHtml("zeroish", zero, {})]]) {
+  ok(!/pdx-glance-more/.test(h), `${what}: no line shows the control`);
+}
+eq(MX.moreHtml({ key: "x", state: "none", more: [{ title: "t", items: ["a"] }] }), "", "a line without a file never shows the control");
+eq(MX.moreHtml({ key: "x", state: "file", more: [{ title: "t", items: [] }] }), "", "a file line with no stored detail shows no control");
+ok(!/pdx-glance-more/.test(HG.glanceHtml("hand_person", null, {})), "hand file: no control (the engine holds no detail)");
+ok(!/fetch\(/.test(MX.moreHtml.toString()), "opening it fetches nothing");
 
 section("7. one chip, and the stage layout");
 const chip = G.chipHtml("test_person", rec);
@@ -445,7 +535,7 @@ const PCJ = R("person-coverage.js");
 ok(/querySelector\('\.pdxsp-stage-money \.pdx-money-full'\)/.test(PCJ), "Committee money is placed under Full breakdown");
 ok(!/FTM_FUNDING|FTM_FEC_SUMMARY|_FTM_BY_ID/.test(GLANCE_SRC.replace(/\/\*[\s\S]*?\*\//g, "")), "the glance reaches the hand file only through accessors, never the raw tables");
 const SW = R("sw.js");
-ok(/const CACHE_VERSION = 'v614';/.test(SW) && !SW.includes("money-glance"), "the shell moved; the precache list is unchanged");
+ok(/const CACHE_VERSION = 'v616';/.test(SW) && !SW.includes("money-glance"), "the shell moved; the precache list is unchanged");
 for (const doc of ["person.html", "index.html"]) ok(R(doc).includes('<script defer src="/finance-lane.js"></script>'), `${doc} loads the money lane that carries the glance`);
 ok(GLANCE_SRC.length > 5000 && GLANCE_SRC.startsWith("/*"), "the glance block is found inside finance-lane.js");
 

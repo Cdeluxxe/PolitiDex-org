@@ -136,10 +136,18 @@ export function topCommitteesFrom(rows, { exclude = [], n = TOP_COMMITTEES } = {
   return [...by.values()].filter((c) => c.amount > 0).sort((a, b) => b.amount - a.amount || a.name.localeCompare(b.name)).slice(0, n);
 }
 
-/** Schedule E by-candidate rows → support / oppose totals and the largest spender. */
+export const TOP_OUTSIDE_GROUPS = 3;
+
+/**
+ * Schedule E by-candidate rows → support / oppose totals, the largest spender,
+ * and `groups`: the top TOP_OUTSIDE_GROUPS outside groups by amount, one entry
+ * per committee and side (a group that spent both ways is two entries), each
+ * amount the FEC's own total summed, never estimated.
+ */
 export function outsideFrom(rows) {
   let support = 0, oppose = 0, largest = null;
   const spenders = new Set();
+  const by = new Map();
   for (const r of rows || []) {
     const side = r.support_oppose_indicator === "S" ? "support" : r.support_oppose_indicator === "O" ? "oppose" : "";
     const amt = num(r.total);
@@ -147,8 +155,14 @@ export function outsideFrom(rows) {
     if (side === "support") support = round(support + amt); else oppose = round(oppose + amt);
     spenders.add(r.committee_id || r.committee_name);
     if (!largest || amt > largest.amount) largest = { id: String(r.committee_id || ""), name: titleCase(r.committee_name), amount: amt, side };
+    const id = String(r.committee_id || "").toUpperCase();
+    const key = (id || String(r.committee_name || "").trim().toUpperCase()) + "|" + side;
+    const had = by.get(key) || { id, name: titleCase(r.committee_name), amount: 0, side };
+    had.amount = round(had.amount + amt);
+    by.set(key, had);
   }
-  return { support, oppose, spenders: spenders.size, largest };
+  const groups = [...by.values()].sort((a, b) => b.amount - a.amount || a.name.localeCompare(b.name)).slice(0, TOP_OUTSIDE_GROUPS);
+  return { support, oppose, spenders: spenders.size, largest, groups };
 }
 
 /** The pro-Israel slice: direct gifts from PRO_ISRAEL_DIRECT, outside spending by PRO_ISRAEL_OUTSIDE. */
