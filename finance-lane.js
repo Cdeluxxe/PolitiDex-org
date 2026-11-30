@@ -1785,6 +1785,8 @@
                             Spent on     top Schedule B categories
                             Trades in office  STOCK Act PTR trades (the daily
                                          job's `trades` record, else a hand-checked table)
+                            Lobbying     LD-2 reports naming this office (the LDA
+                                         job's `lobbying` record)
                             Trackers     AIPAC Tracker + IMEU (third-party)
                             In office    financial disclosure status
                           Every line always renders. Missing data is said in
@@ -1827,6 +1829,7 @@
     noTracker: 'No tracker reading on hand',
     noFd: 'No in-office disclosure on hand',
     noTrades: 'No stock trades reported in office',
+    noLobbying: 'No lobbying reports naming this office',
     handLabel: 'Hand-reviewed file',
     handNone: 'Not in the hand-reviewed file',
     handNoSpending: 'No spending categories in the hand-reviewed file',
@@ -2079,6 +2082,55 @@
         : 'STOCK Act periodic transaction reports · not yet checked for this person; missing data on our side, not a finding of zero' };
   }
 
+  // ── Lobbying (LDA) ─────────────────────────────────────────────────────────
+  // Independent of every other line: the scheduled LDA job's record
+  // (netlify/lib/lda-core.mjs buildRecord), served as `lobbying` by
+  // /api/person-coverage. A report counts when a lobbyist on it lists a covered
+  // position in this member's office (the one place an LD-2 names an office).
+  // Clients, issues and dollar figures are only what the filings carry: the
+  // line shows the count, the top client and the most-listed issue; the source
+  // line names the rest. Dollar figures are each report's lobbying income or
+  // spending for that client, never money to the member.
+  var LDA_BASE = 'Lobbying Disclosure Act filings';
+  function isLobbyingRecord(r) {
+    return !!r && typeof r === 'object' && r.v === 1 && r.source === 'LDA' && typeof r.pid === 'string' &&
+      typeof r.reports === 'number' && Array.isArray(r.clients) && Array.isArray(r.issues) && typeof r.asOf === 'string';
+  }
+  function ldaUrl(u) { return /^https:\/\/lda(\.senate)?\.gov\/[^\s"<>]*$/.test(String(u || '')) ? String(u) : ''; }
+  // The figure as filed, in full: 350000 → "$350,000".
+  function dollars(v) { return '$' + String(Math.round(n(v))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function clientText(c, withAmount) {
+    var r = n(c.reports);
+    var bits = [r + ' report' + (r === 1 ? '' : 's')];
+    if (withAmount && c.amount != null && n(c.amount) > 0) bits.push(dollars(c.amount) + ' reported');
+    return c.name + (c.firm ? ' (via ' + c.firm + ')' : '') + ' — ' + bits.join(', ');
+  }
+  function lobbyingLine(pid, served) {
+    var rec = isLobbyingRecord(served) ? served : null;
+    if (!rec) {
+      return { key: 'lobbying', label: 'Lobbying', state: 'empty', href: '', text: COPY.noLobbying,
+        meta: LDA_BASE + ' · not yet checked for this person; missing data on our side, not a finding of zero' };
+    }
+    var base = LDA_BASE + ', as of ' + day(rec.asOf);
+    var cycle = String(rec.cycle || '2025–26');
+    var href = ldaUrl(rec.search);
+    var count = Math.max(0, Math.floor(n(rec.reports)));
+    var clients = rec.clients.filter(function (c) { return c && c.name; });
+    var issues = rec.issues.filter(function (i) { return i && i.label; });
+    if (!count) {
+      return { key: 'lobbying', label: 'Lobbying', state: 'none', href: href, text: COPY.noLobbying,
+        meta: base + ' · ' + cycle + ' reports checked; none lists a lobbyist whose covered position was in this office' };
+    }
+    var top = clients[0], issue = issues[0];
+    var text = count + ' report' + (count === 1 ? '' : 's') + (top ? ' · ' + top.name : '') + (issue ? ' · ' + issue.label : '');
+    var withAmount = !!rec.amounts;
+    var meta = base + ' · ' + cycle + ' LD-2 reports listing a lobbyist whose covered position was in this office' +
+      (clients.length ? ' · top clients: ' + clients.map(function (c) { return clientText(c, withAmount); }).join('; ') : '') +
+      (issues.length ? ' · issues most often listed: ' + issues.slice(0, 3).map(function (i) { return i.label + ' (' + n(i.reports) + ')'; }).join(', ') : '') +
+      (withAmount ? ' · amounts are what each report lists as lobbying income or spending for that client, not money to the member' : '');
+    return { key: 'lobbying', label: 'Lobbying', state: 'file', href: href, text: text, meta: meta };
+  }
+
   // ── The hand-reviewed file ────────────────────────────────────────────────
   // Fallback and cross-check only. Read from: ftm-data.js's filing accessor
   // (hand filings with their FEC buckets, or the FEC committee summary rows),
@@ -2247,8 +2299,8 @@
   function lines(pid, fec, p, funding) {
     if (funding === undefined) funding = knownFunding(pid);
     var f = moneyLines(pid, fec, funding);
-    // Raised / From / Top givers / Outside / Pro-Israel / Spent on / Trades in office / Trackers / In office
-    return f.concat([tradesLine(pid, knownTrades(pid)), trackerLine(pid), fdLine(pid, p)]);
+    // Raised / From / Top givers / Outside / Pro-Israel / Spent on / Trades in office / Lobbying / Trackers / In office
+    return f.concat([tradesLine(pid, knownTrades(pid)), lobbyingLine(pid, knownLobbying(pid)), trackerLine(pid), fdLine(pid, p)]);
   }
 
   function lineHtml(l) {
@@ -2339,6 +2391,7 @@
   var _got = {};   // pid → fec record | null | 'error', once the read settles
   var _fund = {};  // pid → the response's `funding` (hand file), once settled
   var _trd = {};   // pid → the response's `trades` (STOCK Act job record), once settled
+  var _lda = {};   // pid → the response's `lobbying` (LDA job record), once settled
   var _people = {};
   function load(pid) {
     if (!_req[pid]) {
@@ -2351,6 +2404,7 @@
         _got[pid] = data ? (isRecord(data.fec) ? data.fec : null) : 'error';
         _fund[pid] = data && data.funding && typeof data.funding === 'object' ? data.funding : null;
         _trd[pid] = data && isTradesRecord(data.trades) ? data.trades : null;
+        _lda[pid] = data && isLobbyingRecord(data.lobbying) ? data.lobbying : null;
         paint();
       });
     }
@@ -2358,6 +2412,7 @@
   }
   function known(pid) { return Object.prototype.hasOwnProperty.call(_got, pid) ? _got[pid] : undefined; }
   function knownTrades(pid) { return Object.prototype.hasOwnProperty.call(_trd, pid) ? _trd[pid] : null; }
+  function knownLobbying(pid) { return Object.prototype.hasOwnProperty.call(_lda, pid) ? _lda[pid] : null; }
   function knownFunding(pid) { return Object.prototype.hasOwnProperty.call(_fund, pid) ? _fund[pid] : null; }
 
   function chipMount(pid) {
@@ -2470,6 +2525,8 @@
     handLines: handLines,
     tradesLine: tradesLine,
     isTradesRecord: isTradesRecord,
+    lobbyingLine: lobbyingLine,
+    isLobbyingRecord: isLobbyingRecord,
     PTR_AS_OF: PTR_AS_OF,
     modeOf: modeOf,
     isRecord: isRecord,
@@ -2483,9 +2540,10 @@
       if (rec) PTR_TRADES[pid] = rec; else delete PTR_TRADES[pid];
       if (checked) PTR_CHECKED[pid] = checked; else if (checked === false) delete PTR_CHECKED[pid];
     },
-    _setKnown: function (pid, fec, funding, trades) {
+    _setKnown: function (pid, fec, funding, trades, lobbying) {
       _got[pid] = fec; _fund[pid] = funding || null; _trd[pid] = isTradesRecord(trades) ? trades : null;
-      _req[pid] = Promise.resolve({ fec: fec, funding: funding || null, trades: _trd[pid] });
+      _lda[pid] = isLobbyingRecord(lobbying) ? lobbying : null;
+      _req[pid] = Promise.resolve({ fec: fec, funding: funding || null, trades: _trd[pid], lobbying: _lda[pid] });
     }
   };
 })();

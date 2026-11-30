@@ -2255,3 +2255,28 @@ export const pdxPtrFilings = pgTable(
   },
   (t) => [index("pdx_ptr_filings_pid_idx").on(t.pid)]
 );
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LDA lobbying — the scheduled job's one record per sitting federal member
+// (netlify/functions/lda-lobbying-cron.mts, netlify/lib/lda-core.mjs).
+// `record` is what /api/person-coverage serves as `lobbying`: LD-2 reports in
+// the current cycle whose lobbyists list a covered position naming this
+// member's office, top clients and issues. `filings` holds the compact matched
+// reports the record was built from (a refresh merges new ones in). `scan` is
+// a crawl in progress, saved between runs; it never touches `record`.
+// ─────────────────────────────────────────────────────────────────────────────
+export const pdxLdaLobbying = pgTable(
+  "pdx_lda_lobbying",
+  {
+    pid: text().primaryKey(),
+    record: jsonb(), // null until the first complete read
+    filings: jsonb(),
+    scan: jsonb(),
+    asOf: timestamp("as_of", { withTimezone: true }),
+    lastAttemptAt: timestamp("last_attempt_at", { withTimezone: true }),
+    lastStatus: text("last_status"), // ok | pending | error
+    lastError: text("last_error"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("pdx_lda_lobbying_last_attempt_idx").on(t.lastAttemptAt)]
+);

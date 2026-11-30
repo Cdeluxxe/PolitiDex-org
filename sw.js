@@ -12620,7 +12620,15 @@
 //   yet checked" note). Precached file changed (finance-lane.js), so the
 //   shell moves; the precache list is unchanged.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v613';
+// v614 - LOBBYING AT A GLANCE. Money at a glance gains one line, "Lobbying",
+//   between Trades in office and Trackers: the 2025–26 LD-2 reports whose
+//   lobbyists list a covered position in the member's office, the top client
+//   and the most-listed issue, or "No lobbying reports naming this office".
+//   A scheduled LDA job fills it; /api/person-coverage serves it as
+//   `lobbying`. Precached file changed (finance-lane.js), so the shell moves;
+//   the precache list is unchanged.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v614';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
