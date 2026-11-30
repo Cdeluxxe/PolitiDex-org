@@ -17,6 +17,11 @@
 //                       latest run summary, and recent run history (from Blobs)
 //   POST /              run an ingest
 //        body: { congress?, chamber?: "house"|"senate", limit?, offset?, recent?, classifyIssues? }
+//   POST /backfill      run ONE pass of the roll-call backfill (older roll calls the
+//                       daily cron never reaches; insert-only, resumable — see
+//                       runBackfill in netlify/lib/vr-ingest-run.ts). Works without
+//                       VR_BACKFILL_ENABLED: calling it is the explicit opt-in.
+//        body: { limit?, targets?: "118:house,119:house", reset?: true (restart the walk) }
 //   POST /seed-issues   apply the curated measure→issue mappings (db/vr-issue-seed.json)
 //                       onto measures that already exist — no Congress.gov key needed
 //
@@ -40,7 +45,8 @@
 // mappings are never edited here. Each review/proposal re-packs the affected members.
 
 import type { Config } from "@netlify/functions";
-import { applyCuratedIssueSeed, runIngest, verify } from "../lib/vr-ingest.js";
+import { applyCuratedIssueSeed, runIncrementalIngest, runIngest, verify } from "../lib/vr-ingest.js";
+import { parseBackfillTargets, runBackfill } from "../lib/vr-ingest-run.js";
 import {
   listProposalQueue,
   proposeIssuesForMeasures,
@@ -49,7 +55,14 @@ import {
 } from "../lib/vr-issue-proposals-db.js";
 import { REVIEW_STATUSES } from "../lib/vr-review-status.js";
 import { getStore } from "@netlify/blobs";
-import { INGEST_STATE_KEY, INGEST_STATE_STORE, RUN_HISTORY_KEY, RUN_SUMMARY_KEY } from "../lib/vr-ingest-cursor.js";
+import {
+  BACKFILL_STATE_KEY,
+  BACKFILL_SUMMARY_KEY,
+  INGEST_STATE_KEY,
+  INGEST_STATE_STORE,
+  RUN_HISTORY_KEY,
+  RUN_SUMMARY_KEY,
+} from "../lib/vr-ingest-cursor.js";
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -83,13 +96,36 @@ export default async (req: Request): Promise<Response> => {
 
     if (method === "GET" && path === "/status") {
       const store = getStore(INGEST_STATE_STORE);
-      const [state, latest, history] = await Promise.all([
+      const [state, latest, history, backfillState, backfillLatest] = await Promise.all([
         store.get(INGEST_STATE_KEY, { type: "json" }),
         store.get(RUN_SUMMARY_KEY, { type: "json" }),
         store.get(RUN_HISTORY_KEY, { type: "json" }),
+        store.get(BACKFILL_STATE_KEY, { type: "json" }),
+        store.get(BACKFILL_SUMMARY_KEY, { type: "json" }),
       ]);
       const limit = Math.min(Math.max(Number(url.searchParams.get("history")) || 10, 0), 30);
-      return json({ state: state ?? null, latest: latest ?? null, history: Array.isArray(history) ? history.slice(0, limit) : [] });
+      return json({
+        state: state ?? null, latest: latest ?? null, history: Array.isArray(history) ? history.slice(0, limit) : [],
+        backfill: { enabled: process.env.VR_BACKFILL_ENABLED === "1", state: backfillState ?? null, latest: backfillLatest ?? null },
+      });
+    }
+
+    if (method === "POST" && path === "/backfill") {
+      let body: any = {};
+      try { body = await req.json(); } catch { body = {}; }
+      const targets = parseBackfillTargets(typeof body.targets === "string" ? body.targets : process.env.VR_BACKFILL_TARGETS);
+      if (!targets.length) return json({ error: "targets must look like \"118:house,118:senate\"" }, 400);
+      const summary = await runBackfill({
+        store: getStore(INGEST_STATE_STORE) as any,
+        ingest: runIncrementalIngest,
+        hasKey: !!process.env.CONGRESS_GOV_API_KEY,
+        targets,
+        limit: Math.min(Math.max(Number(body.limit) || Number(process.env.VR_BACKFILL_LIMIT) || 40, 1), 250),
+        budgetMs: Number(process.env.VR_INGEST_BUDGET_MS || 20000),
+        trigger: "endpoint",
+        reset: body.reset === true,
+      });
+      return json({ ran: true, summary });
     }
 
     if (method === "POST" && path === "/seed-issues") {
