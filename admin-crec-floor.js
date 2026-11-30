@@ -17,7 +17,7 @@
   function render(d) {
     var runs = Array.isArray(d.runs) ? d.runs : [];
     var day = d.latestDay;
-    if (!runs.length && !day) { set('<p class="text-steel-400">No pull recorded yet. The job runs every 20 minutes.</p>'); return; }
+    if (!runs.length && !day) { set('<p class="text-steel-400">No pull recorded yet. The job runs every 20 minutes.</p>' + scoringNote(d.scoring)); return; }
     var html = '';
     if (day) {
       var rows = (day.byChamber || []).map(function (c) {
@@ -36,7 +36,19 @@
           esc(r.summary) + (errs.length ? '<div class="text-gold-300">' + esc(errs.slice(0, 3).join(' · ')) + '</div>' : '') + '</li>';
       }).join('') + '</ul>';
     }
+    html += scoringNote(d.scoring);
     set(html);
+  }
+
+  // Latest log-only scoring pass over these remarks (counts only; candidates are in the function log).
+  function scoringNote(sc) {
+    if (!sc) return '<p class="mt-3 text-xs text-steel-400">Stance scoring (log only): no pass recorded yet.</p>';
+    return '<p class="mt-3 text-xs text-steel-400">Stance scoring (log only) · ' +
+      (sc.ranAt ? '<time datetime="' + esc(sc.ranAt) + '">' + esc(new Date(sc.ranAt).toLocaleString()) + '</time> · ' : '') +
+      esc(sc.scored) + ' remarks scored · ' + esc(sc.clear) + ' with a clear position' +
+      (sc.skippedUnlinked ? ' · ' + esc(sc.skippedUnlinked) + ' unlinked skipped' : '') +
+      (sc.errors ? ' · <span class="text-gold-300">' + esc(sc.errors) + ' errors</span>' : '') +
+      (sc.more ? ' · more waiting' : '') + '</p>';
   }
 
   function load() {
