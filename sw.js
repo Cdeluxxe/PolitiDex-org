@@ -12594,7 +12594,20 @@
 //   which now also carries PDXMoneyGlance — and pdx-aipac.js), so the shell
 //   moves; the precache list is unchanged.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v609';
+// v610 - MONEY AT A GLANCE, HAND-FILE FALLBACK. The glance keeps the FEC
+//   engine as its first source; with no engine record it draws the same lines
+//   from the hand-reviewed file (labelled so), and with both it names a
+//   differing hand figure under the engine line. Precached files changed
+//   (finance-lane.js, ftm-data.js), so the shell moves; the precache list is
+//   unchanged.
+//   MIGRATION COST: none.
+// v611 - THE MONEY CHIP FOLLOWS THE GLANCE. The letterhead money chip prefers
+//   the FEC engine's raised total, falls back to the hand-reviewed file's
+//   ("$X raised · Hand file"), and otherwise keeps "No campaign money file on
+//   hand". Precached file changed (finance-lane.js), so the shell moves; the
+//   precache list is unchanged.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v611';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

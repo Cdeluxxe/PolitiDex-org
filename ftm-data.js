@@ -1487,8 +1487,10 @@
     // its source and date. Everything this section used to lead with (Campaign
     // filings, Committee money, the disclosure range bands) is unchanged and
     // sits beneath it inside one closed "Full breakdown" disclosure.
-    //   The glance never reads FTM_FUNDING / FTM_FEC_SUMMARY: those hand-carried
-    // tables still feed the full breakdown below, and nothing else.
+    //   The engine's record is always the glance's first source. These
+    // hand-carried tables (through _pdxFinanceFiling) are its fallback when the
+    // engine has no record — every line then labelled "Hand-reviewed file" —
+    // and its cross-check when both exist. They still feed the full breakdown.
     function _pdxGlance(pid, p) {
       var G = window.PDXMoneyGlance;
       if (G && typeof G.blockMount === 'function') {
