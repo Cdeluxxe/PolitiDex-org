@@ -2152,3 +2152,27 @@ export const crecPullRuns = pgTable(
   },
   (t) => [index("crec_pull_runs_ran_at_idx").on(t.ranAt)]
 );
+
+// Curator "wrong read" flags on floor-speech evidence promoted to the Evidence
+// Locker by crec-floor-score-cron. Tracking only: a flag records that the
+// scorer misread a remark on a topic; it never edits the remark, the Locker
+// item or any ground-truth file. Shown on the admin Engine Health card.
+export const crecWrongReadFlags = pgTable(
+  "crec_wrong_read_flags",
+  {
+    id: serial().primaryKey(),
+    remarkId: integer("remark_id").notNull(), // crec_floor_remarks.id
+    topic: text().notNull(), // issue key the read was on
+    politicianId: text("politician_id"),
+    recordDate: text("record_date"), // the remark's Record date, "YYYY-MM-DD"
+    lockerKey: text("locker_key"), // Evidence Locker item key, when known
+    position: text(), // the read being flagged (support | oppose)
+    note: text().notNull().default(""),
+    flaggedBy: text("flagged_by"),
+    flaggedAt: timestamp("flagged_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("crec_wrong_read_flags_remark_topic_unique").on(t.remarkId, t.topic),
+    index("crec_wrong_read_flags_flagged_at_idx").on(t.flaggedAt),
+  ]
+);

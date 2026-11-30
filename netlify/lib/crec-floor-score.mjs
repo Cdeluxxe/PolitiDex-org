@@ -10,11 +10,14 @@
 //   actor attribution (own words vs. quoted / named others) and the same R8
 //   floor-speech source rule (the govinfo CREC link marks it a floor speech).
 //
-// It WRITES NOTHING: no stance store, no Evidence Locker, no ground-truth file,
-// no change to the stored remark. Candidates exist only as log lines. Remarks
-// not linked to a roster politician are skipped (the scorer needs to know whose
-// words they are). A scorer error on one remark is logged and counted, and the
-// pass moves on.
+// Scoring itself writes nothing. When the pass is given a `promote` step
+// (crec-floor-promote.mjs, turned on by the scheduled entry point), each clear
+// candidate is then offered to the existing Evidence Locker writer under the
+// same thresholds and rules as campaign-page candidates. No ground-truth file
+// is ever written and no stored remark is changed. Remarks not linked to a
+// roster politician are skipped (the scorer needs to know whose words they
+// are). A scorer or promotion error on one remark is logged and counted, and
+// the pass moves on.
 
 import { logCandidateStances, RULES_VERSION } from "./stance-score-core.mjs";
 import { targetTopic } from "./raw-ingest-fresh.mjs";
@@ -90,7 +93,7 @@ export function scoreRemark(r, { log = console.log } = {}) {
       })}`);
     }
     if (scorerError && !cands.length) return { status: "error", clear: [] };
-    return { status: "scored", clear };
+    return { status: "scored", clear, rec };
   } catch (e) {
     log(`crec-score: ERROR remark ${r.id} — ${e?.message || e}`);
     return { status: "error", clear: [] };
@@ -98,13 +101,17 @@ export function scoreRemark(r, { log = console.log } = {}) {
 }
 
 export function emptyScoreReport() {
-  return { read: 0, scored: 0, clear: 0, candidates: 0, skippedUnlinked: 0, errors: 0, lastId: 0, more: false, rulesVersion: RULES_VERSION };
+  return { read: 0, scored: 0, clear: 0, candidates: 0, skippedUnlinked: 0, errors: 0, lastId: 0, more: false, rulesVersion: RULES_VERSION,
+    promote: false, promoted: 0, promoteSkipped: 0, promoteErrors: 0, promotedItems: [] };
 }
 
 export function scoreSummaryLine(r) {
   return `crec-score: remarks scored ${r.scored}, clear position ${r.clear} (${r.candidates} candidate line(s)); ` +
     `skipped unlinked ${r.skippedUnlinked}; errors ${r.errors}; cursor at remark ${r.lastId}` +
-    `${r.more ? " — more waiting" : ""}. Log only: nothing written to any stance store.`;
+    `${r.more ? " — more waiting" : ""}. ` +
+    (r.promote
+      ? `Evidence Locker: ${r.promoted} promoted, ${r.promoteSkipped} not promoted, ${r.promoteErrors} promotion error(s).`
+      : "Log only: nothing written to any stance store.");
 }
 
 /**
@@ -112,9 +119,10 @@ export function scoreSummaryLine(r) {
  * repo.remarksAfter(lastId, limit) → stored rows in id order.
  * state: { lastId } (Blobs). Returns { report, state }.
  */
-export async function runCrecScore({ repo, state, budgetMs = 20_000, batch = 50, log = console.log }) {
+export async function runCrecScore({ repo, state, budgetMs = 20_000, batch = 50, log = console.log, promote = null }) {
   const started = Date.now();
   const report = emptyScoreReport();
+  report.promote = typeof promote === "function";
   let lastId = Number(state?.lastId) || 0;
   report.lastId = lastId;
   let more = true;
@@ -131,7 +139,23 @@ export async function runCrecScore({ repo, state, budgetMs = 20_000, batch = 50,
       else if (out.status === "error") report.errors++;
       else {
         report.scored++;
-        if (out.clear.length) { report.clear++; report.candidates += out.clear.length; }
+        if (out.clear.length) {
+          report.clear++; report.candidates += out.clear.length;
+          // Promotion runs after scoring and is fully contained: a failure is
+          // counted and the pass (and the cursor) move on.
+          if (report.promote) {
+            try {
+              const p = (await promote(r, out.rec, out.clear)) || {};
+              report.promoted += (p.promoted || []).length;
+              report.promotedItems.push(...(p.promoted || []));
+              report.promoteSkipped += p.skipped || 0;
+              report.promoteErrors += p.errors || 0;
+            } catch (e) {
+              report.promoteErrors++;
+              log(`crec-promote: ERROR remark ${r.id} — ${e?.message || e}`);
+            }
+          }
+        }
       }
       lastId = r.id;
     }
