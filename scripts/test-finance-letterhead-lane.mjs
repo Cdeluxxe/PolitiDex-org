@@ -133,7 +133,9 @@ console.log(`   finance letterhead: ${SEED_IDS.length} filings · ${Object.keys(
   section("1 · the letterhead is still record-first and the money door is a pill in it");
 
   const PFF = R("profiles-full.js");
-  const MOUNT = "PDXFinanceLane.letterheadChipMount(id)";
+  // The one money control on the letterhead is PDXMoneyGlance's FEC chip (it
+  // lives in this lane's file, finance-lane.js, and reuses the .pdx-mchip pill).
+  const MOUNT = "PDXMoneyGlance.chipMount(id)";
   has(PFF, MOUNT, "the letterhead mounts the money control");
 
   // ORDER IS THE WHOLE CLAIM. Money is a side lane, and a side lane that renders
@@ -166,7 +168,7 @@ console.log(`   finance letterhead: ${SEED_IDS.length} filings · ${Object.keys(
   // page where finance-lane.js has not arrived.
   const callAt = PFF.indexOf(MOUNT);
   const call = PFF.slice(callAt - 200, callAt + MOUNT.length + 40);
-  has(call, "typeof window.PDXFinanceLane.letterheadChipMount === 'function'",
+  has(call, "typeof window.PDXMoneyGlance.chipMount === 'function'",
     "the mount is guarded, so a page without the lane still renders a letterhead");
   ok(/\?[\s\S]*:\s*''/.test(call), "…and falls back to nothing rather than to a placeholder");
   for (const id of SMOKE_ON_FILE.concat(NO_FILE.slice(0, 1))) {

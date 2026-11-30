@@ -21,10 +21,11 @@
                            Congress.gov lists them. Its own section, separate
                            from "Bills sponsored" (#pdx-sponsored), which it
                            does not read or change.
-     #pdx-committee-money  Committee money (FEC): direct contributions from
-                           PACs, party and candidate committees, by kind, with
-                           the largest. Separate from the AIPAC chip, which it
-                           does not read or change.
+     #pdx-committee-money  Committee money (FEC): what PACs, party and
+                           candidate committees gave directly, by kind, with
+                           the largest. Drawn under the Money stage's "Full
+                           breakdown" (the glance above it reads the engine's
+                           `fec` field, not this section's bulk-file figures).
 
    WHERE THEY GO. The first three, in one wrapper, in the Official record stage
    (.pdxsp-stage-record) after "Recorded votes" (or "Bills sponsored" when that
@@ -63,6 +64,10 @@
 
   var _cache = {};
   function load(pid) {
+    // One request per person: PDXMoneyGlance (finance-lane.js) makes the same read for the
+    // letterhead chip and the Money at a glance block, so ride on it.
+    var G = window.PDXMoneyGlance;
+    if (!_cache[pid] && G && typeof G.load === 'function') _cache[pid] = G.load(pid);
     if (!_cache[pid]) {
       _cache[pid] = fetch(SRC + encodeURIComponent(pid), { headers: { accept: 'application/json' } })
         .then(function (r) { return r.ok ? r.json() : null; })
@@ -172,12 +177,12 @@
     }).join('');
     return '<div class="modal-section" id="' + MONEY + '">' +
       '<div class="modal-section-title">Committee money (FEC)</div>' +
-      '<p class="pdx-cov-figure" data-pdx-fund-total>' + esc(money(f.total)) + ' from ' + plural(Number(f.committees) || 0, 'committee') + ', ' + esc(cycles) + ' cycles</p>' +
-      '<p class="modal-section-sub">Direct contributions to this person’s campaign from PACs, party committees and other candidates’ committees, as reported to the FEC, net of refunds. ' +
-      'Not individual donors and not outside spending. Separate from the AIPAC chip.' +
+      '<p class="pdx-cov-figure" data-pdx-fund-total>' + plural(Number(f.committees) || 0, 'committee') + ' gave directly ' + esc(money(f.total)) + ', ' + esc(cycles) + ' cycles</p>' +
+      '<p class="modal-section-sub">What PACs, party committees and other candidates’ committees gave directly to this person’s campaign, as reported to the FEC, net of refunds. ' +
+      'Not individual donors and not money spent to support or oppose them. FEC bulk files, read on the date below.' +
       (f.fec ? ' <a href="https://www.fec.gov/data/candidate/' + esc(encodeURIComponent(f.fec)) + '/" target="_blank" rel="noopener">FEC candidate ' + esc(f.fec) + '</a>.' : '') + '</p>' +
       '<div class="pdx-cov-h">By kind of committee</div><ul class="pdx-cov-list">' + kinds + '</ul>' +
-      '<div class="pdx-cov-h">Largest committees</div><ul class="pdx-cov-list">' + top + '</ul>' +
+      '<div class="pdx-cov-h">Gave the most</div><ul class="pdx-cov-list">' + top + '</ul>' +
       asOfHtml(f.asOf) +
       '</div>';
   }
@@ -251,8 +256,12 @@
     var tmp = document.createElement('div');
     tmp.innerHTML = html;
     var node = tmp.firstChild;
+    // Under "Full breakdown" (ftm-data.js) when the Money stage has one: the
+    // glance leads, the long sections sit behind it.
+    var full = body.querySelector('.pdxsp-stage-money .pdx-money-full') || body.querySelector('#modal-funding .pdx-money-full');
     var stage = body.querySelector('.pdxsp-stage-money');
-    if (stage) stage.appendChild(node);
+    if (full) full.appendChild(node);
+    else if (stage) stage.appendChild(node);
     else host.appendChild(node);
   }
 

@@ -151,7 +151,7 @@ eq(fb.people.alpha, { fec: "H0UT01000", total: 8500, n: 2, kinds: { corporate: 6
 ok(!fb.people.gone, "a person not on the roster is left out");
 const fs = C.fundingFor("alpha", fb);
 const fHtml = PC.fundingHtml(fs);
-ok(/Committee money \(FEC\)/.test(fHtml) && /Separate from the AIPAC chip/.test(fHtml) && /Not individual donors/.test(fHtml), "a separate, clearly labelled section");
+ok(/Committee money \(FEC\)/.test(fHtml) && /gave directly/.test(fHtml) && /Not individual donors/.test(fHtml), "a separate, clearly labelled section");
 ok(/id="pdx-committee-money"/.test(fHtml) && !/pdx-atk|pdx-aipac/.test(fHtml), "it is not the AIPAC chip");
 ok(/from "\.\/fec-core\.mjs"/.test(R("scripts/gen-aipac-pac.mjs")) && /from "\.\/fec-core\.mjs"/.test(R("scripts/gen-funding.mjs")), "the AIPAC generator and the funding generator share one FEC reader");
 ok(!/person-funding|person-coverage/.test(R("pdx-aipac.js")), "the AIPAC chip does not read the new data");

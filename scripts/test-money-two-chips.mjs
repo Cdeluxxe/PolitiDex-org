@@ -241,22 +241,24 @@ console.log(`   two chips: ${SEED_IDS.length} filings · ${Object.keys(ROSTER).l
 
 // ── 1 · two chips, in order, in the pill row ─────────────────────────────────
 {
-  section("1 · the letterhead mounts two money pills, receipts then disclosures, before the party");
+  section("1 · the letterhead mounts ONE money chip now; the two pills stay module surfaces");
 
+  // The receipts and disclosures pills were folded into "Money at a glance"
+  // (PDXMoneyGlance, finance-lane.js): the letterhead carries one FEC chip and
+  // the disclosure question is the glance's "In office" line. Neither pill is
+  // mounted on the letterhead any more; both are still built, and still fenced
+  // below, as the surfaces the rest of this file reads.
   const M1 = "PDXFinanceLane.letterheadChipMount(id)";
   const M2 = "PDXFinanceLane.wealthLetterheadChipMount(id, p)";
-  has(PFF, M1, "the letterhead mounts the receipts chip");
-  has(PFF, M2, "…and the disclosures chip");
-
-  // ORDER IS THE CLAIM. Money is a side lane: two money pills above the name or
-  // the formal-record chips would make finance the letterhead's lead read, and
-  // the party pill between them would break the money into two unrelated facts.
+  const MG = "PDXMoneyGlance.chipMount(id)";
+  lacks(PFF, M1, "the receipts pill is not mounted on the letterhead");
+  lacks(PFF, M2, "…nor the disclosures pill");
+  has(PFF, MG, "the one FEC money chip is");
   const order = [
     ['<h2 class="profile-name">', "the person's name"],
     ["_recChipsMount()", "the formal-record chips"],
     ["PDXWordAction.compactBadgeMount", "the ⚖️ chip"],
-    [M1, "the 💰 receipts chip"],
-    [M2, "the 💰 disclosures chip"],
+    [MG, "the 💰 FEC chip"],
     ['<span class="profile-party">', "the party pill"],
   ];
   let last = -1, lastWhat = "the top of the letterhead";
@@ -266,20 +268,11 @@ console.log(`   two chips: ${SEED_IDS.length} filings · ${Object.keys(ROSTER).l
     ok(at > last, `${what} comes after ${lastWhat}`);
     last = at; lastWhat = what;
   }
-  // …and the two are ADJACENT. Nothing between them: a chip row that reads
-  // 💰 receipts · party · 💰 disclosed has told a reader the two are unrelated.
-  const between = PFF.slice(PFF.indexOf(M1) + M1.length, PFF.indexOf(M2));
-  lacks(between, "profile-party", "nothing but comment sits between the two money pills");
-  lacks(between, "Mount(", "…and no third control was slipped between them");
-
-  // BOTH GUARDED. A person file must render on a page where the lane never
-  // arrived, and must fall back to NOTHING rather than to a placeholder — a
-  // greyed "—" where a money figure goes is a figure.
-  for (const [m, what] of [[M1, "receipts"], [M2, "disclosures"]]) {
-    const at = PFF.indexOf(m);
-    const call = PFF.slice(at - 240, at + m.length + 40);
-    has(call, "typeof window.PDXFinanceLane", `the ${what} mount is guarded`);
-    ok(/\?[\s\S]*:\s*''/.test(call), `…and the ${what} mount falls back to nothing`);
+  {
+    const at = PFF.indexOf(MG);
+    const call = PFF.slice(at - 240, at + MG.length + 40);
+    has(call, "typeof window.PDXMoneyGlance", "the FEC chip mount is guarded");
+    ok(/\?[\s\S]*:\s*''/.test(call), "…and falls back to nothing");
   }
 
   // THE MOUNTS THEMSELVES, called. Two buttons, both pills, in every state.
@@ -1636,7 +1629,10 @@ console.log(`   two chips: ${SEED_IDS.length} filings · ${Object.keys(ROSTER).l
     const dom = String(SB._pdxFundingSection(id, person) || "");
     const cut = dom.indexOf("Disclosures while serving");
     ok(cut > 0, `${id}: the section renders the disclosures block`);
-    const filingBlock = dom.slice(0, cut);
+    // The filings block itself — the glance above it has its own "In office"
+    // line, which is the glance's to say, not the filings block's.
+    const filingAt = dom.indexOf('data-pdx-money-block="filings"');
+    const filingBlock = dom.slice(filingAt > 0 ? filingAt : 0, cut);
     const discBlock = dom.slice(cut);
     const read = SB.PDXFinanceLane.wealthRead(id, person);
     const stamp = read.kind + " on file";

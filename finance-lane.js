@@ -919,7 +919,19 @@
   // scroll expression pasted into markup — and so the two doors cannot drift into
   // two different scroll behaviours, which is how one chip would end up revealing
   // a deferred stage and the other jumping into a collapsed one.
+  // A target inside the Money stage's closed "Full breakdown" disclosure
+  // (ftm-data.js) is opened first, so the jump lands on something visible.
+  function openAncestors(id) {
+    try {
+      var el = W.document && W.document.getElementById(id);
+      for (var a = el && el.parentElement; a; a = a.parentElement) {
+        if (a.tagName === 'DETAILS' && !a.open) a.open = true;
+      }
+    } catch (e) {}
+  }
+
   function jumpTo(id) {
+    openAncestors(id);
     try {
       if (typeof W._pdxNavJump === 'function') {
         W._pdxNavJump(id);
@@ -1747,5 +1759,390 @@
       if (typeof onFileFn === 'function') _onFile = onFileFn;
       if (typeof rosterFn === 'function') _roster = rosterFn;
     }
+  };
+})();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PDXMoneyGlance — the person file's money, at a glance
+   (appended to finance-lane.js: the money lane, already on every document
+   that renders a letterhead, so the person shell gains no script tag)
+   ────────────────────────────────────────────────────────────────────────────
+   Two surfaces, one read (GET /api/person-coverage?pid=<pid> → `fec`, the
+   scheduled OpenFEC engine's record — netlify/functions/fec-engine-cron.mts):
+
+     chipMount(pid)       THE letterhead money chip. One chip only: the FEC
+                          raised total when the engine holds a record, or the
+                          words "No campaign money file on hand". Opens the
+                          Money stage.
+     blockMount(pid, p)   "Money at a glance", at the top of the Money stage:
+                          one short line each for
+                            Raised / spent / cash on hand
+                            From         individuals, PACs, party, self
+                            Top givers   the PACs that gave the most directly
+                            Outside      spent to support / oppose + largest
+                            Pro-Israel   FEC direct gifts + outside spending
+                            Spent on     top Schedule B categories
+                            Trackers     AIPAC Tracker + IMEU (third-party)
+                            In office    financial disclosure status
+                          Every line always renders. Missing data is said in
+                          words ("No campaign money file on hand", "No in-office
+                          disclosure on hand"), never left blank and never $0.
+                          Every number line names its source and its date.
+
+   The full breakdowns (Campaign filings, Committee money, the disclosure
+   range bands) sit under "Full breakdown" below this block (ftm-data.js).
+   Nothing here feeds a score, a ranking or Direction Match.
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  var W = typeof window !== 'undefined' ? window : this;
+  if (W.PDXMoneyGlance) return;
+
+  var SRC = '/api/person-coverage?pid=';
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  var COPY = {
+    noFile: 'No campaign money file on hand',
+    loading: 'Checking the FEC file…',
+    failed: 'The campaign money file could not be loaded right now',
+    noFrom: 'No breakdown by source reported to the FEC yet',
+    noGivers: 'No PAC gifts reported to the FEC this cycle',
+    noOutside: 'No outside spending reported to the FEC this cycle',
+    noProIsrael: 'No pro-Israel PAC gifts or outside spending reported to the FEC this cycle',
+    noSpending: 'No spending categories reported to the FEC this cycle',
+    noTracker: 'No tracker reading on hand',
+    noFd: 'No in-office disclosure on hand'
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function httpUrl(u) { return /^https:\/\/www\.fec\.gov\//.test(String(u || '')) ? String(u) : ''; }
+  function n(v) { var x = Number(v); return isFinite(x) ? x : 0; }
+
+  // $2,682,266 → "$2.68M"; $577,963 → "$578K"; $950 → "$950".
+  function money(v) {
+    var x = Math.round(n(v));
+    var a = Math.abs(x);
+    var trim = function (s) { return s.replace(/\.0+$/, '').replace(/(\.\d*[1-9])0+$/, '$1'); };
+    if (a >= 1e9) return '$' + trim((x / 1e9).toFixed(2)) + 'B';
+    if (a >= 1e6) return '$' + trim((x / 1e6).toFixed(2)) + 'M';
+    if (a >= 1e4) return '$' + Math.round(x / 1e3) + 'K';
+    return '$' + String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function fullMoney(v) { return '$' + String(Math.round(n(v))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  // "2026-10-14" or an ISO timestamp → "Oct 14, 2026"; else "".
+  function day(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || ''));
+    if (!m) return '';
+    var mi = Number(m[2]) - 1;
+    return MONTHS[mi] ? MONTHS[mi] + ' ' + Number(m[3]) + ', ' + m[1] : '';
+  }
+  function shortName(s) {
+    s = String(s || '').replace(/\s+Political Action Committee\b/i, ' PAC').replace(/\s*\([^)]*\)\s*$/, '').trim();
+    return s.length > 48 ? s.slice(0, 47).replace(/[\s,;:.—-]+$/, '') + '…' : s;
+  }
+
+  // Is this a record the engine wrote? (Same test the server applies.)
+  function isRecord(f) {
+    return !!f && typeof f === 'object' && f.v === 1 && !!f.totals && typeof f.totals.raised === 'number' &&
+      Array.isArray(f.topCommittees) && !!f.outside && !!f.proIsrael && Array.isArray(f.spending) && typeof f.asOf === 'string';
+  }
+
+  // ── The lines ──────────────────────────────────────────────────────────────
+  // fec: the engine record; undefined while loading; null when none on hand;
+  // 'error' when the read failed. Returns [{ key, label, text, meta, state, href }].
+  function fecLines(fec) {
+    var keys = [
+      ['totals', 'Raised / spent / cash on hand'],
+      ['from', 'From'],
+      ['givers', 'Top givers'],
+      ['outside', 'Outside'],
+      ['proisrael', 'Pro-Israel']
+    ];
+    var spentOn = ['spending', 'Spent on'];
+    if (!isRecord(fec)) {
+      var word = fec === undefined ? COPY.loading : fec === 'error' ? COPY.failed : COPY.noFile;
+      var st = fec === undefined ? 'loading' : fec === 'error' ? 'error' : 'empty';
+      return keys.concat([spentOn]).map(function (k) {
+        return { key: k[0], label: k[1], text: word, meta: st === 'empty' ? 'Source: FEC, via PolitiDex’s scheduled pull' : '', state: st, href: '' };
+      });
+    }
+    var cyc = String(fec.cycle || '');
+    var through = day(fec.coverageEnd);
+    var pulled = day(fec.asOf);
+    var S = fec.sources || {};
+    var filed = 'FEC candidate totals, ' + cyc + ' cycle' + (through ? ', reports through ' + through : '');
+    var out = [];
+    var t = fec.totals;
+    out.push({ key: 'totals', label: 'Raised / spent / cash on hand', state: 'file', href: httpUrl(S.candidate), meta: filed,
+      text: 'Raised ' + money(t.raised) + ' · Spent ' + money(t.spent) + ' · Cash on hand ' + money(t.cashOnHand) });
+
+    var fr = t.from || {};
+    var anyFrom = n(fr.individuals) || n(fr.pacs) || n(fr.party) || n(fr.self) || n(fr.selfLoans);
+    out.push({ key: 'from', label: 'From', state: anyFrom ? 'file' : 'none', href: httpUrl(S.candidate), meta: filed,
+      text: anyFrom
+        ? 'Individuals ' + money(fr.individuals) + ' · PACs ' + money(fr.pacs) + ' · Party ' + money(fr.party) +
+          ' · Self ' + money(fr.self) + (n(fr.selfLoans) ? ' (plus ' + money(fr.selfLoans) + ' lent)' : '')
+        : COPY.noFrom });
+
+    var gv = (fec.topCommittees || []).slice(0, 3);
+    out.push({ key: 'givers', label: 'Top givers', state: gv.length ? 'file' : 'none', href: httpUrl(S.receipts),
+      meta: 'FEC Schedule A, PAC gifts to the campaign, ' + cyc + ' cycle, as of ' + pulled,
+      text: gv.length
+        ? 'Gave directly: ' + gv.map(function (g) { return shortName(g.name) + ' ' + money(g.amount); }).join(' · ')
+        : COPY.noGivers });
+
+    var o = fec.outside || {};
+    var anyOut = n(o.support) || n(o.oppose);
+    out.push({ key: 'outside', label: 'Outside', state: anyOut ? 'file' : 'none', href: httpUrl(S.outside),
+      meta: 'FEC Schedule E independent expenditures, ' + cyc + ' cycle, as of ' + pulled,
+      text: anyOut
+        ? 'Outside groups spent ' + money(o.support) + ' to support and ' + money(o.oppose) + ' to oppose' +
+          (o.largest ? ' · Largest: ' + shortName(o.largest.name) + ' ' + money(o.largest.amount) + ' to ' + (o.largest.side === 'oppose' ? 'oppose' : 'support') : '')
+        : COPY.noOutside });
+
+    var pi = fec.proIsrael || {};
+    var dir = pi.direct || {}, po = pi.outside || {};
+    var anyPi = n(dir.total) || n(po.support) || n(po.oppose);
+    var piBits = [];
+    if (n(dir.total)) {
+      piBits.push('Pro-Israel PACs gave directly ' + money(dir.total) +
+        ((dir.committees || []).length ? ' (' + dir.committees.map(function (c) { return c.name + ' ' + money(c.amount); }).join(', ') + ')' : ''));
+    } else piBits.push('No pro-Israel PAC gave directly');
+    if (n(po.support) || n(po.oppose)) {
+      piBits.push('pro-Israel groups spent ' + money(po.support) + ' to support and ' + money(po.oppose) + ' to oppose');
+    } else piBits.push('no pro-Israel outside spending');
+    out.push({ key: 'proisrael', label: 'Pro-Israel', state: anyPi ? 'file' : 'none', href: httpUrl(S.receipts) || httpUrl(S.outside),
+      meta: 'FEC Schedules A and E, ' + cyc + ' cycle, as of ' + pulled + ' · counts AIPAC PAC, NORPAC, Pro-Israel America PAC, DMFI PAC, United Democracy Project and other pro-Israel spenders by FEC id; earmarked individual gifts not counted',
+      text: anyPi ? piBits.join(' · ') : COPY.noProIsrael });
+
+    var sp = (fec.spending || []).slice(0, 3);
+    out.push({ key: 'spending', label: 'Spent on', state: sp.length ? 'file' : 'none', href: httpUrl(S.spending),
+      meta: 'FEC Schedule B, spending by category, ' + cyc + ' cycle, as of ' + pulled,
+      text: sp.length ? sp.map(function (s) { return s.label + ' ' + money(s.amount); }).join(' · ') : COPY.noSpending });
+    return out;
+  }
+
+  // Third-party trackers, read from pdx-aipac.js. Never FEC figures.
+  function trackerLine(pid) {
+    var A = W.PDXAipac;
+    var bits = [], dates = [];
+    try {
+      if (A && typeof A.trackerRead === 'function') {
+        var r = A.trackerRead(pid);
+        if (r && r.state === 'accepted') bits.push('AIPAC Tracker: accepted ' + (r.shown || fullMoney(r.amount)));
+        else if (r && r.state === 'none') bits.push('AIPAC Tracker: has not accepted funds');
+        if (r && (r.asOf || A.TRACKER_AS_OF) && (r.state === 'accepted' || r.state === 'none')) dates.push('AIPAC Tracker as of ' + (r.asOf || A.TRACKER_AS_OF));
+      }
+      if (A && typeof A.readingRead === 'function') {
+        var im = A.readingRead(pid, 'imeu');
+        var word = im && ({ notaligned: 'votes mostly on the side IMEU credits', backed: 'votes mostly against the side IMEU credits', mixed: 'votes split on the roll calls IMEU scores' })[im.state];
+        if (word) { bits.push('IMEU reading: ' + word); dates.push('IMEU Policy Project 2025 Senate scorecard'); }
+      }
+    } catch (e) {}
+    return { key: 'trackers', label: 'Trackers', state: bits.length ? 'file' : 'empty', href: '',
+      text: bits.length ? bits.join(' · ') : COPY.noTracker,
+      meta: 'Third-party readings, not FEC filings' + (dates.length ? ' · ' + dates.join('; ') : '') };
+  }
+
+  function fdLine(pid, p) {
+    var L = W.PDXFinanceLane;
+    var wr = null;
+    try { if (L && typeof L.wealthRead === 'function') wr = L.wealthRead(pid, p); } catch (e) { wr = null; }
+    if (wr && wr.state === 'file') {
+      return { key: 'office', label: 'In office', state: 'file', href: '',
+        text: (wr.kind || 'Disclosure') + ' on file' + (wr.year ? ' for ' + wr.year : ''),
+        meta: 'Personal financial disclosure, not campaign money' + (wr.archive ? ' · ' + wr.archive : '') + (wr.year ? ', ' + wr.year + ' form' : '') };
+    }
+    return { key: 'office', label: 'In office', state: 'empty', href: '', text: COPY.noFd,
+      meta: 'Personal financial disclosure, not campaign money · missing data on our side, not a disclosure of zero' };
+  }
+
+  function lines(pid, fec, p) {
+    var f = fecLines(fec);
+    // Raised / From / Top givers / Outside / Pro-Israel / Spent on / Trackers / In office
+    return f.concat([trackerLine(pid), fdLine(pid, p)]);
+  }
+
+  function lineHtml(l) {
+    return '<li class="pdx-glance-row" data-pdx-glance-line="' + esc(l.key) + '" data-pdx-glance-line-state="' + esc(l.state) + '">' +
+      '<span class="pdx-glance-k">' + esc(l.label) + '</span>' +
+      '<span class="pdx-glance-v">' + esc(l.text) + '</span>' +
+      (l.meta ? '<span class="pdx-glance-src">' + (l.href
+        ? '<a href="' + esc(l.href) + '" target="_blank" rel="noopener noreferrer">' + esc(l.meta) + '</a>'
+        : esc(l.meta)) + '</span>' : '') +
+      '</li>';
+  }
+
+  function stateOf(fec) { return fec === undefined ? 'loading' : fec === 'error' ? 'error' : isRecord(fec) ? 'file' : 'empty'; }
+
+  function glanceInner(pid, fec, p) {
+    return '<div class="pdx-glance-h">Money at a glance</div>' +
+      '<ul class="pdx-glance-list">' + lines(pid, fec, p).map(lineHtml).join('') + '</ul>';
+  }
+  function glanceHtml(pid, fec, p) {
+    return '<div class="pdx-glance" id="pdx-money-glance" data-pdx-glance="' + esc(pid) + '" data-pdx-glance-state="' + stateOf(fec) + '">' +
+      glanceInner(pid, fec, p) + '</div>';
+  }
+
+  // ── The chip ───────────────────────────────────────────────────────────────
+  function chipHtml(pid, fec) {
+    var st = stateOf(fec);
+    var fig, hi = '', label;
+    if (st === 'file') {
+      fig = money(fec.totals.raised) + ' raised';
+      hi = 'FEC ' + fec.cycle;
+      label = 'Campaign money: raised ' + fullMoney(fec.totals.raised) + ' in the ' + fec.cycle + ' cycle' +
+        (fec.coverageEnd ? ', reports through ' + day(fec.coverageEnd) : '') + ', as filed with the FEC. Opens Money at a glance.';
+    } else if (st === 'loading') {
+      fig = COPY.loading; label = 'Campaign money: checking the FEC file. Opens Money at a glance.';
+    } else if (st === 'error') {
+      fig = 'Money file unavailable'; label = COPY.failed + '. Opens Money at a glance.';
+    } else {
+      fig = COPY.noFile;
+      label = 'Campaign money: no campaign money file on hand for this person. That is missing data on our side, not a finding of zero. Opens Money at a glance.';
+    }
+    return '<button type="button" class="pdx-mchip" data-pdx-mchip="' + esc(pid) + '" data-pdx-mchip-lane="fec" data-pdx-mchip-state="' + st + '"' +
+      ' onclick="event.stopPropagation();if(window.PDXMoneyGlance)window.PDXMoneyGlance.open();"' +
+      ' aria-label="' + esc(label) + '">' +
+      '<span class="pdx-mchip-ico" aria-hidden="true">💰</span>' +
+      '<span class="pdx-mchip-fig">' + esc(fig) + '</span>' +
+      (hi ? '<span class="pdx-mchip-sep" aria-hidden="true">·</span><span class="pdx-mchip-hi">' + esc(hi) + '</span>' : '') +
+      '</button>';
+  }
+
+  // ── Data ───────────────────────────────────────────────────────────────────
+  // One request per person, shared with person-coverage.js.
+  var _req = {};
+  var _got = {};   // pid → fec record | null | 'error', once the read settles
+  var _people = {};
+  function load(pid) {
+    if (!_req[pid]) {
+      _req[pid] = (typeof fetch === 'function'
+        ? fetch(SRC + encodeURIComponent(pid), { headers: { accept: 'application/json' } })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .catch(function () { return null; })
+        : Promise.resolve(null));
+      _req[pid].then(function (data) {
+        _got[pid] = data ? (isRecord(data.fec) ? data.fec : null) : 'error';
+        paint();
+      });
+    }
+    return _req[pid];
+  }
+  function known(pid) { return Object.prototype.hasOwnProperty.call(_got, pid) ? _got[pid] : undefined; }
+
+  function chipMount(pid) {
+    try {
+      pid = String(pid || '');
+      if (pid) { load(pid); schedule(); }
+      return '<span class="pdx-mchip-host" data-pdx-fec-chip="' + esc(pid) + '">' + chipHtml(pid, known(pid)) + '</span>';
+    } catch (e) { return ''; }
+  }
+  function blockMount(pid, p) {
+    try {
+      pid = String(pid || '');
+      if (p) _people[pid] = p;
+      if (pid) { load(pid); schedule(); }
+      style();
+      return glanceHtml(pid, known(pid), p || _people[pid]);
+    } catch (e) { return ''; }
+  }
+
+  function paint() {
+    var doc = W.document;
+    if (!doc || typeof doc.querySelectorAll !== 'function') return;
+    var chips = doc.querySelectorAll('[data-pdx-fec-chip]');
+    for (var i = 0; i < chips.length; i++) {
+      var cp = chips[i].getAttribute('data-pdx-fec-chip');
+      var cf = known(cp);
+      var first = chips[i].firstChild;
+      if (first && first.getAttribute && first.getAttribute('data-pdx-mchip-state') === stateOf(cf)) continue;
+      chips[i].innerHTML = chipHtml(cp, cf);
+    }
+    var blocks = doc.querySelectorAll('[data-pdx-glance]');
+    for (var j = 0; j < blocks.length; j++) {
+      var bp = blocks[j].getAttribute('data-pdx-glance');
+      var bf = known(bp);
+      if (blocks[j].getAttribute('data-pdx-glance-state') === stateOf(bf)) continue;
+      blocks[j].setAttribute('data-pdx-glance-state', stateOf(bf));
+      blocks[j].innerHTML = glanceInner(bp, bf, _people[bp]);
+    }
+  }
+  var _queued = false;
+  function schedule() {
+    if (_queued || !W.setTimeout) return;
+    _queued = true;
+    W.setTimeout(function () { _queued = false; paint(); }, 0);
+  }
+
+  function open() {
+    var L = W.PDXFinanceLane;
+    if (L && typeof L.openSection === 'function') return L.openSection();
+    try {
+      var el = W.document && W.document.getElementById('pdx-money-glance');
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) {}
+    return false;
+  }
+
+  var STYLE_ID = 'pdx-glance-style';
+  function style() {
+    var doc = W.document;
+    if (!doc || typeof doc.getElementById !== 'function' || doc.getElementById(STYLE_ID)) return;
+    var st = doc.createElement('style');
+    st.id = STYLE_ID;
+    st.textContent =
+      '.pdx-glance{margin:0 0 0.9rem;padding:0.7rem 0.8rem;border:1px solid rgba(245,200,66,0.28);border-radius:0.7rem;background:rgba(10,15,30,0.5);}' +
+      '.pdx-glance-h{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:0.82rem;letter-spacing:0.07em;text-transform:uppercase;color:#f5c842;margin:0 0 0.45rem;}' +
+      '.pdx-glance-list{margin:0;padding:0;list-style:none;}' +
+      '.pdx-glance-row{display:grid;grid-template-columns:minmax(6.5rem,auto) 1fr;column-gap:0.6rem;padding:0.32rem 0;border-top:1px solid rgba(159,180,212,0.12);font-size:0.84rem;line-height:1.35;color:#dbe6f7;}' +
+      '.pdx-glance-row:first-child{border-top:0;}' +
+      '.pdx-glance-k{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:0.74rem;letter-spacing:0.05em;text-transform:uppercase;color:#9fb4d4;padding-top:0.1rem;}' +
+      '.pdx-glance-v{color:#eef4ff;}' +
+      '[data-pdx-glance-line-state="empty"] .pdx-glance-v,[data-pdx-glance-line-state="none"] .pdx-glance-v,[data-pdx-glance-line-state="error"] .pdx-glance-v,[data-pdx-glance-line-state="loading"] .pdx-glance-v{color:#c9d8f2;font-style:italic;}' +
+      '.pdx-glance-src{grid-column:2;font-size:0.7rem;color:#8ea3c4;}' +
+      '.pdx-glance-src a{color:#9fdbff;text-decoration:none;}' +
+      '.pdx-glance-src a:hover,.pdx-glance-src a:focus-visible{text-decoration:underline;}' +
+      '@media (max-width:480px){.pdx-glance-row{grid-template-columns:1fr;}.pdx-glance-src{grid-column:1;}}' +
+      '.pdx-money-full{margin:0.4rem 0 0;}' +
+      '.pdx-money-full>summary{cursor:pointer;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;color:#9fdbff;padding:0.35rem 0;}';
+    (doc.head || doc.documentElement).appendChild(st);
+  }
+
+  function boot() {
+    var doc = W.document;
+    if (!doc || typeof MutationObserver !== 'function' || !doc.body) return;
+    var queued = false;
+    new MutationObserver(function () {
+      if (queued) return;
+      queued = true;
+      (W.requestAnimationFrame || W.setTimeout)(function () { queued = false; paint(); });
+    }).observe(doc.body, { childList: true, subtree: true });
+  }
+  if (W.document && typeof W.document.addEventListener === 'function') {
+    if (W.document.readyState === 'loading') W.document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+  }
+
+  W.PDXMoneyGlance = {
+    load: load,
+    chipMount: chipMount,
+    blockMount: blockMount,
+    chipHtml: chipHtml,
+    glanceHtml: glanceHtml,
+    lines: lines,
+    fecLines: fecLines,
+    isRecord: isRecord,
+    money: money,
+    open: open,
+    paint: paint,
+    COPY: COPY,
+    scored: false,
+    NEVER_FEEDS: ['directionMatch', 'wordVsAction', 'formalPatternTier', 'publicationFloor', 'ballotSort', 'yourMatch', 'anyCrossPersonRanking'],
+    _setKnown: function (pid, fec) { _got[pid] = fec; _req[pid] = Promise.resolve({ fec: fec }); }
   };
 })();

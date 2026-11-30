@@ -5712,70 +5712,22 @@
                  percentage and the chip has to have somewhere to arrive. The host
                  is worth zero pixels until it holds something. -->
             ${(window.PDXWordAction && typeof window.PDXWordAction.compactBadgeMount === 'function') ? window.PDXWordAction.compactBadgeMount(id, p) : ''}
-            <!-- 💰 The money door, at chip scale, beside the ⚖️ one — and built to
-                 the same rule: a number, two or three highlights, and a jump to the
-                 section further down that shows the working. The composition, the
-                 bar, the outside-spending note, the named top source, the as-of
-                 stamp and the coverage sentence in full stay in that section and
-                 appear nowhere up here. A letterhead that answers the money
-                 question in place has grown a second money section, and then the
-                 profile says one thing twice at two lengths.
-
-                 IT RENDERS ON EVERY PROFILE, INCLUDING THE EMPTY ONES, and that is
-                 the load-bearing part. Filings are on file for a small minority of
-                 the roster, so a chip that only appeared where one exists would
-                 leave "no chip" doing the talking — and to a reader who has learned
-                 that this site puts a money chip on people with money problems,
-                 what "no chip" says is "clean". It is not clean, it is unchecked.
-                 The empty chip says which.
-
-                 No ring, no ramp, no rank: one neutral accent across all three
-                 states. Finance does not enter Direction Match, the formal tiers or
-                 any ordering, and a chip that turned amber when the money
-                 concentrated would be delivering the retired Constituents-First
-                 verdict in colour after the words declined to. See the block over
-                 SECTION_ID in finance-lane.js. -->
-            ${(window.PDXFinanceLane && typeof window.PDXFinanceLane.letterheadChipMount === 'function') ? window.PDXFinanceLane.letterheadChipMount(id) : ''}
-            <!-- THE SECOND MONEY CHIP — DISCLOSED WHILE SERVING, AND IT IS NOT THE
-                 SAME NUMBER. The pill above is what a CAMPAIGN raised and reported
-                 to an election authority; this one is what the PERSON declared they
-                 own, on a form they signed while holding the office. Two archives,
-                 two units, two spans — and the single worst thing this letterhead
-                 could do is let a reader add them. So they are two pills that never
-                 share a segment, never print a combined figure, and open two
-                 different blocks of the money section.
-
-                 Mounted immediately after its twin and before the party pill so the
-                 money reads as one run of the row: 💰 receipts, 💰 disclosures, then
-                 party. Between them is how the pair reads as two unrelated facts.
-
-                 Same always-renders rule, for the same reason as chip 1 and with
-                 more force: PolitiDex holds no disclosure forms at all yet, so this
-                 pill is in its empty state on every profile today. That is the
-                 honest state and it is rendered in words. Rendering nothing until
-                 forms exist would leave "no chip" to say "nothing to declare" —
-                 which is a finding, about a person, out of our own missing data.
-
-                 No range is ever narrowed to one number and no figure here is ever
-                 $0: see the walls in pdx-finance.js and over the chips in
-                 finance-lane.js. -->
-            ${(window.PDXFinanceLane && typeof window.PDXFinanceLane.wealthLetterheadChipMount === 'function') ? window.PDXFinanceLane.wealthLetterheadChipMount(id, p) : ''}
-            <!-- THE AIPAC CHIP. Same money token, after the two 💰 pills and before
-                 the party. It names a relationship and its source (OpenSecrets / FEC
-                 receipts filtered to AIPAC-affiliated PACs, or AIPAC's own scorecard
-                 against formal acts already in the archive) and never prints a
-                 dollar figure or a percentage. Renders on every profile; the empty
-                 state is "No AIPAC file on hand". See pdx-aipac.js. -->
-            ${(window.PDXAipac && typeof window.PDXAipac.chipMount === 'function') ? window.PDXAipac.chipMount(id) : ''}
+            <!-- 💰 THE MONEY CHIP — ONE, AND ONLY ONE. It used to be three pills
+                 in a run (itemized receipts from the hand-carried FTM tables, the
+                 in-office disclosure document, and the AIPAC relationship) plus an
+                 AIPAC Tracker line under the row. Each of those questions now has
+                 its own line in "Money at a glance" at the top of the Money stage,
+                 so the letterhead keeps one door: the FEC raised total from the
+                 scheduled OpenFEC engine's record when one is on hand, or the
+                 words "No campaign money file on hand" when it is not. It renders
+                 on every profile — an absent chip would read as "clean", and an
+                 empty one says "unchecked". No ring, no ramp, no rank, no score.
+                 See PDXMoneyGlance in finance-lane.js. -->
+            ${(window.PDXMoneyGlance && typeof window.PDXMoneyGlance.chipMount === 'function') ? window.PDXMoneyGlance.chipMount(id) : ''}
             ${p.party ? `<span class="profile-party">${p.party}</span>` : ''}
           </div>
-          <!-- AIPAC TRACKER. A text-only link to the person's page on AIPAC
-               Tracker (trackaipac.com) — or its search when no page is known — and
-               one line quoting that tracker's own finding, attributed to it by
-               name. Renders on every profile, under the chip row rather than in it,
-               so the letterhead's chips and their order are unchanged. See
-               trackerHtml() in pdx-aipac.js. -->
-          ${(window.PDXAipac && typeof window.PDXAipac.trackerHtml === 'function') ? window.PDXAipac.trackerHtml(id) : ''}
+          <!-- The AIPAC Tracker line that sat here is the Trackers line of
+               "Money at a glance" now (PDXMoneyGlance, finance-lane.js), labelled third-party. -->
         </div>
         <!-- The primary read, mounted inside the letterhead. On wide screens it is
              the right-hand column beside the identity block; on a phone the hero

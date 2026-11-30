@@ -56,21 +56,14 @@ const T = A.TRACKER;
 const LINES = [/^Accepted (\$\d{1,3}(,\d{3})*|\$\d+[KMB]\+) \(AIPAC Tracker\)$/, /^Has not accepted funds \(AIPAC Tracker\)$/, /^No data on AIPAC Tracker$/];
 const dollars = (n) => "$" + n.toLocaleString("en-US");
 
-section("1 · mounted on the person file, under the chip row");
+section("1 · moved off the letterhead into Money at a glance");
 {
-  const MT = "PDXAipac.trackerHtml(id)";
-  const at = PFF.indexOf(MT);
-  ok(at > 0, "profiles-full.js does not mount the AIPAC Tracker line");
-  ok(/\(window\.PDXAipac && typeof window\.PDXAipac\.trackerHtml === 'function'\) \? window\.PDXAipac\.trackerHtml\(id\) : ''/.test(PFF),
-    "the AIPAC Tracker mount is not guarded");
-  const party = PFF.indexOf('<span class="profile-party">');
-  const chip = PFF.indexOf("PDXAipac.chipMount(id)");
-  ok(chip > 0 && party > chip && at > party, "the AIPAC Tracker line is not after the AIPAC chip and the party pill");
-  const meta = PFF.lastIndexOf('<div class="profile-meta">', at);
-  const between = PFF.slice(party, at).replace(/<!--[\s\S]*?-->/g, "");
-  ok(meta > 0 && /<\/div>/.test(between), "the AIPAC Tracker line sits inside the chip row instead of under it");
-  ok(PFF.indexOf('<div class="profile-hero-score">', at) > at, "the AIPAC Tracker line is not in the identity block");
-  eq(PFF.split(MT).length - 1, 1, "the AIPAC Tracker line is mounted once");
+  // The AIPAC Tracker line used to sit under the letterhead chip row. It is the
+  // "Trackers" line of Money at a glance now (PDXMoneyGlance, finance-lane.js),
+  // labelled third-party; trackerHtml() stays a module surface.
+  ok(!PFF.includes("PDXAipac.trackerHtml(id)"), "the AIPAC Tracker line is still mounted on the letterhead");
+  const LANE = R("finance-lane.js");
+  ok(/A\.trackerRead\(pid\)/.test(LANE) && /Third-party readings, not FEC filings/.test(LANE), "the glance's Trackers line does not read trackerRead() as third-party");
 }
 
 section("2 · every roster profile shows the chip and one status line");

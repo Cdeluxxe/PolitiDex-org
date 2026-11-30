@@ -6,6 +6,11 @@
 //                   Congress.gov) — separate from "Bills sponsored"
 //   funding         db/person-funding.json (scripts/gen-funding.mjs, FEC bulk
 //                   files) — separate from the AIPAC chip, which is unchanged
+//   fec             the scheduled OpenFEC engine's one record for this person
+//                   (pdx_fec_money, netlify/functions/fec-engine-cron.mts):
+//                   totals, topCommittees, outside, proIsrael, spending,
+//                   coverageEnd, asOf. Null when the engine holds none, or when
+//                   the database cannot be read.
 //   attendance      counted from this person's PUBLISHED roll calls only
 //                   (publishedForPolitician → attendanceFrom), not an official score
 // Committees and co-sponsorships come from the copy the Phase 7 scheduled
@@ -25,6 +30,7 @@ import { publishedForPolitician, attendanceFrom } from "../lib/vote-actions-publ
 import { committeesFor, cosponsorshipsFor, fundingFor, billCosponsorsFor } from "../lib/coverage-pages.js";
 import { getStore } from "@netlify/blobs";
 import { liveFile } from "../lib/congress-sync-live.mjs";
+import { fecRecordFor } from "../lib/fec-engine-db.js";
 
 const storeFor = (name: string) => getStore(name);
 const committeesNow = liveFile("db/person-committees.json", committeesFile, { storeFor });
@@ -49,11 +55,18 @@ export default async (req: Request): Promise<Response> => {
   } catch (e: any) {
     console.log(`person-coverage: attendance unavailable (${e?.message || e})`);
   }
+  let fec: any = null;
+  try {
+    fec = await fecRecordFor(pid);
+  } catch (e: any) {
+    console.log(`person-coverage: fec record unavailable (${e?.message || e})`);
+  }
   return json(200, {
     pid,
     committees: committeesFor(pid, await committeesNow()),
     cosponsorships: cosponsorshipsFor(pid, await cosponsorsNow()),
     funding: fundingFor(pid, fundingFile),
+    fec,
     attendance,
   });
 };

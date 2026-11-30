@@ -12586,7 +12586,15 @@
 //   (alignment-tool.js, issue-map.js, related-issues.js), so the shell moves;
 //   the precache list is unchanged.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v608';
+// v609 - MONEY AT A GLANCE. The person file's letterhead carries one money
+//   chip (the FEC raised total from the scheduled OpenFEC engine, or "No
+//   campaign money file on hand"), and the Money stage opens on a "Money at a
+//   glance" block with the full breakdowns under a "Full breakdown" disclosure.
+//   Precached files changed (profiles-full.js, ftm-data.js, finance-lane.js —
+//   which now also carries PDXMoneyGlance — and pdx-aipac.js), so the shell
+//   moves; the precache list is unchanged.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v609';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

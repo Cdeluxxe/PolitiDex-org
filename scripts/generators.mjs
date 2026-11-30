@@ -20,6 +20,7 @@
 //   gen-aipac-pac.mjs       --pas2 <itpas2.txt> --legislators <json>
 //   gen-aipac-tracker.mjs   --listing <html> --as-of YYYY-MM-DD
 //   gen-funding.mjs         --pas2 … --cm … --legislators … (the same FEC files)
+//   gen-fec-ids.mjs         --legislators <json> (roster → FEC ids for the OpenFEC engine)
 //   vr-gen-member-map.mjs   has a --check, but it reads the congress-legislators
 //                           dataset over the network when no local copy sits
 //                           next to it, and without that dataset it skips the

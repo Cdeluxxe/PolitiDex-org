@@ -166,16 +166,17 @@ section("4 · the scorecard counts only formal acts already in the archive");
   ok(w.PDXAipac.read("other").state === "empty", "a vote outside the scorecard was counted");
 }
 
-section("5 · the letterhead: other chips untouched, AIPAC after the money, before the party");
+section("5 · the letterhead: one money chip, and the AIPAC chip is no longer on it");
 {
-  const M1 = "PDXFinanceLane.letterheadChipMount(id)";
-  const M2 = "PDXFinanceLane.wealthLetterheadChipMount(id, p)";
-  const MA = "PDXAipac.chipMount(id)";
-  const a1 = PFF.indexOf(M1), a2 = PFF.indexOf(M2), aa = PFF.indexOf(MA);
-  const party = PFF.indexOf('<span class="profile-party">', aa);
-  ok(a1 > 0 && a2 > a1 && aa > a2 && party > aa, "the AIPAC chip is not between the money pills and the party");
-  ok(!/Mount\(/.test(PFF.slice(a1 + M1.length, a2)), "something was slipped between the two money pills");
-  ok(/typeof window\.PDXAipac\.chipMount === 'function'\) \? window\.PDXAipac\.chipMount\(id\) : ''/.test(PFF), "the mount is not guarded");
+  // The person-file letterhead carries ONE money chip now (PDXMoneyGlance in finance-lane.js, the
+  // FEC raised total). The AIPAC relationship is the Pro-Israel and Trackers
+  // lines of "Money at a glance"; this chip stays a module surface, unmounted.
+  const MG = "PDXMoneyGlance.chipMount(id)";
+  const mg = PFF.indexOf(MG);
+  const party = PFF.indexOf('<span class="profile-party">', mg);
+  ok(mg > 0 && party > mg, "the one money chip is not before the party");
+  ok(!PFF.includes("PDXAipac.chipMount(id)"), "the AIPAC chip is still mounted on the letterhead");
+  ok(!PFF.includes("PDXFinanceLane.letterheadChipMount(id)") && !PFF.includes("PDXFinanceLane.wealthLetterheadChipMount(id, p)"), "an old money pill is still mounted");
   const html = boot().PDXAipac.chipMount("x");
   ok(!/data-pdx-mchip-lane=|data-pdx-mchip=/.test(html), "the AIPAC chip claims to be a money lane");
   ok(!/_FTM_BY_ID|FTM_AS_OF|FTM_FUNDING|FTM_DATA/.test(SRC.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, "")), "pdx-aipac.js reaches into the filings index");

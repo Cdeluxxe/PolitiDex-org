@@ -654,10 +654,13 @@ const L = laneBox().PDXFinanceLane;
   eq(CL.SECTION_ID, "pdxsec-funding", "the chip targets the money section on this person file");
   has(FTM_SRC, `id="${CL.SECTION_ID}"`, "…and that anchor is emitted by the money section");
   const PFF = R("profiles-full.js");
-  has(PFF, "PDXFinanceLane.letterheadChipMount(id)",
-    "the letterhead mounts the chip");
-  ok(PFF.indexOf("letterheadChipMount(id)") < PFF.indexOf('<span class="profile-party">'),
+  // The letterhead's one money chip is PDXMoneyGlance's FEC chip now; this
+  // receipts chip stays a module surface and is no longer mounted there.
+  has(PFF, "PDXMoneyGlance.chipMount(id)",
+    "the letterhead mounts the one money chip");
+  ok(PFF.indexOf("PDXMoneyGlance.chipMount(id)") < PFF.indexOf('<span class="profile-party">'),
     "…inside the identity block, among the status pills");
+  lacks(PFF, "PDXFinanceLane.letterheadChipMount(id)", "…and the receipts pill is not mounted beside it");
 
   // THREE STATES, AND THE EMPTY ONE IS NOT OPTIONAL. A chip that only appeared
   // where a filing exists would leave "no chip" to be read as "clean".

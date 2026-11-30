@@ -153,7 +153,9 @@ section("4. the letterhead is unchanged");
   // profiles-full.js is no longer frozen here: the report-card line under the seat
   // edits the letterhead template. The .profile-meta row this file guards is
   // still checked node-for-node above.
-  for (const f of ["finance-lane.js", "finance-lane.css"]) {
+  // finance-lane.js is no longer frozen here: it carries PDXMoneyGlance, the
+  // letterhead's one FEC money chip and the Money at a glance block.
+  for (const f of ["finance-lane.css"]) {
     const h = HEAD(f);
     if (h != null) ok(h === R(f), `${f} changed`);
   }
