@@ -2091,3 +2091,64 @@ export const pdxVoteActions = pgTable(
     check("pdx_vote_actions_chamber_check", sql`${t.chamber} in ('house', 'senate')`),
   ]
 );
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Congressional Record floor-speech engine (v1: ingest + storage only)
+// ─────────────────────────────────────────────────────────────────────────────
+// One row per speaker turn on the House or Senate floor, as printed in the daily
+// Congressional Record on govinfo.gov (CREC collection). Written only by
+// netlify/functions/crec-floor-cron.mts. Nothing reads these rows into a score,
+// a stance, a contradiction flag, the Evidence Locker or any public page — they
+// are a clean, official, speaker-attributed "word" source held for later passes.
+//
+// politician_id is set only when GPO's own granule metadata names the speaker
+// (bioguide ID) AND that bioguide ID is on the roster member map; otherwise the
+// remark is stored unlinked (NULL), never guessed.
+export const crecFloorRemarks = pgTable(
+  "crec_floor_remarks",
+  {
+    id: serial().primaryKey(),
+    packageId: text("package_id").notNull(), // "CREC-2026-11-20"
+    granuleId: text("granule_id").notNull(), // "CREC-2026-11-20-pt1-PgS5829-3"
+    turnIndex: integer("turn_index").notNull(), // 0-based speaker turn within the granule
+    recordDate: text("record_date").notNull(), // "YYYY-MM-DD" (the Record's issue date)
+    chamber: text().notNull(), // house | senate
+    speakerLabel: text("speaker_label").notNull(), // as printed: "Ms. DEAN of Pennsylvania"
+    speakerName: text("speaker_name"), // GPO authority name when identified: "Madeleine Dean"
+    bioguideId: text("bioguide_id"),
+    politicianId: text("politician_id"), // roster id, NULL when unmatched
+    matchMethod: text("match_method"), // parsed_name | surname | sole_speaker | NULL
+    granuleTitle: text("granule_title").notNull().default(""),
+    rawText: text("raw_text").notNull(),
+    sourceUrl: text("source_url").notNull(),
+    fetchedAt: timestamp("fetched_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("crec_floor_remarks_turn_unique").on(t.granuleId, t.turnIndex),
+    index("crec_floor_remarks_date_idx").on(t.recordDate),
+    index("crec_floor_remarks_politician_idx").on(t.politicianId),
+    check("crec_floor_remarks_chamber_check", sql`${t.chamber} in ('house', 'senate')`),
+  ]
+);
+
+// One row per run of the floor-speech job — what the curator's admin view reads.
+export const crecPullRuns = pgTable(
+  "crec_pull_runs",
+  {
+    id: serial().primaryKey(),
+    ranAt: timestamp("ran_at", { withTimezone: true }).defaultNow().notNull(),
+    packageId: text("package_id"),
+    recordDate: text("record_date"),
+    granulesFloor: integer("granules_floor").notNull().default(0), // House + Senate granules in the issue
+    granulesDone: integer("granules_done").notNull().default(0), // cumulative for the issue
+    granulesThisRun: integer("granules_this_run").notNull().default(0),
+    remarksPulled: integer("remarks_pulled").notNull().default(0),
+    remarksStored: integer("remarks_stored").notNull().default(0), // newly inserted rows
+    matched: integer().notNull().default(0),
+    unlinked: integer().notNull().default(0),
+    complete: boolean().notNull().default(false),
+    errors: jsonb().notNull().default(sql`'[]'::jsonb`),
+    summary: text().notNull().default(""),
+  },
+  (t) => [index("crec_pull_runs_ran_at_idx").on(t.ranAt)]
+);
