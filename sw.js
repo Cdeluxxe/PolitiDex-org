@@ -12628,7 +12628,15 @@
 //   `lobbying`. Precached file changed (finance-lane.js), so the shell moves;
 //   the precache list is unchanged.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v614';
+// v615 - OUTSIDE GROUPS AT A GLANCE. Money at a glance gains one line,
+//   "Outside groups", between Lobbying and Trackers: FEC independent
+//   expenditures for and against the member, exactly as the FEC totals them,
+//   and the top outside group, or "No independent expenditures reported".
+//   The FEC engine's Schedule E pull now keeps the top three groups. Precached
+//   file changed (finance-lane.js), so the shell moves; the precache list is
+//   unchanged.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v615';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

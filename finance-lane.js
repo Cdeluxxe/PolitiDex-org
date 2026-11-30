@@ -1787,6 +1787,9 @@
                                          job's `trades` record, else a hand-checked table)
                             Lobbying     LD-2 reports naming this office (the LDA
                                          job's `lobbying` record)
+                            Outside groups  FEC independent expenditures for /
+                                         against + the top groups (the engine's
+                                         `fec.outside` record)
                             Trackers     AIPAC Tracker + IMEU (third-party)
                             In office    financial disclosure status
                           Every line always renders. Missing data is said in
@@ -1830,6 +1833,7 @@
     noFd: 'No in-office disclosure on hand',
     noTrades: 'No stock trades reported in office',
     noLobbying: 'No lobbying reports naming this office',
+    noIE: 'No independent expenditures reported',
     handLabel: 'Hand-reviewed file',
     handNone: 'Not in the hand-reviewed file',
     handNoSpending: 'No spending categories in the hand-reviewed file',
@@ -2131,6 +2135,42 @@
     return { key: 'lobbying', label: 'Lobbying', state: 'file', href: href, text: text, meta: meta };
   }
 
+  // ── Outside groups (FEC independent expenditures) ──────────────────────────
+  // The engine's own Schedule E pull (netlify/lib/fec-engine-core.mjs
+  // outsideFrom): support / oppose totals and `groups`, the top outside groups
+  // by amount with their side. Records written before `groups` existed carry
+  // only `largest`, which stands in until the next pull. Figures are printed
+  // exactly as the FEC totals them — dollars and cents, never rounded.
+  var IE_BASE = 'FEC independent expenditures';
+  function exactMoney(v) {
+    var x = Math.round(n(v) * 100) / 100;
+    var neg = x < 0; x = Math.abs(x);
+    var whole = Math.floor(x), cents = Math.round((x - whole) * 100);
+    return (neg ? '-' : '') + '$' + String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (cents ? '.' + (cents < 10 ? '0' : '') + cents : '');
+  }
+  function sideWord(side) { return side === 'oppose' ? 'against' : 'for'; }
+  function outsideGroupsLine(fec) {
+    var k = 'outsidegroups', label = 'Outside groups';
+    if (fec === undefined) return { key: k, label: label, state: 'loading', href: '', text: COPY.loading, meta: '' };
+    if (fec === 'error') return { key: k, label: label, state: 'error', href: '', text: COPY.failed, meta: '' };
+    if (!isRecord(fec)) {
+      return { key: k, label: label, state: 'empty', href: '', text: COPY.noFile,
+        meta: IE_BASE + ' · no FEC engine record for this person yet; missing data on our side, not a finding of zero' };
+    }
+    var o = fec.outside || {};
+    var href = httpUrl((fec.sources || {}).outside);
+    var base = IE_BASE + ', as of ' + day(fec.asOf) + ' · ' + String(fec.cycle || '') + ' cycle, Schedule E';
+    if (!(n(o.support) > 0) && !(n(o.oppose) > 0)) {
+      return { key: k, label: label, state: 'none', href: href, text: COPY.noIE, meta: base };
+    }
+    var gs = (Array.isArray(o.groups) ? o.groups : (o.largest ? [o.largest] : []))
+      .filter(function (g) { return g && g.name && n(g.amount) > 0; }).slice(0, 3);
+    var gText = function (g, full) { return (full ? g.name : shortName(g.name)) + ' ' + exactMoney(g.amount) + ' ' + sideWord(g.side); };
+    var text = exactMoney(o.support) + ' for · ' + exactMoney(o.oppose) + ' against' + (gs[0] ? ' · ' + gText(gs[0]) : '');
+    var meta = base + (gs.length ? ' · top ' + (gs.length === 1 ? 'group' : 'groups') + ': ' + gs.map(function (g) { return gText(g, true); }).join('; ') : '');
+    return { key: k, label: label, state: 'file', href: href, text: text, meta: meta };
+  }
+
   // ── The hand-reviewed file ────────────────────────────────────────────────
   // Fallback and cross-check only. Read from: ftm-data.js's filing accessor
   // (hand filings with their FEC buckets, or the FEC committee summary rows),
@@ -2299,8 +2339,8 @@
   function lines(pid, fec, p, funding) {
     if (funding === undefined) funding = knownFunding(pid);
     var f = moneyLines(pid, fec, funding);
-    // Raised / From / Top givers / Outside / Pro-Israel / Spent on / Trades in office / Lobbying / Trackers / In office
-    return f.concat([tradesLine(pid, knownTrades(pid)), lobbyingLine(pid, knownLobbying(pid)), trackerLine(pid), fdLine(pid, p)]);
+    // Raised / From / Top givers / Outside / Pro-Israel / Spent on / Trades in office / Lobbying / Outside groups / Trackers / In office
+    return f.concat([tradesLine(pid, knownTrades(pid)), lobbyingLine(pid, knownLobbying(pid)), outsideGroupsLine(fec), trackerLine(pid), fdLine(pid, p)]);
   }
 
   function lineHtml(l) {
@@ -2527,6 +2567,8 @@
     isTradesRecord: isTradesRecord,
     lobbyingLine: lobbyingLine,
     isLobbyingRecord: isLobbyingRecord,
+    outsideGroupsLine: outsideGroupsLine,
+    exactMoney: exactMoney,
     PTR_AS_OF: PTR_AS_OF,
     modeOf: modeOf,
     isRecord: isRecord,

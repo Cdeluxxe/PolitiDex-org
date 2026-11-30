@@ -217,7 +217,7 @@ const G2 = glance();
 G2._setKnown("jim_jordan", null, null, null, JR);
 const withRec = G2.lines("jim_jordan", null, {});
 const without = glance().lines("jim_jordan", null, {});
-eq(withRec.map((l) => l.label), ["Raised / spent / cash on hand", "From", "Top givers", "Outside", "Pro-Israel", "Spent on", "Trades in office", "Lobbying", "Trackers", "In office"], "the line sits after Trades in office, before Trackers");
+eq(withRec.map((l) => l.label), ["Raised / spent / cash on hand", "From", "Top givers", "Outside", "Pro-Israel", "Spent on", "Trades in office", "Lobbying", "Outside groups", "Trackers", "In office"], "the line sits after Trades in office, before Trackers");
 eq(withRec.find((l) => l.key === "lobbying").text, jl.text, "the block reads the record served with the response");
 eq(withRec.filter((l) => l.key !== "lobbying"), without.filter((l) => l.key !== "lobbying"), "every other line is unchanged");
 eq(G2.chipHtml("jim_jordan", null), glance().chipHtml("jim_jordan", null), "the letterhead chip is unchanged");
