@@ -11,6 +11,11 @@
 //                   totals, topCommittees, outside, proIsrael, spending,
 //                   coverageEnd, asOf. Null when the engine holds none, or when
 //                   the database cannot be read.
+//   trades          the scheduled STOCK Act job's one record for this person
+//                   (pdx_ptr_trades, netlify/functions/ptr-trades-cron.mts):
+//                   PTR trades since Jan 1, 2025, newest first, ranges as
+//                   printed. Null until the job has checked the person, or
+//                   when the database cannot be read.
 //   attendance      counted from this person's PUBLISHED roll calls only
 //                   (publishedForPolitician → attendanceFrom), not an official score
 // Committees and co-sponsorships come from the copy the Phase 7 scheduled
@@ -31,6 +36,7 @@ import { committeesFor, cosponsorshipsFor, fundingFor, billCosponsorsFor } from 
 import { getStore } from "@netlify/blobs";
 import { liveFile } from "../lib/congress-sync-live.mjs";
 import { fecRecordFor } from "../lib/fec-engine-db.js";
+import { ptrRecordFor } from "../lib/ptr-db.js";
 
 const storeFor = (name: string) => getStore(name);
 const committeesNow = liveFile("db/person-committees.json", committeesFile, { storeFor });
@@ -61,12 +67,19 @@ export default async (req: Request): Promise<Response> => {
   } catch (e: any) {
     console.log(`person-coverage: fec record unavailable (${e?.message || e})`);
   }
+  let trades: any = null;
+  try {
+    trades = await ptrRecordFor(pid);
+  } catch (e: any) {
+    console.log(`person-coverage: trades record unavailable (${e?.message || e})`);
+  }
   return json(200, {
     pid,
     committees: committeesFor(pid, await committeesNow()),
     cosponsorships: cosponsorshipsFor(pid, await cosponsorsNow()),
     funding: fundingFor(pid, fundingFile),
     fec,
+    trades,
     attendance,
   });
 };

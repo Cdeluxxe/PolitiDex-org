@@ -12613,7 +12613,14 @@
 //   filed), or "No stock trades reported in office". Precached file changed
 //   (finance-lane.js), so the shell moves; the precache list is unchanged.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v612';
+// v613 - TRADES IN OFFICE, KEPT CURRENT. A daily STOCK Act job reads the
+//   House Clerk and Senate eFD PTR filings for every sitting member and
+//   /api/person-coverage serves its record as `trades`; the glance's "Trades
+//   in office" line reads it (same wording; a checked person loses the "not
+//   yet checked" note). Precached file changed (finance-lane.js), so the
+//   shell moves; the precache list is unchanged.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v613';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

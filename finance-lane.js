@@ -1783,7 +1783,8 @@
                             Outside      spent to support / oppose + largest
                             Pro-Israel   FEC direct gifts + outside spending
                             Spent on     top Schedule B categories
-                            Trades in office  STOCK Act PTR trades (own table)
+                            Trades in office  STOCK Act PTR trades (the daily
+                                         job's `trades` record, else a hand-checked table)
                             Trackers     AIPAC Tracker + IMEU (third-party)
                             In office    financial disclosure status
                           Every line always renders. Missing data is said in
@@ -2033,13 +2034,31 @@
   };
   function has(o, k) { return !!o && Object.prototype.hasOwnProperty.call(o, k); }
   function tradeText(t) {
-    return (t.ticker || t.asset) + ' ' + t.type + ' ' + t.amount + (t.owner === 'spouse' ? ' (spouse)' : '');
+    var who = t.owner === 'spouse' ? ' (spouse)' : t.owner === 'dependent' ? ' (dependent)' : '';
+    return (t.ticker || t.asset) + ' ' + t.type + ' ' + t.amount + who;
   }
-  function tradesLine(pid) {
-    var base = 'STOCK Act periodic transaction reports, as of ' + day(PTR_AS_OF);
-    var rec = has(PTR_TRADES, pid) ? PTR_TRADES[pid] : null;
+  // The scheduled job's record (netlify/lib/ptr-core.mjs buildRecord), as
+  // /api/person-coverage serves it in `trades`. Same test the server applies.
+  function isTradesRecord(r) {
+    return !!r && typeof r === 'object' && r.v === 1 && typeof r.pid === 'string' && Array.isArray(r.trades) &&
+      typeof r.total === 'number' && typeof r.asOf === 'string' && typeof r.checked === 'string';
+  }
+  // Filings on the record the job could not read row by row (scanned paper
+  // reports): named, linked, never guessed at.
+  function unreadNote(rec) {
+    var u = rec && Array.isArray(rec.unread) ? rec.unread.length : 0;
+    return u ? ' · ' + u + ' paper or unreadable filing' + (u === 1 ? '' : 's') + ' not transcribed' : '';
+  }
+  // served: the job's record for this person, when the read returned one.
+  // Without it, the hand-checked table above stands in.
+  function tradesLine(pid, served) {
+    var job = isTradesRecord(served) ? served : null;
+    var asOf = job ? day(job.asOf) : day(PTR_AS_OF);
+    var base = 'STOCK Act periodic transaction reports, as of ' + asOf;
+    var rec = job || (has(PTR_TRADES, pid) ? PTR_TRADES[pid] : null);
+    var since = job && /^\d{4}-\d{2}-\d{2}$/.test(String(job.since || '')) ? job.since : PTR_SINCE;
     var ts = (rec && Array.isArray(rec.trades) ? rec.trades : [])
-      .filter(function (t) { return t && String(t.date || '') >= PTR_SINCE && t.type && t.amount; })
+      .filter(function (t) { return t && String(t.date || '') >= since && t.type && t.amount; })
       .slice()
       .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; })
       .slice(0, PTR_MAX);
@@ -2048,14 +2067,15 @@
       return { key: 'trades', label: 'Trades in office', state: 'file', href: anyHttps(ts[0].url),
         text: ts.map(tradeText).join(' · '),
         meta: base + ' · latest trade ' + day(ts[0].date) + ', filed ' + day(ts[0].filed) +
-          (total > ts.length ? ' · ' + ts.length + ' most recent of ' + total + ' since ' + day(PTR_SINCE) : '') };
+          (total > ts.length ? ' · ' + ts.length + ' most recent of ' + total + ' since ' + day(since) : '') + unreadNote(job) };
     }
-    var checked = has(PTR_CHECKED, pid) ? PTR_CHECKED[pid] : '';
-    return { key: 'trades', label: 'Trades in office', state: checked ? 'none' : 'empty', href: '',
+    var checked = job ? job.checked : has(PTR_CHECKED, pid) ? PTR_CHECKED[pid] : '';
+    var firstUnread = job && Array.isArray(job.unread) && job.unread[0] ? anyHttps(job.unread[0].url) : '';
+    return { key: 'trades', label: 'Trades in office', state: checked ? 'none' : 'empty', href: firstUnread,
       text: COPY.noTrades,
       // An unchecked person gets no "as of" date: there is no reading to date.
       meta: checked
-        ? base + ' · ' + checked + ' filings checked, none since ' + day(PTR_SINCE)
+        ? base + ' · ' + checked + ' filings checked, none since ' + day(since) + unreadNote(job)
         : 'STOCK Act periodic transaction reports · not yet checked for this person; missing data on our side, not a finding of zero' };
   }
 
@@ -2228,7 +2248,7 @@
     if (funding === undefined) funding = knownFunding(pid);
     var f = moneyLines(pid, fec, funding);
     // Raised / From / Top givers / Outside / Pro-Israel / Spent on / Trades in office / Trackers / In office
-    return f.concat([tradesLine(pid), trackerLine(pid), fdLine(pid, p)]);
+    return f.concat([tradesLine(pid, knownTrades(pid)), trackerLine(pid), fdLine(pid, p)]);
   }
 
   function lineHtml(l) {
@@ -2318,6 +2338,7 @@
   var _req = {};
   var _got = {};   // pid → fec record | null | 'error', once the read settles
   var _fund = {};  // pid → the response's `funding` (hand file), once settled
+  var _trd = {};   // pid → the response's `trades` (STOCK Act job record), once settled
   var _people = {};
   function load(pid) {
     if (!_req[pid]) {
@@ -2329,12 +2350,14 @@
       _req[pid].then(function (data) {
         _got[pid] = data ? (isRecord(data.fec) ? data.fec : null) : 'error';
         _fund[pid] = data && data.funding && typeof data.funding === 'object' ? data.funding : null;
+        _trd[pid] = data && isTradesRecord(data.trades) ? data.trades : null;
         paint();
       });
     }
     return _req[pid];
   }
   function known(pid) { return Object.prototype.hasOwnProperty.call(_got, pid) ? _got[pid] : undefined; }
+  function knownTrades(pid) { return Object.prototype.hasOwnProperty.call(_trd, pid) ? _trd[pid] : null; }
   function knownFunding(pid) { return Object.prototype.hasOwnProperty.call(_fund, pid) ? _fund[pid] : null; }
 
   function chipMount(pid) {
@@ -2446,6 +2469,7 @@
     handRead: handRead,
     handLines: handLines,
     tradesLine: tradesLine,
+    isTradesRecord: isTradesRecord,
     PTR_AS_OF: PTR_AS_OF,
     modeOf: modeOf,
     isRecord: isRecord,
@@ -2459,9 +2483,9 @@
       if (rec) PTR_TRADES[pid] = rec; else delete PTR_TRADES[pid];
       if (checked) PTR_CHECKED[pid] = checked; else if (checked === false) delete PTR_CHECKED[pid];
     },
-    _setKnown: function (pid, fec, funding) {
-      _got[pid] = fec; _fund[pid] = funding || null;
-      _req[pid] = Promise.resolve({ fec: fec, funding: funding || null });
+    _setKnown: function (pid, fec, funding, trades) {
+      _got[pid] = fec; _fund[pid] = funding || null; _trd[pid] = isTradesRecord(trades) ? trades : null;
+      _req[pid] = Promise.resolve({ fec: fec, funding: funding || null, trades: _trd[pid] });
     }
   };
 })();
