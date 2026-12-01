@@ -231,9 +231,12 @@ await t('page order is System Summary → Engine Health → Politician Manager',
   const sum = html.indexOf('id="sys-summary"');
   const vr = html.indexOf('<section id="vr-health"');
   const pm = html.indexOf('<section id="politician-manager"');
-  const de = html.indexOf('<section id="database-expansion"');
   assert.ok(tpl > 0 && sum > tpl && sum < vr && vr < pm && pm < end, 'sections are out of order');
-  assert.ok(de > pm && de < end, 'bulk import moved above the manager');
+  // The page stops at the manager: the bulk import section is gone, and no
+  // other section follows the manager inside the template.
+  assert.equal(html.indexOf('<section id="database-expansion"'), -1, 'the bulk import section is still on the page');
+  const sections = [...html.slice(tpl, end).matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(sections, ['system-summary-section', 'vr-health', 'politician-manager']);
   // Nothing else stands between the summary and Engine Health.
   const between = html.slice(sum, vr);
   assert.ok(!/<section id="/.test(between.slice(between.indexOf('</section>'))), 'a section sits between System Summary and Engine Health');

@@ -9,6 +9,9 @@
      /api/admin/vr-health        current generator failures and stale runs
      /api/admin/crec-floor       floor-remarks pulls and the stance-scoring pass
    The last two are optional: if one fails, the rest of the card still shows.
+   Below the 24-hour numbers, a collapsible "Since launch" block gives each
+   generator its lifetime totals and one efficiency line, derived from the same
+   four responses (no extra request, no new counter).
    Display only: it never triggers a run, a scoring pass or a write.
    ───────────────────────────────────────────────────────────────────────────── */
 (function (root) {
@@ -181,6 +184,102 @@
     return out;
   }
 
+  // ── Since launch: lifetime totals + one efficiency line per generator ──
+  // Everything here is read from fields the four responses already carry:
+  //   campaign pages   the lane ledger (every pair it has recorded) + its kept run summaries
+  //   voting record    vote-actions table counts + vr-health's recent failure onsets
+  //   floor remarks    one aggregate over the stored remarks + the latest pulls (crec-floor runs)
+  //   stance scoring   the Locker baseline counts, active stance rows, the latest scoring pass
+  var WEEK_MS = 7 * 24 * 3600000;
+  var FAILURE_LOG_SHOWN = 10; // vr-health returns the newest 10 failure onsets
+  function rate(a, b) { return b > 0 ? Math.round(a / b * 100) + '%' : '—'; }
+  function per(a, b) { return b > 0 ? (Math.round(a / b * 10) / 10).toLocaleString('en-US') : '0'; }
+  function failuresInWeek(d, re, nowMs) {
+    var h = d.vrHealth && d.vrHealth.health;
+    if (!h || !Array.isArray(h.recentFailures)) return null;
+    var list = h.recentFailures.filter(function (f) {
+      if (!f || !re.test(String(f.job || ''))) return false;
+      var t = new Date(f.firstDetectedAt || f.detectedAt || f.since || '').getTime();
+      return !isNaN(t) && nowMs - t <= WEEK_MS;
+    });
+    return { n: list.length, capped: h.recentFailures.length >= FAILURE_LOG_SHOWN && list.length === h.recentFailures.length };
+  }
+
+  function lifetime(d, nowMs) {
+    d = d || {};
+    nowMs = nowMs || Date.now();
+    var s = d.summary || {};
+    var r = s.roster || {}, L = s.locker, st = s.stances, cp = s.campaign_pages, ft = s.floor_remarks_totals;
+    var va = d.voteActions || null, c = d.crec || null;
+    var rows = [];
+
+    // Campaign pages
+    var rr = cp && cp.recent_runs;
+    rows.push({ key: 'campaign', label: 'Campaign pages', totals: [
+      ['cp-pages', 'pages pulled', cp ? cp.pages_pulled_total : null],
+      ['cp-scored', 'pages scored', cp ? cp.pages_scored_total : null],
+      ['cp-locker', 'Locker items written', cp ? cp.locker_written_total : null],
+      ['cp-politicians', 'politicians with a page', cp ? cp.ledger_politicians : null]
+    ], efficiency: !rr ? 'no run summaries recorded'
+      : !rr.runs ? 'no runs recorded'
+      : rr.ok + ' of ' + rr.runs + ' recent runs succeeded (' + rate(rr.ok, rr.runs) + ')' +
+        (rr.failed ? ' · ' + rr.failed + ' failed' : '') +
+        ' · ' + per(rr.pages_pulled, rr.ok + rr.partial) + ' pages and ' + per(rr.locker_writes, rr.ok + rr.partial) + ' Locker writes per successful run' });
+
+    // Voting record & bills
+    var vf = failuresInWeek(d, /^vr-ingest/, nowMs);
+    var lr = va && va.lastRun;
+    rows.push({ key: 'vr', label: 'Voting record &amp; bills', totals: [
+      ['vr-politicians', 'politicians with vote data', r.with_formal_record],
+      ['vr-bills', 'bills', va && va.bills ? va.bills.bills : null],
+      ['vr-rollcalls', 'roll calls', va && va.votes ? va.votes.roll_calls : null],
+      ['vr-votes', 'member votes', va && va.votes ? va.votes.votes : null]
+    ], efficiency: (vf ? vf.n + (vf.capped ? '+' : '') + ' failure(s) in last 7 days' : 'failure history unavailable') +
+      (lr ? ' · last run ' + n(lr.done) + ' roll call(s), ' + n(lr.votesInserted) + ' votes added' + (Array.isArray(lr.errors) && lr.errors.length ? ', ' + lr.errors.length + ' error(s)' : '') : '') });
+
+    // Floor remarks
+    var runs = c && Array.isArray(c.runs) ? c.runs : null;
+    var floorEff = 'pull history unavailable';
+    if (runs) {
+      var clean = runs.filter(function (x) { return x && !(Array.isArray(x.errors) && x.errors.length); });
+      var stored = clean.reduce(function (a, x) { return a + (Number(x.remarks_stored) || 0); }, 0);
+      floorEff = !runs.length ? 'no pulls recorded'
+        : clean.length + ' of ' + runs.length + ' recent pulls clean (' + rate(clean.length, runs.length) + ') · ' + per(stored, clean.length) + ' remarks stored per clean pull';
+    }
+    rows.push({ key: 'floor', label: 'Floor remarks', totals: [
+      ['floor-remarks', 'remarks stored', ft ? ft.remarks : null],
+      ['floor-matched', 'matched to a politician', ft ? ft.matched : null],
+      ['floor-politicians', 'politicians quoted', ft ? ft.politicians : null],
+      ['floor-days', 'Record days', ft ? ft.record_days : null]
+    ], efficiency: floorEff });
+
+    // Stance scoring & the Locker
+    var sc = c && c.scoring;
+    rows.push({ key: 'scoring', label: 'Stance scoring &amp; Locker', totals: [
+      ['st-locker', 'Locker items', L ? L.total : null],
+      ['st-locker-politicians', 'politicians with Locker items', L ? L.politicians : null],
+      ['st-pairs', 'scored pairs', st ? st.pairs : null],
+      ['st-politicians', 'politicians with a stance', st ? st.politicians : null]
+    ], efficiency: !sc ? (c ? 'no scoring pass recorded' : 'scoring status unavailable')
+      : 'latest pass: ' + n(sc.clear) + ' of ' + n(sc.scored) + ' reads clear (' + rate(Number(sc.clear) || 0, Number(sc.scored) || 0) + ') · ' +
+        n(sc.promoted || 0) + ' promoted · ' + ((Number(sc.errors) || 0) + (Number(sc.promoteErrors) || 0)) + ' error(s)' });
+    return rows;
+  }
+
+  function lifetimeBlock(rows, open) {
+    return '<details id="sys-lifetime" data-sys="lifetime" class="mt-4 bg-navy-900/40 border border-white/5 rounded-lg px-3 py-2"' + (open ? ' open' : '') + '>' +
+      '<summary class="cursor-pointer font-condensed text-[11px] font-700 tracking-widest uppercase text-steel-400">Since launch · lifetime totals &amp; efficiency</summary>' +
+      '<div class="mt-2 divide-y divide-white/5">' + rows.map(function (row) {
+        return '<div class="py-2" data-life-row="' + esc(row.key) + '">' +
+          '<div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">' +
+          '<span class="font-condensed text-xs font-700 tracking-wider uppercase text-white w-full sm:w-48">' + row.label + '</span>' +
+          row.totals.map(function (t) {
+            return '<span class="text-xs text-steel-300"><span class="font-display text-base text-white" data-life="' + esc(t[0]) + '">' + n(t[2]) + '</span> ' + esc(t[1]) + '</span>';
+          }).join('') + '</div>' +
+          '<div class="text-[11px] text-steel-400 mt-1" data-life-eff="' + esc(row.key) + '">' + esc(row.efficiency) + '</div></div>';
+      }).join('') + '</div></details>';
+  }
+
   // Locker writes in the last 24 h from the two lanes that record them per day.
   function written24(cp, fl) {
     var a = cp && cp.locker_written_24h != null ? Number(cp.locker_written_24h) : null;
@@ -189,8 +288,8 @@
     return n((a || 0) + (b || 0)) + (fl && fl.locker_promoted_24h_capped ? '+' : '');
   }
 
-  /** The card's HTML for { summary, voteActions?, vrHealth? }. Pure: no DOM, no network. */
-  function render(d, nowMs) {
+  /** The card's HTML for { summary, voteActions?, vrHealth?, crec? }. Pure: no DOM, no network. */
+  function render(d, nowMs, opts) {
     d = d || {};
     var s = d.summary;
     if (!s) return '<p class="text-sm text-steel-400">No summary loaded.</p>';
@@ -254,11 +353,13 @@
         : '<p class="text-xs text-green-200 flex gap-2 items-center"><span aria-hidden="true" style="width:8px;height:8px;border-radius:9999px;background:#22c55e;"></span>No failures or stale runs reported.</p>') +
       '<a href="#vr-health" class="inline-block mt-2 text-xs underline text-gold-300 hover:text-gold-200">Engine Health ↓</a></div></div>';
 
+    html += lifetimeBlock(lifetime(d, nowMs), opts && opts.lifetimeOpen);
+
     if (Array.isArray(s.notes) && s.notes.length) html += '<p class="mt-3 text-[11px] text-steel-500">' + s.notes.map(esc).join(' · ') + '</p>';
     return html;
   }
 
-  var api = { render: render, problems: problems, engineStatus: engineStatus, API: API, VOTE_API: VOTE_API, HEALTH_API: HEALTH_API, CREC_API: CREC_API };
+  var api = { render: render, problems: problems, engineStatus: engineStatus, lifetime: lifetime, API: API, VOTE_API: VOTE_API, HEALTH_API: HEALTH_API, CREC_API: CREC_API };
   if (root) root.pdxSystemSummary = api;
 
   var doc = typeof document !== 'undefined' ? document : null;
@@ -289,7 +390,8 @@
       var data = { summary: rs[0].v, voteActions: rs[1].ok ? rs[1].v : null, voteActionsError: rs[1].ok ? null : rs[1].e,
         vrHealth: rs[2].ok ? rs[2].v : null, vrHealthError: rs[2].ok ? null : rs[2].e,
         crec: rs[3].ok ? rs[3].v : null, crecError: rs[3].ok ? null : rs[3].e };
-      set(render(data));
+      var life = el('sys-lifetime');
+      set(render(data, undefined, { lifetimeOpen: !!(life && life.open) }));
       meta('Updated ' + new Date().toLocaleTimeString());
       return data;
     }).catch(function (err) { set('Could not load the system summary — ' + esc(err && err.message || err)); meta('Load failed'); return null; });

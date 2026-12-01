@@ -237,8 +237,9 @@ section("2 · the curator's tools are not on this document at all");
   let ADMIN_DOC = null;
   try { ADMIN_DOC = R("admin.html"); } catch (e) { /* reported below */ }
   must(ADMIN_DOC, "admin.html does not exist — the curator's tools were deleted rather than moved");
-  for (const marker of ["AI-Assisted Database Expansion", "Bulk Import",
-                        'id="politician-manager"', '<template id="pdx-admin-tools">',
+  // (The Bulk Import / Database Expansion tool was later removed from the room
+  // on purpose; test-admin-shell.mjs asserts it is gone.)
+  for (const marker of ['id="politician-manager"', '<template id="pdx-admin-tools">',
                         "var ADMIN_EMAILS"]) {
     has(ADMIN_DOC, marker, "admin.html does not carry the relocated tool — the move lost it");
   }

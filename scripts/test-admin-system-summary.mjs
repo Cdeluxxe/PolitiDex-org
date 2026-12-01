@@ -7,7 +7,9 @@
 //   · The card renders the key totals from fixture data, and Refresh reloads
 //     them (new fixture → new numbers on screen).
 //   · The card sits inside the admin template; the old Utah/Firestore stats are
-//     collapsed, not deleted; the admin page is not precached.
+//     and the bulk import section are gone; the admin page is not precached.
+//   · The "Since launch" block renders lifetime totals and one efficiency
+//     line per generator from fixture status data.
 //   node scripts/test-admin-system-summary.mjs   (no network, no database)
 import { readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -55,6 +57,7 @@ const ledger = { pids: {
   b: { topics: { cost_living: { url: 'https://b.example', at: H(5) } } },
 } };
 const cpRuns = [{ at: H(0.05), result: 'ok', list_source: 'blobs', blob_politicians: 7, pages_pulled: 1, locker_writes: 2, errors: [] }];
+const floorTotals = { remarks: 5400, matched: 5000, politicians: 410, record_days: 120 };
 const crec = { latest: { ranAt: H(1), scored: 20, clear: 6, promoted: 3 }, recentPromoted: [{ promotedAt: H(1) }, { promotedAt: H(3) }, { promotedAt: H(40) }] };
 
 await t('the builder computes roster, Locker, stance, lane and quality totals', () => {
@@ -73,6 +76,26 @@ await t('the builder computes roster, Locker, stance, lane and quality totals', 
   assert.equal(s.quality.pct_with_stance, 20);
   assert.equal(s.quality.pct_with_formal_record, 40);
   assert.deepEqual(s.quality.stale, []);
+});
+
+await t('the builder derives lifetime lane totals and recent-run efficiency from the same inputs', () => {
+  const runs = [
+    { at: H(0.05), result: 'ok', list_source: 'blobs', blob_politicians: 7, pages_pulled: 4, pages_failed: 0, locker_writes: 3 },
+    { at: H(0.15), result: 'partial', list_source: 'blobs', pages_pulled: 2, pages_failed: 1, locker_writes: 1 },
+    { at: H(0.25), result: 'failed', list_source: null, pages_pulled: 0, pages_failed: 2, locker_writes: 0 },
+  ];
+  const s = S.buildSystemSummary({ roster, ledger, cpRuns: runs, floorTotals, now: NOW });
+  // Lifetime: every pair on the ledger, not only the last 24 h.
+  assert.equal(s.campaign_pages.pages_pulled_total, 3);
+  assert.equal(s.campaign_pages.pages_scored_total, 2);
+  assert.equal(s.campaign_pages.locker_written_total, 7);
+  assert.equal(s.campaign_pages.pages_pulled_24h, 2); // unchanged
+  assert.deepEqual(s.campaign_pages.recent_runs, { runs: 3, ok: 1, partial: 1, failed: 1, pages_pulled: 6, pages_failed: 3, locker_writes: 4, oldest_at: H(0.25) });
+  assert.deepEqual(s.floor_remarks_totals, floorTotals);
+  // Missing inputs stay null rather than reading as zero.
+  const empty = S.buildSystemSummary({ roster, now: NOW });
+  assert.equal(empty.floor_remarks_totals, null);
+  assert.equal(empty.campaign_pages, null);
 });
 
 await t('missing inputs come back null, and old Locker counts are flagged stale', () => {
@@ -99,7 +122,7 @@ const deps = (over = {}) => ({
   rotationStore: memStore({ [BASELINE_CACHE_KEY]: baseline, [CAMPAIGN_PAGES_LEDGER_KEY]: ledger }),
   suggestionsStore: memStore({ [SUGGESTIONS_KEY]: { campaign_pages_runs: cpRuns } }),
   crecStore: memStore({ [SCORE_STATE_KEY]: crec }),
-  stances: async () => stances, formalPids: async () => formalPids, ...over,
+  stances: async () => stances, formalPids: async () => formalPids, floorTotals: async () => floorTotals, ...over,
 });
 const call = (tok, d = deps()) => api.handle(new Request('https://politidex.fyi/api/admin/system-summary', { headers: tok ? { authorization: `Bearer ${tok}` } : {} }), d);
 
@@ -113,6 +136,16 @@ await t('the API is curator-only and serves the summary', async () => {
   assert.equal(b.roster.total, 10);
   assert.equal(b.locker.total, 8);
   assert.equal(b.quality.campaign_pages_health.tone, 'green');
+});
+
+await t('the API carries the lifetime floor-remarks totals, and survives their failure', async () => {
+  const b = await (await call(token())).json();
+  assert.deepEqual(b.floor_remarks_totals, floorTotals);
+  assert.equal(b.campaign_pages.locker_written_total, 7);
+  const f = await (await call(token(), deps({ floorTotals: async () => { throw new Error('db down'); } }))).json();
+  assert.equal(f.floor_remarks_totals, null);
+  assert.equal(f.locker.total, 8);
+  assert.ok(f.notes.some((n) => /floor-remarks totals unavailable — db down/.test(n)));
 });
 
 await t('a failed database read leaves the rest of the summary standing', async () => {
@@ -180,6 +213,88 @@ await t('an empty or partial load degrades instead of throwing', () => {
   const html = card.render({ summary: S.buildSystemSummary({ roster, now: NOW }), voteActionsError: 'HTTP 500', vrHealthError: 'HTTP 500' }, NOW.getTime());
   assert.equal(valueOf(html, 'roster-total'), '10');
   assert.ok(html.includes('Engine health unavailable'));
+});
+
+// ── Since launch: lifetime totals + efficiency ──
+const lifeOf = (html, key) => { const m = html.match(new RegExp(`data-life="${key}">([^<]*)<`)); return m && m[1]; };
+const effOf = (html, key) => { const m = html.match(new RegExp(`data-life-eff="${key}">([^<]*)<`)); return m && m[1]; };
+const lifeFixture = () => {
+  const runs = [
+    { at: H(0.05), result: 'ok', list_source: 'blobs', blob_politicians: 7, pages_pulled: 4, locker_writes: 3 },
+    { at: H(0.15), result: 'ok', list_source: 'blobs', pages_pulled: 2, locker_writes: 1 },
+    { at: H(0.25), result: 'failed', list_source: null, pages_pulled: 0, locker_writes: 0 },
+  ];
+  return {
+    summary: S.buildSystemSummary({ roster, baseline, stances, formalPids, ledger, cpRuns: runs, crec, floorTotals, now: NOW }),
+    voteActions: { ...voteActions, votes: { ...voteActions.votes, votes: 652000 } },
+    vrHealth: { health: { ok: true, failures: [], lastSuccessfulRuns: {}, recentFailures: [
+      { job: 'vr-ingest-cron', firstDetectedAt: H(30) },
+      { job: 'vr-ingest-cron', firstDetectedAt: H(24 * 9) }, // older than a week
+      { job: 'exec-fr-cron', firstDetectedAt: H(2) },        // another job
+    ] } },
+    crec: { runs: [{ ranAt: H(0.2), errors: [], remarks_stored: 12 }, { ranAt: H(0.5), errors: [], remarks_stored: 6 }, { ranAt: H(0.8), errors: ['granule 404'], remarks_stored: 0 }],
+      scoring: { ranAt: H(0.1), scored: 12, clear: 4, promoted: 2, errors: 0, promoteErrors: 1 } },
+  };
+};
+
+await t('the card renders lifetime totals per generator from fixture status data', () => {
+  const { card } = mountCard({ current: {} });
+  const html = card.render(lifeFixture(), NOW.getTime());
+  assert.ok(html.includes('data-sys="lifetime"') && html.includes('Since launch'), 'no Since launch block');
+  assert.equal(card.lifetime(lifeFixture(), NOW.getTime()).map((r) => r.key).join(','), 'campaign,vr,floor,scoring');
+  // Campaign pages
+  assert.equal(lifeOf(html, 'cp-pages'), '3');
+  assert.equal(lifeOf(html, 'cp-scored'), '2');
+  assert.equal(lifeOf(html, 'cp-locker'), '7');
+  assert.equal(lifeOf(html, 'cp-politicians'), '2');
+  // Voting record & bills
+  assert.equal(lifeOf(html, 'vr-politicians'), '4');
+  assert.equal(lifeOf(html, 'vr-bills'), '812');
+  assert.equal(lifeOf(html, 'vr-rollcalls'), '1,460');
+  assert.equal(lifeOf(html, 'vr-votes'), '652,000');
+  // Floor remarks
+  assert.equal(lifeOf(html, 'floor-remarks'), '5,400');
+  assert.equal(lifeOf(html, 'floor-matched'), '5,000');
+  assert.equal(lifeOf(html, 'floor-politicians'), '410');
+  assert.equal(lifeOf(html, 'floor-days'), '120');
+  // Stance scoring & Locker
+  assert.equal(lifeOf(html, 'st-locker'), '8');
+  assert.equal(lifeOf(html, 'st-locker-politicians'), '2');
+  assert.equal(lifeOf(html, 'st-pairs'), '4');
+  assert.equal(lifeOf(html, 'st-politicians'), '2');
+});
+
+await t('each generator gets an efficiency line from fixture status data', () => {
+  const { card } = mountCard({ current: {} });
+  const html = card.render(lifeFixture(), NOW.getTime());
+  assert.equal(effOf(html, 'campaign'), '2 of 3 recent runs succeeded (67%) · 1 failed · 3 pages and 2 Locker writes per successful run');
+  assert.equal(effOf(html, 'vr'), '1 failure(s) in last 7 days · last run 12 roll call(s), 4,350 votes added');
+  assert.equal(effOf(html, 'floor'), '2 of 3 recent pulls clean (67%) · 9 remarks stored per clean pull');
+  assert.equal(effOf(html, 'scoring'), 'latest pass: 4 of 12 reads clear (33%) · 2 promoted · 1 error(s)');
+});
+
+await t('the lifetime block sits below the 24 h numbers, collapsed, and degrades without data', () => {
+  const { card } = mountCard({ current: {} });
+  const html = card.render(lifeFixture(), NOW.getTime());
+  const life = html.indexOf('data-sys="lifetime"');
+  for (const key of ['engines', 'roster-total', 'locker-24h', 'stance-24h', 'cp-pulled', 'vr-lastrun', 'problems']) {
+    const i = html.indexOf(`data-sys="${key}"`);
+    assert.ok(i >= 0 && i < life, `${key} is not above the lifetime block`);
+  }
+  assert.ok(/<details id="sys-lifetime"[^>]*>/.test(html) && !/<details id="sys-lifetime"[^>]*\bopen\b/.test(html), 'lifetime block is not collapsed by default');
+  assert.ok(/<details id="sys-lifetime"[^>]*\bopen\b/.test(card.render(lifeFixture(), NOW.getTime(), { lifetimeOpen: true })), 'open state not kept');
+  // A summary with nothing else loaded: dashes and honest "unavailable" lines, no throw.
+  const bare = card.render({ summary: S.buildSystemSummary({ roster, now: NOW }) }, NOW.getTime());
+  assert.equal(lifeOf(bare, 'floor-remarks'), '—');
+  assert.equal(lifeOf(bare, 'cp-pages'), '—');
+  assert.equal(effOf(bare, 'campaign'), 'no run summaries recorded');
+  assert.equal(effOf(bare, 'vr'), 'failure history unavailable');
+  assert.equal(effOf(bare, 'floor'), 'pull history unavailable');
+  assert.equal(effOf(bare, 'scoring'), 'scoring status unavailable');
+  // A full failure log all inside the week reads as "at least".
+  const d = lifeFixture();
+  d.vrHealth.health.recentFailures = Array.from({ length: 10 }, (_, i) => ({ job: 'vr-ingest-cron', firstDetectedAt: H(i + 1) }));
+  assert.match(effOf(card.render(d, NOW.getTime()), 'vr'), /^10\+ failure\(s\) in last 7 days/);
 });
 
 // ── Engines status indicator ──
@@ -264,17 +379,18 @@ await t('it loads on mount and Refresh updates the displayed numbers', async () 
   assert.ok(els['sys-summary'].innerHTML.includes('data-sys="engines"'), 'indicator missing after a load');
 });
 
-await t('the card is inside the admin template; old Utah stats are collapsed; no precache', () => {
+await t('the card is inside the admin template; the bulk import section is gone; no precache', () => {
   const html = readFileSync(path.join(root, 'admin.html'), 'utf8');
   const tpl = html.indexOf('<template id="pdx-admin-tools">'), end = html.indexOf('</template>', tpl);
   const box = html.indexOf('id="sys-summary"'), src = html.indexOf('src="/admin-system-summary.js"');
   assert.ok(tpl > 0 && box > tpl && box < end && src > tpl && src < end, 'card or script outside the admin template');
-  const det = html.indexOf('<details id="legacy-utah-stats"'), detEnd = html.indexOf('</details>', det);
-  assert.ok(det > box, 'the summary is not above the legacy stats');
-  for (const id of ['stats-utah-total', 'stats-total-all', 'stats-cat-federal-bar', 'stats-refresh-btn']) {
-    const i = html.indexOf(`id="${id}"`);
-    assert.ok(i > det && i < detEnd, `${id} is not inside the collapsed legacy block`);
+  // The legacy Utah stats lived inside the bulk import section and left with it:
+  // removed outright, not collapsed or hidden.
+  const markup = html.replace(/<!--[\s\S]*?-->/g, '');
+  for (const id of ['database-expansion', 'legacy-utah-stats', 'stats-utah-total', 'stats-refresh-btn', 'expansion-trigger-btn', 'expansion-paste-list', 'expansion-results-list']) {
+    assert.ok(!markup.includes(`id="${id}"`), `#${id} is still on the admin page`);
   }
+  assert.ok(!/Suggested Discoveries|Bulk Import Mode/.test(markup), 'bulk import copy is still on the admin page');
   const sw = readFileSync(path.join(root, 'sw.js'), 'utf8');
   assert.ok(!sw.includes('admin-system-summary.js') && !/['"]\/admin(\.html)?['"]/.test(sw));
   assert.equal(api.config.path, '/api/admin/system-summary');
