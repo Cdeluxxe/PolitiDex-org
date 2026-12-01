@@ -123,7 +123,18 @@ export function httpClient({ fetch: f = globalThis.fetch, now = Date.now, deadli
       if (res.status === 404) return null;
       if ((res.status === 429 || res.status >= 500) && attempt < retries) { await sleep(1000 * (attempt + 1)); continue; }
       if (!res.ok) throw new Error(`${redact(url)}: HTTP ${res.status}`);
-      const body = await res.text();
+      // The request's timeout signal also covers reading the body. A body cut
+      // off by it is the same slow read as a request that timed out: retry,
+      // then TimedOut (so a cosponsorship pass skips the member instead of
+      // failing outright, which the raw TimeoutError used to do).
+      let body;
+      try { body = await res.text(); }
+      catch (e) {
+        if (deadline - now() < 1500) throw new Deferred("slice budget spent");
+        if (attempt < retries) { await sleep(800 * (attempt + 1)); continue; }
+        if (e?.name === "TimeoutError" || e?.name === "AbortError") throw new TimedOut(`${redact(url)}: timed out`);
+        throw new Error(`${redact(url)}: network error`);
+      }
       if (text) return body;
       try { return JSON.parse(body); } catch { throw new Error(`${redact(url)}: answer is not JSON`); }
     }
