@@ -362,3 +362,236 @@ export function readOpenStatesPerson(text) {
   }
   return out;
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// FIRST-PERSON sources (the widened campaign-pages discovery lane)
+// ─────────────────────────────────────────────────────────────────────────────
+// Beyond their campaign site and its issues pages, the discovery job also
+// searches for the politician's OWN words elsewhere:
+//   official_site     their official government office site, or another page
+//                     of their own campaign site (not the home / issues pages
+//                     the campaign-pages lane already uses);
+//   press_release     a press release or official statement on their own site
+//                     or office site;
+//   floor_remarks     floor remarks or a recorded speech in their own words
+//                     (Congressional Record, their office's speech pages);
+//   social_post       a post on one of their own social accounts — the account
+//                     must be one their verified own site or official record
+//                     links (no account is taken on search alone);
+//   quoted_transcript a third-party page, kept only when it carries a clear,
+//                     attributable direct quote of them (or a transcript with
+//                     their speaking turns) and can be linked.
+// These are kept apart from `urls` (in `first_person` on the politician's
+// entry), so the resolver, the own-site match and the per-person cap of the
+// campaign pages are untouched. The Locker's ownership and citation rules
+// still decide, as for any page, what becomes evidence.
+
+export const MAX_FIRST_PERSON_PER_POLITICIAN = 5; // one of each kind
+export const FIRST_PERSON_KINDS = {
+  official_site: { gov: { tier: 2, type: "official government site (the politician's own)" }, own: { tier: 1, type: "campaign site page (the politician's own)" } },
+  press_release: { gov: { tier: 2, type: "official press release / statement (the politician's own)" }, own: { tier: 1, type: "official press release / statement (the politician's own)" } },
+  floor_remarks: { gov: { tier: 2, type: "official floor remarks / recorded speech (the politician's own words)" }, own: { tier: 1, type: "official recorded speech / remarks (the politician's own)" } },
+  social_post: { own: { tier: 1, type: "official social post (the politician's own)" } },
+  quoted_transcript: { third_party: { tier: 2, type: "direct quote / transcript of the politician (third-party page)" } },
+};
+// First-person kinds, in preference order (their own words first).
+export const FIRST_PERSON_ORDER = ["press_release", "floor_remarks", "official_site", "social_post", "quoted_transcript"];
+export const SOCIAL_POST_DOMAINS = ["x.com", "twitter.com", "facebook.com", "instagram.com", "threads.net", "bsky.app", "truthsocial.com"];
+
+/** The discovery queries for one identity (beyond the campaign-site search). */
+export function firstPersonQueries(id) {
+  const name = String(id?.name || "").replace(/["“”]/g, "").trim();
+  // A page is only kept when it mentions their office or state: without
+  // either on file, nothing these queries find could be checked.
+  if (!name || (!officeTerms(id) && !id?.state)) return [];
+  const office = String(id?.office || "").replace(/\bCandidate\b/gi, "").replace(/[()]/g, " ").replace(/\s+/g, " ").trim();
+  const state = STATE_NAME[id?.state] || "";
+  const q = (s) => s.replace(/\s+/g, " ").trim();
+  return [
+    { kind: "official_site", query: q(`"${name}" official ${office} website ${state}`) },
+    { kind: "press_release", query: q(`"${name}" press release statement ${office}`) },
+    { kind: "floor_remarks", query: q(`"${name}" floor remarks speech transcript`) },
+    { kind: "social_post", query: q(`"${name}" ${office} ${state}`), include_domains: SOCIAL_POST_DOMAINS },
+  ];
+}
+
+const PRESS_PATH = /press|news|statement|release|media-center|newsroom|op-?eds?\b|columns?\b|letters?\b|blog/i;
+const SPEECH_PATH = /floor|speech|remarks|transcript|testimony|-address\b/i;
+const ISSUES_PATH = /^\/(?:[a-z0-9-]+\/)?(?:issues?|priorities|platform|policy|policies|positions|plans?|agenda|vision|where-i-stand|stances?|on-the-issues|my-platform)\/?$/i;
+const isGovHost = (h) => GOV_HOST.test(h) || STATE_LEGIS_HOST.test(h) || MEMBER_OFFICE_HOST.test(h) || GENERAL_GOV.test(h) || /\.gov$|\.mil$|\.[a-z]{2}\.us$/.test(h) || /legislature|legis(?:lative)?\b|^leg\./.test(h);
+
+/** "x.com/handle/status/1" → { platform, handle, post: true }; a profile → post: false; else null. */
+export function socialRef(url) {
+  let u;
+  try { u = new URL(String(url || "")); } catch { return null; }
+  const h = hostOf(u.href).replace(/^(?:www|m|mobile)\./, "");
+  const p = u.pathname.split("/").filter(Boolean);
+  const hd = (s) => String(s || "").replace(/^@/, "").toLowerCase();
+  const bad = /^(?:home|search|explore|i|intent|share|hashtag|login|signup|settings|messages|notifications|watch|groups|events|pages|profile\.php|story\.php|permalink\.php|p|reel|reels|tv|stories)$/i;
+  if (h === "x.com" || h === "twitter.com") {
+    if (!p[0] || bad.test(p[0])) return null;
+    return { platform: "x", handle: hd(p[0]), post: p[1] === "status" && /^\d+$/.test(p[2] || "") };
+  }
+  if (h === "facebook.com" || h === "fb.com") {
+    if (!p[0] || bad.test(p[0])) return null;
+    return { platform: "facebook", handle: hd(p[0]), post: /^(?:posts|videos|photos)$/.test(p[1] || "") && !!p[2] };
+  }
+  if (h === "instagram.com") {
+    if (!p[0] || bad.test(p[0])) return null; // /p/<id> carries no account: cannot be tied to them
+    return { platform: "instagram", handle: hd(p[0]), post: (p[1] === "p" || p[1] === "reel") && !!p[2] };
+  }
+  if (h === "threads.net" || h === "threads.com") {
+    if (!/^@/.test(p[0] || "")) return null;
+    return { platform: "threads", handle: hd(p[0]), post: p[1] === "post" && !!p[2] };
+  }
+  if (h === "bsky.app") {
+    if (p[0] !== "profile" || !p[1]) return null;
+    return { platform: "bluesky", handle: hd(p[1]), post: p[2] === "post" && !!p[3] };
+  }
+  if (h === "truthsocial.com") {
+    if (!/^@/.test(p[0] || "")) return null;
+    return { platform: "truthsocial", handle: hd(p[0]), post: (p[1] === "posts" && /^\d+$/.test(p[2] || "")) || /^\d+$/.test(p[1] || "") };
+  }
+  return null;
+}
+export const socialKey = (r) => (r ? `${r.platform}:${r.handle}` : "");
+
+/** Their own social accounts linked on a verified page ("x:handle", …). */
+export function socialAccountLinks(facts) {
+  const out = [];
+  for (const l of facts?.links || []) {
+    const r = socialRef(l.href);
+    if (r && !r.post && r.handle && !out.includes(socialKey(r))) out.push(socialKey(r));
+  }
+  return out;
+}
+/** Their own social accounts on an Open States record (ids + links). */
+export function openStatesSocialAccounts(person) {
+  const out = new Set();
+  const ids = person?.ids || {};
+  const add = (platform, h) => { const v = String(h || "").replace(/^@/, "").trim().toLowerCase(); if (v && !/\s/.test(v)) out.add(`${platform}:${v}`); };
+  if (ids.twitter) add("x", ids.twitter);
+  if (ids.facebook) add("facebook", ids.facebook);
+  if (ids.instagram) add("instagram", ids.instagram);
+  for (const l of person?.links || []) { const r = socialRef(l.url); if (r && r.handle) out.add(socialKey(r)); }
+  return [...out];
+}
+
+/**
+ * What kind of first-person source is this URL for this identity, before any
+ * fetch? `accounts` = their verified social accounts ("x:handle"…);
+ * `ownHosts` = hosts of their verified own site.
+ * → { ok: true, first_person_kind, origin: "gov" | "own" | "third_party", needs_fetch, handle? } or { ok: false, why }.
+ */
+export function classifyFirstPerson(url, id, { accounts = [], ownHosts = [] } = {}) {
+  let u;
+  try { u = new URL(String(url || "")); } catch { return { ok: false, why: "not a URL" }; }
+  if (!/^https?:$/.test(u.protocol)) return { ok: false, why: "not a web address" };
+  if (!id?.name || nameTokens(id.name).length < 2) return { ok: false, why: "no usable name" };
+  const h = hostOf(u.href);
+  const p = u.pathname;
+  if (YT_HOST.test(h)) return { ok: false, why: "YouTube is handled by the video lane" };
+  if (SOCIAL.test(h) || /(?:^|\.)fb\.com$|(?:^|\.)threads\.com$/.test(h)) {
+    const r = socialRef(u.href);
+    if (!r) return { ok: false, why: `${h} address is not an account post` };
+    if (!r.post) return { ok: false, why: `${h} address is an account page, not a post` };
+    if (!accounts.includes(socialKey(r))) return { ok: false, why: `@${r.handle} on ${r.platform} is not an account their verified site or official record links` };
+    return { ok: true, first_person_kind: "social_post", origin: "own", needs_fetch: false, handle: socialKey(r) };
+  }
+  if (REFERENCE.test(h) || MORE_REFERENCE.test(h)) return { ok: false, why: `${h} is a reference / aggregator site` };
+  if (PLATFORM.test(h) || MORE_PLATFORM.test(h)) return { ok: false, why: `${h} is a shared platform` };
+  if (GUIDE.test(h) || GUIDE.test(p)) return { ok: false, why: `${u.href} is an election guide or endorsement list` };
+  if (/^\/(?:[a-z-]+\/)?(?:privacy(?:-policy)?|terms(?:-of-(?:use|service))?|contact(?:-us)?|donate|contribute|volunteer|shop|store|cart|checkout|login|sign-?up|subscribe|events?|calendar|press-kit|accessibility|sitemap)(?:\.html?)?\/?$/i.test(p)) return { ok: false, why: "a housekeeping page (privacy, contact, donate …)" };
+  const keys = directKeys(id.name);
+  const has = (s, list) => list.some((k) => k && s.includes(k));
+  const pathL = letters(decodeURIComponent(p));
+  if (isGovHost(h)) {
+    // A shared record page (a Congressional Record day, a chamber page) mixes
+    // speakers: only a page whose address names them is taken here (the
+    // floor-speech lane reads their own turns out of the Record).
+    if (!(has(letters(h), [...keys.sur, ...keys.full]) || has(pathL, [...keys.sur, ...keys.full]))) return { ok: false, why: `a government page (${h}) whose address does not name them` };
+    const kind = SPEECH_PATH.test(p) ? "floor_remarks" : PRESS_PATH.test(p) ? "press_release" : "official_site";
+    return { ok: true, first_person_kind: kind, origin: "gov", needs_fetch: true };
+  }
+  const own = ownHosts.map((x) => String(x).replace(/^www\./, "")).includes(h) || (() => { const c = classifyCandidate(u.href, id); return c.ok && c.source_class === "own_site"; })();
+  if (own) {
+    if (!p.replace(/\/+$/, "") || ISSUES_PATH.test(p)) return { ok: false, why: "their home / issues page — already in the campaign-pages lane" };
+    const kind = SPEECH_PATH.test(p) ? "floor_remarks" : PRESS_PATH.test(p) ? "press_release" : "official_site";
+    return { ok: true, first_person_kind: kind, origin: "own", needs_fetch: true };
+  }
+  if (!p.replace(/\/+$/, "")) return { ok: false, why: `${h} home page is not a first-person source` };
+  return { ok: true, first_person_kind: "quoted_transcript", origin: "third_party", needs_fetch: true };
+}
+
+const QUOTE_MIN = 40;
+const SAY = "(?:said|says|told|wrote|writes|stated|states|added|declared|explained|argued|noted|warned|tweeted|posted)";
+const TITLE = "(?:(?:U\\.?S\\.?|State)\\s+)?(?:Sen\\.|Senator|Rep\\.|Representative|Gov\\.|Governor|Lt\\.\\s+Gov\\.|Mayor|Del\\.|Delegate|Assemblymember|Assemblyman|Assemblywoman|Councilmember|Commissioner|Attorney General|Congressman|Congresswoman)";
+/**
+ * A clear direct quote attributed to them in this page text, or their speaking
+ * turns in a transcript. → { quote } | { transcript: true, turn } | null.
+ */
+export function attributedQuote(text, id, { head = "", url = "" } = {}) {
+  const t = fold(String(text || "")).replace(/\s+/g, " ");
+  const tk = nameTokens(id?.name);
+  if (tk.length < 2) return null;
+  const last = reEsc(tk.at(-1)).replace(/ /g, "[\\s-]+");
+  const who = `(?:${TITLE}\\s+)?(?:[A-Z][a-z'’.-]+\\s+){0,2}${last}`;
+  const Q = `[“"]([^”"]{${QUOTE_MIN},700})[”"]`;
+  const pats = [
+    new RegExp(`${Q},?\\s+(?:${who})\\s+${SAY}`, "i"),
+    new RegExp(`${Q},?\\s+${SAY}\\s+(?:${who})\\b`, "i"),
+    new RegExp(`\\b${who}\\s+${SAY}(?:\\s+[^,.“"]{0,40})?[,:]?\\s+${Q}`, "i"),
+  ];
+  for (const re of pats) { const m = re.exec(t); if (m) return { quote: m[1].trim() }; }
+  if (/transcript/i.test(`${head} ${url}`)) {
+    const m = new RegExp(`(?:^|[\\s.])(?:${TITLE}\\s+)?(?:[A-Z][A-Za-z'’.-]+\\s+)?${last.toUpperCase()}\\s*:\\s+([^:]{${QUOTE_MIN},400})`).exec(t)
+      || new RegExp(`(?:^|[\\s.])(?:${TITLE}\\s+)${last}\\s*:\\s+([^:]{${QUOTE_MIN},400})`, "i").exec(t);
+    if (m) return { transcript: true, turn: m[1].trim().slice(0, 300) };
+  }
+  return null;
+}
+
+/**
+ * Accept or refuse a fetched first-person page. `cand` = classifyFirstPerson
+ * result. A page must answer 200 with HTML, name them in full, mention their
+ * office or state; a third-party page must also carry a clear attributable
+ * direct quote of them (or a transcript with their turns).
+ * → { ok: true, reasons, quote? } or { ok: false, why }.
+ */
+export function verifyFirstPerson(facts, res, id, cand, ctx = {}) {
+  if (!res || Number(res.status) !== 200) return { ok: false, why: `HTTP ${res?.status ?? "error"}` };
+  if (!/html/i.test(String(res.content_type || ""))) return { ok: false, why: `not an HTML page (${res.content_type || "?"})` };
+  const finalUrl = res.final_url || res.url;
+  const fin = classifyFirstPerson(finalUrl, id, ctx);
+  if (!fin.ok) return { ok: false, why: `redirects to ${finalUrl}: ${fin.why}` };
+  if (fin.origin !== cand.origin) return { ok: false, why: `redirects to ${finalUrl}, a different kind of page` };
+  const head = [facts.title, facts.og_title, facts.site_name, facts.h1].filter(Boolean).join(" · ");
+  if (PARKED.test(head) || PARKED.test(facts.text.slice(0, 3000)) || facts.text.length < 200) return { ok: false, why: "a parked, empty or unavailable page" };
+  const nre = fullNameRe(id.name);
+  const reasons = [];
+  if (namesIn(nre, head)) reasons.push(`names ${id.name} in its title / heading ("${head.slice(0, 90)}")`);
+  else if (namesIn(nre, facts.text)) reasons.push(`the page text names ${id.name}`);
+  else return { ok: false, why: `the page does not name ${id.name}` };
+  const blob = fold(`${head} ${facts.description} ${facts.text}`);
+  const office = officeTerms(id);
+  const officeHit = office ? office.exec(blob) : null;
+  const stateHit = mentionsState(blob, id.state);
+  if (!officeHit && !stateHit) return { ok: false, why: `the page mentions neither their office (${id.office}) nor ${STATE_NAME[id.state] || id.state || "their state"}` };
+  reasons.push(officeHit ? `mentions the office ("${officeHit[0]}")` : `mentions ${STATE_NAME[id.state] || id.state}`);
+  if (cand.origin !== "third_party") {
+    const other = otherNamed(head, ctx.others, id.politician_id);
+    if (other && !namesIn(nre, head)) return { ok: false, why: `the title names another politician (${other})` };
+    reasons.push(cand.origin === "gov" ? "an official government page whose address names them" : "a page on their verified own site");
+    return { ok: true, reasons };
+  }
+  const q = attributedQuote(facts.text, id, { head, url: finalUrl });
+  if (!q) return { ok: false, why: "a third-party page without a clear direct quote attributed to them" };
+  reasons.push(q.quote ? `carries a direct quote attributed to them ("${q.quote.slice(0, 80)}…")` : `a transcript with their speaking turns ("${q.turn.slice(0, 80)}…")`);
+  return { ok: true, reasons, quote: q.quote || q.turn };
+}
+
+/** The entry type + tier for an accepted first-person source. */
+export function firstPersonType(kind, origin) {
+  const k = FIRST_PERSON_KINDS[kind] || {};
+  return k[origin] || k.own || k.gov || k.third_party || { tier: 2, type: "first-person source" };
+}
