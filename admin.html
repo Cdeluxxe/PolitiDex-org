@@ -1064,6 +1064,15 @@ Maria Lopez" class="w-full bg-navy-950 border-2 border-blue-500/20 rounded-xl p-
         </div>
       </div>
 
+      <!-- Raw-ingest campaign-pages lane: list source (discovery Blobs or the
+           deploy-time fallback), last run, pages pulled, Locker writes and stances
+           promoted, with a green / yellow / red light. Read from
+           /api/admin/campaign-pages-health with the same curator login. -->
+      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 mb-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+        <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Campaign pages lane · raw-ingest</h4>
+        <div id="cp-health" class="text-sm text-steel-200 font-body">—</div>
+      </div>
+
       <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 mb-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
         <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Current failures</h4>
         <div id="vrh-failures" class="text-sm text-steel-200 font-body">—</div>
@@ -1090,6 +1099,7 @@ Maria Lopez" class="w-full bg-navy-950 border-2 border-blue-500/20 rounded-xl p-
     </div>
     <script src="/admin-vr-health.js"></script>
     <script src="/admin-crec-floor.js"></script>
+    <script src="/admin-campaign-pages-health.js"></script>
   </section>
 
   </template>

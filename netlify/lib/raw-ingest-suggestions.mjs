@@ -27,7 +27,9 @@
 // WHERE IT LIVES. One JSON document in Netlify Blobs (store
 // "raw-ingest-suggestions", key "suggestions.json"). A deployed function cannot
 // write files into the repo, so the "single JSON file" is this blob. Shape:
-//   { entries: [{ ts, type, details }], seen: { url, score, key }, fails, updated_at }
+//   { entries: [{ ts, type, details }], seen: { url, score, key }, fails, campaign_pages_runs, updated_at }
+// `campaign_pages_runs` is the campaign-pages lane's per-run health summary
+// (newest first, last few runs; campaign-pages-health.mjs) for /admin.
 // Entries are newest-last on disk. Each type has its own cap (TYPE_CAPS — the
 // oldest of that type dropped first), so one kind of entry cannot crowd out the
 // others; MAX_ENTRIES is the overall hard limit (oldest across all types).
@@ -35,6 +37,7 @@
 // re-suggesting the same thing each minute; each is capped too.
 
 import { RELATED_ISSUE_KEYS } from "./related-issue-keys.mjs";
+import { foldCampaignPagesRuns } from "./campaign-pages-health.mjs";
 
 export const SUGGESTIONS_STORE_NAME = "raw-ingest-suggestions";
 export const SUGGESTIONS_KEY = "suggestions.json";
@@ -48,7 +51,7 @@ export const FAIL_THRESHOLD = 3;
 export const SUGGESTION_TYPES = ["url", "score", "key", "fail"];
 
 export function emptyDoc() {
-  return { entries: [], seen: { url: {}, score: {}, key: {} }, fails: {}, updated_at: null };
+  return { entries: [], seen: { url: {}, score: {}, key: {} }, fails: {}, campaign_pages_runs: [], updated_at: null };
 }
 
 /** Whatever was stored → a well-formed doc (a missing or broken doc starts empty). */
@@ -59,6 +62,7 @@ export function normaliseDoc(doc) {
   for (const k of Object.keys(d.seen)) if (doc.seen?.[k] && typeof doc.seen[k] === "object") d.seen[k] = { ...doc.seen[k] };
   d.seen.score = scoreSeenByPair(d.seen.score);
   if (doc.fails && typeof doc.fails === "object") d.fails = { ...doc.fails };
+  if (Array.isArray(doc.campaign_pages_runs)) d.campaign_pages_runs = doc.campaign_pages_runs.filter((r) => r && typeof r === "object" && r.at);
   d.updated_at = doc.updated_at || null;
   return d;
 }
@@ -230,6 +234,9 @@ export function foldRun(doc, { lines = [], report = {}, now = new Date(), relate
   d.entries = pruneEntries(d.entries, { caps: typeCaps, max: maxEntries });
   for (const k of Object.keys(d.seen)) d.seen[k] = capMap(d.seen[k], MAX_SEEN);
   d.fails = capMap(d.fails, MAX_FAILS_TRACKED);
+  // Campaign-pages lane health for /admin (campaign-pages-health.mjs): a short
+  // summary of this run, read from the same lines + report. Display only.
+  d.campaign_pages_runs = foldCampaignPagesRuns(d.campaign_pages_runs, { lines, report, now });
   d.updated_at = ts;
   return { doc: d, added, held };
 }

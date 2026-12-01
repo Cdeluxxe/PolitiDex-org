@@ -325,7 +325,9 @@ t('no migration, no new function, and the worker precache list is untouched', ()
     // The scheduled OpenFEC engine and its table (Money at a glance).
     'netlify/functions/fec-engine-cron.mts',
     'netlify/database/migrations/20261219000000_create_pdx_fec_money_tables/migration.sql',
-    'netlify/database/migrations/20261219000000_create_pdx_fec_money_tables/snapshot.json'];
+    'netlify/database/migrations/20261219000000_create_pdx_fec_money_tables/snapshot.json',
+    // The curator-only campaign-pages lane health route for /admin (read-only).
+    'netlify/functions/campaign-pages-health-admin.mts'];
   if (added != null) assert.deepEqual(added.split('\n').filter((l) => /^(?:\?\?|A)/.test(l) && !LATER.some((f) => l.endsWith(' ' + f))), [], 'no new function or migration file');
   const sw = R('sw.js');
   for (const f of ['person-directional-keys.js', 'person-directional-keys-auto.json', 'person-directional-keys.json']) assert.ok(!sw.includes(`'/${f}'`), `${f} is not precached`);
