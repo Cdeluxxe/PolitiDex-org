@@ -95,7 +95,10 @@ await t('the run is unchanged: same report with or without the suggestions log, 
   const deps = { fetch: page(200, MULTI_HTML), store: memStore(), lockerStore: memStore(), now: NOW, discover: true, sources: core.SOURCES.filter((s) => s.url === CORNYN_URL) };
   const { value: a } = await quiet(() => cron.run({ ...deps, log: () => {} }));
   const broken = { async get() { throw new Error('boom'); }, async setJSON() { throw new Error('boom'); } };
-  const { value: b, lines } = await quiet(() => cron.scheduled({ ...deps, store: memStore(), lockerStore: memStore(), rotationStore: memStore(), rotate: false, suggestionsStore: broken, scope: [] }));
+  const { value: b, lines } = await quiet(() => cron.scheduled({ ...deps, store: memStore(), lockerStore: memStore(), rotationStore: memStore(), rotate: false, suggestionsStore: broken, scope: [],
+    // The discovered campaign pages lane writes Locker items on the scheduled
+    // path; run `a` has no lane, so it is off here too (this test is about the log).
+    campaignPages: false }));
   const ra = await a.json(), rb = await b.json();
   assert.equal(a.status, b.status);
   for (const k of ['ok', 'discovered', 'included', 'locker_writes', 'topics']) assert.deepEqual(rb[k], ra[k], `report.${k} unchanged`);
