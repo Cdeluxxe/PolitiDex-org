@@ -182,14 +182,76 @@ await t('an empty or partial load degrades instead of throwing', () => {
   assert.ok(html.includes('Engine health unavailable'));
 });
 
+// ── Engines status indicator ──
+const okVr = { health: { ok: true, failures: [], lastSuccessfulRuns: { 'vr-ingest-cron': { lastSuccessAt: H(3), lastRunAt: H(3) } } } };
+const okCrec = { runs: [{ ranAt: H(0.2), errors: [], remarks_stored: 12 }, { ranAt: H(0.5), errors: [], remarks_stored: 0 }], scoring: { ranAt: H(0.1), scored: 12, clear: 4, errors: 0, promoteErrors: 0 } };
+const greenData = () => JSON.parse(JSON.stringify({ summary: S.buildSystemSummary({ roster, cpRuns, now: NOW, cpHealth: { tone: 'green', label: 'Pulling from Blobs', reasons: [] } }), vrHealth: okVr, crec: okCrec }));
+const engineTone = (es, key) => es.engines.find((e) => e.key === key).tone;
+const es = (d) => mountCard({ current: {} }).card.engineStatus(d, NOW.getTime());
+
+await t('engines indicator: green when all four had a recent success', () => {
+  const r = es(greenData());
+  assert.equal(r.tone, 'green');
+  assert.equal(r.label, 'All engines running');
+  assert.equal(r.engines.map((e) => e.key).join(','), 'campaign,vr,floor,scoring');
+  assert.ok(r.engines.every((e) => e.tone === 'green'));
+});
+
+await t('engines indicator: yellow when one is stale, partial or missing a recent success', () => {
+  let d = greenData(); d.summary.quality.campaign_pages_health = { tone: 'yellow', label: 'Deploy-time fallback', reasons: ['fell back'] };
+  assert.equal(es(d).tone, 'yellow'); assert.equal(engineTone(es(d), 'campaign'), 'yellow');
+  d = greenData(); d.vrHealth.health.lastSuccessfulRuns['vr-ingest-cron'].lastRunAt = H(1);
+  assert.equal(es(d).tone, 'yellow'); assert.equal(engineTone(es(d), 'vr'), 'yellow');
+  d = greenData(); d.vrHealth.health.failures = [{ job: 'vr-ingest-cron', kind: 'run_missing', severity: 'error', since: H(40), message: 'late' }];
+  assert.equal(engineTone(es(d), 'vr'), 'yellow');
+  d = greenData(); d.crec.runs[0].ranAt = H(2); d.crec.runs[1].ranAt = H(2.3);
+  assert.equal(engineTone(es(d), 'floor'), 'yellow');
+  d = greenData(); d.crec.runs[0].errors = ['granule 404'];
+  assert.equal(engineTone(es(d), 'floor'), 'yellow');
+  d = greenData(); d.crec.scoring.ranAt = H(3);
+  assert.equal(engineTone(es(d), 'scoring'), 'yellow'); // remarks stored after the last pass
+  d = greenData(); delete d.crec;
+  assert.equal(es(d).tone, 'yellow'); // unreadable status is not a failure
+  assert.match(es(d).label, /2 engine\(s\) need a look/);
+});
+
+await t('engines indicator: red when one is failing or has no recorded run', () => {
+  let d = greenData(); d.summary.quality.campaign_pages_health = { tone: 'red', label: 'Run failed', reasons: ['the last run failed'] };
+  assert.equal(es(d).tone, 'red'); assert.equal(engineTone(es(d), 'campaign'), 'red');
+  d = greenData(); d.vrHealth.health.failures = [{ job: 'vr-ingest-cron', kind: 'run_failed', severity: 'error', message: 'threw' }];
+  assert.equal(engineTone(es(d), 'vr'), 'red');
+  d = greenData(); d.vrHealth.health.lastSuccessfulRuns = {};
+  assert.equal(engineTone(es(d), 'vr'), 'red');
+  d = greenData(); d.crec.runs = [];
+  assert.equal(engineTone(es(d), 'floor'), 'red');
+  d = greenData(); d.crec.scoring = null;
+  assert.equal(engineTone(es(d), 'scoring'), 'red');
+  d = greenData(); d.crec.scoring = { ranAt: H(0.1), scored: 0, errors: 3 };
+  assert.equal(engineTone(es(d), 'scoring'), 'red');
+  // red outranks yellow
+  d.summary.quality.campaign_pages_health = { tone: 'yellow', label: 'x', reasons: [] };
+  assert.equal(es(d).tone, 'red'); assert.match(es(d).label, /1 engine\(s\) failing/);
+});
+
+await t('the indicator renders at the top of the card with its tone', () => {
+  const { card } = mountCard({ current: {} });
+  const html = card.render(greenData(), NOW.getTime());
+  const at = html.indexOf('data-sys="engines"');
+  assert.ok(at >= 0 && at < html.indexOf('data-sys="roster-total"'), 'indicator is not above the totals');
+  assert.ok(html.includes('data-sys="engines" data-tone="green"'));
+  assert.equal(valueOf(html, 'engines'), 'All engines running');
+  const d = greenData(); d.crec.runs = [];
+  assert.ok(card.render(d, NOW.getTime()).includes('data-sys="engines" data-tone="red"'));
+});
+
 await t('it loads on mount and Refresh updates the displayed numbers', async () => {
-  const responses = { current: { [api.config.path]: summary, '/api/admin/vote-actions': voteActions, '/api/admin/vr-health': vrHealth } };
+  const responses = { current: { [api.config.path]: summary, '/api/admin/vote-actions': voteActions, '/api/admin/vr-health': vrHealth, '/api/admin/crec-floor': okCrec } };
   const { els, calls, card } = mountCard(responses);
   await card.load(); // the mount-time load is in flight too; this settles it
   await new Promise((r) => setTimeout(r, 0));
   assert.equal(valueOf(els['sys-summary'].innerHTML, 'roster-total'), '10');
   assert.ok(calls.every((c) => c.auth === 'Bearer tok'));
-  assert.deepEqual([...new Set(calls.map((c) => c.url))].sort(), ['/api/admin/system-summary', '/api/admin/vote-actions', '/api/admin/vr-health']);
+  assert.deepEqual([...new Set(calls.map((c) => c.url))].sort(), ['/api/admin/crec-floor', '/api/admin/system-summary', '/api/admin/vote-actions', '/api/admin/vr-health']);
   // New data on the server, then the button.
   const bigger = S.buildSystemSummary({ roster: [...roster, { politician_id: 'k' }, { politician_id: 'l' }], baseline, stances, formalPids, ledger, cpRuns, crec, now: NOW });
   responses.current[api.config.path] = bigger;
@@ -199,6 +261,7 @@ await t('it loads on mount and Refresh updates the displayed numbers', async () 
   assert.ok(calls.length > before, 'Refresh did not fetch');
   assert.equal(valueOf(els['sys-summary'].innerHTML, 'roster-total'), '12');
   assert.ok(/^Updated /.test(els['sys-summary-meta'].textContent));
+  assert.ok(els['sys-summary'].innerHTML.includes('data-sys="engines"'), 'indicator missing after a load');
 });
 
 await t('the card is inside the admin template; old Utah stats are collapsed; no precache', () => {

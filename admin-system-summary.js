@@ -7,6 +7,7 @@
                                  campaign-pages lane, floor-remarks scoring
      /api/admin/vote-actions     bills / roll calls and the last ingest run
      /api/admin/vr-health        current generator failures and stale runs
+     /api/admin/crec-floor       floor-remarks pulls and the stance-scoring pass
    The last two are optional: if one fails, the rest of the card still shows.
    Display only: it never triggers a run, a scoring pass or a write.
    ───────────────────────────────────────────────────────────────────────────── */
@@ -14,6 +15,11 @@
   var API = '/api/admin/system-summary';
   var VOTE_API = '/api/admin/vote-actions';
   var HEALTH_API = '/api/admin/vr-health';
+  var CREC_API = '/api/admin/crec-floor';
+  // Normal windows for the 20-minute floor-remarks jobs: three missed runs.
+  var CREC_PULL_WINDOW_MS = 60 * 60000;
+  var SCORE_LAG_MS = 60 * 60000;
+  var RANK = { green: 0, yellow: 1, red: 2 };
   var TONE = {
     green: { dot: '#22c55e', text: 'text-green-200' },
     yellow: { dot: '#eab308', text: 'text-gold-300' },
@@ -58,6 +64,98 @@
   }
   function unavailable() { return '<span class="text-steel-500 text-sm">unavailable</span>'; }
 
+  // ── Engines status ───────────────────────────────────────────────────────
+  // One badge over four generators, from the status the Engine Health block
+  // already reads (no new checks):
+  //   campaign pages   the lane's own green / yellow / red (campaign-pages health)
+  //   voting record    vr-health failures for the ingest job + last successful run
+  //   floor remarks    the latest Congressional Record pulls (crec-floor runs)
+  //   stance scoring   the latest floor-remarks scoring + promotion pass
+  // Green: all four had a recent success. Yellow: something stale, partial or
+  // missing a recent success (or its status could not be read). Red: failing
+  // or no recorded run.
+  function worst(a, b) { return RANK[b] > RANK[a] ? b : a; }
+  function engineStatus(d, nowMs) {
+    d = d || {};
+    nowMs = nowMs || Date.now();
+    var engines = [];
+    var add = function (key, label, tone, reason) { engines.push({ key: key, label: label, tone: tone, reason: reason || '' }); };
+    var age = function (iso) { var t = new Date(iso || '').getTime(); return isNaN(t) ? Infinity : nowMs - t; };
+
+    // Campaign-pages lane
+    var cp = d.summary && d.summary.quality ? d.summary.quality.campaign_pages_health : null;
+    if (cp && TONE[cp.tone]) add('campaign', 'Campaign pages', cp.tone, cp.tone === 'green' ? cp.label : (cp.reasons && cp.reasons[0]) || cp.label);
+    else add('campaign', 'Campaign pages', d.summary ? 'red' : 'yellow', d.summary ? 'no lane run recorded' : 'status unavailable');
+
+    // Voting-record ingest
+    var h = d.vrHealth && d.vrHealth.health;
+    if (!h) add('vr', 'Voting record', 'yellow', 'engine health unavailable');
+    else {
+      var tone = 'green', why = '';
+      var fs = (Array.isArray(h.failures) ? h.failures : []).filter(function (f) { return f && /^vr-ingest/.test(String(f.job || '')); });
+      fs.forEach(function (f) {
+        // run_missing with a `since` is a late run (stale); without one, none was ever recorded.
+        var t = f.kind === 'run_missing' ? (f.since ? 'yellow' : 'red') : f.severity === 'warning' ? 'yellow' : 'red';
+        if (RANK[t] > RANK[tone] || !why) why = f.message || f.kind || 'failure';
+        tone = worst(tone, t);
+      });
+      var r = (h.lastSuccessfulRuns || {})['vr-ingest-cron'] || {};
+      if (!r.lastSuccessAt && !r.lastRunAt) { tone = 'red'; why = why || 'no ingest run recorded'; }
+      else if (!r.lastSuccessAt) { tone = worst(tone, 'red'); why = why || 'no successful ingest run recorded'; }
+      else if (r.lastRunAt && r.lastRunAt > r.lastSuccessAt) { tone = worst(tone, 'yellow'); why = why || 'most recent run did not succeed'; }
+      add('vr', 'Voting record', tone, why || 'last success ' + new Date(r.lastSuccessAt).toLocaleString());
+    }
+
+    // Floor remarks pull + stance scoring (both from /api/admin/crec-floor)
+    var c = d.crec;
+    if (!c) {
+      add('floor', 'Floor remarks', 'yellow', 'status unavailable');
+      add('scoring', 'Stance scoring', 'yellow', 'status unavailable');
+    } else {
+      var runs = Array.isArray(c.runs) ? c.runs : [];
+      var last = runs[0];
+      var errd = function (x) { return x && Array.isArray(x.errors) && x.errors.length > 0; };
+      if (!last) add('floor', 'Floor remarks', 'red', 'no pull recorded');
+      else if (runs.slice(0, 3).length >= 3 && runs.slice(0, 3).every(errd)) add('floor', 'Floor remarks', 'red', 'last 3 pulls had errors');
+      else if (errd(last)) add('floor', 'Floor remarks', 'yellow', 'latest pull had errors (partial)');
+      else if (age(last.ranAt) > CREC_PULL_WINDOW_MS) add('floor', 'Floor remarks', 'yellow', 'last pull ' + Math.round(age(last.ranAt) / 60000) + ' min ago (runs every 20 min)');
+      else add('floor', 'Floor remarks', 'green', 'pulled ' + Math.round(age(last.ranAt) / 60000) + ' min ago');
+
+      var sc = c.scoring;
+      if (!sc) add('scoring', 'Stance scoring', 'red', 'no scoring pass recorded');
+      else if (Number(sc.errors) > 0 && !(Number(sc.scored) > 0)) add('scoring', 'Stance scoring', 'red', 'latest pass failed (' + sc.errors + ' error(s), nothing scored)');
+      else if (Number(sc.errors) > 0 || Number(sc.promoteErrors) > 0) add('scoring', 'Stance scoring', 'yellow', 'latest pass had ' + (Number(sc.errors) || 0) + ' scorer / ' + (Number(sc.promoteErrors) || 0) + ' promotion error(s)');
+      else {
+        // The pass records a time only when it had remarks to read, so it is
+        // behind only when a pull stored remarks well after it.
+        var scT = new Date(sc.ranAt || '').getTime();
+        var behind = runs.some(function (x) { return Number(x && x.remarks_stored) > 0 && new Date(x.ranAt).getTime() - (isNaN(scT) ? 0 : scT) > SCORE_LAG_MS; });
+        if (behind) add('scoring', 'Stance scoring', 'yellow', 'new floor remarks stored since the last scoring pass');
+        else add('scoring', 'Stance scoring', 'green', sc.ranAt ? 'last pass ' + new Date(sc.ranAt).toLocaleString() : 'up to date');
+      }
+    }
+
+    var tone = engines.reduce(function (t, e) { return worst(t, e.tone); }, 'green');
+    var bad = engines.filter(function (e) { return e.tone !== 'green'; }).length;
+    var label = tone === 'green' ? 'All engines running' : tone === 'yellow' ? bad + ' engine(s) need a look' : engines.filter(function (e) { return e.tone === 'red'; }).length + ' engine(s) failing';
+    return { tone: tone, label: label, engines: engines };
+  }
+
+  function engineBadge(es) {
+    var t = TONE[es.tone];
+    return '<div class="flex flex-wrap items-center gap-2 mb-4 bg-navy-900/60 border border-white/5 rounded-lg px-3 py-2" data-sys="engines" data-tone="' + esc(es.tone) + '">' +
+      '<span class="flex items-center gap-2 font-condensed text-xs font-700 tracking-widest uppercase ' + t.text + '">' +
+      '<span aria-hidden="true" style="width:10px;height:10px;border-radius:9999px;background:' + t.dot + ';box-shadow:0 0 8px ' + t.dot + ';"></span>' +
+      '<span data-sys-value>' + esc(es.label) + '</span></span>' +
+      es.engines.map(function (e) {
+        var et = TONE[e.tone];
+        return '<span class="flex items-center gap-1 text-[11px] text-steel-300" data-engine="' + esc(e.key) + '" data-tone="' + esc(e.tone) + '" title="' + esc(e.reason) + '">' +
+          '<span aria-hidden="true" style="width:7px;height:7px;border-radius:9999px;background:' + et.dot + ';"></span>' + esc(e.label) +
+          '<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;"> — ' + esc(e.tone) + (e.reason ? ': ' + esc(e.reason) : '') + '</span></span>';
+      }).join('') +
+      '<a href="#vr-health" class="text-[11px] underline text-gold-300 hover:text-gold-200 ml-auto">Engine Health ↓</a></div>';
+  }
+
   /** Generator problems: failures from vr-health, a red / yellow campaign lane, a failed vote-actions run, stale counts. */
   function problems(d) {
     var out = [];
@@ -101,7 +199,7 @@
     var total = r.total;
     var of = function (x) { return x == null ? '' : 'of ' + n(total) + ' · ' + pctText(total ? Math.round(x / total * 1000) / 10 : null); };
 
-    var html = '';
+    var html = engineBadge(engineStatus(d, nowMs));
     html += group('Politicians · roster', [
       tile('On the roster', n(total), 'full raw-ingest roster', 'roster-total'),
       tile('With a stated position', r.with_stance == null ? unavailable() : n(r.with_stance), of(r.with_stance), 'roster-stance'),
@@ -160,7 +258,7 @@
     return html;
   }
 
-  var api = { render: render, problems: problems, API: API, VOTE_API: VOTE_API, HEALTH_API: HEALTH_API };
+  var api = { render: render, problems: problems, engineStatus: engineStatus, API: API, VOTE_API: VOTE_API, HEALTH_API: HEALTH_API, CREC_API: CREC_API };
   if (root) root.pdxSystemSummary = api;
 
   var doc = typeof document !== 'undefined' ? document : null;
@@ -184,12 +282,13 @@
     };
     var settle = function (p) { return p.then(function (v) { return { ok: true, v: v }; }, function (e) { return { ok: false, e: (e && e.message) || String(e) }; }); };
     return Promise.resolve(user.getIdToken()).then(function (token) {
-      return Promise.all([settle(get(API, token)), settle(get(VOTE_API, token)), settle(get(HEALTH_API, token))]);
+      return Promise.all([settle(get(API, token)), settle(get(VOTE_API, token)), settle(get(HEALTH_API, token)), settle(get(CREC_API, token))]);
     }).then(function (rs) {
       if (mine !== seq) return null; // a newer refresh is in flight
       if (!rs[0].ok) { set('Could not load the system summary — ' + esc(rs[0].e)); meta('Load failed'); return null; }
       var data = { summary: rs[0].v, voteActions: rs[1].ok ? rs[1].v : null, voteActionsError: rs[1].ok ? null : rs[1].e,
-        vrHealth: rs[2].ok ? rs[2].v : null, vrHealthError: rs[2].ok ? null : rs[2].e };
+        vrHealth: rs[2].ok ? rs[2].v : null, vrHealthError: rs[2].ok ? null : rs[2].e,
+        crec: rs[3].ok ? rs[3].v : null, crecError: rs[3].ok ? null : rs[3].e };
       set(render(data));
       meta('Updated ' + new Date().toLocaleTimeString());
       return data;
