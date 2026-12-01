@@ -37,7 +37,7 @@
 //   VR_INGEST_LIMIT        — roll calls per chamber per run (default 40)
 //   VR_AUTO_APPROVE=0      — turn automatic approval off (default ON: a proposal
 //                            at or above VR_AUTO_APPROVE_MIN_CONFIDENCE, default
-//                            80, is approved as 'auto'; below it waits for a human)
+//                            70, is approved as 'auto'; below it waits for a human)
 //
 // RECONCILE (no key needed). After the ingest, vr_member_votes rows that
 // disagree with pdx_vote_actions (the vote-actions cron's table, the source

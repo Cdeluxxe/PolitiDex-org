@@ -10,11 +10,13 @@
 //     machine approval made under a lower cutoff is therefore not derived.
 //
 // TUNING (no deploy of code needed, just an env var + redeploy):
-//   VR_AUTO_APPROVE_MIN_CONFIDENCE   default 80. Accepted range 50..100; anything
+//   VR_AUTO_APPROVE_MIN_CONFIDENCE   default 70. Accepted range 50..100; anything
 //                                    else (unset, not a number, out of range)
-//                                    falls back to 80. The floor of 50 keeps the
-//                                    summary-only (45) and keyword-only (35)
-//                                    readings permanently in human review.
+//                                    falls back to 70. The floor of 50 keeps
+//                                    keyword-only (35) and title+summary-combined
+//                                    (45) readings permanently in human review;
+//                                    weak summary readings are capped at 65, so
+//                                    they stay queued at the default.
 //   VR_AUTO_APPROVE=0                turn automatic approval off entirely (every
 //                                    proposal waits for a person). On by default.
 //
@@ -22,7 +24,7 @@
 // bundle small.
 
 export const AUTO_REVIEWER = "auto";
-export const DEFAULT_AUTO_APPROVE_MIN_CONFIDENCE = 80;
+export const DEFAULT_AUTO_APPROVE_MIN_CONFIDENCE = 70;
 export const AUTO_APPROVE_MIN_FLOOR = 50;
 
 type Env = Record<string, string | undefined>;

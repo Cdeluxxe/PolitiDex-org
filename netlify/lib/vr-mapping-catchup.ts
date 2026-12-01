@@ -25,7 +25,7 @@
 //      that the measure has no mapping row, validates every key against
 //      db/issue-keys.json and inserts ON CONFLICT DO NOTHING — so a curated or
 //      reviewed mapping is never overwritten. At or above the shared cutoff
-//      (vr-auto-approve.ts, default 80) a key is auto-approved; below it, it waits
+//      (vr-auto-approve.ts, default 70) a key is auto-approved; below it, it waits
 //      in the review queue for a person.
 //   4. FLAG every bill whose title is still a placeholder with no real title
 //      stored by vote-actions yet: `placeholderPending` in the run summary. These
