@@ -418,9 +418,40 @@
         <p class="text-steel-300 font-body max-w-2xl mx-auto leading-relaxed">
           Grow our transparent, non-partisan database. Leverage AI to discover missing legislators and 2026 candidates, and verify their profiles with one-click imports.
         </p>
+      </div>
+
+      <!-- ── System summary ─────────────────────────────────
+           A compact, live overview of the data the generators produce: roster
+           coverage, Evidence Locker, promoted stances, the campaign-pages lane,
+           voting record and bills, and quality signals. Filled by
+           /admin-system-summary.js from /api/admin/system-summary plus the
+           existing /api/admin/vote-actions and /api/admin/vr-health routes.
+           Display only. Loads when the tools mount; the button reloads it. -->
+      <div id="system-summary" class="bg-navy-800/80 border border-white/10 rounded-2xl p-4 md:p-6 mb-6" style="box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
+        <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
+          <div>
+            <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-300">System Summary</h4>
+            <div id="sys-summary-meta" class="font-condensed text-[10px] font-700 tracking-widest uppercase text-steel-500 mt-0.5">Loading…</div>
+          </div>
+          <button type="button" id="sys-summary-refresh"
+            class="inline-flex items-center gap-2 bg-navy-900/80 hover:bg-navy-700/80 border border-gold-500/30 hover:border-gold-400/60 text-gold-300 hover:text-gold-200 font-condensed text-xs font-700 tracking-widest uppercase px-3 py-1.5 rounded-full transition-all">
+            <span aria-hidden="true">🔄</span> <span>Refresh</span>
+          </button>
+        </div>
+        <div id="sys-summary" class="text-sm text-steel-200 font-body" aria-live="polite">—</div>
+        <script src="/admin-system-summary.js"></script>
+      </div>
+
+      <!-- ── Legacy Utah coverage (Firestore) ──────────────────
+           The older Utah-only Firestore counts and seat-coverage bars, kept for
+           the expansion tool (expansion-controller.js still fills these ids) but
+           collapsed so they no longer dominate the view. -->
+      <details id="legacy-utah-stats" class="bg-navy-900/40 border border-white/5 rounded-2xl px-4 py-3 mb-10">
+        <summary class="cursor-pointer font-condensed text-xs font-700 tracking-widest uppercase text-steel-400">Legacy · Utah Firestore coverage</summary>
+        <div class="pt-4">
         <!-- Refresh Stats: re-queries the live Firestore "politicians" collection on demand.
              The numbers below already load automatically from the database on page load. -->
-        <div class="mt-5">
+        <div class="mb-5 text-center">
           <button type="button" id="stats-refresh-btn" onclick="refreshDashboardStats()"
             class="inline-flex items-center gap-2 bg-navy-800/80 hover:bg-navy-700/80 border border-gold-500/30 hover:border-gold-400/60 text-gold-300 hover:text-gold-200 font-condensed text-xs font-700 tracking-widest uppercase px-4 py-2 rounded-full transition-all">
             <span aria-hidden="true">🔄</span>
@@ -428,8 +459,6 @@
           </button>
           <div id="stats-live-note" class="mt-2 font-condensed text-[10px] font-700 tracking-widest uppercase text-steel-500">Waiting for live Firestore counts...</div>
         </div>
-      </div>
-
       <!-- ── Stats Panel ───────────────────────────────────── -->
       <!-- Top row: headline totals -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
@@ -459,7 +488,7 @@
       </div>
 
       <!-- Expansion Coverage by category -->
-      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 md:p-7 mb-10 relative overflow-hidden" style="box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
+      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 md:p-7 relative overflow-hidden" style="box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
         <div class="flex items-center justify-between gap-3 flex-wrap mb-5">
           <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400">Expansion Coverage by Category</h4>
           <span class="font-condensed text-[10px] font-700 tracking-widest uppercase text-steel-400">Seats tracked / total seats</span>
@@ -540,6 +569,8 @@
           <span class="text-steel-400 font-semibold">How to read these:</span> Federal, statewide, and legislative targets are Utah's actual seat counts (4 U.S. House + 2 Senate, 5 statewide offices, 29 Senate and 75 House districts). <span class="text-steel-400">Local &amp; county</span> and <span class="text-steel-400">2026 candidate</span> targets are working estimates — there's no single official roster for them — so those bars show momentum toward a goal we keep expanding, not a finished count.
         </p>
       </div>
+        </div>
+      </details>
 
       <!-- ── Interactive Expansion Tool Workspace ────────────── -->
       <div class="bg-navy-800/60 border-2 border-white/10 rounded-3xl p-6 md:p-8" style="box-shadow: 0 12px 40px rgba(0,0,0,0.5);">
