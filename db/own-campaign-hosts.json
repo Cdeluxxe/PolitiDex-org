@@ -1,0 +1,21 @@
+{
+ "_note": "Hand-maintained. Campaign hosts confirmed as a politician's OWN site when the address itself does not name them, so recognizeDirect() (netlify/lib/raw-ingest-resolve.mjs) cannot tell. Read by scripts/build-raw-ingest-direct-cited-2026-11.mjs: a page the curated data ALREADY cites for this politician on a listed host is kept in db/raw-ingest-direct-cited-2026-11.json, which is what page-ownership.mjs citedOnlyFor() trusts. A listed host cited for any other politician is still a shared host and never trusted. Adds no URL and changes no Locker write rule. Add a host only after checking the live site identifies the politician (record what was seen in `evidence`).",
+ "hosts": {
+  "vinny_spotleson": [
+   {
+    "host": "winwithvin.org",
+    "office": "Nevada State Assembly, District 41 (elected Nov. 3, 2026)",
+    "evidence": "https://winwithvin.org/issues/ page title \"Issues — Vinny Spotleson for Assembly District 41\"; cited for him in politician-stances.js and db/newly-elected-state-legislative-gap-fill-2026-11.json",
+    "checked": "2026-12-01"
+   }
+  ],
+  "william_lawrence": [
+   {
+    "host": "wewill2026.com",
+    "office": "U.S. House, Michigan 7th (elected Nov. 3, 2026)",
+    "evidence": "https://wewill2026.com/ page title \"William Lawrence for Congress | Michigan’s 7th District\"; /platform/ titled \"Platform | William Lawrence for Congress, Michigan’s 7th\"; cited for him in politician-stances.js",
+    "checked": "2026-12-01"
+   }
+  ]
+ }
+}

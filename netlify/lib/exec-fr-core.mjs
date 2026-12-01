@@ -34,7 +34,11 @@ export const PRESIDENT_SLUGS = {
 };
 
 export const FR_FIELDS = [
-  "document_number", "title", "type", "subtype", "presidential_document_type",
+  // No "presidential_document_type" here: the API answers HTTP 400 ("field
+  // 'presidential_document_type' not valid") when it is requested as a field.
+  // It is still a valid search condition (buildListUrl), and docSubtype reads
+  // `subtype` ("Executive Order" / "Proclamation") instead.
+  "document_number", "title", "type", "subtype",
   "executive_order_number", "proclamation_number", "presidential_document_number",
   "signing_date", "publication_date", "citation", "volume", "start_page",
   "html_url", "pdf_url", "raw_text_url", "full_text_xml_url", "json_url",

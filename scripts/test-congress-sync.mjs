@@ -458,6 +458,19 @@ section("5 · live reader");
   ok(!/congress-sync/.test(R("netlify/functions/committee-page.mts")), "the committee page stays on the committed file (it matches the sitemap)");
 }
 
+// A timeout while reading the BODY (the request's signal covers it) is a slow
+// read, not a failed pass: retried, then TimedOut — as on 2026-11-30, when one
+// member's body timeout dropped the whole co-sponsorship pass.
+{
+  let calls = 0;
+  const bodyTimeout = async () => { calls++; return { ok: true, status: 200, text: async () => { const e = new Error("The operation was aborted due to timeout"); e.name = "TimeoutError"; throw e; } }; };
+  const get = C.httpClient({ fetch: bodyTimeout, deadline: Date.now() + 60_000, retries: 1 });
+  let err = null;
+  try { await get("https://api.congress.gov/v3/member/K000391/cosponsored-legislation"); } catch (e) { err = e; }
+  ok(err instanceof C.TimedOut, "a body-read timeout becomes TimedOut (the member is skipped, the pass kept)");
+  eq(calls, 2, "a body-read timeout is retried first");
+}
+
 // ── 6 · the sync script ─────────────────────────────────────────────────────
 section("6 · sync script");
 {
