@@ -240,8 +240,10 @@ await t("discovery does not run during the live cron pull", () => {
   }
   // The rules module and the resolver step are pure.
   for (const f of ["netlify/lib/raw-ingest-discovery.mjs", "netlify/lib/raw-ingest-resolve.mjs"]) assert.doesNotMatch(fs.readFileSync(path.join(root, f), "utf8"), /\bfetch\(/, `${f} fetches nothing`);
-  // The job itself is the only place that searches, and it refuses to run from the cron's modules.
-  assert.match(fs.readFileSync(path.join(root, "scripts/discover-raw-ingest-sources-2026-11.mjs"), "utf8"), /api\.tavily\.com/);
+  // The job itself is the only place that searches (its shared run module, used by
+  // the offline script and the scheduled discovery run), never the raw-ingest cron's modules.
+  assert.match(fs.readFileSync(path.join(root, "netlify/lib/campaign-site-discovery-run.mjs"), "utf8"), /api\.tavily\.com/);
+  assert.ok(!files.includes("netlify/lib/campaign-site-discovery-run.mjs"));
 });
 
 await t("scoring and Evidence Locker code do not reference the new step", () => {

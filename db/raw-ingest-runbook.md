@@ -130,7 +130,9 @@ three steps in order:
    A row that needed a search it didn't get keeps its earlier entry.
 
    **Search budget** (`netlify/lib/discovery-search-budget.mjs`):
-   - **Monthly limit:** 2,500 Tavily searches per calendar month (UTC). The count is
+   - **Monthly limit:** 3,000 Tavily searches per calendar month (UTC), the account's
+     allowance. `TAVILY_MONTHLY_BUDGET` (a whole number from 1 to 10,000) overrides it;
+     any other value falls back to 3,000. The count is
      kept in Netlify Blobs, in store `discovery-search-budget` under key
      `searches/<YYYY-MM>.json`. A new month uses a new key, so it starts at 0.
    - **Before every call:** each search reserves a slot first, with a conditional
@@ -144,11 +146,36 @@ three steps in order:
    - **If the counter can't be reached:** without `NETLIFY_SITE_ID` and
      `NETLIFY_AUTH_TOKEN`, or if Blobs can't be read or written, searching is off.
    - **Raising or resetting it:**
-     - Set `PDX_DISCOVERY_MONTHLY_SEARCH_BUDGET` to raise or lower the limit.
+     - Set `TAVILY_MONTHLY_BUDGET` to raise or lower the limit (offline runs and the
+       site's functions each read it from their own environment).
      - `node scripts/discovery-search-budget.mjs` shows this month's count.
      - `--reset --month YYYY-MM --yes` clears a month's count.
      - `--set-used N --month YYYY-MM --yes` sets the count, for example to match
        Tavily's own figure.
+   - **Opening line:** every run logs, first, how many searches are left this month,
+     whether `TAVILY_API_KEY` is present, and whether the run goes ahead.
+
+   **Scheduled run** (`netlify/functions/discover-campaign-sites-cron.mts`, every 6 hours
+   at 00:00, 06:00, 12:00 and 18:00 UTC): keeps the job going until the month's budget is
+   used, then picks up again on the 1st, when the month's counter starts at 0.
+   - When nothing is left this month it logs `budget exhausted, skipping` and stops
+     without calling Tavily. Otherwise it starts the background function
+     `discover-campaign-sites-run`, which runs this same job logic
+     (`netlify/lib/campaign-site-discovery-run.mjs`) on the next 150 people with no
+     page. It may send up to 100 searches, or what is left of the month if that is less.
+   - People a scheduled run has finished checking are recorded and skipped next time.
+     Anyone deferred by the cap, the budget, a Tavily refusal or the 12-minute time
+     limit is not recorded, so a later run picks them up.
+     `DISCOVERY_CRON_INCLUDE_WITH_PAGES=1` brings people who already have a page back in.
+   - Results go to Netlify Blobs (store `discovery-results`, key `campaign-sites.json`),
+     merged the same way and replaced in one conditional write. The build step
+     `scripts/fold-campaign-site-discovery.mjs` folds them into
+     `db/raw-ingest-discovered-2026-11.json` and the `ftm-data.js` FEC money block before
+     the site is bundled, so new pages reach the rotation on the next deploy. The fold
+     only adds or refreshes entries and never removes one. If Blobs can't be read, the
+     committed files are used unchanged.
+   - Successful searches are kept in the Blobs store `discovery-search-cache`, shared with
+     offline runs, so a search is never paid for twice.
 
    Every candidate page is fetched and checked against `netlify/lib/raw-ingest-discovery.mjs`.
    It must name the politician in full and mention their office and state. It must not be
