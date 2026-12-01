@@ -26,11 +26,10 @@
 // that drive the stance-vs-record verdict, so they stay a CURATION step (the seed).
 // After each run, measures the run touched that have NO mapping row at all get
 // automatic PROPOSALS (netlify/lib/vr-issue-proposals.ts): low weight, rationale
-// "auto — review", review_status 'proposed', each with a 0..100 confidence. They
-// all wait in the manual queue — a confident one names its machine-suggested
-// direction in its rationale, labelled as automatic. Only with VR_AUTO_APPROVE=1
-// are those at or above the cutoff (60) auto-approved (reviewed_by 'auto',
-// rationale "auto-approved …"). Proposals never overwrite a curated
+// "auto — review", review_status 'proposed', each with a 0..100 confidence. Those
+// at or above the shared cutoff (default 80, VR_AUTO_APPROVE_MIN_CONFIDENCE) are
+// auto-approved (reviewed_by 'auto', rationale "auto-approved …") unless
+// VR_AUTO_APPROVE=0; everything below waits in the manual queue. Proposals never overwrite a curated
 // or reviewed mapping and are skipped by every public read until a reviewer
 // promotes them (POST /api/vr-ingest/proposals/:id/review), so the read path is
 // never polluted with an unreviewed verdict signal.
@@ -59,6 +58,7 @@ import issueSeedData from "../../db/vr-issue-seed.json" with { type: "json" };
 import measureIdentityData from "../../db/vr-measure-identity.json" with { type: "json" };
 import { writeMemberPack, resetMappingVersionMemo } from "./vr-pack.js";
 import { proposeIssuesForMeasures } from "./vr-issue-proposals-db.js";
+import { autoApproveEnabled } from "./vr-auto-approve.js";
 import { fetchSenateRollcalls } from "./vr-senate-source.js";
 import { readHouseMembers } from "./vr-house-members-source.js";
 import { RAW_VOTES_STORE_NAME, type RawStore } from "./vote-actions-core.js";
@@ -955,11 +955,12 @@ export async function ingestVotes(
   // voters join the pack refresh below because the mapping version moves.
   if (opts.proposeIssues !== false && touchedMeasures.size) {
     try {
-      // Machine-chosen directions are NOT auto-approved unless an operator opts in;
-      // otherwise confident proposals wait in the queue, labelled as automatic.
+      // High-confidence proposals (≥ the shared cutoff, default 80) are
+      // auto-approved unless VR_AUTO_APPROVE=0; everything below waits in the
+      // queue for a person. See vr-auto-approve.ts.
       const prop = await proposeIssuesForMeasures([...touchedMeasures], {
         refreshPacks: false,
-        autoApprove: process.env.VR_AUTO_APPROVE === "1",
+        autoApprove: autoApproveEnabled(),
       });
       report.issuesProposed = prop.proposalsWritten;
       report.issuesSuggested = prop.proposalsWritten;

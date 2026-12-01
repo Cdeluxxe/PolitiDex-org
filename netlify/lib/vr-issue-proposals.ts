@@ -26,13 +26,13 @@
 //      "yea_supports", so the guard has to be server-side and it is.
 //
 //   2b. SCORE (AND, ONLY WHEN ASKED, AUTO-APPROVE). Each proposed key gets a
-//      0..100 confidence (see "Confidence" below). Auto-approval is OPT-IN
-//      (`autoApprove: true`; the scheduled ingest passes it only when
-//      VR_AUTO_APPROVE=1). Without it every proposal stays 'proposed' for a
+//      0..100 confidence (see "Confidence" below). Auto-approval is a caller
+//      option (`autoApprove: true`); the scheduled ingest and the catch-up pass
+//      pass it unless VR_AUTO_APPROVE=0. Without it every proposal stays 'proposed' for a
 //      human, and a confident one carries its machine-suggested direction in its
 //      rationale, labelled as automatic (see suggestedRationale) — so a reviewer
 //      sees the suggestion, and nothing machine-chosen becomes verdict-bearing.
-//      With it, at or above AUTO_APPROVE_CUTOFF (60) — and only for a key in
+//      With it, at or above AUTO_APPROVE_CUTOFF (80 by default — see vr-auto-approve.ts) — and only for a key in
 //      db/issue-keys.json — the row is promoted at once through the same
 //      guarded proposed→reviewed transition a manual review uses, with
 //      reviewed_by 'auto', a rationale that starts "auto-approved", and the
@@ -58,6 +58,7 @@
 import { BILL_KEY_PATTERNS, MAPPED_KEYS, PATTERNS_VERSION } from "./bill-key-patterns.mjs";
 import { ISSUE_KEYS, suggestIssue } from "./vr-normalize.js";
 import { REVIEW_STATUS } from "./vr-review-status.js";
+import { AUTO_REVIEWER as SHARED_AUTO_REVIEWER, autoApproveMinConfidence } from "./vr-auto-approve.js";
 
 // ── Vocabulary ───────────────────────────────────────────────────────────────
 export const PROPOSAL_RATIONALE = "auto — review";
@@ -116,12 +117,18 @@ export type ProposalCandidate = {
 //                issue. Without a cue: 'yea_supports'. A strong match is
 //                auto-approved in whichever direction the rule picks; a weak match
 //                stays proposed either way, and a human sets the final direction.
-// Bands: high ≥ 80, medium 60–79, low < 60. High and medium (≥ AUTO_APPROVE_CUTOFF)
-// are auto-approved — review_status 'reviewed', reviewed_by 'auto' — and low stays
+// Bands: high ≥ 80, medium 60–79, low < 60. Scores ≥ AUTO_APPROVE_CUTOFF (80 by
+// default, so: high) are auto-approved — review_status 'reviewed', reviewed_by
+// 'auto' — and everything below it (medium and low, at the default) stays
 // 'proposed' with the "auto — review" rationale in the manual queue.
-export const AUTO_APPROVE_CUTOFF = 60;
+// The auto-approve cutoff is shared with the deriver (vr-auto-approve.ts):
+// default 80, tunable with VR_AUTO_APPROVE_MIN_CONFIDENCE (50..100). The band
+// labels below are fixed — high ≥ 80, medium 60–79, low < 60 — and only describe
+// the score; the cutoff alone decides what is promoted.
+export const AUTO_APPROVE_CUTOFF = autoApproveMinConfidence();
 export const HIGH_CONFIDENCE = 80;
-export const AUTO_REVIEWER = "auto";
+export const MEDIUM_CONFIDENCE = 60;
+export const AUTO_REVIEWER = SHARED_AUTO_REVIEWER;
 export const CONF = {
   titleMatch: 70,
   summaryMatch: 45,
@@ -137,7 +144,7 @@ export const REVERSAL_CUES =
   /\b(?:repeal\w*|rescind\w*|rescission\w*|disapprov\w*|nullif\w*|terminat\w*|prohibit\w*|ban|bans|banned|banning|restrict\w*|block\w*|defund\w*|roll(?:ing)?[- ]back|overturn\w*|eliminat\w*|limit|limits|limited|limiting|limitations?|freez\w*|deny\w*|denial|suspend\w*|suspension|withdraw\w*|revok\w*|revocation|exempt\w*|waiv\w+|delay\w*|cuts?|cutting|reduc\w+|proof of citizenship|voter id|concealed carry|reciprocity|deregulat\w*)\b/i;
 
 export function confidenceBand(c: number): "high" | "medium" | "low" {
-  return c >= HIGH_CONFIDENCE ? "high" : c >= AUTO_APPROVE_CUTOFF ? "medium" : "low";
+  return c >= HIGH_CONFIDENCE ? "high" : c >= MEDIUM_CONFIDENCE ? "medium" : "low";
 }
 
 const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)));
