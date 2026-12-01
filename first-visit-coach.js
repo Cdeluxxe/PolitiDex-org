@@ -1,11 +1,17 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    first-visit-coach.js — a delayed, skippable welcome popup for new readers
    ────────────────────────────────────────────────────────────────────────────
-   WHAT IT IS. One small popup, in plain language, for a reader who has never
-   been here: set your location, search anything and see what they said versus
-   how they voted, and what District Voice is (with one line saying it is open
-   for the seats PolitiDex already has, in every state). Three short points and three
-   clear buttons — "Set my location", "Got it", "Not now" — plus a close (×).
+   WHAT IT IS. One small popup for a reader who has never been here, laid out
+   like the first screen of a light game tutorial: four places to start, no
+   numbered steps, one short line each and direct jumps to tools that already
+   exist —
+     Join the people     (top right, where the site keeps its profile) your
+                         file at /me: a profile, your own stances to compare
+                         with politicians, and how you show up
+     Ballot and location "Set my location" (the finder) and the ballot workshop
+     Explore the record  politicians (the search), bills and stances
+     District Voice      the rooms for your seats, and the Community Exchange
+   plus "Got it", "Not now" and a close (×).
 
    WHEN IT APPEARS. Only for a first visit: no saved location
    (window._hasUserLocation, voter-hub-location.js's own answer — this file
@@ -33,7 +39,9 @@
    STYLING. The same deep-forest ground and ballot gold as the homepage's
    District Voice card (.pdxhv-* in index.html), under its own pdxfc- prefix
    because those rules are inline in index.html and absent from /voice and
-   /find. No new colors.
+   /find. No new colors, fonts or dependencies: emoji icons in gold rings (the
+   nav menu's own glyph style), a gold accent on the profile corner, and soft
+   motion that prefers-reduced-motion turns off.
 
    THE GUIDED PATH. A reader who wants help is walked from "I don't know where
    to start" to "I can see my seats and open a room", in the same popup:
@@ -70,7 +78,7 @@
   'use strict';
   if (window.PDXCoach) return;
 
-  var BUILD = 'v559';                  // logged, so DevTools shows which copy is running
+  var BUILD = 'v618';                  // logged, so DevTools shows which copy is running
   var KEY = 'pdx_coach_seen';          // localStorage: set once, when the popup closes
   var DELAY_MS = 9000;                 // after the page is parsed, so the hero is seen first
   var RETRY_MS = 2000;                 // another dialog is open: look again this soon
@@ -101,21 +109,12 @@
   // own meta carry the same sentence.
   var VOICE_LINE = 'Anyone can read a board. Only verified residents of that seat get a voice that counts.';
 
-  var POINTS = [
-    'Set your location so PolitiDex can show the people who already represent you.',
-    'Search any politician, bill, topic or claim and see what they said versus how they voted.',
-    'District Voice is the rooms for your seats.'
-  ];
-
-  // THE SCOPE, said once, under the District Voice point. Since v517 every
-  // existing board in every state takes a voice, so the old "Utah first, other
-  // states later" note is gone. This is the one line that replaced it, and it
-  // ends with VOICE_LINE's rule in the singular. The same line is on step 3
-  // and the end card, the path's two District Voice steps.
+  // THE SCOPE. Since v517 every existing board in every state takes a voice,
+  // so the old "Utah first, other states later" note is gone. This is the one
+  // line that replaced it, and it ends with VOICE_LINE's rule in the singular.
+  // It is on step 3 and the end card, the path's two District Voice steps; the
+  // v618 welcome keeps its District Voice section to one short line instead.
   var SCOPE_NOTE = 'District Voice is open for the seats PolitiDex already has. Anyone can read a board. Only a verified resident of that seat gets a voice that counts.';
-  // Inline as well as in the sheet below, so the line renders the same whether
-  // or not the injected rules arrived — a plain muted line, never hidden.
-  var SCOPE_STYLE = 'display:block;visibility:visible;opacity:1;margin-top:0.35rem;font-size:0.9rem;line-height:1.5;color:#9fb5a8;';
 
   function fn(v) { return typeof v === 'function'; }
 
@@ -232,42 +231,79 @@
     });
   }
 
-  // THE THREE STEP CARDS. Each point is a real link to a place that already
-  // exists, so it works with scripting off and with a middle-click:
-  //   1 loc     the finder, the same address as "Set my location"
-  //   2 search  the search box: the homepage's Eye in place, or the existing
-  //             Find the Record link (/#say-vs-do) from /voice and /find
-  //   3 voice   District Voice: /voice, or the homepage's District Voice card in
-  //             place, or the rooms in place on /voice itself
-  // The card the reader is about to tap — step 1, since the welcome only shows
-  // without a location — carries data-pdxfc-up for the accent.
-  function cardHref(i) {
-    if (i === 0) return finderHref();
-    if (i === 1) return page() === 'home' ? '#' + EYE_ID : EYE_HREF;
-    return ROOMS;
+  // THE GATEWAY. Four places to start, no numbers and no order — a reader
+  // picks one, the way a game's first screen offers a few doors:
+  //   join    top right, where the site keeps its profile: your file (/me),
+  //           where a reader sets their own stances and how they show up
+  //   ballot  the location finder (the same "Set my location" door the path
+  //           has always used) and the Your Ballot workshop
+  //   record  politicians (the homepage search in place, or /#say-vs-do),
+  //           bills (the Legislation library) and stances (/stances)
+  //   voice   District Voice (/voice, or the room in place) and the
+  //           Community Exchange (/community)
+  // Every jump is a real link to a place that already exists, so it works with
+  // scripting off and with a middle-click.
+  var PROFILE = '/me';
+  var BILLS = '/library?mode=legislation';
+  var STANCES = '/stances';
+  var COMMUNITY = '/community';
+  function searchHref() { return page() === 'home' ? '#' + EYE_ID : EYE_HREF; }
+
+  var ZONES = {
+    join:   { title: 'Join the people', icon: '🗂️',
+              line: 'Make a profile, set your stances to compare with politicians, and choose how you show up.' },
+    ballot: { title: 'Ballot and location', icon: '🗳️',
+              line: 'Set where you vote to see your seats, then build your ballot.' },
+    record: { title: 'Explore the record', icon: '🔎',
+              line: 'Dig into politicians, bills and stances: what they said versus how they voted.' },
+    voice:  { title: 'District Voice', icon: '💬',
+              line: 'Weigh in on the rooms for your seats and reach out to your community.' }
+  };
+  var ZONE_ORDER = ['join', 'ballot', 'record', 'voice'];
+
+  function jump(href, key, label, cls) {
+    return '<a class="' + (cls || 'pdxfc-jump') + '" href="' + esc(href) + '" data-pdxfc-jump="' + key + '">' + esc(label) + '</a>';
   }
-  var CARD_KEYS = ['loc', 'search', 'voice'];
+  function zoneHead(k) {
+    var z = ZONES[k];
+    return '<span class="pdxfc-ico" aria-hidden="true">' + z.icon + '</span>' +
+      '<h3 class="pdxfc-zt">' + esc(z.title) + '</h3>';
+  }
+  function zone(k, jumps) {
+    return '<section class="pdxfc-zone" data-pdxfc-zone="' + k + '" aria-label="' + esc(ZONES[k].title) + '">' +
+        '<div class="pdxfc-zh">' + zoneHead(k) + '</div>' +
+        '<p class="pdxfc-zl">' + esc(ZONES[k].line) + '</p>' +
+        '<div class="pdxfc-jumps">' + jumps + '</div>' +
+      '</section>';
+  }
 
   function html() {
-    return '<div class="pdxfc-card">' +
+    return '<div class="pdxfc-card pdxfc-gate">' +
         '<button type="button" class="pdxfc-x" data-pdxfc-act="skip" aria-label="Close">×</button>' +
-        '<p class="pdxfc-kick">Welcome to PolitiDex</p>' +
-        '<h2 class="pdxfc-title" id="' + TITLE_ID + '" tabindex="-1">Here’s how it works</h2>' +
-        '<ol class="pdxfc-points">' +
-          POINTS.map(function (p, i) {
-            return '<li class="pdxfc-point">' +
-              '<a class="pdxfc-step" href="' + esc(cardHref(i)) + '" data-pdxfc-card="' + CARD_KEYS[i] + '"' +
-                (i === 0 ? ' data-pdxfc-up="1"' : '') + '>' +
-              '<span class="pdxfc-n" aria-hidden="true">' + (i + 1) + '</span>' +
-              '<span class="pdxfc-body">' + esc(p) +
-              (i === POINTS.length - 1 ? '<span class="pdxfc-scope" data-pdxfc-scope="open" style="' + SCOPE_STYLE + '">' + esc(SCOPE_NOTE) + '</span>' : '') +
-              '</span>' +
-              '<span class="pdxfc-go" aria-hidden="true">›</span>' +
-              '</a></li>';
-          }).join('') +
-        '</ol>' +
+        '<div class="pdxfc-top">' +
+          '<div class="pdxfc-hello">' +
+            '<p class="pdxfc-kick">Welcome to PolitiDex</p>' +
+            '<h2 class="pdxfc-title" id="' + TITLE_ID + '" tabindex="-1">Pick a place to start</h2>' +
+          '</div>' +
+          '<section class="pdxfc-zone pdxfc-join" data-pdxfc-zone="join" aria-label="' + esc(ZONES.join.title) + '">' +
+            '<div class="pdxfc-zh">' + zoneHead('join') + '</div>' +
+            '<p class="pdxfc-zl">' + esc(ZONES.join.line) + '</p>' +
+            jump(PROFILE, 'profile', 'Start my profile', 'pdxfc-jump pdxfc-jump--gold') +
+          '</section>' +
+        '</div>' +
+        '<div class="pdxfc-zones">' +
+          zone('ballot',
+            '<a class="pdxfc-door" href="' + esc(finderHref()) + '" data-pdxfc-door="finder">Set my location</a>' +
+            jump(BALLOT, 'ballot', 'Build my ballot')) +
+          zone('record',
+            '<a class="pdxfc-jump" href="' + esc(searchHref()) + '" data-pdxfc-card="search">Politicians</a>' +
+            jump(BILLS, 'bills', 'Bills') +
+            jump(STANCES, 'stances', 'Stances')) +
+          zone('voice',
+            '<a class="pdxfc-jump" href="' + ROOMS + '" data-pdxfc-card="voice">Open District Voice</a>' +
+            jump(COMMUNITY, 'community', 'Community')) +
+        '</div>' +
         '<div class="pdxfc-acts">' +
-          '<a class="pdxfc-door" href="' + esc(finderHref()) + '" data-pdxfc-door="finder">Set my location</a>' +
           '<button type="button" class="pdxfc-next" data-pdxfc-act="finish">Got it</button>' +
           '<button type="button" class="pdxfc-skip" data-pdxfc-act="skip">Not now</button>' +
         '</div>' +
@@ -342,16 +378,6 @@
     '.pdxfc-x:hover,.pdxfc-x:focus-visible{color:#fff7dc;}',
     '.pdxfc-kick{margin:0 0 0.5rem;font:800 0.85rem/1 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#f5c842;}',
     '.pdxfc-title{margin:0 2rem 0.8rem 0;font:800 clamp(1.35rem,4vw,1.7rem)/1.15 \'Barlow Condensed\',\'Barlow\',sans-serif;color:#fff7dc;outline:none;}',
-    '.pdxfc-points{margin:0 0 1.15rem;padding:0;list-style:none;display:grid;gap:0.65rem;}',
-    '.pdxfc-point{margin:0;padding:0;}',
-    '.pdxfc-step{display:flex;gap:0.8rem;align-items:flex-start;min-height:44px;padding:0.8rem 0.85rem;border:1px solid rgba(255,255,255,0.1);border-radius:0.7rem;background:rgba(255,255,255,0.035);font:400 1rem/1.5 \'Barlow\',system-ui,sans-serif;color:#d8e8dc;text-decoration:none;cursor:pointer;transition:border-color 0.2s ease,background 0.2s ease,transform 0.2s ease;}',
-    '.pdxfc-step[data-pdxfc-up]{border-color:rgba(245,200,66,0.6);background:rgba(245,200,66,0.07);box-shadow:inset 3px 0 0 #f5c842;}',
-    '.pdxfc-step:hover,.pdxfc-step:focus-visible{border-color:rgba(245,200,66,0.85);background:rgba(245,200,66,0.1);transform:translateY(-1px);}',
-    '.pdxfc-step:focus-visible{outline:2px solid #fff7dc;outline-offset:2px;}',
-    '.pdxfc-n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;border-radius:999px;font:800 1.1rem/1 \'Barlow Condensed\',\'Barlow\',sans-serif;background:linear-gradient(135deg,#fad96a,#e6b800);color:#0a0f1e;}',
-    '.pdxfc-body{flex:1 1 auto;min-width:0;padding-top:0.2rem;}',
-    '.pdxfc-go{flex:none;align-self:center;font:700 1.4rem/1 \'Barlow\',system-ui,sans-serif;color:#f5c842;opacity:0.75;}',
-    '.pdxfc-scope{display:block !important;visibility:visible !important;opacity:1 !important;margin-top:0.35rem;font:400 0.9rem/1.5 \'Barlow\',system-ui,sans-serif;color:#9fb5a8;}',
     '.pdxfc-acts{display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem;}',
     '.pdxfc-door{display:inline-flex;align-items:center;min-height:44px;padding:0.55rem 1.15rem;border:1.5px solid rgba(245,200,66,0.9);border-radius:999px;font:700 1rem/1 \'Barlow\',system-ui,sans-serif;color:#0a0f1e;text-decoration:none;background:linear-gradient(135deg,#fad96a,#e6b800);cursor:pointer;transition:filter 0.2s ease;}',
     '.pdxfc-door:hover,.pdxfc-door:focus-visible{filter:brightness(1.06);}',
@@ -370,7 +396,39 @@
     '#' + NEXT_ID + ':hover,#' + NEXT_ID + ':focus-visible{border-color:rgba(245,200,66,0.9);}',
     '#' + NEXT_ID + ':focus-visible{outline:2px solid #fff7dc;outline-offset:3px;}',
     '@media (max-width:480px){#' + ROOT_ID + '{align-items:flex-end;padding:0.5rem;}}',
-    '@media (prefers-reduced-motion:reduce){.pdxfc-door,.pdxfc-step{transition:none;}.pdxfc-step:hover,.pdxfc-step:focus-visible{transform:none;}}',
+    // THE GATEWAY. The same forest ground and ballot gold as every other card
+    // here, a little wider so the four sections sit two by two. Soft motion
+    // only: the sections rise in one after another, the profile corner glows
+    // twice, and a jump lifts a pixel under the pointer. All of it stops under
+    // prefers-reduced-motion.
+    '.pdxfc-gate{max-width:40rem;padding:1.3rem 1.3rem 1.1rem;}',
+    '.pdxfc-gate .pdxfc-title{margin:0 0 0.4rem;}',
+    '.pdxfc-top{display:grid;grid-template-columns:1fr minmax(0,15.5rem);gap:0.9rem;align-items:start;margin-bottom:0.9rem;}',
+    '.pdxfc-hello{padding-top:0.2rem;}',
+    '.pdxfc-zone{position:relative;margin:0;padding:0.8rem 0.85rem 0.85rem;border:1px solid rgba(255,255,255,0.1);border-radius:0.75rem;background:rgba(255,255,255,0.035);transition:border-color 0.2s ease,background 0.2s ease;animation:pdxfc-rise 0.42s ease-out both;}',
+    '.pdxfc-zone:hover,.pdxfc-zone:focus-within{border-color:rgba(245,200,66,0.55);background:rgba(245,200,66,0.06);}',
+    '.pdxfc-join{margin-top:2.1rem;border-color:rgba(245,200,66,0.6);background:rgba(245,200,66,0.07);box-shadow:inset 3px 0 0 #f5c842;animation:pdxfc-rise 0.42s ease-out both,pdxfc-glow 2.4s ease-in-out 0.6s 2;}',
+    '.pdxfc-zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));gap:0.65rem;margin-bottom:1rem;}',
+    '.pdxfc-zones .pdxfc-zone:nth-child(1){animation-delay:0.08s;}',
+    '.pdxfc-zones .pdxfc-zone:nth-child(2){animation-delay:0.16s;}',
+    '.pdxfc-zones .pdxfc-zone:nth-child(3){animation-delay:0.24s;}',
+    '.pdxfc-zh{display:flex;align-items:center;gap:0.55rem;margin-bottom:0.35rem;}',
+    '.pdxfc-ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:999px;border:1.5px solid rgba(245,200,66,0.55);background:rgba(10,15,30,0.35);font-size:1rem;line-height:1;}',
+    '.pdxfc-zt{margin:0;font:800 1.08rem/1.15 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.02em;color:#fff7dc;}',
+    '.pdxfc-zl{margin:0 0 0.6rem;font:400 0.92rem/1.45 \'Barlow\',system-ui,sans-serif;color:#d8e8dc;}',
+    '.pdxfc-jumps{display:flex;flex-wrap:wrap;gap:0.4rem;}',
+    '.pdxfc-zones .pdxfc-door,.pdxfc-jump{min-height:40px;padding:0.45rem 0.85rem;font-size:0.92rem;}',
+    '.pdxfc-jump{display:inline-flex;align-items:center;border:1.5px solid rgba(245,200,66,0.5);border-radius:999px;font-family:\'Barlow\',system-ui,sans-serif;font-weight:700;line-height:1;color:#fff7dc;text-decoration:none;background:rgba(10,15,30,0.25);cursor:pointer;transition:border-color 0.2s ease,background 0.2s ease,transform 0.2s ease;}',
+    '.pdxfc-jump::after,.pdxfc-zones .pdxfc-door::after{content:"\\203A";margin-left:0.4rem;font-size:1.1em;opacity:0.75;}',
+    '.pdxfc-jump--gold{color:#0a0f1e;border-color:rgba(245,200,66,0.9);background:linear-gradient(135deg,#fad96a,#e6b800);}',
+    '.pdxfc-jump:hover,.pdxfc-jump:focus-visible,.pdxfc-zones .pdxfc-door:hover,.pdxfc-zones .pdxfc-door:focus-visible{border-color:rgba(245,200,66,0.95);transform:translateY(-1px);}',
+    '.pdxfc-jump:hover:not(.pdxfc-jump--gold),.pdxfc-jump:focus-visible:not(.pdxfc-jump--gold){background:rgba(245,200,66,0.12);}',
+    '.pdxfc-jump:focus-visible{outline:2px solid #fff7dc;outline-offset:3px;}',
+    '.pdxfc-gate .pdxfc-acts{justify-content:flex-end;}',
+    '@keyframes pdxfc-rise{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}',
+    '@keyframes pdxfc-glow{0%,100%{box-shadow:inset 3px 0 0 #f5c842;}50%{box-shadow:inset 3px 0 0 #f5c842,0 0 18px rgba(245,200,66,0.28);}}',
+    '@media (max-width:560px){.pdxfc-top{grid-template-columns:1fr;gap:0.7rem;}.pdxfc-join{margin-top:0;}.pdxfc-gate .pdxfc-title{margin-right:2rem;}}',
+    '@media (prefers-reduced-motion:reduce){.pdxfc-door,.pdxfc-jump,.pdxfc-zone{transition:none;animation:none !important;}.pdxfc-jump:hover,.pdxfc-jump:focus-visible,.pdxfc-zones .pdxfc-door:hover,.pdxfc-zones .pdxfc-door:focus-visible{transform:none;}}',
     '@media print{#' + ROOT_ID + ',#' + NEXT_ID + '{display:none;}}'
   ].join('\n');
 
@@ -446,6 +504,10 @@
       close(act.getAttribute('data-pdxfc-act') === 'finish' ? 'done' : 'skip');
       return;
     }
+    // The gateway's other jumps (profile, ballot, bills, stances, community):
+    // real links, followed as they are; taking one ends the welcome like Got it.
+    var jmp = t && t.closest ? t.closest('[data-pdxfc-jump]') : null;
+    if (jmp) { close('jump:' + jmp.getAttribute('data-pdxfc-jump')); return; }
     var door = t && t.closest ? t.closest('[data-pdxfc-door]') : null;
     if (door) { openFinder(e); return; }
     var card = t && t.closest ? t.closest('[data-pdxfc-card]') : null;
@@ -467,10 +529,10 @@
     close(to === 'stance' ? 'stance' : to === 'ballot' ? 'ballot' : to === 'align' ? 'align' : 'rooms');
   }
 
-  // THE STEP CARDS. Step 1 is the finder door exactly. Steps 2 and 3 end the
-  // welcome the way "Got it" does (no path step is recorded), then take the
-  // reader to the place the card names — in place when it is on this page,
-  // otherwise by following the card's own link.
+  // THE IN-PLACE JUMPS. "Politicians" (search) and "Open District Voice"
+  // (voice) end the welcome the way "Got it" does (no path step is recorded),
+  // then take the reader to the place they name — in place when it is on this
+  // page, otherwise by following their own link. 'loc' is the finder door.
   function scrollTo(n) {
     try {
       if (!n || !fn(n.scrollIntoView)) return;
@@ -665,7 +727,8 @@
     BUILD: BUILD,
     KEY: KEY,
     DELAY_MS: DELAY_MS,
-    POINTS: POINTS,
+    ZONES: ZONES,
+    ZONE_ORDER: ZONE_ORDER,
     SCOPE_NOTE: SCOPE_NOTE,
     PATH_KEY: PATH_KEY,
     CONTINUE_MS: CONTINUE_MS,

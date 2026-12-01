@@ -554,7 +554,7 @@ const PCJ = R("person-coverage.js");
 ok(/querySelector\('\.pdxsp-stage-money \.pdx-money-full'\)/.test(PCJ), "Committee money is placed under Full breakdown");
 ok(!/FTM_FUNDING|FTM_FEC_SUMMARY|_FTM_BY_ID/.test(GLANCE_SRC.replace(/\/\*[\s\S]*?\*\//g, "")), "the glance reaches the hand file only through accessors, never the raw tables");
 const SW = R("sw.js");
-ok(/const CACHE_VERSION = 'v617';/.test(SW) && !SW.includes("money-glance"), "the shell moved; the precache list is unchanged");
+ok(Number((/const CACHE_VERSION = 'v(\d+)';/.exec(SW) || [, 0])[1]) >= 617 && !SW.includes("money-glance"), "the shell moved; the precache list is unchanged");
 for (const doc of ["person.html", "index.html"]) ok(R(doc).includes('<script defer src="/finance-lane.js"></script>'), `${doc} loads the money lane that carries the glance`);
 ok(GLANCE_SRC.length > 5000 && GLANCE_SRC.startsWith("/*"), "the glance block is found inside finance-lane.js");
 
