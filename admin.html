@@ -219,6 +219,7 @@
        [data-admin-only] selector, because there is no such element on this
        document and a lock naming nothing is a lock nobody maintains. -->
   <style id="pdx-admin-gate-css">
+    html:not(.pdx-admin) #system-summary-section,
     html:not(.pdx-admin) #database-expansion,
     html:not(.pdx-admin) #politician-manager,
     html:not(.pdx-admin) #vr-health { display: none !important; }
@@ -395,6 +396,441 @@
        always did, and nothing else on this document reads an id from in here.
        ═════════════════════════════════════════════════════════════════════════ -->
   <template id="pdx-admin-tools">
+  <!-- ═══════════════════════ ADMIN: SYSTEM SUMMARY ═══════════════════════
+       First thing on the page. Admin order: System Summary → Engine Health →
+       Politician Manager → Database Expansion (bulk import).
+       ───────────────────────────────────────────────────────────────────────── -->
+  <section id="system-summary-section" class="pt-14 md:pt-20 pb-8 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(10,20,50,0.9) 0%,rgba(5,8,20,0.95) 100%);">
+    <div class="max-w-6xl mx-auto px-4">
+      <!-- ── System summary ─────────────────────────────────
+           A compact, live overview of the data the generators produce: roster
+           coverage, Evidence Locker, promoted stances, the campaign-pages lane,
+           voting record and bills, and quality signals. Filled by
+           /admin-system-summary.js from /api/admin/system-summary plus the
+           existing /api/admin/vote-actions and /api/admin/vr-health routes.
+           Display only. Loads when the tools mount; the button reloads it. -->
+      <div id="system-summary" class="bg-navy-800/80 border border-white/10 rounded-2xl p-4 md:p-6 mb-0" style="box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
+        <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
+          <div>
+            <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-300">System Summary</h4>
+            <div id="sys-summary-meta" class="font-condensed text-[10px] font-700 tracking-widest uppercase text-steel-500 mt-0.5">Loading…</div>
+          </div>
+          <button type="button" id="sys-summary-refresh"
+            class="inline-flex items-center gap-2 bg-navy-900/80 hover:bg-navy-700/80 border border-gold-500/30 hover:border-gold-400/60 text-gold-300 hover:text-gold-200 font-condensed text-xs font-700 tracking-widest uppercase px-3 py-1.5 rounded-full transition-all">
+            <span aria-hidden="true">🔄</span> <span>Refresh</span>
+          </button>
+        </div>
+        <div id="sys-summary" class="text-sm text-steel-200 font-body" aria-live="polite">—</div>
+        <script src="/admin-system-summary.js"></script>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ ADMIN: VOTING-RECORD ENGINE HEALTH ═══════════════════
+       Read-only view of the `health` section of GET /api/vr-ingest/status, served
+       to this page by /api/admin/vr-health with the curator's Firebase login (the
+       ingest bearer token never reaches the browser). Lives inside the admin
+       template like the two tools above, so it exists only for the curator; its
+       controller (/admin-vr-health.js) is inside it too and is fetched only when
+       the gate mounts the template.
+       ───────────────────────────────────────────────────────────────────────── -->
+  <section id="vr-health" class="py-14 md:py-20 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(8,18,28,0.92) 0%,rgba(5,8,20,0.95) 100%);">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center gap-2 bg-crimson-600/25 border border-crimson-500/50 rounded-full px-4 py-1.5 mb-4" style="box-shadow:0 0 18px rgba(220,38,38,0.35);">
+          <span aria-hidden="true">🔒</span>
+          <span class="font-condensed text-xs font-700 tracking-widest uppercase text-crimson-200">ADMIN: Voting-Record Engine Health</span>
+        </div>
+        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl tracking-wider mb-4">ENGINE <span class="text-crimson-400">HEALTH</span></h2>
+        <p class="text-steel-300 font-body max-w-2xl mx-auto leading-relaxed">
+          Failures, stale cursors and the nightly parity sample for the voting-record ingest and the executive-action (Federal Register) jobs.
+        </p>
+        <div class="mt-5">
+          <button type="button" id="vrh-refresh"
+            class="inline-flex items-center gap-2 bg-navy-800/80 hover:bg-navy-700/80 border border-gold-500/30 hover:border-gold-400/60 text-gold-300 hover:text-gold-200 font-condensed text-xs font-700 tracking-widest uppercase px-4 py-2 rounded-full transition-all">
+            <span aria-hidden="true">🔄</span> <span>Refresh</span>
+          </button>
+          <div id="vrh-meta" class="mt-2 font-condensed text-[10px] font-700 tracking-widest uppercase text-steel-500">Loading…</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+          <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Last successful runs</h4>
+          <div id="vrh-runs" class="text-sm text-steel-200 font-body">—</div>
+        </div>
+        <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+          <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Latest parity sample</h4>
+          <div id="vrh-parity-counts" class="text-sm text-steel-200 font-body">—</div>
+          <p class="mt-3 text-xs text-steel-400 font-body leading-relaxed">Parity mismatches are reported only. Nothing is corrected automatically: a difference can be a deliberate curation, so a person reviews each one.</p>
+        </div>
+      </div>
+
+      <!-- Raw-ingest campaign-pages lane: list source (discovery Blobs or the
+           deploy-time fallback), last run, pages pulled, Locker writes and stances
+           promoted, with a green / yellow / red light. Read from
+           /api/admin/campaign-pages-health with the same curator login. -->
+      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 mb-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+        <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Campaign pages lane · raw-ingest</h4>
+        <div id="cp-health" class="text-sm text-steel-200 font-body">—</div>
+      </div>
+
+      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 mb-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+        <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Current failures</h4>
+        <div id="vrh-failures" class="text-sm text-steel-200 font-body">—</div>
+      </div>
+
+      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 mb-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+        <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Parity results</h4>
+        <div id="vrh-parity" class="text-sm text-steel-200 font-body">—</div>
+      </div>
+
+      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+        <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Recent failure onsets</h4>
+        <div id="vrh-onsets" class="text-sm text-steel-200 font-body">—</div>
+      </div>
+
+      <!-- Congressional Record floor-speech engine: the latest pull, the latest
+           scoring + Evidence Locker promotion pass, and curator "wrong read" flags.
+           Read from (and flags saved to) /api/admin/crec-floor with the same curator login. -->
+      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 mt-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+        <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Congressional Record floor remarks · latest pull</h4>
+        <div id="crec-latest" class="text-sm text-steel-200 font-body">—</div>
+        <p class="mt-3 text-xs text-steel-400 font-body leading-relaxed">Raw, speaker-attributed floor remarks from govinfo.gov. Clear scorer reads are promoted to the Evidence Locker under the same rules as campaign pages; flag a promoted item as a wrong read to track scorer errors (the flag changes nothing it points at).</p>
+      </div>
+    </div>
+    <script src="/admin-vr-health.js"></script>
+    <script src="/admin-crec-floor.js"></script>
+    <script src="/admin-campaign-pages-health.js"></script>
+  </section>
+
+  <!-- ═══════════════════════ ADMIN: POLITICIAN MANAGER ═══════════════════════
+       Dedicated, admin-only tool to search, view, edit, and delete politician
+       records. It works on the FULL roster (the same ~8,000 politicians the
+       System Summary counts, from /api/admin/politician-roster), with the live
+       Firestore "politicians" docs layered over it as curator edits.
+
+       • Hidden by default (display:none). Revealed ONLY for the admin account by
+         the existing admin-gate script (it now toggles this section too).
+       • Intentionally separate from the Database Expansion / Bulk Import area so
+         day-to-day clean-up never goes through the import flow (which is what
+         tends to create duplicates).
+       • Reads come from that roster plus the in-memory Firestore mirror; all
+         writes go straight back to Firestore.
+       ───────────────────────────────────────────────────────────────────────── -->
+  <section id="politician-manager" class="py-14 md:py-20 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(24,8,14,0.92) 0%,rgba(5,8,20,0.95) 100%);">
+    <div class="max-w-6xl mx-auto px-4">
+
+      <!-- ── Header ────────────────────────────────────────── -->
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center gap-2 bg-crimson-600/25 border border-crimson-500/50 rounded-full px-4 py-1.5 mb-4" style="box-shadow:0 0 18px rgba(220,38,38,0.35);">
+          <span aria-hidden="true">🔒</span>
+          <span class="font-condensed text-xs font-700 tracking-widest uppercase text-crimson-200">ADMIN: Politician Manager</span>
+        </div>
+        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl tracking-wider mb-4">POLITICIAN <span class="text-crimson-400">MANAGER</span></h2>
+        <p class="text-steel-300 font-body max-w-2xl mx-auto leading-relaxed">
+          Search, filter, create, edit, and clean up the full politician roster. Track <strong>database coverage</strong> to spot missing Utah seats and offices, flag duplicates, promote stubs to full profiles, and add new records — all writing directly to Firestore, no re-import required.
+        </p>
+      </div>
+
+      <!-- ── Toolbar: actions + search + filters + counts ──────── -->
+      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-4 md:p-5 mb-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+        <!-- Row 1: search + primary actions -->
+        <div class="flex flex-col md:flex-row md:items-center gap-3">
+          <div class="relative flex-1">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-steel-400" aria-hidden="true">🔍</span>
+            <input id="pm-search" type="text" placeholder="Search by name, office, state, party, or ID…" oninput="window.pmRenderList && window.pmRenderList()" autocomplete="off"
+              class="w-full bg-navy-950 border border-white/10 focus:border-crimson-400/70 rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-steel-500 outline-none transition-colors font-body" />
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" onclick="window.pmCreateNew && window.pmCreateNew()"
+              class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white font-condensed text-xs font-700 tracking-widest uppercase px-3.5 py-2.5 rounded-xl transition-all" style="box-shadow:0 0 16px rgba(22,163,74,0.35);">
+              <span aria-hidden="true">➕</span> New Politician
+            </button>
+            <button type="button" id="pm-quick-btn" onclick="window.pmToggleQuickAdd && window.pmToggleQuickAdd()"
+              class="inline-flex items-center gap-2 bg-crimson-600 hover:bg-crimson-500 text-white font-condensed text-xs font-700 tracking-widest uppercase px-3.5 py-2.5 rounded-xl transition-all" style="box-shadow:0 0 16px rgba(220,38,38,0.4);">
+              <span aria-hidden="true">⚡</span> Quick Add / Paste JSON
+            </button>
+            <button type="button" id="pm-dupes-btn" onclick="window.pmToggleDupes && window.pmToggleDupes()"
+              class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-700 border border-amber-500/30 hover:border-amber-400/60 text-amber-300 font-condensed text-xs font-700 tracking-widest uppercase px-3.5 py-2.5 rounded-xl transition-all">
+              <span aria-hidden="true">🔎</span> <span id="pm-dupes-label">Find Duplicates</span>
+            </button>
+            <button type="button" id="pm-coverage-btn" onclick="window.pmToggleCoverage && window.pmToggleCoverage()"
+              class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-700 border border-sky-500/30 hover:border-sky-400/60 text-sky-300 font-condensed text-xs font-700 tracking-widest uppercase px-3.5 py-2.5 rounded-xl transition-all">
+              <span aria-hidden="true">📊</span> <span id="pm-coverage-label">Database Coverage</span>
+            </button>
+            <button type="button" id="pm-quality-btn" onclick="window.pmToggleQuality && window.pmToggleQuality()"
+              class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-700 border border-purple-500/30 hover:border-purple-400/60 text-purple-300 font-condensed text-xs font-700 tracking-widest uppercase px-3.5 py-2.5 rounded-xl transition-all">
+              <span aria-hidden="true">🩺</span> <span id="pm-quality-label">Quality &amp; Weak Spots</span>
+            </button>
+            <button type="button" onclick="window.pmReload && window.pmReload()"
+              class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-700 border border-gold-500/30 hover:border-gold-400/60 text-gold-300 font-condensed text-xs font-700 tracking-widest uppercase px-3.5 py-2.5 rounded-xl transition-all">
+              <span aria-hidden="true">🔄</span><span id="pm-reload-label">Reload</span>
+            </button>
+          </div>
+        </div>
+        <!-- Row 2: filters -->
+        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 mt-3">
+          <select id="pm-filter-status" onchange="window.pmRenderList && window.pmRenderList()"
+            class="bg-navy-950 border border-white/10 focus:border-crimson-400/70 rounded-xl px-3 py-2 text-sm text-steel-200 font-condensed tracking-wide outline-none">
+            <option value="all">All records</option>
+            <option value="full">Full profiles</option>
+            <option value="stub">Stubs only</option>
+          </select>
+          <select id="pm-filter-state" onchange="window.pmRenderList && window.pmRenderList()"
+            class="bg-navy-950 border border-white/10 focus:border-crimson-400/70 rounded-xl px-3 py-2 text-sm text-steel-200 font-condensed tracking-wide outline-none">
+            <option value="all">All states</option>
+          </select>
+          <select id="pm-filter-office" onchange="window.pmRenderList && window.pmRenderList()"
+            class="bg-navy-950 border border-white/10 focus:border-crimson-400/70 rounded-xl px-3 py-2 text-sm text-steel-200 font-condensed tracking-wide outline-none">
+            <option value="all">All office types</option>
+            <option value="senate">U.S. Senate</option>
+            <option value="house">U.S. House</option>
+            <option value="governor">Governor</option>
+            <option value="executive">Executive</option>
+            <option value="state">State Legislature</option>
+            <option value="local">Local / Mayor</option>
+            <option value="candidate">Candidate</option>
+            <option value="other">Other</option>
+          </select>
+          <select id="pm-filter-party" onchange="window.pmRenderList && window.pmRenderList()"
+            class="bg-navy-950 border border-white/10 focus:border-crimson-400/70 rounded-xl px-3 py-2 text-sm text-steel-200 font-condensed tracking-wide outline-none">
+            <option value="all">All parties</option>
+            <option value="rep">Republican</option>
+            <option value="dem">Democrat</option>
+            <option value="ind">Independent</option>
+            <option value="other">Other / Unlisted</option>
+          </select>
+          <select id="pm-filter-sort" onchange="window.pmRenderList && window.pmRenderList()" title="Sort the list"
+            class="bg-navy-950 border border-white/10 focus:border-crimson-400/70 rounded-xl px-3 py-2 text-sm text-steel-200 font-condensed tracking-wide outline-none">
+            <option value="name">Sort: Name A–Z</option>
+            <option value="state">Sort: State</option>
+            <option value="status">Sort: Stubs first</option>
+            <option value="updated">Sort: Recently updated</option>
+          </select>
+          <button type="button" onclick="window.pmClearFilters && window.pmClearFilters()"
+            class="inline-flex items-center gap-1.5 text-steel-400 hover:text-white font-condensed text-[11px] font-700 tracking-widest uppercase px-2.5 py-2 rounded-lg transition-colors">
+            <span aria-hidden="true">✕</span> Clear filters
+          </button>
+        </div>
+        <!-- Counts -->
+        <div class="flex items-center flex-wrap gap-x-5 gap-y-1 mt-3 text-xs font-condensed tracking-widest uppercase text-steel-400">
+          <span>Showing: <span id="pm-count-shown" class="text-white font-700">0</span></span>
+          <span>Total: <span id="pm-count-total" class="text-white font-700">0</span> <span id="pm-count-source" class="text-steel-500 normal-case tracking-normal">(roster not loaded)</span></span>
+          <span>Full: <span id="pm-count-full" class="text-green-400 font-700">0</span></span>
+          <span>Stubs: <span id="pm-count-stub" class="text-amber-400 font-700">0</span></span>
+          <span>Possible dupes: <span id="pm-count-dupe" class="text-amber-300 font-700">0</span></span>
+          <span>Utah seats: <span id="pm-count-utah-seats" class="text-sky-300 font-700">0/0</span></span>
+        </div>
+      </div>
+
+      <!-- ── Quick Add / Paste JSON (bulk create + update) ─────────
+           Hidden by default; toggled by the toolbar's "Quick Add" button.
+           Lets an admin paste one record or many at once instead of filling
+           the single-politician form. Matching + writes live in the controller
+           script below (window.pmQuickProcess). -->
+      <div id="pm-quick-panel" class="hidden bg-navy-800/80 border border-crimson-500/30 rounded-2xl p-4 md:p-5 mb-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div class="min-w-0">
+            <div class="font-condensed text-sm font-700 tracking-widest uppercase text-crimson-200 flex items-center gap-2">
+              <span aria-hidden="true">⚡</span> Quick Add / Paste JSON
+            </div>
+            <p class="text-steel-300 font-body text-sm mt-1 max-w-3xl leading-relaxed">
+              Paste a single politician object or an <strong>array of many</strong>. Each record is matched to an existing
+              profile by <strong>id</strong> first, then by <strong>name</strong> — matches are <strong>updated</strong> (your
+              fields merged in), everything else is <strong>created</strong>. All changes are written to Firestore in one batch.
+            </p>
+          </div>
+          <button type="button" onclick="window.pmToggleQuickAdd && window.pmToggleQuickAdd(false)"
+            class="flex-shrink-0 inline-flex items-center gap-1.5 text-steel-400 hover:text-white font-condensed text-[11px] font-700 tracking-widest uppercase px-2.5 py-2 rounded-lg transition-colors">
+            <span aria-hidden="true">✕</span> Close
+          </button>
+        </div>
+
+        <details class="mb-3 text-xs font-body text-steel-400">
+          <summary class="cursor-pointer text-steel-300 hover:text-white transition-colors select-none">Accepted format &amp; fields</summary>
+          <div class="mt-2 bg-navy-950/70 border border-white/10 rounded-lg p-3 leading-relaxed space-y-1.5">
+            <div>Supported shapes: a single <code class="text-crimson-200">{ … }</code> object, an array <code class="text-crimson-200">[ { … }, { … } ]</code>, or a keyed map <code class="text-crimson-200">{ "id": { … } }</code>.</div>
+            <div>Common fields: <code class="text-steel-200">id, name, office, district, state, party, tier, icon, photo, bio, quote, quoteSource, keyIssues, stances, score, promises, accountability, spotlight</code>.</div>
+            <div><code class="text-steel-200">keyIssues</code> may be an array or newline-separated text. <code class="text-steel-200">stances</code> and <code class="text-steel-200">accountability</code> are merged onto any existing values; other fields overwrite. <strong>Only</strong> <code class="text-steel-200">name</code> is required for a new record.</div>
+            <div><code class="text-steel-200">spotlight</code> is the optional <strong>personal-integrity</strong> layer — public statements, conduct and notable actions that show whether an official's words match their actions, kept deliberately separate from <code class="text-steel-200">promises</code> (formal in-office votes/bills/pledges that drive Promise&nbsp;%). Provide 3–5 summarized highlights, e.g. <code class="text-steel-200">[{ "headline": "…", "facts": "…", "why": "…", "date": "2024", "impact": "negative", "category": "redflags", "source": { "label": "Reuters", "url": "https://…" } }]</code>. Entries with <code class="text-steel-200">impact</code> set to <code class="text-steel-200">"positive"</code> (words match actions) or <code class="text-steel-200">"negative"</code> (reversal/inconsistency/controversy) are tagged as Accountability&nbsp;Score drivers: they move the integrity score, appear under “Spotlight items feeding this score” in the Accountability card, and tap back and forth between the two sections. <code class="text-steel-200">category</code> may match an accountability key (<code class="text-steel-200">promise, voting, rhetoric, redflags, transparency</code>) to label which part of the score the item touches. <code class="text-steel-200">source</code> is an optional <code class="text-steel-200">{ label, url }</code> rendered as a linked citation on the item. Set <code class="text-steel-200">impact</code> to <code class="text-steel-200">"neutral"</code> to show an item as context explicitly marked “no score impact”; entries with no <code class="text-steel-200">impact</code> appear as recent news.</div>
+          </div>
+        </details>
+
+        <textarea id="pm-quick-input" rows="10" spellcheck="false"
+          placeholder='[{ "name": "Jane Q. Public", "office": "U.S. Senator", "state": "Utah", "party": "Republican", "bio": "…", "keyIssues": ["Term limits", "Border security"] }]'
+          class="w-full bg-navy-950 border border-white/10 focus:border-crimson-400/70 rounded-xl px-3 py-2.5 text-sm text-white placeholder-steel-600 outline-none transition-colors font-mono leading-relaxed resize-y"></textarea>
+
+        <div class="flex flex-wrap items-center gap-2 mt-3">
+          <button type="button" onclick="window.pmQuickProcess && window.pmQuickProcess()"
+            class="inline-flex items-center gap-2 bg-crimson-600 hover:bg-crimson-500 text-white font-condensed text-xs font-700 tracking-widest uppercase px-5 py-2.5 rounded-lg transition-all" style="box-shadow:0 0 16px rgba(220,38,38,0.4);">
+            <span aria-hidden="true">⚡</span> Process JSON
+          </button>
+          <button type="button" onclick="window.pmQuickExample && window.pmQuickExample()"
+            class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-700 border border-gold-500/30 hover:border-gold-400/60 text-gold-300 font-condensed text-xs font-700 tracking-widest uppercase px-4 py-2.5 rounded-lg transition-all">
+            <span aria-hidden="true">📋</span> Load example
+          </button>
+          <button type="button" onclick="window.pmQuickClear && window.pmQuickClear()"
+            class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-700 border border-white/10 text-steel-300 hover:text-white font-condensed text-xs font-700 tracking-widest uppercase px-4 py-2.5 rounded-lg transition-all">
+            <span aria-hidden="true">✕</span> Clear
+          </button>
+        </div>
+
+        <div id="pm-quick-feedback" class="hidden mt-4 text-sm font-body rounded-lg px-3 py-2 border"></div>
+      </div>
+
+      <!-- ── Database Coverage / Missing Politicians ───────────────
+           Hidden by default; toggled by the toolbar's "Database Coverage"
+           button. Surfaces gaps the editor can't: which Utah legislative
+           seats and statewide offices still have no profile, plus broader
+           by-state / by-office coverage. Rendered by window.pmRenderCoverage
+           in the controller below. -->
+      <div id="pm-coverage-panel" class="hidden bg-navy-800/80 border border-sky-500/30 rounded-2xl p-4 md:p-5 mb-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div class="min-w-0">
+            <div class="font-condensed text-sm font-700 tracking-widest uppercase text-sky-200 flex items-center gap-2">
+              <span aria-hidden="true">📊</span> Database Coverage &amp; Missing Politicians
+            </div>
+            <p class="text-steel-300 font-body text-sm mt-1 max-w-3xl leading-relaxed">
+              A live map of what's in the database versus what should exist. Utah's legislative
+              seats and statewide offices are tracked seat-by-seat — click any
+              <span class="text-sky-300 font-semibold">missing seat</span> to start a pre-filled new record.
+            </p>
+          </div>
+          <button type="button" onclick="window.pmToggleCoverage && window.pmToggleCoverage(false)"
+            class="flex-shrink-0 inline-flex items-center gap-1.5 text-steel-400 hover:text-white font-condensed text-[11px] font-700 tracking-widest uppercase px-2.5 py-2 rounded-lg transition-colors">
+            <span aria-hidden="true">✕</span> Close
+          </button>
+        </div>
+        <div id="pm-coverage-toolbar" class="flex flex-wrap items-center gap-2 mb-4">
+          <button type="button" id="pm-standardize-btn" onclick="window.pmStandardizeDistricts && window.pmStandardizeDistricts()"
+            class="inline-flex items-center gap-1.5 bg-navy-900 hover:bg-sky-500/15 border border-sky-500/40 hover:border-sky-400 text-sky-200 hover:text-white font-condensed text-[11px] font-700 tracking-widest uppercase px-3 py-2 rounded-lg transition-all">
+            <span aria-hidden="true">🧹</span> Standardize Districts
+          </button>
+          <span class="text-[11px] font-body text-steel-400 leading-snug">Cleans every Utah legislator's <code class="text-sky-300">district</code> field to one consistent format — <span class="text-steel-300">“Dist. 6”, “D6”, “District 06”, “6th”, even “District Six” or “District IV”</span> all become “District 6”. Out-of-range and truly unparseable values are left for the bulk worklist. Only the district field is touched.</span>
+        </div>
+        <div id="pm-coverage-toolbar-2" class="flex flex-wrap items-center gap-2 mb-4">
+          <button type="button" id="pm-bulk-btn" onclick="window.pmBulkAssign && window.pmBulkAssign()"
+            class="inline-flex items-center gap-1.5 bg-navy-900 hover:bg-sky-500/15 border border-sky-500/40 hover:border-sky-400 text-sky-200 hover:text-white font-condensed text-[11px] font-700 tracking-widest uppercase px-3 py-2 rounded-lg transition-all">
+            <span aria-hidden="true">📍</span> Bulk Assign Districts
+          </button>
+          <span class="text-[11px] font-body text-steel-400 leading-snug">Opens a fast worklist of every record in <span class="text-amber-300">Needs Review</span>. Filter by chamber, group split/duplicate records by similar name, type district numbers down the list and save them in one batch, or select several rows and assign one district at once. A from→to preview confirms every write; <strong class="text-steel-300">nothing is saved without your click</strong>.</span>
+        </div>
+        <div id="pm-standardize-result" class="hidden mb-4"></div>
+        <div id="pm-bulk-result" class="hidden mb-4"></div>
+        <div id="pm-coverage-body" class="space-y-5">
+          <!-- coverage cards + tables injected here -->
+        </div>
+      </div>
+
+      <!-- ── Profile Quality & Weak Spot Finder ────────────────────
+           Hidden by default; toggled by the toolbar's "Quality & Weak Spots"
+           button. Scores every profile 0–100% on completeness, flags the
+           specific things each weak profile is missing, and lists everyone
+           worst-first so work can be aimed where it matters. Records can be
+           marked Reviewed / Verified to drop them off the weak list. Rendered
+           by window.pmRenderQuality in the controller below. -->
+      <div id="pm-quality-panel" class="hidden bg-navy-800/80 border border-purple-500/30 rounded-2xl p-4 md:p-5 mb-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div class="min-w-0">
+            <div class="font-condensed text-sm font-700 tracking-widest uppercase text-purple-200 flex items-center gap-2">
+              <span aria-hidden="true">🩺</span> Profile Quality &amp; Weak Spot Finder
+            </div>
+            <p class="text-steel-300 font-body text-sm mt-1 max-w-3xl leading-relaxed">
+              Every profile is scored <strong>0–100%</strong> on completeness and flagged for exactly what it's missing — short bios,
+              untracked promises, missing district/office, placeholder text, and more. The list runs <span class="text-purple-300 font-semibold">weakest&nbsp;first</span>
+              so you (or an agent) can fix the profiles that need it most. Mark a profile <span class="text-sky-300 font-semibold">Reviewed</span> or
+              <span class="text-green-300 font-semibold">Verified</span> to drop it off the weak list.
+            </p>
+          </div>
+          <button type="button" onclick="window.pmToggleQuality && window.pmToggleQuality(false)"
+            class="flex-shrink-0 inline-flex items-center gap-1.5 text-steel-400 hover:text-white font-condensed text-[11px] font-700 tracking-widest uppercase px-2.5 py-2 rounded-lg transition-colors">
+            <span aria-hidden="true">✕</span> Close
+          </button>
+        </div>
+
+        <!-- Summary stats -->
+        <div id="pm-quality-stats" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-4"></div>
+
+        <!-- Filters -->
+        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 mb-4">
+          <div class="relative flex-1 min-w-[180px]">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-steel-400" aria-hidden="true">🔍</span>
+            <input id="pm-q-search" type="text" placeholder="Search name, office, state…" oninput="window.pmRenderQuality && window.pmRenderQuality()" autocomplete="off"
+              class="w-full bg-navy-950 border border-white/10 focus:border-purple-400/70 rounded-xl pl-9 pr-3 py-2 text-sm text-white placeholder-steel-500 outline-none transition-colors font-body" />
+          </div>
+          <select id="pm-q-state" onchange="window.pmRenderQuality && window.pmRenderQuality()"
+            class="bg-navy-950 border border-white/10 focus:border-purple-400/70 rounded-xl px-3 py-2 text-sm text-steel-200 font-condensed tracking-wide outline-none">
+            <option value="all">All states</option>
+          </select>
+          <select id="pm-q-office" onchange="window.pmRenderQuality && window.pmRenderQuality()"
+            class="bg-navy-950 border border-white/10 focus:border-purple-400/70 rounded-xl px-3 py-2 text-sm text-steel-200 font-condensed tracking-wide outline-none">
+            <option value="all">All office types</option>
+            <option value="senate">U.S. Senate</option>
+            <option value="house">U.S. House</option>
+            <option value="governor">Governor</option>
+            <option value="executive">Executive</option>
+            <option value="state">State Legislature</option>
+            <option value="local">Local / Mayor</option>
+            <option value="candidate">Candidate</option>
+            <option value="other">Other</option>
+          </select>
+          <select id="pm-q-sev" onchange="window.pmRenderQuality && window.pmRenderQuality()" title="Filter by worst missing-data severity"
+            class="bg-navy-950 border border-white/10 focus:border-purple-400/70 rounded-xl px-3 py-2 text-sm text-steel-200 font-condensed tracking-wide outline-none">
+            <option value="all">Any severity</option>
+            <option value="critical">🔴 Critical only</option>
+            <option value="high">🟠 High &amp; up</option>
+            <option value="medium">🟡 Medium &amp; up</option>
+            <option value="weak">⚠ Needs work (under 70%)</option>
+          </select>
+          <select id="pm-q-sort" onchange="window.pmRenderQuality && window.pmRenderQuality()" title="Sort the list"
+            class="bg-navy-950 border border-white/10 focus:border-purple-400/70 rounded-xl px-3 py-2 text-sm text-steel-200 font-condensed tracking-wide outline-none">
+            <option value="weakest">Sort: Weakest first</option>
+            <option value="strongest">Sort: Strongest first</option>
+            <option value="updated">Sort: Recently updated</option>
+            <option value="name">Sort: Name A–Z</option>
+          </select>
+          <label class="inline-flex items-center gap-2 text-xs font-condensed tracking-widest uppercase text-steel-300 cursor-pointer select-none px-2 py-2">
+            <input id="pm-q-hidereviewed" type="checkbox" checked onchange="window.pmRenderQuality && window.pmRenderQuality()"
+              class="w-4 h-4 rounded border-white/20 bg-navy-950 accent-purple-500" />
+            Hide reviewed
+          </label>
+          <button type="button" onclick="window.pmQualityCopy && window.pmQualityCopy()" title="Copy an agent-friendly worklist of the shown profiles"
+            class="inline-flex items-center gap-1.5 bg-navy-900 hover:bg-purple-500/15 border border-purple-500/40 hover:border-purple-400 text-purple-200 hover:text-white font-condensed text-[11px] font-700 tracking-widest uppercase px-3 py-2 rounded-lg transition-all">
+            <span aria-hidden="true">📋</span> Copy worklist
+          </button>
+        </div>
+
+        <div id="pm-quality-note" class="text-[11px] font-body text-steel-400 mb-3"></div>
+        <div id="pm-quality-body" class="space-y-2 max-h-[640px] overflow-y-auto pr-1">
+          <!-- quality rows injected here -->
+        </div>
+        <div id="pm-quality-empty" class="hidden text-center text-steel-400 font-body text-sm py-10"></div>
+      </div>
+
+      <!-- ── Two-column workspace: list (left) + editor (right) ── -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <!-- List -->
+        <div class="bg-navy-800/70 border border-white/10 rounded-2xl p-3 md:p-4" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+          <div id="pm-list" class="space-y-2 max-h-[560px] overflow-y-auto pr-1">
+            <!-- politician rows injected here -->
+          </div>
+          <div id="pm-list-empty" class="hidden text-center text-steel-400 font-body text-sm py-10">No politicians match your search.</div>
+        </div>
+
+        <!-- Editor -->
+        <div class="bg-navy-800/70 border border-white/10 rounded-2xl p-4 md:p-5 lg:sticky lg:top-24" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+          <div id="pm-editor-empty" class="text-center text-steel-400 font-body text-sm py-16">
+            Select a politician from the list to view and edit their record.
+          </div>
+          <div id="pm-editor" class="hidden">
+            <!-- editor form injected here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="database-expansion" class="py-14 md:py-20 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(10,20,50,0.9) 0%,rgba(5,8,20,0.95) 100%);">
     <style>
       /* Potential-duplicate suggestion cards stay hidden until the user opts in. */
@@ -418,28 +854,6 @@
         <p class="text-steel-300 font-body max-w-2xl mx-auto leading-relaxed">
           Grow our transparent, non-partisan database. Leverage AI to discover missing legislators and 2026 candidates, and verify their profiles with one-click imports.
         </p>
-      </div>
-
-      <!-- ── System summary ─────────────────────────────────
-           A compact, live overview of the data the generators produce: roster
-           coverage, Evidence Locker, promoted stances, the campaign-pages lane,
-           voting record and bills, and quality signals. Filled by
-           /admin-system-summary.js from /api/admin/system-summary plus the
-           existing /api/admin/vote-actions and /api/admin/vr-health routes.
-           Display only. Loads when the tools mount; the button reloads it. -->
-      <div id="system-summary" class="bg-navy-800/80 border border-white/10 rounded-2xl p-4 md:p-6 mb-6" style="box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
-        <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
-          <div>
-            <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-300">System Summary</h4>
-            <div id="sys-summary-meta" class="font-condensed text-[10px] font-700 tracking-widest uppercase text-steel-500 mt-0.5">Loading…</div>
-          </div>
-          <button type="button" id="sys-summary-refresh"
-            class="inline-flex items-center gap-2 bg-navy-900/80 hover:bg-navy-700/80 border border-gold-500/30 hover:border-gold-400/60 text-gold-300 hover:text-gold-200 font-condensed text-xs font-700 tracking-widest uppercase px-3 py-1.5 rounded-full transition-all">
-            <span aria-hidden="true">🔄</span> <span>Refresh</span>
-          </button>
-        </div>
-        <div id="sys-summary" class="text-sm text-steel-200 font-body" aria-live="polite">—</div>
-        <script src="/admin-system-summary.js"></script>
       </div>
 
       <!-- ── Legacy Utah coverage (Firestore) ──────────────────
@@ -730,409 +1144,6 @@ Maria Lopez" class="w-full bg-navy-950 border-2 border-blue-500/20 rounded-xl p-
     </div>
   </section>
 
-  <!-- ═══════════════════════ ADMIN: POLITICIAN MANAGER ═══════════════════════
-       Dedicated, admin-only tool to search, view, edit, and delete politician
-       records directly in the live Firestore "politicians" collection.
-
-       • Hidden by default (display:none). Revealed ONLY for the admin account by
-         the existing admin-gate script (it now toggles this section too).
-       • Intentionally separate from the Database Expansion / Bulk Import area so
-         day-to-day clean-up never goes through the import flow (which is what
-         tends to create duplicates).
-       • All reads come from the in-memory PROFILES mirror (loaded from Firestore
-         on page load); all writes go straight back to Firestore.
-       ───────────────────────────────────────────────────────────────────────── -->
-  <section id="politician-manager" class="py-14 md:py-20 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(24,8,14,0.92) 0%,rgba(5,8,20,0.95) 100%);">
-    <div class="max-w-6xl mx-auto px-4">
-
-      <!-- ── Header ────────────────────────────────────────── -->
-      <div class="text-center mb-8">
-        <div class="inline-flex items-center gap-2 bg-crimson-600/25 border border-crimson-500/50 rounded-full px-4 py-1.5 mb-4" style="box-shadow:0 0 18px rgba(220,38,38,0.35);">
-          <span aria-hidden="true">🔒</span>
-          <span class="font-condensed text-xs font-700 tracking-widest uppercase text-crimson-200">ADMIN: Politician Manager</span>
-        </div>
-        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl tracking-wider mb-4">POLITICIAN <span class="text-crimson-400">MANAGER</span></h2>
-        <p class="text-steel-300 font-body max-w-2xl mx-auto leading-relaxed">
-          Search, filter, create, edit, and clean up the live politician database. Track <strong>database coverage</strong> to spot missing Utah seats and offices, flag duplicates, promote stubs to full profiles, and add new records — all writing directly to Firestore, no re-import required.
-        </p>
-      </div>
-
-      <!-- ── Toolbar: actions + search + filters + counts ──────── -->
-      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-4 md:p-5 mb-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-        <!-- Row 1: search + primary actions -->
-        <div class="flex flex-col md:flex-row md:items-center gap-3">
-          <div class="relative flex-1">
-            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-steel-400" aria-hidden="true">🔍</span>
-            <input id="pm-search" type="text" placeholder="Search by name, office, state, party, or ID…" oninput="window.pmRenderList && window.pmRenderList()" autocomplete="off"
-              class="w-full bg-navy-950 border border-white/10 focus:border-crimson-400/70 rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-steel-500 outline-none transition-colors font-body" />
-          </div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <button type="button" onclick="window.pmCreateNew && window.pmCreateNew()"
-              class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white font-condensed text-xs font-700 tracking-widest uppercase px-3.5 py-2.5 rounded-xl transition-all" style="box-shadow:0 0 16px rgba(22,163,74,0.35);">
-              <span aria-hidden="true">➕</span> New Politician
-            </button>
-            <button type="button" id="pm-quick-btn" onclick="window.pmToggleQuickAdd && window.pmToggleQuickAdd()"
-              class="inline-flex items-center gap-2 bg-crimson-600 hover:bg-crimson-500 text-white font-condensed text-xs font-700 tracking-widest uppercase px-3.5 py-2.5 rounded-xl transition-all" style="box-shadow:0 0 16px rgba(220,38,38,0.4);">
-              <span aria-hidden="true">⚡</span> Quick Add / Paste JSON
-            </button>
-            <button type="button" id="pm-dupes-btn" onclick="window.pmToggleDupes && window.pmToggleDupes()"
-              class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-700 border border-amber-500/30 hover:border-amber-400/60 text-amber-300 font-condensed text-xs font-700 tracking-widest uppercase px-3.5 py-2.5 rounded-xl transition-all">
-              <span aria-hidden="true">🔎</span> <span id="pm-dupes-label">Find Duplicates</span>
-            </button>
-            <button type="button" id="pm-coverage-btn" onclick="window.pmToggleCoverage && window.pmToggleCoverage()"
-              class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-700 border border-sky-500/30 hover:border-sky-400/60 text-sky-300 font-condensed text-xs font-700 tracking-widest uppercase px-3.5 py-2.5 rounded-xl transition-all">
-              <span aria-hidden="true">📊</span> <span id="pm-coverage-label">Database Coverage</span>
-            </button>
-            <button type="button" id="pm-quality-btn" onclick="window.pmToggleQuality && window.pmToggleQuality()"
-              class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-700 border border-purple-500/30 hover:border-purple-400/60 text-purple-300 font-condensed text-xs font-700 tracking-widest uppercase px-3.5 py-2.5 rounded-xl transition-all">
-              <span aria-hidden="true">🩺</span> <span id="pm-quality-label">Quality &amp; Weak Spots</span>
-            </button>
-            <button type="button" onclick="window.pmReload && window.pmReload()"
-              class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-700 border border-gold-500/30 hover:border-gold-400/60 text-gold-300 font-condensed text-xs font-700 tracking-widest uppercase px-3.5 py-2.5 rounded-xl transition-all">
-              <span aria-hidden="true">🔄</span><span id="pm-reload-label">Reload</span>
-            </button>
-          </div>
-        </div>
-        <!-- Row 2: filters -->
-        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 mt-3">
-          <select id="pm-filter-status" onchange="window.pmRenderList && window.pmRenderList()"
-            class="bg-navy-950 border border-white/10 focus:border-crimson-400/70 rounded-xl px-3 py-2 text-sm text-steel-200 font-condensed tracking-wide outline-none">
-            <option value="all">All records</option>
-            <option value="full">Full profiles</option>
-            <option value="stub">Stubs only</option>
-          </select>
-          <select id="pm-filter-state" onchange="window.pmRenderList && window.pmRenderList()"
-            class="bg-navy-950 border border-white/10 focus:border-crimson-400/70 rounded-xl px-3 py-2 text-sm text-steel-200 font-condensed tracking-wide outline-none">
-            <option value="all">All states</option>
-          </select>
-          <select id="pm-filter-office" onchange="window.pmRenderList && window.pmRenderList()"
-            class="bg-navy-950 border border-white/10 focus:border-crimson-400/70 rounded-xl px-3 py-2 text-sm text-steel-200 font-condensed tracking-wide outline-none">
-            <option value="all">All office types</option>
-            <option value="senate">U.S. Senate</option>
-            <option value="house">U.S. House</option>
-            <option value="governor">Governor</option>
-            <option value="executive">Executive</option>
-            <option value="state">State Legislature</option>
-            <option value="local">Local / Mayor</option>
-            <option value="candidate">Candidate</option>
-            <option value="other">Other</option>
-          </select>
-          <select id="pm-filter-party" onchange="window.pmRenderList && window.pmRenderList()"
-            class="bg-navy-950 border border-white/10 focus:border-crimson-400/70 rounded-xl px-3 py-2 text-sm text-steel-200 font-condensed tracking-wide outline-none">
-            <option value="all">All parties</option>
-            <option value="rep">Republican</option>
-            <option value="dem">Democrat</option>
-            <option value="ind">Independent</option>
-            <option value="other">Other / Unlisted</option>
-          </select>
-          <select id="pm-filter-sort" onchange="window.pmRenderList && window.pmRenderList()" title="Sort the list"
-            class="bg-navy-950 border border-white/10 focus:border-crimson-400/70 rounded-xl px-3 py-2 text-sm text-steel-200 font-condensed tracking-wide outline-none">
-            <option value="name">Sort: Name A–Z</option>
-            <option value="state">Sort: State</option>
-            <option value="status">Sort: Stubs first</option>
-            <option value="updated">Sort: Recently updated</option>
-          </select>
-          <button type="button" onclick="window.pmClearFilters && window.pmClearFilters()"
-            class="inline-flex items-center gap-1.5 text-steel-400 hover:text-white font-condensed text-[11px] font-700 tracking-widest uppercase px-2.5 py-2 rounded-lg transition-colors">
-            <span aria-hidden="true">✕</span> Clear filters
-          </button>
-        </div>
-        <!-- Counts -->
-        <div class="flex items-center flex-wrap gap-x-5 gap-y-1 mt-3 text-xs font-condensed tracking-widest uppercase text-steel-400">
-          <span>Showing: <span id="pm-count-shown" class="text-white font-700">0</span></span>
-          <span>Total: <span id="pm-count-total" class="text-white font-700">0</span></span>
-          <span>Full: <span id="pm-count-full" class="text-green-400 font-700">0</span></span>
-          <span>Stubs: <span id="pm-count-stub" class="text-amber-400 font-700">0</span></span>
-          <span>Possible dupes: <span id="pm-count-dupe" class="text-amber-300 font-700">0</span></span>
-          <span>Utah seats: <span id="pm-count-utah-seats" class="text-sky-300 font-700">0/0</span></span>
-        </div>
-      </div>
-
-      <!-- ── Quick Add / Paste JSON (bulk create + update) ─────────
-           Hidden by default; toggled by the toolbar's "Quick Add" button.
-           Lets an admin paste one record or many at once instead of filling
-           the single-politician form. Matching + writes live in the controller
-           script below (window.pmQuickProcess). -->
-      <div id="pm-quick-panel" class="hidden bg-navy-800/80 border border-crimson-500/30 rounded-2xl p-4 md:p-5 mb-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-        <div class="flex items-start justify-between gap-3 mb-3">
-          <div class="min-w-0">
-            <div class="font-condensed text-sm font-700 tracking-widest uppercase text-crimson-200 flex items-center gap-2">
-              <span aria-hidden="true">⚡</span> Quick Add / Paste JSON
-            </div>
-            <p class="text-steel-300 font-body text-sm mt-1 max-w-3xl leading-relaxed">
-              Paste a single politician object or an <strong>array of many</strong>. Each record is matched to an existing
-              profile by <strong>id</strong> first, then by <strong>name</strong> — matches are <strong>updated</strong> (your
-              fields merged in), everything else is <strong>created</strong>. All changes are written to Firestore in one batch.
-            </p>
-          </div>
-          <button type="button" onclick="window.pmToggleQuickAdd && window.pmToggleQuickAdd(false)"
-            class="flex-shrink-0 inline-flex items-center gap-1.5 text-steel-400 hover:text-white font-condensed text-[11px] font-700 tracking-widest uppercase px-2.5 py-2 rounded-lg transition-colors">
-            <span aria-hidden="true">✕</span> Close
-          </button>
-        </div>
-
-        <details class="mb-3 text-xs font-body text-steel-400">
-          <summary class="cursor-pointer text-steel-300 hover:text-white transition-colors select-none">Accepted format &amp; fields</summary>
-          <div class="mt-2 bg-navy-950/70 border border-white/10 rounded-lg p-3 leading-relaxed space-y-1.5">
-            <div>Supported shapes: a single <code class="text-crimson-200">{ … }</code> object, an array <code class="text-crimson-200">[ { … }, { … } ]</code>, or a keyed map <code class="text-crimson-200">{ "id": { … } }</code>.</div>
-            <div>Common fields: <code class="text-steel-200">id, name, office, district, state, party, tier, icon, photo, bio, quote, quoteSource, keyIssues, stances, score, promises, accountability, spotlight</code>.</div>
-            <div><code class="text-steel-200">keyIssues</code> may be an array or newline-separated text. <code class="text-steel-200">stances</code> and <code class="text-steel-200">accountability</code> are merged onto any existing values; other fields overwrite. <strong>Only</strong> <code class="text-steel-200">name</code> is required for a new record.</div>
-            <div><code class="text-steel-200">spotlight</code> is the optional <strong>personal-integrity</strong> layer — public statements, conduct and notable actions that show whether an official's words match their actions, kept deliberately separate from <code class="text-steel-200">promises</code> (formal in-office votes/bills/pledges that drive Promise&nbsp;%). Provide 3–5 summarized highlights, e.g. <code class="text-steel-200">[{ "headline": "…", "facts": "…", "why": "…", "date": "2024", "impact": "negative", "category": "redflags", "source": { "label": "Reuters", "url": "https://…" } }]</code>. Entries with <code class="text-steel-200">impact</code> set to <code class="text-steel-200">"positive"</code> (words match actions) or <code class="text-steel-200">"negative"</code> (reversal/inconsistency/controversy) are tagged as Accountability&nbsp;Score drivers: they move the integrity score, appear under “Spotlight items feeding this score” in the Accountability card, and tap back and forth between the two sections. <code class="text-steel-200">category</code> may match an accountability key (<code class="text-steel-200">promise, voting, rhetoric, redflags, transparency</code>) to label which part of the score the item touches. <code class="text-steel-200">source</code> is an optional <code class="text-steel-200">{ label, url }</code> rendered as a linked citation on the item. Set <code class="text-steel-200">impact</code> to <code class="text-steel-200">"neutral"</code> to show an item as context explicitly marked “no score impact”; entries with no <code class="text-steel-200">impact</code> appear as recent news.</div>
-          </div>
-        </details>
-
-        <textarea id="pm-quick-input" rows="10" spellcheck="false"
-          placeholder='[{ "name": "Jane Q. Public", "office": "U.S. Senator", "state": "Utah", "party": "Republican", "bio": "…", "keyIssues": ["Term limits", "Border security"] }]'
-          class="w-full bg-navy-950 border border-white/10 focus:border-crimson-400/70 rounded-xl px-3 py-2.5 text-sm text-white placeholder-steel-600 outline-none transition-colors font-mono leading-relaxed resize-y"></textarea>
-
-        <div class="flex flex-wrap items-center gap-2 mt-3">
-          <button type="button" onclick="window.pmQuickProcess && window.pmQuickProcess()"
-            class="inline-flex items-center gap-2 bg-crimson-600 hover:bg-crimson-500 text-white font-condensed text-xs font-700 tracking-widest uppercase px-5 py-2.5 rounded-lg transition-all" style="box-shadow:0 0 16px rgba(220,38,38,0.4);">
-            <span aria-hidden="true">⚡</span> Process JSON
-          </button>
-          <button type="button" onclick="window.pmQuickExample && window.pmQuickExample()"
-            class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-700 border border-gold-500/30 hover:border-gold-400/60 text-gold-300 font-condensed text-xs font-700 tracking-widest uppercase px-4 py-2.5 rounded-lg transition-all">
-            <span aria-hidden="true">📋</span> Load example
-          </button>
-          <button type="button" onclick="window.pmQuickClear && window.pmQuickClear()"
-            class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-700 border border-white/10 text-steel-300 hover:text-white font-condensed text-xs font-700 tracking-widest uppercase px-4 py-2.5 rounded-lg transition-all">
-            <span aria-hidden="true">✕</span> Clear
-          </button>
-        </div>
-
-        <div id="pm-quick-feedback" class="hidden mt-4 text-sm font-body rounded-lg px-3 py-2 border"></div>
-      </div>
-
-      <!-- ── Database Coverage / Missing Politicians ───────────────
-           Hidden by default; toggled by the toolbar's "Database Coverage"
-           button. Surfaces gaps the editor can't: which Utah legislative
-           seats and statewide offices still have no profile, plus broader
-           by-state / by-office coverage. Rendered by window.pmRenderCoverage
-           in the controller below. -->
-      <div id="pm-coverage-panel" class="hidden bg-navy-800/80 border border-sky-500/30 rounded-2xl p-4 md:p-5 mb-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-        <div class="flex items-start justify-between gap-3 mb-3">
-          <div class="min-w-0">
-            <div class="font-condensed text-sm font-700 tracking-widest uppercase text-sky-200 flex items-center gap-2">
-              <span aria-hidden="true">📊</span> Database Coverage &amp; Missing Politicians
-            </div>
-            <p class="text-steel-300 font-body text-sm mt-1 max-w-3xl leading-relaxed">
-              A live map of what's in the database versus what should exist. Utah's legislative
-              seats and statewide offices are tracked seat-by-seat — click any
-              <span class="text-sky-300 font-semibold">missing seat</span> to start a pre-filled new record.
-            </p>
-          </div>
-          <button type="button" onclick="window.pmToggleCoverage && window.pmToggleCoverage(false)"
-            class="flex-shrink-0 inline-flex items-center gap-1.5 text-steel-400 hover:text-white font-condensed text-[11px] font-700 tracking-widest uppercase px-2.5 py-2 rounded-lg transition-colors">
-            <span aria-hidden="true">✕</span> Close
-          </button>
-        </div>
-        <div id="pm-coverage-toolbar" class="flex flex-wrap items-center gap-2 mb-4">
-          <button type="button" id="pm-standardize-btn" onclick="window.pmStandardizeDistricts && window.pmStandardizeDistricts()"
-            class="inline-flex items-center gap-1.5 bg-navy-900 hover:bg-sky-500/15 border border-sky-500/40 hover:border-sky-400 text-sky-200 hover:text-white font-condensed text-[11px] font-700 tracking-widest uppercase px-3 py-2 rounded-lg transition-all">
-            <span aria-hidden="true">🧹</span> Standardize Districts
-          </button>
-          <span class="text-[11px] font-body text-steel-400 leading-snug">Cleans every Utah legislator's <code class="text-sky-300">district</code> field to one consistent format — <span class="text-steel-300">“Dist. 6”, “D6”, “District 06”, “6th”, even “District Six” or “District IV”</span> all become “District 6”. Out-of-range and truly unparseable values are left for the bulk worklist. Only the district field is touched.</span>
-        </div>
-        <div id="pm-coverage-toolbar-2" class="flex flex-wrap items-center gap-2 mb-4">
-          <button type="button" id="pm-bulk-btn" onclick="window.pmBulkAssign && window.pmBulkAssign()"
-            class="inline-flex items-center gap-1.5 bg-navy-900 hover:bg-sky-500/15 border border-sky-500/40 hover:border-sky-400 text-sky-200 hover:text-white font-condensed text-[11px] font-700 tracking-widest uppercase px-3 py-2 rounded-lg transition-all">
-            <span aria-hidden="true">📍</span> Bulk Assign Districts
-          </button>
-          <span class="text-[11px] font-body text-steel-400 leading-snug">Opens a fast worklist of every record in <span class="text-amber-300">Needs Review</span>. Filter by chamber, group split/duplicate records by similar name, type district numbers down the list and save them in one batch, or select several rows and assign one district at once. A from→to preview confirms every write; <strong class="text-steel-300">nothing is saved without your click</strong>.</span>
-        </div>
-        <div id="pm-standardize-result" class="hidden mb-4"></div>
-        <div id="pm-bulk-result" class="hidden mb-4"></div>
-        <div id="pm-coverage-body" class="space-y-5">
-          <!-- coverage cards + tables injected here -->
-        </div>
-      </div>
-
-      <!-- ── Profile Quality & Weak Spot Finder ────────────────────
-           Hidden by default; toggled by the toolbar's "Quality & Weak Spots"
-           button. Scores every profile 0–100% on completeness, flags the
-           specific things each weak profile is missing, and lists everyone
-           worst-first so work can be aimed where it matters. Records can be
-           marked Reviewed / Verified to drop them off the weak list. Rendered
-           by window.pmRenderQuality in the controller below. -->
-      <div id="pm-quality-panel" class="hidden bg-navy-800/80 border border-purple-500/30 rounded-2xl p-4 md:p-5 mb-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-        <div class="flex items-start justify-between gap-3 mb-3">
-          <div class="min-w-0">
-            <div class="font-condensed text-sm font-700 tracking-widest uppercase text-purple-200 flex items-center gap-2">
-              <span aria-hidden="true">🩺</span> Profile Quality &amp; Weak Spot Finder
-            </div>
-            <p class="text-steel-300 font-body text-sm mt-1 max-w-3xl leading-relaxed">
-              Every profile is scored <strong>0–100%</strong> on completeness and flagged for exactly what it's missing — short bios,
-              untracked promises, missing district/office, placeholder text, and more. The list runs <span class="text-purple-300 font-semibold">weakest&nbsp;first</span>
-              so you (or an agent) can fix the profiles that need it most. Mark a profile <span class="text-sky-300 font-semibold">Reviewed</span> or
-              <span class="text-green-300 font-semibold">Verified</span> to drop it off the weak list.
-            </p>
-          </div>
-          <button type="button" onclick="window.pmToggleQuality && window.pmToggleQuality(false)"
-            class="flex-shrink-0 inline-flex items-center gap-1.5 text-steel-400 hover:text-white font-condensed text-[11px] font-700 tracking-widest uppercase px-2.5 py-2 rounded-lg transition-colors">
-            <span aria-hidden="true">✕</span> Close
-          </button>
-        </div>
-
-        <!-- Summary stats -->
-        <div id="pm-quality-stats" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-4"></div>
-
-        <!-- Filters -->
-        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 mb-4">
-          <div class="relative flex-1 min-w-[180px]">
-            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-steel-400" aria-hidden="true">🔍</span>
-            <input id="pm-q-search" type="text" placeholder="Search name, office, state…" oninput="window.pmRenderQuality && window.pmRenderQuality()" autocomplete="off"
-              class="w-full bg-navy-950 border border-white/10 focus:border-purple-400/70 rounded-xl pl-9 pr-3 py-2 text-sm text-white placeholder-steel-500 outline-none transition-colors font-body" />
-          </div>
-          <select id="pm-q-state" onchange="window.pmRenderQuality && window.pmRenderQuality()"
-            class="bg-navy-950 border border-white/10 focus:border-purple-400/70 rounded-xl px-3 py-2 text-sm text-steel-200 font-condensed tracking-wide outline-none">
-            <option value="all">All states</option>
-          </select>
-          <select id="pm-q-office" onchange="window.pmRenderQuality && window.pmRenderQuality()"
-            class="bg-navy-950 border border-white/10 focus:border-purple-400/70 rounded-xl px-3 py-2 text-sm text-steel-200 font-condensed tracking-wide outline-none">
-            <option value="all">All office types</option>
-            <option value="senate">U.S. Senate</option>
-            <option value="house">U.S. House</option>
-            <option value="governor">Governor</option>
-            <option value="executive">Executive</option>
-            <option value="state">State Legislature</option>
-            <option value="local">Local / Mayor</option>
-            <option value="candidate">Candidate</option>
-            <option value="other">Other</option>
-          </select>
-          <select id="pm-q-sev" onchange="window.pmRenderQuality && window.pmRenderQuality()" title="Filter by worst missing-data severity"
-            class="bg-navy-950 border border-white/10 focus:border-purple-400/70 rounded-xl px-3 py-2 text-sm text-steel-200 font-condensed tracking-wide outline-none">
-            <option value="all">Any severity</option>
-            <option value="critical">🔴 Critical only</option>
-            <option value="high">🟠 High &amp; up</option>
-            <option value="medium">🟡 Medium &amp; up</option>
-            <option value="weak">⚠ Needs work (under 70%)</option>
-          </select>
-          <select id="pm-q-sort" onchange="window.pmRenderQuality && window.pmRenderQuality()" title="Sort the list"
-            class="bg-navy-950 border border-white/10 focus:border-purple-400/70 rounded-xl px-3 py-2 text-sm text-steel-200 font-condensed tracking-wide outline-none">
-            <option value="weakest">Sort: Weakest first</option>
-            <option value="strongest">Sort: Strongest first</option>
-            <option value="updated">Sort: Recently updated</option>
-            <option value="name">Sort: Name A–Z</option>
-          </select>
-          <label class="inline-flex items-center gap-2 text-xs font-condensed tracking-widest uppercase text-steel-300 cursor-pointer select-none px-2 py-2">
-            <input id="pm-q-hidereviewed" type="checkbox" checked onchange="window.pmRenderQuality && window.pmRenderQuality()"
-              class="w-4 h-4 rounded border-white/20 bg-navy-950 accent-purple-500" />
-            Hide reviewed
-          </label>
-          <button type="button" onclick="window.pmQualityCopy && window.pmQualityCopy()" title="Copy an agent-friendly worklist of the shown profiles"
-            class="inline-flex items-center gap-1.5 bg-navy-900 hover:bg-purple-500/15 border border-purple-500/40 hover:border-purple-400 text-purple-200 hover:text-white font-condensed text-[11px] font-700 tracking-widest uppercase px-3 py-2 rounded-lg transition-all">
-            <span aria-hidden="true">📋</span> Copy worklist
-          </button>
-        </div>
-
-        <div id="pm-quality-note" class="text-[11px] font-body text-steel-400 mb-3"></div>
-        <div id="pm-quality-body" class="space-y-2 max-h-[640px] overflow-y-auto pr-1">
-          <!-- quality rows injected here -->
-        </div>
-        <div id="pm-quality-empty" class="hidden text-center text-steel-400 font-body text-sm py-10"></div>
-      </div>
-
-      <!-- ── Two-column workspace: list (left) + editor (right) ── -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-        <!-- List -->
-        <div class="bg-navy-800/70 border border-white/10 rounded-2xl p-3 md:p-4" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-          <div id="pm-list" class="space-y-2 max-h-[560px] overflow-y-auto pr-1">
-            <!-- politician rows injected here -->
-          </div>
-          <div id="pm-list-empty" class="hidden text-center text-steel-400 font-body text-sm py-10">No politicians match your search.</div>
-        </div>
-
-        <!-- Editor -->
-        <div class="bg-navy-800/70 border border-white/10 rounded-2xl p-4 md:p-5 lg:sticky lg:top-24" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-          <div id="pm-editor-empty" class="text-center text-steel-400 font-body text-sm py-16">
-            Select a politician from the list to view and edit their record.
-          </div>
-          <div id="pm-editor" class="hidden">
-            <!-- editor form injected here -->
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════ ADMIN: VOTING-RECORD ENGINE HEALTH ═══════════════════
-       Read-only view of the `health` section of GET /api/vr-ingest/status, served
-       to this page by /api/admin/vr-health with the curator's Firebase login (the
-       ingest bearer token never reaches the browser). Lives inside the admin
-       template like the two tools above, so it exists only for the curator; its
-       controller (/admin-vr-health.js) is inside it too and is fetched only when
-       the gate mounts the template.
-       ───────────────────────────────────────────────────────────────────────── -->
-  <section id="vr-health" class="py-14 md:py-20 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(8,18,28,0.92) 0%,rgba(5,8,20,0.95) 100%);">
-    <div class="max-w-6xl mx-auto px-4">
-      <div class="text-center mb-8">
-        <div class="inline-flex items-center gap-2 bg-crimson-600/25 border border-crimson-500/50 rounded-full px-4 py-1.5 mb-4" style="box-shadow:0 0 18px rgba(220,38,38,0.35);">
-          <span aria-hidden="true">🔒</span>
-          <span class="font-condensed text-xs font-700 tracking-widest uppercase text-crimson-200">ADMIN: Voting-Record Engine Health</span>
-        </div>
-        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl tracking-wider mb-4">ENGINE <span class="text-crimson-400">HEALTH</span></h2>
-        <p class="text-steel-300 font-body max-w-2xl mx-auto leading-relaxed">
-          Failures, stale cursors and the nightly parity sample for the voting-record ingest and the executive-action (Federal Register) jobs.
-        </p>
-        <div class="mt-5">
-          <button type="button" id="vrh-refresh"
-            class="inline-flex items-center gap-2 bg-navy-800/80 hover:bg-navy-700/80 border border-gold-500/30 hover:border-gold-400/60 text-gold-300 hover:text-gold-200 font-condensed text-xs font-700 tracking-widest uppercase px-4 py-2 rounded-full transition-all">
-            <span aria-hidden="true">🔄</span> <span>Refresh</span>
-          </button>
-          <div id="vrh-meta" class="mt-2 font-condensed text-[10px] font-700 tracking-widest uppercase text-steel-500">Loading…</div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-          <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Last successful runs</h4>
-          <div id="vrh-runs" class="text-sm text-steel-200 font-body">—</div>
-        </div>
-        <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-          <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Latest parity sample</h4>
-          <div id="vrh-parity-counts" class="text-sm text-steel-200 font-body">—</div>
-          <p class="mt-3 text-xs text-steel-400 font-body leading-relaxed">Parity mismatches are reported only. Nothing is corrected automatically: a difference can be a deliberate curation, so a person reviews each one.</p>
-        </div>
-      </div>
-
-      <!-- Raw-ingest campaign-pages lane: list source (discovery Blobs or the
-           deploy-time fallback), last run, pages pulled, Locker writes and stances
-           promoted, with a green / yellow / red light. Read from
-           /api/admin/campaign-pages-health with the same curator login. -->
-      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 mb-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-        <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Campaign pages lane · raw-ingest</h4>
-        <div id="cp-health" class="text-sm text-steel-200 font-body">—</div>
-      </div>
-
-      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 mb-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-        <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Current failures</h4>
-        <div id="vrh-failures" class="text-sm text-steel-200 font-body">—</div>
-      </div>
-
-      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 mb-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-        <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Parity results</h4>
-        <div id="vrh-parity" class="text-sm text-steel-200 font-body">—</div>
-      </div>
-
-      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-        <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Recent failure onsets</h4>
-        <div id="vrh-onsets" class="text-sm text-steel-200 font-body">—</div>
-      </div>
-
-      <!-- Congressional Record floor-speech engine: the latest pull, the latest
-           scoring + Evidence Locker promotion pass, and curator "wrong read" flags.
-           Read from (and flags saved to) /api/admin/crec-floor with the same curator login. -->
-      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 mt-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
-        <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-3">Congressional Record floor remarks · latest pull</h4>
-        <div id="crec-latest" class="text-sm text-steel-200 font-body">—</div>
-        <p class="mt-3 text-xs text-steel-400 font-body leading-relaxed">Raw, speaker-attributed floor remarks from govinfo.gov. Clear scorer reads are promoted to the Evidence Locker under the same rules as campaign pages; flag a promoted item as a wrong read to track scorer errors (the flag changes nothing it points at).</p>
-      </div>
-    </div>
-    <script src="/admin-vr-health.js"></script>
-    <script src="/admin-crec-floor.js"></script>
-    <script src="/admin-campaign-pages-health.js"></script>
-  </section>
-
   </template>
 
   </main>
@@ -1218,7 +1229,7 @@ Maria Lopez" class="w-full bg-navy-950 border-2 border-blue-500/20 rounded-xl p-
         // not leave the tools standing. REMOVED, not re-hidden: hidden admin
         // markup in a non-admin document is the defect, not the remedy.
         if (!adminMounted) return;
-        var ids = ['database-expansion', 'politician-manager', 'vr-health'];
+        var ids = ['system-summary-section', 'database-expansion', 'politician-manager', 'vr-health'];
         for (var i = 0; i < ids.length; i++) {
           var el = document.getElementById(ids[i]);
           if (el && el.parentNode) el.parentNode.removeChild(el);
@@ -1250,7 +1261,7 @@ Maria Lopez" class="w-full bg-navy-950 border-2 border-blue-500/20 rounded-xl p-
         // what paints that list on a first admin load.
         if (allowed) {
           mountAdminTools();
-          var sectionIds = ['database-expansion', 'politician-manager', 'vr-health'];
+          var sectionIds = ['system-summary-section', 'database-expansion', 'politician-manager', 'vr-health'];
           for (var s = 0; s < sectionIds.length; s++) {
             var section = document.getElementById(sectionIds[s]);
             if (section) section.style.display = '';
