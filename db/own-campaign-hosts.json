@@ -1,6 +1,54 @@
 {
  "_note": "Hand-maintained. Campaign hosts confirmed as a politician's OWN site when the address itself does not name them, so recognizeDirect() (netlify/lib/raw-ingest-resolve.mjs) cannot tell. Read by scripts/build-raw-ingest-direct-cited-2026-11.mjs: a page the curated data ALREADY cites for this politician on a listed host is kept in db/raw-ingest-direct-cited-2026-11.json, which is what page-ownership.mjs citedOnlyFor() trusts. A listed host cited for any other politician is still a shared host and never trusted. Adds no URL and changes no Locker write rule. Add a host only after checking the live site identifies the politician (record what was seen in `evidence`).",
  "hosts": {
+  "blake_townsend": [
+   {
+    "host": "blakeforhouse36.com",
+    "office": "Utah State House, District 36 (elected Nov. 3, 2026)",
+    "evidence": "https://www.blakeforhouse36.com/policies titled \"Policies … — Blake Townsend for Utah House District 36\", with sections on affordability, labor and public lands",
+    "checked": "2026-12-01"
+   }
+  ],
+  "evelynn_trefon": [
+   {
+    "host": "evelynnforak.com",
+    "office": "Alaska State House, District 37 (elected Nov. 3, 2026)",
+    "evidence": "https://evelynnforak.com/ titled \"Evelynn Trefon for Alaska House District 37\", with a Priorities section on schools, rural infrastructure, energy, the PFD and fisheries",
+    "checked": "2026-12-01"
+   }
+  ],
+  "joy_cottle": [
+   {
+    "host": "joybethforalaska.com",
+    "office": "Alaska State House, District 34 (elected Nov. 3, 2026)",
+    "evidence": "https://joybethforalaska.com/ titled \"Joy Beth Cottle for Alaska State House District 34\", with position paragraphs on Interior energy costs, school funding and public-safety retirement; the address carries only her nickname",
+    "checked": "2026-12-01"
+   }
+  ],
+  "kathleen_brudvig": [
+   {
+    "host": "kathleenforhouse.com",
+    "office": "South Dakota State House, District 10 (elected Nov. 3, 2026)",
+    "evidence": "https://www.kathleenforhouse.com/ titled \"Kathleen Brudvig for District 10 House\", with platform items on cost of living, childcare, schools, health care and housing",
+    "checked": "2026-12-01"
+   }
+  ],
+  "kevin_leung": [
+   {
+    "host": "kevinfordougco.com",
+    "office": "Colorado State Senate, District 30 (elected Nov. 3, 2026)",
+    "evidence": "https://www.kevinfordougco.com/meet-kevin titled \"Meet Kevin | Kevin Leung for State Senate 30\", with a section \"The Colorado I am Fighting For\" on jobs, growth and water, schools and seniors",
+    "checked": "2026-12-01"
+   }
+  ],
+  "sonya_spaulding": [
+   {
+    "host": "sonyaforbarre.com",
+    "office": "Vermont State House, Washington-3 (elected Nov. 3, 2026)",
+    "evidence": "https://sonyaforbarre.com/priorities/ titled \"PRIORITIES – Sonya Spaulding for State Rep\", with paragraphs on housing, affordability and childcare",
+    "checked": "2026-12-01"
+   }
+  ],
   "vinny_spotleson": [
    {
     "host": "winwithvin.org",
@@ -14,6 +62,14 @@
     "host": "wewill2026.com",
     "office": "U.S. House, Michigan 7th (elected Nov. 3, 2026)",
     "evidence": "https://wewill2026.com/ page title \"William Lawrence for Congress | Michigan’s 7th District\"; /platform/ titled \"Platform | William Lawrence for Congress, Michigan’s 7th\"; cited for him in politician-stances.js",
+    "checked": "2026-12-01"
+   }
+  ],
+  "zane_woolstenhulme": [
+   {
+    "host": "zane4district4.com",
+    "office": "Utah State House, District 4 (elected Nov. 3, 2026)",
+    "evidence": "https://www.zane4district4.com/ reads \"Zane Woolstenhulme for House District 4\"; /platform has numbered positions on wages, environment, voting, health care and water",
     "checked": "2026-12-01"
    }
   ]

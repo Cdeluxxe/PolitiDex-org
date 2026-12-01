@@ -35,7 +35,17 @@
 // name another politician on the site shares are skipped (never resolvable).
 //
 // Flags: --only pid,pid · --limit N · --no-search · --max-searches N ·
-//        --concurrency N (default 6) · --fresh (ignore the fetch cache)
+//        --concurrency N (default 6) · --fresh (ignore the fetch cache) ·
+//        --seed file.json · --merge
+//   --seed: { "<pid>": ["<home page>", "<issues page>", …] } — addresses found
+//     by a manual web search (when the search API is unavailable). Each is
+//     judged exactly like a search result (found_by "search"); the first must
+//     verify as their own site before the others are read as its issues pages.
+//     A host listed for that person in db/own-campaign-hosts.json (hand-checked
+//     as their own campaign site) counts as listed, as an FEC / Open States
+//     link would; any other host must still name them.
+//   --merge (with --only): write the run's results into the committed file,
+//     replacing only the --only politicians' entries; everyone else is kept.
 // The fetch / search cache lives in the OS temp directory, never the repo.
 //
 //   node scripts/discover-raw-ingest-sources-2026-11.mjs
@@ -57,6 +67,10 @@ const ONLY = arg("--only") ? new Set(arg("--only").split(",")) : null;
 const LIMIT = Number(arg("--limit", 0)) || Infinity;
 const MAX_SEARCHES = flag("--no-search") ? 0 : Number(arg("--max-searches", Infinity)) || Infinity;
 const CONCURRENCY = Number(arg("--concurrency", 6)) || 6;
+const SEED = arg("--seed") ? JSON.parse(fs.readFileSync(path.resolve(arg("--seed")), "utf8")) : null;
+const MERGE = flag("--merge");
+const OWN_HOSTS = JSON.parse(fs.readFileSync(path.join(root, "db/own-campaign-hosts.json"), "utf8")).hosts || {};
+const ownHostFor = (pid, url) => { let h = ""; try { h = new URL(url).hostname.replace(/^www\./, ""); } catch {} return (OWN_HOSTS[pid] || []).some((x) => x.host === h); };
 const CACHE = path.join(os.tmpdir(), "pdx-raw-ingest-discovery-cache");
 fs.mkdirSync(CACHE, { recursive: true });
 if (flag("--fresh")) for (const f of fs.readdirSync(CACHE)) fs.rmSync(path.join(CACHE, f), { force: true });
@@ -335,6 +349,26 @@ if (toSearch.length && MAX_SEARCHES > 0 && process.env.TAVILY_API_KEY) {
   });
 } else if (toSearch.length && MAX_SEARCHES > 0) console.error("TAVILY_API_KEY not set — search stage skipped");
 
+// ── 3b. Seeded addresses (--seed), from a manual web search ────────────────
+if (SEED) {
+  stats.seeded = 0;
+  for (const r of live) {
+    const pid = r.politician_id, urls = SEED[pid];
+    if (!Array.isArray(urls) || !urls.length) continue;
+    stats.seeded++;
+    const [home, ...rest] = urls;
+    const listed = ownHostFor(pid, home);
+    const because = [`found by a manual web search for their campaign site (${today})`, ...(listed ? [`${R.hostOf(home)} is confirmed as their own campaign site in db/own-campaign-hosts.json`] : [])];
+    const got = await judgePage(pid, home, "search", { listed, detail: `manual web search, ${today}`, because });
+    if (!got || got.entry.source_class !== "own_site") continue;
+    for (const u of rest) {
+      if (R.hostOf(u) !== R.hostOf(got.entry.url)) { refuse(pid, u, "a seeded page on another host than their verified site", "search"); continue; }
+      await judgePage(pid, u, "search", { listed: true, kind: "issues_page", detail: `seeded issues page on ${R.hostOf(got.entry.url)}`, because: [`issues page on their verified site ${R.hostOf(got.entry.url)}`] });
+    }
+    if (!rest.length) await expandOwnSite(pid, got);
+  }
+}
+
 // ── assemble: uniqueness, preference, cap ───────────────────────────────────
 const urlOwners = new Map(), hostOwners = new Map();
 for (const [pid, list] of found) for (const e of list) {
@@ -386,7 +420,23 @@ const doc = {
   refused_sample: refusedSample,
   politicians,
 };
-if (ONLY || LIMIT !== Infinity) {
+if (MERGE && ONLY) {
+  // Partial run merged into the committed file: only the --only politicians'
+  // entries are replaced; the rest of the file (and its full-run summary) stays.
+  const prev = JSON.parse(fs.readFileSync(OUT, "utf8"));
+  const merged = { ...prev.politicians };
+  for (const pid of ONLY) delete merged[pid];
+  Object.assign(merged, politicians);
+  const sorted = Object.fromEntries(Object.keys(merged).sort().map((k) => [k, merged[k]]));
+  const all = Object.values(sorted).flatMap((p) => p.urls);
+  const run = { run_on: today, only: ONLY.size, rows: stats.rows, ...(SEED ? { seeded: stats.seeded || 0 } : {}), searches: stats.searches, ...(searchStop ? { search_stopped: searchStop } : {}), politicians: Object.keys(politicians).length, urls: count(() => true) };
+  const out = { ...prev, summary: { ...prev.summary, politicians: Object.keys(sorted).length, urls: all.length,
+    own_site: all.filter((e) => e.source_class === "own_site").length, youtube: all.filter((e) => e.source_class === "youtube").length, direct_statement: all.filter((e) => e.source_class === "direct_statement").length },
+    partial_runs: [...(prev.partial_runs || []), run], politicians: sorted };
+  fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + "\n");
+  console.log(JSON.stringify({ run, politicians, refused_sample: refusedSample }, null, 1));
+  console.log(`merged ${Object.keys(politicians).length} politician(s) into ${path.relative(root, OUT)}`);
+} else if (ONLY || LIMIT !== Infinity) {
   console.log(JSON.stringify({ summary: doc.summary, politicians, refused: doc.refused, refused_sample: refusedSample.slice(0, 120), ...(fecMerge ? { fec_money: { ...fecMerge.outcome, rows: Object.fromEntries(fecMerge.outcome.attached.map((p) => [p, fecMerge.table[p]])) } } : {}) }, null, 1));
   console.log("(--only / --limit: nothing written)");
 } else {

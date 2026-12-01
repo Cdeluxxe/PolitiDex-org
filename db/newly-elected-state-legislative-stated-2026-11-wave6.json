@@ -479,21 +479,39 @@
       "name": "Ryan Taughrin",
       "office": "New York State Assembly (District 143)",
       "district": "143",
-      "reason": "Not called: WGRZ reports the race too close to call (a 561-vote lead with about 800 absentee ballots left) and Assemblymember Patrick Chludzinski has claimed victory."
+      "reason": "Won: Final count after absentees 23,226 to 22,656 (570 votes); Assemblymember Chludzinski conceded. (Buffalo Toronto Public Media (WBFO), 2026-11-10). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://www.btpm.org/local/2026-11-10/taughrin-edges-incumbent-chludzinski-in-close-race-for-assembly-district-143",
+      "raceCallSource": "Buffalo Toronto Public Media (WBFO)",
+      "raceCallDate": "2026-11-10",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Not called: WGRZ reports the race too close to call (a 561-vote lead with about 800 absentee ballots left) and Assemblymember Patrick Chludzinski has claimed victory."
     },
     {
       "pid": "amelia_gallitano_az",
       "name": "Amelia Gallitano",
       "office": "Arizona State Senate (District 2)",
       "district": "2",
-      "reason": "Leads Sen. Shawnna Bolick about 56% to 44% in Maricopa County's unofficial count, but no news outlet has published a race call and Bolick has not conceded; Arizona was left out of this wave."
+      "reason": "Won: Certified Nov. 23: Gallitano about 43,890 (56.1%) to Bolick 34,385 (43.9%). (Arizona statewide canvass, reported by the Arizona Mirror, 2026-11-23). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://azmirror.com/2026/11/23/arizona-certifies-its-2026-midterm-election-results/",
+      "raceCallSource": "Arizona statewide canvass, reported by the Arizona Mirror",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Leads Sen. Shawnna Bolick about 56% to 44% in Maricopa County's unofficial count, but no news outlet has published a race call and Bolick has not conceded; Arizona was left out of this wave."
     },
     {
       "pid": "aaron_lieberman_az",
       "name": "Aaron Lieberman",
       "office": "Arizona State Senate (District 4)",
       "district": "4",
-      "reason": "Not called: leads Sen. Carine Werner about 53% to 47% with roughly 85% counted and a narrowing margin; he is also a former state representative."
+      "reason": "Won: Certified Nov. 23: Lieberman about 61,825 (52.4%) to Werner 56,137 (47.6%). (Arizona statewide canvass, reported by the Arizona Mirror, 2026-11-23). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://azmirror.com/2026/11/23/arizona-certifies-its-2026-midterm-election-results/",
+      "raceCallSource": "Arizona statewide canvass, reported by the Arizona Mirror",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Not called: leads Sen. Carine Werner about 53% to 47% with roughly 85% counted and a narrowing margin; he is also a former state representative."
     },
     {
       "pid": "brittany_black_tx",
@@ -549,7 +567,13 @@
       "name": "Scott Timko",
       "office": "Pennsylvania State House (District 12)",
       "district": "12",
-      "reason": "Leads Rep. Brandon Dukes by 575 votes and Dukes issued a concession statement, but WPXI reports the race \"was never officially called\" and Butler County had not yet certified; left out until a call is published."
+      "reason": "Won: Rep. Brandon Dukes conceded with Timko ahead 16,573 to 15,998 (575 votes). (WTAE, 2026-11-04). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://www.wtae.com/article/timko-dukes-pennsylvania-election-results-2026/74263424",
+      "raceCallSource": "WTAE",
+      "raceCallDate": "2026-11-04",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Leads Rep. Brandon Dukes by 575 votes and Dukes issued a concession statement, but WPXI reports the race \"was never officially called\" and Butler County had not yet certified; left out until a call is published."
     }
   ]
 }

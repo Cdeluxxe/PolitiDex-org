@@ -11,7 +11,13 @@
     {
       "pid": "michelle_tweed",
       "seat": "co-statehouse-21",
-      "reason": "Leading by 367 votes on 2026-11-04, but no outlet had called the race and the county clerk named it as a possible recount; left out until the win is settled."
+      "reason": "Won: Canvass completed Nov. 24: Tweed 12,115 (51.1%) to Brenda Miller 11,577 (48.9%), 538 votes, outside recount range. (El Paso County Clerk and Recorder, final official (canvassed) results, 2026-11-24). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://clerkandrecorder.elpasoco.com/final-official-results-for-2026-general-election/",
+      "raceCallSource": "El Paso County Clerk and Recorder, final official (canvassed) results",
+      "raceCallDate": "2026-11-24",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Leading by 367 votes on 2026-11-04, but no outlet had called the race and the county clerk named it as a possible recount; left out until the win is settled."
     },
     {
       "pid": "kevin_leung",

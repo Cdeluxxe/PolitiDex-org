@@ -140,7 +140,13 @@
    "office": "Arizona State Senate (District 4)",
    "district": "4",
    "seat": "az-statesenate-4",
-   "reason": "Not called: leads Sen. Carine Werner 52.36% to 47.56% (about 5,600 votes) in the unofficial count, but no news outlet or AP has published a call and Werner has not conceded. A KTAR report (Nov. 9) naming him a majority chair of the incoming Senate is not a race call."
+   "reason": "Won: Certified Nov. 23: Lieberman about 61,825 (52.4%) to Werner 56,137 (47.6%). (Arizona statewide canvass, reported by the Arizona Mirror, 2026-11-23). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+   "result": "won",
+   "raceCall": "https://azmirror.com/2026/11/23/arizona-certifies-its-2026-midterm-election-results/",
+   "raceCallSource": "Arizona statewide canvass, reported by the Arizona Mirror",
+   "raceCallDate": "2026-11-23",
+   "raceCallChecked": "2026-12-01",
+   "reasonBefore": "Not called: leads Sen. Carine Werner 52.36% to 47.56% (about 5,600 votes) in the unofficial count, but no news outlet or AP has published a call and Werner has not conceded. A KTAR report (Nov. 9) naming him a majority chair of the incoming Senate is not a race call."
   },
   {
    "pid": "bridget_fitzgibbons_az",
@@ -228,7 +234,13 @@
    "office": "Washington State House (District 17, Position 2)",
    "district": "17",
    "seat": "wa-statehouse-17-p2",
-   "reason": "Not called: leads Rep. David Stuebe about 55% to 45%, and Stuebe told OPB (Nov. 6) he does not expect to close the gap, but he did not concede and objected to his seatmate conceding for him (\"You don't do that for me\"); no outlet or AP call found."
+   "reason": "Won: Official Clark County results: Perez 35,729 (57.02%) to Stuebe 26,931 (42.98%); statewide certification is Dec. 4. (Clark County Elections, official results final report, 2026-11-24). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+   "result": "won",
+   "raceCall": "https://clark.wa.gov/sites/default/files/media/document/2026-11/final_report-11-24-2026_11-44-09_am.pdf",
+   "raceCallSource": "Clark County Elections, official results final report",
+   "raceCallDate": "2026-11-24",
+   "raceCallChecked": "2026-12-01",
+   "reasonBefore": "Not called: leads Rep. David Stuebe about 55% to 45%, and Stuebe told OPB (Nov. 6) he does not expect to close the gap, but he did not concede and objected to his seatmate conceding for him (\"You don't do that for me\"); no outlet or AP call found."
   },
   {
    "pid": "randi_knott_wa",
@@ -236,7 +248,13 @@
    "office": "Washington State House (District 18, Position 1)",
    "district": "18",
    "seat": "wa-statehouse-18-p1",
-   "reason": "Not called: leads Rep. Stephanie McClintock 52.25% to 47.58% (The Reflector, Nov. 10); McClintock has not conceded and Knott has not declared victory."
+   "reason": "Won: Official results: Knott 38,536 (52.49%) to McClintock 34,880 (47.51%). (Clark County Elections, official results final report, 2026-11-24). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+   "result": "won",
+   "raceCall": "https://clark.wa.gov/sites/default/files/media/document/2026-11/final_report-11-24-2026_11-44-09_am.pdf",
+   "raceCallSource": "Clark County Elections, official results final report",
+   "raceCallDate": "2026-11-24",
+   "raceCallChecked": "2026-12-01",
+   "reasonBefore": "Not called: leads Rep. Stephanie McClintock 52.25% to 47.58% (The Reflector, Nov. 10); McClintock has not conceded and Knott has not declared victory."
   },
   {
    "pid": "deken_letinich_wa",
@@ -244,7 +262,13 @@
    "office": "Washington State House (District 18, Position 2)",
    "district": "18",
    "seat": "wa-statehouse-18-p2",
-   "reason": "Not called: leads Rep. John Ley about 54% to 46%; Ley told OPB (Nov. 6) it is \"highly unlikely for things to turn around\" but told The Center Square \"we won't know the final outcome for a couple days\" and has not conceded; no outlet or AP call found."
+   "reason": "Won: Official results: Letinich 39,468 (53.91%) to Ley 33,748 (46.09%). (Clark County Elections, official results final report, 2026-11-24). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+   "result": "won",
+   "raceCall": "https://clark.wa.gov/sites/default/files/media/document/2026-11/final_report-11-24-2026_11-44-09_am.pdf",
+   "raceCallSource": "Clark County Elections, official results final report",
+   "raceCallDate": "2026-11-24",
+   "raceCallChecked": "2026-12-01",
+   "reasonBefore": "Not called: leads Rep. John Ley about 54% to 46%; Ley told OPB (Nov. 6) it is \"highly unlikely for things to turn around\" but told The Center Square \"we won't know the final outcome for a couple days\" and has not conceded; no outlet or AP call found."
   },
   {
    "pid": "david_olson_wa",
