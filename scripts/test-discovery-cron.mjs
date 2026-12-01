@@ -130,8 +130,15 @@ await t("month rollover: December used up, the first January run spends again", 
   assert.equal(dec.out.skipped, "budget exhausted, skipping");
   const jan = await scheduled({ budget, results, now: () => new Date("2027-01-01T00:00:00Z"), batch: 20 });
   assert.match(jan.lines[0], /3000 of 3000 searches left this month \(2027-01, UTC; 0 used\) .* proceeding: yes/);
-  assert.equal(jan.net.calls.tavily, 20);
-  assert.equal((await B.readBudget(budget, { month: "2027-01", limit: 3000 })).used, 20);
+  // 20 campaign-site searches (one per row), then the first-person queries
+  // (official site, press releases, floor remarks) with what is left of the
+  // run, at most RUN.FIRST_PERSON_SEARCHES_PER_RUN.
+  const fpQ = (q) => / official (?:.* )?website\b|press release statement|floor remarks speech transcript/.test(q);
+  assert.equal(jan.net.calls.queries.filter((q) => !fpQ(q)).length, 20);
+  const fpSent = jan.net.calls.queries.filter(fpQ).length;
+  assert.ok(fpSent > 0 && fpSent <= RUN.FIRST_PERSON_SEARCHES_PER_RUN, "first-person queries are sent too, inside their per-run share");
+  assert.equal(jan.net.calls.tavily, 20 + fpSent);
+  assert.equal((await B.readBudget(budget, { month: "2027-01", limit: 3000 })).used, 20 + fpSent, "every first-person query is counted against the same monthly budget");
   assert.equal((await B.readBudget(budget, { month: "2026-12", limit: 3000 })).used, 3000, "December's record is kept");
 });
 
@@ -157,7 +164,11 @@ await t("later runs pick up deferred people; a successful search is never sent t
   // Even if the checked list were lost, the cache answers: no paid call.
   await results.setJSON(RUN.RESULTS_KEY, RUN.emptyResults());
   const c = await scheduled({ budget, results, cache, batch: 30, now: () => new Date("2027-01-02T06:00:00Z") });
-  assert.equal(c.net.calls.tavily, 0);
+  // Campaign-site searches all come from the cache; a call is only ever a
+  // first-person query no earlier run sent (runs a and b hit their caps first).
+  const sentBefore = new Set([...a.net.calls.queries, ...b.net.calls.queries]);
+  const fpQ = (q) => / official (?:.* )?website\b|press release statement|floor remarks speech transcript/.test(q);
+  for (const q of c.net.calls.queries) { assert.ok(fpQ(q), `campaign-site search re-sent: ${q}`); assert.ok(!sentBefore.has(q), `re-sent ${q}`); }
   assert.ok(c.out.run.stats.searches_cached >= 25);
 });
 

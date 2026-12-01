@@ -11,6 +11,16 @@
 //     CAMPAIGN_PAGES_TOPICS (cost of living, healthcare costs). Per pair the
 //     page that names the topic in its address wins, then an issues page, then
 //     the homepage.
+//   · FIRST-PERSON SOURCES — the discovery job also keeps, per politician, a
+//     `first_person` list: their official site, press releases / statements,
+//     floor remarks / speeches, posts on their own verified accounts, and
+//     third-party pages that carry a clear direct quote of them (see
+//     raw-ingest-discovery.mjs). Each one is paired with every topic (two
+//     topics on one URL still share one fetch and one slot) and goes through
+//     the same pull, raw store, scorer and Locker writer as a campaign page.
+//     Its ledger slot is "<topic>@<source_id>", so it never stands in for (or
+//     is blocked by) the campaign page of that topic. A politician with only
+//     first-person sources is in the lane too.
 //   · ALREADY INGESTED — a pair is skipped when the lane's own ledger (rotation
 //     store, CAMPAIGN_PAGES_LEDGER_KEY) records a raw page for it, or when the
 //     raw-ingest store already holds a record under <politician_id>/<topic>/
@@ -131,7 +141,7 @@ export async function saveCampaignPagesLedger(store, ledger, { now = () => new D
 // reads it so a page found since the last deploy is eligible on the next run.
 export const DISCOVERY_RESULTS_STORE = "discovery-results";
 export const DISCOVERY_RESULTS_KEY = "campaign-sites.json";
-const hasPages = (e) => Array.isArray(e?.urls) && e.urls.length > 0;
+const hasPages = (e) => (Array.isArray(e?.urls) && e.urls.length > 0) || (Array.isArray(e?.first_person) && e.first_person.length > 0);
 
 /**
  * The campaign-pages doc for this run. With a readable Blobs list that holds at
@@ -168,14 +178,18 @@ export async function useCampaignPagesDoc(store, opts = {}) {
   return r;
 }
 
-// One page per politician + topic from the campaign-pages file.
+// The ledger slot a candidate is recorded under: its topic for a campaign
+// page, "<topic>@<source_id>" for a first-person source.
+export const ledgerTopicOf = (c) => c?.ledger_topic || c?.topic;
+
+// One page per politician + topic from the campaign-pages file, then each
+// first-person source of theirs paired with every topic.
 export function campaignPageCandidates(doc = DISCOVERED_FILE, { topics = CAMPAIGN_PAGES_TOPICS } = {}) {
   const people = doc && typeof doc === "object" && doc.politicians && typeof doc.politicians === "object" ? doc.politicians : {};
   const out = [];
   for (const [pid, p] of Object.entries(people)) {
     const pages = (Array.isArray(p?.urls) ? p.urls : []).filter((u) => u && u.source_class === "own_site" && /^https?:\/\//i.test(String(u.url || "")));
-    if (!pages.length) continue;
-    for (const topic of topics) {
+    if (pages.length) for (const topic of topics) {
       const hint = TOPIC_HINT[topic];
       const rank = (u) => (hint && hint.test(pathOf(u.url)) ? 0 : u.kind === "issues_page" ? 1 : u.kind === "campaign_site" ? 2 : 3);
       const best = [...pages].sort((a, b) => rank(a) - rank(b))[0];
@@ -190,8 +204,35 @@ export function campaignPageCandidates(doc = DISCOVERED_FILE, { topics = CAMPAIG
         ...(p?.name ? { name: p.name } : {}),
       });
     }
+    const own = new Set(pages.map((u) => normUrl(u.url)));
+    const fp = (Array.isArray(p?.first_person) ? p.first_person : []).filter((u) => u && /^https?:\/\//i.test(String(u.url || "")) && u.source_type && !own.has(normUrl(u.url)));
+    for (const f of fp) {
+      const source_id = campaignPageSourceId(f.url);
+      for (const topic of topics) {
+        out.push({
+          politician_id: pid,
+          topic,
+          url: f.url,
+          source_type: f.source_type,
+          source_tier: Number(f.source_tier) || 1,
+          source_id,
+          campaign_page: true,
+          first_person: true,
+          first_person_kind: f.first_person_kind || f.kind || "first_person",
+          ledger_topic: `${topic}@${source_id}`,
+          ...(p?.name ? { name: p.name } : {}),
+        });
+      }
+    }
   }
   return out;
+}
+
+/** How many candidates of each kind ("campaign_page", "press_release", …). */
+export function candidateMix(candidates = []) {
+  const mix = {};
+  for (const c of candidates) { const k = c.first_person ? c.first_person_kind : "campaign_page"; mix[k] = (mix[k] || 0) + 1; }
+  return mix;
 }
 
 // Topics the raw store already holds a record for, per politician (one list).
@@ -219,14 +260,16 @@ export async function selectCampaignPages(deps = {}) {
   const slots = Math.max(0, Number(deps.slots) || 0);
   const all = (deps.candidates ?? campaignPageCandidates(deps.doc ?? DISCOVERED_FILE, { topics: deps.topics ?? CAMPAIGN_PAGES_TOPICS }))
     .filter((c) => inScope(deps.scope ?? null, c.politician_id));
-  const tally = { candidates: all.length, politicians: new Set(all.map((c) => c.politician_id)).size, skipped_ingested: 0, skipped_ledger: 0, skipped_raw_store: 0, skipped_crawler: 0, skipped_host: 0, skipped_failing: 0, checked: 0, check_errors: 0 };
+  const tally = { mix: candidateMix(all), candidates: all.length, politicians: new Set(all.map((c) => c.politician_id)).size, skipped_ingested: 0, skipped_ledger: 0, skipped_raw_store: 0, skipped_crawler: 0, skipped_host: 0, skipped_failing: 0, checked: 0, check_errors: 0 };
   const hasLocker = (pid) => Object.entries(counts).some(([k, c]) => k.startsWith(`${pid}|`) && ((c?.strong || 0) + (c?.weak || 0) + (c?.mention || 0)) > 0);
   const entry = (pid) => (ledger.pids[pid] ||= { raw_topics: [], topics: {}, fails: {} });
   const ingested = (c) => {
     const e = ledger.pids[c.politician_id];
     if (!e) return null;
-    if (e.topics[c.topic]) return "ledger";
-    if (e.raw_topics.includes(c.topic)) return "raw_store";
+    if (e.topics[ledgerTopicOf(c)]) return "ledger";
+    // The raw-store topic check stands for the campaign page of that topic; a
+    // first-person source is a different page and is tracked by its own slot.
+    if (!c.first_person && e.raw_topics.includes(c.topic)) return "raw_store";
     return null;
   };
   const noPrior = (pid) => {
@@ -249,7 +292,7 @@ export async function selectCampaignPages(deps = {}) {
     open.push(c);
   }
   // Prefer politicians with no prior ingest record; stable by id otherwise.
-  const order = (list) => [...list].sort((a, b) => (noPrior(b.politician_id) - noPrior(a.politician_id)) || a.politician_id.localeCompare(b.politician_id) || CAMPAIGN_PAGES_TOPICS.indexOf(a.topic) - CAMPAIGN_PAGES_TOPICS.indexOf(b.topic));
+  const order = (list) => [...list].sort((a, b) => (noPrior(b.politician_id) - noPrior(a.politician_id)) || a.politician_id.localeCompare(b.politician_id) || (!!a.first_person - !!b.first_person) || CAMPAIGN_PAGES_TOPICS.indexOf(a.topic) - CAMPAIGN_PAGES_TOPICS.indexOf(b.topic));
   open = order(open);
 
   // Pass 2: confirm against the raw store, front of the queue first, bounded.
@@ -412,7 +455,7 @@ export async function runCampaignPages(deps = {}) {
   const writeLocker = typeof deps.writeLocker === "function" ? deps.writeLocker : null;
   const landed = [];
   const pullCp = async (src) => {
-    const base = { politician_id: src.politician_id, topic: src.topic, url: src.url, no_prior_record: !!src.no_prior_record };
+    const base = { politician_id: src.politician_id, topic: src.topic, url: src.url, no_prior_record: !!src.no_prior_record, ...(src.first_person ? { first_person_kind: src.first_person_kind } : {}) };
     const candidates = [];
     const writes = [];
     let deferred = false;
@@ -439,7 +482,7 @@ export async function runCampaignPages(deps = {}) {
       log(`campaign-pages: OK ${src.politician_id}|${src.topic} ${src.url} → ${r.key} (${r.body_chars} chars) · not scored (hard stop) — not recorded as ingested, pulled again on a later run`);
     } else if (r.ok) {
       const at = nowFn().toISOString();
-      e.topics[src.topic] = { url: src.url, at, key: r.key, ...(writeLocker && scoredThrough ? { locker_at: at, locker_written: writes.length } : {}) };
+      e.topics[ledgerTopicOf(src)] = { url: src.url, at, key: r.key, ...(src.first_person ? { first_person_kind: src.first_person_kind } : {}), ...(writeLocker && scoredThrough ? { locker_at: at, locker_written: writes.length } : {}) };
       delete e.fails[fk];
       log(`campaign-pages: OK ${src.politician_id}|${src.topic} ${src.url} → ${r.key} (${r.body_chars} chars) · ${candidates.length} candidate(s) ${writeLocker ? `scored, ${writes.length} Locker item(s) written` : "logged"}${src.no_prior_record ? " · first ingest record for this politician" : ""}`);
     } else {
@@ -471,6 +514,9 @@ export const campaignPagesLine = (sel, run) => {
   const cands = (run?.results || []).reduce((n, r) => n + (r.candidates?.length || 0), 0);
   const locker = (run?.results || []).some((r) => Array.isArray(r.locker_writes));
   const lw = (run?.results || []).reduce((n, r) => n + (r.locker_writes?.length || 0), 0);
+  const fpPicked = (sel.picks || []).filter((p) => p.first_person).length;
+  const fpMix = Object.entries(t.mix || {}).filter(([k]) => k !== "campaign_page");
+  const fpNote = fpMix.length ? ` · first-person sources: ${fpMix.map(([k, n]) => `${n} ${k.replace(/_/g, " ")}`).join(", ")} candidate pair(s), ${fpPicked} picked this run` : "";
   const candNote = locker ? `${cands} candidate(s) scored, ${lw} Locker item(s) written (promoted with this run's stance recompute)` : `${cands} candidate(s) logged (log-only: no Locker, stated-position or ground-truth writes)`;
-  return `campaign-pages: ${sel.urls} newly discovered URL(s) added to this run (${sel.picks.length} politician + topic pair(s): ${CAMPAIGN_PAGES_TOPICS.map((x) => TOPIC_LABEL[x] || x).join(", ")}) · ${t.skipped_ingested} skipped — already ingested (${t.skipped_ledger} in the lane ledger, ${t.skipped_raw_store} found in the raw store) · ${ok.length} stored, ${failed} failed, ${firsts} politician(s) got their first ingest record · ${candNote} · ${sel.pending} pair(s) waiting for a later run · other skips: ${t.skipped_crawler} pulled by the crawler this run, ${t.skipped_host} on a skipped host, ${t.skipped_failing} failing · ${t.checked} raw-store check(s)${t.check_errors ? `, ${t.check_errors} failed` : ""} · ${t.candidates} candidate pair(s) across ${t.politicians} politician(s) in the campaign-pages file`;
+  return `campaign-pages: ${sel.urls} newly discovered URL(s) added to this run (${sel.picks.length} politician + topic pair(s): ${CAMPAIGN_PAGES_TOPICS.map((x) => TOPIC_LABEL[x] || x).join(", ")}) · ${t.skipped_ingested} skipped — already ingested (${t.skipped_ledger} in the lane ledger, ${t.skipped_raw_store} found in the raw store) · ${ok.length} stored, ${failed} failed, ${firsts} politician(s) got their first ingest record · ${candNote} · ${sel.pending} pair(s) waiting for a later run · other skips: ${t.skipped_crawler} pulled by the crawler this run, ${t.skipped_host} on a skipped host, ${t.skipped_failing} failing · ${t.checked} raw-store check(s)${t.check_errors ? `, ${t.check_errors} failed` : ""} · ${t.candidates} candidate pair(s) across ${t.politicians} politician(s) in the campaign-pages file${fpNote}`;
 };

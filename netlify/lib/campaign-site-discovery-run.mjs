@@ -20,6 +20,14 @@
 // reserves nothing; a request is sent once, never retried. 401 / 403 / 429 /
 // 432 / 433 from Tavily stop searching for the rest of the run.
 //
+// FIRST-PERSON sources (step 3c): after the campaign-site search, each row
+// considered also gets the first-person queries of raw-ingest-discovery.mjs
+// (official site, press releases / statements, floor remarks / speeches, and
+// posts on their own social accounts). Same budget, same single search call,
+// at most `firstPersonSearches` per run. What they find is checked by
+// classifyFirstPerson / verifyFirstPerson and kept in the politician's
+// `first_person` list (never in `urls`, so the resolver is unchanged).
+//
 // The CACHE: page / API fetches are cached in `cacheDir` (OS temp). Successful
 // searches are also kept in `searchCache` (a Blobs store) when one is given, so
 // a search that succeeded once — offline or scheduled — is never paid for again.
@@ -45,6 +53,8 @@ export const DEFAULT_CACHE_DIR = path.join(os.tmpdir(), "pdx-raw-ingest-discover
 const EXCLUDE = ["ballotpedia.org", "wikipedia.org", "facebook.com", "x.com", "twitter.com", "instagram.com", "linkedin.com", "tiktok.com", "votesmart.org", "justfacts.votesmart.org", "opensecrets.org", "fec.gov", "followthemoney.org", "govtrack.us", "vote411.org", "ballotready.org", "rocketreach.co", "zoominfo.com"];
 const hashKey = (s) => crypto.createHash("sha1").update(s).digest("hex");
 export const searchCacheKey = (cacheKey) => `tavily/${hashKey(cacheKey)}.json`;
+// First-person queries (step 3c) a run may send or read from cache.
+export const FIRST_PERSON_SEARCHES_PER_RUN = 40;
 
 /** The roster the resolver builds WITHOUT step 5 (its page-less rows are step 5's input). */
 let _core = null;
@@ -82,7 +92,10 @@ export function mergePoliticians(prevPoliticians, run) {
 }
 
 export const totalsOf = (pols) => { const all = Object.values(pols).flatMap((p) => p.urls);
-  return { politicians: Object.keys(pols).length, urls: all.length, own_site: all.filter((e) => e.source_class === "own_site").length, youtube: all.filter((e) => e.source_class === "youtube").length, direct_statement: all.filter((e) => e.source_class === "direct_statement").length }; };
+  return { politicians: Object.keys(pols).length, urls: all.length, own_site: all.filter((e) => e.source_class === "own_site").length, youtube: all.filter((e) => e.source_class === "youtube").length, direct_statement: all.filter((e) => e.source_class === "direct_statement").length,
+    first_person: Object.values(pols).reduce((n, p) => n + (p.first_person || []).length, 0) }; };
+/** Does a discovered entry carry anything (campaign pages or first-person sources)? */
+const hasFinds = (e) => (e?.urls || []).length > 0 || (e?.first_person || []).length > 0;
 
 // ── The scheduled run's results document (Netlify Blobs) ────────────────────
 export const RESULTS_STORE = "discovery-results";
@@ -125,9 +138,9 @@ export function foldResults(doc, results) {
   const since = committedOn(doc);
   let added = 0, replaced = 0;
   for (const [pid, e] of Object.entries(results?.politicians || {})) {
-    if (!(e?.urls || []).length) continue;
+    if (!hasFinds(e)) continue;
     const cur = pols[pid];
-    if (!(cur?.urls || []).length) { pols[pid] = e; added++; }
+    if (!hasFinds(cur)) { pols[pid] = e; added++; }
     else if (e.discovered_on && e.discovered_on > since && JSON.stringify(cur) !== JSON.stringify(e)) { pols[pid] = e; replaced++; }
   }
   const politicians = Object.fromEntries(Object.keys(pols).sort().map((k) => [k, pols[k]]));
@@ -220,6 +233,7 @@ export async function runCampaignSiteDiscovery(o = {}) {
   const SEED = o.seed || null;
   const OWN_HOSTS = o.ownHosts || OWN_CAMPAIGN_HOSTS.hosts || {};
   const deadline = o.deadline ?? Infinity;
+  const FP_SEARCHES = Math.max(0, o.firstPersonSearches ?? FIRST_PERSON_SEARCHES_PER_RUN);
   const today = o.today || new Date().toISOString().slice(0, 10);
   const CACHE = o.cacheDir || DEFAULT_CACHE_DIR;
   const keyPresent = !!env.TAVILY_API_KEY;
@@ -337,6 +351,10 @@ export async function runCampaignSiteDiscovery(o = {}) {
     list.push(entry);
   };
   const hasOwn = (pid) => (found.get(pid) || []).some((e) => e.source_class === "own_site");
+  // Their own social accounts ("x:handle"), from their verified own site and
+  // their Open States record — the only accounts a social post is taken from.
+  const socialAccounts = new Map();
+  const addAccounts = (pid, list) => { const s = socialAccounts.get(pid) || socialAccounts.set(pid, new Set()).get(pid); for (const a of list || []) s.add(a); };
 
   /** Judge one candidate web page (own site or interview). */
   async function judgePage(pid, url, via, extra = {}) {
@@ -360,6 +378,7 @@ export async function runCampaignSiteDiscovery(o = {}) {
       kind: extra.kind || (cand.source_class === "own_site" ? `${cand.kind}_site` : "interview"), found_by: via, ...(extra.detail ? { found_detail: extra.detail } : {}),
       accepted_because: [...(extra.because || []), ...v.reasons], checked: { status: res.status, title: (facts.title || facts.og_title || "").slice(0, 140), fetched_on: today } };
     accept(pid, entry);
+    if (entry.source_class === "own_site") addAccounts(pid, D.socialAccountLinks(facts));
     return { entry, facts };
   }
 
@@ -480,6 +499,7 @@ export async function runCampaignSiteDiscovery(o = {}) {
         if (hits.length !== 1) { refuse(pid, "", hits.length ? `${hits.length} Open States records match` : "no current Open States record matches", "open_states"); return; }
         stats.open_states_matched++;
         const p = hits[0];
+        addAccounts(pid, D.openStatesSocialAccounts(p));
         for (const l of p.links.slice(0, 6)) {
           if (!l.url) continue;
           const cand = D.classifyCandidate(l.url, id, { listed: true });
@@ -501,6 +521,28 @@ export async function runCampaignSiteDiscovery(o = {}) {
   let searchStop = searchOff && keyPresent && MAX_SEARCHES > 0 ? searchOff : null;
   const toSearch = live.filter((r) => !hasOwn(r.politician_id) && !incomplete.has(r.politician_id));
   const searched = new Set();    // got a search result this run (sent or cached)
+  /**
+   * The one Tavily call. A cached search costs nothing; anything else needs a
+   * budget slot first. → the response, or null (no slot, error, stop status).
+   * `includeDomains` (the social-post query) replaces the exclusion list.
+   */
+  async function tavily(query, { includeDomains = null } = {}) {
+    const key = includeDomains ? `tavily ${query} [${includeDomains.join(",")}]` : `tavily ${query}`;
+    if (!(await isCached(`json ${key}`))) {
+      if (!(await budget.reserve())) { searchStop ||= budget.status().stopped || "search budget reached"; return null; }
+      stats.searches++;
+    } else stats.searches_cached = (stats.searches_cached || 0) + 1;
+    const body = includeDomains ? { query, max_results: 10, search_depth: "basic", include_domains: includeDomains } : { query, max_results: 10, search_depth: "basic", exclude_domains: EXCLUDE };
+    // One attempt only: a retry would be a second paid call.
+    const j = await getJson("https://api.tavily.com/search", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${env.TAVILY_API_KEY}` },
+      body: JSON.stringify(body) }, key, { attempts: 1 });
+    if (!j?.results) {
+      stats.search_errors++;
+      if (TAVILY_STOP_STATUSES.includes(j?.status)) searchStop = `Tavily stopped the run: ${j.error}`;
+      return null;
+    }
+    return j;
+  }
   if (toSearch.length && !searchOff) {
     await pool(toSearch, CONCURRENCY, async (r) => {
       const pid = r.politician_id, id = ids.get(pid);
@@ -508,19 +550,8 @@ export async function runCampaignSiteDiscovery(o = {}) {
       if (late(pid)) return;
       const stateName = Object.entries(R.STATES).find(([, c]) => c === id.state)?.[0] || "";
       const query = `"${id.name.replace(/["“”]/g, "")}" ${officePhrase(id)} ${stateName.replace(/\b[a-z]/g, (c) => c.toUpperCase())}`.trim();
-      // A cached search costs nothing; anything else needs a budget slot first.
-      if (!(await isCached(`json tavily ${query}`))) {
-        if (!(await budget.reserve())) { searchStop ||= budget.status().stopped || "search budget reached"; return; }
-        stats.searches++;
-      } else stats.searches_cached = (stats.searches_cached || 0) + 1;
-      // One attempt only: a retry would be a second paid call.
-      const j = await getJson("https://api.tavily.com/search", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${env.TAVILY_API_KEY}` },
-        body: JSON.stringify({ query, max_results: 10, search_depth: "basic", exclude_domains: EXCLUDE }) }, `tavily ${query}`, { attempts: 1 });
-      if (!j?.results) {
-        stats.search_errors++;
-        if (TAVILY_STOP_STATUSES.includes(j?.status)) searchStop = `Tavily stopped the run: ${j.error}`;
-        return;
-      }
+      const j = await tavily(query);
+      if (!j) return;
       searched.add(pid);
       for (const x of j.results.slice(0, 10)) {
         if ((found.get(pid) || []).length >= D.MAX_DISCOVERED_PER_POLITICIAN + 1) break;
@@ -557,6 +588,69 @@ export async function runCampaignSiteDiscovery(o = {}) {
       if (!rest.length) await expandOwnSite(pid, got);
     }
   }
+
+  // ── 3c. First-person sources (official site, press releases, floor
+  //        remarks / speeches, posts on their own accounts, quoted pages) ──
+  const fpFound = new Map();   // pid → [accepted first-person entries]
+  const fpTried = new Map();
+  stats.first_person_searches = 0;
+  const ownHostsOf = (pid) => [...new Set([
+    ...(found.get(pid) || []).filter((e) => e.source_class === "own_site").map((e) => R.hostOf(e.url)),
+    ...(PREV.politicians?.[pid]?.urls || []).filter((e) => e.source_class === "own_site").map((e) => R.hostOf(e.url)),
+    ...(OWN_HOSTS[pid] || []).map((x) => x.host),
+  ].filter(Boolean))];
+  async function judgeFirstPerson(pid, url, q) {
+    const id = ids.get(pid);
+    const seen = fpTried.get(pid) || fpTried.set(pid, new Set()).get(pid);
+    if (seen.has(R.normUrl(url))) return null;
+    seen.add(R.normUrl(url));
+    const ctx = { accounts: [...(socialAccounts.get(pid) || [])], ownHosts: ownHostsOf(pid), others: OTHERS };
+    const cand = D.classifyFirstPerson(url, id, ctx);
+    if (!cand.ok) { refuse(pid, url, cand.why, "first_person"); return null; }
+    let finalUrl = url, reasons, quote = null, checked = { fetched_on: today };
+    if (cand.needs_fetch) {
+      const res = await getPage(url);
+      const facts = D.pageFacts(res.html, res.final_url || url);
+      const v = D.verifyFirstPerson(facts, res, id, cand, ctx);
+      if (!v.ok) { refuse(pid, url, v.why, "first_person"); return null; }
+      finalUrl = res.final_url || url;
+      reasons = v.reasons;
+      quote = v.quote || null;
+      checked = { status: res.status, title: (facts.title || facts.og_title || "").slice(0, 140), fetched_on: today };
+    } else reasons = [`a post on their own account ${cand.handle}, which their verified site or official record links`];
+    const t = D.firstPersonType(cand.first_person_kind, cand.origin);
+    const entry = { url: finalUrl, source_class: "first_person", first_person_kind: cand.first_person_kind, origin: cand.origin, source_type: t.type, source_tier: t.tier,
+      kind: cand.first_person_kind, found_by: "search", found_detail: `Tavily (${q.kind}): ${q.query}`,
+      accepted_because: [`found by the ${q.kind.replace(/_/g, " ")} query "${q.query}"`, ...reasons], ...(quote ? { quote: quote.slice(0, 300) } : {}), checked };
+    const list = fpFound.get(pid) || fpFound.set(pid, []).get(pid);
+    if (!list.some((e) => R.normUrl(e.url) === R.normUrl(entry.url))) list.push(entry);
+    return entry;
+  }
+  const fpRows = live.filter((r) => !incomplete.has(r.politician_id));
+  if (fpRows.length && !searchOff && FP_SEARCHES > 0) {
+    let fpUsed = 0;
+    await pool(fpRows, CONCURRENCY, async (r) => {
+      const pid = r.politician_id, id = ids.get(pid);
+      for (const q of D.firstPersonQueries(id)) {
+        // Past the deadline nothing new starts; what the row already has stays.
+        if (searchStop || Date.now() >= deadline || fpUsed >= FP_SEARCHES) return;
+        // Without an account their own site or record links, a social search
+        // could only find posts that cannot be tied to them.
+        if (q.include_domains && !socialAccounts.get(pid)?.size) continue;
+        fpUsed++;
+        const j = await tavily(q.query, { includeDomains: q.include_domains || null });
+        if (!j) continue;
+        stats.first_person_searches++;
+        for (const x of j.results.slice(0, 10)) {
+          if ((fpFound.get(pid) || []).length >= D.MAX_FIRST_PERSON_PER_POLITICIAN * 2) break;
+          await judgeFirstPerson(pid, x.url, q);
+        }
+      }
+    });
+  } else if (fpRows.length && FP_SEARCHES > 0 && searchOff) log(`first-person search stage skipped: ${searchOff}`);
+  // The budget as the run leaves it (both search stages).
+  const bEnd = budget.status();
+  if (readable) stats.search_budget = { month: bEnd.month, limit: bEnd.limit, used: bEnd.used, remaining: bEnd.remaining, run_cap: bEnd.run_cap, run_used: bEnd.run_used };
 
   // ── assemble: uniqueness, preference, cap ─────────────────────────────────
   for (const pid of incomplete) found.delete(pid);
@@ -599,12 +693,35 @@ export async function runCampaignSiteDiscovery(o = {}) {
     if (kept.length) politicians[pid] = { name: id.name, office: id.office, state: id.state, urls: kept };
   }
 
+  // First-person entries: never a URL already in their `urls`, never a URL
+  // found for two people; one of each kind first (own words first), then fill.
+  const fpOwners = new Map();
+  for (const [pid, list] of fpFound) for (const e of list) (fpOwners.get(R.normUrl(e.url)) || fpOwners.set(R.normUrl(e.url), new Set()).get(R.normUrl(e.url))).add(pid);
+  for (const pid of [...fpFound.keys()].sort()) {
+    if (incomplete.has(pid)) continue;
+    const id = ids.get(pid);
+    const taken = new Set((politicians[pid]?.urls || []).map((e) => R.normUrl(e.url)));
+    const ok = fpFound.get(pid).filter((e) => {
+      if (taken.has(R.normUrl(e.url))) return false;
+      if (fpOwners.get(R.normUrl(e.url)).size > 1 || urlOwners.has(R.normUrl(e.url))) { refuse(pid, e.url, "found for more than one politician", "first_person"); return false; }
+      return true;
+    }).sort((a, b) => D.FIRST_PERSON_ORDER.indexOf(a.first_person_kind) - D.FIRST_PERSON_ORDER.indexOf(b.first_person_kind));
+    const kept = [];
+    for (const k of D.FIRST_PERSON_ORDER) { const e = ok.find((x) => x.first_person_kind === k); if (e) kept.push(e); }
+    for (const e of ok) if (!kept.includes(e)) kept.push(e);
+    const fp = kept.slice(0, D.MAX_FIRST_PERSON_PER_POLITICIAN);
+    if (!fp.length) continue;
+    politicians[pid] = { ...(politicians[pid] || { name: id.name, office: id.office, state: id.state, urls: [] }), first_person: fp };
+  }
+  for (const k of Object.keys(politicians).sort()) { const v = politicians[k]; delete politicians[k]; politicians[k] = v; }
+
   const count = (f) => Object.values(politicians).reduce((n, p) => n + p.urls.filter(f).length, 0);
+  const fpCount = Object.values(politicians).reduce((n, p) => n + (p.first_person || []).length, 0);
   const summary = { ...stats, ...(searchStop ? { search_stopped: searchStop } : {}), politicians: Object.keys(politicians).length,
-    urls: count(() => true), own_site: count((e) => e.source_class === "own_site"), youtube: count((e) => e.source_class === "youtube"), direct_statement: count((e) => e.source_class === "direct_statement") };
+    urls: count(() => true), own_site: count((e) => e.source_class === "own_site"), youtube: count((e) => e.source_class === "youtube"), direct_statement: count((e) => e.source_class === "direct_statement"), first_person: fpCount };
   const considered = new Set(rows.map((r) => r.politician_id).filter((pid) => !incomplete.has(pid)));
   const runInfo = { run_on: today, ...(ONLY ? { only: ONLY.size } : {}), rows: stats.rows, ...(INCLUDE_WITH_PAGES ? { include_with_pages: true } : { skipped_with_pages: skippedWithPages }), ...(SEED ? { seeded: stats.seeded || 0 } : {}),
     searches: stats.searches, ...(stats.searches_cached ? { searches_cached: stats.searches_cached } : {}), ...(stats.search_deferred ? { search_deferred: stats.search_deferred } : {}), ...(incomplete.size ? { deadline_deferred: incomplete.size } : {}), ...(searchStop ? { search_stopped: searchStop } : {}),
-    ...(stats.search_budget ? { search_budget: stats.search_budget } : {}), politicians: Object.keys(politicians).length, urls: count(() => true) };
-  return { rows, pageLess, skippedWithPages, considered, notSearched, incomplete, politicians, stats, summary, refused: Object.fromEntries([...refused].sort((a, b) => b[1] - a[1])), refusedSample, searchStop, fecMerge, runInfo, budget: b1, keyPresent };
+    ...(stats.search_budget ? { search_budget: stats.search_budget } : {}), ...(stats.first_person_searches ? { first_person_searches: stats.first_person_searches } : {}), politicians: Object.keys(politicians).length, urls: count(() => true), ...(fpCount ? { first_person: fpCount } : {}) };
+  return { rows, pageLess, skippedWithPages, considered, notSearched, incomplete, politicians, stats, summary, refused: Object.fromEntries([...refused].sort((a, b) => b[1] - a[1])), refusedSample, searchStop, fecMerge, runInfo, budget: bEnd, keyPresent };
 }
