@@ -74,7 +74,7 @@ import { createHash } from "node:crypto";
 import { ISSUE_TOPIC_LABELS } from "./stance-topic-vocab.mjs";
 import { statedSourceRule, namesBillOrOutcome, quotedSpeakerOf, KIND_LABELS, WEIGHTS as SCORE_WEIGHTS } from "./stance-score-core.mjs";
 import { readLockerDocs } from "./locker-read.mjs";
-import { pageOwnership, itemOwnership } from "./page-ownership.mjs";
+import { pageOwnership, itemOwnership, discoveryMatch, discoveryAttribution } from "./page-ownership.mjs";
 import { lockedLabelFor } from "./locked-ground-truth.mjs";
 import { statementDateFor, statementDateLine, ownWordsCheck } from "./evidence-statement.mjs";
 
@@ -294,10 +294,20 @@ export function storedStrength(item) {
  * candidate's own stated position (R8 floor speech / release / co-sponsor
  * statement).
  */
+// The discovery entry for a campaign-pages raw record (source id "cp-…") whose
+// URL the discovery job matched to this politician; null for every other source.
+export function discoveryMatchFor(candidate, raw) {
+  const src = candidate?.sources?.[0] || {};
+  return discoveryMatch({ sourceId: raw?.source_id, politicianId: candidate?.politician_id ?? raw?.politician_id, urls: [raw?.url, raw?.final_url, src.link].filter(Boolean) });
+}
+
 export function isOwnPage(candidate, raw) {
   const src = candidate?.sources?.[0] || {};
   const link = raw?.final_url || raw?.url || src.link;
   if (candidate?.stated_position === true && Boolean(KIND_LABELS[candidate?.primary_kind])) return true;
+  // Campaign-pages lane only: a page the discovery job matched to them as
+  // their own site (campaign or personal) is their own page.
+  if (discoveryMatchFor(candidate, raw)) return true;
   return isCampaignOrOfficial(raw?.source_type ?? src.type, link);
 }
 
@@ -350,6 +360,9 @@ export function lockerDecision(candidate, raw, gt = null) {
     politicianId: candidate.politician_id,
     sourceType: raw?.source_type ?? src.type,
     quotes: [...citationExcerpts(candidate), src.excerpt].filter(Boolean),
+    // Campaign-pages lane only (cp- source id): the discovery match.
+    sourceId: raw?.source_id,
+    urls: [raw?.url].filter(Boolean),
   });
   if (!owner.own) return { write: false, reason: `not the politician's own page: ${owner.reason}`, ownership: owner.kind };
   // `gt` is the locked ground-truth index (locked-ground-truth.mjs), an array
@@ -403,7 +416,11 @@ export function readableWeakerItem(doc) {
 export function buildLockerItem(candidate, raw, strength = lockerStrength(candidate).strength) {
   const src = candidate.sources?.[0] || {};
   const link = raw?.final_url || raw?.url || src.link;
-  const source_type = raw?.source_type ?? src.type;
+  // A campaign-pages page the discovery job matched to them carries the source
+  // type discovery gave it (campaign site, personal site) and a citation that
+  // names it so; every other page is labelled exactly as before.
+  const dm = discoveryMatchFor(candidate, raw);
+  const source_type = dm ? dm.source_type : (raw?.source_type ?? src.type);
   const date = String(raw?.fetched_at ?? candidate.raw_fetched_at ?? "").slice(0, 10);
   return {
     politician_id: candidate.politician_id,
@@ -418,7 +435,7 @@ export function buildLockerItem(candidate, raw, strength = lockerStrength(candid
     // phase9-v2 R18(b): the excerpt is the page's own headline, not a sentence they said.
     ...(src.excerpt_kind === "headline" ? { excerpt_kind: "headline" } : {}),
     date,
-    attribution: attributionFor(source_type, link),
+    attribution: dm ? discoveryAttribution(dm) : attributionFor(source_type, link),
     strength,
     ...(numOr(src.implication_count, 0) > 0 ? { implication_count: src.implication_count } : {}),
     // Provenance — how this item was made, for audit.
@@ -438,6 +455,8 @@ export function buildLockerItem(candidate, raw, strength = lockerStrength(candid
     // the fetch time — `statement_date_source` says which.
     ...statementDateFields(raw),
     ...(raw?.source_id ? { source_id: raw.source_id } : {}),
+    // The discovery entry that made this page theirs (campaign-pages lane).
+    ...(dm ? { discovery_match: { url: dm.url, source_type: dm.source_type, kind: dm.kind } } : {}),
     // Evidence tier of the page the item came from (pool v2): 1 = first-party
     // campaign / official page (every untagged page), 2 = official government
     // source or the politician's own YouTube channel. Provenance only — the
@@ -573,6 +592,7 @@ export function toSpotlightEntry(item, { key = null, review = null } = {}) {
       ...(item.rescored ? { rescored: item.rescored } : {}),
       ...(item.implication_count ? { implication_count: item.implication_count } : {}),
       source_tier: sourceTierOf(item),
+      ...(item.discovery_match ? { source_id: item.source_id, discovery_match: item.discovery_match } : {}),
       ...(key ? { key } : {}),
     },
     ...(review ? { review: { status: review.status, ...(review.note ? { note: review.note } : {}), ...(review.date ? { date: review.date } : {}) } } : {}),

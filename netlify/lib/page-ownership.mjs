@@ -50,6 +50,9 @@
 import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
 import OFFICIAL_CITED from "../../db/raw-ingest-official-cited-2026-11.json" with { type: "json" };
 import DIRECT_CITED from "../../db/raw-ingest-direct-cited-2026-11.json" with { type: "json" };
+// The campaign-pages file (the discovery job's matches, folded in at build time)
+// — read only by the discovery-match rule below, for cp- pages.
+import DISCOVERED from "../../db/raw-ingest-discovered-2026-11.json" with { type: "json" };
 import { quotedSpeakerOf } from "./stance-score-core.mjs";
 
 export const OWNERSHIP_VERSION = "locker-own-v1";
@@ -247,7 +250,70 @@ function execOfficeSite(host, t) {
  * `page`: { link, politicianId, sourceType?, quotes? } — `quotes` are the
  * verbatim excerpts the item rests on (for the named-speaker exception).
  */
-export function pageOwnership({ link, politicianId, sourceType = "", quotes = [] } = {}, { people = PEOPLE } = {}) {
+// ── Discovery match (campaign-pages lane only) ──────────────────────────────
+// A page pulled by the discovered campaign pages lane (source id "cp-…") whose
+// URL the discovery job already matched to this politician as their own site
+// (source_class "own_site" in the campaign-pages file: campaign or personal
+// site) is their own page, even when the host does not name them and the
+// source type does not say "campaign" or "official". The match is by
+// politician + URL (scheme, "www." and a trailing slash ignored); the cp- id
+// alone proves nothing. Every other source keeps the rules below unchanged.
+export const DISCOVERY_SOURCE_PREFIX = "cp-";
+const discoveryUrlKey = (u) => {
+  try {
+    const x = new URL(String(u || ""));
+    return `${x.hostname.toLowerCase().replace(/^www\d?\./, "")}${x.pathname.replace(/\/+$/, "").toLowerCase()}${x.search}`;
+  } catch { return ""; }
+};
+const DISCOVERY_INDEXES = new WeakMap();
+function discoveryIndex(doc) {
+  if (!doc || typeof doc !== "object") return new Map();
+  let idx = DISCOVERY_INDEXES.get(doc);
+  if (idx) return idx;
+  idx = new Map();
+  for (const [pid, p] of Object.entries(doc.politicians || {})) {
+    const m = new Map();
+    for (const u of Array.isArray(p?.urls) ? p.urls : []) {
+      if (!u || u.source_class !== "own_site") continue;
+      const k = discoveryUrlKey(u.url);
+      if (k && !m.has(k)) m.set(k, { url: u.url, source_type: u.source_type || "campaign site (the politician's own)", kind: u.kind || "campaign_site" });
+    }
+    if (m.size) idx.set(pid, m);
+  }
+  DISCOVERY_INDEXES.set(doc, idx);
+  return idx;
+}
+/**
+ * The discovery entry ({ url, source_type, kind }) that links one of `urls` to
+ * `politicianId`, for a campaign-pages source id; null otherwise.
+ * `discovered` overrides the campaign-pages file (tests).
+ */
+export function discoveryMatch({ sourceId, politicianId, urls = [] } = {}, { discovered = DISCOVERED } = {}) {
+  if (!String(sourceId || "").startsWith(DISCOVERY_SOURCE_PREFIX) || !politicianId) return null;
+  const m = discoveryIndex(discovered).get(String(politicianId));
+  if (!m) return null;
+  for (const u of urls) {
+    const hit = m.get(discoveryUrlKey(u));
+    if (hit) return hit;
+  }
+  return null;
+}
+/** Citation label for a discovery-matched page: a personal site is named as one. */
+export const discoveryAttribution = (m) => (/\bpersonal\b/i.test(`${m?.source_type || ""} ${m?.kind || ""}`) ? "Source: personal site" : "Source: campaign page");
+
+/**
+ * Is this page the politician's own? The ownership rules below, then — for a
+ * campaign-pages source only (`sourceId` "cp-…") — the discovery match: the
+ * discovery job linked the page (`link` or one of `urls`) to them.
+ */
+export function pageOwnership(args = {}, opts = {}) {
+  const base = ruleOwnership(args, opts);
+  if (base.own || !args.sourceId) return base;
+  const m = discoveryMatch({ sourceId: args.sourceId, politicianId: args.politicianId, urls: [args.link, ...(args.urls || [])] }, opts);
+  return m ? { own: true, kind: "discovery_match", reason: `discovery matched ${m.url} to them as their own site (${m.source_type})`, discovery: m } : base;
+}
+
+function ruleOwnership({ link, politicianId, sourceType = "", quotes = [] } = {}, { people = PEOPLE } = {}) {
   const host = hostOf(link);
   const pid = String(politicianId || "");
   if (!host) return { own: false, kind: "foreign_site", reason: "the page has no readable address" };
@@ -331,6 +397,9 @@ export function itemOwnership(doc) {
     link: d.link || d.source?.url,
     politicianId: d.politician_id || pl.politician_id,
     sourceType: d.source_type || pl.source_type,
+    // Campaign-pages items only: the discovery match (see discoveryMatch).
+    sourceId: d.source_id || pl.source_id,
+    urls: [d.discovery_match?.url || pl.discovery_match?.url].filter(Boolean),
     quotes: [...(Array.isArray(d.excerpts) ? d.excerpts : []), d.excerpt || pl.excerpt].filter(Boolean),
   });
 }
