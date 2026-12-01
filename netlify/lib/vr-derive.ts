@@ -16,14 +16,18 @@
 // mapped bill is on the record within the hour with no migration.
 //
 // WHAT COUNTS AS MAPPED. A measure qualifies only when at least one of its
-// vr_measure_issues rows carries a HUMAN-set direction:
+// vr_measure_issues rows carries a direction the deriver may act on:
 //     review_status 'curated'                                   (migration / seed), or
-//     review_status 'reviewed' AND reviewed_by is not 'auto'    (a person reviewed it)
-// A 'proposed' row (the machine proposal lane) never qualifies, nor a 'rejected'
-// one, nor a row the confidence cutoff promoted (reviewed_by 'auto'). The
-// deriver never writes vr_measure_issues at all: it does not propose, approve or
-// edit a mapping, so machine-proposed mappings stay in the review queue exactly
-// as they were.
+//     review_status 'reviewed' AND reviewed_by is not 'auto'    (a person reviewed it), or
+//     review_status 'reviewed' AND reviewed_by 'auto' AND confidence ≥ the shared
+//       auto-approve cutoff (vr-auto-approve.ts: default 80,
+//       VR_AUTO_APPROVE_MIN_CONFIDENCE)                         (a high-confidence
+//                                                                machine approval)
+// A 'proposed' row (the review queue) never qualifies, nor a 'rejected' one, nor
+// an automatic approval below the cutoff or with no stored confidence (e.g. one
+// made under an older, lower cutoff). The deriver never writes vr_measure_issues
+// at all: it does not propose, approve or edit a mapping, so queued proposals
+// stay in the review queue exactly as they were.
 //
 // WHAT IT WRITES — insert-only, never an overwrite:
 //   vr_rollcalls     a roll call vote-actions holds on a mapped measure and the vr
@@ -53,10 +57,11 @@
 // the schedule is netlify/functions/vr-derive-cron.mts.
 import { crossoverFlags, mapActionType } from "./vr-normalize.js";
 import { vrMeasureBillKey } from "./vote-actions-core.js";
+import { machineMappingMinConfidence, isAutoReviewer } from "./vr-auto-approve.js";
 import { memberVotesFromActions, positionOfVote, rollIdentity, type VoteActionRow } from "./vr-vote-source.js";
 
 export const DERIVE_VERSION = "vr-derive-v1";
-export const AUTO_REVIEWER = "auto"; // mirrors vr-issue-proposals.ts (not imported: keeps this bundle small)
+export { AUTO_REVIEWER } from "./vr-auto-approve.js"; // shared with vr-issue-proposals.ts (tiny module: keeps this bundle small)
 
 // ── Which mappings count ─────────────────────────────────────────────────────
 export type MappingRow = {
@@ -65,25 +70,48 @@ export type MappingRow = {
   number: string | null;
   reviewStatus: string | null;
   reviewedBy: string | null;
+  confidence?: number | null;
 };
 
 // A direction a person set. Everything else — a proposal, a rejection, an
-// automatic promotion, an unknown status — is not a direction the deriver acts on.
+// automatic promotion, an unknown status — is not a human direction.
 export function isHumanDirection(r: { reviewStatus: string | null; reviewedBy: string | null }): boolean {
   const s = String(r.reviewStatus ?? "curated");
   if (s === "curated") return true;
-  if (s === "reviewed") return String(r.reviewedBy ?? "").trim().toLowerCase() !== AUTO_REVIEWER;
+  if (s === "reviewed") return !isAutoReviewer(r.reviewedBy);
   return false;
 }
 
-// bill_key → vr measure id for every measure with a human-set direction. A bill
+// A machine approval the deriver trusts: 'reviewed' by 'auto' with a stored
+// confidence at or above the shared cutoff. No confidence → not trusted.
+export function isTrustedAutoDirection(
+  r: { reviewStatus: string | null; reviewedBy: string | null; confidence?: number | null },
+  minConfidence: number = machineMappingMinConfidence()
+): boolean {
+  if (String(r.reviewStatus ?? "") !== "reviewed" || !isAutoReviewer(r.reviewedBy)) return false;
+  const c = r.confidence == null ? NaN : Number(r.confidence);
+  return Number.isFinite(c) && c >= minConfidence;
+}
+
+// The rows the deriver acts on: a human direction or a trusted machine one.
+export function isDerivableDirection(
+  r: { reviewStatus: string | null; reviewedBy: string | null; confidence?: number | null },
+  minConfidence: number = machineMappingMinConfidence()
+): boolean {
+  return isHumanDirection(r) || isTrustedAutoDirection(r, minConfidence);
+}
+
+// bill_key → vr measure id for every measure with a derivable direction. A bill
 // key two vr_measures rows claim is AMBIGUOUS: a new roll call on it is not
 // attached to either (never guess which), though cells on an existing roll call
 // are still filled — that roll call already names its measure.
-export function mappedBillKeys(rows: MappingRow[]): { byKey: Map<string, number>; ambiguous: string[] } {
+export function mappedBillKeys(
+  rows: MappingRow[],
+  minConfidence: number = machineMappingMinConfidence()
+): { byKey: Map<string, number>; ambiguous: string[] } {
   const claims = new Map<string, Set<number>>();
   for (const r of rows) {
-    if (!isHumanDirection(r)) continue;
+    if (!isDerivableDirection(r, minConfidence)) continue;
     const key = vrMeasureBillKey({ congress: r.congress, number: r.number });
     if (!key) continue;
     (claims.get(key) || claims.set(key, new Set()).get(key)!).add(Number(r.measureId));

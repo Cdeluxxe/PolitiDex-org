@@ -26,6 +26,7 @@ export const deriveRepo: DeriveRepo = {
       .select({
         measureId: vrMeasures.id, congress: vrMeasures.congress, number: vrMeasures.number,
         reviewStatus: vrMeasureIssues.reviewStatus, reviewedBy: vrMeasureIssues.reviewedBy,
+        confidence: vrMeasureIssues.confidence,
       })
       .from(vrMeasureIssues)
       .innerJoin(vrMeasures, eq(vrMeasureIssues.measureId, vrMeasures.id))

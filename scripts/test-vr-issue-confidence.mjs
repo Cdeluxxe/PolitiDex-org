@@ -4,9 +4,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Pins the confidence lane in netlify/lib/vr-issue-proposals.ts:
 //   1. every proposal carries a 0..100 confidence, scored by the documented rules
-//   2. high / medium (≥ 60) proposals are auto-reviewed with a supportMeaning,
+//   2. high (≥ 80, the default cutoff) proposals are auto-reviewed with a supportMeaning,
 //      reviewer "auto", and are NOT in the proposed queue
-//   3. low (< 60) proposals stay proposed ("auto — review") and ARE in the queue
+//   3. medium and low (< 80) proposals stay proposed ("auto — review") and ARE in the queue
 //   4. auto-approved rows refresh packs and reach public reads exactly as a
 //      manually reviewed row does
 //   5. unknown issue keys are refused, however confident the pattern
@@ -117,7 +117,7 @@ section("1. confidence is scored by the documented rules");
   ok(s && s.signals.includes("reversal-cue") && s.supportMeaning === "yea_opposes", "…it only sets the direction: yea_opposes");
   eq(h.supportMeaning, "yea_supports", "no cue → yea_supports");
   eq(P.DIRECTION_UNCLEAR_CAP, undefined, "the old direction cap is gone");
-  eq(P.AUTO_APPROVE_CUTOFF, 60, "the cutoff is 60");
+  eq(P.AUTO_APPROVE_CUTOFF, 80, "the cutoff is 80");
   ok(sc(HIGH).concat(sc(MED), sc(LOW), sc(SAVE)).every((c) => Number.isInteger(c.confidence) && c.confidence >= 0 && c.confidence <= 100), "every score is an integer 0..100");
 
   // keyword-only fallback is always low
@@ -136,30 +136,30 @@ section("1. confidence is scored by the documented rules");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("2–3. high/medium auto-reviewed and out of the queue; low stays queued");
+section("2–3. high (≥ 80) auto-reviewed and out of the queue; medium and low stay queued");
 {
   const repo = memRepo({ measures: ALL, votes: VOTES });
   const rep = await P.proposeForMeasures(repo, ALL.map((m) => m.id), { autoApprove: true });
   const row = (mid) => repo.state.mappings.find((r) => r.measureId === mid);
-  for (const [mid, name, dir] of [[1, "high", "yea_supports"], [2, "medium", "yea_supports"], [4, "strong + reversal cue", "yea_opposes"]]) {
+  for (const [mid, name, dir] of [[1, "high", "yea_supports"], [4, "strong + reversal cue", "yea_opposes"]]) {
     const r = row(mid);
     eq(r && r.reviewStatus, "reviewed", `${name} proposal is auto-reviewed`);
     eq(r && r.reviewedBy, "auto", `${name}: reviewer recorded as "auto"`);
     eq(r && r.supportMeaning, dir, `${name}: supportMeaning ${dir}`);
     ok(r && r.reviewedAt instanceof Date, `${name}: review time recorded`);
-    ok(r && typeof r.confidence === "number" && r.confidence >= 60, `${name}: confidence stored on the row (${r && r.confidence})`);
+    ok(r && typeof r.confidence === "number" && r.confidence >= 80, `${name}: confidence stored on the row (${r && r.confidence})`);
     ok(r && new RegExp(`^auto-approved ${dir} — confidence \\d+`).test(r.rationale), `${name}: rationale names the direction and confidence`);
     ok(r && r.weight <= 40, `${name}: proposal weight kept low`);
   }
-  for (const [mid, name] of [[3, "low"], [7, "weak + reversal cue"]]) {
+  for (const [mid, name] of [[2, "medium"], [3, "low"], [7, "weak + reversal cue"]]) {
     const r = row(mid);
     eq(r && r.reviewStatus, "proposed", `${name} proposal stays proposed`);
     eq(r && r.rationale, "auto — review", `${name}: rationale is "auto — review"`);
     eq(r && r.reviewedBy, null, `${name}: no reviewer`);
-    ok(r && r.confidence < 60, `${name}: confidence stored and below the cutoff (${r && r.confidence})`);
+    ok(r && r.confidence < 80, `${name}: confidence stored and below the cutoff (${r && r.confidence})`);
   }
-  eq(rep.autoApproved, 3, "report: three auto-approved");
-  eq(rep.queuedForReview, 2, "report: two queued");
+  eq(rep.autoApproved, 2, "report: two auto-approved");
+  eq(rep.queuedForReview, 3, "report: three queued");
 
   // The queue over HTTP — the shipped handler, its library swapped for this repo.
   const laneStub = `
@@ -179,9 +179,9 @@ section("2–3. high/medium auto-reviewed and out of the queue; low stays queued
   process.env.VR_INGEST_TOKEN = "tok";
   const q = await (await H.default(new Request("https://x.test/api/vr-ingest/proposals?status=proposed", { headers: { authorization: "Bearer tok" } }))).json();
   const qm = q.items.map((r) => r.measureId).sort();
-  eq(qm.join(","), "3,7", "GET /proposals?status=proposed lists only the low-confidence proposals (the strong oppose row is not queued)");
+  eq(qm.join(","), "2,3,7", "GET /proposals?status=proposed lists the medium and low proposals (the strong oppose row is not queued)");
   const rv = await (await H.default(new Request("https://x.test/api/vr-ingest/proposals?status=reviewed", { headers: { authorization: "Bearer tok" } }))).json();
-  eq(rv.items.map((r) => r.measureId).sort().join(","), "1,2,4", "auto-approved rows (supports and opposes) are listed as reviewed");
+  eq(rv.items.map((r) => r.measureId).sort().join(","), "1,4", "auto-approved rows (supports and opposes) are listed as reviewed");
   eq((await H.default(new Request("https://x.test/api/vr-ingest/proposals?status=proposed"))).status, 401, "the queue is still gated");
 
   // The low one can still be reviewed manually through the existing route.
@@ -249,8 +249,8 @@ section("5. unknown issue keys are still refused");
   const unk = memRepo({ measures: [{ ...ISR_ARMS, id: 15, title: "Repeal the Ukraine Security Supplemental Appropriations Act — aid to Ukraine" }] });
   await P.proposeForMeasures(unk, [15], { autoApprove: true });
   ok(unk.state.mappings.every((r) => ISSUE_KEYS.has(r.issueKey) && !(r.reviewedBy === "auto" && !ISSUE_KEYS.has(r.issueKey))), "an unknown key + reversal cue is neither written nor auto-approved");
-  eq(P.shouldAutoApprove({ issueKey: "housing", confidence: 59, directionClear: true }), false, "59 is below the cutoff");
-  eq(P.shouldAutoApprove({ issueKey: "housing", confidence: 60, directionClear: true }), true, "60 meets it");
+  eq(P.shouldAutoApprove({ issueKey: "housing", confidence: 79, directionClear: true }), false, "79 is below the cutoff");
+  eq(P.shouldAutoApprove({ issueKey: "housing", confidence: 80, directionClear: true }), true, "80 meets it");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -321,7 +321,7 @@ section("8. auto-approval is opt-in; without it a confident proposal is labelled
   eq(low && low.rationale, "auto — review", "a low-confidence row keeps the plain proposal label");
   eq(rep.queuedForReview, repo.state.mappings.length, "every written proposal is queued for review");
   const ING = read("netlify/lib/vr-ingest.ts");
-  ok(/autoApprove: process\.env\.VR_AUTO_APPROVE === "1"/.test(ING), "the ingest auto-approves only when VR_AUTO_APPROVE=1");
+  ok(/autoApprove: autoApproveEnabled\(\)/.test(ING), "the ingest auto-approves through the shared switch (on unless VR_AUTO_APPROVE=0)");
 }
 
 rmSync(TMP, { recursive: true, force: true });
