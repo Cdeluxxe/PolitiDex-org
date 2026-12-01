@@ -300,6 +300,27 @@
 //   · RUN LOG — one "high-profile: OK / FAIL / SKIP …" line per URL and a
 //     "high-profile: N source(s) …" summary.
 
+// Discovered campaign pages lane (raw-ingest-campaign-pages.mjs; opt-in through
+// `campaignPages`, which the scheduled entry point turns on):
+//   · Reads the campaign-pages file this deploy serves (db/raw-ingest-
+//     discovered-2026-11.json, folded from the discovery job's Blobs results at
+//     build time) and picks politicians with a discovered campaign / personal
+//     site page who have not yet been ingested for cost of living or
+//     healthcare costs — people with no prior ingest record first.
+//   · Those URLs join the run inside the unchanged MAX_SOURCES_PER_RUN: up to
+//     CAMPAIGN_PAGES_PER_RUN slots are reserved (the crawler is planned under
+//     the cap minus them, like the video lane) and any slot still free after
+//     the crawler's list is built is theirs too. Every existing source —
+//     SOURCES included — stays in the crawler's list.
+//   · Pulled alongside the crawler with the same pullOne and the same hard
+//     stop; stored as ordinary raw records (source_id "cp-<slug>"); scored and
+//     the candidate LOGGED only — no Locker, stated-position or ground-truth
+//     writes. Pairs already ingested (lane ledger in the rotation store, or a
+//     raw record under <politician_id>/<topic>/) are skipped.
+//   · RUN LOG — one "campaign-pages: OK / FAIL …" line per pair and one
+//     "campaign-pages: N newly discovered URL(s) added … · M skipped — already
+//     ingested …" summary.
+
 import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import {
@@ -312,6 +333,7 @@ import {
 import { resolutionLine } from "../lib/raw-ingest-resolve.mjs";
 import { gateForScoring, gateLine, MAX_SCORE_BODY_CHARS } from "../lib/raw-ingest-score-gate.mjs";
 import { runHighProfile, HIGH_PROFILE_TIMEOUT_MS, HIGH_PROFILE_MIN_TIMEOUT_MS } from "../lib/raw-ingest-high-profile.mjs";
+import { selectCampaignPages, runCampaignPages, readCampaignPagesLedger, saveCampaignPagesLedger, normaliseLedger, campaignPagesLine, CAMPAIGN_PAGES_PER_RUN } from "../lib/raw-ingest-campaign-pages.mjs";
 import { SCORED_TOPICS } from "../lib/stance-score-core.mjs";
 import { maybeWriteLockerItem, loadReviewFlags, lockerBaselineCounts, cachedBaselineCounts, bumpBaselineCounts, LOCKER_STORE_NAME } from "../lib/evidence-locker-core.mjs";
 import { appendRunSuggestions, SUGGESTIONS_STORE_NAME } from "../lib/raw-ingest-suggestions.mjs";
@@ -450,6 +472,10 @@ export async function run(deps: {
   // and the fetch ceiling (tests). Omitted → off; the scheduled entry point
   // turns it on, so every scheduled run pulls the list.
   highProfile?: boolean | { sources?: any[]; config?: any; timeoutMs?: number };
+  // Discovered campaign pages lane (raw-ingest-campaign-pages.mjs, see header).
+  // `doc` overrides the campaign-pages file, `ledger` the stored lane ledger
+  // (not saved when given), `perRun` the reserved slots (tests). Omitted → off.
+  campaignPages?: boolean | { doc?: any; ledger?: any; perRun?: number; timeoutMs?: number };
   // Hard stop and seen-ledger checkpoint interval (ms); defaults above (tests override).
   hardStopMs?: number;
   seenCheckpointMs?: number;
@@ -471,6 +497,11 @@ export async function run(deps: {
   let videoSpeech: any = null;
   let videoLane: any = null;
   const freshOutcome = new Map<string, { written: string[]; reasons: string[] }>();
+  // Discovered campaign pages lane: options, ledger, slots reserved in the plan.
+  const cpo: any = deps.campaignPages ? (typeof deps.campaignPages === "object" ? deps.campaignPages : {}) : null;
+  const cpLedger: any = cpo ? (cpo.ledger ? normaliseLedger(cpo.ledger) : await readCampaignPagesLedger(deps.rotationStore, log)) : null;
+  let cpReserved = 0;
+  let cpSelection: any = null;
   const flags = loadReviewFlags(deps.reviewFlags ?? reviewFile);
   const nowFn = deps.now ?? (() => new Date());
   // ── Fresh evidence pass: state + the discovery-body harvest ──
@@ -574,7 +605,17 @@ export async function run(deps: {
         videoItems, wordGaps,
       });
     }
-    const planMax = Math.max(1, max - (videoLane?.reserved || 0));
+    // Campaign pages lane: reserve its slots (only as many as it can fill) so
+    // the crawler plus the lane stay inside the cap.
+    if (cpo) {
+      const perRun = Math.max(0, Math.min(cpo.perRun ?? CAMPAIGN_PAGES_PER_RUN, max - (videoLane?.reserved || 0) - 1));
+      step("checking discovered campaign pages");
+      try {
+        const pre = await selectCampaignPages({ doc: cpo.doc, ledger: cpLedger, rawStore: deps.store, counts, slots: perRun, scope, now: nowFn, log });
+        cpReserved = pre.urls;
+      } catch (e: any) { log(`campaign-pages: selection failed — ${e?.message || e}; no slots reserved this run`); }
+    }
+    const planMax = Math.max(1, max - (videoLane?.reserved || 0) - cpReserved);
     plan = planRun(state, { roster, max: planMax, counts, maxPoliticians: MAX_POLITICIANS_PER_RUN, perPolitician: MAX_SOURCES_PER_POLITICIAN, wordGaps, ...(ro.priorityPerRun !== undefined ? { priorityPerRun: ro.priorityPerRun } : {}) });
     const rs = rosterSummary(roster, counts);
     const tierOf = new Map(roster.map((r: any) => [r.politician_id, r.tier]));
@@ -637,14 +678,14 @@ export async function run(deps: {
         ...(vo.youtubeKey !== undefined ? { youtubeKey: vo.youtubeKey } : {}),
         ...(vo.govinfoKey !== undefined ? { govinfoKey: vo.govinfoKey } : {}),
       });
-      const va = addVideoSpeechSources(sources, fresh, { configs: vsConfigs, politicians: vsPids, max, perPolitician: MAX_SOURCES_PER_POLITICIAN, per: vo.per ?? VIDEO_SPEECH_PER_POLITICIAN, skipHosts: new Set(skipHosts.keys()), log });
+      const va = addVideoSpeechSources(sources, fresh, { configs: vsConfigs, politicians: vsPids, max: max - cpReserved, perPolitician: MAX_SOURCES_PER_POLITICIAN, per: vo.per ?? VIDEO_SPEECH_PER_POLITICIAN, skipHosts: new Set(skipHosts.keys()), log });
       sources = va.sources;
       discovered = [...discovered, ...va.added];
       if (!vo.youtubeUnits) await saveYoutubeUnits(deps.rotationStore, youtubeMeter, { now: nowFn(), log });
       videoSpeech = { checked: vd.checked, channels_checked: vd.channels_checked || [], queued: vd.added, discovery: vd.sources, added: va.added.length };
     }
     if (fresh) {
-      const f = addFreshSources(sources, fresh, { politicians: plan.politicians, max, perPolitician: MAX_SOURCES_PER_POLITICIAN, per: fo.per ?? FRESH_PER_POLITICIAN, protect, skipHosts: new Set(skipHosts.keys()), spare: fo.spare ?? FRESH_SPARE_PER_RUN, log, wordGaps, priority: plan.priority?.pids || [] });
+      const f = addFreshSources(sources, fresh, { politicians: plan.politicians, max: max - cpReserved, perPolitician: MAX_SOURCES_PER_POLITICIAN, per: fo.per ?? FRESH_PER_POLITICIAN, protect, skipHosts: new Set(skipHosts.keys()), spare: fo.spare ?? FRESH_SPARE_PER_RUN, log, wordGaps, priority: plan.priority?.pids || [] });
       sources = f.sources;
       discovered = [...discovered, ...f.added];
       (freshTally as any).added = f.added.length;
@@ -689,6 +730,15 @@ export async function run(deps: {
   // Final fence: nothing outside the allow-list reaches the fetcher, however it
   // got into the list (fixed sources, discovery, the fresh frontier).
   if (scope) { sources = filterToScope(scope, sources); discovered = filterToScope(scope, discovered); }
+  // Campaign pages lane: the final pick — the reserved slots plus any slot the
+  // crawler's list left free under the cap; never a URL the crawler pulls.
+  if (cpo) {
+    const capMax = (deps.rotate && typeof deps.rotate === "object" && deps.rotate.max) || (typeof deps.discover === "object" && deps.discover.max) || MAX_SOURCES_PER_RUN;
+    const slots = Math.max(0, capMax - sources.length);
+    try {
+      cpSelection = await selectCampaignPages({ doc: cpo.doc, ledger: cpLedger, rawStore: deps.store, counts, slots, scope, now: nowFn, log, exclude: sources.map((x: any) => x.url), skipHosts: [...skipHosts.keys()] });
+    } catch (e: any) { log(`campaign-pages: selection failed — ${e?.message || e}; the lane is skipped this run`); }
+  }
   // Transcript queue order hints: a video queued for the background
   // transcriber carries its politician's roster tier, band and whether they
   // have any Locker evidence yet (video-transcripts.mjs, orderQueue).
@@ -816,6 +866,10 @@ export async function run(deps: {
     onResult: (r: any, s: any) => { landed.set(s?.url ?? r?.url, r); },
   }, sources);
   pulling.catch(() => {});
+  // Campaign pages lane: pulled alongside the crawler, bounded by the same hard stop.
+  const cpPulling: Promise<any> | null = cpSelection?.picks?.length
+    ? runCampaignPages({ picks: cpSelection.picks, ledger: cpLedger, fetch: deps.fetch, store: deps.store, now: deps.now, log, deadline: hardStopAt, ...(cpo.timeoutMs ? { timeoutMs: cpo.timeoutMs } : {}) }).catch((e: any) => { log(`campaign-pages: pass failed — ${e?.message || e}; the rest of the run continues`); return null; })
+    : null;
   let stopTimer: any;
   const stopped = new Promise<null>((res) => { stopTimer = setTimeout(() => res(null), Math.max(0, hardStopAt - Date.now())); });
   let report: any = await Promise.race([pulling, stopped]);
@@ -836,6 +890,16 @@ export async function run(deps: {
   }
   report.score_gate = { ...gateTally, deferred: unscored.size, seen_checkpoints: checkpoints, max_body_chars: MAX_SCORE_BODY_CHARS };
   log(`raw-ingest: score gate — ${gateTally.unreadable} unreadable (binary / PDF) page(s) not scored · ${gateTally.trimmed + gateTally.truncated} oversized page(s) bounded (${gateTally.truncated} cut at ${MAX_SCORE_BODY_CHARS} chars, ${gateTally.trimmed} only stripped of scripts / styles) · ${unscored.size} deferred by the hard stop · seen ledger checkpointed ${checkpoints} time(s) during the pull`);
+  if (cpSelection) {
+    const cpRun = cpPulling ? await cpPulling : { results: [], pending_at_stop: 0 };
+    log(campaignPagesLine(cpSelection, cpRun));
+    if (!cpo.ledger) await saveCampaignPagesLedger(deps.rotationStore, cpLedger, { now: nowFn, log });
+    report.campaign_pages = {
+      added_urls: cpSelection.urls, pairs: cpSelection.picks.length, reserved_slots: cpReserved,
+      skipped_already_ingested: cpSelection.tally.skipped_ingested, skipped: cpSelection.tally, pending: cpSelection.pending,
+      pending_at_stop: cpRun?.pending_at_stop || 0, results: cpRun?.results || [],
+    };
+  }
   // High-profile sources: after the crawler's own sources, every URL in the
   // explicit list (db/high-profile-sources.json) — stored like any raw record,
   // scored log-only, kept out of report.results so the crawler's host health,
@@ -1082,6 +1146,9 @@ export async function scheduled(deps: { run?: typeof run; suggestionsStore?: any
     // Explicit high-profile source list (db/high-profile-sources.json), pulled
     // on every run after the crawler's own sources.
     highProfile: true,
+    // Discovered campaign pages (db/raw-ingest-discovered-2026-11.json, as this
+    // deploy serves it): not-yet-ingested people pulled log-only, inside the cap.
+    campaignPages: true,
     // Baseline counts from the cached doc in the rotation store, refreshed from
     // the Locker at most every 30 minutes (evidence-locker-core.mjs).
     baselineCache: true,
