@@ -11,7 +11,7 @@
 // --reset deletes the month's counter, so it starts at 0 again. --set-used
 // records N searches already used, for example to match the provider's own
 // usage figure. Both write only with --yes and an explicit --month. The limit
-// itself is not stored: it is 2,500, or PDX_DISCOVERY_MONTHLY_SEARCH_BUDGET.
+// itself is not stored: it is 3,000, or TAVILY_MONTHLY_BUDGET (1–10,000).
 // Needs NETLIFY_SITE_ID and NETLIFY_AUTH_TOKEN (or NETLIFY_API_TOKEN).
 // ═══════════════════════════════════════════════════════════════════════════
 import { getStore } from "@netlify/blobs";

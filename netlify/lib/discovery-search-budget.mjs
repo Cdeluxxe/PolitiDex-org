@@ -19,9 +19,13 @@
 //     network error, the etag keeps changing), reserve() returns false: an
 //     unknown budget is treated as an exhausted one.
 //
-// The limit is DEFAULT_MONTHLY_SEARCH_BUDGET (2,500), or the value of
-// PDX_DISCOVERY_MONTHLY_SEARCH_BUDGET when that is set to a whole number ≥ 0.
+// The limit is DEFAULT_MONTHLY_SEARCH_BUDGET (3,000, the Tavily account's
+// monthly allowance), or the value of TAVILY_MONTHLY_BUDGET when that is a
+// whole number from 1 to 10,000. Anything else falls back to 3,000.
 // scripts/discovery-search-budget.mjs prints, and can reset, a month's counter.
+// Used by the offline job and by the scheduled run
+// (netlify/functions/discover-campaign-sites-cron.mts → …-run.mts), which
+// share this one counter.
 //
 // Pure apart from the injected store: openBudget() takes any object with
 // getWithMetadata(key, { type: "json" }) and setJSON(key, value, opts)
@@ -29,7 +33,9 @@
 // store both provide.
 
 export const DISCOVERY_BUDGET_STORE = "discovery-search-budget";
-export const DEFAULT_MONTHLY_SEARCH_BUDGET = 2500;
+export const DEFAULT_MONTHLY_SEARCH_BUDGET = 3000;
+export const MAX_MONTHLY_SEARCH_BUDGET = 10000;
+export const BUDGET_ENV = "TAVILY_MONTHLY_BUDGET";
 export const DEFAULT_MAX_SEARCHES_PER_RUN = 100;
 const CAS_TRIES = 8;
 
@@ -37,12 +43,21 @@ const CAS_TRIES = 8;
 export const monthOf = (d = new Date()) => d.toISOString().slice(0, 7);
 export const budgetKey = (month) => `searches/${month}.json`;
 
-/** The monthly limit: the env override when it is a whole number ≥ 0, else the default. */
+/** The monthly limit: TAVILY_MONTHLY_BUDGET when it is a whole number 1–10,000, else 3,000. */
 export function monthlyLimit(env = (typeof process !== "undefined" ? process.env : {})) {
-  const raw = env?.PDX_DISCOVERY_MONTHLY_SEARCH_BUDGET;
+  const raw = env?.[BUDGET_ENV];
   if (raw === undefined || raw === null || String(raw).trim() === "") return DEFAULT_MONTHLY_SEARCH_BUDGET;
-  const n = Number(raw);
-  return Number.isInteger(n) && n >= 0 ? n : DEFAULT_MONTHLY_SEARCH_BUDGET;
+  const n = Number(String(raw).trim());
+  return Number.isInteger(n) && n >= 1 && n <= MAX_MONTHLY_SEARCH_BUDGET ? n : DEFAULT_MONTHLY_SEARCH_BUDGET;
+}
+
+/**
+ * The one line every run logs first: what is left this month, whether the
+ * search key is present, and whether the run goes ahead.
+ */
+export function startLine({ label = "campaign-site discovery", status, keyPresent, proceed, why = "" }) {
+  const left = status ? `${status.remaining} of ${status.limit} searches left this month (${status.month}, UTC; ${status.used} used)` : "searches left this month: unknown (budget store unreadable)";
+  return `${label}: ${left} · TAVILY_API_KEY present: ${keyPresent ? "yes" : "no"} · proceeding: ${proceed ? "yes" : "no"}${why ? ` — ${why}` : ""}`;
 }
 
 /**

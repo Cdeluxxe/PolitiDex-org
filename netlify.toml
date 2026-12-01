@@ -294,6 +294,13 @@
 # code). Netlify's smart secret detection would otherwise flag the "AIza…" string
 # as a likely secret and fail the build, so we safelist that one value here.
 # All other secret-scanning protections remain active.
+# The scheduled campaign-site discovery run keeps its finds in Netlify Blobs;
+# this folds them into db/raw-ingest-discovered-2026-11.json and ftm-data.js
+# before the site and functions are bundled. It never fails the build: if the
+# store cannot be read, the committed files are used unchanged.
+[build]
+  command = "node scripts/fold-campaign-site-discovery.mjs"
+
 [build.environment]
   SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "AIzaSyDNkLuB8wmLuz38dfL8ZP6rvnv-efZvnyU"
 
@@ -38454,3 +38461,8 @@
 # reads the committed curated stance cards, so the stance data files ship with it.
 [functions."raw-ingest-cron"]
   included_files = ["politician-stances-core.js", "politician-stances-ext.js", "state-senate-stances*.js"]
+
+# The scheduled campaign-site discovery run reads the deployed ftm-data.js
+# (hand-verified filings and the FEC money block) to merge FEC money rows.
+[functions."discover-campaign-sites-run"]
+  included_files = ["ftm-data.js"]
