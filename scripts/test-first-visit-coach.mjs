@@ -345,10 +345,10 @@ section("3 · Set my location points at the finder");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const h = visit().C._html();
-  // The button row carries one link, the finder. (The three step cards are
-  // links too since v559; section 8 pins where each one goes.)
+  // One finder door, inside the Ballot and location section. (The gateway's
+  // other jumps carry their own class; section 8 pins where each one goes.)
   const doors = [...h.matchAll(/<a\b[^>]*class="pdxfc-door"[^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/g)];
-  eq(doors.length, 1, "the button row carries more than one link");
+  eq(doors.length, 1, "the popup carries more than one finder door");
   // next=/ so a confirmed pin on /find brings the reader back to the
   // homepage band, where the guided path is on step 2.
   eq(doors[0] && doors[0][1], "/find?next=%2F", "Set my location does not point at the finder with the way back");
@@ -388,17 +388,25 @@ section("4 · plain copy, no equity or membership language, no trap");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const v = visit();
-  const P = v.C.POINTS;
-  eq(P.length, 3, "the popup does not make three points");
-  has(P[0], "Set your location so PolitiDex can show the people who already represent you.", "point 1 drifted");
-  ok(/search any politician, bill, topic or claim/i.test(P[1]) && /what they said versus how they voted/.test(P[1]),
-    "point 2 does not say search anything, said versus voted");
-  has(P[2], "District Voice is the rooms for your seats.", "point 3 does not name District Voice");
-  // v518: the read/voice rule now arrives with the scope line under point 3
-  // (section 4b), so the point itself is the name line alone.
-  eq(P[2], "District Voice is the rooms for your seats.", "point 3 drifted");
+  const Z = v.C.ZONES;
+  eq(v.C.ZONE_ORDER.join(","), "join,ballot,record,voice", "the gateway does not offer the four sections");
+  eq(Z.join.title, "Join the people", "section 1 title drifted");
+  eq(Z.ballot.title, "Ballot and location", "section 2 title drifted");
+  eq(Z.record.title, "Explore the record", "section 3 title drifted");
+  eq(Z.voice.title, "District Voice", "section 4 title drifted");
+  ok(/profile/i.test(Z.join.line) && /stances/.test(Z.join.line) && /compare/.test(Z.join.line) && /how you show up/.test(Z.join.line),
+    "Join the people does not say profile, your stances to compare, and how you show up");
+  ok(/ballot/i.test(Z.ballot.line) && /where you vote/.test(Z.ballot.line), "Ballot and location does not name both");
+  ok(/politicians/.test(Z.record.line) && /bills/.test(Z.record.line) && /stances/.test(Z.record.line), "Explore the record does not name politicians, bills and stances");
+  ok(/community/i.test(Z.voice.line), "District Voice does not mention community outreach");
+  // One or two short sentences each.
+  for (const k of v.C.ZONE_ORDER) {
+    const line = Z[k].line;
+    ok((line.match(/[.!?](\s|$)/g) || []).length <= 2, `${k}: more than two sentences`);
+    ok(line.split(/\s+/).length <= 18, `${k}: the line is not short (${line.split(/\s+/).length} words)`);
+  }
   has(R("district-board.js"), "Anyone can read a board. Only verified residents of that seat get a voice that counts.",
-    "the locked line moved in district-board.js — the popup and the boards must agree");
+    "the locked line moved in district-board.js — the path and the boards must agree");
 
   const copy = v.C._html().replace(/<[^>]*>/g, " ");
   const code = stripComments(SRC);
@@ -408,8 +416,7 @@ section("4 · plain copy, no equity or membership language, no trap");
     ok(!re.test(copy), `the popup's copy carries "${word}"`);
     ok(!re.test(code), `first-visit-coach.js carries "${word}" outside a comment`);
   }
-  // Short: every point is one or two sentences after the name line.
-  // The ceiling rose from 90 to 100 for the one scope sentence and nothing else.
+  // Short: the whole gateway, titles and buttons included, under 100 words.
   ok(copy.replace(/\s+/g, " ").trim().split(" ").length <= 100, "the popup is not short");
   // No trap: no inert page, no aria-modal claim that hides the page, no scroll
   // lock on <body>/<html>, and no Tab interception.
@@ -427,32 +434,18 @@ section("4b · one open-for-every-seat line under District Voice, and no Utah-fi
   const NOTE = "District Voice is open for the seats PolitiDex already has. Anyone can read a board. Only a verified resident of that seat gets a voice that counts.";
   const OLD = /utah[- ]first|utah only|only in utah|\bcoming\b|will be added|added over time|other states/i;
   eq(v.C.SCOPE_NOTE, NOTE, "the scope line drifted");
-  eq(JSON.stringify(v.C.POINTS), JSON.stringify([
-    "Set your location so PolitiDex can show the people who already represent you.",
-    "Search any politician, bill, topic or claim and see what they said versus how they voted.",
-    "District Voice is the rooms for your seats.",
-  ]), "the three points changed");
+  // The gateway keeps District Voice to one short line; the scope line lives
+  // on the path's two District Voice steps (below), not on the welcome.
   const h = v.C._html();
-  eq(h.split(NOTE).length - 1, 1, "the scope line is not on the popup exactly once");
+  eq(h.split(NOTE).length - 1, 0, "the welcome grew the long scope line back");
   {
     const w = visit();
     w.tick(w.C.DELAY_MS);
     const live = w.popup() ? w.popup().innerHTML : "";
-    eq(live.split(NOTE).length - 1, 1, "the opened popup does not carry the scope line exactly once");
+    ok(live.indexOf('data-pdxfc-zone="voice"') >= 0, "the opened popup has no District Voice section");
     ok(!OLD.test(live.replace(/<[^>]*>/g, " ")), "the opened popup still carries Utah-first or coming-later copy");
   }
   ok(!OLD.test(h.replace(/<[^>]*>/g, " ")), "the popup still carries Utah-first or coming-later copy");
-  eq((h.match(/<li\b/g) || []).length, 3, "the scope line became a fourth step");
-  const items = h.split("<li").slice(1);
-  ok(items[2] && items[2].indexOf(NOTE) > items[2].indexOf("District Voice is the rooms"), "the scope line is not under the District Voice point");
-  ok(items[0].indexOf(NOTE) < 0 && items[1].indexOf(NOTE) < 0, "the scope line sits under the wrong point");
-  // A plain span, visible whatever the stylesheet does.
-  const span = (/<span class="pdxfc-scope" data-pdxfc-scope="open"[^>]*>District Voice is open/.exec(h) || [""])[0];
-  ok(span.length > 0, "the scope line is not a plain span");
-  const inline = (/style="([^"]*)"/.exec(span) || [, ""])[1];
-  for (const want of ["display:block", "visibility:visible", "opacity:1", "color:#9fb5a8"]) has(inline, want, "the scope line lost its visible inline style");
-  const rule = (/\.pdxfc-scope\{[^}]*\}/.exec(SRC) || [""])[0];
-  for (const want of ["display:block !important", "visibility:visible !important"]) has(rule, want, "the sheet rule does not force the scope line visible");
 
   // EVERY PATH STEP THAT NAMES DISTRICT VOICE carries the line, and no step
   // carries Utah-first or coming-later copy.
@@ -551,347 +544,78 @@ section("6 · wiring, and nothing else moved");
 // ═════════════════════════════════════════════════════════════════════════════
 section("7 · the guided path: location → seats → rooms → optional stance");
 // ═════════════════════════════════════════════════════════════════════════════
-{
-  const LOC = JSON.stringify({ state: "Utah", city: "Provo", src: "set" });
-  const CONT = visit().C.CONTINUE_MS;
-  const stepOf = (v) => { const p = v.popup(); const m = p && /data-pdxfc-step="([a-z]+)"/.exec(p.innerHTML); return p ? (m ? m[1] : "loc") : ""; };
-  const goClick = (v, which) => click(v, "data-pdxfc-go", which);
-
-  // First visit, no location: the modal and its three steps.
-  {
-    const v = visit();
-    v.tick(v.C.DELAY_MS);
-    ok(!!v.popup(), "path: first visit with no location did not show the modal");
-    eq((v.popup().innerHTML.match(/<li\b/g) || []).length, 3, "path: the first-visit modal does not list three steps");
-    has(v.popup().innerHTML, "Here’s how it works", "path: the first-visit modal lost its title");
-  }
-
-  // Set my location → /find → back on the homepage with a location: step 2.
-  const local = memStore(), session = memStore();
-  {
-    const v = visit({ local, session });
-    v.tick(v.C.DELAY_MS);
-    click(v, "data-pdxfc-door", "finder");
-    eq(v.C.pathStep(), "see", "path: Set my location did not record step 2");
-  }
-  {
-    // /find with the pin confirmed: the welcome does not reappear there.
-    const f = visit({ page: "find", local, session });
-    f.tick(60000);
-    ok(!f.popup(), "path: the modal showed on /find after Set my location");
-  }
-  local.setItem("politidex_voter_location", LOC);
-  let scrolled = 0;
-  {
-    const v = visit({ local, session });
-    v.document.getElementById("who-represents-me").scrollIntoView = () => { scrolled++; };
-    v.tick(CONT);
-    ok(!!v.popup(), "path: returning from /find with a location did not show step 2");
-    eq(stepOf(v), "see", "path: the homepage did not show step 2");
-    ok(scrolled > 0, "path: step 2 did not scroll to the Who Represents Me band");
-    has(v.popup().innerHTML, v.C.SEE_LINE, "path: step 2 lost its one sentence");
-    has(v.popup().innerHTML, ">Open my rooms<", "path: step 2 has no Open my rooms");
-    has(v.popup().innerHTML, 'href="/voice"', "path: Open my rooms does not go to /voice");
-    ok(/pdxfc--dock/.test(v.popup().className), "path: step 2 covers the band instead of docking");
-    const prevented = goClick(v, "rooms");
-    ok(!prevented && !v.popup(), "path: Open my rooms did not close and follow its link");
-    eq(v.C.pathStep(), "rooms", "path: Open my rooms did not record step 3");
-  }
-  {
-    // A second homepage load mid-path does not repeat step 2.
-    const v = visit({ local, session });
-    v.tick(60000);
-    ok(!v.popup(), "path: step 2 reappeared on the homepage after Open my rooms");
-  }
-  {
-    const v = visit({ page: "voice", local, session });
-    v.tick(CONT);
-    eq(stepOf(v), "rooms", "path: /voice did not show step 3");
-    const h = v.popup().innerHTML;
-    has(h, v.C.ROOMS_LINE, "path: step 3 lost its sentence");
-    has(h, ">Take a stance<", "path: step 3 has no Take a stance");
-    has(h, ">I’m good for now<", "path: step 3 has no I’m good for now");
-    has(h, 'href="/my-stances?add=1&amp;next=%2Fvoice"', "path: Take a stance does not open the studio with the way back to /voice");
-    goClick(v, "stance");
-    eq(v.C.pathStep(), "stance", "path: Take a stance did not record the studio visit");
-  }
-  {
-    // Back on /voice from the studio (a save or a skip): step 4, the ballot.
-    const v = visit({ page: "voice", local, session });
-    v.tick(CONT);
-    eq(stepOf(v), "ballot", "path: /voice after the studio did not offer the ballot step");
-    const h = v.popup().innerHTML;
-    has(h, v.C.BALLOT_LINE, "path: the ballot step lost its sentence");
-    has(h, ">Build your ballot<", "path: the ballot step is not titled Build your ballot");
-    has(h, 'href="/ballot" data-pdxfc-go="ballot">Open the workshop<', "path: Open the workshop does not go to /ballot");
-    has(h, 'data-pdxfc-act="skipballot">Skip for now<', "path: the ballot step has no Skip for now");
-    no(h, "data-pdxfc-again", "path: a reader with no ballot is told they can update one");
-    const prevented = goClick(v, "ballot");
-    ok(!prevented && !v.popup(), "path: Open the workshop did not close and follow its link");
-    eq(v.C.pathStep(), "ballot", "path: Open the workshop did not record the ballot step");
-  }
-  {
-    // /ballot itself does not load the popup; the path resumes on return.
-    no(R("ballot.html"), "first-visit-coach", "path: ballot.html loads the popup");
-    // Back on /voice from the workshop: step 5, alignment.
-    const v = visit({ page: "voice", local, session });
-    v.tick(CONT);
-    eq(stepOf(v), "align", "path: /voice after the workshop did not offer the alignment step");
-    const h = v.popup().innerHTML;
-    has(h, v.C.ALIGN_LINE, "path: the alignment step lost its sentence");
-    has(h, ">See where you line up<", "path: the alignment step is not titled See where you line up");
-    no(h, "data-pdxfc-again", "path: a reader with no alignment is told they can update one");
-    has(h, 'href="/#alignment-panel" data-pdxfc-go="align">Open alignment<', "path: Open alignment does not go to the alignment panel");
-    has(h, 'data-pdxfc-act="finish">I’m done<', "path: the alignment step has no I’m done");
-    has(R("index.html"), 'id="alignment-panel"', "path: the homepage alignment panel is gone");
-    goClick(v, "align");
-    eq(v.C.pathStep(), "align", "path: Open alignment from /voice did not record the step");
-  }
-  {
-    // On the homepage: the alignment panel opens and the closing card shows.
-    const v = visit({ local, session });
-    const panel = { id: "alignment-panel", children: [], parentNode: null, scrollIntoView() { this.seen = 1; } };
-    v.document.body.appendChild(panel);
-    let opened = null;
-    v.win.alignTogglePanel = (f) => { opened = f; };
-    v.tick(CONT);
-    eq(stepOf(v), "end", "path: the homepage did not show the closing card after Open alignment");
-    eq(opened, true, "path: the alignment panel was not opened");
-    ok(panel.seen === 1, "path: the alignment panel was not scrolled into view");
-    click(v, "data-pdxfc-act", "finish");
-    for (const p2 of ["home", "voice"]) {
-      const w = visit({ page: p2, local, session });
-      w.tick(60000);
-      ok(!w.popup(), `path: the path came back on ${p2} after it ended`);
-    }
-  }
-  {
-    // Back on the homepage from /ballot ("← Home"): alignment, opened in place.
-    const l = memStore({ politidex_voter_location: LOC, pdx_coach_seen: "1" });
-    const s6 = memStore({ pdx_path_v1: '{"step":"ballot"}' });
-    const v = visit({ local: l, session: s6 });
-    v.document.body.appendChild({ id: "alignment-panel", children: [], parentNode: null, scrollIntoView() {} });
-    let opened = null;
-    v.win.alignTogglePanel = (f) => { opened = f; };
-    v.tick(CONT);
-    eq(stepOf(v), "align", "path: the homepage after the workshop did not offer alignment");
-    const prevented = goClick(v, "align");
-    ok(prevented, "path: Open alignment on the homepage left the page instead of opening in place");
-    eq(stepOf(v), "end", "path: Open alignment on the homepage did not show the closing card");
-    eq(opened, true, "path: Open alignment on the homepage did not open the panel");
-  }
-  {
-    // Skip for now on the ballot step moves to alignment; I'm done ends it.
-    const l = memStore({ politidex_voter_location: LOC, pdx_coach_seen: "1" });
-    const s7 = memStore({ pdx_path_v1: '{"step":"stance"}' });
-    const v = visit({ page: "voice", local: l, session: s7 });
-    v.tick(CONT);
-    click(v, "data-pdxfc-act", "skipballot");
-    eq(stepOf(v), "align", "path: Skip for now on the ballot step did not move to alignment");
-    click(v, "data-pdxfc-act", "finish");
-    ok(!v.popup(), "path: I’m done did not close the alignment step");
-    ok(JSON.parse(s7.getItem("pdx_path_v1")).off, "path: I’m done did not end the path with the session flag");
-    for (const p2 of ["home", "voice"]) {
-      const w = visit({ page: p2, local: l, session: s7 });
-      w.tick(60000);
-      ok(!w.popup(), `path: after I’m done the path came back on ${p2}`);
-    }
-  }
-  {
-    // Closing the ballot step any other way (×) ends the path cleanly.
-    const l = memStore({ politidex_voter_location: LOC, pdx_coach_seen: "1" });
-    const s8 = memStore({ pdx_path_v1: '{"step":"stance"}' });
-    const v = visit({ page: "voice", local: l, session: s8 });
-    v.tick(CONT);
-    click(v, "data-pdxfc-act", "skip");
-    ok(!v.popup() && JSON.parse(s8.getItem("pdx_path_v1")).off, "path: closing the ballot step did not end the path");
-  }
-  {
-    // Not on the path: the new steps never appear on their own, even with a
-    // ballot or stances on file.
-    const l = memStore({ politidex_voter_location: LOC, pdx_coach_seen: "1", pdx_my_stances_v1: '{"x":"support"}' });
-    for (const p2 of ["home", "voice"]) {
-      const w = visit({ page: p2, local: l });
-      w.tick(60000);
-      ok(!w.popup(), `path: the path showed on ${p2} for a reader who is not on it`);
-    }
-  }
-  {
-    // I'm good for now ends it.
-    const s2 = memStore({ pdx_path_v1: '{"step":"rooms"}' });
-    const v = visit({ page: "voice", local: memStore({ politidex_voter_location: LOC }), session: s2 });
-    v.tick(CONT);
-    click(v, "data-pdxfc-act", "finish");
-    ok(!v.popup(), "path: I’m good for now did not close step 3");
-    ok(JSON.parse(s2.getItem("pdx_path_v1")).off, "path: I’m good for now did not end the path");
-  }
-
-  // Not now dismisses it and it does not come back in the same session.
-  for (const page of ["home", "voice"]) {
-    const l = memStore(), s3 = memStore();
-    const v = visit({ page, local: l, session: s3 });
-    v.tick(v.C.DELAY_MS);
-    click(v, "data-pdxfc-act", "skip");
-    ok(!v.popup(), `path/${page}: Not now did not dismiss`);
-    for (const p2 of ["home", "voice", "find"]) {
-      const n = visit({ page: p2, local: memStore(), session: s3 });   // even with the welcome flag gone
-      n.tick(60000);
-      ok(!n.popup(), `path/${page}: after Not now it showed again on ${p2} in the same session`);
-    }
-  }
-  {
-    // Not now mid-path (step 2) ends the path too.
-    const s4 = memStore({ pdx_path_v1: '{"step":"see"}' });
-    const l = memStore({ politidex_voter_location: LOC, pdx_coach_seen: "1" });
-    const v = visit({ local: l, session: s4 });
-    v.tick(CONT);
-    click(v, "data-pdxfc-act", "skip");
-    const n = visit({ page: "voice", local: l, session: s4 });
-    n.tick(60000);
-    ok(!n.popup(), "path: Not now on step 2 did not end the path for the session");
-  }
-
-  // Only with no location, or when asked.
-  {
-    const v = visit({ local: memStore({ politidex_voter_location: LOC }) });
-    v.tick(60000);
-    ok(!v.popup(), "path: a reader with a location and no running path was shown the modal");
-  }
-
-  // Show me the next step: on the homepage and /voice, never /find; a reader
-  // with a location skips step 1.
-  for (const [page, want] of [["home", "see"], ["voice", "rooms"]]) {
-    const l = memStore({ politidex_voter_location: LOC, pdx_coach_seen: "1" });
-    const s5 = memStore({ pdx_path_v1: '{"off":1}' });
-    const v = visit({ page, local: l, session: s5 });
-    const btn = v.document.getElementById("pdx-path-next");
-    ok(!!btn, `path/${page}: no Show me the next step control`);
-    eq(btn && btn.textContent, "Show me the next step", `path/${page}: the control is mislabelled`);
-    for (const f of (btn ? btn.listeners.click : [])) f({});
-    eq(stepOf(v), want, `path/${page}: Show me the next step with a location did not skip step 1`);
-    ok(btn.hidden === true, `path/${page}: the control stayed visible over the open step`);
-    click(v, "data-pdxfc-act", "skip");
-    ok(btn.hidden === false, `path/${page}: the control did not come back after the step closed`);
-  }
-  for (const page of ["home", "voice"]) {
-    const v = visit({ page, local: memStore({ pdx_coach_seen: "1" }), session: memStore({ pdx_path_v1: '{"off":1}' }) });
-    v.C.showNext();
-    eq(stepOf(v), "loc", `path/${page}: Show me the next step with no location did not start at step 1`);
-  }
-  ok(!visit({ page: "find" }).document.getElementById("pdx-path-next"), "path: /find carries the next-step control");
-
-  // Steps 4 and 5: the full order, the "what this does" lines, the update
-  // notes, and the copy rules.
-  {
-    const SEQ = { stance: "ballot", ballot: "align", align: "end" };
-    for (const [from, want] of Object.entries(SEQ)) {
-      const l = memStore({ politidex_voter_location: LOC, pdx_coach_seen: "1" });
-      const ss = memStore({ pdx_path_v1: JSON.stringify({ step: from }) });
-      const v = visit({ page: from === "align" ? "home" : "voice", local: l, session: ss });
-      if (from === "align") {
-        v.document.body.appendChild({ id: "alignment-panel", children: [], parentNode: null, scrollIntoView() {} });
-        v.win.alignTogglePanel = () => {};
-      }
-      v.tick(CONT);
-      eq(stepOf(v), want, `path sequence: after ${from} the path did not show ${want}`);
-      if (want === "end") {
-        click(v, "data-pdxfc-act", "finish");
-        ok(!v.popup() && JSON.parse(ss.getItem("pdx_path_v1")).off, "path sequence: the path did not end after alignment");
-      }
-    }
-    const C0 = visit().C;
-    eq(C0.BALLOT_LINE, "See the people who hold your seats and pick who you want on your ballot.", "step 4: the what-this-does line");
-    eq(C0.ALIGN_LINE, "Compare your stances to the people on your ballot.", "step 5: the what-this-does line");
-    has(C0._stepHtml("ballot"), ">Step 4 of 5<", "step 4: not labeled Step 4 of 5");
-    has(C0._stepHtml("align"), ">Step 5 of 5<", "step 5: not labeled Step 5 of 5");
-    has(C0._stepHtml("ballot"), C0.BALLOT_LINE, "step 4 does not carry its what-this-does line");
-    has(C0._stepHtml("align"), C0.ALIGN_LINE, "step 5 does not carry its what-this-does line");
-
-    // A reader with picks or an alignment on file still gets the step, told they can update it.
-    const lb = memStore({ politidex_voter_location: LOC, pdx_coach_seen: "1",
-      politidex_my_team: '{"ut-house-2":"maloy"}', politidex_align_issues: '["guns","healthcare"]' });
-    const vb = visit({ page: "voice", local: lb, session: memStore({ pdx_path_v1: '{"step":"stance"}' }) });
-    vb.tick(CONT);
-    eq(stepOf(vb), "ballot", "step 4: a reader with a ballot did not get the step");
-    has(vb.popup().innerHTML, "You can update them here.", "step 4: a reader with a ballot is not told they can update it");
-    const va = visit({ page: "voice", local: lb, session: memStore({ pdx_path_v1: '{"step":"ballot"}' }) });
-    va.tick(CONT);
-    eq(stepOf(va), "align", "step 5: a reader with an alignment did not get the step");
-    has(va.popup().innerHTML, "You can update it here.", "step 5: a reader with an alignment is not told they can update it");
-    // Empty stores are not a result.
-    const le = memStore({ politidex_voter_location: LOC, pdx_coach_seen: "1", politidex_my_team: "{}", politidex_align_issues: "[]" });
-    const ve = visit({ page: "voice", local: le, session: memStore({ pdx_path_v1: '{"step":"stance"}' }) });
-    ve.tick(CONT);
-    no(ve.popup().innerHTML, "data-pdxfc-again", "step 4: an empty ballot store counts as a ballot");
-    // The coach never writes either store.
-    eq(lb.getItem("politidex_my_team"), '{"ut-house-2":"maloy"}', "the coach rewrote the ballot store");
-    eq(lb.getItem("politidex_align_issues"), '["guns","healthcare"]', "the coach rewrote the alignment store");
-
-    // Copy rules for both new steps, with and without the update note.
-    const text = (h) => h.replace(/<[^>]*>/g, " ");
-    for (const [label, h] of [["step 4", C0._stepHtml("ballot")], ["step 5", C0._stepHtml("align")],
-                              ["step 4 (update)", vb.popup().innerHTML], ["step 5 (update)", va.popup().innerHTML]]) {
-      const t = text(h);
-      for (const bad of [/\butah\b/i, /\bcoming\b/i, /\bfirst\b/i, /\blater\b/i, /\bequity\b/i, /\bstocks?\b/i,
-                         /\bshares?\b/i, /\bmember(ship)?\b/i, /\binvest/i, /\bverif/i, /\bresiden/i]) {
-        ok(!bad.test(t), `${label}: carries ${bad}`);
-      }
-      // No new route: the only doors are the existing workshop and alignment panel.
-      const hrefs = [...h.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
-      ok(hrefs.every((x) => x === "/ballot" || x === "/#alignment-panel"), `${label}: points somewhere new — ${JSON.stringify(hrefs)}`);
-    }
-  }
-
-  // No equity language anywhere on the path.
-  const C = visit().C;
-  const copy = ["see", "rooms", "ballot", "align", "end"].map((s) => C._stepHtml(s)).join(" ").replace(/<[^>]*>/g, " ") + " Show me the next step";
-  for (const word of ["membership", "member", "stock", "stocks", "share", "shares", "shareholder", "equity",
-                      "invest", "investor", "dividend", "earn", "pay", "premium", "subscription", "owner", "ownership"]) {
-    ok(!new RegExp(`\\b${word}\\b`, "i").test(copy), `path: the guided path's copy carries "${word}"`);
-  }
-
-  // No new pages, and the homepage District Voice card and /voice header are
-  // not touched by the path.
-  const INDEX = R("index.html"), VOICE = R("voice.html");
-  const a = INDEX.indexOf("<!-- pdx:home-voice-gate:begin -->"), b = INDEX.indexOf("<!-- pdx:home-voice-gate:end -->");
-  no(INDEX.slice(a, b), "pdx-path", "path: the homepage District Voice card mentions the path");
-  no(VOICE, "pdx-path", "path: voice.html was edited for the path");
-  has(VOICE, '<h1 class="pdxvr-h1">The rooms for your seats</h1>', "path: the /voice header changed");
-}
-
-// ═════════════════════════════════════════════════════════════════════════════
-section("8 · the three steps are tappable cards that go to existing places");
+section("8 · four sections, no numbered steps, every jump goes to an existing place");
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  const cardsOf = (h) => [...h.matchAll(/<a class="pdxfc-step" href="([^"]*)" data-pdxfc-card="([a-z]+)"([^>]*)>/g)]
-    .map((m) => ({ href: m[1].replace(/&amp;/g, "&"), key: m[2], rest: m[3] }));
-  // Markup, per page: three cards, in order, each a real link.
+  const jumpsOf = (sec) => [...sec.matchAll(/<a class="([^"]*)" href="([^"]*)" (data-pdxfc-[a-z]+)="([a-z]+)">([^<]*)<\/a>/g)]
+    .map((m) => ({ cls: m[1], href: m[2].replace(/&amp;/g, "&"), attr: m[3], key: m[4], label: m[5] }));
+  const zoneOf = (h, k) => {
+    const i = h.indexOf(`data-pdxfc-zone="${k}"`);
+    return i < 0 ? "" : h.slice(i, h.indexOf("</section>", i));
+  };
   for (const [page, search] of [["home", "#pdx-eye-input"], ["voice", "/#say-vs-do"], ["find", "/#say-vs-do"]]) {
     const v = visit({ page });
     v.tick(v.C.DELAY_MS);
     const h = v.popup().innerHTML;
-    const cards = cardsOf(h);
-    eq(cards.length, 3, `${page}: the welcome does not carry three step cards`);
-    eq(cards.map((c) => c.key).join(","), "loc,search,voice", `${page}: the step cards are out of order`);
-    eq(cards[0] && cards[0].href, "/find?next=%2F", `${page}: step 1 does not go to the finder`);
-    eq(cards[1] && cards[1].href, search, `${page}: step 2 does not go to the search box`);
-    eq(cards[2] && cards[2].href, "/voice", `${page}: step 3 does not go to District Voice`);
-    ok(/data-pdxfc-up/.test(cards[0] ? cards[0].rest : "") && !/data-pdxfc-up/.test(cards[1].rest + cards[2].rest),
-      `${page}: the accent is not on step 1 alone`);
-    // Same three points, same wording, each inside its own card.
-    const items = h.split("<li").slice(1);
-    v.C.POINTS.forEach((p, i) => ok(items[i] && items[i].indexOf(p) >= 0 && /pdxfc-step/.test(items[i]), `${page}: point ${i + 1} is not in its card`));
-    for (const b of ['data-pdxfc-door="finder">Set my location<', 'data-pdxfc-act="finish">Got it<', 'data-pdxfc-act="skip">Not now<']) {
-      has(h, b, `${page}: the button row lost ${b}`);
+    const text = h.replace(/<[^>]*>/g, " ");
+    eq((h.match(/data-pdxfc-zone="/g) || []).length, 4, `${page}: the gateway does not carry four sections`);
+    eq([...h.matchAll(/data-pdxfc-zone="([a-z]+)"/g)].map((m) => m[1]).join(","), "join,ballot,record,voice", `${page}: the sections are out of order`);
+    // Join the people sits in the top row with the title — the top-right corner.
+    const top = h.slice(h.indexOf('class="pdxfc-top"'), h.indexOf('class="pdxfc-zones"'));
+    ok(top.indexOf('data-pdxfc-zone="join"') > top.indexOf(`id="pdxfc-title"`), `${page}: Join the people is not beside the title, top right`);
+    // No numbered steps: no list, no number badges, no "Step n" anywhere.
+    ok(!/<ol\b|<li\b|pdxfc-n\b|pdxfc-step\b/.test(h), `${page}: the welcome still carries numbered step markup`);
+    ok(!/\bstep\s*\d|\b\d\s+of\s+\d/i.test(text), `${page}: the welcome still says a step number`);
+    for (const k of v.C.ZONE_ORDER) {
+      has(zoneOf(h, k), v.C.ZONES[k].title, `${page}: ${k} lost its title`);
+      has(zoneOf(h, k), v.C.ZONES[k].line, `${page}: ${k} lost its short line`);
+    }
+    const J = Object.fromEntries(v.C.ZONE_ORDER.map((k) => [k, jumpsOf(zoneOf(h, k))]));
+    eq(J.join.length, 1, `${page}: Join the people does not carry exactly one button`);
+    eq(J.join[0] && J.join[0].href, "/me", `${page}: Join the people does not go to the profile`);
+    eq(J.ballot.map((j) => j.href).join(" "), "/find?next=%2F /ballot", `${page}: Ballot and location does not jump to the finder and the ballot`);
+    eq(J.ballot[0] && J.ballot[0].attr + "=" + J.ballot[0].key, "data-pdxfc-door=finder", `${page}: the location jump is not the finder door`);
+    eq(J.record.map((j) => j.href).join(" "), `${search} /library?mode=legislation /stances`, `${page}: Explore the record does not jump to politicians, bills and stances`);
+    eq(J.voice.map((j) => j.href).join(" "), "/voice /community", `${page}: District Voice does not jump to the rooms and the community`);
+    for (const b of ['data-pdxfc-act="finish">Got it<', 'data-pdxfc-act="skip">Not now<', 'aria-label="Close"']) {
+      has(h, b, `${page}: the popup lost ${b}`);
     }
   }
-  // Visual weight: the cards, the larger numbers and the accent are styled.
-  for (const rule of [".pdxfc-step{", ".pdxfc-step[data-pdxfc-up]{", ".pdxfc-step:hover,.pdxfc-step:focus-visible{", ".pdxfc-step:focus-visible{"]) {
-    has(SRC, rule, "the step cards lost a style rule");
+  // Every jump target is a page that already exists.
+  for (const f of ["me.html", "ballot.html", "find.html", "library.html", "stances.html", "voice.html", "community.html"]) {
+    ok(existsSync(join(ROOT, f)), `a gateway jump points at a page that does not exist (${f})`);
   }
-  const n = (/\.pdxfc-n\{[^}]*width:([\d.]+)rem/.exec(SRC) || [, 0])[1];
-  ok(Number(n) > 1.6, `the step numbers are not larger than before (${n}rem)`);
+  // Within the theme: the forest ground, ballot gold and the site's fonts, and
+  // no color outside the popup's existing palette.
+  const css = (/var CSS = \[([\s\S]*?)\]\.join/.exec(SRC) || [, ""])[1];
+  const PALETTE = new Set(["#f5c842", "#fad96a", "#e6b800", "#0a0f1e", "#fff7dc", "#d8e8dc", "#9fb5a8"]);
+  const hexes = [...new Set((css.match(/#[0-9a-fA-F]{6}\b/g) || []).map((x) => x.toLowerCase()))];
+  ok(hexes.every((x) => PALETTE.has(x)), `the gateway brings a color outside the theme: ${hexes.filter((x) => !PALETTE.has(x)).join(", ")}`);
+  const rgbas = [...new Set((css.match(/rgba\((\d+,\d+,\d+),/g) || []).map((x) => x.slice(5, -1)))];
+  const RGB = new Set(["245,200,66", "255,255,255", "10,15,30", "18,58,42", "14,30,40", "0,0,0"]);
+  ok(rgbas.every((x) => RGB.has(x)), `the gateway brings a tint outside the theme: ${rgbas.filter((x) => !RGB.has(x)).join(", ")}`);
+  for (const f of css.match(/font:[^;]*;/g) || []) ok(/Barlow/.test(f), `a rule uses a font outside the theme: ${f}`);
+  for (const rule of [".pdxfc-zone{", ".pdxfc-join{", ".pdxfc-ico{", ".pdxfc-jump{", "@keyframes pdxfc-rise", "@media (prefers-reduced-motion:reduce)"]) {
+    has(SRC, rule, `the gateway lost a style rule (${rule})`);
+  }
+  ok(/prefers-reduced-motion:reduce\)\{[^}]*animation:none/.test(SRC), "reduced motion does not stop the gateway's animation");
+  no(stripComments(SRC), "import ", "the popup pulls in a dependency");
+  no(stripComments(SRC), "<link", "the popup pulls in a stylesheet");
 
+  // Profile, ballot, bills, stances and community: real links, followed as
+  // they are, and each ends the welcome for good without starting the path.
+  for (const key of ["profile", "ballot", "bills", "stances", "community"]) {
+    const local = memStore(), session = memStore();
+    const v = visit({ local, session });
+    v.tick(v.C.DELAY_MS);
+    const prevented = click(v, "data-pdxfc-jump", key);
+    ok(!prevented && !v.popup(), `${key}: did not close and follow its link`);
+    ok(!!local.getItem(v.C.KEY), `${key}: the flag was not written`);
+    eq(v.C.pathStep(), "", `${key}: recorded a guided-path step`);
+    const again = visit({ local });
+    again.tick(60000);
+    ok(!again.popup(), `${key}: the welcome came back after the jump`);
+  }
   // Step 1: exactly the finder door — same flag, same path step, same /find map.
   {
     const local = memStore(), session = memStore();

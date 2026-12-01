@@ -12651,7 +12651,17 @@
 //   Precached file changed (finance-lane.js), so the shell moves; the
 //   precache list is unchanged.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v617';
+// v618 - THE WELCOME IS A GATEWAY. The first-visit popup drops its three
+//   numbered points for four sections, each one short line with direct
+//   jumps: Join the people (top right, to /me), Ballot and location (the
+//   finder and /ballot), Explore the record (search, the Legislation library,
+//   /stances) and District Voice (/voice and /community). Same colors and
+//   fonts, emoji icons, soft motion off under reduced motion. Still first
+//   visit only, still dismissable; the guided path is untouched and no route
+//   is added. first-visit-coach.js is precached and changed, so the shell
+//   moves; the precache list is unchanged.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v618';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
