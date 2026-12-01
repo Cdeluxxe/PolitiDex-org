@@ -273,7 +273,7 @@ import { buildTopicRules, buildDirectionalTopicRules, ISSUE_TOPIC_VOCAB, ISSUE_T
 import { PERSON_SURNAMES, PLACE_SURNAMES, PLACE_SURNAME_FULL_NAMES } from "./stance-person-names.mjs";
 // Roster names and host kinds (R18c). page-ownership imports this module too;
 // both only call each other inside functions, so the cycle is safe.
-import { pageOwnership, nameTokens } from "./page-ownership.mjs";
+import { pageOwnership, nameTokens, discoveryMatch } from "./page-ownership.mjs";
 
 export const RULES_VERSION = "phase9-v3";
 // Vocabulary version for the issue keys scored from stance-topic-vocab.mjs
@@ -354,6 +354,25 @@ export function statedSourceRule(sourceType, link) {
   const legacy = PRIMARY_TYPES.test(String(sourceType || "")) || /\.(gov|mil)$/.test(linkParts(link).host);
   return { kind, needsSpecific: kind === "press_release" && !legacy };
 }
+
+/**
+ * R8 eligibility of one record or Locker item: statedSourceRule on its source
+ * type and link, then — for the campaign-pages lane only (source id
+ * "cp-…") — the discovery match: a page the discovery job linked to this
+ * politician as their own site (campaign or personal) is a primary source like
+ * a campaign page, whatever its source type says. Every other source gets
+ * exactly statedSourceRule's answer.
+ *   { sourceType, link, sourceId, politicianId, urls } → { kind, needsSpecific, discovery? } | null
+ */
+export const DISCOVERY_R8_LABEL = "discovery-matched own site";
+export function statedSourceRuleFor({ sourceType, link, sourceId, politicianId, urls = [] } = {}) {
+  const rule = statedSourceRule(sourceType, link);
+  if (rule) return rule;
+  const m = discoveryMatch({ sourceId, politicianId, urls: [link, ...urls].filter(Boolean) });
+  return m ? { kind: "campaign_page", needsSpecific: false, discovery: true } : null;
+}
+/** The label the R8 reason line names for a rule (KIND_LABELS, or the discovery match). */
+export const r8Label = (rule) => (rule?.discovery ? DISCOVERY_R8_LABEL : KIND_LABELS[rule?.kind]);
 
 /** Is this a primary source of the candidate's own words (R8)? */
 export function isPrimarySource(sourceType, link) {
@@ -2315,7 +2334,7 @@ export function scoreRawRecord(raw, topic = raw?.topic, sentences = null, opts =
   // R8 eligibility: a first-party source, at least one explicit statement for
   // the side made by the candidate (not a quote from someone else), and — for
   // a release that is not labelled official — a named bill or concrete outcome.
-  const rule = statedSourceRule(raw.source_type, raw.final_url || raw.url);
+  const rule = statedSourceRuleFor({ sourceType: raw.source_type, link: raw.final_url || raw.url, sourceId: raw.source_id, politicianId: raw.politician_id, urls: [raw.url].filter(Boolean) });
   const statedOk = (side) => {
     if (!rule || (side !== "support" && side !== "oppose")) return false;
     const own = clear.filter((s) => s.side === side && s.quoted_speaker !== "other");
@@ -2367,7 +2386,7 @@ export function scoreRawRecord(raw, topic = raw?.topic, sentences = null, opts =
     // is untouched.
     if (position !== "mixed" && !outliers && statedOk(position) && confidence < WEIGHTS.statedPositionConfidence) {
       confidence = WEIGHTS.statedPositionConfidence;
-      const label = KIND_LABELS[rule.kind];
+      const label = r8Label(rule);
       parts.push(`explicit claim on a primary source${label ? ` (${label})` : ""} reads as a stated position (R8)`);
     }
     if (lead) parts.push(`stance verb in the ${lead.via === "title" ? "title" : "opening sentences"}${lead.bill ? " acts on a named bill" : ""}${lead.harm ? " the page says harms the issue" : ""} reads as a clear ${lead.side} (R14)`);

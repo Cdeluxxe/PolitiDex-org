@@ -72,7 +72,7 @@
 
 import { createHash } from "node:crypto";
 import { ISSUE_TOPIC_LABELS } from "./stance-topic-vocab.mjs";
-import { statedSourceRule, namesBillOrOutcome, quotedSpeakerOf, KIND_LABELS, WEIGHTS as SCORE_WEIGHTS } from "./stance-score-core.mjs";
+import { statedSourceRuleFor, r8Label, namesBillOrOutcome, quotedSpeakerOf, KIND_LABELS, WEIGHTS as SCORE_WEIGHTS } from "./stance-score-core.mjs";
 import { readLockerDocs } from "./locker-read.mjs";
 import { pageOwnership, itemOwnership, discoveryMatch, discoveryAttribution } from "./page-ownership.mjs";
 import { lockedLabelFor } from "./locked-ground-truth.mjs";
@@ -549,7 +549,7 @@ export function toSpotlightEntry(item, { key = null, review = null } = {}) {
   // A floor speech, release or co-sponsor statement is named as what it is; a
   // C-SPAN clip is a C-SPAN video, never the politician's campaign page.
   const cspan = isCspanItem(item);
-  const page = KIND_LABELS[item.primary_kind] || (/YouTube channel/.test(item.attribution) ? "own YouTube channel" : /official/i.test(item.attribution) ? "official page" : "campaign page");
+  const page = KIND_LABELS[item.primary_kind] || (/YouTube channel/.test(item.attribution) ? "own YouTube channel" : /official/i.test(item.attribution) ? "official page" : item.attribution === "Source: personal site" ? "personal site" : "campaign page");
   const inst = cspan ? null : institutionalChannelOf(item.source_type);
   const where = cspan ? "In a C-SPAN video" : inst ? `In a ${inst} video` : `${KIND_LABELS[item.primary_kind] ? "In" : "On"} ${who}'s ${page}`;
   const media = videoMediaFor(item);
@@ -925,14 +925,15 @@ export function regradeStatedPosition(item) {
   const reason = String(item.confidence_reason || "");
   const m = EXPLICIT_FOR.exec(reason);
   if (!m || m[2] !== item.position || /outlier|reversal|R5\b/i.test(reason)) return item;
-  const rule = statedSourceRule(item.source_type, item.link);
+  // Same R8 rule as the scorer, discovery match included (cp- items only).
+  const rule = statedSourceRuleFor({ sourceType: item.source_type, link: item.link, sourceId: item.source_id, politicianId: item.politician_id, urls: [item.discovery_match?.url].filter(Boolean) });
   if (!rule) return item;
   // The stored excerpt is the claim the read rests on: it must be the
   // candidate's own words, and a non-official release must name a bill or outcome.
   if (quotedSpeakerOf(item.excerpt, item.politician_id) === "other") return item;
   if (rule.needsSpecific && !namesBillOrOutcome(item.excerpt)) return item;
   const floor = SCORE_WEIGHTS.statedPositionConfidence;
-  const label = KIND_LABELS[rule.kind];
+  const label = r8Label(rule);
   return {
     ...item,
     confidence: floor,

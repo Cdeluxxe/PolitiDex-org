@@ -9,7 +9,11 @@
 // own-evidence filter and is promoted; a page discovery did not match is still
 // rejected; any non-cp- source keeps the existing ownership answer; strength
 // thresholds and the promotion gate are unchanged; the ground-truth check
-// still applies.
+// still applies. R8: a clear claim on a discovery-matched personal site scores
+// as on a primary source (0.80+); the same claim on an unmatched personal site,
+// or under another lane's source id, stays at the lower level; campaign-site
+// scoring and every other source's R8 answer are unchanged; a stored weak item
+// from a matched page is regraded the same way when served.
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -84,11 +88,12 @@ await t('a personal-site page discovery matched to the person is written with th
   assert.equal(w.item.attribution, 'Source: personal site');
   assert.deepEqual(w.item.discovery_match, { url: SITE.url, source_type: PERSONAL, kind: SITE.kind });
   assert.equal(w.item.source_id, 'cp-jmw4congress-com');
-  // Strength follows the unchanged thresholds. The scorer's R8 boost (a clear
-  // claim on a "campaign" / "official" page reads as a stated position) does
-  // not cover a personal site, so these words score 0.7 here: weak.
-  assert.equal(w.item.confidence, 0.7);
-  assert.equal(w.item.strength, 'weak');
+  // The discovery match also makes the page a primary source for R8, so a
+  // clear claim reaches the stated-position floor (0.80): strong, under the
+  // unchanged thresholds.
+  assert.equal(w.item.confidence, 0.8);
+  assert.equal(w.item.strength, 'strong');
+  assert.equal(w.item.stated_position, true);
   assert.equal(w.item.strength, lk.lockerStrength({ position: w.item.position, confidence: w.item.confidence, sources: [{ excerpt: w.item.excerpt }] }).strength);
   assert.ok(store.data.size >= 1);
 });
@@ -203,6 +208,75 @@ await t('a lane run writes the matched personal site and promotes the politician
   assert.equal(item.source_type, PERSONAL);
   assert.equal(item.attribution, 'Source: personal site');
   assert.ok(upserts.some((u) => u.pid === PID && u.issueKey === 'cost_living'), 'not promoted');
+});
+
+console.log('discovery match — R8 primary source');
+const sp8 = await imp('netlify/lib/stance-score-core.mjs');
+const costRead = (raw) => scoredOf(raw).find((x) => x.candidate.topic === 'cost_living').candidate;
+await t('a clear claim on a discovery-matched personal site scores at the primary-source level (0.80+)', () => {
+  const c = costRead(rawFor());
+  assert.ok(c.confidence >= 0.8, `confidence ${c.confidence}`);
+  assert.equal(c.stated_position, true);
+  assert.match(c.confidence_reason, /explicit claim on a primary source \(discovery-matched own site\) reads as a stated position \(R8\)/);
+});
+await t('the same claim on an unmatched personal site stays at the lower level', () => {
+  const unmatched = [
+    rawFor({ url: 'https://not-their-site.example.com/', final_url: 'https://not-their-site.example.com/' }), // cp-, URL not discovered
+    rawFor({ source_id: 'fresh-jmw4congress-com' }),                                                         // matched URL, other lane
+    rawFor({ source_id: undefined }),
+    rawFor({ politician_id: 'someone_else' }),                                                               // URL filed under another person
+  ];
+  for (const raw of unmatched) {
+    const c = costRead(raw);
+    assert.equal(c.confidence, 0.7, `${raw.source_id} ${raw.url} ${raw.politician_id}`);
+    assert.ok(!c.stated_position);
+    assert.doesNotMatch(c.confidence_reason, /\(R8\)/);
+  }
+});
+await t('campaign-site scoring is unchanged', () => {
+  const camp = "campaign site (the politician's own)";
+  for (const raw of [rawFor({ source_type: camp }), rawFor({ source_type: camp, source_id: 'fresh-x', politician_id: 'alice_a', url: 'https://alicea.com/', final_url: 'https://alicea.com/' })]) {
+    const c = costRead(raw);
+    assert.equal(c.confidence, 0.8);
+    assert.equal(c.primary_kind, 'campaign_page');
+    assert.match(c.confidence_reason, /explicit claim on a primary source reads as a stated position \(R8\)$/);
+  }
+});
+await t('R8 eligibility is unchanged for every non-cp- source and for unmatched cp- pages', () => {
+  const types = ["campaign site (the politician's own)", PERSONAL, 'official House press release', 'news article', 'floor speech', 'newsroom', ''];
+  const links = [SITE.url, 'https://www.house.gov/x', 'https://example.com/news'];
+  for (const st of types) for (const link of links) for (const sid of [undefined, 'fresh-a', 'hp-a', 'cp-unmatched']) {
+    const pid = sid === 'cp-unmatched' ? 'nobody_here' : PID;
+    assert.deepEqual(sp8.statedSourceRuleFor({ sourceType: st, link, sourceId: sid, politicianId: pid }), sp8.statedSourceRule(st, link), `${st} ${link} ${sid}`);
+  }
+  assert.deepEqual(sp8.statedSourceRuleFor({ sourceType: PERSONAL, link: SITE.url, sourceId: 'cp-x', politicianId: PID }), { kind: 'campaign_page', needsSpecific: false, discovery: true });
+  assert.equal(sp8.WEIGHTS.statedPositionConfidence, 0.8);
+});
+await t('a stored weak item from a matched page is regraded to strong when served; others are not', () => {
+  const item = { politician_id: PID, topic: 'cost_living', position: 'support', confidence: 0.7, strength: 'weak', source_type: PERSONAL, link: SITE.url,
+    excerpt: 'I will fight to lower the cost of living for working families.', confidence_reason: '2 clear medium-weight statement(s) for support; 0 implication(s) for support at medium weight (R6)',
+    source_id: 'cp-jmw4congress-com', discovery_match: { url: SITE.url, source_type: PERSONAL, kind: SITE.kind } };
+  const up = lk.regradeStatedPosition(item);
+  assert.equal(up.confidence, 0.8); assert.equal(up.strength, 'strong'); assert.equal(up.stated_position, true);
+  for (const other of [{ ...item, source_id: 'fresh-a', discovery_match: undefined }, { ...item, link: 'https://not-their-site.example.com/', discovery_match: undefined }]) {
+    assert.equal(lk.regradeStatedPosition(other), other, 'unmatched item regraded');
+  }
+});
+await t('a matched personal-site item is named as a personal site, not a campaign page', async () => {
+  const { store } = await writeAll(rawFor());
+  const entries = await sp.lockerEntriesFor(store, PID, null);
+  const e = entries.find((x) => x.pipeline?.discovery_match);
+  assert.ok(e);
+  assert.match(e.facts, /^On Williams's personal site, Williams stated:/);
+  assert.doesNotMatch(e.facts, /campaign page/);
+  assert.match(e.headline, /\(the politician's own personal site\)$/);
+});
+await t('a strong matched item promotes a strong stance under the unchanged gate', async () => {
+  const { store } = await writeAll(rawFor());
+  const promos = sp.promoteEntries(await sp.lockerEntriesFor(store, PID, null), { pid: PID });
+  assert.equal(promos.cost_living.stance, 'support');
+  assert.equal(promos.cost_living.strength, 'strong');
+  assert.equal(promos.cost_living.strongCount, 1);
 });
 
 if (failures) { console.error(`\n${failures} failure(s)`); process.exit(1); }
