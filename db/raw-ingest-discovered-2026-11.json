@@ -14,9 +14,9 @@
   "search_errors": 0,
   "fec_money_attached": 458,
   "fec_money_kept_existing": 0,
-  "politicians": 1092,
-  "urls": 1814,
-  "own_site": 1634,
+  "politicians": 1113,
+  "urls": 1844,
+  "own_site": 1664,
   "youtube": 176,
   "direct_statement": 4
  },
@@ -4527,6 +4527,53 @@
     }
    ]
   },
+  "angela_nelson": {
+   "name": "Angela Nelson",
+   "office": "Minnesota State Senate Candidate (District 35)",
+   "state": "MN",
+   "urls": [
+    {
+     "url": "https://www.nelsonformn.com/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "names Angela Nelson in its title / heading (\"Angela Nelson For Minnesota State Senate | District 35 | Minneapolis, MN 55448, USA · Ange\")",
+      "mentions the office (\"State Senate\")",
+      "mentions Minnesota"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Angela Nelson For Minnesota State Senate | District 35 | Minneapolis, MN 55448, USA",
+      "fetched_on": "2026-12-01"
+     }
+    },
+    {
+     "url": "https://www.nelsonformn.com/priorities",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "issues_page",
+     "found_by": "search",
+     "found_detail": "seeded issues page on nelsonformn.com",
+     "accepted_because": [
+      "issues page on their verified site nelsonformn.com",
+      "host carries their name and the page text names Angela Nelson",
+      "mentions the office (\"State Senate\")",
+      "mentions Minnesota"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Priorities | Nelson For MN",
+      "fetched_on": "2026-12-01"
+     }
+    }
+   ]
+  },
   "angela_prilliman": {
    "name": "Angela \"Heli\" Rodriguez Prilliman",
    "office": "U.S. House Candidate (TX-12)",
@@ -6922,6 +6969,54 @@
     }
    ]
   },
+  "blake_townsend": {
+   "name": "Blake Townsend",
+   "office": "Utah State House Candidate (District 36)",
+   "state": "UT",
+   "urls": [
+    {
+     "url": "https://www.blakeforhouse36.com/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "blakeforhouse36.com is confirmed as their own campaign site in db/own-campaign-hosts.json",
+      "names Blake Townsend in its title / heading (\"Blake Townsend for Utah House District 36 | Empower Families Today - Join Blake's Campaign\")",
+      "mentions the office (\"House District\")",
+      "mentions Utah"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Blake Townsend for Utah House District 36 | Empower Families Today - Join Blake's Campaign",
+      "fetched_on": "2026-12-01"
+     }
+    },
+    {
+     "url": "https://www.blakeforhouse36.com/policies",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "issues_page",
+     "found_by": "search",
+     "found_detail": "seeded issues page on blakeforhouse36.com",
+     "accepted_because": [
+      "issues page on their verified site blakeforhouse36.com",
+      "names Blake Townsend in its title / heading (\"Policies | Empower Working Families – Get Involved — Blake Townsend for Utah House Distric\")",
+      "mentions the office (\"House District\")",
+      "mentions Utah"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Policies | Empower Working Families – Get Involved — Blake Townsend for Utah House District 36",
+      "fetched_on": "2026-12-01"
+     }
+    }
+   ]
+  },
   "blanc_sd": {
    "name": "Greg Blanc",
    "office": "South Dakota State Senator",
@@ -8208,6 +8303,33 @@
     }
    ]
   },
+  "brett_windrow": {
+   "name": "Brett Windrow",
+   "office": "Tennessee State House Candidate (District 13)",
+   "state": "TN",
+   "urls": [
+    {
+     "url": "https://winwithwindrow.com/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "host carries their name and the page text names Brett Windrow",
+      "mentions the office (\"State House\")",
+      "mentions Tennessee"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Win with Windrow – Candidate for Tennessee State House 13",
+      "fetched_on": "2026-12-01"
+     }
+    }
+   ]
+  },
   "brian_burley": {
    "name": "Brian Burley",
    "office": "U.S. House Candidate (CA-42)",
@@ -8677,6 +8799,33 @@
       "status": 200,
       "title": "Bryan Burrows | Mayor Bryan Burrows Examined: Now on PROBATION",
       "fetched_on": "2026-11-18"
+     }
+    }
+   ]
+  },
+  "bryan_goldberg": {
+   "name": "Bryan Goldberg",
+   "office": "Tennessee State House Candidate (District 18)",
+   "state": "TN",
+   "urls": [
+    {
+     "url": "https://www.votebryangoldberg.com/issues",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "names Bryan Goldberg in its title / heading (\"Issues — Bryan Goldberg for State House District 18 · Issues — Bryan Goldberg for State Ho\")",
+      "mentions the office (\"State House\")",
+      "mentions Tennessee"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Issues — Bryan Goldberg for State House District 18",
+      "fetched_on": "2026-12-01"
      }
     }
    ]
@@ -16739,6 +16888,34 @@
     }
    ]
   },
+  "evelynn_trefon": {
+   "name": "Evelynn M. Trefon",
+   "office": "Alaska State House Candidate (District 37)",
+   "state": "AK",
+   "urls": [
+    {
+     "url": "https://evelynnforak.com/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "evelynnforak.com is confirmed as their own campaign site in db/own-campaign-hosts.json",
+      "names Evelynn M. Trefon in its title / heading (\"Evelynn Trefon for Alaska House District 37 · A voice from rural Alaska— for rural Alaska.\")",
+      "mentions the office (\"House District\")",
+      "mentions Alaska"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Evelynn Trefon for Alaska House District 37",
+      "fetched_on": "2026-12-01"
+     }
+    }
+   ]
+  },
   "exum_co": {
    "name": "Tony Exum Sr.",
    "office": "Colorado State Senator",
@@ -24010,6 +24187,53 @@
     }
    ]
   },
+  "jim_haadsma": {
+   "name": "Jim Haadsma",
+   "office": "Michigan State House Candidate (District 44)",
+   "state": "MI",
+   "urls": [
+    {
+     "url": "https://haadsmaformichigan.com/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "names Jim Haadsma in its title / heading (\"Jim Haadsma | MI State House District 44 · Jim Haadsma | MI State House District 44 · Jim \")",
+      "mentions the office (\"State House\")",
+      "mentions Michigan"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Jim Haadsma | MI State House District 44",
+      "fetched_on": "2026-12-01"
+     }
+    },
+    {
+     "url": "https://haadsmaformichigan.com/priorities/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "issues_page",
+     "found_by": "search",
+     "found_detail": "seeded issues page on haadsmaformichigan.com",
+     "accepted_because": [
+      "issues page on their verified site haadsmaformichigan.com",
+      "names Jim Haadsma in its title / heading (\"Priorities | Jim Haadsma | MI State House District 44 · Priorities | Jim Haadsma | MI Stat\")",
+      "mentions the office (\"State House\")",
+      "mentions Michigan"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Priorities | Jim Haadsma | MI State House District 44",
+      "fetched_on": "2026-12-01"
+     }
+    }
+   ]
+  },
   "jim_mehlhaff": {
    "name": "Jim Mehlhaff",
    "office": "South Dakota State Senator",
@@ -24651,6 +24875,33 @@
     }
    ]
   },
+  "john_stroup": {
+   "name": "John Stroup",
+   "office": "Vermont State House Candidate (District Addison-3)",
+   "state": "VT",
+   "urls": [
+    {
+     "url": "https://stroupforvermont.com/issues/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "names John Stroup in its title / heading (\"John Stroup for Vermont House\")",
+      "mentions the office (\"representative\")",
+      "mentions Vermont"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "John Stroup for Vermont House",
+      "fetched_on": "2026-12-01"
+     }
+    }
+   ]
+  },
   "john_taylor": {
    "name": "John Taylor",
    "office": "Utah State House Candidate (District 14)",
@@ -25134,6 +25385,53 @@
     }
    ]
   },
+  "jonathan_hescock": {
+   "name": "Jonathan Hescock",
+   "office": "Vermont State House Candidate (District Addison-Rutland)",
+   "state": "VT",
+   "urls": [
+    {
+     "url": "https://www.hescock4house.com/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "names Jonathan Hescock in its title / heading (\"Hescock4house | Jonathan Hescock House Representative Shoreham · Hescock4house | Jonathan \")",
+      "mentions the office (\"Representative\")",
+      "mentions Vermont"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Hescock4house | Jonathan Hescock House Representative Shoreham",
+      "fetched_on": "2026-12-01"
+     }
+    },
+    {
+     "url": "https://www.hescock4house.com/on-the-issues",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "issues_page",
+     "found_by": "search",
+     "found_detail": "seeded issues page on hescock4house.com",
+     "accepted_because": [
+      "issues page on their verified site hescock4house.com",
+      "names Jonathan Hescock in its title / heading (\"On the Issues | Jonathan Hescock for House · On the Issues | Jonathan Hescock for House · \")",
+      "mentions the office (\"legislature\")",
+      "mentions Vermont"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "On the Issues | Jonathan Hescock for House",
+      "fetched_on": "2026-12-01"
+     }
+    }
+   ]
+  },
   "jones_mn": {
    "name": "Katie Jones",
    "office": "Minnesota State Representative",
@@ -25589,6 +25887,33 @@
       "status": 200,
       "title": "About Josh - Vote Josh Tanner",
       "fetched_on": "2026-11-18"
+     }
+    }
+   ]
+  },
+  "joy_cottle": {
+   "name": "Joy E. “Joy Beth” Cottle",
+   "office": "Alaska State House Candidate (District 34)",
+   "state": "AK",
+   "urls": [
+    {
+     "url": "https://joybethforalaska.com/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "names Joy E. “Joy Beth” Cottle in its title / heading (\"Joy Beth Cottle for Alaska State House District 34 (Fairbanks area) · Joy Beth Cottle for \")",
+      "mentions the office (\"State House\")",
+      "mentions Alaska"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Joy Beth Cottle for Alaska State House District 34 (Fairbanks area)",
+      "fetched_on": "2026-12-01"
      }
     }
    ]
@@ -26282,6 +26607,34 @@
     }
    ]
   },
+  "kathleen_brudvig": {
+   "name": "Kathleen Brudvig",
+   "office": "South Dakota State House Candidate (District 10)",
+   "state": "SD",
+   "urls": [
+    {
+     "url": "https://www.kathleenforhouse.com/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "kathleenforhouse.com is confirmed as their own campaign site in db/own-campaign-hosts.json",
+      "names Kathleen Brudvig in its title / heading (\"Kathleen Brudvig for District 10 House · Kathleen Brudvig for District 10 House · Kathleen\")",
+      "mentions the office (\"Representative\")",
+      "mentions South Dakota"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Kathleen Brudvig for District 10 House",
+      "fetched_on": "2026-12-01"
+     }
+    }
+   ]
+  },
   "katy_stout": {
    "name": "Katy Padilla Stout",
    "office": "U.S. House Candidate (TX-23)",
@@ -26858,6 +27211,33 @@
     }
    ]
   },
+  "kerryl_clement": {
+   "name": "Kerryl Lee Clement",
+   "office": "Maine State House Candidate (District 96)",
+   "state": "ME",
+   "urls": [
+    {
+     "url": "https://www.clementforhouse.com/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "host carries their name and the page text names Kerryl Lee Clement",
+      "mentions the office (\"House District\")",
+      "mentions Maine"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Lee Clement for Maine House",
+      "fetched_on": "2026-12-01"
+     }
+    }
+   ]
+  },
   "kevin_blackwell_ms": {
    "name": "Kevin Blackwell",
    "office": "Mississippi State Senator",
@@ -26948,6 +27328,54 @@
       "status": 200,
       "title": "Issues — Kevin Burge for Congress",
       "fetched_on": "2026-11-18"
+     }
+    }
+   ]
+  },
+  "kevin_leung": {
+   "name": "Kevin Leung",
+   "office": "Colorado State Senate Candidate (District 30)",
+   "state": "CO",
+   "urls": [
+    {
+     "url": "https://www.kevinfordougco.com/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "kevinfordougco.com is confirmed as their own campaign site in db/own-campaign-hosts.json",
+      "names Kevin Leung in its title / heading (\"Kevin Leung for Colorado State Senate | District 30, Douglas County| Representing Highland\")",
+      "mentions the office (\"State Senate\")",
+      "mentions Colorado"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Kevin Leung for Colorado State Senate | District 30, Douglas County| Representing Highlands Ranch, Castle Pines, Lone Tree, Roxborough, Ster",
+      "fetched_on": "2026-12-01"
+     }
+    },
+    {
+     "url": "https://www.kevinfordougco.com/meet-kevin",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "issues_page",
+     "found_by": "search",
+     "found_detail": "seeded issues page on kevinfordougco.com",
+     "accepted_because": [
+      "issues page on their verified site kevinfordougco.com",
+      "names Kevin Leung in its title / heading (\"Meet Kevin | Kevin Leung for State Senate 30 · Meet Kevin | Kevin Leung for State Senate 3\")",
+      "mentions the office (\"State Senate\")",
+      "mentions Colorado"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Meet Kevin | Kevin Leung for State Senate 30",
+      "fetched_on": "2026-12-01"
      }
     }
    ]
@@ -33723,6 +34151,53 @@
     }
    ]
   },
+  "michael_riley": {
+   "name": "Michael J. Riley",
+   "office": "Rhode Island State House Candidate (District 41)",
+   "state": "RI",
+   "urls": [
+    {
+     "url": "https://rileyforri.com/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "host carries their name and the page text names Michael J. Riley",
+      "mentions the office (\"House District\")",
+      "mentions Rhode Island"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Michael “Lou” Riley for RI House District 41",
+      "fetched_on": "2026-12-01"
+     }
+    },
+    {
+     "url": "https://rileyforri.com/issues.html",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "issues_page",
+     "found_by": "search",
+     "found_detail": "seeded issues page on rileyforri.com",
+     "accepted_because": [
+      "issues page on their verified site rileyforri.com",
+      "host carries their name and the page text names Michael J. Riley",
+      "mentions the office (\"House District\")",
+      "mentions Rhode Island"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Issues | Michael “Lou” Riley for RI House District 41",
+      "fetched_on": "2026-12-01"
+     }
+    }
+   ]
+  },
   "michael_walsh": {
    "name": "Michael C. Walsh",
    "office": "Attorney General Candidate",
@@ -33887,6 +34362,33 @@
       "status": 200,
       "title": "Issues - Michele Tafoya for U.S. Senate",
       "fetched_on": "2026-11-18"
+     }
+    }
+   ]
+  },
+  "michelle_tweed": {
+   "name": "Michelle Tweed",
+   "office": "Colorado State House Candidate (District 21)",
+   "state": "CO",
+   "urls": [
+    {
+     "url": "https://www.michelletweedforcolorado.com/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "names Michelle Tweed in its title / heading (\"Michelle Tweed For Colorado | House District 21 | El Paso County · Michelle Tweed For Colo\")",
+      "mentions the office (\"House District\")",
+      "mentions Colorado"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Michelle Tweed For Colorado | House District 21 | El Paso County",
+      "fetched_on": "2026-12-01"
      }
     }
    ]
@@ -34126,6 +34628,53 @@
       "status": 200,
       "title": "Mike Klein",
       "fetched_on": "2026-11-18"
+     }
+    }
+   ]
+  },
+  "mike_rice": {
+   "name": "Mike Rice",
+   "office": "Vermont State House Candidate (District Bennington-Rutland)",
+   "state": "VT",
+   "urls": [
+    {
+     "url": "https://www.mikericevt.com/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "names Mike Rice in its title / heading (\"Mike Rice for VT State Representative · Mike Rice for VT State Representative · Mike Rice \")",
+      "mentions the office (\"State Representative\")",
+      "mentions Vermont"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Mike Rice for VT State Representative",
+      "fetched_on": "2026-12-01"
+     }
+    },
+    {
+     "url": "https://www.mikericevt.com/meet-mike",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "issues_page",
+     "found_by": "search",
+     "found_detail": "seeded issues page on mikericevt.com",
+     "accepted_because": [
+      "issues page on their verified site mikericevt.com",
+      "names Mike Rice in its title / heading (\"Meet Mike — Mike Rice for VT State Representative · Meet Mike — Mike Rice for VT State Rep\")",
+      "mentions the office (\"State Representative\")",
+      "mentions Vermont"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Meet Mike — Mike Rice for VT State Representative",
+      "fetched_on": "2026-12-01"
      }
     }
    ]
@@ -36824,6 +37373,33 @@
       "status": 200,
       "title": "Wikstrom For Congress",
       "fetched_on": "2026-11-18"
+     }
+    }
+   ]
+  },
+  "paula_koch": {
+   "name": "Paula Koch",
+   "office": "Montana State House Candidate (District 4)",
+   "state": "MT",
+   "urls": [
+    {
+     "url": "https://www.kochbestformontanahd4.org/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "names Paula Koch in its title / heading (\"Home ·  Paula Koch House district 4 A Strong local voice \")",
+      "mentions the office (\"House district\")",
+      "mentions Montana"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Home",
+      "fetched_on": "2026-12-01"
      }
     }
    ]
@@ -42912,6 +43488,34 @@
     }
    ]
   },
+  "sonya_spaulding": {
+   "name": "Sonya Spaulding",
+   "office": "Vermont State House Candidate (District Washington-3)",
+   "state": "VT",
+   "urls": [
+    {
+     "url": "https://sonyaforbarre.com/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "sonyaforbarre.com is confirmed as their own campaign site in db/own-campaign-hosts.json",
+      "names Sonya Spaulding in its title / heading (\"Sonya Spaulding for State Rep\")",
+      "mentions the office (\"Representative\")",
+      "mentions Vermont"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Sonya Spaulding for State Rep",
+      "fetched_on": "2026-12-01"
+     }
+    }
+   ]
+  },
   "soper_co": {
    "name": "Matt Soper",
    "office": "Colorado State Representative",
@@ -43336,6 +43940,53 @@
     }
    ]
   },
+  "stephen_wright": {
+   "name": "Stephen Wright",
+   "office": "Alaska State House Candidate (District 28)",
+   "state": "AK",
+   "urls": [
+    {
+     "url": "https://stephenwrightalaska.weebly.com/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "names Stephen Wright in its title / heading (\"Stephen Wright for Alaska House District 28 Registered Republican | Proven Budget Analyst \")",
+      "mentions the office (\"House District\")",
+      "mentions Alaska"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Stephen Wright for Alaska House District 28 Registered Republican | Proven Budget Analyst | Retired USAF | - Unlock Alaska, Coal, Oil, Natur",
+      "fetched_on": "2026-12-01"
+     }
+    },
+    {
+     "url": "https://stephenwrightalaska.weebly.com/the-issues.html",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "issues_page",
+     "found_by": "search",
+     "found_detail": "seeded issues page on stephenwrightalaska.weebly.com",
+     "accepted_because": [
+      "issues page on their verified site stephenwrightalaska.weebly.com",
+      "names Stephen Wright in its title / heading (\"THE ISSUES - Stephen Wright for Alaska House District 28 Registered Republican | Proven Bu\")",
+      "mentions the office (\"House District\")",
+      "mentions Alaska"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "THE ISSUES - Stephen Wright for Alaska House District 28 Registered Republican | Proven Budget Analyst | Retired USAF |",
+      "fetched_on": "2026-12-01"
+     }
+    }
+   ]
+  },
   "steve_hershey": {
    "name": "Steve Hershey",
    "office": "Maryland State Senator",
@@ -43359,6 +44010,33 @@
       "status": 200,
       "title": "Hershey for Maryland",
       "fetched_on": "2026-11-18"
+     }
+    }
+   ]
+  },
+  "steve_keller": {
+   "name": "Steve Keller",
+   "office": "Montana State House Candidate (District 20)",
+   "state": "MT",
+   "urls": [
+    {
+     "url": "https://www.stevekellerforhd20.com/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "host carries their name and the page text names Steve Keller",
+      "mentions the office (\"House District\")",
+      "mentions Montana"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "stevekellerforhd20.com",
+      "fetched_on": "2026-12-01"
      }
     }
    ]
@@ -44357,6 +45035,33 @@
       "status": 200,
       "title": "Tilleman for HD 23",
       "fetched_on": "2026-11-18"
+     }
+    }
+   ]
+  },
+  "tim_anderson": {
+   "name": "Tim Anderson",
+   "office": "Nebraska State Senate Candidate (District 38)",
+   "state": "NE",
+   "urls": [
+    {
+     "url": "https://www.votetimanderson.com/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "names Tim Anderson in its title / heading (\"Tim Anderson for Legislature · Tim Anderson for Legislature · Tim Anderson for Legislature\")",
+      "mentions the office (\"State Senator\")",
+      "mentions Nebraska"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Tim Anderson for Legislature",
+      "fetched_on": "2026-12-01"
      }
     }
    ]
@@ -47291,6 +47996,54 @@
     }
    ]
   },
+  "zane_woolstenhulme": {
+   "name": "Zane Woolstenhulme",
+   "office": "Utah State House Candidate (District 4)",
+   "state": "UT",
+   "urls": [
+    {
+     "url": "https://www.zane4district4.com/",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "campaign_site",
+     "found_by": "search",
+     "found_detail": "manual web search, 2026-12-01",
+     "accepted_because": [
+      "found by a manual web search for their campaign site (2026-12-01)",
+      "zane4district4.com is confirmed as their own campaign site in db/own-campaign-hosts.json",
+      "names Zane Woolstenhulme in its title / heading (\"Zane Woolstenhulme for House District 4 · Zane Woolstenhulme for House District 4 · zane4d\")",
+      "mentions the office (\"House District\")",
+      "mentions Utah"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Zane Woolstenhulme for House District 4",
+      "fetched_on": "2026-12-01"
+     }
+    },
+    {
+     "url": "https://www.zane4district4.com/platform",
+     "source_class": "own_site",
+     "source_type": "campaign site (the politician's own)",
+     "source_tier": 1,
+     "kind": "issues_page",
+     "found_by": "search",
+     "found_detail": "seeded issues page on zane4district4.com",
+     "accepted_because": [
+      "issues page on their verified site zane4district4.com",
+      "host carries their name and the page text names Zane Woolstenhulme",
+      "mentions the office (\"Legislators\")",
+      "mentions Utah"
+     ],
+     "checked": {
+      "status": 200,
+      "title": "Issues | Get Involved Today — zane4district4",
+      "fetched_on": "2026-12-01"
+     }
+    }
+   ]
+  },
   "zeno_parry": {
    "name": "Zeno Parry",
    "office": "Utah State House Candidate (District 70)",
@@ -47372,5 +48125,16 @@
     }
    ]
   }
- }
+ },
+ "partial_runs": [
+  {
+   "run_on": "2026-12-01",
+   "only": 21,
+   "rows": 21,
+   "seeded": 21,
+   "searches": 0,
+   "politicians": 21,
+   "urls": 30
+  }
+ ]
 }

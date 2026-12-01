@@ -31,6 +31,7 @@ const before = await import(`${coreUrl}?without-discovered`);
 delete process.env.PDX_RAW_INGEST_NO_DISCOVERED;
 const core = await import(coreUrl);
 const DOC = JSON.parse(fs.readFileSync(path.join(root, "db/raw-ingest-discovered-2026-11.json"), "utf8"));
+const OWN_HOSTS = JSON.parse(fs.readFileSync(path.join(root, "db/own-campaign-hosts.json"), "utf8")).hosts || {};
 
 let passed = 0, failures = 0;
 async function t(name, f) {
@@ -66,7 +67,9 @@ await t("the committed results are reviewable: each URL has a source type, how i
       if (e.source_class === "youtube") assert.equal(e.url, `https://www.youtube.com/feeds/videos.xml?channel_id=${e.channel_id}`);
       else {
         const id = R.identityOf(pid, core.RESOLVER_PEOPLE[pid]);
-        assert.ok(D.classifyCandidate(e.url, id, { listed: ["fec", "open_states"].includes(e.found_by) || e.kind === "issues_page" }).ok, `${e.url} still classifies`);
+        // A host hand-confirmed as theirs (db/own-campaign-hosts.json) counts as listed, as in the job's --seed stage.
+        const ownHost = (OWN_HOSTS[pid] || []).some((x) => x.host === R.hostOf(e.url));
+        assert.ok(D.classifyCandidate(e.url, id, { listed: ["fec", "open_states"].includes(e.found_by) || e.kind === "issues_page" || ownHost }).ok, `${e.url} still classifies`);
         assert.ok(e.accepted_because.some((x) => /names .+ in its title|page text names/.test(x)), `${e.url}: names them`);
         assert.ok(e.accepted_because.some((x) => /mentions the office/.test(x)), `${e.url}: matches the office`);
       }
