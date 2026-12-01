@@ -63,9 +63,11 @@ await t("schedule: every 6 hours; cap 100 a run", () => {
   assert.equal(C.CRON_SCHEDULE, "0 */6 * * *");
   assert.equal(C.CRON_MAX_SEARCHES, 100);
   const fn = fs.readFileSync(path.join(root, "netlify/functions/discover-campaign-sites-cron.mts"), "utf8");
-  assert.match(fn, /schedule: CRON_SCHEDULE/);
+  // Netlify only attaches a cron from a string literal in the config.
+  assert.match(fn, /schedule: "0 \*\/6 \* \* \*"/);
   const bg = fs.readFileSync(path.join(root, "netlify/functions/discover-campaign-sites-run.mts"), "utf8");
   assert.match(bg, /background: true/);
+  assert.doesNotMatch(bg, /\bschedule\s*:/);
 });
 
 await t("budget left: searches are sent and the run stops at the 100 cap", async () => {

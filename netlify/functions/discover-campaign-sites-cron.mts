@@ -13,7 +13,7 @@ import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { DISCOVERY_BUDGET_STORE } from "../lib/discovery-search-budget.mjs";
 import { RESULTS_STORE } from "../lib/campaign-site-discovery-run.mjs";
-import { checkBudget, issueTicket, SKIP_LINE, CRON_SCHEDULE } from "../lib/campaign-site-discovery-cron.mjs";
+import { checkBudget, issueTicket, SKIP_LINE } from "../lib/campaign-site-discovery-cron.mjs";
 
 export default async (): Promise<void> => {
   const check = await checkBudget(getStore({ name: DISCOVERY_BUDGET_STORE, consistency: "strong" }));
@@ -28,6 +28,9 @@ export default async (): Promise<void> => {
   console.log(`campaign-site discovery (scheduled): background run ${res.status === 202 ? "started" : `did not start (HTTP ${res.status} ${res.statusText || ""})`}`);
 };
 
+// The schedule must be a string literal: Netlify reads it statically at deploy
+// time and ignores imported constants (the cron is then never attached). Keep
+// it equal to CRON_SCHEDULE in netlify/lib/campaign-site-discovery-cron.mjs.
 export const config: Config = {
-  schedule: CRON_SCHEDULE,
+  schedule: "0 */6 * * *",
 };
