@@ -36,7 +36,28 @@
 //
 // Flags: --only pid,pid · --limit N · --no-search · --max-searches N ·
 //        --concurrency N (default 6) · --fresh (ignore the fetch cache) ·
-//        --seed file.json · --merge
+//        --seed file.json · --merge · --include-with-pages
+//
+// WHO IS CONSIDERED. By default only politicians with NO page in the rotation:
+// tier-3 rows page-less after steps 1–4 that the committed discovered file does
+// not give a page either. Anyone with at least one page is skipped.
+// --include-with-pages also re-checks the rows step 5 already serves (the old
+// behaviour). Results are always MERGED into the committed file: only the rows
+// this run considered are replaced, so a narrowed or budget-capped run never
+// drops anybody else's entries. A row that needed a search but was not
+// searched (cap or budget) keeps its previous entry.
+//
+// SEARCH BUDGET (netlify/lib/discovery-search-budget.mjs). Every search-API
+// call first reserves a slot in a monthly counter in Netlify Blobs (store
+// "discovery-search-budget", key searches/<YYYY-MM>.json, UTC month): a hard
+// limit of 2,500 per calendar month (PDX_DISCOVERY_MONTHLY_SEARCH_BUDGET
+// overrides it). --max-searches N caps one run and defaults to 100; a run never
+// goes past what is left of the month. A cached search costs nothing and
+// reserves nothing; a search request is sent once, never retried. When the
+// budget or cap is hit, no further search request is sent; the run finishes the
+// pages already in hand and writes once. Needs NETLIFY_SITE_ID and
+// NETLIFY_AUTH_TOKEN (or NETLIFY_API_TOKEN); without them searching is off
+// (fail closed). See scripts/discovery-search-budget.mjs to read or reset it.
 //   --seed: { "<pid>": ["<home page>", "<issues page>", …] } — addresses found
 //     by a manual web search (when the search API is unavailable). Each is
 //     judged exactly like a search result (found_by "search"); the first must
@@ -65,7 +86,9 @@ const arg = (k, d = null) => { const i = process.argv.indexOf(k); return i > 0 ?
 const flag = (k) => process.argv.includes(k);
 const ONLY = arg("--only") ? new Set(arg("--only").split(",")) : null;
 const LIMIT = Number(arg("--limit", 0)) || Infinity;
-const MAX_SEARCHES = flag("--no-search") ? 0 : Number(arg("--max-searches", Infinity)) || Infinity;
+const B = await import(pathToFileURL(path.join(root, "netlify/lib/discovery-search-budget.mjs")).href);
+const MAX_SEARCHES = B.perRunCap(process.argv);
+const INCLUDE_WITH_PAGES = flag("--include-with-pages");
 const CONCURRENCY = Number(arg("--concurrency", 6)) || 6;
 const SEED = arg("--seed") ? JSON.parse(fs.readFileSync(path.resolve(arg("--seed")), "utf8")) : null;
 const MERGE = flag("--merge");
@@ -95,12 +118,20 @@ for (const [pid, n] of allNames) { const t = R.nameTokens(n); if (t.length >= 2)
 const homonymOf = (pid, name) => { const t = R.nameTokens(name); return (byLast.get(t.at(-1)) || []).find(([p, n]) => canon(p) !== canon(pid) && R.sameName(n, name))?.[0] || null; };
 const OTHERS = [...allNames].map(([pid, n]) => ({ pid, re: D.fullNameRe(n) })).filter((o) => o.re);
 
-const rows = core.RESOLUTION.unresolved.map((u) => core.ROSTER.find((r) => r.politician_id === u.politician_id))
-  .filter((r) => r && Number(r.tier) === 3 && (!ONLY || ONLY.has(r.politician_id))).slice(0, LIMIT);
+// Rows that already have a page through step 5 (the committed discovered file)
+// are not page-less in the rotation: skipped unless --include-with-pages.
+const PREV = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")) : { politicians: {} };
+const hasDiscoveredPage = (pid) => (PREV.politicians?.[pid]?.urls || []).length > 0;
+const unresolved = core.RESOLUTION.unresolved.map((u) => core.ROSTER.find((r) => r.politician_id === u.politician_id))
+  .filter((r) => r && Number(r.tier) === 3 && (!ONLY || ONLY.has(r.politician_id)));
+const skippedWithPages = INCLUDE_WITH_PAGES ? 0 : unresolved.filter((r) => hasDiscoveredPage(r.politician_id)).length;
+const rows = unresolved.filter((r) => INCLUDE_WITH_PAGES || !hasDiscoveredPage(r.politician_id)).slice(0, LIMIT);
+console.error(`discovery: ${rows.length} row(s) to consider${INCLUDE_WITH_PAGES ? " (--include-with-pages)" : ` — ${skippedWithPages} skipped because they already have a page`}`);
 const ids = new Map(rows.map((r) => [r.politician_id, R.identityOf(r.politician_id, PEOPLE[r.politician_id] || { n: r.name, o: r.office, s: r.state_listed || r.state })]));
 
 // ── fetching (cached) ───────────────────────────────────────────────────────
 const key = (s) => crypto.createHash("sha1").update(s).digest("hex");
+const isCached = (k) => fs.existsSync(path.join(CACHE, `${key(k)}.json`));
 const cached = async (k, f) => {
   const file = path.join(CACHE, `${key(k)}.json`);
   if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, "utf8"));
@@ -123,14 +154,15 @@ async function getPage(url) {
 // at a time, and a 429 waits out the window instead of giving up after seconds.
 let fecNext = 0;
 const fecSlot = async () => { const now = Date.now(), at = Math.max(now, fecNext); fecNext = at + 1100; if (at > now) await new Promise((r) => setTimeout(r, at - now)); };
-async function getJson(url, init = {}, label = url) {
+async function getJson(url, init = {}, label = url, { attempts = null } = {}) {
   return cached(`json ${label}`, async () => {
     const fec = /^https:\/\/api\.open\.fec\.gov\//.test(url);
-    for (let attempt = 0; attempt < (fec ? 8 : 4); attempt++) {
+    const tries = attempts ?? (fec ? 8 : 4);
+    for (let attempt = 0; attempt < tries; attempt++) {
       if (fec) await fecSlot();
       const res = await fetch(url, { ...init, headers: { accept: "application/json", ...(init.headers || {}) }, signal: AbortSignal.timeout(30_000) }).catch((e) => ({ ok: false, status: 0, e }));
       if (res.ok) return res.json();
-      if (res.status === 429 || res.status === 0 || res.status >= 500) { await new Promise((r) => setTimeout(r, fec && res.status === 429 ? 65_000 : 2000 * (attempt + 1))); continue; }
+      if ((res.status === 429 || res.status === 0 || res.status >= 500) && attempt + 1 < tries) { await new Promise((r) => setTimeout(r, fec && res.status === 429 ? 65_000 : 2000 * (attempt + 1))); continue; }
       return { transient: true, error: `HTTP ${res.status}`, status: res.status };
     }
     return { transient: true, error: "gave up after retries" };
@@ -326,21 +358,41 @@ if (stateRows.length) {
 const EXCLUDE = ["ballotpedia.org", "wikipedia.org", "facebook.com", "x.com", "twitter.com", "instagram.com", "linkedin.com", "tiktok.com", "votesmart.org", "justfacts.votesmart.org", "opensecrets.org", "fec.gov", "followthemoney.org", "govtrack.us", "vote411.org", "ballotready.org", "rocketreach.co", "zoominfo.com"];
 const officePhrase = (id) => String(id.office).replace(/\bCandidate\b/gi, "").replace(/[()]/g, " ").replace(/\s+/g, " ").trim();
 let searchStop = null;
+let budget = null;
 const toSearch = live.filter((r) => !hasOwn(r.politician_id));
+const searched = new Set();    // got a search result this run (sent or cached)
+async function openSearchBudget() {
+  const siteID = process.env.NETLIFY_SITE_ID || process.env.SITE_ID;
+  const token = process.env.NETLIFY_AUTH_TOKEN || process.env.NETLIFY_API_TOKEN;
+  if (!siteID || !token) return B.openBudget({ getWithMetadata: async () => { throw new Error("NETLIFY_SITE_ID / NETLIFY_AUTH_TOKEN not set"); }, setJSON: async () => ({ modified: false }) }, { runCap: MAX_SEARCHES });
+  const { getStore } = await import("@netlify/blobs");
+  const store = getStore({ name: B.DISCOVERY_BUDGET_STORE, siteID, token, consistency: "strong" });
+  return B.openBudget(store, { runCap: MAX_SEARCHES, run: `discover-raw-ingest ${new Date().toISOString()}`, log: (m) => console.error(m) });
+}
 if (toSearch.length && MAX_SEARCHES > 0 && process.env.TAVILY_API_KEY) {
-  await pool(toSearch, CONCURRENCY, async (r) => {
-    if (searchStop || stats.searches >= MAX_SEARCHES) return;
+  budget = await openSearchBudget();
+  const b0 = budget.status();
+  console.error(`search budget: ${b0.used} of ${b0.limit} used in ${b0.month}, ${b0.remaining} left; this run may send up to ${Math.min(MAX_SEARCHES, b0.remaining)}${b0.stopped ? ` — ${b0.stopped}, no search will be sent` : ""}`);
+  if (b0.stopped) searchStop = b0.stopped;
+  if (!searchStop) await pool(toSearch, CONCURRENCY, async (r) => {
     const pid = r.politician_id, id = ids.get(pid);
+    if (searchStop) return;
     const stateName = Object.entries(R.STATES).find(([, c]) => c === id.state)?.[0] || "";
     const query = `"${id.name.replace(/["“”]/g, "")}" ${officePhrase(id)} ${stateName.replace(/\b[a-z]/g, (c) => c.toUpperCase())}`.trim();
-    stats.searches++;
+    // A cached search costs nothing; anything else needs a budget slot first.
+    if (!isCached(`json tavily ${query}`)) {
+      if (!(await budget.reserve())) { searchStop ||= budget.status().stopped || "search budget reached"; return; }
+      stats.searches++;
+    } else stats.searches_cached = (stats.searches_cached || 0) + 1;
+    // One attempt only: a retry would be a second paid call.
     const j = await getJson("https://api.tavily.com/search", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${process.env.TAVILY_API_KEY}` },
-      body: JSON.stringify({ query, max_results: 10, search_depth: "basic", exclude_domains: EXCLUDE }) }, `tavily ${query}`);
+      body: JSON.stringify({ query, max_results: 10, search_depth: "basic", exclude_domains: EXCLUDE }) }, `tavily ${query}`, { attempts: 1 });
     if (!j?.results) {
       stats.search_errors++;
       if ([401, 403, 429, 432, 433].includes(j?.status)) searchStop = `Tavily stopped the run: ${j.error}`;
       return;
     }
+    searched.add(pid);
     for (const x of j.results.slice(0, 10)) {
       if ((found.get(pid) || []).length >= D.MAX_DISCOVERED_PER_POLITICIAN + 1) break;
       const got = await judgePage(pid, x.url, "search", { detail: `Tavily: ${query}`, because: [`found by searching "${query}"`] });
@@ -348,6 +400,13 @@ if (toSearch.length && MAX_SEARCHES > 0 && process.env.TAVILY_API_KEY) {
     }
   });
 } else if (toSearch.length && MAX_SEARCHES > 0) console.error("TAVILY_API_KEY not set — search stage skipped");
+else if (toSearch.length) console.error("search stage skipped (--no-search or --max-searches 0)");
+// Needed a search and did not get a result (cap, budget, refusal, no key):
+// their previous entry, if any, is kept by the write below.
+const notSearched = new Set(toSearch.map((r) => r.politician_id).filter((pid) => !searched.has(pid)));
+if (searchStop) console.error(`search stopped: ${searchStop} — ${notSearched.size} row(s) left for a later run`);
+if (budget) { const b1 = budget.status(); stats.search_budget = { month: b1.month, limit: b1.limit, used: b1.used, remaining: b1.remaining, run_cap: b1.run_cap, run_used: b1.run_used }; }
+if (notSearched.size) stats.search_deferred = notSearched.size;
 
 // ── 3b. Seeded addresses (--seed), from a manual web search ────────────────
 if (SEED) {
@@ -420,27 +479,42 @@ const doc = {
   refused_sample: refusedSample,
   politicians,
 };
+// Every write is a MERGE into the committed file. Rows this run did not consider
+// (they already have a page, or fell outside --only / --limit) keep their entry
+// untouched. A considered row is replaced by this run's result, except a row
+// that needed a search and did not get one (cap, budget, refusal, no key) and
+// found nothing else: it keeps its previous entry, so a capped run never
+// drops anything. Files are written once, at the end, through a temp file and a
+// rename, so an interrupted run leaves the committed files as they were.
+const considered = new Set(rows.map((r) => r.politician_id));
+function mergedPoliticians() {
+  const merged = { ...(PREV.politicians || {}) };
+  for (const pid of considered) if (!(notSearched.has(pid) && !politicians[pid])) delete merged[pid];
+  Object.assign(merged, politicians);
+  return Object.fromEntries(Object.keys(merged).sort().map((k) => [k, merged[k]]));
+}
+const totals = (pols) => { const all = Object.values(pols).flatMap((p) => p.urls);
+  return { politicians: Object.keys(pols).length, urls: all.length, own_site: all.filter((e) => e.source_class === "own_site").length, youtube: all.filter((e) => e.source_class === "youtube").length, direct_statement: all.filter((e) => e.source_class === "direct_statement").length }; };
+const writeAtomic = (file, text) => { const tmp = `${file}.tmp-${process.pid}`; fs.writeFileSync(tmp, text); fs.renameSync(tmp, file); };
+const runInfo = { run_on: today, ...(ONLY ? { only: ONLY.size } : {}), rows: stats.rows, ...(INCLUDE_WITH_PAGES ? { include_with_pages: true } : { skipped_with_pages: skippedWithPages }), ...(SEED ? { seeded: stats.seeded || 0 } : {}),
+  searches: stats.searches, ...(stats.searches_cached ? { searches_cached: stats.searches_cached } : {}), ...(stats.search_deferred ? { search_deferred: stats.search_deferred } : {}), ...(searchStop ? { search_stopped: searchStop } : {}),
+  ...(stats.search_budget ? { search_budget: stats.search_budget } : {}), politicians: Object.keys(politicians).length, urls: count(() => true) };
 if (MERGE && ONLY) {
   // Partial run merged into the committed file: only the --only politicians'
   // entries are replaced; the rest of the file (and its full-run summary) stays.
-  const prev = JSON.parse(fs.readFileSync(OUT, "utf8"));
-  const merged = { ...prev.politicians };
-  for (const pid of ONLY) delete merged[pid];
-  Object.assign(merged, politicians);
-  const sorted = Object.fromEntries(Object.keys(merged).sort().map((k) => [k, merged[k]]));
-  const all = Object.values(sorted).flatMap((p) => p.urls);
-  const run = { run_on: today, only: ONLY.size, rows: stats.rows, ...(SEED ? { seeded: stats.seeded || 0 } : {}), searches: stats.searches, ...(searchStop ? { search_stopped: searchStop } : {}), politicians: Object.keys(politicians).length, urls: count(() => true) };
-  const out = { ...prev, summary: { ...prev.summary, politicians: Object.keys(sorted).length, urls: all.length,
-    own_site: all.filter((e) => e.source_class === "own_site").length, youtube: all.filter((e) => e.source_class === "youtube").length, direct_statement: all.filter((e) => e.source_class === "direct_statement").length },
-    partial_runs: [...(prev.partial_runs || []), run], politicians: sorted };
-  fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + "\n");
-  console.log(JSON.stringify({ run, politicians, refused_sample: refusedSample }, null, 1));
+  const sorted = mergedPoliticians();
+  const out = { ...PREV, summary: { ...PREV.summary, ...totals(sorted) }, partial_runs: [...(PREV.partial_runs || []), runInfo], politicians: sorted };
+  writeAtomic(OUT, JSON.stringify(out, null, 1) + "\n");
+  console.log(JSON.stringify({ run: runInfo, politicians, refused_sample: refusedSample }, null, 1));
   console.log(`merged ${Object.keys(politicians).length} politician(s) into ${path.relative(root, OUT)}`);
 } else if (ONLY || LIMIT !== Infinity) {
-  console.log(JSON.stringify({ summary: doc.summary, politicians, refused: doc.refused, refused_sample: refusedSample.slice(0, 120), ...(fecMerge ? { fec_money: { ...fecMerge.outcome, rows: Object.fromEntries(fecMerge.outcome.attached.map((p) => [p, fecMerge.table[p]])) } } : {}) }, null, 1));
+  console.log(JSON.stringify({ summary: doc.summary, run: runInfo, politicians, refused: doc.refused, refused_sample: refusedSample.slice(0, 120), ...(fecMerge ? { fec_money: { ...fecMerge.outcome, rows: Object.fromEntries(fecMerge.outcome.attached.map((p) => [p, fecMerge.table[p]])) } } : {}) }, null, 1));
   console.log("(--only / --limit: nothing written)");
 } else {
-  fs.writeFileSync(OUT, JSON.stringify(doc, null, 1) + "\n");
-  if (fecMerge) fs.writeFileSync(FTM, M.replaceFecSummaryBlock(fs.readFileSync(FTM, "utf8"), fecMerge.table));
-  console.log(`discovered: ${JSON.stringify(doc.summary)} → ${path.relative(root, OUT)}`);
+  const sorted = mergedPoliticians();
+  const out = { ...doc, summary: { ...doc.summary, ...(INCLUDE_WITH_PAGES ? { include_with_pages: true } : { skipped_with_pages: skippedWithPages }), ...totals(sorted) }, politicians: sorted };
+  writeAtomic(OUT, JSON.stringify(out, null, 1) + "\n");
+  if (fecMerge) writeAtomic(FTM, M.replaceFecSummaryBlock(fs.readFileSync(FTM, "utf8"), fecMerge.table));
+  console.log(`discovered: ${JSON.stringify(out.summary)} → ${path.relative(root, OUT)}`);
 }
+

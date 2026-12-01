@@ -123,6 +123,33 @@ three steps in order:
      links;
    - **Tavily search:** one query per person, only when no own site has been found yet.
 
+   **Who it considers.** By default the job looks only at people with no page in the
+   rotation. Anyone the committed discovered-sources file already gives a page is
+   skipped. Pass `--include-with-pages` to re-check them too. Every write is merged into
+   the committed file in a single write, through a temp file and a rename. Only the rows the run considered are replaced.
+   A row that needed a search it didn't get keeps its earlier entry.
+
+   **Search budget** (`netlify/lib/discovery-search-budget.mjs`):
+   - **Monthly limit:** 2,500 Tavily searches per calendar month (UTC). The count is
+     kept in Netlify Blobs, in store `discovery-search-budget` under key
+     `searches/<YYYY-MM>.json`. A new month uses a new key, so it starts at 0.
+   - **Before every call:** each search reserves a slot first, with a conditional
+     write, so two runs at once can't overspend. A cached search costs nothing. A
+     search request is sent once and never retried.
+   - **Per-run cap:** `--max-searches N` defaults to 100, and a run never goes past
+     what is left of the month. `--no-search` or `--max-searches 0` turns searching off.
+   - **When the budget runs out:** once the budget or cap is hit, or Tavily refuses
+     (401, 403, 429, 432 or 433), no further request is sent. The run finishes
+     normally.
+   - **If the counter can't be reached:** without `NETLIFY_SITE_ID` and
+     `NETLIFY_AUTH_TOKEN`, or if Blobs can't be read or written, searching is off.
+   - **Raising or resetting it:**
+     - Set `PDX_DISCOVERY_MONTHLY_SEARCH_BUDGET` to raise or lower the limit.
+     - `node scripts/discovery-search-budget.mjs` shows this month's count.
+     - `--reset --month YYYY-MM --yes` clears a month's count.
+     - `--set-used N --month YYYY-MM --yes` sets the count, for example to match
+       Tavily's own figure.
+
    Every candidate page is fetched and checked against `netlify/lib/raw-ingest-discovery.mjs`.
    It must name the politician in full and mention their office and state. It must not be
    parked or a housekeeping page. It must not be a social, reference, government or
