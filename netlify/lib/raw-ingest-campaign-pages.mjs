@@ -47,6 +47,7 @@ import { pullOne, FETCH_TIMEOUT_MS } from "./raw-ingest-core.mjs";
 import { scoreRecordCandidates } from "./video-transcripts.mjs";
 import { gateForScoring, gateLine } from "./raw-ingest-score-gate.mjs";
 import { inScope } from "./raw-ingest-scope.mjs";
+import { setRuntimeDiscovered } from "./page-ownership.mjs";
 
 export const CAMPAIGN_PAGES_TOPICS = ["cost_living", "healthcare_costs"];
 // Slots reserved for this lane out of MAX_SOURCES_PER_RUN (the crawler is
@@ -122,6 +123,49 @@ export async function saveCampaignPagesLedger(store, ledger, { now = () => new D
   const { unreadable, ...doc } = ledger || {};
   try { await store.setJSON(CAMPAIGN_PAGES_LEDGER_KEY, { ...doc, updated_at: now().toISOString() }); return true; }
   catch (e) { log(`campaign-pages: ledger not saved — ${e?.message || e}`); return false; }
+}
+
+// ── The list of pages, read from the discovery Blobs at run time ──
+// The scheduled discovery job (campaign-site-discovery-run.mjs) keeps its
+// merged results in this store/key (same names; a test pins them). Each run
+// reads it so a page found since the last deploy is eligible on the next run.
+export const DISCOVERY_RESULTS_STORE = "discovery-results";
+export const DISCOVERY_RESULTS_KEY = "campaign-sites.json";
+const hasPages = (e) => Array.isArray(e?.urls) && e.urls.length > 0;
+
+/**
+ * The campaign-pages doc for this run. With a readable Blobs list that holds at
+ * least one politician with pages, every politician in it uses the Blobs entry
+ * (it replaces the deploy-time one); people only in the deploy-time file keep
+ * that entry, so nobody drops out of the lane. A missing, empty or unreadable
+ * Blobs list → the deploy-time file, unchanged. Never throws.
+ */
+export async function loadCampaignPagesDoc(store, { fallback = DISCOVERED_FILE, log = console.log } = {}) {
+  const deployFile = (reason) => {
+    log(`campaign-pages: list — deploy-time campaign-pages file (${reason})`);
+    return { doc: fallback, source: "deploy_file", reason, blob_politicians: 0 };
+  };
+  if (!store) return deployFile("no discovery store");
+  let results;
+  try { results = await store.get(DISCOVERY_RESULTS_KEY, { type: "json" }); }
+  catch (e) { return deployFile(`discovery Blobs unreadable: ${String(e?.message || e).slice(0, 160)}`); }
+  if (!results) return deployFile("discovery Blobs list missing");
+  if (typeof results !== "object" || !results.politicians || typeof results.politicians !== "object") return deployFile("discovery Blobs list unreadable");
+  const fromBlobs = Object.entries(results.politicians).filter(([, e]) => hasPages(e));
+  if (!fromBlobs.length) return deployFile("discovery Blobs list empty");
+  const pols = { ...(fallback?.politicians || {}) };
+  let added = 0;
+  for (const [pid, e] of fromBlobs) { if (!hasPages(pols[pid])) added++; pols[pid] = e; }
+  const doc = { ...(fallback || {}), politicians: pols, runtime_list: { source: "blobs", results_updated_at: results.updated_at || null } };
+  log(`campaign-pages: list — discovery Blobs (${fromBlobs.length} politician(s) from Blobs, ${added} not in the deploy-time file; results updated ${results.updated_at || "?"})`);
+  return { doc, source: "blobs", blob_politicians: fromBlobs.length, added };
+}
+
+/** Load this run's list and point the discovery-match rule at it too. */
+export async function useCampaignPagesDoc(store, opts = {}) {
+  const r = await loadCampaignPagesDoc(store, opts);
+  setRuntimeDiscovered(r.source === "blobs" ? r.doc : null);
+  return r;
 }
 
 // One page per politician + topic from the campaign-pages file.
