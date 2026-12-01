@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Discovered campaign pages — a log-only raw-ingest lane
+// Discovered campaign pages — a raw-ingest lane into the Evidence Locker
 // ─────────────────────────────────────────────────────────────────────────────
 // The scheduled campaign-site discovery job keeps its finds in Blobs; every
 // deploy folds them into db/raw-ingest-discovered-2026-11.json (the campaign-
@@ -21,9 +21,25 @@
 //   · PULL — the crawler's own pullOne, so each page is stored in the same
 //     "raw-ingest" store with the same record shape (source_id "cp-<slug>").
 //     Two topics on one URL share one network fetch.
-//   · SCORE — the existing scorer runs on each stored page and the candidate
-//     is LOGGED only: nothing goes to the Evidence Locker, pdx_stated_positions
-//     or any ground-truth file.
+//   · SCORE + LOCKER — the existing scorer runs on each stored page, and when
+//     the caller hands in `writeLocker` (the raw-ingest cron passes the main
+//     crawler's own Locker writer, maybeWriteLockerItem, with the same review
+//     flags and ground truth) every candidate goes through it: same excerpt,
+//     source type, tier, citation and strength rules (strong ≥ 0.80, weak
+//     0.30–0.79, mention below). The cron adds each write to the run's Locker
+//     writes, so the politician is in that run's promotion step. Without
+//     `writeLocker` the lane is log-only, as it was. The ground-truth file is
+//     never written.
+//   · LEDGER — a pair is recorded as ingested once its page is stored AND (with
+//     the writer on) read through the Locker writer (`locker_at`). A page that
+//     lands after the hard stop is stored but not scored, so it is NOT
+//     recorded and a later run pulls it again.
+//   · REPLAY (one time) — pairs recorded while the lane was log-only carry no
+//     `locker_at`. replayCampaignPages reads their stored raw records back
+//     (no network fetch), scores them and sends them through the same writer,
+//     up to CAMPAIGN_PAGES_REPLAY_PER_RUN per run. When none are left the
+//     ledger gets `replay.done_at` and the pass is skipped from then on; the
+//     normal ledger skip applies to every pair.
 // Never throws; a failed URL never stops the others or the run.
 
 import DISCOVERED_FILE from "../../db/raw-ingest-discovered-2026-11.json" with { type: "json" };
@@ -45,6 +61,10 @@ export const CAMPAIGN_PAGES_RECHECK_MS = 7 * 24 * 3600_000;
 export const CAMPAIGN_PAGES_RETRY_MS = 24 * 3600_000;
 export const CAMPAIGN_PAGES_MAX_FAILS = 3;
 export const CAMPAIGN_PAGES_LEDGER_KEY = "campaign-pages/ledger.json";
+// One-time replay of pairs stored while the lane was log-only: stored raw
+// records read back per run (no fetch), and the version the done marker carries.
+export const CAMPAIGN_PAGES_REPLAY_PER_RUN = 12;
+export const CAMPAIGN_PAGES_REPLAY_VERSION = 1;
 export const CAMPAIGN_PAGES_SOURCE_PREFIX = "cp-";
 
 const TOPIC_HINT = {
@@ -70,6 +90,7 @@ export const isCampaignPageSource = (s) => Boolean(s && s.campaign_page);
 export function normaliseLedger(doc) {
   const pids = doc && typeof doc === "object" && doc.pids && typeof doc.pids === "object" ? doc.pids : {};
   const out = {};
+  const replay = doc && typeof doc === "object" && doc.replay && typeof doc.replay === "object" ? { ...doc.replay } : null;
   for (const [pid, e] of Object.entries(pids)) {
     if (!e || typeof e !== "object") continue;
     out[pid] = {
@@ -79,7 +100,7 @@ export function normaliseLedger(doc) {
       fails: e.fails && typeof e.fails === "object" ? { ...e.fails } : {},
     };
   }
-  return { pids: out };
+  return { pids: out, ...(replay ? { replay } : {}) };
 }
 
 export async function readCampaignPagesLedger(store, log = console.log) {
@@ -90,13 +111,16 @@ export async function readCampaignPagesLedger(store, log = console.log) {
     return normaliseLedger(doc);
   } catch (e) {
     log(`campaign-pages: ledger unreadable — starting empty (${e?.message || e})`);
-    return normaliseLedger(null);
+    // Flagged so the one-time replay never marks itself done on an empty
+    // stand-in for a ledger it could not read.
+    return { ...normaliseLedger(null), unreadable: true };
   }
 }
 
 export async function saveCampaignPagesLedger(store, ledger, { now = () => new Date(), log = console.log } = {}) {
   if (!store) return false;
-  try { await store.setJSON(CAMPAIGN_PAGES_LEDGER_KEY, { ...ledger, updated_at: now().toISOString() }); return true; }
+  const { unreadable, ...doc } = ledger || {};
+  try { await store.setJSON(CAMPAIGN_PAGES_LEDGER_KEY, { ...doc, updated_at: now().toISOString() }); return true; }
   catch (e) { log(`campaign-pages: ledger not saved — ${e?.message || e}`); return false; }
 }
 
@@ -242,6 +266,94 @@ function sharedFetch(fetchFn, { timeoutMs, deadline }) {
   };
 }
 
+// Score one stored page and, with a writer, send every candidate through it.
+// The scorer log lines are prefixed so nothing that reads "stance-score: …"
+// lines mistakes them for crawler finds. Returns { candidates, writes }.
+async function scoreAndWrite(stored, rec, { writeLocker, log, tag = "" }) {
+  const scored = scoreRecordCandidates(rec, { log: (l) => log(`campaign-pages: ${l}`) });
+  const candidates = [], writes = [];
+  if (writeLocker && !scored.length) log(`campaign-pages: evidence-locker: SKIP ${stored.politician_id}|${stored.topic}|${stored.source_id} — no scored candidate${tag}`);
+  for (const { candidate: c, raw } of scored) {
+    candidates.push({ topic: c.topic, position: c.position, confidence: c.confidence, takes_clear_position: !!c.takes_clear_position });
+    if (!writeLocker) {
+      log(`campaign-pages: CANDIDATE ${stored.politician_id}|${c.topic}|${stored.source_id} — ${c.position} (confidence ${c.confidence}) · log-only, not written`);
+      continue;
+    }
+    let w;
+    try { w = await writeLocker(c, raw); }
+    catch (err) { w = { written: false, reason: `writer error: ${err?.message || err}` }; }
+    log(`campaign-pages: CANDIDATE ${stored.politician_id}|${c.topic}|${stored.source_id} — ${c.position} (confidence ${c.confidence}) · ${w?.written ? `Locker item written (${w.item?.strength})` : `not written: ${w?.reason || "not written"}`}${tag}`);
+    if (w?.written) writes.push({ key: w.key, politician_id: c.politician_id, topic: c.topic, strength: w.item?.strength, confidence: w.item?.confidence });
+  }
+  return { candidates, writes };
+}
+
+// Ledger pairs stored while the lane was log-only (a raw key, no locker_at).
+export function replayPending(ledger) {
+  const out = [];
+  for (const [pid, e] of Object.entries(ledger?.pids || {})) {
+    for (const [topic, t] of Object.entries(e?.topics || {})) {
+      if (t && t.key && !t.locker_at) out.push({ politician_id: pid, topic, key: t.key, url: t.url });
+    }
+  }
+  return out.sort((a, b) => a.politician_id.localeCompare(b.politician_id) || a.topic.localeCompare(b.topic));
+}
+
+// One-time replay (see header). Mutates `ledger`. Never throws.
+//   deps.ledger / store (the "raw-ingest" store) / writeLocker / log / now
+//   deps.deadline — epoch ms: nothing is started after it.
+//   deps.max — records per run (CAMPAIGN_PAGES_REPLAY_PER_RUN).
+// Returns { done, already_done?, pending, replayed: [{ politician_id, topic, key, candidates, locker_writes }], missing, writes }.
+export async function replayCampaignPages(deps = {}) {
+  const log = deps.log ?? console.log;
+  const ledger = deps.ledger;
+  const nowFn = deps.now ?? (() => new Date());
+  const writeLocker = typeof deps.writeLocker === "function" ? deps.writeLocker : null;
+  const out = { done: false, pending: 0, replayed: [], missing: 0, writes: [] };
+  if (!ledger || !writeLocker || !deps.store) return out;
+  if (ledger.replay?.done_at) return { ...out, done: true, already_done: true };
+  const pending = replayPending(ledger);
+  const max = Math.max(0, deps.max ?? CAMPAIGN_PAGES_REPLAY_PER_RUN);
+  for (const p of pending.slice(0, max)) {
+    if (deps.deadline && Date.now() >= deps.deadline) break;
+    const e = ledger.pids[p.politician_id];
+    let rec = null;
+    try {
+      rec = await deps.store.get(p.key, { type: "json" });
+      if (typeof rec === "string") rec = JSON.parse(rec);
+    } catch (err) {
+      log(`campaign-pages: replay — ${p.politician_id}|${p.topic} raw record ${p.key} unreadable (${err?.message || err}); left for a later run`);
+      continue;
+    }
+    if (!rec || typeof rec !== "object" || !rec.body) {
+      // Nothing to replay: forget the pair so the lane pulls the page again.
+      delete e.topics[p.topic];
+      out.missing++;
+      log(`campaign-pages: replay — ${p.politician_id}|${p.topic} raw record ${p.key} not found; pair cleared, the lane pulls the page again`);
+      continue;
+    }
+    const stored = Object.freeze({ ...rec, key: p.key });
+    const g = gateForScoring(stored);
+    const gl = gateLine("campaign-pages: replay: stance-score", stored, g);
+    if (gl) log(gl);
+    const s = g.skip ? { candidates: [], writes: [] } : await scoreAndWrite(stored, g.rec, { writeLocker, log, tag: " · replay" });
+    const at = nowFn().toISOString();
+    e.topics[p.topic] = { ...e.topics[p.topic], locker_at: at, locker_written: s.writes.length, replayed_at: at };
+    out.replayed.push({ politician_id: p.politician_id, topic: p.topic, key: p.key, candidates: s.candidates.length, locker_writes: s.writes.length });
+    out.writes.push(...s.writes);
+  }
+  out.pending = replayPending(ledger).length;
+  if (!out.pending && !ledger.unreadable) {
+    ledger.replay = { version: CAMPAIGN_PAGES_REPLAY_VERSION, done_at: nowFn().toISOString() };
+    out.done = true;
+  }
+  return out;
+}
+
+export const campaignPagesReplayLine = (r) => r.already_done
+  ? "campaign-pages: replay — already complete, skipped"
+  : `campaign-pages: replay — ${r.replayed.length} stored page(s) from the log-only period read back through the Locker writer this run, ${r.writes.length} Locker item(s) written${r.missing ? `, ${r.missing} raw record(s) missing (pairs cleared for a fresh pull)` : ""} · ${r.pending} left${r.done ? " · replay complete, marker set; skipped from now on" : ""}`;
+
 // Pull the picked pairs. Never throws.
 //   deps.fetch / store / now / log — as for pullOne.
 //   deps.deadline — epoch ms (the run's hard stop): no scoring after it, and
@@ -253,39 +365,45 @@ export async function runCampaignPages(deps = {}) {
   const nowFn = deps.now ?? (() => new Date());
   const deadline = deps.deadline ?? null;
   const fetchFn = sharedFetch(deps.fetch ?? globalThis.fetch, { timeoutMs: deps.timeoutMs ?? FETCH_TIMEOUT_MS, deadline });
+  const writeLocker = typeof deps.writeLocker === "function" ? deps.writeLocker : null;
   const landed = [];
   const pullCp = async (src) => {
     const base = { politician_id: src.politician_id, topic: src.topic, url: src.url, no_prior_record: !!src.no_prior_record };
     const candidates = [];
+    const writes = [];
     let deferred = false;
+    let scoredThrough = false;
     const onRecord = async (stored) => {
       if (deadline && Date.now() >= deadline) { deferred = true; log(`campaign-pages: stance-score: DEFERRED ${stored.politician_id}|${stored.topic}|${stored.source_id} — landed after the run's hard stop; raw page stored, not scored`); return; }
       const g = gateForScoring(stored);
       const gl = gateLine("campaign-pages: stance-score", stored, g);
       if (gl) log(gl);
-      if (g.skip) return;
-      // Prefixed so nothing that reads "stance-score: …" lines mistakes them for crawler finds.
-      const scored = scoreRecordCandidates(g.rec, { log: (l) => log(`campaign-pages: ${l}`) });
-      for (const { candidate: c } of scored) {
-        candidates.push({ topic: c.topic, position: c.position, confidence: c.confidence, takes_clear_position: !!c.takes_clear_position });
-        log(`campaign-pages: CANDIDATE ${stored.politician_id}|${c.topic}|${stored.source_id} — ${c.position} (confidence ${c.confidence}) · log-only, not written`);
-      }
+      if (g.skip) { scoredThrough = true; return; }
+      const s = await scoreAndWrite(stored, g.rec, { writeLocker, log });
+      candidates.push(...s.candidates);
+      writes.push(...s.writes);
+      scoredThrough = true;
     };
     let r;
     try { r = await pullOne(src, { fetch: fetchFn, store: deps.store, now: nowFn, onRecord, log }); }
     catch (e) { r = { ok: false, url: src.url, error: String(e?.message || e), error_class: "other" }; }
     const e = (ledger.pids[src.politician_id] ||= { raw_topics: [], topics: {}, fails: {} });
     const fk = `${src.topic}|${normUrl(src.url)}`;
-    if (r.ok) {
-      e.topics[src.topic] = { url: src.url, at: nowFn().toISOString(), key: r.key };
+    if (r.ok && writeLocker && deferred) {
+      // Stored after the hard stop, never scored: not recorded, pulled again later.
       delete e.fails[fk];
-      log(`campaign-pages: OK ${src.politician_id}|${src.topic} ${src.url} → ${r.key} (${r.body_chars} chars) · ${candidates.length} candidate(s) logged${src.no_prior_record ? " · first ingest record for this politician" : ""}`);
+      log(`campaign-pages: OK ${src.politician_id}|${src.topic} ${src.url} → ${r.key} (${r.body_chars} chars) · not scored (hard stop) — not recorded as ingested, pulled again on a later run`);
+    } else if (r.ok) {
+      const at = nowFn().toISOString();
+      e.topics[src.topic] = { url: src.url, at, key: r.key, ...(writeLocker && scoredThrough ? { locker_at: at, locker_written: writes.length } : {}) };
+      delete e.fails[fk];
+      log(`campaign-pages: OK ${src.politician_id}|${src.topic} ${src.url} → ${r.key} (${r.body_chars} chars) · ${candidates.length} candidate(s) ${writeLocker ? `scored, ${writes.length} Locker item(s) written` : "logged"}${src.no_prior_record ? " · first ingest record for this politician" : ""}`);
     } else {
       const prev = e.fails[fk];
       e.fails[fk] = { n: (prev?.n || 0) + 1, at: nowFn().toISOString(), error: String(r.error || "").slice(0, 200) };
       log(`campaign-pages: FAIL ${src.politician_id}|${src.topic} ${src.url} — ${r.error}; retried after ${Math.round(CAMPAIGN_PAGES_RETRY_MS / 3600_000)} h (attempt ${e.fails[fk].n} of ${CAMPAIGN_PAGES_MAX_FAILS})`);
     }
-    const out = { ...base, ok: !!r.ok, ...(r.key ? { key: r.key } : {}), ...(r.ok ? {} : { error: r.error, error_class: r.error_class || "other" }), ...(deferred ? { deferred: true } : {}), candidates };
+    const out = { ...base, ok: !!r.ok, ...(r.key ? { key: r.key } : {}), ...(r.ok ? {} : { error: r.error, error_class: r.error_class || "other" }), ...(deferred ? { deferred: true } : {}), candidates, ...(writeLocker ? { locker_writes: writes } : {}) };
     landed.push(out);
     return out;
   };
@@ -307,5 +425,8 @@ export const campaignPagesLine = (sel, run) => {
   const failed = (run?.results || []).filter((r) => !r.ok).length;
   const firsts = new Set(ok.filter((r) => r.no_prior_record).map((r) => r.politician_id)).size;
   const cands = (run?.results || []).reduce((n, r) => n + (r.candidates?.length || 0), 0);
-  return `campaign-pages: ${sel.urls} newly discovered URL(s) added to this run (${sel.picks.length} politician + topic pair(s): ${CAMPAIGN_PAGES_TOPICS.map((x) => TOPIC_LABEL[x] || x).join(", ")}) · ${t.skipped_ingested} skipped — already ingested (${t.skipped_ledger} in the lane ledger, ${t.skipped_raw_store} found in the raw store) · ${ok.length} stored, ${failed} failed, ${firsts} politician(s) got their first ingest record · ${cands} candidate(s) logged (log-only: no Locker, stated-position or ground-truth writes) · ${sel.pending} pair(s) waiting for a later run · other skips: ${t.skipped_crawler} pulled by the crawler this run, ${t.skipped_host} on a skipped host, ${t.skipped_failing} failing · ${t.checked} raw-store check(s)${t.check_errors ? `, ${t.check_errors} failed` : ""} · ${t.candidates} candidate pair(s) across ${t.politicians} politician(s) in the campaign-pages file`;
+  const locker = (run?.results || []).some((r) => Array.isArray(r.locker_writes));
+  const lw = (run?.results || []).reduce((n, r) => n + (r.locker_writes?.length || 0), 0);
+  const candNote = locker ? `${cands} candidate(s) scored, ${lw} Locker item(s) written (promoted with this run's stance recompute)` : `${cands} candidate(s) logged (log-only: no Locker, stated-position or ground-truth writes)`;
+  return `campaign-pages: ${sel.urls} newly discovered URL(s) added to this run (${sel.picks.length} politician + topic pair(s): ${CAMPAIGN_PAGES_TOPICS.map((x) => TOPIC_LABEL[x] || x).join(", ")}) · ${t.skipped_ingested} skipped — already ingested (${t.skipped_ledger} in the lane ledger, ${t.skipped_raw_store} found in the raw store) · ${ok.length} stored, ${failed} failed, ${firsts} politician(s) got their first ingest record · ${candNote} · ${sel.pending} pair(s) waiting for a later run · other skips: ${t.skipped_crawler} pulled by the crawler this run, ${t.skipped_host} on a skipped host, ${t.skipped_failing} failing · ${t.checked} raw-store check(s)${t.check_errors ? `, ${t.check_errors} failed` : ""} · ${t.candidates} candidate pair(s) across ${t.politicians} politician(s) in the campaign-pages file`;
 };

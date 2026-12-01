@@ -5,9 +5,12 @@
 // one per politician + topic, topic-named page first); pairs already ingested
 // (ledger or raw store) are skipped and counted; people with no prior ingest
 // record go first; the lane stays inside the per-run cap; the hardcoded
-// SOURCES are still pulled; pages are stored raw and scored log-only (no
-// Locker writes, ground-truth file untouched); the summary line is logged; the
-// scheduled entry point turns the lane on.
+// SOURCES are still pulled; pages are stored raw, scored and written to the
+// Evidence Locker through the crawler's own writer (same item fields as a
+// crawler page), the politician is in that run's promotion; pages stored while
+// the lane was log-only are replayed once and then skipped; thresholds and
+// the promotion gate are unchanged; the ground-truth file is untouched; the
+// summary line is logged; the scheduled entry point turns the lane on.
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -88,7 +91,7 @@ await t('slots bound distinct URLs; the rest wait; crawler URLs are never taken'
 });
 
 console.log('campaign pages lane — cron run');
-await t('scheduled run: lane pulls inside the cap, keeps SOURCES, logs only, ledger saved', async () => {
+await t('scheduled run: lane pulls inside the cap, keeps SOURCES, writes the Locker, ledger saved', async () => {
   fetches.length = 0;
   const before = gtHash();
   const store = fakeStore(), lockerStore = fakeStore(), rotationStore = fakeStore(), suggestionsStore = fakeStore();
@@ -105,11 +108,15 @@ await t('scheduled run: lane pulls inside the cap, keeps SOURCES, logs only, led
   for (const s of core.SOURCES) assert.ok(fetches.includes(s.url), `hardcoded source not pulled: ${s.url}`);
   const cpKeys = [...store.data.keys()].filter((k) => k.split('/')[2]?.startsWith('cp-'));
   assert.ok(cpKeys.length >= report.campaign_pages.pairs, 'raw records missing');
-  assert.ok(![...lockerStore.data.values()].some((v) => String(v?.source_id || v?.raw?.source_id || '').startsWith('cp-')), 'lane wrote to the Locker');
+  const laneWrites = report.locker_writes.filter((w) => w.lane === 'campaign_pages');
+  assert.ok(laneWrites.length > 0, 'lane wrote nothing to the Locker');
+  for (const w of laneWrites) assert.ok(lockerStore.data.has(w.key.replace(/^evidence-locker\//, '')) || lockerStore.data.has(w.key), `Locker item missing: ${w.key}`);
+  assert.equal(report.campaign_pages.locker_writes, laneWrites.length);
   assert.ok(lines.some((l) => /^campaign-pages: \d+ newly discovered URL\(s\) added to this run .* skipped — already ingested/.test(l)), 'summary line missing');
-  assert.ok(lines.some((l) => /^campaign-pages: CANDIDATE .* log-only, not written/.test(l)), 'candidate not logged');
+  assert.ok(lines.some((l) => /^campaign-pages: CANDIDATE .* Locker item written \((strong|weak|mention)\)/.test(l)), 'candidate write not logged');
   const saved = rotationStore.data.get(cp.CAMPAIGN_PAGES_LEDGER_KEY);
   assert.ok(saved?.pids?.alice_a?.topics?.cost_living, 'ledger not saved');
+  assert.ok(saved.pids.alice_a.topics.cost_living.locker_at, 'ledger pair not marked as read through the Locker');
   assert.equal(gtHash(), before, 'ground-truth file changed');
   void suggestionsStore;
 });
@@ -139,6 +146,144 @@ await t('a second run skips what the first ingested', async () => {
   assert.equal(s2.picks.length, 0);
   assert.equal(s2.tally.skipped_ingested, s2.tally.candidates);
 });
+console.log('campaign pages lane — Evidence Locker + promotion');
+const ONE = { politicians: { alice_a: { name: 'Alice A', urls: [page('https://alicea.com/issues/', 'issues_page')] } } };
+const fakeStatedDb = () => {
+  const rows = new Map(), calls = { rowsFor: [], upsert: [], withdraw: [] };
+  return {
+    rows, calls,
+    async rowsFor(pid) { calls.rowsFor.push(pid); return [...(rows.get(pid) || [])]; },
+    async upsert(pid, rec) { calls.upsert.push({ pid, issueKey: rec.issueKey, stance: rec.stance, strength: rec.strength }); const l = (rows.get(pid) || []).filter((r) => r.issueKey !== rec.issueKey); l.push({ politicianId: pid, issueKey: rec.issueKey, stance: rec.stance, status: 'active', provenance: 'pipeline' }); rows.set(pid, l); },
+    async withdraw(pid, keys) { calls.withdraw.push({ pid, keys }); },
+  };
+};
+const itemsOf = (st) => [...st.data.entries()].filter(([k]) => !k.startsWith('_')).map(([, v]) => v).filter((v) => v && v.politician_id);
+await t('a campaign-pages source produces a Locker item with the same fields the main crawler writes', async () => {
+  // Same page, same politician: once through the crawler (a configured
+  // source), once through the lane. Every field the crawler's item carries is
+  // on the lane's, with the same values apart from the source id / date fields.
+  const crawlerLocker = fakeStore(), laneLocker = fakeStore();
+  await quiet(() => fn.run({
+    fetch: fakeFetch, store: fakeStore(), lockerStore: crawlerLocker, rotationStore: fakeStore(), now: NOW,
+    sources: [{ politician_id: 'alice_a', topic: 'cost_living', url: 'https://alicea.com/issues/', source_type: "campaign site (the politician's own)", source_tier: 1, source_id: 'cp-alicea-com-issues' }],
+    discover: { max: 4, patterns: [] },
+  }));
+  await quiet(() => fn.run({
+    fetch: fakeFetch, store: fakeStore(), lockerStore: laneLocker, rotationStore: fakeStore(), now: NOW,
+    sources: [], discover: { max: 4, patterns: [] }, campaignPages: { doc: ONE },
+  }));
+  const pick = (st) => itemsOf(st).find((v) => v.topic === 'cost_living');
+  const a = pick(crawlerLocker), b = pick(laneLocker);
+  assert.ok(a, 'crawler wrote no item'); assert.ok(b, 'lane wrote no item');
+  assert.deepEqual(Object.keys(b).sort(), Object.keys(a).sort());
+  for (const f of ['politician_id', 'topic', 'position', 'confidence', 'strength', 'source_type', 'source_tier', 'link', 'excerpt', 'attribution', 'rules_version']) {
+    assert.deepEqual(b[f], a[f], `field ${f} differs`);
+  }
+  for (const f of ['excerpt', 'source_type', 'strength', 'link', 'attribution']) assert.ok(b[f], `lane item has no ${f}`);
+});
+await t('a politician with a new Locker write from the lane is in that run’s promotion', async () => {
+  const statedDb = fakeStatedDb();
+  const { value: res } = await quiet(() => fn.run({
+    fetch: fakeFetch, store: fakeStore(), lockerStore: fakeStore(), rotationStore: fakeStore(), now: NOW,
+    sources: [], discover: { max: 4, patterns: [] }, campaignPages: { doc: ONE }, statedDb,
+  }));
+  const report = await res.json();
+  assert.ok(report.locker_writes.some((w) => w.lane === 'campaign_pages' && w.politician_id === 'alice_a'), 'no lane write');
+  assert.ok(statedDb.calls.rowsFor.includes('alice_a'), 'alice_a not recomputed');
+  assert.ok(report.stated_positions.checked >= 1);
+  assert.ok(statedDb.calls.upsert.some((u) => u.pid === 'alice_a' && u.issueKey === 'cost_living' && u.stance === 'support'), 'strong lane item not promoted');
+});
+await t('without a Locker store the lane stays log-only', async () => {
+  const sel = await cp.selectCampaignPages({ doc: ONE, slots: 2, now: NOW, log: () => {} });
+  const lines = [];
+  const r = await cp.runCampaignPages({ picks: sel.picks, ledger: sel.ledger, fetch: fakeFetch, store: fakeStore(), now: NOW, log: (l) => lines.push(l) });
+  assert.ok(r.results.every((x) => !('locker_writes' in x)));
+  assert.ok(lines.some((l) => /CANDIDATE .* log-only, not written/.test(l)));
+  assert.ok(!sel.ledger.pids.alice_a.topics.cost_living.locker_at);
+});
+
+console.log('campaign pages lane — one-time replay');
+await t('pages stored while log-only are replayed once, then skipped on later runs', async () => {
+  // A ledger + raw store as the log-only lane left them: the pair is marked
+  // done, its raw record is stored, nothing is in the Locker.
+  const store = fakeStore(), rotationStore = fakeStore(), lockerStore = fakeStore();
+  const old = cp.normaliseLedger(null);
+  await quiet(async () => {
+    const s0 = await cp.selectCampaignPages({ doc: ONE, ledger: old, rawStore: store, slots: 2, now: NOW, log: () => {} });
+    await cp.runCampaignPages({ picks: s0.picks, ledger: old, fetch: fakeFetch, store, now: NOW, log: () => {} });
+  });
+  assert.equal(cp.replayPending(old).length, 2, 'fixture: two log-only pairs');
+  await rotationStore.setJSON(cp.CAMPAIGN_PAGES_LEDGER_KEY, old);
+  const before = gtHash();
+  fetches.length = 0;
+  const statedDb = fakeStatedDb();
+  const go = () => quiet(async () => (await fn.run({ fetch: fakeFetch, store, lockerStore, rotationStore, now: NOW, sources: [], discover: { max: 4, patterns: [] }, campaignPages: { doc: ONE }, statedDb })).json());
+  const { value: r1, lines: l1 } = await go();
+  assert.equal(fetches.length, 0, 'replay fetched the network');
+  assert.equal(r1.campaign_pages.replay.replayed.length, 2);
+  assert.ok(r1.campaign_pages.replay.done);
+  const replayWrites = r1.locker_writes.filter((w) => w.lane === 'campaign_pages_replay');
+  assert.ok(replayWrites.length >= 1, 'replay wrote nothing');
+  assert.ok(itemsOf(lockerStore).some((v) => v.politician_id === 'alice_a'));
+  assert.ok(statedDb.calls.rowsFor.includes('alice_a'), 'replayed politician not promoted');
+  assert.ok(l1.some((l) => /^campaign-pages: replay — 2 stored page\(s\) .* replay complete/.test(l)), 'replay line missing');
+  const saved = rotationStore.data.get(cp.CAMPAIGN_PAGES_LEDGER_KEY);
+  assert.ok(saved.replay?.done_at, 'replay marker not saved');
+  assert.ok(saved.pids.alice_a.topics.cost_living.locker_at && saved.pids.alice_a.topics.healthcare_costs.locker_at);
+  // Second run: the marker short-circuits the replay; the ledger skip applies.
+  const reads = [];
+  const origGet = store.get; store.get = async (k, o) => { reads.push(k); return origGet.call(store, k, o); };
+  const { value: r2 } = await go();
+  store.get = origGet;
+  assert.ok(!r2.campaign_pages.replay, 'replay ran again');
+  assert.equal(reads.length, 0, 'raw records read back again');
+  assert.equal(r2.campaign_pages.pairs, 0);
+  assert.equal(r2.campaign_pages.skipped_already_ingested, 2);
+  assert.equal(r2.locker_writes.length, 0);
+  assert.equal(gtHash(), before, 'ground-truth file changed');
+});
+await t('replay is bounded per run and a missing raw record clears the pair for a fresh pull', async () => {
+  const ledger = cp.normaliseLedger({ pids: {
+    p1: { topics: { cost_living: { url: 'https://p1.com/', at: '2026-11-30T00:00:00Z', key: 'p1/cost_living/cp-p1-com/x.json' } } },
+    p2: { topics: { cost_living: { url: 'https://p2.com/', at: '2026-11-30T00:00:00Z', key: 'p2/cost_living/cp-p2-com/x.json' } } },
+  } });
+  const store = fakeStore();
+  await store.setJSON('p1/cost_living/cp-p1-com/x.json', { url: 'https://p1.com/', final_url: 'https://p1.com/', politician_id: 'p1', topic: 'cost_living', source_id: 'cp-p1-com', source_type: "campaign site (the politician's own)", body: PAGE, body_chars: PAGE.length, fetched_at: '2026-11-30T00:00:00Z' });
+  const seen = [];
+  const writeLocker = async (c) => { seen.push(c.politician_id); return { written: false, reason: 'test' }; };
+  const r1 = await cp.replayCampaignPages({ ledger, store, writeLocker, now: NOW, log: () => {}, max: 1 });
+  assert.equal(r1.replayed.length, 1); assert.equal(r1.pending, 1); assert.ok(!r1.done && !ledger.replay);
+  const r2 = await cp.replayCampaignPages({ ledger, store, writeLocker, now: NOW, log: () => {}, max: 1 });
+  assert.equal(r2.missing, 1); assert.ok(r2.done && ledger.replay.done_at);
+  assert.ok(!ledger.pids.p2.topics.cost_living, 'missing record not cleared');
+  assert.ok(seen.includes('p1'));
+  const r3 = await cp.replayCampaignPages({ ledger, store, writeLocker, now: NOW, log: () => {} });
+  assert.ok(r3.already_done);
+});
+await t('an unreadable ledger never marks the replay done', async () => {
+  const bad = { async get() { throw new Error('boom'); } };
+  const ledger = await cp.readCampaignPagesLedger(bad, () => {});
+  const r = await cp.replayCampaignPages({ ledger, store: fakeStore(), writeLocker: async () => ({ written: false }), now: NOW, log: () => {} });
+  assert.ok(!r.done && !ledger.replay);
+  const st = fakeStore();
+  await cp.saveCampaignPagesLedger(st, ledger, { now: NOW, log: () => {} });
+  assert.ok(!('unreadable' in st.data.get(cp.CAMPAIGN_PAGES_LEDGER_KEY)));
+});
+
+console.log('campaign pages lane — thresholds unchanged');
+await t('strong / weak thresholds and the promotion gate are unchanged', async () => {
+  const lk = await import(pathToFileURL(path.join(root, 'netlify/lib/evidence-locker-core.mjs')).href);
+  const sp = await import(pathToFileURL(path.join(root, 'netlify/lib/stated-positions-core.mjs')).href);
+  assert.equal(lk.LOCKER_MIN_CONFIDENCE, 0.8);
+  assert.equal(lk.LOCKER_WEAK_MIN_CONFIDENCE, 0.3);
+  assert.equal(sp.STRONG_MIN, 0.8); assert.equal(sp.WEAK_MIN, 0.3); assert.equal(sp.PROMOTE_WEAK_N, 3);
+  const base = { politician_id: 'x', topic: 'cost_living', position: 'support', takes_clear_position: true };
+  assert.equal(lk.lockerStrength({ ...base, confidence: 0.8 }).strength, 'strong');
+  assert.equal(lk.lockerStrength({ ...base, confidence: 0.79 }).strength, 'weak');
+  assert.equal(lk.lockerStrength({ ...base, confidence: 0.3 }).strength, 'weak');
+  assert.ok(!['strong', 'weak'].includes(lk.lockerStrength({ ...base, confidence: 0.29 }).strength), 'below 0.30 must not be strong or weak');
+});
+
 await t('the scheduled entry point turns the lane on', () => {
   const src = readFileSync(path.join(root, 'netlify/functions/raw-ingest-cron.mts'), 'utf8');
   assert.match(src, /campaignPages: true/);

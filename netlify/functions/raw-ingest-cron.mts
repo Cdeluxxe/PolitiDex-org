@@ -313,10 +313,21 @@
 //     the crawler's list is built is theirs too. Every existing source —
 //     SOURCES included — stays in the crawler's list.
 //   · Pulled alongside the crawler with the same pullOne and the same hard
-//     stop; stored as ordinary raw records (source_id "cp-<slug>"); scored and
-//     the candidate LOGGED only — no Locker, stated-position or ground-truth
-//     writes. Pairs already ingested (lane ledger in the rotation store, or a
-//     raw record under <politician_id>/<topic>/) are skipped.
+//     stop; stored as ordinary raw records (source_id "cp-<slug>"); scored.
+//     Pairs already ingested (lane ledger in the rotation store, or a raw
+//     record under <politician_id>/<topic>/) are skipped.
+//   · LOCKER + PROMOTION (Dec 2026) — each candidate goes through the
+//     crawler's own Locker writer (maybeWriteLockerItem: same excerpt, source
+//     type, tier, citation, strength thresholds, review flags and ground-truth
+//     check). Every write joins lockerWrites (lane "campaign_pages"), so the
+//     politician is recomputed in this run's promotion step under the
+//     unchanged gate. The ground-truth file is still never written; the
+//     high-profile lane stays log-only.
+//   · REPLAY (one time) — pairs the lane stored while it was log-only are read
+//     back from the raw store (no fetch) and sent through the same writer, up
+//     to CAMPAIGN_PAGES_REPLAY_PER_RUN per run, after the lane's pulls and
+//     before promotion. When none are left the ledger's replay marker is set
+//     and the pass is skipped ("campaign-pages: replay — …").
 //   · RUN LOG — one "campaign-pages: OK / FAIL …" line per pair and one
 //     "campaign-pages: N newly discovered URL(s) added … · M skipped — already
 //     ingested …" summary.
@@ -333,7 +344,7 @@ import {
 import { resolutionLine } from "../lib/raw-ingest-resolve.mjs";
 import { gateForScoring, gateLine, MAX_SCORE_BODY_CHARS } from "../lib/raw-ingest-score-gate.mjs";
 import { runHighProfile, HIGH_PROFILE_TIMEOUT_MS, HIGH_PROFILE_MIN_TIMEOUT_MS } from "../lib/raw-ingest-high-profile.mjs";
-import { selectCampaignPages, runCampaignPages, readCampaignPagesLedger, saveCampaignPagesLedger, normaliseLedger, campaignPagesLine, CAMPAIGN_PAGES_PER_RUN } from "../lib/raw-ingest-campaign-pages.mjs";
+import { selectCampaignPages, runCampaignPages, replayCampaignPages, campaignPagesReplayLine, readCampaignPagesLedger, saveCampaignPagesLedger, normaliseLedger, campaignPagesLine, CAMPAIGN_PAGES_PER_RUN } from "../lib/raw-ingest-campaign-pages.mjs";
 import { SCORED_TOPICS } from "../lib/stance-score-core.mjs";
 import { maybeWriteLockerItem, loadReviewFlags, lockerBaselineCounts, cachedBaselineCounts, bumpBaselineCounts, LOCKER_STORE_NAME } from "../lib/evidence-locker-core.mjs";
 import { appendRunSuggestions, SUGGESTIONS_STORE_NAME } from "../lib/raw-ingest-suggestions.mjs";
@@ -475,7 +486,10 @@ export async function run(deps: {
   // Discovered campaign pages lane (raw-ingest-campaign-pages.mjs, see header).
   // `doc` overrides the campaign-pages file, `ledger` the stored lane ledger
   // (not saved when given), `perRun` the reserved slots (tests). Omitted → off.
-  campaignPages?: boolean | { doc?: any; ledger?: any; perRun?: number; timeoutMs?: number };
+  // With `lockerStore` set, the lane's candidates go through the Locker writer
+  // and its politicians are promoted this run; `replayPerRun` overrides how
+  // many log-only-period pages the one-time replay reads back per run.
+  campaignPages?: boolean | { doc?: any; ledger?: any; perRun?: number; timeoutMs?: number; replayPerRun?: number };
   // Hard stop and seen-ledger checkpoint interval (ms); defaults above (tests override).
   hardStopMs?: number;
   seenCheckpointMs?: number;
@@ -866,9 +880,17 @@ export async function run(deps: {
     onResult: (r: any, s: any) => { landed.set(s?.url ?? r?.url, r); },
   }, sources);
   pulling.catch(() => {});
-  // Campaign pages lane: pulled alongside the crawler, bounded by the same hard stop.
+  // Campaign pages lane: pulled alongside the crawler, bounded by the same hard
+  // stop. Its candidates go through the crawler's own Locker writer (same
+  // review flags, ground truth, thresholds) and every write joins lockerWrites,
+  // so the politician is in this run's promotion step below.
+  const cpWriteLocker = cpo && deps.lockerStore ? (lane: string) => async (candidate: any, raw: any) => {
+    const w = await maybeWriteLockerItem(candidate, lockerRawFor(candidate, raw), { store: deps.lockerStore, gt, log: (l: string) => log(`campaign-pages: ${l}`), flags });
+    if (w.written) lockerWrites.push({ key: w.key, politician_id: candidate.politician_id, topic: candidate.topic, strength: w.item?.strength, source_tier: sourceTierOf(w.item), confidence: w.item?.confidence, lane, ...(candidate.topic !== raw?.topic ? { page_topic: raw?.topic } : {}) });
+    return w;
+  } : null;
   const cpPulling: Promise<any> | null = cpSelection?.picks?.length
-    ? runCampaignPages({ picks: cpSelection.picks, ledger: cpLedger, fetch: deps.fetch, store: deps.store, now: deps.now, log, deadline: hardStopAt, ...(cpo.timeoutMs ? { timeoutMs: cpo.timeoutMs } : {}) }).catch((e: any) => { log(`campaign-pages: pass failed — ${e?.message || e}; the rest of the run continues`); return null; })
+    ? runCampaignPages({ picks: cpSelection.picks, ledger: cpLedger, fetch: deps.fetch, store: deps.store, now: deps.now, log, deadline: hardStopAt, ...(cpWriteLocker ? { writeLocker: cpWriteLocker("campaign_pages") } : {}), ...(cpo.timeoutMs ? { timeoutMs: cpo.timeoutMs } : {}) }).catch((e: any) => { log(`campaign-pages: pass failed — ${e?.message || e}; the rest of the run continues`); return null; })
     : null;
   let stopTimer: any;
   const stopped = new Promise<null>((res) => { stopTimer = setTimeout(() => res(null), Math.max(0, hardStopAt - Date.now())); });
@@ -893,11 +915,26 @@ export async function run(deps: {
   if (cpSelection) {
     const cpRun = cpPulling ? await cpPulling : { results: [], pending_at_stop: 0 };
     log(campaignPagesLine(cpSelection, cpRun));
+    // One-time replay: pairs stored while the lane was log-only are read back
+    // from the raw store and sent through the same writer (no fetch), a few
+    // per run, until the ledger's replay marker is set.
+    let cpReplay: any = null;
+    if (cpWriteLocker && !cpLedger.replay?.done_at) {
+      if (pastHardStop()) log(`campaign-pages: replay — not started (past the run's ${Math.round(hardStopMs / 1000)} s hard stop); next run`);
+      else {
+        cpReplay = await replayCampaignPages({ ledger: cpLedger, store: deps.store, writeLocker: cpWriteLocker("campaign_pages_replay"), log, now: nowFn, deadline: hardStopAt, ...(cpo.replayPerRun !== undefined ? { max: cpo.replayPerRun } : {}) })
+          .catch((e: any) => { log(`campaign-pages: replay failed — ${e?.message || e}; tried again next run`); return null; });
+        if (cpReplay) log(campaignPagesReplayLine(cpReplay));
+      }
+    }
     if (!cpo.ledger) await saveCampaignPagesLedger(deps.rotationStore, cpLedger, { now: nowFn, log });
     report.campaign_pages = {
       added_urls: cpSelection.urls, pairs: cpSelection.picks.length, reserved_slots: cpReserved,
       skipped_already_ingested: cpSelection.tally.skipped_ingested, skipped: cpSelection.tally, pending: cpSelection.pending,
       pending_at_stop: cpRun?.pending_at_stop || 0, results: cpRun?.results || [],
+      locker_writes: lockerWrites.filter((w: any) => w.lane === "campaign_pages").length,
+      ...(cpReplay ? { replay: { replayed: cpReplay.replayed, locker_writes: cpReplay.writes.length, missing: cpReplay.missing, pending: cpReplay.pending, done: cpReplay.done } } : {}),
+      ...(cpLedger.replay?.done_at ? { replay_done_at: cpLedger.replay.done_at } : {}),
     };
   }
   // High-profile sources: after the crawler's own sources, every URL in the
@@ -1147,7 +1184,8 @@ export async function scheduled(deps: { run?: typeof run; suggestionsStore?: any
     // on every run after the crawler's own sources.
     highProfile: true,
     // Discovered campaign pages (db/raw-ingest-discovered-2026-11.json, as this
-    // deploy serves it): not-yet-ingested people pulled log-only, inside the cap.
+    // deploy serves it): not-yet-ingested people pulled inside the cap, written
+    // to the Locker and promoted like the crawler's own pages.
     campaignPages: true,
     // Baseline counts from the cached doc in the rotation store, refreshed from
     // the Locker at most every 30 minutes (evidence-locker-core.mjs).
