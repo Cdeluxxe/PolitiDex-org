@@ -181,5 +181,18 @@ await t("ground-truth file is untouched and the scorer rules version is unchange
   assert.equal(S.RULES_VERSION, "phase9-v3");
 });
 
+await t("confirmed own campaign hosts (db/own-campaign-hosts.json) are their own site, and only theirs", () => {
+  const conf = JSON.parse(readFileSync(path.join(root, "db/own-campaign-hosts.json"), "utf8")).hosts;
+  const direct = JSON.parse(readFileSync(path.join(root, "db/raw-ingest-direct-cited-2026-11.json"), "utf8"));
+  assert.ok(conf.william_lawrence && conf.vinny_spotleson, "the two Nov. 3 winners are listed");
+  for (const [pid, list] of Object.entries(conf)) for (const { host } of list) {
+    assert.ok((direct.own_hosts[pid] || []).includes(host), `${host} reached the generated trusted file for ${pid}`);
+    const o = own(`https://${host}/`, pid, "campaign issues page");
+    assert.equal(o.own, true, `${host} is ${pid}'s own page`);
+    assert.equal(o.kind, "campaign_site");
+    assert.equal(own(`https://${host}/`, "angus_king", "campaign issues page").own, false, `${host} is not another politician's page`);
+  }
+});
+
 console.log(fails.length ? `\n✗ locker-own-v1: ${pass} passed, ${fails.length} failed` : `\n✓ locker-own-v1: ${pass} passed, 0 failed`);
 process.exit(fails.length ? 1 : 0);
