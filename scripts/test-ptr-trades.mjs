@@ -17,7 +17,7 @@
 //   6. GLANCE. The job's records drive the same line wording as the
 //      hand-checked table; once checked, no "not yet checked" note; the other
 //      lines and the chip are unchanged.
-//   7. WIRING. Daily schedule, no route; person-coverage serves `trades` on
+//   7. WIRING. Hourly schedule, no route; person-coverage serves `trades` on
 //      the routes it already had; the roster file is current.
 //
 //   node scripts/test-ptr-trades.mjs
@@ -198,6 +198,45 @@ ok(logB.some((l) => /^ptr-trades: PENDING curtis — 2 filing\(s\) not read yet/
 ok(repoB.records.has("lee") && repoB.records.get("lee").total === 0, "out of budget: a person with nothing to read is still written");
 ok(rb.pending >= 3, "out of budget: counted as pending");
 
+// ── 5b. batched writes, retries and deadlines ──────────────────────────────
+section("5b. batched writes, retries, deadlines");
+{
+  // A repo with the batch methods: every record and attempt goes through them,
+  // a handful of statements instead of one per person.
+  const repoW = memRepo(); const batches = { rec: 0, att: 0 };
+  repoW.saveRecords = async (rows) => { batches.rec++; for (const { pid, record } of rows) repoW.records.set(pid, JSON.parse(JSON.stringify(record))); };
+  repoW.saveAttempts = async (rows) => { batches.att++; for (const r of rows) repoW.attempts.push(r); };
+  const single = { saveRecord: repoW.saveRecord, saveAttempt: repoW.saveAttempt };
+  let singles = 0; repoW.saveRecord = async (...a) => { singles++; return single.saveRecord(...a); }; repoW.saveAttempt = async (...a) => { singles++; return single.saveAttempt(...a); };
+  const { report: rw, log: logW } = await run(repoW, fakeNet({ down: { "2026FD.zip": 503 } }));
+  ok(batches.rec === 1 && batches.att === 1 && singles === 0, `batch repo: one statement for records, one for attempts (${JSON.stringify(batches)}, ${singles} single)`);
+  ok(repoW.records.has("curtis") && repoW.records.has("lee") && !repoW.records.has("kennedy"), "batch repo: Senate records written, failed House people not");
+  ok(logW.filter((l) => /^ptr-trades: FAIL /.test(l)).length === 3 && rw.failed === 3 && logW.some((l) => /^ptr-trades: OK curtis — 25 trade\(s\)/.test(l)), "batch repo: the same FAIL / OK lines");
+  // A record batch that cannot be written fails its people, nobody is logged OK.
+  const repoX = memRepo(); repoX.saveRecords = async () => { throw new Error("db down"); }; repoX.saveAttempts = async () => {};
+  const { report: rx, log: logX } = await run(repoX, fakeNet());
+  ok(rx.ok === 0 && rx.failed === 5 && logX.every((l) => !/ OK /.test(l)) && logX.some((l) => /^ptr-trades: FAIL lee — record not saved \(db down\)$/.test(l)), "batch write failure: FAIL — record not saved");
+  // eFD throttles a page twice: retried, read, Curtis OK.
+  const netT = fakeNet(); let throttled = 0;
+  const thr = async (url, init) => (url.includes(`/view/ptr/${CURTIS_NEW}/`) && throttled++ < 2 ? new Response("slow down", { status: 403 }) : netT.fetch(url, init));
+  const repoT = memRepo(); const logT = [];
+  await runPtr({ roster: ROSTER, fetch: thr, repo: repoT, pdfItems, log: (l) => logT.push(l), now: () => NOW, years: [2025, 2026] });
+  ok(throttled === 3 && repoT.records.get("curtis") && repoT.records.get("curtis").total === 25, `eFD 403 twice: retried and read (${throttled} tries)`);
+  // A House PDF that never answers is cut off by its deadline: the run ends, Kennedy FAILs, the rest are written.
+  const netH = fakeNet();
+  const hang = async (url, init = {}) => (url.endsWith("20030542.pdf")
+    ? new Promise((_, rej) => { ok(!!init.signal, "a filing fetch carries a deadline"); init.signal && init.signal.addEventListener("abort", () => rej(init.signal.reason)); })
+    : netH.fetch(url, init));
+  // The clock starts 21 s into a 22 s budget: the read starts, its deadline is what is left of the grace.
+  const repoH = memRepo(); const logH = []; let first = true;
+  const t0 = Date.now();
+  const clockH = () => (first ? ((first = false), NOW) : NOW + 21000 + (Date.now() - t0));
+  const keep = setInterval(() => {}, 200); // a real fetch's socket keeps Node alive; the fake one does not
+  await runPtr({ roster: ROSTER, fetch: hang, repo: repoH, pdfItems, log: (l) => logH.push(l), now: clockH, years: [2025, 2026] });
+  clearInterval(keep);
+  ok(Date.now() - t0 < 6000 && logH.some((l) => /^ptr-trades: FAIL kennedy — PTR H:20030542: timed out$/.test(l)) && repoH.records.has("lee"), "a hung filing: timed out, the run still writes everyone else");
+}
+
 // ── 6. glance ───────────────────────────────────────────────────────────────
 section("6. the glance reads the job's records");
 const LANE = R("finance-lane.js");
@@ -238,7 +277,7 @@ eq(G2.chipHtml("curtis", null), glance().chipHtml("curtis", null), "the chip is 
 // ── 7. wiring ───────────────────────────────────────────────────────────────
 section("7. wiring");
 const CRON = R("netlify/functions/ptr-trades-cron.mts");
-ok(/schedule:\s*"@daily"/.test(CRON) && !/\bpath\s*:/.test(CRON), "the job runs daily and has no route");
+ok(/schedule:\s*"17 \* \* \* \*"/.test(CRON) && !/\bpath\s*:/.test(CRON), "the job runs hourly and has no route");
 ok(/PTR_TRADES_DISABLED/.test(CRON), "the job has an off switch");
 const PC = R("netlify/functions/person-coverage.mts");
 ok(/path: \["\/api\/person-coverage", "\/api\/bill-cosponsors"\]/.test(PC) && /ptrRecordFor\(pid\)/.test(PC) && /\n\s+trades,\n/.test(PC), "person-coverage serves `trades` on its existing routes");

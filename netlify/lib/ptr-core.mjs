@@ -269,6 +269,11 @@ class Jar {
   }
   get header() { return [...this.c].map(([k, v]) => `${k}=${v}`).join("; "); }
 }
+// Every request carries a deadline: a fetch that never answers would hold the
+// run past the platform's 30 s and the function would be killed before it
+// writes a single record.
+export const SOURCE_TIMEOUT_MS = 12000;
+const deadline = (ms) => (typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(Math.max(500, ms)) : undefined);
 async function ok(res, what) {
   if (!res || !res.ok) throw new Error(`${what}: HTTP ${res ? res.status : "no response"}`);
   return res;
@@ -277,11 +282,11 @@ async function ok(res, what) {
 // The Senate's accept-terms session, then every senator PTR since SINCE.
 export async function senateSearch(fetch) {
   const jar = new Jar();
-  const home = await ok(await fetch(`${EFD}/search/home/`, { headers: { "user-agent": UA } }), "eFD home");
+  const home = await ok(await fetch(`${EFD}/search/home/`, { headers: { "user-agent": UA }, signal: deadline(SOURCE_TIMEOUT_MS) }), "eFD home");
   jar.take(home);
   const tok = /name="csrfmiddlewaretoken" value="([^"]+)"/.exec(await home.text());
   if (!tok) throw new Error("eFD home: no form token");
-  const agree = await fetch(`${EFD}/search/home/`, { method: "POST", redirect: "manual",
+  const agree = await fetch(`${EFD}/search/home/`, { method: "POST", redirect: "manual", signal: deadline(SOURCE_TIMEOUT_MS),
     headers: { "user-agent": UA, cookie: jar.header, referer: `${EFD}/search/home/`, "content-type": "application/x-www-form-urlencoded" },
     body: `csrfmiddlewaretoken=${encodeURIComponent(tok[1])}&prohibition_agreement=1` });
   if (!agree || (agree.status !== 302 && !agree.ok)) throw new Error(`eFD agreement: HTTP ${agree ? agree.status : "no response"}`);
@@ -293,7 +298,7 @@ export async function senateSearch(fetch) {
     const body = new URLSearchParams({ start: String(start), length: "100", report_types: "[11]", filer_types: "[]",
       submitted_start_date: `${m}/${d}/${y} 00:00:00`, submitted_end_date: "", candidate_state: "", senator_state: "",
       office_id: "", first_name: "", last_name: "", csrfmiddlewaretoken: csrf }).toString();
-    const res = await ok(await fetch(`${EFD}/search/report/data/`, { method: "POST",
+    const res = await ok(await fetch(`${EFD}/search/report/data/`, { method: "POST", signal: deadline(SOURCE_TIMEOUT_MS),
       headers: { "user-agent": UA, cookie: jar.header, referer: `${EFD}/search/`, "x-csrftoken": csrf, "content-type": "application/x-www-form-urlencoded" }, body }), "eFD search");
     const j = await res.json();
     if (!j || j.result !== "ok" || !Array.isArray(j.data)) throw new Error("eFD search: unexpected reply");
@@ -314,6 +319,14 @@ async function pool(items, n, fn) {
 // roster: db/person-ptr-roster.json `people`. repo: { getFilings(keys) → Map
 // key → filing, saveFiling(f), saveRecord(pid, record), saveAttempt(pid,
 // status, error) }. pdfItems(bytes) → [{ page, x, y, str }]. Returns a report.
+// budgetMs: no new filing is started after it. A filing read already under way
+// gets until budgetMs + READ_GRACE_MS (its fetch deadline), and the records are
+// then written in a few batched statements, so the run ends well inside 30 s.
+export const READ_GRACE_MS = 3000;
+const FILING_TIMEOUT_MS = 8000;
+// A busy source (eFD 403 / 429, a 5xx, a timeout or a dropped connection) is
+// worth another try; a 404 or an unreadable page is not.
+const transient = (res) => !res || res.status === 429 || res.status >= 500 || (res.status === 403);
 export async function runPtr({ roster, fetch, repo, pdfItems, log = () => {}, now = () => Date.now(), budgetMs = 22000, years }) {
   const t0 = now();
   const asOf = new Date(t0).toISOString();
@@ -329,7 +342,7 @@ export async function runPtr({ roster, fetch, repo, pdfItems, log = () => {}, no
   try {
     houseRows = [];
     for (const y of years) {
-      const res = await ok(await fetch(`${CLERK}financial-pdfs/${y}FD.zip`, { headers: { "user-agent": UA } }), `House index ${y}`);
+      const res = await ok(await fetch(`${CLERK}financial-pdfs/${y}FD.zip`, { headers: { "user-agent": UA }, signal: deadline(SOURCE_TIMEOUT_MS) }), `House index ${y}`);
       const files = unzip(new Uint8Array(await res.arrayBuffer()));
       const txt = Object.keys(files).find((n) => /\.txt$/i.test(n));
       if (!txt || !files[txt]) throw new Error(`House index ${y}: no .txt in zip`);
@@ -368,21 +381,35 @@ export async function runPtr({ roster, fetch, repo, pdfItems, log = () => {}, no
   // people as it can.
   const order = Object.keys(need).sort((a, b) => need[a].filter((f) => !cache.has(f.key)).length - need[b].filter((f) => !cache.has(f.key)).length);
   for (const pid of order) for (const f of need[pid]) if (f.kind === "electronic" && !cache.has(f.key)) todo.push(f);
+  const left = () => budgetMs + READ_GRACE_MS - (now() - t0);
+  // One request with its own deadline; on a busy reply, pause and try again
+  // while the run still has time (House once, eFD twice — it throttles).
+  const getFiling = async (f, init) => {
+    const tries = f.chamber === "S" ? 3 : 2;
+    let res = null, err = null;
+    for (let k = 0; k < tries; k++) {
+      if (k) { const wait = f.chamber === "S" ? 1500 * k : 750; if (left() < wait + 1500) break; await sleep(wait); }
+      err = null;
+      try { res = await fetch(f.url, { ...init, signal: deadline(Math.min(FILING_TIMEOUT_MS, left())) }); }
+      catch (e) { res = null; err = e; }
+      if (res && !transient(res)) break;
+      if (res && f.chamber === "H" && res.status === 403) break; // the Clerk's 403 is not throttling
+    }
+    if (!res && err) throw new Error(`PTR ${f.key}: ${err.name === "TimeoutError" || err.name === "AbortError" ? "timed out" : err.message || err}`);
+    return ok(res, `PTR ${f.key}`);
+  };
   const readOne = async (f) => {
     if (fail[f.pid] || now() - t0 > budgetMs) return;
     try {
       let trades;
       if (f.chamber === "H") {
-        const res = await ok(await fetch(f.url, { headers: { "user-agent": UA } }), `PTR ${f.key}`);
+        const res = await getFiling(f, { headers: { "user-agent": UA } });
         const items = await pdfItems(new Uint8Array(await res.arrayBuffer()));
         trades = parseHousePtr(items, f);
         if (!trades.length) trades = null; // a PTR lists at least one trade: unreadable, not empty
       } else {
-        // eFD answers 403 / 429 when read too fast: one pause and one retry.
-        const get = () => fetch(f.url, { headers: { "user-agent": UA, cookie: sen.jar.header, referer: `${EFD}/search/` } });
-        let res = await get();
-        if (res && (res.status === 403 || res.status === 429) && now() - t0 < budgetMs) { await sleep(1500); res = await get(); }
-        res = await ok(res, `PTR ${f.key}`);
+        // eFD answers 403 / 429 when read too fast: getFiling pauses and retries.
+        const res = await getFiling(f, { headers: { "user-agent": UA, cookie: sen.jar.header, referer: `${EFD}/search/` } });
         trades = parseSenatePtr(await res.text(), f);
         // No transaction table is the terms page of a lapsed session, not a
         // finding: fail the read so it is tried again, never cache it.
@@ -400,15 +427,14 @@ export async function runPtr({ roster, fetch, repo, pdfItems, log = () => {}, no
   // House PDFs from the Clerk's file server in sixes; Senate pages two at a time.
   await Promise.all([pool(todo.filter((f) => f.chamber === "H"), 6, readOne), pool(todo.filter((f) => f.chamber === "S"), 2, readOne)]);
 
-  // One line per person.
+  // One line per person. Records and attempts are collected and written in
+  // batches (repo.saveRecords / saveAttempts when the repo has them): one
+  // statement per hundred people instead of one round trip per person, which
+  // on the first runs left too little of the 30 s to write anything.
+  const attempts = [], records = [];
   for (const [pid, p] of Object.entries(roster)) {
     if (p.chamber !== "H" && p.chamber !== "S") continue;
-    if (fail[pid]) {
-      report.checked++; report.failed++;
-      log(`ptr-trades: FAIL ${pid} — ${fail[pid]}`);
-      try { await repo.saveAttempt(pid, "error", fail[pid]); } catch (e) {}
-      continue;
-    }
+    if (fail[pid]) { attempts.push([pid, fail[pid]]); continue; }
     const fs = need[pid] || [];
     const missing = fs.filter((f) => f.kind === "electronic" && !cache.has(f.key)).length;
     if (missing) {
@@ -416,15 +442,28 @@ export async function runPtr({ roster, fetch, repo, pdfItems, log = () => {}, no
       log(`ptr-trades: PENDING ${pid} — ${missing} filing(s) not read yet (run budget); record left as it was`);
       continue;
     }
-    const rec = buildRecord(pid, p.chamber, fs.map((f) => (f.kind === "electronic" ? cache.get(f.key) : f)), asOf);
-    try {
-      await repo.saveRecord(pid, rec);
-      report.checked++; report.ok++; report.trades += rec.total;
-      log(`ptr-trades: OK ${pid} — ${rec.total} trade(s) since ${SINCE} from ${fs.length} filing(s)${rec.unread.length ? `, ${rec.unread.length} unread` : ""}`);
-    } catch (e) {
-      report.checked++; report.failed++;
-      log(`ptr-trades: FAIL ${pid} — record not saved (${e.message || e})`);
+    records.push([pid, buildRecord(pid, p.chamber, fs.map((f) => (f.kind === "electronic" ? cache.get(f.key) : f)), asOf), fs.length]);
+  }
+  for (const [pid, why] of attempts) { report.checked++; report.failed++; log(`ptr-trades: FAIL ${pid} — ${why}`); }
+  try {
+    if (attempts.length && repo.saveAttempts) await repo.saveAttempts(attempts.map(([pid, why]) => ({ pid, status: "error", error: why })));
+    else for (const [pid, why] of attempts) await repo.saveAttempt(pid, "error", why);
+  } catch (e) {}
+  const saved = new Map(); // pid → error, when its record was not saved
+  if (records.length && repo.saveRecords) {
+    for (let i = 0; i < records.length; i += 100) {
+      const chunk = records.slice(i, i + 100);
+      try { await repo.saveRecords(chunk.map(([pid, rec]) => ({ pid, record: rec }))); }
+      catch (e) { for (const [pid] of chunk) saved.set(pid, String(e.message || e)); }
     }
+  } else {
+    for (const [pid, rec] of records) { try { await repo.saveRecord(pid, rec); } catch (e) { saved.set(pid, String(e.message || e)); } }
+  }
+  for (const [pid, rec, n] of records) {
+    report.checked++;
+    if (saved.has(pid)) { report.failed++; log(`ptr-trades: FAIL ${pid} — record not saved (${saved.get(pid)})`); continue; }
+    report.ok++; report.trades += rec.total;
+    log(`ptr-trades: OK ${pid} — ${rec.total} trade(s) since ${SINCE} from ${n} filing(s)${rec.unread.length ? `, ${rec.unread.length} unread` : ""}`);
   }
   report.ms = now() - t0;
   return report;

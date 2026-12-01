@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Scheduled STOCK Act trades job — "Trades in office" for every federal member
 // ─────────────────────────────────────────────────────────────────────────────
-// Daily. Reads the House Clerk's PTR filing indexes (2025 onward) and the
+// Hourly. Reads the House Clerk's PTR filing indexes (2025 onward) and the
 // Senate eFD search for every sitting member on db/person-ptr-roster.json,
 // reads each periodic transaction report it has not read before, and writes
 // ONE record per person to pdx_ptr_trades (shape: netlify/lib/ptr-core.mjs
@@ -9,9 +9,14 @@
 // printed. /api/person-coverage serves it as `trades`.
 //
 // Limits. A scheduled function gets 30 seconds; the run stops starting new
-// filings after 22. Read filings are cached by id, so the first runs work
-// through the backlog and each later run only reads the day's new filings.
-// A person with filings still unread is logged PENDING and left as they were.
+// filings after 22, gives a read under way 3 more (every request has a
+// deadline), then writes all records in a few batched statements. Read
+// filings are cached by id, so the first runs work through the backlog
+// (~1,060 electronic filings since Jan 2025, most of them in one run) and
+// each later run only reads new filings. Hourly, not daily, so a backlog or a
+// throttled eFD session is picked up again within the hour instead of the
+// next day. A person with filings still unread is logged PENDING and left as
+// they were.
 //
 // Logging. One OK / FAIL / PENDING line per person and one summary line.
 // A failed source or filing writes only the attempt; the last good record
@@ -42,5 +47,5 @@ export default async (): Promise<void> => {
 };
 
 export const config: Config = {
-  schedule: "@daily",
+  schedule: "17 * * * *",
 };
