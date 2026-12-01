@@ -27,7 +27,7 @@
 // After each run, measures the run touched that have NO mapping row at all get
 // automatic PROPOSALS (netlify/lib/vr-issue-proposals.ts): low weight, rationale
 // "auto — review", review_status 'proposed', each with a 0..100 confidence. Those
-// at or above the shared cutoff (default 80, VR_AUTO_APPROVE_MIN_CONFIDENCE) are
+// at or above the shared cutoff (default 70, VR_AUTO_APPROVE_MIN_CONFIDENCE) are
 // auto-approved (reviewed_by 'auto', rationale "auto-approved …") unless
 // VR_AUTO_APPROVE=0; everything below waits in the manual queue. Proposals never overwrite a curated
 // or reviewed mapping and are skipped by every public read until a reviewer
@@ -955,7 +955,7 @@ export async function ingestVotes(
   // voters join the pack refresh below because the mapping version moves.
   if (opts.proposeIssues !== false && touchedMeasures.size) {
     try {
-      // High-confidence proposals (≥ the shared cutoff, default 80) are
+      // High-confidence proposals (≥ the shared cutoff, default 70) are
       // auto-approved unless VR_AUTO_APPROVE=0; everything below waits in the
       // queue for a person. See vr-auto-approve.ts.
       const prop = await proposeIssuesForMeasures([...touchedMeasures], {

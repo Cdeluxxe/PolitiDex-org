@@ -4,9 +4,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Pins the confidence lane in netlify/lib/vr-issue-proposals.ts:
 //   1. every proposal carries a 0..100 confidence, scored by the documented rules
-//   2. high (≥ 80, the default cutoff) proposals are auto-reviewed with a supportMeaning,
+//   2. high (≥ 70, the default cutoff) proposals are auto-reviewed with a supportMeaning,
 //      reviewer "auto", and are NOT in the proposed queue
-//   3. medium and low (< 80) proposals stay proposed ("auto — review") and ARE in the queue
+//   3. medium and low (< 70) proposals stay proposed ("auto — review") and ARE in the queue
 //   4. auto-approved rows refresh packs and reach public reads exactly as a
 //      manually reviewed row does
 //   5. unknown issue keys are refused, however confident the pattern
@@ -41,7 +41,7 @@ const TMP = mkdtempSync(join(tmpdir(), "vr-confidence-test-"));
 let n = 0;
 async function load(entry, plugins = []) {
   const out = join(TMP, `b${n++}.mjs`);
-  await esbuild.build({ entryPoints: [join(ROOT, entry)], bundle: true, format: "esm", platform: "node", outfile: out, logLevel: "silent", plugins });
+  await esbuild.build({ entryPoints: [join(ROOT, entry)], bundle: true, format: "esm", platform: "node", outfile: out, logLevel: "silent", plugins, banner: { js: "import { createRequire as __cr } from \"node:module\"; const require = __cr(import.meta.url);" } });
   return import(pathToFileURL(out).href);
 }
 const stub = (map) => ({
@@ -85,21 +85,27 @@ function memRepo({ measures = [], mappings = [], votes = {} } = {}) {
   };
 }
 const src = (n) => `https://www.congress.gov/bill/119/hr/${n}`;
-// HIGH: title match + title/summary agree (70 + 10 = 80).
+// HIGH: title match + title/summary agree (75 + 10 = 85).
 const HIGH = { id: 1, measureType: "bill", title: "Bipartisan Background Checks Act of 2025", summary: "To require a background check for every firearm sale.", sourceUrl: src(8) };
-// MEDIUM: title match only (70).
-const MED = { id: 2, measureType: "bill", title: "Secure the Border Act of 2025", summary: "", sourceUrl: src(2) };
-// LOW: subject + instrument only once the summary is added (45).
-const LOW = { id: 3, measureType: "bill", title: "To amend the Immigration and Nationality Act", summary: "Strengthens border security enforcement and detention.", sourceUrl: src(3) };
-// STRONG + CUE: title match + agreement (80) with a restriction cue → auto yea_opposes.
+// TITLE: title match only (75) → auto-approved at the default cutoff of 70.
+const TITLE = { id: 8, measureType: "bill", title: "Secure the Border Act of 2025", summary: "", sourceUrl: src(2) };
+// STRONG SUMMARY: generic title, summary alone clearly and only names border
+// enforcement (55 + 10 unambiguous + 10 clear = 75) → auto-approved.
+const SUMSTRONG = { id: 6, measureType: "bill", title: "To amend the Immigration and Nationality Act", summary: "Strengthens border security enforcement and detention.", sourceUrl: src(6) };
+// MEDIUM: generic title, a WEAK summary reading — one subject + one instrument
+// term (55 + 10 unambiguous = 65, never above the weak-summary cap) → stays queued.
+const MED = { id: 2, measureType: "bill", title: "To amend the Immigration and Nationality Act", summary: "Requires an annual report on immigration enforcement.", sourceUrl: src(2) };
+// LOW: subject + instrument only once title and summary are read together (45).
+const LOW = { id: 3, measureType: "bill", title: "To amend the Immigration and Nationality Act", summary: "Expands detention capacity.", sourceUrl: src(3) };
+// STRONG + CUE: title match + agreement (85) with a restriction cue → auto yea_opposes.
 const SAVE = { id: 4, measureType: "bill", title: "Safeguard American Voter Eligibility Act", summary: "Requires proof of citizenship to register to vote.", sourceUrl: src(22) };
-// WEAK + CUE: summary-only match (45) with a restriction cue → stays proposed.
-const WEAKCUE = { id: 7, measureType: "bill", title: "To amend the Immigration and Nationality Act", summary: "Strengthens border security enforcement and detention; restricts parole.", sourceUrl: src(7) };
+// WEAK + CUE: weak summary reading (65) with a restriction cue → stays proposed.
+const WEAKCUE = { id: 7, measureType: "bill", title: "To amend the Immigration and Nationality Act", summary: "Limits reporting on immigration enforcement.", sourceUrl: src(7) };
 // Unknown key: israel_offensive_arms is a pattern key but not a shipped issue key
 // (ukraine_aid was, until the ground-truth stated positions pass registered it).
 const ISR_ARMS = { id: 5, measureType: "bill", title: "Providing for congressional disapproval of the proposed foreign military sale to Israel of bombs and guidance kits", summary: "", sourceUrl: src(8035) };
-const ALL = [HIGH, MED, LOW, SAVE, ISR_ARMS, WEAKCUE];
-const VOTES = { 1: ["alice"], 2: ["bob"], 3: ["carol"], 4: ["dan"], 7: ["erin"] };
+const ALL = [HIGH, MED, LOW, SAVE, ISR_ARMS, WEAKCUE, SUMSTRONG, TITLE];
+const VOTES = { 1: ["alice"], 2: ["bob"], 3: ["carol"], 4: ["dan"], 7: ["erin"], 6: ["fay"], 8: ["gus"] };
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("1. confidence is scored by the documented rules");
@@ -107,17 +113,31 @@ section("1. confidence is scored by the documented rules");
   const sc = (m) => P.proposeIssueKeys(m).accepted;
   const h = sc(HIGH)[0], m = sc(MED)[0], l = sc(LOW)[0], s = sc(SAVE)[0];
   eq(h && h.issueKey, "gun_safety", "high fixture proposes gun_safety");
-  eq(h && h.confidence, P.CONF.titleMatch + P.CONF.titleAndSummary, "title match + title/summary agreement = 80");
+  eq(h && h.confidence, P.CONF.titleMatch + P.CONF.titleAndSummary, "title match + title/summary agreement = 85");
+  eq(h.confidence, 85, "…which is 85");
   eq(P.confidenceBand(h.confidence), "high", "…which is high");
-  eq(m && m.confidence, P.CONF.titleMatch, "title match alone = 70");
+  const t = sc(TITLE)[0], ss = sc(SUMSTRONG)[0];
+  eq(t && t.confidence, P.CONF.titleMatch, "title match alone = 75");
+  ok(t.confidence >= ss.confidence, "a title match is never outscored by a summary-only match");
+  eq(ss && `${ss.issueKey}:${ss.confidence}`, "border_security:75", "strong, unambiguous summary-only match = 75");
+  ok(ss.signals.includes("summary-unambiguous") && ss.signals.includes("summary-clear"), "…from the unambiguous + clear summary signals");
+  ok(ss.confidence >= P.AUTO_APPROVE_CUTOFF, "…which reaches the cutoff on its own");
+  eq(m && m.confidence, 65, "weak summary-only match (one subject + one instrument term) = 65");
+  ok(m.confidence < P.AUTO_APPROVE_CUTOFF, "…below the cutoff");
   eq(P.confidenceBand(m.confidence), "medium", "…which is medium");
-  eq(l && l.confidence, P.CONF.summaryMatch, "summary-only match = 45");
+  eq(l && l.confidence, P.CONF.combinedOnly, "match only across title + summary together = 45");
+  ok(l.signals.includes("combined-match"), "…signalled as combined-match");
   eq(P.confidenceBand(l.confidence), "low", "…which is low");
+  // A weak summary reading is capped, whatever bonuses fire.
+  eq(P.WEAK_SUMMARY_CAP, 65, "weak-summary cap is 65");
+  ok(P.WEAK_SUMMARY_CAP < P.AUTO_APPROVE_CUTOFF, "…below the default cutoff");
+  const comp = P.proposeIssueKeys({ id: 20, measureType: "bill", title: "To provide for other purposes", summary: "Requires background checks on firearm sales and funds border security enforcement." }).accepted;
+  ok(comp.length >= 2 && comp.every((c) => c.confidence < P.AUTO_APPROVE_CUTOFF), `a summary naming two issues scores below the cutoff for each (${comp.map((c) => c.confidence)})`);
   eq(s && s.confidence, P.CONF.titleMatch + P.CONF.titleAndSummary, "a reversal/restriction cue does not lower the issue-match score");
   ok(s && s.signals.includes("reversal-cue") && s.supportMeaning === "yea_opposes", "…it only sets the direction: yea_opposes");
   eq(h.supportMeaning, "yea_supports", "no cue → yea_supports");
   eq(P.DIRECTION_UNCLEAR_CAP, undefined, "the old direction cap is gone");
-  eq(P.AUTO_APPROVE_CUTOFF, 80, "the cutoff is 80");
+  eq(P.AUTO_APPROVE_CUTOFF, 70, "the cutoff is 70");
   ok(sc(HIGH).concat(sc(MED), sc(LOW), sc(SAVE)).every((c) => Number.isInteger(c.confidence) && c.confidence >= 0 && c.confidence <= 100), "every score is an integer 0..100");
 
   // keyword-only fallback is always low
@@ -136,18 +156,18 @@ section("1. confidence is scored by the documented rules");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("2–3. high (≥ 80) auto-reviewed and out of the queue; medium and low stay queued");
+section("2–3. high (≥ 70) auto-reviewed and out of the queue; medium and low stay queued");
 {
   const repo = memRepo({ measures: ALL, votes: VOTES });
   const rep = await P.proposeForMeasures(repo, ALL.map((m) => m.id), { autoApprove: true });
   const row = (mid) => repo.state.mappings.find((r) => r.measureId === mid);
-  for (const [mid, name, dir] of [[1, "high", "yea_supports"], [4, "strong + reversal cue", "yea_opposes"]]) {
+  for (const [mid, name, dir] of [[1, "high", "yea_supports"], [4, "strong + reversal cue", "yea_opposes"], [6, "strong summary-only", "yea_supports"], [8, "title-only", "yea_supports"]]) {
     const r = row(mid);
     eq(r && r.reviewStatus, "reviewed", `${name} proposal is auto-reviewed`);
     eq(r && r.reviewedBy, "auto", `${name}: reviewer recorded as "auto"`);
     eq(r && r.supportMeaning, dir, `${name}: supportMeaning ${dir}`);
     ok(r && r.reviewedAt instanceof Date, `${name}: review time recorded`);
-    ok(r && typeof r.confidence === "number" && r.confidence >= 80, `${name}: confidence stored on the row (${r && r.confidence})`);
+    ok(r && typeof r.confidence === "number" && r.confidence >= 70, `${name}: confidence stored on the row (${r && r.confidence})`);
     ok(r && new RegExp(`^auto-approved ${dir} — confidence \\d+`).test(r.rationale), `${name}: rationale names the direction and confidence`);
     ok(r && r.weight <= 40, `${name}: proposal weight kept low`);
   }
@@ -156,9 +176,9 @@ section("2–3. high (≥ 80) auto-reviewed and out of the queue; medium and low
     eq(r && r.reviewStatus, "proposed", `${name} proposal stays proposed`);
     eq(r && r.rationale, "auto — review", `${name}: rationale is "auto — review"`);
     eq(r && r.reviewedBy, null, `${name}: no reviewer`);
-    ok(r && r.confidence < 80, `${name}: confidence stored and below the cutoff (${r && r.confidence})`);
+    ok(r && r.confidence < 70, `${name}: confidence stored and below the cutoff (${r && r.confidence})`);
   }
-  eq(rep.autoApproved, 2, "report: two auto-approved");
+  eq(rep.autoApproved, 4, "report: four auto-approved");
   eq(rep.queuedForReview, 3, "report: three queued");
 
   // The queue over HTTP — the shipped handler, its library swapped for this repo.
@@ -172,7 +192,7 @@ section("2–3. high (≥ 80) auto-reviewed and out of the queue; medium and low
   `;
   const H = await load("netlify/functions/vr-ingest.mts", [stub({
     "lib/vr-issue-proposals-db.js": laneStub,
-    "lib/vr-ingest.js": "export const applyCuratedIssueSeed = async () => ({}); export const runIngest = async () => ({}); export const verify = async () => ({ ok: true });",
+    "lib/vr-ingest.js": "export const applyCuratedIssueSeed = async () => ({}); export const runIngest = async () => ({}); export const runIncrementalIngest = async () => ({}); export const verify = async () => ({ ok: true });",
   })]);
   globalThis.__VR_TEST_REPO__ = repo;
   const prev = process.env.VR_INGEST_TOKEN;
@@ -181,7 +201,7 @@ section("2–3. high (≥ 80) auto-reviewed and out of the queue; medium and low
   const qm = q.items.map((r) => r.measureId).sort();
   eq(qm.join(","), "2,3,7", "GET /proposals?status=proposed lists the medium and low proposals (the strong oppose row is not queued)");
   const rv = await (await H.default(new Request("https://x.test/api/vr-ingest/proposals?status=reviewed", { headers: { authorization: "Bearer tok" } }))).json();
-  eq(rv.items.map((r) => r.measureId).sort().join(","), "1,4", "auto-approved rows (supports and opposes) are listed as reviewed");
+  eq(rv.items.map((r) => r.measureId).sort().join(","), "1,4,6,8", "auto-approved rows (supports and opposes) are listed as reviewed");
   eq((await H.default(new Request("https://x.test/api/vr-ingest/proposals?status=proposed"))).status, 401, "the queue is still gated");
 
   // The low one can still be reviewed manually through the existing route.
@@ -249,8 +269,8 @@ section("5. unknown issue keys are still refused");
   const unk = memRepo({ measures: [{ ...ISR_ARMS, id: 15, title: "Repeal the Ukraine Security Supplemental Appropriations Act — aid to Ukraine" }] });
   await P.proposeForMeasures(unk, [15], { autoApprove: true });
   ok(unk.state.mappings.every((r) => ISSUE_KEYS.has(r.issueKey) && !(r.reviewedBy === "auto" && !ISSUE_KEYS.has(r.issueKey))), "an unknown key + reversal cue is neither written nor auto-approved");
-  eq(P.shouldAutoApprove({ issueKey: "housing", confidence: 79, directionClear: true }), false, "79 is below the cutoff");
-  eq(P.shouldAutoApprove({ issueKey: "housing", confidence: 80, directionClear: true }), true, "80 meets it");
+  eq(P.shouldAutoApprove({ issueKey: "housing", confidence: 69, directionClear: true }), false, "69 is below the cutoff");
+  eq(P.shouldAutoApprove({ issueKey: "housing", confidence: 70, directionClear: true }), true, "70 meets it");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

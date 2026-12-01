@@ -46,6 +46,7 @@ async function load(entry, plugins = []) {
   await esbuild.build({
     entryPoints: [join(ROOT, entry)], bundle: true, format: "esm", platform: "node",
     outfile: out, logLevel: "silent", plugins,
+    banner: { js: "import { createRequire as __cr } from \"node:module\"; const require = __cr(import.meta.url);" },
   });
   return import(pathToFileURL(out).href);
 }
@@ -101,10 +102,11 @@ const curatedRow = (id, measureId, issueKey, extra = {}) => ({
   reviewStatus: "curated", reviewedAt: null, reviewedBy: null, ...extra,
 });
 
-// Low confidence on purpose (subject + instrument read only once the summary is
-// added → 45 < the auto-approve cutoff), so this fixture exercises the MANUAL
-// review lane. The auto-approve lane has its own suite: test-vr-issue-confidence.mjs.
-const BORDER = { id: 1, measureType: "bill", title: "To amend the Immigration and Nationality Act", summary: "Strengthens border security enforcement and detention.", sourceUrl: "https://www.congress.gov/bill/119/hr/2" };
+// Below the cutoff on purpose (a weak summary reading — one subject + one
+// instrument term → 65 < the auto-approve cutoff of 70), so this fixture exercises
+// the MANUAL review lane. The auto-approve lane has its own suite:
+// test-vr-issue-confidence.mjs.
+const BORDER = { id: 1, measureType: "bill", title: "To amend the Immigration and Nationality Act", summary: "Requires an annual report on immigration enforcement.", sourceUrl: "https://www.congress.gov/bill/119/hr/2" };
 const ISRAEL_ARMS = { id: 2, measureType: "bill", title: "Providing for congressional disapproval of the proposed foreign military sale to Israel of bombs and guidance kits", sourceUrl: "https://www.congress.gov/bill/118/hr/8035" };
 const CURATED = { id: 3, measureType: "bill", title: "Secure Border Enforcement Act", sourceUrl: "https://www.congress.gov/bill/119/hr/3" };
 const BLANK = { id: 4, measureType: "bill", title: "To designate the facility of the United States Postal Service", sourceUrl: "https://www.congress.gov/bill/119/hr/4" };
@@ -240,7 +242,7 @@ section("4. the review endpoint rejects unauthenticated calls");
     export const reviewIssueProposal = (id, b) => P.reviewProposal(repo(), id, b);
     export const rejectIssueProposal = (id, b) => P.rejectProposal(repo(), id, b);
   `;
-  const ingestStub = `export const applyCuratedIssueSeed = async () => ({}); export const runIngest = async () => ({}); export const verify = async () => ({ ok: true });`;
+  const ingestStub = `export const applyCuratedIssueSeed = async () => ({}); export const runIngest = async () => ({}); export const runIncrementalIngest = async () => ({}); export const verify = async () => ({ ok: true });`;
   const H = await load("netlify/functions/vr-ingest.mts", [stub({ "lib/vr-issue-proposals-db.js": laneStub, "lib/vr-ingest.js": ingestStub })]);
   const handler = H.default;
   const repo = memRepo({ measures: [BORDER], votes: { 1: ["carol"] } });

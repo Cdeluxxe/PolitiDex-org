@@ -20,7 +20,7 @@
 //     review_status 'curated'                                   (migration / seed), or
 //     review_status 'reviewed' AND reviewed_by is not 'auto'    (a person reviewed it), or
 //     review_status 'reviewed' AND reviewed_by 'auto' AND confidence ≥ the shared
-//       auto-approve cutoff (vr-auto-approve.ts: default 80,
+//       auto-approve cutoff (vr-auto-approve.ts: default 70,
 //       VR_AUTO_APPROVE_MIN_CONFIDENCE)                         (a high-confidence
 //                                                                machine approval)
 // A 'proposed' row (the review queue) never qualifies, nor a 'rejected' one, nor

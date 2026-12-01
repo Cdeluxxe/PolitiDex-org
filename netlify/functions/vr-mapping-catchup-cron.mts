@@ -5,7 +5,7 @@
 // no issue mapping, newest vote first. It replaces a placeholder title ("H.R. 4758",
 // "Roll call 310") with the real title + summary vote-actions-cron already
 // stored, and re-runs the existing suggester. A suggestion at or above the
-// shared cutoff (default 80) is approved automatically; below it, it waits in the
+// shared cutoff (default 70) is approved automatically; below it, it waits in the
 // review queue (GET /api/vr-ingest/proposals). Logic: netlify/lib/vr-mapping-catchup.ts.
 //
 // Why its own job: vr-derive-cron deliberately never proposes or approves (its
@@ -26,7 +26,7 @@
 //   VR_CATCHUP_BUDGET_MS           time budget (default 22000)
 //   VR_INGEST_CONGRESS             the current Congress (default 119)
 //   VR_AUTO_APPROVE=0              keep every suggestion in the review queue
-//   VR_AUTO_APPROVE_MIN_CONFIDENCE the auto-approve cutoff (default 80, 50..100)
+//   VR_AUTO_APPROVE_MIN_CONFIDENCE the auto-approve cutoff (default 70, 50..100)
 import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { runCatchup, CATCHUP_LIMIT } from "../lib/vr-mapping-catchup.js";

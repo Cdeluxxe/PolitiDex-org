@@ -8,16 +8,18 @@
 // pdx_action_bills and pdx_vote_actions. Pins:
 //   1. a placeholder-title House bill AND a Senate bill get the real title +
 //      summary vote-actions stored, and are suggested again
-//   2. a ≥ 80 confidence suggestion is auto-approved and the deriver writes its
-//      roll call + member votes with no person involved
-//   3. a < 80 suggestion stays 'proposed' in the review queue and is NOT derived
+//   2. a ≥ 70 confidence suggestion is auto-approved and the deriver writes its
+//      roll call + member votes with no person involved — including a bill with
+//      a generic title whose summary alone clearly names one issue
+//   3. a < 70 suggestion (a weak summary reading) stays 'proposed' in the review
+//      queue and is NOT derived
 //   4. a bill with no real title anywhere is flagged (placeholderPending), left
 //      untouched, and picked up once vote-actions stores a title
 //   5. curated / reviewed / rejected mappings are never touched; a curated title
 //      is never overwritten
 //   6. the ledger: a bill the suggester finds nothing in is not retried until its
 //      text changes; the cap of 25 per run holds
-//   7. the threshold: default 80, VR_AUTO_APPROVE_MIN_CONFIDENCE tunes it (50..100),
+//   7. the threshold: default 70, VR_AUTO_APPROVE_MIN_CONFIDENCE tunes it (50..100),
 //      VR_AUTO_APPROVE=0 turns approval off; the deriver follows the same value
 //   8. wiring: the cron is scheduled, the deriver still never proposes
 //
@@ -52,8 +54,9 @@ const A = await load("netlify/lib/vr-auto-approve.ts");
 const memberMap = { B001: "alice_adams", B002: "bob_baker", B003: "cara_cruz" };
 function world() {
   const t = {
-    // vr_measures. Titles that the confidence suite pins: background checks → 80,
-    // secure the border → 70 (see scripts/test-vr-issue-confidence.mjs).
+    // vr_measures. Scores the confidence suite pins (scripts/test-vr-issue-confidence.mjs):
+    // background-checks title + summary → 85; generic title + clear, unambiguous
+    // summary → 75; generic title + weak summary → 65.
     measures: [
       { id: 1, congress: 119, chamber: "house", number: "H.R. 8", measureType: "bill", title: "H.R. 8", shortTitle: null, summary: "", externalIds: {}, sourceUrl: "https://www.congress.gov/bill/119/hr/8", lastVote: 9 },
       { id: 2, congress: 119, chamber: "senate", number: "S. 2", measureType: "bill", title: "Roll call 41", shortTitle: null, summary: "", externalIds: {}, sourceUrl: "https://www.congress.gov/bill/119/s/2", lastVote: 8 },
@@ -62,6 +65,7 @@ function world() {
       { id: 5, congress: 119, chamber: "house", number: "H.R. 55", measureType: "bill", title: "To designate the facility of the United States Postal Service as the Jane Doe Post Office", shortTitle: null, summary: "", externalIds: {}, sourceUrl: "https://www.congress.gov/bill/119/hr/55", lastVote: 5 }, // no topic
       { id: 6, congress: 118, chamber: "house", number: "H.R. 9", measureType: "bill", title: "H.R. 9", shortTitle: null, summary: "", externalIds: {}, sourceUrl: "x", lastVote: 10 }, // other Congress
       { id: 7, congress: 119, chamber: "house", number: "H.Amdt. 12", measureType: "amendment", title: "H.Amdt. 12", shortTitle: null, summary: "", externalIds: {}, sourceUrl: "x", lastVote: 11 }, // amendment
+      { id: 10, congress: 119, chamber: "house", number: "H.R. 12", measureType: "bill", title: "H.R. 12", shortTitle: null, summary: "", externalIds: {}, sourceUrl: "https://www.congress.gov/bill/119/hr/12", lastVote: 3 }, // summary-only topic
       { id: 8, congress: 119, chamber: "senate", number: "S. 400", measureType: "bill", title: "S. 400", shortTitle: null, summary: "", externalIds: {}, sourceUrl: "x", lastVote: 4 }, // reviewed mapping
     ],
     issues: [
@@ -71,7 +75,8 @@ function world() {
     // pdx_action_bills, written by vote-actions-cron
     actionBills: [
       { billKey: "us-119-hr-8", congress: 119, number: "H.R. 8", title: "Bipartisan Background Checks Act of 2025", shortTitle: null, summary: "To require a background check for every firearm sale.", metaSource: "congress_gov" },
-      { billKey: "us-119-s-2", congress: 119, number: "S. 2", title: "Secure the Border Act of 2025", shortTitle: null, summary: "", metaSource: "senate_xml" },
+      { billKey: "us-119-s-2", congress: 119, number: "S. 2", title: "A bill to amend the Immigration and Nationality Act", shortTitle: null, summary: "Requires an annual report on immigration enforcement.", metaSource: "senate_xml" },
+      { billKey: "us-119-hr-12", congress: 119, number: "H.R. 12", title: "To amend title 18, United States Code, and for other purposes", shortTitle: null, summary: "This bill requires a background check for every firearm sale, including private transfers between unlicensed persons.", metaSource: "congress_gov" },
       { billKey: "us-119-hr-77", congress: 119, number: "H.R. 77", title: "H.R. 77", shortTitle: null, summary: "", metaSource: "vote_feed" }, // placeholder too
       { billKey: "us-119-hr-100", congress: 119, number: "H.R. 100", title: "Something Else Entirely", shortTitle: null, summary: "", metaSource: "congress_gov" },
       { billKey: "us-119-s-400", congress: 119, number: "S. 400", title: "A Senate Housing Bill", shortTitle: null, summary: "", metaSource: "congress_gov" },
@@ -160,6 +165,7 @@ function world() {
   });
   vote("us-119-hr-8", "house", 301, "B001", "yes");
   vote("us-119-s-2", "senate", 41, "B002", "no");
+  vote("us-119-hr-12", "house", 302, "B003", "yes");
   return { t, catchupRepo, deriveRepo };
 }
 
@@ -172,16 +178,19 @@ const r1 = run1.report;
 const m1 = W.t.measures.find((m) => m.id === 1), m2 = W.t.measures.find((m) => m.id === 2);
 eq(m1.title, "Bipartisan Background Checks Act of 2025", "House H.R. 8: real title copied in");
 eq(m1.summary, "To require a background check for every firearm sale.", "House H.R. 8: empty summary filled");
-eq(m2.title, "Secure the Border Act of 2025", "Senate S. 2: 'Roll call 41' replaced by the real title");
+eq(m2.title, "A bill to amend the Immigration and Nationality Act", "Senate S. 2: 'Roll call 41' replaced by the real title");
+eq(m2.summary, "Requires an annual report on immigration enforcement.", "Senate S. 2: empty summary filled");
+const m10 = W.t.measures.find((m) => m.id === 10);
+eq(m10.title, "To amend title 18, United States Code, and for other purposes", "House H.R. 12: generic real title copied in");
 eq(m1.externalIds.titleSource, "pdx_action_bills", "provenance recorded on the measure");
-eq(r1.titlesFilled.map((f) => [f.id, f.chamber]), [[1, "house"], [2, "senate"]], "run summary lists both filled titles");
+eq(r1.titlesFilled.map((f) => [f.id, f.chamber]), [[1, "house"], [2, "senate"], [10, "house"]], "run summary lists every filled title");
 ok(r1.suggested.includes(1) && r1.suggested.includes(2), "both bills were handed to the suggester");
 ok(W.t.issues.some((i) => i.measureId === 1) && W.t.issues.some((i) => i.measureId === 2), "both now carry suggestion rows");
 eq(r1.suggested.filter((id) => [6, 7, 4, 8].includes(id)), [], "other Congress, amendments and already-mapped bills are not considered");
 
-section("2. a ≥ 80 suggestion is approved automatically and derived with no person");
+section("2. a ≥ 70 suggestion is approved automatically and derived with no person");
 const hi = W.t.issues.find((i) => i.measureId === 1);
-eq(hi.confidence, 80, "H.R. 8 scored 80");
+eq(hi.confidence, 85, "H.R. 8 (title + summary agree) scored 85");
 eq([hi.reviewStatus, hi.reviewedBy], ["reviewed", "auto"], "…auto-approved (reviewed by 'auto')");
 ok(/^auto-approved/.test(hi.rationale), "…with an 'auto-approved' rationale");
 ok(r1.autoApproved >= 1, "run summary counts the auto-approval");
@@ -189,10 +198,16 @@ const d1 = await D.runDerive(W.deriveRepo, { memberMap });
 ok(W.t.rollcalls.some((r) => r.chamber === "house" && r.rollNumber === 301 && r.measureId === 1), "deriver created the H.R. 8 roll call");
 ok(W.t.memberVotes.some((v) => v.politicianId === "alice_adams"), "deriver wrote alice_adams' vote on H.R. 8");
 ok(d1.mappedMeasures >= 1 || d1.mappedBillKeys >= 1, "deriver counted the machine mapping as mapped");
+// A generic title, but the summary clearly and only describes gun safety.
+const sumOnly = W.t.issues.find((i) => i.measureId === 10);
+eq(sumOnly && [sumOnly.issueKey, sumOnly.confidence], ["gun_safety", 75], "H.R. 12: strong summary-only match scored 75");
+eq(sumOnly && [sumOnly.reviewStatus, sumOnly.reviewedBy], ["reviewed", "auto"], "…auto-approved with no person");
+ok(W.t.rollcalls.some((r) => r.chamber === "house" && r.rollNumber === 302 && r.measureId === 10), "deriver created the H.R. 12 roll call");
+ok(W.t.memberVotes.some((v) => v.politicianId === "cara_cruz"), "deriver wrote cara_cruz' vote on H.R. 12");
 
-section("3. a < 80 suggestion waits in the review queue and is not derived");
+section("3. a < 70 suggestion waits in the review queue and is not derived");
 const lo = W.t.issues.find((i) => i.measureId === 2);
-eq(lo.confidence, 70, "S. 2 scored 70");
+eq(lo.confidence, 65, "S. 2 (weak summary reading) scored 65");
 eq(lo.reviewStatus, "proposed", "…left 'proposed' for a person");
 ok(lo.reviewedBy == null, "…no reviewer recorded");
 ok(!W.t.rollcalls.some((r) => r.chamber === "senate" && r.rollNumber === 41), "deriver did not create the S. 2 roll call");
@@ -249,20 +264,26 @@ eq(capped.report.suggested[0], 1039, "newest vote first");
 eq(C.CATCHUP_LIMIT, 25, "the default cap is 25");
 
 section("7. the threshold");
-eq(A.autoApproveMinConfidence({}), 80, "default cutoff is 80");
-eq(P.AUTO_APPROVE_CUTOFF, 80, "the proposer uses it");
+const auto0 = (c) => ({ reviewStatus: "reviewed", reviewedBy: "auto", confidence: c });
+eq(A.autoApproveMinConfidence({}), 70, "default cutoff is 70");
+eq(A.DEFAULT_AUTO_APPROVE_MIN_CONFIDENCE, 70, "the built-in default is 70");
+eq(P.AUTO_APPROVE_CUTOFF, 70, "the proposer uses it");
+eq(D.isDerivableDirection(auto0(70)), true, "the deriver uses it (auto at 70 counts with no env var)");
 eq(A.autoApproveMinConfidence({ VR_AUTO_APPROVE_MIN_CONFIDENCE: "90" }), 90, "VR_AUTO_APPROVE_MIN_CONFIDENCE raises it");
-eq(A.autoApproveMinConfidence({ VR_AUTO_APPROVE_MIN_CONFIDENCE: "70" }), 70, "…or lowers it");
-eq(A.autoApproveMinConfidence({ VR_AUTO_APPROVE_MIN_CONFIDENCE: "30" }), 80, "below the 50 floor → default");
-eq(A.autoApproveMinConfidence({ VR_AUTO_APPROVE_MIN_CONFIDENCE: "abc" }), 80, "not a number → default");
+eq(A.autoApproveMinConfidence({ VR_AUTO_APPROVE_MIN_CONFIDENCE: "80" }), 80, "…e.g. back to 80");
+eq(A.autoApproveMinConfidence({ VR_AUTO_APPROVE_MIN_CONFIDENCE: "60" }), 60, "…or lowers it");
+eq(A.autoApproveMinConfidence({ VR_AUTO_APPROVE_MIN_CONFIDENCE: "30" }), 70, "below the 50 floor → default");
+eq(A.autoApproveMinConfidence({ VR_AUTO_APPROVE_MIN_CONFIDENCE: "101" }), 70, "above 100 → default");
+eq(A.autoApproveMinConfidence({ VR_AUTO_APPROVE_MIN_CONFIDENCE: "abc" }), 70, "not a number → default");
 eq(A.autoApproveEnabled({}), true, "auto-approval is on by default");
 eq(A.autoApproveEnabled({ VR_AUTO_APPROVE: "0" }), false, "VR_AUTO_APPROVE=0 turns it off");
-eq(P.shouldAutoApprove({ issueKey: "gun_safety", confidence: 79 }), false, "79 is not auto-approved");
-eq(P.shouldAutoApprove({ issueKey: "gun_safety", confidence: 80 }), true, "80 is");
-eq(P.confidenceBand(70), "medium", "band labels unchanged (70 is medium)");
-const auto = (c) => ({ reviewStatus: "reviewed", reviewedBy: "auto", confidence: c });
-ok(D.isDerivableDirection(auto(80)), "deriver: auto at 80 counts");
-ok(!D.isDerivableDirection(auto(79)), "deriver: auto at 79 does not");
+eq(P.shouldAutoApprove({ issueKey: "gun_safety", confidence: 69 }), false, "69 is not auto-approved");
+eq(P.shouldAutoApprove({ issueKey: "gun_safety", confidence: 70 }), true, "70 is");
+eq(P.confidenceBand(70), "high", "70 is labelled high");
+const auto = auto0;
+ok(D.isDerivableDirection(auto(70)), "deriver: auto at 70 counts");
+ok(!D.isDerivableDirection(auto(69)), "deriver: auto at 69 does not");
+ok(!D.isDerivableDirection(auto(75), 80), "deriver follows a raised cutoff (75 < 80)");
 ok(!D.isDerivableDirection(auto(null)), "deriver: auto with no confidence (older approvals) does not");
 ok(D.isDerivableDirection(auto(75), 70), "deriver follows a lowered cutoff");
 ok(!D.isDerivableDirection(auto(85), 90), "deriver follows a raised cutoff");
@@ -270,7 +291,7 @@ ok(!D.isDerivableDirection({ reviewStatus: "proposed", reviewedBy: null, confide
 ok(D.isDerivableDirection({ reviewStatus: "curated", reviewedBy: null }) && D.isDerivableDirection({ reviewStatus: "reviewed", reviewedBy: "editor" }), "deriver: human directions still count");
 const off = world();
 await C.runCatchup(off.catchupRepo, { congress: 119, state: { ledger: {} }, autoApprove: A.autoApproveEnabled({ VR_AUTO_APPROVE: "0" }) });
-ok(off.t.issues.filter((i) => i.id >= 100).every((i) => i.reviewStatus === "proposed"), "with VR_AUTO_APPROVE=0 even an 80 waits for a person");
+ok(off.t.issues.filter((i) => i.id >= 100).every((i) => i.reviewStatus === "proposed"), "with VR_AUTO_APPROVE=0 even an 85 waits for a person");
 
 section("8. wiring");
 const cron = read("netlify/functions/vr-mapping-catchup-cron.mts");

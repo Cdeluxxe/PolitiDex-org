@@ -32,7 +32,7 @@
 //      human, and a confident one carries its machine-suggested direction in its
 //      rationale, labelled as automatic (see suggestedRationale) — so a reviewer
 //      sees the suggestion, and nothing machine-chosen becomes verdict-bearing.
-//      With it, at or above AUTO_APPROVE_CUTOFF (80 by default — see vr-auto-approve.ts) — and only for a key in
+//      With it, at or above AUTO_APPROVE_CUTOFF (70 by default — see vr-auto-approve.ts) — and only for a key in
 //      db/issue-keys.json — the row is promoted at once through the same
 //      guarded proposed→reviewed transition a manual review uses, with
 //      reviewed_by 'auto', a rationale that starts "auto-approved", and the
@@ -101,8 +101,19 @@ export type ProposalCandidate = {
 
 // ── Confidence (0..100) and the auto-approve cutoff ─────────────────────────
 // Each proposed key is scored from HOW it was selected:
-//   location     subject + instrument (+ facet) read in the title / short title → 70
-//                read only once the summary is added → 45
+//   location     subject + instrument (+ facet) read in the title / short title → 75
+//                (the strongest single signal)
+//                read in the summary on its own → 55, and then
+//                  +10 unambiguous: it is the only pattern key the measure fits
+//                  +10 clear: the summary names ≥ 3 distinct subject/instrument
+//                       terms of the key (e.g. "border", "security",
+//                       "enforcement", "detention")
+//                  → a generic-titled bill whose summary is clearly and only about
+//                    one issue reaches 75. A summary reading that is NOT both
+//                    unambiguous and clear is capped at 65 (WEAK_SUMMARY_CAP), so
+//                    facet / keyword bonuses can never lift it to the cutoff.
+//                read only across title + summary together (neither alone fits)
+//                  → 45, also capped at 65
 //                keyword suggester only (no pattern fits) → 35
 //   specificity  the key has a facet (a narrower child key) and it read → +10
 //   agreement    title AND summary each match the pattern on their own → +10
@@ -117,21 +128,24 @@ export type ProposalCandidate = {
 //                issue. Without a cue: 'yea_supports'. A strong match is
 //                auto-approved in whichever direction the rule picks; a weak match
 //                stays proposed either way, and a human sets the final direction.
-// Bands: high ≥ 80, medium 60–79, low < 60. Scores ≥ AUTO_APPROVE_CUTOFF (80 by
+// Bands: high ≥ 70, medium 60–69, low < 60. Scores ≥ AUTO_APPROVE_CUTOFF (70 by
 // default, so: high) are auto-approved — review_status 'reviewed', reviewed_by
 // 'auto' — and everything below it (medium and low, at the default) stays
 // 'proposed' with the "auto — review" rationale in the manual queue.
 // The auto-approve cutoff is shared with the deriver (vr-auto-approve.ts):
-// default 80, tunable with VR_AUTO_APPROVE_MIN_CONFIDENCE (50..100). The band
-// labels below are fixed — high ≥ 80, medium 60–79, low < 60 — and only describe
-// the score; the cutoff alone decides what is promoted.
+// default 70, tunable with VR_AUTO_APPROVE_MIN_CONFIDENCE (50..100). The band
+// labels are fixed and only describe the score; the cutoff alone decides what is
+// promoted.
 export const AUTO_APPROVE_CUTOFF = autoApproveMinConfidence();
-export const HIGH_CONFIDENCE = 80;
+export const HIGH_CONFIDENCE = 70;
 export const MEDIUM_CONFIDENCE = 60;
 export const AUTO_REVIEWER = SHARED_AUTO_REVIEWER;
 export const CONF = {
-  titleMatch: 70,
-  summaryMatch: 45,
+  titleMatch: 75,
+  summaryMatch: 55,
+  summaryUnambiguous: 10,
+  summaryClear: 10,
+  combinedOnly: 45,
   keywordOnly: 35,
   facet: 10,
   titleAndSummary: 10,
@@ -139,6 +153,11 @@ export const CONF = {
   competing: 10,
   secondaryRank: 10,
 } as const;
+// A summary reading that is not both unambiguous and clear never scores above
+// this, whatever bonuses fire — it stays below the default cutoff of 70.
+export const WEAK_SUMMARY_CAP = 65;
+// Distinct subject/instrument terms a summary must name for a "clear" reading.
+export const SUMMARY_CLEAR_TERMS = 3;
 
 export const REVERSAL_CUES =
   /\b(?:repeal\w*|rescind\w*|rescission\w*|disapprov\w*|nullif\w*|terminat\w*|prohibit\w*|ban|bans|banned|banning|restrict\w*|block\w*|defund\w*|roll(?:ing)?[- ]back|overturn\w*|eliminat\w*|limit|limits|limited|limiting|limitations?|freez\w*|deny\w*|denial|suspend\w*|suspension|withdraw\w*|revok\w*|revocation|exempt\w*|waiv\w+|delay\w*|cuts?|cutting|reduc\w+|proof of citizenship|voter id|concealed carry|reciprocity|deregulat\w*)\b/i;
@@ -197,6 +216,24 @@ function patternHits(text: string): string[] {
   return hits;
 }
 
+// How many DISTINCT subject + instrument terms of a key's pattern the text names
+// (case-folded). A predicate-style field counts once when it reads.
+export function distinctPatternTerms(key: string, text: string): number {
+  const P: any = (BILL_KEY_PATTERNS as any)[key];
+  if (!P || !text) return 0;
+  const terms = new Set<string>();
+  for (const field of ["subject", "instrument"]) {
+    const re = P[field];
+    if (re instanceof RegExp) {
+      const g = new RegExp(re.source, String(re.flags || "").replace(/g|y/g, "") + "g");
+      for (const m of text.matchAll(g)) if (m[0]) terms.add(`${field}:${m[0].toLowerCase()}`);
+    } else if (re && typeof re.test === "function" && re.test(text)) {
+      terms.add(`${field}:*`);
+    }
+  }
+  return terms.size;
+}
+
 // Propose issue keys for ONE measure, each scored. Returns accepted proposals
 // (known keys, capped, low weight) and the unknown keys the guard rejected.
 export function proposeIssueKeys(m: MeasureLite): {
@@ -227,13 +264,22 @@ export function proposeIssueKeys(m: MeasureLite): {
     const P: any = (BILL_KEY_PATTERNS as any)[key];
     const signals: string[] = [];
     let c: number;
+    let capped = false;
     if (titleHits.has(key)) { c = CONF.titleMatch; signals.push("title-match"); }
-    else { c = CONF.summaryMatch; signals.push("summary-match"); }
+    else if (summaryHits.has(key)) {
+      c = CONF.summaryMatch; signals.push("summary-match");
+      const unambiguous = known.length === 1;
+      const clear = distinctPatternTerms(key, summary) >= SUMMARY_CLEAR_TERMS;
+      if (unambiguous) { c += CONF.summaryUnambiguous; signals.push("summary-unambiguous"); }
+      if (clear) { c += CONF.summaryClear; signals.push("summary-clear"); }
+      capped = !(unambiguous && clear);
+    } else { c = CONF.combinedOnly; signals.push("combined-match"); capped = true; }
     if (P && P.facet) { c += CONF.facet; signals.push("facet"); }
     if (titleHits.has(key) && summaryHits.has(key)) { c += CONF.titleAndSummary; signals.push("title+summary-agree"); }
     if (kw === key) { c += CONF.keywordAgrees; signals.push("keyword-agrees"); }
     if (known.length > 1) { c -= CONF.competing; signals.push("competing-keys"); }
     if (rank > 0) { c -= CONF.secondaryRank; signals.push("secondary-key"); }
+    if (capped && c > WEAK_SUMMARY_CAP) { c = WEAK_SUMMARY_CAP; signals.push("weak-summary-cap"); }
     if (!directionClear) signals.push("reversal-cue");
     accepted.push({
       issueKey: key,
