@@ -15,6 +15,7 @@
 //               "campaign-pages/ledger.json"): per pair { at, locker_at, locker_written }
 //   cpRuns      the lane's last per-run summaries (raw-ingest suggestions doc)
 //   crec        the floor-remarks scoring state (latest pass + recently promoted)
+//   floorTotals lifetime counts over crec_floor_remarks (one grouped count)
 // Each section is null when its input could not be read; the card says so.
 
 export const DAY_MS = 24 * 3600_000;
@@ -69,15 +70,29 @@ export function campaignSection(ledger, runs, nowMs) {
   const pids = ledger && typeof ledger === "object" && ledger.pids && typeof ledger.pids === "object" ? ledger.pids : null;
   if (!pids && !last) return null;
   let pulled = 0, written = 0, lockerReads = 0, withPages = 0;
+  // Lifetime, from the same ledger: every pair it has ever recorded.
+  let pulledAll = 0, scoredAll = 0, writtenAll = 0;
   if (pids) {
     for (const e of Object.values(pids)) {
       const topics = e && typeof e.topics === "object" && e.topics ? Object.values(e.topics) : [];
       if (topics.some((t) => t && t.url)) withPages++;
       for (const t of topics) {
         if (!t) continue;
+        if (t.url || t.at) pulledAll++;
+        if (t.locker_at) { scoredAll++; writtenAll += num(t.locker_written); }
         if (within(t.at, nowMs)) pulled++;
         if (within(t.locker_at, nowMs)) { lockerReads++; written += num(t.locker_written); }
       }
+    }
+  }
+  // Efficiency over the lane's kept run summaries (newest few runs).
+  let recent = null;
+  if (list) {
+    recent = { runs: list.length, ok: 0, partial: 0, failed: 0, pages_pulled: 0, pages_failed: 0, locker_writes: 0, oldest_at: null };
+    for (const x of list) {
+      if (x.result === "ok") recent.ok++; else if (x.result === "partial") recent.partial++; else recent.failed++;
+      recent.pages_pulled += num(x.pages_pulled); recent.pages_failed += num(x.pages_failed); recent.locker_writes += num(x.locker_writes);
+      if (x.at && (!recent.oldest_at || x.at < recent.oldest_at)) recent.oldest_at = x.at;
     }
   }
   return {
@@ -89,6 +104,10 @@ export function campaignSection(ledger, runs, nowMs) {
     locker_written_24h: pids ? written : null,
     last_run_at: last ? last.at || null : null,
     last_run_result: last ? last.result || null : null,
+    pages_pulled_total: pids ? pulledAll : null,
+    pages_scored_total: pids ? scoredAll : null,
+    locker_written_total: pids ? writtenAll : null,
+    recent_runs: recent,
   };
 }
 
@@ -110,8 +129,14 @@ export function floorSection(crec, nowMs, cap = 40) {
   };
 }
 
+/** Lifetime floor-remarks totals from one grouped count row { remarks, matched, politicians, record_days }. */
+export function floorTotalsSection(row) {
+  if (!row || typeof row !== "object") return null;
+  return { remarks: num(row.remarks), matched: num(row.matched), politicians: num(row.politicians), record_days: num(row.record_days) };
+}
+
 /** The whole summary body. Pure. */
-export function buildSystemSummary({ roster = [], baseline = null, stances = null, formalPids = null, ledger = null, cpRuns = null, cpHealth = null, crec = null, now = new Date(), notes = [] } = {}) {
+export function buildSystemSummary({ roster = [], baseline = null, stances = null, formalPids = null, ledger = null, cpRuns = null, cpHealth = null, crec = null, floorTotals = null, now = new Date(), notes = [] } = {}) {
   const nowMs = now.getTime();
   const ids = [...new Set((roster || []).map((r) => r?.politician_id).filter(Boolean))];
   const rosterSet = new Set(ids);
@@ -137,6 +162,7 @@ export function buildSystemSummary({ roster = [], baseline = null, stances = nul
     stances: st,
     campaign_pages: campaign,
     floor_remarks: floor,
+    floor_remarks_totals: floorTotalsSection(floorTotals),
     quality: {
       pct_with_stance: st ? pct(st.politicians, total) : null,
       pct_with_formal_record: formal == null ? null : pct(formal, total),

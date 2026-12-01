@@ -29,6 +29,11 @@
 // on the public roster. It was lifted into /data-hygiene.js and stays on the
 // critical path.
 //
+// THE BULK IMPORT CONTROLLER IS GONE. /expansion-controller.js drove the
+// Database Expansion / bulk import section, and both were removed from the
+// curator's room outright. The gated set is now the Politician Manager alone,
+// and section 3 also checks the removed file stays removed and unreferenced.
+//
 // What must stay true:
 //
 //   1. NO SYNC TAG. Neither controller is referenced by a script tag, preload,
@@ -63,7 +68,9 @@ const section = (t) => console.log(`\n   ── ${t}`);
 // A harness whose probe target was renamed away is stale, not passing.
 const must = (c, m) => { if (c) return; console.error(`✗ admin critical path: STALE HARNESS — ${m}`); process.exit(2); };
 
-const ADMIN = ["admin-politician-manager.js", "expansion-controller.js"];
+const ADMIN = ["admin-politician-manager.js"];
+// Removed with the bulk import section: must not ship or be addressed again.
+const REMOVED = ["expansion-controller.js"];
 const INDEX = R("index.html");
 const HTML = INDEX.replace(/<!--[\s\S]*?-->/g, "");
 // The curator's room. Its gate is the one that fetches the pair now, and its
@@ -99,7 +106,7 @@ section("1 · neither controller is on the critical path");
   // The size claim in the retirement note is load-bearing, so keep it true-ish:
   // if these files ever shrink to nothing, the note should stop bragging.
   const bytes = ADMIN.reduce((n, f) => n + R(f).length, 0);
-  ok(bytes > 300_000, `the gated pair is still substantial (${Math.round(bytes / 1024)} KB) — worth gating`);
+  ok(bytes > 150_000, `the gated controller is still substantial (${Math.round(bytes / 1024)} KB) — worth gating`);
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -154,6 +161,15 @@ section("3 · the gated modules still exist and still parse");
     let parsed = true;
     try { new vm.Script(R(f), { filename: f }); } catch (e) { parsed = false; failures.push(`${f} no longer parses — ${e.message}`); }
     if (parsed) passed++;
+  }
+  // The bulk import controller left with its section, and nothing points at it.
+  for (const f of REMOVED) {
+    ok(!existsSync(join(ROOT, f)), `${f} ships again — the bulk import tool was removed`);
+    const esc = f.replace(/\./g, "\\.");
+    for (const [doc, src] of SHELLS) {
+      ok(!new RegExp(`["'\`][\\w./-]*${esc}`).test(src), `${doc} addresses /${f} — a 404 for a removed tool`);
+    }
+    ok(!R("admin.html").includes(`'/${f}'`), `the admin gate still injects /${f}`);
   }
 }
 
@@ -242,13 +258,14 @@ section("5 · nothing outside the gate reaches an admin global unguarded");
   const codeLines = (src) => src.replace(/^\s*\/\/.*$/gm, "").split("\n");
   scan("index.html", HTML, codeLines(HTML));
 
-  // admin.html keeps a window, and it is the same two landmarks it always was.
-  const secStart = ADMIN_HTML.indexOf('<section id="database-expansion"');
+  // admin.html keeps a window: from the Politician Manager section (the last
+  // gated section that calls into the controller) to the gate.
   const pmStart = ADMIN_HTML.indexOf('<section id="politician-manager"');
-  must(secStart > 0 && pmStart > 0, "the admin sections were renamed — the exclusion no longer matches");
+  must(pmStart > 0, "the admin sections were renamed — the exclusion no longer matches");
+  must(!ADMIN_HTML.includes('<section id="database-expansion"'), "the bulk import section is back on admin.html");
   const gateEnd = ADMIN_HTML.indexOf("var ADMIN_EMAILS");
   must(gateEnd > pmStart, "admin.html's gate no longer sits after its sections — the exclusion window is inverted");
-  const publicAdmin = ADMIN_HTML.slice(0, Math.min(secStart, pmStart)) + "\n" + ADMIN_HTML.slice(gateEnd);
+  const publicAdmin = ADMIN_HTML.slice(0, pmStart) + "\n" + ADMIN_HTML.slice(gateEnd);
   scan("admin.html", publicAdmin, codeLines(publicAdmin));
 
   for (const f of SHIPPED) {
@@ -272,4 +289,4 @@ if (failures.length) {
   failures.forEach((f) => console.error(`   · ${f}`));
   process.exit(1);
 }
-console.log(`✓ admin critical path: 451 KB of admin JS is gated, the public hygiene layer is not — ${passed} assertions passed\n`);
+console.log(`✓ admin critical path: the admin controller is gated, the bulk import controller is gone, the public hygiene layer is not — ${passed} assertions passed\n`);

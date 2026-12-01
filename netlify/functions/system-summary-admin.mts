@@ -1,7 +1,8 @@
 // GET /api/admin/system-summary — the "System summary" card on /admin: a
 // compact overview of how much data the generators have produced and how good
 // it is (roster coverage, Evidence Locker, promoted stances, the campaign-pages
-// lane, floor-remarks scoring). READ-ONLY and deliberately light: it reads the
+// lane, floor-remarks scoring), plus lifetime totals derived from the same
+// inputs and one aggregate count over crec_floor_remarks. READ-ONLY and deliberately light: it reads the
 // small status docs the jobs already keep (the Locker baseline-counts cache,
 // the campaign-pages ledger and run summaries, the floor-remarks scoring state)
 // plus two grouped counts over indexed columns. It never lists the Locker,
@@ -43,6 +44,16 @@ async function dbFormalPids() {
     SELECT politician_id FROM pdx_vote_actions WHERE politician_id IS NOT NULL`)).map((r: any) => r.politician_id);
 }
 
+// Lifetime floor-remarks totals: one aggregate over the table the pull already fills.
+async function dbFloorTotals() {
+  const { db } = await import("../../db/index.js");
+  const [row] = rowsOf(await db.execute(sql`
+    SELECT count(*)::int AS remarks, count(politician_id)::int AS matched,
+           count(DISTINCT politician_id)::int AS politicians, count(DISTINCT record_date)::int AS record_days
+      FROM crec_floor_remarks`));
+  return row ?? null;
+}
+
 const readJson = async (store: any, key: string) => {
   let d = await store.get(key, { type: "json" });
   if (typeof d === "string") { try { d = JSON.parse(d); } catch { d = null; } }
@@ -52,7 +63,7 @@ const readJson = async (store: any, key: string) => {
 export type Deps = {
   auth?: any; now?: () => Date; roster?: any[];
   rotationStore?: any; suggestionsStore?: any; crecStore?: any;
-  stances?: () => Promise<any[]>; formalPids?: () => Promise<string[]>;
+  stances?: () => Promise<any[]>; formalPids?: () => Promise<string[]>; floorTotals?: () => Promise<any>;
 };
 
 export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
@@ -64,18 +75,19 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
     try { return await fn(); } catch (e: any) { notes.push(`${label} unavailable — ${e?.message || e}`); return null; }
   };
   const rotation = () => deps.rotationStore ?? getStore(ROTATION_STORE_NAME);
-  const [baseline, ledger, sugg, crec, stances, formalPids] = await Promise.all([
+  const [baseline, ledger, sugg, crec, stances, formalPids, floorTotals] = await Promise.all([
     safe("Locker baseline counts", () => readJson(rotation(), BASELINE_CACHE_KEY)),
     safe("campaign-pages ledger", () => readJson(rotation(), CAMPAIGN_PAGES_LEDGER_KEY)),
     safe("raw-ingest run summaries", () => readJson(deps.suggestionsStore ?? getStore(SUGGESTIONS_STORE_NAME), SUGGESTIONS_KEY)),
     safe("floor-remarks scoring state", () => readJson(deps.crecStore ?? getStore(SCORE_STATE_STORE), SCORE_STATE_KEY)),
     safe("stated positions", deps.stances ?? dbStances),
     safe("formal voting record", deps.formalPids ?? dbFormalPids),
+    safe("floor-remarks totals", deps.floorTotals ?? dbFloorTotals),
   ]);
   const cpRuns = sugg ? normaliseDoc(sugg).campaign_pages_runs : null;
   const body = buildSystemSummary({
     roster: deps.roster ?? (ROSTER as any[]), baseline, stances, formalPids, ledger, cpRuns,
-    cpHealth: cpRuns ? campaignPagesHealth(cpRuns, { now }) : null, crec, now, notes,
+    cpHealth: cpRuns ? campaignPagesHealth(cpRuns, { now }) : null, crec, floorTotals, now, notes,
   });
   return json(200, body);
 }

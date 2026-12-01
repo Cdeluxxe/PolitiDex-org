@@ -7,8 +7,9 @@
   <!-- ════════════════════════════════════════════════════════════════════════════════
        /admin — THE CURATOR'S ROOM. THE TOOLS ARE HERE AND NOWHERE ELSE.
 
-       WHAT THIS DOCUMENT IS. The Bulk Import / Database Expansion tool and the
-       Politician Manager. Both were markup on index.html for their whole life,
+       WHAT THIS DOCUMENT IS. The System Summary, Engine Health and the
+       Politician Manager. (The Bulk Import / Database Expansion tool that came
+       here with the manager has since been removed.) Both tools were markup on index.html for their whole life,
        and the front page is where they stopped being defensible: 650 lines of
        curator chrome parsed by every reader of the front page in order to serve
        one account. Three locks kept them from being SEEN — a head CSS lock, a
@@ -59,8 +60,8 @@
        ROOT-ABSOLUTE, WITHOUT EXCEPTION, and it is the same reason /library and
        /money carry the rule. /admin is a 200 rewrite onto this file, and the
        trailing-slash form /admin/ is declared too. Served at /admin/, a bare
-       expansion-controller.js in a script source would resolve to
-       /admin/expansion-controller.js, the rewrite would not catch it (there is
+       admin-politician-manager.js in a script source would resolve to
+       /admin/admin-politician-manager.js, the rewrite would not catch it (there is
        deliberately no splat), and the fetch would 404 — or worse, with a splat,
        would be answered with this HTML and handed to the browser as
        JavaScript. Every same-origin path in this
@@ -220,7 +221,6 @@
        document and a lock naming nothing is a lock nobody maintains. -->
   <style id="pdx-admin-gate-css">
     html:not(.pdx-admin) #system-summary-section,
-    html:not(.pdx-admin) #database-expansion,
     html:not(.pdx-admin) #politician-manager,
     html:not(.pdx-admin) #vr-health { display: none !important; }
   </style>
@@ -373,7 +373,7 @@
 
   <!-- ══ LOCK 2 OF 3 — MOVED VERBATIM FROM index.html ═══════════════════════
        ╔══════════════════════════════════════════════════════════════════╗
-       ║  ADMIN-ONLY: Bulk Import / Database Expansion tool and the        ║
+       ║  ADMIN-ONLY: System Summary, Engine Health and the                ║
        ║  Politician Manager. Not in the document at all until an admin is  ║
        ║  recognized; mounted only for the account named in ADMIN_EMAILS,   ║
        ║  in the gating script at the end of this document. Search          ║
@@ -398,7 +398,9 @@
   <template id="pdx-admin-tools">
   <!-- ═══════════════════════ ADMIN: SYSTEM SUMMARY ═══════════════════════
        First thing on the page. Admin order: System Summary → Engine Health →
-       Politician Manager → Database Expansion (bulk import).
+       Politician Manager, and that is the whole page. The Database Expansion /
+       bulk import tool (AI search, paste-a-list, Suggested Discoveries) was
+       removed outright, not collapsed or hidden.
        ───────────────────────────────────────────────────────────────────────── -->
   <section id="system-summary-section" class="pt-14 md:pt-20 pb-8 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(10,20,50,0.9) 0%,rgba(5,8,20,0.95) 100%);">
     <div class="max-w-6xl mx-auto px-4">
@@ -512,9 +514,6 @@
 
        • Hidden by default (display:none). Revealed ONLY for the admin account by
          the existing admin-gate script (it now toggles this section too).
-       • Intentionally separate from the Database Expansion / Bulk Import area so
-         day-to-day clean-up never goes through the import flow (which is what
-         tends to create duplicates).
        • Reads come from that roster plus the in-memory Firestore mirror; all
          writes go straight back to Firestore.
        ───────────────────────────────────────────────────────────────────────── -->
@@ -831,319 +830,6 @@
     </div>
   </section>
 
-  <section id="database-expansion" class="py-14 md:py-20 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(10,20,50,0.9) 0%,rgba(5,8,20,0.95) 100%);">
-    <style>
-      /* Potential-duplicate suggestion cards stay hidden until the user opts in. */
-      #expansion-results-list:not(.show-dups) .expansion-dup-card { display: none; }
-    </style>
-    <div class="max-w-6xl mx-auto px-4">
-
-      <!-- ── Header ────────────────────────────────────────── -->
-      <div class="text-center mb-10 animate-on-scroll">
-        <!-- Prominent ADMIN banner so it's unmistakable this section is the
-             admin-only Bulk Import tool when it appears. -->
-        <div class="inline-flex items-center gap-2 bg-crimson-600/25 border border-crimson-500/50 rounded-full px-4 py-1.5 mb-4" style="box-shadow:0 0 18px rgba(220,38,38,0.35);">
-          <span aria-hidden="true">🔒</span>
-          <span class="font-condensed text-xs font-700 tracking-widest uppercase text-crimson-200">ADMIN: Bulk Import Tool</span>
-        </div>
-        <div class="inline-flex items-center gap-2 bg-crimson-600/15 border border-crimson-600/30 rounded-full px-4 py-1.5 mb-4">
-          <span class="w-2 h-2 rounded-full bg-crimson-400 badge-live"></span>
-          <span class="font-condensed text-xs tracking-widest uppercase text-crimson-400">🤖 AI-Assisted Database Expansion</span>
-        </div>
-        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl tracking-wider mb-4">DATABASE <span class="text-crimson-400">EXPANSION</span></h2>
-        <p class="text-steel-300 font-body max-w-2xl mx-auto leading-relaxed">
-          Grow our transparent, non-partisan database. Leverage AI to discover missing legislators and 2026 candidates, and verify their profiles with one-click imports.
-        </p>
-      </div>
-
-      <!-- ── Legacy Utah coverage (Firestore) ──────────────────
-           The older Utah-only Firestore counts and seat-coverage bars, kept for
-           the expansion tool (expansion-controller.js still fills these ids) but
-           collapsed so they no longer dominate the view. -->
-      <details id="legacy-utah-stats" class="bg-navy-900/40 border border-white/5 rounded-2xl px-4 py-3 mb-10">
-        <summary class="cursor-pointer font-condensed text-xs font-700 tracking-widest uppercase text-steel-400">Legacy · Utah Firestore coverage</summary>
-        <div class="pt-4">
-        <!-- Refresh Stats: re-queries the live Firestore "politicians" collection on demand.
-             The numbers below already load automatically from the database on page load. -->
-        <div class="mb-5 text-center">
-          <button type="button" id="stats-refresh-btn" onclick="refreshDashboardStats()"
-            class="inline-flex items-center gap-2 bg-navy-800/80 hover:bg-navy-700/80 border border-gold-500/30 hover:border-gold-400/60 text-gold-300 hover:text-gold-200 font-condensed text-xs font-700 tracking-widest uppercase px-4 py-2 rounded-full transition-all">
-            <span aria-hidden="true">🔄</span>
-            <span id="stats-refresh-label">Refresh Stats</span>
-          </button>
-          <div id="stats-live-note" class="mt-2 font-condensed text-[10px] font-700 tracking-widest uppercase text-steel-500">Waiting for live Firestore counts...</div>
-        </div>
-      <!-- ── Stats Panel ───────────────────────────────────── -->
-      <!-- Top row: headline totals -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <!-- Card 1: Total Database Count -->
-        <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 relative overflow-hidden" style="box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
-          <div class="absolute top-0 right-0 p-4 opacity-10 text-4xl font-display text-steel-400">📊</div>
-          <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-2">Total Database Size</h4>
-          <div id="stats-total-all" class="font-display text-4xl md:text-5xl text-white mb-2">—</div>
-          <p id="stats-total-detail" class="text-xs text-steel-300 leading-relaxed font-body">Politicians currently tracked across the entire PolitiDex platform.</p>
-        </div>
-
-        <!-- Card 2: Utah Specific Total -->
-        <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 relative overflow-hidden" style="box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
-          <div class="absolute top-0 right-0 p-4 opacity-10 text-4xl font-display text-steel-400">🗺️</div>
-          <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-2">Utah Database Coverage</h4>
-          <div class="flex items-baseline gap-2 mb-3">
-            <div id="stats-utah-total" class="font-display text-4xl md:text-5xl text-gold-400">— <span class="text-sm font-condensed text-steel-400">/ —</span></div>
-            <span id="stats-utah-pct" class="font-condensed text-sm font-700 tracking-wide text-gold-300/90 bg-gold-500/10 border border-gold-500/30 rounded-full px-2.5 py-0.5">—</span>
-          </div>
-          <!-- Overall coverage bar -->
-          <div class="w-full bg-navy-950 rounded-full h-2.5 overflow-hidden border border-white/5 mb-3">
-            <div id="stats-utah-overall-bar" class="bg-gradient-to-r from-crimson-500 via-gold-400 to-gold-300 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
-          </div>
-          <p class="text-xs text-steel-300 leading-relaxed font-body">Verified Utah officials and 2026 candidates tracked, against our target roster of federal, statewide, legislative, and county seats.</p>
-          <p id="stats-utah-detail" class="text-[11px] text-steel-500 leading-relaxed font-body mt-1.5">Live Utah records are counted from Firestore.</p>
-        </div>
-      </div>
-
-      <!-- Expansion Coverage by category -->
-      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-6 md:p-7 relative overflow-hidden" style="box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
-        <div class="flex items-center justify-between gap-3 flex-wrap mb-5">
-          <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400">Expansion Coverage by Category</h4>
-          <span class="font-condensed text-[10px] font-700 tracking-widest uppercase text-steel-400">Seats tracked / total seats</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5 font-body">
-          <!-- Federal Delegation -->
-          <div>
-            <div class="flex justify-between items-center text-xs font-semibold text-steel-200 mb-1.5">
-              <span class="flex items-center gap-1.5"><span class="text-sm">🏛️</span> Federal Delegation</span>
-              <span id="stats-cat-federal-pct" class="font-condensed tracking-wide text-steel-300">— / 6</span>
-            </div>
-            <div id="stats-cat-federal-detail" class="text-[11px] text-steel-500 mb-1.5 font-body">Live records: …</div>
-            <div class="w-full bg-navy-950 rounded-full h-2 overflow-hidden border border-white/5">
-              <div id="stats-cat-federal-bar" class="bg-gradient-to-r from-blue-600 to-blue-400 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
-            </div>
-          </div>
-          <!-- Statewide Offices -->
-          <div>
-            <div class="flex justify-between items-center text-xs font-semibold text-steel-200 mb-1.5">
-              <span class="flex items-center gap-1.5"><span class="text-sm">⭐</span> Statewide Offices</span>
-              <span id="stats-cat-statewide-pct" class="font-condensed tracking-wide text-steel-300">— / 5</span>
-            </div>
-            <div id="stats-cat-statewide-detail" class="text-[11px] text-steel-500 mb-1.5 font-body">Live records: …</div>
-            <div class="w-full bg-navy-950 rounded-full h-2 overflow-hidden border border-white/5">
-              <div id="stats-cat-statewide-bar" class="bg-gradient-to-r from-gold-500 to-gold-300 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
-            </div>
-          </div>
-          <!-- State Senate -->
-          <div>
-            <div class="flex justify-between items-center text-xs font-semibold text-steel-200 mb-1.5">
-              <span class="flex items-center gap-1.5"><span class="text-sm">🏢</span> State Senate</span>
-              <span id="stats-cat-senate-pct" class="font-condensed tracking-wide text-steel-300">— / 29</span>
-            </div>
-            <div id="stats-cat-senate-detail" class="text-[11px] text-steel-500 mb-1.5 font-body">Live records: …</div>
-            <div class="w-full bg-navy-950 rounded-full h-2 overflow-hidden border border-white/5">
-              <div id="stats-cat-senate-bar" class="bg-gradient-to-r from-crimson-600 to-crimson-400 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
-            </div>
-          </div>
-          <!-- State House -->
-          <div>
-            <div class="flex justify-between items-center text-xs font-semibold text-steel-200 mb-1.5">
-              <span class="flex items-center gap-1.5"><span class="text-sm">🏛</span> State House</span>
-              <span id="stats-cat-house-pct" class="font-condensed tracking-wide text-steel-300">— / 75</span>
-            </div>
-            <div id="stats-cat-house-detail" class="text-[11px] text-steel-500 mb-1.5 font-body">Live records: …</div>
-            <div class="w-full bg-navy-950 rounded-full h-2 overflow-hidden border border-white/5">
-              <div id="stats-cat-house-bar" class="bg-gradient-to-r from-crimson-500 to-crimson-300 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
-            </div>
-          </div>
-          <!-- Local & County -->
-          <div>
-            <div class="flex justify-between items-center text-xs font-semibold text-steel-200 mb-1.5">
-              <span class="flex items-center gap-1.5"><span class="text-sm">📍</span> Local &amp; County</span>
-              <span id="stats-cat-local-pct" class="font-condensed tracking-wide text-steel-300">— / 60</span>
-            </div>
-            <div id="stats-cat-local-detail" class="text-[11px] text-steel-500 mb-1.5 font-body">Live records: …</div>
-            <div class="w-full bg-navy-950 rounded-full h-2 overflow-hidden border border-white/5">
-              <div id="stats-cat-local-bar" class="bg-gradient-to-r from-steel-500 to-steel-300 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
-            </div>
-          </div>
-          <!-- 2026 Candidates -->
-          <div>
-            <div class="flex justify-between items-center text-xs font-semibold text-steel-200 mb-1.5">
-              <span class="flex items-center gap-1.5"><span class="text-sm">🗳️</span> 2026 Candidates</span>
-              <span id="stats-cat-cand-pct" class="font-condensed tracking-wide text-steel-300">— / 24</span>
-            </div>
-            <div id="stats-cat-cand-detail" class="text-[11px] text-steel-500 mb-1.5 font-body">Live records: …</div>
-            <div class="w-full bg-navy-950 rounded-full h-2 overflow-hidden border border-white/5">
-              <div id="stats-cat-cand-bar" class="bg-gradient-to-r from-gold-600 to-gold-400 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
-            </div>
-          </div>
-        </div>
-        <!-- Honesty note: federal/statewide/legislative targets are Utah's fixed
-             seat counts; local and 2026-candidate targets are working estimates of
-             a field that has no single official roster, so those bars track
-             progress toward a goal rather than a fixed denominator. -->
-        <p class="text-[11px] text-steel-500 leading-relaxed font-body mt-5 pt-4 border-t border-white/5">
-          <span class="text-steel-400 font-semibold">How to read these:</span> Federal, statewide, and legislative targets are Utah's actual seat counts (4 U.S. House + 2 Senate, 5 statewide offices, 29 Senate and 75 House districts). <span class="text-steel-400">Local &amp; county</span> and <span class="text-steel-400">2026 candidate</span> targets are working estimates — there's no single official roster for them — so those bars show momentum toward a goal we keep expanding, not a finished count.
-        </p>
-      </div>
-        </div>
-      </details>
-
-      <!-- ── Interactive Expansion Tool Workspace ────────────── -->
-      <div class="bg-navy-800/60 border-2 border-white/10 rounded-3xl p-6 md:p-8" style="box-shadow: 0 12px 40px rgba(0,0,0,0.5);">
-
-        <!-- ⚡ Bulk Import Mode banner (admin-focused) -->
-        <div class="flex flex-col sm:flex-row sm:items-center gap-3 bg-gradient-to-r from-crimson-950/70 via-navy-900/70 to-navy-900/70 border border-crimson-500/40 rounded-2xl px-5 py-3.5 mb-8" style="box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);">
-          <div class="flex items-center gap-3 flex-1">
-            <span class="text-2xl flex-shrink-0">⚡</span>
-            <div>
-              <p class="font-condensed text-sm font-700 tracking-widest uppercase text-crimson-300">Bulk Import Mode</p>
-              <p class="text-xs text-steel-300 font-body leading-snug">For adding many politicians quickly — search, multi-select, and import to the database in one batch.</p>
-            </div>
-          </div>
-          <span class="self-start sm:self-center font-condensed text-[10px] font-700 tracking-widest uppercase text-gold-300 bg-gold-500/10 border border-gold-500/30 rounded-full px-3 py-1 whitespace-nowrap">🛠 Admin Tool</span>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          <!-- Control Panel Column (Left side) -->
-          <div class="lg:col-span-5 space-y-6">
-            <div>
-              <h3 class="font-display text-2xl tracking-wider text-white mb-2">Expansion Criteria</h3>
-              <p class="text-sm text-steel-300 font-body">Select the legislative level or campaign cycle you want to expand, and configure parameters for AI search.</p>
-            </div>
-
-            <!-- Target Selection -->
-            <div>
-              <label class="block font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-2">Target Legislative Level</label>
-              <select id="expansion-level" class="w-full bg-navy-950 border-2 border-white/10 rounded-xl p-3.5 text-sm font-semibold text-white focus:border-gold-400 focus:outline-none focus:ring-0 transition-colors" style="background-color:#0a0f1e;color:#ffffff;">
-                <option value="utah-leg" selected style="background-color:#0a0f1e;color:#ffffff;">🇺🇸 Utah State Legislature</option>
-                <option value="utah-cand-2026" style="background-color:#0a0f1e;color:#ffffff;">🗳️ Utah 2026 Candidates</option>
-                <option value="utah-statewide" style="background-color:#0a0f1e;color:#ffffff;">🏛️ Utah Statewide &amp; Federal</option>
-              </select>
-            </div>
-
-            <!-- Custom Context Prompt (highlighted — best results) -->
-            <div class="bg-gradient-to-br from-gold-500/10 to-navy-900/40 border border-gold-500/30 rounded-2xl p-4 space-y-2.5">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <label class="block font-condensed text-xs font-700 tracking-widest uppercase text-gold-300">✨ Custom AI Prompt — Power Search</label>
-                <span class="font-condensed text-[10px] font-700 tracking-widest uppercase text-gold-300/90 bg-gold-500/10 border border-gold-500/30 rounded-full px-2 py-0.5 whitespace-nowrap">★ Best Results</span>
-              </div>
-              <p class="text-xs text-steel-300 font-body leading-snug">Describe exactly who you want and the AI casts a wider net. The more specific the request, the bigger and better the batch it returns.</p>
-              <textarea id="expansion-custom-prompt" placeholder="e.g., All Utah State House members from Salt Lake & Davis counties, plus any 2026 county-commission candidates." class="w-full bg-navy-950 border-2 border-gold-500/20 rounded-xl p-3 text-sm text-white placeholder-steel-500 focus:border-gold-400 focus:outline-none h-24 font-body transition-colors" style="background-color:#0a0f1e;color:#ffffff;"></textarea>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-[10px] uppercase tracking-widest font-condensed text-steel-400">Try one:</span>
-                <button type="button" onclick="setExpansionPromptExample('All Utah State Senate members, including leadership and committee chairs.')" class="text-[11px] font-body text-gold-300 hover:text-gold-200 bg-navy-950/80 border border-gold-500/30 hover:border-gold-400/60 rounded-full px-2.5 py-1 transition-colors">🏛 Full Senate roster</button>
-                <button type="button" onclick="setExpansionPromptExample('Every 2026 Utah candidate for federal and statewide office, all parties.')" class="text-[11px] font-body text-gold-300 hover:text-gold-200 bg-navy-950/80 border border-gold-500/30 hover:border-gold-400/60 rounded-full px-2.5 py-1 transition-colors">🗳️ All 2026 candidates</button>
-              </div>
-            </div>
-
-            <!-- Action Button -->
-            <button id="expansion-trigger-btn" onclick="triggerExpansionAISearch()" class="w-full btn-glow relative bg-gradient-to-r from-crimson-600 via-crimson-500 to-crimson-600 hover:from-crimson-500 hover:via-crimson-400 hover:to-crimson-500 text-white font-display tracking-widest uppercase rounded-xl flex items-center justify-center gap-2 transition-transform active:scale-95" style="font-size:16px;letter-spacing:0.12em;padding:14px 16px;border:1.5px solid rgba(255,255,255,0.25);text-shadow:0 1px 4px rgba(0,0,0,0.4);">
-              <span>⚡ Trigger AI Search</span>
-            </button>
-
-            <!-- ── OR divider ─────────────────────────────────── -->
-            <div class="flex items-center gap-3 py-1">
-              <span class="flex-1 h-px bg-white/10"></span>
-              <span class="font-condensed text-[10px] font-700 tracking-widest uppercase text-steel-500">Or paste a list</span>
-              <span class="flex-1 h-px bg-white/10"></span>
-            </div>
-
-            <!-- ── Paste-a-List Importer ──────────────────────── -->
-            <div class="bg-gradient-to-br from-blue-500/10 to-navy-900/40 border border-blue-500/30 rounded-2xl p-4 space-y-2.5">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <label class="block font-condensed text-xs font-700 tracking-widest uppercase text-blue-200">📋 Paste a List of Politicians</label>
-                <span class="font-condensed text-[10px] font-700 tracking-widest uppercase text-blue-200/90 bg-blue-500/10 border border-blue-500/30 rounded-full px-2 py-0.5 whitespace-nowrap">AI-friendly</span>
-              </div>
-              <p class="text-xs text-steel-300 font-body leading-snug">
-                Paste a list from anywhere — one politician per line. Plain names work, or use a structured row:
-                <span class="block mt-1 font-mono text-[11px] text-blue-200 bg-navy-950/70 border border-white/5 rounded-lg px-2 py-1">Name | District | Office | County | Party</span>
-              </p>
-              <textarea id="expansion-paste-list" placeholder="Jane Doe | District 30 | State Representative | Salt Lake County | Republican
-John Smith | District 12 | State Senator | Utah County | Democrat
-Maria Lopez" class="w-full bg-navy-950 border-2 border-blue-500/20 rounded-xl p-3 text-sm text-white placeholder-steel-500 focus:border-blue-400 focus:outline-none h-32 font-body transition-colors" style="background-color:#0a0f1e;color:#ffffff;"></textarea>
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span id="expansion-paste-hint" class="text-[10px] uppercase tracking-widest font-condensed text-steel-400">Names &amp; pipe-separated rows both supported</span>
-                <button type="button" onclick="document.getElementById('expansion-paste-list').value='';document.getElementById('expansion-paste-hint').textContent='Names &amp; pipe-separated rows both supported';document.getElementById('expansion-paste-hint').className='text-[10px] uppercase tracking-widest font-condensed text-steel-400';" class="text-[11px] font-body text-steel-400 hover:text-crimson-400 transition-colors">🗑️ Clear</button>
-              </div>
-              <button id="expansion-process-list-btn" onclick="processPastedExpansionList()" class="w-full btn-glow bg-gradient-to-r from-blue-700 via-blue-600 to-blue-700 hover:from-blue-600 hover:via-blue-500 hover:to-blue-600 text-white font-display tracking-widest uppercase rounded-xl flex items-center justify-center gap-2 transition-transform active:scale-95" style="font-size:14px;letter-spacing:0.1em;padding:12px 16px;border:1.5px solid rgba(255,255,255,0.22);text-shadow:0 1px 4px rgba(0,0,0,0.4);">
-                <span>🔎 Process List &amp; Check Duplicates</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- AI Suggested Output Column (Right side) -->
-          <div class="lg:col-span-7 space-y-6">
-            <div>
-              <h3 class="font-display text-2xl tracking-wider text-white mb-2">Suggested Discoveries</h3>
-              <p class="text-sm text-steel-300 font-body">Results from an AI search <span class="text-steel-400">or your pasted list</span> appear here, each tagged <span class="text-green-300 font-semibold">✦ New</span> or <span class="text-amber-300 font-semibold">⚠ Potential Duplicate</span>. New picks are pre-selected — multi-select and import a whole batch, or toggle on duplicates to review and re-import them too.</p>
-            </div>
-
-            <!-- Suggestion Results Display -->
-            <div class="relative bg-navy-950/80 border border-white/10 rounded-2xl p-6 min-h-[300px] flex flex-col justify-center items-center" style="box-shadow: inset 0 4px 20px rgba(0,0,0,0.5);">
-              
-              <!-- Loader State (hidden by default) -->
-              <div id="expansion-loader" class="hidden flex flex-col items-center justify-center space-y-4">
-                <div class="w-12 h-12 rounded-full border-4 border-crimson-600/30 border-t-crimson-500 animate-spin"></div>
-                <div class="text-center font-condensed">
-                  <p id="expansion-loader-msg" class="text-sm font-bold tracking-wider uppercase text-gold-400 animate-pulse2">AI model is processing credentials & public records...</p>
-                  <p class="text-xs text-steel-400 mt-1">Cross-referencing PolitiDex Firestore entries...</p>
-                </div>
-              </div>
-
-              <!-- Idle State -->
-              <div id="expansion-idle" class="flex flex-col items-center justify-center text-center max-w-md space-y-4">
-                <div class="text-5xl">🤖</div>
-                <p class="font-condensed font-700 text-lg tracking-wide text-white uppercase">Ready for Discovery Scan</p>
-                <p class="text-xs text-steel-300 font-body leading-relaxed">
-                  Select a targeted level on the left and trigger the search. Our AI model will scour current campaign filings, official registries, and legislative transcripts to identify viable candidates missing from PolitiDex.
-                </p>
-              </div>
-
-              <!-- Results List (hidden by default) -->
-              <div id="expansion-results-container" class="hidden w-full space-y-4">
-
-                <!-- Count + Clear row -->
-                <div class="flex justify-between items-center border-b border-white/10 pb-3">
-                  <span id="expansion-results-count-label" class="font-condensed text-xs font-bold text-steel-400 uppercase tracking-widest">0 suggestions found</span>
-                  <button onclick="clearExpansionResults()" class="font-condensed text-xs text-steel-400 hover:text-crimson-400 flex items-center gap-1 transition-colors">
-                    <span>🗑️ Clear</span>
-                  </button>
-                </div>
-
-                <!-- Bulk action toolbar -->
-                <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between bg-navy-900/70 border border-white/10 rounded-xl px-4 py-3">
-                  <div class="flex items-center gap-4 flex-wrap">
-                    <label class="flex items-center gap-2 cursor-pointer select-none">
-                      <input type="checkbox" id="expansion-select-all" onchange="toggleExpansionSelectAll(this)" class="w-4 h-4 rounded border-2 border-steel-500 bg-navy-950 accent-crimson-500 cursor-pointer">
-                      <span class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-300">Select All</span>
-                    </label>
-                    <span id="expansion-selection-counter" class="font-condensed text-xs font-bold text-gold-400 tracking-wide">0 selected out of 0 shown</span>
-                    <label class="flex items-center gap-2 cursor-pointer select-none" title="Show politicians that may already exist in the database">
-                      <input type="checkbox" id="expansion-show-dups" onchange="toggleExpansionShowDuplicates(this)" class="w-4 h-4 rounded border-2 border-amber-500/60 bg-navy-950 accent-amber-500 cursor-pointer">
-                      <span class="font-condensed text-xs font-700 tracking-widest uppercase text-amber-300">Include potential duplicates</span>
-                    </label>
-                  </div>
-                  <button id="expansion-bulk-import-btn" onclick="bulkImportSelectedPoliticians()" disabled class="btn-glow bg-gradient-to-r from-blue-700 via-blue-600 to-blue-700 hover:from-blue-600 hover:via-blue-500 hover:to-blue-600 disabled:cursor-not-allowed text-white font-display tracking-widest uppercase rounded-xl flex items-center justify-center gap-2 transition-all active:scale-95" style="font-size:13px;letter-spacing:0.1em;padding:11px 18px;border:1.5px solid rgba(255,255,255,0.22);opacity:0.5;white-space:nowrap;">
-                    <span id="expansion-bulk-import-label">📥 Import Selected to Database</span>
-                  </button>
-                </div>
-
-                <!-- Import feedback (hidden until an import runs) -->
-                <div id="expansion-bulk-feedback" class="hidden text-sm font-body rounded-xl px-4 py-3 border"></div>
-
-                <div id="expansion-results-list" class="space-y-4 max-h-[500px] overflow-y-auto pr-1">
-                  <!-- Dynamic suggestion cards injected here -->
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </section>
-
   </template>
 
   </main>
@@ -1172,8 +858,8 @@ Maria Lopez" class="w-full bg-navy-950 border-2 border-blue-500/20 rounded-xl p-
   </script>
 
   <!-- ══ LOCK 3 OF 3 — THE ADMIN GATE, MOVED FROM index.html ════════════════
-       ADMIN GATE for the Bulk Import / Database Expansion tool and the
-       Politician Manager.
+       ADMIN GATE for the System Summary, Engine Health and the Politician
+       Manager.
 
        The sections above ship inside <template> and are hidden by the head lock
        besides. This script clones and reveals them ONLY when the signed-in
@@ -1186,7 +872,7 @@ Maria Lopez" class="w-full bg-navy-950 border-2 border-blue-500/20 rounded-xl p-
        ═════════════════════════════════════════════════════════════════════════ -->
   <script>
     (function () {
-      // Hardcoded admin account allowed to use the Bulk Import tool.
+      // Hardcoded admin account allowed to use the curator tools.
       // Change this to your own admin email.
       var ADMIN_EMAILS = ["Cdeluxxe@gmail.com"];
 
@@ -1229,7 +915,7 @@ Maria Lopez" class="w-full bg-navy-950 border-2 border-blue-500/20 rounded-xl p-
         // not leave the tools standing. REMOVED, not re-hidden: hidden admin
         // markup in a non-admin document is the defect, not the remedy.
         if (!adminMounted) return;
-        var ids = ['system-summary-section', 'database-expansion', 'politician-manager', 'vr-health'];
+        var ids = ['system-summary-section', 'politician-manager', 'vr-health'];
         for (var i = 0; i < ids.length; i++) {
           var el = document.getElementById(ids[i]);
           if (el && el.parentNode) el.parentNode.removeChild(el);
@@ -1261,7 +947,7 @@ Maria Lopez" class="w-full bg-navy-950 border-2 border-blue-500/20 rounded-xl p-
         // what paints that list on a first admin load.
         if (allowed) {
           mountAdminTools();
-          var sectionIds = ['system-summary-section', 'database-expansion', 'politician-manager', 'vr-health'];
+          var sectionIds = ['system-summary-section', 'politician-manager', 'vr-health'];
           for (var s = 0; s < sectionIds.length; s++) {
             var section = document.getElementById(sectionIds[s]);
             if (section) section.style.display = '';
@@ -1276,19 +962,19 @@ Maria Lopez" class="w-full bg-navy-950 border-2 border-blue-500/20 rounded-xl p-
       }
 
       // ── Admin-only code is fetched on demand, never on arrival ────────────
-      // These two controllers are 451 KB together. On index.html that mattered
+      // The Politician Manager controller is ~190 KB. On index.html that mattered
       // because every reader of the front page paid for anything on its critical
       // path; here the only visitor is either the curator or someone who typed
       // an address they have no use for, and the reason is now the second one:
-      // a stranger who guesses /admin must not be handed the machinery. They are
-      // injected the first time an admin is recognized, in the same order they
-      // used to appear in the document, and sequentially rather than in parallel
-      // because expansion-controller reads helpers the politician manager
-      // defines (window._pmIsUtah and friends). Everything is typeof-guarded on
-      // both sides, so a slow or failed fetch degrades to "tool not ready yet"
-      // instead of throwing. Both paths are root-absolute: served at /admin/,
-      // a bare 'expansion-controller.js' would resolve under that path and 404.
-      var ADMIN_MODULES = ['/admin-politician-manager.js', '/expansion-controller.js'];
+      // a stranger who guesses /admin must not be handed the machinery. It is
+      // injected the first time an admin is recognized. The list stays a list
+      // and loads sequentially so a second module can be added in order. (The
+      // bulk import controller, expansion-controller.js, used to follow it and
+      // was removed with its section.) Everything is typeof-guarded, so a slow
+      // or failed fetch degrades to "tool not ready yet" instead of throwing.
+      // The path is root-absolute: served at /admin/, a bare
+      // 'admin-politician-manager.js' would resolve under that path and 404.
+      var ADMIN_MODULES = ['/admin-politician-manager.js'];
       var adminModulesRequested = false;
 
       function loadAdminModules(done) {

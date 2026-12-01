@@ -23,6 +23,11 @@
 // — which is the behavioural simulation that used to live in that other suite,
 // run against the document that now owns the code.
 //
+// THE BULK IMPORT TOOL IS GONE. The Database Expansion / bulk import section
+// and its controller (/expansion-controller.js) were later removed from the
+// room outright — not collapsed, not hidden. The room is now System Summary →
+// Engine Health → Politician Manager, and this suite asserts the removal.
+//
 // What must stay true:
 //
 //   1. THE ADDRESS. netlify.toml declares /admin and /admin/ as 200 rewrites onto
@@ -123,8 +128,8 @@ section("2 · every same-origin path is root-absolute");
   const mods = (DOC.match(/var ADMIN_MODULES = \[([^\]]*)\]/) || [])[1];
   must(mods, "the gate no longer declares ADMIN_MODULES — the injection list moved or was renamed");
   const paths = [...mods.matchAll(/'([^']+)'/g)].map((m) => m[1]);
-  eq(paths.join(","), "/admin-politician-manager.js,/expansion-controller.js",
-    "the gate's injected modules are not the two root-absolute controller paths, in order");
+  eq(paths.join(","), "/admin-politician-manager.js",
+    "the gate's injected module is not the root-absolute Politician Manager path (and only that)");
 
   // The two sheets and the boot chain, by address, because a copy of any of them
   // under another name is a second owner of the same rules.
@@ -194,10 +199,12 @@ const TPL_OPEN = '<template id="pdx-admin-tools">';
   must(cssAt > 0, "the head CSS lock (#pdx-admin-gate-css) is gone");
   ok(cssAt < headEnd, "the CSS lock is not in <head> — a rule that arrives after first paint is a flash of curator chrome");
   const css = DOC.slice(cssAt, DOC.indexOf("</style>", cssAt));
-  for (const sel of ["html:not(.pdx-admin) #database-expansion",
+  for (const sel of ["html:not(.pdx-admin) #system-summary-section",
+                     "html:not(.pdx-admin) #vr-health",
                      "html:not(.pdx-admin) #politician-manager"]) {
     has(css, sel, "the CSS lock does not cover it");
   }
+  ok(!css.includes("#database-expansion"), "the CSS lock still names the removed bulk import section");
   has(css, "!important", "the CSS lock does not outrank an inline style, so clearing one reveals the tools");
 
   // LOCK 2 — the <template>. Parsed outside the document tree: not rendered, not
@@ -210,7 +217,8 @@ const TPL_OPEN = '<template id="pdx-admin-tools">';
   must(tplOpen >= 0, 'admin.html no longer wraps the tools in <template id="pdx-admin-tools">');
   const tplClose = MARKUP.indexOf("</template>", tplOpen);
   must(tplClose > tplOpen, "the admin template is never closed");
-  for (const id of ["database-expansion", "politician-manager"]) {
+  ok(!MARKUP.includes('id="database-expansion"'), "the bulk import section is back on admin.html");
+  for (const id of ["system-summary-section", "vr-health", "politician-manager"]) {
     const at = MARKUP.indexOf(`<section id="${id}"`);
     must(at > 0, `<section id="${id}"> was renamed — this suite no longer knows what it is guarding`);
     ok(at > tplOpen && at < tplClose,
@@ -260,7 +268,7 @@ section("5 · the gate, run, across every session state");
       parentNode: {
         insertBefore() {
           state.mounted++;
-          for (const id of ["database-expansion", "politician-manager"]) state.sections[id] = mkSection(id);
+          for (const id of ["system-summary-section", "vr-health", "politician-manager"]) state.sections[id] = mkSection(id);
         },
       },
     };
@@ -287,7 +295,7 @@ section("5 · the gate, run, across every session state");
   // NOT: anyone may type /admin, and this is what they get.
   ok(s.mounted === 0, "first paint with no user MOUNTED the admin tools");
   ok(!s.cls.has("pdx-admin"), "first paint with no user put .pdx-admin on <html>");
-  ok(s.injected.length === 0, "first paint with no user fetched the 451 KB admin pair");
+  ok(s.injected.length === 0, "first paint with no user fetched the admin controller");
 
   for (const [user, who] of [[{ isAnonymous: true, email: null }, "an anonymous session"],
                              [{ isAnonymous: false, email: "voter@example.com" }, "a signed-in non-admin"],
@@ -298,8 +306,8 @@ section("5 · the gate, run, across every session state");
     ok(s.mounted === 0, `${who} mounted the admin tools`);
     ok(!s.cls.has("pdx-admin"), `${who} got .pdx-admin on <html>`);
     ok(s.injected.length === 0, `${who} fetched the admin modules`);
-    ok(s.sections["database-expansion"] === undefined,
-      `${who} can reach #database-expansion with getElementById — the markup is in the document`);
+    ok(s.sections["politician-manager"] === undefined,
+      `${who} can reach #politician-manager with getElementById — the markup is in the document`);
   }
 
   // The admin, in both letter cases Firebase can hand back.
@@ -308,14 +316,16 @@ section("5 · the gate, run, across every session state");
     a.fire({ isAnonymous: false, email });
     ok(a.mounted === 1, `the admin (${email}) did not get the tools mounted exactly once (got ${a.mounted})`);
     ok(a.cls.has("pdx-admin"), `the admin (${email}) did not get .pdx-admin on <html>`);
-    ok(a.sections["database-expansion"] && a.sections["database-expansion"].style.display === "",
-      `the admin (${email}) got the section mounted but still display:none`);
-    ok(a.injected.join(",") === "/admin-politician-manager.js,/expansion-controller.js",
-      `the admin (${email}) did not fetch both modules in order — got ${JSON.stringify(a.injected)}`);
+    for (const id of ["system-summary-section", "vr-health", "politician-manager"]) {
+      ok(a.sections[id] && a.sections[id].style.display === "",
+        `the admin (${email}) got #${id} mounted but still display:none`);
+    }
+    ok(a.injected.join(",") === "/admin-politician-manager.js",
+      `the admin (${email}) did not fetch exactly the Politician Manager — got ${JSON.stringify(a.injected)}`);
     // Signing out must take the markup back out of the document.
     a.fire(null);
     ok(!a.cls.has("pdx-admin"), "signing out left .pdx-admin on <html>");
-    ok(a.unmounted.sort().join(",") === "database-expansion,politician-manager",
+    ok(a.unmounted.sort().join(",") === "politician-manager,system-summary-section,vr-health",
       `signing out left admin markup standing — removed ${JSON.stringify(a.unmounted)}`);
     ok(a.sections["politician-manager"] === undefined,
       "signing out left #politician-manager reachable by getElementById");
@@ -337,16 +347,20 @@ section("6 · one owner of the allow-list, and the markup arrived intact");
   // rewrote the tool on the way is a redesign nobody reviewed. Spot-pinned on
   // the labels the brief named plus the two section shells, which is enough to
   // fail on a truncated paste.
-  for (const marker of ["Bulk Import Mode", "AI-Assisted Database Expansion",
-                        "Ready for Discovery Scan", 'id="database-expansion"',
-                        'id="politician-manager"']) {
-    has(DOC, marker, "admin.html is missing a piece of the relocated tool");
+  for (const marker of ['id="system-summary-section"', 'id="vr-health"', 'id="politician-manager"']) {
+    has(DOC, marker, "admin.html is missing a piece of the curator tools");
   }
-  // The two controllers still exist to be injected. test-admin-not-on-critical-path
-  // owns whether they parse; this is only that the paths are not dangling.
-  for (const f of ["admin-politician-manager.js", "expansion-controller.js"]) {
-    ok(existsSync(join(ROOT, f)), `${f} does not exist — the gate injects a 404`);
+  // THE BULK IMPORT TOOL WAS REMOVED, NOT HIDDEN. None of its blocks — the AI
+  // search, paste-a-list, Suggested Discoveries — stands anywhere in the markup.
+  for (const marker of ["Bulk Import Mode", "Ready for Discovery Scan", "Suggested Discoveries",
+                        'id="database-expansion"', 'id="expansion-trigger-btn"', 'id="expansion-paste-list"',
+                        'id="expansion-results-list"', "triggerExpansionAISearch", "processPastedExpansionList"]) {
+    ok(!MARKUP.includes(marker), `admin.html still carries ${marker} — the bulk import section is not gone`);
   }
+  // The injected controller exists; the removed one does not. test-admin-not-on-critical-path
+  // owns whether it parses; this is only that the path is not dangling.
+  ok(existsSync(join(ROOT, "admin-politician-manager.js")), "admin-politician-manager.js does not exist — the gate injects a 404");
+  ok(!existsSync(join(ROOT, "expansion-controller.js")), "expansion-controller.js ships again — the bulk import controller was removed");
 
   // The version had to move: index.html is precached, and a warm device holding
   // the old shell keeps serving the front page that still carries the tools.
