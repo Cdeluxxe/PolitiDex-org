@@ -302,9 +302,13 @@
 
 // Discovered campaign pages lane (raw-ingest-campaign-pages.mjs; opt-in through
 // `campaignPages`, which the scheduled entry point turns on):
-//   · Reads the campaign-pages file this deploy serves (db/raw-ingest-
-//     discovered-2026-11.json, folded from the discovery job's Blobs results at
-//     build time) and picks politicians with a discovered campaign / personal
+//   · Reads its list of pages from the discovery Blobs (store
+//     "discovery-results", key campaign-sites.json — what the discovery job
+//     writes) at the start of every run, so a new page is eligible on the next
+//     run with no deploy; a person in Blobs uses the Blobs entry, others keep
+//     the deploy-time one. A missing / empty / unreadable list falls back to
+//     the campaign-pages file this deploy serves (db/raw-ingest-discovered-
+//     2026-11.json). "campaign-pages: list — …" says which was used. Picks politicians with a discovered campaign / personal
 //     site page who have not yet been ingested for cost of living or
 //     healthcare costs — people with no prior ingest record first.
 //   · Those URLs join the run inside the unchanged MAX_SOURCES_PER_RUN: up to
@@ -344,7 +348,7 @@ import {
 import { resolutionLine } from "../lib/raw-ingest-resolve.mjs";
 import { gateForScoring, gateLine, MAX_SCORE_BODY_CHARS } from "../lib/raw-ingest-score-gate.mjs";
 import { runHighProfile, HIGH_PROFILE_TIMEOUT_MS, HIGH_PROFILE_MIN_TIMEOUT_MS } from "../lib/raw-ingest-high-profile.mjs";
-import { selectCampaignPages, runCampaignPages, replayCampaignPages, campaignPagesReplayLine, readCampaignPagesLedger, saveCampaignPagesLedger, normaliseLedger, campaignPagesLine, CAMPAIGN_PAGES_PER_RUN } from "../lib/raw-ingest-campaign-pages.mjs";
+import { selectCampaignPages, runCampaignPages, replayCampaignPages, campaignPagesReplayLine, readCampaignPagesLedger, saveCampaignPagesLedger, normaliseLedger, campaignPagesLine, useCampaignPagesDoc, DISCOVERY_RESULTS_STORE, CAMPAIGN_PAGES_PER_RUN } from "../lib/raw-ingest-campaign-pages.mjs";
 import { SCORED_TOPICS } from "../lib/stance-score-core.mjs";
 import { maybeWriteLockerItem, loadReviewFlags, lockerBaselineCounts, cachedBaselineCounts, bumpBaselineCounts, LOCKER_STORE_NAME } from "../lib/evidence-locker-core.mjs";
 import { appendRunSuggestions, SUGGESTIONS_STORE_NAME } from "../lib/raw-ingest-suggestions.mjs";
@@ -484,7 +488,8 @@ export async function run(deps: {
   // turns it on, so every scheduled run pulls the list.
   highProfile?: boolean | { sources?: any[]; config?: any; timeoutMs?: number };
   // Discovered campaign pages lane (raw-ingest-campaign-pages.mjs, see header).
-  // `doc` overrides the campaign-pages file, `ledger` the stored lane ledger
+  // `doc` overrides the campaign-pages list (else it is read from
+  // `discoveryStore`, falling back to the deploy-time file), `ledger` the stored lane ledger
   // (not saved when given), `perRun` the reserved slots (tests). Omitted → off.
   // With `lockerStore` set, the lane's candidates go through the Locker writer
   // and its politicians are promoted this run; `replayPerRun` overrides how
@@ -493,6 +498,8 @@ export async function run(deps: {
   // Hard stop and seen-ledger checkpoint interval (ms); defaults above (tests override).
   hardStopMs?: number;
   seenCheckpointMs?: number;
+  // The discovery job's results store (campaign-pages list, read each run).
+  discoveryStore?: any;
 }) {
   const log = deps.log ?? ((l: string) => console.log(l));
   const startedAt = Date.now();
@@ -514,6 +521,8 @@ export async function run(deps: {
   // Discovered campaign pages lane: options, ledger, slots reserved in the plan.
   const cpo: any = deps.campaignPages ? (typeof deps.campaignPages === "object" ? deps.campaignPages : {}) : null;
   const cpLedger: any = cpo ? (cpo.ledger ? normaliseLedger(cpo.ledger) : await readCampaignPagesLedger(deps.rotationStore, log)) : null;
+  // This run's campaign-pages list: the discovery Blobs, else the deploy-time file.
+  const cpDoc: any = cpo ? (cpo.doc ?? (await useCampaignPagesDoc(deps.discoveryStore, { log })).doc) : null;
   let cpReserved = 0;
   let cpSelection: any = null;
   const flags = loadReviewFlags(deps.reviewFlags ?? reviewFile);
@@ -625,7 +634,7 @@ export async function run(deps: {
       const perRun = Math.max(0, Math.min(cpo.perRun ?? CAMPAIGN_PAGES_PER_RUN, max - (videoLane?.reserved || 0) - 1));
       step("checking discovered campaign pages");
       try {
-        const pre = await selectCampaignPages({ doc: cpo.doc, ledger: cpLedger, rawStore: deps.store, counts, slots: perRun, scope, now: nowFn, log });
+        const pre = await selectCampaignPages({ doc: cpDoc, ledger: cpLedger, rawStore: deps.store, counts, slots: perRun, scope, now: nowFn, log });
         cpReserved = pre.urls;
       } catch (e: any) { log(`campaign-pages: selection failed — ${e?.message || e}; no slots reserved this run`); }
     }
@@ -750,7 +759,7 @@ export async function run(deps: {
     const capMax = (deps.rotate && typeof deps.rotate === "object" && deps.rotate.max) || (typeof deps.discover === "object" && deps.discover.max) || MAX_SOURCES_PER_RUN;
     const slots = Math.max(0, capMax - sources.length);
     try {
-      cpSelection = await selectCampaignPages({ doc: cpo.doc, ledger: cpLedger, rawStore: deps.store, counts, slots, scope, now: nowFn, log, exclude: sources.map((x: any) => x.url), skipHosts: [...skipHosts.keys()] });
+      cpSelection = await selectCampaignPages({ doc: cpDoc, ledger: cpLedger, rawStore: deps.store, counts, slots, scope, now: nowFn, log, exclude: sources.map((x: any) => x.url), skipHosts: [...skipHosts.keys()] });
     } catch (e: any) { log(`campaign-pages: selection failed — ${e?.message || e}; the lane is skipped this run`); }
   }
   // Transcript queue order hints: a video queued for the background
@@ -1165,6 +1174,7 @@ export async function scheduled(deps: { run?: typeof run; suggestionsStore?: any
     lockerStore: getStore(LOCKER_STORE_NAME),
     rotationStore: getStore(ROTATION_STORE_NAME),
     transcriptStore: getStore(TRANSCRIPT_STORE_NAME),
+    discoveryStore: getStore({ name: DISCOVERY_RESULTS_STORE, consistency: "strong" }),
   });
   const injected = !!(rest.store && rest.lockerStore && rest.rotationStore);
   // The promotion step's database adapter, built only in production (loaded
@@ -1183,8 +1193,8 @@ export async function scheduled(deps: { run?: typeof run; suggestionsStore?: any
     // Explicit high-profile source list (db/high-profile-sources.json), pulled
     // on every run after the crawler's own sources.
     highProfile: true,
-    // Discovered campaign pages (db/raw-ingest-discovered-2026-11.json, as this
-    // deploy serves it): not-yet-ingested people pulled inside the cap, written
+    // Discovered campaign pages (the discovery Blobs list, read each run; the
+    // deploy-time file only as a fallback): not-yet-ingested people pulled inside the cap, written
     // to the Locker and promoted like the crawler's own pages.
     campaignPages: true,
     // Baseline counts from the cached doc in the rotation store, refreshed from

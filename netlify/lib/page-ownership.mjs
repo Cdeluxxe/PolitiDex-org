@@ -266,6 +266,11 @@ const discoveryUrlKey = (u) => {
   } catch { return ""; }
 };
 const DISCOVERY_INDEXES = new WeakMap();
+// The raw-ingest cron reads the campaign-pages list from the discovery Blobs at
+// run time (raw-ingest-campaign-pages.mjs) and sets it here, so a page that
+// reached the lane without a deploy is matched the same way. null → the file.
+let RUNTIME_DISCOVERED = null;
+export function setRuntimeDiscovered(doc) { RUNTIME_DISCOVERED = doc && typeof doc === "object" ? doc : null; }
 function discoveryIndex(doc) {
   if (!doc || typeof doc !== "object") return new Map();
   let idx = DISCOVERY_INDEXES.get(doc);
@@ -288,7 +293,7 @@ function discoveryIndex(doc) {
  * `politicianId`, for a campaign-pages source id; null otherwise.
  * `discovered` overrides the campaign-pages file (tests).
  */
-export function discoveryMatch({ sourceId, politicianId, urls = [] } = {}, { discovered = DISCOVERED } = {}) {
+export function discoveryMatch({ sourceId, politicianId, urls = [] } = {}, { discovered = RUNTIME_DISCOVERED || DISCOVERED } = {}) {
   if (!String(sourceId || "").startsWith(DISCOVERY_SOURCE_PREFIX) || !politicianId) return null;
   const m = discoveryIndex(discovered).get(String(politicianId));
   if (!m) return null;
