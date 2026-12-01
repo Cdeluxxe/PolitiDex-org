@@ -28,7 +28,13 @@
     {
       "pid": "dana_staples",
       "seat": "me-statehouse-88",
-      "reason": "Listed as the District 88 winner by a results tracker, but the only news call found names the defeated incumbent and not Staples or the district; left out until a call naming him is published."
+      "reason": "Won: 'Dana Staples ousted Rep. Quentin Chapman, R-Auburn' in District 88. (Bangor Daily News, 2026-11-10). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://www.bangordailynews.com/2026/11/10/politics/state-politics/which-parts-of-maine-flipped-hardest-election-joam40zk0w/",
+      "raceCallSource": "Bangor Daily News",
+      "raceCallDate": "2026-11-10",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Listed as the District 88 winner by a results tracker, but the only news call found names the defeated incumbent and not Staples or the district; left out until a call naming him is published."
     },
     {
       "pid": "amanda_heath",
@@ -43,12 +49,24 @@
     {
       "pid": "elizabeth_bosworth",
       "seat": "me-statesenate-18",
-      "reason": "Reported only as poised to win on 2026-11-04; the race had not been called."
+      "reason": "Won: Recount affirmed Bosworth over John Andrews, 10,413 to 10,360 (53 votes). (Maine Secretary of State (recount), 2026-11-16). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://www.maine.gov/sos/news/maine-secretary-states-office-affirms-bosworth-winner-senate-district-18-following-recount",
+      "raceCallSource": "Maine Secretary of State (recount)",
+      "raceCallDate": "2026-11-16",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Reported only as poised to win on 2026-11-04; the race had not been called."
     },
     {
       "pid": "kerryl_clement",
       "seat": "me-statehouse-96",
-      "reason": "Ahead by 38 votes, close enough for a possible recount; left out until the win is settled."
+      "reason": "Won: Recount confirmed Clement over Luke Jensen, 2,232 to 2,208 (24 votes). (Portland Press Herald (Maine Secretary of State recount), 2026-11-17). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://www.pressherald.com/2026/11/17/recount-confirms-clement-winner-of-lewiston-house-district-96-seat/",
+      "raceCallSource": "Portland Press Herald (Maine Secretary of State recount)",
+      "raceCallDate": "2026-11-17",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Ahead by 38 votes, close enough for a possible recount; left out until the win is settled."
     },
     {
       "pid": "christy_knorr",
@@ -58,27 +76,57 @@
     {
       "pid": "cindy_ostdiek",
       "seat": "ne-statesenate-4",
-      "reason": "Ahead by about 292 votes with no winner recorded on 2026-11-04; left out until the race is settled."
+      "reason": "Won: Sen. Brad von Gillern conceded with Maxwell-Ostdiek ahead 9,099 to 8,729 (370 votes); state canvass certified Nov. 30. (Nebraska Examiner, 2026-11-06). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://nebraskaexaminer.com/2026/11/06/von-gillern-concedes-jockeying-begins-for-speakership-of-nebraska-legislature/",
+      "raceCallSource": "Nebraska Examiner",
+      "raceCallDate": "2026-11-06",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Ahead by about 292 votes with no winner recorded on 2026-11-04; left out until the race is settled."
     },
     {
       "pid": "dean_helmick",
       "seat": "ne-statesenate-2",
-      "reason": "Shown ahead on the state results page, but other reports showed his opponent leading; the call is not settled."
+      "reason": "Won: Race call: Helmick defeated Caitlin Knutson by 960 votes (5.3%); state canvass certified Nov. 30. (Nebraska Examiner (syndicated), 2026-11-04). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://www.yahoo.com/news/politics/articles/nebraska-legislature-republican-supermajority-end-203700473.html",
+      "raceCallSource": "Nebraska Examiner (syndicated)",
+      "raceCallDate": "2026-11-04",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Shown ahead on the state results page, but other reports showed his opponent leading; the call is not settled."
     },
     {
       "pid": "bill_bowes",
       "seat": "ne-statesenate-14",
-      "reason": "Ahead by about 231 votes with no winner recorded; left out until the race is settled."
+      "reason": "Won: Bowes led SuAnn Witt by 231 votes and Witt conceded and congratulated Bowes. (Nebraska Examiner (republished); Flatwater Free Press, Nov. 6, 2026-11-04). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://kiowacountypress.net/content/nebraska-legislature-republican-supermajority-will-end-democrats-could-pick-three-seats",
+      "raceCallSource": "Nebraska Examiner (republished); Flatwater Free Press, Nov. 6",
+      "raceCallDate": "2026-11-04",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Ahead by about 231 votes with no winner recorded; left out until the race is settled."
     },
     {
       "pid": "jess_goldoni",
       "seat": "ne-statesenate-18",
-      "reason": "Ahead by about 367 votes with no winner recorded; left out until the race is settled."
+      "reason": "Won: Goldoni led Taylor Royal by 367 votes and Royal conceded and congratulated Goldoni. (Nebraska Examiner (republished), 2026-11-04). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://kiowacountypress.net/content/nebraska-legislature-republican-supermajority-will-end-democrats-could-pick-three-seats",
+      "raceCallSource": "Nebraska Examiner (republished)",
+      "raceCallDate": "2026-11-04",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Ahead by about 367 votes with no winner recorded; left out until the race is settled."
     },
     {
       "pid": "tim_anderson",
       "seat": "ne-statesenate-38",
-      "reason": "Won the open seat by about 410 votes, close enough to treat as unsettled; left out."
+      "reason": "Won: 'Anderson defeats Ehrke in District 38 legislative race', 8,040 to 7,630 (410 votes). (Hastings Tribune (Nebraska Examiner also called LD38), 2026-11-04). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://www.hastingstribune.com/news/anderson-defeats-ehrke-in-district-38-legislative-race/article_351340dc-f273-4a00-ae01-d738855b3ed0.html",
+      "raceCallSource": "Hastings Tribune (Nebraska Examiner also called LD38)",
+      "raceCallDate": "2026-11-04",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Won the open seat by about 410 votes, close enough to treat as unsettled; left out."
     },
     {
       "pid": "cally_ideus",
@@ -98,17 +146,35 @@
     {
       "pid": "angela_coburn",
       "seat": "ri-statehouse-27",
-      "reason": "Reported as winning only in a newsletter roundup; no outlet's race call was found."
+      "reason": "Won: 'Democrat Angela Coburn defeated Republican Lawrence Almagno Jr.' for the open seat; 2,286 (58.1%) to 1,644. (Rhode Island Current, 2026-11-04). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://rhodeislandcurrent.com/2026/11/04/the-ocean-states-version-of-a-blue-wave-10-republicans-left-in-the-legislature/",
+      "raceCallSource": "Rhode Island Current",
+      "raceCallDate": "2026-11-04",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Reported as winning only in a newsletter roundup; no outlet's race call was found."
     },
     {
       "pid": "allan_fung",
       "seat": "ri-statehouse-15",
-      "reason": "Reported as winning a three-way race with about 39 percent, but only in a newsletter roundup; no outlet's race call was found."
+      "reason": "Won: Fung won the three-way race over Rep. Chris Paplauskas and Colleen Crudele, 2,523 (39.1%) to 2,040 to 1,894. (WJAR NBC 10, 2026-11-03). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://turnto10.com/news/local/allan-fung-wins-rhode-island-house-seat-in-cranston-november-3-2026",
+      "raceCallSource": "WJAR NBC 10",
+      "raceCallDate": "2026-11-03",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Reported as winning a three-way race with about 39 percent, but only in a newsletter roundup; no outlet's race call was found."
     },
     {
       "pid": "michael_riley",
       "seat": "ri-statehouse-41",
-      "reason": "Reported as winning, but the only call found mislabels the district, and no campaign issues page was read."
+      "reason": "Won: Riley 'will take over the District 41 seat' after defeating Shaina Smith, 58% to 42%. (The Valley Breeze, 2026-11-03). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://www.valleybreeze.com/news/scituate-remains-republican-with-surprise-win-for-finnegan/article_5efbe033-445a-4a58-9cf7-c0de369a48de.html",
+      "raceCallSource": "The Valley Breeze",
+      "raceCallDate": "2026-11-03",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Reported as winning, but the only call found mislabels the district, and no campaign issues page was read."
     },
     {
       "pid": "scott_herndon",
@@ -118,7 +184,14 @@
     {
       "pid": "robin_weldy",
       "seat": "id-statesenate-6",
-      "reason": "Trailing the incumbent in a close race on 2026-11-04; no call in her favor was found."
+      "reason": "Did not win; Dan Foreman won: Official results: Sen. Dan Foreman 12,226 to Weldy 11,268 (958 votes). (Idaho Secretary of State, official results, 2026-11-23).",
+      "result": "lost",
+      "winner": "Dan Foreman",
+      "raceCall": "https://app.enhancedvoting.com/results/public/id/elections/nov2026",
+      "raceCallSource": "Idaho Secretary of State, official results",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Trailing the incumbent in a close race on 2026-11-04; no call in her favor was found."
     },
     {
       "pid": "margaret_mitchell",
@@ -128,22 +201,46 @@
     {
       "pid": "paula_koch",
       "seat": "mt-statehouse-4",
-      "reason": "Ahead in the open seat, but precincts were only partly counted on 2026-11-04 and no outlet had called the race."
+      "reason": "Won: 'Democrat Paula Koch beat Republican Shaun Pandina'; all precincts counted, 2,797 to 2,335. (Montana Free Press, 2026-11-05). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://montanafreepress.org/2026/11/05/midterm-blue-wave-montana-legislature/",
+      "raceCallSource": "Montana Free Press",
+      "raceCallDate": "2026-11-05",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Ahead in the open seat, but precincts were only partly counted on 2026-11-04 and no outlet had called the race."
     },
     {
       "pid": "trevor_funseth",
       "seat": "mt-statehouse-21",
-      "reason": "Shown as the winner only by a results tracker; no outlet's race call was found."
+      "reason": "Won: Canvassed results, all precincts: Funseth 2,511 to Lela Graham 1,798 (58%-42%). (Montana Secretary of State results, after county canvasses, 2026-11-20). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://electionresults.mt.gov/resultsSW.aspx?type=HOUSE&map=DIST",
+      "raceCallSource": "Montana Secretary of State results, after county canvasses",
+      "raceCallDate": "2026-11-20",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Shown as the winner only by a results tracker; no outlet's race call was found."
     },
     {
       "pid": "justin_cleveland",
       "seat": "mt-statehouse-17",
-      "reason": "Shown as the winner only by a results tracker; no outlet's race call was found."
+      "reason": "Won: Canvassed results, all precincts: Cleveland 3,751 to Chris Bechtold 1,605 (70%-30%). (Montana Secretary of State results, after county canvasses, 2026-11-20). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://electionresults.mt.gov/resultsSW.aspx?type=HOUSE&map=DIST",
+      "raceCallSource": "Montana Secretary of State results, after county canvasses",
+      "raceCallDate": "2026-11-20",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Shown as the winner only by a results tracker; no outlet's race call was found."
     },
     {
       "pid": "steve_keller",
       "seat": "mt-statehouse-20",
-      "reason": "Ahead by 46 votes, close enough for a possible recount; left out until the win is settled."
+      "reason": "Won: Keller edged Rep. Melissa Nikolakakos; the county election administrator said the race cannot go to a recount. State results: 1,988 to 1,940. (The Electric (Great Falls); also Montana Free Press, 2026-11-06). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://theelectricgf.com/2026/11/06/voter-turnout-high-in-cascade-county-no-recounts-for-tight-races/",
+      "raceCallSource": "The Electric (Great Falls); also Montana Free Press",
+      "raceCallDate": "2026-11-06",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Ahead by 46 votes, close enough for a possible recount; left out until the win is settled."
     }
   ],
   "members": [

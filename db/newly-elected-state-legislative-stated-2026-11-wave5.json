@@ -517,13 +517,26 @@
       "pid": "ricky_rivard",
       "district": "65",
       "office": "Illinois State House (District 65)",
-      "reason": "Leads Rep. Daniel Ugaste about 23,926 to 21,152 with all precincts in, but Shaw Local writes 'if unofficial results hold'. No call or concession found."
+      "reason": "Won: 'Rivard unseats Ugaste'; final unofficial count Rivard 24,430 to Ugaste 21,432 (about 53-47). (Kane County Reporter (Chicago Sun-Times, Nov. 16, also reports Rivard won), 2026-11-18). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://kanecountyreporter.com/rivard-unseats-ugaste-in-st-charles-area-65th-district-as-illinois-house-republicans-fall-to-34-seats",
+      "raceCallSource": "Kane County Reporter (Chicago Sun-Times, Nov. 16, also reports Rivard won)",
+      "raceCallDate": "2026-11-18",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Leads Rep. Daniel Ugaste about 23,926 to 21,152 with all precincts in, but Shaw Local writes 'if unofficial results hold'. No call or concession found."
     },
     {
       "pid": "veronica_garcia_martinez",
       "district": "70",
       "office": "Illinois State House (District 70)",
-      "reason": "Leads Rep. Jeff Keicher 17,422 to 15,649 with 74% counted. No call or concession found."
+      "reason": "Did not win; Jeff Keicher won: Keicher won by 628 votes (50.7% to 49.3%) after late mail ballots erased Garcia-Martinez's election-night lead. (The Illinoize (also Kane County Reporter, Nov. 18), 2026-11-18).",
+      "result": "lost",
+      "winner": "Jeff Keicher",
+      "raceCall": "https://www.theillinoize.com/articles/keicher-prevails-close-race-final",
+      "raceCallSource": "The Illinoize (also Kane County Reporter, Nov. 18)",
+      "raceCallDate": "2026-11-18",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Leads Rep. Jeff Keicher 17,422 to 15,649 with 74% counted. No call or concession found."
     },
     {
       "pid": "george_mcclellan_jr",
@@ -547,7 +560,13 @@
       "pid": "darcy_castro",
       "district": "37",
       "office": "Georgia State Senate (District 37)",
-      "reason": "Leads Sen. Ed Setzler 50.75% to 49.25%. The AJC reports a win, but the Marietta Daily Journal says only that she 'appears to defeat' him and The Current lists the race as not called. Held as not yet settled."
+      "reason": "Won: Certified Nov. 20: Castro 47,653 (50.76%) to Setzler 46,232 (49.24%). (Georgia Secretary of State certification, reported by Capitol Beat News Service, 2026-11-20). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://capitol-beat.org/2026/11/its-official-raffensperger-certifies-nov-3-election-results/",
+      "raceCallSource": "Georgia Secretary of State certification, reported by Capitol Beat News Service",
+      "raceCallDate": "2026-11-20",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Leads Sen. Ed Setzler 50.75% to 49.25%. The AJC reports a win, but the Marietta Daily Journal says only that she 'appears to defeat' him and The Current lists the race as not called. Held as not yet settled."
     },
     {
       "pid": "farooq_mughal",
@@ -565,13 +584,26 @@
       "pid": "harry_james",
       "district": "154",
       "office": "Georgia State House (District 154)",
-      "reason": "Leads Rep. Gerald Greene by 59 votes (about 0.3%), inside Georgia's recount margin. Not called."
+      "reason": "Did not win; Gerald Greene won: Hand count confirmed Rep. Gerald Greene's win, 10,195 to 9,944 (251 votes); certified Nov. 20. (Georgia Recorder (results certified Nov. 20), 2026-11-17).",
+      "result": "lost",
+      "winner": "Gerald Greene",
+      "raceCall": "https://georgiarecorder.com/2026/11/17/hand-count-in-southwest-georgia-legislative-race-confirms-republican-incumbents-win/",
+      "raceCallSource": "Georgia Recorder (results certified Nov. 20)",
+      "raceCallDate": "2026-11-17",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Leads Rep. Gerald Greene by 59 votes (about 0.3%), inside Georgia's recount margin. Not called."
     },
     {
       "pid": "jon_maples",
       "district": "87",
       "office": "Florida State House (District 87)",
-      "reason": "Leads Rep. Emily Gregory by about 1,138 votes, but the Florida Politics headline says he 'narrowly leads', and no concession or formal call was found."
+      "reason": "Won: Maples defeated Rep. Emily Gregory by about 1.5 points (roughly 1,138 votes), outside Florida's 0.5% recount threshold. (CBS12 (Florida Politics: 'Jon Maples narrowly defeats Emily Gregory'), 2026-11-04). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://cbs12.com/news/local/emily-gregory-jon-maples-face-rematch-in-florida-house-district-87",
+      "raceCallSource": "CBS12 (Florida Politics: 'Jon Maples narrowly defeats Emily Gregory')",
+      "raceCallDate": "2026-11-04",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Leads Rep. Emily Gregory by about 1,138 votes, but the Florida Politics headline says he 'narrowly leads', and no concession or formal call was found."
     },
     {
       "pid": "august_mangeney",

@@ -277,13 +277,26 @@
       "pid": "joy_cottle",
       "district": "34",
       "office": "Alaska State House (District 34)",
-      "reason": "Leads Harmony Tomaszewski 50.25% to 49.58% (43 votes) with all precincts in. That is under the recount threshold and not called."
+      "reason": "Won: Certified results: Cottle 3,941 (51.65%), Tomaszewski 3,677 (48.19%); no ranked-choice round needed. (Alaska Division of Elections, official (certified) results, 2026-11-23). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/ElectionSummaryReportRPT.pdf",
+      "raceCallSource": "Alaska Division of Elections, official (certified) results",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Leads Harmony Tomaszewski 50.25% to 49.58% (43 votes) with all precincts in. That is under the recount threshold and not called."
     },
     {
       "pid": "harmony_tomaszewski",
       "district": "34",
       "office": "Alaska State House (District 34)",
-      "reason": "Trails Cottle 49.58% to 50.25% in HD-34. Not a winner, and the race is too close to call."
+      "reason": "Did not win; Joy E. \"Joy Beth\" Cottle won: Certified results: Tomaszewski 3,677 (48.19%), Cottle 3,941 (51.65%). (Alaska Division of Elections, official (certified) results, 2026-11-23).",
+      "result": "lost",
+      "winner": "Joy E. \"Joy Beth\" Cottle",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/ElectionSummaryReportRPT.pdf",
+      "raceCallSource": "Alaska Division of Elections, official (certified) results",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Trails Cottle 49.58% to 50.25% in HD-34. Not a winner, and the race is too close to call."
     },
     {
       "pid": "cliff_groh",
@@ -295,61 +308,129 @@
       "pid": "sheldon_prout",
       "district": "5",
       "office": "Alaska State House (District 5)",
-      "reason": "Lost HD-5 to Kathy Simpler, 44.38% to 55.44% of first-choice votes with all precincts in."
+      "reason": "Did not win; Kathy C. Simpler won: Certified results: Simpler 3,596 (58.48%), Prout 2,540 (41.31%). (Alaska Division of Elections, official (certified) results, 2026-11-23).",
+      "result": "lost",
+      "winner": "Kathy C. Simpler",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/ElectionSummaryReportRPT.pdf",
+      "raceCallSource": "Alaska Division of Elections, official (certified) results",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Lost HD-5 to Kathy Simpler, 44.38% to 55.44% of first-choice votes with all precincts in."
     },
     {
       "pid": "darren_deacon",
       "district": "S",
       "office": "Alaska State Senate (District S)",
-      "reason": "Second at 26.71% behind Edgmon (35.98%). No majority; the RCV tabulation on Nov 18 decides it."
+      "reason": "Did not win; Bryce Edgmon won: Edgmon elected in round 3, 3,491 (58.33%) to Deacon 2,494 (41.67%). (Alaska Division of Elections, official ranked-choice report, 2026-11-23).",
+      "result": "lost",
+      "winner": "Bryce Edgmon",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/RCV-SenS.pdf",
+      "raceCallSource": "Alaska Division of Elections, official ranked-choice report",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Second at 26.71% behind Edgmon (35.98%). No majority; the RCV tabulation on Nov 18 decides it."
     },
     {
       "pid": "wassilie_guy",
       "district": "S",
       "office": "Alaska State Senate (District S)",
-      "reason": "Third at 24.76% in Senate S. No majority; RCV pending and Edgmon leads."
+      "reason": "Did not win; Bryce Edgmon won: Guy eliminated after round 2; Edgmon elected with 58.33% in the final round. (Alaska Division of Elections, official ranked-choice report, 2026-11-23).",
+      "result": "lost",
+      "winner": "Bryce Edgmon",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/RCV-SenS.pdf",
+      "raceCallSource": "Alaska Division of Elections, official ranked-choice report",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Third at 24.76% in Senate S. No majority; RCV pending and Edgmon leads."
     },
     {
       "pid": "heath_smith",
       "district": "C",
       "office": "Alaska State Senate (District C)",
-      "reason": "Trails Louise Stutes 39.35% to 48.14% in Senate C. No majority yet; RCV pending."
+      "reason": "Did not win; Louise B. Stutes won: Certified results: Stutes 7,426 (50.04%), Smith 5,505 (37.10%), Harris 1,772 (11.94%); no ranked-choice round needed. (Alaska Division of Elections, official (certified) results, 2026-11-23).",
+      "result": "lost",
+      "winner": "Louise B. Stutes",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/ElectionSummaryReportRPT.pdf",
+      "raceCallSource": "Alaska Division of Elections, official (certified) results",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Trails Louise Stutes 39.35% to 48.14% in Senate C. No majority yet; RCV pending."
     },
     {
       "pid": "carrie_harris",
       "district": "C",
       "office": "Alaska State Senate (District C)",
-      "reason": "Third with 11.64% in Senate C. Not a winner."
+      "reason": "Did not win; Louise B. Stutes won: Certified results: Harris 1,772 (11.94%), Stutes 7,426 (50.04%). (Alaska Division of Elections, official (certified) results, 2026-11-23).",
+      "result": "lost",
+      "winner": "Louise B. Stutes",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/ElectionSummaryReportRPT.pdf",
+      "raceCallSource": "Alaska Division of Elections, official (certified) results",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Third with 11.64% in Senate C. Not a winner."
     },
     {
       "pid": "ryan_berry",
       "district": "M",
       "office": "Alaska State Senate (District M)",
-      "reason": "Senate M is a four-way race: Tilton 33.43%, Berry 32.52%. No majority; Beacon says it hinges on RCV."
+      "reason": "Won: Berry elected in round 3, 6,309 (51.92%) to Tilton 5,842 (48.08%). (Alaska Division of Elections, official ranked-choice report, 2026-11-23). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/RCV-SenM.pdf",
+      "raceCallSource": "Alaska Division of Elections, official ranked-choice report",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Senate M is a four-way race: Tilton 33.43%, Berry 32.52%. No majority; Beacon says it hinges on RCV."
     },
     {
       "pid": "michael_bowles_ak",
       "district": "25",
       "office": "Alaska State House (District 25)",
-      "reason": "HD-25 is a three-way race with no majority: Johnson 36.14%, Bowles 32.46%, Merritt 31.11%. RCV pending."
+      "reason": "Did not win; DeLena M. Johnson won: Johnson elected in round 2, 3,579 (55.29%) to Bowles 2,894 (44.71%). (Alaska Division of Elections, official ranked-choice report, 2026-11-23).",
+      "result": "lost",
+      "winner": "DeLena M. Johnson",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/RCV-HD25.pdf",
+      "raceCallSource": "Alaska Division of Elections, official ranked-choice report",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "HD-25 is a three-way race with no majority: Johnson 36.14%, Bowles 32.46%, Merritt 31.11%. RCV pending."
     },
     {
       "pid": "steven_merritt",
       "district": "25",
       "office": "Alaska State House (District 25)",
-      "reason": "Third at 31.11% in HD-25. No majority; RCV pending."
+      "reason": "Did not win; DeLena M. Johnson won: Merritt eliminated after round 1; Johnson elected with 55.29%. (Alaska Division of Elections, official ranked-choice report, 2026-11-23).",
+      "result": "lost",
+      "winner": "DeLena M. Johnson",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/RCV-HD25.pdf",
+      "raceCallSource": "Alaska Division of Elections, official ranked-choice report",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Third at 31.11% in HD-25. No majority; RCV pending."
     },
     {
       "pid": "gerald_nelson",
       "district": "29",
       "office": "Alaska State House (District 29)",
-      "reason": "Leads HD-29 with 35.69% vs Menard's 33.70%. No majority; RCV tabulation still to come."
+      "reason": "Won: Nelson elected in round 3, 3,135 (50.03%) to Menard 3,131 (49.97%), a 4-vote certified margin; no recount request had been reported as of Nov 29 (deadline Nov 28). (Alaska Division of Elections, official ranked-choice report, 2026-11-23). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/RCV-HD29.pdf",
+      "raceCallSource": "Alaska Division of Elections, official ranked-choice report",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Leads HD-29 with 35.69% vs Menard's 33.70%. No majority; RCV tabulation still to come."
     },
     {
       "pid": "steve_menard",
       "district": "29",
       "office": "Alaska State House (District 29)",
-      "reason": "Second at 33.70% in HD-29. No majority; RCV pending."
+      "reason": "Did not win; Gerald \"Garret\" Nelson won: Menard lost the final round 3,131 (49.97%) to Nelson 3,135 (50.03%). (Alaska Division of Elections, official ranked-choice report, 2026-11-23).",
+      "result": "lost",
+      "winner": "Gerald \"Garret\" Nelson",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/RCV-HD29.pdf",
+      "raceCallSource": "Alaska Division of Elections, official ranked-choice report",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Second at 33.70% in HD-29. No majority; RCV pending."
     },
     {
       "pid": "doug_massie",
@@ -361,85 +442,181 @@
       "pid": "stephen_wright",
       "district": "28",
       "office": "Alaska State House (District 28)",
-      "reason": "Leads HD-28 with 37.44%. Beacon's RCV tabulation shows Elexie Moore ahead by six votes, so not called."
+      "reason": "Won: Wright elected in round 2, 2,869 (50.40%) to Moore 2,823 (49.60%). (Alaska Division of Elections, official ranked-choice report, 2026-11-23). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/RCV-HD28.pdf",
+      "raceCallSource": "Alaska Division of Elections, official ranked-choice report",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Leads HD-28 with 37.44%. Beacon's RCV tabulation shows Elexie Moore ahead by six votes, so not called."
     },
     {
       "pid": "kathleen_kennedy",
       "district": "28",
       "office": "Alaska State House (District 28)",
-      "reason": "Third at 26.94% in HD-28. Would be eliminated in the RCV runoff."
+      "reason": "Did not win; Stephen Wright won: Kennedy eliminated after round 1; Wright elected 2,869 to 2,823 over Moore. (Alaska Division of Elections, official ranked-choice report, 2026-11-23).",
+      "result": "lost",
+      "winner": "Stephen Wright",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/RCV-HD28.pdf",
+      "raceCallSource": "Alaska Division of Elections, official ranked-choice report",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Third at 26.94% in HD-28. Would be eliminated in the RCV runoff."
     },
     {
       "pid": "pepper_mcfarland",
       "district": "33",
       "office": "Alaska State House (District 33)",
-      "reason": "Second at 29.33% behind Prax (41.64%) in HD-33. No majority; RCV pending."
+      "reason": "Did not win; Glenn M. \"Mike\" Prax won: Prax elected in round 2, 3,926 (64.37%) to McFarland 2,173 (35.63%). (Alaska Division of Elections, official ranked-choice report, 2026-11-23).",
+      "result": "lost",
+      "winner": "Glenn M. \"Mike\" Prax",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/RCV-HD33.pdf",
+      "raceCallSource": "Alaska Division of Elections, official ranked-choice report",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Second at 29.33% behind Prax (41.64%) in HD-33. No majority; RCV pending."
     },
     {
       "pid": "evelynn_trefon",
       "district": "37",
       "office": "Alaska State House (District 37)",
-      "reason": "Leads HD-37 with only 37.97% in a four-way race. ADN notes rural RCV results are incomplete, so not called."
+      "reason": "Won: Trefon elected in round 3, 1,875 (58.76%) to Wilson 1,316 (41.24%). (Alaska Division of Elections, official ranked-choice report, 2026-11-23). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/RCV-HD37.pdf",
+      "raceCallSource": "Alaska Division of Elections, official ranked-choice report",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Leads HD-37 with only 37.97% in a four-way race. ADN notes rural RCV results are incomplete, so not called."
     },
     {
       "pid": "brenda_wilson",
       "district": "37",
       "office": "Alaska State House (District 37)",
-      "reason": "Second at 28.32% in HD-37. No majority; RCV pending."
+      "reason": "Did not win; Evelynn M. Trefon won: Wilson lost the final round 1,316 (41.24%) to Trefon 1,875 (58.76%). (Alaska Division of Elections, official ranked-choice report, 2026-11-23).",
+      "result": "lost",
+      "winner": "Evelynn M. Trefon",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/RCV-HD37.pdf",
+      "raceCallSource": "Alaska Division of Elections, official ranked-choice report",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Second at 28.32% in HD-37. No majority; RCV pending."
     },
     {
       "pid": "cj_mccormick",
       "district": "38",
       "office": "Alaska State House (District 38)",
-      "reason": "Second at 28.25% behind Nellie Jimmie (39.12%) in HD-38. No majority; RCV pending."
+      "reason": "Did not win; Nellie \"Unangiq\" Jimmie won: Jimmie elected in round 3, 1,775 (58.22%) to McCormick 1,274 (41.78%). (Alaska Division of Elections, official ranked-choice report, 2026-11-23).",
+      "result": "lost",
+      "winner": "Nellie \"Unangiq\" Jimmie",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/RCV-HD38.pdf",
+      "raceCallSource": "Alaska Division of Elections, official ranked-choice report",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Second at 28.25% behind Nellie Jimmie (39.12%) in HD-38. No majority; RCV pending."
     },
     {
       "pid": "tyler_ivanoff",
       "district": "39",
       "office": "Alaska State House (District 39)",
-      "reason": "Trails incumbent Neal Foster 34.95% to 48.23% in HD-39. Not a winner."
+      "reason": "Did not win; Neal W. \"Quannaq\" Foster won: Foster elected in round 2, 2,233 (58.73%) to Ivanoff 1,569 (41.27%). (Alaska Division of Elections, official ranked-choice report, 2026-11-23).",
+      "result": "lost",
+      "winner": "Neal W. \"Quannaq\" Foster",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/RCV-HD39.pdf",
+      "raceCallSource": "Alaska Division of Elections, official ranked-choice report",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Trails incumbent Neal Foster 34.95% to 48.23% in HD-39. Not a winner."
     },
     {
       "pid": "saima_chase",
       "district": "40",
       "office": "Alaska State House (District 40)",
-      "reason": "Lost HD-40 to Robyn Frier, 39.95% to 59.05%."
+      "reason": "Did not win; Robyn Niayuq Burke Frier won: Certified results: Frier 1,675 (59.65%), Chase 1,099 (39.14%). (Alaska Division of Elections, official (certified) results, 2026-11-23).",
+      "result": "lost",
+      "winner": "Robyn Niayuq Burke Frier",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/HD40.pdf",
+      "raceCallSource": "Alaska Division of Elections, official (certified) results",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Lost HD-40 to Robyn Frier, 39.95% to 59.05%."
     },
     {
       "pid": "gina_wall",
       "district": "24",
       "office": "Alaska State House (District 24)",
-      "reason": "Trails incumbent McCarty 49.23% to 49.49% (16 votes). Recount-range margin, not called."
+      "reason": "Did not win; Ken McCarty won: McCarty elected 3,768 (50.17%) to Wall 3,742 (49.83%); Wall conceded and will not seek a recount. (Alaska Division of Elections, official ranked-choice report (Wall's concession reported by the Alaska Story, Nov 29), 2026-11-23).",
+      "result": "lost",
+      "winner": "Ken McCarty",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/RCV-HD24.pdf",
+      "raceCallSource": "Alaska Division of Elections, official ranked-choice report (Wall's concession reported by the Alaska Story, Nov 29)",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Trails incumbent McCarty 49.23% to 49.49% (16 votes). Recount-range margin, not called."
     },
     {
       "pid": "jim_arlington",
       "district": "23",
       "office": "Alaska State House (District 23)",
-      "reason": "Second at 28.48% behind Jamie Allard (38.11%) in HD-23. Headed to an RCV runoff."
+      "reason": "Did not win; Jamie Allard won: Allard elected in round 3, 4,174 (54.06%) to Arlington 3,547 (45.94%). (Alaska Division of Elections, official ranked-choice report, 2026-11-23).",
+      "result": "lost",
+      "winner": "Jamie Allard",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/RCV-HD23.pdf",
+      "raceCallSource": "Alaska Division of Elections, official ranked-choice report",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Second at 28.48% behind Jamie Allard (38.11%) in HD-23. Headed to an RCV runoff."
     },
     {
       "pid": "crystal_jones",
       "district": "36",
       "office": "Alaska State House (District 36)",
-      "reason": "Lost HD-36 to incumbent Rebecca Schwanke, 40.90% to 58.39%."
+      "reason": "Did not win; Rebecca A. Schwanke won: Certified results: Schwanke 4,464 (57.94%), Jones 3,190 (41.41%). (Alaska Division of Elections, official (certified) results, 2026-11-23).",
+      "result": "lost",
+      "winner": "Rebecca A. Schwanke",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/ElectionSummaryReportRPT.pdf",
+      "raceCallSource": "Alaska Division of Elections, official (certified) results",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Lost HD-36 to incumbent Rebecca Schwanke, 40.90% to 58.39%."
     },
     {
       "pid": "jieun_mcdonald",
       "district": "12",
       "office": "Alaska State House (District 12)",
-      "reason": "Lost HD-12 to incumbent Calvin Schrage, 33.43% to 66.26%."
+      "reason": "Did not win; Calvin R. Schrage won: Certified results: Schrage 4,966 (68.87%), McDonald 2,222 (30.81%). (Alaska Division of Elections, official (certified) results, 2026-11-23).",
+      "result": "lost",
+      "winner": "Calvin R. Schrage",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/HD12.pdf",
+      "raceCallSource": "Alaska Division of Elections, official (certified) results",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Lost HD-12 to incumbent Calvin Schrage, 33.43% to 66.26%."
     },
     {
       "pid": "danni_hall",
       "district": "11",
       "office": "Alaska State House (District 11)",
-      "reason": "Trails incumbent Julie Coulombe 46.40% to 53.34% in HD-11. Not a winner."
+      "reason": "Did not win; Julie Coulombe won: Certified results: Coulombe 4,306 (50.66%), Hall 4,175 (49.12%). (Alaska Division of Elections, official (certified) results, 2026-11-23).",
+      "result": "lost",
+      "winner": "Julie Coulombe",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/HD11.pdf",
+      "raceCallSource": "Alaska Division of Elections, official (certified) results",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Trails incumbent Julie Coulombe 46.40% to 53.34% in HD-11. Not a winner."
     },
     {
       "pid": "aimee_moore",
       "district": "31",
       "office": "Alaska State House (District 31)",
-      "reason": "Lost HD-31 to Maxine Dibert, 36.31% to 58.54%."
+      "reason": "Did not win; Maxine L. Dibert won: Certified results: Dibert 3,300 (59.59%), Moore 1,950 (35.21%). (Alaska Division of Elections, official (certified) results, 2026-11-23).",
+      "result": "lost",
+      "winner": "Maxine L. Dibert",
+      "raceCall": "https://www.elections.alaska.gov/enr/26GENR/results/HD31.pdf",
+      "raceCallSource": "Alaska Division of Elections, official (certified) results",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Lost HD-31 to Maxine Dibert, 36.31% to 58.54%."
     },
     {
       "pid": "denny_wells",
@@ -457,25 +634,49 @@
       "pid": "paula_koch",
       "district": "4",
       "office": "Montana State House (District 4)",
-      "reason": "Shown winning on the Secretary of State results page with all precincts in (2,748 to 2,288), but no campaign issues page was reviewed in this pass; held for a later pass."
+      "reason": "Won: 'Democrat Paula Koch beat Republican Shaun Pandina'; all precincts counted, 2,797 to 2,335. (Montana Free Press, 2026-11-05). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://montanafreepress.org/2026/11/05/midterm-blue-wave-montana-legislature/",
+      "raceCallSource": "Montana Free Press",
+      "raceCallDate": "2026-11-05",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Shown winning on the Secretary of State results page with all precincts in (2,748 to 2,288), but no campaign issues page was reviewed in this pass; held for a later pass."
     },
     {
       "pid": "trevor_funseth",
       "district": "21",
       "office": "Montana State House (District 21)",
-      "reason": "Shown winning on the Secretary of State results page with all precincts in (2,510 to 1,798), but no campaign issues page was reviewed in this pass; held for a later pass."
+      "reason": "Won: Canvassed results, all precincts: Funseth 2,511 to Lela Graham 1,798 (58%-42%). (Montana Secretary of State results, after county canvasses, 2026-11-20). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://electionresults.mt.gov/resultsSW.aspx?type=HOUSE&map=DIST",
+      "raceCallSource": "Montana Secretary of State results, after county canvasses",
+      "raceCallDate": "2026-11-20",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Shown winning on the Secretary of State results page with all precincts in (2,510 to 1,798), but no campaign issues page was reviewed in this pass; held for a later pass."
     },
     {
       "pid": "justin_cleveland",
       "district": "17",
       "office": "Montana State House (District 17)",
-      "reason": "Shown winning on the Secretary of State results page with all precincts in (3,721 to 1,588), but no campaign issues page was reviewed in this pass; held for a later pass."
+      "reason": "Won: Canvassed results, all precincts: Cleveland 3,751 to Chris Bechtold 1,605 (70%-30%). (Montana Secretary of State results, after county canvasses, 2026-11-20). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://electionresults.mt.gov/resultsSW.aspx?type=HOUSE&map=DIST",
+      "raceCallSource": "Montana Secretary of State results, after county canvasses",
+      "raceCallDate": "2026-11-20",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Shown winning on the Secretary of State results page with all precincts in (3,721 to 1,588), but no campaign issues page was reviewed in this pass; held for a later pass."
     },
     {
       "pid": "steve_keller",
       "district": "20",
       "office": "Montana State House (District 20)",
-      "reason": "46-vote margin (1,986-1,940) over the incumbent is within recount range; MTFP cites SOS filings only, not a call."
+      "reason": "Won: Keller edged Rep. Melissa Nikolakakos; the county election administrator said the race cannot go to a recount. State results: 1,988 to 1,940. (The Electric (Great Falls); also Montana Free Press, 2026-11-06). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://theelectricgf.com/2026/11/06/voter-turnout-high-in-cascade-county-no-recounts-for-tight-races/",
+      "raceCallSource": "The Electric (Great Falls); also Montana Free Press",
+      "raceCallDate": "2026-11-06",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "46-vote margin (1,986-1,940) over the incumbent is within recount range; MTFP cites SOS filings only, not a call."
     },
     {
       "pid": "natalie_oneal",
@@ -511,7 +712,13 @@
       "pid": "finley_warden",
       "district": "13",
       "office": "Montana State House (District 13)",
-      "reason": "Shown winning on the Secretary of State results page (2,757 to 2,276), but no outlet call was found and no campaign issues page was reviewed in this pass."
+      "reason": "Won: Canvassed results, all precincts: Warden 2,780 to Dalton Bradford 2,308 (54.6%-45.4%). (Montana Secretary of State results, after county canvasses, 2026-11-20). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://electionresults.mt.gov/resultsSW.aspx?type=HOUSE&map=DIST",
+      "raceCallSource": "Montana Secretary of State results, after county canvasses",
+      "raceCallDate": "2026-11-20",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Shown winning on the Secretary of State results page (2,757 to 2,276), but no outlet call was found and no campaign issues page was reviewed in this pass."
     },
     {
       "pid": "kathleen_brudvig",
@@ -523,7 +730,13 @@
       "pid": "sonja_mentzer",
       "district": "11",
       "office": "South Dakota State House (District 11)",
-      "reason": "Leads HD11 by only ~43 votes (4,234 vs 4,190); Argus Leader lists race as possible recount."
+      "reason": "Won: Mentzer finished first; third-place Keri Weems, 129 votes behind the second seat, is not seeking a recount. (South Dakota Searchlight (after the Nov. 10 state canvass), 2026-11-12). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://www.yahoo.com/news/politics/articles/sioux-falls-democrat-seeks-recount-221121869.html",
+      "raceCallSource": "South Dakota Searchlight (after the Nov. 10 state canvass)",
+      "raceCallDate": "2026-11-12",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Leads HD11 by only ~43 votes (4,234 vs 4,190); Argus Leader lists race as possible recount."
     },
     {
       "pid": "stephanie_arne",
@@ -541,13 +754,25 @@
       "pid": "kari_koenders",
       "district": "12",
       "office": "South Dakota State Senate (District 12)",
-      "reason": "SD12 Senate margin ~132 votes (50.8-49.2%); Argus Leader lists it as a possible recount."
+      "reason": "Won: Beat Joe Zweifel by 134 votes; Zweifel does not intend to request a recount. (South Dakota Searchlight (after the Nov. 10 state canvass), 2026-11-12). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://www.yahoo.com/news/politics/articles/sioux-falls-democrat-seeks-recount-221121869.html",
+      "raceCallSource": "South Dakota Searchlight (after the Nov. 10 state canvass)",
+      "raceCallDate": "2026-11-12",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "SD12 Senate margin ~132 votes (50.8-49.2%); Argus Leader lists it as a possible recount."
     },
     {
       "pid": "megan_tschetter",
       "district": "9",
       "office": "South Dakota State House (District 9)",
-      "reason": "HD9 second seat lead ~157 votes over Potter; Argus Leader says likely to be recounted."
+      "reason": "Won: Won the second seat over Amanda Potter by 157 votes; Potter does not intend to request a recount. (South Dakota Searchlight (after the Nov. 10 state canvass), 2026-11-12). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://www.yahoo.com/news/politics/articles/sioux-falls-democrat-seeks-recount-221121869.html",
+      "raceCallSource": "South Dakota Searchlight (after the Nov. 10 state canvass)",
+      "raceCallDate": "2026-11-12",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "HD9 second seat lead ~157 votes over Potter; Argus Leader says likely to be recounted."
     },
     {
       "pid": "evangeline_bear",
@@ -583,19 +808,37 @@
       "pid": "jonathan_hescock",
       "district": "Addison-Rutland",
       "office": "Vermont State House (District Addison-Rutland)",
-      "reason": "VTDigger only says he 'appeared to' beat Rep. Jim Casey at midnight; no firm race call or margin found."
+      "reason": "Won: Listed as the Addison-Rutland winner, 1,220 to Rep. Jim Casey's 917. (Vermont Secretary of State, official winner listing, 2026-11-12). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://outside.vermont.gov/dept/sos/Elections_Division/election_info_resources/elections_results_data/2026_general_election_winner_listing.pdf",
+      "raceCallSource": "Vermont Secretary of State, official winner listing",
+      "raceCallDate": "2026-11-12",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "VTDigger only says he 'appeared to' beat Rep. Jim Casey at midnight; no firm race call or margin found."
     },
     {
       "pid": "mike_rice",
       "district": "Bennington-Rutland",
       "office": "Vermont State House (District Bennington-Rutland)",
-      "reason": "VTDigger only says incumbent Pinsonault 'appeared to be unseated' by Rice; no firm call or margin verified."
+      "reason": "Won: Listed as the Bennington-Rutland winner, 1,201 to Rep. Sandy Pinsonault's 1,053. (Vermont Secretary of State, official winner listing, 2026-11-12). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://outside.vermont.gov/dept/sos/Elections_Division/election_info_resources/elections_results_data/2026_general_election_winner_listing.pdf",
+      "raceCallSource": "Vermont Secretary of State, official winner listing",
+      "raceCallDate": "2026-11-12",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "VTDigger only says incumbent Pinsonault 'appeared to be unseated' by Rice; no firm call or margin verified."
     },
     {
       "pid": "sonya_spaulding",
       "district": "Washington-3",
       "office": "Vermont State House (District Washington-3)",
-      "reason": "Two-seat Washington-3 race; her finishing position was not confirmed with vote totals, so the win is not settled for this pass."
+      "reason": "Won: Listed as a Washington-3 winner, first with 1,722 votes; Rep. Michael Boutin third with 1,333. (Vermont Secretary of State, official winner listing, 2026-11-12). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://outside.vermont.gov/dept/sos/Elections_Division/election_info_resources/elections_results_data/2026_general_election_winner_listing.pdf",
+      "raceCallSource": "Vermont Secretary of State, official winner listing",
+      "raceCallDate": "2026-11-12",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Two-seat Washington-3 race; her finishing position was not confirmed with vote totals, so the win is not settled for this pass."
     },
     {
       "pid": "john_stroup",
@@ -619,25 +862,49 @@
       "pid": "ofa_matagi",
       "district": "43",
       "office": "Utah State House (District 43)",
-      "reason": "Leads Eliason 56-44 in unofficial counts but has not been called; no concession found; MultiState shows no winner recorded"
+      "reason": "Won: Certified: Matagi 8,458 to Rep. Eliason 7,021 (54.6%-45.4%). (Utah Board of Canvassers certification, reported by KSL, 2026-11-23). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://www.ksl.com/article/51647713/utah-board-votes-unanimously-to-certify-the-midterm-election-results",
+      "raceCallSource": "Utah Board of Canvassers certification, reported by KSL",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Leads Eliason 56-44 in unofficial counts but has not been called; no concession found; MultiState shows no winner recorded"
     },
     {
       "pid": "jess_birtcher",
       "district": "44",
       "office": "Utah State House (District 44)",
-      "reason": "Leads Teuscher 54-46 in unofficial counts but has not been called; no concession found; MultiState shows no winner recorded"
+      "reason": "Won: Rep. Teuscher conceded and congratulated Birtcher; certified 8,636 to 7,739. (Salt Lake Tribune, 2026-11-13). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://www.sltrib.com/news/politics/2026/11/13/utah-voters-oust-2-lawmakers/",
+      "raceCallSource": "Salt Lake Tribune",
+      "raceCallDate": "2026-11-13",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Leads Teuscher 54-46 in unofficial counts but has not been called; no concession found; MultiState shows no winner recorded"
     },
     {
       "pid": "blake_townsend",
       "district": "36",
       "office": "Utah State House (District 36)",
-      "reason": "Leads Dunnigan 54.7-45.3 in unofficial counts but has not been called; no concession found; MultiState shows no winner recorded"
+      "reason": "Won: 'Labor organizer defeats longtime Utah Republican lawmaker'; certified 7,702 to Rep. Dunnigan 6,638. (KSL, 2026-11-13). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://www.ksl.com/article/51645776/labor-organizer-defeats-longtime-utah-republican-lawmaker",
+      "raceCallSource": "KSL",
+      "raceCallDate": "2026-11-13",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Leads Dunnigan 54.7-45.3 in unofficial counts but has not been called; no concession found; MultiState shows no winner recorded"
     },
     {
       "pid": "zane_woolstenhulme",
       "district": "4",
       "office": "Utah State House (District 4)",
-      "reason": "Narrow 51.8-48.2 lead over Rep. Auxier with only about 45% reporting; KPCW calls it a narrow lead and it has not been called"
+      "reason": "Won: Certified: Woolstenhulme 10,006 (51.76%) to Rep. Tiara Auxier 9,326 (48.24%). (Utah state certification, reported by Utah News Dispatch, 2026-11-23). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://utahnewsdispatch.com/2026/11/23/utahs-2026-election-results-are-certified-solidifying-democrats-gains-in-the-legislature/",
+      "raceCallSource": "Utah state certification, reported by Utah News Dispatch",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Narrow 51.8-48.2 lead over Rep. Auxier with only about 45% reporting; KPCW calls it a narrow lead and it has not been called"
     },
     {
       "pid": "celeste_johnson",
@@ -661,7 +928,13 @@
       "pid": "jr_bird",
       "district": "67",
       "office": "Utah State House (District 67)",
-      "reason": "Shown as the open-seat winner only by a results tracker (MultiState); no outlet call or readable official results page was found on 2026-11-04, so the win is left out until a call is published."
+      "reason": "Won: Certified: Bird 9,297 to Carl Ingwell 3,077 (75%-25%). (Utah official election results (state canvass certified Nov. 23), 2026-11-23). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://electionresults.utah.gov/results/public/Utah/elections/General11032026",
+      "raceCallSource": "Utah official election results (state canvass certified Nov. 23)",
+      "raceCallDate": "2026-11-23",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Shown as the open-seat winner only by a results tracker (MultiState); no outlet call or readable official results page was found on 2026-11-04, so the win is left out until a call is published."
     }
   ]
 }

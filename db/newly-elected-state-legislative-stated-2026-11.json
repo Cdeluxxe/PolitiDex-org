@@ -16,7 +16,13 @@
     {
       "pid": "sherry_berecz",
       "seat": "mi-statehouse-28",
-      "reason": "Race call not confirmed: reports read on 2026-11-04 disagree on the outcome."
+      "reason": "Won: Berecz beat Rep. Jamie Thompson, 20,937 to 20,211 (724 votes). (Bridge Michigan (state canvassers certified Nov. 23), 2026-11-09). No stated positions are seeded for this member yet, so they stay outside this wave's set.",
+      "result": "won",
+      "raceCall": "https://bridgemi.com/michigan-politics/qa-michigans-next-house-speaker-wants-transformational-change/",
+      "raceCallSource": "Bridge Michigan (state canvassers certified Nov. 23)",
+      "raceCallDate": "2026-11-09",
+      "raceCallChecked": "2026-12-01",
+      "reasonBefore": "Race call not confirmed: reports read on 2026-11-04 disagree on the outcome."
     }
   ],
   "members": [
