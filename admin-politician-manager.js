@@ -12,12 +12,143 @@
     // ════════════════════════════════════════════════════════════
     // ADMIN: POLITICIAN MANAGER CONTROLLER
     //
-    // Reads from the global PROFILES object (the live mirror of the
-    // Firestore "politicians" collection loaded at page load) and writes
-    // changes straight back to Firestore. Kept independent of the bulk
-    // import flow so edits/deletes never go through the importer.
+    // Reads the FULL roster (the same ~8,000 politicians the System Summary
+    // counts, from /api/admin/politician-roster) with the Firestore
+    // "politicians" docs layered over it, and writes changes straight back to
+    // Firestore. Kept independent of the bulk import flow so edits/deletes
+    // never go through the importer.
     // ════════════════════════════════════════════════════════════
     (function () {
+      // ── Data source: the FULL roster, not the Firestore mirror ──────────
+      // Everything below reads `PROFILES`, and inside this controller that name
+      // is this LOCAL view, not the page-global Firestore mirror. The view is the
+      // full roster the System Summary counts (GET /api/admin/politician-roster,
+      // ~8,000 politicians) with every Firestore "politicians" doc layered over
+      // its roster row (curator edits win), plus any Firestore-only record the
+      // curator created. Writes still go to Firestore, and each write is copied
+      // into the global mirror (window.PROFILES) so the legacy Utah stats and the
+      // expansion tool keep seeing exactly what they saw before.
+      var PROFILES = {};
+      var PM_ROSTER_API = '/api/admin/politician-roster';
+      var _pmBase = {};        // id -> roster row (never mutated)
+      var _pmRosterTotal = null;
+      var _pmRosterState = 'idle'; // 'idle' | 'loading' | 'ready' | 'error'
+      var _pmRosterError = '';
+      var _pmSrcRef = {};      // id -> the global Firestore object last merged in
+      var PM_LIST_CAP = 500;   // rows painted at once; counts always cover every match
+
+      function _pmGlobal() { return (typeof window.PROFILES === 'object' && window.PROFILES) ? window.PROFILES : null; }
+      function _pmCopy(o) { var c = {}; for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) c[k] = o[k]; } return c; }
+      function _pmMergeRow(id, fs) {
+        var row = _pmBase[id] ? _pmCopy(_pmBase[id]) : {};
+        if (fs) { for (var k in fs) { if (Object.prototype.hasOwnProperty.call(fs, k)) row[k] = fs[k]; } }
+        return row;
+      }
+      // Bring the local view up to date with the global Firestore mirror: new or
+      // replaced docs are merged over their roster row, removed docs fall back to
+      // the roster row (or leave, if they were Firestore-only). Cheap: one pass
+      // over the few hundred Firestore ids, comparing object identity.
+      function _pmSync() {
+        var g = _pmGlobal() || {};
+        var id;
+        for (id in _pmSrcRef) {
+          if (!Object.prototype.hasOwnProperty.call(_pmSrcRef, id)) continue;
+          if (!Object.prototype.hasOwnProperty.call(g, id)) {
+            delete _pmSrcRef[id];
+            if (_pmBase[id]) PROFILES[id] = _pmCopy(_pmBase[id]); else delete PROFILES[id];
+          }
+        }
+        for (id in g) {
+          if (!Object.prototype.hasOwnProperty.call(g, id)) continue;
+          if (_pmSrcRef[id] !== g[id] || !PROFILES[id]) { PROFILES[id] = _pmMergeRow(id, g[id]); _pmSrcRef[id] = g[id]; }
+        }
+      }
+      // Copy a just-written local record into the global Firestore mirror (or
+      // drop it from the mirror after a delete) and keep the bookkeeping in step.
+      function _pmMirror(id, removed) {
+        var g = _pmGlobal();
+        if (removed) {
+          if (g) delete g[id];
+          delete _pmSrcRef[id];
+          if (_pmBase[id]) PROFILES[id] = _pmCopy(_pmBase[id]); else delete PROFILES[id];
+          return;
+        }
+        if (!PROFILES[id]) return;
+        if (g) g[id] = PROFILES[id];
+        _pmSrcRef[id] = PROFILES[id];
+      }
+      // Is there a Firestore doc behind this id? (Roster-only rows have none, so
+      // a partial `update` would fail; those writes use a full `set` instead.)
+      function _pmInFirestore(id) { var g = _pmGlobal(); return !!(g && Object.prototype.hasOwnProperty.call(g, id)); }
+
+      function _pmApplyRoster(body) {
+        var list = (body && Array.isArray(body.politicians)) ? body.politicians : [];
+        var next = {};
+        list.forEach(function (r) {
+          if (!r || !r.id) return;
+          // Only the profile fields: rotation metadata (tier rank, board,
+          // stances flags) is not part of a politician record and must not be
+          // written into Firestore when a roster row is first edited.
+          var row = {};
+          ['name', 'office', 'state', 'party'].forEach(function (k) { if (r[k] != null && r[k] !== '') row[k] = r[k]; });
+          next[r.id] = row;
+        });
+        _pmBase = next;
+        _pmRosterTotal = (body && isFinite(Number(body.total))) ? Number(body.total) : Object.keys(next).length;
+        for (var k2 in PROFILES) { if (Object.prototype.hasOwnProperty.call(PROFILES, k2)) delete PROFILES[k2]; }
+        _pmSrcRef = {};
+        for (var id in next) { if (Object.prototype.hasOwnProperty.call(next, id)) PROFILES[id] = _pmCopy(next[id]); }
+        _pmSync();
+      }
+
+      var _pmRosterPromise = null;
+      function _pmLoadRoster(force) {
+        if (_pmRosterPromise && !force) return _pmRosterPromise;
+        var user = (typeof auth !== 'undefined' && auth) ? auth.currentUser : null;
+        if (!user || typeof user.getIdToken !== 'function' || typeof fetch !== 'function') {
+          // Not signed in yet: stay 'idle' so the next render tries again.
+          _pmRosterState = 'idle';
+          _pmRosterError = 'Sign in as the curator to load the roster.';
+          return Promise.resolve(null);
+        }
+        _pmRosterState = 'loading';
+        _pmRosterPromise = Promise.resolve(user.getIdToken()).then(function (token) {
+          return fetch(PM_ROSTER_API, { headers: { authorization: 'Bearer ' + token }, cache: 'no-store' });
+        }).then(function (res) {
+          if (!res.ok) throw new Error('roster request failed (HTTP ' + res.status + ')');
+          return res.json();
+        }).then(function (body) {
+          _pmApplyRoster(body);
+          _pmRosterState = 'ready';
+          _pmRosterError = '';
+          if (typeof window.pmRenderList === 'function') window.pmRenderList();
+          return body;
+        }).catch(function (e) {
+          _pmRosterState = 'error';
+          _pmRosterError = (e && e.message) ? e.message : 'roster unavailable';
+          _pmRosterPromise = null;
+          try { console.warn('Politician Manager roster load failed:', e); } catch (e2) {}
+          if (typeof window.pmRenderList === 'function') window.pmRenderList();
+          return null;
+        });
+        return _pmRosterPromise;
+      }
+      window.pmLoadRoster = function () { return _pmLoadRoster(true); };
+
+      // The Firestore mirror fills asynchronously (firebase-boot.js) and fires
+      // no event, so for the first minute repaint whenever its size changes —
+      // that way curator edits appear over the roster without a manual Reload.
+      (function () {
+        var lastN = -1, ticks = 0;
+        var timer = setInterval(function () {
+          var g = _pmGlobal();
+          var n = g ? Object.keys(g).length : 0;
+          if (n !== lastN && lastN !== -1 && typeof window.pmRenderList === 'function') window.pmRenderList();
+          lastN = n;
+          if (++ticks >= 30) clearInterval(timer);
+        }, 2000);
+      })();
+
       var _pmSelectedId = null;
       var _pmMode = 'view';     // 'view' | 'edit' | 'create'
       var _pmDupOnly = false;   // "Find Duplicates" view toggle
@@ -425,6 +556,7 @@
       function _pmPersist(id, merged, okMsg, after) {
         return db.collection('politicians').doc(id).set(merged).then(function () {
           PROFILES[id] = merged;
+          _pmMirror(id);
           if (typeof CMP_DATA !== 'undefined') { CMP_DATA[id] = merged; }
           // The just-saved object is the complete document — mark it full so the
           // medium/full modals render it directly instead of lazy re-fetching.
@@ -1014,11 +1146,13 @@
           if (idx >= chunks.length) { finish(); return; }
           var batch = db.batch();
           chunks[idx].forEach(function (item) {
-            batch.update(db.collection('politicians').doc(item.id), { district: item.to, updatedAt: stamp });
+            var ref = db.collection('politicians').doc(item.id);
+            if (_pmInFirestore(item.id)) batch.update(ref, { district: item.to, updatedAt: stamp });
+            else { var fullDoc = _pmCopy(PROFILES[item.id] || {}); fullDoc.district = item.to; fullDoc.updatedAt = stamp; batch.set(ref, fullDoc); }
           });
           batch.commit().then(function () {
             chunks[idx].forEach(function (item) {
-              if (PROFILES[item.id]) { PROFILES[item.id].district = item.to; PROFILES[item.id].updatedAt = stamp; }
+              if (PROFILES[item.id]) { PROFILES[item.id].district = item.to; PROFILES[item.id].updatedAt = stamp; _pmMirror(item.id); }
               if (typeof CMP_DATA !== 'undefined' && CMP_DATA[item.id]) { CMP_DATA[item.id].district = item.to; }
               written++;
             });
@@ -1576,17 +1710,20 @@
           if (idx >= chunks.length) { finish(); return; }
           var batch = db.batch();
           chunks[idx].forEach(function (it) {
-            batch.update(db.collection('politicians').doc(it.id), {
+            var ref = db.collection('politicians').doc(it.id);
+            var upd = {
               district: 'District ' + it.num,
               districtSource: 'bulk-manual',
               districtAssignedAt: stamp,
               updatedAt: stamp
-            });
+            };
+            if (_pmInFirestore(it.id)) batch.update(ref, upd);
+            else { var fullDoc = _pmCopy(PROFILES[it.id] || {}); for (var uk in upd) fullDoc[uk] = upd[uk]; batch.set(ref, fullDoc); }
           });
           batch.commit().then(function () {
             chunks[idx].forEach(function (it) {
               var patch = { district: 'District ' + it.num, districtSource: 'bulk-manual', districtAssignedAt: stamp, updatedAt: stamp };
-              if (PROFILES[it.id]) { for (var k in patch) PROFILES[it.id][k] = patch[k]; }
+              if (PROFILES[it.id]) { for (var k in patch) PROFILES[it.id][k] = patch[k]; _pmMirror(it.id); }
               if (typeof CMP_DATA !== 'undefined' && CMP_DATA[it.id]) { CMP_DATA[it.id].district = patch.district; }
               if (_pmBulkState && _pmBulkState.recs[it.id]) delete _pmBulkState.recs[it.id];
               written++;
@@ -1655,6 +1792,8 @@
         var emptyEl = document.getElementById('pm-list-empty');
         if (!listEl) return;
 
+        if (_pmRosterState === 'idle') _pmLoadRoster();
+        _pmSync();
         var all = _pmAll();
         var fullCount = 0, stubCount = 0;
         all.forEach(function (row) { _pmIsStub(row.p) ? stubCount++ : fullCount++; });
@@ -1664,7 +1803,19 @@
         var fEl = document.getElementById('pm-count-full');
         var sEl = document.getElementById('pm-count-stub');
         var dEl = document.getElementById('pm-count-dupe');
-        if (totalEl) totalEl.textContent = all.length;
+        // Total is the full roster's count (the same figure as the System
+        // Summary), plus any curator-created record that is not on it yet.
+        var extra = 0;
+        for (var ai = 0; ai < all.length; ai++) { if (!_pmBase[all[ai].id]) extra++; }
+        if (totalEl) {
+          totalEl.textContent = _pmRosterTotal == null ? all.length.toLocaleString('en-US') : (_pmRosterTotal + extra).toLocaleString('en-US');
+          totalEl.title = _pmRosterTotal == null ? 'Roster not loaded yet' : (_pmRosterTotal.toLocaleString('en-US') + ' on the full roster' + (extra ? ' + ' + extra + ' curator-added' : ''));
+        }
+        var srcEl = document.getElementById('pm-count-source');
+        if (srcEl) {
+          srcEl.textContent = _pmRosterState === 'ready' ? 'full roster' + (extra ? ' + ' + extra + ' curator-added' : '')
+            : (_pmRosterState === 'loading' ? 'loading roster…' : (_pmRosterState === 'error' ? 'roster unavailable — Firestore only' : 'roster not loaded'));
+        }
         if (fEl) fEl.textContent = fullCount;
         if (sEl) sEl.textContent = stubCount;
         if (dEl) dEl.textContent = dup.count;
@@ -1715,10 +1866,11 @@
         }
 
         var shownEl = document.getElementById('pm-count-shown');
-        if (shownEl) shownEl.textContent = rows.length;
+        if (shownEl) shownEl.textContent = rows.length.toLocaleString('en-US');
 
         if (all.length === 0) {
-          listEl.innerHTML = '<div class="text-center text-steel-400 font-body text-sm py-10">Database not loaded yet. Click <strong>Reload</strong> to fetch politicians.</div>';
+          listEl.innerHTML = '<div class="text-center text-steel-400 font-body text-sm py-10">' +
+            (_pmRosterState === 'loading' ? 'Loading the full roster…' : 'Roster not loaded yet' + (_pmRosterError ? ' (' + _pmEsc(_pmRosterError) + ')' : '') + '. Click <strong>Reload</strong> to fetch politicians.') + '</div>';
           if (emptyEl) emptyEl.classList.add('hidden');
           return;
         }
@@ -1735,7 +1887,20 @@
         }
         if (emptyEl) emptyEl.classList.add('hidden');
 
-        listEl.innerHTML = rows.map(function (row) {
+        // ~8,000 rows is too many buttons to paint per keystroke: paint the
+        // first PM_LIST_CAP (always including the open record) and say so.
+        var painted = rows;
+        if (rows.length > PM_LIST_CAP) {
+          painted = rows.slice(0, PM_LIST_CAP);
+          if (_pmSelectedId && painted.every(function (r) { return r.id !== _pmSelectedId; })) {
+            var sel = rows.filter(function (r) { return r.id === _pmSelectedId; })[0];
+            if (sel) painted = [sel].concat(painted.slice(0, PM_LIST_CAP - 1));
+          }
+        }
+        var moreNote = rows.length > painted.length
+          ? '<div id="pm-list-more" class="text-center text-steel-400 font-body text-xs py-3">Showing the first ' + painted.length.toLocaleString('en-US') + ' of ' + rows.length.toLocaleString('en-US') + ' matches — search or filter to narrow the list.</div>'
+          : '';
+        listEl.innerHTML = painted.map(function (row) {
           var p = row.p;
           var icon = p.icon || '🏛';
           var sub = [p.office || '', p.state || ''].filter(Boolean).join(' · ') || '—';
@@ -1759,7 +1924,7 @@
               _pmStatusBadge(p) +
               _pmQReviewBadge(p) +
             '</button>';
-        }).join('');
+        }).join('') + moreNote;
       };
 
       // Find-Duplicates toggle: flips the list into a duplicates-only view and
@@ -2657,6 +2822,7 @@
         batch.commit().then(function () {
           planned.forEach(function (item) {
             PROFILES[item.id] = item.doc;
+            _pmMirror(item.id);
             if (typeof CMP_DATA !== 'undefined') { CMP_DATA[item.id] = item.doc; }
           });
           if (typeof _populateDirData === 'function') { _populateDirData(); }
@@ -2846,10 +3012,12 @@
         var p = (typeof PROFILES === 'object' && PROFILES && PROFILES[id]) ? PROFILES[id] : {};
         var label = p.name || id;
         db.collection('politicians').doc(id).delete().then(function () {
-          if (typeof PROFILES === 'object' && PROFILES) { delete PROFILES[id]; }
+          // Removes the Firestore doc. A roster politician stays on the roster
+          // (the roster is not Firestore) and falls back to its roster row.
+          _pmMirror(id, true);
           if (typeof CMP_DATA !== 'undefined') { delete CMP_DATA[id]; }
           if (typeof _populateDirData === 'function') { _populateDirData(); }
-          if (_pmSelectedId === id) {
+          if (_pmSelectedId === id && !PROFILES[id]) {
             _pmSetDirty(false);
             _pmSelectedId = null;
             _pmMode = 'view';
@@ -2858,9 +3026,10 @@
             if (editor) editor.classList.add('hidden');
             if (emptyEl) emptyEl.classList.remove('hidden');
           }
+          else if (_pmSelectedId === id) { _pmSetDirty(false); _pmShow(id); }
           window.pmRenderList();
           if (typeof window._showToast === 'function') {
-            window._showToast('Deleted ' + label);
+            window._showToast((_pmBase[id] ? 'Removed saved edits for ' : 'Deleted ') + label);
           }
         }).catch(function (error) {
           console.error('Politician Manager delete failed:', error);
@@ -2873,23 +3042,31 @@
         _pmSetDirty(false);
         var lbl = document.getElementById('pm-reload-label');
         if (lbl) lbl.textContent = 'Loading…';
+        // Refresh the global Firestore mirror in place (as before), then the
+        // roster, then rebuild this controller's view from both.
         db.collection('politicians').get().then(function (qs) {
-          if (typeof PROFILES === 'object' && PROFILES) {
-            Object.keys(PROFILES).forEach(function (k) { delete PROFILES[k]; });
+          var g = _pmGlobal();
+          if (g) {
+            Object.keys(g).forEach(function (k) { delete g[k]; });
             if (window._pdxFullIds) window._pdxFullIds.clear();
             qs.forEach(function (doc) {
-              PROFILES[doc.id] = doc.data();
+              g[doc.id] = doc.data();
               if (typeof CMP_DATA !== 'undefined') { CMP_DATA[doc.id] = doc.data(); }
               if (window._pdxFullIds) window._pdxFullIds.add(doc.id);
             });
           }
+          return _pmLoadRoster(true).then(function () { return qs; });
+        }).then(function (qs) {
+          _pmSync();
           window.pmRenderList();
           if (_pmSelectedId && PROFILES[_pmSelectedId]) {
             _pmShow(_pmSelectedId);
           }
           if (lbl) lbl.textContent = 'Reload';
           if (typeof window._showToast === 'function') {
-            window._showToast('Reloaded ' + qs.size + ' politicians');
+            window._showToast(_pmRosterState === 'ready'
+              ? 'Reloaded ' + Object.keys(PROFILES).length.toLocaleString('en-US') + ' politicians'
+              : 'Reloaded Firestore edits — roster unavailable');
           }
         }).catch(function (error) {
           console.error('Politician Manager reload failed:', error);
