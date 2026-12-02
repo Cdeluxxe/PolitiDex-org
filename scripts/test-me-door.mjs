@@ -106,7 +106,7 @@ function bootDoor(pathname) {
 ok(read("my-stances.html").includes('<script async src="/me-door.js"></script>'), "shells: my-stances.html loads me-door.js async");
 ok(/door\.src = '\/me-door\.js'/.test(read("shell-account-chip.js")), "shells: shell-account-chip.js brings the door to every shell and board that wears it");
 ok(/meDoor\.src = '\/me-door\.js'/.test(read("compare-hub.js")), "shells: compare-hub.js brings the door to the front page beside its chip");
-ok(/'\/me-door\.js'/.test((read("sw.js").match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || ""), "sw: me-door.js is precached");
+ok(!/'\/me-door\.js'/.test((read("sw.js").match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || ""), "sw: me-door.js is runtime-cached, not on the v622 gateway-only precache");
 
 // ── 3 · the SDK is behind the desk ─────────────────────────────────────────────
 // Deferred scripts run after the parse; plain scripts at the end of <body> run

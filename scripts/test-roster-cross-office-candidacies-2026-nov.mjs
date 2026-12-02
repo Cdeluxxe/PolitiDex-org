@@ -287,7 +287,7 @@ section("6 · boards byte-identical; no migration; the shell moved");
   const v = (s) => +((String(s).match(/const CACHE_VERSION = 'v(\d+)'/) || [])[1] || 0);
   const headSw = HEAD("sw.js");
   if (headSw && BEFORE) eq(v(R("sw.js")), v(headSw) + 1, "cmp-data.js is precached and changed, so the shell moved one version");
-  ok(/^  '\/cmp-data\.js',$/m.test(R("sw.js")), "cmp-data.js is on the precache");
+  ok(!/^  '\/cmp-data\.js',$/m.test(R("sw.js")), "cmp-data.js is runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS");
   if (headSw) eq((R("sw.js").match(/^  '\/[^']*',$/gm) || []).sort().join("\n"), (headSw.match(/^  '\/[^']*',$/gm) || []).sort().join("\n"), "the precache list is unchanged");
 }
 

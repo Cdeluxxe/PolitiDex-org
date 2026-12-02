@@ -100,7 +100,7 @@ const gens = ["a.mjs", "b.mjs", "c.mjs"].map((script) => ({ script }));
 // 6. summary
 {
   const pre = precachedPaths();
-  ok(pre.has("index.html") && pre.size > 50, "sw.js SHELL_ASSETS read (index.html among them)");
+  ok(pre.has("index.html") && pre.size >= 4, "sw.js SHELL_ASSETS read (index.html among them; v622 gateway-only precache)");
   const anyPre = [...pre].find((f) => f.endsWith(".js"));
   const md = summaryMarkdown({ fix: true, stale: ["gen-x.mjs"], errors: [], converged: true }, { changed: ["db/x.json", anyPre], precached: pre });
   ok(md.includes("`scripts/gen-x.mjs`") && md.includes("`db/x.json`"), "summary lists stale generators and changed files");

@@ -246,8 +246,9 @@ section("1 · One desk, mounted where Door 1 already starts, shipped whole");
   // sw.js's own precache comment warns against splitting a feature's JS from its
   // CSS. Both, behind a version that moved, or a returning device paints the
   // two-region desk as one unstyled column.
-  has(SW, "'/door1-workspace.js'", "the desk script is not precached");
-  has(SW, "'/door1-workspace.css'", "the desk stylesheet is not precached");
+  const shellList = (/const SHELL_ASSETS = \[([\s\S]*?)\n\];/.exec(SW) || [, ""])[1];
+  ok(!shellList.includes("'/door1-workspace.js'"), "the desk script is runtime-cached, not on the v622 gateway-only precache");
+  ok(!shellList.includes("'/door1-workspace.css'"), "the desk stylesheet is runtime-cached, not on the v622 gateway-only precache");
   const ver = /const CACHE_VERSION = 'v(\d+)';/.exec(SW);
   ok(ver && Number(ver[1]) >= 105,
     `CACHE_VERSION did not move past v104 for the new pair (found ${ver ? ver[0] : "nothing"})`);

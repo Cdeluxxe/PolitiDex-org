@@ -860,8 +860,8 @@ ok(!/\$\s?\d/.test(CARD.replace(/\$\{[^}]*\}/g, "")), "the donate card now publi
 const ver = /const CACHE_VERSION = 'v(\d+)';/.exec(SW);
 must(ver, "sw.js no longer declares CACHE_VERSION in the expected form");
 ok(Number(ver[1]) > 178, `CACHE_VERSION is still v${ver[1]} — index.html, person-file.js and a shell nav file all changed`);
-has(SW, "'/support-route.js'", "support-route.js is not in the precache list");
-has(SW, "'/support-route.css'", "support-route.css is not in the precache list");
+ok(!SW.includes("'/support-route.js'"), "support-route.js is runtime-cached, not on the v622 gateway-only precache");
+ok(!SW.includes("'/support-route.css'"), "support-route.css is runtime-cached, not on the v622 gateway-only precache");
 // And index.html loads both, non-blocking.
 has(INDEX, 'href="/support-route.css" media="print"', "support-route.css is not loaded with the non-blocking media swap");
 has(INDEX, '<script defer src="/support-route.js"></script>', "support-route.js is not deferred");

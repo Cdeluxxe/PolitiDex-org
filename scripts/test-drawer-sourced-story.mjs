@@ -323,7 +323,7 @@ for (const [page, vocab] of [["index.html", "alignment-tool.js"], ["person.html"
   ok(!/Campaign position:/.test(cs), "consistency.js still carries \u201cCampaign position:\u201d");
   ok(/v542 - [\s\S]*?MIGRATION COST: none/.test(sw), "the shell's v542 note is missing or does not say no migration");
   ok(Number((sw.match(/const CACHE_VERSION = 'v(\d+)'/) || [])[1]) >= 542, "the shell did not move for the Stated: chip");
-  ok(sw.includes("  '/consistency.js',\n"), "consistency.js is not precached");
+  ok(!sw.includes("  '/consistency.js',\n"), "consistency.js is runtime-cached, not on the v622 gateway-only precache");
 }
 
 if (failures.length) {

@@ -188,7 +188,7 @@ const added = (diff || "").split("\n").filter((l) => l.startsWith("+") && !l.sta
 ok(!added.some((l) => /bill-pages|billPage|PDXBillPages|\/bill\//.test(l)),
   "consistency.js (the drawer) gained no bill-page logic");
 const SW = R("sw.js");
-ok(SW.includes("FRESH_FIRST.add('/bill-pages.js');") && SW.includes("  '/bill-pages.js',\n"), "the service worker fetches the list network-first and still precaches it for offline");
+ok(SW.includes("FRESH_FIRST.add('/bill-pages.js');") && !SW.includes("  '/bill-pages.js',\n"), "the service worker fetches the list network-first and keeps it in the runtime bucket for offline (not on the v622 gateway-only precache)");
 
 rmSync(dir, { recursive: true, force: true });
 if (failures.length) {

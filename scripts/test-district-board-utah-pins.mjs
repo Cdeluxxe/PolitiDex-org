@@ -318,7 +318,7 @@ section("7 · shipped");
   const copy = `${B.COPY.utPinsLabel} ${B.COPY.utPinEmpty} ${B.UTAH_PINS.map((p) => p.label).join(" ")}`;
   ok(!EQ.test(copy), "the pin copy carries no equity language");
   ok(!EQ.test(render(SEAT).replace(/<[^>]+>/g, " ")), "the rendered band carries no equity language");
-  ok(/'\/district-board\.js',/.test(SW) && /'\/district-board\.css',/.test(SW), "both board files are precached");
+  ok(!/'\/district-board\.js',/.test(SW) && !/'\/district-board\.css',/.test(SW), "both board files are runtime-cached, not on the v622 gateway-only precache");
   ok(/\.pdxdb-utpins \{/.test(R("district-board.css")), "the stylesheet lays out the pin row");
   const v = (src) => +((/CACHE_VERSION = 'v(\d+)'/.exec(src || "") || [])[1] || 0);
   const head = HEAD("sw.js");

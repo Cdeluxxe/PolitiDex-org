@@ -330,7 +330,7 @@ const LBL = (k) => String(IM[k].label).replace(/^[^A-Za-z0-9]+/, "").trim();
     ok(R(page).includes('<script defer src="/related-issues.js"></script>'), `${page} loads related-issues.js`);
   }
   const sw = R("sw.js");
-  ok(sw.includes("'/related-issues.js',"), "related-issues.js is precached");
+  ok(!sw.includes("'/related-issues.js',"), "related-issues.js is runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS");
   const v = Number((sw.match(/const CACHE_VERSION = 'v(\d+)'/) || [])[1]);
   ok(v >= 504, "shell version bumped for the map");
   const mod = R("related-issues.js");

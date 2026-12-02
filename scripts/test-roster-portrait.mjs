@@ -276,7 +276,7 @@ section("7 · the documents load the reader");
   has(R("index.html"), '<script src="/ballot-breakdown.js"></script>', "index.html: the card's resolver is on the page");
 }
 no(R("person.html"), 'src="/browse-photos.js"', "person.html loads no photo table");
-has(R("sw.js"), "'/roster-portrait.js',", "the reader is precached");
+ok(R("sw.js").indexOf("'/roster-portrait.js',") < 0, "the reader is runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS");
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("8 · a campaign or Facebook face carries its one line, an official face carries none");

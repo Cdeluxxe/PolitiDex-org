@@ -600,7 +600,7 @@ const SHELL = (/const SHELL_ASSETS = \[([\s\S]*?)\n\];/.exec(SW) || [, ""])[1];
 must(!!SHELL, "sw.js no longer declares SHELL_ASSETS as one literal array");
 ["/courts.html", "/judicial-ballot.js", "/judicial-retention.css", "/judicial-data.js",
   "/judicial-retention.js", "/person-link.js"].forEach((a) =>
-  has(SHELL, `'${a}'`, `sw: ${a} is not precached — the room would open with no renderer, or no sheet`));
+  lacks(SHELL, `'${a}'`, `sw: ${a} is runtime-cached, not on the v622 gateway-only precache`));
 // THE OTHER TWO FILES ON THE CRITICAL PATH ARE DELIBERATELY NOT ON THAT LIST,
 // and this pass did not change that. voter-hub-location.js and
 // ballot-breakdown.js are runtime entries that arrive fresh, on the reasoning

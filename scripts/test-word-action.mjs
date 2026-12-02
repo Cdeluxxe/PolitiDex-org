@@ -694,9 +694,11 @@ const voteNarration = (issueKey, extra = {}) => ({
   must(tagPC !== -1, 'index.html no longer loads profile-connect.js with a deferred script tag');
   ok(tagWA < tagPC,
     'profile-connect.js is loaded before the model it renders rows from');
-  ok(/'\/word-action\.js'/.test(SW) && /'\/word-action\.css'/.test(SW),
-    'the service worker does not precache the Word vs Action layer, so a repeat visitor can open a\n' +
-    '    profile whose primary section is missing');
+  {
+    const shellList = (/const SHELL_ASSETS = \[([\s\S]*?)\n\];/.exec(SW) || [, ''])[1];
+    ok(!/'\/word-action\.js'/.test(shellList) && !/'\/word-action\.css'/.test(shellList),
+      'the Word vs Action layer is runtime-cached, not on the v622 gateway-only precache');
+  }
   const ver = /CACHE_VERSION = 'v(\d+)'/.exec(SW);
   must(ver, 'sw.js no longer declares CACHE_VERSION');
   ok(Number(ver[1]) >= 42,

@@ -545,7 +545,7 @@ const FIX = {
   const toml = R("netlify.toml").split("\n").filter((l) => !/^\s*#/.test(l)).join("\n");
   ok(!/my-stances\.js|your-file\.js|stance-sides\.js/.test(toml), "a stance script got its own route");
   const sw = R("sw.js");
-  for (const f of ["/stance-sides.js", "/my-stances.js"]) ok(sw.includes(`  '${f}',\n`), `${f} is not precached`);
+  for (const f of ["/stance-sides.js", "/my-stances.js"]) ok(!sw.includes(`  '${f}',\n`), `${f} is runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS`);
   // your-file.js stays out of the precache on purpose (a stale copy beside a fresh shell paints an overlay).
   ok(!sw.includes("  '/your-file.js',\n"), "/your-file.js was added to the precache");
   ok(/v522 - [\s\S]*?MIGRATION COST: none/.test(sw), "the shell's v522 note does not say no migration");
@@ -775,7 +775,7 @@ const FIX = {
     ok(R(page).includes('<script defer src="/related-issues.js"></script>'), `${page} loads related-issues.js`);
   }
   const sw = R("sw.js");
-  ok(sw.includes("'/related-issues.js',") && sw.includes("'/consistency.js',"), "drawer scripts are precached");
+  ok(!sw.includes("'/related-issues.js',") && !sw.includes("'/consistency.js',"), "drawer scripts are runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS");
   const v = Number((sw.match(/const CACHE_VERSION = 'v(\d+)'/) || [])[1]);
   ok(v >= 511, "shell version bumped for one line per related issue");
   ok(/\.pdxri-dir, \.pdxri-rec, \.pdxri-tally \{ white-space: nowrap; \}/.test(R("person-file.css")) &&

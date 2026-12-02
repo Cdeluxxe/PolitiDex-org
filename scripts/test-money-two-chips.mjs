@@ -1051,7 +1051,7 @@ console.log(`   two chips: ${SEED_IDS.length} filings · ${Object.keys(ROSTER).l
   // module would put every profile's second pill in its empty state for the
   // wrong reason — and the reason is the entire content of that pill.
   const SW = R("sw.js");
-  has(SW, "'/pdx-finance.js'", "the service worker precaches the disclosure module");
+  ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes("'/pdx-finance.js'"), "the disclosure module is runtime-cached, not on the v622 gateway-only precache");
   const ver = (SW.match(/const CACHE_VERSION = '([^']+)'/) || [])[1];
   ok(ver && ver !== "v219", `the cache version moved past v219 for the new shell file (${ver})`);
   has(SW, `// ${ver} -`, "…and the changelog above the constant has an entry for it");

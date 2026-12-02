@@ -329,10 +329,9 @@ section("1 · One surface, served at its own address, shipped whole");
   ok(/Set where you vote/.test(band), "the ballot band never offers to set a location");
   ok(!/mypolToggleAnimated|_pdxPartyChip|pdx-party|Word vs Action/.test(band),
     "the ballot band grew a pick control, a party chip or a record read — it is a door, not a desk");
-  // The precache comment in sw.js warns against splitting a feature's JS from its
-  // CSS. Both, or the first offline visit paints an unstyled rail.
-  has(SW, "'/ballot-workspace.js'", "the workspace script is not precached");
-  has(SW, "'/ballot-workspace.css'", "the workspace stylesheet is not precached");
+  // v622: the precache is the gateway shell only; the pair is runtime-cached together.
+  lacks(SW, "'/ballot-workspace.js'", "the workspace script is runtime-cached, not on the v622 gateway-only precache");
+  lacks(SW, "'/ballot-workspace.css'", "the workspace stylesheet is runtime-cached, not on the v622 gateway-only precache");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

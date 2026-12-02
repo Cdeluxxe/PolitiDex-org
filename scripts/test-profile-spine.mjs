@@ -690,8 +690,8 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
      "ship: with JS off the stylesheet still applies");
 
   const sw = read("sw.js");
-  ok(/'\/profile-spine\.js'/.test(sw) && /'\/profile-spine\.css'/.test(sw),
-     "ship: both assets are precached, so a repeat visit does not get an unordered or unstyled profile");
+  ok(!/'\/profile-spine\.js'/.test(sw) && !/'\/profile-spine\.css'/.test(sw),
+     "ship: both assets are runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS");
   const v = sw.match(/CACHE_VERSION\s*=\s*['"]v(\d+)['"]/);
   ok(v && Number(v[1]) >= 41,
      `ship: CACHE_VERSION is bumped so the new shell assets actually reach returning visitors (found ${v ? "v" + v[1] : "none"})`);

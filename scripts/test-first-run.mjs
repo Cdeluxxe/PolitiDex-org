@@ -276,7 +276,7 @@ const iFR = HTML.indexOf('src="/first-run.js"');
 for (const dep of ['person-file.js', 'publication-floor.js', 'ballot-workspace.js']) {
   ok(HTML.indexOf('src="/' + dep + '"') < iFR, `and after ${dep}, which it calls into`);
 }
-ok(/'\/first-run\.js'/.test(SW), 'the module is in the app-shell precache');
+ok(!/'\/first-run\.js'/.test((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || ''), 'the module is runtime-cached, not on the v622 gateway-only precache');
 const cv = /const CACHE_VERSION = 'v(\d+)'/.exec(SW);
 must(cv, 'sw.js no longer declares CACHE_VERSION');
 ok(Number(cv[1]) >= 76,

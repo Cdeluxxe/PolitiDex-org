@@ -757,8 +757,8 @@ const dot = (issueKey, over = {}) => ({
   ok(/<noscript><link rel="stylesheet" href="\/profile-dossier\.css" \/><\/noscript>/.test(INDEX),
      "ship: with JS off the stylesheet no longer applies, so the chain renders as an unstyled nested list");
 
-  ok(/'\/profile-dossier\.js'/.test(SW) && /'\/profile-dossier\.css'/.test(SW),
-     "ship: the join's assets are not precached, so a repeat visit gets an unjoined or unstyled profile");
+  ok(!/'\/profile-dossier\.js'/.test(SW) && !/'\/profile-dossier\.css'/.test(SW),
+     "ship: the join's assets are runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS");
   const v = SW.match(/CACHE_VERSION\s*=\s*['"]v(\d+)['"]/);
   ok(v && Number(v[1]) >= 45,
      `ship: CACHE_VERSION is not bumped past the join's arrival, so returning visitors keep the old shell (found ${v ? "v" + v[1] : "none"})`);

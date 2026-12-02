@@ -208,9 +208,8 @@ const SHELL = (() => {
   must(b > a, "sw.js's SHELL_ASSETS array has no closing line this suite can find");
   return SW.slice(a, b);
 })();
-has(SHELL, "'/seated-member.js'",
-  "sw: /seated-member.js is not precached — offline, /voice would report a vacancy on two seats whose\n" +
-  "    boards it is offering a door into");
+ok(!SHELL.includes("'/seated-member.js'"),
+  "sw: /seated-member.js is runtime-cached, not on the v622 gateway-only precache");
 
 // ═════════════════════════════════════════════════════════════════════════════
 // 2 · THE FILL IS IN THE SEAT LIST'S OWNER, AND IT ONLY EVER FILLS A BLANK

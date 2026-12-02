@@ -371,7 +371,7 @@ for (const seat of Object.values(CLUSTER)) {
 }
 const SW = R("sw.js");
 ok(Number((SW.match(/const CACHE_VERSION = 'v(\d+)'/) || [])[1] || 0) >= 271, "the shell moved at least to v271");
-ok(SW.includes("'/district-poll.js',"), "the poll module is precached");
+ok(!SW.includes("'/district-poll.js',"), "the poll module is runtime-cached, not on the v622 gateway-only precache");
 ok(/v271 - [\s\S]*?20261109000000_create_voice_poll_votes/.test(SW), "the log names the migration");
 ok(!/from\s*=\s*"\/district\/\*"/.test(R("netlify.toml")), "no /district/* splat");
 const BANNED = /\b(shares?|stocks?|units?|dues|equity|earn a share|earn|dividend|invest(?:or|ment)?)\b|Reg CF|\d\s*%/i;

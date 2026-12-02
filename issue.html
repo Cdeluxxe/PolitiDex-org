@@ -1366,7 +1366,12 @@
 
     // ── Service worker registration ─────────────────────────────────────
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
+      // Registered once the page has loaded AND the browser is idle, so the
+      // worker's install never competes with the first paint for bandwidth.
+      var whenIdle = window.requestIdleCallback
+        ? function (fn) { window.requestIdleCallback(fn, { timeout: 5000 }); }
+        : function (fn) { setTimeout(fn, 2000); };
+      window.addEventListener('load', function () { whenIdle(function () {
         // Was this page ALREADY under a worker's control before we registered?
         // This is the only reliable way to tell a genuine shell update from a
         // first install, and getting it wrong was a real bug: sw.js calls
@@ -1423,7 +1428,7 @@
             });
           });
         }).catch(function () { /* SW unsupported/blocked — app still works */ });
-      });
+      }); });
     }
   })();
   </script>

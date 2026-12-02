@@ -307,7 +307,7 @@ section("6 · no equity language, no migration, the worker did not move");
   // The worker moves exactly one step when a precached file changed, and not
   // at all when none did.
   const pre = (R("sw.js").match(/^  '\/[^']*',$/gm) || []).map((l) => l.slice(4, -2));
-  ok(pre.length > 100, "fixture: the precache list");
+  ok(pre.length >= 3, "fixture: the precache list (v622 gateway shell)");
   const moved = pre.some((f) => (f === "" ? R("index.html") !== HEAD("index.html") : !f.endsWith("/") && R(f) !== HEAD(f)));
   const ver = (src) => Number((/const CACHE_VERSION = 'v(\d+)';/.exec(src || "") || [])[1]);
   eq(ver(R("sw.js")), ver(HEAD("sw.js")) + (moved ? 1 : 0), "sw.js: the worker moves one step exactly when a precached file changed");

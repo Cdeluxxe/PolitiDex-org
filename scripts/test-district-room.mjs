@@ -1703,8 +1703,8 @@ ok(/media="print" onload="this\.media='all'"[^>]*\/>\s*\n\s*<noscript><link rel=
   || (INDEX.indexOf('href="/district-room.css" media="print"') >= 0 && INDEX.indexOf('<noscript><link rel="stylesheet" href="/district-room.css" /></noscript>') >= 0),
   "the stylesheet is non-blocking with a noscript fallback");
 has(INDEX, 'defer src="/district-room.js"', "the room is deferred");
-has(SW, "'/district-room.js',", "the service worker precaches the room");
-has(SW, "'/district-room.css',", "the service worker precaches the room's stylesheet");
+lacks(SW, "'/district-room.js',", "the room is runtime-cached, not on the v622 gateway-only precache");
+lacks(SW, "'/district-room.css',", "and so is the room's stylesheet");
 const ver = (SW.match(/const CACHE_VERSION = 'v(\d+)'/) || [])[1];
 ok(ver && Number(ver) >= 155,
   `the shell cache was bumped for the changed precached files (v${ver})`);

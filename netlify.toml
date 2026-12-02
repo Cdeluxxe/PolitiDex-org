@@ -298,8 +298,15 @@
 # this folds them into db/raw-ingest-discovered-2026-11.json and ftm-data.js
 # before the site and functions are bundled. It never fails the build: if the
 # store cannot be read, the committed files are used unchanged.
+#
+# Then scripts/build-assets.mjs minifies every JS/CSS file the HTML loads
+# (comments stripped), writes it as name.<hash>.ext beside the original, points
+# the HTML tags and the service worker's small precache at those names, and
+# writes a _headers file marking each fingerprinted name Cache-Control:
+# public, max-age=31536000, immutable. The originals stay published unchanged.
+# Like the fold, it never fails the build: on any error the files ship as-is.
 [build]
-  command = "node scripts/fold-campaign-site-discovery.mjs"
+  command = "node scripts/fold-campaign-site-discovery.mjs && node scripts/build-assets.mjs"
 
 [build.environment]
   SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "AIzaSyDNkLuB8wmLuz38dfL8ZP6rvnv-efZvnyU"

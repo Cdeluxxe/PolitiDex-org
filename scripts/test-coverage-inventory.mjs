@@ -462,7 +462,7 @@ section('10 · wiring: script tag, precache, mounts, one composer');
 
   // Precached with the modules it reads, or a repeat visitor offline gets a record
   // strip whose depth chip is gone and no line in its place.
-  has(SW, "'/inventory.js'", 'sw.js does not precache inventory.js');
+  ok(!SW.includes("'/inventory.js'"), 'sw.js runtime-caches inventory.js (not on the v622 gateway-only precache)');
   const v = (SW.match(/const CACHE_VERSION = '(v\d+)'/) || [])[1];
   ok(v && Number(v.slice(1)) >= 77, `sw.js CACHE_VERSION is ${v} — a new shell asset needs a bump`);
 

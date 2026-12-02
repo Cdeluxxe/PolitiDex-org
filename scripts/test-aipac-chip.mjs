@@ -180,7 +180,7 @@ section("5 · the letterhead: one money chip, and the AIPAC chip is no longer on
   const html = boot().PDXAipac.chipMount("x");
   ok(!/data-pdx-mchip-lane=|data-pdx-mchip=/.test(html), "the AIPAC chip claims to be a money lane");
   ok(!/_FTM_BY_ID|FTM_AS_OF|FTM_FUNDING|FTM_DATA/.test(SRC.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, "")), "pdx-aipac.js reaches into the filings index");
-  ok(/'\/pdx-aipac\.js'/.test(R("sw.js")), "pdx-aipac.js is not precached");
+  ok(!/'\/pdx-aipac\.js'/.test(R("sw.js")), "pdx-aipac.js is runtime-cached, not on the v622 gateway-only precache");
   for (const doc of ["person.html", "index.html"]) {
     const s = R(doc);
     ok(s.indexOf('src="/pdx-aipac.js"') > s.indexOf('src="/finance-lane.js"') && s.indexOf('src="/finance-lane.js"') > 0, `${doc} does not load pdx-aipac.js after finance-lane.js`);

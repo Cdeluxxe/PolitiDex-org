@@ -660,9 +660,9 @@ section("9 · the shell is precached, and the room is advertised");
 const assetsSrc = (SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "";
 ok(assetsSrc.length > 0, "sw: SHELL_ASSETS is still an array literal");
 const ASSETS = [...assetsSrc.matchAll(/^\s*'([^']+)',?\s*$/gm)].map((m) => m[1]);
-ok(ASSETS.includes("/stances.html"), "sw: /stances.html is precached — the room boots offline");
-ok(ASSETS.includes("/stance-library.js"), "sw: the desk's engine is precached with it");
-ok(ASSETS.includes("/stance-library.css"), "sw: and its stylesheet");
+ok(!ASSETS.includes("/stances.html"), "sw: /stances.html is runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS");
+ok(!ASSETS.includes("/stance-library.js"), "sw: the desk's engine is runtime-cached with it");
+ok(!ASSETS.includes("/stance-library.css"), "sw: and its stylesheet");
 ok(ASSETS.includes("/"), "sw: the homepage is still precached");
 
 has(SW, "const STANCES_NAV_RE", "sw: the address has a navigation regex");

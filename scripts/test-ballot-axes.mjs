@@ -947,8 +947,8 @@ section("13 · host wiring");
   const SW = read("sw.js");
   const shell = /SHELL_ASSETS\s*=\s*\[([\s\S]*?)\n\];/.exec(SW);
   ok(!!shell, "sw.js still declares a SHELL_ASSETS list");
-  ok(!!shell && shell[1].indexOf("'/ballot-axes.js'") !== -1, "the app shell precaches ballot-axes.js");
-  ok(!!shell && shell[1].indexOf("'/ballot-axes.css'") !== -1, "…and ballot-axes.css");
+  ok(!!shell && shell[1].indexOf("'/ballot-axes.js'") === -1, "ballot-axes.js is runtime-cached, not on the v622 gateway-only precache");
+  ok(!!shell && shell[1].indexOf("'/ballot-axes.css'") === -1, "…and so is ballot-axes.css");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

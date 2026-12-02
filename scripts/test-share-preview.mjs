@@ -639,7 +639,7 @@ ok(/<script[^>]+src="\/share-links\.js"/.test(HTML), "wiring: index.html loads s
   }
 }
 const SW = readFileSync(join(ROOT, "sw.js"), "utf8");
-ok(/['"]\/share-links\.js['"]/.test(SW), "wiring: the service worker precaches share-links.js");
+ok(!/^  ['"]\/share-links\.js['"],?$/m.test(SW), "wiring: share-links.js is runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS");
 {
   // A new shell asset with an unbumped cache version means returning visitors keep
   // the old shell and never fetch it — the deep links stay broken only for them,

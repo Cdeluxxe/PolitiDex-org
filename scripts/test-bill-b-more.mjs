@@ -206,7 +206,7 @@ section("6 · the shell moved");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const SW = R("sw.js");
-  ok(SW.includes("  '/bill.html',"), "sw: bill.html is a precached shell asset");
+  ok(!SW.includes("  '/bill.html',"), "sw: bill.html is runtime-cached, not on the v622 gateway-only precache");
   const ver = Number((/const CACHE_VERSION = 'v(\d+)';/.exec(SW) || [])[1]);
   ok(ver >= 402, `sw: CACHE_VERSION moved for the changed bill.html (v${ver})`);
 }

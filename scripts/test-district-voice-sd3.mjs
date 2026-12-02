@@ -1517,9 +1517,11 @@ ok(LOG.length > 200, `…and it has something in it (${LOG.length} chars)`);
   const b = SW.indexOf("\n];", a);
   must(b > a, "the SHELL_ASSETS array could not be bounded");
   const list = SW.slice(a, b).replace(/\/\*[\s\S]*?\*\//g, " ").replace(/^[ \t]*\/\/.*$/gm, " ");
-  has(list, `'/${DOC_FILE}'`, "the board document is in the precache list");
-  has(list, "'/district-board.js'", "…and so is the module that paints it");
-  has(list, "'/cmp-data.js'", "…and the roster, which is why band 1 paints offline");
+  // v622: the precache is the gateway shell only. The board, its module and the
+  // roster are kept in the runtime bucket once opened, which is how it paints offline.
+  lacks(list, `'/${DOC_FILE}'`, "the board document is runtime-cached, not on the v622 gateway-only precache");
+  lacks(list, "'/district-board.js'", "…and so is the module that paints it");
+  lacks(list, "'/cmp-data.js'", "…and so is the roster");
 }
 // THE OFFLINE BRANCH, and it must not answer for another district.
 const NAV_RE = (SW.match(/const DISTRICT_BOARD_NAV_RE =\s*(\/.*\/);/) || [])[1] || "";

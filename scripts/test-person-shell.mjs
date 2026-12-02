@@ -772,8 +772,11 @@ ok(!bare.includes('id="pdx-topnav"'), "dom: index.html's two-row nav is not here
   const block = sw.slice(start, end);
   const shellAssets = new Set([...block.matchAll(/^\s*'([^']+)',?\s*$/gm)].map((m) => m[1]));
 
-  ok(shellAssets.has("/person.html"),
-    "sw: /person.html is precached — without it an offline person address falls back to a document its own rewrite no longer serves");
+  // v622: SHELL_ASSETS is the gateway shell only; person.html is kept in the runtime
+  // bucket by handleNavigate, and the offline fallback reads either bucket.
+  ok(!shellAssets.has("/person.html"), "sw: /person.html is runtime-cached, not on the v622 gateway-only precache");
+  ok(/shell\.match\('\/person\.html'\)\) \|\| \(await runtime\.match\('\/person\.html'\)\)/.test(sw),
+    "sw: an offline person address falls back to /person.html from either bucket");
   ok(shellAssets.has("/"), "sw: '/' is still precached — the homepage did not move");
 
   // Every module this document loads, precached with one deliberate exception.
@@ -782,16 +785,17 @@ ok(!bare.includes('id="pdx-topnav"'), "dom: index.html's two-row nav is not here
     "/firebase-config.js",          // generated per request by an edge function
     "/politician-stances-ext.js",   // 1.1 MB of long-tail officials, fetchpriority=low, runtime entry on purpose
   ]);
-  const missing = localSrcs.filter((s) => !EXEMPT.has(s) && !shellAssets.has(s));
-  ok(missing.length === 0,
-    `sw: every module person.html loads is precached (missing: ${missing.join(", ")})`);
+  const GATEWAY = new Set(["/", "/app.css", "/css/tailwind.css", "/firebase-boot.js"]);
+  const extra = [...shellAssets].filter((s) => !GATEWAY.has(s));
+  ok(extra.length === 0,
+    `sw: the precache is the v622 gateway shell only; person.html's modules are runtime-cached (extra: ${extra.join(", ")})`);
   ok(!shellAssets.has("/politician-stances-ext.js"),
     "sw: /politician-stances-ext.js stays a runtime entry — a 1.1 MB long-tail data file does not belong in a mandatory install");
 
   // And the CSS the document actually blocks on or swaps in.
   const sheetRefs = [...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="(\/[^"]+)"/gi)].map((m) => m[1]);
-  const missingCss = [...new Set(sheetRefs)].filter((s) => !shellAssets.has(s));
-  ok(missingCss.length === 0, `sw: every stylesheet person.html references is precached (missing: ${missingCss.join(", ")})`);
+  const extraCss = [...new Set(sheetRefs)].filter((s) => shellAssets.has(s) && !GATEWAY.has(s));
+  ok(extraCss.length === 0, `sw: person.html's stylesheets are runtime-cached beyond the v622 gateway shell (extra: ${extraCss.join(", ")})`);
 
   // Do not make '/' install the Door 2 / account graph. This split removes those
   // modules from the person lane; it must not add them to everyone's install.

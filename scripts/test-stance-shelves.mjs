@@ -407,7 +407,7 @@ try {
 ok(nowV >= headV, `CACHE_VERSION v${nowV} fell below HEAD's v${headV}`);
 ok(!precachedMoved().length || nowV > headV,
   `CACHE_VERSION must move past HEAD's (${nowV} vs ${headV}) — a warm device would keep the old homepage and the old library`);
-has(SW, '/stance-library.js', 'sw.js: the library module is still precached with the shell');
+ok(!/^\s*'\/stance-library\.js',?\s*$/m.test(SW), 'sw.js: the library module is runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS');
 ok(fs.existsSync(path.join(ROOT, 'stance-library.css')), 'stance-library.css exists');
 has(INDEX, 'stance-library.js', 'index.html: the homepage still loads the library module');
 

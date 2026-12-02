@@ -913,7 +913,10 @@ export function renderAll() {
     const from = src.indexOf("\n", a) + 1, to = src.lastIndexOf("\n", z) + 1;
     return src.slice(0, from) + (lines.length ? lines.join("\n") + "\n" : "") + src.slice(to);
   };
-  sw = swBlock(sw, "precache", utah.map((b) => `  '/${b.doc}',`));
+  // The boards are no longer precached (sw.js v622 keeps SHELL_ASSETS to the
+  // gateway shell); they are cached at runtime the first time one is opened.
+  // The precache block is only filled if a worker still carries one.
+  if (sw.includes(`${BEGIN} precache`)) sw = swBlock(sw, "precache", utah.map((b) => `  '/${b.doc}',`));
   sw = swBlock(sw, "nav-re", ["const DISTRICT_BOARD_NAV_RE =", navReLine(utah)]);
   sw = swBlock(sw, "docs", utah.map((b) => `  ${js(b.alias)}: '/${b.doc}',`));
   out.set("sw.js", sw);

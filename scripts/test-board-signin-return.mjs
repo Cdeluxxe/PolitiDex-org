@@ -330,7 +330,7 @@ section("6 · one owner: the copy, the tags and the shell");
     R("district-ut-sd-3.html").indexOf('src="/district-composer.js"'),
     "district-ut-sd-3.html: PDXReturn is not loaded before the composer");
 
-  ok(SW.includes("  '/pdx-return.js',"), "sw.js: /pdx-return.js is not precached");
+  ok(!SW.includes("  '/pdx-return.js',"), "sw.js: /pdx-return.js is runtime-cached, not on the v622 gateway-only precache");
   const ver = (SW.match(/const CACHE_VERSION = 'v(\d+)'/) || [])[1];
   ok(Number(ver) >= 257, `sw.js: CACHE_VERSION is v${ver}; the board shells changed and it did not move`);
   ok(/v257 - [\s\S]*?MIGRATION COST: none/.test(SW), "sw.js: the v257 entry does not say migration none");

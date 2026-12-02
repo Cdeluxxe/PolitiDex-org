@@ -842,8 +842,8 @@ section("9 · the mount");
   // v598: the tree follows Word vs Action's stated positions directly.
   ok(SPINE.STAGE_KEYS.indexOf("explore") === SPINE.STAGE_KEYS.indexOf("verdict") + 1,
     "the gateway stage no longer follows Word vs Action's stated positions directly");
-  has(R("sw.js"), "'/stance-tree.js'", "the service worker precaches the module");
-  has(R("sw.js"), "'/stance-tree.css'", "…and its stylesheet");
+  ok(R("sw.js").indexOf("'/stance-tree.js'") < 0, "the module is runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS");
+  ok(R("sw.js").indexOf("'/stance-tree.css'") < 0, "…and so is its stylesheet");
   has(R("index.html"), 'src="/stance-tree.js"', "the page loads the module");
   has(R("index.html"), 'href="/stance-tree.css"', "…and the stylesheet");
   const ix = R("index.html");

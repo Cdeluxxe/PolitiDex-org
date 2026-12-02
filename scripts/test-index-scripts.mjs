@@ -109,7 +109,7 @@ for (const f of ["hero-showcase-data.js", "hero-showcase.js"]) {
   ok(html.includes(`<script src="/${f}"></script>`), `hero: index.html loads /${f} as a parser-blocking script`);
   ok(new RegExp(`rel="preload"[^>]*href="/${f.replace(/\./g, "\\.")}"`).test(html),
     `hero: /${f} is preloaded from the head`);
-  ok(sw.includes(`'/${f}'`), `hero: /${f} is in the service worker's shell precache`);
+  ok(!((sw.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes(`'/${f}'`), `hero: /${f} is runtime-cached, not on the v622 gateway-only precache`);
   ok(existsSync(join(ROOT, f)), `hero: /${f} exists`);
 }
 ok(/<div id="hero-showcase"[^>]*\bhidden\b/.test(html),
@@ -128,7 +128,7 @@ for (const f of ["hero-receipt-data.js", "hero-receipt.js"]) {
   ok(html.includes(`<script src="/${f}" defer></script>`), `hero: /${f} loads deferred, off the critical path`);
   ok(!new RegExp(`rel="preload"[^>]*href="/${f.replace(/\./g, "\\.")}"`).test(html),
     `hero: /${f} is no longer preloaded — a demoted band must not keep hero priority`);
-  ok(sw.includes(`'/${f}'`), `hero: /${f} is in the service worker's shell precache`);
+  ok(!((sw.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes(`'/${f}'`), `hero: /${f} is runtime-cached, not on the v622 gateway-only precache`);
   ok(existsSync(join(ROOT, f)), `hero: /${f} exists`);
 }
 ok(/<div id="hero-receipt"[^>]*\bhidden\b/.test(html),

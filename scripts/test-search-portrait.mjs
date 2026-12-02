@@ -259,7 +259,7 @@ section("5 · the homepage loads the reader, and the shell moved");
   has(sw, "// v295 - SEARCH PAINTS THE ROSTER FIELD'S FACE", "the service worker's v295 entry records this pass");
   const v = Number((/const CACHE_VERSION = 'v(\d+)';/.exec(sw) || [])[1]);
   ok(v >= 295, `the service worker is at v295 or later (v${v})`);
-  has(sw, "'/roster-portrait.js',", "the reader is precached");
+  ok(sw.indexOf("'/roster-portrait.js',") < 0, "the reader is runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS");
 }
 
 report();

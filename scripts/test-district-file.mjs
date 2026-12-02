@@ -1018,8 +1018,8 @@ section("10 · the handoff — a person modal is never left lurking over the fil
 // ═════════════════════════════════════════════════════════════════════════════
 section("11 · the shell ships it");
 
-has(SW, "'/district-file.js',", "the service worker precaches the module");
-has(SW, "'/district-file.css',", "and the stylesheet");
+lacks(SW, "'/district-file.js',", "the module is runtime-cached, not on the v622 gateway-only precache");
+lacks(SW, "'/district-file.css',", "and so is the stylesheet");
 const ver = /const CACHE_VERSION = '(v\d+)'/.exec(SW);
 ok(ver && parseInt(ver[1].slice(1), 10) >= 160,
   `the shell cache version is bumped for the seat fix — got ${ver && ver[1]}`);

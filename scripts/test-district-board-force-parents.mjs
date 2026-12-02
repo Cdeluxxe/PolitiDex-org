@@ -242,7 +242,7 @@ section("6 · one composer seat list, and the shell moved");
   eq(Object.keys(C.COMPOSER_SEATS).sort().join(","), keys(theirs[1]), "district-board.js's composer seats equal district-composer.js's");
   ok(Number(((SW.match(/const CACHE_VERSION = 'v(\d+)'/) || [])[1]) || 0) >= 339, "the shell moved at least to v339");
   ok(/v339 - [\s\S]*?MIGRATION COST: none/.test(SW), "v339's log says no migration");
-  ok(/'\/district-board\.js'/.test(SW), "district-board.js is precached");
+  ok(!/'\/district-board\.js'/.test(SW), "district-board.js is runtime-cached, not on the v622 gateway-only precache");
 }
 
 report();

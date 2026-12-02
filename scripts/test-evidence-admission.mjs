@@ -668,8 +668,9 @@ section("PHASE 6 — the fence, and the bump");
   must(!!ver, "sw.js has no CACHE_VERSION");
   ok(Number(ver.slice(1)) >= 201,
     `CACHE_VERSION is ${ver} — evidence-locker.js is precached, so a warm device would keep serving the ungated locker`);
-  ok(/'\/evidence-locker\.js'/.test(SW) || /"\/evidence-locker\.js"/.test(SW),
-    "evidence-locker.js is no longer precached — then this bump was not needed and the reasoning above it is wrong");
+  // v622: SHELL_ASSETS is the gateway shell only; evidence-locker.js is runtime-cached on first use.
+  ok(!/'\/evidence-locker\.js'/.test((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || ""),
+    "evidence-locker.js is runtime-cached, not on the v622 gateway-only precache");
   // THE ENTRY THIS FENCE READS IS v201's, NAMED, NOT WHATEVER IS LIVE.
   // An earlier draft sliced the log at the CURRENT CACHE_VERSION and asserted the
   // entry named the files THIS pass changed. That is true of exactly one entry —

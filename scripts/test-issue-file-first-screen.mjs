@@ -1125,7 +1125,7 @@ section("8 · the files travel together behind a version that moved");
   ok(v >= 202, `sw.js CACHE_VERSION is v${v} — this pass changed issue-file.js, issue-file.css, ` +
     "door1-workspace.js and door1-workspace.css, all four precached, so the shell has to move");
   for (const f of ["/issue-file.js", "/issue-file.css", "/door1-workspace.js", "/door1-workspace.css"]) {
-    has(SW, `'${f}'`, `${f} is not in the precache list, so the four files do not travel together`);
+    ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes(`'${f}'`), `${f} is runtime-cached, not on the v622 gateway-only precache`);
   }
   has(SW, "const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`",
     "the shell cache name no longer carries CACHE_VERSION, so a bump does not drop the stale panel");

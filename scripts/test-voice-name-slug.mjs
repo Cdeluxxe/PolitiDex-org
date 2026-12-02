@@ -109,7 +109,7 @@ ok(srcs.indexOf("/roster-names.js") > 0 && srcs.indexOf("/roster-names.js") < sr
 const VER = Number((/const CACHE_VERSION = 'v(\d+)'/.exec(SW) || [, 0])[1]);
 ok(VER >= 306, `sw: CACHE_VERSION is v${VER}; the hallway's precached scripts changed and it must move`);
 const SHELL = (/const SHELL_ASSETS = \[([\s\S]*?)\n\];/.exec(SW) || [, ""])[1];
-has(SHELL, "'/roster-names.js'", "sw: /roster-names.js is not precached");
+ok(!SHELL.includes("'/roster-names.js'"), "sw: /roster-names.js is runtime-cached, not on the v622 gateway-only precache");
 const RN_CODE = RN.replace(/\/\*[\s\S]*?\*\//g, " ");
 ["PROFILES", "CMP_DATA"].forEach((s) =>
   no(RN_CODE, s, `roster-names.js reads ${s} — it is one literal and nothing else`));

@@ -170,7 +170,7 @@ for (const addr of ["/ballot/senate", "/ballot/ut-amendment-c"]) ok(!resolve(add
 
 const sw = read("sw.js");
 for (const f of ["/ballot-ut-amendment-a.html", "/ballot-ut-amendment-b.html", "/ballot-measure.css"]) {
-  ok(sw.includes(`  '${f}',`), `sw: ${f} is precached`);
+  ok(!sw.includes(`  '${f}',`), `sw: ${f} is runtime-cached, not on the v622 gateway-only precache`);
 }
 const ver = (sw.match(/const CACHE_VERSION = 'v(\d+)';/) || [])[1];
 ok(Number(ver) >= 400, `sw: CACHE_VERSION moved for the new precached documents (v${ver})`);

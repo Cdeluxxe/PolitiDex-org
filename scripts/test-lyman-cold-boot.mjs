@@ -668,8 +668,9 @@ section("8 · no invented act, no second roster id");
   const SW = R("sw.js");
   const ver = (SW.match(/const CACHE_VERSION = '([^']+)'/) || [])[1];
   must(ver, "sw.js no longer declares CACHE_VERSION");
-  has(SW, "'/word-action.js'", "word-action.js is no longer a shell asset — this check is moot");
-  has(SW, "'/voting-record.js'", "voting-record.js is no longer a shell asset — this check is moot");
+  // v622: the precache is the gateway shell only; both files are runtime-cached on first use.
+  hasNot(((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || ""), "'/word-action.js'", "word-action.js is runtime-cached, not on the v622 gateway-only precache");
+  hasNot(((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || ""), "'/voting-record.js'", "voting-record.js is runtime-cached, not on the v622 gateway-only precache");
   ok(/^v(\d+)$/.test(ver) && Number(ver.slice(1)) >= 174,
     `sw.js CACHE_VERSION is ${ver} — a warm device keeps serving the old word-action.js and voting-record.js`);
   has(SW, "v174", "sw.js has no changelog entry for the bump");

@@ -206,7 +206,7 @@ section("5 · copy and shipping");
   const SW = R("sw.js");
   for (const f of ["/index.html", "/voice.html", "/me.html", "/me-desk.css", "/district-composer.js", "/district-board.css"]) {
     if (f === "/index.html") continue; // precached as '/'
-    ok(SW.includes(`'${f}',`), `${f} is precached`);
+    ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes(`'${f}'`), `${f} is runtime-cached, not on the v622 gateway-only precache`);
   }
   const v = (src) => +((/CACHE_VERSION = 'v(\d+)'/.exec(src || "") || [])[1] || 0);
   const head = HEAD("sw.js");

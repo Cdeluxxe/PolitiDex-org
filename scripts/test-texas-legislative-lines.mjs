@@ -270,7 +270,7 @@ section("6 · Utah's legislative resolution is identical to HEAD's");
   const SW = R("sw.js");
   const v = Number((SW.match(/const CACHE_VERSION = 'v(\d+)';/) || [])[1]);
   ok(v >= 445, `sw: find.html changed and CACHE_VERSION is v${v}`);
-  has(SW, "'/find.html',", "sw: find.html is no longer precached");
+  lacks(SW, "'/find.html',", "sw: find.html is runtime-cached, not on the v622 gateway-only precache");
 }
 
 console.log("");

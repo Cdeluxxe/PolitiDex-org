@@ -520,9 +520,10 @@ const visible = (src) => src
   ok(ver && Number(ver.slice(1)) > 189, `sw: CACHE_VERSION is bumped past v189 (got ${ver})`);
 
   const assets = (sw.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "";
-  ok(/'\/ballot\.html'/.test(assets), "sw: /ballot.html is on SHELL_ASSETS");
-  for (const a of ["'/'", "'/person.html'", "'/issue.html'", "'/spotlight.html'"]) {
-    ok(assets.includes(a), `sw: ${a} is still on SHELL_ASSETS`);
+  ok(!/'\/ballot\.html'/.test(assets), "sw: /ballot.html is runtime-cached, not on the v622 gateway-only precache");
+  ok(assets.includes("'/'"), "sw: '/' is still on SHELL_ASSETS");
+  for (const a of ["'/person.html'", "'/issue.html'", "'/spotlight.html'"]) {
+    ok(!assets.includes(a), `sw: ${a} is runtime-cached, not on the v622 gateway-only precache`);
   }
   ok(existsSync(join(ROOT, "ballot.html")), "sw: the precached /ballot.html exists on disk");
 
