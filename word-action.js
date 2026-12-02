@@ -4533,7 +4533,8 @@
         html: '<li class="pdxwa-stated-row" data-pdxwa-stated="' + esc(se.key) + '"' + (fileHref ? ' data-pdxwa-stated-go="1"' : '') +
           (pl && pl.topic ? ' data-pdxwa-stated-topic="' + esc(pl.topic) + '"' : '') +
           lockerAttrs + storeAttrs(se) + (pl ? treeTintAttr(pl.skin) : issueTintAttr(se.key)) + '>' + fileLink + line +
-          proofControlsHtml(se.key, pid, issueLabelOf(se.key) || se.key, 'stated') + '</li>' });
+          proofControlsHtml(se.key, pid, issueLabelOf(se.key) || se.key, 'stated') +
+          stanceEvidenceHtml(pid, se, se.key) + '</li>' });
     }
     // THE TREE'S ORDER. The topic tree below files these same issues by topic
     // (the taxonomy's branch order, each branch's own leaf order); the list
@@ -6427,9 +6428,12 @@
   //   · NO RECORD WORD ON A STANCE ROW. The tag reads SAID. Not RECORD, not
   //     PATTERN, and not the engine's .pdxst-pat chip: that span is the
   //     characterisation engine's own claim, painted from its own tone table, and
-  //     nothing here has performed a characterisation. The side word therefore
-  //     gets its own quiet chip, the way the first-paint seed rows do, for the
-  //     same reason and with the same class of care.
+  //     nothing here has performed a characterisation. The side word is still
+  //     the card's own label (Supports / Opposes / Mixed), and it now wears
+  //     the same green / red tokens the rest of the site uses for support and
+  //     oppose, with a matching thin left rail, so the stance is clear at a
+  //     glance. Mixed and unclear stay grey. The colour is a label, not a
+  //     formal-record verdict: the SAID tag and the wording stay as they are.
   //   · NO SIDE INFERRED FROM PARTY. The side word is the stance card's own,
   //     read through PDXConsistency.issueRows — the exact object the topic tree's
   //     leaf and the issue dossier read — so the row, the leaf and the sheet say
@@ -6977,6 +6981,47 @@
   // The store's marks and note (PDXConsistency.statedStanceAttrs / NoteHtml).
   // A row without a store entry — the store absent on an older shell — prints
   // exactly what it did before.
+  function saidSideClass(side) {
+    return side === 'support' ? ' is-support' : side === 'oppose' ? ' is-oppose' : ' is-mixed';
+  }
+  function saidDateText(d) {
+    var s = String(d || '').trim();
+    if (!s) return '';
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+    if (!m) return s;
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var mo = months[Number(m[2]) - 1];
+    if (!mo) return s;
+    return mo + ' ' + Number(m[3]) + ', ' + m[1];
+  }
+  // One evidence item already on file for this stance — a short quote, the
+  // source name and date, a link to the source, and a link to the issue file.
+  // Hidden when the store has nothing to show. Display only.
+  function stanceEvidenceHtml(pid, se, key) {
+    if (!se || !pid || !key) return '';
+    var ev = null;
+    try {
+      var CS = window.PDXConsistency;
+      ev = (CS && typeof CS.statedStanceEvidence === 'function') ? CS.statedStanceEvidence(pid, se) : null;
+    } catch (e) { ev = null; }
+    if (!ev || !ev.url) return '';
+    var bits = [];
+    if (ev.label) bits.push(esc(ev.label));
+    var when = saidDateText(ev.date);
+    if (when) bits.push(esc(when));
+    var file = '';
+    try { file = statedFileHref(key, pid) || ''; } catch (e2) { file = ''; }
+    return '<div class="pdxwa-said-ev" data-pdxwa-said-ev="' + esc(key) + '">' +
+      (ev.summary ? '<p class="pdxwa-said-ev-quote">“' + esc(ev.summary) + '”</p>' : '') +
+      '<p class="pdxwa-said-ev-meta">' +
+        (bits.length ? '<span class="pdxwa-said-ev-src">' + bits.join(' · ') + '</span> · ' : '') +
+        '<a class="pdxwa-said-ev-link" href="' + esc(ev.url) + '" target="_blank" rel="noopener noreferrer"' +
+          ' onclick="event.stopPropagation();">View source <span aria-hidden="true">↗</span></a>' +
+        (file ? ' · <a class="pdxwa-said-ev-file" href="' + esc(file) + '"' +
+          ' data-pdxwa-file="' + esc(key) + '"' +
+          ' onclick="event.stopPropagation();">Issue file <span aria-hidden="true">›</span></a>' : '') +
+      '</p></div>';
+  }
   function storeAttrs(se) {
     var CS = window.PDXConsistency;
     try { return (se && CS && typeof CS.statedStanceAttrs === 'function') ? CS.statedStanceAttrs(se) : ''; } catch (e) { return ''; }
@@ -6990,13 +7035,14 @@
     var door = !!(pid && key);
     var rowId = door ? shapeRowId('said', pid, key) : '';
     var lk = x.locker || null;
+    var side = (x.store && x.store.side) || x.side || '';
     var say = x.label + ' — said: ' + (x.sideLabel || 'position on file') +
       (lk
         ? '. Read from Evidence Locker items (pipeline-sourced, ' +
           (lk.strength === 'weak' ? 'weak signal' : 'stronger signal') + '), not a curated stance. Open what they said on it.'
         : '. A documented position of theirs. Open what they said on it.');
     var bar = '<span class="pdxwa-shape-bar">' +
-        '<span class="pdxwa-said-pat">' + esc(x.sideLabel || 'Position on file') + '</span>' +
+        '<span class="pdxwa-said-pat' + saidSideClass(side) + '">' + esc(x.sideLabel || 'Position on file') + '</span>' +
         (lk
           ? '<span class="pdxwa-said-tag pdxwa-said-tag-pipeline" title="' +
               esc('Read automatically from Evidence Locker items, not a hand-curated stance. Not a vote, not a formal act, and not counted in any score.') +
@@ -7025,14 +7071,16 @@
           bar +
         '</span>'
       : '<span class="pdxwa-shape-iss">' + esc(x.label) + '</span>' + bar;
+    var sideAttr = (!x.store && side) ? ' data-pdx-stance-side="' + esc(side) + '"' : '';
     return '<li class="pdxwa-shape-row pdxwa-said-row"' + (rowId ? ' id="' + esc(rowId) + '"' : '') +
       (lk ? ' data-pdx-locker-said="' + esc(key) + '" data-pdx-locker-said-side="' + esc(x.side || '') + '"' +
         ' data-pdx-locker-said-strength="' + esc(lk.strength) + '" data-pdx-stance-source="pipeline"' : '') +
-      storeAttrs(x.store) +
+      storeAttrs(x.store) + sideAttr +
       issueTintAttr(key) + '>' +
       body +
       (door ? scopeControlHtml(key) : '') +
       (door ? issueFileHtml(key, x.label, pid) : '') +
+      stanceEvidenceHtml(pid, x.store, key) +
       '</li>';
   }
 

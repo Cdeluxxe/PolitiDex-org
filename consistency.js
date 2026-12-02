@@ -5622,6 +5622,27 @@
   // only: nothing here feeds a verdict, a count or a score, and the store
   // itself is never written.
   var STORE_SIGNAL = { curated: 'Curated stance', pipeline: 'Pipeline-sourced stance', strong: 'Stronger signal', weak: 'Weak signal' };
+  // A source label is often already "Source: campaign page" (Locker
+  // attribution). Notes and chips always print their own "Source:" prefix, so
+  // a leading "Source:" on the label is stripped here — at read and render
+  // time — and the stored card is never rewritten.
+  function sourceLabelOf(label, fallback) {
+    var t = String(label == null ? '' : label).replace(/^(?:\s*Source:\s*)+/i, '').trim();
+    return t || fallback || 'Source';
+  }
+  function sourceNoteOf(label) {
+    var t = sourceLabelOf(label, '');
+    return t ? 'Source: ' + t : 'No linked source';
+  }
+  function cleanSourceNote(note) {
+    var n = String(note == null ? '' : note).trim();
+    if (!n) return '';
+    if (/^(?:\s*Source:\s*)+/i.test(n) && !/^From\s/i.test(n)) {
+      var rest = sourceLabelOf(n, '');
+      return rest ? 'Source: ' + rest : n;
+    }
+    return n;
+  }
   function statedStance(pid, issueKey) {
     if (!pid || !issueKey) return null;
     try {
@@ -5658,14 +5679,14 @@
             source: 'curated', provenance: 'pipeline', signal: 'pipeline', strength: 'pipeline', signalLabel: STORE_SIGNAL.pipeline,
             // The signal already says "Pipeline-sourced stance"; the note names
             // only the source, so the line never reads the tag twice.
-            note: src ? 'Source: ' + (String(src.label || '').replace(/^\s*Source:\s*/i, '') || 'Source') : 'No linked source',
+            note: src ? sourceNoteOf(src.label) : 'No linked source',
             url: src ? String(src.url) : '', cited: !!src, n: 0, items: [], text: rs.text || ''
           };
         }
         return {
           key: issueKey, side: rs.key, sideLabel: rs.label, label: rs.label,
           source: 'curated', signal: 'curated', strength: 'curated', signalLabel: STORE_SIGNAL.curated,
-          note: src ? 'Source: ' + String(src.label || 'Source') : 'No linked source',
+          note: src ? sourceNoteOf(src.label) : 'No linked source',
           url: src ? String(src.url) : '', cited: !!src, n: 0, items: [], text: rs.text || ''
         };
       }
@@ -5777,7 +5798,7 @@
   // the curated note — same words the attribute carries.
   function statedStanceNoteHtml(s, noSignal) {
     if (!s) return '';
-    var srcTxt = esc(s.note);
+    var srcTxt = esc(cleanSourceNote(s.note));
     var body = s.url
       ? '<a href="' + escAttr(s.url) + '" target="_blank" rel="noopener noreferrer" class="pdx-stance-src">' + srcTxt + ' ↗</a>'
       : '<span class="pdx-stance-src">' + srcTxt + '</span>';
@@ -20674,7 +20695,8 @@
     tag = tag || 'span';
     return '<' + tag + ' class="pdx-stance-line' + (cls ? ' ' + cls : '') + '">' +
         (opts.issue ? '<span class="pdx-stance-iss">' + esc(opts.issueLabel || _issueLabel(s.key)) + ' — </span>' : '') +
-        '<b class="pdx-stance-lb">' + esc(opts.lead || 'Said:') + '</b> <b class="pdx-stance-pos">' + esc(s.sideLabel || '') + '</b>' +
+        '<b class="pdx-stance-lb">' + esc(opts.lead || 'Said:') + '</b> <b class="pdx-stance-pos' +
+        (s.side === 'support' ? ' is-support' : s.side === 'oppose' ? ' is-oppose' : ' is-mixed') + '">' + esc(s.sideLabel || '') + '</b>' +
       '</' + tag + '>' + statedStanceNoteHtml(s);
   }
   // The drawer's stance slot. The header states the claim it holds the person
@@ -20918,13 +20940,14 @@
   function _gapEvidence(pid, issueKey, s) {
     var out = [], seen = {};
     if (!s || !pid || !issueKey) return out;
-    var add = function (url, label, summary, from, video) {
+    var add = function (url, label, summary, from, video, date) {
       if (!_gapHttp(url)) return;
       var u = String(url);
       if (seen[u]) return;
       seen[u] = 1;
       var x = { url: u, label: String(label || '').trim() || 'Source', summary: _gapClip(summary), from: from };
       if (video && _gapHttp(video.url)) x.video = video;
+      if (date) x.date = String(date).trim();
       out.push(x);
     };
     // 1 · the stance card's own sources (curated stances only).
@@ -20943,13 +20966,14 @@
           var srcs = Array.isArray(c.sources) && c.sources.length ? c.sources : (c.source ? [c.source] : []);
           srcs.forEach(function (x) {
             if (!x) return;
-            if (typeof x === 'string') { if (!_gapIsVoteUrl(x)) add(x, '', c.evidence || c.text, 'stance', _gapVideoOf({ source: { url: x } })); return; }
+            if (typeof x === 'string') { if (!_gapIsVoteUrl(x)) add(x, '', c.evidence || c.text, 'stance', _gapVideoOf({ source: { url: x } }), ''); return; }
             if (_gapIsVoteSource(x)) return;
             // The locked stance-record schema names the URL `link` and the
             // kind of source `type`; older cards use `url` and `label`.
             add(x.url || x.link, x.label || x.title || x.type,
               x.excerpt || x.summary || x.quote || c.evidence || c.text, 'stance',
-              _gapVideoOf({ source: { url: x.url || x.link }, media: x.media, timestamp: x.timestamp }));
+              _gapVideoOf({ source: { url: x.url || x.link }, media: x.media, timestamp: x.timestamp }),
+              x.date || '');
           });
         });
       } catch (e) {}
@@ -20989,9 +21013,34 @@
         try { if (L2 && typeof L2.strengthOf === 'function' && it.pipeline && L2.strengthOf(it) === 'mention') return; } catch (e3) {}
         if (pl.strength === 'mention') return;
       }
-      add(it.source.url, it.source.label, pl.excerpt || it.facts || it.headline, 'locker', _gapVideoOf(it));
+      add(it.source.url, it.source.label, pl.excerpt || it.facts || it.headline, 'locker', _gapVideoOf(it), it.date || pl.date || '');
     });
     return out;
+  }
+  // One evidence item for a stated-position card: the first item the issue
+  // drawer would list, with a shorter clip, a cleaned source label and a date
+  // when the source carried one. Display only; null when nothing is on file.
+  var _SAID_EV_CLIP = 160;
+  function _clipSaidEv(t) {
+    t = String(t == null ? '' : t).replace(/\s+/g, ' ').trim().replace(/^[“"']+|[”"']+$/g, '').trim();
+    if (t.length <= _SAID_EV_CLIP) return t;
+    var cut = t.slice(0, _SAID_EV_CLIP);
+    var sp = cut.lastIndexOf(' ');
+    return (sp > 80 ? cut.slice(0, sp) : cut).replace(/[\s,;:.!—-]+$/, '') + '…';
+  }
+  function statedStanceEvidence(pid, s) {
+    if (!s || !pid || !s.key) return null;
+    var ev = [];
+    try { ev = _gapEvidence(pid, s.key, s) || []; } catch (e) { ev = []; }
+    var x = ev[0];
+    if (!x || !_gapHttp(x.url)) return null;
+    return {
+      url: x.url,
+      label: sourceLabelOf(x.label, 'Source'),
+      summary: _clipSaidEv(x.summary || ''),
+      date: x.date || '',
+      from: x.from || ''
+    };
   }
   function _gapEvidenceHtml(pid, issueKey, s) {
     var ev = _gapEvidence(pid, issueKey, s);
@@ -22527,6 +22576,8 @@
     statedStanceAttrs: statedStanceAttrs,
     statedStanceNoteHtml: statedStanceNoteHtml,
     statedStanceLineHtml: statedStanceLineHtml,
+    statedStanceEvidence: statedStanceEvidence,
+    sourceLabelOf: sourceLabelOf,
     sameTextHtml: _dosSameTextHtml,
     // The issue dossier's own pieces, exported so each level can be checked on its
     // own terms rather than only through the assembled sheet: the normalised item
