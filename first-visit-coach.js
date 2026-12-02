@@ -36,12 +36,15 @@
    write a residency row, or touch a location key or a stance store. Its one
    door is the finder that already exists.
 
-   STYLING. The same deep-forest ground and ballot gold as the homepage's
-   District Voice card (.pdxhv-* in index.html), under its own pdxfc- prefix
-   because those rules are inline in index.html and absent from /voice and
-   /find. No new colors, fonts or dependencies: emoji icons in gold rings (the
-   nav menu's own glyph style), a gold accent on the profile corner, and soft
-   motion that prefers-reduced-motion turns off.
+   STYLING. The site's own dark navy panel (navy-800 ground, white/10 hairline,
+   Bebas Neue title, Barlow Condensed gold kicker — the sign-in modal and /me
+   look), under its own pdxfc- prefix because Tailwind is absent from /voice
+   and /find. ONLY the District Voice section (and the path's District Voice
+   step, "rooms") keeps the deep-forest ground and ballot gold of the
+   homepage's District Voice card (.pdxhv-* in index.html). No new fonts or
+   dependencies: emoji icons in gold rings, small example profile cards on
+   "Join the people", an inline map-and-pin graphic on "Ballot and location",
+   and soft motion that prefers-reduced-motion turns off.
 
    THE GUIDED PATH. A reader who wants help is walked from "I don't know where
    to start" to "I can see my seats and open a room", in the same popup:
@@ -78,7 +81,7 @@
   'use strict';
   if (window.PDXCoach) return;
 
-  var BUILD = 'v618';                  // logged, so DevTools shows which copy is running
+  var BUILD = 'v619';                  // logged, so DevTools shows which copy is running
   var KEY = 'pdx_coach_seen';          // localStorage: set once, when the popup closes
   var DELAY_MS = 9000;                 // after the page is parsed, so the hero is seen first
   var RETRY_MS = 2000;                 // another dialog is open: look again this soon
@@ -269,13 +272,50 @@
     return '<span class="pdxfc-ico" aria-hidden="true">' + z.icon + '</span>' +
       '<h3 class="pdxfc-zt">' + esc(z.title) + '</h3>';
   }
-  function zone(k, jumps) {
+  function zone(k, jumps, extra) {
     return '<section class="pdxfc-zone" data-pdxfc-zone="' + k + '" aria-label="' + esc(ZONES[k].title) + '">' +
         '<div class="pdxfc-zh">' + zoneHead(k) + '</div>' +
+        (extra || '') +
         '<p class="pdxfc-zl">' + esc(ZONES[k].line) + '</p>' +
         '<div class="pdxfc-jumps">' + jumps + '</div>' +
       '</section>';
   }
+
+  // EXAMPLE PROFILES. Three small site-style cards beside "Join the people" —
+  // two made-up examples and an empty one for the reader — so the section
+  // reads as "make one of these yours". Decorative: no links, no real people.
+  var SAMPLES = [
+    { name: 'Maya R.', office: 'Voter · House District 12', ini: 'MR' },
+    { name: 'Dev K.', office: 'Voter · City Council Ward 3', ini: 'DK' },
+    { name: 'You', office: 'Your name, your stances', ini: '+', you: true }
+  ];
+  function samples() {
+    var out = '';
+    for (var i = 0; i < SAMPLES.length; i++) {
+      var p = SAMPLES[i];
+      out += '<li class="pdxfc-pc' + (p.you ? ' pdxfc-pc--you' : '') + '">' +
+          '<span class="pdxfc-pc-av">' + esc(p.ini) + '</span>' +
+          '<span class="pdxfc-pc-tx"><span class="pdxfc-pc-n">' + esc(p.name) + '</span>' +
+          '<span class="pdxfc-pc-o">' + esc(p.office) + '</span></span>' +
+        '</li>';
+    }
+    return '<ul class="pdxfc-pcs" aria-label="Example profiles">' + out + '</ul>';
+  }
+
+  // THE MAP AND PIN. A small drawn graphic, not a live map: a street grid, one
+  // district outline and a gold pin dropped inside it.
+  var MAP_SVG = '<svg class="pdxfc-map" viewBox="0 0 220 72" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">' +
+      '<rect width="220" height="72" fill="#0a0f1e"/>' +
+      '<g stroke="rgba(148,163,184,0.16)" stroke-width="1">' +
+        '<path d="M0 18H220M0 40H220M0 60H220M30 0V72M78 0V72M130 0V72M182 0V72"/>' +
+      '</g>' +
+      '<path d="M0 52C40 44 70 30 110 34S180 20 220 26" fill="none" stroke="rgba(125,211,252,0.28)" stroke-width="3"/>' +
+      '<path d="M86 12L150 8L166 34L144 62L92 58L74 34Z" fill="rgba(245,200,66,0.1)" stroke="rgba(245,200,66,0.6)" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+      '<ellipse cx="118" cy="50" rx="7" ry="2.2" fill="rgba(0,0,0,0.45)"/>' +
+      '<path d="M118 50C118 50 106 37 106 29A12 12 0 0 1 130 29C130 37 118 50 118 50Z" fill="#f5c842" stroke="#0a0f1e" stroke-width="1.5"/>' +
+      '<circle cx="118" cy="29" r="4.2" fill="#0a0f1e"/>' +
+    '</svg>';
+  var WHO_LINE = 'Know who represents you: one location lists every seat that answers to you.';
 
   function html() {
     return '<div class="pdxfc-card pdxfc-gate">' +
@@ -287,14 +327,20 @@
           '</div>' +
           '<section class="pdxfc-zone pdxfc-join" data-pdxfc-zone="join" aria-label="' + esc(ZONES.join.title) + '">' +
             '<div class="pdxfc-zh">' + zoneHead('join') + '</div>' +
-            '<p class="pdxfc-zl">' + esc(ZONES.join.line) + '</p>' +
-            jump(PROFILE, 'profile', 'Start my profile', 'pdxfc-jump pdxfc-jump--gold') +
+            '<div class="pdxfc-join-b">' +
+              '<div class="pdxfc-join-t">' +
+                '<p class="pdxfc-zl">' + esc(ZONES.join.line) + '</p>' +
+                jump(PROFILE, 'profile', 'Start my profile', 'pdxfc-jump pdxfc-jump--gold pdxfc-jump--lead') +
+              '</div>' +
+              samples() +
+            '</div>' +
           '</section>' +
         '</div>' +
         '<div class="pdxfc-zones">' +
           zone('ballot',
             '<a class="pdxfc-door" href="' + esc(finderHref()) + '" data-pdxfc-door="finder">Set my location</a>' +
-            jump(BALLOT, 'ballot', 'Build my ballot')) +
+            jump(BALLOT, 'ballot', 'Build my ballot'),
+            MAP_SVG + '<p class="pdxfc-who">' + esc(WHO_LINE) + '</p>') +
           zone('record',
             '<a class="pdxfc-jump" href="' + esc(searchHref()) + '" data-pdxfc-card="search">Politicians</a>' +
             jump(BILLS, 'bills', 'Bills') +
@@ -362,7 +408,7 @@
       extra = '<p class="pdxfc-sub">' + esc(SCOPE_NOTE) + '</p>';
       acts = '<button type="button" class="pdxfc-next" data-pdxfc-act="finish">Done</button>';
     }
-    return '<div class="pdxfc-card" data-pdxfc-step="' + esc(step) + '">' +
+    return '<div class="pdxfc-card' + (step === 'rooms' ? ' pdxfc-card--voice' : '') + '" data-pdxfc-step="' + esc(step) + '">' +
         '<button type="button" class="pdxfc-x" data-pdxfc-act="skip" aria-label="Close">×</button>' +
         '<p class="pdxfc-kick">' + esc(kick) + '</p>' +
         '<h2 class="pdxfc-title" id="' + TITLE_ID + '" tabindex="-1">' + esc(title) + '</h2>' +
@@ -371,63 +417,98 @@
       '</div>';
   }
 
+  // Site palette, as literals because Tailwind is not on /voice or /find:
+  // navy-900 #0a0f1e, navy-800 #0d1526, steel-300 #9fb4d4, steel-400 #7596c0,
+  // gold-300 #fad96a, gold-400 #f5c842. FOREST is District Voice's own ground.
+  var FOREST = 'linear-gradient(135deg,rgba(18,58,42,0.97),rgba(14,30,40,0.98))';
   var CSS = [
-    '#' + ROOT_ID + '{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(10,15,30,0.35);}',
-    '.pdxfc-card{position:relative;width:100%;max-width:30rem;max-height:calc(100% - 1rem);overflow-y:auto;padding:1.4rem 1.4rem 1.2rem;text-align:left;border:1.5px solid rgba(245,200,66,0.55);border-left-width:4px;border-radius:0.9rem;background:linear-gradient(135deg,rgba(18,58,42,0.97),rgba(14,30,40,0.98));box-shadow:0 0 0 1px rgba(245,200,66,0.08),0 0 28px rgba(245,200,66,0.14),0 8px 24px rgba(0,0,0,0.28);color:#d8e8dc;}',
-    '.pdxfc-x{position:absolute;top:0.35rem;right:0.35rem;width:44px;height:44px;border:0;border-radius:999px;background:none;font:400 1.6rem/1 \'Barlow\',system-ui,sans-serif;color:#9fb5a8;cursor:pointer;}',
-    '.pdxfc-x:hover,.pdxfc-x:focus-visible{color:#fff7dc;}',
-    '.pdxfc-kick{margin:0 0 0.5rem;font:800 0.85rem/1 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#f5c842;}',
-    '.pdxfc-title{margin:0 2rem 0.8rem 0;font:800 clamp(1.35rem,4vw,1.7rem)/1.15 \'Barlow Condensed\',\'Barlow\',sans-serif;color:#fff7dc;outline:none;}',
+    '#' + ROOT_ID + '{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(0,0,0,0.55);}',
+    '.pdxfc-card{position:relative;width:100%;max-width:30rem;max-height:calc(100% - 1rem);overflow-y:auto;padding:1.4rem 1.4rem 1.2rem;text-align:left;border:1px solid rgba(255,255,255,0.1);border-radius:1rem;background:#0d1526;box-shadow:0 24px 64px rgba(0,0,0,0.7),0 0 0 1px rgba(255,255,255,0.04);color:#e7eefb;font-family:\'Barlow\',system-ui,sans-serif;}',
+    '.pdxfc-card--voice{border:1.5px solid rgba(245,200,66,0.55);border-left-width:4px;border-radius:0.9rem;background:' + FOREST + ';box-shadow:0 0 0 1px rgba(245,200,66,0.08),0 0 28px rgba(245,200,66,0.14),0 8px 24px rgba(0,0,0,0.28);color:#d8e8dc;}',
+    '.pdxfc-x{position:absolute;top:0.75rem;right:0.75rem;width:36px;height:36px;border:1px solid rgba(255,255,255,0.1);border-radius:0.75rem;background:rgba(255,255,255,0.05);font:400 1.35rem/1 \'Barlow\',system-ui,sans-serif;color:#9fb4d4;cursor:pointer;transition:background 0.2s ease,color 0.2s ease;}',
+    '.pdxfc-x:hover,.pdxfc-x:focus-visible{color:#fff;background:rgba(255,255,255,0.1);}',
+    '.pdxfc-kick{margin:0 0 0.45rem;font:700 0.78rem/1 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.18em;text-transform:uppercase;color:#f5c842;}',
+    '.pdxfc-title{margin:0 2.5rem 0.8rem 0;font:400 clamp(1.7rem,5vw,2.2rem)/1.05 \'Bebas Neue\',\'Barlow Condensed\',sans-serif;letter-spacing:0.05em;color:#fff;outline:none;}',
     '.pdxfc-acts{display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem;}',
-    '.pdxfc-door{display:inline-flex;align-items:center;min-height:44px;padding:0.55rem 1.15rem;border:1.5px solid rgba(245,200,66,0.9);border-radius:999px;font:700 1rem/1 \'Barlow\',system-ui,sans-serif;color:#0a0f1e;text-decoration:none;background:linear-gradient(135deg,#fad96a,#e6b800);cursor:pointer;transition:filter 0.2s ease;}',
+    '.pdxfc-door{display:inline-flex;align-items:center;min-height:44px;padding:0.55rem 1.15rem;border:1px solid rgba(245,200,66,0.9);border-radius:0.75rem;font:700 0.85rem/1 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#0a0f1e;text-decoration:none;background:linear-gradient(135deg,#fad96a,#e6b800);cursor:pointer;transition:filter 0.2s ease,transform 0.2s ease;}',
     '.pdxfc-door:hover,.pdxfc-door:focus-visible{filter:brightness(1.06);}',
-    '.pdxfc-next{display:inline-flex;align-items:center;min-height:44px;padding:0.55rem 1.15rem;border:1.5px solid rgba(245,200,66,0.55);border-radius:999px;font:700 1rem/1 \'Barlow\',system-ui,sans-serif;color:#fff7dc;background:transparent;cursor:pointer;}',
-    '.pdxfc-skip{min-height:44px;padding:0 0.6rem;border:0;background:none;font:600 0.95rem/1 \'Barlow\',system-ui,sans-serif;color:#9fb5a8;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}',
-    '.pdxfc-skip:hover,.pdxfc-skip:focus-visible{color:#fff7dc;}',
-    '.pdxfc-door:focus-visible,.pdxfc-next:focus-visible,.pdxfc-skip:focus-visible,.pdxfc-x:focus-visible{outline:2px solid #fff7dc;outline-offset:3px;}',
-    '.pdxfc-line{margin:0 0 0.6rem;font:400 1rem/1.5 \'Barlow\',system-ui,sans-serif;color:#d8e8dc;}',
-    '.pdxfc-sub{margin:0 0 1rem;font:400 0.9rem/1.5 \'Barlow\',system-ui,sans-serif;color:#9fb5a8;}',
+    '.pdxfc-next{display:inline-flex;align-items:center;min-height:44px;padding:0.55rem 1.15rem;border:1px solid rgba(255,255,255,0.14);border-radius:0.75rem;font:700 0.85rem/1 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,0.05);cursor:pointer;transition:background 0.2s ease,border-color 0.2s ease;}',
+    '.pdxfc-next:hover,.pdxfc-next:focus-visible{background:rgba(255,255,255,0.1);border-color:rgba(245,200,66,0.6);}',
+    '.pdxfc-skip{min-height:44px;padding:0 0.6rem;border:0;background:none;font:600 0.85rem/1 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.1em;text-transform:uppercase;color:#7596c0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}',
+    '.pdxfc-skip:hover,.pdxfc-skip:focus-visible{color:#fff;}',
+    '.pdxfc-door:focus-visible,.pdxfc-next:focus-visible,.pdxfc-skip:focus-visible,.pdxfc-x:focus-visible{outline:2px solid #fad96a;outline-offset:3px;}',
+    '.pdxfc-line{margin:0 0 0.6rem;font:400 1rem/1.55 \'Barlow\',system-ui,sans-serif;color:#cbd5e1;}',
+    '.pdxfc-sub{margin:0 0 1rem;font:400 0.9rem/1.5 \'Barlow\',system-ui,sans-serif;color:#9fb4d4;}',
+    // The District Voice step keeps its forest-and-gold text and controls.
+    '.pdxfc-card--voice .pdxfc-title{color:#fff7dc;}',
+    '.pdxfc-card--voice .pdxfc-line{color:#d8e8dc;}',
+    '.pdxfc-card--voice .pdxfc-sub,.pdxfc-card--voice .pdxfc-skip,.pdxfc-card--voice .pdxfc-x{color:#9fb5a8;}',
+    '.pdxfc-card--voice .pdxfc-next{border:1.5px solid rgba(245,200,66,0.55);border-radius:999px;color:#fff7dc;background:transparent;}',
+    '.pdxfc-card--voice .pdxfc-door{border-radius:999px;}',
+    '.pdxfc-card--voice .pdxfc-x{border:0;background:none;}',
     // Steps 2 and 3 sit at the foot of the screen with no veil, so the band
     // and the rooms they point at stay in view and the page stays usable.
     '#' + ROOT_ID + '.pdxfc--dock{align-items:flex-end;background:transparent;pointer-events:none;}',
     '#' + ROOT_ID + '.pdxfc--dock .pdxfc-card{pointer-events:auto;max-width:28rem;}',
-    '#' + NEXT_ID + '{position:fixed;left:0.75rem;bottom:0.75rem;z-index:45;min-height:44px;padding:0 1rem;border:1.5px solid rgba(245,200,66,0.55);border-radius:999px;background:linear-gradient(135deg,rgba(18,58,42,0.97),rgba(14,30,40,0.98));box-shadow:0 8px 24px rgba(0,0,0,0.28);font:700 0.9rem/1 \'Barlow\',system-ui,sans-serif;color:#fff7dc;cursor:pointer;}',
+    '#' + NEXT_ID + '{position:fixed;left:0.75rem;bottom:0.75rem;z-index:45;min-height:44px;padding:0 1rem;border:1px solid rgba(255,255,255,0.12);border-radius:0.75rem;background:#0d1526;box-shadow:0 8px 24px rgba(0,0,0,0.4);font:700 0.82rem/1 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#fad96a;cursor:pointer;}',
     '#' + NEXT_ID + '[hidden]{display:none;}',
-    '#' + NEXT_ID + ':hover,#' + NEXT_ID + ':focus-visible{border-color:rgba(245,200,66,0.9);}',
-    '#' + NEXT_ID + ':focus-visible{outline:2px solid #fff7dc;outline-offset:3px;}',
+    '#' + NEXT_ID + ':hover,#' + NEXT_ID + ':focus-visible{border-color:rgba(245,200,66,0.7);}',
+    '#' + NEXT_ID + ':focus-visible{outline:2px solid #fad96a;outline-offset:3px;}',
     '@media (max-width:480px){#' + ROOT_ID + '{align-items:flex-end;padding:0.5rem;}}',
-    // THE GATEWAY. The same forest ground and ballot gold as every other card
-    // here, a little wider so the four sections sit two by two. Soft motion
-    // only: the sections rise in one after another, the profile corner glows
-    // twice, and a jump lifts a pixel under the pointer. All of it stops under
+    // THE GATEWAY. Navy cards on the navy panel, two by two after the profile
+    // row; District Voice alone keeps the forest ground. Soft motion only:
+    // the sections rise in one after another, the profile row glows twice,
+    // and a jump lifts a pixel under the pointer. All of it stops under
     // prefers-reduced-motion.
-    '.pdxfc-gate{max-width:40rem;padding:1.3rem 1.3rem 1.1rem;}',
-    '.pdxfc-gate .pdxfc-title{margin:0 0 0.4rem;}',
-    '.pdxfc-top{display:grid;grid-template-columns:1fr minmax(0,15.5rem);gap:0.9rem;align-items:start;margin-bottom:0.9rem;}',
-    '.pdxfc-hello{padding-top:0.2rem;}',
-    '.pdxfc-zone{position:relative;margin:0;padding:0.8rem 0.85rem 0.85rem;border:1px solid rgba(255,255,255,0.1);border-radius:0.75rem;background:rgba(255,255,255,0.035);transition:border-color 0.2s ease,background 0.2s ease;animation:pdxfc-rise 0.42s ease-out both;}',
-    '.pdxfc-zone:hover,.pdxfc-zone:focus-within{border-color:rgba(245,200,66,0.55);background:rgba(245,200,66,0.06);}',
-    '.pdxfc-join{margin-top:2.1rem;border-color:rgba(245,200,66,0.6);background:rgba(245,200,66,0.07);box-shadow:inset 3px 0 0 #f5c842;animation:pdxfc-rise 0.42s ease-out both,pdxfc-glow 2.4s ease-in-out 0.6s 2;}',
-    '.pdxfc-zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));gap:0.65rem;margin-bottom:1rem;}',
+    '.pdxfc-gate{max-width:42rem;padding:1.3rem 1.3rem 1.1rem;}',
+    '.pdxfc-gate .pdxfc-title{margin:0 2.5rem 0.9rem 0;}',
+    '.pdxfc-top{margin-bottom:0.7rem;}',
+    '.pdxfc-zone{position:relative;margin:0;padding:0.85rem 0.9rem 0.9rem;border:1px solid rgba(255,255,255,0.1);border-radius:0.85rem;background:rgba(10,15,30,0.7);transition:border-color 0.2s ease,background 0.2s ease;animation:pdxfc-rise 0.42s ease-out both;}',
+    '.pdxfc-zone:hover,.pdxfc-zone:focus-within{border-color:rgba(245,200,66,0.45);}',
+    '.pdxfc-join{border-color:rgba(245,200,66,0.4);box-shadow:inset 3px 0 0 #f5c842;animation:pdxfc-rise 0.42s ease-out both,pdxfc-glow 2.4s ease-in-out 0.6s 2;}',
+    '.pdxfc-join-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15rem);gap:0.9rem;align-items:center;}',
+    '.pdxfc-jump--lead{min-height:46px !important;padding:0.6rem 1.2rem !important;font-size:0.9rem !important;}',
+    '.pdxfc-pcs{list-style:none;margin:0;padding:0;display:grid;gap:0.4rem;}',
+    '.pdxfc-pc{display:flex;align-items:center;gap:0.55rem;padding:0.4rem 0.55rem;border:1px solid rgba(255,255,255,0.1);border-radius:0.65rem;background:#0d1526;}',
+    '.pdxfc-pc-av{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:999px;border:1.5px solid rgba(117,150,192,0.45);background:linear-gradient(135deg,#1e2a44,#121c33);font:700 0.72rem/1 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.06em;color:#9fb4d4;}',
+    '.pdxfc-pc-tx{display:flex;flex-direction:column;min-width:0;}',
+    '.pdxfc-pc-n{font:700 0.88rem/1.15 \'Barlow\',system-ui,sans-serif;color:#fff;}',
+    '.pdxfc-pc-o{font:600 0.68rem/1.3 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.08em;text-transform:uppercase;color:#7596c0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+    '.pdxfc-pc--you{border-style:dashed;border-color:rgba(245,200,66,0.55);background:rgba(245,200,66,0.06);}',
+    '.pdxfc-pc--you .pdxfc-pc-av{border-style:dashed;border-color:rgba(245,200,66,0.7);background:transparent;color:#f5c842;font-size:1rem;}',
+    '.pdxfc-pc--you .pdxfc-pc-n{color:#fad96a;}',
+    '.pdxfc-zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:0.65rem;margin-bottom:1rem;}',
     '.pdxfc-zones .pdxfc-zone:nth-child(1){animation-delay:0.08s;}',
     '.pdxfc-zones .pdxfc-zone:nth-child(2){animation-delay:0.16s;}',
     '.pdxfc-zones .pdxfc-zone:nth-child(3){animation-delay:0.24s;}',
-    '.pdxfc-zh{display:flex;align-items:center;gap:0.55rem;margin-bottom:0.35rem;}',
-    '.pdxfc-ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:999px;border:1.5px solid rgba(245,200,66,0.55);background:rgba(10,15,30,0.35);font-size:1rem;line-height:1;}',
-    '.pdxfc-zt{margin:0;font:800 1.08rem/1.15 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.02em;color:#fff7dc;}',
-    '.pdxfc-zl{margin:0 0 0.6rem;font:400 0.92rem/1.45 \'Barlow\',system-ui,sans-serif;color:#d8e8dc;}',
+    '.pdxfc-zh{display:flex;align-items:center;gap:0.55rem;margin-bottom:0.4rem;}',
+    '.pdxfc-ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:0.6rem;border:1px solid rgba(245,200,66,0.35);background:rgba(245,200,66,0.1);font-size:1rem;line-height:1;}',
+    '.pdxfc-zt{margin:0;font:700 0.95rem/1.15 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#fad96a;}',
+    '.pdxfc-zl{margin:0 0 0.65rem;font:400 0.9rem/1.5 \'Barlow\',system-ui,sans-serif;color:#9fb4d4;}',
+    '.pdxfc-map{display:block;width:100%;height:4.25rem;margin:0 0 0.55rem;border:1px solid rgba(255,255,255,0.08);border-radius:0.6rem;}',
+    '.pdxfc-who{margin:0 0 0.35rem;font:600 0.9rem/1.4 \'Barlow\',system-ui,sans-serif;color:#e2e8f0;}',
     '.pdxfc-jumps{display:flex;flex-wrap:wrap;gap:0.4rem;}',
-    '.pdxfc-zones .pdxfc-door,.pdxfc-jump{min-height:40px;padding:0.45rem 0.85rem;font-size:0.92rem;}',
-    '.pdxfc-jump{display:inline-flex;align-items:center;border:1.5px solid rgba(245,200,66,0.5);border-radius:999px;font-family:\'Barlow\',system-ui,sans-serif;font-weight:700;line-height:1;color:#fff7dc;text-decoration:none;background:rgba(10,15,30,0.25);cursor:pointer;transition:border-color 0.2s ease,background 0.2s ease,transform 0.2s ease;}',
-    '.pdxfc-jump::after,.pdxfc-zones .pdxfc-door::after{content:"\\203A";margin-left:0.4rem;font-size:1.1em;opacity:0.75;}',
-    '.pdxfc-jump--gold{color:#0a0f1e;border-color:rgba(245,200,66,0.9);background:linear-gradient(135deg,#fad96a,#e6b800);}',
-    '.pdxfc-jump:hover,.pdxfc-jump:focus-visible,.pdxfc-zones .pdxfc-door:hover,.pdxfc-zones .pdxfc-door:focus-visible{border-color:rgba(245,200,66,0.95);transform:translateY(-1px);}',
-    '.pdxfc-jump:hover:not(.pdxfc-jump--gold),.pdxfc-jump:focus-visible:not(.pdxfc-jump--gold){background:rgba(245,200,66,0.12);}',
-    '.pdxfc-jump:focus-visible{outline:2px solid #fff7dc;outline-offset:3px;}',
-    '.pdxfc-gate .pdxfc-acts{justify-content:flex-end;}',
+    '.pdxfc-zones .pdxfc-door,.pdxfc-jump{min-height:40px;padding:0.45rem 0.8rem;font-size:0.8rem;}',
+    '.pdxfc-jump{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,0.14);border-radius:0.7rem;font-family:\'Barlow Condensed\',\'Barlow\',sans-serif;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;line-height:1;color:#fff;text-decoration:none;background:rgba(255,255,255,0.05);cursor:pointer;transition:border-color 0.2s ease,background 0.2s ease,transform 0.2s ease;}',
+    '.pdxfc-jump::after,.pdxfc-zones .pdxfc-door::after{content:"\\203A";margin-left:0.4rem;font-size:1.15em;opacity:0.75;}',
+    '.pdxfc-jump--gold{color:#0a0f1e;border-color:rgba(245,200,66,0.9);background:linear-gradient(135deg,#fad96a,#e6b800);box-shadow:0 6px 18px rgba(245,200,66,0.18);}',
+    '.pdxfc-jump:hover,.pdxfc-jump:focus-visible,.pdxfc-zones .pdxfc-door:hover,.pdxfc-zones .pdxfc-door:focus-visible{border-color:rgba(245,200,66,0.9);transform:translateY(-1px);}',
+    '.pdxfc-jump:hover:not(.pdxfc-jump--gold),.pdxfc-jump:focus-visible:not(.pdxfc-jump--gold){background:rgba(255,255,255,0.1);}',
+    '.pdxfc-jump:focus-visible{outline:2px solid #fad96a;outline-offset:3px;}',
+    // DISTRICT VOICE, unchanged: forest ground, gold border and gold-ringed
+    // icon, cream title and gold-outlined pill jumps.
+    '.pdxfc-zone[data-pdxfc-zone="voice"]{border:1.5px solid rgba(245,200,66,0.55);background:' + FOREST + ';box-shadow:0 0 0 1px rgba(245,200,66,0.08),0 0 18px rgba(245,200,66,0.1);}',
+    '.pdxfc-zone[data-pdxfc-zone="voice"]:hover,.pdxfc-zone[data-pdxfc-zone="voice"]:focus-within{border-color:rgba(245,200,66,0.85);}',
+    '.pdxfc-zone[data-pdxfc-zone="voice"] .pdxfc-ico{border-radius:999px;border:1.5px solid rgba(245,200,66,0.55);background:rgba(10,15,30,0.35);}',
+    '.pdxfc-zone[data-pdxfc-zone="voice"] .pdxfc-zt{font:800 1.08rem/1.15 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.02em;text-transform:none;color:#fff7dc;}',
+    '.pdxfc-zone[data-pdxfc-zone="voice"] .pdxfc-zl{font-size:0.92rem;line-height:1.45;color:#d8e8dc;}',
+    '.pdxfc-zone[data-pdxfc-zone="voice"] .pdxfc-jump{border:1.5px solid rgba(245,200,66,0.5);border-radius:999px;font-family:\'Barlow\',system-ui,sans-serif;font-size:0.92rem;letter-spacing:0;text-transform:none;color:#fff7dc;background:rgba(10,15,30,0.25);}',
+    '.pdxfc-zone[data-pdxfc-zone="voice"] .pdxfc-jump:hover,.pdxfc-zone[data-pdxfc-zone="voice"] .pdxfc-jump:focus-visible{border-color:rgba(245,200,66,0.95);background:rgba(245,200,66,0.12);}',
+    '.pdxfc-zone[data-pdxfc-zone="voice"] .pdxfc-jump:focus-visible{outline-color:#fff7dc;}',
+    '.pdxfc-gate .pdxfc-acts{justify-content:flex-end;padding-top:0.85rem;border-top:1px solid rgba(255,255,255,0.08);}',
     '@keyframes pdxfc-rise{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}',
-    '@keyframes pdxfc-glow{0%,100%{box-shadow:inset 3px 0 0 #f5c842;}50%{box-shadow:inset 3px 0 0 #f5c842,0 0 18px rgba(245,200,66,0.28);}}',
-    '@media (max-width:560px){.pdxfc-top{grid-template-columns:1fr;gap:0.7rem;}.pdxfc-join{margin-top:0;}.pdxfc-gate .pdxfc-title{margin-right:2rem;}}',
+    '@keyframes pdxfc-glow{0%,100%{box-shadow:inset 3px 0 0 #f5c842;}50%{box-shadow:inset 3px 0 0 #f5c842,0 0 18px rgba(245,200,66,0.22);}}',
+    '@media (max-width:560px){.pdxfc-join-b{grid-template-columns:1fr;gap:0.7rem;}.pdxfc-pcs{grid-template-columns:repeat(3,minmax(0,1fr));}.pdxfc-pc{flex-direction:column;text-align:center;gap:0.3rem;padding:0.5rem 0.35rem;}.pdxfc-pc-tx{align-items:center;}.pdxfc-pc-o{white-space:normal;}}',
     '@media (prefers-reduced-motion:reduce){.pdxfc-door,.pdxfc-jump,.pdxfc-zone{transition:none;animation:none !important;}.pdxfc-jump:hover,.pdxfc-jump:focus-visible,.pdxfc-zones .pdxfc-door:hover,.pdxfc-zones .pdxfc-door:focus-visible{transform:none;}}',
     '@media print{#' + ROOT_ID + ',#' + NEXT_ID + '{display:none;}}'
   ].join('\n');

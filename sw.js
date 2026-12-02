@@ -12661,7 +12661,16 @@
 //   is added. first-visit-coach.js is precached and changed, so the shell
 //   moves; the precache list is unchanged.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v618';
+// v619 - THE WELCOME WEARS THE SITE'S NAVY. The first-visit popup moves to
+//   the site's dark navy cards, Bebas Neue title and gold accent text (the
+//   /me and sign-in look); only its District Voice section keeps the forest
+//   green and gold. "Join the people" shows three small example profile
+//   cards, and "Ballot and location" gains a small map-and-pin graphic and
+//   one line on knowing who represents you. Same flow, same controls, no
+//   route or gate. first-visit-coach.js is precached and changed, so the
+//   shell moves; the precache list is unchanged.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v619';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
