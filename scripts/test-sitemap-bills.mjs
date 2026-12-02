@@ -226,6 +226,9 @@ const ROOMS = [
   ORIGIN + "/stances", ORIGIN + "/evidence", ORIGIN + "/courts",
   ORIGIN + "/mandate", ORIGIN + "/voice", ORIGIN + "/money",
   ORIGIN + "/about",
+  // The Promise Tracker joined them when it left the front page; /reps did not,
+  // because it is one reader's own seats, the /ballot and /me case.
+  ORIGIN + "/tracker",
 ];
 for (const room of ROOMS) {
   eq(locs.filter((u) => u === room).length, 1, `${room} is advertised exactly once`);

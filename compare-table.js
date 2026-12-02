@@ -1851,7 +1851,7 @@
         : `<button class="cmp-btn-team" onclick="_cmpToggleTeam('${standout.pid}', this)">⭐ Add ${standout.short} to Team</button>`;
     }
     if (!hasAlignment) {
-      actions += `<button class="cmp-footer-btn cmp-footer-btn-ghost" onclick="closeCompare();setTimeout(function(){var a=document.getElementById('alignment-panel');if(a){a.scrollIntoView({behavior:'smooth',block:'center'});if(typeof alignTogglePanel==='function')alignTogglePanel(true);}},320)">🎯 Set Your Alignment</button>`;
+      actions += `<button class="cmp-footer-btn cmp-footer-btn-ghost" onclick="closeCompare();setTimeout(function(){var a=document.getElementById('alignment-panel');if(a){a.scrollIntoView({behavior:'smooth',block:'center'});if(typeof alignTogglePanel==='function')alignTogglePanel(true);}else if(window.PDXTools){PDXTools.open('alignment-panel');}},320)">🎯 Set Your Alignment</button>`;
     }
 
     el.innerHTML =
@@ -1912,7 +1912,7 @@
     }
 
     const alignBtn = (!hasAlignment)
-      ? `<button class="cmp-footer-btn cmp-footer-btn-ghost" onclick="closeCompare();setTimeout(function(){var a=document.getElementById('alignment-panel');if(a){a.scrollIntoView({behavior:'smooth',block:'center'});if(typeof alignTogglePanel==='function')alignTogglePanel(true);}},320)">🎯 Set Your Alignment</button>`
+      ? `<button class="cmp-footer-btn cmp-footer-btn-ghost" onclick="closeCompare();setTimeout(function(){var a=document.getElementById('alignment-panel');if(a){a.scrollIntoView({behavior:'smooth',block:'center'});if(typeof alignTogglePanel==='function')alignTogglePanel(true);}else if(window.PDXTools){PDXTools.open('alignment-panel');}},320)">🎯 Set Your Alignment</button>`
       : '';
     const teamBtn = (onTeamCount > 0)
       ? `<button class="cmp-footer-btn cmp-footer-btn-primary" onclick="closeCompare();setTimeout(function(){var t=document.getElementById('myteam-summary-box')||document.getElementById('my-politicians');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});},320)">⭐ View your ballot</button>`
@@ -1921,7 +1921,7 @@
     f.innerHTML =
       `<div class="cmp-footer-msg"><span class="cmp-footer-ico">${ico}</span><span>${msg}${sameRaceNote}</span></div>`
       + `<div class="cmp-footer-actions">${alignBtn}${teamBtn}`
-      + `<button class="cmp-footer-btn cmp-footer-btn-ghost" onclick="closeCompare();setTimeout(function(){var b=document.getElementById('myteam-browse-search')||document.getElementById('compare-hub');if(b)b.scrollIntoView({behavior:'smooth',block:'center'});},320)">🔍 Browse More</button>`
+      + `<button class="cmp-footer-btn cmp-footer-btn-ghost" onclick="closeCompare();setTimeout(function(){var b=document.getElementById('myteam-browse-search')||document.getElementById('compare-hub');if(b)b.scrollIntoView({behavior:'smooth',block:'center'});else if(window.PDXTools)PDXTools.open('myteam-browse-panel');},320)">🔍 Browse More</button>`
       + `</div>`;
   }
 
@@ -2066,7 +2066,7 @@
     const rivalBtn = nPeers
       ? `<button class="cmp-coach-btn cmp-coach-btn-primary" onclick="cmpAddRacePeers('${pid}')">⚖️ Add ${nPeers} ${peerWord}${nPeers === 1 ? '' : 's'}${found.sameRace ? ' from this race' : ''}</button>`
       : '';
-    const browseBtn = `<button class="cmp-coach-btn cmp-coach-btn-ghost" onclick="closeCompare();setTimeout(function(){var b=document.getElementById('myteam-browse-search')||document.getElementById('compare-hub');if(b)b.scrollIntoView({behavior:'smooth',block:'center'});},300)">🔍 Browse to add more</button>`;
+    const browseBtn = `<button class="cmp-coach-btn cmp-coach-btn-ghost" onclick="closeCompare();setTimeout(function(){var b=document.getElementById('myteam-browse-search')||document.getElementById('compare-hub');if(b)b.scrollIntoView({behavior:'smooth',block:'center'});else if(window.PDXTools)PDXTools.open('myteam-browse-panel');},300)">🔍 Browse to add more</button>`;
 
     c.innerHTML =
       `<div class="cmp-coach-head"><span class="cmp-coach-ico">⚖️</span> Add one more to compare</div>`
@@ -2195,7 +2195,7 @@
       + `</div>`
       + (!q && peers.length ? `<div class="cmp-ap-h">From this race</div>` : '')
       + `<div class="cmp-ap-list">${listHtml}</div>`
-      + `<button type="button" class="cmp-ap-browse" onclick="closeCompare();setTimeout(function(){var b=document.getElementById('myteam-browse-search')||document.getElementById('compare-hub');if(b)b.scrollIntoView({behavior:'smooth',block:'center'});},300)">🔍 Browse the full list instead</button>`;
+      + `<button type="button" class="cmp-ap-browse" onclick="closeCompare();setTimeout(function(){var b=document.getElementById('myteam-browse-search')||document.getElementById('compare-hub');if(b)b.scrollIntoView({behavior:'smooth',block:'center'});else if(window.PDXTools)PDXTools.open('myteam-browse-panel');},300)">🔍 Browse the full list instead</button>`;
     host.style.display = '';
     if (keepFocus) {
       const inp = document.getElementById('cmp-ap-q');

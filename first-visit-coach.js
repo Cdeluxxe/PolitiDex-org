@@ -57,8 +57,8 @@
 
      1 loc    the welcome above. "Set my location" goes to /find with
               next=/ (PDXReturn.finderHref), so a confirmed pin lands back on
-              the homepage's Who Represents Me band and the path is on step 2.
-     2 see    homepage only. Scrolls to the band; one sentence says these are
+              Who Represents Me (/reps) and the path is on step 2.
+     2 see    /reps (Who Represents Me). Scrolls to the band; one sentence says these are
               the people who already hold power over the reader; one control,
               "Open my rooms", goes to /voice.
      3 rooms  /voice only. The rooms are for their seats, anyone can read, and
@@ -72,9 +72,14 @@
               to the alignment step in the same card.
      align    the page they come back to from /ballot (the workshop's
               "← Home", or Back to /voice). "Open alignment" opens the
-              homepage's Personalized Alignment Tool panel (#alignment-panel);
+              Personalized Alignment Tool panel (/tracker#alignment-panel);
               "I'm done" ends the path.
-     end      the homepage, with the alignment panel open. One line and "Done".
+     end      /tracker, with the alignment panel open. One line and "Done".
+
+   SINCE THE THREE TOOLS LEFT THE FRONT PAGE (v624), the band is /reps and
+   the alignment panel is /tracker. "Show me the next step" on the homepage
+   takes the reader to /reps for step 2; a running path is never moved off the
+   page it is on without being asked.
 
    The step lives in sessionStorage under PATH_KEY, never in localStorage, so a
    path is one visit long. The path shows itself only while it is running or
@@ -87,7 +92,7 @@
   'use strict';
   if (window.PDXCoach) return;
 
-  var BUILD = 'v621';                  // logged, so DevTools shows which copy is running
+  var BUILD = 'v624';                  // logged, so DevTools shows which copy is running
   var KEY = 'pdx_coach_seen';          // localStorage: { v:3, shows, never } — the welcome's count
   var MAX_SHOWS = 5;                   // the welcome shows at most this many visits
   var SESSION_KEY = 'pdx_coach_visit'; // sessionStorage: the welcome already showed this visit
@@ -186,27 +191,35 @@
   function pathStep() { var v = readPath(); return v && !v.off && v.step ? String(v.step) : ''; }
   function pathOff() { var v = readPath(); return !!(v && v.off); }
 
-  // Which document this is. The path runs on the homepage and /voice; /find
-  // only ever shows the welcome.
+  // Which document this is. The path runs on the homepage, /reps, /voice and
+  // /tracker; /find only ever shows the welcome. Each room declares a flag;
+  // the homepage is the document with the destinations grid.
+  var HOME_MARK = 'pdx-home-destinations';
   function page() {
     if (window.__PDX_FIND_DOC) return 'find';
     if (window.__PDX_VOICE_DOC) return 'voice';
-    try { if (document.getElementById(HOME_BAND)) return 'home'; } catch (e) {}
+    if (window.__PDX_REPS_DOC) return 'reps';
+    if (window.__PDX_TRACKER_DOC) return 'tracker';
+    try { if (document.getElementById(HOME_MARK)) return 'home'; } catch (e) {}
     return '';
   }
+  var REPS = '/reps';
+  var ALIGN_HREF = '/tracker#' + ALIGN_ID;
 
   // The step to show on this page. `asked` is the reader pressing "Show me the
   // next step"; without it only a running path continues, and only on the page
   // its step belongs to. No location is always step 1, wherever they are.
   function resolve(asked) {
     var pg = page();
-    if (pg !== 'home' && pg !== 'voice') return '';
+    if (pg !== 'home' && pg !== 'voice' && pg !== 'reps' && pg !== 'tracker') return '';
     if (!located()) return 'loc';
     var st = asked ? '' : pathStep();
-    if (pg === 'home') {
-      if (asked || st === 'loc' || st === 'see') return 'see';
+    if (pg === 'tracker') return st === 'align' ? 'end' : '';   // sent here to open alignment
+    if (pg === 'home' || pg === 'reps') {
+      // On the homepage step 2 is a trip to /reps, taken only when asked.
+      if (asked || (pg === 'reps' && (st === 'loc' || st === 'see'))) return 'see';
       if (st === 'stance' || st === 'ballot') return 'align';   // back from the workshop
-      return st === 'align' ? 'end' : '';                       // sent here to open alignment
+      return '';
     }
     if (asked || st === 'loc' || st === 'see' || st === 'rooms') return 'rooms';
     if (st === 'stance') return 'ballot';                       // back from the studio
@@ -435,7 +448,7 @@
   }
   function hasBallot() { return stored(BALLOT_STORE); }
   function hasAlign() { return stored(ALIGN_STORE); }
-  var END_LINE = 'Your seats are on the front page, your rooms are on District Voice, and your ballot is there whenever you come back to it.';
+  var END_LINE = 'Your seats are on Who Represents Me, your rooms are on District Voice, and your ballot is there whenever you come back to it.';
 
   function stepHtml(step) {
     var kick = '', title = '', line = '', extra = '', acts = '';
@@ -456,7 +469,7 @@
     } else if (step === 'align') {
       kick = 'Step 5 of 5'; title = 'See where you line up'; line = ALIGN_LINE;
       if (hasAlign()) extra = '<p class="pdxfc-sub" data-pdxfc-again="align">' + esc(ALIGN_AGAIN) + '</p>';
-      acts = '<a class="pdxfc-door" href="/#' + ALIGN_ID + '" data-pdxfc-go="align">Open alignment</a>' +
+      acts = '<a class="pdxfc-door" href="' + ALIGN_HREF + '" data-pdxfc-go="align">Open alignment</a>' +
         '<button type="button" class="pdxfc-next" data-pdxfc-act="finish">I’m done</button>';
     } else {
       kick = 'All set'; title = 'That’s the path'; line = END_LINE;
@@ -675,7 +688,7 @@
     var go = t && t.closest ? t.closest('[data-pdxfc-go]') : null;
     if (!go) return;
     var to = go.getAttribute('data-pdxfc-go');
-    if (to === 'align' && page() === 'home' && document.getElementById(ALIGN_ID)) {
+    if (to === 'align' && document.getElementById(ALIGN_ID)) {
       // The alignment tool is on this page: open it in place, then the last card.
       var modified = e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0);
       if (modified) { close('align'); return; }
@@ -769,6 +782,12 @@
   function open(step) {
     step = step || '';
     if (root) return false;
+    // Step 2 belongs to /reps. Asked for anywhere else, it is a trip there,
+    // and the path's step goes with the reader.
+    if (step === 'see' && page() !== 'reps') {
+      writePath({ step: 'see', at: Date.now(), asked: 1 });
+      try { window.location.assign(REPS); return true; } catch (e) { return false; }
+    }
     if (!step && !shouldShow()) return false;
     var body = document.body;
     if (!body) return false;
@@ -842,7 +861,7 @@
 
   function mountNext() {
     var pg = page();
-    if (pg !== 'home' && pg !== 'voice') return;
+    if (pg !== 'home' && pg !== 'voice' && pg !== 'reps') return;
     if (nextBtn || document.getElementById(NEXT_ID) || !document.body) return;
     ensureStyle();
     nextBtn = document.createElement('button');

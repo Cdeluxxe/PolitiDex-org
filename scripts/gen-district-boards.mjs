@@ -771,7 +771,7 @@ export function renderDoc(b, template = R("scripts/district-board.template.html"
         `          <a href="/p/${b.pid}">read the sitting member&rsquo;s record</a>`,
         `          (<span data-pdxdb-roster-name>${html(b.member)}</span>,`,
         `          <span data-pdxdb-roster-office>${html(b.office)}</span>),`,
-        `          <a href="/#who-represents-me">see who represents you</a>, or`,
+        `          <a href="/reps">see who represents you</a>, or`,
         `          <a href="${studioDoor(b.alias)}">set your own positions</a>.`,
         `        </p>`,
       ]
@@ -784,7 +784,7 @@ export function renderDoc(b, template = R("scripts/district-board.template.html"
         `          room, and the measures on this district&rsquo;s table — and which`,
         `          member holds a congressional district is a lookup, so there is no`,
         `          name for this fallback to print. You can still`,
-        `          <a href="/#who-represents-me">see who represents you</a> or`,
+        `          <a href="/reps">see who represents you</a> or`,
         `          <a href="${studioDoor(b.alias)}">set your own positions</a>.`,
         `        </p>`,
       ]
@@ -797,7 +797,7 @@ export function renderDoc(b, template = R("scripts/district-board.template.html"
         `          <a href="/p/${b.pid}">read the sitting member&rsquo;s record</a>`,
         `          (<span data-pdxdb-roster-name>${html(b.member)}</span>,`,
         `          <span data-pdxdb-roster-office>${html(b.office)}</span>),`,
-        `          <a href="/#who-represents-me">see who represents you</a>, or`,
+        `          <a href="/reps">see who represents you</a>, or`,
         `          <a href="${studioDoor(b.alias)}">set your own positions</a>.`,
         `        </p>`,
       ];

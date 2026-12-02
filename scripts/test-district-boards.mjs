@@ -1047,7 +1047,11 @@ function sd6Band1Faults(modSrc) {
     const ROSTER_WAS = "  <!-- Band 1's only source. Read for three fields on one row and nothing else. -->\n";
     const strip = (t) => COMPOSER_BLOCKS.reduce((x, re) => x.replace(re, ""),
       t.replace(RET_TAG, "").replace(FACE_TAGS, "").replace(ROSTER_NOTE, ROSTER_WAS)
-        .replace(STUDIO_DOOR, '<a href="/my-stances">').replace(BAR_LABEL, "$1"));
+        .replace(STUDIO_DOOR, '<a href="/my-stances">').replace(BAR_LABEL, "$1")
+        // Every board's "Who Represents Me" later named the band's own document
+        // (/reps) instead of the homepage fragment, when the three tools left
+        // the front page (scripts/test-tools-split.mjs pins it). Normalised.
+        .replace(/href="\/reps"/g, 'href="/#who-represents-me"'));
     ok(strip(h) === strip(R(b.doc)), `neighbours: ${b.doc} changed in this pass and should not have`);
   }
 }

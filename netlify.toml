@@ -38100,6 +38100,37 @@
   to = "/about.html"
   status = 200
 
+# /reps and /tracker — WHO REPRESENTS ME AND THE PROMISE TRACKER, the last two
+# tools the front page held closed in its own document because their scripts
+# ran only there. Each is its own document now, with its own scripts: reps.html
+# carries the band and who-represents-me.js, tracker.html the browse grid, the
+# alignment tool and the saved slate. Same shape as /about: an exact path and
+# its trailing-slash form, 200 rewrites, disjoint from every rule above. The old
+# fragments (#who-represents-me, #tracker, #compare-hub, #alignment-panel,
+# #myteam-browse-panel) and every /?team= share link are forwarded by
+# index.html's <head>, because neither a fragment nor that hop is the server's.
+# The third tool, Submit Evidence, is a section of /evidence (#submit) and
+# needs no rule of its own.
+[[redirects]]
+  from = "/reps"
+  to = "/reps.html"
+  status = 200
+
+[[redirects]]
+  from = "/reps/"
+  to = "/reps.html"
+  status = 200
+
+[[redirects]]
+  from = "/tracker"
+  to = "/tracker.html"
+  status = 200
+
+[[redirects]]
+  from = "/tracker/"
+  to = "/tracker.html"
+  status = 200
+
 # THE OLD LOCKER ADDRESS, NOW AN ALIAS. /locker was a 200 rewrite to index.html
 # from the pass that first put the locker behind a door: the front page was the
 # only document that held the workspace, so /locker had to be the front page,

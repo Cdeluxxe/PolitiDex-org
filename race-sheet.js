@@ -2088,6 +2088,9 @@
     try {
       if (window.PDXWhoRepresentsMe && typeof window.PDXWhoRepresentsMe.focus === 'function') {
         window.PDXWhoRepresentsMe.focus(rk || '');
+      } else if (window.PDXTools && typeof window.PDXTools.open === 'function') {
+        // The seat list is its own document (/reps) off the pages that host it.
+        window.PDXTools.open('who-represents-me');
       }
     } catch (e) {}
   };
@@ -2243,6 +2246,9 @@
     try {
       if (window.PDXWhoRepresentsMe && typeof window.PDXWhoRepresentsMe.focus === 'function') {
         window.PDXWhoRepresentsMe.focus(rk || '');
+      } else if (window.PDXTools && typeof window.PDXTools.open === 'function') {
+        // The seat list is its own document (/reps) off the pages that host it.
+        window.PDXTools.open('who-represents-me');
       }
     } catch (e) {}
   }

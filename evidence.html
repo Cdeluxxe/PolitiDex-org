@@ -870,6 +870,197 @@
     </template>
   </section>
 
+  <!-- ══ SUBMIT EVIDENCE — MOVED HERE FROM index.html ═══════════════════════
+       "Hold them accountable": the multi-AI claim check and the tabbed
+       community chat. It was the third of the homepage's closed tools — a
+       section of index.html that opened only when asked for, because its two
+       engines ran only there. It is a section of the receipts room now, at
+       /evidence#submit, and its engines are /submit-evidence.js (moved verbatim
+       from like-dislike.js and the homepage's inline claim-check block). The
+       markup below is the section, byte for byte, minus its `hidden`, and the
+       claim-check sheet it opens. index.html forwards /#submit here.
+       The four app.css rules it reads are copied into the <style> beside it,
+       so this document still does not load the front page's stylesheet. -->
+  <style id="pdx-submit-styles">
+    #submit{scroll-margin-top:var(--pdx-chrome,3.25rem);}
+    .badge-live{animation: pulse2 2s ease-in-out infinite;}
+    #submit .section-title{ font-size: clamp(2rem, 10vw, 3.5rem); text-shadow: 0 2px 24px rgba(0,0,0,0.45), 0 0 8px rgba(192,21,42,0.06); }
+    .chat-tab-btn.active {
+      background: linear-gradient(135deg, rgba(192,21,42,0.2) 0%, rgba(30,53,96,0.3) 100%) !important;
+      color: #fff !important;
+      border-color: rgba(192,21,42,0.5) !important;
+      box-shadow: 0 0 12px rgba(192,21,42,0.15);
+    }
+  </style>
+  <section id="submit" data-pdx-tool-surface="submit" class="py-16 md:py-24 px-4">
+    <div class="max-w-3xl mx-auto">
+      <div class="relative bg-gradient-to-br from-crimson-600/20 via-navy-700 to-navy-800 rounded-3xl border border-crimson-600/30 p-8 md:p-12 text-center overflow-hidden">
+        <!-- Background decoration -->
+        <div class="absolute inset-0 pointer-events-none">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-crimson-600/10 rounded-full blur-3xl"></div>
+          <div class="absolute bottom-0 left-0 w-48 h-48 bg-gold-400/5 rounded-full blur-3xl"></div>
+          <!-- Stars -->
+          <div class="absolute top-6 left-8 text-2xl opacity-20">★</div>
+          <div class="absolute top-12 right-16 text-lg opacity-15">★</div>
+          <div class="absolute bottom-8 left-16 text-xl opacity-10">★</div>
+          <div class="absolute bottom-6 right-8 text-3xl opacity-20">★</div>
+        </div>
+        <div class="relative">
+          <div class="inline-flex items-center gap-2 bg-crimson-600/15 border border-crimson-500/25 rounded-full px-4 py-1.5 mb-3">
+            <span class="w-2 h-2 rounded-full bg-crimson-400 badge-live"></span>
+            <span class="font-condensed text-xs tracking-widest uppercase text-crimson-300 font-700">Community-Powered Accountability</span>
+          </div>
+          <h2 class="section-title font-display text-4xl md:text-5xl tracking-wider mb-3">HOLD THEM <span class="text-crimson-400">ACCOUNTABLE</span></h2>
+          <p class="text-steel-300 text-base md:text-lg leading-relaxed mb-4 max-w-xl mx-auto">
+            Spotted a politician breaking a promise or keeping their word? Submit the evidence below. Every verified claim helps We the People hold our leaders accountable and make our votes truly matter.
+          </p>
+          <p class="text-steel-400 text-sm leading-relaxed mb-8 max-w-lg mx-auto">
+            Democracy only works when citizens stay informed. Your contribution strengthens the public record, protects accountability, and empowers every voter to make decisions based on facts — not rhetoric.
+          </p>
+
+          <!-- Live Multi-AI verification CTA -->
+          <div class="max-w-xl mx-auto mb-8 -mt-2">
+            <button onclick="openMultiAIVerify({ showPoliticianInput: true })" class="group w-full text-white font-condensed font-700 text-sm sm:text-base tracking-widest uppercase py-4 px-5 rounded-2xl transition-all flex items-center justify-center gap-2.5 hover:scale-[1.015] active:scale-[0.99]" style="background:linear-gradient(135deg,#2563eb,#7c3aed);box-shadow:0 10px 30px rgba(37,99,235,0.3),0 0 0 1px rgba(255,255,255,0.06);">
+              <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>
+              🔍 Verify a Claim with Multiple AIs
+            </button>
+            <p class="text-steel-400 text-xs leading-relaxed mt-2.5 max-w-md mx-auto">
+              Fact-cross-reference any promise or claim across <strong class="text-blue-300">Claude, Gemini &amp; GPT</strong> at once. See each model's verdict, confidence level, and suggested sources side by side.
+            </p>
+          </div>
+
+          <!-- Tabs container -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6 mt-8">
+            <button onclick="switchChatTab('chat_promise_breaks')" id="tab-chat_promise_breaks" class="chat-tab-btn active px-4 py-3 rounded-xl font-condensed font-bold text-sm tracking-wider uppercase border border-white/5 hover:bg-white/5 transition-all text-steel-400 flex items-center justify-center gap-2">
+              ⚠️ Promise Breaks &amp; Flip-Flops
+            </button>
+            <button onclick="switchChatTab('chat_legislation_voting')" id="tab-chat_legislation_voting" class="chat-tab-btn px-4 py-3 rounded-xl font-condensed font-bold text-sm tracking-wider uppercase border border-white/5 hover:bg-white/5 transition-all text-steel-400 flex items-center justify-center gap-2">
+              🗳️ Legislation &amp; Voting Record
+            </button>
+            <button onclick="switchChatTab('chat_constitutional_rights')" id="tab-chat_constitutional_rights" class="chat-tab-btn px-4 py-3 rounded-xl font-condensed font-bold text-sm tracking-wider uppercase border border-white/5 hover:bg-white/5 transition-all text-steel-400 flex items-center justify-center gap-2">
+              📜 Constitutional Rights &amp; Freedoms
+            </button>
+            <button onclick="switchChatTab('chat_local_state')" id="tab-chat_local_state" class="chat-tab-btn px-4 py-3 rounded-xl font-condensed font-bold text-sm tracking-wider uppercase border border-white/5 hover:bg-white/5 transition-all text-steel-400 flex items-center justify-center gap-2">
+              📍 Local &amp; State Issues
+            </button>
+          </div>
+
+          <!-- Chat box card -->
+          <div class="bg-navy-900/70 border border-white/10 rounded-2xl p-4 md:p-6 shadow-2xl relative overflow-hidden text-left" style="background: rgba(10,15,30,0.8);">
+            <!-- Top Live Status -->
+            <div class="flex items-center justify-between border-b border-white/5 pb-3.5 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-green-500 badge-live"></span>
+                <span id="chat-stream-title" class="font-condensed text-xs tracking-widest uppercase text-green-400 font-700">Promise Breaks &amp; Flip-Flops Chat</span>
+              </div>
+              <span id="chat-users-count" class="font-condensed text-[10px] text-steel-500 tracking-wider uppercase">Active Live Chat</span>
+            </div>
+
+            <!-- Message list container -->
+            <div id="chat-messages-container" class="space-y-4 max-h-[420px] overflow-y-auto pr-2 mb-4 scrollbar-thin scrollbar-thumb-white/10">
+              <div id="chat-messages-loading" class="text-center py-8 text-steel-500 text-sm">
+                Connecting to live stream...
+              </div>
+            </div>
+
+            <!-- Reply Indicator -->
+            <div id="chat-reply-indicator" class="hidden flex items-center justify-between bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 mb-3.5">
+              <div class="flex items-center gap-1.5 text-xs text-steel-300">
+                <span>Replying to <strong><span id="chat-reply-to-name">Anonymous</span></strong></span>
+              </div>
+              <button onclick="cancelChatReply()" class="text-steel-400 hover:text-white font-condensed text-xs tracking-wider uppercase font-700" style="min-height:unset;">Cancel</button>
+            </div>
+
+            <!-- Error state -->
+            <div id="chat-error-alert" class="hidden bg-crimson-600/15 border border-crimson-500/25 rounded-xl px-4 py-3 mb-4 text-xs text-crimson-400 flex items-center justify-between">
+              <span id="chat-error-text">Please enter a valid message.</span>
+              <button onclick="document.getElementById('chat-error-alert').classList.add('hidden')" class="text-crimson-400 hover:text-white" style="min-height:unset;">&times;</button>
+            </div>
+
+            <!-- Inputs footer -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-1">
+                <input id="chat-name-input" type="text" placeholder="Your Display Name" class="w-full bg-navy-800 border border-white/10 rounded-xl px-3.5 py-3 text-white text-sm font-body placeholder-steel-500 focus:border-crimson-500 focus:outline-none transition-colors" />
+              </div>
+              <div class="sm:col-span-2 flex gap-2">
+                <input id="chat-message-input" type="text" placeholder="Type a message... (Press Enter)" class="flex-1 bg-navy-800 border border-white/10 rounded-xl px-3.5 py-3 text-white text-sm font-body placeholder-steel-500 focus:border-crimson-500 focus:outline-none transition-colors" onkeydown="if(event.key==='Enter')submitChatMessage()" />
+                <button onclick="submitChatMessage()" id="chat-send-btn" class="bg-crimson-600 hover:bg-crimson-500 text-white font-condensed font-700 text-sm tracking-wider uppercase px-5 py-3 rounded-xl transition-all hover:scale-102 flex items-center justify-center gap-1.5 shrink-0" style="min-height:unset;">
+                  SEND ➔
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ MULTI-AI VERIFICATION MODAL ═══════ -->
+  <div id="verify-overlay" class="fixed inset-0 z-[120] bg-black/85 backdrop-blur-md items-center justify-center p-4" style="display:none;" onclick="if(event.target===this)closeVerifyModal()">
+    <div class="relative w-full max-w-2xl bg-navy-800 rounded-2xl border border-white/10 overflow-hidden flex flex-col" style="box-shadow:0 28px 72px rgba(0,0,0,0.75),0 0 0 1px rgba(255,255,255,0.04),0 0 28px rgba(59,130,246,0.12);max-height:92vh;">
+      <!-- Patriotic accent bar -->
+      <div style="height:3px;width:100%;background:linear-gradient(90deg,#c0152a,#ffffff,#1a3a6b);opacity:0.9;"></div>
+      <div class="flex-shrink-0 flex items-center justify-between px-5 py-4 border-b border-white/8 bg-navy-900/70" style="backdrop-filter:blur(8px);">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center text-lg flex-shrink-0" style="background:rgba(59,130,246,0.16);border:1px solid rgba(99,179,237,0.32);">🔍</div>
+          <div class="min-w-0">
+            <div class="font-display text-base tracking-wider text-white leading-none">Verify with Multiple AIs</div>
+            <div id="verify-context-label" class="font-condensed text-xs tracking-widest uppercase text-steel-400 mt-0.5 truncate">Cross-reference a claim across leading AI models</div>
+          </div>
+        </div>
+        <button onclick="closeVerifyModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-steel-300 hover:text-white transition-all flex items-center justify-center flex-shrink-0" style="min-height:unset;">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6" style="overscroll-behavior:contain;">
+        <!-- Model panel badges -->
+        <div class="flex flex-wrap items-center gap-1.5 mb-4">
+          <span class="font-condensed text-[10px] tracking-widest uppercase text-steel-500 mr-1">Panel:</span>
+          <span style="display:inline-flex;align-items:center;gap:0.25rem;background:rgba(59,130,246,0.16);border:1px solid rgba(99,179,237,0.3);color:#93c5fd;font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.15rem 0.45rem;border-radius:999px;">🔵 Claude</span>
+          <span style="display:inline-flex;align-items:center;gap:0.25rem;background:rgba(167,139,250,0.16);border:1px solid rgba(167,139,250,0.3);color:#c4b5fd;font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.15rem 0.45rem;border-radius:999px;">✦ Gemini</span>
+          <span style="display:inline-flex;align-items:center;gap:0.25rem;background:rgba(52,211,153,0.16);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.15rem 0.45rem;border-radius:999px;">⚡ GPT</span>
+        </div>
+
+        <!-- Optional politician field (free-form mode) -->
+        <div id="verify-politician-wrap" class="mb-3" style="display:none;">
+          <label class="font-condensed text-xs tracking-widest uppercase text-steel-400 block mb-1.5">Politician (optional)</label>
+          <input id="verify-politician-input" type="text" placeholder="e.g. Jane Smith, U.S. Senator" class="w-full bg-navy-900/80 border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-body placeholder-steel-500/60 focus:border-steel-400/50 focus:outline-none transition-colors" style="background:rgba(10,15,30,0.7);" />
+        </div>
+
+        <!-- Claim input -->
+        <label class="font-condensed text-xs tracking-widest uppercase text-steel-400 block mb-1.5">Claim or promise to verify <span class="text-crimson-400">*</span></label>
+        <textarea id="verify-claim-input" rows="3" placeholder="Paste or type a specific claim, promise, or statement to fact-check…" class="w-full bg-navy-900/80 border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-body placeholder-steel-500/60 focus:border-blue-400/50 focus:outline-none transition-colors resize-none leading-relaxed" style="background:rgba(10,15,30,0.7);"></textarea>
+
+        <!-- Quick-pick chips (from a profile's promises) -->
+        <div id="verify-chips" class="flex flex-wrap gap-1.5 mt-2.5" style="display:none;"></div>
+
+        <button id="verify-run-btn" onclick="runMultiAIVerification()" class="w-full mt-4 text-white font-condensed font-700 text-sm tracking-widest uppercase py-3.5 rounded-xl transition-all flex items-center justify-center gap-2" style="background:linear-gradient(135deg,#2563eb,#7c3aed);box-shadow:0 8px 24px rgba(37,99,235,0.28);">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>
+          <span id="verify-run-label">Run AI Verification</span>
+        </button>
+
+        <div id="verify-error" class="hidden mt-4 flex gap-2 items-start bg-red-500/10 border border-red-500/25 rounded-xl px-4 py-3">
+          <svg class="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <p id="verify-error-text" class="text-xs text-red-300 leading-relaxed"></p>
+        </div>
+
+        <!-- Loading state -->
+        <div id="verify-loading" class="hidden mt-6 text-center py-6">
+          <div class="inline-block w-9 h-9 border-[3px] border-blue-400/25 border-t-blue-400 rounded-full animate-spin"></div>
+          <p class="text-steel-300 text-sm font-condensed tracking-wider mt-3">Querying live AI models in parallel…</p>
+          <p class="text-steel-500 text-xs font-condensed mt-1">Claude · Gemini · GPT — this usually takes a few seconds.</p>
+        </div>
+
+        <!-- Results -->
+        <div id="verify-results" class="hidden mt-5"></div>
+      </div>
+    </div>
+  </div>
+  <script defer src="/submit-evidence.js"></script>
+  <script defer src="/pdx-tools.js"></script>
+
   <!-- ══ MOVED HERE FROM index.html ═══════════════════════════════════════════
        THE QUICK-JUMP NAV, and it is a MOVE rather than a copy. It lives INSIDE
        the workspace — it powers #el-jump, which is an element of the template
@@ -1079,7 +1270,7 @@
   })();
   </script>
 
-  <!-- ══ COPIED VERBATIM FROM index.html LINES 14271–14391 ═══════════════════
+  <!-- ══ COPIED VERBATIM FROM index.html LINES 12916–13036 ═══════════════════
        PDXStance — the four-state stance language, and ONE OF EXACTLY TWO
        unguarded global reads in evidence-locker.js. _elStancePill (line 3256)
        and _issueFocusStanceChip (line 3850) both call

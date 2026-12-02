@@ -644,6 +644,12 @@ const urls = [
   // to about.html. A public document with its own canonical, on the same terms
   // as /mandate, /voice and /money above. Appended last: no existing line moves.
   "/about",
+  // ── /tracker ──────────────────────────────────────────────────────────────
+  // The Promise Tracker, a public browse of every politician on file, which the
+  // front page held closed until it became a document of its own. Appended
+  // last. /reps is deliberately NOT here: like /ballot and /me it is one
+  // reader's own seats, read from the location saved on their device.
+  "/tracker",
 ];
 
 // Two addresses reaching the same page would be this file recommending a record

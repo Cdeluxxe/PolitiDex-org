@@ -12710,7 +12710,16 @@
 //   precache list, the runtime rules and the fingerprinting are unchanged;
 //   /about is a plain network document like /library.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v623';
+// v624 - THE THREE TOOLS LEAVE THE FRONT PAGE. Who Represents Me, the Promise
+//   Tracker and Submit Evidence were the last closed sections of the precached
+//   '/' document. They are rooms with their own scripts now: /reps
+//   (reps.html), /tracker (tracker.html) and /evidence#submit. '/' lost their
+//   markup, the claim-check sheet and its inline logic, and its <head>
+//   forwarder learned their fragments and ?team= links, so the shell moves
+//   once. /reps and /tracker are plain network documents like /about; the
+//   precache list, the runtime rules and the fingerprinting are unchanged.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v624';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

@@ -1592,8 +1592,8 @@
     return '<section class="me-region" id="me-jumps" aria-labelledby="me-jumps-t">' +
       '<div class="me-rhead"><h2 class="me-rtitle" id="me-jumps-t">The tools</h2></div>' +
       '<p class="me-jump">' +
-        'Compare a field against your positions with the <a href="/#alignment-tool">alignment tool</a>. ' +
-        'Look up what someone actually did with <a href="/#compare-hub">Find the Record</a>. ' +
+        'Compare a field against your positions with the <a href="/tracker#alignment-panel">alignment tool</a>. ' +
+        'Look up what someone actually did with <a href="/tracker">Find the Record</a>. ' +
         'Work your seats one at a time in the <a href="/ballot">ballot workspace</a>.' +
       '</p>' +
     '</section>';

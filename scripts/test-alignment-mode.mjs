@@ -552,7 +552,9 @@ section("9 · the toggle itself, and no party framing");
 section("10 · the surfaces are wired");
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  const html = R("index.html");
+  // The Promise Tracker and Who Represents Me left the homepage document for
+  // /tracker and /reps; together the three documents are what index.html was.
+  const html = (R("index.html") + R("tracker.html") + R("reps.html"));
   has(html, 'id="align-mode-main"', "the tool has a mount for the toggle");
   // The My Key Alignments mirror lived in #relevant-section inside the Voter
   // Hub, which left the homepage for /ballot (Phase 2). The renderer must

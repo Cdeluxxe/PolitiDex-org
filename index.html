@@ -2219,9 +2219,35 @@ window.PDXLazy = (function () {
       'm-strength': '/about#m-strength',
       'm-verify': '/about#m-verify',
       'm-wordaction': '/about#m-wordaction',
-      'm-writing': '/about#m-writing'
+      'm-writing': '/about#m-writing',
+      /* THE THREE TOOLS. Who Represents Me, the Promise Tracker and Submit
+         Evidence were the last closed sections of this document; each is a
+         room of its own now (pdx-tools.js holds the same table for in-page
+         callers), so their fragments forward like every other moved room. */
+      'who-represents-me': '/reps',
+      'wrm-reps': '/reps',
+      'wrm-locbar': '/reps',
+      'compare-hub': '/tracker',
+      'tracker': '/tracker',
+      'myteam-browse-panel': '/tracker#myteam-browse-panel',
+      'alignment-panel': '/tracker#alignment-panel',
+      'myteam-import-banner': '/tracker',
+      'submit': '/evidence#submit'
     };
-    forward();
+    /* A SHARED SLATE GOES TO THE TRACKER, whatever fragment it wears. A ?team=
+       link is /?team=<token>#my-politicians (share-links.js), and the import
+       banner that reads the token is in the Promise Tracker. Without this the
+       #my-politicians forward above would carry the token to /ballot, which
+       has no banner, and the slate someone sent would arrive as nothing. The
+       query is carried whole; the fragment is dropped, because the tracker
+       scrolls to its own banner when one appears. */
+    function forwardTeam() {
+      var q = '';
+      try { q = String(location.search || ''); } catch (e) { return false; }
+      if (!/[?&]team=[^&]/.test(q)) return false;
+      try { location.replace('/tracker' + q); return true; } catch (e) { return false; }
+    }
+    if (!forwardTeam()) forward();
     window.addEventListener('hashchange', forward);
   })();
   </script>
@@ -3908,7 +3934,7 @@ window.PDXLazy = (function () {
                same radius, same nowrap, same 1.5px border — and gives up the
                gradient and the 16px glow, which is the whole difference between
                "third door" and "the step before the two doors". -->
-          <a href="#who-represents-me" title="Your seats &amp; races — who holds power over you, and who else is running for each seat" onclick="if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}" class="flex items-center gap-1.5 font-condensed font-700 text-xs tracking-widest uppercase px-3 py-1.5 rounded-lg transition-all hover:scale-105" style="white-space:nowrap;color:#a8d4ff;border:1.5px solid rgba(167,212,255,0.42);">🏛️ Who Represents Me</a>
+          <a href="/reps" title="Your seats &amp; races — who holds power over you, and who else is running for each seat" onclick="if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}" class="flex items-center gap-1.5 font-condensed font-700 text-xs tracking-widest uppercase px-3 py-1.5 rounded-lg transition-all hover:scale-105" style="white-space:nowrap;color:#a8d4ff;border:1.5px solid rgba(167,212,255,0.42);">🏛️ Who Represents Me</a>
           <!-- href is a real destination, not a decoration: if the helper has not
                loaded yet the click is left alone and lands on the receipts band, so
                the control is never dead. When the helper is there it takes over and
@@ -3964,7 +3990,7 @@ window.PDXLazy = (function () {
               <a href="/me" role="menuitem" class="pdx-navmenu__item pdx-navmenu__item--locker" title="Your workspace — the receipts, issues and politicians you have saved"><span class="pdx-navmenu__ico" aria-hidden="true">🔖</span><span class="pdx-navmenu__lb">My Workspace</span><span class="pdx-saved-count" style="display:none;min-width:1.05rem;height:1.05rem;padding:0 0.3rem;border-radius:9999px;background:#f5c842;color:#0a0f1e;font-size:0.62rem;line-height:1.05rem;text-align:center;font-weight:800;"></span></a>
               <!-- No "Evidence for My Vote" row. That panel and My Saved are one
                    region of /me now, and the row above is this menu's one way there. -->
-              <a href="#alignment-panel" role="menuitem" class="pdx-navmenu__item" title="Who matches what you stand for — and whether their record backs it up"><span class="pdx-navmenu__ico" aria-hidden="true">🧭</span><span class="pdx-navmenu__lb">Alignment Tool</span></a>
+              <a href="/tracker#alignment-panel" role="menuitem" class="pdx-navmenu__item" title="Who matches what you stand for — and whether their record backs it up"><span class="pdx-navmenu__ico" aria-hidden="true">🧭</span><span class="pdx-navmenu__lb">Alignment Tool</span></a>
               <a href="#issue-compare" role="menuitem" class="pdx-navmenu__item" title="The Alignment Tool on one issue: who lines up, and whether their votes back it up"><span class="pdx-navmenu__ico" aria-hidden="true">⚖️</span><span class="pdx-navmenu__lb">Issue Comparison</span></a>
             </div>
           </div>
@@ -4025,7 +4051,7 @@ window.PDXLazy = (function () {
               <a href="#hr1-showcase" onclick="if(window.pdxOpenSurface)window.pdxOpenSurface('hr1-showcase');" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🏛️</span><span class="pdx-navmenu__lb">H.R.1 / Omnibus Showcase</span></a>
               <div class="pdx-navmenu__sep"></div>
               <a href="#issue-front-door" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🧭</span><span class="pdx-navmenu__lb">Browse Issues</span></a>
-              <a href="#myteam-browse-panel" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🏛</span><span class="pdx-navmenu__lb">All Politicians</span></a>
+              <a href="/tracker#myteam-browse-panel" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🏛</span><span class="pdx-navmenu__lb">All Politicians</span></a>
               <a href="/money" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">💰</span><span class="pdx-navmenu__lb">Follow the Money</span></a>
               <a href="/money" onclick="if(window.PDXContracts&&window.PDXContracts.open){event.preventDefault();window.PDXContracts.open();}" role="menuitem" class="pdx-navmenu__item" title="Federal Spending Tracker — major government contracts"><span class="pdx-navmenu__ico" aria-hidden="true">🏛️</span><span class="pdx-navmenu__lb">Government Contracts</span></a>
               <a href="/money#wealth-leaderboard" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">📈</span><span class="pdx-navmenu__lb">Wealth Leaderboard</span></a> <a href="/sunlight" role="menuitem" class="pdx-navmenu__item" data-pdx-sunlight-link title="Sunlight Governance — a full public ledger of costs, profits and contracts for regulated monopolies"><span class="pdx-navmenu__ico" aria-hidden="true">☀️</span><span class="pdx-navmenu__lb">Sunlight Governance</span></a>
@@ -4057,7 +4083,7 @@ window.PDXLazy = (function () {
               <a href="/community" role="menuitem" class="pdx-navmenu__item pdx-navmenu__item--primary"><span class="pdx-navmenu__ico" aria-hidden="true">🧭</span><span class="pdx-navmenu__lb">Community Exchange</span></a>
               <a href="/community#open-forum" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">💬</span><span class="pdx-navmenu__lb">Open Discussion</span></a>
               <a href="/library#voter-academy" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🎓</span><span class="pdx-navmenu__lb">Education</span></a>
-              <a href="#submit" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">✍️</span><span class="pdx-navmenu__lb">Submit a Receipt</span></a>
+              <a href="/evidence#submit" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">✍️</span><span class="pdx-navmenu__lb">Submit a Receipt</span></a>
               <a href="/about#support-politidex" data-pdx-support role="menuitem" class="pdx-navmenu__item pdx-navmenu__item--donate" title="Support PolitiDex — help keep the receipts free"><span class="pdx-navmenu__ico" aria-hidden="true">💛</span><span class="pdx-navmenu__lb">Donate</span></a>
             </div>
           </div>
@@ -4637,7 +4663,7 @@ window.PDXLazy = (function () {
            this menu drops out of, so closing the menu and focusing it puts the
            cursor exactly where the label promised. -->
       <div class="mnav-group-label">Start Here · Two Doors</div>
-      <a href="#who-represents-me" title="Your seats &amp; races — who holds power over you, and who else is running for each seat" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}" class="flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase" style="color:#a8d4ff;">🏛️ Who Represents Me</a>
+      <a href="/reps" title="Your seats &amp; races — who holds power over you, and who else is running for each seat" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}" class="flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase" style="color:#a8d4ff;">🏛️ Who Represents Me</a>
       <a href="#say-vs-do" title="Find the Record — search the archive by name, bill number or issue, or paste a claim and the Eye finds the voting record behind it" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxOpenEye){event.preventDefault();window.pdxOpenEye();}" class="flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase" style="color:#9ec8ff;">👁️ Find the Record</a>
       <a href="/ballot" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="clr-mypol flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">⭐ Your Ballot</a>
       <!-- ── SECONDARY · rooms inside Door 2, plus the personal surfaces ──
@@ -4668,7 +4694,7 @@ window.PDXLazy = (function () {
       <a href="/evidence" title="Evidence locker — every receipt in one place" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-blue-300 hover:text-blue-200 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">📂 Evidence Locker</a>
       <!-- No "🎯 Evidence for My Vote" row. It and My Saved are one region of
            /me, and "🗂️ Your File" above is the drawer's one way there. -->
-      <a href="#alignment-panel" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-blue-300 hover:text-blue-200 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">🧭 Alignment Tool</a>
+      <a href="/tracker#alignment-panel" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-blue-300 hover:text-blue-200 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">🧭 Alignment Tool</a>
       <a href="#issue-compare" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-blue-300 hover:text-blue-200 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">⚖️ Issue Comparison</a>
       <div class="mnav-group-label">Explore &amp; Discover</div>
       <a href="/stances" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-orange-300 hover:text-orange-200 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">🔥 Hot Topics / Spotlights</a>
@@ -4706,12 +4732,12 @@ window.PDXLazy = (function () {
            Library are one document now (/stances), and the "🎯 Issues & Stances"
            row in Explore & Discover above is the drawer's one way there. -->
       <a href="#issue-front-door" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-gold-300 hover:text-gold-200 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">🧭 Browse Issues</a>
-      <a href="#myteam-browse-panel" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-gold-400 hover:text-gold-300 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">🏛 All Politicians</a>
+      <a href="/tracker#myteam-browse-panel" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-gold-400 hover:text-gold-300 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">🏛 All Politicians</a>
       <a href="/mandate" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-gold-300 hover:text-gold-200 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700">✊ Mandate</a>
       <a href="/about#support-politidex" data-pdx-support onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors" style="color:#f2d38a;">💛 Support PolitiDex</a>
       <!-- The drawer's two curator rows are gone for the same reason as the
            desktop pair above: the tools they pointed at are /admin now. -->
-      <a href="#submit" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white active:text-crimson-400 flex items-center py-3.5 transition-colors">Submit</a>
+      <a href="/evidence#submit" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white active:text-crimson-400 flex items-center py-3.5 transition-colors">Submit</a>
     </div>
   </nav>
 
@@ -5395,7 +5421,7 @@ window.PDXLazy = (function () {
              useful half of Path A (the shared lookup action), and if even that
              has not loaded it scrolls to the band. Never a dead control. -->
         <button type="button" id="hero-first-run" data-pdx-firstrun-cta="A"
-                onclick="if(window.PDXFirstRun&&window.PDXFirstRun.pathA){window.PDXFirstRun.pathA();}else if(window.pdxFindMyReps){window.pdxFindMyReps();}else{var _w=document.getElementById('who-represents-me');if(_w)_w.scrollIntoView({behavior:'smooth',block:'start'});}"
+                onclick="if(window.PDXFirstRun&&window.PDXFirstRun.pathA){window.PDXFirstRun.pathA();}else if(window.pdxFindMyReps){window.pdxFindMyReps();}else{location.assign('/reps');}"
                 class="btn-tap inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-gold-400 via-gold-500 to-gold-400 hover:from-gold-300 hover:via-gold-400 hover:to-gold-300 font-condensed font-900 text-base sm:text-lg tracking-widest uppercase px-8 py-4 rounded-2xl transition-all duration-300 hover:scale-105 active:scale-95"
                 style="color:#0a0f1e;border:1.5px solid rgba(255,255,255,0.35);box-shadow:0 0 34px rgba(245,200,66,0.45),inset 0 2px 0 rgba(255,255,255,0.4);text-shadow:0 1px 1px rgba(255,255,255,0.25);">
           <span aria-hidden="true">🏛️</span> See who has power over me
@@ -5473,7 +5499,7 @@ window.PDXLazy = (function () {
       </style>
       <div class="pdxdest-grid">
         <a class="pdxdest" href="#say-vs-do" style="--pdxdest-c:#f5c842;" onclick="if(window.pdxOpenEye){event.preventDefault();window.pdxOpenEye();}"><span class="pdxdest-ico" aria-hidden="true">👁️</span><span class="pdxdest-lb">Find the Record</span><span class="pdxdest-sub">Search the archive by name, bill number or issue, or paste a claim</span></a>
-        <a class="pdxdest" href="#who-represents-me" style="--pdxdest-c:#60a5fa;" onclick="if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}"><span class="pdxdest-ico" aria-hidden="true">🏛️</span><span class="pdxdest-lb">Who Represents Me</span><span class="pdxdest-sub">Your seats &amp; races — who holds power over you</span></a>
+        <a class="pdxdest" href="/reps" style="--pdxdest-c:#60a5fa;" onclick="if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}"><span class="pdxdest-ico" aria-hidden="true">🏛️</span><span class="pdxdest-lb">Who Represents Me</span><span class="pdxdest-sub">Your seats &amp; races — who holds power over you</span></a>
         <a class="pdxdest" href="/ballot" style="--pdxdest-c:#fbbf24;"><span class="pdxdest-ico" aria-hidden="true">⭐</span><span class="pdxdest-lb">Your Ballot</span><span class="pdxdest-sub">The picks you are working and finalizing</span></a>
         <a class="pdxdest" href="/voice" style="--pdxdest-c:#4ade80;"><span class="pdxdest-ico" aria-hidden="true">🗣️</span><span class="pdxdest-lb">District Voice</span><span class="pdxdest-sub">The rooms for the seats you vote in</span></a>
         <a class="pdxdest" href="/usa" style="--pdxdest-c:#93c5fd;"><span class="pdxdest-ico" aria-hidden="true">🇺🇸</span><span class="pdxdest-lb">USA Voice</span><span class="pdxdest-sub">One board for the whole country.</span></a>
@@ -5617,7 +5643,7 @@ window.PDXLazy = (function () {
     }
   </script>
 
-  <link rel="stylesheet" href="/pa-ballot.css"><script src="/pa-ballot-2026.js" defer></script><script src="/ga-ballot-2026.js" defer></script><script src="/nc-ballot-2026.js" defer></script><script src="/mi-ballot-2026.js" defer></script><script src="/oh-ballot-2026.js" defer></script><script src="/wi-ballot-2026.js" defer></script><script src="/fl-ballot-2026.js" defer></script><script src="/az-ballot-2026.js" defer></script><script src="/ny-ballot-2026.js" defer></script><script src="/tx-ballot-2026.js" defer></script><script src="/il-ballot-2026.js" defer></script><script src="/mn-ballot-2026.js" defer></script><script src="/co-ballot-2026.js" defer></script><script src="/nv-ballot-2026.js" defer></script><script src="/ca-ballot-2026.js" defer></script><script src="/wa-ballot-2026.js" defer></script><script src="/who-represents-me.js" defer></script>
+  <link rel="stylesheet" href="/pa-ballot.css"><script src="/pa-ballot-2026.js" defer></script><script src="/ga-ballot-2026.js" defer></script><script src="/nc-ballot-2026.js" defer></script><script src="/mi-ballot-2026.js" defer></script><script src="/oh-ballot-2026.js" defer></script><script src="/wi-ballot-2026.js" defer></script><script src="/fl-ballot-2026.js" defer></script><script src="/az-ballot-2026.js" defer></script><script src="/ny-ballot-2026.js" defer></script><script src="/tx-ballot-2026.js" defer></script><script src="/il-ballot-2026.js" defer></script><script src="/mn-ballot-2026.js" defer></script><script src="/co-ballot-2026.js" defer></script><script src="/nv-ballot-2026.js" defer></script><script src="/ca-ballot-2026.js" defer></script><script src="/wa-ballot-2026.js" defer></script><script src="/pdx-tools.js" defer></script>
 
   <!-- ══ PHASE 2 · THE FRONT DOOR, AND WHERE EVERYTHING ELSE WENT ═══════════
        This document used to stack some twenty sections under the hero. They
@@ -5650,14 +5676,14 @@ window.PDXLazy = (function () {
        changes nothing a reader saw, and moving it would have shipped a
        countdown nobody has seen.
 
-       THREE TOOLS STAY IN THIS DOCUMENT, CLOSED. Who Represents Me, the Promise
-       Tracker (browse, alignment, the saved slate) and Submit Evidence are driven
-       by modules and inline controllers that only run here, and this pass moves
-       markup, not scripts. So they sit inside #pdx-door-work with the record's
-       other work surfaces, `hidden` until something asks for them: their own
-       fragment, the nav, the destinations grid, or the opener that already
-       names them (pdxFindMyReps, pdxOpenSurface). They are not on the front
-       door; they are rooms of this document that open on request. -->
+       THE THREE TOOLS THAT STAYED CLOSED HERE HAVE LEFT TOO. Who Represents Me,
+       the Promise Tracker (browse, alignment, the saved slate) and Submit
+       Evidence waited in this document, `hidden`, only because their scripts
+       ran only here. Each is a room with its own scripts now: /reps (reps.html),
+       /tracker (tracker.html) and /evidence#submit (a section of the receipts
+       room). pdx-tools.js is the one table of those addresses; pdxOpenSurface(),
+       pdxShowTool() and pdxFindMyReps() answer with a navigation to them, and
+       the <head> forwarder sends the old fragments and ?team= links there. -->
 
   <!-- ══════════════════════ DOOR 1 · THE RECORD (year-round) ═══════════════
        The national truth surfaces — Say vs. Do, the Issue Front Door and the H.R.1
@@ -5897,1047 +5923,9 @@ window.PDXLazy = (function () {
   <section id="hr1-showcase" aria-label="H.R.1 Showcase — the contradiction engine" hidden></section>
 
 
-  <!-- ══ THE THREE CLOSED TOOLS (see the PHASE 2 note above Door 1) ═════════
-       Each is the section that stood on the front page, unchanged apart from
-       its `hidden` attribute. pdxOpenSurface() opens one and closes the other
-       two; nothing here paints at load. -->
-  <section id="who-represents-me" hidden data-pdx-tool-surface="who-represents-me" class="wrm" aria-labelledby="wrm-title">
-    <style id="wrm-styles">
-      .wrm{position:relative;padding:1.6rem 1rem 1.75rem;overflow:hidden;
-        background:linear-gradient(180deg,#0a0f1e 0%,#0d1730 55%,#0a0f1e 100%);
-        border-top:1px solid rgba(96,165,250,0.16);border-bottom:1px solid rgba(96,165,250,0.16);}
-      .wrm::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;
-        background:linear-gradient(90deg,transparent,#3b82f6 22%,#ffffff 50%,#ef4444 78%,transparent);opacity:0.65;}
-      .wrm-inner{position:relative;z-index:1;max-width:56rem;margin:0 auto;text-align:center;}
-      .wrm-eyebrow{display:inline-flex;align-items:center;gap:0.4rem;border:1px solid rgba(96,165,250,0.35);
-        background:rgba(59,130,246,0.1);border-radius:9999px;padding:0.28rem 0.85rem;margin-bottom:0.6rem;
-        font-family:'Barlow Condensed',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.16em;
-        text-transform:uppercase;color:#9ec8ff;}
-      .wrm-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.65rem,4.6vw,2.6rem);letter-spacing:0.03em;
-        color:#fff;line-height:1.03;margin:0 0 0.4rem;}
-      .wrm-title .wrm-accent{background:linear-gradient(90deg,#60a5fa,#f5c842);-webkit-background-clip:text;
-        background-clip:text;-webkit-text-fill-color:transparent;}
-      .wrm-lead{font-family:'Barlow',sans-serif;font-size:clamp(0.94rem,2.1vw,1.1rem);line-height:1.5;
-        color:#cbd5e1;max-width:36rem;margin:0 auto;}
-      .wrm-lead strong{color:#fff;font-weight:700;}
-      /* The reordered story, stated once so it is learnable rather than inferred. */
-      .wrm-steps{display:flex;flex-wrap:wrap;justify-content:center;gap:0.45rem;margin:1rem auto 0;max-width:44rem;}
-      .wrm-step{display:flex;align-items:center;gap:0.45rem;flex:1 1 12rem;min-width:0;text-align:left;
-        background:rgba(10,15,30,0.5);border:1px solid rgba(255,255,255,0.09);border-radius:0.7rem;padding:0.5rem 0.65rem;}
-      .wrm-step--now{border-color:rgba(96,165,250,0.45);background:rgba(59,130,246,0.1);}
-      .wrm-stepno{flex:none;font-family:'Bebas Neue',sans-serif;font-size:1rem;line-height:1;color:#7f9dc6;}
-      .wrm-step--now .wrm-stepno{color:#93c5fd;}
-      .wrm-steptext{min-width:0;font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;line-height:1.25;color:#b9c9e2;}
-      .wrm-steptext strong{display:block;color:#e9f1fd;font-weight:700;letter-spacing:0.02em;}
-      .wrm-step em{font-style:normal;color:#8ba1bf;}
-      .wrm-ctarow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0.6rem;margin-top:1.05rem;}
-      .wrm-cta{display:inline-flex;align-items:center;justify-content:center;gap:0.45rem;cursor:pointer;
-        font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:0.98rem;letter-spacing:0.07em;
-        text-transform:uppercase;color:#07101f;background:linear-gradient(135deg,#7fc0ff,#3b82f6);
-        border:none;border-radius:0.85rem;padding:0.8rem 1.45rem;min-height:48px;
-        box-shadow:0 8px 26px rgba(59,130,246,0.42);transition:transform .18s ease,box-shadow .18s ease;}
-      .wrm-cta:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(59,130,246,0.55);}
-      .wrm-cta:active{transform:scale(0.97);}
-      .wrm-cta2{display:inline-flex;align-items:center;justify-content:center;gap:0.35rem;cursor:pointer;
-        font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.83rem;letter-spacing:0.07em;
-        text-transform:uppercase;color:#bcd3f5;background:rgba(255,255,255,0.05);
-        border:1px solid rgba(148,163,184,0.32);border-radius:0.85rem;padding:0.65rem 1.05rem;min-height:48px;
-        transition:color .18s ease,background .18s ease,border-color .18s ease;}
-      .wrm-cta2:hover{color:#fff;background:rgba(96,165,250,0.16);border-color:rgba(96,165,250,0.55);}
-      /* Coverage honesty. Small, permanent, and stated in both states. */
-      .wrm-scope{font-family:'Barlow',sans-serif;font-size:0.76rem;line-height:1.45;color:#8296b4;
-        max-width:38rem;margin:0.9rem auto 0;}
-      .wrm-scope strong{color:#adc0da;font-weight:600;}
-      /* ── Warm state, painted by who-represents-me.js ───────────────────── */
-      .wrm-result{max-width:34rem;margin:0.95rem auto 0;text-align:left;
-        background:linear-gradient(135deg,rgba(30,58,138,0.2),rgba(10,15,30,0.4));
-        border:1px solid rgba(96,165,250,0.3);border-radius:1rem;padding:0.85rem 0.9rem;}
-      .wrm-resulthd{display:flex;align-items:baseline;justify-content:space-between;gap:0.5rem;
-        flex-wrap:wrap;margin-bottom:0.6rem;}
-      .wrm-resultkicker{font-family:'Bebas Neue',sans-serif;font-size:1.02rem;letter-spacing:0.05em;color:#fff;}
-      .wrm-resultcount{font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;font-weight:700;
-        letter-spacing:0.08em;text-transform:uppercase;color:#8fa8c8;}
-      /* "N districts located, members not on file" — the qualifier that stops a
-         partial seat count from reading as "we could not place you". (Spelled
-         without an example count on purpose: test-wrm-setter reads this section's
-         static markup for a resolved-seat tally a reader with an empty store must
-         never see, and a comment is markup as far as a string search is
-         concerned.) */
-      .wrm-resultlocated{color:#c8b06a;font-weight:700;}
-      /* Legend for the seat list: the same three steps every strip below repeats. */
-      .wrm-spine{margin:-0.25rem 0 0.6rem;font-family:'Barlow Condensed',sans-serif;font-size:0.74rem;
-        font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#7f93b4;}
-      .wrm-rows{display:flex;flex-direction:column;gap:0.45rem;}
-      .wrm-row{display:flex;align-items:center;gap:0.6rem;padding:0.5rem 0.55rem;border-radius:0.7rem;
-        background:rgba(10,15,30,0.45);border:1px solid rgba(255,255,255,0.07);border-left:3px solid #60a5fa;
-        cursor:pointer;min-height:56px;transition:background .15s ease,transform .15s ease;}
-      .wrm-row:hover{background:rgba(10,15,30,0.72);transform:translateX(1px);}
-      .wrm-row:focus-visible{outline:2px solid #f5c842;outline-offset:2px;}
-      /* A resolved seat row is an anchor to /p/<pid> (who-represents-me.js), so it
-         must not inherit the document's link colour or an underline — the row's own
-         spans already own every colour in it. */
-      a.wrm-row{color:inherit;text-decoration:none;box-sizing:border-box;}
-      .wrm-row--unresolved{cursor:default;opacity:0.8;}
-      .wrm-row--unresolved:hover{background:rgba(10,15,30,0.45);transform:none;}
-      /* A DISTRICT WE HAVE, HELD BY SOMEBODY WE DO NOT. It is not the same row as
-         a seat we could not place, so it does not read as one: full opacity,
-         because nothing about the reader's own answer is faded, and the district
-         number stays in the headline where who-represents-me.js puts it. */
-      .wrm-row--nomember{opacity:1;background:rgba(10,15,30,0.55);}
-      .wrm-row--nomember .wrm-rowname--muted{color:#cfe0f7;}
-      /* The landing mark for a shared race link whose sheet could not mount.
-         Persistent rather than a flash: the reader arrived looking for one seat
-         and needs to still be able to find it after the scroll settles. */
-      .wrm-row--focus{background:rgba(96,165,250,0.14);box-shadow:0 0 0 2px rgba(96,165,250,0.45) inset;}
-      .wrm-avatar{width:42px;height:42px;flex:none;border-radius:50%;overflow:hidden;display:block;
-        border:2px solid #60a5fa;background:#0a0f1e;}
-      .wrm-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
-      .wrm-avatar--empty{display:flex;align-items:center;justify-content:center;font-size:1.1rem;
-        color:#9fb4d4;background:rgba(30,53,96,0.35);}
-      .wrm-rowtext{min-width:0;flex:1;}
-      .wrm-rowlevel{display:block;font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;font-weight:800;
-        letter-spacing:0.07em;text-transform:uppercase;}
-      .wrm-rowname{display:block;font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:0.02em;
-        color:#fff;line-height:1.18;}
-      .wrm-rowname--muted{color:#9fb4d4;font-size:0.95rem;}
-      .wrm-party{font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;font-weight:800;}
-      .wrm-rowsub{display:block;font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;color:#9fb4d4;line-height:1.2;}
-      .wrm-rowgo{flex:none;font-family:'Barlow Condensed',sans-serif;font-size:0.64rem;font-weight:700;
-        letter-spacing:0.03em;text-transform:uppercase;}
-      .wrm-redrawn{font-family:'Barlow',sans-serif;font-size:0.75rem;line-height:1.45;color:#f5d9a8;
-        background:rgba(245,158,11,0.09);border:1px solid rgba(245,158,11,0.26);border-radius:0.6rem;
-        padding:0.5rem 0.6rem;margin:0.55rem 0 0;}
-      .wrm-redrawn strong{color:#fde68a;}
-      .wrm-scopenote{font-family:'Barlow',sans-serif;font-size:0.75rem;line-height:1.45;color:#b9c9e2;
-        background:rgba(96,165,250,0.07);border:1px solid rgba(96,165,250,0.22);border-radius:0.6rem;
-        padding:0.5rem 0.6rem;margin:0.55rem 0 0;}
-      .wrm-scopenote strong{color:#dbe6f5;}
-      /* Local coverage we do not have, said out loud rather than left as a
-         missing button. Deliberately quieter than .wrm-scopenote's blue — this is
-         a boundary of the map, not a warning about the answer above it. */
-      .wrm-localgap{font-family:'Barlow',sans-serif;font-size:0.73rem;line-height:1.45;color:#a9b8cf;
-        background:rgba(148,163,184,0.07);border:1px solid rgba(148,163,184,0.22);border-radius:0.6rem;
-        padding:0.5rem 0.6rem;margin:0.5rem 0 0;}
-      .wrm-localgap strong{color:#d3dcea;}
-      .wrm-next{margin-top:0.7rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:0.65rem;}
-      .wrm-nextlabel{font-family:'Barlow Condensed',sans-serif;font-size:0.66rem;font-weight:800;
-        letter-spacing:0.14em;text-transform:uppercase;color:#8fa8c8;margin-bottom:0.45rem;}
-      .wrm-nextrow{display:flex;flex-wrap:wrap;gap:0.4rem;}
-      .wrm-next-btn{flex:1 1 9.5rem;display:inline-flex;align-items:center;justify-content:center;gap:0.3rem;
-        cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.74rem;
-        letter-spacing:0.03em;text-transform:uppercase;color:#cfe0f5;background:rgba(255,255,255,0.05);
-        border:1px solid rgba(148,163,184,0.3);border-radius:0.6rem;padding:0.55rem 0.6rem;min-height:44px;
-        line-height:1.2;text-align:center;text-decoration:none;
-        transition:background .15s ease,border-color .15s ease,color .15s ease;}
-      .wrm-next-btn:hover{color:#fff;background:rgba(96,165,250,0.15);border-color:rgba(96,165,250,0.5);}
-      .wrm-next-btn--lead{color:#eaf3ff;background:rgba(59,130,246,0.16);border-color:rgba(96,165,250,0.5);}
-      .wrm-next-btn em{font-style:normal;opacity:0.72;font-weight:600;}
-      /* The lead action now stands alone in this row, so it gets the gold of a
-         ballot decision rather than the blue of a navigation jump — it is the
-         handoff into the workspace where the pick actually happens. */
-      .wrm-next-btn--lead{color:#fde68a;background:rgba(251,191,36,0.13);border-color:rgba(251,191,36,0.42);}
-      .wrm-next-btn--lead:hover{color:#fff7dd;background:rgba(251,191,36,0.22);border-color:rgba(251,191,36,0.66);}
-      .wrm-nexthint{font-size:0.72rem;line-height:1.5;color:#8fa2bd;margin:0.5rem 0 0;}
-      .wrm-nexthint b{color:#d7e3f4;font-weight:700;}
-      /* The three older destinations, one weight down. Still real controls at 44px,
-         but visibly secondary to the lead above them, so the end of the seat list
-         reads as one next step with references beside it rather than four peers. */
-      .wrm-nextrow--sub{margin-top:0.5rem;gap:0.35rem;}
-      .wrm-next-btn--sub{flex:1 1 8.5rem;font-size:0.68rem;letter-spacing:0.04em;color:#9db2cd;
-        background:rgba(255,255,255,0.03);border-color:rgba(148,163,184,0.2);padding:0.45rem 0.55rem;}
-      .wrm-next-btn--sub:hover{color:#dbe8f7;background:rgba(96,165,250,0.11);border-color:rgba(96,165,250,0.36);}
-      .wrm-changeloc{display:block;width:100%;margin-top:0.45rem;cursor:pointer;background:none;border:none;
-        font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.72rem;letter-spacing:0.08em;
-        text-transform:uppercase;color:#7e93b4;min-height:40px;transition:color .15s ease;}
-      .wrm-changeloc:hover{color:#cbd5e1;}
-      /* The swap. Cold copy is the resting state; a resolved lookup replaces the
-         pitch with the answer and keeps only the scope note, which is true in
-         both states. */
-      .wrm[data-located] .wrm-cold{display:none;}
-      @media (max-width:600px){
-        .wrm{padding:1.35rem 0.9rem 1.5rem;}
-        .wrm-steps{max-width:22rem;}
-        .wrm-step{flex:1 1 100%;}
-        .wrm-ctarow{flex-direction:column;}
-        .wrm-cta,.wrm-cta2{width:100%;}
-        .wrm-next-btn{flex:1 1 100%;}
-      }
-      @media (prefers-reduced-motion:reduce){
-        .wrm-cta,.wrm-row{transition:none;}
-        .wrm-cta:hover,.wrm-row:hover{transform:none;}
-      }
-    </style>
-    <div class="wrm-inner">
-      <div class="wrm-eyebrow">🏛️ Free public service · No account needed</div>
-      <h2 id="wrm-title" class="wrm-title">SEE WHO <span class="wrm-accent">REPRESENTS ME</span></h2>
-      <p class="wrm-lead">Find the officials with power over you &mdash; <strong>then see their records.</strong></p>
-
-      <!-- ══════════════ THE ONE LOCATION SETTER ══════════════════════════
-           WHAT THIS IS, AND WHY IT IS HERE RATHER THAN IN THE HUB. Who
-           Represents Me asks one question, and answering it needs one input.
-           This block is that input, and it is the only one on the page: it was
-           lifted whole out of #voter-hub, two sections down, where it sat below
-           the Door-2 election block. Location first, then seats — the order the
-           reader's own sentence has.
-
-           WHAT IT SAYS WHEN IT KNOWS NOTHING. "Your area", and an instruction.
-           No state, no county, no district, no seat count, no incumbent: with
-           no location every one of those would be a guess printed as a fact,
-           which is the default this band spent a whole pass removing. The three
-           controls are three genuinely different doors to the same answer —
-           the browser's own geolocation, a pin on the district map, and a typed
-           address — and #wrm-reps below stays empty until one of them lands.
-
-           WHAT IT SAYS WHEN IT KNOWS. The place, then the districts that place
-           resolves to, then one control: Change location. Every word of it is
-           written by _vhSyncBanner in voter-hub-location.js, which is the same
-           function that drives the seat list below and the strip in the hub, so
-           the three can never disagree about where the reader is. -->
-      <div id="wrm-locbar" class="pm-location-bar" data-pdxloc="empty">
-        <style>
-          #wrm-locbar{max-width:56rem;margin:0 auto 1.15rem;text-align:left;}
-          #wrm-locbar .wrm-locinner{position:relative;z-index:1;padding:1.15rem 1.15rem 1.25rem;
-            background:linear-gradient(135deg,rgba(192,21,42,0.12) 0%,rgba(26,58,107,0.18) 50%,rgba(192,21,42,0.12) 100%);
-            border-radius:1.25rem;border:2px solid rgba(255,255,255,0.1);
-            box-shadow:0 0 40px rgba(192,21,42,0.15),0 0 80px rgba(26,58,107,0.1);}
-          #wrm-locbar .wrm-locrow{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
-          #wrm-locbar .wrm-locid{display:flex;align-items:center;gap:1rem;min-width:0;}
-          #wrm-locbar .wrm-lockicker{display:inline-flex;align-items:center;gap:0.4rem;
-            font-family:'Barlow Condensed',sans-serif;font-size:0.82rem;letter-spacing:0.2em;text-transform:uppercase;
-            color:#ef4444;line-height:1;margin-bottom:0.4rem;font-weight:800;text-shadow:0 0 30px rgba(239,68,68,0.5);}
-          #wrm-locbar .wrm-locdot{width:0.4rem;height:0.4rem;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444;}
-          /* The controls the two states offer. One setter, two faces: the
-             picker doors while there is nothing to change, and one door once
-             there is. Detect carries NEITHER class and therefore stands in both
-             faces — see the note over the button for why it is the exception. */
-          #wrm-locbar[data-pdxloc="set"] .wrm-locwhen-empty{display:none;}
-          #wrm-locbar:not([data-pdxloc="set"]) .wrm-locwhen-set{display:none;}
-          #wrm-locbar .wrm-locacts{display:flex;gap:0.55rem;flex-wrap:wrap;align-items:center;}
-          #wrm-locbar .wrm-locbtn{display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;
-            min-height:44px;padding:0.6rem 0.95rem;border-radius:0.75rem;cursor:pointer;
-            font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.78rem;
-            letter-spacing:0.09em;text-transform:uppercase;color:#fff;transition:transform .15s ease;}
-          #wrm-locbar .wrm-locbtn:hover{transform:translateY(-1px);}
-          #wrm-locbar .wrm-locbtn--map{background:#2563eb;border:1px solid rgba(96,165,250,0.5);}
-          #wrm-locbar .wrm-locbtn--detect{background:#334155;border:1px solid rgba(148,163,184,0.4);}
-          #wrm-locbar .wrm-locbtn--form{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.16);color:#c7d6f0;}
-          @media (max-width:640px){
-            #wrm-locbar .wrm-locrow{flex-direction:column;align-items:flex-start;}
-            #wrm-locbar .wrm-locacts{width:100%;}
-            #wrm-locbar .wrm-locbtn{flex:1 1 auto;}
-          }
-        </style>
-        <div class="wrm-locinner">
-          <div class="wrm-locrow">
-            <div class="wrm-locid">
-              <!-- Location map badge: a lightweight inline silhouette of the
-                   reader's own state with the brand-red pin dropped on their
-                   county, giving instant visual confirmation that the detected
-                   location is right. Both halves are set on the location-sync
-                   signal by window._vhPositionLocPin - the outline from the
-                   state, the pin from the county - and pure inline SVG either
-                   way, so there is no asset to load. Keeps the .pm-loc-iconbox
-                   class so the existing responsive sizing rules still apply. -->
-              <div class="pm-loc-iconbox" id="vh-loc-mapbadge" style="position:relative;width:5rem;height:5rem;border-radius:1.15rem;background:radial-gradient(120% 120% at 30% 20%,rgba(26,58,107,0.35),rgba(10,15,30,0.55));display:flex;align-items:center;justify-content:center;box-shadow:0 0 34px rgba(192,21,42,0.35),0 0 18px rgba(26,58,107,0.3),inset 0 0 0 1px rgba(255,255,255,0.07);border:2px solid rgba(255,255,255,0.16);flex-shrink:0;overflow:visible;">
-                <svg viewBox="0 0 100 116" width="100%" height="100%" style="display:block;padding:0.5rem;box-sizing:border-box;overflow:visible;" aria-hidden="true" focusable="false">
-                  <defs>
-                    <linearGradient id="vh-loc-fill" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stop-color="#60a5fa" stop-opacity="0.32"/>
-                      <stop offset="1" stop-color="#1a3a6b" stop-opacity="0.16"/>
-                    </linearGradient>
-                    <filter id="vh-pin-glow" x="-80%" y="-80%" width="260%" height="260%">
-                      <feGaussianBlur stdDeviation="2.4" result="b"/>
-                      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                    </filter>
-                  </defs>
-                  <!-- THE OUTLINE OF THE READER'S OWN STATE, repainted by
-                       pdxPaintStateShape() (the table is further down this
-                       document) from whatever state the location record holds.
-                       The `d` that ships in the markup is Utah's, and it is
-                       also kept in data-pdxhome: it is the home silhouette the
-                       cold card has always drawn, it is what a reader with no
-                       location or no scripts sees, and it is the value the
-                       painter restores when a location is cleared. Same fit as
-                       every other row in that table, so Utah's shape and the
-                       county pin below it are projected by one rule. -->
-                  <path id="vh-loc-mapshape"
-                        d="M50.6 6.0L58.0 6.0L58.0 26.9L90.1 26.8L90.1 110.0L9.9 110.0L10.0 6.2Z"
-                        data-pdxhome="M50.6 6.0L58.0 6.0L58.0 26.9L90.1 26.8L90.1 110.0L9.9 110.0L10.0 6.2Z"
-                        fill="url(#vh-loc-fill)" stroke="#cbd5e1" stroke-opacity="0.55"
-                        stroke-width="2.5" stroke-linejoin="round"/>
-                  <!-- Pin group; transform is set to the county location by _vhPositionLocPin. -->
-                  <g id="vh-loc-mappin" transform="translate(42,26)" style="transition:transform .5s cubic-bezier(.34,1.56,.64,1);">
-                    <circle class="vh-pin-halo" r="9" cx="0" cy="0" fill="#ef4444" fill-opacity="0.2"/>
-                    <g filter="url(#vh-pin-glow)">
-                      <path d="M0 0 C -4.4 -7 -7.6 -8.6 -7.6 -13.2 A 7.6 7.6 0 1 1 7.6 -13.2 C 7.6 -8.6 4.4 -7 0 0 Z"
-                            fill="#ef4444" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
-                      <circle cx="0" cy="-13.2" r="2.9" fill="#ffffff"/>
-                    </g>
-                  </g>
-                </svg>
-              </div>
-              <div style="min-width:0;">
-                <div class="wrm-lockicker"><span class="wrm-locdot" aria-hidden="true"></span>YOUR VOTING LOCATION</div>
-                <!-- The static text IS the empty state, so the band reads correctly
-                     in the first frame, before any script has run, and says nothing
-                     about a place nobody has named. -->
-                <div id="vh-loc-city" class="font-display text-4xl sm:text-5xl tracking-wider text-white" style="line-height:1.1;font-weight:900;">Your Area</div>
-                <p id="vh-loc-subdesc" class="font-condensed text-sm text-steel-300 tracking-wide mt-1.5">Set your location to see who holds your seats</p>
-              </div>
-            </div>
-            <div class="wrm-locacts pm-loc-actions">
-              <!-- The picker doors to one answer, offered only while there is
-                   no answer.
-                   THE TWO PICKER DOORS GO THROUGH pdxSetLocation, which is this
-                   band's setter and the only thing that knows the reader is
-                   standing in Who-Represents-Me. Calling toggleChangeLocation or
-                   openLocationModal directly worked — both navigate to /find now
-                   — but they compose next=/ on the way, so a confirmed district
-                   returned the reader to the top of the front page instead of to
-                   the seats they had just asked about. The fallbacks are kept so
-                   these buttons still do something if the band's own script has
-                   not loaded yet. -->
-              <!-- DETECT IS IN BOTH FACES, AND IT IS THE ONLY CONTROL THAT IS.
-                   It used to be empty-state only, on the reasoning that a reader
-                   with a location has nothing left to find. That is true of the
-                   PICKERS and false of this one: the saved record is often a
-                   coarse answer the reader accepted to get going — a state with
-                   no county, a city typed from memory, a district pinned before
-                   they moved — and Detect is the one gesture that re-answers the
-                   question from where they are actually standing. Hidden here,
-                   the only way to correct it was the map picker, which is a trip
-                   to /find and a search box; offered here, it is one tap.
-                   SAME HANDLER AS THE COLD STATE, deliberately: the button is
-                   this element, not a second copy of it, so the document still
-                   carries exactly one Detect, one id for
-                   triggerManualLocationDetection's spinner to find and restore,
-                   and one answer for the reader to trust. A tap is still the
-                   consent — nothing detects without one, on either face. -->
-              <button type="button" id="detect-loc-btn" class="wrm-locbtn wrm-locbtn--detect btn-tap"
-                      onclick="window.triggerManualLocationDetection&amp;&amp;window.triggerManualLocationDetection()">🌐 Detect</button>
-              <button type="button" class="wrm-locbtn wrm-locbtn--map wrm-locwhen-empty btn-tap"
-                      onclick="window.pdxSetLocation?window.pdxSetLocation('map'):(window.toggleChangeLocation&amp;&amp;window.toggleChangeLocation())">🗺️ Change on map</button>
-              <button type="button" class="wrm-locbtn wrm-locbtn--form wrm-locwhen-empty btn-tap"
-                      onclick="window.pdxSetLocation?window.pdxSetLocation('form'):(window.openLocationModal&amp;&amp;window.openLocationModal({forceForm:true}))">📍 Set my location</button>
-              <!-- And one, once there is. -->
-              <button type="button" class="wrm-locbtn wrm-locbtn--map wrm-locwhen-set btn-tap"
-                      onclick="window.pdxSetLocation?window.pdxSetLocation('map'):(window.toggleChangeLocation&amp;&amp;window.toggleChangeLocation())">🗺️ Change location</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ═══ THE BADGE'S OWN GEOMETRY: FIFTY STATES AND THE DISTRICT ═══════
-           The silhouette beside the reader's city used to be Utah's, drawn as a
-           hardcoded rectangle with the Wyoming notch cut out of it, on every
-           document for every reader. For a Utah reader that is a map. For the
-           Colorado reader the finder can now place, it was a picture of
-           somebody else's state under the words YOUR VOTING LOCATION and their
-           own city - the same class of claim this band spent two passes
-           removing from its seat rows, made in a shape instead of a sentence.
-
-           So the outlines live here, one row per place, keyed by the lowercase
-           state name the location record already stores - no abbreviation
-           table, no second spelling of a state to keep in step with find.html.
-           Each path is that state's real boundary, generalized from the Census
-           TIGERweb state layer and fitted into this badge's 100x116 viewBox
-           with the aspect ratio preserved (longitude scaled by the cosine of
-           the state's mid-latitude, so the shape is not stretched to fill the
-           box). Alaska's far Aleutians and Hawaii's uninhabited northwestern
-           chain are left out on purpose: kept, their longitudes squeeze the
-           inhabited land into a corner of its own badge.
-
-           WHY IT IS DATA IN THIS DOCUMENT rather than in the module that paints
-           it. voter-hub-location.js is a synchronous script on every page in
-           the app; this badge exists on exactly one of them. Putting eighteen
-           kilobytes of geometry there would charge every other document for a
-           silhouette it never draws. The module keeps owning the SIGNAL - it
-           calls the painter below from _vhPositionLocPin, guarded, and a
-           document without this table simply keeps the outline in its markup.
-
-           AND AN UNKNOWN PLACE DRAWS NOTHING. A state we hold gets its own
-           shape; no state at all keeps the home silhouette that ships in the
-           markup, which is the cold face this card has always had; and a place
-           that is neither - a territory, a typo, a value from some future
-           picker - draws an empty frame with the pin resting dim in the middle
-           of it. Guessing a shape is the failure this block exists to fix, so
-           it does not guess one for itself either. -->
-      <script>
-      (function () {
-        var T = [
-      'alabama:M78.0 75.4L79.5 80.1L78.3 87.7L80.2 91.7L33.5 91.8L32.8 94.6L36.9 98.7L36.1 102.1L37.6 103.7L34.9 108.2L19.3 109.7L17.7 72.6L24.5 8.5L22.6 6.0L69.4 6.5L77.0 51.9L81.0 61.3L80.2 63.3L82.3 64.8L79.2 67.5L77.9 72.6Z',
-      'alaska:M77.8 82.4L73.8 76.8L69.1 73.6L63.9 71.7L59.7 73.2L59.9 71.6L56.9 70.4L53.1 73.2L50.3 72.4L45.8 75.9L41.4 76.7L39.0 81.1L34.5 84.7L34.1 87.6L30.5 92.9L26.0 93.9L27.8 96.9L26.7 95.9L25.5 97.0L25.6 94.4L24.9 95.9L24.1 94.0L20.9 98.4L20.3 96.3L19.4 97.9L15.1 98.6L16.1 96.2L24.7 90.9L28.5 86.6L30.3 79.2L28.1 79.9L25.3 77.3L24.0 79.2L21.2 78.7L21.3 72.8L17.3 73.7L14.0 69.4L14.6 66.9L12.4 63.3L15.4 57.2L17.2 55.9L19.2 57.0L20.1 54.3L23.2 55.0L24.1 53.6L23.7 51.7L21.0 50.0L19.9 51.3L17.7 50.1L12.3 50.5L10.8 46.4L8.2 45.2L13.4 41.1L19.9 38.6L10.8 31.7L12.1 29.0L18.1 27.7L21.8 21.9L30.6 19.4L33.6 16.9L43.3 19.5L45.1 21.5L52.6 21.1L59.7 23.7L62.9 22.8L67.8 25.2L67.8 70.5L72.0 70.2L75.4 77.2L79.9 72.9L84.5 79.5L87.9 88.3L91.9 91.2L90.5 97.7L83.9 97.8L83.5 92.2L81.8 92.0L79.1 86.4ZM37.2 85.0L42.4 78.0L44.2 79.7L42.6 81.3L43.2 84.7L39.4 89.0L37.3 89.4L38.8 87.7L37.4 85.3Z',
-      'arizona:M67.2 8.1L92.0 8.2L91.9 107.9L62.4 107.9L8.0 87.5L9.6 83.0L12.0 83.0L13.0 81.3L12.4 78.1L9.6 77.0L9.2 73.2L9.3 71.4L12.2 68.8L12.1 62.1L13.8 59.1L17.9 56.3L14.2 52.9L10.6 45.6L11.6 40.1L8.9 24.2L13.9 23.2L16.3 25.5L17.9 25.1L19.2 22.3L19.1 8.1Z',
-      'arkansas:M69.8 71.0L70.9 72.9L69.3 73.1L69.5 74.3L67.6 73.6L69.2 78.0L66.6 78.2L68.5 80.2L65.2 80.0L66.9 81.5L65.2 82.4L65.1 85.0L66.8 84.1L65.6 85.7L66.6 86.2L68.1 84.8L66.7 86.8L67.3 89.0L68.4 88.3L67.6 91.2L65.7 91.5L67.1 92.8L66.3 93.9L17.7 93.6L17.7 82.7L15.3 81.8L12.0 82.8L10.2 80.9L11.2 44.8L8.0 22.1L83.4 22.1L84.9 26.1L79.6 32.4L90.5 32.3L92.0 34.6L90.3 34.2L91.1 36.1L86.7 38.0L88.5 39.4L86.7 40.8L87.6 42.2L85.5 41.5L85.9 44.1L85.1 44.9L84.2 43.1L83.0 45.0L84.6 45.0L83.1 47.2L84.9 50.1L83.1 50.4L82.5 52.4L81.0 52.1L81.9 54.6L80.8 56.1L78.6 56.5L77.9 55.3L78.4 58.2L76.8 57.2L76.3 58.8L78.2 59.4L77.0 60.6L76.4 59.2L76.1 65.0L74.7 67.0L74.6 65.8L73.1 66.0L73.5 67.5L71.7 69.2L70.3 68.4L72.3 70.1L70.6 70.1Z',
-      'california:M44.4 18.0L44.4 40.3L87.9 81.1L92.0 88.6L89.5 90.4L88.8 95.8L87.2 97.4L87.3 100.6L89.3 101.8L88.8 104.0L67.1 106.3L64.9 99.3L59.6 94.4L56.8 94.1L56.1 91.4L51.2 90.9L47.7 87.6L40.7 87.3L38.8 85.9L38.8 80.1L28.5 68.0L27.5 61.6L24.4 58.9L23.4 52.6L19.5 50.9L18.7 46.5L13.6 41.4L12.7 32.3L8.0 25.7L10.8 15.5L8.3 11.5L9.6 11.1L9.2 9.7L44.4 9.8Z',
-      'colorado:M54.7 88.9L8.1 88.8L8.0 27.1L91.9 27.1L92.0 88.9Z',
-      'connecticut:M60.0 76.6L13.0 89.8L11.1 87.8L8.0 81.1L18.6 74.6L15.7 69.8L18.4 26.2L47.6 27.0L47.4 29.2L49.6 28.9L50.1 27.0L91.5 27.7L91.6 62.8L89.6 63.5L90.2 67.1L79.3 71.8Z',
-      'delaware:M42.9 17.2L40.0 21.4L42.7 26.1L39.9 34.5L53.9 49.9L71.7 84.5L73.4 110.0L32.1 109.4L26.6 14.5L36.5 6.1L43.1 6.0L49.0 8.9Z',
-      'district of columbia:M8.3 37.3L39.6 6.0L91.7 58.4L40.3 110.0L40.1 70.2Z',
-      'florida:M89.7 87.1L86.7 92.0L80.1 95.9L70.7 98.9L66.2 96.6L67.6 94.7L78.9 91.8L76.1 84.6L71.2 81.1L69.7 75.5L66.3 74.1L59.9 60.7L58.6 55.8L58.6 51.2L60.6 47.1L59.4 42.3L56.7 41.9L50.3 32.1L47.2 30.2L36.2 36.5L32.0 35.3L29.1 30.3L22.6 26.9L9.3 27.9L10.9 24.0L10.5 21.1L8.0 18.8L8.4 17.1L36.9 17.1L38.4 20.7L67.4 22.4L68.0 25.1L69.4 24.9L70.3 19.2L77.0 20.7L78.7 32.5L86.0 46.7L86.2 53.3L92.0 69.1L90.7 85.5Z',
-      'georgia:M86.6 81.9L82.1 91.9L82.9 93.3L81.2 97.5L82.2 98.7L77.6 98.6L71.7 96.3L70.0 98.3L69.6 106.0L67.4 105.5L67.1 101.6L20.9 98.7L16.7 88.8L17.8 81.5L16.1 76.5L17.5 69.3L20.5 66.6L18.4 65.2L19.2 63.2L15.3 54.2L8.0 10.2L51.6 10.0L48.0 13.7L47.4 16.5L52.8 20.6L55.8 21.2L61.1 31.7L72.1 41.7L71.9 44.2L75.1 48.2L79.6 51.1L80.9 59.0L85.0 62.4L86.2 69.6L92.0 72.1L87.2 77.9Z',
-      'hawaii:M88.1 70.1L92.0 74.0L91.3 75.9L82.9 80.1L79.2 84.3L75.2 82.1L75.0 77.0L72.4 71.1L75.8 66.6L75.3 62.3L84.9 65.9L87.9 68.5ZM67.6 51.9L70.3 51.5L74.7 53.5L74.9 56.5L63.4 59.9L63.6 58.0L67.0 56.3L63.7 53.8L63.6 51.4L65.7 50.1L67.1 51.0ZM40.4 42.6L46.2 40.0L50.4 44.1L51.1 47.2L50.1 48.3L43.5 47.8ZM27.1 35.6L24.6 39.0L18.8 35.8L22.4 31.9L25.2 31.7L27.4 33.5ZM61.6 48.0L64.3 48.3L64.7 49.8L61.5 51.7L55.2 50.8L55.9 47.3L60.2 47.3ZM58.1 53.0L59.1 51.9L62.3 52.6L63.4 54.5L62.4 55.9L60.2 56.4L59.1 54.3ZM12.3 38.4L14.8 34.9L16.7 36.3L16.2 38.2L12.8 40.1ZM8.0 41.4L9.0 40.6L8.8 42.3Z',
-      'idaho:M27.0 6.0L30.2 6.0L30.2 21.2L33.6 25.4L33.2 27.6L34.5 28.6L33.2 29.4L37.8 31.9L43.5 40.2L48.2 40.9L46.0 48.4L47.5 52.3L45.6 53.9L45.6 57.2L48.1 58.6L52.2 55.1L57.2 64.6L57.2 67.4L60.6 68.8L63.4 74.9L64.2 73.1L68.3 73.6L69.3 71.8L77.9 72.3L78.7 69.1L82.2 73.2L82.3 110.0L20.0 110.0L19.9 82.8L21.4 77.9L18.2 76.2L17.7 74.4L25.9 56.4L21.7 52.0L19.6 45.3L19.9 6.0Z',
-      'illinois:M69.8 85.4L68.4 85.9L69.5 87.7L68.0 88.8L68.1 92.7L66.8 92.6L67.8 94.5L65.9 97.1L67.3 100.3L61.5 102.0L61.6 108.1L54.1 105.2L51.3 108.3L51.9 109.8L50.1 108.1L49.6 109.6L46.3 104.2L47.7 102.2L46.3 96.5L41.6 92.5L40.1 93.0L40.4 91.5L34.2 86.5L37.7 74.8L33.0 72.5L30.3 74.0L28.8 67.1L19.6 58.2L17.6 48.7L19.5 45.6L19.1 42.6L23.1 40.6L25.4 35.7L25.7 32.5L23.3 29.8L24.2 26.6L34.4 23.3L37.1 17.3L37.0 13.3L33.7 11.3L30.1 6.0L82.4 6.3L79.7 20.0L75.1 20.1L75.0 65.4L73.2 69.4L75.3 72.8L75.5 76.8L70.1 84.8Z',
-      'indiana:M52.2 99.3L51.3 99.4L52.2 100.7L49.5 101.0L48.7 105.9L46.1 108.2L45.9 106.5L44.2 106.8L42.4 104.1L38.1 106.5L36.6 109.8L31.1 105.7L28.6 106.5L27.0 104.7L26.4 108.5L25.2 108.4L25.3 106.7L22.2 107.3L20.9 106.0L19.8 110.0L16.9 108.8L18.2 108.5L16.8 106.7L18.5 106.9L17.4 106.0L18.5 105.0L17.9 102.9L19.6 101.8L18.4 101.4L20.5 99.8L19.0 97.4L21.3 95.9L21.9 96.8L23.8 91.8L25.8 90.8L26.4 87.4L28.9 84.8L27.7 81.6L28.5 79.2L25.6 74.5L27.3 72.3L26.4 70.0L28.1 68.9L28.3 6.0L82.8 6.0L82.5 75.3L81.0 76.5L82.3 78.7L81.4 80.4L83.2 81.1L82.7 83.6L79.1 83.8L75.4 86.1L73.4 84.8L70.2 85.1L70.5 90.1L66.7 92.6L65.3 96.3L62.3 96.9L60.3 103.5L58.1 105.2L53.5 102.6L53.4 100.5Z',
-      'iowa:M18.1 30.9L78.1 30.9L78.2 33.5L80.1 35.2L78.6 38.4L80.0 43.9L84.7 46.0L85.4 48.7L91.6 54.9L92.0 56.9L89.4 64.1L80.3 67.2L79.4 70.2L81.6 72.7L81.5 75.2L79.3 80.1L76.5 81.1L75.8 85.1L74.6 85.1L71.5 81.1L19.3 81.6L17.7 79.0L18.3 71.3L17.2 70.9L17.3 66.5L15.0 65.0L14.6 57.5L12.7 56.2L11.3 48.7L8.0 44.2L10.6 37.5L8.7 34.9L9.5 32.9L8.5 30.9Z',
-      'kansas:M91.7 68.6L91.7 79.6L8.1 79.6L8.0 36.4L83.9 36.4L88.8 39.0L86.1 43.0L89.3 47.7L92.0 48.6Z',
-      'kentucky:M85.2 66.9L78.8 73.4L72.5 75.7L23.2 74.3L23.4 76.9L8.0 76.9L8.6 75.1L10.0 75.9L10.9 74.5L11.7 67.4L13.5 66.5L18.8 68.7L18.6 64.2L23.2 62.8L22.2 60.3L25.0 58.2L25.1 56.5L28.0 57.9L28.5 55.8L30.6 56.3L34.0 58.6L37.3 55.5L39.3 57.7L42.5 52.6L46.1 56.1L48.4 51.5L53.1 47.8L52.9 45.1L55.8 45.6L59.9 44.3L58.9 40.4L60.6 39.1L64.0 39.5L66.7 44.0L70.5 44.6L72.8 46.5L74.5 45.4L77.0 47.0L81.7 44.7L82.1 47.1L84.8 48.9L84.3 53.1L85.9 56.4L88.2 60.1L92.0 62.0L87.7 65.9Z',
-      'louisiana:M29.0 19.5L53.8 19.7L53.7 21.6L55.0 20.1L53.8 24.3L55.6 25.0L54.0 26.8L56.2 26.4L55.2 28.0L56.7 29.1L55.0 28.1L54.6 29.4L56.9 30.2L56.6 31.8L58.4 31.4L56.5 34.7L53.8 34.7L53.9 35.9L56.4 35.6L55.2 37.4L53.9 37.0L55.2 38.0L52.4 41.8L51.0 41.2L50.6 42.8L52.3 42.9L50.6 43.0L50.1 45.4L48.2 45.2L50.0 46.2L48.1 47.2L48.9 50.0L47.3 49.3L48.2 51.7L46.0 52.1L47.5 55.9L46.3 56.9L76.7 56.8L74.7 63.2L78.5 71.3L80.2 72.5L85.4 71.5L90.6 72.9L92.0 75.8L91.1 80.7L86.0 86.0L89.7 90.1L89.5 91.7L86.6 95.3L84.6 94.2L81.9 96.6L80.4 95.7L80.8 92.0L78.6 90.3L66.9 94.0L57.5 94.1L56.1 93.2L56.9 91.8L46.2 87.0L42.5 87.3L39.3 84.1L35.9 85.1L30.6 84.2L21.1 80.5L13.3 81.2L11.6 82.9L9.8 79.0L13.5 74.4L12.8 65.4L16.5 56.3L16.1 53.5L13.7 51.2L13.3 47.4L11.3 46.0L11.5 42.5L8.0 38.4L8.0 19.4Z',
-      'maine:M69.0 46.8L75.1 49.0L74.1 55.9L76.5 59.4L77.5 57.9L79.5 58.6L83.6 67.5L72.9 76.1L69.5 75.8L68.7 77.8L63.8 79.2L62.6 83.0L56.7 86.2L54.2 86.1L55.1 88.2L52.5 91.3L48.8 88.5L47.3 89.9L45.5 89.5L45.9 91.0L44.3 92.0L43.1 89.6L40.9 92.0L31.1 96.1L25.2 102.4L25.2 104.6L27.1 105.5L24.2 106.0L24.4 110.0L20.3 105.2L20.5 103.0L17.7 99.2L16.1 55.3L18.2 54.6L19.8 57.1L20.7 52.6L23.4 53.6L21.9 50.6L29.4 41.9L28.9 35.0L32.7 29.9L33.7 23.5L46.1 6.0L49.1 6.8L48.9 10.7L51.4 12.5L62.1 8.4L69.3 15.0L69.9 41.3L69.0 45.6Z',
-      'maryland:M77.6 47.4L78.8 66.3L92.0 66.5L91.4 69.9L88.6 76.6L80.1 77.4L76.8 79.4L72.1 78.4L68.6 80.0L63.4 76.7L61.7 73.7L55.3 72.3L53.6 67.7L49.0 69.1L48.4 65.9L49.7 63.1L51.9 62.1L56.0 55.9L53.6 53.4L52.1 54.9L45.7 51.5L44.5 49.8L45.7 47.8L40.1 45.2L40.0 41.4L37.7 40.0L38.7 38.8L36.6 39.3L32.3 36.6L30.6 38.4L27.6 38.3L26.9 40.9L25.0 40.8L21.4 39.3L21.3 37.7L17.7 42.7L15.0 41.9L8.1 48.5L8.0 36.0L77.0 36.0Z',
-      'massachusetts:M59.9 36.4L61.6 36.3L61.9 34.1L64.3 34.2L65.0 32.6L68.0 31.7L71.8 32.1L72.3 36.5L76.6 37.3L77.2 39.8L74.8 42.7L72.9 50.5L74.0 53.7L74.8 54.9L84.8 55.0L87.8 56.3L90.7 60.5L92.0 67.4L90.4 73.7L88.2 75.6L85.8 74.6L87.0 71.2L77.0 74.7L79.7 76.4L79.9 78.7L82.6 78.0L85.6 79.4L86.6 76.8L88.6 76.7L91.2 81.2L90.7 83.3L86.2 84.3L75.6 80.9L72.6 81.2L70.7 83.9L68.8 83.5L68.1 78.7L66.0 79.3L63.7 76.8L62.7 69.7L57.9 65.5L57.0 58.6L25.3 58.1L23.9 59.3L24.0 58.0L8.3 57.6L13.6 36.1L59.0 37.6Z',
-      'michigan:M41.5 17.7L64.3 31.0L67.4 37.1L71.7 36.1L73.4 42.9L76.5 41.9L78.7 43.7L76.7 46.9L88.0 53.2L92.0 78.2L88.0 92.2L82.3 96.6L82.0 101.6L78.9 104.8L40.5 104.4L42.4 93.9L41.1 81.2L42.5 70.4L45.8 59.7L50.2 54.6L45.1 51.7L41.6 51.7L38.1 56.9L35.9 56.5L36.0 52.7L33.6 52.9L34.7 48.2L31.2 46.4L31.5 44.8L11.0 38.9L8.0 35.6L17.5 14.9L18.9 15.4L28.7 10.7Z',
-      'minnesota:M28.8 17.8L30.6 17.8L30.6 11.8L32.7 12.0L34.2 12.7L36.1 21.8L44.8 23.6L45.3 25.4L54.4 23.6L57.9 25.0L57.0 26.2L59.8 27.0L60.7 30.1L61.9 27.9L64.1 27.9L69.4 32.8L76.8 29.6L78.3 32.1L84.9 31.7L87.5 33.7L92.0 33.3L86.9 44.7L79.3 44.4L64.5 53.9L61.6 54.5L61.6 63.8L57.1 66.6L55.3 69.4L55.2 71.6L57.7 73.8L56.0 84.6L65.1 90.7L66.1 93.2L70.9 96.4L72.9 99.9L73.2 104.2L16.5 104.2L16.5 75.9L12.1 71.2L15.1 67.7L15.4 63.6L12.8 55.1L12.2 39.8L9.0 31.3L9.6 22.8L8.0 18.1Z',
-      'mississippi:M76.1 65.3L76.9 109.6L69.0 108.3L67.8 110.0L62.5 108.4L55.4 109.1L50.4 98.8L52.6 91.5L18.2 91.6L19.6 90.4L17.9 86.1L20.4 85.6L19.9 82.3L21.1 83.7L20.3 80.4L22.4 79.2L20.4 78.1L22.5 78.3L23.0 75.6L25.0 75.4L23.1 75.3L23.5 73.5L25.1 74.1L26.4 70.9L28.3 69.8L26.9 68.6L28.3 69.1L29.6 67.0L26.8 67.3L26.8 65.9L29.0 65.0L29.8 66.0L32.0 62.2L29.8 62.6L30.3 60.7L27.6 59.8L28.0 58.4L29.9 59.5L28.3 58.2L29.4 56.4L27.0 56.9L28.7 54.8L26.7 54.0L28.1 49.2L27.0 50.8L25.9 50.3L27.5 47.6L26.1 46.0L28.2 45.8L28.9 43.0L27.9 43.6L27.2 42.3L28.7 39.2L27.0 40.6L25.9 40.0L27.3 38.4L25.5 39.3L26.4 38.0L25.5 36.7L27.4 35.7L25.6 34.1L29.1 34.3L27.0 33.1L27.3 32.0L29.9 32.0L28.5 30.7L29.5 28.8L28.2 27.2L30.3 28.1L29.9 26.9L32.0 25.6L30.5 24.4L33.2 23.8L30.9 22.2L32.5 22.9L32.8 21.4L34.4 21.1L34.0 19.5L35.6 19.4L35.7 20.6L37.2 18.6L37.5 12.5L38.1 13.9L39.4 12.7L37.4 12.1L37.9 10.4L38.3 11.7L39.7 11.4L39.2 8.4L39.8 9.7L42.2 9.2L43.4 7.5L42.2 6.0L80.3 6.0L82.1 8.2Z',
-      'missouri:M38.2 21.5L58.9 21.0L62.8 24.7L61.6 28.8L63.4 35.1L71.5 42.7L72.3 48.0L73.6 48.9L75.1 47.4L79.2 49.3L76.2 59.3L81.6 63.5L81.3 64.8L82.6 64.4L86.7 67.8L88.0 72.7L86.7 74.3L88.4 78.2L89.7 79.1L90.0 77.8L92.0 79.5L91.8 82.7L90.5 85.7L88.6 84.9L87.4 87.6L87.2 85.8L86.1 85.9L86.8 89.0L85.4 89.8L86.5 90.9L84.4 91.0L85.8 92.7L84.4 94.9L75.9 95.0L79.9 90.1L78.7 87.0L22.5 87.0L22.9 44.4L19.9 43.4L19.2 40.6L16.3 38.1L19.5 34.9L18.6 32.6L16.2 32.8L12.6 30.2L11.7 26.9L9.5 25.8L9.5 22.0L8.0 21.5Z',
-      'montana:M84.9 34.4L91.9 34.4L92.0 75.1L42.9 75.1L42.9 80.5L40.6 77.6L40.0 79.8L34.3 79.5L30.3 81.7L28.4 77.4L26.1 76.5L22.8 68.1L20.0 70.4L18.4 69.4L20.1 58.3L17.0 57.8L13.1 52.1L10.0 50.4L10.3 47.7L8.0 44.8L8.0 34.3Z',
-      'nebraska:M86.0 59.4L86.5 68.0L92.0 77.2L27.2 77.2L27.2 64.4L8.0 64.4L8.0 38.8L61.4 38.8L66.0 41.8L67.6 40.5L72.8 40.5L81.6 45.5L82.0 49.4L84.7 54.2L84.4 57.5L86.1 58.6Z',
-      'nevada:M23.2 6.0L84.7 6.0L84.7 92.3L83.4 94.8L80.8 93.0L76.4 93.9L78.5 107.3L77.8 110.0L15.3 50.5L15.3 6.0Z',
-      'new hampshire:M70.9 88.2L71.2 92.8L74.7 94.9L78.4 101.2L75.0 99.6L73.8 102.9L65.3 103.5L64.4 105.6L61.5 105.5L61.0 108.4L59.2 108.2L57.8 110.0L24.4 108.8L22.8 107.3L21.6 103.8L22.2 99.8L24.8 97.6L26.7 75.1L31.7 67.2L34.9 59.4L34.2 58.3L36.6 54.9L35.6 47.1L36.7 45.2L42.9 43.9L43.4 42.1L46.1 41.6L49.7 38.0L49.1 35.7L50.9 34.6L48.1 28.1L52.0 22.0L50.7 18.8L52.9 17.7L51.7 16.2L54.8 10.1L53.5 8.7L55.2 8.9L58.1 6.1L59.6 8.2L62.0 8.6L63.8 6.0L67.7 75.9L66.6 82.4Z',
-      'new jersey:M58.0 89.4L49.7 102.8L41.0 110.0L31.5 91.3L24.1 83.0L25.6 78.5L24.2 75.9L27.5 70.1L30.9 67.2L37.1 65.6L37.5 62.6L50.1 54.9L42.5 44.8L39.6 44.0L39.4 39.0L35.5 37.6L35.1 33.0L35.4 30.5L39.9 25.9L37.4 20.9L42.4 17.0L47.8 7.5L50.9 6.0L75.7 20.6L70.7 34.6L66.5 35.0L64.4 40.4L65.5 41.7L73.1 39.9L75.9 41.4L75.8 48.4L71.3 71.1L61.0 88.5Z',
-      'new mexico:M91.1 88.7L91.1 94.4L41.8 94.4L41.5 96.6L43.0 98.0L19.7 98.0L19.7 105.6L8.0 105.6L8.1 10.4L92.0 10.4L91.5 18.8Z',
-      'new york:M61.1 25.7L75.6 25.5L74.7 45.9L76.0 45.3L76.7 46.7L76.5 58.0L73.9 67.5L74.2 80.0L71.6 81.6L72.3 83.2L90.5 78.6L92.0 80.4L92.0 82.5L76.4 89.5L66.3 90.6L69.8 83.1L58.4 76.2L57.4 71.4L54.4 68.7L8.0 68.7L8.0 61.3L17.0 55.8L13.9 47.9L19.3 45.3L39.5 45.3L44.4 37.2L48.6 34.7L55.1 27.9L60.0 25.4Z',
-      'north carolina:M68.5 42.2L88.3 42.1L92.0 53.7L91.4 57.6L86.1 60.0L81.5 65.3L77.9 64.2L72.1 67.1L68.0 74.3L66.2 73.1L62.8 73.6L51.7 62.2L41.2 62.0L39.0 58.2L26.2 57.5L19.4 60.0L8.0 60.1L8.3 57.4L10.5 56.9L12.2 54.0L20.5 51.0L23.9 47.7L24.6 49.0L26.5 47.1L29.5 47.1L32.6 44.6L32.9 41.7L45.9 42.2Z',
-      'north dakota:M64.6 32.6L84.4 32.6L86.0 37.8L85.4 46.8L88.7 55.8L89.3 71.9L91.5 76.9L91.9 83.4L8.0 83.2L8.0 32.6Z',
-      'ohio:M92.0 44.4L92.0 51.1L89.1 52.5L90.4 59.3L84.9 77.2L78.4 83.1L75.3 84.3L73.7 82.6L71.5 86.2L69.3 86.1L68.0 90.6L66.7 91.0L67.7 95.0L66.4 94.5L65.0 96.3L64.4 93.4L62.3 92.5L58.7 98.5L59.7 103.2L57.4 103.9L56.6 107.3L51.7 108.2L49.4 104.8L46.6 103.6L45.7 99.3L43.0 100.1L40.5 102.9L37.7 103.4L33.4 100.7L30.5 102.7L26.6 99.2L19.9 98.1L18.0 92.9L15.2 90.0L12.2 91.2L9.5 89.3L8.0 90.4L8.3 24.0L35.4 23.0L41.4 17.2L42.2 19.7L49.8 24.5L55.3 24.5L77.7 10.6L92.0 7.8Z',
-      'oklahoma:M78.7 37.7L90.2 37.7L92.0 57.0L91.4 78.3L84.3 74.2L83.6 75.3L76.6 75.3L73.2 77.5L70.9 75.0L69.2 75.9L67.0 74.3L65.5 77.1L64.8 74.8L62.6 75.9L60.2 73.9L57.3 75.2L56.0 71.9L52.3 73.0L45.4 71.2L43.6 68.3L40.4 69.2L37.4 67.0L37.4 43.7L8.0 43.7L8.0 37.7Z',
-      'oregon:M41.3 36.0L44.3 37.2L66.4 31.7L87.4 31.7L91.1 35.2L92.0 37.3L84.1 54.5L84.5 56.2L87.6 57.8L86.2 62.5L86.3 88.5L11.8 88.5L9.4 82.0L10.3 79.8L8.0 77.6L13.0 60.7L15.1 31.3L13.5 28.0L24.2 29.0L27.3 32.2L27.8 36.5L31.1 37.9L40.3 35.6Z',
-      'pennsylvania:M79.0 82.5L76.4 84.7L8.0 84.7L8.0 34.9L18.9 31.3L18.9 41.2L82.6 41.3L83.8 43.8L86.5 44.7L87.8 51.1L92.0 53.3L85.6 60.5L86.8 62.8L84.6 66.2L86.7 71.4L91.5 76.5L81.6 83.2Z',
-      'rhode island:M74.5 43.1L80.9 46.5L81.9 65.5L84.6 72.4L82.0 74.5L50.3 86.4L43.5 84.9L25.2 90.4L25.2 100.4L15.4 86.8L22.0 82.5L20.9 74.8L24.6 74.1L24.5 7.2L59.9 6.0L59.9 20.2L63.5 19.6L63.3 31.1ZM34.7 103.2L38.4 91.4L42.1 88.5L46.8 88.8L50.7 94.6L51.8 103.6L48.3 109.1L39.8 110.0Z',
-      'south carolina:M42.4 25.6L48.1 25.9L48.0 28.1L49.9 26.8L52.5 30.4L52.2 32.8L71.6 33.1L92.0 53.7L84.9 58.3L81.8 62.9L81.9 67.0L77.8 71.5L74.8 72.0L66.6 79.6L61.8 81.5L52.5 91.4L46.7 89.0L45.5 81.7L41.5 78.3L40.2 70.4L35.7 67.5L32.5 63.4L32.7 61.0L21.8 50.9L16.6 40.3L13.5 39.8L8.0 35.3L12.2 29.0L26.4 24.9Z',
-      'south dakota:M66.8 31.5L90.6 31.5L87.4 36.6L91.8 41.3L91.8 69.0L90.2 69.7L92.0 74.8L89.8 80.7L91.3 84.6L89.2 82.0L83.2 78.9L76.5 78.7L74.4 80.3L69.3 76.7L8.0 76.7L8.1 31.4Z',
-      'tennessee:M69.3 49.0L92.0 48.7L91.4 52.0L90.0 52.0L88.2 54.6L85.2 54.6L83.2 56.6L82.4 55.2L79.0 58.7L70.3 61.8L68.7 64.7L66.4 65.3L66.1 68.1L8.0 68.0L10.4 66.3L9.4 64.6L10.2 63.4L9.3 63.4L11.0 62.8L10.7 61.3L11.9 61.8L11.4 59.3L14.5 57.4L13.6 56.0L15.0 54.2L13.9 53.1L15.5 53.0L15.5 50.1L29.9 50.1L29.7 47.9L45.0 48.2Z',
-      'texas:M60.6 36.2L62.6 35.7L64.1 38.0L65.4 36.9L66.9 38.2L68.3 37.5L68.9 39.0L69.8 37.2L71.8 37.5L73.8 39.2L81.1 37.1L86.4 40.3L88.4 40.0L88.6 51.8L92.0 59.0L89.3 68.2L90.0 69.8L84.9 71.2L69.9 82.6L67.6 88.3L69.1 96.9L67.3 97.8L56.3 93.7L53.6 84.9L41.5 68.5L35.7 67.6L33.4 68.7L32.2 72.5L29.5 74.4L21.7 69.5L19.0 62.2L8.0 52.6L30.9 51.8L31.0 18.2L50.5 18.2L50.5 32.7L60.2 36.4Z',
-      'utah:M50.6 6.0L58.0 6.0L58.0 26.9L90.1 26.8L90.1 110.0L9.9 110.0L10.0 6.2Z',
-      'vermont:M63.4 45.0L63.8 48.5L61.0 52.4L61.8 53.7L51.8 73.8L51.8 83.4L49.5 95.2L50.3 97.2L47.3 99.7L46.5 104.3L49.8 110.0L23.0 109.1L24.1 73.2L22.0 69.0L19.8 69.2L19.0 71.7L17.9 70.8L20.5 62.5L17.7 50.0L19.2 43.4L21.8 40.0L21.0 35.5L22.4 32.1L19.2 24.0L21.1 16.2L19.5 13.5L20.8 6.1L82.3 6.0L80.0 6.9L81.4 11.0L76.9 17.9L80.1 25.4L78.0 26.7L78.7 29.3L74.6 33.3L71.5 34.0L70.8 36.0L63.7 37.5L62.6 39.8Z',
-      'virginia:M74.7 76.2L8.0 75.6L13.3 73.8L17.4 69.1L24.9 63.8L25.2 66.1L27.7 68.1L41.2 64.3L41.4 61.9L47.7 50.6L51.4 52.8L54.2 47.5L55.4 48.5L60.0 43.4L60.6 39.7L65.7 43.9L66.7 41.6L68.3 41.7L68.8 44.0L73.5 47.1L73.5 49.1L70.8 51.9L71.2 53.8L73.5 53.0L74.4 55.4L77.8 56.2L81.4 59.5L92.0 57.7L84.9 69.9L85.8 76.2Z',
-      'washington:M76.2 77.9L63.9 79.0L57.1 82.1L52.6 81.8L47.2 84.0L43.1 82.1L35.3 85.0L31.0 83.8L28.8 76.9L26.3 75.0L15.3 73.8L14.3 60.8L12.1 52.5L8.5 47.1L8.4 40.3L9.0 38.9L20.4 42.9L24.9 42.2L26.4 40.1L24.7 35.8L27.5 33.7L24.2 31.0L90.8 31.1L90.4 72.3L92.0 77.9Z',
-      'west virginia:M91.4 48.9L90.1 53.3L81.3 46.0L80.3 52.6L72.4 61.4L70.2 59.6L65.3 69.0L62.0 68.1L59.1 65.2L56.7 72.3L48.1 84.9L49.3 86.3L47.5 87.7L48.0 89.0L40.0 91.9L38.4 90.7L38.6 92.5L32.2 94.9L29.8 92.7L26.6 95.5L24.5 95.7L20.2 92.2L19.1 89.8L20.2 88.8L16.7 88.0L16.0 85.9L13.8 85.3L8.0 74.6L8.9 68.9L13.4 68.4L14.0 65.5L16.0 64.9L15.2 60.9L18.3 55.7L20.1 56.5L20.6 59.0L23.0 57.9L22.2 54.5L24.4 50.3L26.3 50.4L28.3 47.3L29.6 48.8L32.3 47.8L38.1 42.6L42.9 27.4L42.4 20.7L44.3 20.3L44.2 40.4L62.0 40.4L61.9 51.7L68.4 45.8L70.9 46.6L74.0 42.1L75.5 44.3L79.2 44.9L79.9 42.6L82.7 42.7L84.2 41.0L88.1 43.4L90.1 43.0L89.1 44.1L91.7 47.5Z',
-      'wisconsin:M50.1 34.3L61.3 38.6L68.5 39.8L68.2 41.8L72.6 44.0L71.3 49.9L74.2 49.6L73.1 52.7L74.1 54.3L76.9 54.9L81.2 48.3L85.6 48.3L92.0 52.0L86.5 58.4L82.3 71.8L80.6 85.2L82.2 101.0L36.4 100.8L35.5 98.5L31.2 96.7L30.0 93.7L29.6 89.7L31.1 87.4L29.1 85.5L28.8 78.1L27.2 75.2L20.8 70.5L19.6 67.6L14.9 64.2L12.2 64.0L9.0 60.7L9.5 51.1L11.0 48.4L8.0 46.0L8.2 43.4L10.2 40.2L15.5 37.0L15.5 26.5L18.1 25.0L18.9 25.8L36.2 15.0L45.1 15.3L39.2 28.2L41.8 29.4L43.0 32.3Z',
-      'wyoming:M64.8 90.8L8.1 90.8L8.0 25.2L91.9 25.2L92.0 90.8Z'
-        ];
-        var MAP = null;
-        function table() {
-          if (MAP) return MAP;
-          MAP = {};
-          for (var i = 0; i < T.length; i++) {
-            var r = T[i], c = r.indexOf(':');
-            if (c > 0) MAP[r.slice(0, c)] = r.slice(c + 1);
-          }
-          return MAP;
-        }
-        // Published for the same reason the resolver publishes its levels: one
-        // owner of "what shape is this place", and a caller that needs it reads
-        // it rather than carrying a second copy.
-        window.pdxStateShape = function (name) {
-          var k = String(name == null ? '' : name).trim().toLowerCase();
-          return (k && table()[k]) || '';
-        };
-        window.pdxPaintStateShape = function (name) {
-          var el = document.getElementById('vh-loc-mapshape');
-          if (!el) return false;
-          var k = String(name == null ? '' : name).trim().toLowerCase();
-          if (!k) {
-            el.setAttribute('d', el.getAttribute('data-pdxhome') || '');
-            el.setAttribute('data-pdxshape', '');
-            return false;
-          }
-          var d = window.pdxStateShape(k);
-          el.setAttribute('d', d);
-          el.setAttribute('data-pdxshape', d ? k : '');
-          return !!d;
-        };
-      })();
-      </script>
-
-
-      <div class="wrm-cold">
-        <div class="wrm-steps">
-          <div class="wrm-step wrm-step--now">
-            <span class="wrm-stepno">①</span>
-            <span class="wrm-steptext"><strong>Find who represents you</strong>Set your location once.</span>
-          </div>
-          <div class="wrm-step">
-            <span class="wrm-stepno">②</span>
-            <span class="wrm-steptext"><strong>Inspect their records</strong>What they said, and how they actually voted.</span>
-          </div>
-          <div class="wrm-step">
-            <span class="wrm-stepno">③</span>
-            <span class="wrm-steptext"><strong>Work your ballot</strong><em>Optional &mdash; only if you want a slate.</em></span>
-          </div>
-        </div>
-
-        <div class="wrm-ctarow">
-          <!-- THE TWO LOCATION CTAs THAT STOOD HERE ARE GONE, AND THEY ARE NOT
-               MISSING. "See who represents me" scrolled to this band and opened
-               the picker; "Find it on the map" opened the district map. Both are
-               now controls on the setter a few lines above this row — the reader
-               is already looking at the thing those buttons used to go and get.
-               Two more copies of it here is how a page ends up with three ways
-               to set a location and no single place that owns it. What is left
-               in this row is the one control that is not about location. -->
-          <!-- YOUR FILE. One control, reusing the secondary slot beside the map
-               opener rather than taking a nav pill: this is the reader's half of
-               the comparison the two controls above set up, so it belongs where
-               they are. It is now a plain anchor to /me — the document the file
-               lives on — rather than #your-file plus data-pdxyf-open, which
-               opened an overlay on top of this page.
-               THE ATTRIBUTE HAD TO GO, NOT JUST THE HREF. your-file.js still
-               understands #your-file, but on any document that is not /me its
-               open path now replace-hops to /me and returns false WITHOUT
-               calling preventDefault. An anchor that kept data-pdxyf-open would
-               therefore fire both the module's location.replace and its own
-               href: two navigations for one tap. -->
-          <a href="/me" class="wrm-cta2 btn-tap"
-             title="Your positions on the issues — used to compare formal records. Not a vote, and not a district poll.">🗂️ Your file</a>
-        </div>
-      </div>
-
-      <div id="wrm-reps"></div>
-
-      <p class="wrm-scope">PolitiDex resolves your <strong>U.S. Senate and Governor</strong> seats from your state, anywhere in the country. Your <strong>U.S. House</strong> seat needs district lines, which we now map in every state. Your <strong>State Senate and State House</strong> seats need state legislative district lines, which we map in Utah so far &mdash; elsewhere we leave those two rows blank rather than name someone else&rsquo;s district. Local offices &mdash; mayor, council, school board, county &mdash; are listed where we have them, and we say so where we don&rsquo;t. A blank row is not a dead end: anyone, anywhere, can read the record of everyone we track from the chamber-and-state listings below &mdash; those are archive listings, not seats.</p>
-    </div>
-  </section>
-  <section id="compare-hub" hidden data-pdx-tool-surface="compare-hub" class="py-16 md:py-24 px-4 max-w-6xl mx-auto">
-
-    <!-- ═══ PROMISE TRACKER ═══ -->
-    <div id="tracker">
-      <div id="myteam-browse-panel" class="w-full">
-        <!-- Promise Tracker Section Header -->
-        <div class="mb-6 animate-on-scroll" style="background:linear-gradient(135deg, rgba(192,21,42,0.1) 0%, rgba(245,200,66,0.05) 100%); border:2px solid rgba(192,21,42,0.2); border-radius:1.25rem; padding:1.25rem 1.5rem;">
-          <div class="flex items-center gap-4 flex-wrap justify-between">
-            <div class="flex items-center gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-crimson-600 to-crimson-500/60 flex items-center justify-center text-2xl shadow-lg flex-shrink-0" style="box-shadow:0 0 24px rgba(192,21,42,0.25);">📊</div>
-              <div>
-                <h3 class="font-display text-2xl md:text-3xl tracking-wider text-white" style="line-height:1.1;">PROMISE TRACKER <span id="myteam-browse-count" class="font-condensed text-sm font-bold tracking-wider text-steel-400 bg-navy-700/60 border border-white/10 rounded-full px-3 py-0.5 ml-2">0</span></h3>
-                <p class="font-condensed text-sm text-steel-300 tracking-wide mt-1">The central hub for all politician profiles and promise receipts. Tracked and verified on public record. <a href="#m-promise" class="text-gold-400 hover:text-gold-300 underline">How the receipts are counted →</a></p>
-                <!-- Live "collection depth" line — the real totals behind the roster
-                     (documented issue positions + tracked promises), computed from the
-                     loaded data in _mypolUpdateCount(). Hidden until those totals are
-                     known so it never flashes a placeholder zero. -->
-                <p id="tracker-depth-line" class="font-condensed text-xs tracking-wide mt-1.5" style="color:#9fb4d4;display:none;"></p>
-              </div>
-            </div>
-            <!-- Seats-filled chip. The literal "0/6" that used to sit in this span was
-                 a hardcoded seat count: the number of seats a voter can resolve comes
-                 from their own location, so six is wrong in 49 states and in several
-                 Utah counties. The chip now ships EMPTY and HIDDEN, and the one writer
-                 that knows the real total (_myteamRenderSelected in compare-hub.js,
-                 which reads _counts.total) reveals it when it has a number to show.
-                 An unresolved location therefore shows nothing instead of a lie. -->
-            <div id="myteam-browse-team-status" class="flex items-center gap-2 flex-shrink-0" style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:0.75rem;padding:0.5rem 0.85rem;display:none;">
-              <span class="font-condensed text-xs font-700 tracking-widest uppercase text-amber-400" id="myteam-browse-slots-label"></span>
-              <div style="width:60px;height:5px;background:rgba(255,255,255,0.06);border-radius:999px;overflow:hidden;">
-                <div id="myteam-browse-slots-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#fbbf24);border-radius:999px;transition:width 0.6s ease;"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 🔗 Shared-team import banner — appears only when someone opens a ?team= share link -->
-        <div id="myteam-import-banner" class="myteam-import-banner" style="display:none;">
-          <div class="myteam-import-ico">🔗</div>
-          <div class="myteam-import-body">
-            <div id="myteam-import-title" class="myteam-import-title">A ballot was shared with you</div>
-            <div id="myteam-import-sub" class="myteam-import-sub"></div>
-          </div>
-          <div class="myteam-import-actions">
-            <button id="myteam-import-load" class="myteam-import-load" onclick="myteamImportShared(false)">Load This Ballot</button>
-            <button id="myteam-import-merge" class="myteam-import-merge" onclick="myteamImportShared(true)">Merge With Mine</button>
-            <button class="myteam-import-dismiss" onclick="myteamDismissImport()" aria-label="Dismiss">✕</button>
-          </div>
-        </div>
-
-        <!-- ★ MY 2026 VOTING TEAM — Compact Reference Summary Box ★ -->
-        <div id="myteam-summary-box" class="myteam-summary-box mb-6 animate-on-scroll" style="position:relative;z-index:1; transition-delay:0.02s;">
-          <div class="myteam-summary-header">
-            <div class="myteam-summary-title-group">
-              <div class="myteam-summary-icon">⭐</div>
-              <div>
-                <div class="font-display text-base tracking-wider text-white uppercase" style="line-height:1.1;">MY 2026 BALLOT</div>
-                <div class="font-condensed text-xs text-steel-400 tracking-wide" style="margin-top:2px;">Your personal slate — saved automatically between visits</div>
-              </div>
-              <div id="myteam-saved-badge" class="myteam-saved-badge">&#10003; Saved</div>
-            </div>
-            <div class="myteam-summary-actions" id="myteam-summary-actions">
-              <button id="myteam-share-btn" class="myteam-share-btn myteam-share-btn-primary" onclick="ballotShareTeamLink()" title="Share a link that opens this exact ballot — offices and names, no scores">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                Share ballot
-              </button>
-              <button id="myteam-sharetext-btn" class="myteam-share-btn myteam-share-btn-text" onclick="ballotShareTeam()" title="Copy your picks as plain text to paste anywhere">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                Copy Text
-              </button>
-              <button onclick="ballotClearAll()" class="font-condensed text-xs text-steel-600 hover:text-crimson-400 tracking-wider uppercase transition-colors cursor-pointer" style="background:none;border:1px solid rgba(255,255,255,0.06);padding:0.4rem 0.65rem;border-radius:0.5rem;">Reset</button>
-            </div>
-          </div>
-          <!-- Reframe as a lightweight overview that feeds the one authoritative
-               builder up top: a clear round-trip link plus a "this mirrors your
-               main team" line so it never reads as a second place to build. -->
-          <div style="margin:-0.2rem 0 0.95rem;display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
-            <button type="button" onclick="document.getElementById('my-politicians') && document.getElementById('my-politicians').scrollIntoView({behavior:'smooth',block:'start'})" class="pdx-back-to-team pdx-back-to-team--strong">↑ Manage your picks up top</button>
-            <span class="font-condensed text-xs text-steel-500 tracking-wide">A quick-reference &amp; share view of the slate you build above.</span>
-          </div>
-          <!-- Empty state prompt - shown when no picks made -->
-          <div id="myteam-empty-prompt" class="myteam-empty-prompt">
-            <div class="myteam-empty-inner">
-              <div class="myteam-empty-icons">
-                <span>🏛</span><span>🦅</span><span>🏙</span>
-              </div>
-              <div class="font-display text-sm tracking-wider text-white uppercase" style="margin-bottom:0.25rem;">Your Ballot Summary</div>
-              <div class="font-condensed text-xs" style="color:#7596c0;max-width:28rem;line-height:1.5;">Choose the candidates who match your values in the Voter Hub above. Your ballot is <strong style="color:#4ade80;">saved automatically</strong> and gathered here as a quick reference panel.</div>
-            </div>
-          </div>
-          <div id="myteam-summary-grid" class="myteam-summary-grid"></div>
-          <div id="myteam-summary-stats" class="myteam-summary-stats" style="display:none;"></div>
-        </div>
-
-        <!-- 💾 SAVED TEAMS — name, save, reload, share and manage multiple slates -->
-        <div id="myteam-saved-panel" class="myteam-saved-panel mb-6 animate-on-scroll" style="transition-delay:0.025s;">
-          <div class="myteam-saved-head">
-            <div class="myteam-saved-head-title">
-              <span class="myteam-saved-head-ico">💾</span>
-              <div>
-                <div class="font-display text-base tracking-wider text-white uppercase" style="line-height:1.1;">Saved Teams</div>
-                <div class="font-condensed text-xs text-steel-400 tracking-wide" style="margin-top:2px;">Save your slate under a name and come back to it anytime — or keep several side&nbsp;by&nbsp;side.</div>
-              </div>
-            </div>
-            <span id="myteam-saved-count" class="myteam-saved-count-badge"></span>
-          </div>
-          <div id="myteam-editing-bar" class="myteam-editing-bar">
-            <span class="myteam-editing-text">✏️ You’re editing <strong id="myteam-editing-name">your saved ballot</strong> — your changes aren’t kept until you update it.</span>
-            <button class="myteam-update-btn" onclick="myteamUpdateActive()" title="Save your current picks back into this saved ballot">⟳ Update This Ballot</button>
-            <button class="myteam-editing-clear" onclick="myteamClearActive()" title="Stop editing this saved ballot and save your picks as a brand-new one instead">Save as new instead</button>
-          </div>
-          <div class="myteam-saved-form">
-            <input id="myteam-name-input" type="text" maxlength="60" class="myteam-name-input" placeholder="Name this ballot — e.g. “My Utah picks”, “Presidential picks”…" onkeydown="if(event.key==='Enter'){event.preventDefault();myteamSaveCurrent();}" aria-label="Ballot name" autocomplete="off" />
-            <button class="myteam-save-btn" onclick="myteamSaveCurrent()">＋ Save ballot</button>
-          </div>
-          <div id="myteam-saved-list" class="myteam-saved-list"></div>
-        </div>
-
-        <!-- 🎯 Alignment Score Tool Panel — compact feature card by default, expands to the full picker on demand -->
-        <div id="alignment-panel" class="align-panel align-collapsed mb-6 animate-on-scroll" style="transition-delay:0.03s;">
-          <div class="align-head-row flex items-start justify-between gap-3 mb-4 flex-wrap">
-            <div class="align-head-main flex items-start gap-3 cursor-pointer flex-1 min-w-0" role="button" tabindex="0" aria-expanded="false" aria-controls="align-expandable" onclick="alignTogglePanel()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();alignTogglePanel();}">
-              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-lg shadow-md flex-none" style="box-shadow:0 0 15px rgba(139,92,246,0.35);">🎯</div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <h4 class="font-display text-xl tracking-wider text-purple-300 uppercase leading-none">Personalized Alignment Tool</h4>
-                  <span class="font-condensed text-[0.6rem] font-700 tracking-[0.12em] uppercase text-purple-200 bg-purple-500/15 border border-purple-400/40 rounded-full px-2.5 py-1 leading-none">See past party</span>
-                </div>
-                <p class="font-condensed text-xs text-steel-400 mt-1.5">The other half of <strong class="text-purple-300">My Stances</strong>: once you've set <strong>what you stand for</strong>, this shows <strong>who matches</strong> it. Every politician gets a <strong class="text-purple-300">Your Match&nbsp;%</strong> — how their stated positions fit <em class="text-steel-200">your</em> values, not their party — paired with <strong class="text-purple-300">Say-vs-Do</strong>, whether their record actually backs it up.</p>
-              </div>
-              <span class="align-head-chev" aria-hidden="true">⌄</span>
-            </div>
-            <button onclick="alignClearAll()" class="align-clear-btn font-condensed text-xs text-purple-400 hover:text-purple-300 tracking-wider uppercase transition-colors" style="background:none;border:none;padding:0;">Clear Issues</button>
-          </div>
-
-          <!-- Compact (collapsed) call-to-action: a plain-language status + tagline that
-               frames the tool around team-building, the primary "open the picker" button,
-               and — once issues are chosen — a forward action that jumps straight to the
-               best-match candidates so the visitor can act on their alignment. -->
-          <div class="align-compact" id="align-compact">
-            <div class="align-compact-info">
-              <span class="align-compact-status" id="align-compact-status">No stances set yet</span>
-              <span class="align-compact-mode" id="align-compact-mode" data-align-mode="stated">💬 Matching on <b>stated positions</b></span>
-              <span class="align-compact-tagline" id="align-compact-tagline">Set your stances — what you stand for — and this shows who matches, plus whether their record backs it up. Add your best matches to your ballot.</span>
-            </div>
-            <div class="align-compact-actions">
-              <button type="button" class="align-compact-btn" onclick="alignTogglePanel(true)">
-                <span id="align-compact-btn-label">Start Matching Politicians</span>
-                <span class="align-compact-btn-arrow" aria-hidden="true">→</span>
-              </button>
-              <button type="button" class="align-compact-matches" id="align-compact-matches" onclick="alignSeeMatches()" style="display:none;">
-                🎯 See My Best Matches <span class="align-compact-btn-arrow" aria-hidden="true">→</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Expandable body: the full picker. Animates open via grid-template-rows. -->
-          <div id="align-expandable" class="align-expandable">
-            <div class="align-expandable-inner">
-              <!-- Light "how it works" guidance, shown when the tool is open so a
-                   first-time visitor knows the payoff of checking boxes. Three short
-                   steps, no tutorial. -->
-              <div class="pdx-hint pdx-hint-purple" style="margin-bottom:1rem;">
-                <span class="pdx-hint-ico" aria-hidden="true">🎯</span>
-                <p class="pdx-hint-text"><strong>Stances → matches → ballot.</strong> ① Set the positions you actually believe in below — these are your <strong>stances</strong> (also saved in My Stances). ② Every politician instantly gets a <strong>🎯 Your Match %</strong> (how their stated positions fit yours) paired with <strong>⚖️ Say-vs-Do</strong> (whether their voting record backs those positions up). ③ Compare the candidates in your district and add your strongest matches to your ballot. Change your stances anytime.<br><span style="display:inline-block;margin-top:0.5rem;color:#c4b5fd;">🌱 <strong>New or 2026 candidate?</strong> Even without a long voting record, your match is built from their <strong>stated positions</strong> — and each candidate&rsquo;s profile tells you exactly how much of the score rests on a documented record versus an early read, so you always know what you&rsquo;re looking at.</span></p>
-              </div>
-
-              <!-- MATCH INPUT MODE — stated positions vs formal-record patterns.
-                   Rendered by _alignRenderModeRow() so both this panel and the
-                   "My Key Alignments" mirror below read one piece of state. Same
-                   issue list and same values either way; only the politician-side
-                   input changes. Default is stated positions. -->
-              <div id="align-mode-main" class="align-mode-mount"></div>
-
-              <!-- My Alignment Profile — live, scannable overview of the visitor's picks,
-                   their strength mix, and the areas they have / haven't weighed in on.
-                   Rendered by _alignRenderProfile(); every chip jumps into the picker. -->
-              <div id="align-profile-summary" class="align-profile"></div>
-
-              <!-- Quick Picks — one-tap shortcuts to the most-asked-about specific
-                   issues, so a visitor can start matching in seconds without opening
-                   every topic. Rendered by _alignRenderQuickPicks(); the chips share
-                   the .align-chip[data-align-issue] contract so their active state and
-                   toggling are handled by the same engine as the full picker. -->
-              <div id="align-quickpicks" class="align-quickpicks"></div>
-
-              <!-- Quick search across every issue in every category -->
-              <div class="align-search-wrap">
-                <span class="align-search-ico">🔍</span>
-                <input type="text" id="align-search-main" placeholder="Search issues — e.g. taxes, climate, guns, housing…" oninput="alignSearch(this,'align-cats-main')" aria-label="Search alignment issues" autocomplete="off" />
-                <button type="button" class="align-search-clear" aria-label="Clear search" onclick="var i=document.getElementById('align-search-main');i.value='';alignSearch(i,'align-cats-main');i.focus();">✕</button>
-              </div>
-
-              <!-- Accordion controls: live count of chosen positions + open/close every topic at once -->
-              <div class="align-toolbar">
-                <span class="align-sel-count" id="align-sel-count-main" data-n="0">No stances set yet</span>
-                <div class="align-toolbar-actions">
-                  <button type="button" class="align-tool-btn" onclick="alignExpandAll('align-cats-main')">⊕ Expand all</button>
-                  <button type="button" class="align-tool-btn" onclick="alignCollapseAll('align-cats-main')">⊖ Collapse all</button>
-                </div>
-              </div>
-
-              <p class="align-cov-legend">📍 <b>Coverage</b> shows how many politicians have a <b>documented, sourced position</b> on each issue — higher means more candidates you can match against. Issues without it still score from each candidate's broader record.</p>
-              <div class="align-cats" id="align-cats-main">
-                <!-- Collapsible category accordion rendered by _alignRenderPickers() -->
-              </div>
-              <div id="align-cats-main-empty" class="align-search-empty"><span class="align-empty-ico">🔍</span><span class="align-empty-title">No issues match that search</span><span class="align-empty-sub">Try a broader word like <b>taxes</b>, <b>climate</b>, or <b>guns</b> — or <button type="button" class="align-empty-clear" onclick="var i=document.getElementById('align-search-main');i.value='';alignSearch(i,'align-cats-main');i.focus();">show all issues</button>.</span></div>
-              <p id="align-status" class="font-condensed text-xs text-steel-400 tracking-wide"></p>
-              <!-- Alignment Signature save status. Populated by _alignUpdateSigninPrompt():
-                   signed-in members see a "saved to your account" confirmation; signed-out
-                   visitors see a prompt to sign in so their picks persist across devices. -->
-              <div id="align-signature-status" class="align-future-note">
-                <span class="align-future-ico">💾</span>
-                <span>Save these positions as your personal <strong>Alignment Signature</strong> — sign in and your picks follow you across devices, so your personalized matches and top races load automatically every time.</span>
-              </div>
-
-              <!-- Collapse back to the compact card, plus a forward action (shown once
-                   issues are chosen) that takes the visitor straight to their best-match
-                   candidates so picking issues flows naturally into building the team. -->
-              <div class="align-done-row">
-                <button type="button" class="align-collapse-link" onclick="alignTogglePanel(false)"><span aria-hidden="true">⌃</span> Collapse tool</button>
-                <button type="button" class="align-done-btn" id="align-done-btn" onclick="alignSeeMatches()" style="display:none;">✓ Done — see my best matches <span aria-hidden="true">→</span></button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Compare & decide flow guide — shows the path from discovering
-             politicians to comparing them to building a team, plus a short
-             note on how to read the scores together. -->
-        <div class="chub-flow animate-on-scroll" style="transition-delay:0.04s;">
-          <div class="chub-flow-head">
-            <span class="chub-flow-kicker">How it works</span>
-            <span>Discover → Compare → Work your ballot</span>
-          </div>
-          <div class="chub-flow-steps">
-            <div class="chub-flow-step">
-              <span class="chub-flow-step-num"><span class="chub-flow-dot">1</span> Discover</span>
-              <span class="chub-flow-step-title">Look anyone up</span>
-              <!-- This step used to say "find the people on your ballot" and point at
-                   a sortable list of everyone. That is not how a voter finds their
-                   ballot — it is how a researcher browses ours. The ballot job now
-                   starts at Who Represents Me, which knows the seats; this list keeps
-                   the job it is actually good at, which is looking up a specific
-                   person. "or score" is gone with it: ranking strangers by a number
-                   was never the first step of deciding a race. -->
-              <span class="chub-flow-step-desc">Search or filter the list below by office, state or party to pull up anyone in the record. Working out <em>your</em> ballot? Start at <button type="button" onclick="if(window.pdxFindMyReps)window.pdxFindMyReps();else location.hash='#who-represents-me';" class="chub-flow-link">🏛️ Who Represents Me</button> — it names your seats and opens the field for each one.</span>
-            </div>
-            <div class="chub-flow-arrow" aria-hidden="true">→</div>
-            <div class="chub-flow-step">
-              <span class="chub-flow-step-num"><span class="chub-flow-dot">2</span> Compare</span>
-              <span class="chub-flow-step-title">Put 2–4 side by side</span>
-              <span class="chub-flow-step-desc">Tap <strong style="color:#93c5fd;">⚖️ Compare</strong> on any cards, then open the table to weigh records, promises and policy positions head-to-head. Comparing the candidates for one seat side-by-side is the fastest way to decide that race.</span>
-            </div>
-            <div class="chub-flow-arrow" aria-hidden="true">→</div>
-            <div class="chub-flow-step">
-              <span class="chub-flow-step-num"><span class="chub-flow-dot">3</span> Decide</span>
-              <span class="chub-flow-step-title">Add your pick to your ballot</span>
-              <span class="chub-flow-step-desc">Right inside the comparison, hit <strong style="color:#fbbf24;">⭐ Add to ballot</strong> to claim that seat on your saved 2026 ballot.</span>
-            </div>
-          </div>
-          <div class="chub-flow-foot">
-            <p class="chub-flow-foot-note">💡 <strong>Reading the records together:</strong> <strong style="color:#93c5fd;">🏛️ Official Record</strong> is how they voted, and <strong style="color:#93c5fd;">⚖️ Word vs Action</strong> is whether that record backs what they said — including any campaign pledges, which are measured the same way as every other stated position rather than ranked on their own. The <strong style="color:#c4b5fd;">🎯 Alignment Tool</strong> shows how all of that lands on <em>your</em> issues.</p>
-            <button onclick="openCompare()" class="flex-shrink-0 flex items-center gap-1.5 bg-blue-600/80 hover:bg-blue-500/90 border border-blue-400/40 text-white font-condensed font-700 text-xs tracking-widest uppercase px-3.5 py-2.5 rounded-lg transition-all" style="white-space:nowrap;cursor:pointer;">
-              ⚖️ Open Compare
-            </button>
-          </div>
-        </div>
-
-        <!-- Next-step guidance for the full directory — mirrors the hint pattern used
-             in Key Races and Relevant to Me so every browsing surface points the voter
-             toward the same goal: narrow down, compare, then claim a seat. -->
-        <div class="pdx-hint pdx-hint-amber mb-4">
-          <span class="pdx-hint-ico" aria-hidden="true">🧭</span>
-          <p class="pdx-hint-text"><strong>Not sure where to start?</strong> This is everyone — <button type="button" onclick="if(window.toggleChangeLocation)window.toggleChangeLocation();" style="background:none;border:none;padding:0;margin:0;font:inherit;color:#fbbf24;font-weight:700;text-decoration:underline;cursor:pointer;">set your location</button> or switch to <strong>Relevant To Me</strong> to see just the races on your ballot. Open any office to compare the field side by side, then tap <strong>⭐ Add to ballot</strong> on your pick — it fills that seat in <strong>Your Ballot</strong> above.</p>
-        </div>
-
-        <!-- Sentinel for sticky toolbar collapsing to avoid layout loops -->
-        <div id="browse-toolbar-sentinel" class="w-full h-px pointer-events-none"></div>
-
-        <!-- Search & filter bar — sticky, mobile-friendly -->
-        <div class="browse-toolbar" id="browse-toolbar">
-          <!-- Primary browse axis — state scope. National-first: "All States"
-               is the default, with National and the largest states one tap away.
-               Populated by _pdxRenderStateTabs(); the full 50-state list lives in
-               the "State" dropdown below. Horizontally scrollable on mobile. -->
-          <div class="browse-state-scope">
-            <span class="browse-state-scope-label">📍 Browse by state</span>
-            <div id="browse-state-tabs" class="browse-state-tabs" role="group" aria-label="Filter politicians by state"></div>
-          </div>
-          <!-- Plain-language scope note: always states the current geographic view
-               (national by default, or a single state when one is picked) so the
-               filter's effect is unmistakable. Populated by myteamBrowseFilter(). -->
-          <div id="browse-scope-note" class="browse-scope-note" role="status" aria-live="polite" style="display:none;"></div>
-          <div class="browse-toolbar-inner">
-            <div class="flex-1 min-w-[240px]">
-              <div class="relative" id="browse-search-wrap">
-                <input type="text" id="myteam-browse-search" oninput="pdxBrowseSearchInput()" onfocus="_pdxBrowseSuggest()" onblur="pdxBrowseSuggestBlur()" onkeydown="return pdxBrowseSuggestKey(event)" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="browse-search-suggest" placeholder="Search by name, issue, district, office, or “best match for me”…" class="w-full bg-navy-950/80 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 font-condensed text-sm text-white focus:outline-none focus:border-amber-500/50 transition-colors" style="min-height: 44px;" autocomplete="off" />
-                <span class="absolute left-3.5 top-3.5 text-steel-500 pointer-events-none text-xs">🔍</span>
-                <!-- Autocomplete suggestions — names, topics, offices and goals as you type. Populated by _pdxBrowseSuggest(). -->
-                <div id="browse-search-suggest" class="browse-suggest" role="listbox" aria-label="Search suggestions"></div>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
-              <select id="myteam-browse-office" onchange="myteamBrowseFilter()" class="bg-navy-950/80 border border-white/10 text-white font-condensed text-sm rounded-xl px-3 py-2 min-w-[140px] min-h-[44px]">
-                <option value="">— Filter Office —</option>
-                <option value="president">President</option>
-                <option value="senator">U.S. Senator</option>
-                <option value="representative">U.S. Representative</option>
-                <option value="governor">Statewide Exec</option>
-                <option value="state">State Leg</option>
-                <option value="local">Local / Mayor</option>
-                <option value="candidate">Candidate</option>
-                <option value="cabinet">Cabinet</option>
-              </select>
-
-              <select id="myteam-browse-status" onchange="myteamBrowseFilter()" class="bg-navy-950/80 border border-white/10 text-white font-condensed text-sm rounded-xl px-3 py-2 min-w-[150px] min-h-[44px]">
-                <option value="">— Filter Status —</option>
-                <option value="office">✅ Current Officeholder</option>
-                <option value="candidate">🗳️ 2026 Candidate</option>
-              </select>
-
-              <select id="myteam-browse-party" onchange="myteamBrowseFilter()" class="bg-navy-950/80 border border-white/10 text-white font-condensed text-sm rounded-xl px-3 py-2 min-w-[130px] min-h-[44px]">
-                <option value="">— Filter Party —</option>
-                <option value="R">Republican</option>
-                <option value="D">Democrat</option>
-                <option value="I">Independent / Other</option>
-              </select>
-
-              <!-- Complete state list — rebuilt from the live roster by
-                   _pdxPopulateStateFilter() so every state that has politicians
-                   is reachable here. The options below are a static fallback for
-                   the moment before that runs. -->
-              <select id="myteam-browse-state" onchange="myteamBrowseFilter()" class="bg-navy-950/80 border border-white/10 text-white font-condensed text-sm rounded-xl px-3 py-2 min-w-[130px] min-h-[44px]" aria-label="Filter by state">
-                <option value="">🇺🇸 All States (National view)</option>
-                <option value="National">🏛 National / Federal</option>
-              </select>
-
-              <select id="myteam-browse-score" onchange="myteamBrowseFilter()" class="bg-navy-950/80 border border-white/10 text-white font-condensed text-sm rounded-xl px-3 py-2 min-w-[130px] min-h-[44px]">
-                <!-- Bands of the retired pledge rate ("70%+ (High)") are gone.
-                     A filter is a use of a score: offering the bands would rank
-                     people by the number the app stopped publishing. These three
-                     options state what the pledge lane HAS, which is a fact about
-                     coverage rather than a rating. -->
-                <option value="">— Pledge Record —</option>
-                <option value="receipts">🤝 Has pledge receipts</option>
-                <option value="tracking">⏳ Tracked, none resolved</option>
-                <option value="none">— No pledge record yet</option>
-              </select>
-
-              <select id="myteam-browse-sort" onchange="myteamBrowseSortChanged()" class="bg-navy-950/80 border border-amber-500/20 text-white font-condensed text-sm rounded-xl px-3 py-2 min-w-[130px] min-h-[44px]">
-                <!-- "Promise Score: High → Low" ranked by the retired rate; then
-                     the same value ranked by PLEDGE RECEIPTS, which was a separate
-                     ranking system for pledges wearing a count instead of a rate.
-                     It now orders by ⚖️ Word vs Action — the one published read,
-                     which already contains the pledges. See _waDepth() in
-                     compare-hub.js. The value is unchanged so saved sorts keep
-                     working. -->
-                <option value="score-desc">⚖️ Strongest Word vs Action</option>
-                <option value="align-desc">🎯 Best Match for You</option>
-                <!-- "🛡️ Accountability: High → Low" ranked the roster by the
-                     retired Accountability of Truth composite — a 0-100 grade
-                     with moral bands. Retired with its comparator in
-                     compare-hub.js; the value is not restorable from a saved
-                     sort because the sort is read straight off this select. -->
-                <option value="alpha">Name (A–Z)</option>
-              </select>
-
-              <button onclick="myteamBrowseReset()" class="font-condensed text-xs text-steel-500 hover:text-white uppercase transition-colors px-3 py-2.5 rounded-xl border border-white/5 bg-white/5" style="min-height: 44px;">Reset</button>
-            </div>
-          </div>
-
-          <!-- Quick filter chips — one-tap shortcuts to the searches voters reach
-               for most: their own district, their best values matches, the most
-               accountable records, open 2026 races, and popular issue topics.
-               Populated by _pdxRenderQuickChips() so they reflect the user's
-               location / alignment state. -->
-          <div id="browse-quick-chips" class="browse-quickchips"></div>
-
-          <!-- Active filter chips — show what's narrowing the list and let users
-               clear any one of them (or all) with a single tap. Populated by
-               myteamBrowseFilter(); stays empty (and invisible) when nothing is set. -->
-          <div id="browse-active-filters" class="flex flex-wrap items-center gap-2 mt-2.5"></div>
-
-          <!-- Best-Matches board launcher — turn the whole browsable list into a
-               leaderboard ranked by the visitor's issues, in one tap, without
-               opening each card's modal. -->
-          <button type="button" id="myteam-board-launch" onclick="if(window._alignBoardFromBrowse)window._alignBoardFromBrowse()" class="w-full mt-3 flex items-center gap-3 text-left rounded-xl border border-purple-500/40 px-3.5 py-3 transition-all hover:border-purple-400/70 hover:scale-[1.005] active:scale-[0.99]" style="background:linear-gradient(135deg, rgba(124,58,237,0.2) 0%, rgba(13,148,136,0.1) 100%); cursor:pointer; min-height:54px;">
-            <span class="flex-none text-xl" aria-hidden="true">🏆</span>
-            <span class="flex-1 min-w-0">
-              <span id="myteam-board-launch-title" class="block font-condensed font-800 text-white tracking-wide uppercase text-sm leading-tight">Rank these politicians by my values</span>
-              <span id="myteam-board-launch-sub" class="block font-condensed text-purple-200/90 text-xs leading-snug mt-0.5">Compare everyone on the issues you care about and add your best matches to your ballot — no profiles to open.</span>
-            </span>
-            <span class="flex-none text-purple-300 text-lg" aria-hidden="true">›</span>
-          </button>
-          
-          <div class="flex items-center justify-between mt-2 px-1">
-            <span id="myteam-browse-count-label" class="font-condensed text-xs text-steel-400 font-bold tracking-wide">0 politicians found</span>
-            <div class="flex gap-2">
-              <button id="scope-btn-all" onclick="setBrowseScope('all')" class="scope-btn active">All Databases</button>
-              <button id="scope-btn-relevant" onclick="setBrowseScope('relevant')" class="scope-btn">Relevant To Me</button>
-            </div>
-          </div>
-        </div>
-
-        <div id="myteam-browse-grid" class="grid grid-cols-1 gap-4 mb-6"></div>
-        <div id="myteam-browse-empty" class="text-center py-10 hidden">
-          <div class="text-4xl mb-2" style="opacity:0.55;">🔍</div>
-          <div class="font-display text-xl tracking-wider text-white">No matches found</div>
-          <p class="font-condensed text-steel-400 tracking-wide mt-1" style="font-size:0.9rem;">Try a broader search term or clear a filter to see more of the field.</p>
-          <!-- Coverage, said out loud. An empty result under a state or chamber
-               filter usually means the archive does not track those people yet,
-               not that the office is vacant — and a reader who cannot tell the
-               difference draws the wrong conclusion about the office. Direction
-               only: no dates, no completeness claim. -->
-          <p class="font-condensed text-steel-500 tracking-wide mt-2" style="font-size:0.82rem;max-width:32rem;margin-left:auto;margin-right:auto;">The archive is building federal depth first, then state chambers. An empty chamber here means we don&rsquo;t track those people yet &mdash; not that nobody holds the seats.</p>
-        </div>
-      </div>
-      <div id="mypol-empty" style="display:none;"></div>
-      <div style="display:none;"><div id="chub-all-grid"></div><div id="chub-empty"></div><div id="chub-count"></div><div id="chub-chips"></div><div id="chub-align-wrap"><div id="chub-align-status"></div><div id="chub-align-chips"></div></div><input id="chub-search" type="hidden"/><select id="chub-office"></select><select id="chub-state"></select><select id="chub-score"></select><select id="chub-sort"><option value="score-desc"></option></select></div>
-    </div>
-
-    <!-- ── Sticky Launch Bar ───────────────────────────────── -->
-    <div class="chub-launch-bar" id="chub-launch-bar" style="display:none;">
-      <div class="flex items-center justify-center gap-4 flex-wrap">
-        <div id="chub-sel-pills" class="flex flex-wrap gap-2 justify-center"></div>
-        <button id="chub-launch-btn" class="chub-launch-btn" onclick="chubLaunchCompare()" disabled>
-          <svg style="width:1.1rem;height:1.1rem;flex-shrink:0;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-          Compare Selected
-        </button>
-      </div>
-      <p class="font-condensed text-xs text-steel-500 mt-2 tracking-wide" id="chub-launch-hint">Select 2–4 politicians above, then launch the comparison view</p>
-    </div>
-
-  </section>
-  <section id="submit" hidden data-pdx-tool-surface="submit" class="py-16 md:py-24 px-4">
-    <div class="max-w-3xl mx-auto">
-      <div class="relative bg-gradient-to-br from-crimson-600/20 via-navy-700 to-navy-800 rounded-3xl border border-crimson-600/30 p-8 md:p-12 text-center overflow-hidden">
-        <!-- Background decoration -->
-        <div class="absolute inset-0 pointer-events-none">
-          <div class="absolute top-0 right-0 w-64 h-64 bg-crimson-600/10 rounded-full blur-3xl"></div>
-          <div class="absolute bottom-0 left-0 w-48 h-48 bg-gold-400/5 rounded-full blur-3xl"></div>
-          <!-- Stars -->
-          <div class="absolute top-6 left-8 text-2xl opacity-20">★</div>
-          <div class="absolute top-12 right-16 text-lg opacity-15">★</div>
-          <div class="absolute bottom-8 left-16 text-xl opacity-10">★</div>
-          <div class="absolute bottom-6 right-8 text-3xl opacity-20">★</div>
-        </div>
-        <div class="relative">
-          <div class="inline-flex items-center gap-2 bg-crimson-600/15 border border-crimson-500/25 rounded-full px-4 py-1.5 mb-3">
-            <span class="w-2 h-2 rounded-full bg-crimson-400 badge-live"></span>
-            <span class="font-condensed text-xs tracking-widest uppercase text-crimson-300 font-700">Community-Powered Accountability</span>
-          </div>
-          <h2 class="section-title font-display text-4xl md:text-5xl tracking-wider mb-3">HOLD THEM <span class="text-crimson-400">ACCOUNTABLE</span></h2>
-          <p class="text-steel-300 text-base md:text-lg leading-relaxed mb-4 max-w-xl mx-auto">
-            Spotted a politician breaking a promise or keeping their word? Submit the evidence below. Every verified claim helps We the People hold our leaders accountable and make our votes truly matter.
-          </p>
-          <p class="text-steel-400 text-sm leading-relaxed mb-8 max-w-lg mx-auto">
-            Democracy only works when citizens stay informed. Your contribution strengthens the public record, protects accountability, and empowers every voter to make decisions based on facts — not rhetoric.
-          </p>
-
-          <!-- Live Multi-AI verification CTA -->
-          <div class="max-w-xl mx-auto mb-8 -mt-2">
-            <button onclick="openMultiAIVerify({ showPoliticianInput: true })" class="group w-full text-white font-condensed font-700 text-sm sm:text-base tracking-widest uppercase py-4 px-5 rounded-2xl transition-all flex items-center justify-center gap-2.5 hover:scale-[1.015] active:scale-[0.99]" style="background:linear-gradient(135deg,#2563eb,#7c3aed);box-shadow:0 10px 30px rgba(37,99,235,0.3),0 0 0 1px rgba(255,255,255,0.06);">
-              <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>
-              🔍 Verify a Claim with Multiple AIs
-            </button>
-            <p class="text-steel-400 text-xs leading-relaxed mt-2.5 max-w-md mx-auto">
-              Fact-cross-reference any promise or claim across <strong class="text-blue-300">Claude, Gemini &amp; GPT</strong> at once. See each model's verdict, confidence level, and suggested sources side by side.
-            </p>
-          </div>
-
-          <!-- Tabs container -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6 mt-8">
-            <button onclick="switchChatTab('chat_promise_breaks')" id="tab-chat_promise_breaks" class="chat-tab-btn active px-4 py-3 rounded-xl font-condensed font-bold text-sm tracking-wider uppercase border border-white/5 hover:bg-white/5 transition-all text-steel-400 flex items-center justify-center gap-2">
-              ⚠️ Promise Breaks &amp; Flip-Flops
-            </button>
-            <button onclick="switchChatTab('chat_legislation_voting')" id="tab-chat_legislation_voting" class="chat-tab-btn px-4 py-3 rounded-xl font-condensed font-bold text-sm tracking-wider uppercase border border-white/5 hover:bg-white/5 transition-all text-steel-400 flex items-center justify-center gap-2">
-              🗳️ Legislation &amp; Voting Record
-            </button>
-            <button onclick="switchChatTab('chat_constitutional_rights')" id="tab-chat_constitutional_rights" class="chat-tab-btn px-4 py-3 rounded-xl font-condensed font-bold text-sm tracking-wider uppercase border border-white/5 hover:bg-white/5 transition-all text-steel-400 flex items-center justify-center gap-2">
-              📜 Constitutional Rights &amp; Freedoms
-            </button>
-            <button onclick="switchChatTab('chat_local_state')" id="tab-chat_local_state" class="chat-tab-btn px-4 py-3 rounded-xl font-condensed font-bold text-sm tracking-wider uppercase border border-white/5 hover:bg-white/5 transition-all text-steel-400 flex items-center justify-center gap-2">
-              📍 Local &amp; State Issues
-            </button>
-          </div>
-
-          <!-- Chat box card -->
-          <div class="bg-navy-900/70 border border-white/10 rounded-2xl p-4 md:p-6 shadow-2xl relative overflow-hidden text-left" style="background: rgba(10,15,30,0.8);">
-            <!-- Top Live Status -->
-            <div class="flex items-center justify-between border-b border-white/5 pb-3.5 mb-4">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-green-500 badge-live"></span>
-                <span id="chat-stream-title" class="font-condensed text-xs tracking-widest uppercase text-green-400 font-700">Promise Breaks &amp; Flip-Flops Chat</span>
-              </div>
-              <span id="chat-users-count" class="font-condensed text-[10px] text-steel-500 tracking-wider uppercase">Active Live Chat</span>
-            </div>
-
-            <!-- Message list container -->
-            <div id="chat-messages-container" class="space-y-4 max-h-[420px] overflow-y-auto pr-2 mb-4 scrollbar-thin scrollbar-thumb-white/10">
-              <div id="chat-messages-loading" class="text-center py-8 text-steel-500 text-sm">
-                Connecting to live stream...
-              </div>
-            </div>
-
-            <!-- Reply Indicator -->
-            <div id="chat-reply-indicator" class="hidden flex items-center justify-between bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 mb-3.5">
-              <div class="flex items-center gap-1.5 text-xs text-steel-300">
-                <span>Replying to <strong><span id="chat-reply-to-name">Anonymous</span></strong></span>
-              </div>
-              <button onclick="cancelChatReply()" class="text-steel-400 hover:text-white font-condensed text-xs tracking-wider uppercase font-700" style="min-height:unset;">Cancel</button>
-            </div>
-
-            <!-- Error state -->
-            <div id="chat-error-alert" class="hidden bg-crimson-600/15 border border-crimson-500/25 rounded-xl px-4 py-3 mb-4 text-xs text-crimson-400 flex items-center justify-between">
-              <span id="chat-error-text">Please enter a valid message.</span>
-              <button onclick="document.getElementById('chat-error-alert').classList.add('hidden')" class="text-crimson-400 hover:text-white" style="min-height:unset;">&times;</button>
-            </div>
-
-            <!-- Inputs footer -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div class="sm:col-span-1">
-                <input id="chat-name-input" type="text" placeholder="Your Display Name" class="w-full bg-navy-800 border border-white/10 rounded-xl px-3.5 py-3 text-white text-sm font-body placeholder-steel-500 focus:border-crimson-500 focus:outline-none transition-colors" />
-              </div>
-              <div class="sm:col-span-2 flex gap-2">
-                <input id="chat-message-input" type="text" placeholder="Type a message... (Press Enter)" class="flex-1 bg-navy-800 border border-white/10 rounded-xl px-3.5 py-3 text-white text-sm font-body placeholder-steel-500 focus:border-crimson-500 focus:outline-none transition-colors" onkeydown="if(event.key==='Enter')submitChatMessage()" />
-                <button onclick="submitChatMessage()" id="chat-send-btn" class="bg-crimson-600 hover:bg-crimson-500 text-white font-condensed font-700 text-sm tracking-wider uppercase px-5 py-3 rounded-xl transition-all hover:scale-102 flex items-center justify-center gap-1.5 shrink-0" style="min-height:unset;">
-                  SEND ➔
-                </button>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- ══ THE THREE TOOLS — MOVED OUT (see the PHASE 2 note above Door 1) ═══
+       #who-represents-me is /reps, #compare-hub is /tracker and #submit is
+       /evidence#submit. Nothing stands here. -->
   </div><!-- /#pdx-door-work -->
 
   <script>
@@ -6955,42 +5943,21 @@ window.PDXLazy = (function () {
     (function () {
       var WORK_IDS = ['hero-receipt', 'say-vs-do', 'issue-front-door', 'hr1-showcase'];
 
-      // PHASE 2 · THE CLOSED TOOLS. Three sections that left the front door but
-      // not this document (their controllers only run here). Each key is an id a
-      // link or a module can name; the value is the surface that holds it.
+      // THE THREE TOOLS ARE ROOMS NOW. Who Represents Me, the Promise Tracker
+      // and Submit Evidence left this document; pdx-tools.js holds their
+      // addresses (/reps, /tracker, /evidence#submit) and opens them by
+      // navigation. TOOL_OF stays as the list of ids that name one of them, so
+      // pdxOpenSurface() still answers `true` for a jump it took care of.
       var TOOL_OF = {
-        'who-represents-me': 'who-represents-me', 'wrm-reps': 'who-represents-me', 'wrm-locbar': 'who-represents-me',
-        'compare-hub': 'compare-hub', 'tracker': 'compare-hub', 'myteam-browse-panel': 'compare-hub',
-        'alignment-panel': 'compare-hub', 'myteam-import-banner': 'compare-hub',
-        'submit': 'submit'
+        'who-represents-me': 1, 'wrm-reps': 1, 'wrm-locbar': 1,
+        'compare-hub': 1, 'tracker': 1, 'myteam-browse-panel': 1,
+        'alignment-panel': 1, 'myteam-import-banner': 1, 'submit': 1
       };
-      function showTool(id) {
-        var sid = TOOL_OF[id];
-        if (!sid) return false;
-        var work = document.getElementById('pdx-door-work');
-        if (work) work.classList.add('is-open');
-        for (var k in TOOL_OF) {
-          if (TOOL_OF[k] !== k) continue;
-          var s = document.getElementById(k);
-          if (s) s.hidden = (k !== sid);
-        }
-        return true;
+      function openTool(id) {
+        try { if (window.PDXTools && window.PDXTools.open(id)) return true; } catch (e) {}
+        var to = { 'who-represents-me': '/reps', 'wrm-reps': '/reps', 'wrm-locbar': '/reps', 'submit': '/evidence#submit' }[id] || '/tracker';
+        try { location.assign(to); return true; } catch (e2) { return false; }
       }
-      window.pdxShowTool = showTool;
-
-      // A ?team= link paints its "shared with you" banner inside the Promise
-      // Tracker (ballot-breakdown.js shows it by clearing its inline display).
-      // A slate that arrived must be seen, so the tool opens when it appears.
-      (function () {
-        var b = document.getElementById('myteam-import-banner');
-        if (!b || typeof MutationObserver !== 'function') return;
-        var mo = new MutationObserver(function () {
-          if (b.style.display === 'none') return;
-          mo.disconnect();
-          try { window.pdxOpenSurface('myteam-import-banner'); } catch (e) {}
-        });
-        mo.observe(b, { attributes: true, attributeFilter: ['style'] });
-      })();
 
       // Ask a module to paint its surface now rather than whenever its own timer
       // next fires. Each of these is idempotent in its own file, and each already
@@ -7094,7 +6061,7 @@ window.PDXLazy = (function () {
       // caller can still fall back to its own behaviour for every other anchor.
       window.pdxOpenSurface = function (id) {
         id = String(id || '').replace(/^#/, '');
-        if (TOOL_OF[id]) { showTool(id); return openWork(id); }
+        if (TOOL_OF[id]) return openTool(id);
         if (WORK_IDS.indexOf(id) === -1) return false;
         return land(id);
       };
@@ -7224,14 +6191,8 @@ window.PDXLazy = (function () {
       // block or in the desk moves for it.
       function fromHash() {
         var h = String(location.hash || '').replace(/^#/, '');
-        if (TOOL_OF[h]) { showTool(h); openWork(h); return; }
         if (WORK_IDS.indexOf(h) !== -1) land(h);
       }
-      // A closed tool named by the arrival fragment is shown now, at parse time:
-      // its section is already above this script, and a reader coming back from
-      // /find to #who-represents-me should not wait for the deferred boot to see
-      // the band they asked for. The scroll still comes from fromHash() below.
-      try { var h0 = String(location.hash || '').replace(/^#/, ''); if (TOOL_OF[h0]) showTool(h0); } catch (e) {}
       window.addEventListener('hashchange', fromHash);
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fromHash);
       else fromHash();
@@ -8210,9 +7171,9 @@ window.PDXLazy = (function () {
               <div class="text-white font-700 mb-3 text-xs flex items-center gap-1.5"><span class="text-crimson-400">&#9670;</span> Platform</div>
               <div class="flex flex-col gap-2.5 text-steel-400">
                 <a href="#say-vs-do" class="hover:text-white transition-colors">Say vs. Do · Receipts</a>
-                <a href="#tracker" class="hover:text-white transition-colors">Promise Tracker</a>
-                <a href="#myteam-browse-panel" class="hover:text-white transition-colors">Browse Politicians</a>
-                <a href="#submit" class="hover:text-white transition-colors">Submit Evidence</a>
+                <a href="/tracker" class="hover:text-white transition-colors">Promise Tracker</a>
+                <a href="/tracker#myteam-browse-panel" class="hover:text-white transition-colors">Browse Politicians</a>
+                <a href="/evidence#submit" class="hover:text-white transition-colors">Submit Evidence</a>
                 <a href="/mandate" class="hover:text-white transition-colors">People's Mandate</a>
               </div>
             </div>
@@ -8221,7 +7182,7 @@ window.PDXLazy = (function () {
               <div class="flex flex-col gap-2.5 text-steel-400">
                 <a href="/ballot" class="hover:text-white transition-colors">Voter Hub</a>
                 <a href="/ballot" class="hover:text-white transition-colors">Work Your Ballot</a>
-                <a href="#compare-hub" class="hover:text-white transition-colors">Compare Tool</a>
+                <a href="/tracker" class="hover:text-white transition-colors">Compare Tool</a>
                 <a href="/money#wealth-leaderboard" class="hover:text-white transition-colors">Wealth Tracker</a>
                 <a href="/money" class="hover:text-white transition-colors">Follow the Money</a> <a href="/sunlight" data-pdx-sunlight-link class="hover:text-white transition-colors">Sunlight Governance</a>
                 <a href="/money#dig-deeper" class="hover:text-white transition-colors">Dig Deeper · Tools</a>
@@ -8334,7 +7295,7 @@ window.PDXLazy = (function () {
           <button id="modal-comment-btn" onclick="openCommentModalFromProfile()" class="flex items-center justify-center border border-steel-400/20 hover:border-steel-300/50 active:bg-white/5 text-steel-400 hover:text-steel-300 px-2.5 rounded-lg transition-all" aria-label="Comments" title="Comments" style="min-height:34px;">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-3 3v-3z"/></svg>
           </button>
-          <a href="#submit" onclick="closeModal()" class="ml-auto flex items-center gap-1 border border-crimson-600/45 hover:border-crimson-500 hover:bg-crimson-600/15 active:scale-95 text-crimson-300 hover:text-white font-condensed font-700 text-[0.68rem] tracking-widest uppercase px-3 rounded-lg transition-all whitespace-nowrap" style="min-height:34px;" title="Submit evidence about this politician">⚖ Evidence</a>
+          <a href="/evidence#submit" onclick="closeModal()" class="ml-auto flex items-center gap-1 border border-crimson-600/45 hover:border-crimson-500 hover:bg-crimson-600/15 active:scale-95 text-crimson-300 hover:text-white font-condensed font-700 text-[0.68rem] tracking-widest uppercase px-3 rounded-lg transition-all whitespace-nowrap" style="min-height:34px;" title="Submit evidence about this politician">⚖ Evidence</a>
         </div>
       </div>
     </div>
@@ -8928,68 +7889,9 @@ window.PDXLazy = (function () {
     </div>
   </div>
 
-  <!-- ═══════════════════ MULTI-AI VERIFICATION MODAL ═══════ -->
-  <div id="verify-overlay" class="fixed inset-0 z-[120] bg-black/85 backdrop-blur-md items-center justify-center p-4" style="display:none;" onclick="if(event.target===this)closeVerifyModal()">
-    <div class="relative w-full max-w-2xl bg-navy-800 rounded-2xl border border-white/10 overflow-hidden flex flex-col" style="box-shadow:0 28px 72px rgba(0,0,0,0.75),0 0 0 1px rgba(255,255,255,0.04),0 0 28px rgba(59,130,246,0.12);max-height:92vh;">
-      <!-- Patriotic accent bar -->
-      <div style="height:3px;width:100%;background:linear-gradient(90deg,#c0152a,#ffffff,#1a3a6b);opacity:0.9;"></div>
-      <div class="flex-shrink-0 flex items-center justify-between px-5 py-4 border-b border-white/8 bg-navy-900/70" style="backdrop-filter:blur(8px);">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-9 h-9 rounded-xl flex items-center justify-center text-lg flex-shrink-0" style="background:rgba(59,130,246,0.16);border:1px solid rgba(99,179,237,0.32);">🔍</div>
-          <div class="min-w-0">
-            <div class="font-display text-base tracking-wider text-white leading-none">Verify with Multiple AIs</div>
-            <div id="verify-context-label" class="font-condensed text-xs tracking-widest uppercase text-steel-400 mt-0.5 truncate">Cross-reference a claim across leading AI models</div>
-          </div>
-        </div>
-        <button onclick="closeVerifyModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-steel-300 hover:text-white transition-all flex items-center justify-center flex-shrink-0" style="min-height:unset;">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <div class="flex-1 overflow-y-auto p-5 sm:p-6" style="overscroll-behavior:contain;">
-        <!-- Model panel badges -->
-        <div class="flex flex-wrap items-center gap-1.5 mb-4">
-          <span class="font-condensed text-[10px] tracking-widest uppercase text-steel-500 mr-1">Panel:</span>
-          <span style="display:inline-flex;align-items:center;gap:0.25rem;background:rgba(59,130,246,0.16);border:1px solid rgba(99,179,237,0.3);color:#93c5fd;font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.15rem 0.45rem;border-radius:999px;">🔵 Claude</span>
-          <span style="display:inline-flex;align-items:center;gap:0.25rem;background:rgba(167,139,250,0.16);border:1px solid rgba(167,139,250,0.3);color:#c4b5fd;font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.15rem 0.45rem;border-radius:999px;">✦ Gemini</span>
-          <span style="display:inline-flex;align-items:center;gap:0.25rem;background:rgba(52,211,153,0.16);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.15rem 0.45rem;border-radius:999px;">⚡ GPT</span>
-        </div>
-
-        <!-- Optional politician field (free-form mode) -->
-        <div id="verify-politician-wrap" class="mb-3" style="display:none;">
-          <label class="font-condensed text-xs tracking-widest uppercase text-steel-400 block mb-1.5">Politician (optional)</label>
-          <input id="verify-politician-input" type="text" placeholder="e.g. Jane Smith, U.S. Senator" class="w-full bg-navy-900/80 border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-body placeholder-steel-500/60 focus:border-steel-400/50 focus:outline-none transition-colors" style="background:rgba(10,15,30,0.7);" />
-        </div>
-
-        <!-- Claim input -->
-        <label class="font-condensed text-xs tracking-widest uppercase text-steel-400 block mb-1.5">Claim or promise to verify <span class="text-crimson-400">*</span></label>
-        <textarea id="verify-claim-input" rows="3" placeholder="Paste or type a specific claim, promise, or statement to fact-check…" class="w-full bg-navy-900/80 border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-body placeholder-steel-500/60 focus:border-blue-400/50 focus:outline-none transition-colors resize-none leading-relaxed" style="background:rgba(10,15,30,0.7);"></textarea>
-
-        <!-- Quick-pick chips (from a profile's promises) -->
-        <div id="verify-chips" class="flex flex-wrap gap-1.5 mt-2.5" style="display:none;"></div>
-
-        <button id="verify-run-btn" onclick="runMultiAIVerification()" class="w-full mt-4 text-white font-condensed font-700 text-sm tracking-widest uppercase py-3.5 rounded-xl transition-all flex items-center justify-center gap-2" style="background:linear-gradient(135deg,#2563eb,#7c3aed);box-shadow:0 8px 24px rgba(37,99,235,0.28);">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>
-          <span id="verify-run-label">Run AI Verification</span>
-        </button>
-
-        <div id="verify-error" class="hidden mt-4 flex gap-2 items-start bg-red-500/10 border border-red-500/25 rounded-xl px-4 py-3">
-          <svg class="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <p id="verify-error-text" class="text-xs text-red-300 leading-relaxed"></p>
-        </div>
-
-        <!-- Loading state -->
-        <div id="verify-loading" class="hidden mt-6 text-center py-6">
-          <div class="inline-block w-9 h-9 border-[3px] border-blue-400/25 border-t-blue-400 rounded-full animate-spin"></div>
-          <p class="text-steel-300 text-sm font-condensed tracking-wider mt-3">Querying live AI models in parallel…</p>
-          <p class="text-steel-500 text-xs font-condensed mt-1">Claude · Gemini · GPT — this usually takes a few seconds.</p>
-        </div>
-
-        <!-- Results -->
-        <div id="verify-results" class="hidden mt-5"></div>
-      </div>
-    </div>
-  </div>
+  <!-- The MULTI-AI VERIFICATION sheet (#verify-overlay) moved to evidence.html
+       with the Submit Evidence section that opens it; its logic is
+       /submit-evidence.js. Nothing else on this page opened it. -->
 
   <!-- The Accountability Score deep-analysis modal stood here: #accountability-overlay,
        with #acct-subtitle, #acct-loading, #acct-content and #acct-panel-body inside it,
@@ -11624,265 +10526,8 @@ window.PDXLazy = (function () {
   })();
   </script>
 
-  <!-- ═══════════════════ MULTI-AI VERIFICATION — LOGIC ═══════ -->
-  <script>
-  (function() {
-    var VERDICT_COLORS = {
-      'Likely True': '#4ade80', 'Mostly True': '#86efac', 'Mixed': '#f5c842',
-      'Unverifiable': '#9fb4d4', 'Mostly False': '#fb923c', 'Likely False': '#f87171',
-      'Inconclusive': '#9fb4d4', 'No response': '#64748b'
-    };
-    var MODEL_STYLES = {
-      claude: { color: '#93c5fd', bg: 'rgba(59,130,246,0.12)', border: 'rgba(99,179,237,0.3)', icon: '🔵' },
-      gemini: { color: '#c4b5fd', bg: 'rgba(167,139,250,0.12)', border: 'rgba(167,139,250,0.3)', icon: '✦' },
-      gpt:    { color: '#6ee7b7', bg: 'rgba(52,211,153,0.12)', border: 'rgba(52,211,153,0.3)', icon: '⚡' }
-    };
-
-    function esc(s) {
-      return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-      });
-    }
-
-    function setVerifyError(msg) {
-      var el = document.getElementById('verify-error');
-      document.getElementById('verify-error-text').textContent = msg;
-      el.classList.remove('hidden');
-    }
-    function clearVerifyError() {
-      document.getElementById('verify-error').classList.add('hidden');
-    }
-
-    // opts: { politician, office, claim, promises:[{title}], showPoliticianInput }
-    window.openMultiAIVerify = function(opts) {
-      opts = opts || {};
-      var overlay = document.getElementById('verify-overlay');
-      var ctx = document.getElementById('verify-context-label');
-      var polWrap = document.getElementById('verify-politician-wrap');
-      var polInput = document.getElementById('verify-politician-input');
-      var claimInput = document.getElementById('verify-claim-input');
-      var chips = document.getElementById('verify-chips');
-
-      // Reset state
-      clearVerifyError();
-      document.getElementById('verify-results').classList.add('hidden');
-      document.getElementById('verify-results').innerHTML = '';
-      document.getElementById('verify-loading').classList.add('hidden');
-
-      // Stash context for the request
-      overlay._verifyPolitician = opts.politician || '';
-      overlay._verifyOffice = opts.office || '';
-
-      if (opts.politician) {
-        ctx.textContent = opts.politician + (opts.office ? ' · ' + opts.office.replace(/^[^\w]*/, '') : '');
-      } else {
-        ctx.textContent = 'Cross-reference a claim across leading AI models';
-      }
-
-      if (opts.showPoliticianInput) {
-        polWrap.style.display = 'block';
-        if (polInput) polInput.value = opts.politician || '';
-      } else {
-        polWrap.style.display = 'none';
-      }
-
-      claimInput.value = opts.claim || '';
-
-      // Quick-pick chips from a profile's promises
-      chips.innerHTML = '';
-      var list = (opts.promises || []).filter(function(p) { return p && p.title; }).slice(0, 8);
-      if (list.length) {
-        var lbl = document.createElement('div');
-        lbl.style.cssText = 'width:100%;font-family:\'Barlow Condensed\',sans-serif;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:#7596c0;margin-bottom:0.1rem;';
-        lbl.textContent = 'Quick-pick a tracked promise to verify:';
-        chips.appendChild(lbl);
-        list.forEach(function(p) {
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.textContent = p.title;
-          b.style.cssText = 'text-align:left;background:rgba(59,130,246,0.1);border:1px solid rgba(99,179,237,0.25);color:#bfdbfe;font-family:\'Barlow\',sans-serif;font-size:0.72rem;line-height:1.3;padding:0.3rem 0.6rem;border-radius:999px;cursor:pointer;transition:all 0.15s;';
-          b.onmouseover = function() { b.style.background = 'rgba(59,130,246,0.2)'; };
-          b.onmouseout = function() { b.style.background = 'rgba(59,130,246,0.1)'; };
-          b.onclick = function() { claimInput.value = p.title; claimInput.focus(); };
-          chips.appendChild(b);
-        });
-        chips.style.display = 'flex';
-      } else {
-        chips.style.display = 'none';
-      }
-
-      overlay.style.display = 'flex';
-      overlay.style.alignItems = 'center';
-      overlay.style.justifyContent = 'center';
-      overlay.style.opacity = '0';
-      document.body.style.overflow = 'hidden';
-      requestAnimationFrame(function() { requestAnimationFrame(function() {
-        overlay.style.transition = 'opacity 0.22s ease';
-        overlay.style.opacity = '1';
-      }); });
-    };
-
-    window.closeVerifyModal = function() {
-      var overlay = document.getElementById('verify-overlay');
-      overlay.style.opacity = '0';
-      setTimeout(function() {
-        overlay.style.display = 'none';
-        var others = ['modal-overlay', 'comment-overlay', 'auth-overlay', 'evidence-overlay'];
-        var anyOpen = others.some(function(id) {
-          var el = document.getElementById(id);
-          return el && el.style.display !== 'none' && el.style.display !== '';
-        });
-        if (!anyOpen) document.body.style.overflow = '';
-      }, 220);
-    };
-
-    // Open the verifier prefilled from a politician profile (Promise Tracker).
-    window.openVerifyFromProfile = function(pid) {
-      var p = (typeof PROFILES !== 'undefined') ? PROFILES[pid] : null;
-      if (!p) { window.openMultiAIVerify({ showPoliticianInput: true }); return; }
-      window.openMultiAIVerify({
-        politician: p.name,
-        office: (p.office || '') + (p.state ? ' · ' + p.state : ''),
-        promises: p.promises || [],
-        claim: ''
-      });
-    };
-
-    // ── RETIRED: MULTI-AI FULL PROFILE VERIFICATION ─────────────────
-    // This produced a fabricated "Trust Score": a weighted percentage assembled on
-    // the client out of hand-written prose, behind a 1500ms delay that imitated
-    // network latency. On a product whose premise is that every figure traces to a
-    // roll-call vote, an official filing or a dated public statement, that was a
-    // second primary score with no record behind it.
-    //
-    // The whole subsystem is gone: the ProfileVerifier object and its per-provider
-    // score arithmetic, renderProfileVerifyPanel and its helpers, and the
-    // #profile-verify-overlay markup. Only this stub remains.
-    //
-    // The NAME is kept deliberately, and only as a warning. Any surface still
-    // holding a reference — a cached page, an onclick attribute in someone's branch
-    // — degrades to a console warning instead of a TypeError that takes out the rest
-    // of its handler. It must never grow a body again: the real methodology control
-    // is PDXConsistency.openMethodology(), which explains figures that have records
-    // behind them.
-    window.openFullProfileVerify = function() {
-      console.warn('[PolitiDex] openFullProfileVerify was retired — it produced a fabricated Trust Score. Use PDXConsistency.openMethodology() instead.');
-    };
-
-    window.runMultiAIVerification = function() {
-      var overlay = document.getElementById('verify-overlay');
-      var claim = (document.getElementById('verify-claim-input').value || '').trim();
-      var polInput = document.getElementById('verify-politician-input');
-      var politician = overlay._verifyPolitician || '';
-      if (document.getElementById('verify-politician-wrap').style.display !== 'none' && polInput) {
-        politician = (polInput.value || '').trim() || politician;
-      }
-      var office = overlay._verifyOffice || '';
-
-      clearVerifyError();
-      if (!claim || claim.length < 6) {
-        setVerifyError('Please enter a specific claim or promise to verify (at least a few words).');
-        return;
-      }
-
-      var btn = document.getElementById('verify-run-btn');
-      var label = document.getElementById('verify-run-label');
-      btn.disabled = true; btn.style.opacity = '0.65';
-      label.textContent = 'Verifying…';
-      document.getElementById('verify-results').classList.add('hidden');
-      document.getElementById('verify-loading').classList.remove('hidden');
-
-      fetch('/api/verify-claim', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ politician: politician, office: office, claim: claim })
-      })
-      .then(function(res) {
-        return res.json().then(function(data) {
-          if (!res.ok || !data.ok) throw new Error(data && data.error ? data.error : 'Verification service is temporarily unavailable.');
-          return data;
-        });
-      })
-      .then(function(data) {
-        renderVerifyResults(data);
-      })
-      .catch(function(err) {
-        document.getElementById('verify-loading').classList.add('hidden');
-        setVerifyError(err.message || 'Could not reach the verification service. Please try again shortly.');
-      })
-      .finally(function() {
-        btn.disabled = false; btn.style.opacity = '1';
-        label.textContent = 'Run AI Verification Again';
-        document.getElementById('verify-loading').classList.add('hidden');
-      });
-    };
-
-    function confidenceBar(conf, color) {
-      conf = Math.max(0, Math.min(100, conf || 0));
-      return '<div style="height:5px;background:rgba(10,15,30,0.8);border-radius:999px;overflow:hidden;margin-top:0.35rem;">' +
-        '<div style="height:100%;width:' + conf + '%;background:' + color + ';border-radius:999px;transition:width 0.8s cubic-bezier(0.4,0,0.2,1);"></div></div>';
-    }
-
-    function renderVerifyResults(data) {
-      var c = data.consensus || {};
-      var cColor = VERDICT_COLORS[c.verdict] || '#9fb4d4';
-      var html = '';
-
-      // Consensus card
-      html += '<div style="background:linear-gradient(135deg,rgba(37,99,235,0.12),rgba(124,58,237,0.1));border:1px solid ' + cColor + '55;border-radius:1rem;padding:1rem 1.1rem;margin-bottom:1rem;box-shadow:0 0 22px ' + cColor + '1f;">';
-      html += '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">';
-      html += '<div><div style="font-family:\'Barlow Condensed\',sans-serif;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:#7596c0;">AI Panel Consensus</div>';
-      html += '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:1.7rem;letter-spacing:0.04em;color:' + cColor + ';line-height:1.05;">' + esc(c.verdict || 'Inconclusive') + '</div></div>';
-      html += '<div style="text-align:right;"><div style="font-family:\'Bebas Neue\',sans-serif;font-size:1.5rem;color:white;line-height:1;">' + (c.confidence || 0) + '%</div>';
-      html += '<div style="font-family:\'Barlow Condensed\',sans-serif;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:#7596c0;">Avg. confidence</div></div>';
-      html += '</div>';
-      html += '<div style="font-family:\'Barlow Condensed\',sans-serif;font-size:0.68rem;letter-spacing:0.04em;color:#9fb4d4;margin-top:0.5rem;">' +
-        esc(c.agreement || 0) + '% of responding models agree · ' + esc(c.answered || 0) + ' of ' + (data.results || []).length + ' models responded</div>';
-      html += '</div>';
-
-      // Per-model cards
-      (data.results || []).forEach(function(r) {
-        var ms = MODEL_STYLES[r.id] || { color: '#9fb4d4', bg: 'rgba(159,180,212,0.1)', border: 'rgba(159,180,212,0.25)', icon: '🤖' };
-        var vColor = VERDICT_COLORS[r.verdict] || '#9fb4d4';
-        html += '<div style="background:rgba(10,15,30,0.5);border:1px solid rgba(255,255,255,0.07);border-radius:0.9rem;padding:0.85rem 0.95rem;margin-bottom:0.7rem;">';
-        html += '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.4rem;">';
-        html += '<span style="display:inline-flex;align-items:center;gap:0.35rem;background:' + ms.bg + ';border:1px solid ' + ms.border + ';color:' + ms.color + ';font-family:\'Barlow Condensed\',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.2rem 0.5rem;border-radius:999px;">' + ms.icon + ' ' + esc(r.label) + '</span>';
-        html += '<span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:700;font-size:0.72rem;letter-spacing:0.04em;color:' + vColor + ';">' + esc(r.verdict) + '</span>';
-        html += '</div>';
-        if (r.ok && r.verdict !== 'No response') {
-          html += '<div style="display:flex;align-items:center;gap:0.5rem;">';
-          html += '<span style="font-family:\'Barlow Condensed\',sans-serif;font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;color:#7596c0;white-space:nowrap;">Confidence ' + (r.confidence || 0) + '%</span>';
-          html += '<div style="flex:1;">' + confidenceBar(r.confidence, vColor) + '</div></div>';
-        }
-        if (r.summary) {
-          html += '<p style="font-size:0.78rem;color:#cbd9ec;line-height:1.55;margin:0.5rem 0 0;">' + esc(r.summary) + '</p>';
-        }
-        if (r.sources && r.sources.length) {
-          html += '<div style="display:flex;flex-wrap:wrap;gap:0.3rem;margin-top:0.5rem;">';
-          r.sources.forEach(function(s) {
-            if (s.url) {
-              html += '<a href="' + esc(s.url) + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.2rem;background:rgba(159,180,212,0.1);border:1px solid rgba(159,180,212,0.22);color:#bfdbfe;font-family:\'Barlow Condensed\',sans-serif;font-size:0.62rem;letter-spacing:0.03em;padding:0.15rem 0.45rem;border-radius:999px;text-decoration:none;">🔗 ' + esc(s.label) + '</a>';
-            } else {
-              html += '<span style="display:inline-flex;align-items:center;gap:0.2rem;background:rgba(159,180,212,0.06);border:1px solid rgba(159,180,212,0.15);color:#9fb4d4;font-family:\'Barlow Condensed\',sans-serif;font-size:0.62rem;letter-spacing:0.03em;padding:0.15rem 0.45rem;border-radius:999px;">📄 ' + esc(s.label) + '</span>';
-            }
-          });
-          html += '</div>';
-        }
-        html += '</div>';
-      });
-
-      // Disclaimer
-      if (data.disclaimer) {
-        html += '<div style="display:flex;gap:0.5rem;align-items:flex-start;background:rgba(245,200,66,0.07);border:1px solid rgba(245,200,66,0.22);border-radius:0.75rem;padding:0.6rem 0.8rem;margin-top:0.3rem;">';
-        html += '<span style="flex-shrink:0;">⚠️</span><p style="font-size:0.68rem;color:rgba(253,224,107,0.9);line-height:1.5;margin:0;">' + esc(data.disclaimer) + '</p></div>';
-      }
-
-      var rc = document.getElementById('verify-results');
-      rc.innerHTML = html;
-      rc.classList.remove('hidden');
-    }
-  })();
-  </script>
+  <!-- MULTI-AI VERIFICATION — LOGIC: moved, verbatim, to /submit-evidence.js
+       (loaded by evidence.html, beside the Submit Evidence section). -->
 
   <!-- ═══════════════════ SPOTLIGHT EVIDENCE LAYER ═══════════════════ -->
   <!-- The Spotlight ↔ evidence presentation layer. This tag used to load

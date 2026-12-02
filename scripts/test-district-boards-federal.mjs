@@ -308,7 +308,9 @@ section("5 · Utah is unchanged");
 // Utah opened: the five composer boards' neighbours, the hand six, the 82
 // generated Utah boards and the three statewide ones. A Utah board changes
 // only on purpose, and on that day this digest moves with it.
-const UT_DOCS_SHA256 = "b01c8c1c2f7a608a7362bd9d1fb43ff8efa6bb5c942456a3e6ff0d488bd88490";
+// Moved on purpose once: every Utah board's "Who Represents Me" names the
+// band's own document (/reps) now that the three tools left the front page.
+const UT_DOCS_SHA256 = "5dc30af5d1eb497e7bbe37208f171e79de89dbce1d9d271b2c58a322d601767c";
 {
   const fl = readdirSync(ROOT).filter((f) => /^district-ut-.*\.html$/.test(f)).sort();
   eq(fl.length, HAND_SEATS.length + UT.length, "one Utah document per Utah board");

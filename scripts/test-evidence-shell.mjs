@@ -363,7 +363,7 @@ const slice = (src, a, b) => lines(src).slice(a - 1, b).join("\n");
 // five other files; it was reflowed to its original five lines instead. A pin
 // this load-bearing is worth wrapping a paragraph tighter for.
 const COPIES = [
-  { from: "index.html", src: INDEX, a: 14271, b: 14391, what: "the PDXStance vocabulary" },
+  { from: "index.html", src: INDEX, a: 12916, b: 13036, what: "the PDXStance vocabulary" },
   { from: "person.html", src: PERSON, a: 2005, b: 2059, what: "the Firebase boot" },
 ];
 // The three-room split moved the index.html range by −2021 — /mandate, /voice
@@ -398,6 +398,9 @@ const COPIES = [
 // hero left the front page for their rooms (or were deleted as duplicates),
 // and every one of them sat above this block. 14271-14391, the same 121-line
 // run, located verbatim; evidence.html's declared range moved with it.
+//   AND UP BY 1,355 when the three tools left the front page: Who Represents
+// Me, the Promise Tracker, Submit Evidence, the claim-check sheet and its
+// inline logic all sat above it. 12916-13036, located verbatim.
 for (const c of COPIES) {
   const header = new RegExp(`COPIED VERBATIM FROM ${c.from.replace(".", "\\.")} LINES ${c.a}[^0-9]{1,3}${c.b}`);
   ok(header.test(EV), `copy: evidence.html declares ${c.what} as ${c.from} ${c.a}–${c.b}`);

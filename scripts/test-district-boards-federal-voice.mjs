@@ -289,11 +289,12 @@ section("6 · the five Layton-cluster composer boards are as they were");
     "COMPOSER_SEATS still opens with the hand rows, in order");
   // The five documents' bytes, pinned before any board outside Utah took a voice.
   const DIGEST = {
-    "ut-sd-3": "3dbc896c67a0d23b1b5fc9aba834623982aba9978f72f201c5abbdad45a275a4",
-    "ut-hd-16": "718ec1fa246c12577490ad0c69638283e4b6818bae5bb354155b2b1c5c6a7cb8",
-    "ut-sd-7": "2b66dd11b3ac00c97a307c4cbc5c63f28b63f1a676b91175230bb22eed6b2788",
-    "ut-hd-15": "d0d9eaea4aa011ba8d4dd6484544d0d2ac5066bb82883bd4bf27d8347e5b5c15",
-    "ut-cd-2": "7e506b096ad50c72716b8f4efdd630a6d6ce4e49dc67704f37a9d344e7459e15",
+    // Re-pinned once: "Who Represents Me" names /reps (the three tools left the front page).
+    "ut-sd-3": "cc460267d32d28f21360f06e61cac0235959bd85a601e3fac292a5ff56569cdd",
+    "ut-hd-16": "b74e035ac39aa6eb93192ff6a04474a14375639d9d1b32a2d92e1935a1de57e5",
+    "ut-sd-7": "b374663b20989a7a75a195479f238cfe80e5052d5095fe5da2551d17775bf7d6",
+    "ut-hd-15": "d9dac06739cce382481c91a9d647f57703c4938f8a5026787896612ca949b56e",
+    "ut-cd-2": "1da940f45895226e74bc5ff22edf801cd766edecc3e678624f3f65baa522e512",
   };
   for (const [alias, seat] of Object.entries(CLUSTER)) {
     eq(COMPOSER_SEATS[seat], alias, `${alias}: still a composer seat`);

@@ -51,6 +51,8 @@ const must = (c, m) => {
 };
 
 const INDEX = R("index.html");
+// The band is its own document now (/reps, reps.html).
+const REPS = R("reps.html");
 const WRM = R("who-represents-me.js");
 const LOC = R("voter-hub-location.js");
 const FIND = R("find.html");
@@ -176,7 +178,7 @@ section("2 · a confirm with no intent lands on #who-represents-me");
   const W = boot({ pathname: "/find", findDoc: true, hasLocation: true });
   W._pdxLocSaved = true;
   eq(W.PDXReturn.settled(), true, "return: a saved confirm on /find did not settle anywhere");
-  eq(W.__nav[0], "/#who-represents-me",
+  eq(W.__nav[0], "/reps",
     "return: the confirm did not land on the band that shows the seats");
 
   // WITHOUT A SAVE THERE IS NO TRIP. A reader who opened the finder and pressed
@@ -201,8 +203,8 @@ section("2 · a confirm with no intent lands on #who-represents-me");
 // ═════════════════════════════════════════════════════════════════════════════
 section("3 · the band's markup and the front page's arrival");
 {
-  const bar = INDEX.slice(INDEX.indexOf('<div id="wrm-locbar"'), INDEX.indexOf('<div class="wrm-cold">'));
-  must(bar.length > 400, "the #wrm-locbar band could not be sliced out of index.html");
+  const bar = REPS.slice(REPS.indexOf('<div id="wrm-locbar"'), REPS.indexOf('<div class="wrm-cold">'));
+  must(bar.length > 400, "the #wrm-locbar band could not be sliced out of reps.html");
   // Every picker door in this band goes through the band's own setter, which is
   // the only function that knows the reader is standing in it.
   eq((bar.match(/window\.pdxSetLocation\(/g) || []).length, 3,
@@ -245,7 +247,12 @@ section("3 · the band's markup and the front page's arrival");
   has(wrm, "to = '/find'", "kickoff: there is no fallback when the location owner has not loaded");
   // And the owner still publishes both halves of the contract.
   has(strip(LOC), "FINDER: FINDER", "kickoff: PDXReturn stopped publishing the finder's address");
-  has(strip(LOC), "window.location.assign('/' + FRAGMENT)", "kickoff: settled() no longer falls back to the band");
+  has(strip(LOC), "window.location.assign(BAND)", "kickoff: settled() no longer falls back to the band");
+  has(strip(LOC), "var BAND = '/reps';", "kickoff: the band settled() returns to is not /reps");
+  // A confirm that came back to the band's own document spends the flag there,
+  // as finderArrival does on the front page, so the next visit to / does not
+  // re-onboard over a save that already landed.
+  has(REPS, "sessionStorage.removeItem('pdx_finder_confirm')", "arrival: /reps leaves the finder's one-shot flag armed");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

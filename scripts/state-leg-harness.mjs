@@ -54,10 +54,33 @@ const HOUSE_TITLE_TO = "    if (/^(representative|congress(man|woman|person|memb
   "    // so one without it still holds no seat here.\n" +
   "    if (/^(assistant\\s+)?house\\b/i.test(o) && /\\b(leader|whip|chair|ranking\\s+member)\\b/i.test(o)) return true;\n" +
   "    return false;\n";
+// The documents the three-tools pass re-pointed at /reps: every board, the
+// board template and its generator. Read at HEAD AND at any older commit with
+// that one edit applied (foldReps), so "nothing else moved" stays exact.
+export const REPS_FILES = /^(?:district-.*\.html|scripts\/district-board\.template\.html|scripts\/gen-district-boards\.mjs)$/;
+export const foldReps = (f, src) => (src == null || !REPS_FILES.test(f)) ? src
+  : String(src).split('href="/#who-represents-me"').join('href="/reps"');
 const DECLARED_EDITS = [
   { file: /^(?:mn-ballot-2026\.js|district-mn-(?:hd|sd)-\d+\.html)$/,
     from: "Capital investment (bonding), 2026", to: "Bonding bill, 2026" },
   { file: /^voter-hub-location\.js$/, from: HOUSE_TITLE_FROM, to: HOUSE_TITLE_TO },
+  // The three tools left the front page: every board's "Who Represents Me"
+  // names the band's own document (/reps) instead of the homepage fragment
+  // (scripts/test-tools-split.mjs pins it). Once that lands HEAD carries it and
+  // this is a no-op.
+  { file: REPS_FILES, from: 'href="/#who-represents-me"', to: 'href="/reps"' },
+  // …and PDXReturn's settled() returns a save to /reps, the band's address.
+  { file: /^voter-hub-location\.js$/, once: true,
+    from: "    var FRAGMENT = '#who-represents-me';\n",
+    to: "    var FRAGMENT = '#who-represents-me';\n" +
+      "    // …WHICH IS ITS OWN DOCUMENT NOW. The band left the front page for /reps,\n" +
+      "    // so the address a settled save returns to is BAND. FRAGMENT is kept as the\n" +
+      "    // id the band still carries (and the old fragment index.html forwards).\n" +
+      "    var BAND = '/reps';\n" },
+  { file: /^voter-hub-location\.js$/, once: true,
+    from: "window.location.assign('/' + FRAGMENT)", to: "window.location.assign(BAND)" },
+  { file: /^voter-hub-location\.js$/, once: true,
+    from: "FRAGMENT: FRAGMENT, JOIN: JOIN,", to: "FRAGMENT: FRAGMENT, BAND: BAND, JOIN: JOIN," },
   // The Mississippi, Vermont, Michigan and Tennessee pass gave Vermont's Senate
   // positions and a per-district member count in voter-hub-location.js, and
   // taught district-board.js, district-voice.js and district-board.mts the
@@ -123,7 +146,7 @@ export const HEAD = (f) => {
 export const PRE_13_STATE = "006b7df";
 export const PRE_CA_WA = "d961b02";
 export const AT = (rev) => (f) => {
-  try { return execFileSync("git", ["show", `${rev}:${f}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] }); }
+  try { return foldReps(f, execFileSync("git", ["show", `${rev}:${f}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] })); }
   catch (e) { return null; }
 };
 // The worker version each pass moved to. After a pass lands, "moved one step

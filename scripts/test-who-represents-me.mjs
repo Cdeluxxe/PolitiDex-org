@@ -65,7 +65,10 @@ const must = (cond, msg) => {
   process.exit(2);
 };
 
-const HTML = read('index.html');
+// THE BAND IS ITS OWN DOCUMENT (/reps, reps.html) since the three tools left
+// the front page. Band checks read reps.html; homepage checks read HOME.
+const HTML = read('reps.html');
+const HOME = read('index.html');
 const WRM = read('who-represents-me.js');
 const VHL = read('voter-hub-location.js');
 
@@ -89,30 +92,20 @@ must(secAt !== -1, 'index.html no longer contains the #who-represents-me section
 const secEnd = HTML.indexOf('</section>', secAt);
 const SEC = HTML.slice(secAt, secEnd);
 
-// Placement is the whole point: a band a visitor has to hunt for is the buried
-// path this pass exists to replace. It sits under the hero and above Door 1.
-const heroAt = HTML.indexOf('id="hero"');
-const doorAt = HTML.indexOf('id="pdx-door-truth"');
-must(heroAt !== -1 && doorAt !== -1, 'index.html no longer has both #hero and #pdx-door-truth to position against');
-ok(secAt > heroAt,
-  'front door: the lookup band is above the hero, which is not a placement anyone designed — it\n' +
-  '    belongs in the first content slot beneath it');
-// PHASE 2 (homepage slim-down): the band left the front door's scroll and is a
-// CLOSED TOOL in the hidden work layer (#pdx-door-work), opened by its nav
-// entry's fragment or by pdxShowTool. It is no longer positioned against Door 1;
-// what is held instead is that it is still in this document, closed rather than
-// deleted, and that every way in still opens it.
-const workAt = HTML.indexOf('<div id="pdx-door-work"');
-must(workAt !== -1, 'index.html no longer has the #pdx-door-work layer the closed tools live in');
-ok(secAt > workAt && secAt > doorAt,
-  'front door: the lookup band is no longer inside the #pdx-door-work layer, below Door 1');
-has(HTML.slice(secAt, HTML.indexOf('>', secAt)), 'hidden data-pdx-tool-surface="who-represents-me"',
-  'front door: the band is not a closed tool surface (hidden + data-pdx-tool-surface) — it would paint\n' +
-  '    into the slimmed front door');
-has(HTML, "'who-represents-me': 'who-represents-me'",
-  'front door: the door script\'s TOOL_OF map no longer opens the band from #who-represents-me');
-has(HTML, 'window.pdxShowTool = showTool;',
-  'front door: pdxShowTool is no longer exported, so bring() cannot open the band');
+// PLACEMENT. The band was a closed tool of the homepage's work layer; it is
+// now the whole of /reps, open at first paint, and the homepage carries none
+// of it. pdx-tools.js maps #who-represents-me to /reps and the homepage's
+// <head> forwards the old fragment there.
+ok(!HOME.includes('<section id="who-represents-me"'),
+  'front door: the band is back in the homepage document');
+has(HTML.slice(secAt, HTML.indexOf('>', secAt)), 'data-pdx-tool-surface="who-represents-me"',
+  'front door: the band lost its tool-surface marker');
+ok(!/<section id="who-represents-me"[^>]*\shidden[\s>]/.test(HTML),
+  'front door: the band ships closed on its own page');
+has(HOME, "'who-represents-me': '/reps'",
+  'front door: the homepage no longer forwards #who-represents-me to /reps');
+has(read('pdx-tools.js'), "'who-represents-me': '/reps'",
+  'front door: pdx-tools.js no longer maps the band to /reps');
 
 // Cold state is static. If the headline or the CTA ever moves into the module,
 // a visitor whose deferred script 404s sees an empty band where the entry was.
@@ -204,12 +197,13 @@ has(SEC, 'we say so where we don',
   '    omits a mayor is a completeness claim it cannot back');
 
 // The module that paints the warm state is actually wired up.
-has(HTML, '<script src="/who-represents-me.js"',
-  'front door: who-represents-me.js is not loaded by index.html, so the band never leaves cold state');
+has(HTML, '<script defer src="/who-represents-me.js"',
+  'front door: who-represents-me.js is not loaded by reps.html, so the band never leaves cold state');
+lacks(HOME, 'src="/who-represents-me.js"',
+  'front door: the homepage still loads who-represents-me.js for a band it does not carry');
 // The tag may precede the section in source order only if it is deferred —
 // either way the module runs after the section is parsed.
-ok(HTML.indexOf('<script src="/who-represents-me.js"') > secAt ||
-   HTML.indexOf('<script src="/who-represents-me.js" defer>') !== -1,
+ok(HTML.indexOf('<script defer src="/who-represents-me.js"') !== -1,
   'front door: the module is loaded before the section it paints into');
 has(SEC, 'id="wrm-reps"', 'front door: the host the module paints the resolved reps into is gone');
 has(SEC, 'aria-labelledby="wrm-title"', 'front door: the band is an unlabelled region to a screen reader');
@@ -219,7 +213,9 @@ has(SEC, 'aria-labelledby="wrm-title"', 'front door: the band is an unlabelled r
 // ═════════════════════════════════════════════════════════════════════════════
 // Both form factors were named in the brief. A homepage band alone leaves the
 // lookup unreachable from every other page position a visitor might be at.
-const navEntries = HTML.match(/<a href="#who-represents-me"[^>]*>[^<]*<\/a>/g) || [];
+// The entries name the band's own document now (/reps); the shared action
+// stays, so a reader with no location still goes straight to the finder.
+const navEntries = HOME.match(/<a href="\/reps"[^>]*>[^<]*<\/a>/g) || [];
 eq(navEntries.length, 2,
   'chrome: there are not exactly two nav entries for the lookup — the requirement is one in the\n' +
   '    desktop bar and one in the mobile menu');
@@ -243,14 +239,14 @@ has(navEntries[1], "getElementById('mobileMenu').classList.add('hidden')",
 
 // The desktop bar has a documented width limit. Adding a pill without removing
 // one is how that bar silently starts wrapping at 1280px.
-const navBlock = HTML.slice(HTML.indexOf('THREE PILLS'), HTML.indexOf('THREE PILLS') + 6000);
-must(HTML.indexOf('THREE PILLS') !== -1,
+const navBlock = HOME.slice(HOME.indexOf('THREE PILLS'), HOME.indexOf('THREE PILLS') + 6000);
+must(HOME.indexOf('THREE PILLS') !== -1,
   'index.html no longer documents the nav pill structure — the ordering claim below is unanchored');
 // Phase 3 nested #voter-hub into the Explore panel on the other side of the bar,
 // so it is no longer the thing the lookup pill has to come before. The claim being
 // tested is unchanged — the lookup is the FIRST item in the left group — so it is
 // now read against the two doors that follow it, which are the only items left.
-ok(navBlock.indexOf('#who-represents-me') < navBlock.indexOf('#say-vs-do'),
+ok(navBlock.indexOf('"/reps"') < navBlock.indexOf('#say-vs-do'),
   'chrome: the lookup pill is no longer first in the desktop bar — the front step comes before Door 1,\n' +
   '    and the bar\'s own comment says so');
 // Door 2's pill carries the workspace's own address now (href="/ballot") rather
@@ -268,19 +264,19 @@ ok(navBlock.indexOf('#say-vs-do') < navBlock.indexOf('"/ballot"'),
 // workspace's own document. What is held now: the homepage does not carry a
 // second copy of the builder, every old fragment forwards to the workspace,
 // and the deeper step is still reachable from the bar under its own name.
-lacks(HTML, 'id="my-politicians"',
+lacks(HOME, 'id="my-politicians"',
   'team builder: the builder section is back on the homepage — it lives on /ballot');
-lacks(HTML, 'id="myteam-findreps"',
+lacks(HOME, 'id="myteam-findreps"',
   'team builder: the "start one step earlier" strip is back on the homepage without its builder');
-lacks(HTML, 'class="sh-cta-primary',
+lacks(HOME, 'class="sh-cta-primary',
   'start-here: the deleted start-here banner is back on the homepage');
 for (const frag of ['voter-hub', 'my-politicians', 'start-here']) {
-  has(HTML, `'${frag}': '/ballot'`,
+  has(HOME, `'${frag}': '/ballot'`,
     `team builder: an old #${frag} link is no longer forwarded to /ballot — a bookmark lands on a homepage without it`);
 }
-ok((HTML.match(/⭐ Your Ballot/g) || []).length >= 2,
+ok((HOME.match(/⭐ Your Ballot/g) || []).length >= 2,
   'team builder: the builder lost its nav entries, so the deeper step became the buried one');
-ok((HTML.match(/<a href="\/ballot"/g) || []).length >= 2,
+ok((HOME.match(/<a href="\/ballot"/g) || []).length >= 2,
   'team builder: the bar no longer opens the ballot workspace at /ballot');
 // The strip it carried is gone, so its retirement hook must be guarded — a
 // location change on the homepage must not throw on the missing sync.

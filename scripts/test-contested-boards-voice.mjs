@@ -377,11 +377,12 @@ section("7 · the Layton boards and every non-contested board are unchanged");
   const CLUSTER = { "ut-sd-3": "ut-statesenate-3", "ut-hd-16": "ut-statehouse-16", "ut-sd-7": "ut-statesenate-7",
     "ut-hd-15": "ut-statehouse-15", "ut-cd-2": "ut-house-2" };
   const DIGEST = {
-    "ut-sd-3": "3dbc896c67a0d23b1b5fc9aba834623982aba9978f72f201c5abbdad45a275a4",
-    "ut-hd-16": "718ec1fa246c12577490ad0c69638283e4b6818bae5bb354155b2b1c5c6a7cb8",
-    "ut-sd-7": "2b66dd11b3ac00c97a307c4cbc5c63f28b63f1a676b91175230bb22eed6b2788",
-    "ut-hd-15": "d0d9eaea4aa011ba8d4dd6484544d0d2ac5066bb82883bd4bf27d8347e5b5c15",
-    "ut-cd-2": "7e506b096ad50c72716b8f4efdd630a6d6ce4e49dc67704f37a9d344e7459e15",
+    // Re-pinned once: "Who Represents Me" names /reps (the three tools left the front page).
+    "ut-sd-3": "cc460267d32d28f21360f06e61cac0235959bd85a601e3fac292a5ff56569cdd",
+    "ut-hd-16": "b74e035ac39aa6eb93192ff6a04474a14375639d9d1b32a2d92e1935a1de57e5",
+    "ut-sd-7": "b374663b20989a7a75a195479f238cfe80e5052d5095fe5da2551d17775bf7d6",
+    "ut-hd-15": "d9dac06739cce382481c91a9d647f57703c4938f8a5026787896612ca949b56e",
+    "ut-cd-2": "1da940f45895226e74bc5ff22edf801cd766edecc3e678624f3f65baa522e512",
   };
   for (const [alias, seat] of Object.entries(CLUSTER)) {
     eq(createHash("sha256").update(R(`district-${alias}.html`)).digest("hex"), DIGEST[alias], `district-${alias}.html is byte-identical`);
@@ -395,7 +396,10 @@ section("7 · the Layton boards and every non-contested board are unchanged");
   // is HEAD's bytes, and every BOARDS row but the voiced ones is HEAD's.
   for (const f of readdirSync(ROOT).filter((x) => /^district-.*\.html$/.test(x))) {
     const was = HEAD(f);
-    ok(was === null || R(f) === was, `${f}: unchanged`);
+    // A later pass pointed every board's "Who Represents Me" at /reps, the
+    // band's own document (scripts/test-tools-split.mjs); normalised here.
+    const fold = (t) => String(t).replace(/href="\/#who-represents-me"/g, 'href="/reps"');
+    ok(was === null || fold(R(f)) === fold(was), `${f}: unchanged`);
   }
   const rowsOf = (src) => new Map([...String(src).matchAll(/^    '([a-z0-9_-]+)': \{ seat: .*$/gm)].map((m) => [m[1], m[0]]));
   const now = rowsOf(RX("district-board.js")), was = rowsOf(HX("district-board.js"));
@@ -422,7 +426,9 @@ section("7 · the Layton boards and every non-contested board are unchanged");
     // The raw-ingest suggestions log's curator page (/admin/suggestions): one
     // rewrite and its two noindex header blocks, a later pass's.
     .replace(/\n# \/admin\/suggestions — the raw-ingest suggestions log[\s\S]*?from = "\/admin\/suggestions"\n  to = "\/admin-suggestions\.html"\n  status = 200\n/, "")
-    .replace(/\n\[\[headers\]\]\n  for = "\/(?:admin\/suggestions|admin-suggestions\.html)"\n  \[headers\.values\]\n    X-Robots-Tag = "noindex, nofollow"\n    Cache-Control = "no-store"\n/g, "");
+    .replace(/\n\[\[headers\]\]\n  for = "\/(?:admin\/suggestions|admin-suggestions\.html)"\n  \[headers\.values\]\n    X-Robots-Tag = "noindex, nofollow"\n    Cache-Control = "no-store"\n/g, ""
+    // /reps and /tracker, the two tool rooms a later pass added beside /about.
+    .replace(/\n# \/reps and \/tracker — WHO REPRESENTS ME AND THE PROMISE TRACKER[\s\S]*?from = "\/tracker\/"\n  to = "\/tracker\.html"\n  status = 200\n/, "");
   eq(tomlNoCa(withoutElectionDayRewrites(TOML)), tomlNoCa(withoutElectionDayRewrites(HEAD("netlify.toml"))), "netlify.toml did not move");
   ok(![...TOML.matchAll(/from = "([^"]+)"/g)].some((m) => /^\/district\/.*\*/.test(m[1])), "no /district/* splat");
   // Utah's composer and poll rows are HEAD's; the rows this pass added in the

@@ -23,6 +23,10 @@
     // a reader who finished on /find without carrying an intent. The nav rows
     // across the app point at it for the same reason: reading is not setting.
     var FRAGMENT = '#who-represents-me';
+    // …WHICH IS ITS OWN DOCUMENT NOW. The band left the front page for /reps,
+    // so the address a settled save returns to is BAND. FRAGMENT is kept as the
+    // id the band still carries (and the old fragment index.html forwards).
+    var BAND = '/reps';
     // THE ALLOW-LIST. /voice, /me, /ballot, /district/<slug> — and '/', because
     // the front page is a real destination for this lane: a reader whose door was
     // the homepage's own "set my location" control is going back to the band that
@@ -226,7 +230,7 @@
       // The band that SHOWS the seats, which is where the answer is read. It is
       // not in OK_RE's business — this is a literal destination, not an
       // attacker-supplied one.
-      try { window.location.assign('/' + FRAGMENT); return true; } catch (e) { return false; }
+      try { window.location.assign(BAND); return true; } catch (e) { return false; }
     }
 
     // ── authSettled() — THE SHEET CLOSED; SPEND THE ACCOUNT INTENT ──────────
@@ -251,7 +255,7 @@
     }
 
     return {
-      HOME: HOME, PARAM: PARAM, FINDER: FINDER, OK_RE: OK_RE, FRAGMENT: FRAGMENT, JOIN: JOIN,
+      HOME: HOME, PARAM: PARAM, FINDER: FINDER, OK_RE: OK_RE, FRAGMENT: FRAGMENT, BAND: BAND, JOIN: JOIN,
       sanitize: sanitize, read: read, here: here,
       finderHref: finderHref, consume: consume, settled: settled,
       joinHref: joinHref, wantsJoin: wantsJoin, joinIntent: joinIntent, authSettled: authSettled,

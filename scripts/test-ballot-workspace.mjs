@@ -309,9 +309,13 @@ section("1 · One surface, served at its own address, shipped whole");
   // #wrm-locbar at the top of Who Represents Me, which is above the door, so the
   // pin is stated as what it always meant: there is exactly one location setter
   // on the homepage, and the reader passes it before they reach the door.
-  ok(iLoc > 0, "the homepage has no location setter, so the step the desk depends on is gone");
-  ok(HTML.split('id="wrm-locbar"').length === 2,
-    "the homepage carries more than one location setter, so two surfaces can each be the one the reader " +
+  // THE SETTER LEFT WITH ITS BAND. Who Represents Me is its own document
+  // (/reps) since the three tools left the front page, so the one setter is
+  // there, once, and the homepage carries none to compete with it.
+  const REPS = R("reps.html");
+  ok(REPS.indexOf('id="wrm-locbar"') > 0, "/reps has no location setter, so the step the desk depends on is gone");
+  ok(REPS.split('id="wrm-locbar"').length === 2 && iLoc === -1,
+    "more than one location setter, so two surfaces can each be the one the reader " +
     "last touched and neither owns where they vote");
   ok(iHub > 0 && iLoc < iHub,
     "the location setter is back below the voter hub, which puts the one control the desk depends on two " +
@@ -720,7 +724,8 @@ section("10 · The brochure and the duplicate tool are demoted, not deleted");
     "the older destinations were deleted rather than demoted");
   has(wrm, "(optional)", "team building stopped reading as optional");
   // And the tap target survived the restructure.
-  has(HTML, ".wrm-next-btn{", "the next-action button lost its styles");
+  // The band's styles travel with it, to /reps (reps.html), its own document.
+  has(R("reps.html"), ".wrm-next-btn{", "the next-action button lost its styles");
 
   // Every seat row carries the workspace entry too, so "open a seat" works from
   // the list as well as from the rail.

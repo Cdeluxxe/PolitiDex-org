@@ -272,7 +272,7 @@ has(myStub, "window.PDXAuth = window.PDXAuth || { state: 'unknown'", "auth start
 // THE BAR — the same seven destinations, and NO aria-current: this document is
 // not one of the seven, so marking one current would point a screen reader at
 // the wrong room.
-for (const href of ["/#who-represents-me", "/#say-vs-do", "/ballot", "/mandate", "/voice", "/money", "/"]) {
+for (const href of ["/reps", "/#say-vs-do", "/ballot", "/mandate", "/voice", "/money", "/"]) {
   has(DOC_MARKUP, `class="pdx-sh-link" href="${href}"`, `the bar links ${href}`);
 }
 ok(!/aria-current/.test(DOC_BARE), "no link in the bar claims to be the current page");

@@ -2007,7 +2007,7 @@
           : '') +
         stripHTML +
         '<div class="svd-cta">' +
-          '<a class="svd-cta-btn" href="#myteam-browse-panel">🔎 Check anyone on your ballot</a>' +
+          '<a class="svd-cta-btn" href="/tracker#myteam-browse-panel">🔎 Check anyone on your ballot</a>' +
           '<div class="svd-cta-note">' + (stampCount ? stampCount + ' contradictions on record · ' : '') +
             total + ' sourced receipts and counting · nonpartisan</div>' +
           '<div class="svd-cta-note">Coverage grows daily — thin records are marked ' +

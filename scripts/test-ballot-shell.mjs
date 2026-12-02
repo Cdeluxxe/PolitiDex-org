@@ -291,10 +291,13 @@ for (const id of ["voter-hub", "my-politicians", "myteam-selected-panel",
   // is a seat count asserted before the location is even resolved.
   ok(!/id="team-dock-ring-num"[^>]*>[^<]*\d/.test(indexBare),
     "homepage: the Team dock's progress ring ships blank, not a hardcoded count");
-  ok(!/id="myteam-browse-slots-label"[^>]*>[^<]*\d/.test(indexBare),
-    "homepage: the seats-filled chip ships blank, not a hardcoded count");
-  ok(/id="myteam-browse-team-status"[^>]*style="[^"]*display:none/.test(indexBare),
-    "homepage: the seats-filled chip is hidden until a writer has a real total for it");
+  // The seats-filled chip is the Promise Tracker's, which is its own document
+  // (/tracker) since the three tools left the front page; the rule holds there.
+  const trackerBare = read("tracker.html").replace(/<!--[\s\S]*?-->/g, "");
+  ok(!/id="myteam-browse-slots-label"[^>]*>[^<]*\d/.test(trackerBare),
+    "tracker: the seats-filled chip ships blank, not a hardcoded count");
+  ok(/id="myteam-browse-team-status"[^>]*style="[^"]*display:none/.test(trackerBare),
+    "tracker: the seats-filled chip is hidden until a writer has a real total for it");
 
   // THE HOOK NODES SURVIVE, HIDDEN. compare-hub.js still writes to them.
   ok(/id="pdx-myteam-hooks"/.test(indexBare), "homepage: the hidden JS-hook container exists");

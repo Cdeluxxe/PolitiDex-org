@@ -53,7 +53,8 @@ const ctaCount = (HERO.match(/data-pdx-firstrun-cta=/g) || []).length;
 ok(ctaCount === 2, `the hero still has exactly the two ranked doors (found ${ctaCount})`);
 const btn = (HERO.match(/<button[^>]*id="hero-first-run"[^>]*>/) || [""])[0];
 ok(btn.includes('data-pdx-firstrun-cta="A"'), "the primary button is still Path A");
-ok(/PDXFirstRun\.pathA\(\)/.test(btn) && /pdxFindMyReps\(\)/.test(btn) && /who-represents-me/.test(btn),
+// The last fallback names the band's own document (/reps) since it left the front page.
+ok(/PDXFirstRun\.pathA\(\)/.test(btn) && /pdxFindMyReps\(\)/.test(btn) && /location\.assign\('\/reps'\)/.test(btn),
   "the primary button still runs Path A, falling back to the finder");
 ok(HERO.indexOf('id="hero-first-run"') < HERO.indexOf('id="hero-path-b"'),
   "the location button is still first");

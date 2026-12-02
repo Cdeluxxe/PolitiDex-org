@@ -73,7 +73,8 @@ const must = (cond, msg) => {
 };
 const section = (t) => console.log('   ── ' + t);
 
-const HTML = read('index.html');
+// The band is its own document now (/reps): its setter lives in reps.html.
+const HTML = read('reps.html');
 const VHL = read('voter-hub-location.js');
 const WRM = read('who-represents-me.js');
 const BB = read('ballot-breakdown.js');
