@@ -92,6 +92,37 @@ export async function dbSampleRollcalls(n: number, random: () => number = Math.r
   }));
 }
 
+// One stored House roll call by its natural key, in the shape compareRollcall reads.
+// Read-only. Used by the re-ingest's refresh dry run to print what differs before
+// anything is written. measureNumber is null for a numberless measure (and for a
+// roll call whose measure was created before Congress.gov published the bill number).
+export async function dbLoadRollcall(k: { chamber: string; congress: number; session: number; roll: number }): Promise<StoredRollcall | null> {
+  const [p] = await db
+    .select({
+      id: vrRollcalls.id, chamber: vrRollcalls.chamber, congress: vrRollcalls.congress, session: vrRollcalls.session,
+      rollNumber: vrRollcalls.rollNumber, voteDate: vrRollcalls.voteDate, question: vrRollcalls.question,
+      result: vrRollcalls.result, totals: vrRollcalls.totals, measureNumber: vrMeasures.number,
+    })
+    .from(vrRollcalls)
+    .leftJoin(vrMeasures, eq(vrMeasures.id, vrRollcalls.measureId))
+    .where(and(
+      eq(vrRollcalls.chamber, k.chamber), eq(vrRollcalls.congress, k.congress),
+      eq(vrRollcalls.session, k.session), eq(vrRollcalls.rollNumber, k.roll),
+    ))
+    .limit(1);
+  if (!p) return null;
+  const votes = await db
+    .select({ pid: vrMemberVotes.politicianId, position: vrMemberVotes.position })
+    .from(vrMemberVotes)
+    .where(eq(vrMemberVotes.rollcallId, p.id));
+  return {
+    id: p.id, chamber: p.chamber, congress: Number(p.congress), session: Number(p.session), rollNumber: Number(p.rollNumber),
+    voteDate: new Date(p.voteDate as any).toISOString(), question: p.question ?? null, result: p.result ?? null,
+    totals: (p.totals as Record<string, number>) || {}, measureNumber: p.measureNumber ?? null,
+    memberVotes: Object.fromEntries(votes.map((v) => [v.pid, v.position])),
+  };
+}
+
 export async function dbSampleExecOrders(n: number, random: () => number = Math.random): Promise<StoredExec[]> {
   if (n <= 0) return [];
   const pool = await db

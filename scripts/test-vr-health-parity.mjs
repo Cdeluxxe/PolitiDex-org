@@ -14,6 +14,8 @@
 //   5. nothing touches the database (the stub throws if it is used)
 //   6. evaluateHealth flags a thrown run, a stale cursor (and not a caught-up one)
 //   7. the re-ingest endpoint's item goes through the insert-only load
+//   8. the re-ingest REFRESH repair: reads live (not the stale raw payload), dry run by
+//      default and writes nothing, writes only on request, refuses what it should
 //
 //   node scripts/test-vr-health-parity.mjs   (no database, no network)
 
@@ -273,6 +275,38 @@ eq([ingested?.length, ingested?.[0]?.rollNumber, ingested?.[0]?.memberVotes?.len
 eq(re.items?.[0]?.loaded, true, "item reported as loaded");
 const reS = await RE.reingestRollcall({ chamber: "senate", congress: 119, session: 1, roll: 999 }, { apiKey: null, rawStore: null, overlay: async (v) => v, ingest: fakeIngest, senate: async () => [] });
 eq([reS.items[0].found, reS.report], [false, null], "a Senate roll call the source does not hold is reported, nothing loaded");
+
+// ── 8. refresh repair: a roll call stored from an incomplete read ─────────────
+section("re-ingest refresh: live read, dry run by default, write on request");
+const staleEnv = { kind: "house_vote", congress: 119, session: 1, roll: 17, http_status: 200,
+  body: JSON.stringify({ houseRollCallVoteMemberVotes: { ...voteMeta(17), results: [members[0]] } }) };
+const staleRaw = { async list() { return { blobs: [{ key: "house/119/1/roll-00017/2025-01-16T16-30-00.json" }] }; }, async get() { return staleEnv; } };
+// What the daily ingest stored while Congress.gov was incomplete: one member missing,
+// a short yea total, no bill number.
+const partial = storedRoll(17, { totals: { yea: 1, nay: 1, present: 0, notVoting: 0 }, measureNumber: null, memberVotes: { bo_baker: "nay" } });
+let ingestCalls = 0; let ingestOpts2 = null;
+const countingIngest = async (votes, opts) => { ingestCalls++; ingestOpts2 = opts; return { fetched: votes.length, skipped: 0, membersUnmapped: 1, actionsUpserted: 0, issuesProposed: 0, packsWritten: 0, rollsDone: ["1:17"], rollsFailed: [], errors: [] }; };
+const refreshDeps = (extra = {}) => ({ fetch: fakeFetch, apiKey: "k", rawStore: staleRaw, overlay: async (v) => v, ingest: countingIngest, senate: async () => [], readStored: async () => partial, memberMap, refresh: true, ...extra });
+calls.length = 0;
+const dry = await RE.reingestRollcall({ chamber: "house", congress: 119, session: 1, roll: 17 }, refreshDeps());
+ok(calls.some((u) => u.includes("/house-vote/119/1/17/members")), "refresh reads the members live even though a raw payload is stored");
+eq([dry.dryRun, dry.wrote, ingestCalls], [true, false, 0], "dry run by default: nothing written, the loader is never called");
+eq(dry.mismatches.map((m) => m.field).sort(), ["measureNumber", "memberVotes.missingStored", "totals.yea"], "the dry run names what differs (bill number, yea total, missing member)");
+eq([dry.live.totals.yea, dry.live.measureNumber, dry.live.memberPositions, dry.stored.measureNumber], [2, "H.R. 23", 3, null], "live vs stored are both shown");
+const wr = await RE.reingestRollcall({ chamber: "house", congress: 119, session: 1, roll: 17 }, refreshDeps({ write: true }));
+eq([wr.wrote, wr.loaded, ingestCalls, ingestOpts2?.insertOnly, ingestOpts2?.applyIssueSeed], [true, true, 1, undefined, false], "write: true runs the daily upsert (not insert-only), without the curated seed");
+const same = await RE.reingestRollcall({ chamber: "house", congress: 119, session: 1, roll: 17 }, refreshDeps({ write: true, readStored: async () => storedRoll(17) }));
+eq([same.status, same.wrote, ingestCalls], ["match", false, 1], "a row that already matches is left alone (idempotent)");
+const none = await RE.reingestRollcall({ chamber: "house", congress: 119, session: 1, roll: 17 }, refreshDeps({ write: true, readStored: async () => null }));
+eq([none.refused, none.wrote, ingestCalls], [true, false, 1], "a roll call that is not stored is refused (plain re-ingest creates it)");
+const emptyFetch = async (url, o) => {
+  if (String(url).includes("/members")) return new Response(JSON.stringify({ houseRollCallVoteMemberVotes: { ...voteMeta(17), results: [] } }), { status: 200 });
+  return fakeFetch(url, o);
+};
+const noMembers = await RE.reingestRollcall({ chamber: "house", congress: 119, session: 1, roll: 17 }, refreshDeps({ write: true, fetch: emptyFetch }));
+eq([noMembers.refused, noMembers.wrote, ingestCalls], [true, false, 1], "a live read with no member positions is refused — it would zero the stored totals");
+const sen = await RE.reingestRollcall({ chamber: "senate", congress: 119, session: 1, roll: 9 }, refreshDeps({ write: true }));
+eq([sen.refused, ingestCalls], [true, 1], "refresh is House only");
 
 rmSync(dir, { recursive: true, force: true });
 console.log(`\n${passed} passed, ${failures.length} failed`);
