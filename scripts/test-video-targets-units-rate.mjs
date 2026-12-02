@@ -13,7 +13,9 @@
 //      the transcript queue.
 //   3. API UNITS. search.list = 100 units, list = 1 unit; one
 //      "youtube-api: N units (search X, list Y)" line per run; a daily soft
-//      guard skips new C-SPAN searches past ~6,000 units.
+//      guard skips new C-SPAN searches past ~6,000 units. Searches are paced
+//      across the Pacific quota day (guard × elapsed fraction + a small burst,
+//      with a per-run cap and a high-value reserve).
 //   4. RATE. 3 videos per run, woken every 3 minutes; no call starts past the
 //      budget and each call has a timeout, so a run ends inside the lock.
 //
@@ -263,6 +265,116 @@ await t("the day's total is kept per Pacific quota day and resets on a new day",
   await video.saveYoutubeUnits(st, m, { now: at, log: () => {} });
   assert.deepEqual(await video.readYoutubeUnits(st, at), { day: "2026-11-27", units: 202, search: 200, list: 2 });
   assert.equal((await video.readYoutubeUnits(st, new Date("2026-11-29T12:00:00Z"))).units, 0, "a new quota day starts at 0");
+});
+
+await t("pace allowance follows the Pacific quota day, including DST day lengths", () => {
+  const start = new Date("2026-11-27T08:00:00Z"); // midnight PST
+  assert.deepEqual(video.youtubeQuotaDayBounds(start), { day: "2026-11-27", start: start.getTime(), end: Date.parse("2026-11-28T08:00:00Z") });
+  assert.equal(video.youtubePaceAllowance({ now: start, guard: 6_000, burst: 300 }), 300, "midnight: only the burst");
+  assert.equal(video.youtubePaceAllowance({ now: new Date("2026-11-27T20:00:00Z"), guard: 6_000, burst: 300 }), 3_300, "12 hours in: half the guard plus the burst");
+  assert.equal(video.youtubePaceAllowance({ now: new Date("2026-11-28T07:59:59Z"), guard: 6_000, burst: 300 }), 6_000, "end of the day: the full guard");
+  // 2026-03-08 is a 23-hour PDT spring-forward day (08:00Z → 07:00Z).
+  const spring = video.youtubeQuotaDayBounds(new Date("2026-03-08T12:00:00Z"));
+  assert.equal(spring.end - spring.start, 23 * 3_600_000);
+  assert.equal(video.youtubePaceAllowance({ now: new Date("2026-03-08T08:00:00Z"), guard: 2_300, burst: 0 }), 0);
+  assert.equal(video.youtubePaceAllowance({ now: new Date("2026-03-08T19:30:00Z"), guard: 2_300, burst: 0 }), 1_150, "halfway through a 23-hour day");
+  // 2026-11-01 is a 25-hour fall-back day (07:00Z → 08:00Z).
+  const fall = video.youtubeQuotaDayBounds(new Date("2026-11-01T12:00:00Z"));
+  assert.equal(fall.end - fall.start, 25 * 3_600_000);
+  assert.equal(video.youtubePaceAllowance({ now: new Date("2026-11-01T19:30:00Z"), guard: 2_500, burst: 0 }), 1_250, "halfway through a 25-hour day");
+});
+
+await t("a new quota day resets stored units and the pace allowance to the burst", async () => {
+  const st = memStore({ [video.YOUTUBE_UNITS_STATE_KEY]: { day: "2026-11-27", units: 5_900, search: 5_900, list: 0 } });
+  const before = new Date("2026-11-28T07:59:00Z");
+  const after = new Date("2026-11-28T08:00:00Z");
+  assert.equal((await video.readYoutubeUnits(st, before)).units, 5_900);
+  assert.equal((await video.readYoutubeUnits(st, after)).units, 0, "a new quota day starts at 0");
+  assert.equal(video.youtubePaceAllowance({ now: before, guard: 6_000, burst: 300 }), 6_000);
+  assert.equal(video.youtubePaceAllowance({ now: after, guard: 6_000, burst: 300 }), 300, "the new day starts at the burst");
+});
+
+await t("pacing skips C-SPAN searches ahead of the day's schedule; list calls still run", async () => {
+  const calls = []; const logs = [];
+  // 3 hours into the Pacific day: 6_000 * 3/24 + 300 = 1_050 allowed.
+  const now = new Date("2026-11-27T11:00:00Z");
+  const meter = video.createYoutubeMeter({ dayUnits: 1_050, day: "2026-11-27", now });
+  assert.equal(meter.paceAllowance(), 1_050);
+  const out = await video.discoverVideoSpeech({
+    politicians: ["massie"], fresh: { frontier: {}, seen: {} }, fetch: MASSIE_FETCH(calls),
+    state: { last: {} }, youtubeKey: "k", govinfoKey: "", mergeFrontier: freshLib.mergeFrontier,
+    youtubeMeter: meter, now: () => now, log: (l) => logs.push(l),
+  });
+  assert.ok(!calls.some((c) => c.includes("/youtube/v3/search")), "no search request sent");
+  assert.ok(calls.some((c) => c.includes("/youtube/v3/playlistItems")));
+  assert.equal(out.youtube_api.search, 0); assert.equal(out.youtube_api.search_skipped_pace, 1);
+  assert.ok(logs.some((l) => /SKIP massie YouTube C-SPAN search .* YouTube API pacing/.test(l)));
+  assert.ok(!logs.some((l) => /daily YouTube API guard/.test(l)), "pacing is not logged as the daily cap");
+  assert.match(video.youtubeUnitsLine(meter), /1 C-SPAN search\(es\) skipped by pacing \(spread over the quota day\)/);
+});
+
+await t("the burst lets a few searches run at the start of the quota day", async () => {
+  const now = new Date("2026-11-27T08:00:00Z"); // midnight Pacific
+  const meter = video.createYoutubeMeter({ dayUnits: 0, day: "2026-11-27", now });
+  assert.equal(meter.paceAllowance(), 300);
+  assert.equal(meter.canSearch(), true);
+  meter.charge("search"); meter.charge("search"); meter.charge("search");
+  assert.equal(meter.canSearch(), false, "the burst is 3 searches; a fourth waits");
+  assert.equal(meter.searchBlock().kind, "pace");
+});
+
+await t("a single run cannot spend more than the per-run search cap, even when the pace still has room", () => {
+  // Midday: 3_300 allowed, 0 used, so the leftover is far larger than 3 searches.
+  const now = new Date("2026-11-27T20:00:00Z");
+  const meter = video.createYoutubeMeter({ dayUnits: 0, day: "2026-11-27", now });
+  let sent = 0;
+  while (meter.canSearch()) { meter.charge("search"); sent++; }
+  assert.equal(sent, video.YOUTUBE_SEARCH_MAX_PER_RUN);
+  assert.equal(meter.searchBlock().kind, "pace");
+  assert.match(meter.searchBlock().message, /this run already sent 3 search\(es\)/);
+});
+
+await t("overlapping runs starting from the same snapshot cannot burn the rest of the day's budget", () => {
+  const now = new Date("2026-11-27T20:00:00Z"); // 3_300 allowed
+  const start = (extra = 0) => {
+    const meter = video.createYoutubeMeter({ dayUnits: 1_000, day: "2026-11-27", now });
+    let sent = 0;
+    while (meter.canSearch()) { meter.charge("search"); sent++; }
+    return { sent, day_units: meter.day_units + extra };
+  };
+  const a = start(), b = start();
+  assert.equal(a.sent, 3); assert.equal(b.sent, 3);
+  assert.equal(a.sent * 2 * video.YOUTUBE_UNIT_COST.search, 600, "combined overshoot is 6 searches, not the leftover 2,300");
+  assert.ok(1_000 + 600 < 3_300, "even two overlapping runs stay inside the midday pace window plus the cap");
+});
+
+await t("the last 400 units of the daily guard are held for high-value member searches", async () => {
+  const now = new Date("2026-11-28T07:00:00Z"); // late in the Pacific day; pace ≈ full guard
+  const general = video.createYoutubeMeter({ dayUnits: 5_650, day: "2026-11-27", now });
+  assert.equal(general.canSearch({ priority: false }), false);
+  assert.equal(general.searchBlock({ priority: false }).kind, "reserve");
+  assert.equal(general.canSearch({ priority: true }), true, "a tier-1 / tier-2 search may use the reserve");
+  const calls = []; const logs = [];
+  const meter = video.createYoutubeMeter({ dayUnits: 5_650, day: "2026-11-27", now });
+  const configs = {
+    pat_doe: { name: "Pat Doe", default_topic: "cost_living", youtube_channels: [], search_channels: [{ channel_id: "UCb--64Gl51jIEVE-GLDAVTg", label: "C-SPAN", query: "Pat Doe", title_must: /\bdoe\b/i }], govinfo: { collections: [] } },
+  };
+  await video.discoverVideoSpeech({
+    politicians: ["pat_doe"], configs, fresh: { frontier: {}, seen: {} }, fetch: MASSIE_FETCH(calls),
+    state: { last: {} }, youtubeKey: "k", govinfoKey: "", mergeFrontier: freshLib.mergeFrontier,
+    youtubeMeter: meter, now: () => now, log: (l) => logs.push(l),
+  });
+  assert.ok(!calls.some((c) => c.includes("/youtube/v3/search")));
+  assert.ok(logs.some((l) => /SKIP pat_doe YouTube C-SPAN search .* YouTube API reserve/.test(l)));
+  const priCalls = [];
+  const pri = video.createYoutubeMeter({ dayUnits: 5_650, day: "2026-11-27", now });
+  await video.discoverVideoSpeech({
+    politicians: ["massie"], fresh: { frontier: {}, seen: {} }, fetch: MASSIE_FETCH(priCalls),
+    state: { last: {} }, youtubeKey: "k", govinfoKey: "", mergeFrontier: freshLib.mergeFrontier,
+    youtubeMeter: pri, searchPriority: new Set(["massie"]), now: () => now, log: () => {},
+  });
+  assert.ok(priCalls.some((c) => c.includes("/youtube/v3/search")), "priority search is sent");
+  assert.equal(pri.search_calls, 1);
 });
 
 await t("every ingest run logs one youtube-api line and stores the day's total", async () => {
