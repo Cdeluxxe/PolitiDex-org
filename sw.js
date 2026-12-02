@@ -12680,7 +12680,16 @@
 //   gate. first-visit-coach.js is precached and changed, so the shell moves;
 //   the precache list is unchanged.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v620';
+// v621 - ONE PROFILE CARD, AND AN EYE ON THE RECORD. In the welcome popup,
+//   "Join the people" trades its two example profiles for one larger
+//   placeholder "Your profile" card (blank avatar, "Your name, your stances",
+//   one supporting line). "Explore the record" gains a faint all-seeing eye
+//   behind its text and a magnifier that slowly searches (off under reduced
+//   motion). District Voice and the other sections are unchanged; no route or
+//   gate. first-visit-coach.js is precached and changed, so the shell moves;
+//   the precache list is unchanged.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v621';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
