@@ -13,12 +13,11 @@
      District Voice      the rooms for your seats, and the Community Exchange
    plus "Got it", "Not now" and a close (×).
 
-   WHEN IT APPEARS. Only for a first visit: no saved location
-   (window._hasUserLocation, voter-hub-location.js's own answer — this file
-   never parses the location record) and no coach flag. It waits DELAY_MS after
-   the document is parsed so the reader sees the hero first, and it checks both
-   conditions again when the timer fires: a reader who set a location in those
-   seconds is not asked to set one. If another dialog is visibly open (the
+   WHEN IT APPEARS. Up to MAX_SHOWS (5) times, once per visit, until the
+   reader picks "Don't show this again". A visit is one browser session
+   (SESSION_KEY in sessionStorage), so moving between pages in one sitting
+   never brings it back. It waits DELAY_MS after the document is parsed so the
+   reader sees the hero first, and checks the gate again when the timer fires. If another dialog is visibly open (the
    location picker, a person file), it waits behind it for up to MAX_WAIT_MS
    and then shows anyway. It runs on the homepage, /voice and /find. Every
    decision is logged to the console under [PolitiDex coach], and
@@ -30,8 +29,10 @@
    closes. Escape anywhere on the page closes it, and so do "Not now", ×, and a
    click on the backdrop.
 
-   WHAT IT WRITES. One key, KEY below, set when the popup closes for any
-   reason — and after that it never shows again. It is not a location key and
+   WHAT IT WRITES. One key, KEY below: how many times the welcome has shown,
+   how it was last closed, and whether the reader asked never to see it
+   again. "Got it", "Not now", × and the backdrop close it for this visit
+   only; "Don't show this again" closes it for good. It is not a location key and
    it is not in any synced collection. It does not open the account sheet,
    write a residency row, or touch a location key or a stance store. Its one
    door is the finder that already exists.
@@ -41,7 +42,11 @@
    look), under its own pdxfc- prefix because Tailwind is absent from /voice
    and /find. ONLY the District Voice section (and the path's District Voice
    step, "rooms") keeps the deep-forest ground and ballot gold of the
-   homepage's District Voice card (.pdxhv-* in index.html). No new fonts or
+   homepage's District Voice card (.pdxhv-* in index.html). Since v620 the
+   welcome opens on the site's full wordmark, and the other three sections
+   each carry one accent on that navy — gold (Join the people), steel blue
+   (Ballot and location), the wordmark's red (Explore the record) — as a left
+   rule, an icon tile shape and a faint tint. No new fonts or
    dependencies: emoji icons in gold rings, small example profile cards on
    "Join the people", an inline map-and-pin graphic on "Ballot and location",
    and soft motion that prefers-reduced-motion turns off.
@@ -81,8 +86,10 @@
   'use strict';
   if (window.PDXCoach) return;
 
-  var BUILD = 'v619';                  // logged, so DevTools shows which copy is running
-  var KEY = 'pdx_coach_seen';          // localStorage: set once, when the popup closes
+  var BUILD = 'v620';                  // logged, so DevTools shows which copy is running
+  var KEY = 'pdx_coach_seen';          // localStorage: { v:3, shows, never } — the welcome's count
+  var MAX_SHOWS = 5;                   // the welcome shows at most this many visits
+  var SESSION_KEY = 'pdx_coach_visit'; // sessionStorage: the welcome already showed this visit
   var DELAY_MS = 9000;                 // after the page is parsed, so the hero is seen first
   var RETRY_MS = 2000;                 // another dialog is open: look again this soon
   var MAX_WAIT_MS = 30000;             // ...for at most this long, then show anyway
@@ -122,16 +129,45 @@
   function fn(v) { return typeof v === 'function'; }
 
   // ── State ─────────────────────────────────────────────────────────────────
-  function seen() {
-    try { return !!window.localStorage.getItem(KEY); } catch (e) { return false; }
+  // The welcome's record. An older flag (v2, written when it closed once and
+  // for good) counts as one show, so those readers see it up to four more
+  // times unless they choose "Don't show this again".
+  function readState() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(KEY); } catch (e) { raw = null; }
+    if (!raw) return { v: 3, shows: 0, never: false };
+    var o = null;
+    try { o = JSON.parse(raw); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object' || o.v !== 3) return { v: 3, shows: 1, never: false };
+    return { v: 3, shows: Math.max(0, parseInt(o.shows, 10) || 0), never: !!o.never, via: o.via, at: o.at };
+  }
+  function writeState(st) {
+    try { window.localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  function shows() { return readState().shows; }
+  function never() { return readState().never; }
+  // "Seen" now means done for good: never again, or every show used up.
+  function seen() { var st = readState(); return st.never || st.shows >= MAX_SHOWS; }
+  function shownThisVisit() {
+    try { return !!window.sessionStorage.getItem(SESSION_KEY); } catch (e) { return false; }
+  }
+  function countShow() {
+    var st = readState();
+    st.shows += 1; st.at = Date.now();
+    writeState(st);
+    try { window.sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
   }
   function setSeen(via) {
-    try { window.localStorage.setItem(KEY, JSON.stringify({ v: 2, via: via, at: Date.now() })); } catch (e) {}
+    var st = readState();
+    st.via = via; st.at = Date.now();
+    if (via === 'never') st.never = true;
+    writeState(st);
+    try { window.sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
   }
   function located() {
     try { return !!window._hasUserLocation; } catch (e) { return false; }
   }
-  function shouldShow() { return !seen() && !located(); }
+  function shouldShow() { return !seen() && !shownThisVisit(); }
 
   // ── The guided path's step, for this visit only ──────────────────────────
   // { step: 'loc' | 'see' | 'rooms' | 'stance' | 'ballot' | 'align' } while
@@ -187,8 +223,10 @@
     return '/my-stances?add=1&next=%2Fvoice';
   }
   function whyNot() {
-    if (seen()) return 'pdx_coach_seen is set (the popup was already closed once)';
-    if (located()) return 'a location is saved (window._hasUserLocation is true)';
+    var st = readState();
+    if (st.never) return 'pdx_coach_seen says never (the reader chose "Don\u2019t show this again")';
+    if (st.shows >= MAX_SHOWS) return 'pdx_coach_seen is set (the popup has shown ' + st.shows + ' of ' + MAX_SHOWS + ' times)';
+    if (shownThisVisit()) return 'the popup already showed this visit';
     return '';
   }
 
@@ -315,6 +353,8 @@
       '<path d="M118 50C118 50 106 37 106 29A12 12 0 0 1 130 29C130 37 118 50 118 50Z" fill="#f5c842" stroke="#0a0f1e" stroke-width="1.5"/>' +
       '<circle cx="118" cy="29" r="4.2" fill="#0a0f1e"/>' +
     '</svg>';
+  // The site's own full wordmark, the one the header and footer carry.
+  var LOGO = '/assets/politidex-wordmark-360.png';
   var WHO_LINE = 'Know who represents you: one location lists every seat that answers to you.';
 
   function html() {
@@ -322,7 +362,7 @@
         '<button type="button" class="pdxfc-x" data-pdxfc-act="skip" aria-label="Close">×</button>' +
         '<div class="pdxfc-top">' +
           '<div class="pdxfc-hello">' +
-            '<p class="pdxfc-kick">Welcome to PolitiDex</p>' +
+            '<img class="pdxfc-logo" src="' + LOGO + '" alt="PolitiDex — Bound by Truth" width="360" height="197" decoding="async" />' +
             '<h2 class="pdxfc-title" id="' + TITLE_ID + '" tabindex="-1">Pick a place to start</h2>' +
           '</div>' +
           '<section class="pdxfc-zone pdxfc-join" data-pdxfc-zone="join" aria-label="' + esc(ZONES.join.title) + '">' +
@@ -352,6 +392,7 @@
         '<div class="pdxfc-acts">' +
           '<button type="button" class="pdxfc-next" data-pdxfc-act="finish">Got it</button>' +
           '<button type="button" class="pdxfc-skip" data-pdxfc-act="skip">Not now</button>' +
+          '<button type="button" class="pdxfc-skip pdxfc-never" data-pdxfc-act="never">Don’t show this again</button>' +
         '</div>' +
       '</div>';
   }
@@ -506,6 +547,24 @@
     '.pdxfc-zone[data-pdxfc-zone="voice"] .pdxfc-jump:hover,.pdxfc-zone[data-pdxfc-zone="voice"] .pdxfc-jump:focus-visible{border-color:rgba(245,200,66,0.95);background:rgba(245,200,66,0.12);}',
     '.pdxfc-zone[data-pdxfc-zone="voice"] .pdxfc-jump:focus-visible{outline-color:#fff7dc;}',
     '.pdxfc-gate .pdxfc-acts{justify-content:flex-end;padding-top:0.85rem;border-top:1px solid rgba(255,255,255,0.08);}',
+    '.pdxfc-gate .pdxfc-never{margin-right:auto;order:-1;padding-left:0;color:#9fb4d4;}',
+    // THE LOGO. The site's full wordmark heads the welcome, the title under it.
+    '.pdxfc-logo{display:block;width:auto;height:clamp(3.6rem,11vw,4.6rem);margin:-0.2rem 0 0.35rem;}',
+    // EACH SECTION ITS OWN ACCENT, all on the site's navy: a colored left
+    // rule, a matching icon tile and a faint tint of the same color.
+    //   join    gold, the site's lead accent (square tile)
+    //   ballot  steel blue, the color of the map (rounded tile)
+    //   record  the wordmark's red (round tile)
+    '.pdxfc-zone[data-pdxfc-zone="join"]{background:linear-gradient(90deg,rgba(245,200,66,0.08),rgba(10,15,30,0.7) 45%);}',
+    '.pdxfc-zone[data-pdxfc-zone="join"] .pdxfc-ico{border-radius:0.35rem;border-color:rgba(245,200,66,0.7);background:rgba(245,200,66,0.16);}',
+    '.pdxfc-zone[data-pdxfc-zone="ballot"]{border-color:rgba(125,211,252,0.28);box-shadow:inset 3px 0 0 #7dd3fc;background:linear-gradient(180deg,rgba(56,120,190,0.14),rgba(10,15,30,0.72) 60%);}',
+    '.pdxfc-zone[data-pdxfc-zone="ballot"]:hover,.pdxfc-zone[data-pdxfc-zone="ballot"]:focus-within{border-color:rgba(125,211,252,0.6);}',
+    '.pdxfc-zone[data-pdxfc-zone="ballot"] .pdxfc-ico{border-radius:0.6rem;border-color:rgba(125,211,252,0.55);background:rgba(125,211,252,0.12);}',
+    '.pdxfc-zone[data-pdxfc-zone="ballot"] .pdxfc-zt{color:#bfe6fb;}',
+    '.pdxfc-zone[data-pdxfc-zone="record"]{border-color:rgba(239,68,68,0.28);box-shadow:inset 3px 0 0 #ef4444;background:linear-gradient(180deg,rgba(185,28,28,0.12),rgba(10,15,30,0.72) 60%);}',
+    '.pdxfc-zone[data-pdxfc-zone="record"]:hover,.pdxfc-zone[data-pdxfc-zone="record"]:focus-within{border-color:rgba(239,68,68,0.6);}',
+    '.pdxfc-zone[data-pdxfc-zone="record"] .pdxfc-ico{border-radius:999px;border-color:rgba(239,68,68,0.55);background:rgba(239,68,68,0.12);}',
+    '.pdxfc-zone[data-pdxfc-zone="record"] .pdxfc-zt{color:#fecaca;}',
     '@keyframes pdxfc-rise{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}',
     '@keyframes pdxfc-glow{0%,100%{box-shadow:inset 3px 0 0 #f5c842;}50%{box-shadow:inset 3px 0 0 #f5c842,0 0 18px rgba(245,200,66,0.22);}}',
     '@media (max-width:560px){.pdxfc-join-b{grid-template-columns:1fr;gap:0.7rem;}.pdxfc-pcs{grid-template-columns:repeat(3,minmax(0,1fr));}.pdxfc-pc{flex-direction:column;text-align:center;gap:0.3rem;padding:0.5rem 0.35rem;}.pdxfc-pc-tx{align-items:center;}.pdxfc-pc-o{white-space:normal;}}',
@@ -582,7 +641,8 @@
       return;
     }
     if (act) {
-      close(act.getAttribute('data-pdxfc-act') === 'finish' ? 'done' : 'skip');
+      var a = act.getAttribute('data-pdxfc-act');
+      close(a === 'finish' ? 'done' : a === 'never' ? 'never' : 'skip');
       return;
     }
     // The gateway's other jumps (profile, ballot, bills, stances, community):
@@ -696,6 +756,7 @@
     root.setAttribute('aria-labelledby', TITLE_ID);
     root.innerHTML = dock ? stepHtml(step) : html();
     current = step || 'loc';
+    if (!step) countShow();              // only the welcome on its own counts toward MAX_SHOWS
     root.addEventListener('click', onClick);
     document.addEventListener('keydown', onKey);
     try { returnFocus = document.activeElement || null; } catch (e) { returnFocus = null; }
@@ -735,7 +796,7 @@
         return;
       }
       if (blocker) log('showing anyway: ' + blocker + ' has been open for ' + (MAX_WAIT_MS / 1000) + 's.');
-      if (open(want)) log(want ? 'showing path step: ' + want + '.' : 'showing.');
+      if (open(want)) log(want ? 'showing path step: ' + want + '.' : 'showing (' + shows() + ' of ' + MAX_SHOWS + ').');
       else log('could not open: ' + (whyNot() || (root ? 'already open' : 'no <body>')) + '.');
     }, delay);
   }
@@ -791,15 +852,19 @@
     if (pathOff()) { log('skipped: the guided path was ended this visit.'); return; }
     var why = whyNot();
     if (why) { log('skipped: ' + why + '.'); return; }
-    log('first visit: showing in ' + (DELAY_MS / 1000) + 's unless a location is saved first.');
+    log('welcome: showing in ' + (DELAY_MS / 1000) + 's (shown ' + shows() + ' of ' + MAX_SHOWS + ' times so far).');
     schedule(DELAY_MS, 0, '');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  // Dismissed in another tab: close here too, without writing again.
+  // "Don't show this again" in another tab: close here too, without writing
+  // again. A plain show or close elsewhere only moves the count.
   window.addEventListener('storage', function (e) {
     if (!e || e.key !== KEY || !e.newValue) return;
+    var nv = null;
+    try { nv = JSON.parse(e.newValue); } catch (err) { nv = null; }
+    if (!nv || !nv.never) return;
     if (current && current !== 'loc') return;   // a path step was asked for here; leave it
     remove();
   });
@@ -807,6 +872,8 @@
   window.PDXCoach = {
     BUILD: BUILD,
     KEY: KEY,
+    MAX_SHOWS: MAX_SHOWS,
+    SESSION_KEY: SESSION_KEY,
     DELAY_MS: DELAY_MS,
     ZONES: ZONES,
     ZONE_ORDER: ZONE_ORDER,
@@ -822,6 +889,8 @@
     step: function () { return current; },
     pathStep: pathStep,
     seen: seen,
+    shows: shows,
+    never: never,
     // Test/debug seams.
     _html: html,
     _stepHtml: stepHtml,
@@ -834,7 +903,8 @@
     reset: function () {
       try { window.localStorage.removeItem(KEY); } catch (e) {}
       try { window.sessionStorage.removeItem(PATH_KEY); } catch (e) {}
-      log('reset: pdx_coach_seen and the guided path cleared.');
+      try { window.sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+      log('reset: pdx_coach_seen, this visit\u2019s flag and the guided path cleared.');
       boot();
     }
   };
