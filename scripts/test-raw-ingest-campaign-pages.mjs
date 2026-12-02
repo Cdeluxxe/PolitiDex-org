@@ -270,6 +270,69 @@ await t('an unreadable ledger never marks the replay done', async () => {
   assert.ok(!('unreadable' in st.data.get(cp.CAMPAIGN_PAGES_LEDGER_KEY)));
 });
 
+console.log('campaign pages lane — sort performance');
+await t('no-prior people still go first, and the comparator order is unchanged', async () => {
+  const doc = { politicians: {
+    zed_z: { name: 'Zed', urls: [page('https://zed.test/')], first_person: [{ url: 'https://zed.test/press', source_type: 'press release', first_person_kind: 'press_release' }] },
+    amy_a: { name: 'Amy', urls: [page('https://amy.test/')], first_person: [{ url: 'https://amy.test/press', source_type: 'press release', first_person_kind: 'press_release' }] },
+    bob_b: { name: 'Bob', urls: [page('https://bob.test/')] },
+    cathy_c: { name: 'Cathy', urls: [page('https://cathy.test/')] },
+  } };
+  const counts = { 'bob_b|cost_living': { strong: 1, weak: 0, mention: 0 } };
+  const ledger = cp.normaliseLedger({ pids: { cathy_c: { topics: { cost_living: { url: 'https://cathy.test/', at: '2026-11-30T00:00:00Z' } }, raw_topics: [] } } });
+  const sel = await cp.selectCampaignPages({ doc, counts, ledger, slots: 50, now: NOW, log: () => {} });
+  const noPriorOf = (pid) => pid === 'amy_a' || pid === 'zed_z';
+  const expected = cp.campaignPageCandidates(doc).filter((c) => !(c.politician_id === 'cathy_c' && c.topic === 'cost_living' && !c.first_person))
+    .sort((a, b) => (noPriorOf(b.politician_id) - noPriorOf(a.politician_id)) || a.politician_id.localeCompare(b.politician_id) || (!!a.first_person - !!b.first_person) || cp.CAMPAIGN_PAGES_TOPICS.indexOf(a.topic) - cp.CAMPAIGN_PAGES_TOPICS.indexOf(b.topic));
+  // Distinct URLs in that order (two topics on one URL share a slot / one pick group).
+  assert.deepEqual(sel.picks.map((p) => [p.politician_id, p.topic, !!p.first_person, !!p.no_prior_record]),
+    expected.map((c) => [c.politician_id, c.topic, !!c.first_person, noPriorOf(c.politician_id)]),
+    'picks stay in no-prior first, then id, then campaign page before first-person, then topic order');
+  assert.equal(sel.picks[0].politician_id, 'amy_a');
+  assert.ok(sel.picks[0].no_prior_record && !sel.picks[0].first_person);
+});
+await t('a large counts map and ~150 politicians finish well under a second', async () => {
+  const counts = {};
+  let n = 0;
+  const topics = ['cost_living', 'healthcare_costs', 'housing', 'gun_safety', 'immigration', 'education', 'environment'];
+  for (let i = 0; n < 10457; i++) {
+    const pid = `pol_${String(i).padStart(4, '0')}`;
+    for (const t of topics) {
+      if (n >= 10457) break;
+      counts[`${pid}|${t}`] = { strong: n % 5 === 0 ? 1 : 0, weak: n % 3 === 0 ? 1 : 0, mention: 0 };
+      n++;
+    }
+  }
+  const politicians = {};
+  for (let i = 0; i < 152; i++) {
+    const pid = i < 80 ? `pol_${String(i).padStart(4, '0')}` : `new_${String(i).padStart(4, '0')}`;
+    politicians[pid] = {
+      name: `Person ${i}`,
+      urls: [page(`https://example-${i}.test/`)],
+      first_person: [
+        { url: `https://example-${i}.test/press`, source_type: 'press release', first_person_kind: 'press_release' },
+        { url: `https://legislature.example/${i}`, source_type: 'official site', first_person_kind: 'official_site' },
+      ],
+    };
+  }
+  const t0 = Date.now();
+  const sel = await cp.selectCampaignPages({ doc: { politicians }, counts, slots: 6, now: NOW, log: () => {} });
+  const ms = Date.now() - t0;
+  assert.ok(ms < 1000, `selectCampaignPages took ${ms}ms with 10,457 counts and 152 politicians`);
+  assert.equal(sel.tally.politicians, 152);
+  assert.ok(sel.tally.candidates >= 152 * 2);
+  assert.ok(sel.picks.length > 0 && sel.picks.every((p) => p.no_prior_record), 'the first slots still go to people with no Locker evidence');
+});
+await t('a hung raw-store list times out and selection continues', async () => {
+  const raw = { async list() { return new Promise(() => {}); } };
+  const t0 = Date.now();
+  const sel = await cp.selectCampaignPages({ doc: DOC, rawStore: raw, slots: 4, now: NOW, log: () => {}, rawCheckTimeoutMs: 40 });
+  const ms = Date.now() - t0;
+  assert.ok(ms < 1000, `hung list blocked selection for ${ms}ms`);
+  assert.ok(sel.tally.check_errors >= 1, 'the timed-out check is counted as an error');
+  assert.ok(sel.picks.length > 0, 'picks are still returned');
+});
+
 console.log('campaign pages lane — thresholds unchanged');
 await t('strong / weak thresholds and the promotion gate are unchanged', async () => {
   const lk = await import(pathToFileURL(path.join(root, 'netlify/lib/evidence-locker-core.mjs')).href);
