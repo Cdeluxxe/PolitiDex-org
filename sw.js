@@ -12670,7 +12670,17 @@
 //   route or gate. first-visit-coach.js is precached and changed, so the
 //   shell moves; the precache list is unchanged.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v619';
+// v620 - THE WELCOME COMES BACK, A FEW TIMES. The welcome popup opens with
+//   the PolitiDex wordmark above "Pick a place to start", and its sections
+//   each carry their own accent on the site's navy (gold for Join the people,
+//   steel blue for Ballot and location, the wordmark's red for Explore the
+//   record); District Voice keeps its forest green and gold. It now shows up
+//   to five visits, once per visit, and a "Don't show this again" control
+//   closes it for good at any time. Same links, same controls, no route or
+//   gate. first-visit-coach.js is precached and changed, so the shell moves;
+//   the precache list is unchanged.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v620';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

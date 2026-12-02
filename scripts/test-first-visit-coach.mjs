@@ -198,24 +198,32 @@ section("1 · it appears only for a first visit, and only after the delay");
   }
 }
 {
+  // Since v620 the welcome is not first-visit-only: a saved location does not
+  // hold it back.
   const v = visit({ located: true });
-  v.tick(60000);
-  ok(!v.popup(), "a reader with a saved location was shown the popup");
-  eq(v.C.shouldShow(), false, "shouldShow() with a saved location");
+  v.tick(v.C.DELAY_MS);
+  ok(!!v.popup(), "a reader with a saved location was not shown the welcome");
 }
 {
-  // A location set during the delay cancels the popup.
-  const v = visit();
-  v.tick(3000);
-  v.win._hasUserLocation = true;
-  v.tick(60000);
-  ok(!v.popup(), "the popup opened for a reader who set a location during the delay");
-}
-{
-  const local = memStore({ pdx_coach_seen: '{"v":2,"via":"skip"}' });
+  const local = memStore({ pdx_coach_seen: '{"v":3,"shows":1,"never":true}' });
   const v = visit({ local });
   v.tick(60000);
-  ok(!v.popup(), "a reader who already dismissed the popup was shown it again");
+  ok(!v.popup(), "a reader who chose Don't show this again was shown it again");
+  eq(v.C.shouldShow(), false, "shouldShow() after Don't show this again");
+}
+{
+  const local = memStore({ pdx_coach_seen: '{"v":3,"shows":5,"never":false}' });
+  const v = visit({ local });
+  v.tick(60000);
+  ok(!v.popup(), "a reader who has seen it 5 times was shown it again");
+}
+{
+  // An old v2 flag (closed once, for good, before v620) counts as one show.
+  const local = memStore({ pdx_coach_seen: '{"v":2,"via":"skip"}' });
+  const v = visit({ local });
+  eq(v.C.shows(), 1, "an old v2 flag did not count as one show");
+  v.tick(v.C.DELAY_MS);
+  ok(!!v.popup(), "a reader with an old v2 flag was not shown it again");
 }
 {
   // Closed dialogs that are still laid out (off-screen, opacity 0, visibility
@@ -257,12 +265,12 @@ section("1 · it appears only for a first visit, and only after the delay");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("1b · clearing both keys and reloading always shows it, and the console says why");
+section("1b · clearing the flag and reloading always shows it, and the console says why");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const LOC = JSON.stringify({ state: "Ohio", city: "Columbus", src: "set" });
-  // A returning reader: the popup was closed once, and a location is saved.
-  const local = memStore({ pdx_coach_seen: '{"v":2,"via":"skip"}', politidex_voter_location: LOC });
+  // A returning reader who used up every show, with a location saved.
+  const local = memStore({ pdx_coach_seen: '{"v":3,"shows":5}', politidex_voter_location: LOC });
   for (const page of ["home", "voice", "find"]) {
     const v = visit({ page, local });
     v.tick(60000);
@@ -270,26 +278,24 @@ section("1b · clearing both keys and reloading always shows it, and the console
     ok(v.logs.some((l) => /^\[PolitiDex coach v\d+\] skipped: pdx_coach_seen is set/.test(l)),
       `${page}: no console line says it skipped because pdx_coach_seen is set`);
   }
-  // Only the flag cleared: the location still holds it back, and says so.
-  local.removeItem("pdx_coach_seen");
+  // A reader who asked never to see it: the console says so.
   {
-    const v = visit({ local });
+    const v = visit({ local: memStore({ pdx_coach_seen: '{"v":3,"shows":2,"never":true}' }) });
     v.tick(60000);
-    ok(!v.popup(), "a reader with a saved location was shown the popup after clearing only the flag");
-    ok(v.logs.some((l) => /skipped: a location is saved/.test(l)), "no console line says it skipped for a saved location");
+    ok(v.logs.some((l) => /skipped: pdx_coach_seen says never/.test(l)), "no console line says it skipped for Don't show this again");
   }
-  // Both cleared, hard refresh: every page shows it after the delay.
-  local.removeItem("politidex_voter_location");
+  // Flag cleared, hard refresh: every page shows it after the delay.
   for (const page of ["home", "voice", "find"]) {
     for (const readyState of ["loading", "interactive", "complete"]) {
+      const local = memStore({ politidex_voter_location: LOC });
       const v = visit({ page, local, readyState });
       if (readyState === "loading") v.fire("DOMContentLoaded");
       v.tick(v.C.DELAY_MS - 1);
       ok(!v.popup(), `${page}/${readyState}: the popup opened before the delay`);
       v.tick(1);
       ok(!!v.popup(), `${page}/${readyState}: both keys cleared — the popup did not open after the delay`);
-      ok(v.logs.some((l) => /first visit: showing in 9s/.test(l)), `${page}/${readyState}: no console line for the scheduled show`);
-      ok(v.logs.some((l) => /\] showing\.$/.test(l)), `${page}/${readyState}: no console line when it showed`);
+      ok(v.logs.some((l) => /welcome: showing in 9s/.test(l)), `${page}/${readyState}: no console line for the scheduled show`);
+      ok(v.logs.some((l) => /\] showing \(1 of 5\)\.$/.test(l)), `${page}/${readyState}: no console line when it showed`);
     }
   }
   // The flag key is still the only one the popup knows; it never clears the location.
@@ -309,7 +315,7 @@ section("1b · clearing both keys and reloading always shows it, and the console
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("2 · every way out sets the flag, and it never comes back");
+section("2 · every way out sets the flag; it comes back on later visits, up to 5, unless told never");
 // ═════════════════════════════════════════════════════════════════════════════
 for (const [label, run] of [
   ["Not now", (v) => click(v, "data-pdxfc-act", "skip")],
@@ -318,8 +324,8 @@ for (const [label, run] of [
   ["the backdrop", (v) => { const p = v.popup(); for (const f of p.listeners.click) f({ target: p }); }],
   ["Set my location", (v) => click(v, "data-pdxfc-door", "finder")],
 ]) {
-  const local = memStore();
-  const v = visit({ local });
+  const local = memStore(), session = memStore();
+  const v = visit({ local, session });
   v.tick(v.C.DELAY_MS);
   ok(!!v.popup(), `${label}: the popup did not open`);
   run(v);
@@ -327,10 +333,48 @@ for (const [label, run] of [
   ok(!!local.getItem(v.C.KEY), `${label}: the flag was not written`);
   ok(v.events.some((e) => e.type === "pdx:coach-dismissed"), `${label}: no dismissal event`);
   eq((v.docListeners.keydown || []).length, 0, `${label}: the Escape listener outlived the popup`);
+  // The same visit (same session): not again on any page.
+  for (const page of ["home", "voice", "find"]) {
+    const same = visit({ page, local, session });
+    same.tick(60000);
+    // Set my location starts the guided path instead, whose own cards (step 1
+    // included, while no location is saved) carry on this visit; section 7 covers it.
+    if (label === "Set my location") continue;
+    ok(!same.popup(), `${label}: the popup reappeared on ${page} in the same visit`);
+  }
+  // A later visit: it comes back.
+  const next = visit({ local });
+  next.tick(next.C.DELAY_MS);
+  ok(!!next.popup(), `${label}: the popup did not come back on the next visit`);
+}
+{
+  // Five visits, then never again.
+  const local = memStore();
+  for (let i = 1; i <= 5; i++) {
+    const v = visit({ local });
+    v.tick(v.C.DELAY_MS);
+    ok(!!v.popup(), `visit ${i}: the welcome did not show`);
+    eq(v.C.shows(), i, `visit ${i}: the show count`);
+    click(v, "data-pdxfc-act", "skip");
+  }
+  const sixth = visit({ local });
+  sixth.tick(60000);
+  ok(!sixth.popup(), "the welcome showed a sixth time");
+}
+{
+  // Don't show this again: on the very first show, it closes for good.
+  const local = memStore();
+  const v = visit({ local });
+  v.tick(v.C.DELAY_MS);
+  has(v.C._html(), 'data-pdxfc-act="never">Don’t show this again<', "there is no Don't show this again");
+  click(v, "data-pdxfc-act", "never");
+  ok(!v.popup(), "Don't show this again did not close the popup");
+  eq(v.C.never(), true, "Don't show this again was not recorded");
+  ok(v.events.some((e) => e.type === "pdx:coach-dismissed" && e.detail && e.detail.via === "never"), "no never dismissal event");
   for (const page of ["home", "voice", "find"]) {
     const next = visit({ page, local });
     next.tick(60000);
-    ok(!next.popup(), `${label}: the popup reappeared on the next ${page} visit`);
+    ok(!next.popup(), `Don't show this again: the popup reappeared on a later ${page} visit`);
   }
 }
 {
@@ -416,8 +460,12 @@ section("4 · plain copy, no equity or membership language, no trap");
     ok(!re.test(copy), `the popup's copy carries "${word}"`);
     ok(!re.test(code), `first-visit-coach.js carries "${word}" outside a comment`);
   }
-  // Short: the whole gateway, titles and buttons included, under 100 words.
-  ok(copy.replace(/\s+/g, " ").trim().split(" ").length <= 100, "the popup is not short");
+  // Short: the whole gateway, titles and buttons included, under 120 words —
+  // not counting the decorative example profile cards (v619). v619's map line
+  // and v620's "Don't show this again" took it past the old 100.
+  const prose = v.C._html().replace(/<ul class="pdxfc-pcs"[\s\S]*?<\/ul>/, " ").replace(/<[^>]*>/g, " ");
+  const words = prose.replace(/\s+/g, " ").trim().split(" ").length;
+  ok(words <= 120, `the popup is not short (${words} words)`);
   // No trap: no inert page, no aria-modal claim that hides the page, no scroll
   // lock on <body>/<html>, and no Tab interception.
   no(code, "setAttribute('aria-modal'", "the popup marks itself aria-modal, which hides the page from assistive tech");
@@ -489,7 +537,8 @@ section("5 · it writes only its own flag and touches no other door");
   click(v, "data-pdxfc-act", "finish");
   ok(local.writes.length > 0 && local.writes.every((k) => k === "pdx_coach_seen"), `localStorage writes: ${local.writes.join(", ")}`);
   // sessionStorage carries only the guided path's own step, for this visit.
-  ok(session.writes.every((k) => k === "pdx_path_v1"), `sessionStorage writes: ${session.writes.join(", ")}`);
+  // plus the welcome's own "already showed this visit" mark.
+  ok(session.writes.every((k) => k === "pdx_path_v1" || k === "pdx_coach_visit"), `sessionStorage writes: ${session.writes.join(", ")}`);
   const code = stripComments(SRC);
   for (const k of ["politidex_voter_location", "saveVoterLocation", "PDX_LOC_KEY", "pdx_first_run",
                    "residency", "dd_residency", "openAccount", "pdxOpenAccount", "acct-sheet", "PDXStore",
@@ -564,7 +613,9 @@ section("8 · four sections, no numbered steps, every jump goes to an existing p
     const top = h.slice(h.indexOf('class="pdxfc-top"'), h.indexOf('class="pdxfc-zones"'));
     ok(top.indexOf('data-pdxfc-zone="join"') > top.indexOf(`id="pdxfc-title"`), `${page}: Join the people is not beside the title, top right`);
     // No numbered steps: no list, no number badges, no "Step n" anywhere.
-    ok(!/<ol\b|<li\b|pdxfc-n\b|pdxfc-step\b/.test(h), `${page}: the welcome still carries numbered step markup`);
+    // (The example profile cards are a decorative list, not steps.)
+    const hNoCards = h.replace(/<ul class="pdxfc-pcs"[\s\S]*?<\/ul>/, "");
+    ok(!/<ol\b|<li\b|pdxfc-n\b|pdxfc-step\b/.test(hNoCards), `${page}: the welcome still carries numbered step markup`);
     ok(!/\bstep\s*\d|\b\d\s+of\s+\d/i.test(text), `${page}: the welcome still says a step number`);
     for (const k of v.C.ZONE_ORDER) {
       has(zoneOf(h, k), v.C.ZONES[k].title, `${page}: ${k} lost its title`);
@@ -588,11 +639,16 @@ section("8 · four sections, no numbered steps, every jump goes to an existing p
   // Within the theme: the forest ground, ballot gold and the site's fonts, and
   // no color outside the popup's existing palette.
   const css = (/var CSS = \[([\s\S]*?)\]\.join/.exec(SRC) || [, ""])[1];
-  const PALETTE = new Set(["#f5c842", "#fad96a", "#e6b800", "#0a0f1e", "#fff7dc", "#d8e8dc", "#9fb5a8"]);
+  // Site navy, steel and slate text (v619), plus the section accents (v620):
+  // steel blue for Ballot and location and the wordmark's red for Explore the record.
+  const PALETTE = new Set(["#f5c842", "#fad96a", "#e6b800", "#0a0f1e", "#fff7dc", "#d8e8dc", "#9fb5a8",
+                           "#0d1526", "#e7eefb", "#9fb4d4", "#7596c0", "#cbd5e1", "#1e2a44", "#121c33", "#e2e8f0",
+                           "#7dd3fc", "#bfe6fb", "#ef4444", "#fecaca"]);
   const hexes = [...new Set((css.match(/#[0-9a-fA-F]{6}\b/g) || []).map((x) => x.toLowerCase()))];
   ok(hexes.every((x) => PALETTE.has(x)), `the gateway brings a color outside the theme: ${hexes.filter((x) => !PALETTE.has(x)).join(", ")}`);
   const rgbas = [...new Set((css.match(/rgba\((\d+,\d+,\d+),/g) || []).map((x) => x.slice(5, -1)))];
-  const RGB = new Set(["245,200,66", "255,255,255", "10,15,30", "18,58,42", "14,30,40", "0,0,0"]);
+  const RGB = new Set(["245,200,66", "255,255,255", "10,15,30", "18,58,42", "14,30,40", "0,0,0",
+                       "117,150,192", "125,211,252", "56,120,190", "239,68,68", "185,28,28"]);
   ok(rgbas.every((x) => RGB.has(x)), `the gateway brings a tint outside the theme: ${rgbas.filter((x) => !RGB.has(x)).join(", ")}`);
   for (const f of css.match(/font:[^;]*;/g) || []) ok(/Barlow/.test(f), `a rule uses a font outside the theme: ${f}`);
   for (const rule of [".pdxfc-zone{", ".pdxfc-join{", ".pdxfc-ico{", ".pdxfc-jump{", "@keyframes pdxfc-rise", "@media (prefers-reduced-motion:reduce)"]) {
@@ -612,9 +668,9 @@ section("8 · four sections, no numbered steps, every jump goes to an existing p
     ok(!prevented && !v.popup(), `${key}: did not close and follow its link`);
     ok(!!local.getItem(v.C.KEY), `${key}: the flag was not written`);
     eq(v.C.pathStep(), "", `${key}: recorded a guided-path step`);
-    const again = visit({ local });
+    const again = visit({ local, session });
     again.tick(60000);
-    ok(!again.popup(), `${key}: the welcome came back after the jump`);
+    ok(!again.popup(), `${key}: the welcome came back in the same visit after the jump`);
   }
   // Step 1: exactly the finder door — same flag, same path step, same /find map.
   {
@@ -683,18 +739,15 @@ section("8 · four sections, no numbered steps, every jump goes to an existing p
     m.tick(m.C.DELAY_MS);
     ok(!click(m, "data-pdxfc-card", "voice", { metaKey: true }), "step 3: a modified click was intercepted");
   }
-  // Still first visit only: a card closes it for good.
+  // A card closes it for this visit.
   {
-    const local = memStore();
-    const v = visit({ local });
+    const local = memStore(), session = memStore();
+    const v = visit({ local, session });
     v.tick(v.C.DELAY_MS);
     click(v, "data-pdxfc-card", "voice");
-    const again = visit({ local });
+    const again = visit({ local, session });
     again.tick(60000);
-    ok(!again.popup(), "a step card did not keep the welcome from coming back");
-    const placed = visit({ located: true });
-    placed.tick(60000);
-    ok(!placed.popup(), "the welcome showed with a location saved");
+    ok(!again.popup(), "a step card did not keep the welcome from coming back this visit");
   }
 }
 
