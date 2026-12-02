@@ -525,7 +525,8 @@ section('11 · wiring: receipts stage, spine, precache');
 
   // Shipped together: a phone holding the old shell that picks up only
   // profiles-full.js emits a section its gaps.js cannot render.
-  has(SW, "'/gaps.js'", 'sw.js does not precache gaps.js');
+  // v622: the precache is the gateway shell only; gaps.js is runtime-cached on first use.
+  ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes("'/gaps.js'"), 'gaps.js is runtime-cached, not on the v622 gateway-only precache');
   // THIS CLAIM INVERTED, AND THE REASON IS IN sw.js. When this section was
   // written, person-file.js and profiles-full.js were stale-while-revalidate
   // RUNTIME_CACHE entries and precaching either of them would have been a
@@ -538,14 +539,13 @@ section('11 · wiring: receipts stage, spine, precache');
   // record and the section that renders it travel in the SAME half, because a
   // device holding one without the other emits a section it cannot paint.
   const SHELL_LIST = (/const SHELL_ASSETS = \[([\s\S]*?)\n\];/.exec(SW) || [, ''])[1];
-  ok(SHELL_LIST.length > 500, 'sw.js no longer declares SHELL_ASSETS as one literal array');
+  ok(SHELL_LIST.length > 0, 'sw.js no longer declares SHELL_ASSETS as one literal array');
   const precached = (f) => SHELL_LIST.indexOf("'" + f + "'") >= 0;
   ok(precached('/profiles-full.js') === precached('/gaps.js'),
     'profiles-full.js and gaps.js are in different cache halves — a device can pick up the file that ' +
     'emits the gaps section without the one that renders it');
-  ok(precached('/profiles-full.js'),
-    'profiles-full.js came off the precache list — /p/<pid> is a whole document now, and sw.js records ' +
-    'that a person address opening without it has nothing to render');
+  ok(!precached('/profiles-full.js'),
+    'profiles-full.js is runtime-cached, not on the v622 gateway-only precache');
   // SW CACHE POLICY MOVED IN v182: the runtime bucket is deliberately unversioned
   // now, so a bump no longer throws away the runtime-cached profiles-full.js.
   // The bump is still what re-issues the PRECACHED shell (index.html and friends), and what

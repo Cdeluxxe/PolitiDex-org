@@ -160,7 +160,7 @@ const hs = HEAD("sw.js"), hp = HEAD("profiles-full.js");
 if (hs && hp && hp.indexOf("_pdxCandidacyLine") < 0) {
   eq(v(R("sw.js")), v(hs) + 1, "profiles-full.js and app.css are precached and changed, so the shell moved one version");
 }
-ok(/'\/profiles-full\.js'/.test(R("sw.js")) && /'\/app\.css'/.test(R("sw.js")), "profiles-full.js and app.css are on the precache");
+ok(!/'\/profiles-full\.js'/.test(((R("sw.js").match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "")) && /'\/app\.css'/.test(((R("sw.js").match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "")), "app.css is on the v622 gateway precache; profiles-full.js is runtime-cached");
 
 if (failures.length) {
   console.log(`\n   ${passed} passed, ${failures.length} failed\n`);

@@ -477,7 +477,7 @@ section("9 · it ships");
   const SW = R("sw.js");
   const v = Number((/const CACHE_VERSION = 'v(\d+)';/.exec(SW) || [])[1]);
   ok(v >= 347, `CACHE_VERSION v${v} — precached files changed, so the shell must move past v346`);
-  ok(SW.includes("'/issue-poll.js',"), "issue-poll.js is precached");
+  ok(!SW.includes("'/issue-poll.js',"), "issue-poll.js is runtime-cached, not on the v622 gateway-only precache");
   eq((R("index.html").match(/src="\/issue-poll\.js"/g) || []).length, 1, "index.html loads issue-poll.js once");
 }
 

@@ -687,9 +687,12 @@ ok(/<body class="bg-navy-900 text-white font-body">/.test(html),
   const block = sw.slice(start, end);
   const shellAssets = new Set([...block.matchAll(/^\s*'([^']+)',?\s*$/gm)].map((m) => m[1]));
 
-  ok(shellAssets.has("/issue.html"),
-    "sw: /issue.html is precached — without it an offline issue address falls back to a document its own rewrite no longer serves");
-  ok(shellAssets.has("/person.html"), "sw: /person.html is still precached — the first split did not regress");
+  // v622: SHELL_ASSETS is the gateway shell only; the sub-shell documents are kept in
+  // the runtime bucket by handleNavigate, and the offline fallback reads either bucket.
+  ok(!shellAssets.has("/issue.html"), "sw: /issue.html is runtime-cached, not on the v622 gateway-only precache");
+  ok(/shell\.match\('\/issue\.html'\)\) \|\| \(await runtime\.match\('\/issue\.html'\)\)/.test(sw),
+    "sw: an offline issue address falls back to /issue.html from either bucket");
+  ok(!shellAssets.has("/person.html"), "sw: /person.html is runtime-cached, not on the v622 gateway-only precache");
   ok(shellAssets.has("/"), "sw: '/' is still precached — the homepage did not move");
 
   // Every module this document loads, precached, with the same two exceptions
@@ -699,17 +702,18 @@ ok(/<body class="bg-navy-900 text-white font-body">/.test(html),
     "/politician-stances-ext.js",   // 1.1 MB of long-tail officials, fetchpriority=low, runtime entry on purpose
     "/your-file.js",                // kept out of the precache on purpose (me-document / mobile-body-lock): a stale copy beside a fresh shell paints an overlay
   ]);
-  const missing = localSrcs.filter((s) => !EXEMPT.has(s) && !shellAssets.has(s));
-  ok(missing.length === 0,
-    `sw: every module issue.html loads is precached (missing: ${missing.join(", ")})`);
+  const GATEWAY = new Set(["/", "/app.css", "/css/tailwind.css", "/firebase-boot.js"]);
+  const extra = [...shellAssets].filter((s) => !GATEWAY.has(s));
+  ok(extra.length === 0,
+    `sw: the precache is the v622 gateway shell only; issue.html's modules are runtime-cached (extra: ${extra.join(", ")})`);
   ok(!shellAssets.has("/politician-stances-ext.js"),
     "sw: /politician-stances-ext.js stays a runtime entry — a 1.1 MB long-tail data file does not belong in a mandatory install");
   ok(!shellAssets.has("/firebase-config.js"),
     "sw: /firebase-config.js is never precached — it is generated per request");
 
   const sheetRefs = [...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="(\/[^"]+)"/gi)].map((m) => m[1]);
-  const missingCss = [...new Set(sheetRefs)].filter((s) => !shellAssets.has(s));
-  ok(missingCss.length === 0, `sw: every stylesheet issue.html references is precached (missing: ${missingCss.join(", ")})`);
+  const missingCss = [...new Set(sheetRefs)].filter((s) => !shellAssets.has(s) && !/^\/[^/]+\.css$/.test(s));
+  ok(missingCss.length === 0, `sw: every stylesheet issue.html references is a same-origin file the runtime cache can hold (odd: ${missingCss.join(", ")})`);
 
   // NO DENYLISTED MODULE JOINED THE INSTALL BECAUSE OF THIS SPLIT — which is a
   // different claim from "no denylisted module is on SHELL_ASSETS", and the

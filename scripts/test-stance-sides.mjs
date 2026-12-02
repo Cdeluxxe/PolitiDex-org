@@ -781,7 +781,7 @@ section('7 · wiring: every document that reads a side loads the reader');
 // OFFLINE. Losing this file in the cache is the one failure that brings the
 // defect back whole: /me would have no reader at all and would print its empty
 // sentence over a full file.
-has(SW, "'/stance-sides.js'", 'the service worker does not precache the one reader');
+ok(!/^\s*'\/stance-sides\.js',?\s*$/m.test(SW), 'the one reader is runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS');
 {
   const v = /CACHE_VERSION\s*=\s*'([^']+)'/.exec(SW);
   must(!!v, 'sw.js no longer declares CACHE_VERSION the way this check expects');

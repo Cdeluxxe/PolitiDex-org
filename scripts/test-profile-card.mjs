@@ -881,8 +881,8 @@ const THIN = thin.lines.join("\n");
   ok(html.indexOf("share-anywhere.js") > html.indexOf("profile-card.js"),
      "wiring: the resolver loads after the card it chooses");
   const sw = read("sw.js");
-  ok(/'\/profile-card\.js'/.test(sw),
-     "wiring: the service worker precaches the card, or a repeat visitor silently drops to a single-receipt share");
+  ok(!/'\/profile-card\.js'/.test(sw),
+     "wiring: the card is runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS");
 
   const SA = read("share-anywhere.js");
   const SA_CODE = SA.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");

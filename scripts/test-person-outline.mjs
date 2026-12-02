@@ -601,8 +601,8 @@ section("7 · the service worker ships both new files, under a new version");
     if (pm && moved.length) ok(v > Number(pm[1]), `CACHE_VERSION did not move past HEAD's v${pm[1]} — warm devices would serve the old shell against the new outline`);
   }
   has(SW, `// v${v} - `, `sw.js has no prose log entry for v${v}`);
-  has(SW, "'/person-outline.js'", "person-outline.js is not precached");
-  has(SW, "'/person-outline.css'", "person-outline.css is not precached");
+  ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes("'/person-outline.js'"), "person-outline.js is runtime-cached, not on the v622 gateway-only precache");
+  ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes("'/person-outline.css'"), "person-outline.css is runtime-cached, not on the v622 gateway-only precache");
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════

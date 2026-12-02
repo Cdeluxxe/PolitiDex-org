@@ -239,7 +239,9 @@ section("5 · no equity or stock language, and the shell moved");
   ok(!BANNED.test(text), `the finder and mandate rows carry no equity or stock word — ${(BANNED.exec(text) || [])[0]}`);
   ok(Number(((SW.match(/const CACHE_VERSION = 'v(\d+)'/) || [])[1]) || 0) >= 336, "the shell moved at least to v336");
   ok(/v336 - [\s\S]*?MIGRATION COST: none/.test(SW), "v336's log says no migration");
-  for (const f of ["/district-board.js", "/district-board.css", "/find.html"]) has(SW, `'${f}'`, `${f} is precached`);
+  const shellList = (/const SHELL_ASSETS = \[([\s\S]*?)\n\];/.exec(SW) || [, ""])[1];
+  ok(shellList.includes("'/'"), "the gateway shell is still precached");
+  for (const f of ["/district-board.js", "/district-board.css", "/find.html"]) ok(!shellList.includes(`'${f}'`), `${f} is runtime-cached, not on the v622 gateway-only precache`);
 }
 
 report();

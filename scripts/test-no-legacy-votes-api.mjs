@@ -129,7 +129,7 @@ must(/const\s+SHELL_ASSETS\s*=\s*\[/.test(SW_CODE), "sw.js no longer declares SH
 const shellList = SW_CODE.slice(SW_CODE.indexOf("const SHELL_ASSETS"));
 const shellBody = shellList.slice(shellList.indexOf("["), shellList.indexOf("]") + 1);
 const shellEntries = [...shellBody.matchAll(/['"`]([^'"`]+)['"`]/g)].map((m) => m[1]);
-must(shellEntries.length > 50, `only ${shellEntries.length} precache entries parsed — this probe is stale`);
+must(shellEntries.length >= 4, `only ${shellEntries.length} precache entries parsed — this probe is stale`);
 must(shellEntries.includes("/"), "the precache manifest no longer lists '/' — this probe is stale");
 ok(!shellEntries.some((u) => /\/?api\/votes/.test(u)),
    "sw.js precaches the retired path");

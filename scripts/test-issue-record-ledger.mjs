@@ -771,8 +771,10 @@ section("8 · The assets travel together");
   // The four files this pass moved. They are one change: the ledger paints with
   // door1-workspace.css, reads consistency.js's published row, and is opened from
   // all-seeing-eye.js — a stale copy of any one of them is a broken pane.
-  for (const f of ["/", "/consistency.js", "/door1-workspace.js", "/door1-workspace.css"]) {
-    has(SW, `'${f}'`, `${f} is not precached, so it can go stale on its own`);
+  has(((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || ""), "'/'", "/ is not precached");
+  // v622: the precache is the gateway shell only; the other three are runtime-cached on first use.
+  for (const f of ["/consistency.js", "/door1-workspace.js", "/door1-workspace.css"]) {
+    ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes(`'${f}'`), `${f} is runtime-cached, not on the v622 gateway-only precache`);
   }
   // all-seeing-eye.js is a RUNTIME entry, not a precached one. Since v182 the
   // runtime bucket is unversioned, so what keeps it from going stale against this

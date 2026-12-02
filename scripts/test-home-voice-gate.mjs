@@ -700,8 +700,10 @@ section("9 · one version bump, and the entry says what it cost");
   const a = SW.indexOf("const SHELL_ASSETS = [");
   must(a > 0, "sw.js no longer declares SHELL_ASSETS");
   const list = SW.slice(a, SW.indexOf("\n];", a)).replace(/\/\*[\s\S]*?\*\//g, " ").replace(/^[ \t]*\/\/.*$/gm, " ");
-  for (const f of ["/", "/voice.html", "/voice-room.js", "/district-voice.js"]) {
-    has(list, `'${f}'`, `precache: ${f} is not in SHELL_ASSETS`);
+  has(list, "'/'", "precache: / is not in SHELL_ASSETS");
+  // v622: the precache is the gateway shell only; the room's files are runtime-cached on first use.
+  for (const f of ["/voice.html", "/voice-room.js", "/district-voice.js"]) {
+    ok(!list.includes(`'${f}'`), `precache: ${f} is runtime-cached, not on the v622 gateway-only precache`);
   }
 }
 

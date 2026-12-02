@@ -305,7 +305,7 @@ ok(/prefers-reduced-motion[\s\S]{0,200}\.pdx-acct-dot \{ animation: none/.test(C
 const SHELL_LIST = (/const SHELL_ASSETS = \[([\s\S]*?)\n\];/.exec(SW) || [, ""])[1];
 must(!!SHELL_LIST, "sw.js no longer declares SHELL_ASSETS as one literal array");
 ["'/shell-account-chip.js'", "'/shell-chrome.css'"].forEach((a) =>
-  has(SHELL_LIST, a, `sw: ${a} is not precached, and all three side lanes need it on first paint`));
+  ok(SHELL_LIST.indexOf(a) < 0, `sw: ${a} is runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS`));
 
 // ═════════════════════════════════════════════════════════════════════════════
 function report() {

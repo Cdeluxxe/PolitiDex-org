@@ -818,7 +818,7 @@ ok(version && Number(version.slice(1)) >= 194, `sw: CACHE_VERSION is bumped for 
 const shellBlock = (SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "";
 const shellAssets = [...shellBlock.matchAll(/'(\/[^']*)'/g)].map((m) => m[1]);
 for (const f of ["/me.html", "/me-desk.js", "/me-desk.css"])
-  ok(shellAssets.includes(f), `sw: ${f} is precached — it is the whole of what paints the desk`);
+  ok(!shellAssets.includes(f), `sw: ${f} is runtime-cached, not on the v622 gateway-only precache`);
 // THE ONE MANIFEST PROHIBITION. A stale your-file.js paired with a fresh shell
 // is the one combination that paints an overlay over the desk.
 for (const f of ["/your-file.js", "/your-file.css"])

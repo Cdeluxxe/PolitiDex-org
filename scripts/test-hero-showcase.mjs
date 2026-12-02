@@ -1096,8 +1096,8 @@ for (const c of seed) {
   }
 
   const SW = readFileSync(join(ROOT, "sw.js"), "utf8");
-  ok(/'\/hero-showcase-data\.js'/.test(SW) && /'\/hero-showcase\.js'/.test(SW),
-    "wiring: both files are precached, so a repeat visit does not pay latency on the first paint");
+  ok(!/'\/hero-showcase-data\.js'/.test(((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "")) && !/'\/hero-showcase\.js'/.test(((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "")),
+    "wiring: both files are runtime-cached, not on the v622 gateway-only precache");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

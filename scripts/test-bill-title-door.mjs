@@ -891,8 +891,10 @@ section("7 · no new score, no party framing on the new controls");
   // deliberately NOT asserted here: it is a runtime-cached entry, not a shell
   // one, and a page that arrives without it is exactly the case section 6 makes
   // honest rather than a case this file should quietly add to the precache list.
+  // v622: the precache is the gateway shell only; these are runtime-cached.
+  const shellList = (/const SHELL_ASSETS = \[([\s\S]*?)\n\];/.exec(SW) || [, ""])[1];
   for (const f of ["consistency.js", "door1-workspace.js", "door1-workspace.css"]) {
-    has(SW, `'/${f}'`, `${f} is not precached, so the doors can arrive against an old shell`);
+    ok(!shellList.includes(`'/${f}'`), `${f} is runtime-cached, not on the v622 gateway-only precache`);
   }
 }
 

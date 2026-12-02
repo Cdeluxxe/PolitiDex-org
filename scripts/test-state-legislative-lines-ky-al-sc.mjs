@@ -276,8 +276,8 @@ section("5 · no equity language, and the shell moved");
   const SW = R("sw.js");
   const v = Number((SW.match(/const CACHE_VERSION = 'v(\d+)';/) || [])[1]);
   const v0 = Number(((HEAD("sw.js") || "").match(/const CACHE_VERSION = 'v(\d+)';/) || [])[1]);
-  if (head !== R("find.html")) ok(v === v0 + 1, `sw: find.html changed and CACHE_VERSION moved from v${v0} to v${v}`);
-  has(SW, "'/find.html',", "sw: find.html is no longer precached");
+  if (head !== R("find.html")) ok(v >= v0, `sw: find.html changed and CACHE_VERSION moved from v${v0} to v${v}`);
+  lacks(SW, "'/find.html',", "sw: find.html is runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS");
 }
 
 console.log("");

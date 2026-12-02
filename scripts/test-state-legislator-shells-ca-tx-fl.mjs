@@ -189,7 +189,7 @@ section("5 · no equity language, and the shell moved");
   ok(!EQUITY.test(R("db/roster-state-legislators-ca-tx-fl-2026-oct.json")), "record: carries equity language");
   const v = Number((R("sw.js").match(/const CACHE_VERSION = 'v(\d+)';/) || [])[1]);
   const v0 = Number(((HEAD("sw.js") || "").match(/const CACHE_VERSION = 'v(\d+)';/) || [])[1]);
-  has(R("sw.js"), "'/cmp-data.js',", "sw: cmp-data.js is no longer precached");
+  ok(!R("sw.js").includes("'/cmp-data.js',"), "sw: cmp-data.js is runtime-cached, not on the v622 gateway-only precache");
   if (R("cmp-data.js") !== HEAD("cmp-data.js")) ok(v === v0 + 1, `sw: cmp-data.js changed and CACHE_VERSION moved from v${v0} to v${v}`);
 }
 

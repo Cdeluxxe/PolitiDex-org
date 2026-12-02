@@ -698,11 +698,16 @@ section("7 · ship discipline — cache, census, floor, and the identity wall");
   const sw = R("sw.js");
   const swHead = HEAD("sw.js");
   const ver = (s) => (/const CACHE_VERSION = '([^']+)'/.exec(s || "") || [])[1] || null;
-  ok(/'\/cmp-data\.js'/.test(sw), "cmp-data.js is no longer a precached SHELL_ASSET — if that is deliberate, this check needs rewriting, not deleting");
+  // v622: the precache is the gateway shell only. cmp-data.js is runtime-cached
+  // (stale-while-revalidate), so a roster edit is a data-only change and no
+  // CACHE_VERSION bump is owed for it.
+  const shellList = (/const SHELL_ASSETS = \[([\s\S]*?)\n\];/.exec(sw) || [, ""])[1];
+  const rosterPrecached = /'\/cmp-data\.js'/.test(shellList);
+  ok(!rosterPrecached, "cmp-data.js is runtime-cached, not on the v622 gateway-only precache");
   // The bump is owed whenever the roster differs from HEAD: during the wave
   // itself, and during any later pass that edits cmp-data.js. Once the wave
   // has landed and the roster is HEAD's, there is nothing unshipped to bump for.
-  const rosterMoved = R("cmp-data.js") !== HEAD("cmp-data.js");
+  const rosterMoved = rosterPrecached && R("cmp-data.js") !== HEAD("cmp-data.js");
   if (ok(!!swHead, "HEAD:sw.js is unreadable, so the cache bump could not be checked") && rosterMoved) {
     ok(ver(sw) && ver(sw) !== ver(swHead),
       `CACHE_VERSION is still ${ver(sw)} — this wave edits a precached shell asset, so every returning ` +

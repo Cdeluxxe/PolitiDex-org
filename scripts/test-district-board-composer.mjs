@@ -368,7 +368,7 @@ section("6 · the service worker and the copy walls");
 // ═════════════════════════════════════════════════════════════════════════════
 const SW = R("sw.js");
 ok(Number(((SW.match(/const CACHE_VERSION = 'v(\d+)'/) || [])[1]) || 0) >= 270, "the shell moved at least to v270");
-ok(SW.includes("'/district-composer.js',"), "the composer module is precached");
+ok(!SW.includes("'/district-composer.js',"), "the composer module is runtime-cached, not on the v622 gateway-only precache");
 ok(/v256[\s\S]*?MIGRATION COST: none/.test(SW), "the log says no migration");
 ok(/v270 - THE LAYTON CLUSTER[\s\S]*?MIGRATION COST: none/.test(SW), "…and v270's log says no migration either");
 const CLIENT = R("district-composer.js");

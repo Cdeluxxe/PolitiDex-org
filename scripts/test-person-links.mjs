@@ -149,7 +149,7 @@ ok(tagAt < heroAt,
 lacks(HTML.slice(tagAt, tagAt + 60), "defer",
   "wiring: person-link.js is deferred — the hero paints its identity frame during parse, so a deferred\n" +
   "    helper is a helper that is not there when the first card is built");
-has(SW, "'/person-link.js',", "wiring: the service worker no longer precaches person-link.js");
+ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes("'/person-link.js'"), "wiring: person-link.js is runtime-cached, not on the v622 gateway-only precache");
 must(/CACHE_VERSION = 'v(\d+)'/.test(SW), "sw.js no longer declares CACHE_VERSION");
 ok(Number(SW.match(/CACHE_VERSION = 'v(\d+)'/)[1]) >= 93,
   "wiring: CACHE_VERSION was not bumped past the release that added person-link.js, so an existing\n" +

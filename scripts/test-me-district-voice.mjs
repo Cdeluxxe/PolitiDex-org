@@ -646,7 +646,7 @@ ok(!!V, "sw.js declares a cache version");
 ok(!!V && Number(V[1].slice(1)) >= 195,
   `sw.js: CACHE_VERSION moved for the changed shell assets (at ${V ? V[1] : "?"})`);
 for (const asset of ["/me.html", "/me-desk.js", "/me-desk.css", "/district-voice.js"])
-  has(SW, `'${asset}'`, `sw.js precaches ${asset} — a warm device must not pair halves`);
+  ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes(`'${asset}'`), `sw.js: ${asset} is runtime-cached, not on the v622 gateway-only precache`);
 
 // ═════════════════════════════════════════════════════════════════════════════
 // 7 · THE HOMEPAGE'S DOOR, AND NOT THE MONEY PILL

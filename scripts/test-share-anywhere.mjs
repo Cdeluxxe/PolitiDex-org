@@ -648,7 +648,7 @@ const run = async () => {
      "wiring: the desktop destination menu tolerates having no anchor, so a surface that closes itself before sharing does not throw");
 
   const sw = read("sw.js");
-  ok(/'\/share-anywhere\.js'/.test(sw), "wiring: the service worker precaches the resolver");
+  ok(!/'\/share-anywhere\.js'/.test(sw), "wiring: the resolver is runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS");
   // A floor, not a pin: the point is that the shell version moved past the
   // release that added this asset, so it actually ships. Pinning the exact
   // version makes every later, unrelated bump fail here for no reason.

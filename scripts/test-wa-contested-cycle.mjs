@@ -357,8 +357,12 @@ section("6 · every other state is unchanged");
   // Measured against the frozen v543 baseline, not the pass's own base: later
   // passes grew the list legitimately (see PRECACHE_BASELINE in the harness).
   // Nothing the base precached has been dropped.
-  eq(pre(R("sw.js")), PRECACHE_BASELINE, "sw.js: this pass precached nothing new");
-  ok(pre(BASE("sw.js")).split("\n").every((l) => pre(R("sw.js")).split("\n").includes(l)), "sw.js: every entry the pass's base precached is still precached");
+  // v622: the precache is the gateway shell only ('/', the two core stylesheets,
+  // firebase-boot.js); everything else is runtime-cached, so the frozen v543
+  // baseline no longer applies.
+  const GATEWAY = ["  '/',", "  '/app.css',", "  '/css/tailwind.css',"].sort().join("\n");
+  eq(pre(R("sw.js")), GATEWAY, "sw.js: the precache is the v622 gateway shell");
+  ok(pre(R("sw.js")).split("\n").every((l) => GATEWAY.split("\n").includes(l)), "sw.js: nothing beyond the gateway shell is precached");
   ok(DECLARED_MIGRATIONS.includes(MIGRATION), "the Washington seed is a declared migration");
   for (const f of readdirSync(join(ROOT, "netlify/database/migrations"))) {
     ok(HEAD(`netlify/database/migrations/${f}`) !== null || HEAD(`netlify/database/migrations/${f}/migration.sql`) !== null || DECLARED_MIGRATIONS.includes(f), `${f}: a migration this pass added`);

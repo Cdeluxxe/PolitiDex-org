@@ -813,13 +813,13 @@ has(BAL_CODE, "window.PDXDistrictBallot =", "which is PDXDistrictBallot");
 // ═════════════════════════════════════════════════════════════════════════════
 section("8 · the shell ships it, behind a bump");
 
-has(SW, "'/district-ballot.js',", "the service worker precaches the module");
-has(SW, "'/district-ballot.css',", "and the stylesheet");
+lacks(SW, "'/district-ballot.js',", "the module is runtime-cached, not on the v622 gateway-only precache");
+lacks(SW, "'/district-ballot.css',", "and so is the stylesheet");
 // The bump is required because precached shell files changed: two are new, and
 // district-file.js / district-file.css both moved.
 for (const f of ["'/district-file.js',", "'/district-file.css',",
                  "'/district-voice.js',", "'/district-voice.css',"]) {
-  has(SW, f, `${f} is still precached`);
+  lacks(SW, f, `${f} is runtime-cached, not on the v622 gateway-only precache`);
 }
 const ver = /const CACHE_VERSION = '(v\d+)'/.exec(SW);
 must(ver, "sw.js no longer declares a CACHE_VERSION");

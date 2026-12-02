@@ -984,17 +984,19 @@ section("11 · The assets travel together");
   // version would pair the new desk and the new tree with no table reader at all,
   // and because both are guarded that failure would be silent — the lands_* chips
   // simply absent again, which is the exact bug this pass closes.
-  has(SW, "'/pdx-issue-family.js'", "the family module is not precached");
-  for (const f of ["'/'", "'/alignment-tool.js'", "'/door1-workspace.js'",
+  // v622: the precache is the gateway shell only; these files are runtime-cached on first use.
+  ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes("'/pdx-issue-family.js'"), "the family module is runtime-cached, not on the v622 gateway-only precache");
+  has(((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || ""), "'/'", "'/' is not precached");
+  for (const f of ["'/alignment-tool.js'", "'/door1-workspace.js'",
                    "'/door1-workspace.css'", "'/stance-tree.js'"]) {
-    has(SW, f, `${f} is not precached, so it can go stale against the table`);
+    ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes(f), `${f} is runtime-cached, not on the v622 gateway-only precache`);
   }
   // AND THE PALETTE, for the same reason in the other direction: the desk's chips
   // now get their colour from it, and a stylesheet that spends var(--pdx-ic*)
   // paired with a page whose colour module never loaded is a chip with a gate and
   // no hue. Both halves are guarded — the fallbacks in the CSS are what a reader
   // sees — but the pairing should not be left to a cache.
-  has(SW, "'/issue-colors.js'", "the colour module is not precached, so a chip's hue can go stale");
+  ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes("'/issue-colors.js'"), "the colour module is runtime-cached, not on the v622 gateway-only precache");
   has(PAGE, "/issue-colors.js", "the colour module is not wired into index.html");
   const m = SW.match(/CACHE_VERSION\s*=\s*'v(\d+)'/);
   must(m, "sw.js no longer carries a CACHE_VERSION this file can read");

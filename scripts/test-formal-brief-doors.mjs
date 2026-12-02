@@ -591,7 +591,7 @@ section("5 · wired, cached, versioned");
     "issue-scope.js loads before the ISSUE_MAP it reads");
   ok(IDX_SRC.indexOf('src="/issue-scope.js"') > IDX_SRC.indexOf('src="/stance-helpers.js"'),
     "issue-scope.js loads before the no-pole table it reads");
-  has(SW_SRC, "'/issue-scope.js',", "the service worker does not precache issue-scope.js");
+  ok(!((SW_SRC.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes("'/issue-scope.js'"), "issue-scope.js is runtime-cached, not on the v622 gateway-only precache");
   // AT LEAST v81, not exactly v81. This pass added a shell asset and its bump is
   // v81, which is the floor this test defends; a later pass that ships its own
   // shell change bumps past it and must not have to edit this line to do so. The

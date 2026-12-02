@@ -224,7 +224,7 @@ section("7 · the shell moved");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const SW = R("sw.js");
-  for (const f of ["/ballot-ut-amendment-a.html", "/ballot-ut-amendment-b.html", "/ballot-measure.css"]) ok(SW.includes(`  '${f}',`), `sw: ${f} is precached`);
+  for (const f of ["/ballot-ut-amendment-a.html", "/ballot-ut-amendment-b.html", "/ballot-measure.css"]) ok(!SW.includes(`  '${f}',`), `sw: ${f} is runtime-cached, not on the v622 gateway-only precache`);
   const ver = Number((/const CACHE_VERSION = 'v(\d+)';/.exec(SW) || [])[1]);
   ok(ver >= 403, `sw: CACHE_VERSION moved for the changed precached pages (v${ver})`);
 }

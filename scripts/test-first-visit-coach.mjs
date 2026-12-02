@@ -570,7 +570,7 @@ section("6 · wiring, and nothing else moved");
   no(INDEX.slice(a, b), "first-visit-coach", "the popup was written into the home voice gate");
   // The worker: precached, and the shell moved for the popup.
   const assets = SW.slice(SW.indexOf("const SHELL_ASSETS = ["), SW.indexOf("];", SW.indexOf("const SHELL_ASSETS = [")));
-  has(assets, "'/first-visit-coach.js'", "the popup is not precached");
+  ok(!assets.includes("'/first-visit-coach.js'"), "the popup is runtime-cached, not on the v622 gateway-only precache");
   const ver = Number((/const CACHE_VERSION = 'v(\d+)'/.exec(SW) || [, 0])[1]);
   ok(ver >= 378, `CACHE_VERSION did not move for the reliability pass (v${ver})`);
   has(SW, "// v378 - FIRST-VISIT POPUP, RELIABLE.", "the worker carries no note for the reliability pass");

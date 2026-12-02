@@ -119,13 +119,16 @@ section("1 · the shell, which is the part that actually failed");
   const block = (SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1];
   must(block, "sw.js no longer declares a SHELL_ASSETS array");
   const shellAssets = [...block.matchAll(/^\s*'([^']+)',?\s*$/gm)].map((m) => m[1]);
-  must(shellAssets.length > 40, `parsed only ${shellAssets.length} shell assets — the parser is stale`);
+  // v622: the precache is the gateway shell only, so four entries is the floor.
+  must(shellAssets.length >= 4, `parsed only ${shellAssets.length} shell assets — the parser is stale`);
   const precached = (f) => shellAssets.includes(f);
 
   // ── THE LETTERHEAD ITSELF ──────────────────────────────────────────────────
-  ok(precached("/word-action.js"),
-    "word-action.js is a SHELL ASSET — which is why an unbumped edit to it reached nobody");
-  ok(precached("/word-action.css"), "…and its stylesheet ships with it");
+  // v622: only the gateway shell is precached; these are runtime-cached and
+  // refreshed stale-while-revalidate, so no bump is owed for them.
+  ok(!precached("/word-action.js"),
+    "word-action.js is runtime-cached, not on the v622 gateway-only precache");
+  ok(!precached("/word-action.css"), "…and so is its stylesheet");
 
   // ── AND THE BRIEF'S OWN FACT SOURCES ───────────────────────────────────────
   // word-action.js decides which true sentence the letterhead gets by asking four
@@ -135,9 +138,9 @@ section("1 · the shell, which is the part that actually failed");
   // file — which is the door the empty paragraph comes through.
   const BRIEF_FILES = ["/formal-index.js", "/person-file.js", "/person-file.css"];
   for (const f of BRIEF_FILES) {
-    ok(precached(f), `${f} is precached — the brief's inputs may not be a version behind the brief`);
+    ok(!precached(f), `${f} is runtime-cached, not on the v622 gateway-only precache`);
   }
-  ok(precached("/voting-record.js"), "…and the payload/chip source it already had");
+  ok(!precached("/voting-record.js"), "…and so is the payload/chip source");
 
   // ── THE STANDING GUARD ─────────────────────────────────────────────────────
   // Did CACHE_VERSION move for the shell-asset edits that are in this tree? Two

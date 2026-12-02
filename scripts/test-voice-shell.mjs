@@ -761,7 +761,7 @@ has(SW, "voice.html", "sw: the version log has no entry naming the new shell");
 const SHELL = (/const SHELL_ASSETS = \[([\s\S]*?)\n\];/.exec(SW) || [, ""])[1];
 must(!!SHELL, "sw.js no longer declares SHELL_ASSETS as one literal array");
 ["/voice.html", "/voice-room.js", "/district-voice.js", "/district-voice.css", "/shell-chrome.css", "/shell-account-chip.js"]
-  .forEach((a) => has(SHELL, `'${a}'`, `sw: ${a} is not precached — the room would open with no resolver, or unstyled`));
+  .forEach((a) => ok(!SHELL.includes(`'${a}'`), `sw: ${a} is runtime-cached, not on the v622 gateway-only precache`));
 lacks(SHELL, "'/ballot-breakdown.js'",
   "sw: ballot-breakdown.js was added to the precache — 407 KB of ballot machinery is not what a reader came to /voice for");
 

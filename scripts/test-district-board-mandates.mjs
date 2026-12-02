@@ -288,7 +288,7 @@ ok(!BANNED.test(cssBlock), "the stylesheet's mandate note carries no equity or s
 section("8 · the shell moved, and /mandate opens on a linked card");
 ok(Number(((SW.match(/const CACHE_VERSION = 'v(\d+)'/) || [])[1]) || 0) >= 335, "the shell moved at least to v335");
 ok(/v335 - [\s\S]*?MIGRATION COST: none/.test(SW), "v335's log says no migration");
-for (const f of ["/district-board.js", "/district-board.css", "/mandate-lane.js"]) has(SW, `'${f}'`, `${f} is precached`);
+for (const f of ["/district-board.js", "/district-board.css", "/mandate-lane.js"]) ok(!SW.includes(`'${f}'`), `${f} is runtime-cached, not on the v622 gateway-only precache`);
 ok(/#pp-card-\(\\d\+\)\$/.test(LANE), "mandate-lane.js reads a #pp-card-<id> link");
 
 report();

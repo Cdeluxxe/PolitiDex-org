@@ -183,8 +183,8 @@ ok(/^v\d+$/.test(VER) && Number(VER.slice(1)) >= 232,
   "    that never requests it");
 const SHELL = (/const SHELL_ASSETS = \[([\s\S]*?)\n\];/.exec(SW) || [, ""])[1];
 must(!!SHELL, "sw.js no longer declares SHELL_ASSETS as one literal array");
-has(SHELL, "'/profile-alias.js'",
-  "sw: /profile-alias.js is not precached — offline, /voice would describe a named member as merely 'on file'");
+ok(!SHELL.includes("'/profile-alias.js'"),
+  "sw: /profile-alias.js is runtime-cached, not on the v622 gateway-only precache");
 
 
 // ═════════════════════════════════════════════════════════════════════════════

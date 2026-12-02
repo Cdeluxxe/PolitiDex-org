@@ -664,8 +664,9 @@ section("9 · the shell is precached, and the room is advertised");
 const assetsSrc = (SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "";
 ok(assetsSrc.length > 0, "sw: SHELL_ASSETS is still an array literal");
 const ASSETS = [...assetsSrc.matchAll(/^\s*'([^']+)',?\s*$/gm)].map((m) => m[1]);
-ok(ASSETS.includes("/evidence.html"), "sw: /evidence.html is precached — the room boots offline");
-ok(ASSETS.includes("/evidence-locker.js"), "sw: the engine is precached with it, in the same version");
+// v622: the precache is the gateway shell only; the room and its engine are runtime-cached on first use.
+ok(!ASSETS.includes("/evidence.html"), "sw: /evidence.html is runtime-cached, not on the v622 gateway-only precache");
+ok(!ASSETS.includes("/evidence-locker.js"), "sw: the engine is runtime-cached too, not on the v622 gateway-only precache");
 ok(ASSETS.includes("/"), "sw: the homepage is still precached");
 // The pairing that made the bump necessary: a new shell beside a stale engine is
 // a door with nothing behind it, and the reverse is an engine with no room.

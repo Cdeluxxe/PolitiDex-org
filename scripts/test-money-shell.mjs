@@ -735,7 +735,7 @@ const SHELL = (/const SHELL_ASSETS = \[([\s\S]*?)\n\];/.exec(SW) || [, ""])[1];
 must(!!SHELL, "sw.js no longer declares SHELL_ASSETS as one literal array");
 ["/money.html", "/money-room.js", "/money-lane.css", "/finance-lane.js", "/finance-lane.css",
   "/shell-chrome.css", "/shell-account-chip.js", "/person-link.js"]
-  .forEach((a) => has(SHELL, `'${a}'`, `sw: ${a} is not precached — the room would open unstyled, or with lying controls`));
+  .forEach((a) => lacks(SHELL, `'${a}'`, `sw: ${a} is runtime-cached, not on the v622 gateway-only precache`));
 
 const NAV = (/const MONEY_NAV_RE = (\/[^\n;]+\/);/.exec(SW) || [, ""])[1];
 ok(!!NAV, "sw: MONEY_NAV_RE is not one literal");

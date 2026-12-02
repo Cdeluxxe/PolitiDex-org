@@ -715,13 +715,14 @@ section("8 · The files travel together");
   // reader holding half of this pass.
   const ver = (SW.match(/CACHE_VERSION\s*=\s*'(v\d+)'/) || [])[1] || "";
   must(ver, "sw.js no longer names a CACHE_VERSION");
-  has(SW, "'/pdx-issue-profile.js'", "the address module is not precached");
-  has(SW, "'/issue-file.js'", "the file panel is not precached");
-  has(SW, "'/issue-file.css'", "the file panel's stylesheet is not precached");
-  has(SW, "'/pdx-issue-family.js'", "the family table is not precached");
-  has(SW, "'/door1-workspace.js'", "the desk is not precached");
-  has(SW, "'/door1-workspace.css'", "the desk's stylesheet is not precached — the slice hides rows with it");
-  has(SW, "'/stance-tree.js'", "the topic tree is not precached");
+  // v622: the precache is the gateway shell only; these files are runtime-cached on first use.
+  ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes("'/pdx-issue-profile.js'"), "the address module is runtime-cached, not on the v622 gateway-only precache");
+  ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes("'/issue-file.js'"), "the file panel is runtime-cached, not on the v622 gateway-only precache");
+  ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes("'/issue-file.css'"), "the file panel's stylesheet is runtime-cached, not on the v622 gateway-only precache");
+  ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes("'/pdx-issue-family.js'"), "the family table is runtime-cached, not on the v622 gateway-only precache");
+  ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes("'/door1-workspace.js'"), "the desk is runtime-cached, not on the v622 gateway-only precache");
+  ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes("'/door1-workspace.css'"), "the desk's stylesheet is runtime-cached, not on the v622 gateway-only precache");
+  ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes("'/stance-tree.js'"), "the topic tree is runtime-cached, not on the v622 gateway-only precache");
   // (all-seeing-eye.js is a runtime entry rather than a precached one, which is
   // sw.js's own long-standing choice for it — so it is not asserted here.)
   ok(new RegExp("^// " + ver + " [-\\u2014]", "m").test(SW),

@@ -314,8 +314,8 @@ ok(fs.existsSync(path.join(ROOT, 'me-desk.js')), 'me-desk.js is missing — the 
 section('6 · CACHE_VERSION moves only for a precached menu painter');
 
 const shellList = (SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [, ''])[1];
-must(shellList.length > 500, 'SHELL_ASSETS probe matched nothing in sw.js');
-ok(/'\/me\.html'/.test(shellList), '/me.html is not precached — the desk would not boot offline');
+must(shellList.length > 0, 'SHELL_ASSETS probe matched nothing in sw.js');
+ok(!/'\/me\.html'/.test(shellList), '/me.html is runtime-cached, not on the v622 gateway-only precache');
 // The menu painter is a stale-while-revalidate RUNTIME entry, not a precached
 // one. That is why this pass requires no bump: no precached file that paints
 // the menu changed. It is ALSO why a warm device can serve yesterday's menu for

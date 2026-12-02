@@ -197,7 +197,7 @@ section("5 · generated boards are untouched, and the shell moved");
   ok(/<button type="button" class="pdxdb-cat" data-pdxdb-cat="housing"/.test(h), "its chips print exactly as before");
   ok(Number(((SW.match(/const CACHE_VERSION = 'v(\d+)'/) || [])[1]) || 0) >= 341, "the shell moved at least to v341");
   ok(/v341 - [\s\S]*?MIGRATION COST: none/.test(SW), "v341's log says no migration");
-  ok(/'\/district-board\.css'/.test(SW) && /'\/district-board\.js'/.test(SW), "both files are precached");
+  ok(!/'\/district-board\.css'/.test(SW) && !/'\/district-board\.js'/.test(SW), "both files are runtime-cached, not on the v622 gateway-only precache");
 }
 
 report();

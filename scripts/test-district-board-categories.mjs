@@ -310,7 +310,7 @@ section("8 · one stylesheet, linked by the module, precached; SW moved");
 {
   ok(existsSync(join(ROOT, "district-board.css")), "district-board.css exists");
   has(MOD, "'/district-board.css'", "the module links the sheet");
-  has(SW, "'/district-board.css',", "the sheet is precached");
+  ok(!SW.includes("'/district-board.css',"), "the sheet is runtime-cached, not on the v622 gateway-only precache");
   has(SW, "// v259 - ", "the SW moved one version (v259 entry filed)");
   const CSS = R("district-board.css");
   const keys = Object.keys(W.ISSUE_MAP || {});

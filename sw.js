@@ -12689,7 +12689,20 @@
 //   gate. first-visit-coach.js is precached and changed, so the shell moves;
 //   the precache list is unchanged.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v621';
+// v622 - THE PRECACHE IS SLIMMED TO THE GATEWAY SHELL. SHELL_ASSETS now holds
+//   only '/', the two core stylesheets and firebase-boot.js; everything that
+//   used to be precached is cached at runtime on first use instead. The
+//   sub-shell documents (person, issue, ballot, district boards and the rest)
+//   are kept in the runtime bucket when they are first opened, so their offline
+//   fallback still works once a page has been seen. Fingerprinted assets
+//   (name.<hash>.ext) are served cache-first: their bytes can never change.
+//   From here on CACHE_VERSION moves only for a change to this worker's logic;
+//   a data-only change does not bump it, and the deploy step stamps the shell
+//   cache name with a hash of what it precaches.
+//   The old, larger shell cache is pruned on activate as usual; its assets are
+//   refetched into the runtime bucket the next time a page uses them.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v622';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
@@ -12709,789 +12722,24 @@ const RUNTIME_CACHE = 'politidex-runtime';
 // making the deploy that fixes the wipe perform one last wipe.
 const RUNTIME_LEGACY_RE = /^politidex-runtime-v/;
 
-// Same-origin assets that make up the bootable app shell. Kept to files we
-// know exist and ship on every deploy — dynamic endpoints are excluded.
-// NOTE: the code-split libraries (Chart.js, Leaflet) are intentionally NOT
-// precached. They load on demand via window.PDXLazy the first time a feature
-// needs them and are then kept by the stale-while-revalidate RUNTIME_CACHE
-// below, so they cost nothing on first paint and still work offline after
-// their first (online) use. As of v235 those two are reachable from DIFFERENT
-// documents - Chart.js from index.html, Leaflet only from /find.html, which is
-// the one page that mounts a map - so neither library is on any shell's first
-// paint and the homepage no longer even declares an arm for the one it lost.
+// THE PRECACHE IS THE GATEWAY SHELL AND NOTHING ELSE (v622). Install fetches
+// only what the homepage needs to paint: the document itself, its two core
+// stylesheets and its boot script. Every other document, script, stylesheet and
+// icon is cached the first time a page asks for it, in the unversioned RUNTIME
+// bucket (handleStatic below for assets, handleNavigate for the sub-shell
+// documents), so a first visit no longer downloads the whole site in the
+// background and a warm device still opens what it has already seen offline.
+//
+// At deploy time scripts/build-assets.mjs points these entries at the
+// fingerprinted copies (name.<hash>.ext) the pages load, and stamps
+// CACHE_VERSION with a hash of the precached bytes. A change to the gateway
+// shell therefore rotates the precache on its own. CACHE_VERSION is bumped by
+// hand only when this worker's own logic changes, never for a data-only change.
 const SHELL_ASSETS = [
   '/',
-  // THE SECOND SHELL. netlify.toml rewrites /p/* here rather than to index.html,
-  // so this is the document every person address actually receives. Precached
-  // beside '/' and for the same reason: it is a bootable shell, and swapping it
-  // is what a CACHE_VERSION bump is for. A cached PERSON DOCUMENT is still a
-  // separate thing — keyed to its own /p/<pid> address in the runtime bucket by
-  // navDocKey below — and this entry is what a person address falls back to
-  // offline when it has no document of its own yet.
-  '/person.html',
-  // THE THIRD SHELL, on the same terms. netlify.toml rewrites /i/* here, so this
-  // is the document every issue-file address actually receives — and it is the
-  // ONLY thing this version adds to the list, because the issue lane's 42 modules
-  // and 8 stylesheets are already entries below. Unlike a person document, an
-  // issue document is not keyed per address: no edge function rewrites /i/*, so
-  // every /i/<key> arrival is byte-identical to every other and this one entry
-  // serves all of them (see navDocKey — an /i/ path returns no key on purpose).
-  '/issue.html',
-  // THE FOURTH SHELL, same terms again. netlify.toml rewrites /issue/* here, so
-  // this is the document every Issue Spotlight address receives. Like an issue
-  // document and unlike a person document it is NOT keyed per address: no edge
-  // rewrite differentiates one /issue/<slug> arrival from another at the HTML
-  // level, so this one entry answers all sixty (see navDocKey — a /issue/ path
-  // returns no key on purpose, and SPOTLIGHT_NAV_RE decides a fallback rather
-  // than a cache slot). PER-SLUG CACHING IS DELIBERATELY NOT DONE: the document
-  // is 26 KB of chrome and the writeup itself lives in /spotlights-data.js,
-  // which is a static asset the runtime bucket already handles once — sixty
-  // near-identical document copies would buy nothing and cost a reader's quota.
-  '/spotlight.html',
-  // THE FIFTH SHELL, same terms — and ONE ENTRY is the whole offline answer, for
-  // a stronger reason than the two above: /ballot is a single address. The seat a
-  // reader is working is a QUERY (?seat=<key>), so there is nothing per-seat to
-  // key and navDocKey gives it none. 25 KB of chrome whose record lane is made of
-  // static assets the runtime bucket already holds, so a voter who has opened
-  // their ballot once can open it again on a train.
-  '/ballot.html',
-  // THE TWO UTAH 2026 BALLOT-QUESTION PAGES and the one sheet they share.
-  // netlify.toml rewrites /ballot/ut-amendment-a and /ballot/ut-amendment-b (bare,
-  // slash and .html) here. Static record pages with no script, so the precached
-  // document is the whole page offline. BALLOT_MEASURE_DOCS maps each path to
-  // its own file; navDocKey gives neither a key.
-  '/ballot-ut-amendment-a.html',
-  '/ballot-ut-amendment-b.html',
-  '/ballot-measure.css',
-  // THE SIXTH SHELL: the reader's own file. netlify.toml rewrites /me and /me/
-  // here, so this is the document the desk actually receives, and like /ballot it
-  // is a SINGLE address — a region of the desk is a query (?tab=positions, stars,
-  // ballot, saved), so there is nothing per-tab to key and navDocKey gives it
-  // none. 76 KB of chrome whose four stores are inline in the document itself, so
-  // a member who has opened their file once can read what they hold on a train:
-  // the positions, the stars, the ballot picks and the saved receipts are all
-  // localStorage, and none of them needed the network to be true.
-  '/me.html',
-  // THE SEVENTH SHELL: the stance studio. netlify.toml rewrites /my-stances and
-  // /my-stances/ here. A SINGLE address again — the issue in hand is a query
-  // (?issue=<key>, ?add=1), so there is nothing per-issue to key and navDocKey
-  // gives it none.
-  //
-  // This one earns its place more plainly than the six above it: the document
-  // needs NO network to be correct. The vocabulary is ISSUE_MAP and
-  // issue-scope.js, both shell entries; the store is localStorage inline in the
-  // document; and the studio prints no match, so none of the 3.6 MB of record
-  // engine is on this path. A reader on a train can learn what an issue means,
-  // take a side on it, and have /ballot read that side against a formal record
-  // the next time it can.
-  '/my-stances.html',
-  // The desk's own two files, and the ONLY two this pass adds beyond the document
-  // — precached rather than left to the runtime bucket for the reason the shell
-  // itself is: they are the whole of what paints /me. Everything else on that
-  // document's critical path is either already an entry here (/person-link.js,
-  // /issue-map.js) or deliberately runtime-cached (/browse-photos.js,
-  // /voter-hub-location.js, /my-stances.js, /your-file.js — the last two pinned
-  // out of this list by test-mobile-body-lock.mjs and test-your-file.mjs), and a
-  // desk that arrives without a face or without its editor still tells the reader
-  // what they hold. A desk that arrives without me-desk.js paints nothing at all.
-  '/me-desk.js',
-  '/me-desk.css',
-  // THE SEVENTH AND EIGHTH SHELLS: the two browse rooms. Like /ballot and /me
-  // each is a SINGLE address — issue, person set, search text and bill number
-  // are all QUERY keys — and their corpora are already-held static assets.
-  '/stances.html',
-  '/evidence.html',
-  // The locker's engine, for the reason me-desk.js is here: it is the WHOLE of
-  // what paints /evidence. stance-library.js and stance-library.css need no new
-  // entry — already below, and they are what paints /stances now.
-  // spotlight-hub.js stays runtime-cached: that shelf is not the room.
-  '/evidence-locker.js',
-  // THE NINTH SHELL: the third branch. netlify.toml rewrites /courts and
-  // /courts/ here, so this is the document the courts room actually receives,
-  // and like /ballot, /me, /stances and /evidence it is a SINGLE address —
-  // there is no per-judge and no per-court segment, so navDocKey gives it no
-  // key and this one entry answers every arrival.
-  //
-  // WHAT IT COSTS OFFLINE: nothing new. courts.html is 22 KB of chrome, and its
-  // whole critical path is already on this list — /judicial-data.js,
-  // /judicial-retention.js, /judicial-ballot.js, /judicial-retention.css and
-  // /person-link.js are all entries here. Only /voter-hub-location.js and
-  // /ballot-breakdown.js stay runtime-cached, and the room is honest without
-  // them: with no resolver on hand region A says it cannot place the reader and
-  // region B — the archive, which is the same for everybody — still paints.
-  '/courts.html',
-
-  // THE TENTH, ELEVENTH AND TWELFTH SHELLS, the first three that came OUT of
-  // index.html rather than arriving new. netlify.toml rewrites /mandate, /voice
-  // and /money (plus each trailing-slash form) here; each is a SINGLE address,
-  // so navDocKey gives them no key and one entry answers every arrival.
-  '/mandate.html',
-  '/voice.html',
-  '/money.html',
-  // USA Voice, the one national board (/usa), and its module.
-  '/usa.html',
-  '/usa-voice.js',
-
-  // THE FIFTEENTH SHELL. netlify.toml rewrites /b/* here, so this is the
-  // document every bill address receives. Like /issue.html it is NOT keyed per
-  // address — navDocKey gives a /b/ path no key — because the bill in its body
-  // is written at the edge, per request, and one cached copy of one bill must
-  // never answer for another. This entry is the template only: offline, a /b/
-  // address gets it with its seam saying "record still loading", which names no
-  // measure, rather than the homepage.
-  '/bill.html',
-
-  // THE THIRTEENTH SHELL, and the first that is ONE PLACE rather than one lane.
-  // SIX DOCUMENTS NOW, one per board: netlify.toml rewrites three spellings of
-  // each of the six addresses, and each set of three lands on its own file.
-  // They are here as a group because they are the same page about six
-  // different places - a board that is instant offline on one address and a
-  // network round trip on the next five would be one product behaving six
-  // ways. navDocKey gives none of these paths a key, so nothing was ever held
-  // under one and these entries cannot collide with a runtime document; what
-  // picks between them offline is DISTRICT_BOARD_DOCS, which maps each path to
-  // ITS OWN file rather than answering all six with the first.
-  //
-  // WHAT A BOARD IS WORTH WITH NO NETWORK: band 1 still paints, because the
-  // roster is already precached, and bands 2 and 3 say they could not READ -
-  // never a zero, because a cached board showing 0 verified residents is the
-  // one failure this page must not have.
-  '/district-ut-sd-3.html',
-  '/district-ut-hd-16.html',
-  '/district-ut-sd-7.html',
-  '/district-ut-cd-2.html',
-  '/district-ut-hd-15.html',
-  '/district-ut-sd-6.html',
-  // Every other board the roster can name, one document each. GENERATED.
-  // @generated district-boards begin precache — scripts/gen-district-boards.mjs writes every line up to the end marker, do not edit by hand
-  '/district-ut-hd-4.html',
-  '/district-ut-hd-5.html',
-  '/district-ut-hd-6.html',
-  '/district-ut-hd-9.html',
-  '/district-ut-hd-10.html',
-  '/district-ut-hd-11.html',
-  '/district-ut-hd-12.html',
-  '/district-ut-hd-14.html',
-  '/district-ut-hd-19.html',
-  '/district-ut-hd-21.html',
-  '/district-ut-hd-22.html',
-  '/district-ut-hd-23.html',
-  '/district-ut-hd-24.html',
-  '/district-ut-hd-25.html',
-  '/district-ut-hd-28.html',
-  '/district-ut-hd-29.html',
-  '/district-ut-hd-30.html',
-  '/district-ut-hd-31.html',
-  '/district-ut-hd-33.html',
-  '/district-ut-hd-34.html',
-  '/district-ut-hd-36.html',
-  '/district-ut-hd-37.html',
-  '/district-ut-hd-39.html',
-  '/district-ut-hd-41.html',
-  '/district-ut-hd-42.html',
-  '/district-ut-hd-43.html',
-  '/district-ut-hd-44.html',
-  '/district-ut-hd-45.html',
-  '/district-ut-hd-46.html',
-  '/district-ut-hd-49.html',
-  '/district-ut-hd-50.html',
-  '/district-ut-hd-51.html',
-  '/district-ut-hd-52.html',
-  '/district-ut-hd-53.html',
-  '/district-ut-hd-55.html',
-  '/district-ut-hd-56.html',
-  '/district-ut-hd-59.html',
-  '/district-ut-hd-60.html',
-  '/district-ut-hd-61.html',
-  '/district-ut-hd-63.html',
-  '/district-ut-hd-64.html',
-  '/district-ut-hd-65.html',
-  '/district-ut-hd-66.html',
-  '/district-ut-hd-67.html',
-  '/district-ut-hd-68.html',
-  '/district-ut-hd-69.html',
-  '/district-ut-hd-70.html',
-  '/district-ut-hd-71.html',
-  '/district-ut-hd-73.html',
-  '/district-ut-hd-75.html',
-  '/district-ut-sd-1.html',
-  '/district-ut-sd-2.html',
-  '/district-ut-sd-4.html',
-  '/district-ut-sd-5.html',
-  '/district-ut-sd-8.html',
-  '/district-ut-sd-9.html',
-  '/district-ut-sd-10.html',
-  '/district-ut-sd-11.html',
-  '/district-ut-sd-12.html',
-  '/district-ut-sd-13.html',
-  '/district-ut-sd-14.html',
-  '/district-ut-sd-15.html',
-  '/district-ut-sd-16.html',
-  '/district-ut-sd-17.html',
-  '/district-ut-sd-18.html',
-  '/district-ut-sd-19.html',
-  '/district-ut-sd-20.html',
-  '/district-ut-sd-21.html',
-  '/district-ut-sd-22.html',
-  '/district-ut-sd-23.html',
-  '/district-ut-sd-24.html',
-  '/district-ut-sd-25.html',
-  '/district-ut-sd-26.html',
-  '/district-ut-sd-27.html',
-  '/district-ut-sd-28.html',
-  '/district-ut-sd-29.html',
-  '/district-ut-cd-1.html',
-  '/district-ut-cd-3.html',
-  '/district-ut-cd-4.html',
-  '/district-ut-gov.html',
-  '/district-ut-us-senate-curtis.html',
-  '/district-ut-us-senate-lee.html',
-  // @generated district-boards end precache
-  '/district-board.js',
-  '/district-board.css',
-  // PDXReturn for boards that do not load voter-hub-location.js - generated
-  // from it by scripts/gen-pdx-return.mjs. The chrome's Join reads it.
-  '/pdx-return.js',
-  // SD-3's composer. Only district-ut-sd-3.html loads it; offline it paints the
-  // locked box and says the posts could not be read.
-  '/district-composer.js',
-  // The same five boards' per-issue polls. Offline it paints the locked
-  // buttons and no count.
-  '/district-poll.js',
-  // The chrome all three share — the bar-and-chip sheet and the chip's own small
-  // module — and the only two files /me and /courts did not already bring.
-  '/shell-chrome.css',
-  '/shell-account-chip.js',
-  // The door to /me: pressed, then "Opening your desk…", on every control that
-  // opens the desk. Loaded by my-stances.html and pulled in by the chip above
-  // and by compare-hub.js, so it is part of every shell that has one.
-  '/me-door.js',
-  // WHAT /mandate COSTS OFFLINE: these two, because together they ARE the room.
-  // support-lane.js stays runtime-cached for the reason spotlight-hub.js does:
-  // it decorates the lane, it is not the lane.
-  '/mandate-lane.js',
-  '/mandate-lane.css',
-  // WHAT /voice COSTS OFFLINE: one 16 KB decider and one 7 KB table. Everything
-  // else it reads is already an entry here — /district-voice.js,
-  // /district-voice.css, /issue-map.js, /issue-colors.js, /person-link.js — bar
-  // /voter-hub-location.js, which stays runtime-cached; with no resolver the
-  // standing says it cannot place the reader. /profile-alias.js is precached with
-  // the decider rather than left to the runtime bucket because it is the ruling
-  // that keeps the State House card's member: arrive without it and the hallway
-  // is not wrong, but it describes a named member as merely 'on file'.
-  '/voice-room.js',
-  '/profile-alias.js',
-  '/roster-names.js',
-  // THE ONE PORTRAIT READER, 2 KB. person.html's letterhead and every district
-  // board's band 1 read the roster field through it; arrive without it and both
-  // paint the row's mark over a face the roster holds.
-  '/roster-portrait.js',
-  // ...AND /seated-member.js, for the same reason one line up. It is the table
-  // that answers "who sits in Utah House District 16" on a document with no
-  // ballot-breakdown.js; arrive without it and the two legislative cards report
-  // a vacancy under an open board door.
-  '/seated-member.js',
-  // WHAT /money COSTS OFFLINE: the re-homing module and the lane's rules;
-  // /finance-lane.js and /finance-lane.css are already entries below.
-  '/money-room.js',
-  '/money-lane.css',
-
-  // THE THIRTEENTH SHELL, and the fourth to come OUT of index.html rather than
-  // arrive new. netlify.toml rewrites /library and /library/ here; it is a
-  // SINGLE address — mode, search text, type, issue, phase, sort and the
-  // followed flag are all QUERY keys — so navDocKey gives it no key and this one
-  // entry answers every arrival.
-  '/library.html',
-  // The room's controller, precached for the reason evidence-locker.js and
-  // me-desk.js are: it is the WHOLE of what paints /library, including the sheet
-  // (#dlib-css) it injects itself, so a document that arrives without it is
-  // chrome over an empty grid. This is a MOVE onto the list, not an addition to
-  // it — index.html used to load the same file on every visit, so a warm device
-  // has always been paying for it; it is simply paid for at the address that
-  // needs it now. Its three data sources stay runtime-cached exactly as they
-  // were when the library was on the front page: /spotlight-index.js,
-  // /gov-contracts.js and /bills.js are all shared with surfaces that are still
-  // there, and the room degrades honestly without any of them.
-  '/digital-library.js',
-
-  // THE FOURTEENTH SHELL, and the fifth to come OUT of index.html rather than
-  // arrive new. netlify.toml rewrites /find and /find/ here; it is a SINGLE
-  // address - the trip home is a QUERY (?next=/voice) - so navDocKey gives it
-  // no key and this one entry answers every arrival.
-  //
-  // It is here for the plainest reason on this list: this is the address every
-  // location tap goes to now. 'Who Represents Me', 'Change on map', the
-  // homepage Voice card's 'set location' and /voice's empty state all land
-  // here, and a reader who has opened the finder once should be able to open it
-  // again on a train. WHAT IT COSTS OFFLINE: nothing new. The document is 136 KB
-  // of chrome and its whole critical path is already on this list -
-  // /css/tailwind.css, /shell-chrome.css, /shell-account-chip.js - bar
-  // /voter-hub-location.js, which stays runtime-cached for the reason it does on
-  // every other shell. Offline the room is honest: the saved location still
-  // resolves seats from the record on the device, and the map says it could not
-  // reach its tiles rather than pretending to have them.
-  //
-  // Leaflet and the district geojson are NOT added by this entry and are not
-  // added anywhere else either - see the note above SHELL_ASSETS. They are
-  // on-demand by design, and that design is the whole point of the page.
-  '/find.html',
-  '/css/tailwind.css',
-  // The above-the-fold record card. Parser-blocking in index.html, so on a
-  // repeat visit these two must come from the cache or they add latency to the
-  // very first paint they exist to improve. Both are tiny.
-  '/hero-showcase-data.js',
-  '/hero-showcase.js',
-  // The single receipt, now deferred below the fold as a Say-vs-Do lead-in.
-  // Still precached: it is ~2.7 KB for the pair and the band it introduces is
-  // one of the first things a returning visitor scrolls to.
-  '/hero-receipt-data.js',
-  '/hero-receipt.js',
-  // Main site CSS, externalized out of index.html (Run 1 perf pass) so it is
-  // cached independently and no longer re-parsed with the 7 MB document.
   '/app.css',
-  // app-2.css and stance-library.css changed ADDRESS, not status: app-2.css is
-  // loaded by /evidence now and stance-library.css by /stances, neither by
-  // index.html. Same files, same one copy each.
-  '/app-2.css',
-  '/alignment-tool.css',
-  '/stance-library.css',
-  // The race sheet overlay's stylesheet. Precached with its script below for the
-  // same reason the two are shipped together: the sheet is a comparison grid, and
-  // an unstyled one is a vertical wall of text that compares nothing.
-  '/race-sheet.css',
-  // The Door 2 ballot workspace's stylesheet. Same rule as the sheet above and
-  // the same reason: the workspace is a rail plus a seat panel, and unstyled it
-  // is a list of buttons with no rail and no sense of progress — which is the
-  // exact failure the feature exists to fix. Shipped with its script below.
-  '/ballot-workspace.css',
-  // The stance studio's stylesheet — render-blocking on /my-stances, which is
-  // why it is precached rather than left to the runtime bucket. It replaces
-  // door2-first-run.css, which dressed the same twelve chips inside /ballot and
-  // is gone: the coach is a document now, not a card on the desk. Unstyled, the
-  // studio's first screen is an undifferentiated stack of buttons — the exact
-  // "which of these do I press" problem it exists to remove — and it is the
-  // first thing a reader with nothing on file ever meets.
-  '/stance-studio.css',
-  // The Door 1 workspace's stylesheet, for the reason the version log above
-  // gives at length: the sheet is what makes the desk two regions instead of a
-  // column. Shipped with its script below.
-  '/door1-workspace.css',
-  // The two-axis elections lens (🔐 safeguards / 📩 access). Tiny, and it renders a
-  // section inside the profile and a header inside the Stance Library — both of which
-  // are precached — so leaving it to the runtime cache would mean the first offline
-  // profile view silently dropped the two-axis read.
-  '/ballot-axes.css',
-  // Additive mobile performance & flow polish layer.
-  '/mobile-polish.css',
-  // App-shell layout-stability hardening. Precached because it is the first
-  // script in <body> and installs the shared scroll-lock seam that every modal
-  // in the app now routes through — an offline boot must not skip it.
-  '/pdx-stability.js',
-  // First run — the module that ranks the homepage for a stranger: it runs the
-  // two cold-start paths behind the hero CTAs and flips the one attribute that
-  // defers the second tier until a real task is finished. Precached rather than
-  // left to the runtime cache because an offline boot is exactly the slow, bad
-  // connection where a first-time visitor most needs the ranked homepage. Its
-  // CSS is not listed here — those rules are inline in index.html (above-the-fold
-  // critical, and the render-blocking sheet budget is full), so they ship with
-  // the '/' entry at the top of this list.
-  '/first-run.js',
-  // The first-visit popup. Precached beside first-run.js for the same reason:
-  // '/', '/voice.html' and '/find.html' all reference it, and its styles are
-  // injected by the module itself, so this one entry is the whole popup.
-  '/first-visit-coach.js',
-  '/say-vs-do.css',
-  '/issue-view.css',
-  '/journey.css',
-  // The donate lane's two rules (the card above the trail's layer, the trail
-  // tucked on the donate hash). Precached with journey.css because the pair only
-  // makes sense together: the sheet that paints the bar and the sheet that keeps
-  // it off the Venmo button must never be one deploy apart.
-  '/support-route.css',
-  // Stance data is split (see scripts/split-stances.mjs): the CORE chunk boots the
-  // app shell offline; the long-tail EXT chunk is left to the runtime cache
-  // (stale-while-revalidate) so it costs nothing on first paint but still works
-  // offline after its first load.
-  '/politician-stances-core.js',
-  // Tiny on-demand data loader (Run 3 perf). Precached because it is the boot
-  // path that fetches the large Spotlight / accountability / cmp-detail modules
-  // when they are actually needed; those modules themselves stay on the runtime
-  // stale-while-revalidate cache so they cost nothing on first paint.
-  '/pdx-lazy-data.js',
-  // Deep-link resolution for shared links (?bill=/?receipt=/?record=/?rank= and
-  // the edge-resolved /vote/… address). Tiny, and it runs before every feature
-  // module, so a shared link opened offline still lands on the right record.
-  '/share-links.js',
-  // Roster data (Run 2 perf: extracted from index.html). Precached because the
-  // home directory/search needs it to boot; the larger Spotlight/accountability
-  // data modules are left to the runtime stale-while-revalidate cache.
-  '/cmp-data.js',
-  '/stance-helpers.js',
-  '/alignment-tool.js',
-  // The issue family table. Tiny, and precached WITH alignment-tool.js rather
-  // than left to the runtime cache because it is that file's parent table with an
-  // API on it: the Door 1 child chips and the person file's topic branches are
-  // both built from it, and a device that had one file and not the other would
-  // quietly group issues two different ways.
-  '/pdx-issue-family.js',
-  // The issue file's address, /i/<key>. Precached WITH pdx-issue-family.js
-  // because that module is where the address string is spelled (profileUrl) and
-  // this one is what reads it back off location.pathname: a device holding one
-  // and not the other would either paint a link to a path nothing adopts, or
-  // adopt a path no surface links. Tiny, and it paints nothing itself — the
-  // ledger it mounts is door1-workspace.js's, which is already on this list.
-  '/pdx-issue-profile.js',
-  // The stage that address opens on, and its stylesheet. Both travel with the
-  // module above for the reason the note at the top of this file gives: a device
-  // holding the address module and not the panel is a device that resolves
-  // /i/<key> correctly and then lands the reader on the homepage — the exact
-  // defect the v113 pass closes. The sheet is on this list rather than left to
-  // the runtime cache because an unstyled overlay is a full-bleed block of loose
-  // text ON TOP of the page, which is worse than no overlay at all.
-  '/issue-file.js',
-  '/issue-file.css',
-  // The district's voice poll on an issue file's letterhead. Travels with the
-  // panel above: issue-file.js prints its slot, and a device holding the panel
-  // without it paints the stock-trading file with no poll and no jump.
-  '/issue-poll.js',
-  // The District Room and its stylesheet, /d/<districtKey>/<issueKey>. On this
-  // list for both of the reasons the issue-file pair above is: a device that
-  // holds the /d/* rewrite (it ships in netlify.toml, at the edge) but not this
-  // module resolves a neighbour's citation and then shows them the homepage, and
-  // an unstyled room is a full-bleed wall of text over the page rather than a
-  // panel. The pair is small and it paints nothing on the front page — the two
-  // entry blocks only exist on a district seat row and on an issue letterhead,
-  // and both answer '' for a reader we cannot place.
-  '/district-room.js',
-  '/district-room.css',
-  // The district file and its stylesheet, /d/<districtKey>. On this list for the
-  // same two reasons as the pair above, and for one more: it is the surface a
-  // neighbour is most likely to have SAVED. A device holding the /d/* rewrite
-  // without this module resolves a saved district address and then shows the
-  // homepage, which is the exact failure this page exists to fix. The pair is
-  // small and paints nothing on the front page — the panel only builds when the
-  // address names a district that has a file.
-  '/district-file.js',
-  '/district-file.css',
-  // District Voice and its stylesheet — the seat's live question, its neighbours'
-  // takes and the composer, mounted INSIDE the district file above the issue rooms.
-  // On this list because it travels with the pair above and for one reason of its
-  // own: a device holding district-file.js WITHOUT this module opens a saved
-  // /d/<seatKey> and paints a file whose first block is missing, which reads as
-  // "this seat has nothing" over a seat with a live poll. The module fails soft
-  // when it is absent, so the rooms still paint — but the two are shipped as one
-  // page and are cached as one. It paints nothing anywhere else: the mount only
-  // runs for a seat on Voice's own allow-list, and there is no front-page work.
-  '/district-voice.js',
-  '/district-voice.css',
-  // "This seat's ballot" and its stylesheet — the strip between Voice's question
-  // and the issue rooms on the same district file, naming the officials the
-  // district answers to as links to person files that already exist. On this list
-  // for the same reason the pair above is: it travels with that page, and a
-  // device holding district-file.js WITHOUT this module opens a saved
-  // /d/<districtKey> and paints a file that has lost a block it had yesterday.
-  // The pair is small, it makes no request of its own — every fact in it is
-  // already in the shell — and it paints nothing anywhere else: the mount only
-  // runs for a district in this module's own table, and there is no front-page
-  // work.
-  '/district-ballot.js',
-  '/district-ballot.css',
-  // Issue color tokens. Tiny, and precached with alignment-tool.js so an offline
-  // repeat visit keeps issues colour-coded instead of falling back to slate
-  // everywhere, which would read as "nothing is a core issue".
-  '/issue-colors.js',
-  // What an issue key covers, in the words its scope was locked in. Precached with
-  // alignment-tool.js and issue-colors.js because it reads the same vocabulary and
-  // is the same order of magnitude, and because the control it powers is rendered
-  // by the profile brief — a shell surface — rather than by anything lazy.
-  '/issue-scope.js',
-  // "Compare field for this seat" — one office, the whole field, ranked by the
-  // formal record against the visitor's own positions. Precached alongside
-  // alignment-tool.js because it is that engine's ballot-side surface: the entry
-  // button its three hosts render returns nothing at all when this file is
-  // missing, so an offline repeat visit would lose the feature without a trace.
-  // The one field function: office + state + district -> every roster pid on
-  // that seat key, with the holders taken from pdxSeatHolders and nobody on the
-  // key omitted. Precached ahead of race-sheet.js / ballot-breakdown.js because
-  // those two now ASK it who is on a seat before falling back to their own
-  // keying — offline without this file the Compare Field of a redistricted seat
-  // reverts to the curated ballot's district and names the wrong member.
-  // The chamber / state / district keyers seat-field.js reads (moved out of
-  // compare-hub.js so /ballot, which does not load that file, keys the roster
-  // the same way). Offline without it every seat field is its holder alone.
-  '/roster-keys.js',
-  '/seat-field.js',
-  '/race-sheet.js',
-  // Door 2's ballot workspace: the seat rail, the running "N of 6 decided"
-  // count, and the one-seat-at-a-time panel that carries the field and the pick.
-  // Precached with race-sheet.js because it reads that file's model helpers for
-  // every fact it prints — offline with one and not the other, the mount paints
-  // nothing at all.
-  '/ballot-workspace.js',
-  // The measures the reader's location puts on the ballot, painted by the desk
-  // under its seats. Precached with the desk: offline without it the desk still
-  // paints, with no measures section.
-  '/ballot-measures.js',
-  // The live candidate-profile reader for the desk's race lists. The module is
-  // precached; the live list it reads is cross-origin and never cached here,
-  // and offline it fails soft to the bundled roster with a line saying so.
-  '/ballot-live-roster.js',
-  // The stance studio: the self-tutorial on /my-stances for a reader with
-  // nothing on file, and the library of held positions for a reader who has
-  // something. It replaces door2-first-run.js, which did the first half of that
-  // job inside the ballot desk — two first-runs for one task, and the desk's
-  // one could not be bookmarked, shared or linked per-issue.
-  //
-  // WHY IT IS PRECACHED WITH ITS DOCUMENT AND NOT WITH THE DESK. It reads
-  // ISSUE_MAP and issue-scope.js (both already entries below) and the reader's
-  // own store, and it reads NO record engine at all — nothing on this page
-  // needs consistency.js, the stance corpus or voter-hub-location.js, because
-  // the studio never prints a match. So the whole of /my-stances is shell
-  // assets: offline, a reader can still set a position, and the ballot reads it
-  // the next time the desk resolves. Without this file the document falls back
-  // to the every-issue collection in my-stances.js, which is a working editor
-  // and a worse teacher — the safe half of the pair to lose.
-  '/stance-studio.js',
-  // THE ONE READER OF "WHICH SIDES DOES THIS PERSON HOLD". Tiny, no storage, no
-  // vocabulary of its own — and it is on four shells (/, /me, /ballot,
-  // /my-stances) because those are the four documents that print a side. Losing
-  // it offline is the one failure that brings back the defect it fixes: /me
-  // would have no reader at all and would print its empty sentence over a full
-  // file. It is listed here so it is never the asset that did not arrive.
-  '/stance-sides.js',
-  '/my-stances.js',
-  // Door 1's workspace: the mode rail, the one open desk, and the view strips
-  // on the four older Door 1 surfaces. Precached with the modules it reads —
-  // claim-check.js, issue-view.js, consistency.js, bill-detail.js and
-  // person-file.js are all already on this list — because it prints no fact of
-  // its own: offline with the desk and without them, every mode paints its own
-  // honest "not loaded on this page" line and the reader gets a working rail
-  // over four empty modes.
-  '/door1-workspace.js',
-  // The stance library's engine — now the whole of what paints /stances, on the
-  // terms evidence-locker.js is precached above. Already here before the split.
-  '/stance-library.js',
-  '/ballot-axes.js',
-  '/voting-record.js',
-  '/say-vs-do.js',
-  // Unified Say-vs-Do consistency (reconciles curated receipts + voting record
-  // into one verdict). Precached with the shell so every surface can render the
-  // shared verdict offline after first load.
-  '/consistency.js',
-  // Which federal measures have a /b/ page, read by consistency.js on the person
-  // file's issue drawer. Precached beside it so an offline drawer and an online
-  // one print the same doors.
-  '/bill-pages.js',
-  '/issue-view.js',
-  '/journey.js',
-  // One destination for every money control. Precached because a repeat visitor
-  // tapping Support offline still has the donate card in the shell, and without
-  // this the tap is a native hash jump into a 2.3 MB document again.
-  '/support-route.js',
-  // The one share resolver every surface now asks (window.PDXShareAnywhere).
-  // Precached because it renders the share control on the mobile compact sheets,
-  // the share sheet and the search action strips; without it those controls fall
-  // back to a link-only share, which is a visible loss of function on a repeat
-  // visit. Tiny, and it depends on nothing being cached alongside it.
-  '/share-anywhere.js',
-  // The whole-person record card (window.PDXProfileCard) — the top share tier.
-  // Precached alongside the resolver above for exactly the same reason: without
-  // it every share on a repeat visit silently drops to a single-receipt image,
-  // which is the anecdote the card was built to replace. Its portrait comes from
-  // /.netlify/images, which this worker never intercepts — so offline the card
-  // draws its monogram instead of a face, and everything else on it is unchanged.
-  '/profile-card.js',
-  // The profile ordering layer (window.PDXProfileSpine) and its stylesheet.
-  // Precached together: without the script a repeat visitor gets the profile in
-  // its unordered build order, and without the stylesheet the stage rails,
-  // drawers and first-screen brief render unstyled. Both are small, and neither
-  // has a dependency that needs caching alongside it.
-  '/profile-spine.js',
-  '/profile-spine.css',
-  // ⚖️ Word vs Action (window.PDXWordAction) and its stylesheet — the primary
-  // accountability read on every profile. Precached for the same reason as the
-  // spine: without the script the profile silently loses its main section and
-  // falls back to leading with the pledge-only number, and without the
-  // stylesheet the tier ladder and the joined word/action rows render as
-  // unstyled lists. Its dependencies (consistency.js, stance-helpers.js,
-  // voting-record.js) are read through guarded optional lookups, so a cached
-  // copy is useful on its own.
-  '/word-action.js',
-  '/word-action.css',
-  // 🏛 THE BRIEF'S OTHER TWO FACT SOURCES. word-action.js above is the letterhead;
-  // these are two of the four readers it asks before it is allowed to print an
-  // absence. formal-index.js publishes the shipped per-member act counts and the
-  // hand-reviewed empty-file notes (PDXFormalIndex.has / .measures / .emptyNote);
-  // person-file.js publishes the rows the edge wrote into this document's own
-  // header (PDXPerson.crawlRecord) and owns the person-file surface itself. Both
-  // are read through guarded optional lookups, so a cached copy is useful on its
-  // own — but a MISSING copy is the failure mode that matters here: it does not
-  // degrade to "cannot tell", it degrades to "nothing answered", which is the
-  // door the empty-file paragraph comes through. Precached with the module that
-  // reads them so the brief's inputs and the brief itself can never be a version
-  // apart. person-file.css ships with its script: the crawl header and the
-  // kicker it styles are display-controlled blocks, and unstyled they are loose
-  // text above the fold.
-  '/formal-index.js',
-  '/person-file.js',
-  '/person-file.css',
-  // The bills a person sponsored or co-sponsored, on their file (v392). Its
-  // table, person-bills.json, is data and is not precached.
-  '/person-bills.js',
-  '/person-outline.js',
-  '/person-outline.css',
-  // 🌳 The topic tree of stances (window.PDXStanceTree) and its stylesheet — the
-  // profile's browse-all-stances surface, mounted directly under Word vs Action.
-  // Precached with it for the same reason: without the script the profile loses
-  // the only surface that lists every tracked issue, and without the stylesheet
-  // the branches render as an unstyled nest of buttons in which a pattern-only
-  // row is indistinguishable from a stated position — the one distinction this
-  // surface is not allowed to lose. Everything it reads (PDXConsistency,
-  // PDXIssueColors, CORE_NATIONAL_ISSUES) is a guarded optional lookup.
-  '/stance-tree.js',
-  '/stance-tree.css',
-  // 🔗 Linked issue pairs on a person file (window.PDXRelatedIssues). Read by
-  // profiles-full.js under a guard, so a missing copy only omits the section.
-  '/related-issues.js',
-  // 🧩 The dossier join layer (window.PDXDossier) and its stylesheet — the single
-  // place that threads one issue through word → action → evidence → issue and
-  // spotlight → outcome, and the source of the compact Spotlight rail and digest.
-  // Precached alongside word-action because they are two halves of one reading:
-  // without the script, Connecting the Dots falls back to three-step rows and the
-  // Spotlight block re-expands to its full-card layout, so a repeat visitor would
-  // get a materially different profile offline than online. Everything it reads is
-  // a guarded optional lookup, so a cached copy is useful on its own.
-  '/profile-dossier.js',
-  '/profile-dossier.css',
-  '/coverage.js',
-  // Coverage gaps. Cached alongside coverage.js for the same reason: without it a
-  // repeat visitor offline sees a Word vs Action panel that quietly stops saying
-  // what we have not documented, which reads as fuller coverage than we have.
-  '/gaps.js',
-  // The coverage inventory line. Cached with gaps.js for the same reason gaps.js is
-  // cached with coverage.js: without it a repeat visitor offline gets a record strip
-  // and a Direction Match card with no statement of how much is actually on file,
-  // which reads as fuller coverage than we have.
-  '/inventory.js',
-  // 🗂️ The record card — the share primitive. Cached for a reason the other
-  // entries do not have: this is the module a reader arrives THROUGH. Someone taps
-  // a shared /p/<pid> link on a train, the shell serves from cache, and if
-  // record-card.js is missing the card they were sent is the one thing on the page
-  // that does not render. Its stylesheet ships with it because an unstyled card
-  // still says every sentence but loses the visual equality of the five blocks —
-  // and a card where one block looks like the verdict is a card that reads as a
-  // grade.
-  '/record-card.js',
-  '/record-card.css',
-  // 🔗 The person link primitive. Cached with the shell for the same reason
-  // record-card.js is: it is a module the reader arrives THROUGH. Every card, row
-  // and cell that names a politician asks it for href="/p/<canonicalPid>", so
-  // without it an offline repeat visitor gets a list of names that cannot be
-  // opened in a new tab, cannot be copied as an address, and — for the retired
-  // handful — would have no canonical id to advertise at all.
-  '/person-link.js',
-  // ⚖ Judicial retention — the third branch, on both doors. Precached as a set
-  // of four plus a stylesheet because they are only ever useful together and
-  // because two of them are modules a reader arrives THROUGH: a shared
-  // /p/<judge_pid> link resolves through judge-file.js, and if judge-file.js is
-  // missing the pid falls to the roster renderer, which holds no record for a
-  // judge and would answer a real address with "isn't someone we currently
-  // carry a record for". judicial-data.js and judicial-retention.js are its
-  // inputs — the roster rows and the locked vocabulary — so a version skew
-  // between them is a file that renders with no court and no retention date.
-  // judicial-ballot.js is the Door 2 band, which is the surface that tells a
-  // Utah voter their ballot has judges on it at all. The stylesheet ships with
-  // them because unstyled, the Retain / Do not retain pair loses the framing
-  // that makes it read as the ballot's own inert question rather than two
-  // buttons the reader is being asked to press.
-  '/judicial-data.js',
-  '/judicial-retention.js',
-  '/judge-file.js',
-  '/judicial-ballot.js',
-  '/judicial-retention.css',
-
-  // ── THE PERSON LANE person.html ADDED ──────────────────────────────────────
-  // Everything below was already reachable on index.html, but through its
-  // runtime path rather than its install: profiles-full.js and person-file.js
-  // were deliberately stale-while-revalidate entries, and pdx-perf.js was
-  // deliberately off the list as "a deferred reporting module, nothing a first
-  // paint depends on". Those calls were right when a person file was a modal on
-  // a warm homepage. They are not right when /p/<pid> is the whole document and
-  // the record is the page: a person address that opens with no profiles-full.js
-  // has nothing to render, and a first paint that has to fetch it is the latency
-  // this split exists to remove.
-  '/pdx-perf.js',
-  '/firebase-boot.js',
-  '/data-hygiene.js',
-  // The record, and the address canonicaliser. profile-evidence.js is the only
-  // definer of PDX_PROFILE_ALIAS and PDXProfilePid — the table that makes
-  // /p/mike_lee and /p/lee the same file — so a skew between these two is a
-  // shared link that resolves to nobody.
-  '/profiles-full.js',
-  '/profile-evidence.js',
-  // /politician-stances-ext.js is NOT here on purpose. It is 1.1 MB of long-tail
-  // local officials, it ships with fetchpriority="low" for exactly that reason,
-  // and a mandatory install is the wrong place for it. The sixteen state-senate
-  // chunks below total ~250 KB and are additive over the same
-  // window.ISSUE_STANCE_DATA object, so a partial pickup is a file that renders
-  // a state legislator with no positions at all — they precache as one set.
-  '/state-senate-stances.js',
-  '/state-senate-stances-w2.js',
-  '/state-senate-stances-w3.js',
-  '/state-senate-stances-w4.js',
-  '/state-senate-stances-w5.js',
-  '/state-senate-stances-w6.js',
-  '/state-senate-stances-w7.js',
-  '/state-senate-stances-w8.js',
-  '/state-senate-stances-w9.js',
-  '/state-senate-stances-w10.js',
-  '/state-senate-stances-w11.js',
-  '/state-senate-stances-w12.js',
-  '/state-senate-stances-w13.js',
-  '/state-senate-stances-w14.js',
-  '/state-senate-stances-w15.js',
-  '/state-senate-stances-w16.js',
-  // issue-map.js is the issue register — ISSUE_MAP, CORE_NATIONAL_ISSUES and the
-  // category helpers — copied verbatim out of alignment-tool.js because the
-  // formal brief reads several of them WITHOUT a guard and alignment-tool.js
-  // itself is a homepage surface person.html does not ship. It is precached for
-  // the same reason alignment-tool.js is: with no register, the brief is blank.
-  '/issue-map.js',
-  // Whether a record clears the bar to be published as a citable /p/ address.
-  '/publication-floor.js',
-  // ftm-data.js is the ONE OWNER of the filings — the hand-verified amounts, the
-  // FEC buckets, the review stamp and the accessors finance-lane.js reads. It was
-  // inline on index.html, money.html and person.html; it is one file now, which
-  // means one cache entry serves all three documents instead of 64 KB riding
-  // inside each of them. It MUST be precached alongside the lane: a lane with no
-  // index answers "no money file" for every person on the site.
-  '/ftm-data.js',
-  // THE PERSONAL-DISCLOSURE HELPERS behind the letterhead's second 💰 chip.
-  // Precached beside the lane for the same reason the filings index is: without
-  // it, finance-lane.js finds no PDXFinance and every profile's disclosure chip
-  // falls back to its empty state — which is the state it is in today anyway,
-  // but it would be in it for the wrong reason, and the reason is the whole
-  // content of that pill. It is a small inline table plus two readers.
-  '/pdx-finance.js',
-  '/finance-lane.js',
-  '/finance-lane.css',
-  // The AIPAC letterhead chip. Precached beside the lane it reads through.
-  '/pdx-aipac.js',
-  // THE EXECUTIVE LANE. Not optional once /p/* serves one document for every
-  // person address: without these, a governor's or a president's file answers a
-  // real address with a congressional "nothing on file".
-  '/exec-action-data.js',
-  '/exec-record.js',
-  '/exec-record-ui.js',
-  '/controversies.js',
-  '/controversies.css',
-  // The glossary sheet. pdx-learn.js is a homepage module and is not on
-  // person.html, but consistency.js and voting-record.js both emit pdxl-
-  // classes, so the stylesheet ships without the module that named it.
-  '/pdx-learn.css',
-  '/manifest.json',
-  '/assets/icon.svg',
-  '/assets/icon-maskable.svg'
+  '/css/tailwind.css',
+  '/firebase-boot.js'
 ];
 
 // Minimal offline page, used only if the cached shell itself is unavailable.
@@ -14237,8 +13485,24 @@ async function handleNavigate(req) {
   // slot, because it IS a precached shell asset and swapping it is what a
   // CACHE_VERSION bump is for.
   const cache = isPerson ? await caches.open(RUNTIME_CACHE) : shell;
+  const runtime = isPerson ? cache : await caches.open(RUNTIME_CACHE);
+
+  // The document this address falls back to offline. These are no longer
+  // precached, so the first successful navigation keeps a copy in the runtime
+  // bucket and the fallbacks below read it from either bucket.
+  const boardDocFile = isDistrictBoard ? districtBoardDoc(url && url.pathname) : '';
+  const subDoc = isPerson ? '/person.html' : isIssue ? '/issue.html' : isSpotlight ? '/spotlight.html'
+    : isBallot ? '/ballot.html' : isStances ? '/stances.html' : isEvidence ? '/evidence.html'
+    : isCourts ? '/courts.html' : isMandate ? '/mandate.html' : isVoice ? '/voice.html'
+    : isUsa ? '/usa.html' : isMoney ? '/money.html' : boardDocFile ? boardDocFile
+    : (ballotMeasure && Object.prototype.hasOwnProperty.call(BALLOT_MEASURE_DOCS, ballotMeasure[1]))
+      ? BALLOT_MEASURE_DOCS[ballotMeasure[1]]
+    : isBill ? '/bill.html' : '';
 
   const network = fetch(req).then(async (res) => {
+    if (res && res.ok && subDoc) {
+      try { await runtime.put(subDoc, res.clone()); } catch (e) { /* a cache write failure must not fail the navigation */ }
+    }
     if (res && res.ok && key) {
       try {
         // THE WRITE HALF OF THE v188 GUARD. Netlify does not serve person.html,
@@ -14307,7 +13571,7 @@ async function handleNavigate(req) {
   // loading" header for an address it cannot name. '/' no longer serves /p/* at
   // all, so falling back to it here would hand a person address the homepage.
   if (isPerson) {
-    const personDoc = await shell.match('/person.html');
+    const personDoc = (await shell.match('/person.html')) || (await runtime.match('/person.html'));
     if (personDoc) return personDoc;
   }
 
@@ -14317,7 +13581,7 @@ async function handleNavigate(req) {
   // serve /i/* at all and would be the wrong document rather than merely an
   // anonymous one.
   if (isIssue) {
-    const issueDoc = await shell.match('/issue.html');
+    const issueDoc = (await shell.match('/issue.html')) || (await runtime.match('/issue.html'));
     if (issueDoc) return issueDoc;
   }
 
@@ -14327,7 +13591,7 @@ async function handleNavigate(req) {
   // this path, and it names no Spotlight on its own. Again before '/', which
   // since this split holds no Spotlight surface at all.
   if (isSpotlight) {
-    const spotDoc = await shell.match('/spotlight.html');
+    const spotDoc = (await shell.match('/spotlight.html')) || (await runtime.match('/spotlight.html'));
     if (spotDoc) return spotDoc;
   }
 
@@ -14338,7 +13602,7 @@ async function handleNavigate(req) {
   // at all: falling back to it would hand a voter who asked for their ballot the
   // front page.
   if (isBallot) {
-    const ballotDoc = await shell.match('/ballot.html');
+    const ballotDoc = (await shell.match('/ballot.html')) || (await runtime.match('/ballot.html'));
     if (ballotDoc) return ballotDoc;
   }
 
@@ -14347,7 +13611,7 @@ async function handleNavigate(req) {
   // already-held static assets. Before '/', which since this split carries the
   // door and not the shelf: it would answer the question with a link to itself.
   if (isStances) {
-    const stancesDoc = await shell.match('/stances.html');
+    const stancesDoc = (await shell.match('/stances.html')) || (await runtime.match('/stances.html'));
     if (stancesDoc) return stancesDoc;
   }
 
@@ -14357,7 +13621,7 @@ async function handleNavigate(req) {
   // edit. /evidence.html and evidence-locker.js are both precached; the filters
   // arrived in the query, which the document reads itself. Before '/', as above.
   if (isEvidence) {
-    const evidenceDoc = await shell.match('/evidence.html');
+    const evidenceDoc = (await shell.match('/evidence.html')) || (await runtime.match('/evidence.html'));
     if (evidenceDoc) return evidenceDoc;
   }
 
@@ -14372,7 +13636,7 @@ async function handleNavigate(req) {
   // falling back to it would hand a reader who asked for the courts a homepage
   // card that points back at the address they just asked for.
   if (isCourts) {
-    const courtsDoc = await shell.match('/courts.html');
+    const courtsDoc = (await shell.match('/courts.html')) || (await runtime.match('/courts.html'));
     if (courtsDoc) return courtsDoc;
   }
 
@@ -14383,7 +13647,7 @@ async function handleNavigate(req) {
   // lane used to be, so falling back to it would hand a reader who asked for the
   // mandate a link to the address they just asked for.
   if (isMandate) {
-    const mandateDoc = await shell.match('/mandate.html');
+    const mandateDoc = (await shell.match('/mandate.html')) || (await runtime.match('/mandate.html'));
     if (mandateDoc) return mandateDoc;
   }
 
@@ -14392,13 +13656,13 @@ async function handleNavigate(req) {
   // state for the grace window, then says it cannot place the reader and points
   // at Who Represents Me — no district, no neighbours, no guessed state.
   if (isVoice) {
-    const voiceDoc = await shell.match('/voice.html');
+    const voiceDoc = (await shell.match('/voice.html')) || (await runtime.match('/voice.html'));
     if (voiceDoc) return voiceDoc;
   }
 
   // Offline on USA Voice: its own document, never the hallway or '/'.
   if (isUsa) {
-    const usaDoc = await shell.match('/usa.html');
+    const usaDoc = (await shell.match('/usa.html')) || (await runtime.match('/usa.html'));
     if (usaDoc) return usaDoc;
   }
 
@@ -14409,7 +13673,7 @@ async function handleNavigate(req) {
   // composition and coverage all paint with no network; the two person controls
   // re-homed onto /p/<pid>#money resolve against the precached person shell.
   if (isMoney) {
-    const moneyDoc = await shell.match('/money.html');
+    const moneyDoc = (await shell.match('/money.html')) || (await runtime.match('/money.html'));
     if (moneyDoc) return moneyDoc;
   }
 
@@ -14424,7 +13688,7 @@ async function handleNavigate(req) {
     // THIS PATH'S OWN DOCUMENT, not the first board's. See DISTRICT_BOARD_DOCS.
     const boardFile = districtBoardDoc(url && url.pathname);
     if (boardFile) {
-      const boardDoc = await shell.match(boardFile);
+      const boardDoc = (await shell.match(boardFile)) || (await runtime.match(boardFile));
       if (boardDoc) return boardDoc;
     }
   }
@@ -14436,12 +13700,12 @@ async function handleNavigate(req) {
   // Offline on a Utah ballot-question page. Its own precached document, never
   // the other question's and never '/'.
   if (ballotMeasure && Object.prototype.hasOwnProperty.call(BALLOT_MEASURE_DOCS, ballotMeasure[1])) {
-    const measureDoc = await shell.match(BALLOT_MEASURE_DOCS[ballotMeasure[1]]);
+    const measureDoc = (await shell.match(BALLOT_MEASURE_DOCS[ballotMeasure[1]])) || (await runtime.match(BALLOT_MEASURE_DOCS[ballotMeasure[1]]));
     if (measureDoc) return measureDoc;
   }
 
   if (isBill) {
-    const billDoc = await shell.match('/bill.html');
+    const billDoc = (await shell.match('/bill.html')) || (await runtime.match('/bill.html'));
     if (billDoc) return billDoc;
   }
 
@@ -14464,11 +13728,17 @@ async function handleNavigate(req) {
 
 // Stale-while-revalidate: return cache immediately when present, and update
 // the cache in the background. Falls back to network when not yet cached.
+const HASHED_ASSET_RE = /\.[0-9a-f]{10}\.(?:js|css)$/;
+
 async function handleStatic(req) {
   const cache = await caches.open(RUNTIME_CACHE);
   const shell = await caches.open(SHELL_CACHE);
 
   const cached = (await shell.match(req)) || (await cache.match(req));
+
+  // A fingerprinted name (name.<hash>.js / .css) never changes its bytes, so a
+  // cached copy is final and there is nothing to refresh in the background.
+  if (cached && HASHED_ASSET_RE.test(new URL(req.url).pathname)) return cached;
 
   const network = fetch(req).then((res) => {
     if (res && (res.ok || res.type === 'opaque')) {
@@ -14483,6 +13753,14 @@ async function handleStatic(req) {
   }
 
   const res = await network;
+  // A page cached from an earlier deploy can name a fingerprint that the live
+  // deploy no longer ships. The plain name is the same file's current copy.
+  if (res && res.status === 404) {
+    const u = new URL(req.url), path = u.pathname;
+    if (u.origin === self.location.origin && HASHED_ASSET_RE.test(path)) {
+      try { return await fetch(path.replace(/\.[0-9a-f]{10}(\.(?:js|css))$/, '$1')); } catch (e) { /* fall through */ }
+    }
+  }
   if (res) return res;
 
   // Nothing cached and network failed — surface a benign, non-breaking error.

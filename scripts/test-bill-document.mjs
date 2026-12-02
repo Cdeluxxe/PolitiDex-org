@@ -566,7 +566,7 @@ section("8 · the service worker knows the shell");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const SW = R("sw.js");
-  ok(/const SHELL_ASSETS = \[[\s\S]*?'\/bill\.html',[\s\S]*?\];/.test(SW), "sw.js precaches /bill.html");
+  ok(!/const SHELL_ASSETS = \[[^\]]*'\/bill\.html'/.test(SW), "sw.js runtime-caches /bill.html (not on the v622 gateway-only precache)");
   ok(/const BILL_NAV_RE = /.test(SW) && /shell\.match\('\/bill\.html'\)/.test(SW), "an offline /b/ navigation falls back to /bill.html");
   const banner = new RegExp((SW.match(/const SUB_SHELL_BANNER_RE = \/(.+)\/;/) || [])[1] || "^$");
   ok(banner.test(BILL_HTML.slice(0, 4096)), "the banner guard recognises bill.html");

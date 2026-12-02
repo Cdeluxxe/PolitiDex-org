@@ -278,8 +278,9 @@ section("1 · The collapse is one attribute and one rule, shipped as a pair");
   must(ver > 0, "CACHE_VERSION is not readable from sw.js any more");
   ok(ver >= 106, `CACHE_VERSION is v${ver} — the workspace pair changed and must ship behind a bump`);
   has(SW, "// v106 - ", "there is no v106 entry in the version log explaining the bump");
-  has(SW, "'/door1-workspace.js'", "the desk script left the precache manifest");
-  has(SW, "'/door1-workspace.css'", "the desk stylesheet left the precache manifest");
+  const shellList = (/const SHELL_ASSETS = \[([\s\S]*?)\n\];/.exec(SW) || [, ""])[1];
+  ok(!shellList.includes("'/door1-workspace.js'"), "the desk script is runtime-cached, not on the v622 gateway-only precache");
+  ok(!shellList.includes("'/door1-workspace.css'"), "the desk stylesheet is runtime-cached, not on the v622 gateway-only precache");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

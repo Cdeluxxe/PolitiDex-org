@@ -191,7 +191,7 @@ noViewportPin(SHARED, "shell-chrome.css");
   const SW = read("sw.js");
   const v = Number((/const CACHE_VERSION = 'v(\d+)';/.exec(SW) || [])[1] || 0);
   ok(v >= 282, `sw.js: CACHE_VERSION is v${v}; the precached shell bar changed and it did not move`);
-  ok(SW.includes("'/shell-chrome.css'"), "sw.js: shell-chrome.css is no longer precached");
+  ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes("'/shell-chrome.css'"), "sw.js: shell-chrome.css is runtime-cached, not on the v622 gateway-only precache");
 }
 
 if (failures) {

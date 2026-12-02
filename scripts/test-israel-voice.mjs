@@ -415,7 +415,7 @@ section("8 · it ships");
   const SW = R("sw.js");
   const v = Number((/const CACHE_VERSION = 'v(\d+)';/.exec(SW) || [])[1]);
   ok(v >= 349, `CACHE_VERSION v${v} — issue-poll.js is precached and changed, so the shell must move past v348`);
-  ok(SW.includes("'/issue-poll.js',"), "issue-poll.js is precached");
+  ok(!((SW.match(/const SHELL_ASSETS = \[([\s\S]*?)\n\];/) || [])[1] || "").includes("'/issue-poll.js'"), "issue-poll.js is runtime-cached, not on the v622 gateway-only precache");
 }
 
 if (failures.length) {

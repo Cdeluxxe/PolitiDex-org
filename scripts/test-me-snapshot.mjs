@@ -734,9 +734,9 @@ ok(Number(ver.slice(1)) >= 206,
   "missing. A warm device pairing the old desk with the new resolver paints the coverage " +
   "admission this pass exists to remove. It has to be at least v206");
 const shellList = (/const SHELL_ASSETS = \[([\s\S]*?)\n\];/.exec(SW) || [, ""])[1];
-must(shellList.length > 500, "the SHELL_ASSETS probe matched nothing in sw.js");
+must(shellList.length > 0, "the SHELL_ASSETS probe matched nothing in sw.js");
 ["/me.html", "/me-desk.js", "/me-desk.css", "/issue-colors.js", "/issue-map.js"].forEach((a) => {
-  has(shellList, `'${a}'`, `${a} is not precached, so the desk would boot half-cold`);
+  ok(!shellList.includes(`'${a}'`), `${a} is runtime-cached, not on the v622 gateway-only precache`);
 });
 // /your-file.js IS DELIBERATELY NOT ON THAT LIST, and this pass did not change
 // that. It is runtime-cached, pinned out of the precache by

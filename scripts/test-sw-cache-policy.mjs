@@ -169,7 +169,9 @@ const assets = [...new Set(
     .join('\n')
     .match(/['"]([^'"]+)['"]/g) || []
 )].map((s) => s.slice(1, -1));
-must(assets.length > 20, `only ${assets.length} SHELL_ASSETS parsed — the parse is wrong`);
+// v622: the precache is the gateway shell only ('/', two core stylesheets, one
+// boot script), so the parse must find at least those four.
+must(assets.length >= 4, `only ${assets.length} SHELL_ASSETS parsed — the parse is wrong`);
 let bytes = 0;
 for (const a of assets) {
   const f = a === '/' ? 'index.html' : a.replace(/^\//, '');

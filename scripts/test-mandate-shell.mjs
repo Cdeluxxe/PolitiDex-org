@@ -497,7 +497,7 @@ has(SW, "mandate.html", "sw: the version log has no entry naming the new shell")
 const SHELL = (/const SHELL_ASSETS = \[([\s\S]*?)\n\];/.exec(SW) || [, ""])[1];
 must(!!SHELL, "sw.js no longer declares SHELL_ASSETS as one literal array");
 ["/mandate.html", "/mandate-lane.js", "/mandate-lane.css", "/shell-chrome.css", "/shell-account-chip.js"]
-  .forEach((a) => has(SHELL, `'${a}'`, `sw: ${a} is not precached — the room would open with no renderer, or unstyled`));
+  .forEach((a) => lacks(SHELL, `'${a}'`, `sw: ${a} is runtime-cached, not on the v622 gateway-only precache`));
 // support-lane.js IS DELIBERATELY NOT ON THAT LIST. It is a runtime entry, on
 // the reasoning sw.js records for itself: the room degrades honestly without it
 // (the counts print, the borrowed sentence does not), and a vocabulary cached

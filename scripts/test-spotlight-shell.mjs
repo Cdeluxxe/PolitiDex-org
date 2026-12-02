@@ -741,9 +741,9 @@ ok(/const CACHE_VERSION = 'v(\d+)'/.test(sw), "sw: CACHE_VERSION is declared");
   ok(!head || !precachedMoved().length || now > head,
     `sw: CACHE_VERSION moved past HEAD's (${now} vs ${head}) — a warm device holds an index.html that still expects the engine`);
 }
-ok(/^\s*'\/spotlight\.html',\s*$/m.test(sw), "sw: /spotlight.html is in SHELL_ASSETS");
-ok(/^\s*'\/person\.html',\s*$/m.test(sw) && /^\s*'\/issue\.html',\s*$/m.test(sw),
-  "sw: the other two shells are still precached");
+ok(!/^\s*'\/spotlight\.html',?\s*$/m.test(sw), "sw: /spotlight.html is runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS");
+ok(!/^\s*'\/person\.html',?\s*$/m.test(sw) && !/^\s*'\/issue\.html',?\s*$/m.test(sw),
+  "sw: the other two shells are runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS too");
 ok(/const SPOTLIGHT_NAV_RE = /.test(sw), "sw: a /issue/ navigation regex is declared");
 ok(/shell\.match\('\/spotlight\.html'\)/.test(sw), "sw: an offline /issue/ navigation falls back to /spotlight.html");
 // ORDER: after the /p/ and /i/ branches, so neither can be intercepted.
