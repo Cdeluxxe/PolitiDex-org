@@ -118,6 +118,70 @@ t("committed file: reviewable entries, unique https URLs, each passes the owners
     assert.ok(pageOwnership({ link: v.url, politicianId: pid, sourceType: R.OPENSTATES_SOURCE_TYPE }).own, `${pid} ${v.url}`);
   }
 });
+// ── Allowlisted legislature hosts (page-ownership.mjs OPEN_STATES_MEMBER_HOSTS) ──
+const AL = {
+  pa_rep: { n: "Pat Quimby", o: "Pennsylvania State Representative", s: "Pennsylvania" },
+  pa_sen: { n: "Sue Voss", o: "Pennsylvania State Senator", s: "Pennsylvania" },
+  mo_rep: { n: "Mo Hale", o: "Missouri State Representative", s: "Missouri" },
+  ca_asm: { n: "Cal Pruitt", o: "California State Assembly Member", s: "California" },
+  la_sen: { n: "Lou Tibbs", o: "Louisiana State Senator", s: "Louisiana" },
+  pa_cand: { n: "Cam Dorsey", o: "Pennsylvania State House Candidate (District 4)", s: "Pennsylvania" },
+  ga_rep: { n: "Gus Yount", o: "Georgia State Representative", s: "Georgia" },
+  us_rep: { n: "Uma Wexler", o: "U.S. Representative", s: "Ohio" },
+};
+const own = (link, pid, sourceType = R.OPENSTATES_SOURCE_TYPE) => pageOwnership({ link, politicianId: pid, sourceType }, { people: AL });
+const PA = "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/";
+t("allowlist: an allowlisted host + the member's own page passes", () => {
+  assert.ok(own(`${PA}House_bio.cfm?id=1933`, "pa_rep").own);
+  assert.ok(own(`${PA}Senate_bio.cfm?id=153`, "pa_sen").own);
+  assert.ok(own("https://house.mo.gov/MemberDetails.aspx?district=017", "mo_rep").own);
+  assert.ok(own("https://www.assembly.ca.gov/assemblymembers/04", "ca_asm").own);
+  assert.ok(own("https://senate.la.gov/smembers?ID=9", "la_sen").own);
+  assert.ok(own("https://senate.la.gov/smembers.aspx?ID=9", "la_sen").own);
+});
+t("allowlist: a chamber homepage, roster index, bill or id-less page is refused", () => {
+  for (const [u, p] of [[`${PA}representatives_alpha.cfm`, "pa_rep"], [`${PA}senators_alpha.cfm`, "pa_sen"], [`${PA}House_bio.cfm`, "pa_rep"], [`${PA}House_bio.cfm?id=abc`, "pa_rep"],
+    ["https://www.legis.state.pa.us/", "pa_rep"], ["https://www.legis.state.pa.us/cfdocs/billinfo/billinfo.cfm?syear=2025&sind=0&body=H&type=B&bn=1", "pa_rep"],
+    ["https://house.mo.gov/", "mo_rep"], ["https://house.mo.gov/MemberGridCluster.aspx", "mo_rep"], ["https://house.mo.gov/MemberDetails.aspx", "mo_rep"], ["https://house.mo.gov/MemberDetails.aspx?district=017&year=2024", "mo_rep"],
+    ["https://www.assembly.ca.gov/assemblymembers", "ca_asm"], ["https://www.assembly.ca.gov/", "ca_asm"], ["https://senate.la.gov/", "la_sen"], ["https://senate.la.gov/Senators_Alphabetical", "la_sen"], ["https://senate.la.gov/smembers", "la_sen"]]) {
+    const r = own(u, p); assert.ok(!r.own, `${u} should be refused (${r.kind})`);
+  }
+});
+t("allowlist: a non-legislator, the wrong state or the wrong chamber on an allowlisted host is refused", () => {
+  assert.ok(!own(`${PA}House_bio.cfm?id=1933`, "pa_cand").own, "a candidate");
+  assert.ok(!own(`${PA}House_bio.cfm?id=1933`, "us_rep").own, "a U.S. Representative");
+  assert.ok(!own(`${PA}House_bio.cfm?id=1933`, "ga_rep").own, "a legislator from another state");
+  assert.ok(!own("https://house.mo.gov/MemberDetails.aspx?district=017", "pa_rep").own, "another state's host");
+  assert.ok(!own(`${PA}Senate_bio.cfm?id=153`, "pa_rep").own, "a House member on a Senate bio page");
+  assert.ok(!own("https://senate.la.gov/smembers?ID=9", "mo_rep").own);
+  assert.ok(own(`${PA}House_bio.cfm?id=1933`, "nobody_pa", R.OPENSTATES_SOURCE_TYPE).kind === "unverified_name", "an id with no roster name is the pre-existing 'unverified' path, unchanged by the allowlist");
+});
+t("allowlist: only for an Open States member-page source; a plain source type is refused", () => {
+  assert.ok(!own(`${PA}House_bio.cfm?id=1933`, "pa_rep", "news article").own);
+  assert.ok(!own(`${PA}House_bio.cfm?id=1933`, "pa_rep", "state legislature page").own);
+  assert.ok(!own(`${PA}House_bio.cfm?id=1933`, "pa_rep", "").own);
+});
+t("allowlist: lookalike hosts, other schemes and decorated addresses are refused", () => {
+  for (const u of ["https://legis.state.pa.us.evil.example/cfdocs/legis/home/member_information/House_bio.cfm?id=1933", "https://evil-legis.state.pa.us.example.com/x", "https://notlegis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1933",
+    "https://house.mo.gov.evil.com/MemberDetails.aspx?district=017", "https://xhouse.mo.gov/MemberDetails.aspx?district=017", "https://assembly.ca.gov.evil.com/assemblymembers/04", "https://fake-assembly.ca.gov.example/assemblymembers/04",
+    "http://house.mo.gov/MemberDetails.aspx?district=017", "https://house.mo.gov:8443/MemberDetails.aspx?district=017", "https://user@house.mo.gov/MemberDetails.aspx?district=017",
+    "https://senate.la.gov.example.org/smembers?ID=9", "https://azleg.gov/House/House-member/?legislature=54&session=122&legislator=1905", "https://legislature.maine.gov/house/house/MemberProfiles/Details/1492"]) {
+    const pid = u.includes("mo.gov") ? "mo_rep" : u.includes("ca.gov") ? "ca_asm" : u.includes("la.gov") ? "la_sen" : "pa_rep";
+    assert.ok(!own(u, pid).own, `${u} should be refused`);
+  }
+});
+t("allowlist: the table is explicit exact hosts only (no bare .gov / .us, no wildcards)", async () => {
+  const src = readFileSync(path.join(root, "netlify/lib/page-ownership.mjs"), "utf8");
+  const block = /const OPEN_STATES_MEMBER_HOSTS = \{([\s\S]*?)\n\};/.exec(src)[1];
+  const hosts = [...block.matchAll(/^  "([^"]+)": \{ state:/gm)].map((m) => m[1]);
+  assert.deepEqual(hosts.sort(), ["assembly.ca.gov", "house.mo.gov", "legis.state.pa.us", "senate.la.gov"]);
+});
+t("committed file: the new hosts' entries are each one member page, none an index", () => {
+  const hosts = ["legis.state.pa.us", "house.mo.gov", "assembly.ca.gov", "senate.la.gov"];
+  const mine = Object.entries(committed.politicians).filter(([, v]) => hosts.includes(new URL(v.url).hostname.replace(/^www\./, "")));
+  assert.ok(mine.length > 300, `only ${mine.length}`);
+  for (const [, v] of mine) assert.match(v.url, /(?:id=\d+|district=\d+|assemblymembers\/\d+)$/i, v.url);
+});
 const coreOut = (env) => JSON.parse(execFileSync(process.execPath, ["--input-type=module", "-e", `const C=await import(${JSON.stringify(pathToFileURL(path.join(root, "netlify/lib/raw-ingest-core.mjs")).href)});const os=C.RESOLUTION.resolved.filter(x=>x.via==="openstates");const pl=C.ROSTER.filter(r=>(r.sources||[]).length||r.official).length;const bad=os.filter(x=>C.ROSTER.find(r=>r.politician_id===x.politician_id).sources.length!==1).length;const osSet=new Set(os.map(x=>x.politician_id));const rows=C.ROSTER.filter(r=>!osSet.has(r.politician_id)).map(r=>JSON.stringify(r));const res=C.RESOLUTION.resolved.filter(x=>x.via!=="openstates").map(x=>JSON.stringify(x));console.log(JSON.stringify({os:os.length,pl,bad,applied:C.OPENSTATES_APPLIED,osPids:[...osSet],rows,res,dunnigan:(C.ROSTER.find(r=>r.politician_id==="james_dunnigan")?.sources||[]).filter(x=>x.resolved_by==="openstates").length}))`], { encoding: "utf8", maxBuffer: 1 << 30, env: { ...process.env, ...env } }));
 t("live roster: step 6 adds pages only to page-less rows; the env switch turns it off", () => {
   const on = coreOut({}), off = coreOut({ PDX_RAW_INGEST_NO_OPENSTATES: "1" });
