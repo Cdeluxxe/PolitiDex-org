@@ -461,9 +461,9 @@ section("4 · plain copy, no equity or membership language, no trap");
     ok(!re.test(code), `first-visit-coach.js carries "${word}" outside a comment`);
   }
   // Short: the whole gateway, titles and buttons included, under 120 words —
-  // not counting the decorative example profile cards (v619). v619's map line
+  // not counting the decorative "Your profile" card (v621). v619's map line
   // and v620's "Don't show this again" took it past the old 100.
-  const prose = v.C._html().replace(/<ul class="pdxfc-pcs"[\s\S]*?<\/ul>/, " ").replace(/<[^>]*>/g, " ");
+  const prose = v.C._html().replace(/<div class="pdxfc-me">[\s\S]*?<\/span><\/span><\/div>/, " ").replace(/<[^>]*>/g, " ");
   const words = prose.replace(/\s+/g, " ").trim().split(" ").length;
   ok(words <= 120, `the popup is not short (${words} words)`);
   // No trap: no inert page, no aria-modal claim that hides the page, no scroll
@@ -613,8 +613,8 @@ section("8 · four sections, no numbered steps, every jump goes to an existing p
     const top = h.slice(h.indexOf('class="pdxfc-top"'), h.indexOf('class="pdxfc-zones"'));
     ok(top.indexOf('data-pdxfc-zone="join"') > top.indexOf(`id="pdxfc-title"`), `${page}: Join the people is not beside the title, top right`);
     // No numbered steps: no list, no number badges, no "Step n" anywhere.
-    // (The example profile cards are a decorative list, not steps.)
-    const hNoCards = h.replace(/<ul class="pdxfc-pcs"[\s\S]*?<\/ul>/, "");
+    // (The "Your profile" card is decorative, not a step.)
+    const hNoCards = h.replace(/<div class="pdxfc-me">[\s\S]*?<\/span><\/span><\/div>/, "");
     ok(!/<ol\b|<li\b|pdxfc-n\b|pdxfc-step\b/.test(hNoCards), `${page}: the welcome still carries numbered step markup`);
     ok(!/\bstep\s*\d|\b\d\s+of\s+\d/i.test(text), `${page}: the welcome still says a step number`);
     for (const k of v.C.ZONE_ORDER) {

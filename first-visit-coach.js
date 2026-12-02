@@ -47,9 +47,10 @@
    each carry one accent on that navy — gold (Join the people), steel blue
    (Ballot and location), the wordmark's red (Explore the record) — as a left
    rule, an icon tile shape and a faint tint. No new fonts or
-   dependencies: emoji icons in gold rings, small example profile cards on
-   "Join the people", an inline map-and-pin graphic on "Ballot and location",
-   and soft motion that prefers-reduced-motion turns off.
+   dependencies: emoji icons in gold rings, one placeholder "Your profile"
+   card on "Join the people", an inline map-and-pin graphic on "Ballot and
+   location", a faint all-seeing eye behind "Explore the record" with a slowly
+   searching magnifier, and soft motion that prefers-reduced-motion turns off.
 
    THE GUIDED PATH. A reader who wants help is walked from "I don't know where
    to start" to "I can see my seats and open a room", in the same popup:
@@ -86,7 +87,7 @@
   'use strict';
   if (window.PDXCoach) return;
 
-  var BUILD = 'v620';                  // logged, so DevTools shows which copy is running
+  var BUILD = 'v621';                  // logged, so DevTools shows which copy is running
   var KEY = 'pdx_coach_seen';          // localStorage: { v:3, shows, never } — the welcome's count
   var MAX_SHOWS = 5;                   // the welcome shows at most this many visits
   var SESSION_KEY = 'pdx_coach_visit'; // sessionStorage: the welcome already showed this visit
@@ -319,26 +320,38 @@
       '</section>';
   }
 
-  // EXAMPLE PROFILES. Three small site-style cards beside "Join the people" —
-  // two made-up examples and an empty one for the reader — so the section
-  // reads as "make one of these yours". Decorative: no links, no real people.
-  var SAMPLES = [
-    { name: 'Maya R.', office: 'Voter · House District 12', ini: 'MR' },
-    { name: 'Dev K.', office: 'Voter · City Council Ward 3', ini: 'DK' },
-    { name: 'You', office: 'Your name, your stances', ini: '+', you: true }
-  ];
-  function samples() {
-    var out = '';
-    for (var i = 0; i < SAMPLES.length; i++) {
-      var p = SAMPLES[i];
-      out += '<li class="pdxfc-pc' + (p.you ? ' pdxfc-pc--you' : '') + '">' +
-          '<span class="pdxfc-pc-av">' + esc(p.ini) + '</span>' +
-          '<span class="pdxfc-pc-tx"><span class="pdxfc-pc-n">' + esc(p.name) + '</span>' +
-          '<span class="pdxfc-pc-o">' + esc(p.office) + '</span></span>' +
-        '</li>';
-    }
-    return '<ul class="pdxfc-pcs" aria-label="Example profiles">' + out + '</ul>';
+  // YOUR PROFILE. One larger placeholder card beside "Join the people" — a
+  // blank avatar, "Your name, your stances" and one short line — so the
+  // section reads as "this one is yours". Decorative: no link, no real people.
+  var ME_AVATAR = '<svg class="pdxfc-me-av" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<circle cx="24" cy="24" r="22.5" fill="rgba(245,200,66,0.06)" stroke="rgba(245,200,66,0.7)" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+      '<circle cx="24" cy="19" r="7" fill="rgba(245,200,66,0.55)"/>' +
+      '<path d="M11 39C12.5 31.5 17.5 28 24 28S35.5 31.5 37 39" fill="rgba(245,200,66,0.55)"/>' +
+    '</svg>';
+  function profileCard() {
+    return '<div class="pdxfc-me">' +
+        ME_AVATAR +
+        '<span class="pdxfc-me-tx">' +
+          '<span class="pdxfc-me-k">Your profile</span>' +
+          '<span class="pdxfc-me-n">Your name, your stances</span>' +
+          '<span class="pdxfc-me-o">Set your stances to compare with politicians.</span>' +
+        '</span>' +
+      '</div>';
   }
+
+  // THE ALL-SEEING EYE. A large, faint eye-in-a-triangle with rays, set
+  // behind the Explore the record text. Decorative and low opacity.
+  var EYE_SVG = '<svg class="pdxfc-eye" viewBox="0 0 200 180" aria-hidden="true" focusable="false">' +
+      '<g fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linejoin="round">' +
+        '<path d="M100 22L182 160H18Z"/>' +
+        '<path d="M52 112C70 88 84 80 100 80S130 88 148 112C130 136 116 144 100 144S70 136 52 112Z"/>' +
+      '</g>' +
+      '<circle cx="100" cy="112" r="17" fill="none" stroke="#fecaca" stroke-width="2.5"/>' +
+      '<circle cx="100" cy="112" r="7" fill="#ef4444"/>' +
+      '<g stroke="#f5c842" stroke-width="2" stroke-linecap="round">' +
+        '<path d="M100 2V12M66 10L72 19M134 10L128 19M40 30L49 36M160 30L151 36"/>' +
+      '</g>' +
+    '</svg>';
 
   // THE MAP AND PIN. A small drawn graphic, not a live map: a street grid, one
   // district outline and a gold pin dropped inside it.
@@ -372,7 +385,7 @@
                 '<p class="pdxfc-zl">' + esc(ZONES.join.line) + '</p>' +
                 jump(PROFILE, 'profile', 'Start my profile', 'pdxfc-jump pdxfc-jump--gold pdxfc-jump--lead') +
               '</div>' +
-              samples() +
+              profileCard() +
             '</div>' +
           '</section>' +
         '</div>' +
@@ -384,7 +397,8 @@
           zone('record',
             '<a class="pdxfc-jump" href="' + esc(searchHref()) + '" data-pdxfc-card="search">Politicians</a>' +
             jump(BILLS, 'bills', 'Bills') +
-            jump(STANCES, 'stances', 'Stances')) +
+            jump(STANCES, 'stances', 'Stances'),
+            EYE_SVG) +
           zone('voice',
             '<a class="pdxfc-jump" href="' + ROOMS + '" data-pdxfc-card="voice">Open District Voice</a>' +
             jump(COMMUNITY, 'community', 'Community')) +
@@ -509,15 +523,12 @@
     '.pdxfc-join{border-color:rgba(245,200,66,0.4);box-shadow:inset 3px 0 0 #f5c842;animation:pdxfc-rise 0.42s ease-out both,pdxfc-glow 2.4s ease-in-out 0.6s 2;}',
     '.pdxfc-join-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15rem);gap:0.9rem;align-items:center;}',
     '.pdxfc-jump--lead{min-height:46px !important;padding:0.6rem 1.2rem !important;font-size:0.9rem !important;}',
-    '.pdxfc-pcs{list-style:none;margin:0;padding:0;display:grid;gap:0.4rem;}',
-    '.pdxfc-pc{display:flex;align-items:center;gap:0.55rem;padding:0.4rem 0.55rem;border:1px solid rgba(255,255,255,0.1);border-radius:0.65rem;background:#0d1526;}',
-    '.pdxfc-pc-av{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:999px;border:1.5px solid rgba(117,150,192,0.45);background:linear-gradient(135deg,#1e2a44,#121c33);font:700 0.72rem/1 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.06em;color:#9fb4d4;}',
-    '.pdxfc-pc-tx{display:flex;flex-direction:column;min-width:0;}',
-    '.pdxfc-pc-n{font:700 0.88rem/1.15 \'Barlow\',system-ui,sans-serif;color:#fff;}',
-    '.pdxfc-pc-o{font:600 0.68rem/1.3 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.08em;text-transform:uppercase;color:#7596c0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
-    '.pdxfc-pc--you{border-style:dashed;border-color:rgba(245,200,66,0.55);background:rgba(245,200,66,0.06);}',
-    '.pdxfc-pc--you .pdxfc-pc-av{border-style:dashed;border-color:rgba(245,200,66,0.7);background:transparent;color:#f5c842;font-size:1rem;}',
-    '.pdxfc-pc--you .pdxfc-pc-n{color:#fad96a;}',
+    '.pdxfc-me{display:flex;align-items:center;gap:0.8rem;padding:0.85rem 0.95rem;border:1.5px dashed rgba(245,200,66,0.55);border-radius:0.85rem;background:linear-gradient(135deg,rgba(245,200,66,0.08),#0d1526 70%);}',
+    '.pdxfc-me-av{flex:none;width:3.4rem;height:3.4rem;}',
+    '.pdxfc-me-tx{display:flex;flex-direction:column;gap:0.15rem;min-width:0;}',
+    '.pdxfc-me-k{font:700 0.68rem/1.2 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#f5c842;}',
+    '.pdxfc-me-n{font:700 1.05rem/1.2 \'Barlow\',system-ui,sans-serif;color:#fad96a;}',
+    '.pdxfc-me-o{font:400 0.82rem/1.4 \'Barlow\',system-ui,sans-serif;color:#9fb4d4;}',
     '.pdxfc-zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:0.65rem;margin-bottom:1rem;}',
     '.pdxfc-zones .pdxfc-zone:nth-child(1){animation-delay:0.08s;}',
     '.pdxfc-zones .pdxfc-zone:nth-child(2){animation-delay:0.16s;}',
@@ -565,10 +576,17 @@
     '.pdxfc-zone[data-pdxfc-zone="record"]:hover,.pdxfc-zone[data-pdxfc-zone="record"]:focus-within{border-color:rgba(239,68,68,0.6);}',
     '.pdxfc-zone[data-pdxfc-zone="record"] .pdxfc-ico{border-radius:999px;border-color:rgba(239,68,68,0.55);background:rgba(239,68,68,0.12);}',
     '.pdxfc-zone[data-pdxfc-zone="record"] .pdxfc-zt{color:#fecaca;}',
+    // The record's faint all-seeing eye sits behind the text, and its
+    // magnifying glass drifts in a slow searching loop.
+    '.pdxfc-zone[data-pdxfc-zone="record"]{overflow:hidden;isolation:isolate;}',
+    '.pdxfc-zone[data-pdxfc-zone="record"] > :not(.pdxfc-eye){position:relative;z-index:1;}',
+    '.pdxfc-eye{position:absolute;z-index:0;right:-1.2rem;top:50%;width:12rem;height:auto;opacity:0.11;transform:translateY(-50%);pointer-events:none;}',
+    '.pdxfc-zone[data-pdxfc-zone="record"] .pdxfc-ico{animation:pdxfc-search 4.8s ease-in-out infinite;}',
+    '@keyframes pdxfc-search{0%,100%{transform:translate(0,0) rotate(0deg);}25%{transform:translate(2px,-2px) rotate(-8deg);}50%{transform:translate(0,2px) rotate(4deg);}75%{transform:translate(-2px,-1px) rotate(-4deg);}}',
     '@keyframes pdxfc-rise{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}',
     '@keyframes pdxfc-glow{0%,100%{box-shadow:inset 3px 0 0 #f5c842;}50%{box-shadow:inset 3px 0 0 #f5c842,0 0 18px rgba(245,200,66,0.22);}}',
-    '@media (max-width:560px){.pdxfc-join-b{grid-template-columns:1fr;gap:0.7rem;}.pdxfc-pcs{grid-template-columns:repeat(3,minmax(0,1fr));}.pdxfc-pc{flex-direction:column;text-align:center;gap:0.3rem;padding:0.5rem 0.35rem;}.pdxfc-pc-tx{align-items:center;}.pdxfc-pc-o{white-space:normal;}}',
-    '@media (prefers-reduced-motion:reduce){.pdxfc-door,.pdxfc-jump,.pdxfc-zone{transition:none;animation:none !important;}.pdxfc-jump:hover,.pdxfc-jump:focus-visible,.pdxfc-zones .pdxfc-door:hover,.pdxfc-zones .pdxfc-door:focus-visible{transform:none;}}',
+    '@media (max-width:560px){.pdxfc-join-b{grid-template-columns:1fr;gap:0.7rem;}}',
+    '@media (prefers-reduced-motion:reduce){.pdxfc-door,.pdxfc-jump,.pdxfc-zone,.pdxfc-ico{transition:none;animation:none !important;}.pdxfc-jump:hover,.pdxfc-jump:focus-visible,.pdxfc-zones .pdxfc-door:hover,.pdxfc-zones .pdxfc-door:focus-visible{transform:none;}}',
     '@media print{#' + ROOT_ID + ',#' + NEXT_ID + '{display:none;}}'
   ].join('\n');
 
