@@ -23,6 +23,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // Steps 1–4 only: step 5 (discovered sources) has its own suite, test-raw-ingest-discovery.mjs.
+// Step 6 (Open States member pages) has its own suite, test-raw-ingest-openstates-member-pages.mjs,
+// which checks steps 1–5 are unchanged by it.
+process.env.PDX_RAW_INGEST_NO_OPENSTATES = "1";
 process.env.PDX_RAW_INGEST_NO_DISCOVERED = "1";
 const coreUrl = pathToFileURL(path.join(root, "netlify/lib/raw-ingest-core.mjs")).href;
 const R = await import("../netlify/lib/raw-ingest-resolve.mjs");

@@ -1,0 +1,137 @@
+#!/usr/bin/env node
+// test-raw-ingest-openstates-member-pages.mjs — the URL resolver's step 6
+// (Open States member pages) and its offline builder. No network, no database.
+//   · builder: one clean name + state + chamber match, one URL unique to that
+//     person that passes the Locker ownership rule, past-session pages,
+//     caucus / bill / contact pages and shared pages refused;
+//   · resolver: applies only to rows still page-less after steps 1–5, never
+//     touches a row that already has a page, re-checks office / name / retired
+//     / duplicate URLs, attaches an ordinary tier-2 state_legislature page;
+//   · the committed file: every entry reviewable, URLs unique, each passes
+//     pageOwnership, and the live roster resolves them only onto page-less rows;
+//   · PDX_RAW_INGEST_NO_OPENSTATES turns the step off.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import path from "node:path";
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const imp = (p) => import(pathToFileURL(path.join(root, p)).href);
+const R = await imp("netlify/lib/raw-ingest-resolve.mjs");
+const B = await imp("scripts/build-raw-ingest-openstates-member-pages-2026-12.mjs");
+const { pageOwnership } = await imp("netlify/lib/page-ownership.mjs");
+let passed = 0, failures = 0;
+const t = (n, f) => { try { f(); passed++; console.log("  ✓", n); } catch (e) { failures++; console.error("  ✗", n, "\n    ", e.message); } };
+
+t("CSV parser: quotes, doubled quotes, embedded commas and newlines", () => {
+  const rows = B.parseCsv('id,name,links\r\na,"Doe, Jane","https://x.gov/a;https://y.gov/b"\nb,"Say ""Hi""\nthere",\n');
+  assert.equal(rows.length, 2); assert.equal(rows[0].name, "Doe, Jane"); assert.equal(rows[1].name, 'Say "Hi"\nthere');
+});
+t("chamber map (NE unicameral → senate)", () => {
+  assert.equal(B.chamberOf("upper", "GA"), "senate"); assert.equal(B.chamberOf("lower", "GA"), "house");
+  assert.equal(B.chamberOf("legislature", "NE"), "senate"); assert.equal(B.chamberOf("legislature", "DC"), null);
+});
+t("member page: only legislature / state gov hosts; bills, contact, caucus and past sessions refused; newest wins", () => {
+  assert.deepEqual(B.memberPageOf("https://ballotpedia.org/X;https://www.legis.ga.gov/members/house/5089", R).url, "https://www.legis.ga.gov/members/house/5089");
+  assert.ok(B.memberPageOf("https://ballotpedia.org/X;https://x.house.gov/", R).why);
+  assert.ok(B.memberPageOf("https://www.ncleg.gov/Members/Votes/H/787;https://www.ncleg.gov/Members/Committees/H/787", R).why);
+  assert.ok(B.memberPageOf("https://www.nysenate.gov/senators/jane-doe/contact", R).why);
+  assert.ok(B.memberPageOf("https://www.maine.gov/housedems/doe", R).why);
+  assert.ok(B.memberPageOf("https://www.flsenate.gov/Senators/2018-2020/S16", R).why);
+  assert.ok(B.memberPageOf("https://le.utah.gov/house2/CofI/jdunnigan2.pdf", R).why);
+  assert.equal(B.memberPageOf("http://ilga.gov/house/Rep.asp?MemberID=1;https://www.ilga.gov/House/Members/Details/3358", R).url, "https://www.ilga.gov/House/Members/Details/3358");
+  assert.equal(B.memberPageOf("https://a.legis.ga.gov/members/1;https://b.legis.ga.gov/members/1", R, () => true, "https://a.legis.ga.gov/members/1").url, "https://a.legis.ga.gov/members/1");
+});
+
+const people = {
+  jane_doe_ga: { n: "Jane Doe", o: "Georgia State Representative", s: "Georgia" },
+  bob_roe_ga: { n: "Bob Roe", o: "Georgia State Senator", s: "Georgia" },
+  cand_ga: { n: "Cara Cand", o: "Georgia State House Candidate (District 4)", s: "Georgia" },
+  has_page_ga: { n: "Hal Page", o: "Georgia State Representative", s: "Georgia" },
+  twin_a: { n: "Sam Twin", o: "Georgia State Representative", s: "Georgia" },
+};
+const records = [
+  { id: "ocd-person/1", name: "Jane Doe", state: "GA", chamber: "house", links: "https://www.legis.ga.gov/members/house/1", sources: "" },
+  { id: "ocd-person/2", name: "Robert Roe", state: "GA", chamber: "senate", links: "https://www.legis.ga.gov/members/senate/2", sources: "" },
+  { id: "ocd-person/3", name: "Cara Cand", state: "GA", chamber: "house", links: "https://www.legis.ga.gov/members/house/3", sources: "" },
+  { id: "ocd-person/4", name: "Hal Page", state: "GA", chamber: "house", links: "https://www.legis.ga.gov/members/house/4", sources: "" },
+  { id: "ocd-person/5", name: "Sam Twin", state: "GA", chamber: "house", links: "https://www.legis.ga.gov/members/house/shared", sources: "" },
+  { id: "ocd-person/6", name: "Other Person", state: "GA", chamber: "house", links: "https://www.legis.ga.gov/members/house/shared", sources: "" },
+];
+const roster = () => Object.keys(people).map((p) => ({ politician_id: p, tier: 3, sources: p === "has_page_ga" ? [{ politician_id: p, topic: "cost_living", url: "https://halpage.com/", source_class: "own_site" }] : [] }));
+const doc = B.buildDoc({ roster: roster(), people, records, R, ownership: (a) => pageOwnership(a, { people }), fetchedOn: "2026-12-02" });
+
+t("builder: sitting legislators only, nickname match, shared page refused", () => {
+  assert.deepEqual(Object.keys(doc.politicians).sort(), ["bob_roe_ga", "has_page_ga", "jane_doe_ga"]);
+  assert.equal(doc.politicians.bob_roe_ga.url, "https://www.legis.ga.gov/members/senate/2");
+  assert.equal(doc.politicians.jane_doe_ga.openstates_id, "ocd-person/1");
+  assert.ok(doc.politicians.jane_doe_ga.accepted_because.length >= 3);
+  assert.ok(!doc.politicians.cand_ga, "a candidate is never matched to a sitting member's page");
+  assert.ok(!doc.politicians.twin_a, "a page two Open States records list is never used");
+});
+
+t("resolver: step 6 attaches a tier-2 page only to rows still page-less", () => {
+  const ro = roster();
+  const rep = R.resolveRoster(ro, { people, openstates: doc });
+  const page = ro.find((r) => r.politician_id === "jane_doe_ga").sources[0];
+  assert.equal(page.source_tier, 2); assert.equal(page.source_class, "state_legislature"); assert.equal(page.resolved_by, "openstates");
+  assert.equal(page.source_type, R.OPENSTATES_SOURCE_TYPE); assert.equal(page.url, "https://www.legis.ga.gov/members/house/1");
+  assert.deepEqual(ro.find((r) => r.politician_id === "has_page_ga").sources.map((s) => s.url), ["https://halpage.com/"], "a row with a page is untouched");
+  assert.equal(rep.resolved.filter((x) => x.via === "openstates").length, 2);
+  assert.ok(pageOwnership({ link: page.url, politicianId: "jane_doe_ga", sourceType: page.source_type }, { people }).own);
+});
+t("resolver: re-checks office, name, retired and duplicate URLs", () => {
+  const changed = { ...people, jane_doe_ga: { ...people.jane_doe_ga, o: "Former Georgia State Representative" } };
+  let ro = roster(); let rep = R.resolveRoster(ro, { people: changed, openstates: doc });
+  assert.ok(!ro.find((r) => r.politician_id === "jane_doe_ga").sources.length);
+  ro = roster(); rep = R.resolveRoster(ro, { people, openstates: doc, retired: ["https://www.legis.ga.gov/members/house/1"] });
+  assert.match(rep.unresolved.find((u) => u.politician_id === "jane_doe_ga").why, /open states: .*retired/);
+  const dup = { politicians: { ...doc.politicians, bob_roe_ga: { ...doc.politicians.bob_roe_ga, url: doc.politicians.jane_doe_ga.url } } };
+  ro = roster(); rep = R.resolveRoster(ro, { people, openstates: dup });
+  assert.equal(rep.resolved.filter((x) => x.via === "openstates").length, 0);
+  const renamed = { politicians: { jane_doe_ga: { ...doc.politicians.jane_doe_ga, openstates_name: "Janet Smith" } } };
+  ro = roster(); R.resolveRoster(ro, { people, openstates: renamed });
+  assert.ok(!ro.find((r) => r.politician_id === "jane_doe_ga").sources.length);
+});
+t("resolver: a step-3 portrait mismatch blocks step 6", () => {
+  const ro = roster();
+  const legislature = { states: { GA: { member_page: { house: "https://www.legis.ga.gov/members/house/{id}" }, portrait_ids: { jane_doe_ga: "OTHER" }, members: [{ id: "DOEJ", name: "Rep. Doe, Jane", chamber: "house" }] } } };
+  const rep = R.resolveRoster(ro, { people, legislature, openstates: doc });
+  assert.ok(!ro.find((r) => r.politician_id === "jane_doe_ga").sources.length);
+  assert.match(rep.unresolved.find((u) => u.politician_id === "jane_doe_ga").why, /open states: the site's official portrait names a different member/);
+});
+t("resolver: steps 1–5 win (a row a discovered own site resolves gets no Open States page)", () => {
+  const ro = roster();
+  const discovered = { run_on: "2026-11-18", politicians: { jane_doe_ga: { urls: [{ url: "https://janedoeforga.com/", source_class: "own_site", source_type: "campaign site (the politician's own)", source_tier: 1, accepted_because: ["x"] }] } } };
+  R.resolveRoster(ro, { people, discovered, openstates: doc });
+  assert.deepEqual(ro.find((r) => r.politician_id === "jane_doe_ga").sources.map((s) => s.resolved_by), ["discovered"]);
+});
+
+const committed = JSON.parse(readFileSync(path.join(root, "db/raw-ingest-openstates-member-pages-2026-12.json"), "utf8"));
+t("committed file: reviewable entries, unique https URLs, each passes the ownership rule", () => {
+  const entries = Object.entries(committed.politicians);
+  assert.ok(entries.length > 1000);
+  const urls = new Set();
+  for (const [pid, v] of entries) {
+    assert.match(v.url, /^https:\/\//); assert.ok(v.accepted_because.length >= 3 && v.openstates_id.startsWith("ocd-person/"));
+    assert.ok(!urls.has(R.normUrl(v.url)), `duplicate ${v.url}`); urls.add(R.normUrl(v.url));
+    assert.ok(pageOwnership({ link: v.url, politicianId: pid, sourceType: R.OPENSTATES_SOURCE_TYPE }).own, `${pid} ${v.url}`);
+  }
+});
+const coreOut = (env) => JSON.parse(execFileSync(process.execPath, ["--input-type=module", "-e", `const C=await import(${JSON.stringify(pathToFileURL(path.join(root, "netlify/lib/raw-ingest-core.mjs")).href)});const os=C.RESOLUTION.resolved.filter(x=>x.via==="openstates");const pl=C.ROSTER.filter(r=>(r.sources||[]).length||r.official).length;const bad=os.filter(x=>C.ROSTER.find(r=>r.politician_id===x.politician_id).sources.length!==1).length;const osSet=new Set(os.map(x=>x.politician_id));const rows=C.ROSTER.filter(r=>!osSet.has(r.politician_id)).map(r=>JSON.stringify(r));const res=C.RESOLUTION.resolved.filter(x=>x.via!=="openstates").map(x=>JSON.stringify(x));console.log(JSON.stringify({os:os.length,pl,bad,applied:C.OPENSTATES_APPLIED,osPids:[...osSet],rows,res,dunnigan:(C.ROSTER.find(r=>r.politician_id==="james_dunnigan")?.sources||[]).filter(x=>x.resolved_by==="openstates").length}))`], { encoding: "utf8", maxBuffer: 1 << 30, env: { ...process.env, ...env } }));
+t("live roster: step 6 adds pages only to page-less rows; the env switch turns it off", () => {
+  const on = coreOut({}), off = coreOut({ PDX_RAW_INGEST_NO_OPENSTATES: "1" });
+  assert.ok(on.applied && !off.applied);
+  assert.ok(on.os > 1000, `only ${on.os} resolved`); assert.equal(off.os, 0);
+  assert.equal(on.bad, 0, "every Open States row carries exactly its one new page");
+  assert.equal(on.pl - off.pl, on.os, "plannable grows by exactly the rows step 6 resolved");
+});
+t("live roster: steps 1–5 resolve exactly what they did, and every other row is byte-identical", () => {
+  const on = coreOut({}), off = coreOut({ PDX_RAW_INGEST_NO_OPENSTATES: "1" });
+  assert.deepEqual(on.res, off.res, "steps 1–5 resolutions unchanged");
+  const offRows = new Map(off.rows.map((r) => [JSON.parse(r).politician_id, r]));
+  for (const r of on.rows) assert.equal(r, offRows.get(JSON.parse(r).politician_id));
+  assert.equal(on.dunnigan, 0, "a row step 3 refused on a portrait mismatch never gets an Open States page");
+});
+console.log(`\n${passed} passed, ${failures} failed`);
+process.exit(failures ? 1 : 0);

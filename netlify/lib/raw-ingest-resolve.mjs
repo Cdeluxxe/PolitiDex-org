@@ -48,6 +48,11 @@
 //      pages an OFFLINE job found (FEC filings, Open States, search) and
 //      verified, committed with the reasons each was accepted. See
 //      resolveDiscovered below; the rules are in raw-ingest-discovery.mjs.
+//   6. OPEN STATES MEMBER PAGE, only for rows still without pages after
+//      steps 1–5: a sitting state legislator's official member page, exactly
+//      as Open States lists it, committed by an offline builder with the
+//      reasons it was accepted (db/raw-ingest-openstates-member-pages-2026-12.json).
+//      See resolveOpenStates below.
 //   Anything without a clean match stays without pages and is still skipped.
 //
 // Resolved pages are ordinary roster pages: the planner, the pull path, the
@@ -556,10 +561,12 @@ const slugOf = (url) => { try { const u = new URL(url); return ((u.hostname.repl
  *                    source ({ politicians: { pid: [{ url, label, keys }] }, shared_hosts, shared_urls }); step 4
  *   discovered     — sources the offline discovery job found and verified
  *                    ({ politicians: { pid: { urls: [{ url, source_class, source_type, accepted_because, … }] } } }); step 5
+ *   openstates     — official legislature member pages from Open States
+ *                    ({ politicians: { pid: { url, state, chamber, openstates_id, openstates_name, accepted_because } } }); step 6
  * Returns { resolved: [{ politician_id, via, url, … }], unresolved: [{ politician_id, why }], eligible }.
  */
 export function resolveRoster(roster, data = {}) {
-  const { people = {}, aliases = {}, members = [], cited = {}, retired = [], scored = null, legislature = null, direct = null, discovered = null } = data;
+  const { people = {}, aliases = {}, members = [], cited = {}, retired = [], scored = null, legislature = null, direct = null, discovered = null, openstates = null } = data;
   const retiredSet = new Set(retired.map(normUrl));
   const retiredBioguides = new Set(retired.map(bioguideOf).filter(Boolean));
   const rosterIds = new Set(roster.map((r) => r.politician_id));
@@ -694,6 +701,9 @@ export function resolveRoster(roster, data = {}) {
   // Runs after steps 1–4 so it can never change what they resolved.
   if (discovered?.politicians) resolveDiscovered({ roster, unresolved, resolved, ids, people, aliases, known, hostRows, retiredSet, discovered,
     shared: new Set([...(direct?.shared_urls || []), ...(cited.shared_urls || [])].map(normUrl)) });
+  // Step 6: Open States member pages, for rows STILL page-less after steps 1–5.
+  // Runs last so it can never change (or crowd out) what steps 1–5 resolved.
+  if (openstates?.politicians) resolveOpenStates({ roster, unresolved, resolved, ids, known, retiredSet, openstates });
   return { eligible: eligible.length, resolved, unresolved };
 }
 
@@ -759,9 +769,52 @@ function resolveDiscovered({ roster, unresolved, resolved, ids, people, aliases,
   for (let i = unresolved.length - 1; i >= 0; i--) if (unresolved[i].resolved) unresolved.splice(i, 1);
 }
 
+// ── Step 6: Open States member pages ────────────────────────────────────────
+// The offline builder (scripts/build-raw-ingest-openstates-member-pages-2026-12.mjs)
+// kept one exact member-page URL per sitting tier-3 state legislator from Open
+// States' current-legislator records, on one clean name + state + chamber match,
+// and only when page-ownership.mjs reads the page as their own. On roster build
+// the engine re-checks what can change since: the row is still page-less; its
+// site office is still a sitting legislator of that state and chamber; the name
+// still matches; the URL is https, not retired, not on another row and not
+// listed for two rows. The page is an ordinary tier-2 official source: the
+// planner, pull path, scorer, ownership check and Locker treat it like any
+// other page. Nothing is fetched here.
+export const OPENSTATES_SOURCE_TYPE = "official state legislature member page (Open States)";
+export function resolveOpenStates({ roster, unresolved, resolved, ids, known, retiredSet = new Set(), openstates }) {
+  const recs = openstates?.politicians || {};
+  const urlRows = new Map();
+  for (const v of Object.values(recs)) if (v?.url) urlRows.set(normUrl(v.url), (urlRows.get(normUrl(v.url)) || 0) + 1);
+  for (const u of unresolved) {
+    const pid = u.politician_id, id = ids.get(pid), rec = recs[pid];
+    if (!id || !rec) continue;
+    const n = normUrl(rec.url);
+    let why = null;
+    const chamber = legislativeChamber(id.office);
+    if (!/^https:\/\/[^\s]+$/.test(String(rec.url || "")) || !(rec.accepted_because || []).length) why = "not a reviewable Open States entry";
+    // Step 3 found the site's own official portrait names a DIFFERENT member: an identity doubt no outside record overrides.
+    else if (/official portrait for \S+ names member/.test(u.why || "")) why = "the site's official portrait names a different member (step 3)";
+    else if (!chamber || chamber !== rec.chamber || id.state !== rec.state) why = `the site office (${id.office || "none"}, ${id.state || "no state"}) is no longer a sitting ${rec.state} ${rec.chamber} seat`;
+    else if (!sameName(rec.openstates_name, id.name)) why = `Open States name ${rec.openstates_name} no longer matches ${id.name}`;
+    else if (retiredSet.has(n)) why = `${rec.url} retired`;
+    else if (urlRows.get(n) > 1) why = `${rec.url} is listed for more than one row`;
+    else if (known.has(n) && known.get(n) !== pid) why = `${rec.url} is on ${known.get(n)}'s row`;
+    if (why) { u.why = `${u.why}; open states: ${why}`; continue; }
+    const row = roster.find((x) => x.politician_id === pid);
+    const page = { politician_id: pid, topic: DEFAULT_TOPIC, source_type: OPENSTATES_SOURCE_TYPE, source_class: "state_legislature",
+      source_tier: 2, source_id: `official-openstates-${slugOf(rec.url)}-${shortHash(rec.url)}`, url: rec.url, resolved_by: "openstates",
+      openstates_id: rec.openstates_id, accepted_because: rec.accepted_because };
+    row.sources = [...(row.sources || []), page];
+    known.set(n, pid);
+    resolved.push({ politician_id: pid, via: "openstates", url: rec.url, state: rec.state, chamber: rec.chamber, openstates_id: rec.openstates_id });
+    u.resolved = true;
+  }
+  for (let i = unresolved.length - 1; i >= 0; i--) if (unresolved[i].resolved) unresolved.splice(i, 1);
+}
+
 /** One run-log line for a resolution report. */
 export function resolutionLine(rep) {
   if (!rep) return "raw-ingest: url resolution — not run";
   const by = (v) => rep.resolved.filter((x) => x.via === v).length;
-  return `raw-ingest: url resolution — ${rep.eligible} tier-3 row(s) without pages checked · ${rep.resolved.length} resolved (${by("congress_gov")} Congress.gov member page(s), ${by("cited_official")} other official / campaign page(s), ${by("legislature_directory")} state legislature member page(s), ${by("direct_source")} own-site / direct source(s), ${by("discovered")} discovered) · ${rep.unresolved.length} left without a page (no clean official match)`;
+  return `raw-ingest: url resolution — ${rep.eligible} tier-3 row(s) without pages checked · ${rep.resolved.length} resolved (${by("congress_gov")} Congress.gov member page(s), ${by("cited_official")} other official / campaign page(s), ${by("legislature_directory")} state legislature member page(s), ${by("direct_source")} own-site / direct source(s), ${by("discovered")} discovered, ${by("openstates")} Open States member page(s)) · ${rep.unresolved.length} left without a page (no clean official match)`;
 }
