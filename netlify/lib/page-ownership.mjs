@@ -161,6 +161,10 @@ const OPEN_STATES_MEMBER_HOSTS = {
   "senate.la.gov": { state: "Louisiana", pages: [
     { office: /\bstate senator\b/i, at: /^\/smembers(?:\.aspx)?\?id=\d{1,3}$/ },
   ] },
+  "legislature.maine.gov": { state: "Maine", pages: [
+    { office: /\bstate representative\b/i, at: /^\/house(?:\/house)?\/memberprofiles\/details\/\d{1,5}$/ },
+    { office: /\bstate senator\b/i, at: /^\/district\d{1,2}\/?$/ },
+  ] },
 };
 function openStatesMemberPage(host, link, st, t) {
   const h = OPEN_STATES_MEMBER_HOSTS[host];

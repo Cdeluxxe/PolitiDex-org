@@ -128,6 +128,8 @@ const AL = {
   pa_cand: { n: "Cam Dorsey", o: "Pennsylvania State House Candidate (District 4)", s: "Pennsylvania" },
   ga_rep: { n: "Gus Yount", o: "Georgia State Representative", s: "Georgia" },
   us_rep: { n: "Uma Wexler", o: "U.S. Representative", s: "Ohio" },
+  me_rep: { n: "Mana Abdi", o: "Maine State Representative", s: "Maine" },
+  me_sen: { n: "Donna Bailey", o: "Maine State Senator", s: "Maine" },
 };
 const own = (link, pid, sourceType = R.OPENSTATES_SOURCE_TYPE) => pageOwnership({ link, politicianId: pid, sourceType }, { people: AL });
 const PA = "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/";
@@ -138,6 +140,12 @@ t("allowlist: an allowlisted host + the member's own page passes", () => {
   assert.ok(own("https://www.assembly.ca.gov/assemblymembers/04", "ca_asm").own);
   assert.ok(own("https://senate.la.gov/smembers?ID=9", "la_sen").own);
   assert.ok(own("https://senate.la.gov/smembers.aspx?ID=9", "la_sen").own);
+  assert.ok(own("https://legislature.maine.gov/house/MemberProfiles/Details/1492", "me_rep").own);
+  assert.ok(own("https://legislature.maine.gov/house/house/MemberProfiles/Details/1492", "me_rep").own);
+  assert.ok(own("https://www.legislature.maine.gov/house/MemberProfiles/Details/63", "me_rep").own);
+  assert.ok(own("https://legislature.maine.gov/District31", "me_sen").own);
+  assert.ok(own("https://legislature.maine.gov/District31/", "me_sen").own);
+  assert.ok(own("https://legislature.maine.gov/district31", "me_sen").own);
 });
 t("allowlist: a chamber homepage, roster index, bill or id-less page is refused", () => {
   for (const [u, p] of [[`${PA}representatives_alpha.cfm`, "pa_rep"], [`${PA}senators_alpha.cfm`, "pa_sen"], [`${PA}House_bio.cfm`, "pa_rep"], [`${PA}House_bio.cfm?id=abc`, "pa_rep"],
@@ -154,6 +162,10 @@ t("allowlist: a non-legislator, the wrong state or the wrong chamber on an allow
   assert.ok(!own("https://house.mo.gov/MemberDetails.aspx?district=017", "pa_rep").own, "another state's host");
   assert.ok(!own(`${PA}Senate_bio.cfm?id=153`, "pa_rep").own, "a House member on a Senate bio page");
   assert.ok(!own("https://senate.la.gov/smembers?ID=9", "mo_rep").own);
+  assert.ok(!own("https://legislature.maine.gov/house/MemberProfiles/Details/1492", "me_sen").own, "a senator on a House member page");
+  assert.ok(!own("https://legislature.maine.gov/District31", "me_rep").own, "a House member on a Senate district page");
+  assert.ok(!own("https://legislature.maine.gov/house/MemberProfiles/Details/1492", "ga_rep").own, "a legislator from another state");
+  assert.ok(!own("https://legislature.maine.gov/District31", "pa_cand").own, "a candidate");
   assert.ok(own(`${PA}House_bio.cfm?id=1933`, "nobody_pa", R.OPENSTATES_SOURCE_TYPE).kind === "unverified_name", "an id with no roster name is the pre-existing 'unverified' path, unchanged by the allowlist");
 });
 t("allowlist: only for an Open States member-page source; a plain source type is refused", () => {
@@ -165,8 +177,9 @@ t("allowlist: lookalike hosts, other schemes and decorated addresses are refused
   for (const u of ["https://legis.state.pa.us.evil.example/cfdocs/legis/home/member_information/House_bio.cfm?id=1933", "https://evil-legis.state.pa.us.example.com/x", "https://notlegis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1933",
     "https://house.mo.gov.evil.com/MemberDetails.aspx?district=017", "https://xhouse.mo.gov/MemberDetails.aspx?district=017", "https://assembly.ca.gov.evil.com/assemblymembers/04", "https://fake-assembly.ca.gov.example/assemblymembers/04",
     "http://house.mo.gov/MemberDetails.aspx?district=017", "https://house.mo.gov:8443/MemberDetails.aspx?district=017", "https://user@house.mo.gov/MemberDetails.aspx?district=017",
-    "https://senate.la.gov.example.org/smembers?ID=9", "https://azleg.gov/House/House-member/?legislature=54&session=122&legislator=1905", "https://legislature.maine.gov/house/house/MemberProfiles/Details/1492"]) {
-    const pid = u.includes("mo.gov") ? "mo_rep" : u.includes("ca.gov") ? "ca_asm" : u.includes("la.gov") ? "la_sen" : "pa_rep";
+    "https://senate.la.gov.example.org/smembers?ID=9", "https://azleg.gov/House/House-member/?legislature=54&session=122&legislator=1905",
+    "https://legislature.maine.gov.evil.com/house/MemberProfiles/Details/1492", "https://notlegislature.maine.gov/house/MemberProfiles/Details/1492", "https://legislature.maine.gov.example/District31", "http://legislature.maine.gov/house/MemberProfiles/Details/1492", "https://legislature.maine.gov:8443/house/MemberProfiles/Details/1492", "https://user@legislature.maine.gov/District31"]) {
+    const pid = u.includes("mo.gov") ? "mo_rep" : u.includes("ca.gov") ? "ca_asm" : u.includes("la.gov") ? "la_sen" : u.includes("maine.gov") ? "me_rep" : "pa_rep";
     assert.ok(!own(u, pid).own, `${u} should be refused`);
   }
 });
@@ -174,13 +187,68 @@ t("allowlist: the table is explicit exact hosts only (no bare .gov / .us, no wil
   const src = readFileSync(path.join(root, "netlify/lib/page-ownership.mjs"), "utf8");
   const block = /const OPEN_STATES_MEMBER_HOSTS = \{([\s\S]*?)\n\};/.exec(src)[1];
   const hosts = [...block.matchAll(/^  "([^"]+)": \{ state:/gm)].map((m) => m[1]);
-  assert.deepEqual(hosts.sort(), ["assembly.ca.gov", "house.mo.gov", "legis.state.pa.us", "senate.la.gov"]);
+  assert.deepEqual(hosts.sort(), ["assembly.ca.gov", "house.mo.gov", "legis.state.pa.us", "legislature.maine.gov", "senate.la.gov"]);
 });
 t("committed file: the new hosts' entries are each one member page, none an index", () => {
-  const hosts = ["legis.state.pa.us", "house.mo.gov", "assembly.ca.gov", "senate.la.gov"];
+  const hosts = ["legis.state.pa.us", "house.mo.gov", "assembly.ca.gov", "senate.la.gov", "legislature.maine.gov"];
   const mine = Object.entries(committed.politicians).filter(([, v]) => hosts.includes(new URL(v.url).hostname.replace(/^www\./, "")));
   assert.ok(mine.length > 300, `only ${mine.length}`);
-  for (const [, v] of mine) assert.match(v.url, /(?:id=\d+|district=\d+|assemblymembers\/\d+)$/i, v.url);
+  for (const [, v] of mine) {
+    const host = new URL(v.url).hostname.replace(/^www\./, "");
+    assert.ok(!/MemberProfiles\/List|representatives_alpha|senators_alpha/i.test(v.url), v.url);
+    if (host === "legislature.maine.gov") {
+      if (/MemberProfiles/i.test(v.url)) assert.match(v.url, /\/house\/MemberProfiles\/Details\/\d+$/, v.url);
+      else if (/district/i.test(v.url)) assert.match(v.url, /\/District\d+$/, v.url);
+    } else {
+      assert.match(v.url, /(?:id=\d+|district=\d+|assemblymembers\/\d+)$/i, v.url);
+    }
+  }
+});
+t("allowlist: Maine official snapshot confirms the person and canonicalizes the URL; a stale or mismatched page is refused", () => {
+  const official = B.indexMaineOfficial({
+    house: [{ id: "63", name: "Ryan Fecteau", district: "132" }, { id: "1454", name: "Roger Albert", district: "2" }],
+    senate: [{ district: "31", name: "Donna Bailey" }, { district: "1", name: "Lucien J.B. Daigle" }],
+  });
+  const okHouse = B.maineOfficialPage("https://legislature.maine.gov/house/house/MemberProfiles/Details/63", { name: "Ryan Fecteau", chamber: "house" }, official, R);
+  assert.equal(okHouse.url, "https://legislature.maine.gov/house/MemberProfiles/Details/63");
+  const nick = B.maineOfficialPage("https://legislature.maine.gov/house/MemberProfiles/Details/1454", { name: "Roger Albert", chamber: "house" }, official, R);
+  assert.equal(nick.url, "https://legislature.maine.gov/house/MemberProfiles/Details/1454");
+  // A leftover Open States id that is no longer on the official list (redirects to the member list).
+  assert.equal(B.maineOfficialPage("https://legislature.maine.gov/house/house/MemberProfiles/Details/1492", { name: "Mana Abdi", chamber: "house" }, official, R).refuse, true);
+  // Same id, different surname: treat as id reuse, refuse.
+  assert.equal(B.maineOfficialPage("https://legislature.maine.gov/house/MemberProfiles/Details/63", { name: "Mana Abdi", chamber: "house" }, official, R).refuse, true);
+  const okSen = B.maineOfficialPage("https://legislature.maine.gov/district31", { name: "Donna Bailey", chamber: "senate" }, official, R);
+  assert.equal(okSen.url, "https://legislature.maine.gov/District31");
+  // Official page for this district now names a different senator.
+  assert.equal(B.maineOfficialPage("https://legislature.maine.gov/District1", { name: "Sue Bernard", chamber: "senate" }, official, R).refuse, true);
+  assert.equal(B.maineOfficialPage("https://legislature.maine.gov/District31", { name: "Donna Bailey", chamber: "house" }, official, R).refuse, true);
+  // A non-member Maine path is left alone (e.g. a name-slug page the generic rules already accept).
+  assert.equal(B.maineOfficialPage("https://legislature.maine.gov/representative-bill-pluecker", { name: "Bill Pluecker", chamber: "house" }, official, R), null);
+  assert.equal(B.maineOfficialPage("https://house.mo.gov/MemberDetails.aspx?district=017", { name: "Mo Hale", chamber: "house" }, official, R), null);
+});
+t("builder: a confirmed Maine member page is kept and rewritten; a stale House id and a replaced senator are not", () => {
+  const people = {
+    ryan_fecteau: { n: "Ryan Fecteau", o: "Maine State Representative", s: "Maine" },
+    mana_abdi: { n: "Mana Abdi", o: "Maine State Representative", s: "Maine" },
+    donna_bailey: { n: "Donna Bailey", o: "Maine State Senator", s: "Maine" },
+    sue_bernard: { n: "Sue Bernard", o: "Maine State Senator", s: "Maine" },
+  };
+  const records = [
+    { id: "ocd-person/me-63", name: "Ryan Fecteau", state: "ME", chamber: "house", district: "132", links: "https://legislature.maine.gov/house/house/MemberProfiles/Details/63", sources: "" },
+    { id: "ocd-person/me-1492", name: "Mana Abdi", state: "ME", chamber: "house", district: "95", links: "https://legislature.maine.gov/house/house/MemberProfiles/Details/1492", sources: "" },
+    { id: "ocd-person/me-31", name: "Donna Bailey", state: "ME", chamber: "senate", district: "31", links: "https://legislature.maine.gov/district31", sources: "" },
+    { id: "ocd-person/me-1", name: "Sue Bernard", state: "ME", chamber: "senate", district: "1", links: "https://legislature.maine.gov/District1", sources: "" },
+  ];
+  const roster = () => Object.keys(people).map((p) => ({ politician_id: p, tier: 3, sources: [] }));
+  const official = B.indexMaineOfficial({
+    house: [{ id: "63", name: "Ryan Fecteau", district: "132" }],
+    senate: [{ district: "31", name: "Donna Bailey" }, { district: "1", name: "Lucien J.B. Daigle" }],
+  });
+  const doc = B.buildDoc({ roster: roster(), people, records, R, ownership: (a) => pageOwnership(a, { people }), fetchedOn: "2026-12-02", maineOfficial: official });
+  assert.equal(doc.politicians.ryan_fecteau.url, "https://legislature.maine.gov/house/MemberProfiles/Details/63");
+  assert.equal(doc.politicians.donna_bailey.url, "https://legislature.maine.gov/District31");
+  assert.ok(!doc.politicians.mana_abdi, "a House id that now redirects to the member list is not kept");
+  assert.ok(!doc.politicians.sue_bernard, "a Senate district page that now names a different senator is not kept");
 });
 const coreOut = (env) => JSON.parse(execFileSync(process.execPath, ["--input-type=module", "-e", `const C=await import(${JSON.stringify(pathToFileURL(path.join(root, "netlify/lib/raw-ingest-core.mjs")).href)});const os=C.RESOLUTION.resolved.filter(x=>x.via==="openstates");const pl=C.ROSTER.filter(r=>(r.sources||[]).length||r.official).length;const bad=os.filter(x=>C.ROSTER.find(r=>r.politician_id===x.politician_id).sources.length!==1).length;const osSet=new Set(os.map(x=>x.politician_id));const rows=C.ROSTER.filter(r=>!osSet.has(r.politician_id)).map(r=>JSON.stringify(r));const res=C.RESOLUTION.resolved.filter(x=>x.via!=="openstates").map(x=>JSON.stringify(x));console.log(JSON.stringify({os:os.length,pl,bad,applied:C.OPENSTATES_APPLIED,osPids:[...osSet],rows,res,dunnigan:(C.ROSTER.find(r=>r.politician_id==="james_dunnigan")?.sources||[]).filter(x=>x.resolved_by==="openstates").length}))`], { encoding: "utf8", maxBuffer: 1 << 30, env: { ...process.env, ...env } }));
 t("live roster: step 6 adds pages only to page-less rows; the env switch turns it off", () => {
