@@ -17,10 +17,13 @@
 //     a fresh month at 0 and spends again; there is no reset job.
 //   · WHO. Only people with no page (after the committed file and earlier
 //     scheduled finds are folded together), next in roster order, skipping
-//     people a scheduled run already finished checking (`attempted`). A person
-//     deferred by the cap, the budget, a Tavily refusal or the time limit is
-//     not marked attempted, so a later run picks them up. Set
-//     DISCOVERY_CRON_INCLUDE_WITH_PAGES=1 to re-check people who have a page.
+//     people a scheduled run already finished checking (`attempted`) and
+//     people the 18 Nov 2026 offline run searched with no page found
+//     (db/discovery-attempted-nov18.json), until ATTEMPTED_RETRY_AFTER_DAYS
+//     have passed. A person deferred by the cap, the budget, a Tavily refusal
+//     or the time limit is not marked attempted, so a later run picks them
+//     up. An attempted entry with no date is skipped as before (no retry).
+//     Set DISCOVERY_CRON_INCLUDE_WITH_PAGES=1 to re-check people who have a page.
 //   · WRITES. One Blobs document (store "discovery-results", key
 //     campaign-sites.json): found pages, attempted people, FEC money rows and a
 //     log of runs, replaced in one conditional write of the merged document.
@@ -32,6 +35,7 @@
 //     scheduler writes to the results store, so nobody else can start a run.
 // ─────────────────────────────────────────────────────────────────────────────
 import crypto from "node:crypto";
+import ATTEMPTED_SEED from "../../db/discovery-attempted-nov18.json" with { type: "json" };
 import * as B from "./discovery-search-budget.mjs";
 import * as RUN from "./campaign-site-discovery-run.mjs";
 
@@ -73,8 +77,41 @@ export async function redeemTicket(resultsStore, id, now = Date.now()) {
   return now - Number(got.data.created_at || 0) < TICKET_TTL_MS;
 }
 
-/** The next batch: page-less rows a scheduled run has not finished checking. */
-export const pickBatch = (attempted, size = CRON_BATCH_ROWS) => (rows) => rows.filter((r) => !attempted?.[r.politician_id]).slice(0, size);
+/** Days an attempted entry stays skipped before the person can be searched again. */
+export const ATTEMPTED_RETRY_AFTER_DAYS = 90;
+export const ATTEMPTED_SEED_KEY = "db/discovery-attempted-nov18.json";
+/** The committed Nov 18 nothing-found map (pid → "YYYY-MM-DD"). */
+export const defaultAttemptedSeed = () => ({ ...(ATTEMPTED_SEED?.attempted || {}) });
+
+/** The YYYY-MM-DD (or timestamp) on an attempted entry, or null if undated. */
+export function attemptedOn(value) {
+  if (value == null || value === false || value === "") return null;
+  if (typeof value === "string") return value;
+  if (typeof value === "object") return value.at || value.date || value.attempted_on || value.attempted || null;
+  return null;
+}
+
+/**
+ * True when this person should stay skipped. Dated entries expire after
+ * `windowDays`. A truthy undated or unparseable entry is skipped as before
+ * (the live map's original behaviour).
+ */
+export function isFreshAttempt(value, now = new Date(), windowDays = ATTEMPTED_RETRY_AFTER_DAYS) {
+  if (value == null || value === false || value === "") return false;
+  const raw = attemptedOn(value);
+  if (raw == null || raw === true) return true;
+  const iso = typeof raw === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw) ? `${raw}T00:00:00.000Z` : raw;
+  const t = Date.parse(iso);
+  if (!Number.isFinite(t)) return true;
+  return (now.getTime() - t) / 86_400_000 < windowDays;
+}
+
+/** Live blob entries win over the committed seed for the same person. */
+export const mergeAttempted = (seed, live) => ({ ...(seed || {}), ...(live || {}) });
+
+/** The next batch: page-less rows not freshly marked attempted. */
+export const pickBatch = (attempted, size = CRON_BATCH_ROWS, { now = new Date(), windowDays = ATTEMPTED_RETRY_AFTER_DAYS } = {}) =>
+  (rows) => rows.filter((r) => !isFreshAttempt(attempted?.[r.politician_id], now, windowDays)).slice(0, size);
 
 async function readResults(store) {
   const got = await store.getWithMetadata(RUN.RESULTS_KEY, { type: "json" });
@@ -86,7 +123,8 @@ async function readResults(store) {
  * `ftmSrc` are the deployed copies of the committed files.
  */
 export async function runScheduledDiscovery({ budgetStore, resultsStore, searchCache = null, env = process.env, bundledDoc, ftmSrc, log = console.log,
-  fetch = globalThis.fetch, now = () => new Date(), deadline = Date.now() + CRON_TIME_LIMIT_MS, batch = CRON_BATCH_ROWS, cacheDir, fecSpacingMs, runFn = RUN.runCampaignSiteDiscovery }) {
+  fetch = globalThis.fetch, now = () => new Date(), deadline = Date.now() + CRON_TIME_LIMIT_MS, batch = CRON_BATCH_ROWS, cacheDir, fecSpacingMs,
+  attemptedSeed = defaultAttemptedSeed(), runFn = RUN.runCampaignSiteDiscovery }) {
   const check = await checkBudget(budgetStore, { env, now: now() });
   log(check.line);
   if (!check.proceed) { if (check.exhausted) log(SKIP_LINE); return { skipped: check.why, check }; }
@@ -96,7 +134,8 @@ export async function runScheduledDiscovery({ budgetStore, resultsStore, searchC
   const ftm = ftmSrc ? RUN.foldFecMoney(ftmSrc, results.fec_summary).src : null;
   const includeWithPages = /^(1|true|yes)$/i.test(String(env[INCLUDE_WITH_PAGES_ENV] || ""));
   const today = now().toISOString().slice(0, 10);
-  const run = await runFn({ prevDoc: prev, ftmSrc: ftm, pick: pickBatch(results.attempted, batch), maxSearches: CRON_MAX_SEARCHES, includeWithPages,
+  const attempted = mergeAttempted(attemptedSeed, results.attempted);
+  const run = await runFn({ prevDoc: prev, ftmSrc: ftm, pick: pickBatch(attempted, batch, { now: now() }), maxSearches: CRON_MAX_SEARCHES, includeWithPages,
     budgetStore, searchCache, env, fetch, deadline, month: B.monthOf(now()), label: LABEL, run: `discover-campaign-sites-cron ${now().toISOString()}`, log, today, cacheDir, fecSpacingMs, logStart: false });
   if (!run.rows.length) { log(`${LABEL}: every page-less person has already been checked — nothing to do`); return { skipped: "nothing left to check", run }; }
 
