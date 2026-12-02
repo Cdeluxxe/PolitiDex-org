@@ -21,6 +21,7 @@ import assert from 'node:assert/strict';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const imp = (p) => import(pathToFileURL(path.join(root, p)).href);
 const S = await imp('netlify/lib/system-summary.mjs');
+const HB = await imp('netlify/lib/raw-ingest-heartbeat.mjs');
 const api = await imp('netlify/functions/system-summary-admin.mts');
 const auth = await imp('netlify/lib/admin-auth.mjs');
 const { BASELINE_CACHE_KEY } = await imp('netlify/lib/evidence-locker-core.mjs');
@@ -110,7 +111,7 @@ await t('missing inputs come back null, and old Locker counts are flagged stale'
   assert.equal(s.campaign_pages, null);
   assert.ok(s.quality.stale.some((x) => /Locker counts are 5 h old/.test(x)));
   // Missing stance / snapshot / budget / kill-switch inputs do not add warnings.
-  assert.ok(!s.quality.stale.some((x) => /stance rows|Locker politician count|discovery search budget|stance promotion is off/.test(x)));
+  assert.ok(!s.quality.stale.some((x) => /stance rows|Locker politician count|discovery search budget|stance promotion is off|raw-ingest:/.test(x)));
 });
 
 // ── Freshness flags (stances, Locker growth, discovery budget, kill switch) ──
@@ -164,6 +165,34 @@ await t('promotion kill switch off is flagged; unset or on is not', () => {
   const s = S.buildSystemSummary({ roster, promotionEnabled: false, now: NOW });
   assert.ok(s.quality.stale.includes('stance promotion is off (STANCE_PROMOTION_ENABLED is not "true")'));
   assert.deepEqual(S.buildSystemSummary({ roster, promotionEnabled: true, now: NOW }).quality.stale, []);
+});
+
+await t('raw-ingest heartbeat: a fresh finish is quiet, a stale or missing-finish start warns, and a missing doc does not', () => {
+  const staleOf = (heartbeat, now = NOW) => S.buildSystemSummary({ roster, heartbeat, now }).quality.stale.filter((x) => /raw-ingest:/.test(x));
+  assert.deepEqual(staleOf(null), []);
+  assert.deepEqual(staleOf({}), []);
+  assert.deepEqual(HB.rawIngestStallWarnings(null, NOW.getTime()), []);
+  const fresh = HB.recordHeartbeatFinish(null, { at: agoIso(5 * 60_000), duration_ms: 12_000, outcome: 'ok', started_at: agoIso(5 * 60_000 + 12_000) });
+  assert.deepEqual(staleOf(fresh), []);
+  const stale = HB.recordHeartbeatFinish(null, { at: agoIso(25 * 60_000), duration_ms: 12_000, outcome: 'ok' });
+  assert.deepEqual(staleOf(stale), ['raw-ingest: no run has finished in 25 min (runs may be timing out)']);
+  // A start with no finish uses the start time; first deploy with neither stays quiet.
+  assert.deepEqual(staleOf(HB.recordHeartbeatStart(null, { at: agoIso(28 * 60_000) })), ['raw-ingest: no run has finished in 28 min (runs may be timing out)']);
+  assert.deepEqual(staleOf(HB.recordHeartbeatStart(null, { at: agoIso(5 * 60_000) })), []);
+  const hours = HB.recordHeartbeatFinish(null, { at: agoIso(5 * 3600_000), duration_ms: 12_000, outcome: 'ok' });
+  assert.deepEqual(staleOf(hours), ['raw-ingest: no run has finished in 5 h (runs may be timing out)']);
+  // A cluster of hard-stop / slow finishes, even with a recent last finish.
+  let clustered = null;
+  for (let i = 12; i >= 1; i--) {
+    const outcome = i <= 4 ? 'hard_stop' : (i === 5 ? 'slow' : 'ok');
+    clustered = HB.recordHeartbeatFinish(clustered, { at: agoIso(i * 5 * 60_000), duration_ms: outcome === 'slow' ? 30_000 : 12_000, outcome });
+  }
+  assert.ok(staleOf(clustered).includes('raw-ingest: 5 of last 12 runs hit the hard stop or were slow'));
+  assert.ok(!staleOf(clustered).some((x) => /no run has finished/.test(x)));
+  assert.equal(HB.heartbeatOutcome({ hard_stop: { at_ms: 36_000 } }), 'hard_stop');
+  assert.equal(HB.heartbeatOutcome({ score_gate: { deferred: 2 }, duration_ms: 10_000, budget_ms: 25_000 }), 'deferred');
+  assert.equal(HB.heartbeatOutcome({ duration_ms: 30_000, budget_ms: 25_000 }), 'slow');
+  assert.equal(HB.heartbeatOutcome({ ok: true, duration_ms: 12_000, budget_ms: 25_000 }), 'ok');
 });
 
 await t('coverage snapshot keeps ~7 days of samples and skips a write inside the interval when counts are unchanged', () => {
@@ -295,6 +324,30 @@ await t('the API records a coverage snapshot and surfaces budget / kill-switch f
   assert.equal(written.length, 1);
   assert.equal(written[0].samples.at(-1).locker_politicians, 2);
   assert.equal(written[0].samples.at(-1).stance_politicians, 2);
+});
+
+await t('the API surfaces a stale raw-ingest heartbeat and stays quiet when it is missing or fresh', async () => {
+  const missing = await (await call(token())).json();
+  assert.ok(!missing.quality.stale.some((x) => /raw-ingest:/.test(x)));
+  const freshDoc = HB.recordHeartbeatFinish(null, { at: agoIso(3 * 60_000), duration_ms: 14_000, outcome: 'ok' });
+  const fresh = await (await call(token(), deps({
+    heartbeat: async () => freshDoc,
+  }))).json();
+  assert.ok(!fresh.quality.stale.some((x) => /raw-ingest:/.test(x)));
+  const staleDoc = HB.recordHeartbeatFinish(null, { at: agoIso(45 * 60_000), duration_ms: 14_000, outcome: 'ok' });
+  const stale = await (await call(token(), deps({
+    heartbeat: async () => staleDoc,
+  }))).json();
+  assert.ok(stale.quality.stale.includes('raw-ingest: no run has finished in 45 min (runs may be timing out)'));
+  // Also readable from the rotation store under the heartbeat key.
+  const fromStore = await (await call(token(), deps({
+    rotationStore: memStore({
+      [BASELINE_CACHE_KEY]: baseline,
+      [CAMPAIGN_PAGES_LEDGER_KEY]: ledger,
+      [HB.RAW_INGEST_HEARTBEAT_KEY]: staleDoc,
+    }),
+  }))).json();
+  assert.ok(fromStore.quality.stale.includes('raw-ingest: no run has finished in 45 min (runs may be timing out)'));
 });
 
 // ── The browser card ──
@@ -531,6 +584,25 @@ await t('engines indicator: quality.stale turns the badge yellow via a Data fres
   assert.match(r.label, /1 engine\(s\) need a look/);
 });
 
+await t('engines indicator: a stale raw-ingest heartbeat turns the badge yellow via Data freshness', () => {
+  const d = greenData();
+  d.summary = S.buildSystemSummary({
+    roster, cpRuns, now: NOW, cpHealth: { tone: 'green', label: 'Pulling from Blobs', reasons: [] },
+    heartbeat: HB.recordHeartbeatFinish(null, { at: agoIso(40 * 60_000), duration_ms: 12_000, outcome: 'ok' }),
+  });
+  const r = es(d);
+  assert.equal(r.tone, 'yellow');
+  assert.equal(engineTone(r, 'freshness'), 'yellow');
+  assert.match(r.engines.find((e) => e.key === 'freshness').reason, /raw-ingest: no run has finished in 40 min/);
+  const fresh = greenData();
+  fresh.summary = S.buildSystemSummary({
+    roster, cpRuns, now: NOW, cpHealth: { tone: 'green', label: 'Pulling from Blobs', reasons: [] },
+    heartbeat: HB.recordHeartbeatFinish(null, { at: agoIso(3 * 60_000), duration_ms: 12_000, outcome: 'ok' }),
+  });
+  assert.ok(!es(fresh).engines.some((e) => e.key === 'freshness'));
+  assert.equal(es(fresh).tone, 'green');
+});
+
 await t('the indicator renders at the top of the card with its tone', () => {
   const { card } = mountCard({ current: {} });
   const html = card.render(greenData(), NOW.getTime());
@@ -577,6 +649,41 @@ await t('the card is inside the admin template; the bulk import section is gone;
   const sw = readFileSync(path.join(root, 'sw.js'), 'utf8');
   assert.ok(!sw.includes('admin-system-summary.js') && !/['"]\/admin(\.html)?['"]/.test(sw));
   assert.equal(api.config.path, '/api/admin/system-summary');
+});
+
+// ── raw-ingest cron heartbeat write ──
+const cron = await imp('netlify/functions/raw-ingest-cron.mts');
+const quiet = async (fn) => {
+  const orig = console.log; const lines = [];
+  console.log = (...a) => lines.push(a.join(' '));
+  try { return { value: await fn(), lines }; } finally { console.log = orig; }
+};
+const stubScheduled = (rotationStore, report = { ok: true, results: [{ ok: true }], duration_ms: 1200, budget_ms: 25_000 }, over = {}) => quiet(() => cron.scheduled({
+  run: async () => new Response(JSON.stringify(report), { status: 200, headers: { 'content-type': 'application/json' } }),
+  store: memStore(), lockerStore: memStore(), rotationStore, suggestionsStore: memStore(),
+  triggerTranscriber: async () => {}, statedDb: null, wordGaps: null, ...over,
+}));
+
+await t('the cron writes a heartbeat on finish, and a write failure never breaks the run', async () => {
+  const rotationStore = memStore();
+  const { value: res } = await stubScheduled(rotationStore);
+  assert.equal(res.status, 200);
+  const hb = rotationStore.data.get(HB.RAW_INGEST_HEARTBEAT_KEY);
+  assert.ok(hb && hb.last_finish_at && hb.last_start_at, 'finish heartbeat not written');
+  assert.equal(hb.last_outcome, 'ok');
+  assert.ok(Number.isFinite(hb.last_duration_ms) && hb.last_duration_ms >= 0);
+  assert.equal(hb.recent.length, 1);
+  assert.equal(hb.recent[0].outcome, 'ok');
+  const { value: res2 } = await stubScheduled(rotationStore, { ok: true, results: [], hard_stop: { at_ms: 36_000, limit_ms: 36_000, pending: 2 }, duration_ms: 36_100, budget_ms: 25_000 });
+  assert.equal(res2.status, 200);
+  const again = rotationStore.data.get(HB.RAW_INGEST_HEARTBEAT_KEY);
+  assert.equal(again.last_outcome, 'hard_stop');
+  assert.equal(again.recent.length, 2);
+  assert.equal(again.recent[1].outcome, 'hard_stop');
+
+  const broken = { async get() { throw new Error('boom'); }, async setJSON() { throw new Error('boom'); } };
+  const { value: res3 } = await stubScheduled(broken);
+  assert.equal(res3.status, 200, 'a broken heartbeat store must not fail the run');
 });
 
 console.log(`\n${failures ? '✗' : '✓'} admin system summary: ${passed} passed, ${failures} failed`);
