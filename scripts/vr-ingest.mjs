@@ -15,6 +15,12 @@
 //   node scripts/vr-ingest.mjs verify
 //   node scripts/vr-ingest.mjs run [house|senate] [congress] [limit] [--classify]
 //                                  [--recent] [--offset=N]
+//   node scripts/vr-ingest.mjs reingest <chamber:congress:session:roll>
+//        insert-only: adds what is MISSING for one roll call (e.g. member votes of
+//        members the roster admitted after the roll call was stored); nothing existing is updated
+//   node scripts/vr-ingest.mjs reingest <house:119:2:329> --refresh [--write]
+//        repair a House roll call stored from an incomplete read: re-reads it live,
+//        prints what differs from the stored row (DRY RUN), and only with --write updates it
 //
 // Examples:
 //   VR_INGEST_TOKEN=… node scripts/vr-ingest.mjs verify
@@ -89,12 +95,28 @@ async function run(args) {
   );
 }
 
+async function reingest(args) {
+  const roll = args.find((a) => !a.startsWith("--"));
+  if (!roll) die("usage: reingest <house:119:2:329> [--refresh [--write]]");
+  const refresh = args.includes("--refresh");
+  const write = args.includes("--write");
+  if (write && !refresh) die("--write only applies with --refresh (the plain re-ingest always writes what is missing)");
+  const payload = { rollcall: roll };
+  if (refresh) { payload.refresh = true; payload.write = write; }
+  console.log(`Re-ingest ${roll}${refresh ? (write ? " (refresh, WRITE)" : " (refresh, dry run)") : " (insert-only)"} → ${BASE}/api/vr-ingest/reingest`);
+  const res = await fetch(BASE + "/api/vr-ingest/reingest", { method: "POST", headers: authHeaders, body: JSON.stringify(payload) });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) die(`reingest failed (${res.status}): ${JSON.stringify(body)}`);
+  console.log(JSON.stringify(body, null, 2));
+}
+
 const [cmd, ...rest] = process.argv.slice(2);
 (async () => {
   if (cmd === "verify") await verify();
   else if (cmd === "run") await run(rest);
+  else if (cmd === "reingest") await reingest(rest);
   else {
-    console.log("Usage:\n  node scripts/vr-ingest.mjs verify\n  node scripts/vr-ingest.mjs run [house|senate] [congress] [limit] [--classify]");
+    console.log("Usage:\n  node scripts/vr-ingest.mjs verify\n  node scripts/vr-ingest.mjs run [house|senate] [congress] [limit] [--classify]\n  node scripts/vr-ingest.mjs reingest <house:119:2:329> [--refresh [--write]]");
     process.exit(cmd ? 1 : 0);
   }
 })().catch((e) => die(e?.message || String(e)));

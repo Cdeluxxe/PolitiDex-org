@@ -17,15 +17,34 @@
 // pdx_vote_actions wherever it holds the roll call. Senate roll calls come from
 // the Senate source layer (curated seed + stored senate.gov XML); one it does
 // not hold is reported, not invented.
+//
+// REFRESH (House roll call only; { "rollcall": "house:119:2:329", "refresh": true }):
+// the repair for a roll call that was stored from an INCOMPLETE read — Congress.gov
+// had not finished publishing it (a member missing, the bill number not yet attached)
+// and the daily cursor never revisits a roll call it has finished. It
+//   • reads the roll call LIVE from Congress.gov, skipping the stored raw payload
+//     (the daily read prefers that payload, which is the stale copy);
+//   • compares it with the stored row using the parity check's own comparison and
+//     returns the differences — and, unless the body also says "write": true, STOPS
+//     THERE (a dry run: nothing is written);
+//   • with "write": true runs the same upsert the daily ingest uses, so the totals,
+//     result, measure link and member positions are brought up to the live record and
+//     missing member votes are added. Nothing is deleted; the measure the roll call
+//     used to point at is left in place. A roll call that already matches, one that is
+//     not stored (use the plain re-ingest), and a live read without member positions
+//     are all refused rather than written.
+// Idempotent: a second write finds nothing different and writes nothing.
 
 import { getStore } from "@netlify/blobs";
-import { buildHouseRawVote, ingestVotes, type RawVote } from "./vr-ingest.js";
+import { buildHouseRawVote, ingestVotes, loadMemberMap, type RawVote } from "./vr-ingest.js";
 import { readHouseMembers } from "./vr-house-members-source.js";
 import { fetchSenateRollcalls } from "./vr-senate-source.js";
 import { overlayFromVoteActions, senateRollcallsFromVoteActions } from "./vr-vote-source-db.js";
 import { RAW_VOTES_STORE_NAME, type RawStore } from "./vote-actions-core.js";
 import { canonicalMeasureNumber, splitMeasureNumber } from "./vr-normalize.js";
 import { fetchWithTimeout, rollId } from "./vr-ingest-cursor.js";
+import { compareRollcall, type StoredRollcall } from "./vr-health.js";
+import { dbLoadRollcall } from "./vr-health-run.js";
 
 const API = "https://api.congress.gov/v3";
 const MAX_BILL_ROLLCALLS = 25;
@@ -54,6 +73,11 @@ export type ReingestDeps = {
   ingest?: typeof ingestVotes;
   deadline?: number | null;
   fetchTimeoutMs?: number;
+  // Refresh mode (House roll call): see the header. `write` is false unless set.
+  refresh?: boolean;
+  write?: boolean;
+  readStored?: (ref: RollcallRef) => Promise<StoredRollcall | null>;
+  memberMap?: Record<string, string>;
 };
 
 function resolveDeps(deps: ReingestDeps) {
@@ -73,7 +97,7 @@ function resolveDeps(deps: ReingestDeps) {
 
 type Resolved = { ref: RollcallRef; vote: RawVote | null; source: string; note?: string };
 
-async function readRollcall(ref: RollcallRef, d: ReturnType<typeof resolveDeps>, senateCache: Map<number, RawVote[]>): Promise<Resolved> {
+async function readRollcall(ref: RollcallRef, d: ReturnType<typeof resolveDeps>, senateCache: Map<number, RawVote[]>, live = false): Promise<Resolved> {
   if (ref.chamber === "senate") {
     if (!senateCache.has(ref.congress)) senateCache.set(ref.congress, await d.senate(ref.congress));
     const v = senateCache.get(ref.congress)!.find((x) => x.session === ref.session && x.rollNumber === ref.roll) || null;
@@ -87,7 +111,8 @@ async function readRollcall(ref: RollcallRef, d: ReturnType<typeof resolveDeps>,
     if (res.ok) detail = (await res.json())?.houseRollCallVote || null;
     else note = `vote record HTTP ${res.status}`;
   } catch (e: any) { note = `vote record: ${e?.message || e}`; }
-  const read = await readHouseMembers({ store: d.rawStore, fetch: d.fetchImpl, apiKey: d.apiKey, chamber: "house", congress: ref.congress, session: ref.session, roll: ref.roll });
+  // `live`: skip the stored raw payload (refresh reads exactly what Congress.gov holds now).
+  const read = await readHouseMembers({ store: live ? null : d.rawStore, fetch: d.fetchImpl, apiKey: d.apiKey, chamber: "house", congress: ref.congress, session: ref.session, roll: ref.roll });
   if (!detail && !read.container) return { ref, vote: null, source: read.source, note: note || read.note || "nothing returned" };
   const row = { congress: ref.congress, sessionNumber: ref.session, rollCallNumber: ref.roll, ...(detail || {}), url: detail?.url || base };
   const vote = buildHouseRawVote(row, read.container, "house");
@@ -122,7 +147,44 @@ async function load(resolved: Resolved[], d: ReturnType<typeof resolveDeps>, dea
   };
 }
 
+// Refresh one stored House roll call from the live record: dry run by default.
+async function refreshRollcall(ref: RollcallRef, deps: ReingestDeps) {
+  const d = resolveDeps(deps);
+  const item = `${ref.chamber}:${ref.congress}:${ref.session}:${ref.roll}`;
+  const refused = (note: string, extra: Record<string, unknown> = {}) =>
+    ({ kind: "rollcall-refresh", item, dryRun: !deps.write, wrote: false, refused: true, note, ...extra });
+  if (ref.chamber !== "house") return refused("refresh reads Congress.gov, which has no Senate vote resource — House roll calls only");
+  const resolved = await readRollcall(ref, d, new Map(), true);
+  const live = resolved.vote;
+  if (!live) return refused(resolved.note || "Congress.gov returned nothing usable for this roll call", { source: resolved.source });
+  if (!live.memberVotes?.length) {
+    return refused("the live read has no member positions yet — writing it would zero the totals; try again later", { source: resolved.source });
+  }
+  const stored = await (deps.readStored || dbLoadRollcall)(ref);
+  if (!stored) return refused("this roll call is not stored — use the plain re-ingest (it creates what is missing)", { source: resolved.source });
+  const voted = (await d.overlay([live]))[0] || live;
+  const memberMap = deps.memberMap || (await loadMemberMap());
+  const diff = compareRollcall(stored, voted, memberMap);
+  const out = {
+    kind: "rollcall-refresh", item, source: resolved.source, dryRun: !deps.write,
+    live: { totals: voted.totals, result: voted.result, measureNumber: voted.measure?.number ?? null, memberPositions: voted.memberVotes.length },
+    stored: { totals: stored.totals, result: stored.result, measureNumber: stored.measureNumber, memberCells: Object.keys(stored.memberVotes).length },
+    status: diff.status, mismatches: diff.mismatches,
+  };
+  if (diff.status === "match") return { ...out, wrote: false, note: "stored row already matches the live record — nothing to write" };
+  if (!deps.write) return { ...out, wrote: false, note: "dry run — send \"write\": true to bring the stored row up to the live values above (nothing is deleted; a stored question is never replaced)" };
+  // The daily ingest's own upsert (insertOnly: false): totals/result/measure link are
+  // updated, member votes inserted or corrected. The curated issue seed is not run.
+  const report = await d.ingest([voted], { applyIssueSeed: false, ingestActions: !!d.apiKey, deadline: deps.deadline ?? null });
+  return {
+    ...out, wrote: true,
+    loaded: !!report?.rollsDone?.includes(rollId({ session: ref.session, roll: ref.roll })),
+    report: compact(report),
+  };
+}
+
 export async function reingestRollcall(ref: RollcallRef, deps: ReingestDeps = {}) {
+  if (deps.refresh) return refreshRollcall(ref, deps);
   const d = resolveDeps(deps);
   const resolved = await readRollcall(ref, d, new Map());
   return { kind: "rollcall", ...(await load([resolved], d, deps.deadline)) };

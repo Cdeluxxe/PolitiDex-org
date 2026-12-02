@@ -21,6 +21,9 @@
 //   POST /reingest      re-run ONE item through the insert-only load (creates what is
 //                       missing, never updates an existing row; no cursor is touched)
 //        body: { rollcall: "house:119:1:123" }  or  { bill: "H.R. 1234", congress?: 119 }
+//        { rollcall: "house:119:2:329", refresh: true } is the REPAIR for a House roll call stored
+//        from an incomplete read: it re-reads the roll call live, returns what differs from the
+//        stored row, and — only with write: true — updates it (see netlify/lib/vr-reingest.ts).
 //   POST /              run an ingest
 //        body: { congress?, chamber?: "house"|"senate", limit?, offset?, recent?, classifyIssues? }
 //   POST /backfill      run ONE pass of the roll-call backfill (older roll calls the
@@ -127,10 +130,14 @@ export default async (req: Request): Promise<Response> => {
       const hasRoll = body.rollcall != null && String(body.rollcall).trim() !== "";
       const hasBill = body.bill != null && String(body.bill).trim() !== "";
       if (hasRoll === hasBill) return json({ error: "send exactly one of rollcall (\"house:119:1:123\") or bill (\"H.R. 1234\")" }, 400);
+      if ((body.refresh != null || body.write != null) && !hasRoll) return json({ error: "refresh / write apply to a rollcall only" }, 400);
       const deadline = Date.now() + Number(process.env.VR_INGEST_BUDGET_MS || 20000);
       if (hasRoll) {
         const ref = parseRollcallRef(body.rollcall);
         if (!ref) return json({ error: "rollcall must look like \"house:119:1:123\" (chamber:congress:session:roll)" }, 400);
+        if (body.refresh === true) {
+          return json({ ran: true, insertOnly: false, ...(await reingestRollcall(ref, { deadline, refresh: true, write: body.write === true })) });
+        }
         return json({ ran: true, insertOnly: true, ...(await reingestRollcall(ref, { deadline })) });
       }
       const congress = Number(body.congress || process.env.VR_INGEST_CONGRESS || 119);
