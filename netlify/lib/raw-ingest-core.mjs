@@ -10,6 +10,7 @@ import OFFICIAL_CITED from "../../db/raw-ingest-official-cited-2026-11.json" wit
 import LEGISLATURE_DIRECTORY from "../../db/raw-ingest-legislature-directory-2026-11.json" with { type: "json" };
 import DIRECT_CITED from "../../db/raw-ingest-direct-cited-2026-11.json" with { type: "json" };
 import DISCOVERED from "../../db/raw-ingest-discovered-2026-11.json" with { type: "json" };
+import OPENSTATES_MEMBER_PAGES from "../../db/raw-ingest-openstates-member-pages-2026-12.json" with { type: "json" };
 import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
 import MEMBER_MAP from "../../db/vr-member-map.json" with { type: "json" };
 import { RETIRED_SOURCES } from "./raw-ingest-retired.mjs";
@@ -688,6 +689,8 @@ for (const r of ROSTER) {
 export const DISCOVERED_APPLIED = !(typeof process !== "undefined" && process.env?.PDX_RAW_INGEST_NO_DISCOVERED);
 export const DIRECT_SOURCES_APPLIED = !(typeof process !== "undefined" && process.env?.PDX_RAW_INGEST_NO_DIRECT_SOURCES);
 export const LEGISLATURE_DIRECTORY_APPLIED = !(typeof process !== "undefined" && process.env?.PDX_RAW_INGEST_NO_LEGISLATURE_DIRECTORY);
+// Step 6 (Open States member pages) — set PDX_RAW_INGEST_NO_OPENSTATES=1 in the site environment to turn it off (no code change).
+export const OPENSTATES_APPLIED = !(typeof process !== "undefined" && process.env?.PDX_RAW_INGEST_NO_OPENSTATES);
 export const URL_RESOLUTION_APPLIED = FULL_ROSTER_APPLIED && !(typeof process !== "undefined" && process.env?.PDX_RAW_INGEST_NO_RESOLVE);
 export const RESOLUTION = URL_RESOLUTION_APPLIED
   ? resolveRoster(ROSTER, {
@@ -699,6 +702,7 @@ export const RESOLUTION = URL_RESOLUTION_APPLIED
     ...(LEGISLATURE_DIRECTORY_APPLIED ? { legislature: LEGISLATURE_DIRECTORY } : {}),
     ...(DIRECT_SOURCES_APPLIED ? { direct: DIRECT_CITED } : {}),
     ...(DISCOVERED_APPLIED ? { discovered: DISCOVERED } : {}),
+    ...(OPENSTATES_APPLIED ? { openstates: OPENSTATES_MEMBER_PAGES } : {}),
   })
   : null;
 
