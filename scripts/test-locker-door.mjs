@@ -88,15 +88,18 @@ const must = (cond, msg) => {
   passed++;
 };
 
-// ── The two sections, and where the workspace lives now ──────────────────────
-// index.html keeps the section (the counts other surfaces read are wired to it,
-// and #evidence-locker is a bookmark readers already hold) and carries a door
-// inside it. evidence.html keeps the same section id and carries the template.
-const secStart = BARE.indexOf('<section id="evidence-locker"');
-must(secStart > 0, "index.html has no #evidence-locker section at all");
-const secEnd = HTML.indexOf("</section>", secStart);
-must(secEnd > secStart, "index.html's #evidence-locker section is unterminated");
-const FIRST_PAINT = HTML.slice(secStart, secEnd);   // the whole of it: it is a door now
+// ── Where the locker lives now ───────────────────────────────────────────────
+// PHASE 2 (the homepage slim-down) deleted the homepage's #evidence-locker door
+// section: the front door's destinations grid carries one tile to /evidence,
+// and the old #evidence-locker bookmark is forwarded by the head script's MOVED
+// table to /evidence. evidence.html keeps the section id and the template.
+must(BARE.indexOf('<section id="evidence-locker"') < 0,
+  "index.html carries an #evidence-locker section again — PHASE 2 moved the door into the destinations grid");
+must(/'evidence-locker': '\/evidence',/.test(HTML),
+  "the head script's MOVED table no longer forwards #evidence-locker to /evidence — a held bookmark lands nowhere");
+const destAt = BARE.indexOf('<nav id="pdx-home-destinations"');
+must(destAt > 0, "index.html has no #pdx-home-destinations grid");
+const FIRST_PAINT = HTML.slice(destAt, HTML.indexOf("</nav>", destAt));   // the homepage's door to /evidence
 
 must(BARE.indexOf('<template id="el-workspace-tpl">') < 0,
   "index.html still carries the locker workspace template — the split did not happen");
@@ -114,8 +117,8 @@ const EV_FIRST_PAINT = EV.slice(evSecStart, tplStart);  // what /evidence paints
 
 // ═══════════════ PHASE 0 · the homepage ships a door ═════════════════════════
 {
-  ok(/id="el-door"/.test(FIRST_PAINT), "there is no door in the section's first paint");
-  ok(/id="el-door-open"/.test(FIRST_PAINT), "the door has no control to open it");
+  ok(/<a class="pdxdest" href="\/evidence"/.test(FIRST_PAINT), "the destinations grid has no tile to /evidence");
+  ok(!/id="el-door(?:-open|-count)?"/.test(BARE), "index.html still carries the deleted locker door");
   // .el-closed was the SHUT STATE of a shell this document no longer has, and
   // the rule that acted on it (#evidence-locker.el-closed .el-shell) went with
   // the template. A class with no rule and no shell is a lie about the markup.
@@ -190,9 +193,9 @@ const EV_FIRST_PAINT = EV.slice(evSecStart, tplStart);  // what /evidence paints
   // scrolling the front page. They are the address now — a real anchor, which
   // survives a middle-click, a copy-link and a load with no JavaScript.
   ok(/href="\/evidence"/.test(FIRST_PAINT),
-    "the door's control is not a real link to /evidence — it would not survive a middle-click or a copy-link");
+    "the destinations tile is not a real link to /evidence — it would not survive a middle-click or a copy-link");
   ok((BARE.match(/href="\/evidence"/g) || []).length >= 3,
-    "the desktop nav entry, the mobile drawer entry and the section door do not all point at /evidence");
+    "the desktop nav entry, the mobile drawer entry and the destinations tile do not all point at /evidence");
   eq((BARE.match(/href="#evidence-locker"/g) || []).length, 0,
     "an in-page link still points at the hash — on a homepage with no workspace that scrolls the reader to a door");
 
@@ -219,12 +222,12 @@ const EV_FIRST_PAINT = EV.slice(evSecStart, tplStart);  // what /evidence paints
 
 // ═══════════════ PHASE 1 · the count fails closed ════════════════════════════
 {
-  const line = /<p class="el-door-count" id="el-door-count"([^>]*)>([\s\S]*?)<\/p>/.exec(FIRST_PAINT);
-  must(line, "the door has no one-line count element");
-  ok(/\bhidden\b/.test(line[1]), "the door's count line does not ship hidden — an empty line would paint");
-  eq(line[2].trim(), "", "the door's count line ships with content in it — a number no one has counted yet");
-  ok(!/receipts on file/.test(FIRST_PAINT),
-    "the phrase 'receipts on file' is hard-coded into the markup rather than being written from a real count");
+  // PHASE 2: the homepage's door (and its count line) left with the section, so
+  // no hard-coded count can paint there; the engine still paints the line on
+  // any document that carries one (the sandbox below models it).
+  ok(!/id="el-door-count"/.test(BARE), "index.html still carries the deleted door's count line");
+  ok(!/receipts on file/.test(BARE),
+    "the phrase 'receipts on file' is hard-coded into the homepage markup rather than being written from a real count");
 
   // The count is computed from the receipts the page holds, with the same
   // headline de-duplication the library build uses — not from a stored figure.

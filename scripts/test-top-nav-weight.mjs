@@ -359,7 +359,11 @@ eq((ROW.match(/class="nav-link clr-voter/g) || []).length, 0,
      the bar twice — the duplicate the ballot demotion removed from the page body,
      wearing a menu row instead. What is asserted below is that the rooms which
      are still rooms ON THIS PAGE kept their demoted rank. */
-  for (const href of ['#voter-hub', '#local-issues']) {
+  /* PHASE 2 (homepage slim-down): the Voter Hub and Local Issues are no longer
+     sections of this page — their rows spell /ballot and /stances. They are
+     still the same two demoted rows under the Door 2 heading, and that rank is
+     what is held here. */
+  for (const href of ['/ballot', '/stances']) {
     const row = (group.match(new RegExp('<a href="' + href + '"[\\s\\S]*?</a>')) || [])[0] || '';
     ok(!!row, `${href} is still reachable, as a row under that heading`);
     ok(/pdx-navmenu__item/.test(row), `${href} is nested as a menu item, not promoted back to a pill`);

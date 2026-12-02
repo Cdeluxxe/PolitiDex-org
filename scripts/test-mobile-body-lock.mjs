@@ -69,6 +69,10 @@ const must = (cond, msg) => {
 const section = (t) => console.log('   ── ' + t);
 
 const HTML = read('index.html');
+// PHASE 2: the donate card (#support-politidex, inside Our Mission) moved off the
+// homepage to /about, which carries the rules it uses in room-sections.css.
+const ABOUT = read('about.html');
+const ROOMCSS = read('room-sections.css');
 const YFCSS = read('your-file.css');
 const YFJS = read('your-file.js');
 const MPCSS = read('mobile-polish.css');
@@ -250,9 +254,17 @@ ok(/min-height:\s*4[4-9]px|min-height:\s*5\dpx/.test(opt),
 // ═════════════════════════════════════════════════════════════════════════════
 section('4. The donate card hosts its own scroll on a phone');
 // ═════════════════════════════════════════════════════════════════════════════
-must(/id="support-politidex"/.test(HTML), 'index.html no longer has #support-politidex');
-must(/class="pdx-donate /.test(HTML), '#support-politidex no longer carries the .pdx-donate hook class');
-must(/pdx-donate-scroll/.test(HTML), 'the donate card has no .pdx-donate-scroll wrapper');
+must(/id="support-politidex"/.test(ABOUT), 'about.html no longer has #support-politidex');
+must(/class="pdx-donate /.test(ABOUT), '#support-politidex no longer carries the .pdx-donate hook class');
+must(/pdx-donate-scroll/.test(ABOUT), 'the donate card has no .pdx-donate-scroll wrapper');
+ok(!/id="support-politidex"/.test(HTML) && /'support-politidex': '\/about#support-politidex'/.test(HTML),
+  'index.html still carries the donate card, or no longer forwards #support-politidex to /about');
+// /about loads neither app.css nor mobile-polish.css; the phone scroll contract
+// travels with the card in room-sections.css, and it covers both widths.
+ok(/<link rel="stylesheet" href="\/room-sections\.css"/.test(ABOUT), 'about.html does not load room-sections.css');
+ok(/@media \(max-width: 640px\)\{\.pdx-donate \.pdx-donate-scroll\{max-height: calc\(100dvh - var\(--pdx-chrome/.test(ROOMCSS) &&
+   /\.pdx-donate \.pdx-donate-scroll\{[^}]*overflow-y:\s*auto/.test(ROOMCSS),
+  'room-sections.css lost the donate card\'s phone scroll contract, so on /about the document is the scroller again');
 
 // The scroll contract, in the phone media blocks that cover BOTH widths named
 // in the brief. Checked per width rather than once, because a rule behind
@@ -402,10 +414,9 @@ section('4b. "Loading the latest roster…" is a background warm, not a control'
 // ═════════════════════════════════════════════════════════════════════════════
 section('5. Support has a real tap target, and it is not QR-only');
 // ═════════════════════════════════════════════════════════════════════════════
-const cardStart = HTML.indexOf('id="support-politidex"');
-const CARD = HTML.slice(cardStart, HTML.indexOf('<!-- Share toast', cardStart) > -1
-  ? Math.min(cardStart + 6000, HTML.length) : cardStart + 6000);
-must(CARD.length > 500, 'could not slice the donate card out of index.html');
+const cardStart = ABOUT.indexOf('id="support-politidex"');
+const CARD = ABOUT.slice(cardStart, Math.min(cardStart + 6000, ABOUT.length));
+must(cardStart > 0 && CARD.length > 500, 'could not slice the donate card out of about.html');
 
 const anchors = CARD.match(/<a\b[^>]*href="([^"]+)"/g) || [];
 ok(anchors.length >= 1, 'the donate card contains no <a href> at all — it is still QR-only, which is a donate path ' +
@@ -443,6 +454,9 @@ ok(/min-height:\s*(4[4-9]|5\d)px/.test(btn || ''), '.pdx-donate-btn is under the
 ok(/touch-action:\s*manipulation/.test(btn || ''), '.pdx-donate-btn does not remove the double-tap delay');
 ok(/focus-visible/.test(APC.slice(APC.indexOf('.pdx-donate-btn'))),
   'the donate controls have no :focus-visible ring — a keyboard reader cannot see where they are');
+// …and /about, which does not load app.css, carries the same button rule.
+ok(/\.pdx-donate-btn\{[^}]*min-height:\s*(4[4-9]|5\d)px/.test(ROOMCSS),
+  'room-sections.css has no 44px .pdx-donate-btn rule, so on /about the tap target has no target to tap');
 
 // ═════════════════════════════════════════════════════════════════════════════
 section('6. The offline banner cannot paint while the browser says online');

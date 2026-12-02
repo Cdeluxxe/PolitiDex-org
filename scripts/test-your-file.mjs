@@ -868,7 +868,13 @@ section("5 · one address, one control in Door 2, and the copy");
   // entry that was already there is the opposite of adding a pill, and the way
   // this stays honest is the count: exactly one, and no #my-stances link left in
   // the drawer to drift away from it.
-  const nav = INDEX_TAGS.slice(0, INDEX_TAGS.indexOf('id="who-represents-me"'));
+  // The probe ends at the hero. It used to end at the lookup band, which sat
+  // right under the hero; since PHASE 2 the band is a closed tool further down,
+  // and the hero now carries its own destinations grid (<nav
+  // id="pdx-home-destinations">, whose "Your File" door is a hero card, not a
+  // bar entry) — reading past the hero would count that card as a nav pill.
+  must(INDEX_TAGS.indexOf('<section id="hero"') > 0, "index.html no longer has the #hero section the nav probe ends at");
+  const nav = INDEX_TAGS.slice(0, INDEX_TAGS.indexOf('<section id="hero"'));
   const navBlob = nav.slice(Math.max(0, nav.length - 400000)).match(/<nav[\s\S]*?<\/nav>/g)?.join(" ") || "";
   ok(navBlob.length > 1000, "the nav probe matched nothing");
   lacks(navBlob, "data-pdxyf-open", "the overlay hook was added to the nav");

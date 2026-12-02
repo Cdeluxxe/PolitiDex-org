@@ -660,8 +660,13 @@ for (const f of DOOR_FILES) {
 }
 // The Spotlight doors on the front page are ORDINARY LINKS to /issue/<slug>, not
 // buttons that open an overlay — there is no overlay on index.html any more.
-ok(/href="\/issue\/'\s*\+\s*encodeURIComponent\(sp\.slug\)/.test(index),
-  "doors: index.html's Local Issues cards are <a href=\"/issue/<slug>\">");
+// The Local Issues band and its card script left the front page in the
+// slim-down; #local-issues forwards to /stances, whose All Spotlights cards
+// (spotlight-hub.js, pinned just below) are the same ordinary /issue/<slug> doors.
+ok(!/id="local-issues"/.test(index) && !/class=\\?"li-card/.test(index),
+  "doors: index.html still carries the Local Issues band — it moved to /stances");
+ok(index.includes("'local-issues': '/stances'"),
+  "doors: an old #local-issues link is no longer forwarded to /stances");
 ok(/href="\/issue\/'\s*\+\s*encodeURIComponent\(sp\.slug\)/.test(hub),
   "doors: spotlight-hub.js's All Spotlights cards are <a href=\"/issue/<slug>\">");
 ok(!/<button[^>]*class=\\?"li-card/.test(index),

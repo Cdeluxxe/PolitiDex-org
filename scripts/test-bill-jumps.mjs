@@ -78,35 +78,27 @@ const must = (c, m) => { if (!c) { console.error(`✗ bill jumps: ${m}`); proces
 const ANCHORS = INDEX.match(/<a\b[^>]*>/g) || [];
 const anchorsFor = (href) => ANCHORS.filter((a) => a.includes(`href="${href}"`));
 
-// ── 1 · Three entrances, one behaviour ───────────────────────────────────────
+// ── 1 · Two entrances, one behaviour ─────────────────────────────────────────
+// The brief named three: desktop nav, mobile hamburger and the homepage
+// quick-jump (a pulse-bar chip). Phase 2 deleted the pulse bar and its chip
+// script, so the two menus are the entrances left — and both must go through
+// the shared seam.
 {
   const hr1 = anchorsFor("#hr1-showcase");
-  must(hr1.length >= 3,
-    `only ${hr1.length} link(s) point at the H.R.1 showcase. The brief names three entrances — desktop\n` +
-    "    nav, mobile hamburger and the homepage quick-jump — and they are what this file is about");
+  must(hr1.length >= 2,
+    `only ${hr1.length} link(s) point at the H.R.1 showcase. The desktop nav and the mobile hamburger\n` +
+    "    are the entrances left on the homepage, and they are what this file is about");
   for (const a of hr1) {
-    const isChip = /class="[^"]*pulse-chip/.test(a);
-    ok(isChip || a.includes("pdxOpenSurface('hr1-showcase')"),
-      "a link to #hr1-showcase neither calls pdxOpenSurface nor is a pulse chip (whose bar handler\n" +
-      "    routes through it). A bare hash into the closed work layer is the bug this fixes:\n" +
+    ok(a.includes("pdxOpenSurface('hr1-showcase')"),
+      "a link to #hr1-showcase does not call pdxOpenSurface. A bare hash into the closed work layer\n" +
+      "    is the bug this fixes:\n" +
       "    " + a.slice(0, 120));
   }
-  // The chips go through the shared seam FIRST, before the branch that scrolls
-  // the element itself — which is the branch that silently did nothing.
-  const barIdx = INDEX.indexOf("var chips=Array.prototype.slice.call(bar.querySelectorAll('.pulse-chip'))");
-  must(barIdx !== -1, "the homepage pulse bar's chip wiring is gone — the chip assertions cannot be trusted");
-  const bar = INDEX.slice(barIdx, INDEX.indexOf("</script>", barIdx));
-  const seam = bar.indexOf("window.pdxOpenSurface(id)");
-  const plain = bar.indexOf("target.scrollIntoView(");
-  ok(seam !== -1,
-    "the pulse bar does not offer its chips to pdxOpenSurface. Three of its chips name sections inside\n" +
-    "    the closed work layer, and scrolling a display:none element is a no-op the reader cannot see");
-  ok(seam !== -1 && plain !== -1 && seam < plain,
-    "the pulse bar scrolls the element before asking the seam, so the work-layer chips still land on\n" +
-    "    nothing — the order is the whole fix");
-  ok(bar.includes("e.preventDefault();return;"),
-    "the seam branch does not stop the chip's default jump, so the hash fires a second arrival at the\n" +
-    "    same surface mid-scroll");
+  // The quick-jump went with the pulse bar; no chip may come back routing a
+  // bare hash around the seam.
+  ok(!/class="[^"]*pulse-chip/.test(INDEX) && !INDEX.includes('id="pulse-bar"'),
+    "the homepage pulse bar is back — Phase 2 removed it; if it returns, its chips must route through\n" +
+    "    pdxOpenSurface before scrolling, and this section must check that again");
 }
 {
   // Legislation / Bills: the same real address in both menus, carrying the mode
@@ -470,4 +462,4 @@ if (failures.length) {
   failures.forEach((f) => console.error("  · " + f));
   process.exit(1);
 }
-console.log(`✓ bill jumps: all ${passed} assertions passed — 3 entrances, 1 seam, tab survives a re-render, 1 bill file`);
+console.log(`✓ bill jumps: all ${passed} assertions passed — 2 entrances, 1 seam, tab survives a re-render, 1 bill file`);

@@ -430,7 +430,10 @@ section("8 · the homepage counts BOARD_ROUTES");
   const spell = (k) => k < 100 ? under100(k) : under100(Math.floor(k / 100)) + " hundred" + (k % 100 ? " " + under100(k % 100) : "");
   const word = spell(n);
   const sentence = `${word[0].toUpperCase() + word.slice(1)} seats have a board on file today. Every other seat says the room is not open.`;
-  has(HOME, `<p class="pdxhv-note">${sentence}</p>`, "the homepage count is BOARD_ROUTES.length, spelled");
+  // PHASE 2: the homepage District Voice card was a duplicate of /voice's and
+  // was deleted; the count now lives on /voice alone, and the homepage must not
+  // grow a second (stale) copy of it.
+  ok(!HOME.includes("pdxhv-note") && !HOME.includes(sentence), "the homepage no longer carries a board count — /voice holds the one copy");
   has(R("voice.html"), `<p class="pdxvr-cover" data-pdxvr-cover="1">${sentence}</p>`, "/voice's count is BOARD_ROUTES.length, spelled");
   has(SW, "// v259 - ", "the SW moved one version (v259 entry filed)");
 }

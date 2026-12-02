@@ -174,7 +174,11 @@ section("3 · the official-ballot boundary is stated, in both states");
   has(YB, "window.PDX_ELECTION_DATA", "the boundary invents its own official-source list");
   has(INDEX, "window.PDX_ELECTION_DATA = ", "…but index.html no longer defines that table");
   has(YB, "county clerk", "the boundary abandons the phrasing the Key Dates footer already uses");
-  has(INDEX, "county clerk", "…which index.html no longer uses either");
+  // The Key Dates footer that first used the phrase left the homepage with the
+  // Voter Hub (the slim-down forwards #key-dates to /ballot), and that countdown
+  // is not reproduced there; the ballot desk on /ballot says it in its own words.
+  has(INDEX, "'key-dates': '/ballot'", "…and index.html no longer forwards #key-dates to the ballot room");
+  has(CODE("ballot-workspace.js"), "county clerk", "…which the ballot desk on /ballot no longer uses either");
   // Both states of the section: the set-location card and the located ballot.
   // Counted over CODE, not prose. This file now carries a comment explaining
   // that /ballot loads it for officialNote() and for nothing else — which is a

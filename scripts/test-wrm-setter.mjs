@@ -406,12 +406,15 @@ lacks(STRIP, '_pdxGoSetLocation',
 has(VHL, 'window._pdxGoSetLocation = function',
   'voter-hub-location.js no longer declares the shared hop, so every door on the page that routes through ' +
   'it silently stops landing the reader on the setter');
-const BAND = (() => {
-  const i = HTML.indexOf('id="pdx-ballot-band"');
-  return i > 0 ? HTML.slice(i, i + 4000) : '';
-})();
-has(BAND, '_pdxGoSetLocation',
-  'the homepage ballot band\'s "Change location" no longer goes through the shared hop');
+// PHASE 2 (homepage slim-down): the homepage ballot band (#pdx-ballot-band) was
+// a duplicate of /ballot and was deleted, and with it the homepage's own
+// "Change location" control (the band's own setter, above, is the one left).
+// What is held now is that the band did not come back, and that the slate code
+// that still offers a location door keeps routing it through the shared hop.
+lacks(HTML, 'id="pdx-ballot-band"',
+  'the deleted homepage ballot band is back on the homepage — /ballot is its room');
+has(read('ballot-breakdown.js'), '_pdxGoSetLocation',
+  'ballot-breakdown.js no longer routes its location door through the shared hop');
 
 // ═════════════════════════════════════════════════════════════════════════════
 section('4 · driven: where each entry point lands');

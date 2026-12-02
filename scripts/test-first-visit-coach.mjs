@@ -512,17 +512,17 @@ section("4b · one open-for-every-seat line under District Voice, and no Utah-fi
   ok(!/composer: false/.test(R("district-board.js")), "a board is read-only again, so the scope line is out of date");
   ok(readdirSync(ROOT).some((f) => /^district-(?!ut-)[a-z]{2}-(?:hd|sd)-\d+\.html$/.test(f)), "no state legislative board exists outside Utah");
 
-  // The homepage District Voice card and the /voice header carry no
-  // Utah-first or coming-later copy either.
+  // PHASE 2: the homepage District Voice card was deleted as a duplicate of
+  // /voice (the popup's step 3 then follows its link to /voice). The /voice
+  // header carries no Utah-first or coming-later copy either.
   const INDEX = R("index.html");
-  const card = (/<div class="pdxhv-card">[\s\S]*?<\/div>/.exec(INDEX) || [""])[0];
-  ok(card.length > 0, "the homepage District Voice card was not found");
-  ok(!OLD.test(card.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]*>/g, " ")), "the homepage District Voice card carries Utah-first copy");
+  no(INDEX, 'class="pdxhv-card"', "the homepage still carries the deleted District Voice card");
+  no(INDEX, 'id="pdx-home-voice-door"', "the homepage still carries the deleted District Voice door");
   const VOICE = R("voice.html");
   const head = VOICE.slice(VOICE.indexOf('<h1 class="pdxvr-h1">'), VOICE.indexOf("</p>", VOICE.indexOf('class="pdxvr-sub"')));
   ok(head.length > 0, "the /voice header was not found");
   ok(!OLD.test(head.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]*>/g, " ")), "the /voice header carries Utah-first copy");
-  for (const [where, src] of [["popup", h], ["card", card], ["voice", head]]) {
+  for (const [where, src] of [["popup", h], ["voice", head]]) {
     ok(!/\bequity\b|\bstocks?\b|\bshares?\b|\bshareholders?\b|\binvest/i.test(src.replace(/<!--[\s\S]*?-->/g, "")), `${where}: equity language`);
   }
 }
@@ -562,12 +562,10 @@ section("6 · wiring, and nothing else moved");
   for (const n of ["money.html", "me.html", "ballot.html", "person.html"]) {
     if (existsSync(join(ROOT, n))) no(R(n), "first-visit-coach", `${n} loads the popup`);
   }
-  // The homepage District Voice gate is untouched: the popup is not inside it.
-  const a = INDEX.indexOf("<!-- pdx:home-voice-gate:begin -->");
-  const b = INDEX.indexOf("<!-- pdx:home-voice-gate:end -->", a);
-  ok(a > 0 && b > a, "the home voice gate markers are missing");
-  no(INDEX.slice(a, b), "pdxfc", "the popup was written into the home voice gate");
-  no(INDEX.slice(a, b), "first-visit-coach", "the popup was written into the home voice gate");
+  // PHASE 2: the homepage District Voice gate was deleted (a duplicate of
+  // /voice); it must not come back, popup or no popup.
+  no(INDEX, "<!-- pdx:home-voice-gate:begin -->", "the deleted home voice gate is back on the homepage");
+  no(INDEX, "<!-- pdx:home-voice-gate:end -->", "the deleted home voice gate is back on the homepage");
   // The worker: precached, and the shell moved for the popup.
   const assets = SW.slice(SW.indexOf("const SHELL_ASSETS = ["), SW.indexOf("];", SW.indexOf("const SHELL_ASSETS = [")));
   ok(!assets.includes("'/first-visit-coach.js'"), "the popup is runtime-cached, not on the v622 gateway-only precache");

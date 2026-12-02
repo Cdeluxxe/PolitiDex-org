@@ -12702,7 +12702,15 @@
 //   The old, larger shell cache is pruned on activate as usual; its assets are
 //   refetched into the runtime bucket the next time a page uses them.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v622';
+// v623 - THE FRONT DOOR (Phase 2). The precached '/' document is the slimmed
+//   homepage: the hero, the record card carousel, search, the destinations
+//   grid and the Door 1 work layer; the long lower sections moved to /library,
+//   /money, /about (new) and the rooms that already carried them. '/' is a
+//   precached shell asset and its markup changed, so the shell moves once. The
+//   precache list, the runtime rules and the fingerprinting are unchanged;
+//   /about is a plain network document like /library.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v623';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

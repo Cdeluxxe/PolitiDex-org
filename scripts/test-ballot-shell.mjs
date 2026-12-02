@@ -304,8 +304,11 @@ for (const id of ["voter-hub", "my-politicians", "myteam-selected-panel",
                     "myteam-next-step", "myteam-district-coverage"]) {
     ok(new RegExp(`id="${id}"`).test(indexBare), `homepage: JS hook #${id} is still present for compare-hub.js`);
   }
-  // #my-politicians is still a scroll target from a dozen places.
-  ok(/id="my-politicians"/.test(indexBare), "homepage: #my-politicians still exists as a scroll target");
+  // #my-politicians was a scroll target from a dozen places. Phase 2 took the
+  // whole visible Voter Hub off the homepage, so the fragment must forward to
+  // the desk instead of stranding a bookmark on nothing.
+  ok(!/id="my-politicians"/.test(indexBare), "homepage: #my-politicians left with the Voter Hub");
+  ok(/'my-politicians':\s*'\/ballot'/.test(index), "homepage: an old #my-politicians fragment is forwarded to /ballot");
 }
 
 // ── 4. What must be present: the record lane, in index.html's order ─────────
@@ -462,16 +465,22 @@ const visible = (src) => src
 
 // ── 10. The homepage keeps the door ─────────────────────────────────────────
 {
-  // A REAL NAVIGATION, NOT A REPLACESTATE. Both door cards are plain anchors.
-  const doors = [...index.matchAll(/<a\b[^>]*id="(pdx-ballot-door|pdx-myteam-door)"[^>]*>/g)].map((m) => m[0]);
-  ok(doors.length === 2, `homepage: both door cards exist (found ${doors.length})`);
+  // A REAL NAVIGATION, NOT A REPLACESTATE. The two old door cards went with the
+  // ballot band and the Voter Hub (Phase 2); the hero's "Work your ballot" CTA
+  // and the destinations grid tile are the doors now, and both are plain anchors.
+  ok(![...index.matchAll(/<a\b[^>]*id="(pdx-ballot-door|pdx-myteam-door)"[^>]*>/g)].length,
+    "homepage: the duplicate ballot door cards are gone");
+  const doors = [(index.match(/<a\b[^>]*id="hero-path-b"[^>]*>/) || [""])[0],
+    ((index.match(/<nav\b[^>]*id="pdx-home-destinations"[\s\S]*?<\/nav>/) || [""])[0].match(/<a\b[^>]*class="pdxdest"[^>]*href="\/ballot"[^>]*>/) || [""])[0]]
+    .filter(Boolean);
+  ok(doors.length === 2, `homepage: both ballot doors exist — hero CTA and destinations tile (found ${doors.length})`);
   for (const d of doors) {
     ok(/href="\/ballot"/.test(d), `homepage: the door card is <a href="/ballot"> (got ${d.slice(0, 80)})`);
   }
   // The "Your Ballot" entrances in the nav and the footer are real links too.
   const ballotAnchors = [...indexBare.matchAll(/<a\b[^>]*href="\/ballot"[^>]*>/g)];
   ok(ballotAnchors.length >= 8,
-    `homepage: the Your Ballot entrances are <a href="/ballot"> navigations (found ${ballotAnchors.length}, expected the nav, mobile nav, pulse chip, footer and both cards)`);
+    `homepage: the Your Ballot entrances are <a href="/ballot"> navigations (found ${ballotAnchors.length}, expected the nav, mobile nav, hero CTA, destinations tile and footer)`);
   // NO IN-PAGE ANCHOR SURVIVES for the Door 2 CTA: a "#my-politicians" jump
   // would land a reader on the door card instead of taking them through it.
   ok(!/href="#your-ballot"/.test(indexBare), 'homepage: no dead href="#your-ballot" anchors remain');

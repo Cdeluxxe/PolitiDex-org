@@ -8,7 +8,7 @@
 //   1. The line is in the hero, above the carousel, and names the date.
 //   2. It is text, not a second competing button; the primary control is still
 //      the Path A button that opens the location finder.
-//   3. The District Voice card is unchanged and still links to /voice.
+//   3. The District Voice card is gone from the homepage (PHASE 2); /voice stands.
 //   4. No new /district/* routes; the worker moved a version.
 //
 //   node scripts/test-hero-election-day.mjs
@@ -81,23 +81,14 @@ ok(HERO.indexOf('id="hero-first-run"') < HERO.indexOf('id="hero-path-b"'),
   ok(nov4.removed, "after November 3 the line is removed");
 }
 
-// ── 3. The District Voice card is unchanged ─────────────────────────────────
+// ── 3. The District Voice card left the homepage (PHASE 2) ─────────────────
+// It was a duplicate of /voice and was deleted; the line must not have taken
+// its place as a District Voice door, and /voice still stands on its own.
 {
-  const g0 = INDEX.indexOf("<!-- pdx:home-voice-gate:begin -->");
-  const g1 = INDEX.indexOf("<!-- pdx:home-voice-gate:end -->", g0);
-  must(g0 > 0 && g1 > g0, "the District Voice card's markers are missing");
-  const GATE = INDEX.slice(g0, g1);
-  ok(/href="\/voice"/.test(GATE), "the District Voice card still links to /voice");
-  ok(!GATE.includes("hero-election-day") && !/Election Day/.test(GATE),
-    "the District Voice card does not carry the new line");
-  ok(g0 > a + heroAt, "the District Voice card is still below the carousel and the new line");
-  let base = null;
-  try { base = execSync("git show HEAD:index.html", { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }); } catch {}
-  if (base) {
-    const h0 = base.indexOf("<!-- pdx:home-voice-gate:begin -->");
-    const h1 = base.indexOf("<!-- pdx:home-voice-gate:end -->", h0);
-    if (h0 > 0 && h1 > h0) ok(base.slice(h0, h1) === GATE, "the District Voice card is byte-identical to HEAD");
-  }
+  ok(!INDEX.includes("<!-- pdx:home-voice-gate:begin -->") && !INDEX.includes('class="pdxhv-card"'),
+    "the deleted District Voice card is back on the homepage");
+  ok(!/href="\/voice"/.test(LINE), "the Election Day line does not become a District Voice door");
+  ok(/<main[^>]*id="voice-room"/.test(R("voice.html")), "the /voice room still carries its rooms");
 }
 
 // ── 4. No new /district/* routes, and the worker moved ──────────────────────

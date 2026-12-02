@@ -92,6 +92,14 @@
   // Scroll one element into view, whichever of the two APIs the engine has.
   function bring(el) {
     if (!el || !el.scrollIntoView) return false;
+    // PHASE 2: on the homepage this band is a closed tool inside #pdx-door-work
+    // (`hidden` until asked for), so a scroll to it, or to anything inside it,
+    // opens it first. pdxShowTool() is index.html's; elsewhere it is absent.
+    try {
+      var sec = document.getElementById(SECTION_ID);
+      if (sec && sec.hidden && typeof window.pdxShowTool === 'function' &&
+          (el === sec || sec.contains(el))) window.pdxShowTool(SECTION_ID);
+    } catch (e) {}
     try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     catch (e) { el.scrollIntoView(true); }
     return true;

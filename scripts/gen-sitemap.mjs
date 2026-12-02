@@ -639,6 +639,11 @@ const urls = [
   // official House Clerk and Senate membership files. Appended last on the
   // same convention: no existing line moves.
   ...committeeCodes(JSON.parse(fs.readFileSync(path.join(ROOT, "db", "person-committees.json"), "utf8"))).map(committeePath),
+  // ── /about ────────────────────────────────────────────────────────────────
+  // How it Works, the mission and the methodology, which the front page gave up
+  // to about.html. A public document with its own canonical, on the same terms
+  // as /mandate, /voice and /money above. Appended last: no existing line moves.
+  "/about",
 ];
 
 // Two addresses reaching the same page would be this file recommending a record

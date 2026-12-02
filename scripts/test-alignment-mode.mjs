@@ -554,7 +554,12 @@ section("10 · the surfaces are wired");
 {
   const html = R("index.html");
   has(html, 'id="align-mode-main"', "the tool has a mount for the toggle");
-  has(html, 'id="align-mode-rel"', "…and so does the My Key Alignments mirror");
+  // The My Key Alignments mirror lived in #relevant-section inside the Voter
+  // Hub, which left the homepage for /ballot (Phase 2). The renderer must
+  // tolerate the missing mount rather than throw.
+  lacks(html, 'id="relevant-section"', "the Voter Hub's My Key Alignments section left the homepage");
+  ok(/if \(el\) el\.innerHTML = _alignModeToggleHtml/.test(R("alignment-tool.js")),
+    "…and the mode row skips a mount that is not on the page");
   has(html, 'id="align-compact-mode"', "…and the collapsed card echoes the live mode");
   const bb = R("ballot-breakdown.js");
   ok((bb.match(/_alignSignalChipHtml\(it\)/g) || []).length >= 2,

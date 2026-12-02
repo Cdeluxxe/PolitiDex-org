@@ -647,7 +647,12 @@ section("6 · a hostname change moved a hostname and nothing else");
   has(R("voice.html"), `<link rel="canonical" href="https://${"politidex" + ".fyi"}/voice" />`,
      "voice.html canonicalises to /voice on the apex — the host moved, the address did not");
   has(R("voice-room.js"), "function personOf(pid)", "voice-room.js still owns personOf, unrenamed");
-  has(R("index.html"), "<!-- pdx:home-voice-gate:begin -->", "the homepage Voice card is still on the front page");
+  // Phase 2 deleted the homepage's District Voice card as a duplicate of the
+  // room; the front door's way into Voice is the destinations grid tile now.
+  ok(!R("index.html").includes("<!-- pdx:home-voice-gate:begin -->"),
+     "the duplicate homepage Voice card is gone from the front page");
+  ok(/<nav\b[^>]*id="pdx-home-destinations"[\s\S]*?href="\/voice"[\s\S]*?<\/nav>/.test(R("index.html")),
+     "…and the homepage destinations grid still opens /voice");
 
   // ── EVERY BOARD DOCUMENT CANONICALISES TO ITS OWN ADDRESS ─────────────────
   // The heads moved to the apex like every other shell. THE POINT OF THIS BLOCK

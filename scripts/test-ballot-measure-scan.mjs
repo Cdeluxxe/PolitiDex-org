@@ -18,7 +18,8 @@
 //      bites.)
 //   4. THE VOICE CARD. The hallway line is the homepage's District Voice card —
 //      .pdxhv-card, .pdxhv-kick, .pdxhv-door — and ballot-measure.css carries
-//      index.html's pdx:home-voice-gate rules byte for byte.
+//      index.html's pdx:home-voice-gate rules byte for byte (kept verbatim on
+//      /me since the homepage copy was deleted in Phase 2).
 //   5. NO EQUITY, STOCK, MEMBERSHIP OR SHARE LANGUAGE.
 //   6. MUTATIONS ARE CAUGHT. A long argument left open, a long argument printed
 //      inline, an uncoloured chip, and a hallway without the card all fail.
@@ -170,11 +171,14 @@ for (const f of PAGES) {
   for (const re of EQUITY) ok(!re.test(CSS), `ballot-measure.css: no equity/stock/membership language (${re})`);
   ok(/\.pdxbm-more-sum\s*\{[^}]*min-height:\s*44px/.test(CSS), "the More summary keeps its 44px target");
   const homeOf = (s) => (/\/\* home:begin \*\/\n([\s\S]*?)\n\/\* home:end \*\//.exec(s) || [])[1];
-  const idx = R("index.html");
-  const a = idx.indexOf("      .pdxhv-card{"), z = idx.indexOf("\n", idx.indexOf("      @media (prefers-reduced-motion:reduce){.pdxhv-door{transition:none;}}"));
-  must(a > 0 && z > a, "index.html still carries the pdx:home-voice-gate rules");
-  const home = idx.slice(a, z).split("\n").map((l) => l.trim()).join("\n");
-  eq(homeOf(CSS), home, "ballot-measure.css carries index.html's Voice card rules byte for byte");
+  // Phase 2 deleted the homepage's copy of the card (a duplicate of /voice);
+  // /me still carries index.html's pdx:home-voice-gate rules verbatim between
+  // the same home:begin/home:end marks, so it is the reference now.
+  ok(!R("index.html").includes(".pdxhv-card{"), "the homepage no longer carries the District Voice card rules");
+  const home = ((/\/\* home:begin \*\/\n([\s\S]*?)\n[ \t]*\/\* home:end \*\//.exec(R("me.html")) || [])[1] || "").split("\n").map((l) => l.trim()).join("\n");
+  must(home.includes(".pdxhv-card{") && home.includes("@media (prefers-reduced-motion:reduce){.pdxhv-door{transition:none;}}"),
+    "me.html still carries the pdx:home-voice-gate rules");
+  eq(homeOf(CSS), home, "ballot-measure.css carries the homepage Voice card rules (as kept on /me) byte for byte");
   ok(/border:1\.5px solid rgba\(245,200,66,0\.55\)/.test(homeOf(CSS) || "") && /rgba\(18,58,42,0\.82\)/.test(homeOf(CSS) || ""),
     "the card is the forest ground with the gold edge");
 }

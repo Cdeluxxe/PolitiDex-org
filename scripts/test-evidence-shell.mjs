@@ -363,7 +363,7 @@ const slice = (src, a, b) => lines(src).slice(a - 1, b).join("\n");
 // five other files; it was reflowed to its original five lines instead. A pin
 // this load-bearing is worth wrapping a paragraph tighter for.
 const COPIES = [
-  { from: "index.html", src: INDEX, a: 19351, b: 19471, what: "the PDXStance vocabulary" },
+  { from: "index.html", src: INDEX, a: 14271, b: 14391, what: "the PDXStance vocabulary" },
   { from: "person.html", src: PERSON, a: 2005, b: 2059, what: "the Firebase boot" },
 ];
 // The three-room split moved the index.html range by −2021 — /mandate, /voice
@@ -394,6 +394,10 @@ const COPIES = [
 // None of them is anywhere near PDXStance; all four sit above it, which is the
 // only fact this pin cares about. 21070-21191, re-derived by locating the
 // 122-line run.
+//   AND UP BY 5,094, for the Phase 2 slim-down: the long sections below the
+// hero left the front page for their rooms (or were deleted as duplicates),
+// and every one of them sat above this block. 14271-14391, the same 121-line
+// run, located verbatim; evidence.html's declared range moved with it.
 for (const c of COPIES) {
   const header = new RegExp(`COPIED VERBATIM FROM ${c.from.replace(".", "\\.")} LINES ${c.a}[^0-9]{1,3}${c.b}`);
   ok(header.test(EV), `copy: evidence.html declares ${c.what} as ${c.from} ${c.a}–${c.b}`);
@@ -624,19 +628,19 @@ for (const n of ['class="pdx-score', 'aria-label="score', "% aligned", "Directio
 // ═════════════════════════════════════════════════════════════════════════════
 section("8 · the homepage keeps one line, the count, and no workspace");
 
-// FIRST PAINT: ZERO RECEIPT GRID. The section id stays (four other surfaces
-// wire to it and #evidence-locker is a bookmark readers already hold) and the
-// engine stays (it is what counts the receipts those surfaces print).
-has(INDEX_BARE, 'id="evidence-locker"', "homepage: the section id survives for the deep links that point at it");
-has(INDEX_BARE, 'id="el-door"', "homepage: what is inside it now is a door");
-has(INDEX_BARE, 'id="el-door-open"', "homepage: with a control that opens the room");
-has(INDEX_BARE, 'href="/evidence"', "homepage: and the control is a real anchor, so a middle-click opens a tab");
+// FIRST PAINT: ZERO RECEIPT GRID. PHASE 2 took the door section itself off the
+// front page (the destinations grid is the door now), so the #evidence-locker
+// bookmark readers already hold is forwarded by the head script instead. The
+// engine stays (it is what counts the receipts other surfaces print).
+lacks(INDEX_BARE, 'id="evidence-locker"', "homepage: the duplicate Evidence Locker door section is gone");
+lacks(INDEX_BARE, 'id="el-door"', "homepage: and so is its door card");
+ok(/'evidence-locker':\s*'\/evidence'/.test(INDEX),
+  "homepage: an old #evidence-locker deep link is forwarded to /evidence");
+has(INDEX_BARE, 'href="/evidence"', "homepage: the way in is a real anchor, so a middle-click opens a tab");
 ok((INDEX_BARE.match(/href="\/evidence"/g) || []).length >= 3,
-  "homepage: the desktop nav row, the mobile drawer row and the section door all point at /evidence");
-// THE COUNT IS THE ONE THING THE HOMEPAGE KEPT.
-has(INDEX_BARE, 'id="el-door-count"', "homepage: the door's one line can print a count");
-ok(/id="el-door-count"[^>]*\bhidden\b/.test(INDEX_BARE),
-  "homepage: and it fails closed — [hidden] until there is a real number to print");
+  "homepage: the desktop nav row, the mobile drawer row and the destinations tile all point at /evidence");
+ok(/<nav\b[^>]*id="pdx-home-destinations"[\s\S]*?href="\/evidence"[\s\S]*?<\/nav>/.test(INDEX_BARE),
+  "homepage: the destinations grid opens /evidence");
 has(INDEX_BARE, '/evidence-locker.js', "homepage: the engine stays, because it is what counts the receipts");
 
 // ONE ITEM PER ROOM. The homepage carried two labels for this one shelf.

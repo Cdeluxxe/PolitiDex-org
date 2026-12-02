@@ -140,19 +140,27 @@ section('2 · the Door 2 views are nested under Explore, not loose in the bar');
    became the same address as the primary Door 2 entry — one label, one href,
    twice in one menu. A demoted duplicate of the door is not a nested view; it is
    the second product this pass exists to remove. What is left on this list are
-   the two surfaces that are still surfaces on this page. */
-const DEMOTED = ['#voter-hub', '#local-issues'];
-for (const href of DEMOTED) {
-  ok(!LEFT.includes('href="' + href + '"'), `${href} is no longer a top-level item in the bar`);
+   the two surfaces that are still surfaces on this page.
+   The front-door slim-down then moved both off this page too: the Voter Hub is
+   /ballot and Local Issues is /stances. The rows keep their labels and their
+   rank; they are matched by href AND label, because /ballot is also the Door 2
+   pill and a bare href match would find the pill. */
+const DEMOTED = [['#voter-hub', '/ballot', 'Voter Hub'], ['#local-issues', '/stances', 'Local Issues']];
+const rowOf = (src, href, label) => (src.match(new RegExp(
+  '<a href="' + href + '"(?:(?!</a>)[\\s\\S])*?' + label + '[\\s\\S]*?</a>')) || [])[0] || '';
+for (const [old, href, label] of DEMOTED) {
+  ok(!LEFT.includes('href="' + old + '"'), `${old} is no longer a top-level item in the bar`);
+  ok(!rowOf(LEFT, href, label), `${label} is no longer a top-level item in the bar`);
+  ok(!HTML.includes('href="' + old + '"'), `nothing links ${old} any more — that section left the page for ${href}`);
 }
 const HD = '<div class="pdx-navmenu__hd">Your Vote · Door 2</div>';
 const hdAt = ROW.indexOf(HD);
 ok(hdAt > 0, 'they got a "Your Vote · Door 2" heading in the Explore panel to live under');
 must(hdAt > 0, 'the Door 2 group heading is missing — the nesting assertions below cannot run');
 const GROUP = ROW.slice(hdAt, ROW.indexOf('pdx-navmenu__sep', hdAt));
-for (const href of DEMOTED) {
-  const row = (GROUP.match(new RegExp('<a href="' + href + '"[\\s\\S]*?</a>')) || [])[0] || '';
-  ok(!!row, `${href} is still reachable, as a row in that group`);
+for (const [, href, label] of DEMOTED) {
+  const row = rowOf(GROUP, href, label);
+  ok(!!row, `${href} (${label}) is still reachable, as a row in that group`);
   ok(/pdx-navmenu__item/.test(row), `${href} is a menu item at menu rank`);
   ok(!/box-shadow|linear-gradient/.test(row), `${href} carries no door paint at its new rank`);
 }
@@ -189,9 +197,10 @@ eq(labels.filter(l => /Two Doors/i.test(l)).length, 1, 'and there is only one pr
 /* The demoted views are in the drawer too, and below the primary group — the
    drawer has the vertical room the bar does not, so nesting there means ordering,
    not hiding. */
-for (const href of DEMOTED) {
-  const at = DRAWER.indexOf('href="' + href + '"');
-  ok(at > 0, `${href} is still in the drawer`);
+for (const [, href, label] of DEMOTED) {
+  const row = rowOf(DRAWER, href, label);
+  const at = row ? DRAWER.indexOf(row) : -1;
+  ok(at > 0, `${href} (${label}) is still in the drawer`);
   ok(at > g1To, `${href} is below the primary group, not inside it`);
 }
 /* The drawer is not the sitemap either: the primary group is small. */

@@ -530,15 +530,20 @@ section("10 · /voice, SD-3, the allow-list and the engines");
   ok(rows.length >= 1, "routes: BOARD_ROUTES routes no board at all");
   has(ROUTES, "/district/ut-sd-3", "routes: SD-3's board row left the table");
   no(ROUTES, "*", "routes: BOARD_ROUTES grew a wildcard");
-  // The homepage's District Voice card still points at /voice, not at the finder
-  // this pass spent its time inside.
+  // The homepage's District Voice entrance still points at /voice, not at the
+  // finder this pass spent its time inside. Phase 2 deleted the old card (a
+  // duplicate of the room); the entrance is the destinations grid tile now.
+  no(INDEX, "<!-- pdx:home-voice-gate:begin -->", "homepage: the deleted District Voice card is back");
   const GATE = (() => {
-    const a = INDEX.indexOf("<!-- pdx:home-voice-gate:begin -->");
-    must(a > 0, "index.html carries no pdx:home-voice-gate:begin marker");
-    return INDEX.slice(a, INDEX.indexOf("<!-- pdx:home-voice-gate:end -->", a));
+    const a = INDEX.indexOf('id="pdx-home-destinations"');
+    must(a > 0, "index.html carries no #pdx-home-destinations grid");
+    const nav = INDEX.slice(a, INDEX.indexOf("</nav>", a));
+    const tile = (nav.match(/<a\b[^>]*class="pdxdest"[^>]*>(?:(?!<\/a>)[\s\S])*District Voice[\s\S]*?<\/a>/) || [""])[0];
+    must(tile, "the destinations grid carries no District Voice tile");
+    return tile;
   })();
-  has(GATE, 'href="/voice"', "homepage: the District Voice card no longer points at /voice");
-  no(GATE, "#who-represents-me", "homepage: the District Voice card was repointed at the finder");
+  has(GATE, 'href="/voice"', "homepage: the District Voice tile no longer points at /voice");
+  no(GATE, "#who-represents-me", "homepage: the District Voice tile was repointed at the finder");
   // No /district/* splat was added while routing was open in front of us.
   const TOML = R("netlify.toml");
   no(TOML, '"/district/*"', "routes: a /district/* splat redirect was added");

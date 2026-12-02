@@ -737,8 +737,14 @@
   }
 
   // Step 2 points at the band: bring it into view under the docked card.
+  // PHASE 2: on the homepage the band and the alignment panel are closed tools
+  // inside #pdx-door-work; pdxShowTool() (index.html) opens the one named.
+  function openTool(id) {
+    try { if (fn(window.pdxShowTool)) window.pdxShowTool(id); } catch (e) {}
+  }
   function toBand() {
     try {
+      openTool(HOME_BAND);
       var band = document.getElementById(HOME_BAND);
       if (!band || !fn(band.scrollIntoView)) return;
       var still = fn(window.matchMedia) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -749,6 +755,7 @@
   // The last step's surface: the homepage's alignment panel, opened and in view.
   function toAlign() {
     try {
+      openTool(ALIGN_ID);
       if (fn(window.alignTogglePanel)) window.alignTogglePanel(true);
       var panel = document.getElementById(ALIGN_ID);
       if (!panel || !fn(panel.scrollIntoView)) return;

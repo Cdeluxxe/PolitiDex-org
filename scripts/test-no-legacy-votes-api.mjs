@@ -299,9 +299,14 @@ ok(!SITEMAP.includes(LEGACY), "sitemap.xml lists the retired API path");
 const SUPPORT = CODE("support-route.js");
 has(SUPPORT, "'support-politidex'", "support-route.js no longer owns the #support-politidex arrival");
 const INDEX = R("index.html");
-has(INDEX, 'id="support-politidex"', "the donate card lost its #support-politidex id");
-ok((INDEX.match(/href="#support-politidex"/g) || []).length >= 3,
-   "fewer than three surfaces now point at #support-politidex — the one-destination rule regressed");
+// The donate card moved with Our Mission to about.html (/about). The homepage
+// keeps the links, now to /about#support-politidex, and forwards the old hash.
+const ABOUT = R("about.html");
+has(ABOUT, 'id="support-politidex"', "the donate card lost its #support-politidex id");
+ok(!INDEX.includes('id="support-politidex"'), "index.html carries a second donate card — /about owns it now");
+ok((INDEX.match(/href="\/about#support-politidex"/g) || []).length >= 3,
+   "fewer than three surfaces now point at /about#support-politidex — the one-destination rule regressed");
+has(INDEX, "'support-politidex': '/about#support-politidex'", "an old #support-politidex link is no longer forwarded to /about");
 
 console.log("");
 if (failures.length) {

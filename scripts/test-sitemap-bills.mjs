@@ -220,9 +220,12 @@ const districtFiles = locs.filter((u) => u.startsWith(ORIGIN + "/d/"));
 // The two private workspaces beside them (/ballot and /me, which are one voter's
 // own desks) are deliberately NOT advertised, and this check is what keeps that
 // distinction from eroding: adding a room here means naming it here.
+// /about joined them when the front page gave up How it Works, the mission and
+// the methodology to about.html.
 const ROOMS = [
   ORIGIN + "/stances", ORIGIN + "/evidence", ORIGIN + "/courts",
   ORIGIN + "/mandate", ORIGIN + "/voice", ORIGIN + "/money",
+  ORIGIN + "/about",
 ];
 for (const room of ROOMS) {
   eq(locs.filter((u) => u === room).length, 1, `${room} is advertised exactly once`);
