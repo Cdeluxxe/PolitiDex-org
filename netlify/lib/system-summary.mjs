@@ -23,14 +23,20 @@
 //   snapshots   recent { at, locker_politicians, stance_politicians } samples
 //   discoveryBudget  { month, limit, used, remaining } from the shared search budget
 //   promotionEnabled  STANCE_PROMOTION_ENABLED (unset / "true" = on); omit to skip
+//   heartbeat   the raw-ingest start / finish doc (rotation store,
+//               "raw-ingest/heartbeat.json"), written by the cron when a run
+//               starts and when it actually finishes
 // Each section is null when its input could not be read; the card says so.
 // quality.stale also flags: no new active stances in 24 h, a flat or dropped
 // Locker politician count over 24 h, a discovery budget on pace to run out
-// before day 20 of the month (or already exhausted), and a promotion kill
-// switch that is off. Missing inputs produce no warning.
+// before day 20 of the month (or already exhausted), a promotion kill
+// switch that is off, and raw-ingest runs that have not finished in ~20 min
+// (or a streak of hard-stop / slow finishes). Missing inputs produce no warning.
 // quality.weekly_growth is the change in Locker / stance politician counts
 // versus the oldest snapshot still inside the last ~7 days (and at least
 // 24 h old). Null when there is no baseline yet.
+
+import { rawIngestStallWarnings } from "./raw-ingest-heartbeat.mjs";
 
 export const DAY_MS = 24 * 3600_000;
 /** Rotation-store key for the admin coverage snapshot (handler write only). */
@@ -309,7 +315,7 @@ export function weeklyCoverageGrowth({ lockerPoliticians = null, stancePoliticia
 }
 
 /** The whole summary body. Pure. */
-export function buildSystemSummary({ roster = [], baseline = null, stances = null, formalPids = null, ledger = null, cpRuns = null, cpHealth = null, crec = null, floorTotals = null, snapshots = null, discoveryBudget = null, promotionEnabled = undefined, now = new Date(), notes = [] } = {}) {
+export function buildSystemSummary({ roster = [], baseline = null, stances = null, formalPids = null, ledger = null, cpRuns = null, cpHealth = null, crec = null, floorTotals = null, snapshots = null, discoveryBudget = null, promotionEnabled = undefined, heartbeat = null, now = new Date(), notes = [] } = {}) {
   const nowMs = now.getTime();
   const ids = [...new Set((roster || []).map((r) => r?.politician_id).filter(Boolean))];
   const rosterSet = new Set(ids);
@@ -328,6 +334,7 @@ export function buildSystemSummary({ roster = [], baseline = null, stances = nul
     lockerGrowthWarning(locker, snapshots, nowMs),
     discoveryBudgetPaceWarning(discoveryBudget, now),
     promotionSwitchWarning(promotionEnabled),
+    ...rawIngestStallWarnings(heartbeat, nowMs),
   ]) if (w) stale.push(w);
   return {
     checked_at: now.toISOString(),

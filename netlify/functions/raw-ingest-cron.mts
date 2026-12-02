@@ -352,6 +352,7 @@ import { selectCampaignPages, runCampaignPages, replayCampaignPages, campaignPag
 import { SCORED_TOPICS } from "../lib/stance-score-core.mjs";
 import { maybeWriteLockerItem, loadReviewFlags, lockerBaselineCounts, cachedBaselineCounts, bumpBaselineCounts, LOCKER_STORE_NAME } from "../lib/evidence-locker-core.mjs";
 import { appendRunSuggestions, SUGGESTIONS_STORE_NAME } from "../lib/raw-ingest-suggestions.mjs";
+import { writeRawIngestHeartbeat, heartbeatOutcome } from "../lib/raw-ingest-heartbeat.mjs";
 import { lockerEntriesFor, syncPolitician, promotableWrite } from "../lib/stated-positions-core.mjs";
 import {
   readFreshState, saveFreshState, saveSeenLedger, harvestLinks, mergeFrontier, markSeen, addFreshSources, targetTopic,
@@ -1162,7 +1163,9 @@ export async function run(deps: {
 // The scheduled entry point. `run` is unchanged; this wrapper only tees the
 // lines it already logs (still printed to the function log as before) and,
 // after the run, hands them and the report to the suggestions log
-// (raw-ingest-suggestions.mjs). A suggestions failure never touches the run.
+// (raw-ingest-suggestions.mjs). It also writes a tiny start / finish
+// heartbeat in the rotation store so /admin can tell when runs stop
+// completing. A suggestions or heartbeat failure never touches the run.
 export async function scheduled(deps: { run?: typeof run; suggestionsStore?: any; now?: () => Date; triggerTranscriber?: () => Promise<void>; [k: string]: any } = {}): Promise<Response> {
   const lines: string[] = [];
   const log = (l: string) => { lines.push(l); console.log(l); };
@@ -1178,6 +1181,13 @@ export async function scheduled(deps: { run?: typeof run; suggestionsStore?: any
     discoveryStore: getStore({ name: DISCOVERY_RESULTS_STORE, consistency: "strong" }),
   });
   const injected = !!(rest.store && rest.lockerStore && rest.rotationStore);
+  // Best-effort stall signal for /admin. Only uses an injected rotation store
+  // or the production one; a missing or failing store never stops the run.
+  let heartbeatStore: any = rest.rotationStore;
+  if (!heartbeatStore && !injected) {
+    try { heartbeatStore = getStore(ROTATION_STORE_NAME); } catch { heartbeatStore = null; }
+  }
+  await writeRawIngestHeartbeat(heartbeatStore, "start", { at: new Date(jobStarted).toISOString() });
   // The promotion step's database adapter, built only in production (loaded
   // lazily so a test that injects its stores never touches the database).
   const statedDb = rest.statedDb !== undefined || injected ? rest.statedDb : await productionStatedDb(log);
@@ -1211,14 +1221,23 @@ export async function scheduled(deps: { run?: typeof run; suggestionsStore?: any
     log,
   } as any);
   // One closing line: how much this run produced for the Locker and the gap lane.
+  let finishReport: any = null;
   try {
     const r = await res.clone().json();
+    finishReport = r;
     const results = Array.isArray(r?.results) ? r.results : [];
     const wg = r?.word_gap ? Object.keys(r.word_gap).length : null;
     log(`raw-ingest: job finish — HTTP ${res.status} in ${Date.now() - jobStarted}ms · ${results.filter((x: any) => x?.ok).length} of ${results.length} source(s) stored as raw records · ${(r?.locker_writes || []).length} Locker item(s) written · ${r?.stated_positions ? `${r.stated_positions.checked} politician(s) recomputed` : "no stance recompute"} · word gap ${wg == null ? "not used" : `applied to ${wg} pulled politician(s)`}${r?.baseline_refreshed ? " · baseline refresh run (no pulls)" : ""}`);
   } catch (e: any) {
     log(`raw-ingest: job finish — HTTP ${res.status} in ${Date.now() - jobStarted}ms (report unreadable: ${e?.message || e})`);
   }
+  const finishedAt = Date.now();
+  await writeRawIngestHeartbeat(heartbeatStore, "finish", {
+    at: new Date(finishedAt).toISOString(),
+    started_at: new Date(jobStarted).toISOString(),
+    duration_ms: finishedAt - jobStarted,
+    outcome: heartbeatOutcome(finishReport, finishedAt - jobStarted),
+  });
   // Videos queued this run: wake the background transcriber (video-transcribe.mts).
   // It answers 202 at once and holds a worker lock, so an extra wake is harmless.
   try {
