@@ -234,6 +234,10 @@ eq([r2.lastAdvancedAt, r3.lastAdvancedAt, r3.cursorAfter], [hAgo(48), hAgo(48), 
 
 section("last successful runs + the health section the admin page reads");
 eq([r1.lastSuccessAt, r2.lastSuccessAt, r3.lastSuccessAt], [hAgo(48), hAgo(24), hAgo(24)], "lastSuccessAt moves only on a run that succeeded");
+const rBudget = H.nextRunRecord(r1, { job: "exec-fr-cron", at: hAgo(12), ok: true, complete: false, errors: [], cursorBefore: "2026-11-01", cursorAfter: "2026-11-10" });
+eq(rBudget.lastSuccessAt, hAgo(12), "a clean budget stop (incomplete, no errors) counts as success");
+const rFail = H.nextRunRecord(rBudget, { job: "exec-fr-cron", at: hAgo(6), ok: true, complete: false, errors: ["list page 1: HTTP 400"], cursorBefore: "2026-11-10", cursorAfter: "2026-11-10" });
+eq(rFail.lastSuccessAt, hAgo(12), "an incomplete run with errors does not move lastSuccessAt");
 const failedRun = { ...run(1, { house: { error: "boom" } }), finishedAt: hAgo(1) };
 const okRun = { ...run(26, { house: ch(c(1), c(2)) }), finishedAt: hAgo(26) };
 const lsr = H.lastSuccessfulRuns({ vrLatest: failedRun, vrHistory: [failedRun, okRun], vrRun: null, execRun: r3, execCursor: { cursor: "2026-11-01", ranAt: hAgo(30) } });

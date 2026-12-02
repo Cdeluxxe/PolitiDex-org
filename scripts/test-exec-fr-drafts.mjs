@@ -141,26 +141,32 @@ eq(p.proposed.statuses[1].authority, "Proclamation 10141 of January 20, 2021", "
 ok(p.proposed.statuses[1].note.includes('"Revoked by: Proc. 10141, January 20, 2021"'), "quotes the disposition line verbatim");
 
 // ── 2/3/5. A run against an in-memory repo ──────────────────────────────────
-const measures = new Map([
-  // Hand-seeded rows (waves 7 and 14).
-  ["executive_order|Executive Order 13765", { measureId: 501, positions: [{ id: 9001, politicianId: "trump", actionType: "issued" }] }],
-  ["executive_order|Executive Order 14206", { measureId: 777, positions: [{ id: 9777, politicianId: "trump", actionType: "issued" }] }],
-]);
-const drafts = new Map();
-const links = new Map();
-let nextId = 1;
-const repo = {
-  async findMeasure(t, n) { return measures.get(`${t}|${n}`) || null; },
-  async getDraft(num) { return drafts.get(num) || null; },
-  async findDraftByNumber(t, n) { return [...drafts.values()].find((x) => x.measureType === t && x.number === n) || null; },
-  async upsertDraft(dr, { reviewStatus, existingMeasureId }) {
-    const prev = drafts.get(dr.documentNumber);
-    const id = prev?.id ?? nextId++;
-    drafts.set(dr.documentNumber, { ...dr, id, reviewStatus, existingMeasureId });
-    return id;
-  },
-  async upsertLink(draftId, l) { links.set(`${draftId}|${l.relation}|${l.targetType}|${l.targetNumber}`, { draftId, ...l }); return 1; },
-};
+function makeRepo() {
+  const measures = new Map([
+    // Hand-seeded rows (waves 7 and 14).
+    ["executive_order|Executive Order 13765", { measureId: 501, positions: [{ id: 9001, politicianId: "trump", actionType: "issued" }] }],
+    ["executive_order|Executive Order 14206", { measureId: 777, positions: [{ id: 9777, politicianId: "trump", actionType: "issued" }] }],
+  ]);
+  const drafts = new Map();
+  const links = new Map();
+  const blobs = new Map();
+  let nextId = 1;
+  const repo = {
+    async findMeasure(t, n) { return measures.get(`${t}|${n}`) || null; },
+    async getDraft(num) { return drafts.get(num) || null; },
+    async findDraftByNumber(t, n) { return [...drafts.values()].find((x) => x.measureType === t && x.number === n) || null; },
+    async upsertDraft(dr, { reviewStatus, existingMeasureId }) {
+      const prev = drafts.get(dr.documentNumber);
+      const id = prev?.id ?? nextId++;
+      drafts.set(dr.documentNumber, { ...dr, id, reviewStatus, existingMeasureId });
+      return id;
+    },
+    async upsertLink(draftId, l) { links.set(`${draftId}|${l.relation}|${l.targetType}|${l.targetNumber}`, { draftId, ...l }); return 1; },
+  };
+  const rawStore = { async set(k, v) { blobs.set(k, v); } };
+  return { measures, drafts, links, blobs, repo, rawStore };
+}
+const { drafts, links, blobs, repo, rawStore } = makeRepo();
 const listBody = { count: 3, results: [EO_14009, EO_14148, EO_14206], next_page_url: null };
 const calls = [];
 const fakeFetch = async (url) => {
@@ -169,9 +175,6 @@ const fakeFetch = async (url) => {
   if (url === EO_14148.raw_text_url) return { ok: true, status: 200, text: async () => EO_14148_TEXT };
   return { ok: false, status: 404 };
 };
-const blobs = new Map();
-const rawStore = { async set(k, v) { blobs.set(k, v); } };
-
 const run1 = await runExecFrPull({ fetch: fakeFetch, repo, since: "2021-01-01", rawStore });
 eq(run1.report.errors, [], "no errors");
 eq([run1.report.drafted, run1.report.onFile], [2, 1], "two drafted, one already on file");
@@ -214,6 +217,52 @@ eq(run2.report.errors, [], "re-run clean");
   ok(logs.some((m) => m.includes(buildListUrl({ since: "2025-03-26" })) && m.includes("field 'bogus' not valid")), "logs exact URL and full body");
   const noBody = await runExecFrPull({ fetch: async () => ({ ok: false, status: 503 }), repo, since: "2025-03-26" });
   eq(noBody.report.errors, ["list page 1: HTTP 503"], "unreadable body keeps the plain message");
+}
+
+// Catch-up is bounded: a document cap stops the run cleanly and advances the cursor.
+{
+  const logs = [];
+  const r = await runExecFrPull({
+    fetch: fakeFetch, repo, since: "2021-01-01", rawStore, fetchText: false, maxDocuments: 2, log: (m) => logs.push(m),
+  });
+  eq([r.report.documents, r.report.complete, r.report.errors], [2, false, []], "document cap stops short of the end");
+  eq(r.latestPublication, "2025-01-28", "cursor advances to the last processed publication");
+  ok(logs.some((m) => /stopped after 2 document\(s\) \(budget\)/.test(m)), "logs that the run will resume");
+}
+
+// Raw text is skipped for documents published before fetchTextSince.
+{
+  const textCalls = [];
+  const fetchSince = async (url) => {
+    textCalls.push(url);
+    if (url.startsWith("https://www.federalregister.gov/api/v1/documents.json")) {
+      return { ok: true, status: 200, json: async () => ({ count: 1, results: [EO_14148], next_page_url: null }) };
+    }
+    if (url === EO_14148.raw_text_url) return { ok: true, status: 200, text: async () => EO_14148_TEXT };
+    return { ok: false, status: 404 };
+  };
+  const older = makeRepo();
+  const skipped = await runExecFrPull({
+    fetch: fetchSince, repo: older.repo, since: "2025-01-01", rawStore: older.rawStore, fetchTextSince: "2025-03-01",
+  });
+  eq(skipped.report.complete, true, "old documents still draft");
+  eq(textCalls.filter((u) => u === EO_14148.raw_text_url).length, 0, "raw text not fetched before fetchTextSince");
+  eq(older.drafts.get("2025-01901")?.rawTextRef, null, "no raw-text pointer when the fetch was skipped");
+  const recent = makeRepo();
+  const recentRun = await runExecFrPull({
+    fetch: fetchSince, repo: recent.repo, since: "2025-01-01", rawStore: recent.rawStore, fetchTextSince: "2025-01-01",
+  });
+  eq(recentRun.report.errors, [], "recent window still clean");
+  eq(textCalls.filter((u) => u === EO_14148.raw_text_url).length, 1, "raw text is fetched inside the refresh window");
+  eq(recent.drafts.get("2025-01901")?.rawTextRef, "fr/2025-01901.txt", "raw-text pointer stored when fetched");
+}
+
+// A hung register request is cut off and recorded, not left to blow the function limit.
+{
+  const hang = () => new Promise(() => {});
+  const r = await runExecFrPull({ fetch: hang, repo, since: "2025-03-26", fetchTimeoutMs: 30 });
+  eq(r.report.complete, false, "a hung list page leaves the run incomplete");
+  ok(/^list page 1: timed out after 30ms$/.test(r.report.errors[0] || ""), "timeout is recorded as the list-page error");
 }
 
 // The pure core must never be able to publish.

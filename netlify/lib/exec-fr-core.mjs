@@ -382,15 +382,47 @@ export function proposedTargetStatus(link, draft, { samePresident = null } = {})
  * }
  * rawStore (optional): { set(key, text) } — Blobs store for the raw text.
  */
-export async function runExecFrPull({ fetch, repo, since, rawStore = null, maxPages = 5, fetchText = true, deadline = Infinity, log = () => {} }) {
+// A single hung register request must not blow the function's time budget.
+// Tests can pass a shorter fetchTimeoutMs.
+export const FETCH_TIMEOUT_MS = 2500;
+// Catch-up from a months-old cursor is chunked so each run finishes well under
+// the 60s function limit, with time left to save the cursor and health record.
+export const MAX_DOCUMENTS_PER_RUN = 80;
+
+async function fetchWithTimeout(fetchFn, url, init = {}, timeoutMs = FETCH_TIMEOUT_MS) {
+  if (!timeoutMs || timeoutMs === Infinity) return fetchFn(url, init);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    return await Promise.race([
+      fetchFn(url, { ...init, signal: ctrl.signal }),
+      new Promise((_, reject) => {
+        ctrl.signal.addEventListener("abort", () => reject(new Error(`timed out after ${timeoutMs}ms`)));
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function runExecFrPull({
+  fetch, repo, since, rawStore = null, maxPages = 5, fetchText = true,
+  deadline = Infinity, log = () => {},
+  maxDocuments = MAX_DOCUMENTS_PER_RUN, fetchTextSince = null,
+  fetchTimeoutMs = FETCH_TIMEOUT_MS,
+}) {
   const report = { pages: 0, documents: 0, drafted: 0, onFile: 0, skipped: 0, links: 0, statusProposals: 0, errors: [], complete: false };
   let latestPublication = null;
+  const timedFetch = (url, init) => fetchWithTimeout(fetch, url, init, fetchTimeoutMs);
+  const overBudget = () =>
+    (Number.isFinite(deadline) && Date.now() > deadline)
+    || (maxDocuments != null && report.documents >= maxDocuments);
   outer: for (let page = 1; page <= maxPages; page++) {
-    if (Date.now() > deadline) break;
+    if (overBudget()) break;
     const url = buildListUrl({ since, page });
     let body;
     try {
-      const res = await fetch(url, { headers: { accept: "application/json" } });
+      const res = await timedFetch(url, { headers: { accept: "application/json" } });
       if (!res.ok) {
         // Diagnostic: the register answers a bad request with a JSON body that names
         // the offending parameter ({"status":400,"message":"field 'x' not valid"}).
@@ -410,14 +442,20 @@ export async function runExecFrPull({ fetch, repo, since, rawStore = null, maxPa
     report.pages++;
     const results = Array.isArray(body?.results) ? body.results : [];
     for (const doc of results) {
-      if (Date.now() > deadline) break outer;
+      if (overBudget()) break outer;
       report.documents++;
       try {
         let rawText = "";
         const prior = await repo.getDraft(String(doc.document_number));
-        if (fetchText && doc.raw_text_url && !prior?.rawTextRef) {
+        const pub = String(doc.publication_date || "");
+        // Raw text is only needed to catch a revocation the register has not
+        // yet written into its notes — worth it inside the 60-day refresh
+        // window, not for catching up months of already-noted documents.
+        const wantText = fetchText && doc.raw_text_url && !prior?.rawTextRef
+          && (!fetchTextSince || pub >= fetchTextSince);
+        if (wantText) {
           try {
-            const r = await fetch(doc.raw_text_url);
+            const r = await timedFetch(doc.raw_text_url);
             if (r.ok) rawText = await r.text();
           } catch (e) { log(`raw text ${doc.document_number}: ${e?.message || e}`); }
         }
@@ -447,6 +485,9 @@ export async function runExecFrPull({ fetch, repo, since, rawStore = null, maxPa
       }
     }
     if (!body?.next_page_url || results.length === 0) { report.complete = true; break; }
+  }
+  if (!report.complete && report.errors.length === 0) {
+    log(`stopped after ${report.documents} document(s) (budget); will resume next run`);
   }
   return { report, latestPublication };
 }

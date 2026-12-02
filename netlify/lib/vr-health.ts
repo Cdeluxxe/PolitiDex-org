@@ -383,7 +383,11 @@ export function nextRunRecord(prev: RunRecord | null, r: Omit<RunRecord, "lastAd
   const moved = r.cursorAfter != null && JSON.stringify(r.cursorAfter) !== JSON.stringify(r.cursorBefore ?? null);
   // A run that threw reports no cursor; keep the last known one.
   const cursorAfter = r.cursorAfter !== undefined ? r.cursorAfter : prev?.cursorAfter;
-  const succeeded = r.ok && r.complete !== false;
+  // complete=false means this run did not reach the end of the register. That is
+  // a failure when there were errors, but a planned budget stop (catch-up spread
+  // across several daily runs) is a successful run — lastSuccessAt should move so
+  // the admin page does not show "did not succeed" while the cursor is advancing.
+  const succeeded = r.ok && (r.complete !== false || !(r.errors && r.errors.length));
   return {
     ...r, ...(cursorAfter !== undefined ? { cursorAfter } : {}),
     lastAdvancedAt: moved ? r.at : prev?.lastAdvancedAt ?? r.at,
