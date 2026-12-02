@@ -452,42 +452,154 @@ const safeErr = (e) => oneLine(e?.name === "TimeoutError" ? "timeout" : e?.messa
 // YOUTUBE_UNITS_STATE_KEY (rotation store), on the API's own day (midnight
 // Pacific, when the quota resets). Soft guard: once the day passes
 // YOUTUBE_SEARCH_GUARD_UNITS, new C-SPAN searches are skipped until the next
-// day; the 1-unit uploads fallback keeps running.
+// day; the 1-unit uploads fallback (and committee / conference channel reads)
+// keeps running. Searches are also paced across the quota day: cumulative
+// usage may reach roughly guard × (elapsed fraction of the day) plus a small
+// burst, with a per-run search cap so overlapping cron retries cannot burn
+// the rest of the day's budget at once. The last YOUTUBE_SEARCH_RESERVE_UNITS
+// of the daily guard are held for high-value (tier 1 / tier 2) C-SPAN
+// searches. A skip log names pacing, the reserve, or the daily cap.
 export const YOUTUBE_UNIT_COST = { search: 100, list: 1 };
 export const YOUTUBE_SEARCH_GUARD_UNITS = 6_000;
+export const YOUTUBE_SEARCH_BURST_UNITS = 300;
+export const YOUTUBE_SEARCH_RESERVE_UNITS = 400;
+export const YOUTUBE_SEARCH_MAX_PER_RUN = YOUTUBE_SEARCH_BURST_UNITS / YOUTUBE_UNIT_COST.search;
 export const YOUTUBE_UNITS_STATE_KEY = "youtube-api-units.json";
+export const YOUTUBE_QUOTA_TZ = "America/Los_Angeles";
 
 /** The YouTube quota day ("YYYY-MM-DD", America/Los_Angeles) of a Date. */
 export function youtubeQuotaDay(d = new Date()) {
-  try { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(d); }
+  try { return new Intl.DateTimeFormat("en-CA", { timeZone: YOUTUBE_QUOTA_TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(d); }
   catch { return new Date(d.getTime() - 8 * 3_600_000).toISOString().slice(0, 10); }
+}
+
+function youtubeTzParts(d, timeZone = YOUTUBE_QUOTA_TZ) {
+  const obj = {};
+  for (const p of new Intl.DateTimeFormat("en-CA", {
+    timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+  }).formatToParts(d)) if (p.type !== "literal") obj[p.type] = p.value;
+  return obj;
+}
+
+function youtubeZonedMidnightUtc(ymd, timeZone = YOUTUBE_QUOTA_TZ) {
+  let utc = Date.parse(`${ymd}T00:00:00Z`);
+  for (let i = 0; i < 4; i++) {
+    const p = youtubeTzParts(new Date(utc), timeZone);
+    const localAsUtc = Date.parse(`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}Z`);
+    utc += Date.parse(`${ymd}T00:00:00Z`) - localAsUtc;
+  }
+  return utc;
+}
+
+/** UTC start/end of the Pacific quota day containing `d`, and that day's id. */
+export function youtubeQuotaDayBounds(d = new Date()) {
+  const day = youtubeQuotaDay(d);
+  const start = youtubeZonedMidnightUtc(day);
+  let probe = start + 20 * 3_600_000;
+  let nextDay = youtubeQuotaDay(new Date(probe));
+  while (nextDay === day) {
+    probe += 2 * 3_600_000;
+    nextDay = youtubeQuotaDay(new Date(probe));
+  }
+  return { day, start, end: youtubeZonedMidnightUtc(nextDay) };
+}
+
+/**
+ * Units allowed by this time of the quota day: guard × elapsed fraction,
+ * plus a small burst, never past the daily guard. DST days use their real
+ * length (23 or 25 hours).
+ */
+export function youtubePaceAllowance({ now = new Date(), guard = YOUTUBE_SEARCH_GUARD_UNITS, burst = YOUTUBE_SEARCH_BURST_UNITS } = {}) {
+  if (!(guard > 0 && Number.isFinite(guard))) return Infinity;
+  const at = now instanceof Date ? now : new Date(now);
+  const { start, end } = youtubeQuotaDayBounds(at);
+  const span = Math.max(1, end - start);
+  const elapsed = Math.min(span, Math.max(0, at.getTime() - start));
+  return Math.min(guard, Math.floor(guard * (elapsed / span)) + Math.max(0, Number(burst) || 0));
+}
+
+function isSearchPriority(searchPriority, pid) {
+  if (typeof searchPriority === "function") return !!searchPriority(pid);
+  if (searchPriority && typeof searchPriority.has === "function") return searchPriority.has(pid);
+  return false;
 }
 
 /**
  * A per-run unit meter. `dayUnits` = units already used today before this run.
  * `guard` = daily total past which new searches are skipped (0 / Infinity = off).
+ * `now` (Date or fn) is the clock used for pacing.
  */
-export function createYoutubeMeter({ dayUnits = 0, day = null, guard = YOUTUBE_SEARCH_GUARD_UNITS } = {}) {
+export function createYoutubeMeter({
+  dayUnits = 0, day = null, guard = YOUTUBE_SEARCH_GUARD_UNITS,
+  now = null, burst = YOUTUBE_SEARCH_BURST_UNITS, reserve = YOUTUBE_SEARCH_RESERVE_UNITS,
+  maxPerRun = YOUTUBE_SEARCH_MAX_PER_RUN,
+} = {}) {
+  const clock = typeof now === "function" ? now : () => (now ? new Date(now) : new Date());
   const m = {
     day, day_before: Math.max(0, Number(dayUnits) || 0), guard,
+    burst: Math.max(0, Number(burst) || 0),
+    reserve: Math.max(0, Number(reserve) || 0),
+    max_per_run: Math.max(0, Number(maxPerRun) || 0),
     search_calls: 0, list_calls: 0, search_skipped: 0,
+    search_skipped_pace: 0, search_skipped_guard: 0, search_skipped_reserve: 0,
     get search() { return m.search_calls * YOUTUBE_UNIT_COST.search; },
     get list() { return m.list_calls * YOUTUBE_UNIT_COST.list; },
     get units() { return m.search + m.list; },
     get day_units() { return m.day_before + m.units; },
     charge(kind) { if (kind === "search") m.search_calls++; else m.list_calls++; },
-    canSearch() { return !(m.guard > 0 && Number.isFinite(m.guard)) || m.day_units + YOUTUBE_UNIT_COST.search <= m.guard; },
-    summary() { return { units: m.units, search: m.search, list: m.list, search_calls: m.search_calls, list_calls: m.list_calls, search_skipped: m.search_skipped, day: m.day, day_units: m.day_units, guard: m.guard }; },
+    paceAllowance(at = clock()) { return youtubePaceAllowance({ now: at, guard: m.guard, burst: m.burst }); },
+    searchBlock({ priority = false, now: at } = {}) {
+      if (!(m.guard > 0 && Number.isFinite(m.guard))) return null;
+      const cost = YOUTUBE_UNIT_COST.search;
+      const used = m.day_units;
+      if (m.max_per_run > 0 && m.search_calls >= m.max_per_run) {
+        return { kind: "pace", message: `YouTube API pacing — this run already sent ${m.search_calls} search(es) (cap ${m.max_per_run} per run); further searches wait for a later run` };
+      }
+      const pace = m.paceAllowance(at ?? clock());
+      const reserved = priority ? m.guard : Math.max(0, m.guard - m.reserve);
+      const cap = Math.min(m.guard, pace, reserved);
+      if (used + cost <= cap) return null;
+      if (used + cost > m.guard) {
+        return { kind: "guard", message: `daily YouTube API guard — ${used} units used today (guard ${m.guard}); new searches wait for the next quota day` };
+      }
+      if (used + cost > pace) {
+        return { kind: "pace", message: `YouTube API pacing — ${used} units used today, ${pace} allowed by this time of the quota day (guard ${m.guard}, spread over 24 h); new searches wait` };
+      }
+      return { kind: "reserve", message: `YouTube API reserve — ${used} units used today; the last ${m.reserve} units of the daily guard (${m.guard}) are held for high-value member searches` };
+    },
+    canSearch(opts) { return !m.searchBlock(opts); },
+    noteSkipped(kind) {
+      m.search_skipped++;
+      if (kind === "guard") m.search_skipped_guard++;
+      else if (kind === "reserve") m.search_skipped_reserve++;
+      else m.search_skipped_pace++;
+    },
+    summary() {
+      return {
+        units: m.units, search: m.search, list: m.list, search_calls: m.search_calls, list_calls: m.list_calls,
+        search_skipped: m.search_skipped, search_skipped_pace: m.search_skipped_pace,
+        search_skipped_guard: m.search_skipped_guard, search_skipped_reserve: m.search_skipped_reserve,
+        day: m.day, day_units: m.day_units, guard: m.guard,
+      };
+    },
   };
   return m;
 }
 
 /** The run's one summary line. */
 export function youtubeUnitsLine(meter) {
-  const s = meter?.summary ? meter.summary() : { units: 0, search: 0, list: 0, search_calls: 0, list_calls: 0, search_skipped: 0, day_units: 0 };
-  return `youtube-api: ${s.units} units (search ${s.search}, list ${s.list}) · ${s.search_calls} search call(s), ${s.list_calls} list call(s)`
-    + `${s.day ? ` · ${s.day_units} units today (${s.day} Pacific)` : ""}`
-    + `${s.search_skipped ? ` · ${s.search_skipped} C-SPAN search(es) skipped by the daily guard (≥ ${s.guard} units)` : ""}`;
+  const s = meter?.summary ? meter.summary() : { units: 0, search: 0, list: 0, search_calls: 0, list_calls: 0, search_skipped: 0, search_skipped_pace: 0, search_skipped_guard: 0, search_skipped_reserve: 0, day_units: 0 };
+  const pace = s.search_skipped_pace || 0;
+  const guard = s.search_skipped_guard || 0;
+  const reserve = s.search_skipped_reserve || 0;
+  const bits = [`youtube-api: ${s.units} units (search ${s.search}, list ${s.list}) · ${s.search_calls} search call(s), ${s.list_calls} list call(s)`];
+  if (s.day) bits[0] += ` · ${s.day_units} units today (${s.day} Pacific)`;
+  if (pace) bits.push(`${pace} C-SPAN search(es) skipped by pacing (spread over the quota day)`);
+  if (reserve) bits.push(`${reserve} C-SPAN search(es) held for high-value members (daily reserve)`);
+  if (guard) bits.push(`${guard} C-SPAN search(es) skipped by the daily guard (≥ ${s.guard} units)`);
+  else if (s.search_skipped && !pace && !reserve) bits.push(`${s.search_skipped} C-SPAN search(es) skipped by the daily guard (≥ ${s.guard} units)`);
+  return bits.join(" · ");
 }
 
 /** Today's stored total ({ day, units, search, list }); a new day starts at 0. */
@@ -538,11 +650,14 @@ async function memberChannelVideos(ch, { fetch, youtubeKey, meter = null }) {
   }
 }
 
-async function searchChannelVideos(ch, { fetch, youtubeKey, meter = null }) {
+async function searchChannelVideos(ch, { fetch, youtubeKey, meter = null, priority = false }) {
   if (!youtubeKey) return { items: [], skipped: "YouTube Data API key (YOUTUBE_API_KEY) not set" };
-  if (meter && !meter.canSearch()) {
-    meter.search_skipped++;
-    return { items: [], skipped: `daily YouTube API guard — ${meter.day_units} units used today (guard ${meter.guard}); new searches wait for the next quota day` };
+  if (meter) {
+    const block = meter.searchBlock({ priority });
+    if (block) {
+      meter.noteSkipped(block.kind);
+      return { items: [], skipped: block.message };
+    }
   }
   try {
     meter?.charge("search");
@@ -611,7 +726,7 @@ export async function discoverVideoSpeech({
   politicians = [], fresh, fetch, store = null, state = null, now = () => new Date(), log = console.log,
   youtubeKey = process.env.YOUTUBE_API_KEY || "", govinfoKey = process.env.GOVINFO_API_KEY || process.env.CONGRESS_GOV_API_KEY || "",
   force = false, interval = VIDEO_DISCOVERY_INTERVAL_MS, mergeFrontier, configs = null,
-  institutional = null, youtubeMeter = null,
+  institutional = null, youtubeMeter = null, searchPriority = null,
 } = {}) {
   const out = { checked: [], added: 0, entries: [], sources: [], channels_checked: [] };
   const meter = youtubeMeter;
@@ -619,6 +734,7 @@ export async function discoverVideoSpeech({
   const st = state ? { last: { ...(state.last || {}) } } : await readVideoSpeechState(store);
   const at = now();
   const pids = [...new Set(politicians)].filter((p) => videoSpeechConfigFor(p, configs));
+  pids.sort((a, b) => Number(isSearchPriority(searchPriority, b)) - Number(isSearchPriority(searchPriority, a)));
   const seen = (u) => !!fresh.seen?.[normUrl(u)];
   for (const pid of pids) {
     const last = Date.parse(st.last[pid] || "");
@@ -634,7 +750,7 @@ export async function discoverVideoSpeech({
         source_type: `official YouTube video (own channel) — ${speechKindOf(v.title)}`,
         title: v.title, published: v.published, found_from: youtubeFeedUrl(ch.channel_id), kind: speechKindOf(v.title), rank: 6, now: at,
       }) }))),
-      ...cfg.search_channels.map((ch) => searchChannelVideos(ch, { fetch, youtubeKey, meter }).then((r) => ({ r, source: `YouTube ${ch.label} search "${ch.query}"`, make: (v) => entry(pid, cfg, {
+      ...cfg.search_channels.map((ch) => searchChannelVideos(ch, { fetch, youtubeKey, meter, priority: isSearchPriority(searchPriority, pid) }).then((r) => ({ r, source: `YouTube ${ch.label} search "${ch.query}"`, make: (v) => entry(pid, cfg, {
         url: youtubeWatchUrl(v.video_id), source_class: "youtube_video",
         source_type: cspanSourceType(cfg.chamber, speechKindOf(v.title)),
         title: v.title, published: v.published, found_from: `youtube:${ch.channel_id}?q=${ch.query}`, kind: speechKindOf(v.title), rank: 6, now: at,
