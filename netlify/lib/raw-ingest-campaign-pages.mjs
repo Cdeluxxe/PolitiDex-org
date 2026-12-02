@@ -65,6 +65,10 @@ export const CAMPAIGN_PAGES_TOPICS = ["cost_living", "healthcare_costs"];
 export const CAMPAIGN_PAGES_PER_RUN = 6;
 // Politicians whose raw-store record is checked per run (one list each).
 export const CAMPAIGN_PAGES_CHECKS_PER_RUN = 24;
+// Ceiling on each raw-store list in pass 2, so a hung Blobs list cannot
+// block the rest of the ingest run. Timed-out pids are treated as not
+// ingested this run (same as a failed list) and retried later.
+export const CAMPAIGN_PAGES_RAW_CHECK_TIMEOUT_MS = 2_500;
 // A raw-store check is trusted for this long before it is repeated.
 export const CAMPAIGN_PAGES_RECHECK_MS = 7 * 24 * 3600_000;
 // A failing pair waits this long before it is tried again; after MAX_FAILS
@@ -261,7 +265,15 @@ export async function selectCampaignPages(deps = {}) {
   const all = (deps.candidates ?? campaignPageCandidates(deps.doc ?? DISCOVERED_FILE, { topics: deps.topics ?? CAMPAIGN_PAGES_TOPICS }))
     .filter((c) => inScope(deps.scope ?? null, c.politician_id));
   const tally = { mix: candidateMix(all), candidates: all.length, politicians: new Set(all.map((c) => c.politician_id)).size, skipped_ingested: 0, skipped_ledger: 0, skipped_raw_store: 0, skipped_crawler: 0, skipped_host: 0, skipped_failing: 0, checked: 0, check_errors: 0 };
-  const hasLocker = (pid) => Object.entries(counts).some(([k, c]) => k.startsWith(`${pid}|`) && ((c?.strong || 0) + (c?.weak || 0) + (c?.mention || 0)) > 0);
+  // Pids with any Locker evidence, built once. The sort used to call
+  // Object.entries(counts).some(...) on every comparison, which froze the
+  // cron once the campaign-pages list reached ~150 people (~10k count keys).
+  const lockerPids = new Set();
+  for (const [k, c] of Object.entries(counts)) {
+    const i = k.indexOf("|");
+    if (i <= 0) continue;
+    if (((c?.strong || 0) + (c?.weak || 0) + (c?.mention || 0)) > 0) lockerPids.add(k.slice(0, i));
+  }
   const entry = (pid) => (ledger.pids[pid] ||= { raw_topics: [], topics: {}, fails: {} });
   const ingested = (c) => {
     const e = ledger.pids[c.politician_id];
@@ -272,9 +284,14 @@ export async function selectCampaignPages(deps = {}) {
     if (!c.first_person && e.raw_topics.includes(c.topic)) return "raw_store";
     return null;
   };
-  const noPrior = (pid) => {
+  const noPriorValue = (pid) => {
     const e = ledger.pids[pid];
-    return !hasLocker(pid) && !(e && (Object.keys(e.topics).length || e.raw_topics.length));
+    return !lockerPids.has(pid) && !(e && (Object.keys(e.topics).length || e.raw_topics.length));
+  };
+  // Rebuild after a pass that may have updated ledger.raw_topics.
+  const priorCache = () => {
+    const m = new Map();
+    return (pid) => { if (!m.has(pid)) m.set(pid, noPriorValue(pid)); return m.get(pid); };
   };
   const failing = (c) => {
     const f = ledger.pids[c.politician_id]?.fails?.[`${c.topic}|${normUrl(c.url)}`];
@@ -292,7 +309,11 @@ export async function selectCampaignPages(deps = {}) {
     open.push(c);
   }
   // Prefer politicians with no prior ingest record; stable by id otherwise.
-  const order = (list) => [...list].sort((a, b) => (noPrior(b.politician_id) - noPrior(a.politician_id)) || a.politician_id.localeCompare(b.politician_id) || (!!a.first_person - !!b.first_person) || CAMPAIGN_PAGES_TOPICS.indexOf(a.topic) - CAMPAIGN_PAGES_TOPICS.indexOf(b.topic));
+  let noPrior = priorCache();
+  const order = (list) => {
+    noPrior = priorCache();
+    return [...list].sort((a, b) => (noPrior(b.politician_id) - noPrior(a.politician_id)) || a.politician_id.localeCompare(b.politician_id) || (!!a.first_person - !!b.first_person) || CAMPAIGN_PAGES_TOPICS.indexOf(a.topic) - CAMPAIGN_PAGES_TOPICS.indexOf(b.topic));
+  };
   open = order(open);
 
   // Pass 2: confirm against the raw store, front of the queue first, bounded.
@@ -302,9 +323,14 @@ export async function selectCampaignPages(deps = {}) {
       if (toCheck.length >= (deps.checks ?? CAMPAIGN_PAGES_CHECKS_PER_RUN)) break;
       if (stale(c.politician_id) && !toCheck.includes(c.politician_id)) toCheck.push(c.politician_id);
     }
+    const checkMs = Number.isFinite(Number(deps.rawCheckTimeoutMs)) ? Number(deps.rawCheckTimeoutMs) : CAMPAIGN_PAGES_RAW_CHECK_TIMEOUT_MS;
     await Promise.all(toCheck.map(async (pid) => {
+      let timer;
       try {
-        const topics = await rawTopicsFor(deps.rawStore, pid);
+        const topics = await Promise.race([
+          rawTopicsFor(deps.rawStore, pid),
+          new Promise((_, rej) => { timer = setTimeout(() => rej(new Error(`timed out after ${checkMs}ms`)), checkMs); }),
+        ]);
         const e = entry(pid);
         e.raw_topics = topics;
         e.checked_at = now.toISOString();
@@ -312,7 +338,7 @@ export async function selectCampaignPages(deps = {}) {
       } catch (err) {
         tally.check_errors++;
         log(`campaign-pages: raw-store check failed for ${pid} — ${err?.message || err} (treated as not ingested this run)`);
-      }
+      } finally { clearTimeout(timer); }
     }));
     const kept = [];
     for (const c of open) {
