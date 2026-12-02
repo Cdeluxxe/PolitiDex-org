@@ -1,0 +1,928 @@
+{
+  "_note": "Current official Maine legislature member identities, used by scripts/build-raw-ingest-openstates-member-pages-2026-12.mjs when it keeps a legislature.maine.gov page from Open States. House rows come from https://legislature.maine.gov/house/MemberProfiles/List?legislature=133 (the 133rd Legislature directory); Senate rows from https://legislature.maine.gov/DistrictN (the official senator page for that district). A Maine House Details URL is kept only when its member id is in this file and the surname still matches the Open States record; a Senate /DistrictN URL is kept only when this file's senator is the same person. That stops a leftover Open States link from resolving to the chamber list (a retired House id) or to a different person now holding the district. Generated 2026-12-02 from those official pages. Never edited by hand.",
+  "version": "maine-official-member-pages-2026-12-v1",
+  "fetched_on": "2026-12-02",
+  "source": {
+    "house": "https://legislature.maine.gov/house/MemberProfiles/List?legislature=133",
+    "senate": "https://legislature.maine.gov/District{n}"
+  },
+  "house": [
+    {
+      "id": "21",
+      "name": "Richard Campbell",
+      "district": "19"
+    },
+    {
+      "id": "22",
+      "name": "Russell Black",
+      "district": "74"
+    },
+    {
+      "id": "40",
+      "name": "Stephen Wood",
+      "district": "92"
+    },
+    {
+      "id": "49",
+      "name": "William Tuell",
+      "district": "10"
+    },
+    {
+      "id": "52",
+      "name": "Jeffrey Timberlake",
+      "district": "91"
+    },
+    {
+      "id": "63",
+      "name": "Ryan Fecteau",
+      "district": "132"
+    },
+    {
+      "id": "65",
+      "name": "Kenneth Fredette",
+      "district": "33"
+    },
+    {
+      "id": "68",
+      "name": "Drew Gattine",
+      "district": "126"
+    },
+    {
+      "id": "69",
+      "name": "Karen Gerrish",
+      "district": "144"
+    },
+    {
+      "id": "76",
+      "name": "Stacey Guerin",
+      "district": "34"
+    },
+    {
+      "id": "95",
+      "name": "Jonathan Kinney",
+      "district": "138"
+    },
+    {
+      "id": "97",
+      "name": "Victoria Kornfield",
+      "district": "23"
+    },
+    {
+      "id": "118",
+      "name": "Matt Moonen",
+      "district": "117"
+    },
+    {
+      "id": "124",
+      "name": "Wayne Parry",
+      "district": "140"
+    },
+    {
+      "id": "125",
+      "name": "Michael Perkins",
+      "district": "66"
+    },
+    {
+      "id": "199",
+      "name": "Dale Crafts",
+      "district": "97"
+    },
+    {
+      "id": "208",
+      "name": "Randall Greenwood",
+      "district": "56"
+    },
+    {
+      "id": "249",
+      "name": "Dean Cray",
+      "district": "69"
+    },
+    {
+      "id": "253",
+      "name": "James Dill",
+      "district": "26"
+    },
+    {
+      "id": "259",
+      "name": "Anne Graham",
+      "district": "105"
+    },
+    {
+      "id": "404",
+      "name": "Doug Thomas",
+      "district": "72"
+    },
+    {
+      "id": "430",
+      "name": "Sean Faircloth",
+      "district": "24"
+    },
+    {
+      "id": "490",
+      "name": "John Eder",
+      "district": "136"
+    },
+    {
+      "id": "1193",
+      "name": "Rena Newell",
+      "district": null
+    },
+    {
+      "id": "1374",
+      "name": "H. Landry",
+      "district": "75"
+    },
+    {
+      "id": "1406",
+      "name": "Kristi Mathieson",
+      "district": "151"
+    },
+    {
+      "id": "1408",
+      "name": "Traci Gere",
+      "district": "134"
+    },
+    {
+      "id": "1410",
+      "name": "Lynn Copeland",
+      "district": "130"
+    },
+    {
+      "id": "1414",
+      "name": "Morgan Rielly",
+      "district": "127"
+    },
+    {
+      "id": "1415",
+      "name": "Suzanne Salisbury",
+      "district": "128"
+    },
+    {
+      "id": "1416",
+      "name": "Grayson Lookner",
+      "district": "113"
+    },
+    {
+      "id": "1418",
+      "name": "Samuel Zager",
+      "district": "116"
+    },
+    {
+      "id": "1421",
+      "name": "Poppy Arford",
+      "district": "101"
+    },
+    {
+      "id": "1424",
+      "name": "Sheila Lyman",
+      "district": "76"
+    },
+    {
+      "id": "1427",
+      "name": "Tavis Hasenfus",
+      "district": "57"
+    },
+    {
+      "id": "1428",
+      "name": "Michael Lemelin",
+      "district": "53"
+    },
+    {
+      "id": "1430",
+      "name": "Valli Geiger",
+      "district": "42"
+    },
+    {
+      "id": "1431",
+      "name": "James Thorne",
+      "district": "35"
+    },
+    {
+      "id": "1432",
+      "name": "Amanda Collamore",
+      "district": "68"
+    },
+    {
+      "id": "1433",
+      "name": "Jennifer Poirier",
+      "district": "70"
+    },
+    {
+      "id": "1434",
+      "name": "Jack Ducharme",
+      "district": "71"
+    },
+    {
+      "id": "1436",
+      "name": "Laurie Osher",
+      "district": "25"
+    },
+    {
+      "id": "1438",
+      "name": "Laura Supica",
+      "district": "22"
+    },
+    {
+      "id": "1443",
+      "name": "Tracy Quint",
+      "district": "8"
+    },
+    {
+      "id": "1445",
+      "name": "Sue Bernard",
+      "district": "3"
+    },
+    {
+      "id": "1453",
+      "name": "Austin Theriault",
+      "district": "1"
+    },
+    {
+      "id": "1454",
+      "name": "Roger Albert",
+      "district": "2"
+    },
+    {
+      "id": "1456",
+      "name": "Timothy Guerrette",
+      "district": "4"
+    },
+    {
+      "id": "1457",
+      "name": "Donald Ardell",
+      "district": "6"
+    },
+    {
+      "id": "1459",
+      "name": "Tiffany Strout",
+      "district": "11"
+    },
+    {
+      "id": "1461",
+      "name": "Holly Eaton",
+      "district": "15"
+    },
+    {
+      "id": "1462",
+      "name": "Nina Milliken",
+      "district": "16"
+    },
+    {
+      "id": "1464",
+      "name": "Ambureen Rana",
+      "district": "21"
+    },
+    {
+      "id": "1465",
+      "name": "Irene Gifford",
+      "district": "28"
+    },
+    {
+      "id": "1466",
+      "name": "James White",
+      "district": "30"
+    },
+    {
+      "id": "1470",
+      "name": "Walter Runte",
+      "district": "146"
+    },
+    {
+      "id": "1471",
+      "name": "Holly Sargent",
+      "district": "147"
+    },
+    {
+      "id": "1474",
+      "name": "Amy Kuhn",
+      "district": "111"
+    },
+    {
+      "id": "1477",
+      "name": "Kelly Murphy",
+      "district": "125"
+    },
+    {
+      "id": "1478",
+      "name": "Marc Malon",
+      "district": "133"
+    },
+    {
+      "id": "1482",
+      "name": "Michael Soboleski",
+      "district": "73"
+    },
+    {
+      "id": "1483",
+      "name": "Tammy Schmersal-Burgess",
+      "district": "77"
+    },
+    {
+      "id": "1484",
+      "name": "Rachel Henderson",
+      "district": "78"
+    },
+    {
+      "id": "1487",
+      "name": "Mark Walker",
+      "district": "84"
+    },
+    {
+      "id": "1489",
+      "name": "David Boyer",
+      "district": "87"
+    },
+    {
+      "id": "1491",
+      "name": "Adam Lee",
+      "district": "89"
+    },
+    {
+      "id": "1494",
+      "name": "Cheryl Golek",
+      "district": "99"
+    },
+    {
+      "id": "1495",
+      "name": "Daniel Ankeles",
+      "district": "100"
+    },
+    {
+      "id": "1496",
+      "name": "Reagan Paul",
+      "district": "37"
+    },
+    {
+      "id": "1497",
+      "name": "Benjamin Hymes",
+      "district": "38"
+    },
+    {
+      "id": "1498",
+      "name": "Clinton Collamore",
+      "district": "45"
+    },
+    {
+      "id": "1501",
+      "name": "Sally Cluchey",
+      "district": "52"
+    },
+    {
+      "id": "1502",
+      "name": "Karen Montell",
+      "district": "54"
+    },
+    {
+      "id": "1504",
+      "name": "William Bridgeo",
+      "district": "60"
+    },
+    {
+      "id": "1505",
+      "name": "Katrina Smith",
+      "district": "62"
+    },
+    {
+      "id": "1508",
+      "name": "David Sinclair",
+      "district": "50"
+    },
+    {
+      "id": "1509",
+      "name": "Matthew Beck",
+      "district": "122"
+    },
+    {
+      "id": "3107",
+      "name": "Arthur Mingo",
+      "district": "9"
+    },
+    {
+      "id": "3108",
+      "name": "Russell White",
+      "district": "13"
+    },
+    {
+      "id": "3109",
+      "name": "Gary Friedmann",
+      "district": "14"
+    },
+    {
+      "id": "3110",
+      "name": "Steven Bishop",
+      "district": "17"
+    },
+    {
+      "id": "3111",
+      "name": "Mathew McIntyre",
+      "district": "18"
+    },
+    {
+      "id": "3112",
+      "name": "Dani O'Halloran",
+      "district": "20"
+    },
+    {
+      "id": "3113",
+      "name": "Kimberly Haggan",
+      "district": "36"
+    },
+    {
+      "id": "3114",
+      "name": "Michael Ray",
+      "district": "40"
+    },
+    {
+      "id": "3115",
+      "name": "Wayne Farrin",
+      "district": "47"
+    },
+    {
+      "id": "3116",
+      "name": "Rafael Macias",
+      "district": "51"
+    },
+    {
+      "id": "3117",
+      "name": "Sharon Frost",
+      "district": "58"
+    },
+    {
+      "id": "3119",
+      "name": "Alicia Collins",
+      "district": "61"
+    },
+    {
+      "id": "3120",
+      "name": "Paul Flynn",
+      "district": "63"
+    },
+    {
+      "id": "3121",
+      "name": "Flavia DeBrito",
+      "district": "64"
+    },
+    {
+      "id": "3122",
+      "name": "Cassie Julia",
+      "district": "65"
+    },
+    {
+      "id": "3125",
+      "name": "Michael Lance",
+      "district": "79"
+    },
+    {
+      "id": "3130",
+      "name": "Julia McCabe",
+      "district": "93"
+    },
+    {
+      "id": "3131",
+      "name": "Kilton Webb",
+      "district": "98"
+    },
+    {
+      "id": "3133",
+      "name": "Parnell Terry",
+      "district": "108"
+    },
+    {
+      "id": "3135",
+      "name": "Christina Mitchell",
+      "district": "110"
+    },
+    {
+      "id": "3137",
+      "name": "Yusuf Yusuf",
+      "district": "118"
+    },
+    {
+      "id": "3138",
+      "name": "Michelle Boyer",
+      "district": "123"
+    },
+    {
+      "id": "3139",
+      "name": "Marshall Archer",
+      "district": "129"
+    },
+    {
+      "id": "3140",
+      "name": "Brian Reynolds",
+      "district": null
+    },
+    {
+      "id": "3141",
+      "name": "Scott Harriman",
+      "district": "94"
+    },
+    {
+      "id": "3142",
+      "name": "Nancy Theriault",
+      "district": "29"
+    },
+    {
+      "id": "3143",
+      "name": "Douglas Carlisle",
+      "district": "5"
+    },
+    {
+      "id": "3144",
+      "name": "Jantzen Craine",
+      "district": "7"
+    },
+    {
+      "id": "3145",
+      "name": "Thomas Hart",
+      "district": "12"
+    },
+    {
+      "id": "3146",
+      "name": "David Giles",
+      "district": "27"
+    },
+    {
+      "id": "3147",
+      "name": "Andrew Torbett",
+      "district": "31"
+    },
+    {
+      "id": "3148",
+      "name": "Shawn Lancaster",
+      "district": "32"
+    },
+    {
+      "id": "3149",
+      "name": "Madison Cook",
+      "district": "39"
+    },
+    {
+      "id": "3150",
+      "name": "Joshua Gerritsen",
+      "district": "41"
+    },
+    {
+      "id": "3151",
+      "name": "Rhiannon Hampson",
+      "district": "43"
+    },
+    {
+      "id": "3152",
+      "name": "Shawn Saindon",
+      "district": "44"
+    },
+    {
+      "id": "3153",
+      "name": "Jennifer Mayher",
+      "district": "46"
+    },
+    {
+      "id": "3154",
+      "name": "Charlotte Nutt",
+      "district": "48"
+    },
+    {
+      "id": "3155",
+      "name": "Trent Vellella",
+      "district": "49"
+    },
+    {
+      "id": "3156",
+      "name": "Maureen AuCoin",
+      "district": "55"
+    },
+    {
+      "id": "3157",
+      "name": "Katrina Ray-Saulis",
+      "district": "59"
+    },
+    {
+      "id": "3158",
+      "name": "Shawn Dixon",
+      "district": "67"
+    },
+    {
+      "id": "3159",
+      "name": "Ernest Fitts",
+      "district": "80"
+    },
+    {
+      "id": "3160",
+      "name": "Christopher Easton",
+      "district": "81"
+    },
+    {
+      "id": "3161",
+      "name": "Christopher Lewey",
+      "district": "82"
+    },
+    {
+      "id": "3162",
+      "name": "Timothy Becker",
+      "district": "83"
+    },
+    {
+      "id": "3163",
+      "name": "Adrienne Volpe",
+      "district": "85"
+    },
+    {
+      "id": "3164",
+      "name": "Abigail Geer",
+      "district": "86"
+    },
+    {
+      "id": "3165",
+      "name": "Dana Staples",
+      "district": "88"
+    },
+    {
+      "id": "3166",
+      "name": "Pamela Hart",
+      "district": "90"
+    },
+    {
+      "id": "3167",
+      "name": "Kiernan Majerus-Collins",
+      "district": "95"
+    },
+    {
+      "id": "3168",
+      "name": "Kerryl Clement",
+      "district": "96"
+    },
+    {
+      "id": "3169",
+      "name": "Maura Pillsbury",
+      "district": "102"
+    },
+    {
+      "id": "3170",
+      "name": "Karin Orenstein",
+      "district": "103"
+    },
+    {
+      "id": "3171",
+      "name": "R. Winslow",
+      "district": "104"
+    },
+    {
+      "id": "3172",
+      "name": "Bradley Youngs",
+      "district": "106"
+    },
+    {
+      "id": "3173",
+      "name": "Joseph Campbell",
+      "district": "107"
+    },
+    {
+      "id": "3174",
+      "name": "Seven Siegel",
+      "district": "109"
+    },
+    {
+      "id": "3175",
+      "name": "Sean Mahoney",
+      "district": "112"
+    },
+    {
+      "id": "3176",
+      "name": "April Fournier",
+      "district": "114"
+    },
+    {
+      "id": "3177",
+      "name": "Andrew Zarro",
+      "district": "115"
+    },
+    {
+      "id": "3178",
+      "name": "Michael Dixon",
+      "district": "119"
+    },
+    {
+      "id": "3179",
+      "name": "Jason Shedlock",
+      "district": "120"
+    },
+    {
+      "id": "3180",
+      "name": "Lucy Perkins",
+      "district": "121"
+    },
+    {
+      "id": "3181",
+      "name": "Eric Nathanson",
+      "district": "124"
+    },
+    {
+      "id": "3182",
+      "name": "Robert Kelly",
+      "district": "131"
+    },
+    {
+      "id": "3183",
+      "name": "Lisa Pratt",
+      "district": "135"
+    },
+    {
+      "id": "3184",
+      "name": "Charles Tilburg",
+      "district": "137"
+    },
+    {
+      "id": "3185",
+      "name": "Jamie Newton",
+      "district": "139"
+    },
+    {
+      "id": "3186",
+      "name": "Marc Boisse",
+      "district": "141"
+    },
+    {
+      "id": "3187",
+      "name": "Ayn Hanselmann",
+      "district": "142"
+    },
+    {
+      "id": "3188",
+      "name": "John Henkelman",
+      "district": "143"
+    },
+    {
+      "id": "3189",
+      "name": "Kristin Davis",
+      "district": "145"
+    },
+    {
+      "id": "3190",
+      "name": "Marissa Tasker",
+      "district": "148"
+    },
+    {
+      "id": "3191",
+      "name": "Mallory Cook",
+      "district": "149"
+    },
+    {
+      "id": "3192",
+      "name": "Alexandros Orestis",
+      "district": "150"
+    },
+    {
+      "id": "3193",
+      "name": "Jim Sappier",
+      "district": null
+    },
+    {
+      "id": "3194",
+      "name": "Anthony Bouchard",
+      "district": null
+    }
+  ],
+  "senate": [
+    {
+      "district": "1",
+      "name": "Lucien J.B. Daigle"
+    },
+    {
+      "district": "2",
+      "name": "Trey Stewart"
+    },
+    {
+      "district": "3",
+      "name": "Joel R. Stetkis"
+    },
+    {
+      "district": "4",
+      "name": "Chad R. Perkins"
+    },
+    {
+      "district": "5",
+      "name": "Elizabeth M. Caruso"
+    },
+    {
+      "district": "6",
+      "name": "Billy Bob Faulkingham"
+    },
+    {
+      "district": "7",
+      "name": "Nicole Grohoski"
+    },
+    {
+      "district": "8",
+      "name": "Mike Tipping"
+    },
+    {
+      "district": "9",
+      "name": "Joe Baldacci"
+    },
+    {
+      "district": "10",
+      "name": "David Haggan"
+    },
+    {
+      "district": "11",
+      "name": "Chip Curry"
+    },
+    {
+      "district": "12",
+      "name": "Pinny Beebe-Center"
+    },
+    {
+      "district": "13",
+      "name": "Cameron Reny"
+    },
+    {
+      "district": "14",
+      "name": "Craig Hickman"
+    },
+    {
+      "district": "15",
+      "name": "Dick Bradstreet"
+    },
+    {
+      "district": "16",
+      "name": "Scott Cyrway"
+    },
+    {
+      "district": "17",
+      "name": "Jeff Timberlake"
+    },
+    {
+      "district": "18",
+      "name": "Rick Bennett"
+    },
+    {
+      "district": "19",
+      "name": "Joseph Martin"
+    },
+    {
+      "district": "20",
+      "name": "Bruce Bickford"
+    },
+    {
+      "district": "21",
+      "name": "Peggy Rotundo"
+    },
+    {
+      "district": "22",
+      "name": "Jim Libby"
+    },
+    {
+      "district": "23",
+      "name": "Mattie Daughtry"
+    },
+    {
+      "district": "24",
+      "name": "Denise Tepler"
+    },
+    {
+      "district": "25",
+      "name": "Teresa Pierce"
+    },
+    {
+      "district": "26",
+      "name": "Tim Nangle"
+    },
+    {
+      "district": "27",
+      "name": "Jill Duson"
+    },
+    {
+      "district": "28",
+      "name": "Rachel Talbot Ross"
+    },
+    {
+      "district": "29",
+      "name": "Anne Carney"
+    },
+    {
+      "district": "30",
+      "name": "Stacy Brenner"
+    },
+    {
+      "district": "31",
+      "name": "Donna Bailey"
+    },
+    {
+      "district": "32",
+      "name": "Henry Ingwersen"
+    },
+    {
+      "district": "33",
+      "name": "Matt Harrington"
+    },
+    {
+      "district": "34",
+      "name": "Joe Rafferty"
+    },
+    {
+      "district": "35",
+      "name": "Mark Lawrence"
+    }
+  ]
+}

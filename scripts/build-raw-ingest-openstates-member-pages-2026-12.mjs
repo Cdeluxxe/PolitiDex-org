@@ -18,7 +18,12 @@
 //   · exactly one URL in that record's `links` on a state legislature / state
 //     government host (never a federal, news, reference or social host). The
 //     URL is used EXACTLY as Open States lists it — no address is built or
-//     guessed;
+//     guessed — except Maine, where a House Details path is rewritten to the
+//     official /house/MemberProfiles/Details/{id} form and a Senate district
+//     path to /District{n}, and only when db/raw-ingest-maine-official-member-pages-2026-12.json
+//     still lists that id or district as the same person (a leftover Open States
+//     House id now redirects to the member list; a leftover Senate district
+//     page now names a different senator);
 //   · the page passes the Locker's own ownership rule (page-ownership.mjs
 //     pageOwnership) as this politician's legislature member page, so anything
 //     scored from it can be kept by the existing Locker / promotion checks.
@@ -39,6 +44,7 @@ import os from "node:os";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const imp = (p) => import(pathToFileURL(path.join(root, p)).href);
 export const OUT = path.join(root, "db/raw-ingest-openstates-member-pages-2026-12.json");
+export const MAINE_OFFICIAL = path.join(root, "db/raw-ingest-maine-official-member-pages-2026-12.json");
 export const CSV_BASE = "https://data.openstates.org/people/current/";
 export const SOURCE_TYPE = "official state legislature member page (Open States)";
 const STATE_CODES = ["al","ak","az","ar","ca","co","ct","de","fl","ga","hi","id","il","in","ia","ks","ky","la","me","md","ma","mi","mn","ms","mo","mt","ne","nv","nh","nj","nm","ny","nc","nd","oh","ok","or","pa","ri","sc","sd","tn","tx","ut","vt","va","wa","wv","wi","wy"];
@@ -93,8 +99,47 @@ export function memberPageOf(links, R, isOwn = () => true, sources = "") {
   return { url: pool[pool.length - 1], via: scraped.length ? "scraped" : "newest", candidates: own.length };
 }
 
+/**
+ * Confirm a legislature.maine.gov member page against the official 133rd
+ * snapshot. Returns { url } with the official canonical address when the
+ * Open States record is still that person, { refuse: true } when the id or
+ * district is missing, retired, or now names someone else, and null when the
+ * URL is not one of these two Maine member-page shapes (leave it alone).
+ */
+export function maineOfficialPage(url, rec, official, R) {
+  let u; try { u = new URL(String(url)); } catch { return null; }
+  const host = u.hostname.toLowerCase().replace(/^www\d?\./, "");
+  if (host !== "legislature.maine.gov") return null;
+  const at = `${u.pathname}${u.search}`.toLowerCase();
+  const house = /^\/house(?:\/house)?\/memberprofiles\/details\/(\d{1,5})$/.exec(at);
+  if (house) {
+    const row = official && official.houseById && official.houseById.get(house[1]);
+    const a = R.nameTokens(rec && rec.name), b = R.nameTokens(row && row.name);
+    if (!row || !a.length || !b.length || a[a.length - 1] !== b[b.length - 1]) return { refuse: true };
+    if (rec.chamber && rec.chamber !== "house") return { refuse: true };
+    return { url: `https://legislature.maine.gov/house/MemberProfiles/Details/${house[1]}` };
+  }
+  const sen = /^\/district(\d{1,2})\/?$/.exec(at);
+  if (sen) {
+    const n = String(Number(sen[1]));
+    const row = official && official.senateByDistrict && official.senateByDistrict.get(n);
+    if (!row || (rec.chamber && rec.chamber !== "senate") || !R.sameName(rec.name, row.name)) return { refuse: true };
+    return { url: `https://legislature.maine.gov/District${n}` };
+  }
+  return null;
+}
+
+export function indexMaineOfficial(doc) {
+  const house = (doc && doc.house) || [];
+  const senate = (doc && doc.senate) || [];
+  return {
+    houseById: new Map(house.map((r) => [String(r.id), r])),
+    senateByDistrict: new Map(senate.map((r) => [String(Number(r.district)), r])),
+  };
+}
+
 /** Pure. Returns the committed document. */
-export function buildDoc({ roster, people, records, R, ownership, fetchedOn }) {
+export function buildDoc({ roster, people, records, R, ownership, fetchedOn, maineOfficial }) {
   const refused = {};
   const refuse = (why) => { refused[why] = (refused[why] || 0) + 1; };
   // A member page belongs to one person: a URL that any two Open States records
@@ -124,16 +169,24 @@ export function buildDoc({ roster, people, records, R, ownership, fetchedOn }) {
   for (const t of tries) {
     if (claims.get(t.rec.id) > 1) { refuse("Open States record matched by more than one roster row"); continue; }
     const ownOf = (u) => ownership({ link: u, politicianId: t.id.politician_id, sourceType: SOURCE_TYPE });
-    const mp = memberPageOf(t.rec.links, R, (u) => linkOwners.get(R.normUrl(u)) === 1 && ownOf(u).own, t.rec.sources);
+    const meOf = (u) => maineOfficialPage(u, t.rec, maineOfficial, R);
+    const mp = memberPageOf(t.rec.links, R, (u) => {
+      const me = meOf(u);
+      if (me && me.refuse) return false;
+      return linkOwners.get(R.normUrl(u)) === 1 && ownOf(u).own && (!me || ownOf(me.url).own);
+    }, t.rec.sources);
     if (!mp.url) { refuse(mp.why); continue; }
-    const own = ownOf(mp.url);
+    const me = meOf(mp.url);
+    const url = (me && me.url) || mp.url;
+    const own = ownOf(url);
     politicians[t.id.politician_id] = {
-      url: mp.url, state: t.id.state, chamber: t.chamber, district: t.rec.district || null,
+      url, state: t.id.state, chamber: t.chamber, district: t.rec.district || null,
       openstates_id: t.rec.id, openstates_name: t.rec.name,
       accepted_because: [
         `exactly one current Open States ${t.id.state} ${t.chamber} record named ${t.rec.name} (${t.rec.id})`,
         mp.via === "only" ? "the record's only legislature / state government link that is their own page" : mp.via === "scraped" ? `of the record's ${mp.candidates} legislature links that are their own page, the (last) one Open States also lists as a scrape source` : `the newest of the record's ${mp.candidates} legislature links that are their own page (Open States lists links oldest first)`,
         `page-ownership.mjs reads it as their own page (${own.kind})`,
+        ...(me && me.url && me.url !== mp.url ? ["the address is the official legislature.maine.gov member page for that same person"] : []),
       ],
     };
     const k = `${t.id.state} ${t.chamber}`; byStateCount[k] = (byStateCount[k] || 0) + 1;
@@ -143,7 +196,7 @@ export function buildDoc({ roster, people, records, R, ownership, fetchedOn }) {
   for (const [pid, v] of Object.entries(politicians)) if (urlCount.get(R.normUrl(v.url)) > 1) { delete politicians[pid]; refuse("member page listed for more than one person"); }
   const sorted = Object.fromEntries(Object.entries(politicians).sort(([a], [b]) => a.localeCompare(b)));
   return {
-    _note: "Official state legislature member pages for the raw-ingest URL resolver's step 6 (netlify/lib/raw-ingest-resolve.mjs resolveOpenStates). Generated by scripts/build-raw-ingest-openstates-member-pages-2026-12.mjs from Open States' current-legislator bulk CSVs (https://data.openstates.org/people/current/<state>.csv, CC0). One exact URL per sitting tier-3 state legislator, taken verbatim from the Open States record; a row is kept only on one clean name + state + chamber match and when the page passes page-ownership.mjs as their own member page. The resolver applies it only to rows still without any page after steps 1–5. Never edited by hand.",
+    _note: "Official state legislature member pages for the raw-ingest URL resolver's step 6 (netlify/lib/raw-ingest-resolve.mjs resolveOpenStates). Generated by scripts/build-raw-ingest-openstates-member-pages-2026-12.mjs from Open States' current-legislator bulk CSVs (https://data.openstates.org/people/current/<state>.csv, CC0). One exact URL per sitting tier-3 state legislator, taken verbatim from the Open States record (Maine House and Senate pages are rewritten to the official legislature.maine.gov member-page form when db/raw-ingest-maine-official-member-pages-2026-12.json still lists that id or district as the same person); a row is kept only on one clean name + state + chamber match and when the page passes page-ownership.mjs as their own member page. The resolver applies it only to rows still without any page after steps 1–5. Never edited by hand.",
     version: "openstates-member-pages-2026-12-v1",
     source: CSV_BASE,
     fetched_on: fetchedOn,
@@ -178,12 +231,14 @@ async function main(argv) {
   process.env.PDX_RAW_INGEST_NO_OPENSTATES = "1";
   const C = await imp("netlify/lib/raw-ingest-core.mjs");
   const R = await imp("netlify/lib/raw-ingest-resolve.mjs");
+  if (!existsSync(MAINE_OFFICIAL)) throw new Error(`missing ${MAINE_OFFICIAL}`);
+  const maineOfficial = indexMaineOfficial(JSON.parse(readFileSync(MAINE_OFFICIAL, "utf8")));
   const { pageOwnership } = await imp("netlify/lib/page-ownership.mjs");
   const i = argv.indexOf("--dir");
   const dir = i >= 0 ? argv[i + 1] : path.join(os.tmpdir(), "pdx-openstates-current");
   const records = await loadRecords(dir);
   const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : null;
-  const doc = buildDoc({ roster: C.ROSTER, people: C.RESOLVER_PEOPLE, records, R, ownership: pageOwnership, fetchedOn: argv.includes("--check") && prev ? prev.fetched_on : new Date().toISOString().slice(0, 10) });
+  const doc = buildDoc({ roster: C.ROSTER, people: C.RESOLVER_PEOPLE, records, R, ownership: pageOwnership, fetchedOn: argv.includes("--check") && prev ? prev.fetched_on : new Date().toISOString().slice(0, 10), maineOfficial });
   // One politician per line: small, and a re-run diffs per person.
   const { politicians, ...head } = doc;
   const json = JSON.stringify(head, null, 1).replace(/\n}$/, `,\n "politicians": {\n${Object.entries(politicians).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n }\n}\n`);
