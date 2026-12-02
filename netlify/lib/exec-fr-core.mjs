@@ -391,7 +391,17 @@ export async function runExecFrPull({ fetch, repo, since, rawStore = null, maxPa
     let body;
     try {
       const res = await fetch(url, { headers: { accept: "application/json" } });
-      if (!res.ok) { report.errors.push(`list page ${page}: HTTP ${res.status}`); break; }
+      if (!res.ok) {
+        // Diagnostic: the register answers a bad request with a JSON body that names
+        // the offending parameter ({"status":400,"message":"field 'x' not valid"}).
+        // The URL carries no credentials (the API is keyless), so it is logged whole.
+        let errBody = "";
+        try { errBody = String(await res.text()).slice(0, 2000); } catch { /* body unreadable */ }
+        log(`list page ${page}: HTTP ${res.status} url=${url} body=${errBody || "-"}`);
+        const hint = errBody ? ` — ${errBody.replace(/\s+/g, " ").slice(0, 200)}` : "";
+        report.errors.push(`list page ${page}: HTTP ${res.status}${hint}`);
+        break;
+      }
       body = await res.json();
     } catch (e) {
       report.errors.push(`list page ${page}: ${e?.message || e}`);

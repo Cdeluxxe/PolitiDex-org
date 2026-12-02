@@ -204,6 +204,18 @@ eq([drafts.size, links.size], sizes, "re-run is idempotent");
 eq(calls.filter((u) => u === EO_14148.raw_text_url).length, 1, "raw text is not refetched once stored");
 eq(run2.report.errors, [], "re-run clean");
 
+// A non-200 list page reports the register's own error body and logs the exact URL.
+{
+  const logs = [];
+  const bad = async () => ({ ok: false, status: 400, text: async () => `{"status":400,"message":"field 'bogus' not valid"}` });
+  const r = await runExecFrPull({ fetch: bad, repo, since: "2025-03-26", log: (m) => logs.push(m) });
+  eq(r.report.complete, false, "400 on page 1 leaves the run incomplete");
+  ok(/^list page 1: HTTP 400 — .*field 'bogus' not valid/.test(r.report.errors[0] || ""), "error carries the register's message");
+  ok(logs.some((m) => m.includes(buildListUrl({ since: "2025-03-26" })) && m.includes("field 'bogus' not valid")), "logs exact URL and full body");
+  const noBody = await runExecFrPull({ fetch: async () => ({ ok: false, status: 503 }), repo, since: "2025-03-26" });
+  eq(noBody.report.errors, ["list page 1: HTTP 503"], "unreadable body keeps the plain message");
+}
+
 // The pure core must never be able to publish.
 const core = readFileSync(join(ROOT, "netlify/lib/exec-fr-core.mjs"), "utf8");
 ok(!/from\s+["'][^"']*(db\/|drizzle|schema)/.test(core), "core imports no database module");
