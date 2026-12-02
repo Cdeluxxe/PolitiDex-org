@@ -768,6 +768,33 @@ export function priorityNewsroomPids(roster = ROSTER, counts = {}) {
   return roster.filter((r) => (r.sources || []).some(isPriorityNewsroom) && !hasAnyEvidence(counts, r.politician_id)).map((r) => r.politician_id);
 }
 
+// ── Zero-evidence lane (E3) ──────────────────────────────────────────────────
+// A politician needs ONE published stance to count in "roster with a stance",
+// yet the rotation reaches people in tier, then roster order — so someone who
+// has a plannable source but no Locker evidence at all waits for their turn
+// like everyone else (about 68 h per cycle at 8 politicians per run). The lane
+// reserves up to ZERO_EVIDENCE_PER_RUN of each run's politician slots (the
+// total cap is unchanged) for the next not-yet-checked-this-cycle politicians
+// with a plannable source and no evidence on any issue. It includes the
+// priority-newsroom picks above, which keep their own lap: the lane only adds
+// slots up to the reserved count. Unused reserved slots fall back to the normal
+// order, and the rest of each run is the normal rotation, so a politician with
+// evidence is still planned once per cycle. Planner only: no scoring, storage,
+// Locker, ground-truth or syncPolitician change. Turn it off with
+// PDX_RAW_INGEST_NO_ZERO_EVIDENCE_FIRST=1 in the site environment.
+export const ZERO_EVIDENCE_PER_RUN = 3;
+export const ZERO_EVIDENCE_FIRST_APPLIED = !(typeof process !== "undefined" && process.env?.PDX_RAW_INGEST_NO_ZERO_EVIDENCE_FIRST);
+/** Set of politician ids with any Locker evidence (strong or weak) on any issue — one pass over `counts`. */
+export function pidsWithEvidence(counts = {}) {
+  const out = new Set();
+  for (const [k, c] of Object.entries(counts || {})) {
+    if (pairWeight(c) <= 0) continue;
+    const i = k.indexOf("|");
+    if (i > 0) out.add(k.slice(0, i));
+  }
+  return out;
+}
+
 export function splitByBaseline(r, counts = {}) {
   const all = [...(r.sources || []).map((s) => ({ s, official: false })), ...(r.official ? [{ s: r.official, official: true }] : [])];
   const open = all.filter((x) => !pageFilled(counts, r.politician_id, x.s));
@@ -845,7 +872,7 @@ export function orderPagesForRun(pages, cap, cycle = 0) {
  * remaining_in_cycle, state, size }; `state` is what to persist for next run.
  * Never returns more than `max` sources even after every pattern is added.
  */
-export function planRun(state = {}, { roster = ROSTER, max = MAX_SOURCES_PER_RUN, counts = {}, every = DEPRIORITISED_EVERY_CYCLES, maxPoliticians = MAX_POLITICIANS_PER_RUN, perPolitician = MAX_SOURCES_PER_POLITICIAN, wordGaps = null, priorityPerRun = PRIORITY_NEWSROOMS_PER_RUN } = {}) {
+export function planRun(state = {}, { roster = ROSTER, max = MAX_SOURCES_PER_RUN, counts = {}, every = DEPRIORITISED_EVERY_CYCLES, maxPoliticians = MAX_POLITICIANS_PER_RUN, perPolitician = MAX_SOURCES_PER_POLITICIAN, wordGaps = null, priorityPerRun = PRIORITY_NEWSROOMS_PER_RUN, zeroEvidencePerRun = ZERO_EVIDENCE_FIRST_APPLIED ? ZERO_EVIDENCE_PER_RUN : 0 } = {}) {
   const st = normaliseRotationState(state);
   const ids = new Set(roster.map((r) => r.politician_id));
   const order = priorityOrder(roster, counts).filter((x) => x.open.length || x.filled.length);
@@ -871,6 +898,21 @@ export function planRun(state = {}, { roster = ROSTER, max = MAX_SOURCES_PER_RUN
     const picked = new Set(prioPicks.map((x) => x.r.politician_id));
     pending = [...prioPicks, ...pending.filter((x) => !picked.has(x.r.politician_id))];
   }
+  // Zero-evidence lane (see ZERO_EVIDENCE_PER_RUN): tops the reserved slots up to
+  // `zeroEvidencePerRun` (newsroom picks count toward it) with the next pending
+  // politicians who have a plannable source and no Locker evidence at all.
+  let zeroPicks = [];
+  const zeroWant = Math.min(Math.max(0, Math.trunc(zeroEvidencePerRun) || 0), Math.max(1, maxPoliticians)) - prioPicks.length;
+  if (zeroWant > 0) {
+    const withEvidence = pidsWithEvidence(counts);
+    const taken = new Set(prioPicks.map((x) => x.r.politician_id));
+    zeroPicks = pending.filter((x) => !taken.has(x.r.politician_id) && x.band === 0 && !withEvidence.has(x.r.politician_id)).slice(0, zeroWant);
+    if (zeroPicks.length) {
+      const zset = new Set(zeroPicks.map((x) => x.r.politician_id));
+      pending = [...pending.filter((x) => taken.has(x.r.politician_id)), ...zeroPicks, ...pending.filter((x) => !taken.has(x.r.politician_id) && !zset.has(x.r.politician_id))];
+    }
+  }
+  const zeroSet = new Set(zeroPicks.map((x) => x.r.politician_id));
   const sources = [], patterns = [], politicians = [], deprioritised = [], skipped = [];
   const seen = new Set();
   const planned = [];
@@ -930,6 +972,7 @@ export function planRun(state = {}, { roster = ROSTER, max = MAX_SOURCES_PER_RUN
     sources, patterns, politicians, deprioritised, skipped, cycle, classes,
     remaining_in_cycle: pending.filter((x) => !done.has(x.r.politician_id)).map((x) => x.r.politician_id),
     priority: { pids: prioIds, planned: politicians.filter((p) => prioSet.has(p)), remaining_in_lap: prioIds.filter((p) => !prioDone.has(p)) },
+    zero_evidence: { per_run: zeroEvidencePerRun, picked: zeroPicks.map((x) => x.r.politician_id), planned: politicians.filter((p) => zeroSet.has(p)) },
     state: { cycle, done: [...done], ...(prioIds.length || st.priority_done ? { priority_done: [...prioDone] } : {}) },
     size: sources.length + patterns.length,
   };
