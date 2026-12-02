@@ -28,6 +28,7 @@ import { drainPacks, mergePending, runDerive, DEFAULT_ROLL_LIMIT, type DeriveCur
 import { deriveRepo } from "../lib/vr-derive-db.js";
 import { loadMemberMap } from "../lib/vr-ingest.js";
 import { writeMemberPack } from "../lib/vr-pack.js";
+import { switchedEnv } from "../lib/runtime-switches.mjs";
 
 const DERIVE_STATE_KEY = "derive-state";
 const DERIVE_SUMMARY_KEY = "derive-runs/latest";
@@ -36,7 +37,9 @@ const PACK_SHARE_MS = 8000;
 
 export default async (): Promise<Response> => {
   const started = Date.now();
-  if (process.env.VR_DERIVE_DISABLED === "1") {
+  // env var > /admin engines switch > default (runtime-switches.mjs); read once per run.
+  const swEnv = await switchedEnv();
+  if (swEnv.VR_DERIVE_DISABLED === "1") {
     console.log("vr-derive-cron: disabled (VR_DERIVE_DISABLED=1) — no-op.");
     return new Response(JSON.stringify({ skipped: "VR_DERIVE_DISABLED=1" }), { status: 200 });
   }

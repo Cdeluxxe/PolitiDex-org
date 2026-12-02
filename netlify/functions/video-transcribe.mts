@@ -34,7 +34,8 @@ import { processReprocessRequests, scoreRecordIntoLocker } from "../lib/video-re
 import { RETIRED_STORE_NAME } from "../lib/locker-rescore.mjs";
 import reprocessFile from "../../db/video-reprocess.json" with { type: "json" };
 import { chamberForRow } from "../lib/raw-ingest-video.mjs";
-import { lockerEntriesFor, syncPolitician } from "../lib/stated-positions-core.mjs";
+import { lockerEntriesFor, syncPolitician, stancePromotionEnabled } from "../lib/stated-positions-core.mjs";
+import { switchedEnv } from "../lib/runtime-switches.mjs";
 import VS_MEMBER_MAP from "../../db/vr-member-map.json" with { type: "json" };
 import { RAW_STORE_NAME, ROSTER, RESOLVER_PEOPLE } from "../lib/raw-ingest-core.mjs";
 import { loadReviewFlags, LOCKER_STORE_NAME } from "../lib/evidence-locker-core.mjs";
@@ -172,7 +173,9 @@ async function statedSync(lockerStore: any, flags: any, log: (l: string) => void
       import("../../db/index.js"), import("../../db/schema.js"), import("drizzle-orm"), import("../lib/stated-positions-core.mjs"),
     ]);
     const db = (dbAdapter as any)(client, pdxStatedPositions, orm);
-    return async (pid: string) => { await syncPolitician(pid, await lockerEntriesFor(lockerStore, pid, flags), { db, log }); };
+    // Promotion kill switch: env var > /admin switch > default (runtime-switches.mjs).
+    const promotionEnabled = stancePromotionEnabled(await switchedEnv({ log }));
+    return async (pid: string) => { await syncPolitician(pid, await lockerEntriesFor(lockerStore, pid, flags), { db, log, promotionEnabled }); };
   } catch (e: any) {
     log(`video-link-repair: database unavailable — moved items' stated positions recompute on a later run (${e?.message || e})`);
     return null;

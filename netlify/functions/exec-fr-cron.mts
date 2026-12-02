@@ -28,6 +28,7 @@ import { runExecFrPull, summaryLine } from "../lib/exec-fr-core.mjs";
 import { execFrRepo } from "../lib/exec-fr-db.js";
 import { checkHealth, recordRun } from "../lib/vr-health-run.js";
 import { HEALTH_STORE } from "../lib/vr-health.js";
+import { switchedEnv } from "../lib/runtime-switches.mjs";
 
 const STATE_STORE = "exec-fr-state";
 const STATE_KEY = "cursor-v1";
@@ -58,7 +59,9 @@ export default async (): Promise<void> => {
 
 async function run(): Promise<void> {
   const startedAt = Date.now();
-  if (process.env.EXEC_FR_DISABLED === "1") {
+  // env var > /admin engines switch > default (runtime-switches.mjs); read once per run.
+  const swEnv = await switchedEnv();
+  if (swEnv.EXEC_FR_DISABLED === "1") {
     console.log("exec-fr: disabled (EXEC_FR_DISABLED=1) — no-op.");
     return;
   }

@@ -28,9 +28,12 @@ import rosterFile from "../../db/person-ptr-roster.json" with { type: "json" };
 import { runPtr, summaryLine } from "../lib/ptr-core.mjs";
 import { pdfItems } from "../lib/ptr-pdf.mjs";
 import { ptrRepo } from "../lib/ptr-db.js";
+import { switchedEnv } from "../lib/runtime-switches.mjs";
 
 export default async (): Promise<void> => {
-  if (process.env.PTR_TRADES_DISABLED === "1") {
+  // env var > /admin engines switch > default (runtime-switches.mjs); read once per run.
+  const swEnv = await switchedEnv();
+  if (swEnv.PTR_TRADES_DISABLED === "1") {
     console.log("ptr-trades: disabled (PTR_TRADES_DISABLED=1) — no-op.");
     return;
   }

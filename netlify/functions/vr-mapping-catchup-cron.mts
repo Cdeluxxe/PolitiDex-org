@@ -34,6 +34,7 @@ import { catchupRepo } from "../lib/vr-mapping-catchup-db.js";
 import { autoApproveEnabled, autoApproveMinConfidence } from "../lib/vr-auto-approve.js";
 import { drainPacks, mergePending } from "../lib/vr-derive.js";
 import { resetMappingVersionMemo, writeMemberPack } from "../lib/vr-pack.js";
+import { switchedEnv } from "../lib/runtime-switches.mjs";
 
 const STATE_KEY = "catchup-state";
 const SUMMARY_KEY = "catchup-runs/latest";
@@ -41,7 +42,9 @@ const PACK_SHARE_MS = 8000;
 
 export default async (): Promise<Response> => {
   const started = Date.now();
-  if (process.env.VR_CATCHUP_DISABLED === "1") {
+  // env var > /admin engines switch > default (runtime-switches.mjs); read once per run.
+  const swEnv = await switchedEnv();
+  if (swEnv.VR_CATCHUP_DISABLED === "1") {
     console.log("vr-mapping-catchup-cron: disabled (VR_CATCHUP_DISABLED=1) — no-op.");
     return new Response(JSON.stringify({ skipped: "VR_CATCHUP_DISABLED=1" }), { status: 200 });
   }

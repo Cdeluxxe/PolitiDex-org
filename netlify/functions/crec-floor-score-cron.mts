@@ -21,12 +21,15 @@ import { crecScoreRepo } from "../lib/crec-floor-score-db.js";
 import { loadReviewFlags, LOCKER_STORE_NAME } from "../lib/evidence-locker-core.mjs";
 import { LOCKED_GROUND_TRUTH_INDEX } from "../lib/locked-ground-truth.mjs";
 import reviewFile from "../../db/evidence-locker-review.json" with { type: "json" };
+import { switchedEnv } from "../lib/runtime-switches.mjs";
 
 // Recently promoted items kept for the admin card's "wrong read" flag list.
 const RECENT_PROMOTED_MAX = 40;
 
 export default async (): Promise<void> => {
-  if (process.env.CREC_SCORE_DISABLED === "1") {
+  // env var > /admin engines switch > default (runtime-switches.mjs); read once per run.
+  const swEnv = await switchedEnv();
+  if (swEnv.CREC_SCORE_DISABLED === "1") {
     console.log("crec-score: disabled (CREC_SCORE_DISABLED=1) — no-op.");
     return;
   }
@@ -36,7 +39,7 @@ export default async (): Promise<void> => {
   catch (e: any) { console.log(`crec-score: state unreadable — starting from the first remark (${e?.message || e})`); }
 
   let promote: any = null;
-  if (process.env.CREC_PROMOTE_DISABLED === "1") console.log("crec-promote: disabled (CREC_PROMOTE_DISABLED=1) — scoring is log only this run.");
+  if (swEnv.CREC_PROMOTE_DISABLED === "1") console.log("crec-promote: disabled (CREC_PROMOTE_DISABLED=1) — scoring is log only this run.");
   else {
     try {
       promote = makePromoter({ store: getStore(LOCKER_STORE_NAME), gt: LOCKED_GROUND_TRUTH_INDEX, flags: loadReviewFlags(reviewFile), log: (l: string) => console.log(l) });

@@ -18,6 +18,7 @@ import DISCOVERED from "../../db/raw-ingest-discovered-2026-11.json" with { type
 import { DISCOVERY_BUDGET_STORE } from "../lib/discovery-search-budget.mjs";
 import { RESULTS_STORE, SEARCH_CACHE_STORE } from "../lib/campaign-site-discovery-run.mjs";
 import { redeemTicket, runScheduledDiscovery } from "../lib/campaign-site-discovery-cron.mjs";
+import { switchedEnv } from "../lib/runtime-switches.mjs";
 
 function readFtm(): string | null {
   const starts = [process.env.LAMBDA_TASK_ROOT, process.cwd()].filter(Boolean) as string[];
@@ -43,6 +44,8 @@ export default async (req: Request): Promise<void> => {
   if (!ftmSrc) console.log("campaign-site discovery (scheduled): ftm-data.js not bundled — FEC money not merged this run");
   try {
     await runScheduledDiscovery({
+      // The same budget the scheduler checked (env var > /admin switch > 3,000).
+      env: await switchedEnv(),
       budgetStore: getStore({ name: DISCOVERY_BUDGET_STORE, consistency: "strong" }),
       resultsStore: results,
       searchCache: { get: (k: string) => cache.get(k, { type: "json" }), set: (k: string, v: unknown) => cache.setJSON(k, v) },

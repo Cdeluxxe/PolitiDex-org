@@ -9,6 +9,8 @@
      /api/admin/vr-health        current generator failures and stale runs
      /api/admin/crec-floor       floor-remarks pulls and the stance-scoring pass
    The last two are optional: if one fails, the rest of the card still shows.
+   It also reads /api/admin/engines and hands everything to the Engines
+   dashboard (admin-engines.js), which renders above this card.
    Below the 24-hour numbers, a collapsible "Since launch" block gives each
    generator its lifetime totals and one efficiency line, derived from the same
    four responses (no extra request, no new counter).
@@ -19,6 +21,8 @@
   var VOTE_API = '/api/admin/vote-actions';
   var HEALTH_API = '/api/admin/vr-health';
   var CREC_API = '/api/admin/crec-floor';
+  // Engines dashboard (admin-engines.js): switch states, schedules, change log.
+  var ENGINES_API = '/api/admin/engines';
   // Normal windows for the 20-minute floor-remarks jobs: three missed runs.
   var CREC_PULL_WINDOW_MS = 60 * 60000;
   var SCORE_LAG_MS = 60 * 60000;
@@ -400,13 +404,16 @@
     };
     var settle = function (p) { return p.then(function (v) { return { ok: true, v: v }; }, function (e) { return { ok: false, e: (e && e.message) || String(e) }; }); };
     return Promise.resolve(user.getIdToken()).then(function (token) {
-      return Promise.all([settle(get(API, token)), settle(get(VOTE_API, token)), settle(get(HEALTH_API, token)), settle(get(CREC_API, token))]);
+      return Promise.all([settle(get(API, token)), settle(get(VOTE_API, token)), settle(get(HEALTH_API, token)), settle(get(CREC_API, token)), settle(get(ENGINES_API, token))]);
     }).then(function (rs) {
       if (mine !== seq) return null; // a newer refresh is in flight
       if (!rs[0].ok) { set('Could not load the system summary — ' + esc(rs[0].e)); meta('Load failed'); return null; }
       var data = { summary: rs[0].v, voteActions: rs[1].ok ? rs[1].v : null, voteActionsError: rs[1].ok ? null : rs[1].e,
         vrHealth: rs[2].ok ? rs[2].v : null, vrHealthError: rs[2].ok ? null : rs[2].e,
-        crec: rs[3].ok ? rs[3].v : null, crecError: rs[3].ok ? null : rs[3].e };
+        crec: rs[3].ok ? rs[3].v : null, crecError: rs[3].ok ? null : rs[3].e,
+        engines: rs[4] && rs[4].ok ? rs[4].v : null, enginesError: rs[4] && !rs[4].ok ? rs[4].e : null };
+      // The engines dashboard above the summary reuses the same responses.
+      if (root && root.pdxEngines && typeof root.pdxEngines.mount === 'function') { try { root.pdxEngines.mount(data); } catch (e) { /* the summary still renders */ } }
       var life = el('sys-lifetime');
       set(render(data, undefined, { lifetimeOpen: !!(life && life.open) }));
       meta('Updated ' + new Date().toLocaleTimeString());

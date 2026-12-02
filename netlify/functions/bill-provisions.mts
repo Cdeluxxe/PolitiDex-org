@@ -28,6 +28,7 @@ import { RAW_VOTES_STORE_NAME } from "../lib/vote-actions-core.js";
 import { PROVISIONS_STORE_NAME, PROVISIONS_STATE_KEY, PROVISIONS_LOCK_KEY, PROVISIONS_MODEL, type ProvisionInput } from "../lib/bill-provisions-core.ts";
 import { runProvisions, provisionsSummaryLine } from "../lib/bill-provisions-run.ts";
 import billDocsFile from "../../db/bill-docs.json" with { type: "json" };
+import { switchedEnv } from "../lib/runtime-switches.mjs";
 
 const HAND_BUILT = new Set(Object.keys((billDocsFile as any).docs || {}));
 const LOCK_MS = 15 * 60_000;
@@ -83,7 +84,9 @@ async function summaryVersionFrom(rawStore: any, rawRef: string | null | undefin
 }
 
 export default async (): Promise<void> => {
-  if (process.env.BILL_PROVISIONS_DISABLED === "1") { console.log("bill-provisions: disabled (BILL_PROVISIONS_DISABLED=1) — no-op."); return; }
+  // env var > /admin engines switch > default (runtime-switches.mjs); read once per run.
+  const swEnv = await switchedEnv();
+  if (swEnv.BILL_PROVISIONS_DISABLED === "1") { console.log("bill-provisions: disabled (BILL_PROVISIONS_DISABLED=1) — no-op."); return; }
   const store = getStore({ name: PROVISIONS_STORE_NAME, consistency: "strong" });
   // The worker lock: one run at a time.
   try {

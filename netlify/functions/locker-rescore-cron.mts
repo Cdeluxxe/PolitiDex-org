@@ -18,6 +18,7 @@
 // the summary is also stored with the cursor for audit.
 
 import type { Config } from "@netlify/functions";
+import { switchedEnv } from "../lib/runtime-switches.mjs";
 import { getStore } from "@netlify/blobs";
 import { rescoreStep, rescoreSummaryLine, RESCORE_STATE_KEY, RETIRED_STORE_NAME } from "../lib/locker-rescore.mjs";
 import { loadReviewFlags, LOCKER_STORE_NAME } from "../lib/evidence-locker-core.mjs";
@@ -59,7 +60,8 @@ export default async (): Promise<Response> => {
   }
   // Kill switch: with STANCE_PROMOTION_ENABLED not "true", promotions are computed and
   // logged but no new stance is written to the live store (see syncPolitician).
-  const promotionEnabled = stancePromotionEnabled();
+  // env var > /admin switch (runtime-switches.mjs) > default; same parser.
+  const promotionEnabled = stancePromotionEnabled(await switchedEnv({ log }));
   if (!promotionEnabled) log(`locker-rescore: stance promotion is OFF (${STANCE_PROMOTION_ENV} is not "true") — candidates are logged, no new stance is written to the live store`);
   const promoted: any[] = [];
   const sync = db ? async (pid: string) => {

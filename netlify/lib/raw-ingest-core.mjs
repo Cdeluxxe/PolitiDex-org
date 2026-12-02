@@ -161,7 +161,7 @@ export async function pullOne(src, { fetch, store, now = () => new Date(), onRec
 //     Unchanged at 36. Soft budget (25 s) and hard stop (36 s) are unchanged.
 export const MAX_POLITICIANS_PER_RUN_DEFAULT = 12;
 export const MAX_POLITICIANS_PER_RUN_REVERT = 8;
-function politiciansPerRunFromEnv(env = typeof process !== "undefined" ? process.env : undefined) {
+export function politiciansPerRunFromEnv(env = typeof process !== "undefined" ? process.env : undefined) {
   const raw = env?.PDX_RAW_INGEST_MAX_POLITICIANS;
   if (raw == null || String(raw).trim() === "") return MAX_POLITICIANS_PER_RUN_DEFAULT;
   const n = Number.parseInt(String(raw), 10);
@@ -800,6 +800,12 @@ export function priorityNewsroomPids(roster = ROSTER, counts = {}) {
 // off with PDX_RAW_INGEST_NO_ZERO_EVIDENCE_FIRST=1 in the site environment.
 export const ZERO_EVIDENCE_PER_RUN = Math.max(1, Math.floor((MAX_POLITICIANS_PER_RUN * 3) / 8));
 export const ZERO_EVIDENCE_FIRST_APPLIED = !(typeof process !== "undefined" && process.env?.PDX_RAW_INGEST_NO_ZERO_EVIDENCE_FIRST);
+// Runtime forms of the two constants above, for the engines dashboard
+// (runtime-switches.mjs): the same tests applied to an env-like object that
+// may carry a switch value from /admin. Same results as the load-time
+// constants for the same env.
+export const zeroEvidencePerRunFor = (maxPoliticians) => Math.max(1, Math.floor((maxPoliticians * 3) / 8));
+export const zeroEvidenceFirstFromEnv = (env) => !(env && env.PDX_RAW_INGEST_NO_ZERO_EVIDENCE_FIRST);
 /** Set of politician ids with any Locker evidence (strong or weak) on any issue — one pass over `counts`. */
 export function pidsWithEvidence(counts = {}) {
   const out = new Set();
