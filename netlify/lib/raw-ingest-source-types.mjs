@@ -26,7 +26,7 @@
 //     record and any Locker item keep the locked schema.
 //
 // Merged into ROSTER by raw-ingest-core.mjs (deduplicated by URL). The planner
-// keeps the existing caps (8 politicians / 6 sources each / 36 per run); a
+// keeps the existing caps (12 politicians / 6 sources each / 36 per run); a
 // politician with more pages than their per-run slots rotates through them one
 // cycle at a time (see orderPagesForRun in raw-ingest-core.mjs).
 

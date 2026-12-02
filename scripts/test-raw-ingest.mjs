@@ -865,21 +865,21 @@ await t('all topics: one page writes Locker items on more than one topic, each u
   assert.ok(logs2.some((l) => l.startsWith('evidence-locker: FLAGGED john_cornyn|border_security')));
 });
 
-await t('every-minute caps: 8 politicians, 6 sources each, 30–40 per run — enforced by the planner and logged against the time budget', async () => {
-  assert.equal(core.MAX_POLITICIANS_PER_RUN, 8);
+await t('every-minute caps: 12 politicians, 6 sources each, 30–40 per run — enforced by the planner and logged against the time budget', async () => {
+  assert.equal(core.MAX_POLITICIANS_PER_RUN, 12);
   assert.equal(core.MAX_SOURCES_PER_POLITICIAN, 6);
   assert.ok(core.MAX_SOURCES_PER_RUN >= 30 && core.MAX_SOURCES_PER_RUN <= 40);
-  // A synthetic roster with more pages than any cap allows.
+  // A synthetic roster with more pages than any cap allows (more rows than the politician cap).
   const page = (pid, i) => ({ politician_id: pid, topic: i % 2 ? 'healthcare_costs' : 'cost_living', source_type: 'official House issue page', url: `https://${pid}.example.gov/issues/${i}` });
-  const mk = (pages) => Array.from({ length: 12 }, (_, k) => {
+  const mk = (pages) => Array.from({ length: 20 }, (_, k) => {
     const pid = `pol_${k}`;
     return { politician_id: pid, tier: 1, sources: Array.from({ length: pages }, (_, i) => page(pid, i)),
       official: { ...page(pid, 99), source_type: 'official House newsroom', official_kind: 'congress', source_id: 'official-newsroom' } };
   });
-  // 4 sources each: the politician cap binds first (8 × 4 = 32 ≤ 36).
-  const small = core.planRun({}, { roster: mk(3) });
-  assert.equal(small.politicians.length, core.MAX_POLITICIANS_PER_RUN, 'politicians per run capped at 8');
-  assert.equal(small.size, 32);
+  // 2 sources each (1 page + official): the politician cap binds first (12 × 2 = 24 ≤ 36).
+  const small = core.planRun({}, { roster: mk(1) });
+  assert.equal(small.politicians.length, core.MAX_POLITICIANS_PER_RUN, 'politicians per run capped at 12');
+  assert.equal(small.size, 24);
   // 10 sources each: trimmed to 6 per politician, and the run total holds at ≤ 36.
   const p = core.planRun({}, { roster: mk(9) });
   assert.ok(p.politicians.length <= core.MAX_POLITICIANS_PER_RUN);
@@ -889,14 +889,14 @@ await t('every-minute caps: 8 politicians, 6 sources each, 30–40 per run — e
     assert.equal(n, core.MAX_SOURCES_PER_POLITICIAN, `${pid}: ${n} = ${core.MAX_SOURCES_PER_POLITICIAN}`);
     assert.ok(p.patterns.some((s) => s.politician_id === pid), `${pid} keeps its official slot`);
   }
-  // Small rosters rows: whole politicians up to 8 per run, so one run reaches well past the old 3.
+  // Small roster rows: whole politicians up to 12 per run, so one run reaches well past the old 3.
   const real = core.planRun({});
-  assert.ok(real.politicians.length > 3 && real.politicians.length <= 8, `real roster run takes ${real.politicians.length} politician(s)`);
+  assert.ok(real.politicians.length > 3 && real.politicians.length <= 12, `real roster run takes ${real.politicians.length} politician(s)`);
   // End to end: a run stores valid raw records (same locked shape, no stance fields) and logs its duration.
   const store = fakeStore(); const logs = [];
   const { value: res } = await quiet(() => fn.run({ fetch: fakeFetch(200, LONG_HTML), store, now: NOW, rotate: { state: {}, counts: {} }, log: (l) => logs.push(l) }));
   const r = await res.json();
-  assert.ok(r.plan.politicians.length <= 8 && r.results.length <= core.MAX_SOURCES_PER_RUN);
+  assert.ok(r.plan.politicians.length <= core.MAX_POLITICIANS_PER_RUN && r.results.length <= core.MAX_SOURCES_PER_RUN);
   assert.ok(r.results.length > 11, `more sources than the old cap (${r.results.length})`);
   for (const rec of store.data.values()) {
     for (const k of ['url', 'final_url', 'fetched_at', 'source_type', 'politician_id', 'topic', 'http_status', 'body']) assert.ok(k in rec, `raw record has ${k}`);
@@ -935,7 +935,7 @@ await t('requested national expansion: all 212 unique names, known URLs or expli
   for (let i = 0; i < core.ROSTER.length; i++) {
     const plan = core.planRun(state);
     if (plan.cycle > 0) break;
-    assert.ok(plan.politicians.length <= 8 && plan.size <= 36);
+    assert.ok(plan.politicians.length <= core.MAX_POLITICIANS_PER_RUN && plan.size <= 36);
     for (const id of plan.politicians) {
       assert.ok(!noSourceIds.includes(id), 'missing sources do not consume run slots');
       assert.ok([...plan.sources, ...plan.patterns].filter((s) => s.politician_id === id).length <= 6);

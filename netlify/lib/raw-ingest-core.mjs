@@ -67,7 +67,7 @@ export const SOURCES = [
 // pull — so the two ceilings below add up to well under the budget even if
 // every site hangs, leaving room for Blobs writes and scoring. A run that goes
 // over the budget logs a "raw-ingest: SLOW RUN" line; if those show up
-// regularly, lower MAX_POLITICIANS_PER_RUN toward 5–6.
+// regularly, set PDX_RAW_INGEST_MAX_POLITICIANS=8 (or toward 5–6).
 export const RUN_BUDGET_MS = 25_000;
 // Per-source fetch ceiling for the pull. Sources are pulled concurrently.
 export const FETCH_TIMEOUT_MS = 12_000;
@@ -150,11 +150,25 @@ export async function pullOne(src, { fetch, store, now = () => new Date(), onRec
 // raw record key never collides with the configured source's key.
 // Per-run caps (the cron runs every minute):
 //   · MAX_POLITICIANS_PER_RUN — whole politicians the planner takes per run
-//     (raised from the old effective 3; drop toward 5–6 if runs run slow).
+//     (12 by default, up from 8; a full rotation drops from about 68 h to
+//     about 45 h). Set PDX_RAW_INGEST_MAX_POLITICIANS=8 in the site
+//     environment to revert without a code change, or 5–6 if runs run slow.
+//     Read at load, like the other PDX_RAW_INGEST_* switches. Values are
+//     clamped to 1–12, so the cap can only be lowered.
 //   · MAX_SOURCES_PER_POLITICIAN — pages + official pattern pulled for one
-//     politician in one run (raised from 2–3).
+//     politician in one run (raised from 2–3). Unchanged.
 //   · MAX_SOURCES_PER_RUN — total pulled sources per run (raised from 11).
-export const MAX_POLITICIANS_PER_RUN = 8;
+//     Unchanged at 36. Soft budget (25 s) and hard stop (36 s) are unchanged.
+export const MAX_POLITICIANS_PER_RUN_DEFAULT = 12;
+export const MAX_POLITICIANS_PER_RUN_REVERT = 8;
+function politiciansPerRunFromEnv(env = typeof process !== "undefined" ? process.env : undefined) {
+  const raw = env?.PDX_RAW_INGEST_MAX_POLITICIANS;
+  if (raw == null || String(raw).trim() === "") return MAX_POLITICIANS_PER_RUN_DEFAULT;
+  const n = Number.parseInt(String(raw), 10);
+  if (!Number.isFinite(n) || n < 1) return MAX_POLITICIANS_PER_RUN_DEFAULT;
+  return Math.min(MAX_POLITICIANS_PER_RUN_DEFAULT, Math.trunc(n));
+}
+export const MAX_POLITICIANS_PER_RUN = politiciansPerRunFromEnv();
 export const MAX_SOURCES_PER_POLITICIAN = 6;
 export const MAX_SOURCES_PER_RUN = 36;
 
@@ -772,17 +786,19 @@ export function priorityNewsroomPids(roster = ROSTER, counts = {}) {
 // A politician needs ONE published stance to count in "roster with a stance",
 // yet the rotation reaches people in tier, then roster order — so someone who
 // has a plannable source but no Locker evidence at all waits for their turn
-// like everyone else (about 68 h per cycle at 8 politicians per run). The lane
-// reserves up to ZERO_EVIDENCE_PER_RUN of each run's politician slots (the
-// total cap is unchanged) for the next not-yet-checked-this-cycle politicians
-// with a plannable source and no evidence on any issue. It includes the
-// priority-newsroom picks above, which keep their own lap: the lane only adds
-// slots up to the reserved count. Unused reserved slots fall back to the normal
-// order, and the rest of each run is the normal rotation, so a politician with
-// evidence is still planned once per cycle. Planner only: no scoring, storage,
-// Locker, ground-truth or syncPolitician change. Turn it off with
-// PDX_RAW_INGEST_NO_ZERO_EVIDENCE_FIRST=1 in the site environment.
-export const ZERO_EVIDENCE_PER_RUN = 3;
+// like everyone else (about 45 h per cycle at 12 politicians per run, or about
+// 68 h at 8). The lane reserves up to ZERO_EVIDENCE_PER_RUN of each run's
+// politician slots (the total cap is unchanged) for the next not-yet-checked-
+// this-cycle politicians with a plannable source and no evidence on any issue.
+// The reserve scales with the politician cap — floor of 3/8 of the cap, so 4
+// of 12 by default and the original 3 of 8 when the cap is reverted. It
+// includes the priority-newsroom picks above, which keep their own lap: the
+// lane only adds slots up to the reserved count. Unused reserved slots fall
+// back to the normal order, and the rest of each run is the normal rotation,
+// so a politician with evidence is still planned once per cycle. Planner only:
+// no scoring, storage, Locker, ground-truth or syncPolitician change. Turn it
+// off with PDX_RAW_INGEST_NO_ZERO_EVIDENCE_FIRST=1 in the site environment.
+export const ZERO_EVIDENCE_PER_RUN = Math.max(1, Math.floor((MAX_POLITICIANS_PER_RUN * 3) / 8));
 export const ZERO_EVIDENCE_FIRST_APPLIED = !(typeof process !== "undefined" && process.env?.PDX_RAW_INGEST_NO_ZERO_EVIDENCE_FIRST);
 /** Set of politician ids with any Locker evidence (strong or weak) on any issue — one pass over `counts`. */
 export function pidsWithEvidence(counts = {}) {
