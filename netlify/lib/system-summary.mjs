@@ -28,6 +28,9 @@
 // Locker politician count over 24 h, a discovery budget on pace to run out
 // before day 20 of the month (or already exhausted), and a promotion kill
 // switch that is off. Missing inputs produce no warning.
+// quality.weekly_growth is the change in Locker / stance politician counts
+// versus the oldest snapshot still inside the last ~7 days (and at least
+// 24 h old). Null when there is no baseline yet.
 
 export const DAY_MS = 24 * 3600_000;
 /** Rotation-store key for the admin coverage snapshot (handler write only). */
@@ -261,6 +264,50 @@ export function promotionSwitchWarning(promotionEnabled) {
   return 'stance promotion is off (STANCE_PROMOTION_ENABLED is not "true")';
 }
 
+/**
+ * Current count minus the oldest snapshot within `maxAgeMs` that is at least
+ * `minAgeMs` old. Null when the current count or a usable baseline is missing.
+ */
+export function coverageDelta(current, snapshots, field, nowMs, { minAgeMs = DAY_MS, maxAgeMs = SNAPSHOT_MAX_AGE_MS } = {}) {
+  if (current == null || !Number.isFinite(Number(current))) return null;
+  let oldest = null, oldestT = Infinity;
+  for (const s of snapshotSamples(snapshots)) {
+    const t = Date.parse(s?.at || "");
+    if (!Number.isFinite(t)) continue;
+    const age = nowMs - t;
+    if (age < minAgeMs || age > maxAgeMs) continue;
+    if (s[field] == null || !Number.isFinite(Number(s[field]))) continue;
+    if (t < oldestT) { oldest = s; oldestT = t; }
+  }
+  if (!oldest) return null;
+  const from = Number(oldest[field]), to = Number(current);
+  const days = Math.max(1, Math.round((nowMs - oldestT) / DAY_MS));
+  const g = { delta: to - from, from, to, since: oldest.at, days };
+  g.label = coverageGrowthText(g);
+  return g;
+}
+
+/** "+12 politicians this week" / "+8 politicians in last 3 days" / "−3 politicians in last 24 h". */
+export function coverageGrowthText(g, noun = "politicians") {
+  if (!g || !Number.isFinite(Number(g.delta))) return null;
+  const abs = Math.abs(g.delta).toLocaleString("en-US");
+  const signed = g.delta > 0 ? `+${abs}` : g.delta < 0 ? `−${abs}` : "0";
+  const amount = `${signed} ${noun}`;
+  if (g.days >= 7) return `${amount} this week`;
+  if (g.days <= 1) return `${amount} in last 24 h`;
+  return `${amount} in last ${g.days} days`;
+}
+
+/** Weekly Locker / stance politician growth from the coverage snapshot history. */
+export function weeklyCoverageGrowth({ lockerPoliticians = null, stancePoliticians = null, snapshots = null, now = new Date(), minAgeMs = DAY_MS, maxAgeMs = SNAPSHOT_MAX_AGE_MS } = {}) {
+  const nowMs = now instanceof Date ? now.getTime() : Number(now);
+  const opts = { minAgeMs, maxAgeMs };
+  return {
+    locker: coverageDelta(lockerPoliticians, snapshots, "locker_politicians", nowMs, opts),
+    stance: coverageDelta(stancePoliticians, snapshots, "stance_politicians", nowMs, opts),
+  };
+}
+
 /** The whole summary body. Pure. */
 export function buildSystemSummary({ roster = [], baseline = null, stances = null, formalPids = null, ledger = null, cpRuns = null, cpHealth = null, crec = null, floorTotals = null, snapshots = null, discoveryBudget = null, promotionEnabled = undefined, now = new Date(), notes = [] } = {}) {
   const nowMs = now.getTime();
@@ -301,6 +348,11 @@ export function buildSystemSummary({ roster = [], baseline = null, stances = nul
       pct_with_locker: locker ? pct(locker.politicians, total) : null,
       campaign_pages_health: cpHealth || null,
       stale,
+      weekly_growth: weeklyCoverageGrowth({
+        lockerPoliticians: locker ? locker.politicians : null,
+        stancePoliticians: st ? st.politicians : null,
+        snapshots, now,
+      }),
     },
     ...(notes.length ? { notes } : {}),
   };

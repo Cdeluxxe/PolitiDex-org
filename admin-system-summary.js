@@ -58,12 +58,20 @@
     return '<div class="mb-4"><h5 class="font-condensed text-[11px] font-700 tracking-widest uppercase text-steel-400 mb-2">' + esc(title) + '</h5>' +
       '<div class="grid grid-cols-2 lg:grid-cols-4 gap-2">' + tiles.join('') + '</div></div>';
   }
-  function meter(label, p, key) {
+  function meter(label, p, key, caption) {
     var w = p == null ? 0 : Math.max(0, Math.min(100, p));
     return '<div data-sys="' + esc(key) + '"><div class="flex justify-between text-xs text-steel-200 mb-1"><span>' + esc(label) + '</span>' +
       '<span class="font-condensed font-700" data-sys-value>' + pctText(p) + '</span></div>' +
       '<div class="w-full bg-navy-950 rounded-full h-2 overflow-hidden border border-white/5" role="meter" aria-label="' + esc(label) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + w + '">' +
-      '<div class="h-full rounded-full" style="width:' + w + '%;background:#d4a72c;"></div></div></div>';
+      '<div class="h-full rounded-full" style="width:' + w + '%;background:#d4a72c;"></div></div>' +
+      (caption ? '<div class="text-[11px] leading-snug mt-1">' + caption + '</div>' : '') + '</div>';
+  }
+  // Weekly coverage change from quality.weekly_growth (null → a quiet "not enough history yet").
+  function growthLine(current, g, key) {
+    if (current == null) return '';
+    var attr = ' data-sys-growth="' + esc(key) + '"';
+    if (!g || !g.label) return '<div class="text-steel-500"' + attr + '>not enough history yet</div>';
+    return '<div class="text-steel-400"' + attr + '>' + esc(g.label) + '</div>';
   }
   function unavailable() { return '<span class="text-steel-500 text-sm">unavailable</span>'; }
 
@@ -303,15 +311,16 @@
     if (!s) return '<p class="text-sm text-steel-400">No summary loaded.</p>';
     var r = s.roster || {}, L = s.locker, st = s.stances, cp = s.campaign_pages, fl = s.floor_remarks, q = s.quality || {};
     var va = d.voteActions || null;
+    var wg = q.weekly_growth || {};
     var total = r.total;
     var of = function (x) { return x == null ? '' : 'of ' + n(total) + ' · ' + pctText(total ? Math.round(x / total * 1000) / 10 : null); };
 
     var html = engineBadge(engineStatus(d, nowMs));
     html += group('Politicians · roster', [
       tile('On the roster', n(total), 'full raw-ingest roster', 'roster-total'),
-      tile('With a stated position', r.with_stance == null ? unavailable() : n(r.with_stance), of(r.with_stance), 'roster-stance'),
+      tile('With a stated position', r.with_stance == null ? unavailable() : n(r.with_stance), of(r.with_stance) + growthLine(r.with_stance, wg.stance, 'stance'), 'roster-stance'),
       tile('With formal vote data', r.with_formal_record == null ? unavailable() : n(r.with_formal_record), of(r.with_formal_record), 'roster-formal'),
-      tile('With Locker items', r.with_locker == null ? unavailable() : n(r.with_locker), of(r.with_locker), 'roster-locker')
+      tile('With Locker items', r.with_locker == null ? unavailable() : n(r.with_locker), of(r.with_locker) + growthLine(r.with_locker, wg.locker, 'locker'), 'roster-locker')
     ]);
 
     var floor24 = fl ? n(fl.locker_promoted_24h) + (fl.locker_promoted_24h_capped ? '+' : '') : '—';
@@ -349,9 +358,9 @@
     html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">' +
       '<div class="space-y-2" data-sys="quality">' +
       '<h5 class="font-condensed text-[11px] font-700 tracking-widest uppercase text-steel-400">Quality signals</h5>' +
-      meter('Roster with a stance', q.pct_with_stance, 'pct-stance') +
+      meter('Roster with a stance', q.pct_with_stance, 'pct-stance', growthLine(r.with_stance, wg.stance, 'stance-meter')) +
       meter('Roster with formal record', q.pct_with_formal_record, 'pct-formal') +
-      meter('Roster with Locker evidence', q.pct_with_locker, 'pct-locker') + '</div>' +
+      meter('Roster with Locker evidence', q.pct_with_locker, 'pct-locker', growthLine(r.with_locker, wg.locker, 'locker-meter')) + '</div>' +
       '<div data-sys="problems"><h5 class="font-condensed text-[11px] font-700 tracking-widest uppercase text-steel-400 mb-2">Generators</h5>' +
       (probs.length
         ? '<ul class="text-xs space-y-1">' + probs.map(function (p) {

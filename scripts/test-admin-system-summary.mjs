@@ -178,6 +178,58 @@ await t('coverage snapshot keeps ~7 days of samples and skips a write inside the
   assert.equal(c.samples.at(-1).locker_politicians, 3);
 });
 
+await t('weekly growth: current minus the oldest snapshot in the last ~7 days (at least 24 h old)', () => {
+  const snap = (hoursAgo, locker, stance) => ({ at: H(hoursAgo), locker_politicians: locker, stance_politicians: stance });
+  // Two baselines in the window: 7 days and 3 days — use the oldest (7d).
+  const g = S.weeklyCoverageGrowth({
+    lockerPoliticians: 14, stancePoliticians: 7,
+    snapshots: { samples: [snap(3 * 24, 10, 5), snap(7 * 24, 2, 2), snap(5, 14, 7)] },
+    now: NOW,
+  });
+  assert.deepEqual({ delta: g.locker.delta, from: g.locker.from, to: g.locker.to, days: g.locker.days }, { delta: 12, from: 2, to: 14, days: 7 });
+  assert.equal(g.locker.label, '+12 politicians this week');
+  assert.deepEqual({ delta: g.stance.delta, from: g.stance.from, days: g.stance.days }, { delta: 5, from: 2, days: 7 });
+  assert.equal(g.stance.label, '+5 politicians this week');
+  // Wired through the builder (fixture Locker/stance counts are both 2).
+  const s = S.buildSystemSummary({
+    roster, baseline, stances,
+    snapshots: { samples: [snap(7 * 24, 1, 0)] },
+    now: NOW,
+  });
+  assert.equal(s.quality.weekly_growth.locker.label, '+1 politicians this week');
+  assert.equal(s.quality.weekly_growth.stance.label, '+2 politicians this week');
+});
+
+await t('weekly growth: shorter span, no baseline, a decline, and a zero change', () => {
+  const snap = (hoursAgo, locker, stance) => ({ at: H(hoursAgo), locker_politicians: locker, stance_politicians: stance });
+  const at = (hoursAgo, locker, stance) => S.weeklyCoverageGrowth({ lockerPoliticians: locker, stancePoliticians: stance, snapshots: { samples: [snap(hoursAgo, 5, 5)] }, now: NOW });
+  // 3-day baseline, current 13 / 5.
+  const short = S.weeklyCoverageGrowth({ lockerPoliticians: 13, stancePoliticians: 5, snapshots: { samples: [snap(3 * 24, 5, 5)] }, now: NOW });
+  assert.equal(short.locker.days, 3);
+  assert.equal(short.locker.label, '+8 politicians in last 3 days');
+  assert.equal(short.stance.label, '0 politicians in last 3 days');
+  // 24 h exactly.
+  const day = S.weeklyCoverageGrowth({ lockerPoliticians: 7, stancePoliticians: 5, snapshots: { samples: [snap(24, 5, 5)] }, now: NOW });
+  assert.equal(day.locker.label, '+2 politicians in last 24 h');
+  // Decline uses a minus sign, not a hyphen.
+  const down = S.weeklyCoverageGrowth({ lockerPoliticians: 2, stancePoliticians: 1, snapshots: { samples: [snap(4 * 24, 5, 5)] }, now: NOW });
+  assert.equal(down.locker.label, '−3 politicians in last 4 days');
+  assert.equal(down.stance.label, '−4 politicians in last 4 days');
+  assert.equal(down.locker.delta, -3);
+  // No snapshot, or only a too-recent one, or a too-old one: no baseline.
+  assert.deepEqual(S.weeklyCoverageGrowth({ lockerPoliticians: 2, stancePoliticians: 2, snapshots: null, now: NOW }), { locker: null, stance: null });
+  assert.deepEqual(at(5, 2, 2), { locker: null, stance: null }); // 5 h < 24 h
+  assert.deepEqual(S.weeklyCoverageGrowth({ lockerPoliticians: 2, stancePoliticians: 2, snapshots: { samples: [snap(8 * 24, 1, 1)] }, now: NOW }), { locker: null, stance: null });
+  // Missing current counts, or a snapshot missing one field, stay null on that side.
+  assert.equal(S.weeklyCoverageGrowth({ lockerPoliticians: null, stancePoliticians: 4, snapshots: { samples: [snap(7 * 24, 1, 1)] }, now: NOW }).locker, null);
+  const partial = S.weeklyCoverageGrowth({ lockerPoliticians: 4, stancePoliticians: 4, snapshots: { samples: [snap(3 * 24, 2, null)] }, now: NOW });
+  assert.equal(partial.locker.label, '+2 politicians in last 3 days');
+  assert.equal(partial.stance, null);
+  // Builder with no snapshots leaves weekly_growth null on both sides.
+  const empty = S.buildSystemSummary({ roster, baseline, stances, now: NOW });
+  assert.deepEqual(empty.quality.weekly_growth, { locker: null, stance: null });
+});
+
 // ── API ──
 const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
 const KID = 'k1';
@@ -295,6 +347,36 @@ await t('the card renders the key totals from fixture data', () => {
   assert.equal(valueOf(html, 'pct-formal'), '40%');
   assert.ok(/1 current voting-record \/ executive-action failure/.test(html), 'failure not surfaced');
   assert.ok(html.includes('href="#vr-health"'), 'no Engine Health link');
+  // No snapshot history on the default fixture: a quiet note, not a number.
+  assert.ok(html.includes('data-sys-growth="stance">not enough history yet'));
+  assert.ok(html.includes('data-sys-growth="locker">not enough history yet'));
+});
+
+await t('the card renders weekly growth under the roster tiles and coverage meters', () => {
+  const { card } = mountCard({ current: {} });
+  const grown = S.buildSystemSummary({
+    roster, baseline, stances, formalPids, ledger, cpRuns, crec, now: NOW,
+    snapshots: { samples: [
+      { at: H(7 * 24), locker_politicians: 1, stance_politicians: 0 },
+      { at: H(3 * 24), locker_politicians: 2, stance_politicians: 1 },
+    ] },
+  });
+  const html = card.render({ summary: grown, voteActions, vrHealth }, NOW.getTime());
+  assert.equal(grown.quality.weekly_growth.locker.label, '+1 politicians this week');
+  assert.equal(grown.quality.weekly_growth.stance.label, '+2 politicians this week');
+  assert.ok(html.includes('data-sys-growth="stance">+2 politicians this week'));
+  assert.ok(html.includes('data-sys-growth="locker">+1 politicians this week'));
+  assert.ok(html.includes('data-sys-growth="stance-meter">+2 politicians this week'));
+  assert.ok(html.includes('data-sys-growth="locker-meter">+1 politicians this week'));
+  // A decline uses the minus sign; a 3-day window is labeled as such.
+  const down = S.buildSystemSummary({
+    roster, baseline, stances, now: NOW,
+    snapshots: { samples: [{ at: H(3 * 24), locker_politicians: 5, stance_politicians: 5 }] },
+  });
+  const htmlDown = card.render({ summary: down }, NOW.getTime());
+  assert.equal(down.quality.weekly_growth.locker.label, '−3 politicians in last 3 days');
+  assert.ok(htmlDown.includes('data-sys-growth="locker">−3 politicians in last 3 days'));
+  assert.ok(htmlDown.includes('data-sys-growth="stance">−3 politicians in last 3 days'));
 });
 
 await t('an empty or partial load degrades instead of throwing', () => {
