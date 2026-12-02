@@ -8,9 +8,11 @@
 //      topic tree (v598; the full reading order is test-person-proof-flow's).
 //   2. ROW LINKS: every stated-position row carries one link to its own issue
 //      file — /i/<that row's key>, built by PDXIssueFamily.profileUrl with the
-//      person as ?pid= — and the row's wording is byte-for-byte what it was
-//      (the link is an empty overlay, so it adds no text). Without the address
-//      module the rows render unlinked rather than guessing an address.
+//      person as ?pid= — and the overlay link itself still adds no text. The
+//      evidence block may add a visible "Issue file" link when the address
+//      module is present; that is the one intended wording difference. Without
+//      the address module the rows render unlinked rather than guessing an
+//      address.
 //   3. NO NESTED ANCHORS: the overlay link is a sibling of the row's wording, so
 //      any source link inside the row is never inside another <a>.
 //   4. ISSUE FILE LOGO: on the /i/ document (shell bar present) the issue file
@@ -96,7 +98,10 @@ const textOf = (h) => String(h).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").tri
     swept++;
     const plain = bare.PDXWordAction.statedListHtml(pid) || "";
     ok(!/pdxwa-stated-go/.test(plain), `${pid}: rows render unlinked when the address module is absent`);
-    ok(textOf(html) === textOf(plain), `${pid}: the stated list's wording changed`);
+    // The overlay link adds no text. A visible "Issue file" link in the
+    // evidence block is present only when the address module can build it.
+    const stripFile = (s) => String(s).replace(/\s*·\s*Issue file\s*›?/g, "").replace(/\s+/g, " ").trim();
+    ok(stripFile(textOf(html)) === stripFile(textOf(plain)), `${pid}: the stated list's wording changed`);
     for (const m of rowsOf(html)) {
       rowsSeen++;
       const li = m[0];

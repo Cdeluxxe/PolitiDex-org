@@ -30,8 +30,9 @@
 //   · NO PERCENTAGE. Word vs Action needs both halves. One half publishes no
 //     figure, and a word-first letterhead is by definition the one-half case.
 //   · NO ROW CALLED RECORD OR PATTERN. The rows say SAID. They do not borrow the
-//     record chip, and they do not borrow its colour — Supports, Opposes and
-//     Mixed all render in house grey, because a stated side is not a verdict.
+//     formal-record chip (.pdxst-pat). The side word is still Supports / Opposes
+//     / Mixed, and it uses the site's support/oppose colours so the stance is
+//     clear at a glance — a label, not a formal-record verdict. Mixed stays grey.
 //   · NO SIDE INFERRED FROM PARTY. Every side word is read off the stance card's
 //     own resolved stance, the same object the tree leaf and the issue dossier
 //     read. A row with no cited card is not drawn at all.
@@ -48,7 +49,8 @@
 //   1. the four empty-lane subjects lead with the SAID brief, in full furniture
 //   2. their record-first brief is gone from the letterhead, absences and all
 //   3. no percentage anywhere in the identity zone for the empty class
-//   4. no row is labelled RECORD or PATTERN, and none borrows the record chip
+//   4. no row is labelled RECORD or PATTERN, and none borrows the record chip;
+//      the side word uses the support / oppose colours, with Mixed staying grey
 //   5. every side word comes from a cited card's own resolved stance
 //   6. the cap holds at 4–6, and the overflow door names the true total
 //   7. every row is a door to that issue's dossier, on the word column
@@ -292,12 +294,17 @@ for (const pid of EMPTY) {
   hasNot(html, "Strongly supports", `${pid}: a stated side is worded as a record pattern`);
   has(html, "pdxwa-said-pat", `${pid}: the side word is not in the word-lane chip`);
 }
-// The side word is house grey in every direction, so no verdict tone is
-// borrowed: one class, no per-side modifier, and the stylesheet says so once.
+// The side word keeps its own chip (.pdxwa-said-pat), never the formal-record
+// .pdxst-pat chip. Support / oppose use the site's green / red tokens; mixed
+// stays the house grey this chip started with. The wording is still the label.
 const CSS = R("word-action.css");
 must(/\.pdxwa-said-pat\s*\{/.test(CSS), "word-action.css no longer styles .pdxwa-said-pat");
-ok(!/\.pdxwa-said-pat\[[^\]]*(support|oppose|mixed)/i.test(CSS),
-  "the side word is styled per direction — a stated side is borrowing a verdict colour");
+must(/\.pdxwa-said-pat\.is-support\s*\{/.test(CSS) && /#4ade80/.test(CSS),
+  "word-action.css no longer paints .pdxwa-said-pat.is-support in the support green");
+must(/\.pdxwa-said-pat\.is-oppose\s*\{/.test(CSS) && /#f87171/.test(CSS),
+  "word-action.css no longer paints .pdxwa-said-pat.is-oppose in the oppose red");
+ok(!/\.pdxwa-said-pat\.is-mixed[^}]*#(?:4ade80|f87171|f5c842)/.test(CSS),
+  "mixed stance chips must stay grey, not a support / oppose / amber token");
 
 // ── 5. every side word comes from a cited card ──────────────────────────────
 section("5. the side is read off the card, never off the party");
