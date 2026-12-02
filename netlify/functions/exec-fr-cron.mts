@@ -16,7 +16,10 @@
 // fully processed. Each run starts at the EARLIER of that cursor and 60 days ago,
 // so the register's disposition notes — often added days after publication, and
 // the place a later revocation first shows up — are re-read and the drafts and
-// links refreshed.
+// links refreshed. Catch-up from a stale cursor is bounded per run (document cap,
+// a 20s stop, 2.5s per request) so the function can save the cursor and finish
+// well under the 60s limit. Raw text is fetched only for documents published on
+// or after that 60-day refresh date; older documents use the register's notes.
 //   EXEC_FR_SINCE=YYYY-MM-DD   first-run start (default 2025-01-20)
 //   EXEC_FR_DISABLED=1         turn the job off without a deploy
 import type { Config } from "@netlify/functions";
@@ -72,12 +75,15 @@ async function run(): Promise<void> {
   try { rawStore = getStore(RAW_STORE); }
   catch (e: any) { console.log(`exec-fr: raw store unavailable — drafts only (${e?.message || e})`); }
 
+  // Stop starting new documents at 20s so a last in-flight request (2.5s cap)
+  // and the cursor / health writes still finish well under 60s.
   const { report, latestPublication } = await runExecFrPull({
     fetch,
     repo: execFrRepo,
     since,
     rawStore,
-    deadline: startedAt + 24_000,
+    deadline: startedAt + 20_000,
+    fetchTextSince: refreshFrom,
     log: (m: string) => console.log(`exec-fr: ${m}`),
   });
   const next = latestPublication && (!cursor || latestPublication > cursor) ? latestPublication : cursor;
