@@ -5,8 +5,12 @@
 // inputs and one aggregate count over crec_floor_remarks. READ-ONLY and deliberately light: it reads the
 // small status docs the jobs already keep (the Locker baseline-counts cache,
 // the campaign-pages ledger and run summaries, the floor-remarks scoring state)
-// plus two grouped counts over indexed columns. It never lists the Locker,
-// scores, promotes or writes. Bill / roll-call ingest and generator failures
+// plus two grouped counts over indexed columns and a read of the existing
+// discovery-search budget. It never lists the Locker, scores or promotes.
+// The one write is a tiny coverage snapshot (rotation store key
+// system-summary/snapshots.json, last ~7 days of locker / stance politician
+// counts) used only to tell if those counts have gone flat — admin metadata,
+// not a live candidate store. Bill / roll-call ingest and generator failures
 // come from the existing /api/admin/vote-actions and /api/admin/vr-health
 // routes, which the card calls alongside this one.
 // Gated by the existing curator login (Firebase ID token, requireAdmin).
@@ -20,7 +24,9 @@ import { CAMPAIGN_PAGES_LEDGER_KEY } from "../lib/raw-ingest-campaign-pages.mjs"
 import { SUGGESTIONS_KEY, SUGGESTIONS_STORE_NAME, normaliseDoc } from "../lib/raw-ingest-suggestions.mjs";
 import { campaignPagesHealth } from "../lib/campaign-pages-health.mjs";
 import { SCORE_STATE_STORE, SCORE_STATE_KEY } from "../lib/crec-floor-score.mjs";
-import { buildSystemSummary } from "../lib/system-summary.mjs";
+import { DISCOVERY_BUDGET_STORE, monthOf, monthlyLimit, readBudget } from "../lib/discovery-search-budget.mjs";
+import { stancePromotionEnabled } from "../lib/stated-positions-core.mjs";
+import { buildSystemSummary, SYSTEM_SUMMARY_SNAPSHOT_KEY, recordSummarySnapshot } from "../lib/system-summary.mjs";
 
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -32,7 +38,8 @@ async function dbStances() {
   return rowsOf(await db.execute(sql`
     SELECT politician_id, count(*)::int AS n,
            count(*) FILTER (WHERE strength = 'strong')::int AS strong,
-           count(*) FILTER (WHERE promoted_at >= now() - interval '24 hours')::int AS recent
+           count(*) FILTER (WHERE promoted_at >= now() - interval '24 hours')::int AS recent,
+           max(promoted_at) AS last_promoted_at
       FROM pdx_stated_positions WHERE status = 'active' GROUP BY politician_id`));
 }
 
@@ -62,8 +69,10 @@ const readJson = async (store: any, key: string) => {
 
 export type Deps = {
   auth?: any; now?: () => Date; roster?: any[];
-  rotationStore?: any; suggestionsStore?: any; crecStore?: any;
+  rotationStore?: any; suggestionsStore?: any; crecStore?: any; budgetStore?: any;
   stances?: () => Promise<any[]>; formalPids?: () => Promise<string[]>; floorTotals?: () => Promise<any>;
+  discoveryBudget?: () => Promise<any>; snapshots?: () => Promise<any>; writeSnapshots?: (doc: any) => Promise<void>;
+  promotionEnabled?: boolean;
 };
 
 export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
@@ -75,7 +84,7 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
     try { return await fn(); } catch (e: any) { notes.push(`${label} unavailable — ${e?.message || e}`); return null; }
   };
   const rotation = () => deps.rotationStore ?? getStore(ROTATION_STORE_NAME);
-  const [baseline, ledger, sugg, crec, stances, formalPids, floorTotals] = await Promise.all([
+  const [baseline, ledger, sugg, crec, stances, formalPids, floorTotals, discoveryBudget, snapshots] = await Promise.all([
     safe("Locker baseline counts", () => readJson(rotation(), BASELINE_CACHE_KEY)),
     safe("campaign-pages ledger", () => readJson(rotation(), CAMPAIGN_PAGES_LEDGER_KEY)),
     safe("raw-ingest run summaries", () => readJson(deps.suggestionsStore ?? getStore(SUGGESTIONS_STORE_NAME), SUGGESTIONS_KEY)),
@@ -83,12 +92,34 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
     safe("stated positions", deps.stances ?? dbStances),
     safe("formal voting record", deps.formalPids ?? dbFormalPids),
     safe("floor-remarks totals", deps.floorTotals ?? dbFloorTotals),
+    safe("discovery search budget", () => deps.discoveryBudget
+      ? deps.discoveryBudget()
+      : readBudget(deps.budgetStore ?? getStore(DISCOVERY_BUDGET_STORE), { month: monthOf(now), limit: monthlyLimit() })),
+    safe("system-summary snapshots", () => deps.snapshots ? deps.snapshots() : readJson(rotation(), SYSTEM_SUMMARY_SNAPSHOT_KEY)),
   ]);
+  const promotionEnabled = deps.promotionEnabled ?? stancePromotionEnabled();
   const cpRuns = sugg ? normaliseDoc(sugg).campaign_pages_runs : null;
   const body = buildSystemSummary({
     roster: deps.roster ?? (ROSTER as any[]), baseline, stances, formalPids, ledger, cpRuns,
-    cpHealth: cpRuns ? campaignPagesHealth(cpRuns, { now }) : null, crec, floorTotals, now, notes,
+    cpHealth: cpRuns ? campaignPagesHealth(cpRuns, { now }) : null, crec, floorTotals,
+    snapshots, discoveryBudget, promotionEnabled, now, notes,
   });
+  // Best-effort admin metadata only: a coverage snapshot so the next load can
+  // tell if Locker / stance politician counts have gone flat. Never writes
+  // candidates, Locker entries, or stance rows.
+  const snap = recordSummarySnapshot(snapshots, {
+    at: now.toISOString(),
+    locker_politicians: body.locker ? body.locker.politicians : null,
+    stance_politicians: body.stances ? body.stances.politicians : null,
+  }, { now });
+  if (snap.changed) {
+    await safe("system-summary snapshot write", async () => {
+      if (deps.writeSnapshots) return deps.writeSnapshots({ samples: snap.samples });
+      const store = rotation();
+      if (typeof store.setJSON !== "function") return;
+      await store.setJSON(SYSTEM_SUMMARY_SNAPSHOT_KEY, { samples: snap.samples });
+    });
+  }
   return json(200, body);
 }
 

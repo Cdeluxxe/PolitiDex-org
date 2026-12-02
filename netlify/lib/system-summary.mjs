@@ -1,9 +1,13 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // system-summary.mjs — the /admin "System summary" card's numbers
 // ─────────────────────────────────────────────────────────────────────────────
-// READ-ONLY. Boils status the generators already keep down to one compact
-// overview of how much data there is and how good it is. Nothing here scores,
-// promotes, pulls or writes. Inputs, all already maintained by the jobs:
+// The /admin "System summary" card's numbers. Pure: nothing here scores,
+// promotes, pulls or writes. The admin handler may also append a tiny
+// snapshot of locker / stance politician counts (rotation store key
+// SYSTEM_SUMMARY_SNAPSHOT_KEY, last ~7 days) so the card can tell if coverage
+// has gone flat — that is admin metadata, not a live candidate store.
+// Inputs, all already maintained by the jobs (plus that optional snapshot
+// and a read of the existing discovery-search budget):
 //   roster      the raw-ingest roster (raw-ingest-core ROSTER, the full roster)
 //   baseline    the Locker baseline-counts cache doc (rotation store,
 //               "baseline-counts.json"; refreshed by raw-ingest at most every
@@ -16,9 +20,22 @@
 //   cpRuns      the lane's last per-run summaries (raw-ingest suggestions doc)
 //   crec        the floor-remarks scoring state (latest pass + recently promoted)
 //   floorTotals lifetime counts over crec_floor_remarks (one grouped count)
+//   snapshots   recent { at, locker_politicians, stance_politicians } samples
+//   discoveryBudget  { month, limit, used, remaining } from the shared search budget
+//   promotionEnabled  STANCE_PROMOTION_ENABLED (unset / "true" = on); omit to skip
 // Each section is null when its input could not be read; the card says so.
+// quality.stale also flags: no new active stances in 24 h, a flat or dropped
+// Locker politician count over 24 h, a discovery budget on pace to run out
+// before day 20 of the month (or already exhausted), and a promotion kill
+// switch that is off. Missing inputs produce no warning.
 
 export const DAY_MS = 24 * 3600_000;
+/** Rotation-store key for the admin coverage snapshot (handler write only). */
+export const SYSTEM_SUMMARY_SNAPSHOT_KEY = "system-summary/snapshots.json";
+export const SNAPSHOT_MAX_AGE_MS = 7 * DAY_MS;
+export const SNAPSHOT_MIN_INTERVAL_MS = 15 * 60_000;
+/** Flag when the monthly search budget is projected to run out before this UTC day. */
+export const BUDGET_PACE_DAY = 20;
 
 const num = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0);
 const pct = (n, d) => (d > 0 ? Math.round((n / d) * 1000) / 10 : null);
@@ -50,17 +67,19 @@ export function lockerSection(baseline, rosterSet = null) {
   };
 }
 
-/** Promoted-stance totals from per-politician rows { politician_id, n, strong, recent }. */
+/** Promoted-stance totals from per-politician rows { politician_id, n, strong, recent, last_promoted_at? }. */
 export function stancesSection(rows, rosterSet = null) {
   if (!Array.isArray(rows)) return null;
-  let pairs = 0, strong = 0, recent = 0, politicians = 0;
+  let pairs = 0, strong = 0, recent = 0, politicians = 0, lastMs = null;
   for (const r of rows) {
     const n = num(r?.n);
     if (!n) continue;
     pairs += n; strong += num(r.strong); recent += num(r.recent);
     if (!rosterSet || rosterSet.has(r.politician_id)) politicians++;
+    const t = Date.parse(r.last_promoted_at || r.lastPromotedAt || "");
+    if (Number.isFinite(t) && (lastMs == null || t > lastMs)) lastMs = t;
   }
-  return { pairs, strong, weak: pairs - strong, promoted_24h: recent, politicians };
+  return { pairs, strong, weak: pairs - strong, promoted_24h: recent, politicians, last_promoted_at: lastMs != null ? new Date(lastMs).toISOString() : null };
 }
 
 /** The campaign-pages lane: politicians on the discovery list, and 24-hour pulls / Locker writes from the ledger. */
@@ -135,8 +154,115 @@ export function floorTotalsSection(row) {
   return { remarks: num(row.remarks), matched: num(row.matched), politicians: num(row.politicians), record_days: num(row.record_days) };
 }
 
+/** Samples of a coverage snapshot doc, or []. */
+export function snapshotSamples(doc) {
+  return Array.isArray(doc?.samples) ? doc.samples : Array.isArray(doc) ? doc : [];
+}
+
+/**
+ * Append one coverage sample, keeping the last ~7 days. Skips a write when the
+ * newest sample is younger than minInterval and the counts have not changed.
+ * Pure: the handler persists the result.
+ */
+export function recordSummarySnapshot(existing, sample, { now = new Date(), maxAgeMs = SNAPSHOT_MAX_AGE_MS, minIntervalMs = SNAPSHOT_MIN_INTERVAL_MS } = {}) {
+  const nowMs = now.getTime();
+  const samples = snapshotSamples(existing)
+    .filter((s) => {
+      const t = Date.parse(s?.at || "");
+      return Number.isFinite(t) && nowMs - t <= maxAgeMs && nowMs - t >= -60_000;
+    })
+    .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  const last = samples[samples.length - 1];
+  const lastT = Date.parse(last?.at || "");
+  const same = last
+    && last.locker_politicians === sample.locker_politicians
+    && last.stance_politicians === sample.stance_politicians;
+  if (last && Number.isFinite(lastT) && nowMs - lastT < minIntervalMs && same) {
+    return { samples, changed: false };
+  }
+  return {
+    samples: [...samples, {
+      at: sample?.at || now.toISOString(),
+      locker_politicians: sample.locker_politicians ?? null,
+      stance_politicians: sample.stance_politicians ?? null,
+    }],
+    changed: true,
+  };
+}
+
+/** Newest sample that is at least `minAgeMs` old, or null. */
+export function snapshotAsOf(doc, nowMs, minAgeMs = DAY_MS) {
+  let best = null, bestT = -Infinity;
+  for (const s of snapshotSamples(doc)) {
+    const t = Date.parse(s?.at || "");
+    if (!Number.isFinite(t)) continue;
+    const age = nowMs - t;
+    if (age >= minAgeMs && t > bestT) { best = s; bestT = t; }
+  }
+  return best;
+}
+
+/** No new active stance rows in 24 h. Null input → no warning. */
+export function stanceFreshnessWarning(st, nowMs) {
+  if (!st) return null;
+  const last = Date.parse(st.last_promoted_at || "");
+  if (Number.isFinite(last)) {
+    const age = nowMs - last;
+    if (age <= DAY_MS) return null;
+    const hours = Math.round(age / 3600_000);
+    return hours >= 48
+      ? `no new active stance rows in ${Math.round(hours / 24)} days (last promoted ${hours} h ago)`
+      : `no new active stance rows in 24 h (last promoted ${hours} h ago)`;
+  }
+  if (num(st.promoted_24h) === 0) return "no new active stance rows in 24 h";
+  return null;
+}
+
+/** Locker politician count unchanged or down versus a sample ≥ 24 h old. */
+export function lockerGrowthWarning(locker, snapshots, nowMs) {
+  if (!locker || locker.politicians == null) return null;
+  const then = snapshotAsOf(snapshots, nowMs);
+  if (!then || then.locker_politicians == null) return null;
+  const prev = Number(then.locker_politicians), cur = Number(locker.politicians);
+  if (!Number.isFinite(prev) || !Number.isFinite(cur)) return null;
+  const agoH = Math.max(1, Math.round((nowMs - Date.parse(then.at)) / 3600_000));
+  if (cur < prev) return `Locker politician count dropped from ${prev} to ${cur} over ${agoH} h`;
+  if (cur === prev) return `Locker politician count is unchanged at ${cur} for ${agoH} h`;
+  return null;
+}
+
+/**
+ * Discovery search budget exhausted, or on pace (used / UTC day-of-month ×
+ * days-in-month) to run out before BUDGET_PACE_DAY. Day 1 is too early for
+ * a stable pace, so only a remaining-0 flag fires then. Missing input → none.
+ */
+export function discoveryBudgetPaceWarning(status, now = new Date()) {
+  if (!status || typeof status !== "object") return null;
+  const limit = num(status.limit);
+  if (!(limit > 0)) return null;
+  const used = Math.max(0, num(status.used));
+  const remaining = status.remaining == null ? Math.max(0, limit - used) : Math.max(0, num(status.remaining));
+  const month = status.month || now.toISOString().slice(0, 7);
+  if (remaining <= 0) return `discovery search budget is exhausted (${used} of ${limit} used in ${month})`;
+  const day = now.getUTCDate();
+  if (day < 2 || used <= 0) return null;
+  const daysInMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0)).getUTCDate();
+  const projected = (used / day) * daysInMonth;
+  const exhaustDay = limit / (used / day);
+  if (exhaustDay < BUDGET_PACE_DAY) {
+    return `discovery search budget is on pace to run out around day ${Math.max(1, Math.round(exhaustDay))} of the month (${used} of ${limit} used by day ${day}; projected ${Math.round(projected)} for the month)`;
+  }
+  return null;
+}
+
+/** Promotion kill switch off. Undefined / null (not passed) → no warning. */
+export function promotionSwitchWarning(promotionEnabled) {
+  if (promotionEnabled !== false) return null;
+  return 'stance promotion is off (STANCE_PROMOTION_ENABLED is not "true")';
+}
+
 /** The whole summary body. Pure. */
-export function buildSystemSummary({ roster = [], baseline = null, stances = null, formalPids = null, ledger = null, cpRuns = null, cpHealth = null, crec = null, floorTotals = null, now = new Date(), notes = [] } = {}) {
+export function buildSystemSummary({ roster = [], baseline = null, stances = null, formalPids = null, ledger = null, cpRuns = null, cpHealth = null, crec = null, floorTotals = null, snapshots = null, discoveryBudget = null, promotionEnabled = undefined, now = new Date(), notes = [] } = {}) {
   const nowMs = now.getTime();
   const ids = [...new Set((roster || []).map((r) => r?.politician_id).filter(Boolean))];
   const rosterSet = new Set(ids);
@@ -150,6 +276,12 @@ export function buildSystemSummary({ roster = [], baseline = null, stances = nul
   const stale = [];
   if (locker && lockerOld != null && lockerOld > 2 * 3600_000) stale.push(`Locker counts are ${Math.round(lockerOld / 3600_000)} h old (refreshed by raw-ingest every 30 min)`);
   if (floor && floor.last_pass_at && nowMs - Date.parse(floor.last_pass_at) > 6 * 3600_000) stale.push(`last floor-remarks scoring pass with reads was ${Math.round((nowMs - Date.parse(floor.last_pass_at)) / 3600_000)} h ago`);
+  for (const w of [
+    stanceFreshnessWarning(st, nowMs),
+    lockerGrowthWarning(locker, snapshots, nowMs),
+    discoveryBudgetPaceWarning(discoveryBudget, now),
+    promotionSwitchWarning(promotionEnabled),
+  ]) if (w) stale.push(w);
   return {
     checked_at: now.toISOString(),
     roster: {

@@ -75,7 +75,8 @@
   //   floor remarks    the latest Congressional Record pulls (crec-floor runs)
   //   stance scoring   the latest floor-remarks scoring + promotion pass
   // Green: all four had a recent success. Yellow: something stale, partial or
-  // missing a recent success (or its status could not be read). Red: failing
+  // missing a recent success (or its status could not be read), or quality.stale
+  // is non-empty (a 'Data freshness' entry is added then). Red: failing
   // or no recorded run.
   function worst(a, b) { return RANK[b] > RANK[a] ? b : a; }
   function engineStatus(d, nowMs) {
@@ -107,6 +108,13 @@
       else if (!r.lastSuccessAt) { tone = worst(tone, 'red'); why = why || 'no successful ingest run recorded'; }
       else if (r.lastRunAt && r.lastRunAt > r.lastSuccessAt) { tone = worst(tone, 'yellow'); why = why || 'most recent run did not succeed'; }
       add('vr', 'Voting record', tone, why || 'last success ' + new Date(r.lastSuccessAt).toLocaleString());
+    }
+
+    // Data freshness: yellow lines already listed under Generator problems.
+    // A non-empty quality.stale list also turns this badge yellow.
+    var stale = d.summary && d.summary.quality && Array.isArray(d.summary.quality.stale) ? d.summary.quality.stale : [];
+    if (stale.length) {
+      add('freshness', 'Data freshness', 'yellow', stale[0] + (stale.length > 1 ? ' (+' + (stale.length - 1) + ' more)' : ''));
     }
 
     // Floor remarks pull + stance scoring (both from /api/admin/crec-floor)
