@@ -258,12 +258,18 @@ has(CODE("who-represents-me.js"), "pdxBallotWorkspaceOpen",
 // ─────────────────────────────────────────────────────────────────────────────
 section("7 · Door 2's own opening does not overpromise");
 
-const hubIntro = HTML.slice(HTML.indexOf('id="voter-hub"'), HTML.indexOf('id="voter-hub"') + 30000);
-must(hubIntro.includes("WORK YOUR "), "the Door 2 intro could not be sliced — this probe is stale");
-has(hubIntro, "For each seat PolitiDex can resolve for you",
+// PHASE 2 (homepage slim-down): the visible #voter-hub left the homepage for
+// /ballot, the Door 2 workspace's own document. The homepage must not carry a
+// second Door 2 opening, and the room's own opening makes the same bounded
+// claim — the seats PolitiDex can resolve, not a complete ballot.
+ok(!HTML.includes('id="voter-hub"'), "the homepage carries the Door 2 intro again — it lives on /ballot");
+const BALLOT_HTML = R("ballot.html").replace(/<!--[\s\S]*?-->/g, "");
+const balNote = (BALLOT_HTML.match(/<p class="pdx-bal-note"[\s\S]*?<\/p>/) || [])[0] || "";
+must(balNote.includes("ballot workspace"), "the /ballot opening note could not be sliced — this probe is stale");
+has(balNote, "the seats we can resolve",
     "the Door 2 opening still promises to fill every seat rather than the ones it can resolve");
-has(hubIntro, "says so instead of filling in a stranger",
-    "the Door 2 opening does not state what happens to a seat it cannot resolve");
+ok(!/every seat|complete ballot|official ballot/i.test(balNote),
+    "the Door 2 opening promises a complete ballot rather than the seats it can resolve");
 has(INDEX, 'src="/scope-chrome.js"', "index.html does not load scope-chrome.js");
 has(INDEX, "scope-chrome.css", "index.html does not load scope-chrome.css");
 

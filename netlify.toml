@@ -38083,6 +38083,23 @@
   to = "/library.html"
   status = 200
 
+# /about — How it Works, Our Mission (with the Support PolitiDex card) and Our
+# Methodology, the three chapters that closed the front page until Phase 2 made
+# it a front door. Same shape as /library: an exact path and its trailing-slash
+# form, both 200 rewrites to the document, both disjoint from every rule above.
+# The old front-page fragments (#our-mission, #methodology, #m-*,
+# #support-politidex) are forwarded here by index.html's LANE table, because a
+# fragment never reaches the server.
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/about/"
+  to = "/about.html"
+  status = 200
+
 # THE OLD LOCKER ADDRESS, NOW AN ALIAS. /locker was a 200 rewrite to index.html
 # from the pass that first put the locker behind a door: the front page was the
 # only document that held the workspace, so /locker had to be the front page,

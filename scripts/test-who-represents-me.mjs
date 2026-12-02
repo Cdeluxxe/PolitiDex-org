@@ -97,10 +97,22 @@ must(heroAt !== -1 && doorAt !== -1, 'index.html no longer has both #hero and #p
 ok(secAt > heroAt,
   'front door: the lookup band is above the hero, which is not a placement anyone designed — it\n' +
   '    belongs in the first content slot beneath it');
-ok(secAt < doorAt,
-  'front door: the lookup band has fallen below Door 1 — a first-time visitor now meets the record\n' +
-  '    argument before being told this site can name their own representatives, which is the exact\n' +
-  '    ordering the pass was meant to fix');
+// PHASE 2 (homepage slim-down): the band left the front door's scroll and is a
+// CLOSED TOOL in the hidden work layer (#pdx-door-work), opened by its nav
+// entry's fragment or by pdxShowTool. It is no longer positioned against Door 1;
+// what is held instead is that it is still in this document, closed rather than
+// deleted, and that every way in still opens it.
+const workAt = HTML.indexOf('<div id="pdx-door-work"');
+must(workAt !== -1, 'index.html no longer has the #pdx-door-work layer the closed tools live in');
+ok(secAt > workAt && secAt > doorAt,
+  'front door: the lookup band is no longer inside the #pdx-door-work layer, below Door 1');
+has(HTML.slice(secAt, HTML.indexOf('>', secAt)), 'hidden data-pdx-tool-surface="who-represents-me"',
+  'front door: the band is not a closed tool surface (hidden + data-pdx-tool-surface) — it would paint\n' +
+  '    into the slimmed front door');
+has(HTML, "'who-represents-me': 'who-represents-me'",
+  'front door: the door script\'s TOOL_OF map no longer opens the band from #who-represents-me');
+has(HTML, 'window.pdxShowTool = showTool;',
+  'front door: pdxShowTool is no longer exported, so bring() cannot open the band');
 
 // Cold state is static. If the headline or the CTA ever moves into the module,
 // a visitor whose deferred script 404s sees an empty band where the entry was.
@@ -194,7 +206,10 @@ has(SEC, 'we say so where we don',
 // The module that paints the warm state is actually wired up.
 has(HTML, '<script src="/who-represents-me.js"',
   'front door: who-represents-me.js is not loaded by index.html, so the band never leaves cold state');
-ok(HTML.indexOf('<script src="/who-represents-me.js"') > secAt,
+// The tag may precede the section in source order only if it is deferred —
+// either way the module runs after the section is parsed.
+ok(HTML.indexOf('<script src="/who-represents-me.js"') > secAt ||
+   HTML.indexOf('<script src="/who-represents-me.js" defer>') !== -1,
   'front door: the module is loaded before the section it paints into');
 has(SEC, 'id="wrm-reps"', 'front door: the host the module paints the resolved reps into is gone');
 has(SEC, 'aria-labelledby="wrm-title"', 'front door: the band is an unlabelled region to a screen reader');
@@ -247,46 +262,33 @@ ok(navBlock.indexOf('#say-vs-do') < navBlock.indexOf('"/ballot"'),
 // 3 · Team Builder survived, and gained a step-① door back
 // ═════════════════════════════════════════════════════════════════════════════
 // The brief was explicit: do not replace Team Builder. It stays the deeper step.
-has(HTML, 'id="my-politicians"',
-  'team builder: the builder section is gone — this pass was a reorder, not a removal');
-has(HTML, 'id="myteam-selected-panel"', 'team builder: the selected-team panel is gone');
+// PHASE 2 (homepage slim-down): the visible Voter Hub — the Team Builder
+// (#my-politicians), its "start one step earlier" strip (#myteam-findreps) and
+// the #start-here banner with it — left the homepage for /ballot, the ballot
+// workspace's own document. What is held now: the homepage does not carry a
+// second copy of the builder, every old fragment forwards to the workspace,
+// and the deeper step is still reachable from the bar under its own name.
+lacks(HTML, 'id="my-politicians"',
+  'team builder: the builder section is back on the homepage — it lives on /ballot');
+lacks(HTML, 'id="myteam-findreps"',
+  'team builder: the "start one step earlier" strip is back on the homepage without its builder');
+lacks(HTML, 'class="sh-cta-primary',
+  'start-here: the deleted start-here banner is back on the homepage');
+for (const frag of ['voter-hub', 'my-politicians', 'start-here']) {
+  has(HTML, `'${frag}': '/ballot'`,
+    `team builder: an old #${frag} link is no longer forwarded to /ballot — a bookmark lands on a homepage without it`);
+}
 ok((HTML.match(/⭐ Your Ballot/g) || []).length >= 2,
   'team builder: the builder lost its nav entries, so the deeper step became the buried one');
-ok(HTML.indexOf('id="myteam-findreps"') < HTML.indexOf('id="myteam-selected-panel"'),
-  'team builder: the "start one step earlier" strip is not the first thing in the builder\'s entry\n' +
-  '    zone, so a visitor who lands there still meets slot-filling first');
-
-const stripAt = HTML.indexOf('id="myteam-findreps"');
-must(stripAt !== -1, 'index.html no longer has the #myteam-findreps strip — this section is vacuous');
-const STRIP = HTML.slice(stripAt, HTML.indexOf('</div>', HTML.indexOf('myteam-findreps-btn')));
-has(STRIP, 'Start one step earlier',
-  'team builder: the strip no longer names the earlier step, so it reads as decoration');
-has(STRIP, '>' + CTA + '<',
-  `team builder: the strip's button is no longer the agreed copy "${CTA}"`);
-has(STRIP, 'window.pdxFindMyReps()',
-  'team builder: the strip does not route through the shared action');
-has(STRIP, 'if you want to',
-  'team builder: the strip no longer marks the picks optional, which is the framing the reorder rests\n' +
-  '    on');
-// It has to retire itself, or a returning voter is told to do something they did.
-has(HTML, 'window._myteamFindRepsSync = sync;',
-  'team builder: the strip does not export its sync, so nothing can retire it on a location change');
-has(VHL, 'window._myteamFindRepsSync()',
-  'team builder: the location sync no longer retires the strip, so it survives past the step it\n' +
-  '    describes and tells a located voter to find reps they already have');
-
-// The journey breadcrumb should now open on the find step, not on districts.
-has(HTML, '① Who Represents You',
-  'team builder: the journey breadcrumb no longer opens on the find step');
-
-// The start-here banner leads with the lookup too.
-const shAt = HTML.indexOf('class="sh-cta-primary btn-tap"');
-must(shAt !== -1, 'index.html no longer has the start-here primary CTA');
-has(HTML.slice(shAt - 2500, shAt + 300), '>' + CTA + '<',
-  `start-here: the banner's primary CTA is no longer "${CTA}" — it was the one place already asking\n` +
-  '    for a location and it should ask for it in the visitor\'s words');
-has(HTML.slice(shAt - 2500, shAt), 'SEE WHO <span class="sh-accent">REPRESENTS YOU</span>',
-  'start-here: the banner headline went back to leading with team building');
+ok((HTML.match(/<a href="\/ballot"/g) || []).length >= 2,
+  'team builder: the bar no longer opens the ballot workspace at /ballot');
+// The strip it carried is gone, so its retirement hook must be guarded — a
+// location change on the homepage must not throw on the missing sync.
+has(VHL, "typeof window._myteamFindRepsSync === 'function'",
+  'team builder: the location sync calls the retired strip\'s sync unguarded, and the strip is gone');
+const BALLOT_DOC = read('ballot.html');
+has(BALLOT_DOC, 'ballot-workspace.js',
+  'team builder: /ballot no longer loads the workspace the homepage builder was moved into');
 
 // ═════════════════════════════════════════════════════════════════════════════
 // 4 · Driven: one resolver, and it never drops a level it could not resolve

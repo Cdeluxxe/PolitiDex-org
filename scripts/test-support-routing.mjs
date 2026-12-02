@@ -76,6 +76,11 @@ const stripHTML = (s) => s.replace(/<!--[\s\S]*?-->/g, " ");
 
 const INDEX = R("index.html");
 const INDEX_H = stripHTML(INDEX);
+// PHASE 2: Our Mission (and the donate card inside it) left the homepage for
+// /about. The homepage's money controls now spell the room's address with the
+// card's fragment, and the head script forwards a bare /#support-politidex.
+const ABOUT = R("about.html");
+const ABOUT_H = stripHTML(ABOUT);
 const ROUTE_JS = R("support-route.js");
 const ROUTE_CSS = stripCSS(R("support-route.css"));
 const JOURNEY_CSS = stripCSS(R("journey.css"));
@@ -91,6 +96,8 @@ const SHARE_TARGET = R("netlify/lib/share-target.ts");
 
 const HASH = "#support-politidex";
 const ID = "support-politidex";
+const ROOM_HASH = "/about" + HASH;
+const isDonateHref = (href) => href === HASH || href === "/" + HASH || href === ROOM_HASH;
 
 // ── The visible label of a control, with tags, glyphs and entities removed ──
 const label = (html) => String(html)
@@ -119,7 +126,7 @@ const hrefOf = (c) => {
 // A named region of the shell, by its opening marker and closing tag.
 function region(html, openMarker, closeTag) {
   const i = html.indexOf(openMarker);
-  must(i >= 0, `index.html no longer contains ${JSON.stringify(openMarker)}`);
+  must(i >= 0, `the document no longer contains ${JSON.stringify(openMarker)}`);
   const j = html.indexOf(closeTag, i);
   must(j > i, `no ${closeTag} after ${JSON.stringify(openMarker)}`);
   return html.slice(i, j);
@@ -316,7 +323,7 @@ const moneyIn = (html, what) => {
   const hits = moneyIn(html, what);
   hits.forEach((c) => {
     const href = hrefOf(c);
-    ok(href === HASH || href === "/" + HASH,
+    ok(isDonateHref(href),
       `${what}: ${JSON.stringify(c.label)} resolves to ${JSON.stringify(href)}, not the donate hash`);
     has(c.attrs, "data-pdx-support", `${what}: ${JSON.stringify(c.label)} carries no data-pdx-support declaration`);
   });
@@ -343,9 +350,21 @@ const VENMO_OK = /^(?:https:\/\/venmo\.com\/u\/PolitiDex|venmo:\/\/)/;
 const strays = controls(INDEX_H)
   .filter((c) => base.S.isMoneyLabel(c.label))
   .map((c) => ({ label: c.label, href: hrefOf(c) }))
-  .filter((c) => !(c.href === HASH || c.href === "/" + HASH || VENMO_OK.test(c.href)));
+  .filter((c) => !(isDonateHref(c.href) || VENMO_OK.test(c.href)));
 eq(strays.length, 0,
   `money-labelled controls resolve somewhere that is neither the donate card nor Venmo: ${JSON.stringify(strays)}`);
+// …and the same audit on /about, where the card itself now lives.
+const aboutStrays = controls(ABOUT_H)
+  .filter((c) => base.S.isMoneyLabel(c.label))
+  .map((c) => ({ label: c.label, href: hrefOf(c) }))
+  .filter((c) => !(isDonateHref(c.href) || VENMO_OK.test(c.href)));
+eq(aboutStrays.length, 0,
+  `about.html: money-labelled controls resolve somewhere that is neither the donate card nor Venmo: ${JSON.stringify(aboutStrays)}`);
+// The card is on /about, not the homepage, and an old /#support-politidex link
+// is forwarded there by the head script's MOVED table.
+lacks(INDEX_H, 'id="' + ID + '"', "the donate card is back on the homepage — it lives on /about");
+has(ABOUT_H, 'id="' + ID + '"', "about.html does not carry the donate card");
+has(INDEX, "'support-politidex': '" + ROOM_HASH + "'", "index.html's head script no longer forwards /#support-politidex to /about");
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("3 · the other products keep their own ids");
@@ -838,7 +857,7 @@ NEW_FILES.forEach(([name, src]) => {
 
 // THE SHIPPED CARD IS UNCHANGED. Universal link first, deep link second, one
 // handle, one QR, no processor, no number.
-const CARD = region(INDEX_H, 'id="' + ID + '"', "</section>");
+const CARD = region(ABOUT_H, 'id="' + ID + '"', "</section>");
 const uni = CARD.indexOf("https://venmo.com/u/PolitiDex");
 const deep = CARD.indexOf("venmo://");
 ok(uni >= 0, "the card no longer offers the Venmo universal link");
@@ -869,6 +888,9 @@ ok(INDEX.indexOf('src="/journey.js"') < INDEX.indexOf('src="/support-route.js"')
   "support-route.js loads before journey.js — the bar it tucks would not exist yet");
 has(INDEX, "<noscript><link rel=\"stylesheet\" href=\"/support-route.css\" /></noscript>",
   "support-route.css has no noscript fallback");
+// /about carries the card, so it loads the pair that parks it and tucks the trail.
+has(ABOUT, 'href="/support-route.css"', "about.html does not load support-route.css — the trail would cover the QR");
+has(ABOUT, '<script defer src="/support-route.js"></script>', "about.html does not load support-route.js");
 
 // ── Result ──────────────────────────────────────────────────────────────────
 console.log("");

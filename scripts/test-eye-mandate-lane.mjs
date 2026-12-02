@@ -417,7 +417,14 @@ section("8 · a mandate row opens the mandate section, not a new workshop");
   has(INDEX_SRC, "window._pdxMandateFocusReform = function", "the per-reform mandate opener is gone from index.html");
   has(INDEX_SRC, "window._pdxMandateFocus = function", "the per-issue mandate opener is gone from index.html");
   has(INDEX_SRC, "window._pdxMandateItems = MANDATE_ITEMS", "the mandate registry is no longer published");
-  has(INDEX_SRC, 'id="agenda"', "the Mandate section itself is gone from index.html");
+  // THE SECTION ITSELF LIVES IN ITS ROOM. index.html's #agenda door sat inside
+  // an unclosed <style> and never rendered, so Phase 2 deleted it; /mandate
+  // carries the section, the head script forwards #agenda there, and the arm's
+  // last-resort fallback must tolerate its absence on the front page.
+  no(INDEX_SRC, 'id="agenda"', "index.html carries an #agenda section again — the room owns it");
+  has(R("mandate.html"), 'id="agenda"', "the Mandate section itself is gone from mandate.html");
+  ok(/'agenda':\s*'\/mandate'/.test(INDEX_SRC), "an old #agenda fragment is not forwarded to /mandate");
+  has(arm, "if (ag && ag.scrollIntoView)", "the mandate row's fallback does not tolerate a page with no #agenda");
   // The lane reads the registry rather than keeping a copy of it.
   has(EYE_SRC, "window._pdxMandateItems", "the Eye stopped reading the one mandate registry");
   eq((EYE_SRC.match(/agenda-termlimits/g) || []).length, 0,

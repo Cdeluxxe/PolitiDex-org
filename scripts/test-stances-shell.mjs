@@ -316,9 +316,13 @@ const COPIES = [
   // vocabulary on `<script>` … `</script>` (19328–19448, 121 lines). The old
   // vocabulary pin still matched only because it opened on a blank line, which
   // matches anywhere; the run of substance starts on the tag.
-  { from: "index.html", src: INDEX, a: 19309, b: 19333, what: "the .pdxis-stance* pill rules" },
-  { from: "index.html", src: INDEX, a: 19352, b: 19472, what: "the PDXStance vocabulary" },
+  { from: "index.html", src: INDEX, a: 14229, b: 14253, what: "the .pdxis-stance* pill rules" },
+  { from: "index.html", src: INDEX, a: 14272, b: 14392, what: "the PDXStance vocabulary" },
 ];
+// A SIXTH MOVE, UPWARD BY 5094 LINES FOR BOTH. The Phase 2 front-door slim-down
+// sent the Voter Hub, Hot Topics, the Library, Dig Deeper, How it Works and the
+// methodology to their rooms, all above these two blocks. Both runs were located
+// verbatim again at their full 25 and 121 lines.
 // Both index.html ranges have now moved THREE TIMES, and the third ran the other
 // way. The Digital Library split took #digital-library out of index.html but left
 // a longer note where it stood and added a paragraph to the head forwarder, so
@@ -544,9 +548,12 @@ for (const n of ['class="pdx-score', "aria-label=\"score", "% aligned", "Directi
 // ═════════════════════════════════════════════════════════════════════════════
 section("7 · the homepage keeps one line and loses the shelf");
 
-// FIRST PAINT: ZERO STANCE-CARD GRID. The section id stays (deep links and the
-// perf styles read it) and the engine is gone with its body host.
-has(INDEX_BARE, 'id="stance-library"', "homepage: the section id survives for the deep links that point at it");
+// FIRST PAINT: ZERO STANCE-CARD GRID. The engine is gone with its body host.
+// The section itself went in the Phase 2 front-door slim-down (its door
+// duplicated the nav rows); the deep links that pointed at it are forwarded by
+// the head script's MOVED table instead of landing on an id.
+lacks(INDEX_BARE, 'id="stance-library"', "homepage: the one-line #stance-library door is back — the nav rows are the door now");
+has(INDEX, "'stance-library': '/stances'", "homepage: the deep links to #stance-library are no longer forwarded to /stances");
 for (const n of ['id="sl-body"', "sl-shell", 'id="all-spotlights"', "shub-grid", "shub-controls",
                  '<script defer src="/stance-library.js">', 'src="/spotlight-hub.js"',
                  'href="/stance-library.css"']) {

@@ -112,23 +112,14 @@ function check(S) {
   const out = [];
   const need = (c, m) => { if (!c) out.push(m); };
 
-  // Homepage card.
-  const gate = homeSlice(S.index);
-  const card = textOf(gate);
-  need(card.length > 120, "home: the card slice is too thin");
-  need(card.indexOf(SENT.home) >= 0, "home: the three room sentences are missing");
-  need(!BANNED_NEW.test(card), "home: the card carries a banned word");
-  // The membership line (v428) is the card's one other link; the door is still one anchor.
-  const MEMBER_P = /<p class="pdxvm-member" data-pdxvm-member="1"><a href="\/me#membership">Membership lifts the daily cap for verified residents\.<\/a><\/p>/;
-  need((gate.replace(MEMBER_P, "").match(/<a\b/g) || []).length === 1, "home: the card is not one anchor");
-  need(/<a class="pdxhv-door"[^>]*href="\/voice"/.test(gate), "home: the one anchor is not /voice");
-  need(/\.pdxhv-card\{[^}]*rgba\(245,200,66/.test(gate), "home: the gold edge is gone");
-  // In the body: after the title, before the door.
-  const titleAt = card.indexOf("The voice of your district.");
-  const doorAt = card.indexOf("Find your rooms");
-  const sAt = card.indexOf(SENT.home);
-  need(titleAt >= 0 && sAt > titleAt && doorAt > sAt, "home: the sentences are not in the body, between the title and the door");
-  need(card.split("not the internet").length === 2, "home: the card says \"not the internet\" more than once (a second pitch)");
+  // Homepage. PHASE 2 (homepage slim-down): the District Voice card was a
+  // duplicate of /voice's header and was deleted from the homepage, so the
+  // ROOM sentences are said on /voice and /me. What is held here is that the
+  // homepage does not grow the card — and a second, unmaintained copy of the
+  // pitch — back.
+  need(homeSlice(S.index) === "", "home: the deleted District Voice card (pdx:home-voice-gate) is back on the homepage");
+  need(!/class="pdxhv-(?:card|door|title)/.test(S.index), "home: the deleted District Voice card's markup is back on the homepage");
+  need(textOf(S.index).indexOf(SENT.home) < 0, "home: the room sentences are back on the homepage — /voice is the one place they are pitched");
 
   // /voice header, in the document and in the owner's copy.
   const sub = voiceSlice(S.voice);
@@ -207,7 +198,6 @@ section("4 · mutation: deleting any one sentence fails");
   const strip = (src, s) => src.split(s).join("");
   const voiceTwoLines = (src) => src.replace(/This room is\s+only the people who live in the seat\.\s*/g, "");
   const MUT = [
-    ["home", { ...TREE, index: strip(TREE.index, SENT.home) }],
     ["/voice document", { ...TREE, voice: voiceTwoLines(TREE.voice) }],
     ["board", { ...TREE, board: TREE.board.replace(/\s*\+\s*'This board is this seat’s room, and a flag for another seat does not open it\.'/, "") }],
     ["/me", { ...TREE, me: strip(TREE.me, " " + SENT.me) }],
@@ -222,15 +212,12 @@ section("4 · mutation: deleting any one sentence fails");
   // A "demand" slipped onto a surface is caught too.
   ok(check({ ...TREE, me: TREE.me.replace(SENT.me, SENT.me + " Demand a seat.") }).length > 0,
     "mutation: a demand on /me passed the checks");
-  // "premium" written onto the homepage card fails.
-  const premium = TREE.index.replace('<p class="pdxhv-title">The voice of your district.</p>',
-    '<p class="pdxhv-title">The voice of your district. Go premium.</p>');
-  must(premium !== TREE.index, "mutation premium: the card title could not be found");
-  ok(check({ ...TREE, index: premium }).length > 0, "mutation: \"premium\" on the homepage card passed the checks");
-  // The card's one anchor moved off /voice fails.
-  const moved = TREE.index.replace('data-pdxhv-standing="unplaced" href="/voice"', 'data-pdxhv-standing="unplaced" href="/me"');
-  must(moved !== TREE.index, "mutation anchor: the card door could not be found");
-  ok(check({ ...TREE, index: moved }).length > 0, "mutation: the card anchor off /voice passed the checks");
+  // The deleted homepage card put back (PHASE 2) fails.
+  const reCard = '<!-- pdx:home-voice-gate:begin --><div class="pdxhv-card"><p class="pdxhv-title">The voice of your district.</p>' +
+    `<p>${SENT.home}</p><a class="pdxhv-door" href="/voice">Find your rooms</a></div><!-- pdx:home-voice-gate:end -->`;
+  const back = TREE.index.replace("<footer", reCard + "<footer");
+  must(back !== TREE.index, "mutation home card: index.html has no <footer to put the card back before");
+  ok(check({ ...TREE, index: back }).length > 0, "mutation: the District Voice card back on the homepage passed the checks");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -247,9 +234,10 @@ section("5 · BOARD_ROUTES is the generator's plan and the homepage and /voice c
   const under100 = (k) => k < 20 ? ONES[k] : TENS[Math.floor(k / 10)] + (k % 10 ? "-" + ONES[k % 10] : "");
   const spell = (k) => k < 100 ? under100(k) : under100(Math.floor(k / 100)) + " hundred" + (k % 100 ? " " + under100(k % 100) : "");
   const word = spell(n);
-  const card = textOf(homeSlice(TREE.index));
-  ok(card.indexOf(`${word[0].toUpperCase() + word.slice(1)} seats have a board on file today.`) >= 0,
-    "the homepage coverage sentence counts BOARD_ROUTES.length");
+  // PHASE 2: the homepage card (and its coverage sentence) was deleted; /voice
+  // holds the one count, and the homepage must not carry a second one.
+  ok(textOf(TREE.index).indexOf("seats have a board on file today.") < 0,
+    "the homepage carries a coverage sentence again — /voice holds the one count");
   ok(R("voice.html").indexOf(`<p class="pdxvr-cover" data-pdxvr-cover="1">${word[0].toUpperCase() + word.slice(1)} seats have a board on file today.`) >= 0,
     "the /voice coverage sentence counts BOARD_ROUTES.length");
   ok(!/from\s*=\s*"\/district\/\*"/.test(R("netlify.toml")), "no /district/* splat");

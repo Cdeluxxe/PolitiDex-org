@@ -4,10 +4,10 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // What must stay true:
 //
-//   1. THE HOMEPAGE CARD AND /voice each carry one gold line, "Membership lifts
-//      the daily cap for verified residents.", linking to /me#membership —
-//      under the card's body and under the hallway's intro — and /me has that
-//      #membership anchor inside its membership block.
+//   1. /voice carries one gold line, "Membership lifts the daily cap for
+//      verified residents.", linking to /me#membership, under the hallway's
+//      intro (the homepage card that carried it too left in PHASE 2) — and /me
+//      has that #membership anchor inside its membership block.
 //   2. ON A BOARD, a signed-in reader GET /api/membership calls not a member
 //      sees one plain "Become a member" link to /me#membership, directly under
 //      the locked line. A member, a signed-out reader and a failed read see
@@ -50,15 +50,14 @@ const live = (html) => String(html).replace(/<!--[\s\S]*?-->/g, "");
 const text = (html) => String(html).replace(/<[^>]+>/g, " ");
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("1 · the homepage card and /voice name membership, and /me answers the link");
+section("1 · /voice names membership, the homepage card is gone, and /me answers the link");
 {
+  // PHASE 2: the homepage District Voice card was deleted as a duplicate of
+  // /voice, so the line went with it; /voice (below) is where it is named now,
+  // and the homepage must not carry an orphaned copy of it.
   const idx = live(R("index.html"));
-  const card = (/<div class="pdxhv-card">[\s\S]*?<\/div>/.exec(idx) || [""])[0];
-  ok(card.includes(LINK), "the homepage District Voice card carries the line, linked to /me#membership");
-  const body = card.indexOf('class="pdxhv-line"'), line = card.indexOf(LINK), door = card.indexOf('id="pdx-home-voice-door"');
-  ok(body >= 0 && line > body && door > line, "…directly under the card's body, above its door");
-  ok(/class="pdxvm-member"/.test(card) && /\.pdxvm-member a\{color:#f5c842;/.test(idx), "…in the card's own gold (#f5c842, the kicker's colour)");
-  eq(idx.split(LINE).length - 1, 1, "…once on the page");
+  ok(!/<div class="pdxhv-card">/.test(idx), "the deleted homepage District Voice card is back");
+  eq(idx.split(LINE).length - 1, 0, "the homepage carries the membership line with no card to hang it on");
 
   const voice = live(R("voice.html"));
   const sub = voice.indexOf('class="pdxvr-sub"'), vline = voice.indexOf(LINK), standing = voice.indexOf('id="pdx-voice-standing"');

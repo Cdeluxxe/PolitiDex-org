@@ -83,355 +83,30 @@ const stripComments = (s) => String(s)
 const textOf = (html) => String(html).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 
 // ═════════════════════════════════════════════════════════════════════════════
-// THE CARD, SLICED BY ITS OWN MARKERS
+section("1–4 · PHASE 2: the card left the homepage; /voice carries its words");
 // ═════════════════════════════════════════════════════════════════════════════
-// Bounded by comment markers rather than by a class, for the same reason the
-// hero's record strip is: a class is the thing most likely to be renamed out
-// from under a test, and a slice that silently widens to the rest of the hero
-// would sweep the two ranked doors' copy and pass for the wrong reason.
-const GATE = (() => {
-  const a = INDEX.indexOf("<!-- pdx:home-voice-gate:begin -->");
-  must(a > 0, "index.html carries no pdx:home-voice-gate:begin marker");
-  const b = INDEX.indexOf("<!-- pdx:home-voice-gate:end -->", a);
-  must(b > a, "the gate's end marker is missing or above its begin marker");
-  return INDEX.slice(a, b);
-})();
-must(GATE.length > 600, `the gate slice is too thin to test (${GATE.length} chars)`);
-
-// AND IT IS IN THE HERO, which is the placement the brief asked for: the hero
-// strip, under the record carousel and its record links — not a second nav row
-// and not a new section of its own.
+// The homepage was slimmed to a front door, and the District Voice card was
+// deleted as a duplicate of /voice (the nav rows below still name the room).
+// Sections 1–4 pinned that card's markup, copy, script and writes; with the
+// card gone the claim they leave behind is ABSENCE — no markers, no door, no
+// card class and no label script left on Home — and the count sentence the
+// card carried now lives on /voice itself, where section 6 counts it.
+const VOICE = R("voice.html");
 {
-  const heroAt = INDEX.indexOf('<section id="hero"');
-  must(heroAt > 0, "index.html no longer opens a #hero section");
-  const heroEnd = INDEX.indexOf("</section>", heroAt);
-  const gateAt = INDEX.indexOf("<!-- pdx:home-voice-gate:begin -->");
-  ok(gateAt > heroAt && gateAt < heroEnd,
-    "placement: the gate is not inside the hero section");
-  ok(gateAt > INDEX.indexOf('<div id="hero-showcase"'),
-    "placement: the gate sits above the record carousel it is supposed to follow");
-  // NO NESTED <section>. #hero is sliced to its FIRST closing tag by
-  // test-index-scripts.mjs and test-first-run.mjs, so a section opened here
-  // truncates the hero for both of them and takes .hero-stack-end out of range.
-  no(GATE, "<section", "placement: the gate opens a nested <section> inside #hero");
-  no(GATE, "</section>", "placement: the gate closes a section it did not open");
-  // AND IT IS ABOVE THE BOTTOM-SLACK HOOK, which must stay the last direct child.
-  ok(gateAt < INDEX.indexOf('class="hero-stack-end'),
-    "placement: the gate is filed below .hero-stack-end");
+  const MARKUP = stripComments(INDEX);
+  no(INDEX, "<!-- pdx:home-voice-gate:begin -->", "the deleted home voice gate is back on index.html");
+  no(INDEX, "<!-- pdx:home-voice-gate:end -->", "the deleted home voice gate is back on index.html");
+  no(MARKUP, "pdxhv-", "index.html still carries the deleted card's pdxhv- markup or rules");
+  no(MARKUP, 'id="pdx-home-voice-door"', "index.html still carries the deleted card's door");
+  no(MARKUP, "__pdxhvWrapped", "index.html still carries the deleted card's label script");
+  has(VOICE, '<main id="voice-room">', "/voice no longer carries its rooms");
 }
-
-// ═════════════════════════════════════════════════════════════════════════════
-section("1 · one anchor, and its address is /voice");
-// ═════════════════════════════════════════════════════════════════════════════
-
-// THE ONE OTHER LINK THE CARD MAY CARRY (v428): the membership line, exactly
-// this paragraph, pointing at /me#membership. It is set aside before the door
-// is counted, so the card is still one card with one door to /voice, and any
-// other anchor added to it still fails.
-const MEMBER_P = /<p class="pdxvm-member" data-pdxvm-member="1"><a href="\/me#membership">Membership lifts the daily cap for verified residents\.<\/a><\/p>/;
-eq((GATE.match(new RegExp(MEMBER_P.source, "g")) || []).length, 1, "the card carries the membership line exactly once");
-const DOORS_OF = (g) => String(g).replace(MEMBER_P, "");
-const ANCHORS = [...DOORS_OF(GATE).matchAll(/<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<\/a>/g)].map((m) => m[0]);
-eq(ANCHORS.length, 1, `the gate carries ${ANCHORS.length} anchors besides the membership line — it is one card with one door`);
-const DOOR = ANCHORS[0] || "";
-const DOOR_HREF = (/href="([^"]*)"/.exec(DOOR) || [, ""])[1];
-eq(DOOR_HREF, "/voice", "the door's href is not /voice");
-ok(/^<a\b/.test(DOOR), "the door is not an anchor element");
-// IT WORKS WITH JAVASCRIPT OFF AND IT MIDDLE-CLICKS. Both follow from the same
-// two facts: a real anchor, and a real address in the served markup.
-no(GATE, 'href="#"', "the gate carries a dead hash");
-no(GATE, "closeModal(", "the gate dismisses the page it is on instead of going somewhere");
-no(GATE, "<button", "the gate's door is a button, which cannot be opened in a tab or copied");
-no(GATE, "preventDefault", "the gate intercepts its own click, which breaks middle-click and JS-off");
-no(GATE, "onclick", "the gate hangs behaviour off a click handler");
-
-// ── THE TWO ADDRESSES IT MUST NOT NAME ──────────────────────────────────────
-// The finder: /voice's empty state already IS the finder door, with ?next=/voice
-// on it, so a card that points at the finder places a reader and abandons them.
-no(GATE, "#who-represents-me", "the gate points at the finder instead of /voice");
-no(GATE, "next=", "the gate composes its own return intent — that belongs to /voice's empty state");
-// One seat's board, and one seat's file.
-no(GATE, "/district/", "the gate points at one seat's board");
-no(GATE, "/d/ut-", "the gate points at one seat's file");
-no(GATE, "ut-sd-3", "the gate names the one seat that has a board");
-no(GATE, "Johnson", "the gate names the sitting member — the hub does that when the seat is the reader's");
-// AND THE HREF IS NEVER REWRITTEN. Two possible labels, one address, forever.
-const GATE_CODE = stripComments(GATE);
-for (const bad of ["setAttribute('href'", 'setAttribute("href"', ".href =", ".href="]) {
-  no(GATE_CODE, bad, `the gate rewrites its own destination (${bad})`);
-}
-
-// ═════════════════════════════════════════════════════════════════════════════
-section("2 · the locked copy, and nothing the lane does not say");
-// ═════════════════════════════════════════════════════════════════════════════
-
-const EYEBROW = "District Voice";
-const TITLE = "The voice of your district.";
-// Since v308 the body is the three room sentences shared with /voice and /me
-// (scripts/test-voice-exclusivity-copy.mjs pins all three surfaces).
-const LINE = "This room is only the people who live in the seat. " +
-  "Neighbors read the same record and speak to that seat, not the internet. " +
-  "Anyone can read. Only a verified resident of that seat gets a voice that counts.";
-const UNPLACED = "Find your rooms";
-const PLACED = "See your rooms";
-// The count in this sentence is pinned to BOARD_ROUTES in section 6, not here:
-// this line is the SHAPE of the sentence, and that block is the arithmetic.
+// THE COUNT SENTENCE, sliced from /voice's own coverage paragraph.
+const COVER = (/<p class="pdxvr-cover" data-pdxvr-cover="1">[\s\S]*?<\/p>/.exec(VOICE) || [""])[0];
+must(COVER.length > 40, "voice.html no longer carries its pdxvr-cover coverage sentence");
+const CARD_TEXT = textOf(COVER);
 const NOTE = "Twenty-five hundred eighteen seats have a board on file today. Every other seat says the room is not open.";
-
-// The visible copy, with the comments, the style block and the script stripped
-// the way a reader sees it.
-const CARD_TEXT = textOf(
-  stripComments(GATE)
-    .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
-);
-must(CARD_TEXT.length > 120, `the card's reader-visible copy is too thin to sweep (${CARD_TEXT.length} chars)`);
-
-has(CARD_TEXT, EYEBROW, "copy: the eyebrow is not on the card");
-has(CARD_TEXT, LINE, "copy: the locked line is not on the card, verbatim");
-has(CARD_TEXT, TITLE, "copy: the title-scale line is not on the card, verbatim");
-// THE ORDER IS THE CARD: eyebrow, title, body, door, count.
-{
-  const at = [EYEBROW, TITLE, LINE, UNPLACED, NOTE].map((t) => CARD_TEXT.indexOf(t));
-  ok(at.every((n, i) => n >= 0 && (i === 0 || n > at[i - 1])),
-    `copy: the card does not read eyebrow → title → body → door → count (${JSON.stringify(at)})`);
-}
-// FEATURED, NOT FOOTNOTED. The title has its own class, and the card carries the
-// palette's gold on its border rather than the old hairline.
-has(GATE, 'class="pdxhv-title"', "visual: the title-scale line has no title class of its own");
-ok(/\.pdxhv-card\{[^}]*border:[^;}]*rgba\(245,200,66/.test(GATE),
-  "visual: the card's border is not the palette gold");
-ok(!/@keyframes|animation\s*:/.test(GATE), "visual: the card animates, which fights the record carousel");
-// NOT A SECOND HERO, AND NO VIDEO.
-for (const wall of ["<h1", "<video", "<iframe"]) no(GATE, wall, `visual: the card carries ${wall}`);
-has(CARD_TEXT, UNPLACED, "copy: the served label is not the no-location one");
-has(CARD_TEXT, NOTE, "copy: the one true sentence about the allow-list is not on the card");
-// AND THE OPTIONAL LINE IS STILL TRUE. It counts the seats that have a board;
-// the table that decides that is district-voice.js's, and section 6 below reads
-// it and re-derives this sentence's number from the rows rather than trusting
-// the string above.
-
-// THE SWEEP COVERS THE STRINGS THE SCRIPT COULD REACH FOR TOO, not just the
-// markup — a label composed in code is copy a reader sees.
-const SWEEP = [CARD_TEXT, UNPLACED, PLACED, GATE_CODE].join("  ·  ");
-
-// "YET" IS THE WHOLE BAN on the absence of a board: a seat with no board is not
-// a seat waiting for one. We have not built that room and we have not promised
-// to, and "yet" prints a roadmap as a status.
-ok(!/\byet\b/i.test(SWEEP),
-  `copy: "yet" reaches a reader — ${(/[^·]*\byet\b[^·]*/i.exec(SWEEP) || [""])[0].trim()}`);
-for (const phrase of ["coming soon", "Coming Soon"]) {
-  no(SWEEP, phrase, `copy: "${phrase}" is on the card`);
-}
-
-// NO EQUITY VOCABULARY. This is a card about who represents somebody. A share, a
-// unit, a due or a Reg CF disclosure on it would be a different product wearing
-// this one's URL, and the words are banned before the feature can arrive.
-for (const re of [/\bshares?\b/i, /\bstocks?\b/i, /\bunits?\b/i, /\bdues\b/i, /reg\s*cf/i,
-  /\bequity\b/i, /\bfreeze\b/i, /\b20\s*%/, /\b15\s*%/, /\bearn\b/i, /\binvestors?\b/i,
-  /\bowners?\b/i, /\bcap\s*table\b/i, /\bdividend/i, /\bvaluation\b/i]) {
-  ok(!re.test(SWEEP),
-    `copy: ${re} matches the card — "${(new RegExp("[^·]*" + re.source + "[^·]*", "i").exec(SWEEP) || [""])[0].trim()}"`);
-}
-
-// THE BRIEF'S OWN BANS, read case-insensitively against everything a reader or
-// the card's code could reach: no stock, no share, no "earn a", no Form C, no
-// premium, no "post now", and "demand" is not a word for a post that lands.
-{
-  const LOW = SWEEP.toLowerCase();
-  for (const bad of ["stock", "share", "earn a", "form c", "premium", "post now", "demand"]) {
-    ok(LOW.indexOf(bad) < 0, `copy: banned string "${bad}" reaches the card`);
-  }
-}
-
-// NO MAP, NO COMPOSER, NO COUNTS. The card is three sentences and one anchor; it
-// is not a thin copy of the surfaces behind it.
-for (const wall of ["Carto", "carto", "Leaflet", "leaflet", "mapbox", "Veriff", "veriff",
-  "<textarea", "<form", "<table", "<input", "<canvas", "<svg", "<img"]) {
-  no(GATE, wall, `the card reaches for ${wall}`);
-}
-// And no number of any kind on the card face: a seeded count is a claim about a
-// room this card has not read.
-ok(!/\d/.test(CARD_TEXT.replace(EYEBROW, "")),
-  `the card face prints a figure — "${CARD_TEXT}"`);
-
-// ═════════════════════════════════════════════════════════════════════════════
-section("3 · the rendered card: two labels, one address, no resolver");
-// ═════════════════════════════════════════════════════════════════════════════
-
-// THE CARD'S OWN SCRIPT, LIFTED OUT OF THE DOCUMENT AND RUN FOR REAL. Not a
-// stub of it: the thing index.html ships, against a stub of the two globals it
-// is allowed to read.
-const GATE_JS = (() => {
-  const m = /<script>([\s\S]*?)<\/script>/.exec(GATE);
-  must(!!m, "the gate no longer carries an inline script this suite can lift");
-  return m[1];
-})();
-must(GATE_JS.indexOf("_hasUserLocation") > 0, "the lifted script does not read the standing flag");
-
-function boot(opts) {
-  const o = opts || {};
-  const win = makeSandbox();
-  const writes = [];
-  const calls = [];
-  const el = {
-    id: "pdx-home-voice-door",
-    textContent: UNPLACED,
-    _a: { href: "/voice", "data-pdxhv-standing": "unplaced" },
-    setAttribute(k, v) { this._a[k] = String(v); },
-    getAttribute(k) { return Object.prototype.hasOwnProperty.call(this._a, k) ? this._a[k] : null; },
-  };
-  const listeners = {};
-  win.document = Object.assign({}, win.document, {
-    readyState: o.readyState || "complete",
-    getElementById: (id) => (id === "pdx-home-voice-door" ? el : null),
-    addEventListener(t, f) { (listeners["doc:" + t] = listeners["doc:" + t] || []).push(f); },
-  });
-  win.addEventListener = (t, f) => { (listeners[t] = listeners[t] || []).push(f); };
-  win.localStorage = {
-    getItem: (k) => { calls.push(["read", k]); return null; },
-    setItem: (k, v) => writes.push(["local", k]),
-    removeItem: (k) => writes.push(["local-rm", k]),
-  };
-  win.sessionStorage = {
-    getItem: (k) => { calls.push(["read", k]); return null; },
-    setItem: (k, v) => writes.push(["session", k]),
-    removeItem: (k) => writes.push(["session-rm", k]),
-  };
-  win._hasUserLocation = !!o.placed;
-  // THE TRIPWIRE. If anything in the card asks the resolver, this records it and
-  // the assertion below fails — which is the whole point of the section.
-  win.pdxRepsForMe = () => { calls.push(["pdxRepsForMe"]); return { located: false, levels: [] }; };
-  let mapRefreshes = 0;
-  if (o.withHook) win._pdxRefreshMapIndicators = () => { mapRefreshes++; };
-  win.window = win;
-  vm.runInContext(GATE_JS, vm.createContext(win), { filename: "index.html#home-voice-gate" });
-  return {
-    win, el, writes, calls,
-    refreshes: () => mapRefreshes,
-    fire(t) { for (const f of (listeners[t] || [])) f({ type: t }); },
-    fireDoc(t) { for (const f of (listeners["doc:" + t] || [])) f({ type: t }); },
-  };
-}
-
-// NO LOCATION → THE VERB IS "FIND", and it is the served label unchanged.
-{
-  const h = boot({ placed: false });
-  eq(h.el.textContent, UNPLACED, "unplaced: the label is not the no-location one");
-  eq(h.el.getAttribute("href"), "/voice", "unplaced: the href moved");
-  eq(h.el.getAttribute("data-pdxhv-standing"), "unplaced", "unplaced: the standing attribute is wrong");
-}
-// A LOCATION ON FILE → ONLY THE VERB CHANGES.
-{
-  const h = boot({ placed: true });
-  eq(h.el.textContent, PLACED, "placed: the label did not change to the located one");
-  eq(h.el.getAttribute("href"), "/voice", "placed: the href moved — it is /voice at every standing");
-  eq(h.el.getAttribute("data-pdxhv-standing"), "placed", "placed: the standing attribute is wrong");
-}
-// AND THE RESOLVER IS NEVER ASKED, in either standing. Resolving five seats to
-// preview them is how the fat resolver gets pulled onto index.html's critical
-// path, and the label has two possible values.
-for (const placed of [false, true]) {
-  const h = boot({ placed });
-  ok(!h.calls.some((c) => c[0] === "pdxRepsForMe"),
-    `resolver: pdxRepsForMe() was called on the homepage (placed=${placed})`);
-  // NO STORE READ EITHER. The standing is one boolean published by the module
-  // that owns the record; parsing the record here would be a second answer.
-  eq(h.calls.filter((c) => c[0] === "read").length, 0,
-    `resolver: the card read a store directly (placed=${placed}) — ${JSON.stringify(h.calls)}`);
-}
-// NO SEAT NAMES, NO SEAT COUNT, NO BOARD LOOKUP. The card does not know or ask.
-for (const name of ["pdxRepsForMe", "seatsForMe", "boardPath", "PDXVoice", "BOARD_ROUTES",
-  "PDXReturn", "levels"]) {
-  no(GATE_CODE, name, `the card's code names ${name}`);
-}
-
-// THE RE-SYNC, AND IT IS ONE GUARDED WRAP. A reader who sets a location in the
-// hub below sees the verb change without a reload, and the wrap is idempotent.
-{
-  const h = boot({ placed: false, withHook: true });
-  eq(h.el.textContent, UNPLACED, "re-sync: the first paint is wrong");
-  ok(h.win._pdxRefreshMapIndicators.__pdxhvWrapped === true,
-    "re-sync: the location fan-out hook was not wrapped");
-  h.win._hasUserLocation = true;
-  h.win._pdxRefreshMapIndicators();
-  eq(h.el.textContent, PLACED, "re-sync: a location saved after boot did not change the verb");
-  eq(h.refreshes(), 1, "re-sync: the wrap did not call through to the original");
-  // AND IT CANNOT DOUBLE-WRAP. Running the block twice is what a duplicated
-  // inline script does, and a second wrap is a second call-through per save.
-  vm.runInContext(GATE_JS, vm.createContext(h.win), { filename: "index.html#home-voice-gate(2)" });
-  h.win._pdxRefreshMapIndicators();
-  eq(h.refreshes(), 2, "re-sync: the guard let the hook be wrapped twice");
-}
-// AND WITH NO HOOK AT ALL the label still stands and the door still opens.
-{
-  const h = boot({ placed: true, withHook: false });
-  eq(h.el.textContent, PLACED, "degraded: the label is wrong with the location module absent");
-  eq(h.el.getAttribute("href"), "/voice", "degraded: the href moved");
-}
-// A BACK-FORWARD RESTORE RE-READS THE STANDING rather than repainting a stale verb.
-{
-  const h = boot({ placed: false, withHook: true });
-  h.win._hasUserLocation = true;
-  h.fire("pageshow");
-  eq(h.el.textContent, PLACED, "bfcache: pageshow did not re-read the standing");
-}
-// A MISSING ELEMENT IS A NO-OP, NOT A THROW. The card is in the document, but a
-// reader-mode extension or a failed parse is not this script's business.
-{
-  const win = makeSandbox();
-  win.window = win;
-  win.document = Object.assign({}, win.document, { readyState: "complete", getElementById: () => null });
-  win.addEventListener = () => {};
-  let threw = null;
-  try { vm.runInContext(GATE_JS, vm.createContext(win), { filename: "index.html#home-voice-gate(bare)" }); }
-  catch (e) { threw = e; }
-  ok(!threw, `degraded: the card throws with its anchor absent (${threw && threw.message})`);
-}
-
-// ═════════════════════════════════════════════════════════════════════════════
-section("4 · the card writes nothing");
-// ═════════════════════════════════════════════════════════════════════════════
-
-// TWICE: by source sweep, and by booting the thing against a storage stub that
-// records every write. A label swap that touches a store is a store with two
-// owners, and the one that loses is the reader's saved address.
-for (const key of ["politidex_voter_location", "pdx_voter_location", "politidex_my_team",
-  "pdx_my_stances_v1", "pdx_your_file_v1", "pdx_team", "pdx_district", "voterLocation",
-  "localStorage", "sessionStorage", "cookie", "indexedDB", "fetch("]) {
-  no(GATE_CODE, key, `the card's code names ${key}`);
-}
-for (const placed of [false, true]) {
-  const h = boot({ placed, withHook: true });
-  h.win._pdxRefreshMapIndicators();
-  h.fire("pageshow");
-  eq(h.writes.length, 0,
-    `storage: the card wrote to storage (placed=${placed}) — ${JSON.stringify(h.writes)}`);
-  eq(h.win.document.cookie, "", `storage: the card set a cookie (placed=${placed})`);
-}
-
-// AND IT ADDS NOTHING TO THE CRITICAL PATH. No script tag, no stylesheet link,
-// no font, no preload: the card is markup, one inline rule block and one inline
-// function, and index.html's script manifest is exactly what it was.
-no(GATE, "<script src", "the card loads a module");
-no(GATE, "<script defer", "the card registers a deferred module");
-no(GATE, "<link", "the card links a sheet");
-ok(/<style>/.test(GATE), "the card's own rules are not inline, which is where a one-card sheet belongs");
-// THE PREFIX IS THE CARD'S ALONE. A sheet that silently restyles another
-// module's surface is the bug a checked prefix prevents.
-{
-  const others = ["voice.html", "district-voice.css", "app.css", "app-2.css", "me-desk.css",
-    "shell-chrome.css", "district-room.css", "record-card.css"];
-  for (const f of others) {
-    let src = "";
-    try { src = R(f); } catch (e) { src = ""; }
-    if (!src) continue;
-    no(src, "pdxhv-", `prefix: ${f} already defines or references pdxhv-`);
-  }
-  // And it is not the board's prefix, nor the hub's.
-  no(GATE, "pdxvr-", "the card wears /voice's hallway prefix");
-  no(GATE, "pdxv-", "the card wears the board's prefix");
-}
+has(CARD_TEXT, NOTE, "copy: /voice's coverage sentence is not the one true sentence about the allow-list");
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("5 · the nav rows did not move");
@@ -448,9 +123,13 @@ const PROSE_FREE = stripComments(INDEX);
 {
   const rows = [...PROSE_FREE.matchAll(/<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?District Voice(?:(?!<\/a>)[\s\S])*?<\/a>/g)]
     .map((m) => m[0]);
-  eq(rows.length, 2,
-    `index.html carries ${rows.length} "District Voice" anchors — the desktop menu and the mobile sheet are two, ` +
-    "and the hero card's own eyebrow is deliberately not one of them");
+  // PHASE 2: the front door's destinations grid (#pdx-home-destinations) names
+  // every room once, District Voice included — one tile, not a card.
+  eq(rows.filter((r) => /^<a class="pdxdest"/.test(r)).length, 1,
+    "index.html's destinations grid does not carry exactly one District Voice tile");
+  eq(rows.length, 3,
+    `index.html carries ${rows.length} "District Voice" anchors — the desktop menu, the mobile sheet and the ` +
+    "destinations tile are three, and the homepage carries no District Voice card (PHASE 2)");
   for (const row of rows) {
     const href = (/href="([^"]*)"/.exec(row) || [, ""])[1];
     eq(href, "/voice", `nav: a District Voice row points at ${JSON.stringify(href)}`);
@@ -531,7 +210,7 @@ section("6 · the allow-listed boards, and the person-file control is untouched"
   const seatWord = rows.length === 0 ? spelled : spelled[0].toUpperCase() + spelled.slice(1);
   const verb = rows.length === 1 ? "seat has" : "seats have";
   has(CARD_TEXT, `${seatWord} ${verb} a board on file today`,
-    `copy: the card's allow-list sentence does not count the ${rows.length} rows BOARD_ROUTES actually holds`);
+    `copy: /voice's allow-list sentence does not count the ${rows.length} rows BOARD_ROUTES actually holds`);
   eq(typeof V.COPY, "object", "the owner no longer publishes its COPY block");
   has(String(V.COPY.boardWhy || ""), "this room is not open",
     "copy: the card promises a sentence the hub does not print");
@@ -562,11 +241,7 @@ section("6 · the allow-listed boards, and the person-file control is untouched"
 section("7 · the money lane and the FD tables are unchanged");
 // ═════════════════════════════════════════════════════════════════════════════
 
-// NOT UNUSED — UNREACHABLE. No identifier in the card names any of these.
-for (const wall of ["PDXFinance", "PDXFinanceLane", "WEALTH_DATA", "PDX_FD_DOCUMENTS",
-  "PDX_FD_DISCLOSURES", "FTM_FUNDING", "_pdxFundingSection", "letterheadChipMount"]) {
-  no(GATE, wall, `the card names ${wall}`);
-}
+// (The card these walls were swept against left the homepage in PHASE 2.)
 // THE FD TABLES, PINNED BY ROW COUNT, so a backfill smuggled in beside this pass
 // fails here. Lifted to its terminating semicolon and evaluated as DATA, so no
 // money code is booted by the test that asserts the money code was not touched.
@@ -589,70 +264,9 @@ for (const wall of ["PDXFinance", "PDXFinanceLane", "WEALTH_DATA", "PDX_FD_DOCUM
   eq(Object.keys(dis).length, 0, "the FD disclosure table is no longer empty");
 }
 
-// ═════════════════════════════════════════════════════════════════════════════
-section("8 · the record engines are byte-identical with the card booted");
-// ═════════════════════════════════════════════════════════════════════════════
-
-{
-  const FILES = [
-    "cmp-data.js", "formal-index.js", "politician-stances-core.js", "politician-stances-ext.js",
-    "state-senate-stances.js", "stance-helpers.js", "alignment-tool.js",
-    "acct-spotlight-data.js", "say-vs-do.js", "exec-action-data.js", "exec-record.js",
-    "exec-record-ui.js", "consistency.js", "voting-record.js", "word-action.js",
-    "publication-floor.js", "profile-spine.js", "profiles-full.js",
-  ];
-  const SRC = FILES.map((f) => [f, R(f)]);
-
-  const snapshot = (runCard) => {
-    const win = makeSandbox();
-    const ctx = vm.createContext(win);
-    win.Date = Date;
-    for (const [f, src] of SRC) vm.runInContext(src, ctx, { filename: f });
-    win.PROFILES = win.CMP_DATA;
-
-    let painted = 0;
-    if (runCard) {
-      const el = {
-        textContent: UNPLACED, _a: { href: "/voice" },
-        setAttribute(k, v) { this._a[k] = String(v); },
-        getAttribute(k) { return this._a[k] || null; },
-      };
-      win.document.getElementById = (id) => (id === "pdx-home-voice-door" ? el : null);
-      win._hasUserLocation = true;
-      vm.runInContext(GATE_JS, ctx, { filename: "index.html#home-voice-gate" });
-      painted += el.textContent === PLACED ? 1 : 0;
-      painted += el.getAttribute("href") === "/voice" ? 1 : 0;
-    }
-
-    // THE SUBJECT IS THE MEMBER WHOSE SEAT THE ONE BOARD IS IN, plus a deep
-    // federal record, because a leak could land on either.
-    const out = [];
-    for (const pid of ["john_johnson", "chew"]) {
-      const wa = win.PDXWordAction.read(pid, win.CMP_DATA[pid]);
-      out.push(["dm", pid, wa && wa.pct, wa && wa.token, wa && wa.verdict && wa.verdict.key,
-        wa && wa.publishable, JSON.stringify((wa && wa.counts) || null),
-        JSON.stringify((wa && wa.tiers) || null), JSON.stringify((wa && wa.coverage) || null)].join("|"));
-      const rows = (win.PDXConsistency.formalPatternIndex.rows(pid) || []).map((r) =>
-        [r.key, r.tier, r.token, r.n, r.adv, r.opp, r.confidence].join(":"));
-      out.push(["tiers", pid, rows.length, win.PDXConsistency.formalPatternIndex.count(pid), rows.join(",")].join("|"));
-      const fl = win.PDXPublicationFloor.read(pid);
-      out.push(["floor", pid, fl.publishable, fl.cited, fl.promises, fl.formal, (fl.reasons || []).join(";")].join("|"));
-      out.push(["formal", pid, win.PDXFormalIndex.acts(pid), win.PDXFormalIndex.measures(pid),
-        JSON.stringify(win.PDXFormalIndex.emptyNote(pid))].join("|"));
-    }
-    return { snap: out.join("\n"), painted };
-  };
-
-  const off = snapshot(false);
-  const on = snapshot(true);
-  ok(off.snap.length > 300, `twin boot: the record snapshot has something in it (${off.snap.length} chars)`);
-  eq(on.painted, 2, "twin boot: the card did not actually paint in the rendering boot");
-  eq(off.painted, 0, "twin boot: the other boot painted something");
-  eq(on.snap, off.snap,
-    "twin boot: Direction Match, the formal pattern index, the publication floor and the formal index are not " +
-    "byte-identical with the homepage card booted and without it");
-  console.log(`   twin boot · john_johnson + chew · ${off.snap.length}-char snapshot identical either way`);
-}
+// (Section 8 booted the homepage card beside the record engines to prove it
+// left them byte-identical. The card left the homepage in PHASE 2, so there is
+// nothing left on Home to boot beside them.)
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("9 · one version bump, and the entry says what it cost");
@@ -729,30 +343,10 @@ section("10 · mutations: the fences above actually bite");
     : under100(Math.floor(n / 100)) + " hundred" + (n % 100 ? " " + under100(n % 100) : "");
   const spellCap = (n) => { const w = spellLow(n); return w[0].toUpperCase() + w.slice(1); };
   must(N >= 20 && N < 9999, `BOARD_ROUTES holds ${N} rows; the mutation speller covers 20–9998`);
-  const countOk = (gate) => {
-    const text = textOf(stripComments(gate).replace(/<script\b[\s\S]*?<\/script>/gi, " ")
-      .replace(/<style\b[\s\S]*?<\/style>/gi, " "));
-    return text.indexOf(`${spellCap(N)} seats have a board on file today`) >= 0;
-  };
-  const hrefOk = (gate) => {
-    const as = [...DOORS_OF(gate).matchAll(/<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<\/a>/g)].map((m) => m[0]);
-    return as.length === 1 && (/href="([^"]*)"/.exec(as[0]) || [, ""])[1] === "/voice" &&
-      gate.indexOf("#who-represents-me") < 0;
-  };
-  ok(countOk(GATE), "mutation: the real card fails its own count check");
-  ok(hrefOk(GATE), "mutation: the real card fails its own href check");
-  const toRoot = GATE.replace('href="/voice"', 'href="/"');
-  ok(toRoot !== GATE && !hrefOk(toRoot), "mutation: a door pointed at / passes the href check");
-  const toFinder = GATE.replace('href="/voice"', 'href="/#who-represents-me"');
-  ok(toFinder !== GATE && !hrefOk(toFinder), "mutation: a door pointed at the finder passes the href check");
-  const plusOne = GATE.replace(`${spellCap(N)} seats`, `${spellCap(N + 1)} seats`);
-  ok(plusOne !== GATE && !countOk(plusOne), `mutation: an invented seat (${spellCap(N + 1)}) passes the count check`);
-  // AT EVERY STANDING the booted door still reads /voice (section 3 boots both);
-  // here the served markup is re-checked for each label the script can paint.
-  for (const label of [UNPLACED, PLACED]) {
-    const painted = GATE.replace(`>${UNPLACED}</a>`, `>${label}</a>`);
-    ok(hrefOk(painted), `mutation: the "${label}" standing does not open /voice`);
-  }
+  const countOk = (cover) => textOf(cover).indexOf(`${spellCap(N)} seats have a board on file today`) >= 0;
+  ok(countOk(COVER), "mutation: /voice's real sentence fails its own count check");
+  const plusOne = COVER.replace(`${spellCap(N)} seats`, `${spellCap(N + 1)} seats`);
+  ok(plusOne !== COVER && !countOk(plusOne), `mutation: an invented seat (${spellCap(N + 1)}) passes the count check`);
 }
 
 report();

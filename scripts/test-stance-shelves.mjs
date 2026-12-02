@@ -40,7 +40,7 @@
      · CACHE_VERSION moved, so a warm device does not hold the old shell.
 
    Sections:
-     1 · #hot-topics keeps its links and loses the ballot button
+     1 · #hot-topics is gone, and forwarded to /stances
      2 · the homepage stops loading a second profile
      3 · the retired blocks are one line each, pointing at their address
      4 · index.html did not grow
@@ -81,35 +81,26 @@ const LIBCSS = read('stance-library.css');
 const count = (hay, re) => (String(hay).match(re) || []).length;
 
 // ═════════════════════════════════════════════════════════════════════════════
-section('1 · #hot-topics keeps its links and loses the ballot button');
+section('1 · #hot-topics is gone, and forwarded to /stances');
 // ═════════════════════════════════════════════════════════════════════════════
-// The section is sliced off the real file rather than searched for globally:
-// "Add to ballot" is a legitimate string in the ballot wall, the compare hub and
-// the profile modal, and a test that forbids it everywhere forbids the feature.
-const HT_START = INDEX.indexOf('<section id="hot-topics"');
-must(HT_START >= 0, '#hot-topics is gone from index.html — sections 1 has nothing to read');
-const HT_END = INDEX.indexOf('\n  </section>', HT_START);
-must(HT_END > HT_START, '#hot-topics has no closing tag at its own indentation — the slice is unbounded');
-const HOT = INDEX.slice(HT_START, HT_END);
-must(HOT.indexOf('This Cycle in Utah') >= 0, 'the "This Cycle in Utah" cards are not inside the #hot-topics slice');
-must(HOT.length < 200 * 1024, `the #hot-topics slice ran to ${HOT.length} bytes — it swallowed the page`);
-
-lacks(HOT, 'Add to ballot', '#hot-topics: the ballot verb belongs to /ballot, not to a topic card');
-lacks(HOT, 'mypolToggleAnimated', '#hot-topics: no card may toggle a ballot pick from the homepage');
-ok(!/Add\s+to\s+ballot/i.test(HOT), '#hot-topics: no spaced or cased variant of the ballot button survived');
-ok(!/<button[^>]*class="ht-topic-btn/.test(HOT),
-  '#hot-topics: every topic action is a link to an address now, not a button that mutates state');
-
-// The three cards keep the destinations the brief said to keep.
-const htActions = HOT.match(/<a class="ht-topic-btn[^"]*" href="([^"]+)"[^>]*>([^<]*)</g) || [];
-must(htActions.length >= 4, `only ${htActions.length} topic links left in #hot-topics — the cards were gutted, not trimmed`);
-has(HOT, 'href="#voter-hub">⚡ View Candidates', '#hot-topics: the data-center card still opens the field');
-has(HOT, 'href="#voter-hub">🏔️ View Candidates', '#hot-topics: the public-lands card still opens the field');
-has(HOT, 'href="/ballot">⭐ Work My Ballot', '#hot-topics: the 2026 card still hands off to /ballot');
-has(HOT, 'href="#key-dates">📅 Key Dates', '#hot-topics: the 2026 card still links the calendar');
-const htHrefs = [...HOT.matchAll(/class="ht-topic-btn[^"]*" href="([^"]+)"/g)].map((m) => m[1]);
-ok(htHrefs.length > 0 && htHrefs.every((h) => h === '/ballot' || h.startsWith('#') || h.startsWith('/issue/')),
-  `#hot-topics: a topic action points somewhere new (${htHrefs.join(', ')}) — these go to /ballot or an issue, nowhere invented`);
+// THE CARDS ARE GONE, NOT TRIMMED. The front-door slim-down deleted #hot-topics
+// as a duplicate of /stances, which owns the issue shelves; the old fragment is
+// forwarded there. So the ballot button cannot come back on a topic card here,
+// and what is asserted is that the band, its cards and its buttons stay off the
+// homepage. Checked on markup with comments stripped, because the note left in
+// its place may name the section it explains. "Add to ballot" itself is still a
+// legitimate string in the profile modal and the compare hub, so it is not
+// forbidden page-wide.
+{
+  // Inline scripts are set aside too: they are a later phase, and one fallback
+  // string still borrows the card's button class for a link to /stances.
+  const TAGS = INDEX.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<script\b[\s\S]*?<\/script>/g, ' ');
+  lacks(TAGS, '<section id="hot-topics"', '#hot-topics: the band is back on the homepage — it moved to /stances');
+  lacks(TAGS, 'ht-topic-btn', '#hot-topics: a topic card action is back on the homepage');
+  lacks(TAGS, 'This Cycle in Utah', '#hot-topics: the "This Cycle in Utah" cards are back on the homepage');
+  lacks(TAGS, 'href="#hot-topics"', '#hot-topics: a nav row still points at the retired band');
+  has(INDEX, "'hot-topics': '/stances'", '#hot-topics: the old fragment is not forwarded to /stances');
+}
 
 // ═════════════════════════════════════════════════════════════════════════════
 section('2 · the homepage stops loading a second profile');
@@ -164,28 +155,16 @@ has(INDEX, "'my-views': '/my-stances'", '#my-views: the showcase fragment is not
 // leaving prose rather than a blank line.
 has(INDEX, 'MY STANCES', '#my-stances: the homepage does not record where the section went');
 
-const SL_START = INDEX.indexOf('<section id="stance-library"');
-must(SL_START >= 0, '#stance-library is gone from the homepage — the module has no mount');
-const SL = INDEX.slice(SL_START, INDEX.indexOf('</section>', SL_START));
-has(SL, 'Browse issues', '#stance-library: the line says what the tool does');
-// THE LINE IS A DOOR TO ANOTHER DOCUMENT NOW, NOT A MOUNT. When this section was
-// trimmed to one line it still hosted the module: #sl-body was here and
-// PDXStanceLibrary rendered into it. The seventh split moved the shelf to its own
-// address, so the homepage ships neither the body host nor the engine — which is
-// the whole saving — and the line is a real anchor instead of a call.
-has(SL, 'href="/stances"', '#stance-library: the line is a real anchor to the room that owns the shelf');
-lacks(SL, 'PDXStanceLibrary', '#stance-library: no engine call — the module is not on this document');
-lacks(SL, 'id="sl-body"', '#stance-library: no body host either, or a cached engine would paint into it');
-lacks(SL, 'sl-eyebrow', '#stance-library: the marketing eyebrow is gone');
-lacks(SL, 'sl-lede', '#stance-library: the three-line lede is gone');
-lacks(SL, 'Loading issue data', '#stance-library: the static loading line is gone — the module paints its own');
-// Measured on the MARKUP, not on the self-contained stylesheet beside it:
-// stance-library.css left with the grid it dressed, so the door's own five rules
-// are inline here and they are cheaper than the 6 KB file they replaced.
-const SL_MARKUP = SL.replace(/<style[\s\S]*?<\/style>/g, '');
-ok(SL_MARKUP.length < 900,
-  `#stance-library's markup on the homepage is ${SL_MARKUP.length} bytes — it is supposed to be one line`);
-ok(count(SL, /<h2/g) === 1, '#stance-library: one heading in the door, not a stacked billboard');
+// #stance-library WENT THE SAME WAY in the front-door slim-down: the one-line
+// door duplicated the nav's own /stances rows, so it was deleted and its
+// fragment forwarded. The engine and its body host must still not be here.
+lacks(INDEX_TAGS, '<section id="stance-library"', '#stance-library: the door is back on the homepage');
+has(INDEX, "'stance-library': '/stances'", '#stance-library: the old fragment is not forwarded to /stances');
+ok(/<a href="\/stances"/.test(INDEX_TAGS), '#stance-library: the homepage no longer links the room that owns the shelf');
+// The inline PDXStanceLibrary.open() forwarder to /stances is a script, not
+// the module; the markup is what must not call the engine.
+lacks(INDEX_TAGS.replace(/<script\b[\s\S]*?<\/script>/g, ' '), 'PDXStanceLibrary', '#stance-library: no engine call — the module is not on this document');
+lacks(INDEX_TAGS, 'id="sl-body"', '#stance-library: no body host either, or a cached engine would paint into it');
 
 const IC_START = INDEX.indexOf('<section id="issue-compare"');
 must(IC_START >= 0, '#issue-compare is gone from the homepage — the module has no mount');

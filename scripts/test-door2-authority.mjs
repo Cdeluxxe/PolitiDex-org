@@ -246,13 +246,27 @@ for (const e of base.D.DEMOTE) {
   // or the demotion silently does nothing.
   const attr = /href="([^"]+)"/.exec(e.sel);
   must(attr, `a demotion selector no longer targets an href (${e.sel})`);
-  has(HTML, `href="${attr[1]}"`, `the demotion selector ${e.sel} matches nothing in the document`);
+  // PHASE 2 took every brochure CTA these selectors named off the homepage:
+  // the pulse bar and Hot Topics were deleted, and the Voter Academy's closing
+  // CTA moved to library.html, already aimed at /ballot. So a selector may now
+  // match nothing — but only because NO in-page jump to the old view survives
+  // for it to miss.
+  ok(HTML.includes(`href="${attr[1]}"`) || !/href="#my-politicians"/.test(HTML),
+     `the demotion selector ${e.sel} matches nothing while an un-demoted href="#my-politicians" remains`);
 }
+for (const [host, sel] of [['id="pulse-bar"', "a.pulse-chip"], ['id="hot-topics"', "a.ht-topic-btn"], ['id="voter-academy"', ".va-foot a"]]) {
+  ok(!HTML.includes(host), `${sel}'s host (${host}) is back on the homepage — its demotion selector must match again`);
+}
+const LIBRARY = R("library.html");
+const vaFoot = (LIBRARY.match(/<div class="va-foot"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/) || [""])[0];
+ok(vaFoot && !vaFoot.includes('href="#my-politicians"') && /href="\/ballot"[^>]*>[^<]*Work Your Ballot/.test(vaFoot),
+   "the Voter Academy's closing CTA on library.html no longer reaches the desk at /ballot");
 // It is an explicit list, not a sweep: a sweep would eventually catch a
 // legitimate "back to my team" link and quietly redirect it.
 ok(!/querySelectorAll\(['"]a\[href/.test(SPINE_CODE),
    "door2-spine.js sweeps anchors by href pattern — that will eventually redirect a legitimate back-link");
-has(HTML, "← Back to working your ballot",
+// It moved with the Educational Library header to library.html (Phase 2).
+has(LIBRARY, "← Back to working your ballot",
     "the in-context back-link into the picks view was removed — demotion was supposed to re-aim brochure CTAs, not delete navigation");
 
 // The nav pill and the footer links keep reaching the desk by name. They used to
@@ -296,8 +310,13 @@ ok(!/This is the page's PRIMARY destination — the one place voters build/.test
    "the My Voting Team comment still claims to be the page's primary destination");
 // The correction is recorded rather than silently dropped, so the change is
 // legible where the old claim used to be.
-has(INDEX, "A VIEW of the Door 2 ballot workspace",
-    "My Voting Team is no longer documented as a view of the workspace");
+// PHASE 2 took My Voting Team off the homepage with the rest of the visible
+// Voter Hub, so the note left with it; what must hold is that the view did not
+// survive here as a second desk, and its fragment forwards to the desk itself.
+ok(!INDEX.includes("6-Slot Ballot Position Builder") && !/id="my-politicians"/.test(INDEX),
+   "My Voting Team is back on the homepage as a second ballot view");
+ok(/'my-politicians':\s*'\/ballot'/.test(INDEX),
+   "an old #my-politicians fragment is not forwarded to the workspace at /ballot");
 has(INDEX, 'src="/door2-spine.js"', "index.html does not load door2-spine.js");
 has(INDEX, "door2-spine.css", "index.html does not load door2-spine.css");
 

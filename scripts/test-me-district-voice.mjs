@@ -688,14 +688,16 @@ const VERIFIED_OPTS = { uid: "u_7", loc: { state: "Utah", city: "Layton", county
 }
 // THE GOLD RULES ARE THE HOMEPAGE'S, BYTE FOR BYTE.
 {
+  // PHASE 2: the homepage District Voice card was deleted (a duplicate of
+  // /voice), so me.html's copy of its rules is now the only one. The block is
+  // pinned rule by rule here instead of against a homepage card that is gone.
   const INDEX = R("index.html");
-  const gate = INDEX.slice(INDEX.indexOf("<!-- pdx:home-voice-gate:begin -->"),
-    INDEX.indexOf("<!-- pdx:home-voice-gate:end -->"));
-  const homeRules = [...gate.matchAll(/^\s*((?:\.pdxhv-|@media \(prefers-reduced-motion:reduce\)\{\.pdxhv-)[^\n]*)$/gm)].map((m) => m[1].trim());
+  ok(INDEX.indexOf("<!-- pdx:home-voice-gate:begin -->") < 0, "the deleted homepage District Voice card is back on index.html");
   const meBlock = (/\/\* home:begin \*\/([\s\S]*?)\/\* home:end \*\//.exec(ME) || [, ""])[1];
   const meRules = meBlock.split("\n").map((l) => l.trim()).filter(Boolean);
-  ok(homeRules.length >= 5, `the homepage card's rules could not be read (${homeRules.length})`);
-  eq(meRules.join("\n"), homeRules.join("\n"), "me.html's gold rules drifted from the homepage card's");
+  eq(meRules.map((l) => (/^(@media \(prefers-reduced-motion:reduce\)\{)?(\.pdxhv-[a-z]+)/.exec(l) || [""])[0]).join(","),
+    ".pdxhv-card,.pdxhv-kick,.pdxhv-line,.pdxhv-door,.pdxhv-door,.pdxhv-note,@media (prefers-reduced-motion:reduce){.pdxhv-door",
+    "me.html's gold rules lost or gained a line");
   for (const cls of [".pdxhv-card{", ".pdxhv-kick{", ".pdxhv-door{"]) has(meBlock, cls, `me.html carries ${cls}`);
   ok(/\.pdxhv-card\{[^}]*border:[^;}]*rgba\(245,200,66/.test(meBlock), "the /me card lost the gold edge");
   ok(/\.pdxhv-card\{[^}]*background:linear-gradient\(135deg,rgba\(18,58,42/.test(meBlock), "the /me card lost the forest fill");
@@ -808,17 +810,46 @@ const VERIFIED_OPTS = { uid: "u_7", loc: { state: "Utah", city: "Layton", county
     .replace(/\n\n    \/\/ ── FEC MONEY SUMMARIES, SAVED BY THE OFFLINE DISCOVERY JOB[\s\S]*?\/\/ ── END FTM_FEC_SUMMARY ──\n/, "\n")
     .replace(/    function _ftmHandRecord\(pid\) \{[\s\S]*?\n    function _ftmRecord\(pid\) \{[\s\S]*?\n    \}\n/, "    function _ftmRecord(pid) {\n      if (!pid) return null;\n      var direct = _FTM_BY_ID[pid];\n      if (direct) return direct;\n      var key = FTM_ID_ALIAS[pid];\n      return (key && _FTM_BY_ID[key]) ? _FTM_BY_ID[key] : null;\n    }\n")
     .replace("        fecSummary: p.fecSummary ? Object.assign({}, p.fecSummary) : null,\n", "");
+  // PHASE 2 (the homepage slim-down) appended Dig Deeper, moved from the front
+  // page, to money.html with the shared room sheet; that is a moved appendix of
+  // outside tools, not money pill markup, so it folds out.
+  const sansPhase2 = (src) => src
+    .replace(/\n  <!-- Phase 2: Dig Deeper moved here from the front page\. -->\n  <link rel="stylesheet" href="\/room-sections\.css" \/>/, "")
+    .replace(/\n\n  <!-- ═+ DIG DEEPER · TOOLS & REFERENCES[\s\S]*?<section id="dig-deeper"[\s\S]*?\n  <\/section>/, "");
+  // …and it rewrote index.html wholesale, so the front page is no longer held
+  // byte for byte. What it may NOT do is change a money line: every line that
+  // touches money must be one HEAD already had, or one of the PHASE 2 repoints
+  // (the forward row, the destinations tile, the moved Dig Deeper links).
+  const MONEY_LINE = /\/money|pdx-money|clr-money|pdxfl-|💰|finance-lane|ftm-/;
+  const PHASE2_MONEY = [
+    /^'dig-deeper': '\/money#dig-deeper',$/,
+    /^<a href="\/library#va-track-money" onclick="document\.getElementById\('mobileMenu'\)\.classList\.add\('hidden'\)" class="mnav-sub [^"]*">💰 Follow the money<\/a>$/,
+    /^<a class="pdxdest" href="\/money" style="--pdxdest-c:#c9992f;"><span class="pdxdest-ico" aria-hidden="true">💰<\/span><span class="pdxdest-lb">Follow the Money<\/span><span class="pdxdest-sub">Who funds them<\/span><\/a>$/,
+    /^· Dig Deeper · tools & references\s+→ \/money$/,
+    /^<a href="\/money#dig-deeper" class="hover:text-white transition-colors">Dig Deeper(?: · Tools)?<\/a>$/,
+  ];
   for (const f of MONEY) {
     const src = R(f);
+    if (f === "index.html") {
+      if (head) {
+        const before = new Set(head(f).split("\n").map((l) => l.trim()));
+        const fresh = src.split("\n").map((l) => l.trim())
+          .filter((l) => MONEY_LINE.test(l) && !before.has(l) && !PHASE2_MONEY.some((re) => re.test(l)));
+        eq(fresh.join("\n"), "", `${f}: money markup changed in this pass`);
+      }
+      continue;
+    }
     // The logo pass (sw v579) swapped the front page's brand marks; folded out of both sides.
-    if (head) eq(sansAlias(foldLogoPass(src)) === sansAlias(foldLogoPass(head(f))), true, `${f}: money markup changed in this pass`);
+    if (head) eq(sansAlias(foldLogoPass(sansPhase2(src))) === sansAlias(foldLogoPass(head(f))), true, `${f}: money markup changed in this pass`);
     if (f !== "index.html") lacks(src, "pdxhv-", `${f}: a money surface wears the Voice door's classes`);
   }
   const INDEX = R("index.html");
   has(INDEX, '<a href="/money" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">💰</span><span class="pdx-navmenu__lb">Follow the Money</span></a>',
     "the Follow the Money nav chip");
-  has(INDEX, '<a href="/money" class="pulse-chip" style="--c:#34d399;"><span class="pc-ico">💰</span>',
-    "the Follow the Money pulse chip");
+  // PHASE 2: the pulse bar left the homepage; the destinations tile is the door.
+  has(INDEX, '<a class="pdxdest" href="/money" style="--pdxdest-c:#c9992f;"><span class="pdxdest-ico" aria-hidden="true">💰</span>',
+    "the Follow the Money destinations tile");
+  lacks(INDEX, 'class="pulse-chip"', "the deleted pulse bar is back on the homepage");
   lacks(CSS_CODE, "pdxhv-", "me-desk.css carries a Voice door rule of its own");
 }
 // MUTATION: a 💰 on the Voice card must fail the same checks.

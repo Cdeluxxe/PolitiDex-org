@@ -134,10 +134,17 @@ ok(iLastLeft < iMandate, '⭐ Your Ballot is the left group\'s last item and ✊
    the demoted row was removed rather than left as the same href in the bar twice.
    The two rooms that are still rooms on this page are still asserted to sit past
    the seam — see test-top-nav-weight.mjs, which pins their demoted rank. */
-for (const href of ['#voter-hub', '#local-issues']) {
-  const at = NAV.indexOf('href="' + href + '"');
-  must(at > 0, `${href} vanished from the nav entirely — it should have been nested, not dropped`);
-  ok(at > iMandate, `${href} sits past the seam now, in the Explore panel rather than the left group`);
+/* PHASE 2 (homepage slim-down): neither room is a section of this page any
+   more — the Voter Hub row spells /ballot and Local Issues spells /stances. Both
+   are still nested rows in the Explore panel, so each is found by its address
+   AND its row title (href="/ballot" alone would hit the ⭐ Your Ballot pill). */
+for (const [what, needle] of [
+  ['Voter Hub (/ballot)', 'href="/ballot" title="The Voter Hub'],
+  ['Local Issues (/stances)', 'href="/stances" title="The fights on your local ballot'],
+]) {
+  const at = NAV.indexOf(needle);
+  must(at > 0, `${what} vanished from the nav entirely — it should have been nested, not dropped`);
+  ok(at > iMandate, `${what} sits past the seam now, in the Explore panel rather than the left group`);
 }
 ok(iCommunity < iBell, 'Community is the gateway group\'s last item and the bell is painted after it');
 
@@ -265,7 +272,7 @@ for (const [needle, what] of [
      still styled by nav-mandate-btn, still reachable at every width measured
      below — and pinning the old hash would demand the room move back. */
   ['href="/mandate" class="nav-mandate-btn', '✊ Mandate'],
-  ['href="#local-issues"', '🔦 Local Issues'],
+  ['href="/stances" title="The fights on your local ballot', '🔦 Local Issues'],
   /* Same move as ✊ Mandate, one room later: #community-exchange was a scroll
      position on this document and the Exchange is /community now. The CONTROL
      is what this line pins. */
@@ -279,7 +286,7 @@ for (const [needle, what] of [
      is its own document now and both collapsed into the one pill that carries its
      address. Pinning the old pair would demand the bar reopen the duplicate. */
   ['href="/ballot"', '⭐ Your Ballot'],
-  ['href="#voter-hub"', 'Voter Hub'],
+  ['href="/ballot" title="The Voter Hub', 'Voter Hub'],
   ['href="#say-vs-do"', '👁️ Find the Record'],
 ]) ok(NAV.includes(needle), `${what} is still in the bar`);
 eq((NAV.match(/class="pdx-navmenu"/g) || []).length, 3, 'all three gateway dropdowns survive');

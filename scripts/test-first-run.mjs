@@ -94,7 +94,9 @@ ok(/PDXFirstRun\.pathA/.test(A.src), 'Path A routes through PDXFirstRun.pathA');
 ok(/PDXFirstRun\.pathB/.test(B.src), 'Path B routes through PDXFirstRun.pathB');
 ok(/else if\s*\(window\.pdxFindMyReps\)/.test(A.src),
   'Path A degrades to the shared lookup action before the module loads — never a dead control');
-ok(/href="#/.test(B.src) && B.tag === 'a',
+/* Phase 2 aimed it at the desk's own address (/ballot) instead of an in-page
+   hash; either is a real navigation with scripting off. */
+ok(/href="[#\/]/.test(B.src) && B.tag === 'a',
   'Path B is an anchor, so it still navigates with scripting off');
 
 /* The labels name a task, in the first person, with no product noun in them. */
@@ -195,58 +197,48 @@ const gate = 'html[data-pdx-firstrun="pending"]';
 ok(HTML.includes(gate), 'the pending gate is declared in index.html');
 const gated = [...HTML.matchAll(/html\[data-pdx-firstrun="pending"\]\s*([^{]+)\{([^}]*)\}/g)]
   .map(m => ({ sel: m[1].trim(), body: m[2] }));
-ok(gated.length >= 1, `at least one surface is deferred while pending (${gated.length})`);
+/* No count floor: the one surface it deferred (the pulse bar) was retired in
+   Phase 2, so the gate may legitimately defer nothing now. */
+/* PHASE 2 RETIRED THESE OUTRIGHT, as duplicates of the rooms that own them: the
+   pulse bar (a second nav bar), the Start Here welcome band (→ /ballot) and the
+   "how it works" disclosure. That was a deletion on purpose, not a gate hiding
+   one, so they are named here and asserted absent; a gate rule may still name
+   one of them only as dead CSS. */
+const RETIRED = ['pulse-bar', 'start-here', 'hero-how'];
+for (const id of RETIRED) {
+  ok(!VISIBLE.includes(`id="${id}"`), `#${id} was retired in Phase 2 and is back in the document`);
+}
 for (const g of gated) {
-  /* Everything the gate touches must still exist in the document — the gate is a
-     rank change, and a rule pointing at nothing would be a deletion in disguise. */
+  /* Everything else the gate touches must still exist in the document — the gate
+     is a rank change, and a rule pointing at nothing would be a deletion in disguise. */
   const id = (g.sel.match(/#([\w-]+)/) || [])[1];
-  ok(!!id && HTML.includes(`id="${id}"`), `${g.sel} still exists in the document — deferred, not removed`);
+  ok(!!id && (HTML.includes(`id="${id}"`) || RETIRED.includes(id)),
+    `${g.sel} still exists in the document — deferred, not removed`);
   ok(!new RegExp(`html\\[data-pdx-firstrun="done"\\][^{]*#${id}\\b[^{]*\\{[^}]*display:\\s*none`).test(HTML),
     `${g.sel} is not still hidden once first run is done`);
 }
 
-/* The "how it works" copy is collapsed, not cut: both explainer paragraphs and
-   the whole alignment card are inside the disclosure. */
-/* Located inside the hero slice on purpose: the inline style block near the top
-   of the document quotes the element name in a comment, and an indexOf on the
-   whole file would land there and read the wrong region. */
-const howRel = HERO.indexOf('<details id="hero-how"');
-must(howRel > 0, 'the "how it works" disclosure is gone from the hero');
-const howAt = heroAt + howRel;
-const HOW = HERO.slice(howRel, HERO.indexOf('</details>', howRel));
-eq((HOW.match(/class="hero-body/g) || []).length, 2,
-  'both long explainer paragraphs are inside the disclosure — collapsed, not deleted');
-ok(/True North|Find Your Matches/.test(HOW), 'and so is the values-match card');
-ok(!/\bopen\b(?![-\w])/.test((HTML.match(/<details id="hero-how"[^>]*>/) || [''])[0]),
-  'and it is closed by default, for a visitor who has not finished anything yet');
-ok(/hero-stack-end/.test(HTML.slice(howAt - 400, howAt)),
+/* The "how it works" disclosure (with the True North / alignment card) was
+   deleted from the hero in Phase 2: the copy lives on /about now. The hero's
+   bottom-slack hook must still sit on a real direct child of #hero. */
+ok(HERO.indexOf('<details id="hero-how"') < 0, 'the "how it works" disclosure is back in the hero');
+ok(/<div class="hero-stack-end\b/.test(HERO),
   'the hero\'s bottom-slack hook sits on a real direct child of #hero around it');
 
-/* The other direction: one surface is retired once first run is DONE. The
-   new-voter welcome band exists to introduce the product, and a visitor who has
-   opened a sourced record has been introduced. Asserted as its own case because
-   it is the only rule that runs the other way, and because "hidden when done"
-   would be a real bug if it were ever written as "hidden when pending". */
-ok(/html\[data-pdx-firstrun="done"\]\s*#start-here\s*\{[^}]*display:\s*none/.test(HTML),
-  'the new-voter welcome band is retired once first run is done');
-ok(HTML.includes('id="start-here"'), 'and the band itself is still in the document');
-ok(!/html\[data-pdx-firstrun="pending"\]\s*#start-here/.test(HTML),
-  'and it is NOT hidden while pending — that is who it is for');
+/* The new-voter welcome band (#start-here) left with the Voter Hub; its old
+   fragment forwards to the desk. */
+ok(/'start-here':\s*'\/ballot'/.test(HTML), 'an old #start-here fragment is forwarded to /ballot');
 
-/* Both first-run entries share one runner. Two buttons carrying the same label
-   and reaching different destinations is the defect this phase exists to fix, so
-   the welcome band's primary CTA — labelled "See who represents me" — runs Path A
-   rather than a lookalike flow of its own. */
-ok(/window\.pdxStartHereGo = function/.test(HTML), 'the welcome band still has its primary runner');
-const shGo = HTML.slice(HTML.indexOf('window.pdxStartHereGo = function'),
-                        HTML.indexOf('window.pdxStartHereGo = function') + 900);
-ok(/PDXFirstRun\.pathA/.test(shGo), 'and it routes through Path A — one label, one runner');
-ok(/openLocationModal/.test(shGo),
-  'with its previous behaviour kept verbatim as the pre-module fallback');
+/* Both first-run entries shared one runner. With the welcome band gone, no
+   lookalike "See who represents me" runner may linger on the page. */
+ok(!/window\.pdxStartHereGo = function/.test(HTML),
+  'the retired welcome band\'s runner is still declared — a second runner for Path A\'s label');
 
 /* And the module opens it on success rather than leaving the copy buried. */
 ok(/hero-how/.test(CODE) && /\.open = true/.test(CODE),
   'the disclosure opens once first run is done — available AFTER first success');
+ok(/if \(how && !how\.open/.test(CODE) && /if \(how\) how\.addEventListener/.test(CODE),
+  'and both reads of it tolerate a page that no longer carries it');
 ok(/data-pdx-user-toggled/.test(CODE),
   'unless the visitor already made their own choice about it');
 

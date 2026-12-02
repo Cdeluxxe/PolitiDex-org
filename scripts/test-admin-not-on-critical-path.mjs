@@ -178,8 +178,17 @@ section("4 · the public data-hygiene layer stayed public");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   ok(existsSync(join(ROOT, "data-hygiene.js")), "data-hygiene.js exists");
-  ok(/<script[^>]*src\s*=\s*["']\/data-hygiene\.js["']/.test(HTML),
-    "index.html loads /data-hygiene.js synchronously — the public directory reads through it");
+  // PHASE 2: index.html's tag sat inside an unclosed <style> (the Election
+  // Countdown's), so it never executed on the front page; that dead stretch was
+  // removed rather than revived, because turning de-duplication on for the
+  // homepage directory is a visible change and that pass changed no behaviour.
+  // The public rooms that read the directory still load it.
+  for (const doc of ["ballot.html", "stances.html"]) {
+    ok(/<script[^>]*src\s*=\s*["']\/data-hygiene\.js["']/.test(R(doc)),
+      `${doc} loads /data-hygiene.js — the public directory reads through it`);
+  }
+  ok(!/<style\b[^>]*>(?:(?!<\/style>)[\s\S])*data-hygiene\.js/.test(HTML),
+    "index.html does not carry a data-hygiene.js tag swallowed by an unclosed <style>");
   // IT DID NOT GO WITH THE TOOLS, AND IT DID NOT GET COPIED EITHER. The
   // curator's room needs the same cleaned view the public directory needs, so
   // admin.html links the same root-absolute file rather than either document

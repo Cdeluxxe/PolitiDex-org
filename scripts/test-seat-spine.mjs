@@ -470,34 +470,19 @@ section("7 · The spine comes first, and no headline sells browse-by-score");
 
 {
   const iWrm = HTML.indexOf('id="who-represents-me"');
-  const iStart = HTML.indexOf('id="start-here"');
-  const iRelevant = HTML.indexOf('id="relevant-section"');
   const iBrowse = HTML.indexOf('id="myteam-browse-panel"');
-  // The Voter Hub's slot in the spine order is held by a LINK to the band now,
-  // not by a copy of it: same position, one roster. The id is the anchor these
-  // order claims read, so it is load-bearing and pinned as such.
-  const iJump = HTML.indexOf('id="vh-wrm-jump"');
-  const iHub = HTML.indexOf('id="voter-hub"');
-  ok(iWrm > 0 && iStart > 0 && iRelevant > 0 && iBrowse > 0 && iJump > 0,
-    "a spine anchor is missing from index.html");
-  ok(iWrm < iStart, "the represents-me band no longer precedes the Door-2 election block");
-  ok(iJump > iHub && iJump < iRelevant,
-    "the hand-off to Who Represents Me is no longer the first substantive Voter Hub block after location");
-  ok(iJump < iBrowse, "the all-politicians browse panel precedes the hand-off to the seat list");
-  ok(iRelevant < iBrowse || iBrowse > iJump,
-    "the research surfaces precede the seat spine");
-  // A link, not a roster: the position carries no seat row, no compare control
-  // and no team slot of its own.
-  const JUMP = HTML.slice(iJump - 400, iJump + 400);
-  has(JUMP, 'href="#who-represents-me"', "the Voter Hub hand-off does not point at the band");
-  lacks(JUMP, "rs-seat-strip", "the Voter Hub hand-off grew a seat strip");
+  // THE FRONT-DOOR SLIM-DOWN took the Voter Hub, its #vh-wrm-jump hand-off,
+  // #relevant-section and the #start-here Door-2 block off the homepage (they
+  // are /ballot's now; the head script forwards the old fragments). What stays
+  // is the band and the research list, both closed tools in #pdx-door-work, and
+  // the order between them still puts the seat list first.
+  ok(iWrm > 0 && iBrowse > 0, "a spine anchor is missing from index.html");
+  ok(iWrm < iBrowse, "the all-politicians browse panel precedes the seat list");
+  for (const gone of ["start-here", "voter-hub", "relevant-section", "vh-wrm-jump"])
+    ok(HTML.indexOf('id="' + gone + '"') < 0, `#${gone} is back on the homepage — it moved to /ballot`);
+  for (const fwd of ["start-here", "voter-hub", "relevant-section"])
+    has(HTML, "'" + fwd + "': '/ballot'", `an old #${fwd} link is no longer forwarded to /ballot`);
   lacks(HTML, 'id="vh-district-strip"', "the duplicate roster host is back in index.html");
-
-  // The Door-2 election block leads with the seat path, not a roster.
-  const sh = HTML.slice(iStart, iStart + 12000);
-  has(sh, "See who represents me", "the Door-2 block lost its primary seat CTA");
-  has(sh, "Your seats → compare the field → pick for your ballot.",
-    "the Door-2 block does not state the spine");
 
   // The compare hub is a research tool now, and says so.
   has(HTML, "Look anyone up", "the compare hub still frames itself as ballot discovery");
@@ -518,9 +503,9 @@ section("7 · The spine comes first, and no headline sells browse-by-score");
     "the ballot entry is no longer in the same nav row as Who Represents Me");
 
   // The spine line reads the same everywhere it is stated.
-  const SPINE = "Your seats → compare the field → pick for your ballot.";
-  ok(HTML.indexOf(SPINE) >= 0, "the spine line is not in index.html");
-  ok(R("who-represents-me.js").indexOf("compare the field") >= 0,
+  // With the Door-2 block gone, the seat list is the one place it is stated.
+  const SPINE = "Your seats \\u2192 compare the field \\u2192 pick for your ballot.";
+  ok(R("who-represents-me.js").indexOf(SPINE) >= 0,
     "the homepage seat list does not carry the spine line");
   // And the resolver states it nowhere, because the resolver paints no seats.
   // It resolves districts and hands off; the spine is stated where it is walked.

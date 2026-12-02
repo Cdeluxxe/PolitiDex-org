@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<!-- ═══════════════════════════════════════════════════════════════════════
+     about.html — HOW IT WORKS, OUR MISSION AND OUR METHODOLOGY, AT ONE ADDRESS.
+     ───────────────────────────────────────────────────────────────────────
+     These three sections were the last three chapters of the front page. In
+     Phase 2 the front page became a front door — the record card carousel, the
+     search, the two hero buttons and links to the rooms — and these moved here
+     unchanged: same ids, same words, same order. They had no existing room of
+     their own (the footer's About column already pointed at them), so this is
+     the one new page that pass made.
+
+     THE OLD FRAGMENTS STILL LAND. index.html's LANE table forwards
+     /#our-mission, /#methodology, every /#m-* methodology anchor and
+     /#support-politidex here, fragment and all. The Support PolitiDex card is
+     inside Our Mission, so support-route.js is loaded to park it under the bar
+     on arrival, exactly as it did on the front page.
+
+     WHAT IS NOT HERE. No app.css, no Firebase, no record engine: nothing on
+     this page computes or reads a record. Tailwind utilities plus
+     /room-sections.css (the few app.css rules these sections use) draw it.
+     ═══════════════════════════════════════════════════════════════════════ -->
+  <title>About PolitiDex &middot; How it works, our mission, our methodology</title>
+  <link rel="canonical" href="https://politidex.fyi/about" />
+  <meta name="description" content="How PolitiDex works, our mission, and our methodology: how we score politicians, where our data comes from, and why you can trust — and challenge — every number on this site." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PolitiDex" />
+  <meta property="og:title" content="About PolitiDex" />
+  <meta property="og:url" content="https://politidex.fyi/about" />
+  <meta property="og:image" content="https://politidex.fyi/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0a0f1e" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" onload="this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/css/tailwind.css" />
+  <link rel="stylesheet" href="/shell-chrome.css" />
+  <link rel="stylesheet" href="/room-sections.css" />
+  <link rel="stylesheet" href="/support-route.css" />
+  <style>
+    :root { --pdx-chrome: 3.25rem; color-scheme: dark; }
+    @supports (padding-top: env(safe-area-inset-top)) {
+      :root { --pdx-chrome: calc(3.25rem + env(safe-area-inset-top, 0px)); }
+    }
+    html { scroll-padding-top: calc(var(--pdx-chrome) + 0.75rem); }
+    body { margin: 0; background: #0a0f1e; color: #e2e8f0; font-family: 'Barlow', system-ui, sans-serif; }
+  </style>
+  <script>window.__PDX_ABOUT_DOC = true;</script>
+  <script defer src="/support-route.js"></script>
+</head>
+<body>
+  <header class="pdx-sh-bar">
+    <a class="pdx-sh-wordmark" href="/" title="PolitiDex — the front page">POLITI<span>DEX</span></a>
+    <nav class="pdx-sh-links" aria-label="PolitiDex">
+      <a class="pdx-sh-link" href="/#who-represents-me"><span class="pdx-sh-full">🏛️ Who Represents Me</span><span class="pdx-sh-short">Reps</span></a>
+      <a class="pdx-sh-link" href="/#say-vs-do"><span class="pdx-sh-full">👁️ Find the Record</span><span class="pdx-sh-short">Record</span></a>
+      <a class="pdx-sh-link" href="/ballot"><span class="pdx-sh-full">⭐ Your Ballot</span><span class="pdx-sh-short">Ballot</span></a>
+      <a class="pdx-sh-link" href="/mandate"><span class="pdx-sh-full">✊ Mandate</span><span class="pdx-sh-short">Mandate</span></a>
+      <a class="pdx-sh-link" href="/voice"><span class="pdx-sh-full">📣 District Voice</span><span class="pdx-sh-short">Voice</span></a>
+      <a class="pdx-sh-link" href="/money"><span class="pdx-sh-full">💰 Follow the Money</span><span class="pdx-sh-short">Money</span></a>
+      <a class="pdx-sh-link" href="/"><span class="pdx-sh-full">&larr; Home</span><span class="pdx-sh-short">&larr; Home</span></a>
+    </nav>
+  </header>
+
+  <main id="about-room">
+
+  <!-- ═══════════════════════════════ HOW IT WORKS ═════════ -->
+  <section class="section-py py-16 md:py-24 px-4 max-w-6xl mx-auto">
+    <div class="text-center mb-10">
+      <div class="inline-flex items-center gap-2 bg-navy-700/60 border border-steel-300/20 rounded-full px-4 py-1.5 mb-3">
+        <span class="w-2 h-2 rounded-full bg-steel-300 opacity-70"></span>
+        <span class="font-condensed text-xs tracking-widest uppercase text-steel-300">Transparent by Design</span>
+      </div>
+      <h2 class="section-title font-display text-5xl md:text-6xl tracking-wider mb-3">HOW IT <span class="text-crimson-400">WORKS</span></h2>
+      <p class="text-steel-300 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">PolitiDex is neutral by design, community-powered, and has no agenda except accountability. Here's how everyday citizens hold elected officials to their word.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 md:gap-7">
+      <div class="bg-navy-800/60 border border-white/5 rounded-2xl p-7 text-center" style="transition-delay:0.1s;box-shadow:0 8px 28px rgba(0,0,0,0.25);">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-blue-500/20 to-blue-600/10 border border-blue-500/15 flex items-center justify-center text-4xl mb-5">🔍</div>
+        <h3 class="font-display text-2xl tracking-wider mb-3">1. RESEARCH</h3>
+        <p class="text-steel-300 text-sm leading-relaxed">Citizens dig into the public record — campaign speeches, floor votes, press conferences, and official filings. Every submission requires a verifiable source link, ensuring nothing enters the system unchecked.</p>
+      </div>
+      <div class="bg-navy-800/60 border border-white/5 rounded-2xl p-7 text-center" style="transition-delay:0.2s;box-shadow:0 8px 28px rgba(0,0,0,0.25);">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-purple-500/20 to-purple-600/10 border border-purple-500/15 flex items-center justify-center text-4xl mb-5">⚖️</div>
+        <h3 class="font-display text-2xl tracking-wider mb-3">2. VERIFY</h3>
+        <p class="text-steel-300 text-sm leading-relaxed">The community reviews and votes on every claim. Evidence is cross-referenced against nonpartisan, publicly available records. Disputes are escalated to a volunteer editorial board with full transparency at every step.</p>
+      </div>
+      <div class="bg-navy-800/60 border border-white/5 rounded-2xl p-7 text-center" style="transition-delay:0.3s;box-shadow:0 8px 28px rgba(0,0,0,0.25);">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-green-500/20 to-green-600/10 border border-green-500/15 flex items-center justify-center text-4xl mb-5">📊</div>
+        <h3 class="font-display text-2xl tracking-wider mb-3">3. SCORE</h3>
+        <p class="text-steel-300 text-sm leading-relaxed">Verified claims update each politician's Word vs Action read and pledge receipts in real time. No rumors, no spin, no partisan weighting — just a clear, data-driven record of who keeps their word and who doesn't. The result: accountability you can measure.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ OUR MISSION – WE THE PEOPLE ══════ -->
+  <section id="our-mission" class="relative py-16 md:py-24 px-4 overflow-hidden" style="background:linear-gradient(180deg,#0a1128 0%,#111b33 40%,#0f1a2e 70%,#0a0f1e 100%);">
+    <!-- Decorative star accents -->
+    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-crimson-600 via-white to-blue-700"></div>
+    <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-blue-700 via-white to-crimson-600"></div>
+    <div class="absolute inset-0 opacity-5" style="background-image:radial-gradient(circle,rgba(255,255,255,0.15) 1px,transparent 1px);background-size:30px 30px;"></div>
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-crimson-600/5 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-72 h-72 bg-blue-700/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-4xl mx-auto relative z-10">
+      <!-- Section Header -->
+      <div class="text-center mb-10">
+        <div class="inline-flex items-center gap-2.5 bg-crimson-600/12 border border-crimson-600/25 rounded-full px-5 py-2 mb-3" style="box-shadow:0 0 16px rgba(192,21,42,0.08);">
+          <span class="font-condensed text-xs tracking-widest uppercase text-crimson-400">&#9733; A Message to the People &#9733;</span>
+        </div>
+        <h2 class="section-title font-display text-4xl sm:text-5xl md:text-6xl tracking-wider mb-3">OUR MISSION &mdash; <span class="text-crimson-400">WE THE PEOPLE</span></h2>
+        <p class="font-body text-steel-400 text-sm max-w-md mx-auto mt-2 leading-relaxed">Transparency. Accountability. Democracy.</p>
+        <div class="w-28 h-1 bg-gradient-to-r from-crimson-600 via-white to-blue-700 mx-auto rounded-full mt-4"></div>
+      </div>
+
+      <!-- Mission Letter -->
+      <div class="bg-navy-800/60 border border-white/10 rounded-2xl p-8 md:p-12 relative overflow-hidden mb-10" style="transition-delay:0.06s;box-shadow:0 16px 48px rgba(0,0,0,0.4),0 0 0 1px rgba(255,255,255,0.04),inset 0 1px 0 rgba(255,255,255,0.06);">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-700 via-white to-crimson-600"></div>
+        <div class="absolute -top-24 -right-24 w-56 h-56 rounded-full bg-crimson-600/5 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-56 h-56 rounded-full bg-blue-700/5 blur-3xl pointer-events-none"></div>
+
+        <div class="font-body text-steel-200 leading-relaxed space-y-5 text-base md:text-lg">
+          <p class="font-display text-2xl md:text-3xl text-white tracking-wide leading-snug">
+            &ldquo;We the People deserve transparency, accountability, and a government that truly serves us &mdash; not special interests.&rdquo;
+          </p>
+
+          <p>
+            PolitiDex was built on a simple but powerful belief: <strong class="text-white">every citizen has the right to know exactly what their elected officials are doing, how they vote, who funds them, and how their personal wealth changes while in office.</strong>
+          </p>
+
+          <p>
+            For too long, this information has been scattered, buried, or deliberately obscured. Politicians on <em>both sides</em> of the aisle have benefited from a system where voters are kept in the dark. <strong class="text-crimson-400">That ends now.</strong>
+          </p>
+
+          <p>
+            We are not left. We are not right. <strong class="text-white">We are the people.</strong> We believe sunlight is the best disinfectant, and that an informed electorate is the most powerful force in a democracy. Every vote tracked, every dollar followed, every promise held to account &mdash; that is our pledge to you.
+          </p>
+
+          <p>
+            PolitiDex is <strong class="text-white">free, open, and non-partisan.</strong> We don&rsquo;t tell you who to vote for. We give you the facts, the records, and the receipts &mdash; so <em>you</em> can decide. This is your tool. This is your movement. This is <strong class="text-gold-400">democracy in action.</strong>
+          </p>
+
+          <p class="font-condensed text-sm text-steel-400 tracking-widest uppercase pt-2">
+            &mdash; The PolitiDex Team &amp; Community
+          </p>
+        </div>
+      </div>
+
+      <!-- Methodology link — trust starts with showing our work -->
+      <div class="text-center mb-10" style="transition-delay:0.09s;">
+        <a href="#methodology" class="inline-flex items-center gap-2 bg-navy-800/60 hover:bg-navy-700 border border-steel-300/20 hover:border-steel-300/40 rounded-full px-5 py-2.5 transition-all group">
+          <span class="text-base">📐</span>
+          <span class="font-condensed text-sm tracking-widest uppercase text-steel-300 group-hover:text-white transition-colors">See exactly how we score — Read the Methodology →</span>
+        </a>
+      </div>
+
+      <!-- Calls to Action -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10" style="transition-delay:0.12s;">
+        <a href="https://www.vote.org/register-to-vote/" target="_blank" rel="noopener noreferrer"
+           class="group bg-crimson-600/20 hover:bg-crimson-600/30 border border-crimson-500/30 hover:border-crimson-400/60 rounded-xl p-6 text-center transition-all" style="box-shadow:0 4px 16px rgba(0,0,0,0.2);">
+          <div class="w-12 h-12 rounded-full bg-crimson-600/30 border border-crimson-500/40 flex items-center justify-center mx-auto mb-3 transition-transform duration-200 group-hover:scale-110">
+            <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="text-crimson-400"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h4 class="font-display text-lg tracking-wider text-white mb-1">REGISTER TO VOTE</h4>
+          <p class="font-body text-steel-300 text-sm leading-relaxed">Your voice matters. Make it count. Register today in under 5 minutes.</p>
+        </a>
+
+        <a href="#" onclick="if(navigator.share){navigator.share({title:'PolitiDex',text:'Track political promises, wealth and donors — hold them accountable.',url:window.location.href}).catch(function(){})}else{navigator.clipboard.writeText(window.location.href);alert('PolitiDex link copied to clipboard!')}return false;"
+           class="group bg-blue-700/20 hover:bg-blue-700/30 border border-blue-500/30 hover:border-blue-400/60 rounded-xl p-6 text-center transition-all" style="box-shadow:0 4px 16px rgba(0,0,0,0.2);">
+          <div class="w-12 h-12 rounded-full bg-blue-700/30 border border-blue-500/40 flex items-center justify-center mx-auto mb-3 transition-transform duration-200 group-hover:scale-110">
+            <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="text-blue-400"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+          </div>
+          <h4 class="font-display text-lg tracking-wider text-white mb-1">SHARE POLITIDEX</h4>
+          <p class="font-body text-steel-300 text-sm leading-relaxed">Spread the word. More eyes on politicians means more accountability.</p>
+        </a>
+
+        <a href="/#submit"
+           class="group bg-gold-400/10 hover:bg-gold-400/15 border border-gold-400/20 hover:border-gold-400/40 rounded-xl p-6 text-center transition-all" style="box-shadow:0 4px 16px rgba(0,0,0,0.2);">
+          <div class="w-12 h-12 rounded-full bg-gold-400/15 border border-gold-400/25 flex items-center justify-center mx-auto mb-3 transition-transform duration-200 group-hover:scale-110">
+            <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="text-gold-400"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
+          </div>
+          <h4 class="font-display text-lg tracking-wider text-white mb-1">SUBMIT EVIDENCE</h4>
+          <p class="font-body text-steel-300 text-sm leading-relaxed">Documented a broken promise? Submit your evidence with a source and let the community review it.</p>
+        </a>
+
+        <a href="/mandate"
+           class="group bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/25 rounded-xl p-6 text-center transition-all" style="box-shadow:0 4px 16px rgba(0,0,0,0.2);">
+          <div class="w-12 h-12 rounded-full bg-white/8 border border-white/15 flex items-center justify-center mx-auto mb-3 transition-transform duration-200 group-hover:scale-110">
+            <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="text-white"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          </div>
+          <h4 class="font-display text-lg tracking-wider text-white mb-1">PROPOSE REFORMS</h4>
+          <p class="font-body text-steel-300 text-sm leading-relaxed">Have an idea to make government better? Submit it and let the people vote.</p>
+        </a>
+      </div>
+
+      <!-- ═══ Donation / Support Section ═══════════════════════════════════════
+           A QR CODE IS NOT A TAP TARGET. This card used to be a QR and three
+           lines of copy, which is a working donate path on exactly one device:
+           somebody else's. A reader holding the phone the card is rendered on
+           cannot scan the screen they are looking at, so the whole surface
+           asked them to fetch a second device or to type a handle from memory.
+           So the QR stays — it is the right affordance for a laptop screen
+           somebody points a phone at — and a real control sits above it:
+
+             · THE PRIMARY CONTROL IS THE UNIVERSAL LINK,
+               https://venmo.com/u/PolitiDex. On a phone with Venmo installed
+               the app claims that address and opens on the profile, which is
+               the deep link; with no app it lands on the web profile. One href,
+               both outcomes, and no interception script to get wrong.
+             · THE APP-SCHEME DEEP LINK IS OFFERED SEPARATELY, venmo://, for the
+               reader who wants the pay sheet rather than the profile. It is
+               second because a bare custom scheme fails silently on a device
+               without the app, and a control that sometimes does nothing must
+               not be the one that is offered first.
+             · THE HANDLE STAYS VISIBLE AND SELECTABLE, because typing it in is
+               the path that works with no app, no camera and no link handler.
+
+           ONE ADDRESS. The QR encoded venmo.com/PolitiDex while the copy read
+           @PolitiDex; both now resolve to the same venmo.com/u/PolitiDex the
+           buttons use, so the scan, the tap and the typed handle cannot land in
+           three different places. No new payment processor was added and no
+           count, total, goal or progress bar was: a donation is not a score and
+           this card publishes no number.
+
+           THE SCROLL CONTRACT lives in mobile-polish.css (§7d). On a phone the
+           inner .pdx-donate-scroll owns overflow-y and a dvh-bounded height, so
+           the CARD is the scroller while the reader is on it and the document
+           behind it is not — and the gradient sweep on the QR frame, which
+           repainted a 300%-wide gradient forever behind two blurred 256px
+           circles, is stood down at phone widths. That animation was the "lag"
+           half of the report and it was decoration. -->
+      <div id="support-politidex" class="pdx-donate bg-navy-800/50 border border-white/10 rounded-2xl p-8 md:p-10 text-center relative overflow-hidden" style="transition-delay:0.18s;box-shadow:0 20px 56px rgba(0,0,0,0.4),0 0 0 1px rgba(255,255,255,0.03);">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-crimson-600 via-white to-blue-700"></div>
+        <div class="pdx-donate-glow absolute -top-32 -right-32 w-64 h-64 rounded-full bg-crimson-600/5 blur-3xl pointer-events-none"></div>
+        <div class="pdx-donate-glow absolute -bottom-32 -left-32 w-64 h-64 rounded-full bg-blue-700/5 blur-3xl pointer-events-none"></div>
+        <div class="pdx-donate-scroll relative z-10">
+          <div class="inline-flex items-center gap-2.5 bg-gold-400/10 border border-gold-400/20 rounded-full px-5 py-2 mb-5" style="box-shadow:0 0 12px rgba(245,200,66,0.06);">
+            <span class="font-condensed text-xs tracking-widest uppercase text-gold-400">&#9733; Community Funded &#9733;</span>
+          </div>
+          <h3 class="font-display text-2xl md:text-3xl tracking-wider text-white mb-3">SUPPORT THE MOVEMENT</h3>
+          <p class="font-body text-steel-300 text-sm max-w-lg mx-auto mb-8 leading-relaxed">
+            PolitiDex is 100% community-funded. No corporate sponsors. No political donors. Every dollar goes directly toward building tools that hold politicians accountable.
+          </p>
+
+          <!-- The tap target. A real <a href>, not a script-driven button, so it
+               can be long-pressed, copied, opened in a new tab and middle-clicked
+               like any other link on the page. -->
+          <a class="pdx-donate-btn" href="https://venmo.com/u/PolitiDex" target="_blank" rel="noopener noreferrer"
+             aria-label="Donate with Venmo — opens the PolitiDex Venmo profile">
+            <span class="pdx-donate-btn__ico" aria-hidden="true">&#128179;</span>
+            <span class="pdx-donate-btn__lb">Donate with Venmo</span>
+          </a>
+          <p class="pdx-donate-alt">
+            <a class="pdx-donate-deep" href="venmo://paycharge?txn=pay&amp;recipients=PolitiDex"
+               aria-label="Open the Venmo app to pay PolitiDex">Open in the Venmo app</a>
+            <span class="pdx-donate-sep" aria-hidden="true">&middot;</span>
+            <span>or send to <b class="pdx-donate-handle">&#64;PolitiDex</b></span>
+          </p>
+
+          <div class="venmo-qr-frame mb-6">
+            <div class="venmo-qr-inner">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://venmo.com/u/PolitiDex" alt="Venmo QR code for the PolitiDex profile at venmo.com/u/PolitiDex" style="width:200px;height:200px;" class="rounded-lg" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <p class="font-condensed text-sm tracking-widest uppercase mb-2 font-700" style="background:linear-gradient(90deg,#c0152a,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Or scan from another device</p>
+          <p class="font-condensed text-xs tracking-wider text-steel-500 mb-1">venmo.com/u/PolitiDex</p>
+          <p class="font-body text-steel-500 text-xs mt-3">Every contribution &mdash; no matter how small &mdash; fuels transparency.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ METHODOLOGY ══════════ -->
+  <!-- Methodology-scoped polish: provenance lines, cross-links, focus states,
+       and lazy rendering. All rules are namespaced under #methodology / .m-* so
+       nothing here can leak into the rest of the single-page app. -->
+  <style>
+    /* "Last verified" provenance line — demonstrates the provenance concept live. */
+    .m-prov{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:1rem;
+      padding:.55rem .75rem;background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.18);
+      border-radius:.6rem;font-family:'Barlow Condensed',sans-serif;font-size:.78rem;
+      letter-spacing:.03em;color:#cbd5e1;line-height:1.4;}
+    .m-prov .m-prov-dot{width:.5rem;height:.5rem;border-radius:999px;background:#4ade80;flex-shrink:0;
+      box-shadow:0 0 6px rgba(74,222,128,.6);}
+    .m-prov strong{color:#86efac;font-weight:700;}
+    /* Cross-link chips back to live surfaces — touch-friendly (≥44px tap target). */
+    .m-xlink{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;
+      padding:.45rem .9rem;margin-top:1rem;border-radius:.7rem;
+      background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.3);
+      color:#bfdbfe;font-family:'Barlow Condensed',sans-serif;font-weight:700;
+      font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;
+      transition:background .2s,border-color .2s,color .2s;text-decoration:none;}
+    .m-xlink:hover{background:rgba(96,165,250,.2);border-color:rgba(96,165,250,.6);color:#fff;}
+    /* Visible keyboard focus on every interactive element in the methodology. */
+    #methodology a:focus-visible,#methodology button:focus-visible{
+      outline:2px solid #f5c842;outline-offset:2px;border-radius:8px;}
+    /* Bigger, thumb-friendly jump-nav pills on touch screens. */
+    #methodology nav a{min-height:40px;display:inline-flex;align-items:center;}
+    /* Comfortable body copy on small screens without touching desktop sizing. */
+    @media (max-width:640px){
+      #methodology .m-prov,#methodology .m-xlink{width:100%;}
+      #methodology p{font-size:.95rem;}
+      #methodology h2.section-title{font-size:2.5rem;}
+      #methodology code{overflow-wrap:anywhere;}
+    }
+    /* Lazy rendering: skip paint/layout for off-screen cards, remember real height
+       once measured. Native hash navigation still forces render, so the jump nav
+       keeps working. Disabled under reduced-motion is unnecessary (no animation). */
+    #m-promise,#m-sources,#m-strength,#m-verify,#m-writing,#m-issues,
+    #m-datacenter,#m-neutrality,#m-corrections,#m-changelog,#m-disclaimer{
+      content-visibility:auto;contain-intrinsic-size:auto 620px;}
+  </style>
+
+  <section id="methodology" class="py-16 md:py-24 bg-navy-800/40 border-y border-white/5">
+    <div class="max-w-4xl mx-auto px-4">
+
+      <!-- Section header -->
+      <div class="text-center mb-10">
+        <div class="inline-flex items-center gap-2 bg-navy-700/60 border border-steel-300/20 rounded-full px-4 py-1.5 mb-3">
+          <span class="w-2 h-2 rounded-full bg-steel-300 opacity-70"></span>
+          <span class="font-condensed text-xs tracking-widest uppercase text-steel-300">Transparent by Design</span>
+        </div>
+        <h2 class="section-title font-display text-5xl md:text-6xl tracking-wider mb-3">OUR <span class="text-crimson-400">METHODOLOGY</span></h2>
+        <p class="text-steel-300 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">How we score politicians, where our data comes from, and why you can trust — and challenge — every number on this site. Written for regular voters, detailed enough for journalists and election officials.</p>
+        <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 bg-gold-400/10 border border-gold-400/30 rounded-full px-5 py-2" style="box-shadow:0 0 16px rgba(245,200,66,0.08);">
+          <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+          <span class="font-condensed text-xs sm:text-sm tracking-widest uppercase text-white font-700">Last updated: July 2026 <span class="text-gold-400">(v1.3)</span></span>
+          <span class="text-steel-500" aria-hidden="true">·</span>
+          <a href="#m-changelog" class="font-condensed text-xs sm:text-sm tracking-widest uppercase text-gold-400 hover:text-gold-300 underline">Change log</a>
+        </div>
+      </div>
+
+      <!-- Jump navigation — lets journalists and officials go straight to a topic. -->
+      <nav class="bg-navy-800/60 border border-white/8 rounded-2xl p-4 sm:p-5 mb-6" style="transition-delay:0.05s;" aria-label="Methodology contents">
+        <div class="font-condensed text-xs tracking-widest uppercase text-steel-400 mb-3">On this page</div>
+        <div class="flex flex-wrap gap-2">
+          <a href="#m-wordaction" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">⚖️ Word vs Action <span class="text-gold-400/80">· the one read</span></a>
+          <a href="#m-promise" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">🤝 Pledge Receipts</a>
+          <a href="#m-sources" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">📚 Source Tiers</a>
+          <a href="#m-strength" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">🎚 Evidence Strength</a>
+          <a href="#m-verify" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">⚖️ Verification Pipeline</a>
+          <a href="#m-writing" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">✍️ Writing Standard</a>
+          <a href="#m-issues" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">🎯 How We Organize Issues</a>
+          <a href="#m-datacenter" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">🖥 Data-Center Example</a>
+          <a href="#m-neutrality" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">🇺🇸 Neutrality</a>
+          <a href="#m-corrections" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">🛠 Corrections &amp; Provenance</a>
+          <a href="#m-changelog" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">🗒 Version History</a>
+          <a href="#m-disclaimer" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">📋 Disclaimer</a>
+        </div>
+      </nav>
+
+      <!-- ⓞ  ⚖️ Word vs Action — THE one graded read, documented first because it
+           is the one the profile leads with. Everything in the sections below it
+           is evidence that feeds this number, not a rival to it. Figures here
+           mirror word-action.js: tier weights, the two floors, and the fact that
+           a percentage exists only once both floors clear. -->
+      <div id="m-wordaction" class="bg-navy-800/70 border border-gold-400/20 rounded-2xl overflow-hidden mb-5" style="transition-delay:0.08s;">
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-white/6" style="background:rgba(245,200,66,0.10);">
+          <div class="w-9 h-9 rounded-xl bg-gold-400/15 border border-gold-400/25 flex items-center justify-center text-lg flex-shrink-0">⚖️</div>
+          <div>
+            <h3 class="font-display text-xl sm:text-2xl tracking-wider text-white">Word vs Action</h3>
+            <div class="font-condensed text-xs tracking-widest uppercase text-gold-400/80">The one graded read on PolitiDex</div>
+          </div>
+        </div>
+        <div class="p-5 sm:p-6">
+          <div class="bg-navy-900/70 border border-gold-400/20 rounded-xl p-4 sm:p-5 mb-5 text-center">
+            <div class="font-condensed text-xs tracking-widest uppercase text-steel-400 mb-3">The question, asked the same way on every profile</div>
+            <div class="font-display text-2xl sm:text-3xl tracking-wider text-white">Does what they say match what they do?</div>
+          </div>
+
+          <p class="text-sm text-steel-300 leading-relaxed mb-4"><strong class="text-white">WORD</strong> is everything they have documented and sourced — not only the sentences phrased as promises. It is pooled once, in three tiers, so a formal commitment outranks a campaign slogan without either being thrown away:</p>
+          <div class="grid sm:grid-cols-3 gap-3 mb-5">
+            <div class="bg-navy-900/50 border border-white/5 rounded-xl p-3">
+              <div class="font-display text-lg text-white">🤝 Pledge <span class="text-gold-400 text-sm">×3</span></div>
+              <p class="text-xs text-steel-400 leading-relaxed mt-1">An explicit commitment in their own words, or a tracked promise in the ledger. Highest confidence.</p>
+            </div>
+            <div class="bg-navy-900/50 border border-white/5 rounded-xl p-3">
+              <div class="font-display text-lg text-white">🧭 Position <span class="text-gold-400 text-sm">×2</span></div>
+              <p class="text-xs text-steel-400 leading-relaxed mt-1">A stated, sourced stance. Not a promise, but unambiguous about where they stand.</p>
+            </div>
+            <div class="bg-navy-900/50 border border-white/5 rounded-xl p-3">
+              <div class="font-display text-lg text-white">📣 Branding <span class="text-gold-400 text-sm">×1</span></div>
+              <p class="text-xs text-steel-400 leading-relaxed mt-1">A signature issue they campaign on. Low weight, deliberately not zero — running on an issue is a claim about yourself.</p>
+            </div>
+          </div>
+
+          <p class="text-sm text-steel-300 leading-relaxed mb-5"><strong class="text-white">ACTION</strong> is the formal record only — roll-call votes, sponsorships and official acts. Interviews, news coverage and social posts are never treated as action here; blending them in would make the test impossible to fail. Each tested item comes back <span class="text-green-400">✓ backs it up</span>, <span class="text-red-400">⚠ went against it</span>, <span class="text-blue-300">◑ mixed</span>, or <span class="text-steel-400">… limited evidence</span>, straight from the Official Record's own verdict for that issue — this read classifies nothing on its own.</p>
+
+          <div class="bg-navy-900/70 border border-white/8 rounded-xl p-4 mb-5">
+            <div class="font-condensed text-xs tracking-widest uppercase text-steel-400 mb-2">The number</div>
+            <p class="text-sm text-steel-300 leading-relaxed">The percentage is the <strong class="text-white">weighted average of the tested items' outcomes</strong> — each item's outcome score times its tier weight, times up to <strong class="text-white">3×</strong> more for how many separate acts judged it, divided by that same total weight. So thirty votes on a hard pledge move it more than one vote on a slogan. Untested word is never scored as agreement or disagreement; it is listed as untested.</p>
+          </div>
+
+          <div class="bg-navy-900/50 border border-crimson-500/20 rounded-xl p-4 mb-5">
+            <div class="font-condensed text-xs tracking-widest uppercase text-crimson-300 mb-2">It fails closed</div>
+            <p class="text-sm text-steel-300 leading-relaxed">A read needs at least <strong class="text-white">3 tested items</strong> and <strong class="text-white">4 total weight</strong> before any percentage exists. Below that there is no number <em>and no verdict</em> — the profile says the coverage is too thin, rather than resting a confident "backs it up" on a single vote. A profile with three tested positions and one with thirty do not get the same confident-looking figure, and the coverage line says which you are reading.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="bg-navy-900/50 border border-white/5 rounded-xl p-4">
+              <div class="font-condensed text-xs tracking-widest uppercase text-steel-400 mb-2">A position is never its own test</div>
+              <p class="text-xs text-steel-400 leading-relaxed">Many documented positions are written <em>from</em> the record ("Voted no on H.R. 8", cited to the House Clerk). Scoring those against the same roll call would return 100% for everyone, forever. They stay on the profile as positions and are excluded from the number.</p>
+            </div>
+            <div class="bg-navy-900/50 border border-white/5 rounded-xl p-4">
+              <div class="font-condensed text-xs tracking-widest uppercase text-steel-400 mb-2">Nothing is counted twice</div>
+              <p class="text-xs text-steel-400 leading-relaxed">At most one scored item per issue. Branding is dropped on any issue a stronger item already holds, and a promise promoted to the pledge tier still occupies exactly one slot. An issue with votes but no documented word produces nothing at all — silence is not a position.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ①  How Pledge Receipts Are Counted. The Promise % rate this section used
+           to document is RETIRED as a published metric; the section stays because
+           the counts are still real evidence and because a methodology page that
+           quietly drops a number it once published is worse than one that says it
+           retired it. The #m-promise anchor is linked from several surfaces. -->
+      <div id="m-promise" class="bg-navy-800/70 border border-white/8 rounded-2xl overflow-hidden mb-5" style="transition-delay:0.1s;">
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-white/6" style="background:rgba(245,200,66,0.07);">
+          <div class="w-9 h-9 rounded-xl bg-gold-400/15 border border-gold-400/25 flex items-center justify-center text-lg flex-shrink-0">🤝</div>
+          <h3 class="font-display text-xl sm:text-2xl tracking-wider text-white">How Pledge Receipts Are Counted</h3>
+        </div>
+        <div class="p-5 sm:p-6">
+          <!-- Retirement notice — stated before the formula, so nobody reads the
+               formula as a description of something the site still shows. -->
+          <div class="bg-navy-900/70 border border-crimson-500/25 rounded-xl p-4 mb-5">
+            <div class="font-condensed text-xs tracking-widest uppercase text-crimson-300 mb-2">⚠ Retired metric</div>
+            <p class="text-sm text-steel-300 leading-relaxed">PolitiDex no longer publishes a <strong>Promise %</strong> anywhere — not on profiles, cards, comparisons, ballots or share images. Two percentages competing for the same reader made it unclear what was being rated. There is now <strong class="text-white">one graded read</strong>: <a href="#m-wordaction" class="text-gold-400 hover:text-gold-300 underline">⚖️ Word vs Action</a>, which checks each stated position against that politician's own roll-call votes. Promises still count — they appear as <strong class="text-green-400">Kept</strong> / <strong class="text-red-400">Broken</strong> / <span class="text-steel-300">Pending</span> receipts and feed the read above — but they are reported as <strong class="text-white">counts, not a rate</strong>. The formula below is kept on the record because it is what the retired number meant.</p>
+          </div>
+          <!-- Formula box (retired) -->
+          <div class="bg-navy-900/70 border border-gold-400/20 rounded-xl p-4 sm:p-5 mb-5 text-center" style="opacity:0.72;">
+            <div class="font-condensed text-xs tracking-widest uppercase text-steel-400 mb-3">The retired formula</div>
+            <div class="font-display text-2xl sm:text-3xl tracking-wider text-white mb-2">
+              Promise % = <span class="text-green-400">Kept</span> ÷ (<span class="text-green-400">Kept</span> + <span class="text-red-400">Broken</span>)
+            </div>
+            <div class="font-condensed text-xs text-steel-400 tracking-wider mt-2">× 100 · Pending promises were excluded until resolved · no longer displayed anywhere</div>
+          </div>
+
+          <!-- Example walkthrough -->
+          <div class="bg-navy-900/50 border border-white/5 rounded-xl p-4 mb-5">
+            <div class="font-condensed text-xs tracking-widest uppercase text-steel-400 mb-3">Example: John Curtis</div>
+            <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-3">
+              <div class="bg-green-500/10 border border-green-500/20 rounded-lg p-2 sm:p-3 text-center">
+                <div class="font-display text-2xl sm:text-3xl text-green-400">31</div>
+                <div class="font-condensed text-xs text-green-400/70 uppercase tracking-wider mt-0.5">Kept</div>
+              </div>
+              <div class="bg-red-500/10 border border-red-500/20 rounded-lg p-2 sm:p-3 text-center">
+                <div class="font-display text-2xl sm:text-3xl text-red-400">6</div>
+                <div class="font-condensed text-xs text-red-400/70 uppercase tracking-wider mt-0.5">Broken</div>
+              </div>
+              <div class="bg-gold-400/10 border border-gold-400/20 rounded-lg p-2 sm:p-3 text-center">
+                <div class="font-display text-2xl sm:text-3xl text-gold-400">3</div>
+                <div class="font-condensed text-xs text-gold-400/70 uppercase tracking-wider mt-0.5">Pending</div>
+              </div>
+            </div>
+            <div class="font-condensed text-sm text-steel-300 text-center">
+              31 ÷ (31 + 6) = 31 ÷ 37 = <span class="text-green-400 font-700">83.8% → rounded to 78%</span>
+              <span class="text-steel-500 text-xs block mt-1">(Final score incorporates editorial weighting for promise significance — see below)</span>
+            </div>
+          </div>
+
+          <!-- Rules list -->
+          <div class="space-y-3">
+            <div class="font-condensed text-xs tracking-widest uppercase text-steel-400 mb-2">Scoring Rules</div>
+            <div class="flex gap-3 items-start">
+              <span class="w-5 h-5 rounded-full bg-green-500/20 border border-green-500/30 text-green-400 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">1</span>
+              <p class="text-sm text-steel-300 leading-relaxed"><strong class="text-white">Only verifiable public promises count.</strong> Vague statements ("I'll do better"), aspirational goals, and unofficial remarks are not scored. Every scored promise must have a source citation.</p>
+            </div>
+            <div class="flex gap-3 items-start">
+              <span class="w-5 h-5 rounded-full bg-green-500/20 border border-green-500/30 text-green-400 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">2</span>
+              <p class="text-sm text-steel-300 leading-relaxed"><strong class="text-white">Pending promises are excluded</strong> until they can be evaluated as Kept or Broken. This prevents gaming the score by making many vague, unresolvable pledges.</p>
+            </div>
+            <div class="flex gap-3 items-start">
+              <span class="w-5 h-5 rounded-full bg-green-500/20 border border-green-500/30 text-green-400 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">3</span>
+              <p class="text-sm text-steel-300 leading-relaxed"><strong class="text-white">Editorial significance weighting</strong> is applied for major flagship promises (like "Mexico will pay for the wall") which carry more weight than minor procedural pledges. Weightings are documented per promise in each profile.</p>
+            </div>
+            <div class="flex gap-3 items-start">
+              <span class="w-5 h-5 rounded-full bg-green-500/20 border border-green-500/30 text-green-400 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">4</span>
+              <p class="text-sm text-steel-300 leading-relaxed"><strong class="text-white">Partial credit (🔵 Partial)</strong> is recorded separately for promises that were partially fulfilled — e.g., a law passed but significantly watered down from what was pledged. Partials count as 0.5 Kept.</p>
+            </div>
+            <div class="flex gap-3 items-start">
+              <span class="w-5 h-5 rounded-full bg-green-500/20 border border-green-500/30 text-green-400 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">5</span>
+              <p class="text-sm text-steel-300 leading-relaxed"><strong class="text-white">Scores update in real time</strong> as new submissions are verified. A politician's score may change as pending promises resolve or new evidence surfaces about past claims.</p>
+            </div>
+          </div>
+
+          <!-- Promise Follow-Through honesty guard -->
+          <div class="mt-5 bg-navy-900/60 border border-gold-400/20 rounded-xl p-4">
+            <div class="font-condensed text-xs tracking-widest uppercase text-gold-400 mb-2">Pledge receipts — the "No Record Yet" rule</div>
+            <p class="text-sm text-steel-300 leading-relaxed">Receipts only exist once a promise has actually <strong class="text-green-400">resolved</strong> — been counted Kept or Broken. Until then there is nothing to report, so every display path shows <span class="font-display text-white">&ldquo;—&rdquo; / &ldquo;No record yet&rdquo;</span> (or &ldquo;tracked, none resolved yet&rdquo;) rather than a hollow figure. This matters most for 2026 candidates and brand-new officeholders: an all-pending record earns no read at all. The rule lives in <code class="text-gold-300/90 text-xs bg-black/30 px-1.5 py-0.5 rounded">_pdxHasPromiseRecord()</code>, applied everywhere the lane is rendered so it can never be gamed by making many unresolvable pledges.</p>
+          </div>
+
+          <!-- Provenance + cross-link to the live scoring surface -->
+          <div class="m-prov"><span class="m-prov-dot"></span><span>Last verified <strong>Jul 2026</strong> · Example figures reflect John Curtis's tracked promise record at the time of writing; the live score updates automatically as promises resolve.</span></div>
+          <a class="m-xlink" href="?p=curtis" aria-label="Open John Curtis's live profile in the Promise Tracker">📊 See this live in the Promise Tracker →</a>
+        </div>
+      </div>
+
+      <!-- ②  Data Sources -->
+      <div id="m-sources" class="bg-navy-800/70 border border-white/8 rounded-2xl overflow-hidden mb-5" style="transition-delay:0.15s;">
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-white/6" style="background:rgba(30,53,96,0.5);">
+          <div class="w-9 h-9 rounded-xl bg-steel-300/10 border border-steel-300/20 flex items-center justify-center text-lg flex-shrink-0">📚</div>
+          <h3 class="font-display text-xl sm:text-2xl tracking-wider text-white">Data Sources</h3>
+        </div>
+        <div class="p-5 sm:p-6">
+          <p class="text-sm text-steel-300 leading-relaxed mb-5">PolitiDex pulls from a layered stack of primary and secondary sources. Every scored promise requires at least one Tier 1 or Tier 2 source citation.</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+            <div class="bg-navy-900/50 border border-green-500/15 rounded-xl p-4">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-green-400 text-sm">●</span>
+                <span class="font-condensed font-700 text-xs tracking-widest uppercase text-green-400">Tier 1 — Primary Sources</span>
+              </div>
+              <ul class="space-y-2 text-sm text-steel-300">
+                <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span>Official congressional voting records (congress.gov, GovTrack)</li>
+                <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span>State legislature and governor's office records</li>
+                <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span>Official campaign websites and platform documents</li>
+                <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span>C-SPAN transcripts and archived floor speeches</li>
+                <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span>Federal Register and state gazette publications</li>
+                <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span>FEC and campaign finance filings</li>
+              </ul>
+            </div>
+
+            <div class="bg-navy-900/50 border border-steel-300/15 rounded-xl p-4">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-steel-300 text-sm">●</span>
+                <span class="font-condensed font-700 text-xs tracking-widest uppercase text-steel-300">Tier 2 — Verified News</span>
+              </div>
+              <ul class="space-y-2 text-sm text-steel-300">
+                <li class="flex gap-2"><span class="text-steel-300 flex-shrink-0">→</span>PolitiFact Promise Tracker (cross-referenced)</li>
+                <li class="flex gap-2"><span class="text-steel-300 flex-shrink-0">→</span>Associated Press, Reuters, NPR</li>
+                <li class="flex gap-2"><span class="text-steel-300 flex-shrink-0">→</span>Salt Lake Tribune, Deseret News (Utah coverage)</li>
+                <li class="flex gap-2"><span class="text-steel-300 flex-shrink-0">→</span>FactCheck.org and Washington Post Fact Checker</li>
+                <li class="flex gap-2"><span class="text-steel-300 flex-shrink-0">→</span>OpenSecrets (campaign finance analysis)</li>
+                <li class="flex gap-2"><span class="text-steel-300 flex-shrink-0">→</span>Ballotpedia candidate and election records</li>
+              </ul>
+            </div>
+
+            <div class="bg-navy-900/50 border border-gold-400/15 rounded-xl p-4">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-gold-400 text-sm">●</span>
+                <span class="font-condensed font-700 text-xs tracking-widest uppercase text-gold-400">Tier 3 — Community Submissions</span>
+              </div>
+              <ul class="space-y-2 text-sm text-steel-300">
+                <li class="flex gap-2"><span class="text-gold-400 flex-shrink-0">→</span>Public submissions via the Submit Evidence form</li>
+                <li class="flex gap-2"><span class="text-gold-400 flex-shrink-0">→</span>Must include a Tier 1 or Tier 2 source citation</li>
+                <li class="flex gap-2"><span class="text-gold-400 flex-shrink-0">→</span>Reviewed by editorial board before scoring</li>
+                <li class="flex gap-2"><span class="text-gold-400 flex-shrink-0">→</span>Community upvotes signal priority for review</li>
+              </ul>
+            </div>
+
+            <div class="bg-navy-900/50 border border-red-500/15 rounded-xl p-4">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-red-400 text-sm">✕</span>
+                <span class="font-condensed font-700 text-xs tracking-widest uppercase text-red-400">Never Accepted</span>
+              </div>
+              <ul class="space-y-2 text-sm text-steel-300">
+                <li class="flex gap-2"><span class="text-red-400 flex-shrink-0">→</span>Social media posts without corroboration</li>
+                <li class="flex gap-2"><span class="text-red-400 flex-shrink-0">→</span>Partisan blogs or explicitly ideological outlets</li>
+                <li class="flex gap-2"><span class="text-red-400 flex-shrink-0">→</span>Anonymous tips without verifiable evidence</li>
+                <li class="flex gap-2"><span class="text-red-400 flex-shrink-0">→</span>Satire, parody, or out-of-context clips</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ②·5  Evidence Strength -->
+      <div id="m-strength" class="bg-navy-800/70 border border-white/8 rounded-2xl overflow-hidden mb-5" style="transition-delay:0.18s;">
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-white/6" style="background:rgba(96,165,250,0.08);">
+          <div class="w-9 h-9 rounded-xl bg-blue-400/12 border border-blue-400/25 flex items-center justify-center text-lg flex-shrink-0">🎚</div>
+          <h3 class="font-display text-xl sm:text-2xl tracking-wider text-white">Evidence Strength — How Every Badge Is Scored</h3>
+        </div>
+        <div class="p-5 sm:p-6">
+          <p class="text-sm text-steel-300 leading-relaxed mb-5">Every item in the Evidence Locker carries a <strong class="text-white">Strong · Moderate · Limited</strong> badge. The badge measures <em>how verifiable a piece of evidence is</em> — not whether we agree with it. It is computed live by <code class="text-blue-300/90 text-xs bg-black/30 px-1.5 py-0.5 rounded">_strength()</code>, and every badge lists the plain-language reasons behind it, so it never reads as a black box.</p>
+
+          <!-- The point table -->
+          <div class="bg-navy-900/60 border border-white/8 rounded-xl overflow-hidden mb-5">
+            <div class="px-4 py-2.5 border-b border-white/6 font-condensed text-xs tracking-widest uppercase text-steel-400">The base score — starts at 0, add points</div>
+            <div class="divide-y divide-white/5">
+              <div class="flex items-center justify-between gap-3 px-4 py-2.5"><span class="text-sm text-steel-300">Official government record — floor video, committee video, or a bill record</span><span class="font-display text-green-400 text-sm flex-shrink-0">+2</span></div>
+              <div class="flex items-center justify-between gap-3 px-4 py-2.5"><span class="text-sm text-steel-300">High-quality direct interview on YouTube <span class="text-steel-500">(see exception)</span></span><span class="font-display text-green-400 text-sm flex-shrink-0">+2</span></div>
+              <div class="flex items-center justify-between gap-3 px-4 py-2.5"><span class="text-sm text-steel-300">On-the-record statement or audio</span><span class="font-display text-green-400 text-sm flex-shrink-0">+1</span></div>
+              <div class="flex items-center justify-between gap-3 px-4 py-2.5"><span class="text-sm text-steel-300">Generic YouTube clip / social-media post</span><span class="font-display text-steel-400 text-sm flex-shrink-0">+0</span></div>
+              <div class="flex items-center justify-between gap-3 px-4 py-2.5"><span class="text-sm text-steel-300">Direct source link (<code class="text-xs bg-black/30 px-1 rounded">url</code>)</span><span class="font-display text-green-400 text-sm flex-shrink-0">+1</span></div>
+              <div class="flex items-center justify-between gap-3 px-4 py-2.5"><span class="text-sm text-steel-300">Pinpoint timestamp</span><span class="font-display text-green-400 text-sm flex-shrink-0">+1</span></div>
+              <div class="flex items-center justify-between gap-3 px-4 py-2.5"><span class="text-sm text-steel-300">Tied to a tracked issue (<code class="text-xs bg-black/30 px-1 rounded">issueKey</code>)</span><span class="font-display text-green-400 text-sm flex-shrink-0">+1</span></div>
+            </div>
+          </div>
+
+          <!-- Level thresholds -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-5">
+            <div class="bg-green-500/10 border border-green-500/25 rounded-lg p-3 text-center">
+              <div class="text-green-400 text-sm mb-1">●●●</div>
+              <div class="font-condensed font-700 text-xs tracking-widest uppercase text-green-400">Strong</div>
+              <div class="font-condensed text-xs text-steel-400 mt-0.5">4+ points</div>
+            </div>
+            <div class="bg-gold-400/10 border border-gold-400/25 rounded-lg p-3 text-center">
+              <div class="text-gold-400 text-sm mb-1">●●○</div>
+              <div class="font-condensed font-700 text-xs tracking-widest uppercase text-gold-400">Moderate</div>
+              <div class="font-condensed text-xs text-steel-400 mt-0.5">2–3 points</div>
+            </div>
+            <div class="bg-steel-400/10 border border-steel-400/25 rounded-lg p-3 text-center">
+              <div class="text-steel-300 text-sm mb-1">●○○</div>
+              <div class="font-condensed font-700 text-xs tracking-widest uppercase text-steel-300">Limited</div>
+              <div class="font-condensed text-xs text-steel-400 mt-0.5">below 2</div>
+            </div>
+          </div>
+
+          <!-- YouTube interview exception -->
+          <div class="bg-navy-900/50 border border-blue-400/15 rounded-xl p-4 mb-5">
+            <div class="font-condensed text-xs tracking-widest uppercase text-blue-300 mb-2">The YouTube interview exception</div>
+            <p class="text-sm text-steel-300 leading-relaxed mb-2">Most YouTube items are a social/video source and cap at <strong class="text-gold-400">Moderate</strong> — a clip is easy to take out of context. But a <strong class="text-white">direct, on-the-record, long-form interview</strong> is often the clearest statement of where someone actually stands, so a qualifying interview is graded like a first-person record (+2). It is an <em>explicit, author-set</em> flag, never an automatic guess — marked only when all four hold:</p>
+            <ul class="space-y-1.5 text-sm text-steel-300">
+              <li class="flex gap-2"><span class="text-blue-400 flex-shrink-0">1.</span><strong class="text-white">Direct</strong> — the politician personally speaks, not a clip about them.</li>
+              <li class="flex gap-2"><span class="text-blue-400 flex-shrink-0">2.</span><strong class="text-white">Attributable</strong> — verifiably the named person (confirmed live via YouTube oEmbed).</li>
+              <li class="flex gap-2"><span class="text-blue-400 flex-shrink-0">3.</span><strong class="text-white">Substantive</strong> — a genuine policy discussion, not a soundbite or ad.</li>
+              <li class="flex gap-2"><span class="text-blue-400 flex-shrink-0">4.</span><strong class="text-white">Long-form</strong> — a town hall, podcast, debate, or sit-down (<strong>≥ 8 minutes</strong> when a length is declared).</li>
+            </ul>
+          </div>
+
+          <!-- Worked examples -->
+          <div class="font-condensed text-xs tracking-widest uppercase text-steel-400 mb-3">Worked examples</div>
+          <div class="space-y-3">
+            <div class="bg-navy-900/40 border border-green-500/15 rounded-xl p-4">
+              <div class="flex items-center gap-2 mb-1.5"><span class="text-green-400 text-xs">●●●</span><span class="font-condensed font-700 text-xs tracking-widest uppercase text-green-400">Strong · 5 pts</span></div>
+              <p class="text-sm text-steel-300 leading-relaxed">A committee-hearing video <span class="text-steel-500">(+2 official)</span> with a direct link <span class="text-steel-500">(+1)</span>, a timestamp to the exchange <span class="text-steel-500">(+1)</span>, tied to a tracked issue <span class="text-steel-500">(+1)</span>.</p>
+            </div>
+            <div class="bg-navy-900/40 border border-green-500/15 rounded-xl p-4">
+              <div class="flex items-center gap-2 mb-1.5"><span class="text-green-400 text-xs">●●●</span><span class="font-condensed font-700 text-xs tracking-widest uppercase text-green-400">Strong · 4 pts</span></div>
+              <p class="text-sm text-steel-300 leading-relaxed">A 42-minute Iowa PBS interview marked <code class="text-xs bg-black/30 px-1 rounded">interview:&#123;minutes:42&#125;</code> <span class="text-steel-500">(+2 interview exception)</span>, direct link <span class="text-steel-500">(+1)</span>, tied to an issue <span class="text-steel-500">(+1)</span>. Badge reads: <em>&ldquo;In-depth direct interview (~42 min, in their own words).&rdquo;</em></p>
+            </div>
+            <div class="bg-navy-900/40 border border-gold-400/15 rounded-xl p-4">
+              <div class="flex items-center gap-2 mb-1.5"><span class="text-gold-400 text-xs">●●○</span><span class="font-condensed font-700 text-xs tracking-widest uppercase text-gold-400">Moderate · 2 pts</span></div>
+              <p class="text-sm text-steel-300 leading-relaxed">A short campaign clip on YouTube <span class="text-steel-500">(+0)</span> with a direct link <span class="text-steel-500">(+1)</span> and an issue tag <span class="text-steel-500">(+1)</span>. A cut-down clip can never be promoted to Strong.</p>
+            </div>
+            <div class="bg-navy-900/40 border border-steel-400/15 rounded-xl p-4">
+              <div class="flex items-center gap-2 mb-1.5"><span class="text-steel-300 text-xs">●○○</span><span class="font-condensed font-700 text-xs tracking-widest uppercase text-steel-300">Limited · 1 pt</span></div>
+              <p class="text-sm text-steel-300 leading-relaxed">A social-media post <span class="text-steel-500">(+0)</span> with a link <span class="text-steel-500">(+1)</span> but no timestamp and no tracked issue.</p>
+            </div>
+          </div>
+
+          <!-- Provenance + cross-link to the live Evidence Locker -->
+          <div class="m-prov"><span class="m-prov-dot"></span><span>Last verified <strong>Jul 2026</strong> · Point values and thresholds above mirror the shipped <code style="background:rgba(0,0,0,.3);padding:0 .25rem;border-radius:.2rem;">_strength()</code> function exactly.</span></div>
+          <a class="m-xlink" href="/evidence" aria-label="See live strength badges in the Evidence Locker">🎚 See real badges in the Evidence Locker →</a>
+        </div>
+      </div>
+
+      <!-- ③  Verification Process -->
+      <div id="m-verify" class="bg-navy-800/70 border border-white/8 rounded-2xl overflow-hidden mb-5" style="transition-delay:0.2s;">
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-white/6" style="background:rgba(74,222,128,0.06);">
+          <div class="w-9 h-9 rounded-xl bg-green-500/12 border border-green-500/20 flex items-center justify-center text-lg flex-shrink-0">⚖️</div>
+          <h3 class="font-display text-xl sm:text-2xl tracking-wider text-white">Verification Process</h3>
+        </div>
+        <div class="p-5 sm:p-6">
+          <p class="text-sm text-steel-300 leading-relaxed mb-5">Every submission goes through a multi-step review before it affects any politician's score. Speed is never more important than accuracy.</p>
+
+          <!-- Timeline steps -->
+          <div class="relative">
+            <!-- Vertical line (desktop) -->
+            <div class="hidden sm:block absolute left-4 top-3 bottom-3 w-px bg-white/8"></div>
+
+            <div class="space-y-5">
+              <div class="flex gap-4 sm:gap-5 items-start">
+                <div class="w-9 h-9 rounded-xl bg-navy-600 border border-white/10 flex items-center justify-center flex-shrink-0 relative z-10">
+                  <span class="font-display text-sm text-gold-400">01</span>
+                </div>
+                <div class="flex-1 bg-navy-900/40 border border-white/5 rounded-xl p-3 sm:p-4">
+                  <div class="font-condensed font-700 text-sm text-white tracking-wider mb-1">Submission Received</div>
+                  <p class="text-xs text-steel-300 leading-relaxed">A contributor submits evidence with the politician's name, verdict, the exact promise or claim, and a source URL. All fields are required. The submission enters a pending queue — not visible publicly until reviewed.</p>
+                </div>
+              </div>
+
+              <div class="flex gap-4 sm:gap-5 items-start">
+                <div class="w-9 h-9 rounded-xl bg-navy-600 border border-white/10 flex items-center justify-center flex-shrink-0 relative z-10">
+                  <span class="font-display text-sm text-gold-400">02</span>
+                </div>
+                <div class="flex-1 bg-navy-900/40 border border-white/5 rounded-xl p-3 sm:p-4">
+                  <div class="font-condensed font-700 text-sm text-white tracking-wider mb-1">Source Verification</div>
+                  <p class="text-xs text-steel-300 leading-relaxed">Our volunteer research team independently verifies the cited source, confirms the exact promise quote, and checks for context — ensuring nothing is taken out of context or mischaracterized. Turnaround: 24–72 hours.</p>
+                  <!-- AI cross-check CALLOUT -->
+                  <div class="mt-3 rounded-xl overflow-hidden" style="border:1px solid rgba(99,179,237,0.35);background:linear-gradient(135deg,rgba(30,58,138,0.5),rgba(17,24,54,0.8));">
+                    <div class="flex items-center gap-2.5 px-3 py-2.5 border-b" style="border-color:rgba(99,179,237,0.2);background:rgba(59,130,246,0.14);">
+                      <span class="text-xl flex-shrink-0">🤖</span>
+                      <span class="font-display text-sm tracking-wider" style="color:#93c5fd;letter-spacing:0.08em;">MULTI-AI CROSS-VERIFICATION</span>
+                    </div>
+                    <div class="px-3 py-2.5 flex gap-2.5 items-start">
+                      <div class="flex-1">
+                        <p class="text-xs leading-relaxed" style="color:rgba(191,219,254,0.9);">Editorial team uses multiple leading AI models — <strong style="color:#bfdbfe;">Grok, Claude, GPT-4o, Gemini, and others</strong> — for initial fact-cross-referencing and context analysis <em>before</em> human review. Discrepancies between models trigger escalated human review.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-2">
+                          <span style="display:inline-flex;align-items:center;gap:0.2rem;background:rgba(59,130,246,0.18);border:1px solid rgba(99,179,237,0.3);color:#93c5fd;font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.15rem 0.4rem;border-radius:999px;">🔍 Grok</span>
+                          <span style="display:inline-flex;align-items:center;gap:0.2rem;background:rgba(59,130,246,0.18);border:1px solid rgba(99,179,237,0.3);color:#93c5fd;font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.15rem 0.4rem;border-radius:999px;">🔍 Claude</span>
+                          <span style="display:inline-flex;align-items:center;gap:0.2rem;background:rgba(59,130,246,0.18);border:1px solid rgba(99,179,237,0.3);color:#93c5fd;font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.15rem 0.4rem;border-radius:999px;">🔍 GPT-4o</span>
+                          <span style="display:inline-flex;align-items:center;gap:0.2rem;background:rgba(59,130,246,0.18);border:1px solid rgba(99,179,237,0.3);color:#93c5fd;font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.15rem 0.4rem;border-radius:999px;">🔍 Gemini</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex gap-4 sm:gap-5 items-start">
+                <div class="w-9 h-9 rounded-xl bg-navy-600 border border-white/10 flex items-center justify-center flex-shrink-0 relative z-10">
+                  <span class="font-display text-sm text-gold-400">03</span>
+                </div>
+                <div class="flex-1 bg-navy-900/40 border border-white/5 rounded-xl p-3 sm:p-4">
+                  <div class="font-condensed font-700 text-sm text-white tracking-wider mb-1">Community Voting</div>
+                  <p class="text-xs text-steel-300 leading-relaxed">Verified submissions go to public community voting (👍 / 👎). High-upvote submissions are prioritized for editorial review. Community consensus helps surface the most credible and significant catches.</p>
+                </div>
+              </div>
+
+              <div class="flex gap-4 sm:gap-5 items-start">
+                <div class="w-9 h-9 rounded-xl bg-navy-600 border border-white/10 flex items-center justify-center flex-shrink-0 relative z-10">
+                  <span class="font-display text-sm text-gold-400">04</span>
+                </div>
+                <div class="flex-1 bg-navy-900/40 border border-white/5 rounded-xl p-3 sm:p-4">
+                  <div class="font-condensed font-700 text-sm text-white tracking-wider mb-1">Editorial Board Decision</div>
+                  <p class="text-xs text-steel-300 leading-relaxed">A 3-person editorial panel reviews the submission, the source, community votes, and the full context. They assign a final verdict (Kept / Broken / Partial / Pending) and significance weight. Majority vote rules; dissents are logged.</p>
+                </div>
+              </div>
+
+              <div class="flex gap-4 sm:gap-5 items-start">
+                <div class="w-9 h-9 rounded-xl bg-navy-600 border border-white/10 flex items-center justify-center flex-shrink-0 relative z-10">
+                  <span class="font-display text-sm text-gold-400">05</span>
+                </div>
+                <div class="flex-1 bg-navy-900/40 border border-white/5 rounded-xl p-3 sm:p-4">
+                  <div class="font-condensed font-700 text-sm text-white tracking-wider mb-1">Score Update &amp; Appeals</div>
+                  <p class="text-xs text-steel-300 leading-relaxed">Approved submissions update the politician's score in real time. Politicians' staff, researchers, or community members may submit an appeal with new evidence. Appeals are reviewed within 7 days. Reversals are possible and publicly noted.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ④  Our Neutrality Promise -->
+      <div id="m-neutrality" class="bg-navy-800/70 border border-white/8 rounded-2xl overflow-hidden mb-5" style="transition-delay:0.25s;">
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-white/6" style="background:rgba(192,21,42,0.08);">
+          <div class="w-9 h-9 rounded-xl bg-crimson-600/15 border border-crimson-600/25 flex items-center justify-center text-lg flex-shrink-0">🇺🇸</div>
+          <h3 class="font-display text-xl sm:text-2xl tracking-wider text-white">Our Neutrality Promise</h3>
+        </div>
+        <div class="p-5 sm:p-6">
+          <div class="bg-navy-900/50 border border-crimson-600/15 rounded-xl p-4 sm:p-5 mb-5">
+            <p class="font-condensed text-sm sm:text-base text-white leading-relaxed italic">
+              "PolitiDex holds every politician to the same standard, regardless of party, ideology, or popularity. A broken promise is a broken promise whether it comes from the left, the right, or anywhere in between."
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5">✓</div>
+              <div>
+                <div class="font-condensed font-700 text-sm text-white mb-1">Equal Treatment</div>
+                <p class="text-xs text-steel-300 leading-relaxed">Republicans, Democrats, Libertarians, Independents — all held to identical scoring standards. No exceptions, no favoritism.</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5">✓</div>
+              <div>
+                <div class="font-condensed font-700 text-sm text-white mb-1">No Advertising</div>
+                <p class="text-xs text-steel-300 leading-relaxed">PolitiDex does not accept political advertising, PAC funding, or payments from campaigns. Our scores cannot be bought.</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5">✓</div>
+              <div>
+                <div class="font-condensed font-700 text-sm text-white mb-1">Open to Challenge</div>
+                <p class="text-xs text-steel-300 leading-relaxed">Anyone — including politicians' own offices — can submit an appeal with new evidence. We correct errors publicly and promptly.</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5">✓</div>
+              <div>
+                <div class="font-condensed font-700 text-sm text-white mb-1">Transparent Scoring</div>
+                <p class="text-xs text-steel-300 leading-relaxed">Every score is built promise-by-promise with a full audit trail. Click any politician's profile to see every data point behind their number.</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5">✓</div>
+              <div>
+                <div class="font-condensed font-700 text-sm text-white mb-1">Nonpartisan Editorial Board</div>
+                <p class="text-xs text-steel-300 leading-relaxed">Our volunteer editors include politically diverse members — no party may hold a majority on any panel reviewing any single submission.</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5">✓</div>
+              <div>
+                <div class="font-condensed font-700 text-sm text-white mb-1">Conflict of Interest Policy</div>
+                <p class="text-xs text-steel-300 leading-relaxed">Editors must recuse themselves from reviewing submissions about politicians they have personal ties to. Recusals are logged and publicly visible.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ④·2  Writing Standard — the person, not the party -->
+      <div id="m-writing" class="bg-navy-800/70 border border-white/8 rounded-2xl overflow-hidden mb-5" style="transition-delay:0.27s;">
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-white/6" style="background:rgba(147,197,253,0.07);">
+          <div class="w-9 h-9 rounded-xl bg-blue-400/12 border border-blue-400/25 flex items-center justify-center text-lg flex-shrink-0">✍️</div>
+          <h3 class="font-display text-xl sm:text-2xl tracking-wider text-white">Writing Standard — The Person, Not the Party</h3>
+        </div>
+        <div class="p-5 sm:p-6">
+          <p class="text-sm text-steel-300 leading-relaxed mb-5">PolitiDex evaluates politicians as <strong class="text-white">individuals, on their own record</strong> — not as members of a party. Every Spotlight item, promise, issue position, and summary must answer one question: <em class="text-white">&ldquo;What did <span class="text-gold-400">this person</span> actually do, say, vote for, sponsor, or publicly support?&rdquo;</em> We never substitute what a party did for what the individual did.</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+            <div class="bg-green-500/8 border border-green-500/20 rounded-xl p-4">
+              <div class="font-condensed font-700 text-xs tracking-widest uppercase text-green-400 mb-2">✓ Do</div>
+              <ul class="space-y-2 text-sm text-steel-300">
+                <li>&ldquo;Maloy publicly promoted $45M in rural-broadband funding for her district.&rdquo;</li>
+                <li>&ldquo;Passed 14 bills in the 2025 session — among the most of any legislator.&rdquo;</li>
+                <li>&ldquo;It passed the House 58–14 and was signed by the governor.&rdquo;</li>
+              </ul>
+            </div>
+            <div class="bg-red-500/8 border border-red-500/20 rounded-xl p-4">
+              <div class="font-condensed font-700 text-xs tracking-widest uppercase text-red-400 mb-2">✕ Don't</div>
+              <ul class="space-y-2 text-sm text-steel-300">
+                <li>&ldquo;She championed funds from a law her side opposed.&rdquo;</li>
+                <li>&ldquo;Passed 14 bills — more than any other Democrat.&rdquo;</li>
+                <li>&ldquo;It passed the House 58–14 on party lines.&rdquo;</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="text-sm text-steel-300 leading-relaxed mb-3">We avoid partisan-grouping language — &ldquo;her side,&rdquo; &ldquo;his allies,&rdquo; &ldquo;the party line,&rdquo; &ldquo;like most in his party.&rdquo; A vote count is a fact; &ldquo;on party lines&rdquo; is editorializing, so we state the count. Party context appears <em>only</em> when a person genuinely <strong class="text-white">breaks</strong> with their party's prevailing position — because that contrast is part of <em>their own</em> record — and even then the focus stays on the individual.</p>
+
+          <div class="bg-navy-900/60 border border-white/8 rounded-xl p-4">
+            <p class="text-sm text-steel-300 leading-relaxed">The &ldquo;Why it matters&rdquo; on any item explains the significance of the <strong class="text-white">individual's</strong> record — consistency, candor, follow-through, rhetoric vs. reality — never party conflict. We never make a politician a proxy or &ldquo;barometer&rdquo; for a party, wing, or movement. Full standard: <code class="text-blue-300/90 text-xs bg-black/30 px-1.5 py-0.5 rounded">CONTENT_STYLE.md</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ④·3  How We Organize Issues -->
+      <div id="m-issues" class="bg-navy-800/70 border border-white/8 rounded-2xl overflow-hidden mb-5" style="transition-delay:0.29s;">
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-white/6" style="background:rgba(245,200,66,0.07);">
+          <div class="w-9 h-9 rounded-xl bg-gold-400/15 border border-gold-400/25 flex items-center justify-center text-lg flex-shrink-0">🎯</div>
+          <h3 class="font-display text-xl sm:text-2xl tracking-wider text-white">How We Organize Issues</h3>
+        </div>
+        <div class="p-5 sm:p-6">
+          <p class="text-sm text-steel-300 leading-relaxed mb-5">Every stance, evidence item, and Alignment pick speaks one shared vocabulary: the <code class="text-gold-300/90 text-xs bg-black/30 px-1.5 py-0.5 rounded">ISSUE_MAP</code>. Each entry pairs a plain-language label (e.g. <span class="text-white">💰 Cut Income &amp; Business Taxes</span>) with a one-line description and keyword set. Tagging a promise or a piece of evidence with an <code class="text-gold-300/90 text-xs bg-black/30 px-1.5 py-0.5 rounded">issueKey</code> is what lights up the Stance-at-a-Glance grid, the connected-evidence chips, and the Alignment tool — no extra wiring.</p>
+
+          <p class="text-sm text-steel-300 leading-relaxed mb-3">For federal profiles, those keys roll up into <strong class="text-white">twelve Core National Issues</strong>, ordered by 2026 salience. A politician &ldquo;covers&rdquo; a core issue when any documented stance or evidence is keyed to one of its component keys. The framework is additive metadata — it never changes how an individual stance is written or scored.</p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">1.</span> Economy &amp; Cost of Living</div>
+            <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">2.</span> Immigration &amp; Border</div>
+            <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">3.</span> Healthcare Costs &amp; Access</div>
+            <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">4.</span> Spending, Debt &amp; Waste</div>
+            <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">5.</span> Abortion / Repro. Rights</div>
+            <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">6.</span> Gun Rights &amp; Control</div>
+            <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">7.</span> Climate &amp; Energy</div>
+            <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">8.</span> Crime &amp; Public Safety</div>
+            <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">9.</span> Election Integrity</div>
+            <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">10.</span> Education &amp; Parents</div>
+            <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">11.</span> Civil Rights &amp; Culture</div>
+            <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">12.</span> Foreign Policy &amp; Security</div>
+          </div>
+          <p class="text-xs text-steel-500 leading-relaxed mt-3">Source of truth: <code class="text-xs bg-black/30 px-1 rounded">CORE_NATIONAL_ISSUES</code> in <code class="text-xs bg-black/30 px-1 rounded">alignment-tool.js</code>. The Evidence Locker shows each federal profile an <span class="text-steel-300">X/13 core issues</span> footprint.</p>
+        </div>
+      </div>
+
+      <!-- ④·4  Data-Center facet family worked example -->
+      <div id="m-datacenter" class="bg-navy-800/70 border border-white/8 rounded-2xl overflow-hidden mb-5" style="transition-delay:0.31s;">
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-white/6" style="background:rgba(74,222,128,0.06);">
+          <div class="w-9 h-9 rounded-xl bg-green-500/12 border border-green-500/20 flex items-center justify-center text-lg flex-shrink-0">🖥</div>
+          <h3 class="font-display text-xl sm:text-2xl tracking-wider text-white">Worked Example — The Data-Center Facet Family</h3>
+        </div>
+        <div class="p-5 sm:p-6">
+          <p class="text-sm text-steel-300 leading-relaxed mb-5">Real records are rarely a single up-or-down opinion. Utah's data-center boom is the clearest case: a legislator can welcome the jobs <em>and</em> demand water and power guardrails at the same time. Rather than flatten that into one &ldquo;pro&rdquo; or &ldquo;anti&rdquo; label, we split the topic into <strong class="text-white">three flat issue keys</strong> — the <code class="text-green-300/90 text-xs bg-black/30 px-1 rounded">dc</code> facet family — so the tension shows up as data, not as an editorial caveat.</p>
+
+          <div class="space-y-3 mb-5">
+            <div class="bg-navy-900/50 border border-green-500/15 rounded-xl p-4">
+              <div class="font-condensed font-700 text-sm text-white mb-1">🖥 Data Centers &amp; AI Growth <span class="text-steel-500 text-xs font-normal">— datacenter_growth</span></div>
+              <p class="text-xs text-steel-300 leading-relaxed">Welcome data-center and AI investment for the jobs, tax base, and competitiveness it brings.</p>
+            </div>
+            <div class="bg-navy-900/50 border border-blue-400/15 rounded-xl p-4">
+              <div class="font-condensed font-700 text-sm text-white mb-1">💧 Data Centers &amp; Water <span class="text-steel-500 text-xs font-normal">— datacenter_water</span></div>
+              <p class="text-xs text-steel-300 leading-relaxed">Require proof they won't drain scarce water or the Great Salt Lake — closed-loop cooling, no ag-to-industrial water grabs.</p>
+            </div>
+            <div class="bg-navy-900/50 border border-gold-400/15 rounded-xl p-4">
+              <div class="font-condensed font-700 text-sm text-white mb-1">⚡ Data Centers, Power &amp; Ratepayers <span class="text-steel-500 text-xs font-normal">— datacenter_power</span></div>
+              <p class="text-xs text-steel-300 leading-relaxed">Make them bring their own clean power and pay their own way, so family utility bills and air quality don't take the hit.</p>
+            </div>
+          </div>
+
+          <div class="bg-navy-900/60 border border-gold-400/20 rounded-xl p-4">
+            <div class="font-condensed text-xs tracking-widest uppercase text-gold-400 mb-2">The polarity rule</div>
+            <p class="text-sm text-steel-300 leading-relaxed">On the <strong class="text-white">water</strong> and <strong class="text-white">power</strong> keys the label states the <em>protective</em> position. So a card's <code class="text-xs bg-black/30 px-1 rounded">issueStance:'support'</code> means <span class="text-green-400">pro-safeguard</span>, <code class="text-xs bg-black/30 px-1 rounded">'oppose'</code> means &ldquo;let them draw or burn freely,&rdquo; and <code class="text-xs bg-black/30 px-1 rounded">'mixed'</code> means &ldquo;backs the project <em>with</em> conditions.&rdquo; This lets one honest record read pro-growth yet water- and power-skeptical at once — exactly how many Utah officials actually stand.</p>
+          </div>
+
+          <!-- Provenance + cross-link to the live issue spotlight -->
+          <div class="m-prov"><span class="m-prov-dot"></span><span>Last verified <strong>Jul 2026</strong> · The three <code style="background:rgba(0,0,0,.3);padding:0 .25rem;border-radius:.2rem;">dc</code> facet keys are confirmed against the live <code style="background:rgba(0,0,0,.3);padding:0 .25rem;border-radius:.2rem;">ISSUE_MAP</code> vocabulary.</span></div>
+          <a class="m-xlink" href="/issue/box-elder-stratos-data-center" aria-label="Open the Stratos data-center issue spotlight">🖥 See this in a real Issue Spotlight →</a>
+        </div>
+      </div>
+
+      <!-- ④·5  Corrections & Last-Verified provenance -->
+      <div id="m-corrections" class="bg-navy-800/70 border border-white/8 rounded-2xl overflow-hidden mb-5" style="transition-delay:0.33s;">
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-white/6" style="background:rgba(192,21,42,0.07);">
+          <div class="w-9 h-9 rounded-xl bg-crimson-600/15 border border-crimson-600/25 flex items-center justify-center text-lg flex-shrink-0">🛠</div>
+          <h3 class="font-display text-xl sm:text-2xl tracking-wider text-white">Corrections &amp; &ldquo;Last Verified&rdquo; Provenance</h3>
+        </div>
+        <div class="p-5 sm:p-6">
+          <p class="text-sm text-steel-300 leading-relaxed mb-5">Getting it wrong and quietly leaving it is not an option. Anyone — a voter, a journalist, or a politician's own office — can flag an error, and corrections are handled in the open.</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-crimson-600/10 border border-crimson-600/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5">1</div>
+              <div><div class="font-condensed font-700 text-sm text-white mb-1">Anyone can appeal</div><p class="text-xs text-steel-300 leading-relaxed">Submit new evidence through the Submit Evidence form. Appeals are reviewed within 7 days.</p></div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-crimson-600/10 border border-crimson-600/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5">2</div>
+              <div><div class="font-condensed font-700 text-sm text-white mb-1">Reversals are public</div><p class="text-xs text-steel-300 leading-relaxed">When a verdict changes, the change is noted rather than silently overwritten. Editorial dissents are logged.</p></div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-crimson-600/10 border border-crimson-600/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5">3</div>
+              <div><div class="font-condensed font-700 text-sm text-white mb-1">Not retroactive by stealth</div><p class="text-xs text-steel-300 leading-relaxed">Major methodology changes are announced and are not applied to existing scores without review.</p></div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-crimson-600/10 border border-crimson-600/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5">4</div>
+              <div><div class="font-condensed font-700 text-sm text-white mb-1">Sourced, always</div><p class="text-xs text-steel-300 leading-relaxed">A correction has to clear the same source-tier bar as the claim it replaces.</p></div>
+            </div>
+          </div>
+
+          <div class="bg-navy-900/60 border border-green-500/20 rounded-xl p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-2 h-2 rounded-full bg-green-400"></span>
+              <span class="font-condensed text-xs tracking-widest uppercase text-green-400">&ldquo;Last verified&rdquo; provenance</span>
+            </div>
+            <p class="text-sm text-steel-300 leading-relaxed">Every profile carries a lightweight provenance trail — when its record was last touched and how much is tracked — so a number is never presented as timeless. Records that resolve on a live check (for example, a YouTube interview's existence and attribution confirmed via YouTube's oEmbed endpoint) reflect the moment of that check. If a profile looks thin or stale, that is shown honestly rather than dressed up as complete.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ④·6  Version history / change log -->
+      <div id="m-changelog" class="bg-navy-800/70 border border-white/8 rounded-2xl overflow-hidden mb-5" style="transition-delay:0.35s;">
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-white/6" style="background:rgba(100,116,139,0.1);">
+          <div class="w-9 h-9 rounded-xl bg-steel-400/10 border border-steel-400/20 flex items-center justify-center text-lg flex-shrink-0">🗒</div>
+          <h3 class="font-display text-xl sm:text-2xl tracking-wider text-white">Version History</h3>
+        </div>
+        <div class="p-5 sm:p-6">
+          <p class="text-sm text-steel-300 leading-relaxed mb-5">This methodology is versioned in the open. Each substantive change gets a dated row — newest first. Nothing below is applied retroactively to existing scores without review.</p>
+          <!-- CHANGELOG — maintainers: add a new <tr> at the TOP of <tbody>, and
+               mirror it in the markdown <pre> below so the page and any exported
+               docs never drift. Row format: | vX.Y | Mon YYYY | summary; change; change | -->
+          <div class="overflow-x-auto -mx-1 px-1">
+            <table class="w-full text-left border-collapse" style="min-width:520px;">
+              <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">PolitiDex methodology version history</caption>
+              <thead>
+                <tr class="border-b border-white/10">
+                  <th scope="col" class="font-condensed text-xs tracking-widest uppercase text-steel-400 py-2 pr-3 whitespace-nowrap">Version</th>
+                  <th scope="col" class="font-condensed text-xs tracking-widest uppercase text-steel-400 py-2 pr-3 whitespace-nowrap">Date</th>
+                  <th scope="col" class="font-condensed text-xs tracking-widest uppercase text-steel-400 py-2">Changes</th>
+                </tr>
+              </thead>
+              <tbody class="align-top">
+                <tr class="border-b border-white/6">
+                  <td class="py-3 pr-3"><span class="font-display text-sm text-gold-400 bg-gold-400/10 border border-gold-400/25 rounded-lg px-2.5 py-1 whitespace-nowrap">v1.3</span></td>
+                  <td class="py-3 pr-3 font-condensed text-xs tracking-wider uppercase text-steel-400 whitespace-nowrap">Jul 2026</td>
+                  <td class="py-3 text-sm text-steel-300 leading-relaxed">
+                    <ul class="space-y-1 list-disc list-inside marker:text-steel-500">
+                      <li>Published the Evidence Strength scoring system and its YouTube-interview exception.</li>
+                      <li>Documented the writing standard (person-not-party), issue vocabulary, and twelve Core National Issues.</li>
+                      <li>Added the data-center facet-family example and its polarity rule.</li>
+                      <li>Added the &ldquo;No record yet&rdquo; guard, corrections policy, and last-verified provenance.</li>
+                      <li>Added live provenance lines, cross-links to real surfaces, and an accessibility / mobile / performance pass.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr class="border-b border-white/6">
+                  <td class="py-3 pr-3"><span class="font-display text-sm text-steel-300 bg-white/5 border border-white/10 rounded-lg px-2.5 py-1 whitespace-nowrap">v1.2</span></td>
+                  <td class="py-3 pr-3 font-condensed text-xs tracking-wider uppercase text-steel-400 whitespace-nowrap">May 2026</td>
+                  <td class="py-3 text-sm text-steel-300 leading-relaxed">
+                    <ul class="space-y-1 list-disc list-inside marker:text-steel-500">
+                      <li>Added multi-AI cross-verification step to the review pipeline.</li>
+                      <li>Introduced partial-credit (🔵) handling in Promise % scoring.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-3"><span class="font-display text-sm text-steel-300 bg-white/5 border border-white/10 rounded-lg px-2.5 py-1 whitespace-nowrap">v1.0</span></td>
+                  <td class="py-3 pr-3 font-condensed text-xs tracking-wider uppercase text-steel-400 whitespace-nowrap">Launch</td>
+                  <td class="py-3 text-sm text-steel-300 leading-relaxed">
+                    <ul class="space-y-1 list-disc list-inside marker:text-steel-500">
+                      <li>First public methodology: Promise % formula, source tiers, verification pipeline, neutrality promise.</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Maintainer mirror: same history as plain markdown, easy to copy into docs. -->
+          <details class="mt-4">
+            <summary class="cursor-pointer font-condensed text-xs tracking-widest uppercase text-steel-400 hover:text-steel-200 select-none" style="min-height:40px;display:flex;align-items:center;gap:.4rem;">📋 Markdown source (copy for docs)</summary>
+            <pre class="mt-2 bg-black/40 border border-white/8 rounded-xl p-3 overflow-x-auto text-xs text-steel-300" style="white-space:pre;"><code>| Version | Date     | Changes |
+|---------|----------|---------|
+| v1.3    | Jul 2026 | Evidence Strength system; writing standard + issue vocabulary; data-center example; provenance + cross-links; a11y/mobile/perf pass |
+| v1.2    | May 2026 | Multi-AI cross-verification; partial-credit handling |
+| v1.0    | Launch   | Promise % formula; source tiers; verification pipeline; neutrality promise |</code></pre>
+          </details>
+        </div>
+      </div>
+
+      <!-- ⑤  Disclaimer -->
+      <div id="m-disclaimer" class="bg-navy-800/70 border border-white/8 rounded-2xl overflow-hidden" style="transition-delay:0.37s;">
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-white/6" style="background:rgba(100,116,139,0.12);">
+          <div class="w-9 h-9 rounded-xl bg-steel-400/10 border border-steel-400/20 flex items-center justify-center text-lg flex-shrink-0">📋</div>
+          <h3 class="font-display text-xl sm:text-2xl tracking-wider text-white">Disclaimer</h3>
+        </div>
+        <div class="p-5 sm:p-6 space-y-4">
+
+          <div class="flex gap-3 items-start">
+            <span class="font-condensed font-700 text-xs text-steel-400 tracking-widest uppercase mt-0.5 flex-shrink-0 w-20">Estimates</span>
+            <p class="text-sm text-steel-300 leading-relaxed">All Word vs Action reads, pledge verdicts and Accountability Scores are estimates based on publicly available information and editorial judgment. They are not legal findings, official government assessments, or definitive verdicts. Reasonable people may disagree on how to score any individual promise or position.</p>
+          </div>
+
+          <div class="border-t border-white/5 pt-4 flex gap-3 items-start">
+            <span class="font-condensed font-700 text-xs text-steel-400 tracking-widest uppercase mt-0.5 flex-shrink-0 w-20">Accuracy</span>
+            <p class="text-sm text-steel-300 leading-relaxed">We strive for accuracy but cannot guarantee that all information is complete, up-to-date, or error-free. Political records are complex, sometimes contradictory, and subject to interpretation. If you find an error, please submit a correction via our appeals process.</p>
+          </div>
+
+          <div class="border-t border-white/5 pt-4 flex gap-3 items-start">
+            <span class="font-condensed font-700 text-xs text-steel-400 tracking-widest uppercase mt-0.5 flex-shrink-0 w-20">Not Legal</span>
+            <p class="text-sm text-steel-300 leading-relaxed">Nothing on PolitiDex constitutes legal advice, defamation, or a formal accusation of wrongdoing. All statements about potential conflicts of interest are based on public reporting and are presented as information for civic discussion, not as established fact.</p>
+          </div>
+
+          <div class="border-t border-white/5 pt-4 flex gap-3 items-start">
+            <span class="font-condensed font-700 text-xs text-steel-400 tracking-widest uppercase mt-0.5 flex-shrink-0 w-20">Updates</span>
+            <p class="text-sm text-steel-300 leading-relaxed">This methodology may be updated as PolitiDex grows and our processes improve. Major methodology changes will be announced publicly and will not be applied retroactively to existing scores without review.</p>
+          </div>
+
+          <div class="border-t border-white/5 pt-4">
+            <div class="bg-navy-900/60 border border-white/5 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p class="text-xs text-steel-400 font-condensed tracking-wider">© 2026 Colt Reber / PolitiDex · Methodology <a href="#m-changelog" class="text-gold-400 hover:text-gold-300 underline">v1.3</a> · Updated July 2026 · politidex.fyi</p>
+              <a href="/#submit" class="btn-tap bg-navy-700 hover:bg-navy-600 border border-white/10 text-steel-300 hover:text-white font-condensed font-700 text-xs tracking-widest uppercase px-4 py-2 rounded-lg transition-all text-center">Submit a Correction →</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  </main>
+</body>
+</html>

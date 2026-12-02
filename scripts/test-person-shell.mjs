@@ -393,12 +393,12 @@ const COPIES = [
   [1410, 1925, "the promise ledger and the deferred-event capture"],
   [1944, 2011, "PDXLazy"],
   [2013, 2033, "the Firebase compat bundles, the key injection and the stub"],
-  [2185, 2230, "the share furniture share-preview.ts rewrites"],
-  [3728, 3791, "the crawl-header guard"],
-  [13359, 13393, "the profile modal down to #modal-content"],
-  [13454, 13496, "the stance popover and the share sheet"],
-  [19352, 19472, "PDXStance"],
-  [21966, 22161, "the PWA runtime and the service-worker registration"],
+  [2229, 2274, "the share furniture share-preview.ts rewrites"],
+  [3772, 3835, "the crawl-header guard"],
+  [8279, 8313, "the profile modal down to #modal-content"],
+  [8374, 8416, "the stance popover and the share sheet"],
+  [14272, 14392, "PDXStance"],
+  [16886, 17081, "the PWA runtime and the service-worker registration"],
 ];
 //   AND THE STATE-BADGE PASS MOVED THE SAME LOWER FOUR BY 156, ALL OF IT ONE
 // EDIT ABOVE THEM: the location card's silhouette stopped being a hardcoded
@@ -647,6 +647,13 @@ const COPIES = [
 // the range is the run of substance from its banner to its </script>.
 // person.html's own header comments still quote the old numbers: they are not
 // read by this suite, and editing them would edit a precached page.
+// RE-LOCATED AGAIN (Phase 2 front-door slim-down), the same way: every block was
+// found verbatim, at its declared length, in the slimmed index.html. The head
+// script's MOVED forwarding table added 44 lines above the share furniture and
+// the crawl-header guard; the sections that left for /ballot, /stances, /library,
+// /money and /about took a net 5094 lines out above the lower four (the modal,
+// the popover, PDXStance and the PWA runtime alike). The six blocks above ~2185
+// are where they were.
 for (const [a, b, what] of COPIES) {
   const slice = idxLines.slice(a - 1, b).join("\n");
   ok(slice.split("\n").length === b - a + 1 && slice.trim().length > 0,

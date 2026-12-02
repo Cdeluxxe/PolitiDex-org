@@ -386,8 +386,18 @@ ok(MY.indexOf('<section id="follow-the-money"') < MY.indexOf('<section id="wealt
 eq((MY_BARE.match(/<h1/g) || []).length, 1, "came: the document does not have exactly one h1");
 // TWO section-titles, ONE h1. Both blocks wear the house header class; only the
 // first one is the document's heading.
-eq((MY_BARE.match(/class="section-title/g) || []).length, 2,
-  "came: the document no longer has exactly two section headers — campaign filings and wealth disclosures");
+// PHASE 2 appended Dig Deeper (outside tools, moved from the front page) with a
+// header of its own; it is counted apart, so the lane is still two blocks.
+{
+  const ddAt = MY_BARE.indexOf('<section id="dig-deeper"');
+  ok(ddAt > 0, "came: Dig Deeper, moved here from the front page, is not on the document");
+  const ddEnd = ddAt > 0 ? MY_BARE.indexOf("</section>", ddAt) : -1;
+  const LANE_BARE = ddAt > 0 ? MY_BARE.slice(0, ddAt) + MY_BARE.slice(ddEnd) : MY_BARE;
+  eq((LANE_BARE.match(/class="section-title/g) || []).length, 2,
+    "came: the document no longer has exactly two section headers — campaign filings and wealth disclosures");
+  eq(ddAt > 0 ? (MY_BARE.slice(ddAt, ddEnd).match(/class="section-title/g) || []).length : 1, 1,
+    "came: the Dig Deeper appendix does not carry exactly one header of its own");
+}
 // COVERAGE IS SAID OUT LOUD, AND IT IS THE LANE'S SENTENCE, NOT THIS PAGE'S.
 has(CODE, "coverageHtml",
   "coverage: money-room.js no longer asks finance-lane.js for the sentence — a second copy of 'N of M filed' is a " +

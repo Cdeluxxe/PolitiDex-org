@@ -431,24 +431,27 @@ has(MD, '<link rel="stylesheet" href="/mandate-lane.css" />', "css: the document
 // ═════════════════════════════════════════════════════════════════════════════
 section("5 · the front page keeps a door, and every old hash lands in the room");
 
-// THE DOOR CARD. It keeps id="agenda" — four other tests and the All-Seeing
-// Eye's navigate arm address the Mandate by that id — and it prints no count,
-// because a count on the front page is a Firestore read the door does not need.
-const door = /<section id="agenda"[\s\S]*?<\/section>/.exec(htmlBare(INDEX));
-ok(!!door, "door: index.html no longer has a section with id=\"agenda\"");
-if (door) {
-  has(door[0], 'href="/mandate"', "door: the card does not link to the room");
-  has(door[0], "THE PEOPLE'S", "door: the card does not name the Mandate");
-  ok(door[0].length < 3000,
-    `door: the card is ${door[0].length} characters — it is a door, and anything this size is the room again`);
-  lacks(door[0], "agenda-card", "door: a reform card is being printed on the front page");
-  lacks(door[0], "agenda-grid", "door: the board came back to the front page");
+// THE DOOR CARD IS GONE (PHASE 2). The old id="agenda" door sat after the
+// unclosed <style id="ec-keydates-styles"> and so never rendered — the browser
+// read it as CSS text. The slim-down deleted it; the front door's destinations
+// grid carries the one tile into the room, and #agenda bookmarks are forwarded
+// by the LANE table below.
+ok(!/<section id="agenda"/.test(htmlBare(INDEX)),
+  "door: index.html carries an id=\"agenda\" section again — PHASE 2 replaced it with the destinations tile");
+{
+  const destAt = INDEX.indexOf('<nav id="pdx-home-destinations"');
+  ok(destAt > 0, "door: index.html has no #pdx-home-destinations grid");
+  const dest = destAt > 0 ? INDEX.slice(destAt, INDEX.indexOf("</nav>", destAt)) : "";
+  eq((dest.match(/<a class="pdxdest" href="\/mandate"/g) || []).length, 1,
+    "door: the destinations grid does not carry exactly one tile into /mandate");
+  lacks(dest, "agenda-card", "door: a reform card is being printed on the front page");
+  lacks(dest, "agenda-grid", "door: the board came back to the front page");
 }
 // NO CONTROL ON THE FRONT PAGE STILL POINTS AT THE FRAGMENT, and nothing calls
 // the modal that now lives in another document.
 const IDX_BARE = htmlBare(INDEX);
 eq((IDX_BARE.match(/href="#agenda"/g) || []).length, 0,
-  "hashes: a control on the front page still points at #agenda, which is now a door card rather than the room");
+  "hashes: a control on the front page still points at #agenda, which is forwarded to the room rather than on the page");
 eq((IDX_BARE.match(/openAgendaSubmit\(/g) || []).length, 0,
   "hashes: index.html still calls openAgendaSubmit() — the modal is on /mandate, so this is a ReferenceError");
 has(IDX_BARE, '<script defer src="/mandate-lane.js"></script>',

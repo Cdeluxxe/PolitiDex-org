@@ -229,6 +229,8 @@
        what it is and why it is a copy rather than a cut. -->
   <link rel="stylesheet" href="/css/tailwind.css" />
   <link rel="stylesheet" href="/shell-chrome.css" />
+  <!-- Phase 2: Dig Deeper moved here from the front page. -->
+  <link rel="stylesheet" href="/room-sections.css" />
   <link rel="stylesheet" href="/finance-lane.css" />
   <link rel="stylesheet" href="/money-lane.css" />
 
@@ -672,6 +674,140 @@
         <a href="https://www.opensecrets.org/personal-finances" rel="noopener noreferrer">OpenSecrets.org</a>.
       </p>
     </noscript>
+  </section>
+
+  <!-- ═══════════════════════ DIG DEEPER · TOOLS & REFERENCES ════════ -->
+  <!--
+       An evidence-first appendix to "Follow the Money": independent, high-quality
+       outside tools voters can use to trace money, influence, and government
+       spending themselves. Core tools are nonpartisan and broad; any single-issue
+       tracker is labelled plainly and placed below the core set. Tone matches the
+       rest of the site — neutral, clean, no activist framing.
+  -->
+  <section id="dig-deeper" class="py-16 md:py-24 px-4 max-w-6xl mx-auto">
+    <style id="dig-deeper-styles">
+      #dig-deeper .dd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;}
+      #dig-deeper .dd-card{position:relative;display:flex;flex-direction:column;border-radius:1rem;padding:1.25rem 1.25rem 1.15rem;
+        border:1px solid rgba(255,255,255,0.1);background:linear-gradient(135deg,rgba(13,21,38,0.92),rgba(17,29,54,0.82));
+        text-decoration:none;overflow:hidden;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;}
+      #dig-deeper .dd-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,0.4);border-color:var(--dd-accent,rgba(255,255,255,0.25));}
+      #dig-deeper .dd-card-bar{position:absolute;top:0;left:0;width:100%;height:3px;background:var(--dd-accent,rgba(255,255,255,0.3));}
+      #dig-deeper .dd-top{display:flex;align-items:center;gap:0.6rem;margin-bottom:0.65rem;}
+      #dig-deeper .dd-ico{font-size:1.4rem;line-height:1;flex:none;}
+      #dig-deeper .dd-name{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:0.03em;color:#fff;line-height:1;}
+      #dig-deeper .dd-host{font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.12em;
+        text-transform:uppercase;color:var(--dd-accent,#9fb4d4);margin-top:0.2rem;}
+      #dig-deeper .dd-desc{font-family:'Barlow',sans-serif;font-size:0.82rem;line-height:1.55;color:#9fb4d4;flex:1;margin-bottom:0.85rem;}
+      #dig-deeper .dd-go{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:0.12em;
+        text-transform:uppercase;color:var(--dd-accent,#cdd9ec);display:inline-flex;align-items:center;gap:0.35rem;}
+      #dig-deeper .dd-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0.75rem;}
+      #dig-deeper .dd-chip{display:flex;align-items:flex-start;gap:0.6rem;border-radius:0.75rem;padding:0.8rem 0.95rem;text-decoration:none;
+        border:1px solid rgba(255,255,255,0.08);background:rgba(10,15,30,0.5);transition:border-color .2s ease,background .2s ease;}
+      #dig-deeper .dd-chip:hover{border-color:rgba(255,255,255,0.2);background:rgba(10,15,30,0.7);}
+      #dig-deeper .dd-chip-ico{font-size:1.05rem;line-height:1.2;flex:none;}
+      #dig-deeper .dd-chip-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.92rem;letter-spacing:0.02em;color:#e6edf7;}
+      #dig-deeper .dd-chip-tag{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.55rem;letter-spacing:0.1em;
+        text-transform:uppercase;color:#7596c0;}
+      #dig-deeper .dd-chip-desc{font-family:'Barlow',sans-serif;font-size:0.74rem;line-height:1.45;color:#8499b6;margin-top:0.15rem;}
+    </style>
+
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center gap-2 bg-navy-700/60 border border-blue-400/25 rounded-full px-4 py-1.5 mb-3">
+        <span class="w-2 h-2 rounded-full bg-blue-400 badge-live"></span>
+        <span class="font-condensed text-xs tracking-widest uppercase text-blue-400">Tools &amp; References</span>
+      </div>
+      <h2 class="section-title font-display text-4xl md:text-5xl lg:text-6xl tracking-wider mb-3">
+        <span class="text-blue-400">🔎</span> DIG <span class="text-crimson-400">DEEPER</span>
+      </h2>
+      <p class="font-display text-lg md:text-xl tracking-wider text-steel-300 mb-2">Follow the Money &amp; Connections Yourself</p>
+      <p class="text-steel-400 font-body max-w-2xl mx-auto text-sm" style="line-height:1.7;">
+        Independent, nonpartisan resources for tracing campaign finance, government spending, and the relationships behind a politician's record. Start with the core tools below, then explore further.
+      </p>
+    </div>
+
+    <!-- Core tools — broad, nonpartisan, featured first.
+         THE MONEY ENTRIES WEAR THE MONEY PAIR. Three of these four cards are
+         dollar trackers — campaign finance (OpenSecrets), government spending
+         (OpenTheBooks) and the primary filings themselves (FEC) — and they now
+         carry the lane's gold accent and 💰 so that "this is where the money
+         is" is answerable from the shape of the card. OpenSecrets was drawn in
+         #4ade80, which is the site's YES green and belongs to a vote, not to a
+         donation. LittleSis keeps its own accent: it maps relationships between
+         people, not amounts, so it is not a money surface and borrowing the pair
+         for it would dilute the one thing the pair is for. -->
+    <div class="dd-grid mb-8" style="transition-delay:0.05s;">
+      <a class="dd-card" style="--dd-accent:#c9992f;" href="https://www.opensecrets.org" target="_blank" rel="noopener noreferrer">
+        <span class="dd-card-bar"></span>
+        <div class="dd-top">
+          <span class="dd-ico">💰</span>
+          <div>
+            <div class="dd-name">OpenSecrets</div>
+            <div class="dd-host">opensecrets.org</div>
+          </div>
+        </div>
+        <p class="dd-desc">Nonpartisan tracker of federal campaign finance, PACs, lobbying, and dark money. The best all-round place to see who funds a candidate.</p>
+        <span class="dd-go">Visit OpenSecrets ↗</span>
+      </a>
+
+      <a class="dd-card" style="--dd-accent:#c9992f;" href="https://www.openthebooks.com" target="_blank" rel="noopener noreferrer">
+        <span class="dd-card-bar"></span>
+        <div class="dd-top">
+          <span class="dd-ico">📊</span>
+          <div>
+            <div class="dd-name">OpenTheBooks</div>
+            <div class="dd-host">openthebooks.com</div>
+          </div>
+        </div>
+        <p class="dd-desc">Tracks actual government spending — salaries, contracts, grants, and public payrolls — across federal, state, and local budgets.</p>
+        <span class="dd-go">Visit OpenTheBooks ↗</span>
+      </a>
+
+      <a class="dd-card" style="--dd-accent:#f5c842;" href="https://littlesis.org" target="_blank" rel="noopener noreferrer">
+        <span class="dd-card-bar"></span>
+        <div class="dd-top">
+          <span class="dd-ico">🕸️</span>
+          <div>
+            <div class="dd-name">LittleSis</div>
+            <div class="dd-host">littlesis.org</div>
+          </div>
+        </div>
+        <p class="dd-desc">A power-mapping database that shows how officials connect to one another through boards, donors, lobbying, and business ties.</p>
+        <span class="dd-go">Visit LittleSis ↗</span>
+      </a>
+
+      <a class="dd-card" style="--dd-accent:#c9992f;" href="https://www.fec.gov" target="_blank" rel="noopener noreferrer">
+        <span class="dd-card-bar" style="background:linear-gradient(90deg,#3b82f6,#ffffff,#d91a31);"></span>
+        <div class="dd-top">
+          <span class="dd-ico">🏛️</span>
+          <div>
+            <div class="dd-name">FEC.gov</div>
+            <div class="dd-host">Official Federal Source</div>
+          </div>
+        </div>
+        <p class="dd-desc">The Federal Election Commission's official site — raw, primary-source campaign finance filings straight from the government record.</p>
+        <span class="dd-go">Visit FEC.gov ↗</span>
+      </a>
+    </div>
+
+    <!-- Additional / single-issue trackers — labelled plainly, placed below the core set -->
+    <div class="" style="transition-delay:0.1s;">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="font-condensed text-xs tracking-widest uppercase text-steel-400" style="font-weight:700;">More Specialized Trackers</span>
+        <span class="flex-1 h-px bg-white/10"></span>
+      </div>
+      <div class="dd-more">
+        <a class="dd-chip" href="https://www.trackaipac.com" target="_blank" rel="noopener noreferrer">
+          <span class="dd-chip-ico">🎯</span>
+          <div>
+            <div class="dd-chip-name">TrackAIPAC <span class="dd-chip-tag">· Single-issue</span></div>
+            <div class="dd-chip-desc">Tracks pro-Israel PAC and donor spending in U.S. elections.</div>
+          </div>
+        </a>
+      </div>
+      <p class="text-steel-500 font-body text-xs mt-5 max-w-2xl" style="line-height:1.6;">
+        These are independent third-party resources, listed for convenience. PolitiDex does not control their data and is not affiliated with them. Specialized trackers cover a narrow topic — cross-check their figures against the core nonpartisan sources above.
+      </p>
+    </div>
   </section>
 
   </main>
