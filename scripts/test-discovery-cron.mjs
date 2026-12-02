@@ -51,10 +51,10 @@ function fakeNet({ tavilyStatus = 200 } = {}) {
 }
 const memCache = () => { const m = new Map(); return { m, get: async (k) => m.get(k) ?? null, set: async (k, v) => { m.set(k, v); } }; };
 const tmpCache = () => fs.mkdtempSync(path.join(os.tmpdir(), "pdx-disc-cron-test-"));
-async function scheduled({ budget, results, env = ENV, net = fakeNet(), cache = memCache(), now = DEC, batch = C.CRON_BATCH_ROWS, deadline, bundledDoc = COMMITTED } = {}) {
+async function scheduled({ budget, results, env = ENV, net = fakeNet(), cache = memCache(), now = DEC, batch = C.CRON_BATCH_ROWS, deadline, bundledDoc = COMMITTED, attemptedSeed = {} } = {}) {
   const lines = [];
   const out = await C.runScheduledDiscovery({ budgetStore: budget, resultsStore: results, searchCache: cache, env, bundledDoc, ftmSrc: FTM,
-    log: (m) => lines.push(m), fetch: net.fetch, now, batch, cacheDir: tmpCache(), fecSpacingMs: 0, ...(deadline ? { deadline } : {}) });
+    log: (m) => lines.push(m), fetch: net.fetch, now, batch, cacheDir: tmpCache(), fecSpacingMs: 0, attemptedSeed, ...(deadline ? { deadline } : {}) });
   return { out, lines, net, cache };
 }
 const readResults = async (store) => (await store.getWithMetadata(RUN.RESULTS_KEY))?.data;
@@ -68,6 +68,42 @@ await t("schedule: every 6 hours; cap 100 a run", () => {
   const bg = fs.readFileSync(path.join(root, "netlify/functions/discover-campaign-sites-run.mts"), "utf8");
   assert.match(bg, /background: true/);
   assert.doesNotMatch(bg, /\bschedule\s*:/);
+});
+
+await t("pickBatch skips a fresh attempted entry and retries one older than 90 days", () => {
+  const rows = ["a", "b", "c", "d"].map((id) => ({ politician_id: id }));
+  const mid = new Date("2026-12-15T06:00:00Z");
+  const attempted = { a: "2026-11-18", b: "2026-09-01", c: true };
+  const picked = C.pickBatch(attempted, 10, { now: mid })(rows).map((r) => r.politician_id);
+  // a is 27 days old (skipped); b is 105 days old (retried); c is undated (skipped as before); d is untouched.
+  assert.deepEqual(picked, ["b", "d"]);
+  assert.equal(C.isFreshAttempt("2026-11-18", mid), true);
+  assert.equal(C.isFreshAttempt("2026-11-18", new Date("2027-02-16T00:00:00Z")), false); // exactly 90 days
+  assert.equal(C.isFreshAttempt("2026-11-18", new Date("2027-02-15T23:00:00Z")), true);
+  assert.equal(C.isFreshAttempt(undefined, mid), false);
+  assert.equal(C.isFreshAttempt("", mid), false);
+  assert.equal(C.isFreshAttempt(true, mid), true);
+  assert.equal(C.isFreshAttempt("not-a-date", mid), true); // unparseable: keep the skip
+  assert.equal(C.ATTEMPTED_RETRY_AFTER_DAYS, 90);
+});
+
+await t("the Nov 18 seed loads and pickBatch skips those people until the window expires", () => {
+  const seed = JSON.parse(fs.readFileSync(path.join(root, "db/discovery-attempted-nov18.json"), "utf8"));
+  assert.equal(seed.run_on, "2026-11-18");
+  const pids = Object.keys(seed.attempted);
+  assert.equal(pids.length, 1890);
+  assert.ok(pids.every((id) => /^[a-z0-9_]+$/.test(id)));
+  assert.ok(Object.values(seed.attempted).every((d) => d === "2026-11-18"));
+  assert.deepEqual(C.defaultAttemptedSeed(), seed.attempted);
+  const mid = new Date("2026-12-15T06:00:00Z");
+  const rows = [pids[0], pids[1], "someone_never_searched"].map((id) => ({ politician_id: id }));
+  const merged = C.mergeAttempted(seed.attempted, {});
+  assert.deepEqual(C.pickBatch(merged, 10, { now: mid })(rows).map((r) => r.politician_id), ["someone_never_searched"]);
+  const expired = new Date("2027-02-16T00:00:00Z");
+  assert.deepEqual(C.pickBatch(merged, 10, { now: expired })(rows).map((r) => r.politician_id), rows.map((r) => r.politician_id));
+  // A later scheduled attempt wins over the seed and stays skipped.
+  const live = C.mergeAttempted(seed.attempted, { [pids[0]]: "2027-02-01" });
+  assert.deepEqual(C.pickBatch(live, 10, { now: expired })(rows).map((r) => r.politician_id), [pids[1], "someone_never_searched"]);
 });
 
 await t("budget left: searches are sent and the run stops at the 100 cap", async () => {
