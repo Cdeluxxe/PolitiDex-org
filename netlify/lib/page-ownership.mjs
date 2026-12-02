@@ -138,6 +138,39 @@ const RECORD_HOST = /^(?:govinfo\.gov|congress\.gov|bioguide\.congress\.gov)$/;
 const VIDEO_HOST = /(?:^|\.)(?:youtube\.com|youtu\.be)$/;
 const LEGISLATURE_HOST = /(?:^|\.)(?:legis|legislature|leg|assembly|nyassembly|nysenate|capitol|palegis|le|house\.utleg|senate\.utleg|ilga|mgaleg|malegislature|wisleg|azleg|leg\.wa|cga|njleg|flsenate|myfloridahouse|house\.mo|senate\.mo|ncleg|scstatehouse|tn|lis\.virginia|virginiageneralassembly|kslegislature|akleg|capitol\.hawaii|legislature\.mi|house\.mi|senate\.michigan|mnsenate|house\.mn|oregonlegislature|nmlegis|iowalegislature|legis\.iowa|ohiohouse|ohiosenate|indianahousedemocrats|indianasenaterepublicans|kyleg|legislature\.ky|alison|ga|house\.ga|senate\.ga|txhouse|house\.texas|senate\.texas|capitol\.texas)\b/;
 const STATE_GOV = /\.(?:gov|us)$/;
+
+// ── Open States member pages on legislature hosts the generic rules refuse ──
+// A sitting legislator's own page, as the state's legislature publishes it
+// (Open States lists it). Exact hosts only — never a bare .gov / .us — and per
+// host: the state the person holds office in, their chamber, and the address
+// shape of a single member's page, which always carries the member's own id or
+// district. Chamber homepages, roster indexes and bill pages have no such id
+// and stay refused; so does any other host, and any link the source type does
+// not mark as an Open States member page.
+const OPEN_STATES_MEMBER_HOSTS = {
+  "legis.state.pa.us": { state: "Pennsylvania", pages: [
+    { office: /\bstate representative\b/i, at: /^\/cfdocs\/legis\/home\/member_information\/house_bio\.cfm\?id=\d{1,6}$/ },
+    { office: /\bstate senator\b/i, at: /^\/cfdocs\/legis\/home\/member_information\/senate_bio\.cfm\?id=\d{1,6}$/ },
+  ] },
+  "house.mo.gov": { state: "Missouri", pages: [
+    { office: /\bstate representative\b/i, at: /^\/memberdetails\.aspx\?&?district=\d{1,3}$/ },
+  ] },
+  "assembly.ca.gov": { state: "California", pages: [
+    { office: /\bstate assembly member\b/i, at: /^\/assemblymembers\/\d{1,2}$/ },
+  ] },
+  "senate.la.gov": { state: "Louisiana", pages: [
+    { office: /\bstate senator\b/i, at: /^\/smembers(?:\.aspx)?\?id=\d{1,3}$/ },
+  ] },
+};
+function openStatesMemberPage(host, link, st, t) {
+  const h = OPEN_STATES_MEMBER_HOSTS[host];
+  if (!h || !/\(open states\)/i.test(st) || !/member page/i.test(st)) return false;
+  if (!t || !t.known || !t.office || !new RegExp(`^${h.state}\\b`, "i").test(t.office)) return false;
+  let u; try { u = new URL(String(link)); } catch { return false; }
+  if (u.protocol !== "https:" || u.username || u.password || u.port || u.hash) return false;
+  const at = `${u.pathname}${u.search}`.toLowerCase();
+  return h.pages.some((p) => p.office.test(t.office) && p.at.test(at));
+}
 const FEDERAL_AGENCY = /^(?:[a-z0-9-]+\.)*(?:cms|hhs|dhs|doj|justice|state|defense|war|treasury|energy|epa|usda|commerce|labor|dol|ed|hud|va|dot|transportation|interior|doi|nasa|sba|ftc|fcc|sec|fda|cdc|nih|opm|gsa|ustr|usaid|fema|ice|cbp|uscis|irs|ssa|nlrb|eeoc|fec|osc|oge|whitehouse|omb)\.gov$/;
 
 const STATE_ABBR = { alabama: "al", alaska: "ak", arizona: "az", arkansas: "ar", california: "ca", colorado: "co", connecticut: "ct", delaware: "de", florida: "fl", georgia: "ga", hawaii: "hi", idaho: "id", illinois: "il", indiana: "in", iowa: "ia", kansas: "ks", kentucky: "ky", louisiana: "la", maine: "me", maryland: "md", massachusetts: "ma", michigan: "mi", minnesota: "mn", mississippi: "ms", missouri: "mo", montana: "mt", nebraska: "ne", nevada: "nv", newhampshire: "nh", newjersey: "nj", newmexico: "nm", newyork: "ny", northcarolina: "nc", northdakota: "nd", ohio: "oh", oklahoma: "ok", oregon: "or", pennsylvania: "pa", rhodeisland: "ri", southcarolina: "sc", southdakota: "sd", tennessee: "tn", texas: "tx", utah: "ut", vermont: "vt", virginia: "va", washington: "wa", westvirginia: "wv", wisconsin: "wi", wyoming: "wy" };
@@ -379,6 +412,7 @@ function ruleOwnership({ link, politicianId, sourceType = "", quotes = [] } = {}
       if (/member page/i.test(st) && /\/(?:people|members?|legislators?|senators?|representatives?|mem)\b/i.test(pathOf(link)) && !/\/(?:bills?|legislation|statute)/i.test(pathOf(link))) {
         return { own: true, kind: "legislature_member_page", reason: "their member page in the legislature's own directory" };
       }
+      if (openStatesMemberPage(host, link, st, t)) return { own: true, kind: "legislature_member_page", reason: `their own member page on ${host} (Open States)` };
       if (named()) return { own: true, kind: "named_speaker", reason: "legislature page, but the quote is attributed to them" };
       return { own: false, kind: "legislature_other", reason: `a ${host} page that is not the member's own page (bill, chamber, caucus or another member)` };
     }
