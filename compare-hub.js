@@ -7869,6 +7869,11 @@
           if (_painted && typeof window._pdxUserSyncInFlight === 'function' && window._pdxUserSyncInFlight()) return;
           if (typeof window._pdxRelevantWarmRepaint === 'function') window._pdxRelevantWarmRepaint();
         } catch (e) {}
+        // The tracker's "collection depth" line counts documented positions,
+        // and those arrive in this bundle. Recount now rather than waiting for
+        // the roster load to happen to finish after it — on /tracker the line
+        // is on screen at arrival, so a stale "📋 promises only" line showed.
+        try { if (typeof _mypolUpdateCount === 'function') _mypolUpdateCount(); } catch (e) {}
       };
       var _framed = false;
       try {
@@ -11961,6 +11966,9 @@
       const pills = document.getElementById('chub-sel-pills');
       const btn = document.getElementById('chub-launch-btn');
       const hint = document.getElementById('chub-launch-hint');
+      // The launch bar is the Promise Tracker's (/tracker). On a document
+      // without it — the front page, /reps — there is nothing to paint.
+      if (!bar || !btn) return;
       const n = _cmpSelected.size;
 
       if (n >= 1) {

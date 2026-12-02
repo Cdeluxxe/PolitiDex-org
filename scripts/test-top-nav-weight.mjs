@@ -279,7 +279,7 @@ eq((ROW.match(new RegExp(PILL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || [
    is pinned from both sides: same geometry as the doors (nothing got smaller),
    an outline a reader can see, and no fill and no resting glow (it is not a
    door). */
-const frontStep = (ROW.match(/<a href="#who-represents-me"[\s\S]*?<\/a>/) || [])[0] || '';
+const frontStep = (ROW.match(/<a href="\/reps"[\s\S]*?<\/a>/) || [])[0] || '';
 must(frontStep, 'the front step link is gone from the toolbar row entirely');
 ok(frontStep.includes(PILL), 'the front step keeps the full pill geometry — demoted, not shrunk');
 ok(!/box-shadow/.test(frontStep), 'it carries no resting glow');
@@ -400,12 +400,12 @@ eq((VISIBLE.match(/three doors/gi) || []).length, 0, 'no "three doors" copy anyw
 ok((HTML.match(/Check a Claim/g) || []).length > 0,
    'the retired label survives only in the comment that explains why it was retired');
 
-/* Who Represents Me is a front step into the homepage's own front door — a
-   same-page fragment plus the shared location picker — not a third product
-   surface with a name of its own. */
-const wrm = ROW.match(/<a href="#who-represents-me"[^>]*>/);
+/* Who Represents Me is a front step — the band's own document (/reps) since
+   the three tools left the front page, plus the shared location picker — not a
+   third product surface with a name of its own. */
+const wrm = ROW.match(/<a href="\/reps"[^>]*>/);
 must(wrm, '🏛️ Who Represents Me is gone from the bar');
-ok(/href="#who-represents-me"/.test(wrm[0]), 'it points at a same-page fragment, not a separate route');
+ok(/href="\/reps"/.test(wrm[0]), 'it points at the band\'s own address');
 ok(/pdxFindMyReps/.test(wrm[0]), 'and opens the same picker the rest of the app uses');
 
 /* No party framing enters through the paint. The block's only colours are the

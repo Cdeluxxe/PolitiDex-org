@@ -105,19 +105,21 @@ section('1 · desktop primary: front step, Door 1, Door 2 — and nothing else')
    goes vacuous. */
 const leftHrefs = [...LEFT.matchAll(/<a href="((?:#|\/)[\w/-]*)"/g)].map(m => m[1])
   .filter(isNavItem).filter(h => h !== '/');
-eq(leftHrefs.join(' → '), '#who-represents-me → #say-vs-do → /ballot',
+/* The front step names the band's own document (/reps) since the three tools
+   left the front page; the order is the same argument. */
+eq(leftHrefs.join(' → '), '/reps → #say-vs-do → /ballot',
   'the left group is exactly the front step, then Door 1, then Door 2, in that order');
 
 /* The ORDER is the argument, not decoration. The front step comes first because a
    stranger's first question is "who are my people", and it feeds Door 2. Door 1
    precedes Door 2 because the record is what a ballot choice is made OF. */
-ok(leftHrefs.indexOf('#who-represents-me') === 0, 'the front step is read first');
+ok(leftHrefs.indexOf('/reps') === 0, 'the front step is read first');
 ok(leftHrefs.indexOf('#say-vs-do') < leftHrefs.indexOf('/ballot'),
   'and the record comes before the ballot built out of it');
 
 /* Rank, expressed as paint. Two doors are filled; the step is outlined. Asserted
    from both directions so "quieter" can never silently become "gone". */
-const step = (LEFT.match(/<a href="#who-represents-me"[\s\S]*?<\/a>/) || [])[0] || '';
+const step = (LEFT.match(/<a href="\/reps"[\s\S]*?<\/a>/) || [])[0] || '';
 must(step, 'the front step is gone from the primary list');
 ok(!/linear-gradient|box-shadow/.test(step), 'the front step wears no door paint — no fill, no glow');
 ok(/border:1\.5px solid/.test(step) && /px-3 py-1\.5/.test(step),
@@ -190,7 +192,7 @@ const g1From = DRAWER.indexOf(`<div class="mnav-group-label">${labels[0]}</div>`
 const g1To = DRAWER.indexOf('<div class="mnav-group-label">', g1From + 10);
 const G1 = DRAWER.slice(g1From, g1To);
 const g1Hrefs = [...G1.matchAll(/<a href="((?:#|\/)[\w/-]*)"/g)].map(m => m[1]).filter(h => h !== '/');
-eq(g1Hrefs.join(' → '), '#who-represents-me → #say-vs-do → /ballot',
+eq(g1Hrefs.join(' → '), '/reps → #say-vs-do → /ballot',
   'the drawer\'s primary group is the same three rows in the same order as the bar');
 eq(labels.filter(l => /Two Doors/i.test(l)).length, 1, 'and there is only one primary group');
 

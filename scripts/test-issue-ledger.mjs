@@ -664,6 +664,9 @@ section("9 · the pass stayed in its lane");
     // keeps a campaign tag off a subject key; it and its note are read out of both.
     const np = (t) => f === "stance-helpers.js" ? t.replace(/var _RD_NO_POLE = \{[\s\S]*?\n    \};/, "")
       : f === "word-action.js" ? t.replace(/ {2}\/\/ COUNTRY LEAVES TAKE NO BRANDING\.[\s\S]*?var BRANDING_SKIP = \{[^}]*\};/, "")
+      // A shell's "Who Represents Me" naming /reps (the band's own document) is
+      // bar chrome from a later pass, not a drawer edit; folded on both sides.
+      : f.endsWith(".html") ? t.split('href="/#who-represents-me"').join('href="/reps"')
       : t;
     ok(np(deOrigin(head)) === np(deOrigin(R(f))), `${f} changed — this pass reshapes one drawer and must touch nothing else`);
   }

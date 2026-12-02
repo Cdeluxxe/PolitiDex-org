@@ -57,7 +57,9 @@ const has = (h, n, m) => ok(String(h).includes(n), `${m} — missing ${JSON.stri
 const section = (t) => console.log(`\n   ── ${t}`);
 const must = (c, m) => { if (c) return; console.error(`✗ two-scope chrome: STALE HARNESS — ${m}`); process.exit(2); };
 
-const INDEX = R("index.html");
+// Who Represents Me and the Promise Tracker left the homepage document for
+// /reps and /tracker; read together, the documents are what index.html was.
+const INDEX = R("index.html") + R("reps.html");
 const HTML = INDEX.replace(/<!--[\s\S]*?-->/g, "");
 const SC_SRC = R("scope-chrome.js");
 const SC_CODE = CODE("scope-chrome.js");
@@ -249,7 +251,8 @@ for (const f of ["index.html", ...SHIPPED]) {
   ok(!/three doors/i.test(src), `${f} says the product has three doors`);
 }
 // The nav still offers it by name, and it still leads into the ballot loop.
-has(HTML, 'href="#who-represents-me"', "the front step lost its nav entry");
+// The front step names the band's own document (/reps) since it left the front page.
+has(HTML, 'href="/reps"', "the front step lost its nav entry");
 has(CODE("who-represents-me.js"), "pdxBallotWorkspaceOpen",
     "Who Represents Me no longer hands off into the Door 2 workspace, which is the whole point of a front step");
 

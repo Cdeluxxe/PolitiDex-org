@@ -213,9 +213,11 @@ section("4 · the ballot view: location → races → names, files, acts → boa
   ok(existsSync(join(ROOT, "ballot-pa.html")), "ballot-pa.html is on disk");
   has(R("ballot-pa.html"), 'id="pdx-pa-ballot"', "the ballot document carries its mount");
   has(R("ballot-pa.html"), 'src="/pa-ballot-2026.js"', "the ballot document loads the data");
-  const idx = R("index.html");
+  // Who Represents Me is its own document (/reps) since the three tools left
+  // the front page, so the band's load order is read there.
+  const idx = R("reps.html");
   ok(idx.indexOf('src="/pa-ballot-2026.js"') >= 0 && idx.indexOf('src="/pa-ballot-2026.js"') < idx.indexOf('src="/who-represents-me.js"'),
-    "index.html loads pa-ballot-2026.js before who-represents-me.js");
+    "reps.html loads pa-ballot-2026.js before who-represents-me.js");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

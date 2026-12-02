@@ -277,6 +277,14 @@
 
   function pathA() {
     clearNote();
+    // THE BAND IS ITS OWN DOCUMENT (/reps) since the three tools left the
+    // front page. Where it is not on this page, the lookup is a trip there
+    // (pdx-tools.js's pdxFindMyReps, or the finder when there is no location),
+    // and nothing is opened here behind a page that is already leaving.
+    if (!document.getElementById('who-represents-me') && fn(window.pdxFindMyReps)) {
+      try { window.pdxFindMyReps(); } catch (e) {}
+      return true;
+    }
     // The shared lookup action: scrolls to the band and, when no location is
     // set, opens the same picker every other surface uses. Reused rather than
     // reimplemented so the hero CTA and the nav front step cannot drift.

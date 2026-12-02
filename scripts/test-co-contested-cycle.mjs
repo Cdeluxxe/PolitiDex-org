@@ -310,9 +310,11 @@ section("4 · the ballot view: location → races → names, files, acts → boa
   for (const st of ["Pennsylvania", "Georgia", "North Carolina", "Michigan", "Ohio", "Wisconsin", "Florida", "Arizona", "New York", "Texas", "Illinois", "Minnesota"]) {
     lacks(doc, st, `the Colorado ballot document says nothing about ${st}`);
   }
-  const idx = R("index.html");
+  // Who Represents Me is its own document (/reps) since the three tools left
+  // the front page, so the band's load order is read there.
+  const idx = R("reps.html");
   ok(idx.indexOf('src="/co-ballot-2026.js"') >= 0 && idx.indexOf('src="/co-ballot-2026.js"') < idx.indexOf('src="/who-represents-me.js"'),
-    "index.html loads co-ballot-2026.js before who-represents-me.js");
+    "reps.html loads co-ballot-2026.js before who-represents-me.js");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

@@ -40,7 +40,7 @@ import vm from "node:vm";
 import { makeSandbox } from "./gen-hero-showcase.mjs";
 import { planBoards, HAND_SEATS, GOVERNOR_STATES, FEDERAL_READ_ONLY_SEATS } from "./gen-district-boards.mjs";
 import { DECLARED_ADMISSIONS, DECLARED_DISTRICT_PIDS } from "./v103-chrome-seams.mjs";
-import { isEveryBoardSeat, withoutEveryBoardVoice, EVERY_BOARD_MIGRATION, PRECACHE_BASELINE } from "./state-leg-harness.mjs";
+import { isEveryBoardSeat, withoutEveryBoardVoice, EVERY_BOARD_MIGRATION, PRECACHE_BASELINE , foldReps } from "./state-leg-harness.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const R = (f) => readFileSync(join(ROOT, f), "utf8");
@@ -48,7 +48,9 @@ const R = (f) => readFileSync(join(ROOT, f), "utf8");
 // the check stays exact after the pass lands.
 const BASE_REV = "13bb0be";
 const BASE = (f) => {
-  try { return execFileSync("git", ["show", `${BASE_REV}:${f}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] }); }
+  // One later pass is declared: the boards, their template and generator name
+  // /reps for "Who Represents Me" (state-leg-harness.mjs foldReps).
+  try { return foldReps(f, execFileSync("git", ["show", `${BASE_REV}:${f}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] })); }
   catch { return null; }
 };
 

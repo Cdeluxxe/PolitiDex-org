@@ -216,9 +216,11 @@ section("4 · the ballot view: location → race → names, files, acts → boar
   has(doc, 'id="pdx-az-ballot"', "the ballot document carries its mount");
   has(doc, 'src="/az-ballot-2026.js"', "the ballot document loads the data");
   for (const st of ["Pennsylvania", "Georgia", "North Carolina", "Michigan", "Ohio", "Wisconsin", "Florida"]) lacks(doc, st, `the Arizona ballot document says nothing about ${st}`);
-  const idx = R("index.html");
+  // Who Represents Me is its own document (/reps) since the three tools left
+  // the front page, so the band's load order is read there.
+  const idx = R("reps.html");
   ok(idx.indexOf('src="/az-ballot-2026.js"') >= 0 && idx.indexOf('src="/az-ballot-2026.js"') < idx.indexOf('src="/who-represents-me.js"'),
-    "index.html loads az-ballot-2026.js before who-represents-me.js");
+    "reps.html loads az-ballot-2026.js before who-represents-me.js");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

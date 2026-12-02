@@ -458,7 +458,9 @@ section("7 · neighbours, routes, migration, copy, shell");
     eq(utahOnly(seatsOf(R("netlify/lib/district-board-voice-core.mjs"))), utahOnly(seatsOf(headCore)), "the server's Utah composer seats are unchanged");
   }
   const docs = readdirSync(ROOT).filter((f) => /^district-ut-.*\.html$/.test(f));
-  for (const d of docs) { const h = HEAD(d); if (h) ok(R(d) === h, `${d} is unchanged`); }
+  // One later pass folded out: every board's "Who Represents Me" names /reps.
+  const fold = (t) => String(t).replace(/href="\/#who-represents-me"/g, 'href="/reps"');
+  for (const d of docs) { const h = HEAD(d); if (h) ok(fold(R(d)) === fold(h), `${d} is unchanged`); }
   const res = R("netlify/lib/residency-vendor-core.mjs"), resH = HEAD("netlify/lib/residency-vendor-core.mjs");
   // The one tightening since: a check binds only seats in the board's own
   // state (every Utah seat is ut-, so Utah's binding is unchanged). Its comment

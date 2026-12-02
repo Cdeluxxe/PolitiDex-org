@@ -390,7 +390,7 @@ has(VD_BARE, "District Voice", "came: the document does not name the room");
 {
   const ns = (/<noscript>[\s\S]*?<\/noscript>/.exec(VD_MARKUP.slice(VD_MARKUP.indexOf("<body"))) || [""])[0];
   ok(ns.length > 100, "noscript: a reader with no JavaScript is told nothing at all");
-  has(ns, "/#who-represents-me", "noscript: the note does not point at a door that can place the reader");
+  has(ns, "/reps", "noscript: the note does not point at a door that can place the reader");
   has(ns, "/ballot", "noscript: the note does not point at the location setter");
 }
 
@@ -730,7 +730,7 @@ ok(/location\.replace\(/.test(INDEX.slice(INDEX.indexOf("var LANE = {"), INDEX.i
 // fixed place rather than a per-page guess.
 ["mandate.html", "voice.html", "money.html"].forEach((f) => {
   const src = R(f);
-  ["/mandate", "/voice", "/money", "/ballot", "/#who-represents-me", "/#say-vs-do"].forEach((p) =>
+  ["/mandate", "/voice", "/money", "/ballot", "/reps", "/#say-vs-do"].forEach((p) =>
     has(src, `href="${p}"`, `nav: ${f} does not carry the shared destination ${p}`));
   has(src, 'id="pdx-shell-acct"', `nav: ${f} has no account slot`);
 });

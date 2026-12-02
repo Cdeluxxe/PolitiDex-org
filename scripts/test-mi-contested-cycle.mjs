@@ -238,9 +238,11 @@ section("4 · the ballot view: location → races → names, files, acts → boa
   lacks(doc, "Pennsylvania", "the Michigan ballot document says nothing about Pennsylvania");
   lacks(doc, "Georgia", "the Michigan ballot document says nothing about Georgia");
   lacks(doc, "North Carolina", "the Michigan ballot document says nothing about North Carolina");
-  const idx = R("index.html");
+  // Who Represents Me is its own document (/reps) since the three tools left
+  // the front page, so the band's load order is read there.
+  const idx = R("reps.html");
   ok(idx.indexOf('src="/mi-ballot-2026.js"') >= 0 && idx.indexOf('src="/mi-ballot-2026.js"') < idx.indexOf('src="/who-represents-me.js"'),
-    "index.html loads mi-ballot-2026.js before who-represents-me.js");
+    "reps.html loads mi-ballot-2026.js before who-represents-me.js");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

@@ -101,7 +101,11 @@ function visit({ page = "home", located, local, session, extra, dialogOpen = fal
   ].concat(dialogOpen ? [dialog("modal-overlay", { open: true })] : []);
   const logs = [];
   const head = el("head"), body = el("body");
-  if (page === "home") body.appendChild(el("section", "who-represents-me"));
+  // The homepage is the document with the destinations grid; the band itself
+  // is /reps now, and the alignment panel is /tracker (v624).
+  if (page === "home") body.appendChild(el("section", "pdx-home-destinations"));
+  if (page === "reps") body.appendChild(el("section", "who-represents-me"));
+  if (page === "tracker") body.appendChild(el("div", "alignment-panel"));
   const title = el("h2", "pdxfc-title");
   const docListeners = {};
   const events = [];
@@ -139,6 +143,8 @@ function visit({ page = "home", located, local, session, extra, dialogOpen = fal
   };
   if (page === "find") win.__PDX_FIND_DOC = true;
   if (page === "voice") win.__PDX_VOICE_DOC = true;
+  if (page === "reps") win.__PDX_REPS_DOC = true;
+  if (page === "tracker") win.__PDX_TRACKER_DOC = true;
   Object.assign(win, extra || {});
   win.window = win;
   vm.runInContext(SRC, vm.createContext(win), { filename: "first-visit-coach.js" });
@@ -747,6 +753,48 @@ section("8 · four sections, no numbered steps, every jump goes to an existing p
     again.tick(60000);
     ok(!again.popup(), "a step card did not keep the welcome from coming back this visit");
   }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+section("9 · the path follows the tools to their rooms (/reps, /tracker)");
+// ═════════════════════════════════════════════════════════════════════════════
+{
+  // "Show me the next step" on the homepage: step 2 is a trip to /reps.
+  {
+    const session = memStore(); let went = "";
+    const v = visit({ located: true, session, extra: { location: { assign: (u) => { went = u; } } } });
+    v.C.showNext();
+    eq(went, "/reps", "home: asking for the next step did not go to /reps");
+    eq(JSON.parse(session.getItem("pdx_path_v1") || "{}").step, "see", "home: the trip to /reps did not carry step 2");
+    ok(!v.popup(), "home: a step-2 card opened over a page with no band");
+  }
+  // A running path is never moved off the homepage without being asked.
+  {
+    const session = memStore(); let went = "";
+    session.setItem("pdx_path_v1", JSON.stringify({ step: "see", at: 1 }));
+    const v = visit({ located: true, session, extra: { location: { assign: (u) => { went = u; } } } });
+    v.tick(5000);
+    eq(went, "", "home: a running path navigated without being asked");
+  }
+  // /reps continues step 2 in place, over the band.
+  {
+    const session = memStore();
+    session.setItem("pdx_path_v1", JSON.stringify({ step: "see", at: 1 }));
+    const v = visit({ page: "reps", located: true, session });
+    v.tick(5000);
+    eq(v.C.step(), "see", "reps: step 2 did not continue on the band's own page");
+  }
+  // The alignment step's door is the tracker, and the tracker shows the end.
+  {
+    const v = visit({ page: "voice", located: true });
+    has(v.C._stepHtml("align"), 'href="/tracker#alignment-panel"', "align: the door does not open the tracker's alignment panel");
+    const session = memStore();
+    session.setItem("pdx_path_v1", JSON.stringify({ step: "align", at: 1 }));
+    const t = visit({ page: "tracker", located: true, session });
+    t.tick(5000);
+    eq(t.C.step(), "end", "tracker: the last card did not show where the alignment panel is");
+  }
+  no(R("first-visit-coach.js"), "Your seats are on the front page", "end: the last line still says the seats are on the front page");
 }
 
 console.log("");

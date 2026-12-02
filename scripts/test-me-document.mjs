@@ -318,7 +318,8 @@ const COPIES = [//   AND DOWN THE DOCUMENT BY 20 for the federal-locator pass, w
   // the hero (the voter hub, the library, the methodology, Dig Deeper and the
   // dead block the unclosed ec-keydates <style> swallowed) left index.html, all
   // of them above PDXSaved. 14885–15307, located verbatim, 423 lines.
-  { from: "index.html", src: INDEX, a: 14885, b: 15307, what: "PDXSaved" },
+  // AND UP BY 1,355 when the three tools left the front page. 13530–13952, located verbatim.
+  { from: "index.html", src: INDEX, a: 13530, b: 13952, what: "PDXSaved" },
 ];
 // AND IT MOVED AGAIN FOR THE FINDER-BASEMAP PASS: the district-map controller
 // on index.html grew 271 lines above this block — a keyless OpenStreetMap tile

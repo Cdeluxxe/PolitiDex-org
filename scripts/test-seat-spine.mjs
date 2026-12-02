@@ -90,7 +90,9 @@ const FILES = [
 ];
 const SRC = FILES.map((f) => [f, R(f)]);
 const SHEET = R("race-sheet.js");
-const HTML = R("index.html");
+// Who Represents Me and the Promise Tracker left the homepage document for
+// /reps and /tracker; read together, the documents are what index.html was.
+const HTML = R("index.html") + R("reps.html") + R("tracker.html");
 const RS_CSS = R("race-sheet.css");
 
 // ── A mini-DOM ───────────────────────────────────────────────────────────────
@@ -493,8 +495,9 @@ section("7 · The spine comes first, and no headline sells browse-by-score");
 
   // The nav clarifies the job without demoting the neighbours it sits between.
   has(HTML, "Your seats &amp; races", "the nav entry does not clarify what it answers");
-  const nav = HTML.slice(HTML.indexOf('href="#who-represents-me"'));
-  ok(HTML.indexOf('href="#who-represents-me"') < HTML.indexOf('href="#say-vs-do"'),
+  // The nav entry names the band's own document (/reps) since it left the front page.
+  const nav = HTML.slice(HTML.indexOf('href="/reps"'));
+  ok(HTML.indexOf('href="/reps"') < HTML.indexOf('href="#say-vs-do"'),
     "Who Represents Me lost its lead position in the nav");
   // The ballot entry sits in the same row; it spells its address href="/ballot"
   // now that the workspace is its own document rather than href="#my-politicians",

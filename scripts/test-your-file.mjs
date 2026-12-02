@@ -67,7 +67,9 @@ const R = (f) => readFileSync(join(ROOT, f), "utf8");
 const YF_JS = R("your-file.js");
 const YF_CSS = R("your-file.css");
 const ALIGN_JS = R("alignment-tool.js");
-const INDEX = R("index.html");
+// Who Represents Me and the Promise Tracker left the homepage document for
+// /reps and /tracker; read together, the documents are what index.html was.
+const INDEX = R("index.html") + R("reps.html");
 const SYNC_FN = R("netlify/functions/pdx-sync.mts");
 const SW = R("sw.js");
 const WRM_JS = R("who-represents-me.js");

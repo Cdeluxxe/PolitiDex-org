@@ -393,12 +393,12 @@ const COPIES = [
   [1410, 1925, "the promise ledger and the deferred-event capture"],
   [1944, 2011, "PDXLazy"],
   [2013, 2033, "the Firebase compat bundles, the key injection and the stub"],
-  [2229, 2274, "the share furniture share-preview.ts rewrites"],
-  [3772, 3835, "the crawl-header guard"],
-  [8279, 8313, "the profile modal down to #modal-content"],
-  [8374, 8416, "the stance popover and the share sheet"],
-  [14272, 14392, "PDXStance"],
-  [16886, 17081, "the PWA runtime and the service-worker registration"],
+  [2255, 2300, "the share furniture share-preview.ts rewrites"],
+  [3798, 3861, "the crawl-header guard"],
+  [7240, 7274, "the profile modal down to #modal-content"],
+  [7335, 7377, "the stance popover and the share sheet"],
+  [12917, 13037, "PDXStance"],
+  [15531, 15726, "the PWA runtime and the service-worker registration"],
 ];
 //   AND THE STATE-BADGE PASS MOVED THE SAME LOWER FOUR BY 156, ALL OF IT ONE
 // EDIT ABOVE THEM: the location card's silhouette stopped being a hardcoded
@@ -654,6 +654,13 @@ const COPIES = [
 // /money and /about took a net 5094 lines out above the lower four (the modal,
 // the popover, PDXStance and the PWA runtime alike). The six blocks above ~2185
 // are where they were.
+// RE-LOCATED AGAIN (the three tools leave the front page), the same way: every
+// block was found verbatim, at its declared length, in the new index.html. The
+// head forwarder's tool fragments and its ?team= hop added 26 lines above the
+// share furniture and the crawl-header guard; Who Represents Me, the Promise
+// Tracker, Submit Evidence, the claim-check sheet and its inline logic took a
+// net 1039 lines out above the modal and the popover, and 1355 above PDXStance
+// and the PWA runtime. The six blocks above ~2185 are where they were.
 for (const [a, b, what] of COPIES) {
   const slice = idxLines.slice(a - 1, b).join("\n");
   ok(slice.split("\n").length === b - a + 1 && slice.trim().length > 0,

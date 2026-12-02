@@ -89,7 +89,9 @@ section("1 · the accessors the composite ranked through are gone");
   for (const name of RETIRED) {
     const hits = SHIPPED.filter((f) => CODE(f).includes(name));
     eq(hits.length, 0, `no shipped module mentions ${name} in code — found in ${hits.join(", ")}`);
-    ok(!R("index.html").replace(/<!--[\s\S]*?-->/g, "").includes(name),
+    // The Promise Tracker and Who Represents Me left the homepage document for
+    // /tracker and /reps; together the three documents are what index.html was.
+    ok(!(R("index.html") + R("tracker.html") + R("reps.html")).replace(/<!--[\s\S]*?-->/g, "").includes(name),
       `index.html does not wire up ${name}`);
   }
 
@@ -109,7 +111,7 @@ section("1 · the accessors the composite ranked through are gone");
 section("2 · the sort key is gone from the comparator and from the markup");
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  const html = R("index.html").replace(/<!--[\s\S]*?-->/g, "");
+  const html = (R("index.html") + R("tracker.html") + R("reps.html")).replace(/<!--[\s\S]*?-->/g, "");
   for (const key of ["acct-desc", "acct-asc", "acct-high"]) {
     ok(!html.includes(key), `index.html offers no <option>/handler producing ${key}`);
     const hits = SHIPPED.filter((f) => CODE(f).includes(key));
@@ -120,7 +122,7 @@ section("2 · the sort key is gone from the comparator and from the markup");
   // compare-hub reads `document.getElementById('myteam-browse-sort').value`
   // directly, with no localStorage restore — so enumerating its options
   // enumerates every sort a reader can reach.
-  const sel = R("index.html").match(/<select id="myteam-browse-sort"[\s\S]*?<\/select>/);
+  const sel = (R("index.html") + R("tracker.html") + R("reps.html")).match(/<select id="myteam-browse-sort"[\s\S]*?<\/select>/);
   must(sel, "the browse sort <select> moved — this gate can no longer enumerate the sorts");
   const OFFERED = [...sel[0].matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]).sort();
   // Each surviving key, and why it is not a moral grade.
@@ -332,7 +334,7 @@ section("6 · no band label survives on a reader-facing surface");
     ok(!/Accountability of Truth Score/.test(code),
       `${f} still names the retired composite in rendered copy`);
   }
-  const htmlCode = R("index.html").replace(/<!--[\s\S]*?-->/g, "");
+  const htmlCode = (R("index.html") + R("tracker.html") + R("reps.html")).replace(/<!--[\s\S]*?-->/g, "");
   for (const b of BANDS) ok(!htmlCode.includes(b), `index.html prints the band label ${JSON.stringify(b)}`);
   ok(!/Accountability of Truth/.test(htmlCode), "index.html still names the retired composite");
 }

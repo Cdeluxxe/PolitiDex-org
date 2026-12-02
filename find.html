@@ -492,11 +492,9 @@
        with aria-current and still navigates, because a self-link that does
        nothing is a control that lies.
 
-       "WHO REPRESENTS ME" STILL POINTS AT THE FRONT PAGE, and that is not an
-       oversight: /#who-represents-me is where a reader READS their seats, and it
-       still is — the band, its reps list and its location header never moved.
-       What moved off that document is the map. So the nav entry goes where the
-       answer is shown, and the controls inside it that SET a location come here.
+       "WHO REPRESENTS ME" IS /reps, the band's own document. It is where a
+       reader READS their seats; this page is where a location is SET, and the
+       controls inside the band that set one come here.
 
        The account slot is LAST and it is EMPTY in the markup. What fills it is
        shell-account-chip.js, and until Firebase answers it fills it with
@@ -505,7 +503,7 @@
   <header class="pdx-sh-bar">
     <a class="pdx-sh-wordmark" href="/" title="PolitiDex — the front page">POLITI<span>DEX</span></a>
     <nav class="pdx-sh-links" aria-label="PolitiDex">
-      <a class="pdx-sh-link" href="/#who-represents-me"><span class="pdx-sh-full">🏛️ Who Represents Me</span><span class="pdx-sh-short">Reps</span></a>
+      <a class="pdx-sh-link" href="/reps"><span class="pdx-sh-full">🏛️ Who Represents Me</span><span class="pdx-sh-short">Reps</span></a>
       <a class="pdx-sh-link" href="/find" aria-current="page"><span class="pdx-sh-full">📍 Find My Districts</span><span class="pdx-sh-short">Find</span></a>
       <a class="pdx-sh-link" href="/ballot"><span class="pdx-sh-full">⭐ Your Ballot</span><span class="pdx-sh-short">Ballot</span></a>
       <a class="pdx-sh-link" href="/mandate"><span class="pdx-sh-full">✊ Mandate</span><span class="pdx-sh-short">Mandate</span></a>
@@ -548,7 +546,7 @@
         Outside Utah, set your state and city with "use city / county instead"
         and we will name every seat we can rather than guess at the ones we
         cannot. Once your location is saved you can read the seats it names on
-        <a href="/#who-represents-me">Who Represents Me</a>, work them on
+        <a href="/reps">Who Represents Me</a>, work them on
         <a href="/ballot">Your Ballot</a>, or open their rooms on
         <a href="/voice">District Voice</a>.</p>
       <p class="pdxfd-scope">In <strong>Pennsylvania</strong>, once your address
@@ -580,7 +578,7 @@
       <p class="pdx-sh-note">
         The district finder is a map: it needs JavaScript, because it resolves
         your seats from the district boundaries themselves in your browser. You
-        can still <a href="/#who-represents-me">see who represents you</a> from a
+        can still <a href="/reps">see who represents you</a> from a
         location saved earlier, or read the record of everyone we track from the
         chamber-and-state listings on the <a href="/">front page</a>. We map
         district lines in Utah so far, and we leave a seat blank rather than name

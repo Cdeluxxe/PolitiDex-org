@@ -280,7 +280,9 @@ for (const [needle, what] of [
   ['id="wc-bell"', 'the notification bell'],
   ['id="nav-auth-desktop"', 'the account cluster'],
   ["getElementById('mobileMenu').classList.toggle('hidden')", 'the hamburger'],
-  ['href="#who-represents-me"', '🏛️ Who Represents Me'],
+  /* The address, not the fragment, again: the band is its own document (/reps)
+     since the three tools left the front page. */
+  ['href="/reps" title="Your seats', '🏛️ Who Represents Me'],
   /* One entry where there were two. ⭐ My Voting Team and 🗳️ Your Ballot were
      two controls pointing at two sections of one ballot workspace; the workspace
      is its own document now and both collapsed into the one pill that carries its

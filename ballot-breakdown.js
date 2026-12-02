@@ -5984,7 +5984,7 @@
           return window.PDXShareLinks.team(token);
         }
       } catch (e) {}
-      return location.origin + '/?team=' + token + '#my-politicians';
+      return location.origin + '/tracker?team=' + token;
     }
 
     // What a slate says when it leaves the device. Office labels and names, one

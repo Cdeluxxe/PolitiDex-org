@@ -58,7 +58,9 @@ const lacks = (h, n, m) => ok(!String(h).includes(n), `${m} — found ${JSON.str
 const section = (t) => console.log(`\n   ── ${t}`);
 const must = (c, m) => { if (c) return; console.error(`✗ archive browse: STALE HARNESS — ${m}`); process.exit(2); };
 
-const INDEX = R("index.html");
+// The Promise Tracker and Who Represents Me left the homepage document for
+// /tracker and /reps; together the three documents are what index.html was.
+const INDEX = (R("index.html") + R("tracker.html") + R("reps.html"));
 const AB = CODE("archive-browse.js");
 const CH = CODE("compare-hub.js");
 

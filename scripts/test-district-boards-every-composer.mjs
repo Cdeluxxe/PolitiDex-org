@@ -300,7 +300,9 @@ for (const a of FIVE) {
   if (h == null) { passed++; continue; }   // no git object to compare against
   // The one change allowed: the served cap sentence came out of the composer host.
   const CAP = '          <p class="pdxdb-foot" data-pdxdc-cap="1">Verified residents get one comment and five poll votes a month on this seat. A $20 yearly membership removes the monthly cap.</p>\n';
-  ok(h.replace(CAP, "") === R(f), `${f} is unchanged apart from the cap sentence`);
+  // …and, later, "Who Represents Me" naming the band's own document (/reps)
+  // when the three tools left the front page (scripts/test-tools-split.mjs).
+  ok(h.replace(CAP, "").replace(/href="\/#who-represents-me"/g, 'href="/reps"') === R(f), `${f} is unchanged apart from the cap sentence`);
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

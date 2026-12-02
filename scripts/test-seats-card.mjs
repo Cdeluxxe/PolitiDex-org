@@ -84,7 +84,9 @@ const must = (cond, msg) => {
 const section = (t) => console.log(`\n   ── ${t}`);
 
 const WRM = read('who-represents-me.js');
-const HTML = read('index.html');
+// Who Represents Me and the Promise Tracker left the homepage document for
+// /reps and /tracker; read together, the documents are what index.html was.
+const HTML = read('index.html') + read('reps.html');
 
 // The one label the brief named. Quoted once so every assertion below measures
 // the same string rather than its own paraphrase of it.

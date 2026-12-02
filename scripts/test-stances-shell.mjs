@@ -316,8 +316,9 @@ const COPIES = [
   // vocabulary on `<script>` … `</script>` (19328–19448, 121 lines). The old
   // vocabulary pin still matched only because it opened on a blank line, which
   // matches anywhere; the run of substance starts on the tag.
-  { from: "index.html", src: INDEX, a: 14229, b: 14253, what: "the .pdxis-stance* pill rules" },
-  { from: "index.html", src: INDEX, a: 14272, b: 14392, what: "the PDXStance vocabulary" },
+  // Both moved up by 1,355 when the three tools left the front page; located verbatim.
+  { from: "index.html", src: INDEX, a: 12874, b: 12898, what: "the .pdxis-stance* pill rules" },
+  { from: "index.html", src: INDEX, a: 12917, b: 13037, what: "the PDXStance vocabulary" },
 ];
 // A SIXTH MOVE, UPWARD BY 5094 LINES FOR BOTH. The Phase 2 front-door slim-down
 // sent the Voter Hub, Hot Topics, the Library, Dig Deeper, How it Works and the
