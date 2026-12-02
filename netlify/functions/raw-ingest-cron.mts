@@ -443,7 +443,7 @@ export async function run(deps: {
   // per-issue baseline counts ("pid|topic" → { strong, weak }) (tests).
   // `videoItems` (tests): pid → video / official-speech Locker items, else
   // tallied with the baseline counts (the video lane's coverage targets).
-  rotate?: boolean | { roster?: any[]; max?: number; state?: any; counts?: Record<string, { strong?: number; weak?: number }>; priorityPerRun?: number; videoItems?: Record<string, any> };
+  rotate?: boolean | { roster?: any[]; max?: number; state?: any; counts?: Record<string, { strong?: number; weak?: number }>; priorityPerRun?: number; zeroEvidencePerRun?: number; videoItems?: Record<string, any> };
   rotationStore?: any;
   reviewFlags?: any;
   // Promoted stances: the pdx_stated_positions adapter (stated-positions-core
@@ -639,7 +639,7 @@ export async function run(deps: {
       } catch (e: any) { log(`campaign-pages: selection failed — ${e?.message || e}; no slots reserved this run`); }
     }
     const planMax = Math.max(1, max - (videoLane?.reserved || 0) - cpReserved);
-    plan = planRun(state, { roster, max: planMax, counts, maxPoliticians: MAX_POLITICIANS_PER_RUN, perPolitician: MAX_SOURCES_PER_POLITICIAN, wordGaps, ...(ro.priorityPerRun !== undefined ? { priorityPerRun: ro.priorityPerRun } : {}) });
+    plan = planRun(state, { roster, max: planMax, counts, maxPoliticians: MAX_POLITICIANS_PER_RUN, perPolitician: MAX_SOURCES_PER_POLITICIAN, wordGaps, ...(ro.priorityPerRun !== undefined ? { priorityPerRun: ro.priorityPerRun } : {}), ...(ro.zeroEvidencePerRun !== undefined ? { zeroEvidencePerRun: ro.zeroEvidencePerRun } : {}) });
     const rs = rosterSummary(roster, counts);
     const tierOf = new Map(roster.map((r: any) => [r.politician_id, r.tier]));
     log(`raw-ingest: roster — ${rs.size} politician(s) (${Object.entries(rs.tiers).map(([t, n]) => `tier ${t}: ${n}`).join(", ")}) · ${rs.reached.length} politician + issue pair(s) filled`);
@@ -649,6 +649,7 @@ export async function run(deps: {
     const who = plan.politicians.map((p: string) => `${p} (t${tierOf.get(p)}${dep.has(p) ? ", deprioritised: every issue filled" : ""})`);
     const skip = plan.skipped.length ? ` · not chased (filled): ${plan.skipped.map((x: any) => `${x.politician_id}|${x.topic}`).join(", ")}` : "";
     console.log(`raw-ingest: run plan — cycle ${plan.cycle} · ${plan.politicians.length} politician(s): ${who.join(", ")} · ${plan.sources.length} page(s) + ${plan.patterns.length} official pattern(s) (cap ${max}) · ${plan.remaining_in_cycle.length} left this cycle${skip}`);
+    if (plan.zero_evidence?.picked?.length) log(`raw-ingest: zero-evidence lane — ${plan.zero_evidence.planned.length} of ${plan.politicians.length} politician(s) this run had a source but no Locker evidence: ${plan.zero_evidence.planned.join(", ")}`);
     if (plan.priority?.pids?.length) log(`raw-ingest: priority newsrooms — ${plan.priority.pids.length} member(s) with no evidence yet · this run: ${plan.priority.planned.length ? plan.priority.planned.join(", ") : "none"} · ${plan.priority.remaining_in_lap.length} left this lap`);
     // Hosts that failed at host level earlier this cycle: their pages, patterns
     // and frontier pages are left out before any slot is spent on them.
