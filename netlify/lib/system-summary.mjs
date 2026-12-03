@@ -43,6 +43,7 @@
 // 24 h old). Null when there is no baseline yet.
 
 import { rawIngestStallWarnings, normaliseHeartbeat } from "./raw-ingest-heartbeat.mjs";
+import { normaliseEngineHeartbeat } from "./engine-heartbeat.mjs";
 
 export const DAY_MS = 24 * 3600_000;
 /** Rotation-store key for the admin coverage snapshot (handler write only). */
@@ -436,7 +437,7 @@ export function formalRecordCoverage(roster = [], formalPids = null, people) {
 }
 
 /** The whole summary body. Pure. */
-export function buildSystemSummary({ roster = [], people, baseline = null, stances = null, formalPids = null, ledger = null, cpRuns = null, cpHealth = null, crec = null, floorTotals = null, snapshots = null, discoveryBudget = null, promotionEnabled = undefined, heartbeat = null, youtubeUnits = null, youtubeGuard = null, now = new Date(), notes = [] } = {}) {
+export function buildSystemSummary({ roster = [], people, baseline = null, stances = null, formalPids = null, ledger = null, cpRuns = null, cpHealth = null, crec = null, floorTotals = null, snapshots = null, discoveryBudget = null, promotionEnabled = undefined, heartbeat = null, engineJobs = null, youtubeUnits = null, youtubeGuard = null, now = new Date(), notes = [] } = {}) {
   const nowMs = now.getTime();
   const ids = [...new Set((roster || []).map((r) => r?.politician_id).filter(Boolean))];
   const rosterSet = new Set(ids);
@@ -493,6 +494,7 @@ export function buildSystemSummary({ roster = [], people, baseline = null, stanc
     raw_ingest: heartbeat && typeof heartbeat === "object" ? normaliseHeartbeat(heartbeat) : null,
     promotion_enabled: promotionEnabled === undefined ? null : !!promotionEnabled,
     history: dailyCoverageSeries(snapshots, now),
+    engine_jobs: engineJobsStatus(engineJobs, nowMs),
     campaign_pages_runs: Array.isArray(cpRuns) ? cpRuns.slice(0, 12).map((x) => ({ at: x.at || null, result: x.result || null, pages_pulled: num(x.pages_pulled), locker_writes: num(x.locker_writes) })) : null,
     ...(notes.length ? { notes } : {}),
   };
@@ -521,4 +523,118 @@ export function dailyCoverageSeries(snapshots, now = new Date()) {
     if (!cur || Date.parse(cur.at) < t) byDay.set(day, { day, at: s.at, locker_politicians: s.locker_politicians ?? null, stance_politicians: s.stance_politicians ?? null });
   }
   return [...byDay.values()].sort((a, b) => a.day.localeCompare(b.day));
+}
+
+// ── Money (FEC, trades, lobbying) and Bill provisions: run status ───────────
+// Display only. Inputs (each null when it could not be read):
+//   engineJobs.fec    { runs: [newest first, pdx_fec_runs rows: ranAt, attempted, ok, noData, failed, stoppedBy] }
+//   engineJobs.ptr    { hb: engine-heartbeat/ptr-trades.json, db: { last_attempt_at, last_good_at, total, errors } }
+//   engineJobs.lda    { hb: engine-heartbeat/lda-lobbying.json, db: { ... same ... } }
+//   engineJobs.bills  { hb: engine-heartbeat/bill-provisions.json, last_run: state/v1 lastRun }
+// Tone rules: a run record older than max(2 × schedule, 10 min) is yellow and
+// older than max(6 × schedule, 60 min) is red; a last run that failed is yellow
+// (red after 3 in a row); a failed share of people / pulls is yellow. The
+// lobbying job's runs with "nothing due" are normal. "Last good" comes from the
+// per-person as_of column (the last good read), never from the attempt time.
+const MIN = 60_000;
+const SCHEDULE_MS = { fec: 6 * MIN, ptr: 60 * MIN, lda: 1 * MIN, bills: 30 * MIN };
+const staleYellowMs = (sched) => Math.max(2 * sched, 10 * MIN);
+const staleRedMs = (sched) => Math.max(6 * sched, 60 * MIN);
+const tsOf = (v) => { const t = Date.parse(v || ""); return Number.isFinite(t) ? t : null; };
+const iso0 = (t) => (t == null ? null : new Date(t).toISOString());
+const spanText = (ms) => { const m = Math.max(0, Math.round(ms / MIN)); return m < 1 ? "under a minute" : m < 120 ? `${m} min` : m < 2880 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} days`; };
+const RANK_T = { none: -1, green: 0, yellow: 1, red: 2 };
+const worstTone = (a, b) => (RANK_T[b] > RANK_T[a] ? b : a);
+
+function staleCheck(lastMs, sched, nowMs) {
+  const age = nowMs - lastMs;
+  if (age > staleRedMs(sched)) return { tone: "red", text: `no run recorded in ${spanText(age)}` };
+  if (age > staleYellowMs(sched)) return { tone: "yellow", text: `no run recorded in ${spanText(age)} (expected every ${spanText(sched)})` };
+  return null;
+}
+
+export function fecJobPart(fec, nowMs) {
+  const base = { key: "fec", label: "Campaign finance (FEC)" };
+  if (!fec || !Array.isArray(fec.runs)) return { ...base, tone: "none", status: "Run log not readable right now.", last_run_at: null, last_good_at: null };
+  const runs = fec.runs.filter((r) => r && tsOf(r.ranAt) != null);
+  if (!runs.length) return { ...base, tone: "none", status: "No run recorded yet.", last_run_at: null, last_good_at: null };
+  const last = runs[0], lastMs = tsOf(last.ranAt);
+  const good = runs.find((r) => num(r.ok) > 0 || (num(r.noData) > 0 && num(r.failed) === 0 && num(r.attempted) > 0));
+  const out = { ...base, last_run_at: last.ranAt, last_good_at: good ? iso0(tsOf(good.ranAt)) : null, counts: { attempted: num(last.attempted), ok: num(last.ok), no_data: num(last.noData), failed: num(last.failed) } };
+  const stale = staleCheck(lastMs, SCHEDULE_MS.fec, nowMs);
+  if (stale) return { ...out, tone: stale.tone, status: `Pulls look stopped — ${stale.text}.` };
+  const att = num(last.attempted), failed = num(last.failed);
+  if (att > 0 && num(last.ok) + num(last.noData) === 0 && failed > 0) return { ...out, tone: "red", status: `Every pull in the last run failed (${failed} of ${att}).` };
+  if (failed > 0) return { ...out, tone: "yellow", status: `${failed} of ${att} pulls failed in the last run (${spanText(nowMs - lastMs)} ago).` };
+  return { ...out, tone: "green", status: `Pulling — last run ${spanText(nowMs - lastMs)} ago, ${num(last.ok)} ok${num(last.noData) ? `, ${num(last.noData)} no data` : ""}.` };
+}
+
+// trades / lobbying: a heartbeat (when present) plus the per-person columns.
+export function dbJobPart({ key, label, sched, hb, db, nowMs, idleNormal = false }) {
+  const h = normaliseEngineHeartbeat(hb);
+  const d = db && typeof db === "object" ? db : null;
+  const base = { key, label, last_good_at: d ? d.last_good_at || null : null };
+  if (!h && !d) return { ...base, tone: "none", status: "No status yet.", last_run_at: null };
+  const dbAttempt = d ? tsOf(d.last_attempt_at) : null;
+  const errShare = d && num(d.total) > 0 ? num(d.errors) / num(d.total) : 0;
+  const errNote = d && num(d.errors) > 0 ? ` ${num(d.errors)} of ${num(d.total)} people failed their last read.` : "";
+  let tone = "green", status = "";
+  let lastRunMs = null;
+  if (h && h.last_finished) {
+    lastRunMs = tsOf(h.last_finished);
+    const stale = staleCheck(lastRunMs, sched, nowMs);
+    const c = h.counts || {};
+    const attempted = c.attempted != null ? c.attempted : c.checked;
+    if (stale) { tone = stale.tone; status = `Looks stopped — ${stale.text}.`; }
+    else if (h.ok === false) {
+      tone = h.consecutive_failures >= 3 ? "red" : "yellow";
+      status = `The last run failed${h.consecutive_failures > 1 ? ` (${h.consecutive_failures} in a row)` : ""}: ${h.error || "no reason recorded"}.`;
+    } else if (num(attempted) > 0 && num(c.failed) / num(attempted) >= 0.5) {
+      tone = "yellow"; status = `${num(c.failed)} of ${num(attempted)} reads failed in the last run.`;
+    } else if (idleNormal && num(attempted) === 0) {
+      status = `Running fine — last run ${spanText(nowMs - lastRunMs)} ago, nothing due (normal).${h.last_work_at ? ` Last read people ${spanText(nowMs - tsOf(h.last_work_at))} ago.` : ""}`;
+    } else {
+      status = `Running fine — last run ${spanText(nowMs - lastRunMs)} ago${attempted != null ? `, ${num(attempted)} read` : ""}.`;
+    }
+  } else if (d && dbAttempt != null) {
+    // No run record yet (before the first run after this deploy): judge by the last read of any person.
+    lastRunMs = dbAttempt;
+    const limit = idleNormal ? 36 * 3600_000 : staleYellowMs(sched);
+    if (nowMs - dbAttempt > limit) { tone = "yellow"; status = `Last read of anyone was ${spanText(nowMs - dbAttempt)} ago.`; }
+    else status = `Last read ${spanText(nowMs - dbAttempt)} ago (the run log starts with the next run).`;
+  } else {
+    return { ...base, tone: "none", status: "No read recorded yet.", last_run_at: null };
+  }
+  if (errShare >= 0.25 && tone === "green") tone = "yellow";
+  return { ...base, tone, status: status + errNote, last_run_at: iso0(lastRunMs), counts: h ? h.counts : undefined };
+}
+
+export function billsJobPart(bills, nowMs) {
+  const base = { key: "bills", label: "Bill provisions" };
+  const h = bills ? normaliseEngineHeartbeat(bills.hb) : null;
+  const lr = bills && bills.last_run && typeof bills.last_run === "object" ? bills.last_run : null;
+  if (!bills || (!h && !lr)) return { ...base, tone: "none", status: bills ? "No run recorded yet." : "Run record not readable right now.", last_run_at: null, last_good_at: null };
+  const lastMs = h && h.last_finished ? tsOf(h.last_finished) : tsOf(lr && lr.at);
+  const out = { ...base, last_run_at: iso0(lastMs), last_good_at: h && h.last_ok_at ? h.last_ok_at : iso0(tsOf(lr && lr.at)), counts: h ? h.counts : lr ? { pages: num(lr.pages), withSection: num(lr.withSection), generated: num(lr.generated), failed: num(lr.failed), pending: num(lr.pending) } : undefined };
+  if (lastMs == null) return { ...out, tone: "none", status: "No run time recorded yet." };
+  const stale = staleCheck(lastMs, SCHEDULE_MS.bills, nowMs);
+  if (stale) return { ...out, tone: stale.tone, status: `Looks stopped — ${stale.text}.` };
+  if (h && h.ok === false) return { ...out, tone: h.consecutive_failures >= 3 ? "red" : "yellow", status: `The last run failed${h.consecutive_failures > 1 ? ` (${h.consecutive_failures} in a row)` : ""}: ${h.error || "no reason recorded"}.` };
+  const c = out.counts || {};
+  if (num(c.failed) > 0) return { ...out, tone: "yellow", status: `${num(c.failed)} bill(s) failed their last try; they are retried on later runs.` };
+  const more = num(c.pending) > 0 ? ` ${num(c.pending)} still queued.` : "";
+  return { ...out, tone: "green", status: `Running fine — last run ${spanText(nowMs - lastMs)} ago${c.withSection != null ? `, ${num(c.withSection)} of ${num(c.pages)} pages have a section` : ""}.${more}` };
+}
+
+/** { money: { tone, parts: [...] }, bills: {...} } or null when no input was provided. */
+export function engineJobsStatus(input, nowMs) {
+  if (!input || typeof input !== "object") return null;
+  const parts = [
+    fecJobPart(input.fec, nowMs),
+    dbJobPart({ key: "ptr", label: "Stock trades", sched: SCHEDULE_MS.ptr, hb: input.ptr && input.ptr.hb, db: input.ptr && input.ptr.db, nowMs }),
+    dbJobPart({ key: "lda", label: "Lobbying", sched: SCHEDULE_MS.lda, hb: input.lda && input.lda.hb, db: input.lda && input.lda.db, nowMs, idleNormal: true }),
+  ];
+  const tone = parts.reduce((t, p) => worstTone(t, p.tone), "none");
+  const bills = billsJobPart(input.bills, nowMs);
+  return { money: { tone, parts }, bills };
 }

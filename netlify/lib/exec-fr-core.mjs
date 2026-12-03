@@ -386,7 +386,7 @@ export function proposedTargetStatus(link, draft, { samePresident = null } = {})
 // Tests can pass a shorter fetchTimeoutMs.
 export const FETCH_TIMEOUT_MS = 2500;
 // Catch-up from a months-old cursor is chunked so each run finishes well under
-// the 60s function limit, with time left to save the cursor and health record.
+// the 30s scheduled-function limit, with time left to save the cursor and health record.
 export const MAX_DOCUMENTS_PER_RUN = 80;
 
 async function fetchWithTimeout(fetchFn, url, init = {}, timeoutMs = FETCH_TIMEOUT_MS) {

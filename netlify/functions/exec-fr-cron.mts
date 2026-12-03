@@ -18,7 +18,7 @@
 // the place a later revocation first shows up — are re-read and the drafts and
 // links refreshed. Catch-up from a stale cursor is bounded per run (document cap,
 // a 20s stop, 2.5s per request) so the function can save the cursor and finish
-// well under the 60s limit. Raw text is fetched only for documents published on
+// well under the 30s limit of a scheduled function. Raw text is fetched only for documents published on
 // or after that 60-day refresh date; older documents use the register's notes.
 //   EXEC_FR_SINCE=YYYY-MM-DD   first-run start (default 2025-01-20)
 //   EXEC_FR_DISABLED=1         turn the job off without a deploy
@@ -79,7 +79,7 @@ async function run(): Promise<void> {
   catch (e: any) { console.log(`exec-fr: raw store unavailable — drafts only (${e?.message || e})`); }
 
   // Stop starting new documents at 20s so a last in-flight request (2.5s cap)
-  // and the cursor / health writes still finish well under 60s.
+  // and the cursor / health writes still finish well under the 30s limit.
   const { report, latestPublication } = await runExecFrPull({
     fetch,
     repo: execFrRepo,

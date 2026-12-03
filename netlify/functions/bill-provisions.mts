@@ -29,6 +29,7 @@ import { PROVISIONS_STORE_NAME, PROVISIONS_STATE_KEY, PROVISIONS_LOCK_KEY, PROVI
 import { runProvisions, provisionsSummaryLine } from "../lib/bill-provisions-run.ts";
 import billDocsFile from "../../db/bill-docs.json" with { type: "json" };
 import { switchedEnv } from "../lib/runtime-switches.mjs";
+import { recordEngineHeartbeat } from "../lib/engine-heartbeat.mjs";
 
 const HAND_BUILT = new Set(Object.keys((billDocsFile as any).docs || {}));
 const LOCK_MS = 15 * 60_000;
@@ -95,6 +96,13 @@ export default async (): Promise<void> => {
     await store.setJSON(PROVISIONS_LOCK_KEY, { at: Date.now() });
   } catch (e: any) { console.log(`bill-provisions: lock unavailable — ${e?.message || e}`); return; }
 
+  const started = new Date().toISOString();
+  // Run record for /admin (engine-heartbeat/bill-provisions.json), written when the run ends.
+  const beat = async (rec: any) => {
+    let rot: any = null;
+    try { rot = getStore("raw-ingest-rotation"); } catch { rot = null; }
+    await recordEngineHeartbeat(rot, "bill-provisions", { started, finished: new Date().toISOString(), ...rec });
+  };
   try {
     const pageKeys = await listAll(getStore(BILL_PAGES_STORE_NAME), "us/");
     let state: any = null;
@@ -122,8 +130,13 @@ export default async (): Promise<void> => {
     });
     await store.setJSON(PROVISIONS_STATE_KEY, next);
     console.log(provisionsSummaryLine(report));
+    await beat({
+      ok: true, error: null, work: (report.generated || 0) > 0 || (report.failed || 0) > 0,
+      counts: { pages: report.pages, withSection: report.withSection, generated: report.generated, failed: report.failed, pending: report.pending, unavailable: report.unavailable },
+    });
   } catch (e: any) {
     console.log(`bill-provisions: run failed — ${e?.message || e}`);
+    await beat({ ok: false, error: `run failed — ${e?.message || e}`, counts: {} });
   } finally {
     try { await store.delete(PROVISIONS_LOCK_KEY); } catch { /* the lock expires on its own */ }
   }

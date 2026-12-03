@@ -861,5 +861,18 @@ await t('/api/admin/crec-floor: pullCheck reads the saved checkedAt; the cron sa
   } catch (e) { if (/DATABASE_URL|Cannot find|drizzle|neon/i.test(String(e && e.message))) console.log('    (route import skipped: ' + e.message.slice(0, 80) + ')'); else throw e; }
 });
 
+await t('daily jobs: "No run recorded since …" once a run is more than 26 h late; fresh runs stay green', () => {
+  const m = mountCard({ current: {} }, { withEngines: true });
+  const exec = (lastMin, extra = {}) => m.engines.cards({ summary, vrHealth: { health: { ok: true, failures: [], lastSuccessfulRuns: { 'vr-ingest-cron': { lastSuccessAt: H(3), lastRunAt: H(3) }, 'exec-fr-cron': { lastSuccessAt: H(lastMin / 60), lastRunAt: H(lastMin / 60), ...extra } } } } }, NOW.getTime()).find((c) => c.key === 'exec-fr');
+  assert.equal(exec(60 * 25).tone, 'green');
+  const late = exec(60 * 27);
+  assert.equal(late.tone, 'yellow'); assert.match(late.status, /^No run recorded since .*\(27 h ago\); it should run once a day\.$/);
+  const failedLate = exec(60 * 34, { lastSuccessAt: H(40) });
+  assert.match(failedLate.status, /No run recorded since .* That last run did not succeed\./);
+  assert.ok(late.todo);
+  const src = readFileSync(path.join(root, 'netlify/functions/exec-fr-cron.mts'), 'utf8');
+  assert.ok(!/60s/.test(src) && /30s limit/.test(src), 'exec-fr comments still say 60 s');
+});
+
 console.log(`\n${failures ? '✗' : '✓'} admin system summary: ${passed} passed, ${failures} failed`);
 if (failures) process.exit(1);

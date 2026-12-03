@@ -148,6 +148,9 @@
       var last = r.lastRunAt || r.lastSuccessAt;
       if (!r.lastSuccessAt && !r.lastRunAt) return add(key, label, { tone: 'red', status: 'No run recorded yet.', todo: retry });
       if (jt.tone !== 'green') return add(key, label, { tone: jt.tone, status: jt.why, todo: retry, last: last });
+      // A daily job with no run recorded for more than 26 hours missed a day; say since when.
+      var lastMs = ms(last);
+      if (lastMs != null && nowMs - lastMs > 26 * 3600000) return add(key, label, { tone: 'yellow', status: 'No run recorded since ' + new Date(lastMs).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' (' + agoText(last, nowMs) + '); it should run once a day.' + ((!r.lastSuccessAt || (r.lastRunAt && r.lastRunAt > r.lastSuccessAt)) ? ' That last run did not succeed.' : ''), todo: retry, last: last });
       if (!r.lastSuccessAt || (r.lastRunAt && r.lastRunAt > r.lastSuccessAt)) return add(key, label, { tone: 'yellow', status: 'The most recent run did not succeed.', todo: retry, last: last });
       add(key, label, { tone: 'green', status: 'Running fine — last good run ' + agoText(r.lastSuccessAt, nowMs) + (r.cursor ? ' (caught up to ' + String(r.cursor).slice(0, 10) + ')' : '') + '.', last: last });
     };
@@ -188,8 +191,25 @@
         spark: { label: 'Remarks stored per pull', values: cr.slice(0, 12).reverse().map(function (x) { return Number(storedOf(x)) || 0; }) } });
     }
 
-    add('money', 'Money', { tone: 'none', status: 'No status is recorded for these on this page yet — the switches still work.', next: null, nextNote: 'FEC every 6 min · trades hourly · lobbying every minute' });
-    add('bills', 'Bill provisions', { tone: 'none', status: 'No status is recorded for this on this page yet — the switch still works.', offText: 'no new provisions are written.' });
+    // Money (FEC, trades, lobbying) and Bill provisions: run status from the summary's
+    // engine_jobs (FEC run log, per-person columns, run records written by the jobs).
+    var ej = s && s.engine_jobs ? s.engine_jobs : null;
+    var PART_SWITCH = { fec: 'FEC_ENGINE_DISABLED', ptr: 'PTR_TRADES_DISABLED', lda: 'LDA_LOBBYING_DISABLED' };
+    var partLine = function (p) { return p.label + ': ' + p.status.replace(/\.$/, ''); };
+    if (ej && ej.money && Array.isArray(ej.money.parts)) {
+      var live = ej.money.parts.filter(function (p) { return !(sw[PART_SWITCH[p.key]] && sw[PART_SWITCH[p.key]].on === false); });
+      var mt = live.reduce(function (t, p) { return TONE[p.tone] && RANK[p.tone] > RANK[t] ? p.tone : t; }, 'green');
+      var anyData = live.some(function (p) { return p.tone !== 'none'; });
+      var needs = live.filter(function (p) { return p.tone === 'yellow' || p.tone === 'red'; });
+      var mLast = live.map(function (p) { return p.last_run_at; }).filter(Boolean).sort().pop() || null;
+      if (!live.length) add('money', 'Money', { tone: 'off', status: 'All three jobs are switched off.', next: null, nextNote: 'FEC every 6 min · trades hourly · lobbying every minute' });
+      else if (!anyData) add('money', 'Money', { tone: 'none', status: 'No run recorded yet — trades and lobbying write their first record on their next run.', next: null, nextNote: 'FEC every 6 min · trades hourly · lobbying every minute', notes: live.map(partLine) });
+      else add('money', 'Money', { tone: mt, status: needs.length ? needs.map(partLine).join(' · ') : 'Running fine — FEC, trades and lobbying are all on schedule.', todo: needs.length ? 'Open Function logs in Netlify for the job named above; if it stays this way for an hour, tell PolitiDex Dev.' : '', last: mLast, next: null, nextNote: 'FEC every 6 min · trades hourly · lobbying every minute',
+        notes: needs.length ? [] : live.filter(function (p) { return p.tone !== 'none'; }).map(function (p) { return p.label + ': ' + (p.last_good_at ? 'last good data ' + agoText(p.last_good_at, nowMs) : 'no good data yet'); }) });
+    } else add('money', 'Money', { tone: 'none', status: s ? 'Run status unavailable right now.' : 'Status unavailable.', next: null, nextNote: 'FEC every 6 min · trades hourly · lobbying every minute' });
+    var bj = ej && ej.bills;
+    if (bj && TONE[bj.tone] && bj.tone !== 'none') add('bills', 'Bill provisions', { tone: bj.tone, status: bj.status, todo: bj.tone === 'green' ? '' : bj.tone === 'red' ? 'It has not worked for a while. Tell PolitiDex Dev.' : 'Usually clears on the next run (every 30 min). If it stays, tell PolitiDex Dev.', last: bj.last_run_at, offText: 'no new provisions are written.' });
+    else add('bills', 'Bill provisions', { tone: 'none', status: bj && bj.status ? bj.status : 'No run recorded yet.', offText: 'no new provisions are written.' });
     if (h) add('health', 'Health check', { tone: h.error ? 'yellow' : 'green', status: h.error ? 'The health check could not run: ' + h.error : 'Checked — ' + fails.length + ' current problem(s) found.', todo: h.error ? 'Tap Run now.' : '' });
     else add('health', 'Health check', { tone: 'yellow', status: 'Engine health unavailable.', todo: 'Tap Run now, then Refresh.' });
     return out;

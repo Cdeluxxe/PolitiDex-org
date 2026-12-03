@@ -29,6 +29,7 @@ import { runPtr, summaryLine } from "../lib/ptr-core.mjs";
 import { pdfItems } from "../lib/ptr-pdf.mjs";
 import { ptrRepo } from "../lib/ptr-db.js";
 import { switchedEnv } from "../lib/runtime-switches.mjs";
+import { recordEngineHeartbeat, openHeartbeatStore } from "../lib/engine-heartbeat.mjs";
 
 export default async (): Promise<void> => {
   // env var > /admin engines switch > default (runtime-switches.mjs); read once per run.
@@ -37,15 +38,25 @@ export default async (): Promise<void> => {
     console.log("ptr-trades: disabled (PTR_TRADES_DISABLED=1) — no-op.");
     return;
   }
+  const started = new Date().toISOString();
   let report: any;
   try {
     report = await runPtr({ roster: (rosterFile as any).people, fetch, repo: ptrRepo, pdfItems, log: (l: string) => console.log(l) });
   } catch (e: any) {
     // The filing cache could not be read (database down). Nothing was written.
     console.log(`ptr-trades: run aborted — ${e?.message || e}`);
+    await recordEngineHeartbeat(await openHeartbeatStore(), "ptr-trades", { started, finished: new Date().toISOString(), ok: false, error: `run aborted — ${e?.message || e}`, counts: {} });
     return;
   }
   console.log(summaryLine(report));
+  // Run record for /admin (engine-heartbeat/ptr-trades.json); best-effort, never fails the run.
+  await recordEngineHeartbeat(await openHeartbeatStore(), "ptr-trades", {
+    started, finished: new Date().toISOString(),
+    ok: !(report.checked > 0 && report.ok === 0 && report.failed > 0),
+    error: report.errors?.[0] || (report.failed ? `${report.failed} of ${report.checked} people failed` : null),
+    counts: { checked: report.checked, ok: report.ok, failed: report.failed, pending: report.pending, trades: report.trades, filingsRead: report.filingsRead, ms: report.ms },
+    work: report.checked > 0,
+  });
   for (const err of report.errors.slice(0, 10)) console.log(`ptr-trades: ERROR ${err}`);
 };
 
