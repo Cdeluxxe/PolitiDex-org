@@ -13753,25 +13753,34 @@
     #mobileMenu {
       animation: mobileMenuSlide 0.28s cubic-bezier(0.4, 0, 0.2, 1) both;
     }
+    /* Nav drawer label color rule (mobile menu regroup):
+       Default tile and link labels use one consistent ink (--pdx-mnav-ink).
+       Group headings use a quieter muted ink (--pdx-mnav-muted).
+       The only accent is --pdx-mnav-accent, reserved for a featured or new
+       item, and used sparingly. Hot Topics may use a red urgency accent
+       (--pdx-mnav-hot). Do not color-code destinations by topic
+       (no per-link gold / red / light-blue / green). */
+    #mobileMenu {
+      --pdx-mnav-ink: #cfe0f5;
+      --pdx-mnav-muted: #7b93b8;
+      --pdx-mnav-accent: #e8c56b;
+      --pdx-mnav-hot: #f07171;
+    }
     /* Non-interactive section labels that break the long mobile menu into
-       scannable groups. Sits flush with the link rows below it. */
+       scannable groups. Sits flush with the tile grid below it. */
     #mobileMenu .mnav-group-label {
       font-family: 'Barlow Condensed', sans-serif;
       font-weight: 700;
       font-size: 0.66rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #5f7aa8;
-      padding: 0.85rem 0 0.3rem;
-      margin-top: 0.2rem;
+      color: var(--pdx-mnav-muted);
+      padding: 0.7rem 0 0.28rem;
+      margin-top: 0.15rem;
       user-select: none;
     }
-    #mobileMenu .mnav-group-label:first-child { margin-top: 0; padding-top: 0.2rem; }
-    /* Accent variants let a group label carry the color of its section — money
-       gold, education blue — so the two feedback-driven groups read as distinct
-       destinations rather than blending into the long list. */
-    #mobileMenu .mnav-group-label--money { color: #e9b949; }
-    #mobileMenu .mnav-group-label--edu { color: #93b4d6; }
+    #mobileMenu .mnav-group-label:first-child,
+    #mobileMenu .mnav-topline + .mnav-group-label { margin-top: 0; padding-top: 0.35rem; }
     /* A "lead" row is a hub: a bolder, card-like entry with a one-line blurb,
        used to make the Education section read as a real front door. */
     #mobileMenu a.mnav-lead {
@@ -13835,6 +13844,192 @@
     }
     @media (hover: hover) {
       #mobileMenu a:hover::before { width: 100%; }
+    }
+
+    /* ── Mobile menu regroup: slim account row, two-column tiles ─ */
+    #mobileMenu .mnav-topline {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin: -0.15rem -0.15rem 0.35rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    #mobileMenu .mnav-account { width: 100%; }
+    #mobileMenu .mnav-checking {
+      padding: 6px 2px;
+      opacity: 0.72;
+      cursor: default;
+      min-height: 0;
+    }
+    #mobileMenu .mnav-account-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-height: 40px;
+    }
+    #mobileMenu .mnav-account-id {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+      flex: 1;
+      text-decoration: none;
+      padding: 0 !important;
+      min-height: 40px !important;
+      border: 0 !important;
+      background: transparent !important;
+      overflow: visible;
+    }
+    #mobileMenu .mnav-account-name {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      color: #f3f6fd;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #mobileMenu .mnav-logout {
+      flex-shrink: 0;
+      margin: 0;
+      padding: 0.2rem 0.15rem;
+      border: 0;
+      background: transparent;
+      color: var(--pdx-mnav-muted);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    #mobileMenu .mnav-logout:hover { color: #f8b4b4; }
+    #mobileMenu .mnav-join {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border-radius: 0.7rem;
+      min-height: 44px;
+    }
+    #mobileMenu .mnav-tools {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem;
+    }
+    #mobileMenu a.mnav-tool {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.35rem;
+      min-height: 40px;
+      padding: 0.3rem 0.55rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 0.55rem;
+      color: var(--pdx-mnav-ink);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      background: rgba(255,255,255,0.03);
+    }
+    #mobileMenu a.mnav-tool:hover {
+      padding-left: 0.55rem;
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+    }
+    #mobileMenu .mnav-grid,
+    #mobileMenu .mnav-doors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem;
+    }
+    #mobileMenu .mnav-doors {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    #mobileMenu a.mnav-tile {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 0.2rem;
+      min-height: 52px;
+      padding: 0.45rem 0.3rem;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 0.6rem;
+      background: rgba(255,255,255,0.025);
+      color: var(--pdx-mnav-ink);
+      font-size: 0.62rem;
+      letter-spacing: 0.07em;
+      line-height: 1.25;
+      white-space: normal;
+      overflow: hidden;
+      text-decoration: none;
+    }
+    #mobileMenu a.mnav-tile:hover,
+    #mobileMenu a.mnav-tile:focus-visible {
+      padding-left: 0.3rem;
+      padding-right: 0.3rem;
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      border-color: rgba(255,255,255,0.16);
+    }
+    #mobileMenu a.mnav-tile--door {
+      min-height: 64px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      background: rgba(148,180,220,0.06);
+      border-color: rgba(148,180,220,0.16);
+    }
+    /* The one allowed red accent: Hot Topics, urgency only. */
+    #mobileMenu a.mnav-tile--hot { color: var(--pdx-mnav-hot); }
+    #mobileMenu a.mnav-tile--hot:hover,
+    #mobileMenu a.mnav-tile--hot:focus-visible { color: #ffb3b3; }
+    #mobileMenu a.mnav-lead {
+      color: var(--pdx-mnav-ink);
+    }
+    #mobileMenu a.mnav-lead:hover { padding-left: 0.9rem; }
+    #mobileMenu .mnav-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.7rem;
+      margin-top: 0.7rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    #mobileMenu a.mnav-foot {
+      min-height: 36px;
+      padding: 0.15rem 0.1rem;
+      color: var(--pdx-mnav-muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      background: transparent;
+      border: 0;
+    }
+    #mobileMenu a.mnav-foot:hover,
+    #mobileMenu a.mnav-foot:focus-visible {
+      padding-left: 0.1rem;
+      color: var(--pdx-mnav-ink);
+      background: transparent;
+    }
+    #mobileMenu .mnav-foot-dot {
+      color: var(--pdx-mnav-muted);
+      opacity: 0.6;
+    }
+    #mobileMenu a:focus-visible,
+    #mobileMenu button:focus-visible {
+      outline: 2px solid var(--pdx-mnav-accent);
+      outline-offset: 2px;
+    }
+    /* Wider grid on large phones / small tablets; the drawer itself stays
+       hidden at the lg desktop breakpoint. */
+    @media (min-width: 700px) {
+      #mobileMenu .mnav-grid { grid-template-columns: 1fr 1fr 1fr; }
     }
 
     /* ── Hero section: better CTA button pair ─────────────────── */
