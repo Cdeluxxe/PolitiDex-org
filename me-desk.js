@@ -358,10 +358,13 @@
   function districtsHtml(rows) {
     rows = rows || districts();
     if (!rows.length) return '';
-    return '<dl class="me-dists">' + rows.map(function (d) {
-      return '<div class="me-dist' + (d.none ? ' me-dist--none' : '') + '">' +
-        '<dt class="me-distlb">' + esc(d.label) + '</dt>' +
-        '<dd class="me-distv">' + esc(d.none ? (d.why || DIST_NONE) : d.value) + '</dd>' +
+    return '<dl class="me-dists me-dchips" aria-label="Where you vote">' + rows.map(function (d) {
+      var nomap = d.none && d.why === DIST_NOMAP;
+      var v = d.none ? (nomap ? 'Map needed' : (d.why || DIST_NONE)) : d.value;
+      return '<div class="me-dist me-dchip' + (d.none ? ' me-dist--none me-dchip--none' : '') + '"' +
+        (nomap ? ' title="' + esc(DIST_NOMAP) + '"' : '') + '>' +
+        '<dt class="me-distlb me-dchip-l">' + esc(d.label) + '</dt>' +
+        '<dd class="me-distv me-dchip-v">' + esc(v) + '</dd>' +
       '</div>';
     }).join('') + '</dl>';
   }
@@ -740,17 +743,50 @@
   // THE REGIONS
   // ═══════════════════════════════════════════════════════════════════════════
 
-  // ── a · WHO THIS IS ───────────────────────────────────────────────────────
+  // ── a · WHO THIS IS — THE MEDEX CARD ──────────────────────────────────────
+  // THE HERO IS A CARD, AND EVERY NUMBER ON IT IS A LENGTH OF A LIST THE DESK
+  // ALREADY READS. Four tiles — positions, stars, seats picked, saved items — are
+  // counted off positions(), stars(), the ballot tally below and savedCards() /
+  // rosterCards(): the same readers the regions underneath print, so a tile can
+  // never disagree with the region it links to. Nothing is fetched for it, no
+  // key is added, and there is no grade: a tile is a count with a name.
+  //
+  // THE SETUP LINE IS FOUR YES/NO FACTS, NOT A SCORE. Located, has a position,
+  // has a star, has a pick — each read off the same lists. It says "3 of 4 set
+  // up" and names the next step; the pips beside it are four dots, one per fact.
+  function ballotTally() {
+    var out = { workable: 0, picked: 0 };
+    try {
+      var r = reps();
+      var sel = picks();
+      seats().forEach(function (s) {
+        if (gate(s, r) !== 'ok') return;
+        out.workable++;
+        if (pickFor(sel, s.key)) out.picked++;
+      });
+    } catch (e) {}
+    return out;
+  }
+  function statTile(tab, ico, n, label, sub) {
+    return '<a class="me-stat" data-me-tab="' + tab + '" href="/me?tab=' + tab + '">' +
+      '<span class="me-statico" aria-hidden="true">' + ico + '</span>' +
+      '<span class="me-statn">' + esc(n) + '</span>' +
+      '<span class="me-statl">' + esc(label) + '</span>' +
+      (sub ? '<span class="me-statsub">' + esc(sub) + '</span>' : '') +
+    '</a>';
+  }
   function regionIdentity() {
     var u = member();
-    var body;
+    var known = !!u || accountKnown();
+    var head;
+    var cls = 'me-region me-hero';
     if (u) {
       var nm = displayNameOf(u);
       var initial = esc(String(nm).charAt(0).toUpperCase());
       var face = u.photoURL
         ? '<span class="me-avatar"><img src="' + esc(u.photoURL) + '" alt="" referrerpolicy="no-referrer" loading="lazy" /></span>'
         : '<span class="me-avatar" aria-hidden="true">' + initial + '</span>';
-      body = '<div class="me-id">' + face +
+      head = '<div class="me-id">' + face +
         '<span class="me-idtext">' +
           '<span class="me-name">' + esc(nm) + '</span>' +
           '<span class="me-mail">' + esc(u.email || 'Signed in') + '</span>' +
@@ -758,14 +794,11 @@
         // THE ONE WAY OUT, ON THE ONE PAGE ABOUT THIS ACCOUNT. See signOut().
         '<button type="button" class="me-signout" data-me-signout="1">Log out</button>' +
       '</div>';
-    } else if (!accountKnown()) {
+    } else if (!known) {
       // CHECKING IS NOT SIGNED OUT. The SDK has not answered, so the card says
-      // it is checking — under this browser's remembered label when it has one —
-      // and offers neither Sign in nor Log out, because either would be a claim
-      // about a session nobody has read yet. The place and the seat lines below
-      // are on this device already and paint now.
+      // it is checking and offers neither Sign in nor Log out.
       var lb = lastLabel();
-      body = '<div class="me-id">' +
+      head = '<div class="me-id">' +
         '<span class="me-avatar" aria-hidden="true">' +
           (lb ? esc(lb.charAt(0).toUpperCase()) : '\u{1F464}') + '</span>' +
         '<span class="me-idtext">' +
@@ -773,24 +806,17 @@
           '<span class="me-mail" role="status">' + esc(ACCT_WAIT) + '</span>' +
         '</span></div>';
     } else {
-      // SIGNED OUT SAYS SO. It does not print a name, it does not print a
-      // placeholder account, and the regions below it do not invent answers for
-      // a reader they have never met.
-      body = '<div class="me-id">' +
-        '<span class="me-avatar" aria-hidden="true">\u{1F464}</span>' +
+      head = '<div class="me-id">' +
+        '<span class="me-avatar me-avatar--ghost" aria-hidden="true">\u{1F464}</span>' +
         '<span class="me-idtext">' +
-          '<span class="me-name">Not signed in</span>' +
-          '<span class="me-mail">Your file lives in this browser until you do.</span>' +
+          '<span class="me-name">Start your PersonalDex</span>' +
+          '<span class="me-mail">Your PersonalDex lives in this browser until you sign in.</span>' +
         '</span></div>' +
         '<p class="me-where"><button type="button" class="me-link" data-me-signin="1">Sign in</button>' +
         ' to keep it on your account and read it on another device.</p>';
     }
 
-    // THE PLACE, THEN EVERY DISTRICT IT RESOLVES. `p.detail` is deliberately
-    // NOT printed here any more: it is _voterLocationLabel's single "District 2"
-    // — one unlabelled number for a voter who is in four districts at once —
-    // and the labelled list below says all of it, including the rows we do not
-    // hold. See districts().
+    // THE PLACE, THEN EVERY DISTRICT IT RESOLVES, AS CHIPS. See districts().
     var p = place();
     var rows = districts();
     var where = p.located && p.label
@@ -800,9 +826,59 @@
       : '<p class="me-where">We do not know where you vote yet, so the seats below are the ones we cannot resolve. ' +
           '<button type="button" class="me-link" data-me-loc="1">' + esc(LOC_SET) + '</button></p>';
 
-    return '<section class="me-region" id="me-identity" aria-labelledby="me-identity-t">' +
-      '<div class="me-rhead"><h2 class="me-rtitle" id="me-identity-t">This account</h2></div>' +
-      body + where +
+    // THE AT-A-GLANCE TILES. While the account has not answered, the numbers
+    // that live under the account's keys are not known — they say so.
+    var nPos = positions().length;
+    var nKeys = yfKeys().length;
+    var nStar = stars().length;
+    var tally = ballotTally();
+    var nSaved = 0, nReceipts = 0;
+    try {
+      var sc = savedCards();
+      nSaved = sc.length + rosterCards().length;
+      sc.forEach(function (c) { if (c.type === 'receipt') nReceipts++; });
+    } catch (e) {}
+    var W = '\u2026';
+    var stats = '<div class="me-stats" role="group" aria-label="Your PersonalDex at a glance">' +
+      statTile('positions', '\u{1F44D}', known ? String(nPos) : W, nPos === 1 ? 'Position set' : 'Positions set',
+        known && nKeys ? 'of ' + nKeys + ' issues' : '') +
+      statTile('stars', '\u2B50', known ? String(nStar) : W, nStar === 1 ? 'Issue starred' : 'Issues starred', '') +
+      statTile('ballot', '\u{1F5F3}\uFE0F', String(tally.picked), tally.picked === 1 ? 'Seat picked' : 'Seats picked',
+        tally.workable ? 'of ' + tally.workable + ' on your ballot' : '') +
+      statTile('saved', '\u{1F4C1}', known ? String(nSaved) : W, nSaved === 1 ? 'Item saved' : 'Items saved',
+        known && nReceipts ? plural(nReceipts, 'receipt', 'receipts') : '') +
+    '</div>';
+
+    var steps = [
+      { ok: !!(p.located && p.label), todo: 'set your location' },
+      { ok: nPos > 0, todo: 'set a position' },
+      { ok: nStar > 0, todo: 'star an issue' },
+      { ok: tally.picked > 0, todo: 'pick a seat' }
+    ];
+    var done = steps.filter(function (s) { return s.ok; }).length;
+    var next = steps.filter(function (s) { return !s.ok; })[0];
+    var setup = known
+      ? '<p class="me-setup"><span class="me-pips" aria-hidden="true">' + steps.map(function (s) {
+            return '<i class="me-pip' + (s.ok ? ' is-on' : '') + '"></i>';
+          }).join('') + '</span>' +
+          '<span class="me-setuptxt"><strong>' + done + ' of ' + steps.length + ' set up</strong>' +
+          (next ? ' \u00B7 next: ' + esc(next.todo) : ' \u00B7 all four started') + '</span></p>'
+      : '';
+
+    return '<section class="' + cls + '" id="me-identity" aria-labelledby="me-identity-t">' +
+      '<div class="me-idcard">' +
+        '<div class="me-idbrand">' +
+          '<img class="me-logo" src="/assets/pdx-mark-header.png" alt="PolitiDex" width="128" height="128" decoding="async" />' +
+          '<span class="me-idbrand-text">' +
+            '<p class="me-kick">PolitiDex \u00B7 Your card</p>' +
+            '<h1 class="me-title" id="me-identity-t">PersonalDex</h1>' +
+          '</span>' +
+        '</div>' +
+        head + where + stats + setup +
+        '<p class="me-lede">Everything this account holds, in one place, with the tool that owns ' +
+          'each part one tap away. Nothing here is published, nothing here is a score, and no ' +
+          'part of it is a verdict on you.</p>' +
+      '</div>' +
     '</section>';
   }
 
@@ -945,31 +1021,117 @@
     } catch (e) { return ''; }
   }
 
-  // A chip is a LABEL, not a control: it carries what the reader said and it
-  // does not offer to change it. The one thing that changes an answer on this
-  // page is the door below, which is the editor.
+  // ── THE CARD'S FOUR ANSWERS, AND THE ONE WRITE PATH THEY GO THROUGH ───────
+  // This region used to READ and hand the reader to /my-stances to WRITE. It
+  // still reads off the one reader (PDXStanceSides), but a card can now flip its
+  // own side in place — through the SAME call /my-stances' studio makes:
+  // PDXStances.set(key, 'support' | 'oppose' | 'mixed'), and PDXStances.remove(key)
+  // for "Not sure" (the honest representation of no position is no record). If
+  // PDXStances is not on the document it falls back to the alignment signature,
+  // exactly as stance-studio.js's write() does. No key is added, no shape is
+  // changed, nothing is written from anywhere but here and the studio.
+  var SIDES = [
+    { key: 'support', label: 'Support',  ico: '\u{1F44D}' },
+    { key: 'oppose',  label: 'Oppose',   ico: '\u{1F44E}' },
+    { key: 'mixed',   label: 'Mixed',    ico: '\u2696\uFE0F' },
+    { key: 'unsure',  label: 'Not sure', ico: '\u2754' }
+  ];
+  var SUGG_N = 3;
+  var _skipped = {};     // "Not sure" on a suggestion hides it for this visit only
+  var _flash = '';       // the card that was just answered gets a one-beat pulse
+  var _focusAfter = null;
+  var _keepY = null;
+
+  function knownIssue(k) {
+    try { return !!(k && window.ISSUE_MAP && window.ISSUE_MAP[k]); } catch (e) { return false; }
+  }
+  function writeStance(k, side) {
+    if (!knownIssue(k)) return false;
+    try {
+      var P = window.PDXStances;
+      if (side === 'unsure') {
+        if (P && fn(P.remove)) { P.remove(k); return true; }
+        if (fn(window.alignToggleIssue) && window._alignIssues && window._alignIssues.has &&
+            window._alignIssues.has(k)) { window.alignToggleIssue(k); return true; }
+        return false;
+      }
+      if (side !== 'support' && side !== 'oppose' && side !== 'mixed') return false;
+      if (P && fn(P.set)) { P.set(k, side); return true; }
+      if (fn(window.alignSetIntensity)) { window.alignSetIntensity(k, side === 'oppose' ? 'oppose' : 'support'); return true; }
+    } catch (e) {}
+    return false;
+  }
+
+  // The answer row. aria-pressed marks the side on file; on a suggestion nothing
+  // is pressed. Every control is a real <button>, 44px tall on a phone.
+  function flipRow(k, current, only, label) {
+    return '<div class="me-flip" role="group" aria-label="' + esc(label) + '">' +
+      SIDES.filter(function (s) { return !only || only.indexOf(s.key) !== -1; }).map(function (s) {
+        var on = current === s.key;
+        return '<button type="button" class="me-flipb me-flipb--' + s.key + (on ? ' is-on' : '') + '"' +
+          ' data-me-pos="' + esc(k) + '" data-me-side="' + s.key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          '<span class="me-flipico" aria-hidden="true">' + s.ico + '</span>' +
+          '<span class="me-fliptxt">' + s.label + '</span></button>';
+      }).join('') +
+    '</div>';
+  }
+
+  // A chip is now a CARD: the issue, the side this reader chose, and — where the
+  // setter can write the key — the row to change it. A key it cannot write (one
+  // the alignment signature carries that ISSUE_MAP does not name) stays a plain
+  // read-only card with no controls, never a button that does nothing.
   function posChip(k, pos) {
     var side = sideLabel(pos);
-    return '<li class="me-pchip"' + icAttr(k) + '>' +
-      '<span class="me-pchip-l">' + esc(issueLabel(k)) + '</span>' +
-      (side ? '<span class="me-pchip-s">' + esc(side) + '</span>' : '') +
+    var can = knownIssue(k);
+    return '<li class="me-pchip me-pcard' + (_flash === k ? ' is-flash' : '') + '"' +
+      ' data-side="' + esc(pos) + '"' + icAttr(k) + '>' +
+      '<span class="me-pcard-top">' +
+        '<span class="me-pchip-l">' + esc(issueLabel(k)) + '</span>' +
+        (side ? '<span class="me-pchip-s">' + esc(side) + '</span>' : '') +
+      '</span>' +
+      (can ? flipRow(k, pos, null, 'Change your position on ' + issueLabel(k)) : '') +
     '</li>';
   }
-  // THE DOOR, AND IT IS AN ADDRESS RATHER THAN A MOUNT.
-  //
-  // An <a href="/my-stances">, not a button that grows an editor underneath
-  // this snapshot. Three reasons, in the order they matter:
-  //   · ONE EDITOR. /my-stances is the stance studio. A second setter mounted
-  //     here would have its own empty state, its own first-run and its own
-  //     idea of what "nothing on file" should say, and the two would drift.
-  //   · THE READER CAN GET BACK. A real address is bookmarkable, shareable and
-  //     reachable from the six other surfaces that already point at it; an
-  //     inline mount existed only for as long as this paint did.
-  //   · IT COSTS THIS DOCUMENT NOTHING. The editor's weight now loads on the
-  //     document that is only the editor.
-  // data-me-setall stays on it so the suite can still find the one door by the
-  // attribute it has always been found by, and so nothing that reads "is there
-  // exactly one way out of this region" has to learn a new selector.
+
+  // SUGGESTED ISSUES — real issues from the setter's own list that this reader
+  // has not answered. Order: the issues they starred but hold no side on (if any
+  // such), then one from each issue family in the register's own order, then the
+  // rest of the register. No ranking, no scoring: it is the register's order.
+  function suggestions(setKeys, n) {
+    var Y = yf();
+    var have = {};
+    setKeys.forEach(function (k) { have[k] = 1; });
+    var out = [];
+    function take(k) {
+      if (!k || have[k] || _skipped[k] || !knownIssue(k)) return;
+      have[k] = 1;
+      if (out.length < n) out.push(k);
+    }
+    try { stars().forEach(function (s) { take(s.key); }); } catch (e) {}
+    try {
+      (Y && Y.GROUPS ? Y.GROUPS : []).forEach(function (g) {
+        if (out.length >= n) return;
+        for (var i = 0; i < (g.rows || []).length; i++) {
+          var k = g.rows[i].key;
+          if (!have[k] && !_skipped[k] && knownIssue(k)) { take(k); break; }
+        }
+      });
+    } catch (e2) {}
+    yfKeys().forEach(take);
+    return out;
+  }
+  function suggCard(k) {
+    return '<li class="me-pcard me-pcard--sugg"' + icAttr(k) + '>' +
+      '<span class="me-pcard-top"><span class="me-pchip-l">' + esc(issueLabel(k)) + '</span>' +
+        '<span class="me-pchip-s">Where do you stand?</span></span>' +
+      flipRow(k, '', ['support', 'oppose', 'unsure'], 'Set your position on ' + issueLabel(k)) +
+    '</li>';
+  }
+
+  // THE DOOR, AND IT IS AN ADDRESS RATHER THAN A MOUNT. /my-stances is the stance
+  // studio and the library of every issue; this region only takes the quick
+  // answers. data-me-setall stays on it so the one door can still be found by
+  // the attribute it has always been found by.
   function setAllDoor(extra) {
     return '<p class="me-pgo">' +
       '<a class="me-door" data-me-setall="1" href="/my-stances">Set all issues &rarr;</a>' +
@@ -982,55 +1144,53 @@
     var own = yfKeys();
     var body;
     var extra = '';
+    var setKeys = list.map(function (r) { return r.key; });
+    var sugg = own.length ? suggestions(setKeys, SUGG_N) : [];
 
     if (list.length) {
       var face = list.slice(0, SNAP_CAP);
       var left = list.length - face.length;
-      body = '<ul class="me-pchips">' + face.map(function (r) {
+      body = '<ul class="me-pchips me-pcards">' + face.map(function (r) {
         return posChip(r.key, r.pos);
       }).join('') + '</ul>';
       if (left > 0) extra = left + ' more';
     } else {
-      // THE HONEST EMPTY, AND IT DRAWS NO CHIPS AT ALL.
-      //
-      // WHAT USED TO BE HERE: three issue names in the same chip row shape as a
-      // real position, dashed, above the words "Nothing on file yet." Two
-      // things were wrong with it and the second is the serious one.
-      //   · A CHIP IN THIS ROW MEANS "A SIDE YOU HOLD". Every other chip on
-      //     this desk carries a position. Three that carried none sat in the
-      //     identical row, in the issue's own colour, directly under a sentence
-      //     saying nothing was on file — so the row and the sentence
-      //     contradicted each other, and the row is the louder of the two.
-      //   · THEY WERE NOT CONTROLS. They were <li> elements with no handler, so
-      //     a reader who read them as "tap to set this" — which is the only
-      //     thing that shape can mean — tapped three times on nothing.
-      // A file with nothing in it should say so in words and offer one door,
-      // which is the setAllDoor() below. That is the whole of the honest empty.
-      body = '<p class="me-rline">Nothing on file yet. ' +
-        'Pick an issue and say where you stand \u2014 it takes one tap, and every ' +
-        'seat on your ballot is read against it afterwards.</p>';
+      // THE FUN EMPTY. It is words and real cards, not a fake position: the
+      // suggested issues below are the invitation, and every one is a control
+      // that does what it says. "Nothing on file yet." stays, because it is true.
+      body = '<div class="me-blank">' +
+        '<span class="me-blank-ico" aria-hidden="true">\u{1F5F3}\uFE0F</span>' +
+        '<p class="me-blank-t">Your PersonalDex is a blank slate.</p>' +
+        '<p class="me-rline">Nothing on file yet. Pick an issue and say where you stand \u2014 it takes ' +
+        'one tap, and every seat on your ballot is read against it afterwards.</p>' +
+      '</div>';
     }
 
-    // THE DENOMINATOR IS THE VOCABULARY, MEASURED, AND IT IS NOT A NUMBER THIS
-    // FILE KNOWS. own.length is PDXYourFile.KEYS.length — the keys the stance
-    // setter actually offers, which that module derives from ISSUE_MAP and the
-    // CORE_NATIONAL_ISSUES families at runtime. There is no literal anywhere on
-    // this path: numerator and denominator are both lengths of lists read off
-    // the same owner, so a key added to the register moves both without an edit
-    // here. On a document where the editor has not parsed, own.length is 0 and
-    // no count is printed at all — a count with a made-up denominator would be
-    // the defect this replaced.
+    var suggHtml = sugg.length
+      ? '<h3 class="me-gtitle">' + (list.length ? 'Add another \u2014 one tap each' : 'Start with one of these') + '</h3>' +
+        '<ul class="me-pcards me-pcards--sugg">' + sugg.map(suggCard).join('') + '</ul>'
+      : '';
+
+    // THE NUDGE IS A SENTENCE WITH TWO LENGTHS IN IT. list.length over own.length,
+    // both read off their owners — no literal, and on a document where the setter
+    // has not parsed (own.length 0) no count is printed at all.
     var count = (own.length && list.length)
       ? esc(list.length + ' of ' + own.length + ' set')
       : '';
+    var nudge = (own.length && list.length)
+      ? '<p class="me-nudge"><strong>' + esc(list.length + ' of ' + own.length + ' issues set.') + '</strong> ' +
+        (list.length >= own.length ? 'That is every issue \u2014 flip any card to change your mind.'
+          : 'Add a few more \u2014 each answer is one tap.') + '</p>'
+      : '';
 
-    return '<section class="me-region" id="me-positions" aria-labelledby="me-positions-t">' +
+    return '<section class="me-region me-sec me-sec--positions" id="me-positions" aria-labelledby="me-positions-t">' +
       '<div class="me-rhead">' +
         '<h2 class="me-rtitle" id="me-positions-t">Your positions</h2>' +
         (count ? '<span class="me-rcount">' + count + '</span>' : '') +
       '</div>' +
       '<p class="me-rline">' + esc(posLine()) + '</p>' +
-      body +
+      nudge + body + suggHtml +
+      '<p class="me-sr" role="status" aria-live="polite" id="me-pos-live"></p>' +
       setAllDoor(extra) +
     '</section>';
   }
@@ -1051,12 +1211,16 @@
     var list = stars();
     var body = list.length
       ? '<ul class="me-stars">' + list.map(function (s) {
-          return '<li class="me-star"><span class="me-starico" aria-hidden="true">⭐</span>' +
+          return '<li class="me-star"><span class="me-starico" aria-hidden="true">\u2B50</span>' +
             esc(s.label) + '</li>';
         }).join('') + '</ul>'
-      : empty('Nothing starred yet. A star tells the comparison to weigh that issue harder — ' +
-          'it is a weight, not a vote, and it changes no record.');
-    return '<section class="me-region" id="me-stars" aria-labelledby="me-stars-t">' +
+      : '<div class="me-blank me-blank--star">' +
+          '<span class="me-blank-ico" aria-hidden="true">\u2B50</span>' +
+          '<p class="me-blank-t">No stars yet \u2014 your night sky is empty.</p>' +
+          empty('Nothing starred yet. A star tells the comparison to weigh that issue harder \u2014 ' +
+            'it is a weight, not a vote, and it changes no record.') +
+        '</div>';
+    return '<section class="me-region me-sec me-sec--stars" id="me-stars" aria-labelledby="me-stars-t">' +
       '<div class="me-rhead">' +
         '<h2 class="me-rtitle" id="me-stars-t">Issues you rank harder</h2>' +
         '<span class="me-rcount">' + esc(plural(list.length, 'starred', 'starred')) + '</span>' +
@@ -1225,13 +1389,23 @@
       // seat glyph, because a row about two people cannot wear one of their
       // faces. No holder → the pick's portrait if there is a pick, and the seat
       // glyph otherwise.
-      var facePid = (held.length === 1) ? held[0] : (held.length ? '' : (pid || ''));
-      var ph = facePid ? faceOf(facePid) : '';
-      var face = ph
-        ? '<span class="me-face"><img src="' + esc(ph) + '" alt="" loading="lazy" /></span>'
-        : (facePid
-            ? '<span class="me-face" aria-hidden="true">\u{1F3DB}</span>'
-            : '<span class="me-seatico" aria-hidden="true">' + s.icon + '</span>');
+      // ONE HOLDER → ONE FACE. TWO (THE U.S. SENATE) → A STACKED PAIR, one face
+      // per named senator, so the row shows both people it names. No holder → the
+      // pick's face, else the seat's own icon.
+      function faceOne(fp) {
+        var im = fp ? faceOf(fp) : '';
+        return im
+          ? '<span class="me-face"><img src="' + esc(im) + '" alt="" loading="lazy" /></span>'
+          : '<span class="me-face" aria-hidden="true">\u{1F3DB}</span>';
+      }
+      var named = held.filter(function (hp) { return !!nameOf(hp); });
+      var face;
+      if (named.length > 1) {
+        face = '<span class="me-faces" aria-hidden="true">' + named.slice(0, 2).map(faceOne).join('') + '</span>';
+      } else {
+        var facePid = named.length === 1 ? named[0] : (held.length === 1 ? held[0] : (held.length ? '' : (pid || '')));
+        face = facePid ? faceOne(facePid) : '<span class="me-seatico" aria-hidden="true">' + s.icon + '</span>';
+      }
 
       // The incumbent, then the pick beneath it when there is one. A pick that
       // names the incumbent is printed all the same.
@@ -1249,10 +1423,28 @@
       // somebody else's seat. The desk is also where the field gate lives, so a
       // seat we cannot resolve a field for explains itself THERE, in the one
       // place that holds the data to say why.
-      var cta = '<a class="me-work" href="/ballot?seat=' + encodeURIComponent(s.key) + '">' +
-        (pid ? 'Change' : 'Work seat') + '</a>';
+      // A SEAT THAT CANNOT BE WORKED YET DOES NOT OFFER TO BE. "Work seat" over
+      // "District not resolved yet" or "No officeholder on file" opened a ballot
+      // workspace with nothing to work. An unresolved district says what it is
+      // waiting on (a district map); a roster still loading says it is loading;
+      // a seat with nobody on file sends the reader to the ballot workspace,
+      // which is where an open seat's candidates are looked up. A seat the reader
+      // has already picked on always keeps "Change".
+      var named0 = (hold.pids || []).filter(function (hp) { return !!nameOf(hp); });
+      var cta;
+      if (pid) {
+        cta = '<a class="me-work" href="/ballot?seat=' + encodeURIComponent(s.key) + '">Change</a>';
+      } else if (hold.unresolved) {
+        cta = '<span class="me-work me-work--off" aria-disabled="true" title="This district needs a district map before the seat can be worked">Map needed</span>';
+      } else if (!named0.length && hold.rosterCold) {
+        cta = '<span class="me-work me-work--off" aria-disabled="true">Loading\u2026</span>';
+      } else if (!named0.length) {
+        cta = '<a class="me-work me-work--help" href="/ballot?seat=' + encodeURIComponent(s.key) + '">Find candidates</a>';
+      } else {
+        cta = '<a class="me-work" href="/ballot?seat=' + encodeURIComponent(s.key) + '">Work seat</a>';
+      }
 
-      rows.push('<li class="me-seat">' + face +
+      rows.push('<li class="me-seat' + (hold.unresolved ? ' me-seat--unres' : '') + '">' + face +
         '<span class="me-seattext">' +
           '<span class="me-office">' + esc(s.label) + '</span>' + line +
         '</span>' + cta + '</li>');
@@ -1278,7 +1470,7 @@
           '<a href="' + esc(finderHref()) + '">Tell us where you vote</a> and the seats we hold ' +
           'will appear here — we would rather show nothing than a slate you do not vote on.');
 
-    return '<section class="me-region" id="me-ballot" aria-labelledby="me-ballot-t">' +
+    return '<section class="me-region me-sec me-sec--ballot" id="me-ballot" aria-labelledby="me-ballot-t">' +
       '<div class="me-rhead">' +
         '<h2 class="me-rtitle" id="me-ballot-t">Your ballot</h2>' +
         (count ? '<span class="me-rcount">' + count + '</span>' : '') +
@@ -1441,7 +1633,7 @@
             'the evidence it came from.');
     }
 
-    return '<section class="me-region" id="me-saved" aria-labelledby="me-saved-t">' +
+    return '<section class="me-region me-sec me-sec--saved" id="me-saved" aria-labelledby="me-saved-t">' +
       '<div class="me-rhead">' +
         '<h2 class="me-rtitle" id="me-saved-t">Saved work</h2>' +
         (total ? '<span class="me-rcount">' + esc(plural(total, 'saved', 'saved')) + '</span>' : '') +
@@ -1589,7 +1781,7 @@
   // Three text links in one sentence each. Not a button bar and not a second
   // navigation — see me-desk.css's header.
   function regionJumps() {
-    return '<section class="me-region" id="me-jumps" aria-labelledby="me-jumps-t">' +
+    return '<section class="me-region me-sec me-sec--tools" id="me-jumps" aria-labelledby="me-jumps-t">' +
       '<div class="me-rhead"><h2 class="me-rtitle" id="me-jumps-t">The tools</h2></div>' +
       '<p class="me-jump">' +
         'Compare a field against your positions with the <a href="/tracker#alignment-panel">alignment tool</a>. ' +
@@ -1619,8 +1811,8 @@
     stars:     'Loading the issues you rank harder\u2026',
     saved:     'Loading your saved work\u2026'
   };
-  function loadingRegion(id, title, line) {
-    return '<section class="me-region is-loading" id="' + id + '" aria-labelledby="' + id + '-t" aria-busy="true">' +
+  function loadingRegion(id, title, line, theme) {
+    return '<section class="me-region me-sec me-sec--' + theme + ' is-loading" id="' + id + '" aria-labelledby="' + id + '-t" aria-busy="true">' +
       '<div class="me-rhead"><h2 class="me-rtitle" id="' + id + '-t">' + esc(title) + '</h2></div>' +
       '<p class="me-empty me-loading" role="status">' + esc(line) + '</p>' +
     '</section>';
@@ -1628,19 +1820,12 @@
 
   function html() {
     var ready = accountKnown();
-    return '<div class="me-head">' +
-        '<p class="me-kick">Your file</p>' +
-        '<h1 class="me-title">YOUR DESK</h1>' +
-        '<p class="me-lede">Everything this account holds, in one place, with the tool that owns ' +
-          'each part one tap away. Nothing here is published, nothing here is a score, and no ' +
-          'part of it is a verdict on you.</p>' +
-      '</div>' +
-      regionIdentity() +
-      (ready ? regionPositions() : loadingRegion('me-positions', 'Your positions', LOADING.positions)) +
-      (ready ? regionStars() : loadingRegion('me-stars', 'Issues you rank harder', LOADING.stars)) +
+    return regionIdentity() +
+      (ready ? regionPositions() : loadingRegion('me-positions', 'Your positions', LOADING.positions, 'positions')) +
+      (ready ? regionStars() : loadingRegion('me-stars', 'Issues you rank harder', LOADING.stars, 'stars')) +
       regionBallot() +
       regionVoice() +
-      (ready ? regionSaved() : loadingRegion('me-saved', 'Saved work', LOADING.saved)) +
+      (ready ? regionSaved() : loadingRegion('me-saved', 'Saved work', LOADING.saved, 'saved')) +
       regionJumps() +
       '<p class="me-foot">Your positions are yours. They are used to line a formal record up ' +
         'against what you said you wanted, and for nothing else: they are not a vote, not a ' +
@@ -1662,10 +1847,31 @@
     try { mount.innerHTML = html(); } catch (e) { return; }
     _painted = true;
     applyTab(false);
+    afterAnswer();
   }
 
   // A repaint that cannot land twice in one frame. Several of the signals below
   // fire together when a location resolves, and the desk is one document.
+  // AFTER A CARD IS ANSWERED, the repaint puts the reader back where they were:
+  // same scroll offset, same button focused (so a keyboard or switch user can
+  // keep flipping), and a polite status line saying what was saved. The one-beat
+  // pulse flag clears once it has painted.
+  var _announce = '';
+  function afterAnswer() {
+    var f = _focusAfter, y = _keepY, say = _announce;
+    _focusAfter = null; _keepY = null; _announce = ''; _flash = '';
+    try { if (y != null) window.scrollTo(0, y); } catch (e) {}
+    try {
+      if (f) {
+        var b = document.querySelector('[data-me-pos="' + f.k + '"][data-me-side="' + f.side + '"]');
+        if (b && b.focus) b.focus({ preventScroll: true });
+      }
+    } catch (e2) {}
+    try {
+      var live = el('me-pos-live');
+      if (live && say) live.textContent = say;
+    } catch (e3) {}
+  }
   var _soon = null;
   function renderSoon() {
     if (_soon) return;
@@ -1842,6 +2048,35 @@
     return false;
   }
 
+  // ONE TAP, ONE ANSWER. The button names the issue and the side; the write goes
+  // through writeStance() (the studio's own path), and the repaint that follows
+  // — PDXStances announces itself with 'pdx-stances-change', which this desk
+  // already repaints on — shows the card in its new state. "Not sure" on a
+  // SUGGESTION writes nothing (as in the studio) and just skips it for this
+  // visit; on a SET card it removes the position.
+  function answerCard(btn) {
+    var k = btn.getAttribute('data-me-pos') || '';
+    var side = btn.getAttribute('data-me-side') || '';
+    if (!k || !side) return;
+    var had = false;
+    positions().forEach(function (r) { if (r.key === k) had = true; });
+    var label = issueLabel(k);
+    _keepY = window.pageYOffset || 0;
+    if (side === 'unsure' && !had) {
+      _skipped[k] = 1;
+      _announce = 'Skipped ' + label + '.';
+      renderSoon();
+      return;
+    }
+    if (!writeStance(k, side)) { _keepY = null; return; }
+    var nm = '';
+    SIDES.forEach(function (x) { if (x.key === side) nm = x.label; });
+    _flash = side === 'unsure' ? '' : k;
+    _focusAfter = side === 'unsure' ? null : { k: k, side: side };
+    _announce = side === 'unsure' ? 'Removed your position on ' + label + '.' : label + ': ' + nm + '.';
+    renderSoon();
+  }
+
   function wire() {
     try {
       document.addEventListener('click', function (ev) {
@@ -1852,6 +2087,8 @@
         if (t.closest('[data-me-signin]')) { ev.preventDefault(); signIn(); return; }
         if (t.closest('[data-me-signout]')) { ev.preventDefault(); signOut(); return; }
         if (t.closest('[data-me-loc]')) { ev.preventDefault(); finderTrip(); return; }
+        var pb = t.closest('[data-me-pos]');
+        if (pb) { ev.preventDefault(); answerCard(pb); return; }
         var tab = t.closest('[data-me-tab]');
         if (tab) {
           var k = tab.getAttribute('data-me-tab') || '';
@@ -1893,6 +2130,7 @@
     // row in place and a full repaint would undo the very thing patchRow exists
     // to avoid.
     try { window.addEventListener('pdx-stances-change', renderSoon); } catch (e) {}
+    try { window.addEventListener('pdx-your-file-change', renderSoon); } catch (e) {}
     try { window.addEventListener('pdx-saved-change', renderSoon); } catch (e) {}
     try { window.addEventListener('pdx-team-change', renderSoon); } catch (e) {}
     // An account arriving or leaving changes the name in region a, and it
