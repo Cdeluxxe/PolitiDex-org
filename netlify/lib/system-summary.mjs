@@ -506,7 +506,7 @@ export function budgetsSection(discovery, youtube, guard) {
     ? { month: discovery.month || null, limit: num(discovery.limit), used: Math.max(0, num(discovery.used)), remaining: discovery.remaining == null ? Math.max(0, num(discovery.limit) - num(discovery.used)) : Math.max(0, num(discovery.remaining)) }
     : null;
   const y = youtube && typeof youtube === "object" && num(guard) > 0
-    ? { day: youtube.day || null, units: Math.max(0, num(youtube.units)), guard: num(guard) }
+    ? { day: youtube.day || null, units: Math.max(0, num(youtube.units)), guard: num(guard), ...(num(youtube.pre_ledger) > 0 ? { pre_ledger: num(youtube.pre_ledger) } : {}) }
     : null;
   return { discovery: d, youtube: y };
 }
