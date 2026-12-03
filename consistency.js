@@ -20679,6 +20679,16 @@
   // shared "Said:" line, word for word what the tree and the Evidence tab
   // print; a curated entry is "Said: <side>" plus the store's note. `opts` is
   // passed through (issue prefix, bare, style). '' when nothing can be drawn.
+  // The green / red / grey side chip, ONE spelling for every list that prints a
+  // stance side as a chip (the Said cards, the topic-group summaries, the pledge
+  // evidence lines). Support is green, Oppose is red and anything else is the
+  // house grey; the colours live in word-action.css (.pdxwa-said-pat.is-*), so a
+  // caller that prints this inherits them. Display only.
+  function sideChipHtml(side, label, cls) {
+    var k = side === 'support' ? 'support' : side === 'oppose' ? 'oppose' : 'mixed';
+    var txt = label != null ? label : (k === 'support' ? 'Supports' : k === 'oppose' ? 'Opposes' : 'Mixed');
+    return '<span class="pdxwa-said-pat' + (cls ? ' ' + cls : '') + ' is-' + k + '">' + esc(txt) + '</span>';
+  }
   function statedStanceLineHtml(s, tag, cls, opts) {
     if (!s) return '';
     opts = opts || {};
@@ -22576,6 +22586,7 @@
     statedStanceAttrs: statedStanceAttrs,
     statedStanceNoteHtml: statedStanceNoteHtml,
     statedStanceLineHtml: statedStanceLineHtml,
+    sideChipHtml: sideChipHtml,
     statedStanceEvidence: statedStanceEvidence,
     sourceLabelOf: sourceLabelOf,
     sameTextHtml: _dosSameTextHtml,

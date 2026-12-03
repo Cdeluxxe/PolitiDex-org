@@ -168,7 +168,9 @@ ok(/Pipeline-sourced stance/.test(plain(h)), "the drawer lost the pipeline stanc
 ok(st && st.note === "Source: official House page", `the store note is “${st && st.note}”, not just its source`);
 const WA = win.PDXWordAction;
 const list = WA && typeof WA.sectionHtml === "function" ? (WA.sectionHtml(PID, win.CMP_DATA[PID]) || "") : "";
-const stated = (/<ul class="pdxwa-stated-list">[\s\S]*?<\/ul>/.exec(list) || [""])[0];
+// The list is filed by topic now: one <ul> per topic group. `stated` is all of them, in page order.
+const statedLists = [...list.matchAll(/<ul class="pdxwa-stated-list"[^>]*>[\s\S]*?<\/ul>/g)].map((m) => m[0]);
+const stated = statedLists.join("");
 ok(!/Pipeline-sourced stance · Pipeline-sourced/.test(plain(stated)), "the stated-positions list still repeats the pipeline label");
 ok(!/Source: Source:/.test(plain(stated)) && !/Source: Source:/.test(plain(h)), "a source label prints “Source:” twice");
 
@@ -179,8 +181,12 @@ if (T && stated) {
   const place = T.placement(PID);
   const keys = [...stated.matchAll(/<li class="pdxwa-stated-row" data-pdxwa-stated="([^"]+)"/g)].map((m) => m[1]);
   ok(keys.length > 1, "fixture: Massie's stated list has fewer than two rows");
-  const ranks = keys.map((k) => (place[k] ? place[k].at : Infinity));
-  ok(ranks.every((r, i) => i === 0 || ranks[i - 1] <= r), `the stated list is not in the tree's order (${keys.join(", ")})`);
+  // Within each topic group the rows keep the tree's own order.
+  for (const grp of statedLists) {
+    const gk = [...grp.matchAll(/<li class="pdxwa-stated-row" data-pdxwa-stated="([^"]+)"/g)].map((m) => m[1]);
+    const ranks = gk.map((k) => (place[k] ? place[k].at : Infinity));
+    ok(ranks.every((r, i) => i === 0 || ranks[i - 1] <= r), `a stated topic group is not in the tree's order (${gk.join(", ")})`);
+  }
   for (const k of keys) {
     const p = place[k];
     if (!p || !p.skin || !p.skin.style) continue;
