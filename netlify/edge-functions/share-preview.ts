@@ -499,7 +499,7 @@ function billTopicBillsBlock(d: BillDoc): string {
     // Pole topics only: the generator sets a direction on no other issue, so a
     // topic with no curated side prints no split.
     const split = r.sup + r.opp > 0
-      ? `<span class="pdx-bill-topics-split" data-pdx-topic-split="${r.sup}-${r.opp}">Supports ${r.sup} · Opposes ${r.opp}</span>`
+      ? `<span class="pdx-bill-topics-split" data-pdx-topic-split="${r.sup}-${r.opp}"><span class="pdx-bill-topics-sup">Supports ${r.sup}</span> · <span class="pdx-bill-topics-opp">Opposes ${r.opp}</span></span>`
       : "";
     return `<li data-pdx-bill-topic="${attr(r.key)}"><a class="pdx-bill-topics-all" href="${href}">${text(label)}</a>${split}${more}</li>`;
   }).join("");

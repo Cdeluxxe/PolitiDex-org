@@ -187,7 +187,7 @@ for (const [dk, doc] of Object.entries(DOCS)) {
   eq(rows.length, new Set((doc.m || []).map((x) => x.k)).size, `${dk}: still one row per issue`);
   for (const r of rows) {
     const w = want(r.key);
-    const split = /<span class="pdx-bill-topics-split" data-pdx-topic-split="(\d+)-(\d+)">Supports (\d+) · Opposes (\d+)<\/span>/.exec(r.html);
+    const split = /<span class="pdx-bill-topics-split" data-pdx-topic-split="(\d+)-(\d+)"><span class="pdx-bill-topics-sup">Supports (\d+)<\/span> · <span class="pdx-bill-topics-opp">Opposes (\d+)<\/span><\/span>/.exec(r.html);
     if (noSide(r.key) || w.s.length + w.o.length === 0) { ok(!split, `${dk} ${r.key}: no split on a topic with no curated side`); checkedNoSide++; continue; }
     ok(!!split, `${dk} ${r.key}: a pole topic prints its split`);
     if (split) { eq(Number(split[3]), w.s.length, `${dk} ${r.key}: Supports N`); eq(Number(split[4]), w.o.length, `${dk} ${r.key}: Opposes M`); shownSplit++; }
@@ -196,6 +196,18 @@ for (const [dk, doc] of Object.entries(DOCS)) {
   ok(!/\d\s?%|\bscore\b|\bgrade\b|\bverdict\b/i.test(plain(block)), `${dk}: no score, grade or verdict on the list`);
 }
 ok(shownSplit >= 3 && checkedNoSide >= 1, "fixture: bill pages with a split and with a no-side topic were checked");
+// The two sides use the site's support green and oppose red, at the same weight.
+const IFCSS = R("issue-file.css");
+ok(/data-pdx-topic-group="supports"[\s\S]{0,400}#86efac/.test(IFCSS) && /border-left: 3px solid/.test(IFCSS),
+  "the Supports group is green, with a left accent");
+ok(/data-pdx-topic-group="opposes"[\s\S]{0,400}#fca5a5/.test(IFCSS) && (IFCSS.match(/border-left: 3px solid/g) || []).length >= 1,
+  "the Opposes group is red, at the same accent weight");
+ok(!/data-pdx-topic-group="unrated"[\s\S]{0,200}#(?:86efac|fca5a5|4ade80|f87171)/.test(IFCSS),
+  "Not yet rated stays neutral");
+const BILLCSS = R("bill.html");
+ok(/\.pdx-bill-topics-sup[^}]*#86efac/.test(BILLCSS) && /\.pdx-bill-topics-opp[^}]*#fca5a5/.test(BILLCSS),
+  "the bill-page split colours Supports green and Opposes red");
+
 // A mandate bill (not in the Voting Record) has no side of its own: its row only
 // repeats the topic's counts, which come from the Voting Record's bills.
 {
@@ -203,7 +215,7 @@ ok(shownSplit >= 3 && checkedNoSide >= 1, "fixture: bill pages with a split and 
   ok(rows.length > 0, "fixture: H.R. 8469 prints topic rows");
   for (const r of rows) {
     const w = want(r.key);
-    const split = /Supports (\d+) · Opposes (\d+)/.exec(r.html);
+    const split = /<span class="pdx-bill-topics-sup">Supports (\d+)<\/span> · <span class="pdx-bill-topics-opp">Opposes (\d+)<\/span>/.exec(r.html);
     if (w.s.length + w.o.length) ok(split && Number(split[1]) === w.s.length && Number(split[2]) === w.o.length, `H.R. 8469 ${r.key}: the split is the topic's own count`);
     else ok(!split, `H.R. 8469 ${r.key}: no split without a curated side`);
   }
