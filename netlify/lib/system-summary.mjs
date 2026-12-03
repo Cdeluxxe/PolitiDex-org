@@ -537,7 +537,7 @@ export function dailyCoverageSeries(snapshots, now = new Date()) {
 // lobbying job's runs with "nothing due" are normal. "Last good" comes from the
 // per-person as_of column (the last good read), never from the attempt time.
 const MIN = 60_000;
-const SCHEDULE_MS = { fec: 6 * MIN, ptr: 60 * MIN, lda: 1 * MIN, bills: 30 * MIN };
+const SCHEDULE_MS = { fec: 6 * MIN, ptr: 60 * MIN, lda: 1 * MIN, bills: 30 * MIN, stateVotes: 10 * MIN };
 const staleYellowMs = (sched) => Math.max(2 * sched, 10 * MIN);
 const staleRedMs = (sched) => Math.max(6 * sched, 60 * MIN);
 const tsOf = (v) => { const t = Date.parse(v || ""); return Number.isFinite(t) ? t : null; };
@@ -626,6 +626,32 @@ export function billsJobPart(bills, nowMs) {
   return { ...out, tone: "green", status: `Running fine — last run ${spanText(nowMs - lastMs)} ago${c.withSection != null ? `, ${num(c.withSection)} of ${num(c.pages)} pages have a section` : ""}.${more}` };
 }
 
+// State legislature votes (vote-actions-states-cron): its run record
+// (engine-heartbeat/state-votes.json) plus whether OPENSTATES_API_KEY is set
+// (a boolean only — the key itself never leaves the function). The lane is
+// off by default; the dashboard card shows "Switched off" from the switch, so
+// this only judges runs that happened. "Daily request budget used" is normal.
+export function stateVotesJobPart(input, nowMs) {
+  const base = { key: "state-votes", label: "State legislature votes" };
+  const hasKey = input && typeof input.has_key === "boolean" ? input.has_key : null;
+  const h = input ? normaliseEngineHeartbeat(input.hb) : null;
+  const c = (h && h.counts) || {};
+  const out = {
+    ...base, has_key: hasKey, last_run_at: h ? h.last_finished : null, last_good_at: h ? h.last_ok_at : null,
+    counts: h ? c : undefined,
+    budget: h && c.budget_limit ? { used: num(c.budget_used), limit: num(c.budget_limit) } : null,
+  };
+  if (hasKey === false) return { ...out, tone: "red", status: "The Open States key is missing — no state votes can be pulled." };
+  if (!h || !h.last_finished) return { ...out, tone: "none", status: "No run recorded yet." };
+  const lastMs = tsOf(h.last_finished);
+  const stale = staleCheck(lastMs, SCHEDULE_MS.stateVotes, nowMs);
+  if (stale) return { ...out, tone: stale.tone, status: `Looks stopped — ${stale.text}.` };
+  if (num(c.no_key) > 0) return { ...out, tone: "red", status: "The last run found no Open States key — nothing was pulled." };
+  if (h.ok === false) return { ...out, tone: h.consecutive_failures >= 3 ? "red" : "yellow", status: `The last run had a problem${h.consecutive_failures > 1 ? ` (${h.consecutive_failures} in a row)` : ""}: ${h.error || "no reason recorded"}.` };
+  const found = num(c.legislators_found);
+  return { ...out, tone: "green", status: `Running fine — last run ${spanText(nowMs - lastMs)} ago. ${found.toLocaleString("en-US")} roster legislator${found === 1 ? "" : "s"} found in state roll calls so far.` };
+}
+
 /** { money: { tone, parts: [...] }, bills: {...} } or null when no input was provided. */
 export function engineJobsStatus(input, nowMs) {
   if (!input || typeof input !== "object") return null;
@@ -636,5 +662,5 @@ export function engineJobsStatus(input, nowMs) {
   ];
   const tone = parts.reduce((t, p) => worstTone(t, p.tone), "none");
   const bills = billsJobPart(input.bills, nowMs);
-  return { money: { tone, parts }, bills };
+  return { money: { tone, parts }, bills, state_votes: stateVotesJobPart(input.stateVotes, nowMs) };
 }

@@ -1,5 +1,9 @@
 // Drizzle-backed repository for the action layer (vote-actions-core.ts).
 // Writes ONLY pdx_action_bills and pdx_vote_actions; no other table is read or written.
+// FEDERAL READS ONLY: every read below (status counts, publish-gate inputs, the
+// public person / bill / roll-call / feed reads, curator cross-links) filters
+// jurisdiction = 'us'. State roll calls (vote-actions-states.ts, jurisdiction =
+// the state code) share the table and the upsert, but no federal surface sees them.
 import { and, eq, inArray, isNotNull, isNull, lt, ne, sql } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { pdxActionBills, pdxVoteActions } from "../../db/schema.js";
@@ -187,7 +191,8 @@ export async function voteActionsStatus() {
            count(*) FILTER (WHERE is_procedural IS TRUE)::int AS procedural,
            count(*) FILTER (WHERE is_procedural IS FALSE)::int AS substantive,
            count(*) FILTER (WHERE is_procedural IS NULL)::int AS procedural_unknown
-      FROM pdx_vote_actions`));
+      FROM pdx_vote_actions
+     WHERE jurisdiction = 'us'`));
   const tags: any = rowsOf(await db.execute(sql`
     SELECT t AS issue_key, count(*)::int AS bills
       FROM pdx_action_bills, unnest(topic_tags) AS t
@@ -202,7 +207,7 @@ export async function voteActionsStatus() {
            CASE WHEN bioguide_id IS NULL THEN 'lis id not resolved' ELSE 'bioguide not on roster' END AS reason,
            count(*)::int AS rows, max(vote_date) AS last_vote
       FROM pdx_vote_actions
-     WHERE politician_id IS NULL
+     WHERE politician_id IS NULL AND jurisdiction = 'us'
      GROUP BY member_id_scheme, member_id, bioguide_id
      ORDER BY (bioguide_id IS NULL) DESC, count(*) DESC, member_id
      LIMIT 25`));
@@ -220,7 +225,7 @@ export async function voteActionsForPolitician(politicianId: string, limit = 200
     isProcedural: pdxVoteActions.isProcedural, question: pdxVoteActions.question, sourceUrl: pdxVoteActions.sourceUrl, sourceLabel: pdxVoteActions.sourceLabel,
     rawRef: pdxVoteActions.rawRef,
   }).from(pdxVoteActions)
-    .where(eq(pdxVoteActions.politicianId, politicianId))
+    .where(and(eq(pdxVoteActions.politicianId, politicianId), eq(pdxVoteActions.jurisdiction, "us")))
     .orderBy(pdxVoteActions.voteDate, pdxVoteActions.rollNumber)
     .limit(limit);
 }
@@ -243,7 +248,7 @@ export async function billPublishStats(billKeys?: string[]) {
            count(v.id) FILTER (WHERE v.is_procedural IS TRUE)::int AS procedural_rows,
            count(DISTINCT (v.chamber, v.congress, v.session, v.roll_number)) FILTER (WHERE v.id IS NOT NULL)::int AS rolls
       FROM pdx_action_bills b
-      LEFT JOIN pdx_vote_actions v ON v.bill_key = b.bill_key
+      LEFT JOIN pdx_vote_actions v ON v.bill_key = b.bill_key AND v.jurisdiction = 'us'
       ${where}
      GROUP BY b.bill_key, b.measure_type, b.topic_tags`));
   return res.map((r) => ({
@@ -260,7 +265,7 @@ export async function billPublishStats(billKeys?: string[]) {
 export async function rollPublishStats(billKeys?: string[]) {
   if (billKeys && !billKeys.length) return [];
   const rowsOf = (res: any) => (Array.isArray(res) ? res : res?.rows ?? []);
-  const where = billKeys ? sql`WHERE v.bill_key IN (${sql.join(billKeys.map((k) => sql`${k}`), sql`, `)})` : sql``;
+  const where = billKeys ? sql`WHERE v.jurisdiction = 'us' AND v.bill_key IN (${sql.join(billKeys.map((k) => sql`${k}`), sql`, `)})` : sql`WHERE v.jurisdiction = 'us'`;
   const res: any[] = rowsOf(await db.execute(sql`
     SELECT v.bill_key, v.chamber, v.congress, v.session, v.roll_number,
            max(b.measure_type) AS measure_type, max(cardinality(b.topic_tags))::int AS tag_count,
@@ -293,7 +298,7 @@ export async function voteActionsForBill(billKey: string, limit = 20000) {
     sourceUrl: pdxVoteActions.sourceUrl, sourceLabel: pdxVoteActions.sourceLabel,
     politicianId: pdxVoteActions.politicianId, memberName: pdxVoteActions.memberName, party: pdxVoteActions.party, state: pdxVoteActions.state,
   }).from(pdxVoteActions)
-    .where(eq(pdxVoteActions.billKey, billKey))
+    .where(and(eq(pdxVoteActions.billKey, billKey), eq(pdxVoteActions.jurisdiction, "us")))
     .orderBy(pdxVoteActions.voteDate, pdxVoteActions.rollNumber)
     .limit(limit);
 }
@@ -313,6 +318,7 @@ export async function billInfoFor(billKeys: string[]) {
 export async function billKeyForRoll(r: { chamber: string; congress: number; session: number; roll: number }) {
   const rows = await db.select({ billKey: pdxVoteActions.billKey }).from(pdxVoteActions)
     .where(and(
+      eq(pdxVoteActions.jurisdiction, "us"),
       eq(pdxVoteActions.chamber, r.chamber), eq(pdxVoteActions.congress, r.congress),
       eq(pdxVoteActions.session, r.session), eq(pdxVoteActions.rollNumber, r.roll),
     )).limit(1);
@@ -329,6 +335,7 @@ export async function recentRolls(limit = 120) {
            max(source_url) AS source_url, max(source_label) AS source_label,
            bool_or(is_procedural IS TRUE) AS procedural, max(ingested_at) AS ingested_at
       FROM pdx_vote_actions
+     WHERE jurisdiction = 'us'
      GROUP BY bill_key, chamber, congress, session, roll_number
      ORDER BY max(vote_date) DESC, roll_number DESC
      LIMIT ${Math.max(1, Math.min(500, Math.floor(limit)))}`));

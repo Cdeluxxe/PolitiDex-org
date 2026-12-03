@@ -34,6 +34,8 @@ export const RUN_NOW_COOLDOWN_MS = 5 * 60_000;
 //   pause   value "1" = engine (or step) off; cleared = on (the default)
 //   promo   STANCE_PROMOTION_ENABLED: unset or "true" = on; "false" = off
 //   number  whole number in [min, max]; `choices` are the quick picks
+//   enable  value "1" = on; cleared = OFF (the default) — for a lane that must
+//           be switched on on purpose (PDX_STATE_VOTES_ENABLED)
 // `added: true` marks a pause switch this dashboard added (no env var existed).
 export const SWITCHES = [
   { name: "PDX_RAW_INGEST_MAX_POLITICIANS", engine: "raw-ingest", kind: "number", min: 1, max: 12, default: 12, choices: [8, 12],
@@ -72,6 +74,10 @@ export const SWITCHES = [
     label: "Lobbying disclosures", help: "Pulls Senate LDA lobbying filings." },
   { name: "BILL_PROVISIONS_DISABLED", engine: "bills", kind: "pause", default: "on",
     label: "Bill provisions", help: "Breaks bill text into plain-language provisions." },
+  { name: "PDX_STATE_VOTES_ENABLED", engine: "state-votes", kind: "enable", default: "off",
+    label: "State legislature votes pull", help: "Pulls state floor roll calls from Open States every 10 minutes. Off until you turn it on. Needs OPENSTATES_API_KEY set in Netlify first. Nothing shows on public pages yet; it fills the vote coverage numbers." },
+  { name: "PDX_STATE_VOTES_DAILY_REQUESTS", engine: "state-votes", kind: "number", min: 1, max: 5000, default: 200, choices: [100, 200],
+    label: "Open States requests per day", help: "Most requests the state votes pull may send in a day (resets 5 PM MT). Free Open States keys allow 250 a day, so keep it at 200 or under unless your key allows more." },
 ];
 export const SWITCH_BY_NAME = Object.fromEntries(SWITCHES.map((s) => [s.name, s]));
 export const SWITCH_NAMES = SWITCHES.map((s) => s.name);
@@ -93,6 +99,7 @@ export const ENGINES = [
   { key: "money", label: "Money (FEC, trades, lobbying)", schedule: null, what: "Campaign finance, stock trades and lobbying filings." },
   { key: "bills", label: "Bill provisions", schedule: "*/30 * * * *", what: "Plain-language breakdowns of bill text." },
   { key: "health", label: "Engine health check", schedule: "23 8 * * *", what: "Daily check that the voting-record and executive-order jobs are running." },
+  { key: "state-votes", label: "State legislature votes", schedule: "*/10 * * * *", what: "Pulls state floor roll calls from Open States every 10 minutes and stores each legislator's vote (not shown on public pages yet)." },
 ];
 export const ENGINE_KEYS = ENGINES.map((e) => e.key);
 
@@ -136,6 +143,7 @@ export function validStored(def, raw) {
   if (typeof raw !== "string") return false;
   if (def.kind === "pause") return raw === "1";
   if (def.kind === "promo") return raw === "true" || raw === "false";
+  if (def.kind === "enable") return raw === "1";
   if (def.kind === "number") { const n = Number(raw); return Number.isInteger(n) && n >= def.min && n <= def.max && String(n) === raw; }
   return false;
 }
@@ -169,6 +177,9 @@ export function switchState(def, doc, env = (typeof process !== "undefined" ? pr
   } else if (def.kind === "promo") {
     st.on = value === null || value === "true";
     st.default_on = true;
+  } else if (def.kind === "enable") {
+    st.on = value === "1";
+    st.default_on = false;
   } else {
     const n = value === null ? NaN : Number(String(value).trim());
     st.number = def.name === "PDX_RAW_INGEST_MAX_POLITICIANS"
@@ -239,6 +250,7 @@ export function validateChange(name, value) {
   if (typeof raw !== "string") return { ok: false, error: "value must be a string or number" };
   const v = raw.trim();
   if (def.kind === "pause") return v === "1" ? { ok: true, value: "1" } : { ok: false, error: 'only "1" (off) or clear (on) is allowed' };
+  if (def.kind === "enable") return v === "1" ? { ok: true, value: "1" } : { ok: false, error: 'only "1" (on) or clear (off) is allowed' };
   if (def.kind === "promo") return v === "true" || v === "false" ? { ok: true, value: v } : { ok: false, error: 'only "true" or "false" is allowed' };
   if (!/^\d+$/.test(v)) return { ok: false, error: `a whole number from ${def.min} to ${def.max}` };
   const n = Number(v);

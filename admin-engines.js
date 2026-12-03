@@ -24,7 +24,8 @@
   // The switch that turns the whole engine off (others are single steps).
   var MAIN_SWITCH = {
     stances: 'STANCE_PROMOTION_ENABLED', discovery: 'PDX_DISCOVERY_CRON_DISABLED', video: 'PDX_VIDEO_DISCOVERY_DISABLED',
-    'exec-fr': 'EXEC_FR_DISABLED', 'vote-actions': 'VOTE_ACTIONS_DISABLED', floor: 'CREC_FLOOR_DISABLED', bills: 'BILL_PROVISIONS_DISABLED'
+    'exec-fr': 'EXEC_FR_DISABLED', 'vote-actions': 'VOTE_ACTIONS_DISABLED', floor: 'CREC_FLOOR_DISABLED', bills: 'BILL_PROVISIONS_DISABLED',
+    'state-votes': 'PDX_STATE_VOTES_ENABLED'
   };
 
   function esc(s) {
@@ -210,6 +211,18 @@
     var bj = ej && ej.bills;
     if (bj && TONE[bj.tone] && bj.tone !== 'none') add('bills', 'Bill provisions', { tone: bj.tone, status: bj.status, todo: bj.tone === 'green' ? '' : bj.tone === 'red' ? 'It has not worked for a while. Tell PolitiDex Dev.' : 'Usually clears on the next run (every 30 min). If it stays, tell PolitiDex Dev.', last: bj.last_run_at, offText: 'no new provisions are written.' });
     else add('bills', 'Bill provisions', { tone: 'none', status: bj && bj.status ? bj.status : 'No run recorded yet.', offText: 'no new provisions are written.' });
+    // State legislature votes (Open States): run record + whether the key is set.
+    var sv = ej && ej.state_votes;
+    var svOff = sw.PDX_STATE_VOTES_ENABLED && sw.PDX_STATE_VOTES_ENABLED.on === false;
+    var svC = (sv && sv.counts) || {};
+    var svLimit = sv && sv.budget ? sv.budget.limit : (sw.PDX_STATE_VOTES_DAILY_REQUESTS ? sw.PDX_STATE_VOTES_DAILY_REQUESTS.number : null);
+    var svGauge = svLimit ? { label: 'Open States requests today', unit: 'openstates', used: sv && sv.budget ? Number(sv.budget.used) || 0 : 0, limit: Number(svLimit) } : null;
+    var svNums = [{ label: 'Legislators found', value: svC.legislators_found != null ? n(svC.legislators_found) : null }, { label: 'States visited', value: svC.states_visited != null ? n(svC.states_visited) + ' of 50' : null }, { label: 'Roll calls last run', value: svC.rolls != null ? n(svC.rolls) : null }];
+    var svOffText = 'no state votes are pulled.' + (sv && sv.has_key === false ? ' Add OPENSTATES_API_KEY in Netlify (free key at open.pluralpolicy.com), redeploy, then turn it on here.' : ' Turn it on here when you are ready.');
+    if (!sv) add('state-votes', 'State legislature votes', { tone: 'none', status: s ? 'Run status unavailable right now.' : 'Status unavailable.', gauges: [svGauge], offText: svOffText });
+    else if (svOff) add('state-votes', 'State legislature votes', { tone: 'off', status: '', gauges: [svGauge], numbers: svNums, offText: svOffText });
+    else add('state-votes', 'State legislature votes', { tone: sv.tone, status: sv.status, last: sv.last_run_at, numbers: svNums, gauges: [svGauge], offText: svOffText,
+      todo: sv.has_key === false ? 'Add OPENSTATES_API_KEY in Netlify → Environment variables (free key from open.pluralpolicy.com/accounts/profile), then redeploy.' : sv.tone === 'red' ? 'Open Function logs for vote-actions-states-cron in Netlify; if it stays red, tell PolitiDex Dev.' : sv.tone === 'yellow' ? 'Usually clears on the next run (every 10 min). If it repeats, tell PolitiDex Dev.' : '' });
     if (h) add('health', 'Health check', { tone: h.error ? 'yellow' : 'green', status: h.error ? 'The health check could not run: ' + h.error : 'Checked — ' + fails.length + ' current problem(s) found.', todo: h.error ? 'Tap Run now.' : '' });
     else add('health', 'Health check', { tone: 'yellow', status: 'Engine health unavailable.', todo: 'Tap Run now, then Refresh.' });
     return out;
@@ -350,6 +363,8 @@
       if (!z) return;
       var turningOff = z.on !== false;
       if (turningOff && !confirmOff(name)) return;
+      // A default-off lane: on = "1", off = back to the default.
+      if (z.kind === 'enable') return post(turningOff ? { action: 'clear', name: name } : { action: 'set', name: name, value: '1' });
       if (z.kind === 'promo') return post(turningOff ? { action: 'set', name: name, value: 'false' } : { action: 'clear', name: name });
       return post(turningOff ? { action: 'set', name: name, value: '1' } : { action: 'clear', name: name });
     }
