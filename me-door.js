@@ -16,7 +16,7 @@
      pointerdown  the control takes a PRESSED state at once (.pdx-me-pressed).
      click        the control stays pressed and goes busy (.pdx-me-opening,
                   aria-busy), and ONE LINE appears at the top of the screen:
-                  "Opening your desk…". A line with words in it, not a bare
+                  "Opening your MeDex…". A line with words in it, not a bare
                   spinner, and not a second page — the navigation is still the
                   anchor's own, so Back, cmd-click and middle-click are exactly
                   what they were.
@@ -30,7 +30,7 @@
    it does not prefetch, it reads no store and no session, and it never blocks a
    modified click. If the trip stalls or is cancelled the state clears itself,
    and a Back into a cached page (pageshow) clears it too, so a reader is never
-   left looking at "Opening your desk…" over a page they are standing on.
+   left looking at "Opening your MeDex…" over a page they are standing on.
 
    window.PDXMeDoor.open(href) is the same thing for an opener that is not an
    anchor: it marks the trip, assigns once, and swallows a repeat.
@@ -40,7 +40,7 @@
   'use strict';
   if (window.PDXMeDoor) return;
 
-  var LINE = 'Opening your desk…';
+  var LINE = 'Opening your MeDex…';
   var LINE_ID = 'pdx-me-door-line';
   var STYLE_ID = 'pdx-me-door-style';
   // A trip that has not left the page by now was stopped, failed, or was a

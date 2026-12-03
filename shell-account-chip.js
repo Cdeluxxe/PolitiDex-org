@@ -119,7 +119,7 @@
 
   function chipHtml(label) {
     return '<a class="pdx-acct pdx-acct--in" href="/me" ' +
-      'title="Your file — your positions, your starred issues, your ballot picks and your saved evidence">' +
+      'title="MeDex — your positions, your starred issues, your ballot picks and your saved evidence">' +
       '<span class="pdx-acct-av" aria-hidden="true">' +
       esc(String(label || 'M').charAt(0).toUpperCase()) + '</span>' +
       '<span class="pdx-acct-lb">' + esc(label) + '</span></a>';

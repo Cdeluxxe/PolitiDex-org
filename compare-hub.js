@@ -805,7 +805,7 @@
 
         if (desktop) {
           desktop.innerHTML = `
-            <a href="/me" title="Your file — your positions, your starred issues, your ballot picks and your saved evidence" class="flex items-center gap-2 bg-navy-800/90 hover:bg-navy-700/90 border border-crimson-500/40 hover:border-crimson-500/60 rounded-lg px-3 py-1.5 transition-all text-left shadow-lg no-underline" style="box-shadow:0 4px 16px rgba(192,21,42,0.15);">
+            <a href="/me" title="MeDex — your positions, your starred issues, your ballot picks and your saved evidence" class="flex items-center gap-2 bg-navy-800/90 hover:bg-navy-700/90 border border-crimson-500/40 hover:border-crimson-500/60 rounded-lg px-3 py-1.5 transition-all text-left shadow-lg no-underline" style="box-shadow:0 4px 16px rgba(192,21,42,0.15);">
               ${avatarHtml}
               <div class="hidden lg:flex flex-col leading-none">
                 <span class="text-white font-display text-sm tracking-wider max-w-[100px] truncate">${displayName}</span>
@@ -818,7 +818,7 @@
         if (mobile) {
           mobile.innerHTML = `
             <div class="mnav-account-row">
-              <a href="/me" title="Your file — your positions, your starred issues, your ballot picks and your saved evidence" onclick="document.getElementById('mobileMenu')&&document.getElementById('mobileMenu').classList.add('hidden');" class="mnav-account-id">
+              <a href="/me" title="MeDex — your positions, your starred issues, your ballot picks and your saved evidence" onclick="document.getElementById('mobileMenu')&&document.getElementById('mobileMenu').classList.add('hidden');" class="mnav-account-id">
                 ${menuAvatarHtml}
                 <span class="mnav-account-name">${displayName}</span>
               </a>

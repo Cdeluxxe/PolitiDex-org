@@ -2,7 +2,7 @@
 // test-me-door.mjs — a tap on /me shows that it is opening, and the desk's
 // first paint is the account card and the seat lines.
 //
-//   1 · me-door.js: pressed on pointerdown, "Opening your desk…" on the click,
+//   1 · me-door.js: pressed on pointerdown, "Opening your MeDex…" on the click,
 //       one load per tap, no load at all on /me, modified clicks untouched.
 //   2 · every shell with a /me control has the door on it.
 //   3 · me.html loads the Firebase SDK AFTER the desk modules.
@@ -64,7 +64,7 @@ function bootDoor(pathname) {
 
 {
   const d = bootDoor("/");
-  ok(d.win.PDXMeDoor && d.win.PDXMeDoor.LINE === "Opening your desk…", "door: publishes the line, worded as specified");
+  ok(d.win.PDXMeDoor && d.win.PDXMeDoor.LINE === "Opening your MeDex…", "door: publishes the line, worded as specified");
   const a = d.link("/me");
   d.fire("pointerdown", a);
   ok(a.classList.contains("pdx-me-pressed"), "door: the control is pressed on pointerdown");
@@ -73,7 +73,7 @@ function bootDoor(pathname) {
   ok(!c1.defaultPrevented, "door: the first tap is the anchor's own navigation");
   ok(a.classList.contains("pdx-me-opening") && a.getAttribute("aria-busy") === "true", "door: the control goes busy");
   const line = d.doc.getElementById("pdx-me-door-line");
-  ok(line && line.textContent === "Opening your desk…" && line.getAttribute("role") === "status", "door: the line is a status with words in it");
+  ok(line && line.textContent === "Opening your MeDex…" && line.getAttribute("role") === "status", "door: the line is a status with words in it");
   const c2 = d.fire("click", a);
   ok(c2.defaultPrevented, "door: a second tap while opening stacks no second load");
   const other = d.link("/me?tab=ballot");
@@ -158,7 +158,7 @@ function bootDesk(authKnown, raw) {
 }
 {
   const { html } = bootDesk(true);
-  ok(html.includes("Not signed in") && !html.includes("me-loading"), "desk: once the account answers, the desk is whole and says what it knows");
+  ok(html.includes("Start your MeDex") && !html.includes("me-loading"), "desk: once the account answers, the desk is whole and says what it knows");
 }
 
 console.log(fail ? `✗ me-door: ${fail} failed, ${pass} passed` : `✓ me-door: all ${pass} assertions passed — a tap on /me shows that it is opening, and the desk paints its card first`);

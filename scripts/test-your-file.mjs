@@ -497,7 +497,7 @@ section("2 · save + reload keeps the answers for that uid");
   const out = boot({ uid: null });
   const outHtml = out.PDXYourFile.bodyHtml();
   eq(rowsOf(outHtml).length, N_ISSUES, "a signed-out reader is not offered the whole vocabulary");
-  has(outHtml, "Sign in to keep your file.", 'the signed-out panel is missing "Sign in to keep your file."');
+  has(outHtml, "Sign in to keep your MeDex.", 'the signed-out panel is missing "Sign in to keep your MeDex."');
   eq((outHtml.match(/disabled aria-disabled="true"/g) || []).length, N_OPTS,
     `signed out, all ${N_OPTS} controls should be disabled`);
   eq(out.PDXYourFile.set("housing", "support"), false, "a signed-out write was accepted");
@@ -797,7 +797,7 @@ section("5 · one address, one control in Door 2, and the copy");
   // THE COPY, exactly.
   eq(YF.COPY.line, COPY_LINE, "the panel's one line is not the copy the brief specifies");
   has(boot({ uid: "u_copy" }).PDXYourFile.bodyHtml() + boot({ uid: null }).PDXYourFile.bodyHtml(),
-    "Sign in to keep your file.", "the signed-out line is not painted");
+    "Sign in to keep your MeDex.", "the signed-out line is not painted");
   const head = boot({ uid: "u_copy2" });
   openPanel(head);
   const panel = head.__nodes.find((n) => n.id === "pdx-your-file-head");
@@ -1053,7 +1053,7 @@ section("6 · the address answers once, and the visible controls reach it");
   eq((outBody.match(/data-pdxyf-set/g) || []).length, N_OPTS,
     "signed out, the issues are not all offered");
   has(outBody, "disabled", "signed out, the controls are not disabled");
-  has(outBody, "Sign in to keep your file.", "signed out, the panel does not say what is missing");
+  has(outBody, "Sign in to keep your MeDex.", "signed out, the panel does not say what is missing");
 
   // ── CLOSE RESTORES THE PREVIOUS HASH ─────────────────────────────────────
   // Still the fallback's contract, and it still holds: arriving cold there IS no
