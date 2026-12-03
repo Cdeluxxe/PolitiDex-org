@@ -212,7 +212,18 @@ section("5 · the snapshot is the stores, corrections honoured");
 {
   eq(INDEX.stats.unresolvedCorrections.length, 0, "every mapping correction in the migrations was replayed");
   let drift = 0;
+  // A bill on a People's Mandate card that the migrations do not hold takes its
+  // issues from db/mandate-bill-record.json (scripts/mandate-bill-issues.mjs), not
+  // from the stores: its keys must be that file's keys, each one a labelled register key.
+  const MREC = JSON.parse(readFileSync(join(ROOT, "db/mandate-bill-record.json"), "utf8")).records;
+  const BREC = JSON.parse(readFileSync(join(ROOT, "db/bill-record.json"), "utf8")).records;
   for (const d of Object.values(DOCS)) {
+    const mk = `${d.s}|${d.n}`;
+    if (MREC[mk] && !BREC[mk]) {
+      const keys = (MREC[mk].m || []).map((x) => x.k).filter((k) => LABELS[k]);
+      eq(JSON.stringify((d.m || []).map((x) => x.k).sort()), JSON.stringify(keys.sort()), `${mk}: a mandate bill's issues are its record file's`);
+      continue;
+    }
     // Each entry carries the issue's own key (the page's "Also touches" chips link to it).
     const want = expected(d.s, d.n).map((w) => (w.l ? { i: w.i, k: w.k, l: w.l } : { i: w.i, k: w.k }));
     if (JSON.stringify(d.m || []) !== JSON.stringify(want)) { drift++; if (drift <= 3) ok(false, `${d.s}|${d.n}: db/bill-docs.json's issue list is not the stores'`); }

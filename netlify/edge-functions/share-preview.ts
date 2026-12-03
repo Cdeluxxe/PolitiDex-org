@@ -542,6 +542,9 @@ function billHistoryBlock(d: BillDoc): string {
     ).join("") +
     `</ol>` +
     (d.recordUrl ? `<p class="pdx-bill-src">Record: <a href="${attr(d.recordUrl)}" rel="noopener" target="_blank" data-pdx-bill-record>${text(host)}</a></p>` : "") +
+    // The bill text: a link to Congress.gov's text page, labelled with the newest
+    // version the record lists. Only where the snapshot stores one. Never the words.
+    (d.text ? `<p class="pdx-bill-src">Bill text: <a href="${attr(d.text.url)}" rel="noopener" target="_blank" data-pdx-bill-text>${text(host)}</a> · ${text(d.text.label)}${isoOk(d.text.date) ? ` (${text(dayText(d.text.date))})` : ""}</p>` : "") +
     `</section>`;
 }
 

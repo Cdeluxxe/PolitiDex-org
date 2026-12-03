@@ -104,6 +104,8 @@ type BillDocRec = {
   st?: string; sl?: string; o?: { c?: string; d?: string };
   sp?: { s?: string[]; f?: string[]; c?: string[] }; su?: { s?: number; f?: number; c?: number };
   h?: { d: string; a: string; x: string }[]; rs?: string;
+  // The newest text version the record lists (a mandate bill's page links it).
+  tx?: { v?: string; d?: string };
   // A bill file published from its ground-truth ledger (db/bill-standard/).
   ld?: LedgerRec;
 };
@@ -146,6 +148,11 @@ export type BillDoc = {
   others: { sponsor: number; floor_sponsor: number; cosponsor: number };
   history: { date: string; stage: string; text: string }[];
   recordUrl: string;
+  //   text         the bill text on Congress.gov — the record page's /text — with
+  //                the newest version's own label and date; only where the
+  //                snapshot stores one (the bills on the People's Mandate cards).
+  //                A link, never the words of the bill.
+  text?: { url: string; label: string; date: string } | null;
   // THE LEDGER'S MAPPING TABLE, only on a bill file published from a ledger
   // (scripts/gen-bill-docs.mjs ledgerDocs): every row in ledger order, each
   // with its key, label, direction, sections, quote and rationale; the
@@ -169,6 +176,12 @@ export type BillDoc = {
 };
 
 const PID_RE = /^[a-z0-9_]{1,80}$/;
+function textOf(r: BillDocRec): BillDoc["text"] {
+  const rs = typeof r.rs === "string" && /^https:\/\/www\.congress\.gov\/bill\/\d+th-congress\/[a-z-]+\/\d+$/.test(r.rs) ? r.rs : "";
+  const v = r.tx && typeof r.tx.v === "string" ? r.tx.v.trim() : "";
+  const d = r.tx && typeof r.tx.d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.tx.d) ? r.tx.d : "";
+  return rs && v && d ? { url: `${rs}/text`, label: v, date: d } : null;
+}
 function sponsorsOf(r: BillDocRec): BillDoc["sponsors"] {
   const out: BillDoc["sponsors"] = [];
   const roles: [keyof NonNullable<BillDocRec["sp"]>, BillDoc["sponsors"][number]["role"]][] =
@@ -228,6 +241,7 @@ function billDocOf(r: BillDocRec): BillDoc {
     others: { sponsor: (r.su && r.su.s) || 0, floor_sponsor: (r.su && r.su.f) || 0, cosponsor: (r.su && r.su.c) || 0 },
     history: (r.h || []).filter((x) => x && x.a).map((x) => ({ date: x.d || "", stage: x.a, text: x.x || "" })),
     recordUrl: typeof r.rs === "string" && /^https:\/\/(www\.congress\.gov|le\.utah\.gov)\//.test(r.rs) ? r.rs : "",
+    text: textOf(r),
     ledger: ledgerOf(r.ld),
     provisions: null,
     held: "doc",

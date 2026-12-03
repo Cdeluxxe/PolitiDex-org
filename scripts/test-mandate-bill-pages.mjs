@@ -51,7 +51,18 @@ for (const k of keys) {
   ok(Array.isArray(d.h) && d.h.length >= 1 && d.h.every((x) => x.d && x.a), `docs: ${k} has no key actions`);
   ok(/^https:\/\/www\.congress\.gov\/bill\/\d+th-congress\//.test(d.rs || ""), `docs: ${k} has no Congress.gov record page`);
   eq(`${d.s}|${d.n}`, k, `docs: ${k} key`);
-  if (!OLD.has(k)) ok(!("m" in d) && !("ld" in d), `docs: ${k} carries an issue mapping nothing made`);
+  if (!OLD.has(k)) {
+    ok(!("ld" in d), `docs: ${k} carries a ledger nothing made`);
+    // Issues are the record file's `m` (the bill job's tagger, scripts/mandate-bill-issues.mjs): register keys only, at most 25, no score or direction.
+    const want = (MREC[k].m || []).map((x) => x.k).sort();
+    eq(JSON.stringify((d.m || []).map((x) => x.k).sort()), JSON.stringify(want), `docs: ${k} issues are the record file's`);
+    ok(want.length <= 25, `docs: ${k} lists more issues than the longest hand-built page`);
+    ok((d.m || []).every((x) => x.i && x.k && !("w" in x) && !("d" in x)), `docs: ${k} issue rows carry a label and a key only (plus a line)`);
+    // The bill text: a label, a date, nothing else; the edge links <record page>/text.
+    ok(d.tx && d.tx.v && /^\d{4}-\d{2}-\d{2}$/.test(d.tx.d) && Object.keys(d.tx).length === 2, `docs: ${k} has no bill text version`);
+  } else {
+    ok(!("tx" in d), `docs: ${k} (held by the Voting Record) carries a text link nothing made`);
+  }
 }
 // the generator is current, and the migrations' documents are not touched
 const fresh = billDocs(ROOT);
@@ -154,6 +165,7 @@ for (const [id, m] of Object.entries(CARDS.mandates)) for (const b of m.bills) {
     ok(body.includes(`data-pdx-bill-held="doc"`) && !body.includes("data-pdx-bill-empty"), `edge: ${k} is the empty document`);
     ok(body.includes(DOCS[k].sl.replace(/&/g, "&amp;")) , `edge: ${k} body does not print its status`);
     ok(/data-pdx-bill-record/.test(body), `edge: ${k} has no record link`);
+    if (!OLD.has(k)) ok(new RegExp(`data-pdx-bill-text[^>]*>[^<]*</a> · [^<]+\\(`).test(body) && body.includes(`href="${DOCS[k].rs}/text"`), `edge: ${k} has no bill text link`);
     ok(!SCORE.test(body.replace(/<section class="pdx-bill-history"[^>]*>[\s\S]*?<\/section>/, "").replace(/<[^>]+>/g, " ")), `edge: ${k} prints a score or direction`);
     ok(!/name="robots" content="noindex"/.test(html), `edge: ${k} is noindex`);
   }
