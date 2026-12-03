@@ -5,7 +5,8 @@
 //
 //   · 3,000 a calendar month by default, one counter per UTC month, so a new
 //     month starts at 0; the TAVILY_MONTHLY_BUDGET override (1–10,000) and the
-//     per-run cap (default 100).
+//     per-run cap (default 100). Scheduled runs also pace that cap as
+//     remaining budget / remaining 6-hour ticks this UTC month.
 //   · reserve() counts BEFORE a request, never passes the month's limit or the
 //     run cap, even with concurrent callers or two runs at once, and stays
 //     false once it has said no.
@@ -109,6 +110,39 @@ await t("fails closed when the store cannot be read or written", async () => {
   const c = await B.openBudget(ro, { month: "2026-12", limit: 3000, runCap: 100 });
   assert.equal(await c.reserve(), false);
   assert.match(c.status().stopped, /unwritable/);
+});
+
+await t("scheduled pacing: remaining ticks this UTC month, including a late start", () => {
+  assert.deepEqual(B.SCHEDULED_RUN_HOURS_UTC, [0, 6, 12, 18]);
+  assert.equal(B.remainingScheduledRuns(new Date("2026-12-01T00:00:00Z")), 31 * 4);
+  assert.equal(B.remainingScheduledRuns(new Date("2026-12-01T00:00:01Z")), 31 * 4 - 1);
+  assert.equal(B.remainingScheduledRuns(new Date("2026-12-01T00:00:01Z"), { includeThisRun: true }), 31 * 4);
+  assert.equal(B.remainingScheduledRuns(new Date("2026-12-03T18:26:00Z")), 28 * 4, "after the 18:00 UTC run on the 3rd, 28 days remain");
+  assert.equal(B.remainingScheduledRuns(new Date("2026-12-15T06:00:00Z")), 3 + 16 * 4);
+  assert.equal(B.remainingScheduledRuns(new Date("2026-12-31T18:00:00Z")), 1);
+  assert.equal(B.remainingScheduledRuns(new Date("2026-12-31T18:00:01Z")), 0);
+  assert.equal(B.remainingScheduledRuns(new Date("2026-12-31T18:00:01Z"), { includeThisRun: true }), 1);
+  assert.equal(B.remainingScheduledRuns(new Date("2027-01-01T00:00:00Z")), 31 * 4);
+  assert.equal(B.remainingScheduledRuns(new Date("2027-02-01T00:00:00Z")), 28 * 4);
+});
+
+await t("scheduled pacing: per-run cap is remaining / remaining runs, floored, at least 1, never above the 100 ceiling", () => {
+  const start = new Date("2026-12-01T00:00:00Z");
+  assert.equal(B.scheduledRunCap(5000, start, { includeThisRun: true }), 40, "5,000 / 124 runs");
+  assert.equal(B.scheduledRunCap(3000, start, { includeThisRun: true }), 24, "3,000 / 124 runs");
+  const after3rd = new Date("2026-12-03T18:26:00Z");
+  assert.equal(B.scheduledRunCap(4200, after3rd), 37, "4,200 / 112 runs after ~800 used by Dec 3");
+  assert.equal(B.projectedScheduledMonthUse(800, 5000, after3rd), 800 + 37 * 112, "month finishes at 4,944");
+  assert.equal(B.scheduledExhaustAt(4200, after3rd), null, "paced month does not run out early");
+  const mid = new Date("2026-12-15T06:00:00Z");
+  assert.equal(B.scheduledRunCap(2960, mid, { includeThisRun: true }), 44, "2,960 / 67 runs");
+  assert.equal(B.scheduledRunCap(7, mid, { includeThisRun: true }), 1, "fewer searches than runs: send 1");
+  assert.equal(B.scheduledRunCap(0, mid, { includeThisRun: true }), 0);
+  assert.equal(B.scheduledRunCap(10_000, new Date("2026-12-31T12:00:00Z"), { includeThisRun: true }), 100, "never above the per-run ceiling");
+  assert.equal(B.scheduledRunCap(7, new Date("2026-12-31T18:00:00Z"), { includeThisRun: true }), 7, "last tick may spend what's left");
+  // Raising TAVILY_MONTHLY_BUDGET scales the cap (same remaining-runs math).
+  assert.equal(B.scheduledRunCap(B.monthlyLimit({ TAVILY_MONTHLY_BUDGET: "5000" }), start, { includeThisRun: true }), 40);
+  assert.equal(B.scheduledRunCap(B.monthlyLimit({ TAVILY_MONTHLY_BUDGET: "8000" }), start, { includeThisRun: true }), 64);
 });
 
 await t("the job: capped by default, every search reserved first, sent once", () => {

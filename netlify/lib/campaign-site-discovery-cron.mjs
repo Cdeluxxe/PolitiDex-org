@@ -8,9 +8,11 @@
 // the offline job's own logic (campaign-site-discovery-run.mjs) on the next
 // batch of page-less people:
 //
-//   · CAP. Each run may send up to 100 searches, or what is left of the month
-//     when that is less (the shared counter in discovery-search-budget.mjs; a
-//     slot is reserved before every call).
+//   · CAP. Each run may send up to 100 searches, or a paced share of what is
+//     left of the month (remaining budget / remaining scheduled runs this UTC
+//     month, at least 1 while anything is left), whichever is less. The shared
+//     counter in discovery-search-budget.mjs still reserves a slot before every
+//     call, so a run also stops when the hard monthly budget is gone.
 //   · EXHAUSTED. When nothing is left this month, both functions log
 //     "budget exhausted, skipping" and stop before Tavily is called or any row
 //     is read. The counter is per UTC month, so on the 1st the next run finds
@@ -58,8 +60,9 @@ export async function checkBudget(budgetStore, { env = process.env, now = new Da
   catch (e) { why = `budget store unreadable (${String(e?.message || e).slice(0, 120)})`; }
   const exhausted = !!status && status.remaining <= 0;
   const proceed = !!status && !exhausted && keyPresent;
-  if (!why) why = exhausted ? SKIP_LINE : !keyPresent ? "TAVILY_API_KEY not set, skipping" : `this run may send up to ${Math.min(CRON_MAX_SEARCHES, status.remaining)} search(es)`;
-  return { status, keyPresent, exhausted, proceed, why, line: B.startLine({ label: LABEL, status, keyPresent, proceed, why }) };
+  const runCap = status ? B.scheduledRunCap(status.remaining, now, { includeThisRun: true, maxPerRun: CRON_MAX_SEARCHES }) : 0;
+  if (!why) why = exhausted ? SKIP_LINE : !keyPresent ? "TAVILY_API_KEY not set, skipping" : `this run may send up to ${runCap} search(es)`;
+  return { status, keyPresent, exhausted, proceed, why, runCap, line: B.startLine({ label: LABEL, status, keyPresent, proceed, why }) };
 }
 
 /** A single-use ticket for the background run. */
@@ -135,7 +138,7 @@ export async function runScheduledDiscovery({ budgetStore, resultsStore, searchC
   const includeWithPages = /^(1|true|yes)$/i.test(String(env[INCLUDE_WITH_PAGES_ENV] || ""));
   const today = now().toISOString().slice(0, 10);
   const attempted = mergeAttempted(attemptedSeed, results.attempted);
-  const run = await runFn({ prevDoc: prev, ftmSrc: ftm, pick: pickBatch(attempted, batch, { now: now() }), maxSearches: CRON_MAX_SEARCHES, includeWithPages,
+  const run = await runFn({ prevDoc: prev, ftmSrc: ftm, pick: pickBatch(attempted, batch, { now: now() }), maxSearches: check.runCap, includeWithPages,
     budgetStore, searchCache, env, fetch, deadline, month: B.monthOf(now()), label: LABEL, run: `discover-campaign-sites-cron ${now().toISOString()}`, log, today, cacheDir, fecSpacingMs, logStart: false });
   if (!run.rows.length) { log(`${LABEL}: every page-less person has already been checked — nothing to do`); return { skipped: "nothing left to check", run }; }
 

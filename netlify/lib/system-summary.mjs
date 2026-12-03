@@ -30,7 +30,7 @@
 //               starts and when it actually finishes
 // Each section is null when its input could not be read; the card says so.
 // quality.stale also flags: no new active stances in 24 h, a flat or dropped
-// Locker politician count over 24 h, a discovery budget on pace to run out
+// Locker politician count over 24 h, a discovery budget that scheduled pacing will still exhaust
 // before day 20 of the month (or already exhausted), a promotion kill
 // switch that is off, and raw-ingest runs that have not finished in ~20 min
 // (or a streak of hard-stop / slow finishes). Missing inputs produce no warning.
@@ -44,6 +44,7 @@
 
 import { rawIngestStallWarnings, normaliseHeartbeat } from "./raw-ingest-heartbeat.mjs";
 import { normaliseEngineHeartbeat } from "./engine-heartbeat.mjs";
+import { projectedScheduledMonthUse, scheduledExhaustAt } from "./discovery-search-budget.mjs";
 
 export const DAY_MS = 24 * 3600_000;
 /** Rotation-store key for the admin coverage snapshot (handler write only). */
@@ -248,9 +249,13 @@ export function lockerGrowthWarning(locker, snapshots, nowMs) {
 }
 
 /**
- * Discovery search budget exhausted, or on pace (used / UTC day-of-month ×
- * days-in-month) to run out before BUDGET_PACE_DAY. Day 1 is too early for
- * a stable pace, so only a remaining-0 flag fires then. Missing input → none.
+ * Discovery search budget exhausted, or scheduled pacing will still spend the
+ * last search before BUDGET_PACE_DAY (fewer searches left than remaining
+ * scheduled runs, so later runs send 1 until the month is gone). Day 1 is too
+ * early for a stable pace, so only a remaining-0 flag fires then. The
+ * projection is remaining-budget / remaining-runs, not the historical daily
+ * rate, so a month that started fast but is now paced to fit does not warn.
+ * Missing input → none.
  */
 export function discoveryBudgetPaceWarning(status, now = new Date()) {
   if (!status || typeof status !== "object") return null;
@@ -262,11 +267,12 @@ export function discoveryBudgetPaceWarning(status, now = new Date()) {
   if (remaining <= 0) return `discovery search budget is exhausted (${used} of ${limit} used in ${month})`;
   const day = now.getUTCDate();
   if (day < 2 || used <= 0) return null;
-  const daysInMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0)).getUTCDate();
-  const projected = (used / day) * daysInMonth;
-  const exhaustDay = limit / (used / day);
+  const exhaustAt = scheduledExhaustAt(remaining, now);
+  if (!exhaustAt) return null;
+  const exhaustDay = exhaustAt.getUTCDate();
   if (exhaustDay < BUDGET_PACE_DAY) {
-    return `discovery search budget is on pace to run out around day ${Math.max(1, Math.round(exhaustDay))} of the month (${used} of ${limit} used by day ${day}; projected ${Math.round(projected)} for the month)`;
+    const projected = projectedScheduledMonthUse(used, limit, now);
+    return `discovery search budget is on pace to run out around day ${exhaustDay} of the month (${used} of ${limit} used by day ${day}; projected ${Math.round(projected)} for the month)`;
   }
   return null;
 }

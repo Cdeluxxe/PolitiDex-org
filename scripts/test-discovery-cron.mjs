@@ -4,8 +4,9 @@
 // (netlify/lib/campaign-site-discovery-cron.mjs + …-run.mjs) end to end, on
 // the real roster, with in-memory Blobs stores and a fake network:
 //
-//   · a run with budget left sends searches and stops at the 100 cap, or at
-//     what is left of the month when that is less;
+//   · a run with budget left sends searches and stops at the paced cap
+//     (remaining / remaining scheduled runs, never above 100), or at what is
+//     left of the month when that is less;
 //   · an exhausted month logs "budget exhausted, skipping" and makes no
 //     network call and no write;
 //   · a new UTC month starts at 0, so the next run spends again;
@@ -106,31 +107,45 @@ await t("the Nov 18 seed loads and pickBatch skips those people until the window
   assert.deepEqual(C.pickBatch(live, 10, { now: expired })(rows).map((r) => r.politician_id), [pids[1], "someone_never_searched"]);
 });
 
-await t("budget left: searches are sent and the run stops at the 100 cap", async () => {
+await t("budget left: searches are sent and the run stops at the paced cap", async () => {
   const budget = B.memoryBudgetStore(), results = B.memoryBudgetStore();
   await budget.setJSON(B.budgetKey("2026-12"), { used: 40 });
   const { out, lines, net } = await scheduled({ budget, results });
-  assert.match(lines[0], /2960 of 3000 searches left this month \(2026-12, UTC; 40 used\) · TAVILY_API_KEY present: yes · proceeding: yes — this run may send up to 100/);
+  // Dec 15 06:00 UTC, 2,960 left, 67 scheduled runs remain → floor(2960/67) = 44.
+  assert.match(lines[0], /2960 of 3000 searches left this month \(2026-12, UTC; 40 used\) · TAVILY_API_KEY present: yes · proceeding: yes — this run may send up to 44/);
   assert.equal(lines.filter((l) => /searches left this month/.test(l)).length, 1, "one opening line");
-  assert.equal(net.calls.tavily, 100);
-  assert.equal((await B.readBudget(budget, { month: "2026-12", limit: 3000 })).used, 140);
-  assert.match(out.run.searchStop, /per-run search cap reached \(100\)/);
+  assert.equal(net.calls.tavily, 44);
+  assert.equal((await B.readBudget(budget, { month: "2026-12", limit: 3000 })).used, 84);
+  assert.match(out.run.searchStop, /per-run search cap reached \(44\)/);
   const doc = await readResults(results);
   assert.equal(Object.keys(doc.attempted).length, out.run.considered.size - out.run.notSearched.size, "finished people are marked checked");
-  assert.ok(Object.keys(doc.attempted).length >= 100);
+  assert.ok(Object.keys(doc.attempted).length >= 44);
   assert.ok(out.run.notSearched.size > 0, "the rest are deferred, not marked");
   for (const pid of out.run.notSearched) assert.ok(!doc.attempted[pid]);
   assert.equal(doc.runs.length, 1);
 });
 
-await t("budget nearly used: the run stops at what is left of the month", async () => {
+await t("budget nearly used mid-month: the paced cap is 1, not the rest of the month", async () => {
   const budget = B.memoryBudgetStore(), results = B.memoryBudgetStore();
   await budget.setJSON(B.budgetKey("2026-12"), { used: 2993 });
   const { out, lines, net } = await scheduled({ budget, results });
+  assert.match(lines[0], /7 of 3000 searches left .* proceeding: yes — this run may send up to 1 search/);
+  assert.equal(net.calls.tavily, 1);
+  assert.equal((await B.readBudget(budget, { month: "2026-12", limit: 3000 })).used, 2994);
+  assert.match(out.run.searchStop, /per-run search cap reached \(1\)/);
+});
+
+await t("budget nearly used on the last tick: the run stops at what is left of the month", async () => {
+  const budget = B.memoryBudgetStore(), results = B.memoryBudgetStore();
+  await budget.setJSON(B.budgetKey("2026-12"), { used: 2993 });
+  const { out, lines, net } = await scheduled({ budget, results, now: () => new Date("2026-12-31T18:00:00Z") });
   assert.match(lines[0], /7 of 3000 searches left .* proceeding: yes — this run may send up to 7 search/);
   assert.equal(net.calls.tavily, 7);
   assert.equal((await B.readBudget(budget, { month: "2026-12", limit: 3000 })).used, 3000);
-  assert.match(out.run.searchStop, /monthly search budget reached \(3000 of 3000/);
+  // The last tick's paced cap equals what's left, so the run stops on the
+  // per-run cap after spending the month down to 0.
+  assert.match(out.run.searchStop, /per-run search cap reached \(7\)/);
+  assert.equal(out.run.budget.remaining, 0);
 });
 
 await t("budget exhausted: logs the skip, no network call, no write", async () => {
@@ -181,14 +196,15 @@ await t("month rollover: December used up, the first January run spends again", 
 await t("TAVILY_MONTHLY_BUDGET overrides the limit for the scheduled run", async () => {
   const budget = B.memoryBudgetStore(), results = B.memoryBudgetStore();
   await budget.setJSON(B.budgetKey("2026-12"), { used: 495 });
-  const { lines, net } = await scheduled({ budget, results, env: { ...ENV, TAVILY_MONTHLY_BUDGET: "500" } });
+  // Last tick of the month: the run may spend the remaining 5 of the 500 cap.
+  const { lines, net } = await scheduled({ budget, results, env: { ...ENV, TAVILY_MONTHLY_BUDGET: "500" }, now: () => new Date("2026-12-31T18:00:00Z") });
   assert.match(lines[0], /5 of 500 searches left/);
   assert.equal(net.calls.tavily, 5);
 });
 
 await t("later runs pick up deferred people; a successful search is never sent twice", async () => {
   const budget = B.memoryBudgetStore(), results = B.memoryBudgetStore(), cache = memCache();
-  const a = await scheduled({ budget, results, cache, batch: 30, env: { ...ENV, TAVILY_MONTHLY_BUDGET: "10" } });
+  const a = await scheduled({ budget, results, cache, batch: 30, env: { ...ENV, TAVILY_MONTHLY_BUDGET: "10" }, now: () => new Date("2026-12-31T18:00:00Z") });
   assert.equal(a.net.calls.tavily, 10);
   const firstQueries = new Set(a.net.calls.queries);
   // A new month, and the results document says those 10 were checked: the next
