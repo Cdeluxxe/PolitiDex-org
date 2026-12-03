@@ -7,7 +7,8 @@
 // TAVILY_API_KEY is present, and whether the run goes ahead. When the month is
 // used up it logs "budget exhausted, skipping" and stops; Tavily is not called.
 // Otherwise it starts the background run (discover-campaign-sites-run), which
-// may send up to 100 searches or what is left of the month, whichever is less.
+// may send up to 100 searches, or a paced share of what is left of the month
+// (remaining budget / remaining scheduled runs), whichever is less.
 // See netlify/lib/campaign-site-discovery-cron.mjs.
 import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";

@@ -25,7 +25,11 @@
 // scripts/discovery-search-budget.mjs prints, and can reset, a month's counter.
 // Used by the offline job and by the scheduled run
 // (netlify/functions/discover-campaign-sites-cron.mts → …-run.mts), which
-// share this one counter.
+// share this one counter. Scheduled runs also pace themselves: each one may
+// send only remaining-budget / remaining-runs-this-UTC-month searches (never
+// more than DEFAULT_MAX_SEARCHES_PER_RUN), so a month started too fast still
+// finishes inside TAVILY_MONTHLY_BUDGET. Manual / CLI runs keep their own
+// per-run cap but still reserve against the same hard monthly limit.
 //
 // Pure apart from the injected store: openBudget() takes any object with
 // getWithMetadata(key, { type: "json" }) and setJSON(key, value, opts)
@@ -72,6 +76,103 @@ export function perRunCap(argv = []) {
   const n = Number(argv[i + 1]);
   if (!Number.isInteger(n) || n < 0) throw new Error(`--max-searches needs a whole number ≥ 0 (got ${JSON.stringify(argv[i + 1])})`);
   return n;
+}
+
+/** Hours (UTC) the scheduled discovery cron fires (00:00, 06:00, 12:00, 18:00). */
+export const SCHEDULED_RUN_HOURS_UTC = Object.freeze([0, 6, 12, 18]);
+
+/**
+ * How many scheduled discovery ticks remain in this UTC month. A tick at or
+ * after `now` counts. When `includeThisRun` is true and `now` is not exactly
+ * a tick (a scheduled start that ran a little late), the current run is
+ * counted too, so a late start is not given the next run's share. After the
+ * last tick of the month, includeThisRun still returns 1 so a late last run
+ * can spend what is left (still capped).
+ */
+export function remainingScheduledRuns(now = new Date(), { includeThisRun = false, hours = SCHEDULED_RUN_HOURS_UTC } = {}) {
+  const t = now.getTime();
+  const y = now.getUTCFullYear();
+  const m = now.getUTCMonth();
+  const end = Date.UTC(y, m + 1, 1);
+  if (!(t < end)) return 0;
+  const hrs = Array.isArray(hours) && hours.length ? hours : SCHEDULED_RUN_HOURS_UTC;
+  let n = 0;
+  for (let day = now.getUTCDate(), last = new Date(end - 1).getUTCDate(); day <= last; day++) {
+    for (const h of hrs) {
+      if (Date.UTC(y, m, day, h) >= t) n++;
+    }
+  }
+  if (includeThisRun) {
+    const onExactTick = hrs.some((h) => Date.UTC(y, m, now.getUTCDate(), h) === t);
+    if (!onExactTick) n += 1;
+  }
+  return n;
+}
+
+/**
+ * Per-run search cap that spreads `remaining` evenly over the rest of this
+ * UTC month's scheduled runs. Never above `maxPerRun` or what's left. When
+ * fewer searches remain than runs, a run may send 1 until the hard monthly
+ * budget is gone.
+ */
+export function scheduledRunCap(remaining, now = new Date(), { includeThisRun = false, maxPerRun = DEFAULT_MAX_SEARCHES_PER_RUN } = {}) {
+  const left = Math.max(0, Math.trunc(Number(remaining) || 0));
+  if (left <= 0) return 0;
+  const cap = Math.max(0, Math.trunc(Number(maxPerRun) || 0));
+  if (cap <= 0) return 0;
+  const runs = remainingScheduledRuns(now, { includeThisRun, hours: SCHEDULED_RUN_HOURS_UTC });
+  if (runs <= 0) return 0;
+  return Math.min(cap, left, Math.max(1, Math.floor(left / runs)));
+}
+
+/**
+ * Month-end usage if only scheduled runs spend from here (manual runs can
+ * still take from the same hard monthly budget). A floor leftover stays unused.
+ */
+export function projectedScheduledMonthUse(used, limit, now = new Date()) {
+  const u = Math.max(0, Math.trunc(Number(used) || 0));
+  const lim = Math.max(0, Math.trunc(Number(limit) || 0));
+  const left = Math.max(0, lim - u);
+  const runs = remainingScheduledRuns(now);
+  if (runs <= 0) return u;
+  const per = scheduledRunCap(left, now);
+  return u + Math.min(left, per * runs);
+}
+
+/** The UTC instant of the `k`th remaining scheduled tick (1-based), or null. */
+export function nthScheduledTick(now, k, { hours = SCHEDULED_RUN_HOURS_UTC } = {}) {
+  const n = Math.trunc(Number(k));
+  if (!(n >= 1)) return null;
+  const t = now.getTime();
+  const y = now.getUTCFullYear();
+  const m = now.getUTCMonth();
+  const end = Date.UTC(y, m + 1, 1);
+  const hrs = Array.isArray(hours) && hours.length ? hours : SCHEDULED_RUN_HOURS_UTC;
+  let i = 0;
+  for (let day = now.getUTCDate(), last = new Date(end - 1).getUTCDate(); day <= last; day++) {
+    for (const h of hrs) {
+      const tick = Date.UTC(y, m, day, h);
+      if (tick >= t) {
+        i++;
+        if (i === n) return new Date(tick);
+      }
+    }
+  }
+  return null;
+}
+
+/**
+ * When scheduled pacing will spend the last remaining search before the
+ * month's last tick, the UTC Date of that tick; otherwise null (the month
+ * finishes with budget left, or nothing is left to spend).
+ */
+export function scheduledExhaustAt(remaining, now = new Date()) {
+  const left = Math.max(0, Math.trunc(Number(remaining) || 0));
+  const runs = remainingScheduledRuns(now);
+  // 1 per run until empty, only when there are fewer searches than runs.
+  // When remaining >= runs the share floors evenly and a leftover may sit unused.
+  if (left <= 0 || runs <= 0 || left >= runs) return null;
+  return nthScheduledTick(now, left);
 }
 
 const usedOf = (doc) => (Number.isFinite(Number(doc?.used)) ? Math.max(0, Math.trunc(Number(doc.used))) : 0);
