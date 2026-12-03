@@ -3068,3 +3068,183 @@
 @media (hover: none), (pointer: coarse) {
   .pdxwa-proof-go, .pdxwa-proof-ev { min-height: 1.9rem; padding: 0.24rem 0.65rem; }
 }
+
+/* ── STATED POSITIONS, FILED BY TOPIC ─────────────────────────────────────────
+   One button-headed group per core topic (word-action.js groupHtml): the topic,
+   a count, and the Support / Oppose / Mixed split in the same green / red / grey
+   chips the cards wear (.pdxwa-said-pat.is-*). Closed until opened. Mobile-first:
+   the header wraps onto a second line instead of narrowing, so nothing needs a
+   phone override. */
+.pdxwa-stated-list[hidden],
+.pdxwa-stated-row[hidden],
+.pdxwa-sg[hidden],
+.pdxwa-find[hidden],
+.pdxwa-topfind[hidden] { display: none; }
+.pdxwa-sg-vh {
+  position: absolute; width: 0.0625rem; height: 0.0625rem; margin: -0.0625rem; padding: 0; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.pdxwa-sg-tools { display: flex; justify-content: flex-end; margin: 0 0 0.3rem; }
+.pdxwa-sg-all {
+  background: none; border: 0; padding: 0.35rem 0.1rem; min-height: 2rem;
+  color: #9fdbff; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em; cursor: pointer;
+}
+.pdxwa-sg-all:hover { color: #fff; text-decoration: underline; }
+.pdxwa-sg-all:focus-visible,
+.pdxwa-sg-btn:focus-visible,
+.pdxwa-find-hit:focus-visible,
+.pdxwa-topfind-x:focus-visible { outline: 2px solid #f5c842; outline-offset: 2px; }
+.pdxwa-sg-list { display: grid; gap: 0.35rem; }
+.pdxwa-sg {
+  border: 1px solid rgba(159, 180, 212, 0.18);
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.025);
+}
+.pdxwa-sg[data-pdxwa-sg-open="1"] { border-color: rgba(159, 180, 212, 0.34); }
+.pdxwa-sg-h { margin: 0; font: inherit; }
+.pdxwa-sg-btn {
+  width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem;
+  min-height: 2.75rem; padding: 0.45rem 0.65rem; text-align: left;
+  background: none; border: 0; color: #dbe6f5; cursor: pointer; border-radius: 0.5rem;
+}
+.pdxwa-sg-btn:hover { background: rgba(159, 180, 212, 0.07); }
+.pdxwa-sg-name { flex: 1 1 auto; min-width: 0; font-size: 0.8rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.pdxwa-sg-count {
+  font-size: 0.68rem; font-weight: 700; color: #9fb4d4; white-space: nowrap;
+  padding: 0.05rem 0.4rem; border-radius: 999px; background: rgba(159, 180, 212, 0.14);
+}
+.pdxwa-sg-sum { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; }
+.pdxwa-sg-chip { font-size: 0.62rem; }
+.pdxwa-sg[data-pdxwa-sg-filtered] .pdxwa-sg-sum { display: none; }
+.pdxwa-sg-caret { margin-left: auto; color: #9fb4d4; transition: transform 0.15s ease; }
+.pdxwa-sg[data-pdxwa-sg-open="1"] .pdxwa-sg-caret { transform: rotate(180deg); }
+.pdxwa-sg .pdxwa-stated-list { padding: 0.1rem 0.5rem 0.5rem; gap: 0.5rem; }
+/* Roomier inner cards: the side chip, the issue name and the "See proof" /
+   "Evidence" controls sit on one wrapped line, so they get breathing room. */
+.pdxwa-stated-row { padding: 0.45rem 0.55rem; }
+.pdxwa-stated-row .pdx-stance-line { display: inline; line-height: 1.7; }
+.pdxwa-stated-row .pdx-stance-pos { margin-left: 0.15rem; }
+.pdxwa-stated-row .pdx-stance-note { margin-top: 0.3rem; }
+.pdxwa-stated-row .pdxwa-proof { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+.pdxwa-stated-row:focus { outline: none; }
+.pdxwa-stated-row:focus-visible { outline: 2px solid #f5c842; outline-offset: 1px; }
+.pdxwa-stated-row.pdxwa-flash { box-shadow: 0 0 0 2px #f5c842; transition: box-shadow 0.3s ease; }
+
+/* ── FIND A SPECIFIC STANCE ────────────────────────────────────────────────── */
+.pdxwa-find { margin: 0.5rem 0 0.6rem; }
+.pdxwa-find-lbl { display: block; font-size: 0.72rem; font-weight: 700; color: #cbd9ec; margin: 0 0 0.25rem; }
+.pdxwa-find-in {
+  width: 100%; box-sizing: border-box; min-height: 2.75rem; padding: 0.5rem 0.75rem;
+  font-size: 1rem; /* 16px: stops iOS zooming the page on focus */
+  color: #fff; background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(159, 180, 212, 0.4); border-radius: 0.6rem;
+}
+.pdxwa-find-in::placeholder { color: #8ea6c8; }
+.pdxwa-find-in:focus-visible { outline: 2px solid #f5c842; outline-offset: 1px; }
+.pdxwa-find-out:not([data-pdxwa-find-state]) { display: none; }
+.pdxwa-find-msg { margin: 0.35rem 0 0; font-size: 0.72rem; color: #cbd9ec; line-height: 1.4; }
+.pdxwa-find-hits { list-style: none; margin: 0.3rem 0 0; padding: 0; display: grid; gap: 0.3rem; }
+.pdxwa-find-hit {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  min-height: 2.5rem; padding: 0.35rem 0.6rem; text-align: left;
+  color: #dbe6f5; font-size: 0.78rem; font-weight: 600;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(159, 180, 212, 0.25);
+  border-radius: 0.5rem; cursor: pointer;
+}
+.pdxwa-find-hit:hover { background: rgba(159, 180, 212, 0.14); }
+.pdxwa-find-hit-name { min-width: 0; overflow-wrap: anywhere; }
+.pdxwa-find-more { font-size: 0.68rem; color: #9fb4d4; padding: 0 0.2rem; }
+.pdxwa-find-brief { margin-top: 0.7rem; }
+/* The header: a magnifier beside Share, and the bar it opens under the header. */
+.pdxwa-topfind-btn { color: #cbd5e1; }
+.pdxwa-topfind-btn[aria-expanded="true"] { color: #f5c842; border-color: rgba(245, 200, 66, 0.55); }
+.pdxwa-topfind {
+  position: relative; flex-shrink: 0; max-height: 55vh; overflow-y: auto;
+  padding: 0.5rem 3.4rem 0.6rem 1rem;
+  background: rgba(10, 22, 44, 0.96); border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.pdxwa-topfind .pdxwa-find { margin: 0; }
+#pdxwa-topfind .pdxwa-topfind-x {
+  position: absolute; top: 0.5rem; right: 0.6rem; width: 2.5rem; height: 2.75rem;
+  display: flex; align-items: center; justify-content: center;
+  color: #cbd5e1; background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.6rem; cursor: pointer;
+}
+.pdxwa-topfind-x:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
+@media (prefers-reduced-motion: reduce) {
+  .pdxwa-sg-caret, .pdxwa-stated-row.pdxwa-flash { transition: none; }
+}
+
+/* ── STATED ROWS: ONE LINE UNTIL TAPPED ───────────────────────────────────────
+   Inside a topic group each row is a single line — the issue and its side chip —
+   with a caret. The whole collapsed row is the button (.pdxwa-sr-toggle); the note,
+   the quote, "See proof" and the issue-file overlay appear when it is opened, and
+   the card then reads exactly as it did. */
+.pdxwa-stated-row .pdxwa-sr-toggle,
+.pdxwa-stated-row[data-pdxwa-stated-go] .pdxwa-sr-toggle {
+  position: absolute; z-index: 3; top: 0; right: 0; width: 2.75rem; height: 2.75rem;
+  display: flex; align-items: center; justify-content: center;
+  background: none; border: 0; padding: 0; color: #9fb4d4; cursor: pointer; border-radius: 0.25rem;
+}
+.pdxwa-stated-row { position: relative; }
+.pdxwa-sr-caret { transition: transform 0.15s ease; }
+.pdxwa-stated-row[data-pdxwa-sr-open="1"] .pdxwa-sr-caret { transform: rotate(180deg); }
+.pdxwa-stated-row .pdxwa-sr-toggle:focus-visible { outline: 2px solid #f5c842; outline-offset: -2px; }
+.pdxwa-stated-row[data-pdxwa-sr-open="1"] { padding-right: 2.6rem; }
+.pdxwa-stated-row[data-pdxwa-sr-open="0"],
+.pdxwa-stated-row[data-pdxwa-sr-open="0"][data-ic] {
+  display: flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 2.6rem 0.3rem 0.55rem;
+}
+.pdxwa-stated-row[data-pdxwa-sr-open="0"] .pdxwa-sr-toggle,
+.pdxwa-stated-row[data-pdxwa-sr-open="0"][data-pdxwa-stated-go] .pdxwa-sr-toggle {
+  inset: 0; width: 100%; height: 100%; justify-content: flex-end; padding-right: 0.9rem;
+}
+.pdxwa-stated-row[data-pdxwa-sr-open="0"] > :not(.pdxwa-sr-toggle):not(.pdx-stance-line) { display: none; }
+.pdxwa-stated-row[data-pdxwa-sr-open="0"] .pdx-stance-lb { display: none; }
+.pdxwa-stated-row[data-pdxwa-sr-open="0"] .pdxwa-stated-line { line-height: 1.5; }
+
+/* ── EVIDENCE FOR OPEN PLEDGES: ONE LINE EACH ─────────────────────────────────
+   Chip + the stance it backs on the first line, source and date on the second,
+   "Show evidence" at the right. The rail and wash take the stance colour (green
+   for Supports, red for Opposes — the colours of the stated-position cards the
+   item backs); the quote is behind the button. */
+.pdxwa-locker .pdxwa-pev,
+.pdxwa-locker .pdxwa-pev[data-ic] {
+  border-left: 3px solid rgba(159, 180, 212, 0.45);
+  padding: 0; margin: 0 0 0.4rem; border-radius: 0.25rem;
+  background: linear-gradient(90deg, rgba(159, 180, 212, 0.08), transparent 70%);
+}
+.pdxwa-locker .pdxwa-pev[data-pdx-stance-side="support"] {
+  border-left-color: #4ade80; background: linear-gradient(90deg, rgba(74, 222, 128, 0.14), transparent 70%);
+}
+.pdxwa-locker .pdxwa-pev[data-pdx-stance-side="oppose"] {
+  border-left-color: #f87171; background: linear-gradient(90deg, rgba(248, 113, 113, 0.14), transparent 70%);
+}
+.pdxwa-pev-btn {
+  width: 100%; display: grid; gap: 0.15rem; min-height: 2.75rem; padding: 0.4rem 0.6rem;
+  text-align: left; background: none; border: 0; color: #dbe6f5; cursor: pointer; border-radius: 0.25rem;
+}
+.pdxwa-pev-btn:hover { background: rgba(159, 180, 212, 0.07); }
+.pdxwa-pev-btn:focus-visible,
+.pdxwa-pev-jump:focus-visible { outline: 2px solid #f5c842; outline-offset: -2px; }
+.pdxwa-pev-top { display: flex; align-items: center; gap: 0.45rem; min-width: 0; }
+.pdxwa-pev-stance { min-width: 0; font-size: 0.8rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.pdxwa-pev-weak { font-size: 0.62rem; font-weight: 700; color: #f5c842; white-space: nowrap; }
+.pdxwa-pev-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; min-width: 0; }
+.pdxwa-pev-src { min-width: 0; font-size: 0.68rem; color: #9fb4d4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pdxwa-pev-more { flex: none; font-size: 0.68rem; font-weight: 700; color: #9fdbff; white-space: nowrap; }
+.pdxwa-pev-btn[aria-expanded="true"] .pdxwa-pev-caret { display: inline-block; transform: rotate(180deg); }
+.pdxwa-pev-body { padding: 0.1rem 0.7rem 0.6rem; }
+.pdxwa-pev-body[hidden] { display: none; }
+.pdxwa-pev-pledge { margin: 0 0 0.3rem; font-size: 0.72rem; line-height: 1.45; color: #cbd9ec; }
+.pdxwa-pev-quote { margin: 0 0 0.3rem; font-size: 0.74rem; line-height: 1.5; color: #dbe6f5; font-style: italic; overflow-wrap: break-word; }
+.pdxwa-pev-links { margin: 0 0 0.35rem; font-size: 0.7rem; color: #5f7da6; overflow-wrap: anywhere; }
+.pdxwa-pev-links a { color: #9fb4d4; }
+.pdxwa-pev-jump {
+  min-height: 2.5rem; padding: 0.3rem 0.7rem; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+  color: #cfe0fa; background: rgba(96, 165, 250, 0.08);
+  border: 1px solid rgba(159, 180, 212, 0.32); border-radius: 999px;
+}
+.pdxwa-pev-jump:hover { color: #fff; background: rgba(96, 165, 250, 0.18); }
+.pdxwa-stated-row .pdxwa-proof .pdxwa-proof-go,
+.pdxwa-stated-row .pdxwa-proof .pdxwa-proof-ev { min-height: 2.25rem; }

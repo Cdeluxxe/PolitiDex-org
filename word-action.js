@@ -4443,6 +4443,7 @@
         // so the reopen runs first and the selection is put back after it, in the
         // same tick, against whatever is actually mounted.
         var restoreSel = function () {
+          try { reapplyFind(); } catch (e7) {}
           try {
             if (wasBucket) selectBucket(liveBody, ocUid(pid), wasBucket);
             if (wasFlat) {
@@ -4473,6 +4474,8 @@
   // string; the arming happens on the next tick, once the string is in the DOM.
   function sectionHtml(pid, p) {
     var html = headlineHtml(pid, p);
+    // The header magnifier is mounted (or taken down) once this section is in the page.
+    try { setTimeout(function () { mountTopFind(pid); }, 0); } catch (e0) {}
     if (!html) return '';
     var m = /data-pdxwa="([^"]+)"/.exec(html);
     if (m) { try { setTimeout(function () { bind(m[1], pid, p); }, 0); } catch (e) {} }
@@ -4529,10 +4532,18 @@
             ' aria-label="' + esc('Open the issue file for ' + (issueLabelOf(se.key) || se.key)) + '"></a>'
         : '';
       var pl = treePlaceOf(place, se.key);
-      rows.push({ key: se.key, pipeline: !!(pipe || se.provenance === 'pipeline'), order: pl ? pl.rank : null, i: i,
+      var rowTopic = (pl && pl.topic) ? pl.topic : '';
+      rows.push({ key: se.key, side: se.side, topic: rowTopic, skin: pl ? pl.skin : null,
+        pipeline: !!(pipe || se.provenance === 'pipeline'), order: pl ? pl.rank : null, i: i,
         html: '<li class="pdxwa-stated-row" data-pdxwa-stated="' + esc(se.key) + '"' + (fileHref ? ' data-pdxwa-stated-go="1"' : '') +
           (pl && pl.topic ? ' data-pdxwa-stated-topic="' + esc(pl.topic) + '"' : '') +
-          lockerAttrs + storeAttrs(se) + (pl ? treeTintAttr(pl.skin) : issueTintAttr(se.key)) + '>' + fileLink + line +
+          ' data-pdxwa-stated-find="' + esc(findTextOf(se, rowTopic)) + '" tabindex="-1" data-pdxwa-sr-open="0"' +
+          lockerAttrs + storeAttrs(se) + (pl ? treeTintAttr(pl.skin) : issueTintAttr(se.key)) + '>' + fileLink +
+          // A row is one line until it is tapped: this button is the whole collapsed row
+          // and, once open, the corner caret. The card's wording is untouched below it.
+          '<button type="button" class="pdxwa-sr-toggle" data-pdxwa-sr-toggle="' + esc(se.key) + '" aria-expanded="false"' +
+            ' aria-label="' + esc('Show details: ' + (issueLabelOf(se.key) || se.key)) + '">' +
+            '<span class="pdxwa-sr-caret" aria-hidden="true">▾</span></button>' + line +
           proofControlsHtml(se.key, pid, issueLabelOf(se.key) || se.key, 'stated') +
           stanceEvidenceHtml(pid, se, se.key) + '</li>' });
     }
@@ -4639,15 +4650,413 @@
       (n === 1 ? ' is' : ' are') + ' waiting on a formal record, so ' + (n === 1 ? 'it is' : 'they are') +
       ' not in the score yet.</p>';
   }
+  // ── 🔎 FIND A SPECIFIC STANCE — ONE SEARCH, THREE PLACES ────────────────────
+  // The same field is printed in three places and they are ONE search: above the
+  // "See all N positions" button in the said-brief, in the head of the stated
+  // list, and — as a small magnifier in the sticky header, opening a one-line bar
+  // under it — at the very top of the profile. Typing in any of them fills the
+  // others, filters the topic groups below to the stances that match (a topic with
+  // no match is hidden, one with a match opens), lists the first few matches as
+  // buttons that jump straight to the card, and drives the "Find a topic" field of
+  // the topic tree too, so the tree narrows with it. Typing in the tree's own field
+  // is mirrored back the same way. Clearing the field puts every topic back the way
+  // the reader had it.
+  //
+  // WHAT IT READS. A stance's issue label, its key and the aliases the tree already
+  // keeps for it ("kyiv" → Ukraine), its topic's name and the first 300 characters
+  // of its own text. Every typed word has to appear in that text (the tree's own
+  // word rule, "&" read as "and"). Nothing is scraped, scored or fetched, and no
+  // stance is added, hidden for good or recounted: filtering sets the `hidden`
+  // attribute on rows already in the page.
+  var FIND_STANCE_LABEL = 'Find a specific stance';
+  var FIND_STANCE_HINT = 'Find a specific stance, e.g. child care';
+  var FIND_STANCE_NONE = 'No stated position matches';
+  var FIND_STANCE_MAX = 80;
+  var FIND_HITS_MAX = 6;
+  var _find = { q: '', pid: '' };
+  var _findBound = false;
+  function findNorm(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/[&+]/g, ' and ')
+      .replace(/[^a-z0-9À-ɏ]+/g, ' ')
+      .trim();
+  }
+  function findClean(q) { return String(q == null ? '' : q).slice(0, FIND_STANCE_MAX); }
+  function findWords(q) { var n = findNorm(q); return n ? n.split(' ') : []; }
+  function findHit(hay, words) {
+    hay = ' ' + String(hay || '') + ' ';
+    for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) === -1) return false;
+    return true;
+  }
+  // The text one stated position is found by. Written once, onto the row.
+  function findTextOf(se, topic) {
+    var T = window.PDXStanceTree, al = [];
+    try {
+      if (T && T.FIND_ALIASES && Object.prototype.hasOwnProperty.call(T.FIND_ALIASES, se.key)) al = T.FIND_ALIASES[se.key] || [];
+    } catch (e) { al = []; }
+    return findNorm([issueLabelOf(se.key), String(se.key).replace(/_/g, ' '), al.join(' '),
+      topicLabelOf(topic), String(se.text || '').slice(0, 300)].join(' '));
+  }
+  function findBarHtml(pid, where) {
+    var id = 'pdxwa-find-' + where + '-' + String(pid || '').replace(/[^A-Za-z0-9_-]/g, '');
+    var top = where === 'top';
+    return '<div class="pdxwa-find pdxwa-find-' + esc(where) + '" role="search" data-pdxwa-find-bar="' + esc(where) + '">' +
+      '<label class="pdxwa-find-lbl' + (top ? ' pdxwa-sg-vh' : '') + '" for="' + esc(id) + '">' +
+        '<span aria-hidden="true">🔎</span> ' + esc(FIND_STANCE_LABEL) + '</label>' +
+      '<input type="search" class="pdxwa-find-in" id="' + esc(id) + '" data-pdxwa-find="' + esc(where) + '"' +
+        ' placeholder="' + esc(FIND_STANCE_HINT) + '" maxlength="' + FIND_STANCE_MAX + '"' +
+        ' autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="' + esc(id) + '-out">' +
+      '<div class="pdxwa-find-out" id="' + esc(id) + '-out" data-pdxwa-find-out="1">' +
+        '<p class="pdxwa-find-msg" role="status" aria-live="polite"></p>' +
+        '<ul class="pdxwa-find-hits"></ul>' +
+      '</div>' +
+    '</div>';
+  }
+  function setGroupOpen(g, open) {
+    if (!g) return;
+    var btn = g.querySelector('[data-pdxwa-sg-toggle]');
+    var ul = g.querySelector('.pdxwa-stated-list');
+    g.setAttribute('data-pdxwa-sg-open', open ? '1' : '0');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (ul) { if (open) ul.removeAttribute('hidden'); else ul.setAttribute('hidden', ''); }
+  }
+  function setRowOpen(li, open) {
+    if (!li) return;
+    li.setAttribute('data-pdxwa-sr-open', open ? '1' : '0');
+    var b = li.querySelector('[data-pdxwa-sr-toggle]');
+    if (b) {
+      var key = li.getAttribute('data-pdxwa-stated') || '';
+      var nm = issueLabelOf(key) || key;
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.setAttribute('aria-label', (open ? 'Hide details: ' : 'Show details: ') + nm);
+    }
+  }
+  function groupOpen(g) { return !!g && g.getAttribute('data-pdxwa-sg-open') === '1'; }
+  function statedListEl() { return document.querySelector('[data-pdxwa-stated-list]'); }
+  function sideWord(side) { return side === 'support' ? 'Supports' : side === 'oppose' ? 'Opposes' : 'Mixed'; }
+  function hitHtml(li) {
+    var key = li.getAttribute('data-pdxwa-stated') || '';
+    var side = li.getAttribute('data-pdx-stance-side') || 'mixed';
+    var CS = window.PDXConsistency, chip = '';
+    try { if (CS && typeof CS.sideChipHtml === 'function') chip = CS.sideChipHtml(side, sideWord(side)); } catch (e) { chip = ''; }
+    if (!chip) chip = '<span class="pdxwa-said-pat is-' + esc(side) + '">' + esc(sideWord(side)) + '</span>';
+    return '<li><button type="button" class="pdxwa-find-hit" data-pdxwa-find-go="' + esc(key) + '">' +
+      '<span class="pdxwa-find-hit-name">' + esc(issueLabelOf(key) || key) + '</span>' + chip + '</button></li>';
+  }
+  function paintFindOut(q, matches, groupsHit) {
+    var outs = document.querySelectorAll('[data-pdxwa-find-out]');
+    var on = !!findWords(q).length;
+    for (var i = 0; i < outs.length; i++) {
+      var msg = outs[i].querySelector('.pdxwa-find-msg');
+      var ul = outs[i].querySelector('.pdxwa-find-hits');
+      if (!msg || !ul) continue;
+      if (!on) { msg.textContent = ''; ul.innerHTML = ''; outs[i].removeAttribute('data-pdxwa-find-state'); continue; }
+      var n = matches.length;
+      outs[i].setAttribute('data-pdxwa-find-state', n ? 'hits' : 'none');
+      msg.textContent = n
+        ? n + ' stance' + (n === 1 ? '' : 's') + ' match' + (n === 1 ? 'es' : '') + ' “' + q.trim() + '”' +
+          (groupsHit > 1 ? ' in ' + groupsHit + ' topics' : '')
+        : FIND_STANCE_NONE + ' “' + q.trim() + '”.';
+      var html = matches.slice(0, FIND_HITS_MAX).map(hitHtml).join('');
+      if (n > FIND_HITS_MAX) html += '<li class="pdxwa-find-more">+ ' + (n - FIND_HITS_MAX) + ' more, open in the list below</li>';
+      ul.innerHTML = html;
+    }
+  }
+  // The one filter. `src` is the input being typed in (left alone so the caret
+  // stays put); opts.noTree stops the echo when the tree is the one typed in.
+  function applyFind(q, src, opts) {
+    opts = opts || {};
+    q = findClean(q);
+    _find.q = q;
+    var words = findWords(q), on = words.length > 0;
+    var ins = document.querySelectorAll('input[data-pdxwa-find]');
+    for (var a = 0; a < ins.length; a++) if (ins[a] !== src && ins[a].value !== q) ins[a].value = q;
+    var matches = [], groupsHit = 0;
+    var list = statedListEl();
+    if (list) {
+      var groups = list.querySelectorAll('.pdxwa-sg');
+      var saved = list.getAttribute('data-pdxwa-find-on') === '1';
+      if (on && !saved) {
+        for (var s = 0; s < groups.length; s++) groups[s].setAttribute('data-pdxwa-sg-pre', groupOpen(groups[s]) ? '1' : '0');
+        list.setAttribute('data-pdxwa-find-on', '1');
+      }
+      var rows = list.querySelectorAll('.pdxwa-stated-row');
+      for (var r = 0; r < rows.length; r++) {
+        var m = !on || findHit(rows[r].getAttribute('data-pdxwa-stated-find'), words);
+        rows[r].hidden = !m;
+        if (on && m) matches.push(rows[r]);
+      }
+      for (var g = 0; g < groups.length; g++) {
+        var grp = groups[g];
+        var total = parseInt(grp.getAttribute('data-pdxwa-sg-n'), 10) || 0;
+        var shown = grp.querySelectorAll('.pdxwa-stated-row:not([hidden])').length;
+        var cnt = grp.querySelector('.pdxwa-sg-n');
+        if (on) {
+          grp.hidden = shown === 0;
+          grp.setAttribute('data-pdxwa-sg-filtered', '1');
+          if (cnt) cnt.textContent = shown + ' of ' + total;
+          if (shown) { setGroupOpen(grp, true); groupsHit++; }
+        } else {
+          grp.hidden = false;
+          grp.removeAttribute('data-pdxwa-sg-filtered');
+          if (cnt) cnt.textContent = String(total);
+          if (saved) setGroupOpen(grp, grp.getAttribute('data-pdxwa-sg-pre') === '1');
+          grp.removeAttribute('data-pdxwa-sg-pre');
+        }
+      }
+      if (!on) list.removeAttribute('data-pdxwa-find-on');
+      if (!groups.length && on) groupsHit = matches.length ? 1 : 0;
+      syncAllToggle(list);
+    }
+    paintFindOut(q, matches, groupsHit);
+    // The topic tree narrows with it, through its own field and its own rule.
+    if (!opts.noTree) {
+      try {
+        var ti = document.querySelector('input[data-pdxtree-find]');
+        if (ti && ti.value !== q && typeof Event === 'function') {
+          ti.value = q;
+          ti.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      } catch (e) {}
+    }
+    return matches.length;
+  }
+  function syncAllToggle(list) {
+    var btn = list && list.querySelector('[data-pdxwa-sg-all]');
+    if (!btn) return;
+    var gs = list.querySelectorAll('.pdxwa-sg:not([hidden])'), all = gs.length > 0;
+    for (var i = 0; i < gs.length; i++) if (!groupOpen(gs[i])) { all = false; break; }
+    btn.setAttribute('aria-pressed', all ? 'true' : 'false');
+    btn.textContent = all ? 'Collapse all topics' : 'Expand all topics';
+  }
+  function goToStance(key) {
+    var list = statedListEl();
+    if (!list || !key) return false;
+    var li = null, rows = list.querySelectorAll('.pdxwa-stated-row');
+    for (var i = 0; i < rows.length; i++) if (rows[i].getAttribute('data-pdxwa-stated') === key) { li = rows[i]; break; }
+    if (!li) return false;
+    li.hidden = false;
+    setRowOpen(li, true);
+    var g = li.closest ? li.closest('.pdxwa-sg') : null;
+    if (g) { g.hidden = false; setGroupOpen(g, true); syncAllToggle(list); }
+    try {
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      li.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    } catch (e) { try { li.scrollIntoView(); } catch (e2) {} }
+    try { li.focus({ preventScroll: true }); } catch (e3) {}
+    try {
+      li.classList.add('pdxwa-flash');
+      setTimeout(function () { li.classList.remove('pdxwa-flash'); }, 1800);
+    } catch (e4) {}
+    return true;
+  }
+  function goToFirstMatch() {
+    var list = statedListEl();
+    var li = list && list.querySelector('.pdxwa-stated-row:not([hidden])');
+    return li ? goToStance(li.getAttribute('data-pdxwa-stated')) : false;
+  }
+  // A repaint of the brief (the record warming) replaces its field with a blank
+  // one; this puts the reader's query back and hides the list-head field while a
+  // brief carries one, so there is never a second field right under the first.
+  function syncInlineBars() {
+    var brief = document.querySelector('[data-pdxwa-find-bar="brief"]');
+    var head = document.querySelector('[data-pdxwa-find-bar="list"]');
+    if (head) head.hidden = !!brief;
+  }
+  function reapplyFind() {
+    try {
+      syncInlineBars();
+      if (_find.q) applyFind(_find.q, null, { noTree: true });
+    } catch (e) {}
+  }
+  // The header's own control: a magnifier beside Share and Close, opening a bar
+  // directly under the sticky header. Mounted from sectionHtml once the list is
+  // in the page; removed again for a person with no stated positions.
+  function mountTopFind(pid) {
+    try {
+      var bar = document.getElementById('modal-top-bar');
+      if (!bar || !bar.parentNode || !pid) return;
+      var oldBtn = document.getElementById('pdxwa-topfind-btn');
+      var oldPanel = document.getElementById('pdxwa-topfind');
+      var list = statedListEl();
+      var live = !!(list && list.getAttribute('data-pdxwa-stated-pid') === pid);
+      if (_find.pid && _find.pid !== pid) _find.q = '';
+      _find.pid = pid;
+      if (!live || (oldPanel && oldPanel.getAttribute('data-pdxwa-pid') !== pid)) {
+        if (oldBtn && oldBtn.parentNode) oldBtn.parentNode.removeChild(oldBtn);
+        if (oldPanel && oldPanel.parentNode) oldPanel.parentNode.removeChild(oldPanel);
+        oldBtn = oldPanel = null;
+      }
+      if (!live) { reapplyFind(); return; }
+      if (!oldBtn) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'pdxwa-topfind-btn';
+        btn.className = 'pdxwa-topfind-btn pdx-modal-share-btn';
+        btn.setAttribute('aria-label', FIND_STANCE_LABEL);
+        btn.setAttribute('title', FIND_STANCE_LABEL);
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-controls', 'pdxwa-topfind');
+        btn.setAttribute('data-pdxwa-topfind-toggle', '1');
+        btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" ' +
+          'stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+        var share = document.getElementById('modal-share-btn');
+        if (share && share.parentNode) share.parentNode.insertBefore(btn, share);
+        else bar.appendChild(btn);
+      }
+      if (!oldPanel) {
+        var panel = document.createElement('div');
+        panel.id = 'pdxwa-topfind';
+        panel.className = 'pdxwa-topfind';
+        panel.setAttribute('data-pdxwa-pid', pid);
+        panel.hidden = true;
+        panel.innerHTML = findBarHtml(pid, 'top') +
+          '<button type="button" class="pdxwa-topfind-x" data-pdxwa-topfind-close="1" aria-label="Close search">' +
+          '<span aria-hidden="true">✕</span></button>';
+        bar.parentNode.insertBefore(panel, bar.nextSibling);
+      }
+      bindFindOnce();
+      reapplyFind();
+    } catch (e) {}
+  }
+  function setTopFind(open, focus) {
+    var panel = document.getElementById('pdxwa-topfind');
+    var btn = document.getElementById('pdxwa-topfind-btn');
+    if (!panel) return;
+    panel.hidden = !open;
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && focus) { var inp = panel.querySelector('input[data-pdxwa-find]'); if (inp) { try { inp.focus(); } catch (e) {} } }
+    if (!open && focus && btn) { try { btn.focus(); } catch (e2) {} }
+  }
+  function bindFindOnce() {
+    if (_findBound || typeof document === 'undefined' || !document.addEventListener) return;
+    _findBound = true;
+    document.addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t || !t.matches) return;
+      if (t.matches('input[data-pdxwa-find]')) { applyFind(t.value, t); return; }
+      // The tree's own field, typed in by a person (not our echo into it).
+      if (t.matches('input[data-pdxtree-find]') && e.isTrusted !== false) applyFind(t.value, null, { noTree: true });
+    });
+    document.addEventListener('keydown', function (e) {
+      var t = e.target;
+      if (!t || !t.matches || !t.matches('input[data-pdxwa-find]')) return;
+      if (e.key === 'Enter') { e.preventDefault(); goToFirstMatch(); }
+      else if (e.key === 'Escape' && t.closest && t.closest('#pdxwa-topfind')) { setTopFind(false, true); }
+    });
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target : null;
+      if (!el) return;
+      var sr = el.closest('[data-pdxwa-sr-toggle]');
+      if (sr) {
+        var rowEl = sr.closest('.pdxwa-stated-row');
+        setRowOpen(rowEl, !(rowEl && rowEl.getAttribute('data-pdxwa-sr-open') === '1'));
+        return;
+      }
+      var tg = el.closest('[data-pdxwa-sg-toggle]');
+      if (tg) {
+        var g = tg.closest('.pdxwa-sg');
+        setGroupOpen(g, !groupOpen(g));
+        syncAllToggle(statedListEl());
+        return;
+      }
+      var all = el.closest('[data-pdxwa-sg-all]');
+      if (all) {
+        var list = statedListEl();
+        var want = all.getAttribute('aria-pressed') !== 'true';
+        var gs = list ? list.querySelectorAll('.pdxwa-sg:not([hidden])') : [];
+        for (var i = 0; i < gs.length; i++) setGroupOpen(gs[i], want);
+        syncAllToggle(list);
+        return;
+      }
+      var go = el.closest('[data-pdxwa-find-go]');
+      if (go) { goToStance(go.getAttribute('data-pdxwa-find-go')); return; }
+      var tb = el.closest('[data-pdxwa-topfind-toggle]');
+      if (tb) { var p = document.getElementById('pdxwa-topfind'); setTopFind(!!(p && p.hidden), true); return; }
+      var cl = el.closest('[data-pdxwa-topfind-close]');
+      if (cl) { applyFind('', null); setTopFind(false, true); }
+    });
+  }
+  try { bindFindOnce(); } catch (e) {}
+
+  // ── ✒️ THE LIST, FILED BY TOPIC ────────────────────────────────────────────
+  // The long list is cut into the tree's own core topics (the taxonomy and the
+  // placement are PDXStanceTree's — nothing is mapped here). Each topic is one
+  // button-headed group, closed until a reader opens it, that says the topic, how
+  // many stances it holds and how they split (Support / Oppose / Mixed, the same
+  // green / red chips the cards wear). A closed list is a dozen short lines, so
+  // the topic tree below is no longer pushed a page and a half down. The rows
+  // inside are exactly the rows the flat list printed, in the same order.
+  // Display only: nothing is added, dropped or recounted.
+  function topicLabelOf(key) {
+    var T = window.PDXStanceTree;
+    try {
+      var ts = (T && typeof T.TOPICS === 'function') ? T.TOPICS() : [];
+      for (var i = 0; i < ts.length; i++) if (ts[i].key === key) return ts[i].label || key;
+    } catch (e) {}
+    return '';
+  }
+  function groupRows(rows) {
+    // Without the tree on the page there is no taxonomy to file by: one flat list.
+    if (!rows.length || !rows.some(function (r) { return r.topic; })) return null;
+    var T = window.PDXStanceTree, other = (T && T.OTHER && T.OTHER.key) || 'other';
+    var by = {}, order = [];
+    rows.forEach(function (r) {
+      var k = r.topic || other;
+      if (!by[k]) { by[k] = []; order.push(k); }
+      by[k].push(r);
+    });
+    return order.map(function (k) {
+      return { key: k, label: topicLabelOf(k) || (T && T.OTHER && T.OTHER.label) || 'Other', rows: by[k] };
+    });
+  }
+  function sideTally(rows) {
+    var t = { support: 0, oppose: 0, mixed: 0 };
+    rows.forEach(function (r) { if (r.side === 'support') t.support++; else if (r.side === 'oppose') t.oppose++; else t.mixed++; });
+    return t;
+  }
+  function sumChipsHtml(t) {
+    var CS = window.PDXConsistency;
+    function chip(side, n, word) {
+      if (!n) return '';
+      var txt = n + ' ' + word;
+      try { if (CS && typeof CS.sideChipHtml === 'function') return CS.sideChipHtml(side, txt, 'pdxwa-sg-chip'); } catch (e) {}
+      return '<span class="pdxwa-said-pat pdxwa-sg-chip is-' + side + '">' + esc(txt) + '</span>';
+    }
+    return chip('support', t.support, 'Support') + chip('oppose', t.oppose, 'Oppose') + chip('mixed', t.mixed, 'Mixed');
+  }
+  function groupHtml(pid, g) {
+    var id = 'pdxwa-sg-' + String(pid).replace(/[^A-Za-z0-9_-]/g, '') + '-' + String(g.key).replace(/[^A-Za-z0-9_-]/g, '');
+    var n = g.rows.length;
+    return '<div class="pdxwa-sg" data-pdxwa-sg="' + esc(g.key) + '" data-pdxwa-sg-n="' + n + '" data-pdxwa-sg-open="0">' +
+      '<h4 class="pdxwa-sg-h"><button type="button" class="pdxwa-sg-btn" data-pdxwa-sg-toggle="' + esc(g.key) + '"' +
+        ' aria-expanded="false" aria-controls="' + esc(id) + '">' +
+        '<span class="pdxwa-sg-name">' + esc(g.label) + '</span>' +
+        '<span class="pdxwa-sg-count" data-pdxwa-sg-count="' + n + '"><span class="pdxwa-sg-n">' + n + '</span>' +
+          '<span class="pdxwa-sg-vh"> stated position' + (n === 1 ? '' : 's') + '</span></span>' +
+        '<span class="pdxwa-sg-sum">' + sumChipsHtml(sideTally(g.rows)) + '</span>' +
+        '<span class="pdxwa-sg-caret" aria-hidden="true">▾</span>' +
+      '</button></h4>' +
+      '<ul class="pdxwa-stated-list" id="' + esc(id) + '" hidden>' + g.rows.map(function (r) { return r.html; }).join('') + '</ul>' +
+    '</div>';
+  }
   function statedListHtml(pid) {
     var rows = statedRows(pid);
     if (!rows.length) return '';
+    var groups = groupRows(rows);
+    var body = groups
+      ? '<div class="pdxwa-sg-tools"><button type="button" class="pdxwa-sg-all" data-pdxwa-sg-all="1" aria-pressed="false">' +
+          'Expand all topics</button></div>' +
+        '<div class="pdxwa-sg-list" data-pdxwa-sg-list="1">' + groups.map(function (g) { return groupHtml(pid, g); }).join('') + '</div>'
+      : '<ul class="pdxwa-stated-list">' + rows.map(function (r) { return r.html; }).join('') + '</ul>';
+    // The list-head field: hidden (syncInlineBars) while a brief above carries one.
+    var find = findBarHtml(pid, 'list');
     return '<div class="modal-section pdxwa-stated" data-pdxwa-stated-list="1" data-pdxwa-stated-pid="' + esc(pid) + '"' +
       ' data-pdxwa-stated-n="' + rows.length + '">' +
       '<div class="pdxwa-stated-h">' + esc(STATED_HEAD) + '</div>' +
       pendingLineHtml(pid, rows) +
       '<p class="pdxwa-stated-note">' + esc(STATED_NOTE) + '</p>' +
-      '<ul class="pdxwa-stated-list">' + rows.map(function (r) { return r.html; }).join('') + '</ul>' +
+      find + body +
     '</div>';
   }
 
@@ -7139,6 +7548,8 @@
           '<ul class="pdxwa-said-list">' +
             shown.map(function (x) { return saidRowHtml(x, pid); }).join('') +
           '</ul>' +
+          // Find a specific stance sits directly above the route out.
+          findBarHtml(pid, 'brief') +
           // The route out sits directly under the rows it extends.
           saidAllHtml(set.stated || set.cited) +
           (more
@@ -7608,6 +8019,16 @@
     SAID_NOTE: SAID_NOTE,
     saidRowSet: saidRowSet,
     statedListHtml: statedListHtml,
+    // Whether this person has a stated position on the issue (for a control that
+    // points at its card). Cheap: one store read, no markup.
+    statedHas: function (pid, key) {
+      try {
+        var CS = window.PDXConsistency;
+        var se = (CS && typeof CS.statedStance === 'function') ? CS.statedStance(pid, key) : null;
+        return !!(se && se.side);
+      } catch (e) { return false; }
+    },
+    findStance: applyFind,
     proofControlsHtml: proofControlsHtml,
     statedCount: statedCount,
     statedPending: statedPending,

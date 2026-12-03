@@ -384,7 +384,7 @@
       (st === 'weak' ? ' data-pdx-locker-strength="weak"' : '') +
       ' style="margin:0.25rem 0 0;font-size:0.74rem;line-height:1.45;color:#c9d6ea;">' +
       weakBadgeHtml(it) + '📂 ' +
-      (x.pos ? '<b style="color:#f5c842;">' + esc(x.pos) + ':</b> ' : '') +
+      (x.pos ? posChipHtml(x) + ' ' : '') +
       (x.excerpt ? '“' + esc(x.excerpt) + '”' : esc(x.headline)) + ' ' +
       '<a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" style="color:#9fb4d4;">— ' +
         esc(x.attribution) + ' ↗</a>' +
@@ -425,12 +425,27 @@
     var pl = it.pipeline || {};
     return {
       pos: POS[pl.position] || '',
+      side: pl.position || '',
       excerpt: pl.excerpt || '',
       attribution: (it.source && it.source.label) || pl.attribution || 'Source',
       date: it.date || '',
       url: (it.source && it.source.url) || '',
       headline: it.headline || ''
     };
+  }
+
+  // The position of an item as the green / red chip every stance list wears
+  // (Supports green, Opposes red, Mixed grey) — PDXConsistency.sideChipHtml, the
+  // one spelling. Falls back to the same markup where consistency.js is absent.
+  // '' when the item carries no position. Display only.
+  function posChipHtml(x) {
+    if (!x || !x.pos) return '';
+    var side = x.side === 'support' || x.side === 'oppose' ? x.side : 'mixed';
+    try {
+      var CS = window.PDXConsistency;
+      if (CS && typeof CS.sideChipHtml === 'function') return CS.sideChipHtml(side, x.pos);
+    } catch (e) {}
+    return '<span class="pdxwa-said-pat is-' + side + '">' + esc(x.pos) + '</span>';
   }
 
   // ── Where this conflicts ─────────────────────────────────────────────────
@@ -865,7 +880,90 @@
       return st ? ' data-ic="on" style="' + esc(st) + '"' : '';
     } catch (e) { return ''; }
   }
+  // ── 🤝 EVIDENCE FOR AN OPEN PLEDGE, ONE LINE EACH ─────────────────────────
+  // Each item used to print its whole quote in a paragraph under the heading, so
+  // three pledges' worth of evidence was a wall. It is now a one-line summary —
+  // the green / red Supports / Opposes chip, the stance it backs, the source and
+  // date — and the quote, the pledge it answers and the source link sit behind a
+  // "Show evidence" button (aria-expanded). The rail wears the stance colour, the
+  // same green / red the stated-position cards wear, and the body carries a
+  // "View this stance" jump to that stance's card. Display only: the same item,
+  // the same wording, nothing counted or dropped.
+  var _pevOpen = {};
+  function hashOf(str) {
+    var h = 5381;
+    str = String(str || '');
+    for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36);
+  }
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function shortDate(d) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || '').trim());
+    if (!m || !MON[Number(m[2]) - 1]) return String(d || '').trim();
+    return MON[Number(m[2]) - 1] + ' ' + Number(m[3]) + ', ' + m[1];
+  }
+  function stanceJumpHtml(pid, key) {
+    var yes = false;
+    try { var WA = window.PDXWordAction; yes = !!(WA && typeof WA.statedHas === 'function' && WA.statedHas(pid, key)); } catch (e) { yes = false; }
+    if (!yes) return '';
+    return '<button type="button" class="pdxwa-pev-jump" data-pdxwa-find-go="' + esc(key) + '"' +
+      ' aria-label="' + esc('View their stated position on ' + issueLabel(key)) + '">' +
+      'View this stance <span aria-hidden="true">↑</span></button>';
+  }
+  function pledgeEvHtml(pid, x) {
+    var it = x.item, y = partsOf(it), key = it.issueKey;
+    var id = 'pdxwa-pev-' + String(key).replace(/[^A-Za-z0-9_-]/g, '') + '-' + hashOf((it.source && it.source.url) + '|' + it.date + '|' + y.excerpt);
+    var open = !!_pevOpen[id];
+    var side = (y.side === 'support' || y.side === 'oppose') ? y.side : 'mixed';
+    var st = strengthOf(it);
+    var src = esc(y.attribution) + (y.date ? ' · ' + esc(shortDate(y.date)) : '');
+    var pledge = x.pledges.map(function (pr) { return pr.title; }).join(' · ');
+    return '<div class="pdxwa-line pdxwa-pev" data-pdxwa-locker-item="' + esc(key) + '"' +
+      tintAttr(key) + ' data-pdxwa-locker-pledge="' + esc(key) + '" data-pdx-stance-side="' + side + '"' +
+      (st === 'weak' ? ' data-pdx-locker-strength="weak"' : '') + '>' +
+      '<button type="button" class="pdxwa-pev-btn" data-pdxwa-pev-toggle="1" aria-expanded="' + (open ? 'true' : 'false') + '"' +
+        ' aria-controls="' + esc(id) + '">' +
+        '<span class="pdxwa-pev-top">' + (y.pos ? posChipHtml(y) : '') +
+          '<span class="pdxwa-pev-stance">' + esc(issueLabel(key)) + '</span>' +
+          (st === 'weak' ? '<span class="pdxwa-pev-weak" title="' + esc(WEAK_TITLE) + '">◔ ' + esc(WEAK_BADGE) + '</span>' : '') +
+        '</span>' +
+        '<span class="pdxwa-pev-meta"><span class="pdxwa-pev-src">' + src + '</span>' +
+          '<span class="pdxwa-pev-more"><span class="pdxwa-pev-more-t">' + (open ? 'Hide evidence' : 'Show evidence') + '</span>' +
+          ' <span class="pdxwa-pev-caret" aria-hidden="true">▾</span></span></span>' +
+      '</button>' +
+      '<div class="pdxwa-pev-body" id="' + esc(id) + '"' + (open ? '' : ' hidden') + '>' +
+        '<p class="pdxwa-pev-pledge"><b>Pledge:</b> ' + esc(pledge) + '</p>' +
+        '<p class="pdxwa-pev-quote">' + (y.excerpt ? '“' + esc(y.excerpt) + '”' : esc(y.headline)) + '</p>' +
+        '<p class="pdxwa-pev-links">' +
+          (/^https?:\/\//.test(y.url)
+            ? '<a href="' + esc(y.url) + '" target="_blank" rel="noopener noreferrer">' + esc(y.attribution) + ' ↗</a>'
+            : esc(y.attribution)) +
+          (y.date ? ' <span class="pdxwa-pev-date">· ' + esc(y.date) + '</span>' : '') +
+          reviewedHtml(it) +
+        '</p>' +
+        stanceJumpHtml(pid, key) +
+      '</div>' +
+    '</div>' +
+      conflictHtml(pid, it, 'p', 'margin:-0.25rem 0 0.45rem;' + CONFLICT_STYLE);
+  }
+  var _pevBound = false;
+  function bindPev() {
+    if (_pevBound || typeof document === 'undefined' || !document.addEventListener) return;
+    _pevBound = true;
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-pdxwa-pev-toggle]') : null;
+      if (!b) return;
+      var open = b.getAttribute('aria-expanded') !== 'true';
+      var body = document.getElementById(b.getAttribute('aria-controls') || '');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (body) { if (open) body.removeAttribute('hidden'); else body.setAttribute('hidden', ''); _pevOpen[body.id] = open ? 1 : 0; }
+      var t = b.querySelector('.pdxwa-pev-more-t');
+      if (t) t.textContent = open ? 'Hide evidence' : 'Show evidence';
+    });
+  }
+  try { bindPev(); } catch (e) {}
   function waLineHtml(pid, x) {
+    if (x.pledges && x.pledges.length && strengthOf(x.item) !== 'mention') return pledgeEvHtml(pid, x);
     var y = partsOf(x.item);
     var on = x.pledges
       ? 'Pledge: ' + x.pledges.map(function (pr) { return pr.title; }).join(' · ')
@@ -879,7 +977,7 @@
       weakBadgeHtml(x.item) +
       (mention
         ? '<b>' + esc(on) + ':</b> ' + mentionLeadHtml() + ' “' + esc(y.excerpt) + '” '
-        : '<b>' + esc(on) + (y.pos ? ' · ' + esc(y.pos) : '') + ':</b> ' +
+        : '<b>' + esc(on) + ':</b> ' + (y.pos ? posChipHtml(y) + ' ' : '') +
           (y.excerpt ? '“' + esc(y.excerpt) + '”' : esc(y.headline)) + ' ') +
       (/^https?:\/\//.test(y.url)
         ? '<a href="' + esc(y.url) + '" target="_blank" rel="noopener noreferrer" style="color:#9fb4d4;">' + esc(y.attribution) + ' ↗</a>'
