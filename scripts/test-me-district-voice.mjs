@@ -831,7 +831,7 @@ const VERIFIED_OPTS = { uid: "u_7", loc: { state: "Utah", city: "Layton", county
     // the Money group's label; /library#va-track-money is still reached from
     // the Voter Academy card.
     /^<a href="\/money" onclick="document\.getElementById\('mobileMenu'\)\.classList\.add\('hidden'\)" class="mnav-tile">💰 Follow the Money<\/a>$/,
-    /^<a href="\/money" title="Federal Spending Tracker — major government contracts by agency, company &amp; state" onclick="document\.getElementById\('mobileMenu'\)\.classList\.add\('hidden'\);if\(window\.PDXContracts&&window\.PDXContracts\.open\)\{event\.preventDefault\(\);window\.PDXContracts\.open\(\);\}" class="mnav-tile">🏢 Government Contracts &amp; Spending<\/a>$/,
+    /^<a href="\/money" title="Federal Spending Tracker — major government contracts by agency, company &amp; state" onclick="document\.getElementById\('mobileMenu'\)\.classList\.add\('hidden'\);if\(window\.PDXContracts&&window\.PDXContracts\.open\)\{event\.preventDefault\(\);window\.PDXContracts\.open\(\);\}" class="mnav-tile">🏢 Contracts &amp; Spending<\/a>$/,
     /^<a href="\/money#wealth-leaderboard" onclick="document\.getElementById\('mobileMenu'\)\.classList\.add\('hidden'\)" class="mnav-tile">📈 Wealth Leaderboard<\/a>$/,
     /^<a class="pdxdest" href="\/money" style="--pdxdest-c:#c9992f;"><span class="pdxdest-ico" aria-hidden="true">💰<\/span><span class="pdxdest-lb">Follow the Money<\/span><span class="pdxdest-sub">Who funds them<\/span><\/a>$/,
     /^· Dig Deeper · tools & references\s+→ \/money$/,

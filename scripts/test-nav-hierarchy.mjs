@@ -183,9 +183,9 @@ section('3 · the mobile drawer tells the same story, in the same order');
 
 const labels = [...DRAWER.matchAll(/<div class="mnav-group-label">([^<]+)<\/div>/g)].map(m => m[1].trim());
 ok(labels.length >= 2, `the drawer is grouped (${labels.length} headings)`);
-ok(/Two Doors/i.test(labels[0]),
-  `the drawer's FIRST heading names the two doors (got "${labels[0]}") — a phone reader meets the ` +
-  'same model as a desktop reader');
+ok(/^Start Here$/i.test(labels[0]),
+  `the drawer's FIRST heading is "Start Here" (got "${labels[0]}") — it used to read ` +
+  '"Start Here · Two Doors" over three tiles, which miscounted the group');
 
 /* The primary group: the same three, in the same order, ahead of everything else. */
 const g1From = DRAWER.indexOf(`<div class="mnav-group-label">${labels[0]}</div>`);
@@ -194,7 +194,7 @@ const G1 = DRAWER.slice(g1From, g1To);
 const g1Hrefs = [...G1.matchAll(/<a href="((?:#|\/)[\w/-]*)"/g)].map(m => m[1]).filter(h => h !== '/');
 eq(g1Hrefs.join(' → '), '/reps → #say-vs-do → /ballot',
   'the drawer\'s primary group is the same three rows in the same order as the bar');
-eq(labels.filter(l => /Two Doors/i.test(l)).length, 1, 'and there is only one primary group');
+eq(labels.filter(l => /^Start Here$/i.test(l)).length, 1, 'and there is only one primary group');
 
 /* The demoted views are in the drawer too, and below the primary group — the
    drawer has the vertical room the bar does not, so nesting there means ordering,
