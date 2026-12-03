@@ -12757,7 +12757,18 @@
 //   the shell moves once. Presentation and wiring to existing functions only: no
 //   new routes, keys or backend calls. CACHE_VERSION stays v628 for this PR.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v628';
+// v629 - NOTIFICATION BELL. The header bell and the menu's What Changed
+//   count now mean "new since you last looked." A first visit seeds
+//   last-seen to now and starts at a zero badge, instead of the 14-day
+//   backlog (which is how a new visitor saw 99). Tapping the bell opens
+//   the existing digest panel as a sheet, rather than scrolling to the
+//   hidden homepage section. Badge CSS fits two digits and "99+". The
+//   bell and the menu pill share the same count. index.html is a
+//   precached shell, so the shell moves. medex-page (#1334) took v628,
+//   so this takes v629. The precache list, the runtime rules and the
+//   fingerprinting are unchanged.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v629';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
