@@ -382,7 +382,7 @@ section("5 · one builder in the source");
   has(WA_SRC, "var sr = pre || scopedRead(pid, p);",
     "the owner takes a bare read() instead of the scopedRead() the section and the ring take");
 
-  const lid = span("function apparatusHtml(pid, p, r) {", 'return \'<div class="pdxwa-how">\'');
+  const lid = span("function apparatusHtml(pid, p, r, lead) {", 'return \'<div class="pdxwa-how">\'');
   has(lid, "var lidFig = figureOf(pid, r);", "the apparatus lid does not print the owner's object");
   has(lid, "(lidFig.fraction ? ' · ' + lidFig.fraction : '')",
     "the lid prints its clause ungated, so a set that cannot be said becomes \"0 of 0 tested\" on a " +
