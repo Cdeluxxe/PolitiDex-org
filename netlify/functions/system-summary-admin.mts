@@ -28,6 +28,8 @@ import { DISCOVERY_BUDGET_STORE, monthOf, monthlyLimit, readBudget } from "../li
 import { stancePromotionEnabled } from "../lib/stated-positions-core.mjs";
 import { buildSystemSummary, SYSTEM_SUMMARY_SNAPSHOT_KEY, recordSummarySnapshot } from "../lib/system-summary.mjs";
 import { RAW_INGEST_HEARTBEAT_KEY } from "../lib/raw-ingest-heartbeat.mjs";
+import { readYoutubeUnits, YOUTUBE_SEARCH_GUARD_UNITS } from "../lib/raw-ingest-video.mjs";
+import { switchedEnv } from "../lib/runtime-switches.mjs";
 
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -75,6 +77,9 @@ export type Deps = {
   discoveryBudget?: () => Promise<any>; snapshots?: () => Promise<any>; writeSnapshots?: (doc: any) => Promise<void>;
   heartbeat?: () => Promise<any>;
   promotionEnabled?: boolean;
+  // Engines dashboard switches: an env-like object (tests), else env var > /admin switch > default.
+  switchEnv?: Record<string, string | undefined>; switchStore?: any;
+  youtubeUnits?: () => Promise<any>;
 };
 
 export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
@@ -86,7 +91,8 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
     try { return await fn(); } catch (e: any) { notes.push(`${label} unavailable — ${e?.message || e}`); return null; }
   };
   const rotation = () => deps.rotationStore ?? getStore(ROTATION_STORE_NAME);
-  const [baseline, ledger, sugg, crec, stances, formalPids, floorTotals, discoveryBudget, snapshots, heartbeat] = await Promise.all([
+  const env: any = deps.switchEnv ?? await switchedEnv({ ...(deps.switchStore !== undefined ? { store: deps.switchStore } : {}), log: (l: string) => notes.push(l) });
+  const [baseline, ledger, sugg, crec, stances, formalPids, floorTotals, discoveryBudget, snapshots, heartbeat, youtubeUnits] = await Promise.all([
     safe("Locker baseline counts", () => readJson(rotation(), BASELINE_CACHE_KEY)),
     safe("campaign-pages ledger", () => readJson(rotation(), CAMPAIGN_PAGES_LEDGER_KEY)),
     safe("raw-ingest run summaries", () => readJson(deps.suggestionsStore ?? getStore(SUGGESTIONS_STORE_NAME), SUGGESTIONS_KEY)),
@@ -96,16 +102,18 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
     safe("floor-remarks totals", deps.floorTotals ?? dbFloorTotals),
     safe("discovery search budget", () => deps.discoveryBudget
       ? deps.discoveryBudget()
-      : readBudget(deps.budgetStore ?? getStore(DISCOVERY_BUDGET_STORE), { month: monthOf(now), limit: monthlyLimit() })),
+      : readBudget(deps.budgetStore ?? getStore(DISCOVERY_BUDGET_STORE), { month: monthOf(now), limit: monthlyLimit(env) })),
     safe("system-summary snapshots", () => deps.snapshots ? deps.snapshots() : readJson(rotation(), SYSTEM_SUMMARY_SNAPSHOT_KEY)),
     safe("raw-ingest heartbeat", () => deps.heartbeat ? deps.heartbeat() : readJson(rotation(), RAW_INGEST_HEARTBEAT_KEY)),
+    safe("YouTube units today", () => deps.youtubeUnits ? deps.youtubeUnits() : readYoutubeUnits(rotation(), now)),
   ]);
-  const promotionEnabled = deps.promotionEnabled ?? stancePromotionEnabled();
+  const promotionEnabled = deps.promotionEnabled ?? stancePromotionEnabled(env);
   const cpRuns = sugg ? normaliseDoc(sugg).campaign_pages_runs : null;
   const body = buildSystemSummary({
     roster: deps.roster ?? (ROSTER as any[]), baseline, stances, formalPids, ledger, cpRuns,
     cpHealth: cpRuns ? campaignPagesHealth(cpRuns, { now }) : null, crec, floorTotals,
     snapshots, discoveryBudget, promotionEnabled, heartbeat, now, notes,
+    youtubeUnits, youtubeGuard: YOUTUBE_SEARCH_GUARD_UNITS,
   });
   // Best-effort admin metadata only: a coverage snapshot so the next load can
   // tell if Locker / stance politician counts have gone flat. Never writes

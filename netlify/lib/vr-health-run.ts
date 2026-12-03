@@ -50,6 +50,7 @@ import {
   type StoredExec,
   type StoredRollcall,
 } from "./vr-health.js";
+import { switchedEnv } from "./runtime-switches.mjs";
 
 export const CONGRESS_API_BASE = "https://api.congress.gov/v3";
 // exec-fr-cron's own cursor (read-only here).
@@ -337,7 +338,8 @@ export type HealthCheckDeps = {
 
 export async function checkHealth(deps: HealthCheckDeps) {
   const now = (deps.now || Date.now)();
-  const env = deps.env || process.env;
+  // EXEC_FR_DISABLED etc. may be set from the /admin engines switches (runtime-switches.mjs).
+  const env = deps.env || await switchedEnv({ log: () => {} });
   const get = async (s: JsonStore | null | undefined, key: string) => {
     if (!s) return null;
     try { return await s.get(key, { type: "json" }); } catch { return null; }

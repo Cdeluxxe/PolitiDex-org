@@ -36,7 +36,7 @@
 // versus the oldest snapshot still inside the last ~7 days (and at least
 // 24 h old). Null when there is no baseline yet.
 
-import { rawIngestStallWarnings } from "./raw-ingest-heartbeat.mjs";
+import { rawIngestStallWarnings, normaliseHeartbeat } from "./raw-ingest-heartbeat.mjs";
 
 export const DAY_MS = 24 * 3600_000;
 /** Rotation-store key for the admin coverage snapshot (handler write only). */
@@ -315,7 +315,7 @@ export function weeklyCoverageGrowth({ lockerPoliticians = null, stancePoliticia
 }
 
 /** The whole summary body. Pure. */
-export function buildSystemSummary({ roster = [], baseline = null, stances = null, formalPids = null, ledger = null, cpRuns = null, cpHealth = null, crec = null, floorTotals = null, snapshots = null, discoveryBudget = null, promotionEnabled = undefined, heartbeat = null, now = new Date(), notes = [] } = {}) {
+export function buildSystemSummary({ roster = [], baseline = null, stances = null, formalPids = null, ledger = null, cpRuns = null, cpHealth = null, crec = null, floorTotals = null, snapshots = null, discoveryBudget = null, promotionEnabled = undefined, heartbeat = null, youtubeUnits = null, youtubeGuard = null, now = new Date(), notes = [] } = {}) {
   const nowMs = now.getTime();
   const ids = [...new Set((roster || []).map((r) => r?.politician_id).filter(Boolean))];
   const rosterSet = new Set(ids);
@@ -361,6 +361,38 @@ export function buildSystemSummary({ roster = [], baseline = null, stances = nul
         snapshots, now,
       }),
     },
+    // Engines dashboard extras (display only): budget gauges, the raw-ingest
+    // heartbeat, the promotion switch and a daily coverage series.
+    budgets: budgetsSection(discoveryBudget, youtubeUnits, youtubeGuard),
+    raw_ingest: heartbeat && typeof heartbeat === "object" ? normaliseHeartbeat(heartbeat) : null,
+    promotion_enabled: promotionEnabled === undefined ? null : !!promotionEnabled,
+    history: dailyCoverageSeries(snapshots, now),
+    campaign_pages_runs: Array.isArray(cpRuns) ? cpRuns.slice(0, 12).map((x) => ({ at: x.at || null, result: x.result || null, pages_pulled: num(x.pages_pulled), locker_writes: num(x.locker_writes) })) : null,
     ...(notes.length ? { notes } : {}),
   };
+}
+
+/** Tavily month + YouTube day gauges. Null parts when unread. */
+export function budgetsSection(discovery, youtube, guard) {
+  const d = discovery && typeof discovery === "object" && num(discovery.limit) > 0
+    ? { month: discovery.month || null, limit: num(discovery.limit), used: Math.max(0, num(discovery.used)), remaining: discovery.remaining == null ? Math.max(0, num(discovery.limit) - num(discovery.used)) : Math.max(0, num(discovery.remaining)) }
+    : null;
+  const y = youtube && typeof youtube === "object" && num(guard) > 0
+    ? { day: youtube.day || null, units: Math.max(0, num(youtube.units)), guard: num(guard) }
+    : null;
+  return { discovery: d, youtube: y };
+}
+
+/** Last coverage sample of each UTC day over the last 7 days (oldest first), for sparklines. */
+export function dailyCoverageSeries(snapshots, now = new Date()) {
+  const nowMs = now.getTime();
+  const byDay = new Map();
+  for (const s of snapshotSamples(snapshots)) {
+    const t = Date.parse(s?.at || "");
+    if (!Number.isFinite(t) || nowMs - t > SNAPSHOT_MAX_AGE_MS || nowMs - t < -60_000) continue;
+    const day = new Date(t).toISOString().slice(0, 10);
+    const cur = byDay.get(day);
+    if (!cur || Date.parse(cur.at) < t) byDay.set(day, { day, at: s.at, locker_politicians: s.locker_politicians ?? null, stance_politicians: s.stance_politicians ?? null });
+  }
+  return [...byDay.values()].sort((a, b) => a.day.localeCompare(b.day));
 }

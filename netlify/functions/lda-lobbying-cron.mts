@@ -24,9 +24,12 @@ import type { Config } from "@netlify/functions";
 import namesFile from "../../db/person-lda-names.json" with { type: "json" };
 import { runLda, summaryLine } from "../lib/lda-core.mjs";
 import { ldaRepo } from "../lib/lda-db.js";
+import { switchedEnv } from "../lib/runtime-switches.mjs";
 
 export default async (): Promise<void> => {
-  if (process.env.LDA_LOBBYING_DISABLED === "1") {
+  // env var > /admin engines switch > default (runtime-switches.mjs); read once per run.
+  const swEnv = await switchedEnv();
+  if (swEnv.LDA_LOBBYING_DISABLED === "1") {
     console.log("lda-lobbying: disabled (LDA_LOBBYING_DISABLED=1) — no-op.");
     return;
   }

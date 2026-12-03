@@ -55,9 +55,12 @@ import { runIncrementalIngest } from "../lib/vr-ingest.js";
 import { reconcileAndRefresh } from "../lib/vr-reconcile.js";
 import { runCron, type CronDeps } from "../lib/vr-ingest-run.js";
 import { checkHealth, recordRun } from "../lib/vr-health-run.js";
+import { switchedEnv } from "../lib/runtime-switches.mjs";
 
 async function reconcile(): Promise<any> {
-  if (process.env.VR_RECONCILE_DISABLED === "1") return { skipped: "VR_RECONCILE_DISABLED=1" };
+  // env var > /admin engines switch > default (runtime-switches.mjs); read once per run.
+  const swEnv = await switchedEnv();
+  if (swEnv.VR_RECONCILE_DISABLED === "1") return { skipped: "VR_RECONCILE_DISABLED=1" };
   try {
     const r = await reconcileAndRefresh({ limit: Number(process.env.VR_RECONCILE_LIMIT || 200) });
     return { rollcalls: r.rollcalls, compared: r.compared, updated: r.updated, protectedByCorrection: r.protectedByCorrection, packsWritten: r.packsWritten, skipped: r.skipped, errors: r.errors.slice(0, 10) };

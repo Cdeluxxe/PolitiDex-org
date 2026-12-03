@@ -21,9 +21,12 @@ import { getStore } from "@netlify/blobs";
 import { runCrecFloor, summaryLine, STATE_STORE_NAME, STATE_KEY } from "../lib/crec-floor-core.mjs";
 import { crecFloorRepo } from "../lib/crec-floor-db.js";
 import { loadMemberMap } from "../lib/vr-ingest.js";
+import { switchedEnv } from "../lib/runtime-switches.mjs";
 
 export default async (): Promise<void> => {
-  if (process.env.CREC_FLOOR_DISABLED === "1") {
+  // env var > /admin engines switch > default (runtime-switches.mjs); read once per run.
+  const swEnv = await switchedEnv();
+  if (swEnv.CREC_FLOOR_DISABLED === "1") {
     console.log("crec-floor: disabled (CREC_FLOOR_DISABLED=1) — no-op.");
     return;
   }

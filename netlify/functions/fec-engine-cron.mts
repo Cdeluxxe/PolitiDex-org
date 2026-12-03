@@ -24,9 +24,12 @@ import type { Config } from "@netlify/functions";
 import idsFile from "../../db/person-fec-ids.json" with { type: "json" };
 import { runEngine, summaryLine } from "../lib/fec-engine-core.mjs";
 import { fecEngineRepo } from "../lib/fec-engine-db.js";
+import { switchedEnv } from "../lib/runtime-switches.mjs";
 
 export default async (): Promise<void> => {
-  if (process.env.FEC_ENGINE_DISABLED === "1") {
+  // env var > /admin engines switch > default (runtime-switches.mjs); read once per run.
+  const swEnv = await switchedEnv();
+  if (swEnv.FEC_ENGINE_DISABLED === "1") {
     console.log("fec-engine: disabled (FEC_ENGINE_DISABLED=1) — no-op.");
     return;
   }

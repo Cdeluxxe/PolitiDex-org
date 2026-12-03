@@ -14,9 +14,16 @@ import { getStore } from "@netlify/blobs";
 import { DISCOVERY_BUDGET_STORE } from "../lib/discovery-search-budget.mjs";
 import { RESULTS_STORE } from "../lib/campaign-site-discovery-run.mjs";
 import { checkBudget, issueTicket, SKIP_LINE } from "../lib/campaign-site-discovery-cron.mjs";
+import { switchedEnv } from "../lib/runtime-switches.mjs";
+
+export const DISCOVERY_PAUSE_SWITCH = "PDX_DISCOVERY_CRON_DISABLED";
 
 export default async (): Promise<void> => {
-  const check = await checkBudget(getStore({ name: DISCOVERY_BUDGET_STORE, consistency: "strong" }));
+  // env var > /admin engines switch > default (runtime-switches.mjs): the
+  // monthly budget (TAVILY_MONTHLY_BUDGET) and the scheduled-run pause.
+  const env = await switchedEnv();
+  if (env[DISCOVERY_PAUSE_SWITCH] === "1") { console.log(`campaign-site discovery (scheduled): paused from /admin (${DISCOVERY_PAUSE_SWITCH}) — skipping, Tavily not called`); return; }
+  const check = await checkBudget(getStore({ name: DISCOVERY_BUDGET_STORE, consistency: "strong" }), { env });
   console.log(check.line);
   if (!check.proceed) { if (check.exhausted) console.log(SKIP_LINE); return; }
   const results = getStore({ name: RESULTS_STORE, consistency: "strong" });

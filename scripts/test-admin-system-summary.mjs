@@ -621,7 +621,7 @@ await t('it loads on mount and Refresh updates the displayed numbers', async () 
   await new Promise((r) => setTimeout(r, 0));
   assert.equal(valueOf(els['sys-summary'].innerHTML, 'roster-total'), '10');
   assert.ok(calls.every((c) => c.auth === 'Bearer tok'));
-  assert.deepEqual([...new Set(calls.map((c) => c.url))].sort(), ['/api/admin/crec-floor', '/api/admin/system-summary', '/api/admin/vote-actions', '/api/admin/vr-health']);
+  assert.deepEqual([...new Set(calls.map((c) => c.url))].sort(), ['/api/admin/crec-floor', '/api/admin/engines', '/api/admin/system-summary', '/api/admin/vote-actions', '/api/admin/vr-health']);
   // New data on the server, then the button.
   const bigger = S.buildSystemSummary({ roster: [...roster, { politician_id: 'k' }, { politician_id: 'l' }], baseline, stances, formalPids, ledger, cpRuns, crec, now: NOW });
   responses.current[api.config.path] = bigger;

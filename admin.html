@@ -411,6 +411,20 @@
            /admin-system-summary.js from /api/admin/system-summary plus the
            existing /api/admin/vote-actions and /api/admin/vr-health routes.
            Display only. Loads when the tools mount; the button reloads it. -->
+      <!-- ── Engines dashboard ───────────────────────────────
+           One card per engine: light, plain-English status, what to do, last /
+           next run, today's numbers, budget gauges, and the engine's switches
+           right next to its light, plus Run now (safe jobs only), a 24-hour
+           "got it", and a What changed list with Undo. /admin-engines.js,
+           filled with the System summary's data plus /api/admin/engines. -->
+      <div id="engines-dashboard" class="bg-navy-800/80 border border-white/10 rounded-2xl p-3 md:p-6 mb-4" style="box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
+        <div class="flex items-center justify-between gap-3 flex-wrap mb-3">
+          <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-300">Engines</h4>
+          <span class="text-[11px] text-steel-500">Switches take effect on each engine's next run — no redeploy.</span>
+        </div>
+        <div id="engines-dash" class="text-sm text-steel-200 font-body">Loading…</div>
+        <script src="/admin-engines.js"></script>
+      </div>
       <div id="system-summary" class="bg-navy-800/80 border border-white/10 rounded-2xl p-4 md:p-6 mb-0" style="box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
         <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
           <div>

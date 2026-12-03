@@ -346,8 +346,9 @@ import {
   rosterSummary, baselineLine, isFilled, ROSTER, BASELINE_STRONG, BASELINE_WEAK,
   RAW_STORE_NAME, SOURCES, ROTATION_STORE_NAME, ROTATION_KEY, MAX_SOURCES_PER_RUN,
   MAX_POLITICIANS_PER_RUN, MAX_SOURCES_PER_POLITICIAN, RUN_BUDGET_MS, POOL_VERSION, rotationStateForPool, sourceTierOf,
-  RESOLUTION, hasAnyEvidence,
+  RESOLUTION, hasAnyEvidence, politiciansPerRunFromEnv, zeroEvidencePerRunFor, zeroEvidenceFirstFromEnv,
 } from "../lib/raw-ingest-core.mjs";
+import { switchedEnv } from "../lib/runtime-switches.mjs";
 import { resolutionLine } from "../lib/raw-ingest-resolve.mjs";
 import { gateForScoring, gateLine, MAX_SCORE_BODY_CHARS } from "../lib/raw-ingest-score-gate.mjs";
 import { runHighProfile, HIGH_PROFILE_TIMEOUT_MS, HIGH_PROFILE_MIN_TIMEOUT_MS } from "../lib/raw-ingest-high-profile.mjs";
@@ -356,7 +357,7 @@ import { SCORED_TOPICS } from "../lib/stance-score-core.mjs";
 import { maybeWriteLockerItem, loadReviewFlags, lockerBaselineCounts, cachedBaselineCounts, bumpBaselineCounts, LOCKER_STORE_NAME } from "../lib/evidence-locker-core.mjs";
 import { appendRunSuggestions, SUGGESTIONS_STORE_NAME } from "../lib/raw-ingest-suggestions.mjs";
 import { writeRawIngestHeartbeat, heartbeatOutcome } from "../lib/raw-ingest-heartbeat.mjs";
-import { lockerEntriesFor, syncPolitician, promotableWrite } from "../lib/stated-positions-core.mjs";
+import { lockerEntriesFor, syncPolitician, promotableWrite, stancePromotionEnabled } from "../lib/stated-positions-core.mjs";
 import {
   readFreshState, saveFreshState, saveSeenLedger, harvestLinks, mergeFrontier, markSeen, addFreshSources, targetTopic,
   isHarvestable, sharedHosts, normUrl, normaliseFreshState, FRESH_PER_POLITICIAN,
@@ -504,9 +505,15 @@ export async function run(deps: {
   seenCheckpointMs?: number;
   // The discovery job's results store (campaign-pages list, read each run).
   discoveryStore?: any;
+  // Engines dashboard switches for this run (runtime-switches.mjs), resolved
+  // by the scheduled entry point. Omitted → the load-time constants (the
+  // earlier behaviour). `promotionEnabled` undefined → syncPolitician's default.
+  switches?: { maxPoliticians?: number; zeroEvidenceFirst?: boolean; promotionEnabled?: boolean };
 }) {
   const log = deps.log ?? ((l: string) => console.log(l));
   const startedAt = Date.now();
+  const sw = deps.switches ?? {};
+  const maxPoliticians: number = sw.maxPoliticians ?? MAX_POLITICIANS_PER_RUN;
   const scope = deps.scope === undefined ? null : scopeIds(deps.scope);
   const rotationKey = scopedRotationKey(ROTATION_KEY, scope);
   let sources = filterToScope(scope, deps.sources ?? SOURCES);
@@ -643,7 +650,7 @@ export async function run(deps: {
       } catch (e: any) { log(`campaign-pages: selection failed — ${e?.message || e}; no slots reserved this run`); }
     }
     const planMax = Math.max(1, max - (videoLane?.reserved || 0) - cpReserved);
-    plan = planRun(state, { roster, max: planMax, counts, maxPoliticians: MAX_POLITICIANS_PER_RUN, perPolitician: MAX_SOURCES_PER_POLITICIAN, wordGaps, ...(ro.priorityPerRun !== undefined ? { priorityPerRun: ro.priorityPerRun } : {}), ...(ro.zeroEvidencePerRun !== undefined ? { zeroEvidencePerRun: ro.zeroEvidencePerRun } : {}) });
+    plan = planRun(state, { roster, max: planMax, counts, maxPoliticians, perPolitician: MAX_SOURCES_PER_POLITICIAN, wordGaps, ...(ro.priorityPerRun !== undefined ? { priorityPerRun: ro.priorityPerRun } : {}), ...(ro.zeroEvidencePerRun !== undefined ? { zeroEvidencePerRun: ro.zeroEvidencePerRun } : (sw.maxPoliticians !== undefined || sw.zeroEvidenceFirst !== undefined) ? { zeroEvidencePerRun: (sw.zeroEvidenceFirst ?? true) ? zeroEvidencePerRunFor(maxPoliticians) : 0 } : {}) });
     const rs = rosterSummary(roster, counts);
     const tierOf = new Map(roster.map((r: any) => [r.politician_id, r.tier]));
     log(`raw-ingest: roster — ${rs.size} politician(s) (${Object.entries(rs.tiers).map(([t, n]) => `tier ${t}: ${n}`).join(", ")}) · ${rs.reached.length} politician + issue pair(s) filled`);
@@ -652,7 +659,7 @@ export async function run(deps: {
     const dep = new Set(plan.deprioritised);
     const who = plan.politicians.map((p: string) => `${p} (t${tierOf.get(p)}${dep.has(p) ? ", deprioritised: every issue filled" : ""})`);
     const skip = plan.skipped.length ? ` · not chased (filled): ${plan.skipped.map((x: any) => `${x.politician_id}|${x.topic}`).join(", ")}` : "";
-    console.log(`raw-ingest: run plan — cycle ${plan.cycle} · planner: ${MAX_POLITICIANS_PER_RUN} politician cap · ${plan.politicians.length} politician(s): ${who.join(", ")} · ${plan.sources.length} page(s) + ${plan.patterns.length} official pattern(s) (source cap ${max}) · ${plan.remaining_in_cycle.length} left this cycle${skip}`);
+    console.log(`raw-ingest: run plan — cycle ${plan.cycle} · planner: ${maxPoliticians} politician cap · ${plan.politicians.length} politician(s): ${who.join(", ")} · ${plan.sources.length} page(s) + ${plan.patterns.length} official pattern(s) (source cap ${max}) · ${plan.remaining_in_cycle.length} left this cycle${skip}`);
     if (plan.zero_evidence?.picked?.length) log(`raw-ingest: zero-evidence lane — ${plan.zero_evidence.planned.length} of ${plan.politicians.length} politician(s) this run had a source but no Locker evidence: ${plan.zero_evidence.planned.join(", ")}`);
     if (plan.priority?.pids?.length) log(`raw-ingest: priority newsrooms — ${plan.priority.pids.length} member(s) with no evidence yet · this run: ${plan.priority.planned.length ? plan.priority.planned.join(", ") : "none"} · ${plan.priority.remaining_in_lap.length} left this lap`);
     // Hosts that failed at host level earlier this cycle: their pages, patterns
@@ -1120,7 +1127,7 @@ export async function run(deps: {
       let entries: any[] = [];
       try { entries = await lockerEntriesFor(deps.lockerStore, pid, flags); }
       catch (e: any) { log(`stated-positions: ERROR ${pid} — Locker unreadable (${e?.message || e})`); continue; }
-      const r = await syncPolitician(pid, entries, { db: deps.statedDb, log, now: deps.now });
+      const r = await syncPolitician(pid, entries, { db: deps.statedDb, log, now: deps.now, ...(sw.promotionEnabled !== undefined ? { promotionEnabled: sw.promotionEnabled } : {}) });
       if (r.upserts.length || r.withdraw.length) moved.push({ politician_id: pid, promoted: r.upserts.map((u: any) => ({ issue_key: u.issueKey, stance: u.stance, strength: u.strength })), withdrawn: r.withdraw, ...(r.held?.length ? { held: r.held } : {}) });
     }
     report.stated_positions = { checked, deferred, moved, priority: [...priority] };
@@ -1153,8 +1160,8 @@ export async function run(deps: {
   report.duration_ms = durationMs;
   report.budget_ms = RUN_BUDGET_MS;
   log(durationMs > RUN_BUDGET_MS
-    ? `raw-ingest: SLOW RUN — ${durationMs}ms (budget ${RUN_BUDGET_MS}ms, ${report.results.length} source(s), planner: ${MAX_POLITICIANS_PER_RUN} politician cap) · consider PDX_RAW_INGEST_MAX_POLITICIANS=8 (or 5–6)`
-    : `raw-ingest: run duration — ${durationMs}ms (budget ${RUN_BUDGET_MS}ms, ${report.results.length} source(s), planner: ${MAX_POLITICIANS_PER_RUN} politician cap)`);
+    ? `raw-ingest: SLOW RUN — ${durationMs}ms (budget ${RUN_BUDGET_MS}ms, ${report.results.length} source(s), planner: ${maxPoliticians} politician cap) · consider PDX_RAW_INGEST_MAX_POLITICIANS=8 (or 5–6)`
+    : `raw-ingest: run duration — ${durationMs}ms (budget ${RUN_BUDGET_MS}ms, ${report.results.length} source(s), planner: ${maxPoliticians} politician cap)`);
   const okCount = report.results.filter((r: any) => r.ok).length;
   // 200 all sources stored · 207 some failed (the rest still stored) · 502 none stored
   const status = report.ok ? 200 : okCount > 0 ? 207 : 502;
@@ -1197,6 +1204,17 @@ export async function scheduled(deps: { run?: typeof run; suggestionsStore?: any
   const statedDb = rest.statedDb !== undefined || injected ? rest.statedDb : await productionStatedDb(log);
   // Word vs Action gap loader (pull-order preference), production only.
   const wordGaps = rest.wordGaps !== undefined || injected ? rest.wordGaps : productionWordGaps(log);
+  // Engines dashboard switches (/admin): env var > admin blob > default, read
+  // once for this run. Production, or a test that injects `switchStore`.
+  let switchOpts: any = {};
+  let videoPaused = false;
+  if (rest.switchStore !== undefined || !injected) {
+    const env = await switchedEnv({ env: rest.switchEnv ?? process.env, ...(rest.switchStore !== undefined ? { store: rest.switchStore } : {}), log });
+    switchOpts = { switches: { maxPoliticians: politiciansPerRunFromEnv(env), zeroEvidenceFirst: zeroEvidenceFirstFromEnv(env), promotionEnabled: stancePromotionEnabled(env) } };
+    videoPaused = env.PDX_VIDEO_DISCOVERY_DISABLED === "1";
+    if (videoPaused) log("raw-ingest: video discovery is paused from /admin (PDX_VIDEO_DISCOVERY_DISABLED) — no video / YouTube search this run");
+  }
+  delete (rest as any).switchStore; delete (rest as any).switchEnv;
   const res = await runFn({
     fetch: globalThis.fetch,
     discover: true,
@@ -1218,6 +1236,8 @@ export async function scheduled(deps: { run?: typeof run; suggestionsStore?: any
     // The allow-list (raw-ingest-scope.mjs). Defaults to [] (whole roster);
     // ids there narrow the run again.
     scope: INGEST_ALLOW_LIST,
+    ...switchOpts,
+    ...(videoPaused ? { videoSpeech: false } : {}),
     ...(injected ? {} : productionStores()),
     ...(statedDb ? { statedDb } : {}),
     ...(wordGaps ? { wordGaps } : {}),

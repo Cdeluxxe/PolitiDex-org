@@ -32,13 +32,16 @@ import { loadMemberMap } from "../lib/vr-ingest.js";
 import { refreshBillPagesIndex } from "../lib/bill-pages-index.js";
 import { groupOf } from "../../scripts/bill-record-core.mjs";
 import billDocsFile from "../../db/bill-docs.json" with { type: "json" };
+import { switchedEnv } from "../lib/runtime-switches.mjs";
 
 // Bills the build-time snapshot already gives a page: "<sitting>|<number>".
 const SNAPSHOT_PAGES = new Set(Object.keys((billDocsFile as any).docs || {}));
 
 export default async (): Promise<void> => {
   const startedAt = Date.now();
-  if (process.env.VOTE_ACTIONS_DISABLED === "1") {
+  // env var > /admin engines switch > default (runtime-switches.mjs); read once per run.
+  const swEnv = await switchedEnv();
+  if (swEnv.VOTE_ACTIONS_DISABLED === "1") {
     console.log("vote-actions: disabled (VOTE_ACTIONS_DISABLED=1) — no-op.");
     return;
   }
