@@ -20001,3 +20001,24 @@ button, [role="button"], a, .btn, summary, label[for] { touch-action: manipulati
 @media (min-width: 640px) {
   #pdx-topnav .pdx-brand-logo img { width: auto; height: 2.75rem; margin: -0.375rem 0; }
 }
+
+/* ── PROFILE TRIM, PART 1: ONE SWIPE ROW OF JUMP CHIPS ON A PHONE ────────────
+   The letterhead's jump chips (By topic, Evidence, Record, Positions, Flashpoints,
+   Votes, …) used to wrap to four or five rows, and the Biography "In this file"
+   outline repeated the same doors a second time. On a phone the chips are now ONE
+   row you swipe sideways (same pills, same targets, same counts, same live
+   repaint), the money chip and the bills button keep their own line, and the
+   outline row steps aside — it is still the sticky list on desktop. */
+@media (max-width: 1023px) {
+  #pdx-file-outline.pdxol { display: none !important; }
+}
+@media (max-width: 767px) {
+  .profile-hero-id > .pdx-pnav .pdx-pnav-track,
+  .profile-hero-id > .pdx-pnav > .pdx-pnav-track {
+    flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; gap: 0.4rem;
+    scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; padding-bottom: 2px;
+  }
+  .profile-hero-id > .pdx-pnav .pdx-pnav-track::-webkit-scrollbar { display: none; }
+  .profile-hero-id > .pdx-pnav .pdx-pnav-track > .pdx-pnav-pill { flex: 0 0 auto; scroll-snap-align: start; }
+}
