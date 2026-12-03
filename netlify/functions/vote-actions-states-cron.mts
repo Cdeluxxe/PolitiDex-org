@@ -26,7 +26,7 @@ import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { voteActionsRepo } from "../lib/vote-actions-db.js";
 import {
-  runStatesLane, STATES_STORE_NAME, STATES_DOC_KEY, RAW_STATE_VOTES_STORE_NAME, statesFromEnv, dailyLimitFromEnv, lanePids,
+  runStatesLane, STATES_STORE_NAME, STATES_DOC_KEY, RAW_STATE_VOTES_STORE_NAME, statesFromEnv, dailyLimitFromEnv, lanePids, dayKey,
 } from "../lib/vote-actions-states.js";
 import { recordEngineHeartbeat, openHeartbeatStore } from "../lib/engine-heartbeat.mjs";
 import { switchedEnv } from "../lib/runtime-switches.mjs";
@@ -79,7 +79,9 @@ export default async (): Promise<void> => {
     work: !!summary && summary.rolls > 0,
     counts: {
       requests: summary?.requests ?? 0, rolls: summary?.rolls ?? 0, rows: summary?.rows ?? 0, inserted: summary?.inserted ?? 0,
-      mapped_rows: summary?.mapped_rows ?? 0, budget_used: doc?.budget?.used ?? 0,
+      // Requests spent TODAY (UTC day, when Open States resets): a ledger still
+      // on yesterday's date means none spent today yet.
+      mapped_rows: summary?.mapped_rows ?? 0, budget_used: doc && doc.budget?.day === dayKey(new Date()) ? doc.budget.used : 0,
       budget_limit: dailyLimitFromEnv(env.PDX_STATE_VOTES_DAILY_REQUESTS),
       states_visited: doc ? Object.keys(doc.states).length : 0, legislators_found: doc ? lanePids(doc).length : 0,
       no_key: noKey ? 1 : 0,

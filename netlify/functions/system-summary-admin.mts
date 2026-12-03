@@ -133,16 +133,19 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
     if (deps.engineJobs) return deps.engineJobs();
     const hb = (job: string) => readJson(rotation(), heartbeatKey(job)).catch(() => null);
     const part = async <T>(fn: () => Promise<T>) => { try { return await fn(); } catch { return null; } };
-    const [fec, ptrDb, ldaDb, ptrHb, ldaHb, billHb, billState] = await Promise.all([
+    const [fec, ptrDb, ldaDb, ptrHb, ldaHb, billHb, billState, stateVotesHb] = await Promise.all([
       part(dbFecRuns), part(() => dbPersonStats("pdx_ptr_trades")), part(() => dbPersonStats("pdx_lda_lobbying")),
       hb("ptr-trades"), hb("lda-lobbying"), hb("bill-provisions"),
       part(() => readJson(getStore(PROVISIONS_STORE_NAME), PROVISIONS_STATE_KEY)),
+      hb("state-votes"),
     ]);
     return {
       fec,
       ptr: ptrDb || ptrHb ? { db: ptrDb, hb: ptrHb } : null,
       lda: ldaDb || ldaHb ? { db: ldaDb, hb: ldaHb } : null,
       bills: billHb || billState ? { hb: billHb, last_run: (billState as any)?.lastRun ?? null } : null,
+      // Whether the key is set — a boolean only; the key never leaves this function.
+      stateVotes: { hb: stateVotesHb, has_key: !!process.env.OPENSTATES_API_KEY },
     };
   });
   const promotionEnabled = deps.promotionEnabled ?? stancePromotionEnabled(env);
