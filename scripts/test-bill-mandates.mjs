@@ -134,7 +134,11 @@ if (BM) {
   ok(/Status as of [A-Z][a-z]{2} \d{1,2}, \d{4}/.test(h), "render: no as-of date");
   ok(/Latest action [A-Z][a-z]{2} \d{1,2}, \d{4}/.test(h), "render: no latest action date");
   ok(/pbm-grp--2">In the works</.test(h), "render: no In the works group");
-  ok(/href="https:\/\/www\.congress\.gov\/bill\/119th-congress\/senate-bill\/1498" target="_blank" rel="noopener"/.test(h), "render: a sibling without a page does not link to Congress.gov");
+  ok(h.includes('href="/b/119/S.%201498"'), "render: a sibling with a PolitiDex page does not link to it");
+  const ext = BM.html({ asOf: "2026-12-02", mandates: { "agenda-x": { title: "X", bills: [
+    { cit: "H.R. 1", congress: 119, relation: "direct", why: "w", title: "T", status: "law", latestDate: "2025-07-04", page: "/b/119/H.R.%201" },
+    { cit: "S. 2", congress: 119, relation: "direct", why: "w", title: "T", status: "committee", latestDate: "2026-01-02", url: "https://www.congress.gov/bill/119th-congress/senate-bill/2" }] } } }, { congress: 119, number: "H.R. 1" });
+  ok(/href="https:\/\/www\.congress\.gov\/bill\/119th-congress\/senate-bill\/2" target="_blank" rel="noopener"/.test(ext), "render: a sibling without a page does not link to Congress.gov");
   ok(!/Latest action\s*</.test(h), "render: an empty date");
   // a sibling that has a PolitiDex page links to it (H.R. 4 shares the Foreign Aid and Line-Item cards with no paged bill; use S. 240's card)
   let pagedSibling = false;
@@ -231,8 +235,12 @@ ok(/<script defer src="\/bill-mandates\.js"><\/script>/.test(BILL), "wiring: bil
 ok(/<script defer src="\/bill-cosponsors\.js"><\/script>/.test(BILL) && /<script defer src="\/bill-roll-calls\.js"><\/script>/.test(BILL), "wiring: the other bill sections lost their scripts");
 ok(!/bill-mandates/.test(R("bill-detail.js")), "wiring: the panel script was touched");
 ok(/\.pbm-reform/.test(BILL) && /overflow-wrap: anywhere/.test(BILL), "wiring: no phone-first styles");
-ok(R("sw.js").includes("const CACHE_VERSION = 'v637'"), "wiring: sw.js CACHE_VERSION is not v637");
-ok(/^\/\/ v637 - /m.test(R("sw.js")), "wiring: no v637 changelog entry in sw.js");
+{
+  const sw = R("sw.js");
+  const v = /const CACHE_VERSION = '(v\d+)'/.exec(sw);
+  ok(v && new RegExp(`^// ${v[1]} - `, "m").test(sw), "wiring: sw.js has no changelog entry for its CACHE_VERSION");
+  ok(/^\/\/ v637 - /m.test(sw), "wiring: no v637 changelog entry in sw.js");
+}
 
 if (failures.length) {
   console.error(`✗ bill mandates: ${passed} checks passed, ${failures.length} failed`);

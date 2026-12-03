@@ -39,8 +39,8 @@ export function congressGovUrl(cit, congress) {
 }
 const ord = (c) => c + 'th';
 
-const unx = (s) => String(s || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/\s+/g, ' ').trim();
-const tag = (xml, t) => { const m = new RegExp(`<${t}>([\\s\\S]*?)</${t}>`).exec(xml); return m ? unx(m[1]) : ''; };
+export const unx = (s) => String(s || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/\s+/g, ' ').trim();
+export const tag = (xml, t) => { const m = new RegExp(`<${t}>([\\s\\S]*?)</${t}>`).exec(xml); return m ? unx(m[1]) : ''; };
 
 // Status from the action history. Order matters: a law outranks everything.
 export function statusFrom(xml) {
@@ -60,7 +60,7 @@ export function statusFrom(xml) {
   return { status: 'introduced' };
 }
 
-function displayTitle(xml) {
+export function displayTitle(xml) {
   const items = [...xml.matchAll(/<item>\s*<titleType>([^<]*)<\/titleType>[\s\S]*?<title>([\s\S]*?)<\/title>/g)].map((m) => [m[1], unx(m[2])]);
   for (const pref of ['Display Title', 'Short Title(s) as Enacted', 'Short Title(s) as Passed', 'Short Title(s) as Reported', 'Short Title(s) as Introduced', 'Short Title']) {
     const hit = items.find(([t]) => t.startsWith(pref));

@@ -1,0 +1,168 @@
+#!/usr/bin/env node
+// Bill pages for the bills on the People's Mandate cards.
+//
+//   1  every mandate bill has a document in db/bill-docs.json: number, a real
+//      title, status, origin, key actions, a Congress.gov record page; none is
+//      mapped to an issue (nothing maps one); the five the Voting Record already
+//      holds are unchanged by this path
+//   2  the record file: db/mandate-bill-record.json reads exactly like
+//      db/bill-record.json where the two overlap, and every bill has a title,
+//      a sponsor and at least one key action
+//   3  BILLSTATUS → record: a nested-item fixture reads right (the actions block
+//      holds <item>s inside <item>s; withdrawn co-sponsors are dropped)
+//   4  the status on a page agrees with the status on the mandate card
+//   5  every page is listed: sitemap.xml, bill-pages.js, the eye's index and
+//      bill-official.json; and the cards and "Reforms this touches" link to them
+//   6  the real edge writes each page: /b/119/<number> answers 200 with the
+//      number, the title, the status and the record link, and no score
+//
+// No network. node scripts/test-mandate-bill-pages.mjs
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { apiShape, recordFromXml, mandateKeys, render } from "./fetch-mandate-bill-records.mjs";
+import { billDocs } from "./gen-bill-docs.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const R = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
+let passed = 0; const failures = [];
+const ok = (c, m) => { if (c) passed++; else failures.push(m); };
+const eq = (a, b, m) => ok(a === b, `${m} (got ${JSON.stringify(a)}, want ${JSON.stringify(b)})`);
+
+const SRC = JSON.parse(R("db/mandate-bills-source.json"));
+const MREC = JSON.parse(R("db/mandate-bill-record.json")).records;
+const BREC = JSON.parse(R("db/bill-record.json")).records;
+const DOCS = JSON.parse(R("db/bill-docs.json")).docs;
+const CARDS = JSON.parse(R("mandate-bills.json"));
+const keys = mandateKeys(SRC);
+const OLD = new Set(["119|H.R. 1", "119|H.R. 4", "119|H.R. 7008", "119|H.R. 7148", "119|S. 240"]);
+
+// ── 1 · documents ──────────────────────────────────────────────────────────
+ok(keys.length >= 70, `only ${keys.length} mandate bills`);
+for (const k of keys) {
+  const d = DOCS[k];
+  ok(d, `docs: ${k} has no bill document`);
+  if (!d) continue;
+  ok(d.t && d.t.length > 3 && !/^(roll\s*call|vote)\b/i.test(d.t), `docs: ${k} has no real title`);
+  ok(d.st && d.sl, `docs: ${k} has no status`);
+  ok(d.o && d.o.d && d.o.c, `docs: ${k} has no origin`);
+  ok(Array.isArray(d.h) && d.h.length >= 1 && d.h.every((x) => x.d && x.a), `docs: ${k} has no key actions`);
+  ok(/^https:\/\/www\.congress\.gov\/bill\/\d+th-congress\//.test(d.rs || ""), `docs: ${k} has no Congress.gov record page`);
+  eq(`${d.s}|${d.n}`, k, `docs: ${k} key`);
+  if (!OLD.has(k)) ok(!("m" in d) && !("ld" in d), `docs: ${k} carries an issue mapping nothing made`);
+}
+// the generator is current, and the migrations' documents are not touched
+const fresh = billDocs(ROOT);
+eq(JSON.stringify(fresh), JSON.stringify(DOCS), "docs: db/bill-docs.json is the generator's output");
+const without = billDocs(ROOT, { noMandate: true });
+for (const [k, d] of Object.entries(without)) eq(JSON.stringify(DOCS[k]), JSON.stringify(d), `docs: ${k} (not a mandate-only bill) changed`);
+eq(Object.keys(DOCS).length - Object.keys(without).length, keys.filter((k) => !without[k]).length, "docs: the only added documents are mandate bills");
+
+// ── 2 · the record file ────────────────────────────────────────────────────
+eq(Object.keys(MREC).length, keys.length, "record: one entry per mandate bill");
+for (const k of keys) {
+  const r = MREC[k];
+  ok(r && r.t && r.src && r.ch && r.in && r.sp && r.sp.length && r.a && r.a.length, `record: ${k} is short a title, source, origin, sponsor or action`);
+  if (r) ok(r.sp.some((p) => p.r === "sponsor" && /^[A-Z]\d{6}$/.test(p.id)), `record: ${k} has no sponsor with a bioguide id`);
+}
+for (const k of OLD) { const { t, ...rest } = MREC[k]; eq(JSON.stringify(rest), JSON.stringify(BREC[k]), `record: ${k} reads differently from db/bill-record.json`); }
+ok(R("db/mandate-bill-record.json").endsWith("}\n"), "record: file ends with a newline");
+
+// ── 3 · BILLSTATUS fixture ─────────────────────────────────────────────────
+const XML = `<billStatus><bill>
+<originChamber>House</originChamber><introducedDate>2025-03-01</introducedDate>
+<sponsors><item><bioguideId>A000001</bioguideId><fullName>Rep. Able, Ann [D-CA-1]</fullName><firstName>Ann</firstName><lastName>Able</lastName></item></sponsors>
+<cosponsors>
+<item><bioguideId>B000002</bioguideId><fullName>Rep. Baker, Bo [R-TX-2]</fullName></item>
+<item><bioguideId>C000003</bioguideId><fullName>Sen. Cole, Cy [R-MT]</fullName><sponsorshipWithdrawnDate>2025-04-01</sponsorshipWithdrawnDate></item>
+</cosponsors>
+<relatedBills><item><number>9</number><latestAction><actionDate>2024-01-01</actionDate><text>Not this one.</text></latestAction></item></relatedBills>
+<amendments><amendment><sponsors><item><bioguideId>Z999999</bioguideId><fullName>Rep. Zed</fullName></item></sponsors></amendment></amendments>
+<actions>
+<item><actionDate>2025-06-01</actionDate><text>Passed/agreed to in House: On passage Passed by the Yeas and Nays: 250 - 180.</text><type>Floor</type><actionCode>8000</actionCode><sourceSystem><code>9</code><name>Library of Congress</name></sourceSystem><recordedVotes><recordedVote><rollNumber>12</rollNumber></recordedVote></recordedVotes></item>
+<item><actionDate>2025-03-01</actionDate><text>Introduced in House</text><type>IntroReferral</type><actionCode>1000</actionCode><sourceSystem><code>9</code><name>Library of Congress</name></sourceSystem></item>
+<item><actionDate>2025-03-01</actionDate><text>Referred to the House Committee on X.</text><type>IntroReferral</type><actionCode>H11100</actionCode><sourceSystem><code>2</code><name>House floor actions</name></sourceSystem><committees><item><name>X</name></item></committees></item>
+</actions>
+<titles><item><titleType>Display Title</titleType><title>The Fixture Act</title></item></titles>
+</bill></billStatus>`;
+{
+  const a = apiShape(XML);
+  eq(a.bill.sponsors.length, 1, "xml: one sponsor (the amendment's sponsor is not the bill's)");
+  eq(a.bill.sponsors[0].bioguideId, "A000001", "xml: sponsor id");
+  eq(a.cosponsors.length, 2, "xml: both co-sponsor rows read");
+  eq(a.actions.length, 3, "xml: nested items inside an action are not actions");
+  eq(a.actions[0].actionCode, "8000", "xml: action code");
+  eq(a.actions[2].sourceSystem.code, 2, "xml: source system code");
+  eq(a.title, "The Fixture Act", "xml: display title");
+  const rec = await recordFromXml(119, "H.R. 5", XML);
+  eq(rec.ch, "house", "record: chamber");
+  eq(rec.in, "2025-03-01", "record: introduced");
+  eq(rec.sp.map((p) => p.id).join(","), "A000001,B000002", "record: sponsor then live co-sponsor; the withdrawn one is dropped");
+  eq(rec.a.map((x) => x.s).join(","), "introduced,passed", "record: key actions only, oldest first");
+  eq(rec.src, "https://www.congress.gov/bill/119th-congress/house-bill/5", "record: source page");
+  eq(rec.t, "The Fixture Act", "record: title");
+  ok(render({ "119|H.R. 5": rec }, "2026-12-03").endsWith("}\n"), "record: render");
+}
+
+// ── 4 · status agrees with the card ────────────────────────────────────────
+const GROUP = { law: "enacted", passed_both: "passed_both", passed_house: "passed_house", passed_senate: "passed_senate", failed: "failed" };
+for (const m of Object.values(CARDS.mandates)) for (const b of m.bills) {
+  const d = DOCS[`${b.congress}|${b.cit}`]; if (!d) continue;
+  if (GROUP[b.status]) eq(d.st, GROUP[b.status], `status: ${b.cit} card says ${b.status}`);
+  else ok(d.st === "pending", `status: ${b.cit} card says ${b.status} but the page says ${d.st}`);
+}
+
+// ── 5 · listed, and linked from the cards ──────────────────────────────────
+const SITEMAP = R("sitemap.xml");
+const PAGES = R("bill-pages.js");
+const SEARCH = R("bill-search-index.js");
+const OFFICIAL = JSON.parse(R("bill-official.json")).docs;
+for (const k of keys) {
+  const [c, ...r] = k.split("|"); const n = r.join("|");
+  const loc = `https://politidex.fyi/b/${encodeURIComponent(c)}/${encodeURIComponent(n)}`;
+  ok(SITEMAP.includes(`<loc>${loc}</loc>`), `listed: ${k} is not in sitemap.xml`);
+  ok(PAGES.includes(JSON.stringify(`${c}/${n}`) + ": 1"), `listed: ${k} is not in bill-pages.js`);
+  ok(SEARCH.includes(JSON.stringify(n)), `listed: ${k} is not in the eye's index`);
+  ok(OFFICIAL[k] || OFFICIAL[`${c}|${n}`], `listed: ${k} is not in bill-official.json`);
+}
+for (const [id, m] of Object.entries(CARDS.mandates)) for (const b of m.bills) {
+  eq(b.page, `/b/${b.congress}/${encodeURIComponent(b.cit)}`, `cards: ${id} ${b.cit} does not link its PolitiDex page`);
+}
+
+// ── 6 · the real edge writes each page ─────────────────────────────────────
+{
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "mandate-pages-"));
+  execFileSync(path.join(ROOT, "node_modules/.bin/esbuild"),
+    [path.join(ROOT, "netlify/edge-functions/share-preview.ts"), "--bundle", "--platform=node", "--format=esm", `--outfile=${outDir}/sp.mjs`, "--log-level=error"],
+    { stdio: ["ignore", "ignore", "inherit"] });
+  const EDGE = (await import(path.join(outDir, "sp.mjs"))).default;
+  const BILL = R("bill.html");
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error("offline"); };
+  const SCORE = /\d\s?%|\bscore\b|\bgrade\b|\bverdict\b|\bdirection\b|Direction Match/i;
+  for (const k of keys) {
+    if (OLD.has(k)) continue;
+    const [c, ...r] = k.split("|"); const n = r.join("|");
+    const res = await EDGE(new Request("https://politidex.fyi/b/" + encodeURIComponent(c) + "/" + encodeURIComponent(n)),
+      { next: async () => new Response(BILL, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } }) });
+    const html = res ? await res.text() : "";
+    const body = (/<!--pdx:bill-doc-->[\s\S]*?<!--\/pdx:bill-doc-->/.exec(html) || [""])[0];
+    eq(res && res.status, 200, `edge: ${k} does not answer 200`);
+    ok(body.includes(`<h1 class="pdx-bill-num">${n.replace(/&/g, "&amp;")}</h1>`), `edge: ${k} body does not name the measure`);
+    ok(body.includes(`data-pdx-bill-held="doc"`) && !body.includes("data-pdx-bill-empty"), `edge: ${k} is the empty document`);
+    ok(body.includes(DOCS[k].sl.replace(/&/g, "&amp;")) , `edge: ${k} body does not print its status`);
+    ok(/data-pdx-bill-record/.test(body), `edge: ${k} has no record link`);
+    ok(!SCORE.test(body.replace(/<section class="pdx-bill-history"[^>]*>[\s\S]*?<\/section>/, "").replace(/<[^>]+>/g, " ")), `edge: ${k} prints a score or direction`);
+    ok(!/name="robots" content="noindex"/.test(html), `edge: ${k} is noindex`);
+  }
+  globalThis.fetch = realFetch;
+}
+
+if (failures.length) {
+  console.error(`✗ mandate bill pages: ${passed} checks passed, ${failures.length} failed`);
+  for (const f of failures.slice(0, 40)) console.error("   ✗ " + f);
+  process.exit(1);
+}
+console.log(`✓ mandate bill pages: ${passed} checks passed (${keys.length} bills, ${keys.length - OLD.size} new pages)`);

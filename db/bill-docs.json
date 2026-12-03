@@ -38616,6 +38616,3431 @@
     }
    ],
    "rs": "https://le.utah.gov/~2026/bills/static/SB0318.html"
+  },
+  "119|H.J.Res. 5": {
+   "s": "119",
+   "n": "H.J.Res. 5",
+   "c": "house",
+   "t": "Proposing an amendment to the Constitution of the United States to limit the number of terms an individual may serve as a Member of Congress.",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "fitzpatrick"
+    ],
+    "c": [
+     "khanna",
+     "maggie_goodlander"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/5"
+  },
+  "119|H.J.Res. 8": {
+   "s": "119",
+   "n": "H.J.Res. 8",
+   "c": "house",
+   "t": "Proposing an amendment to the Constitution of the United States to provide certain line item veto authority to the President.",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "tom_mcclintock"
+    ],
+    "c": [
+     "randy_weber"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/8"
+  },
+  "119|H.J.Res. 10": {
+   "s": "119",
+   "n": "H.J.Res. 10",
+   "c": "house",
+   "t": "Proposing a balanced budget amendment to the Constitution of the United States.",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "zach_nunn"
+    ],
+    "c": [
+     "rick_allen",
+     "robert_latta",
+     "ryan_zinke",
+     "french_hill",
+     "ron_estes",
+     "erin_houchin",
+     "glenn_grothman",
+     "tracey_mann",
+     "ken_calvert",
+     "don_bacon",
+     "guthrie",
+     "michelle_fischbach",
+     "derek_schmidt",
+     "tony_wied",
+     "charles_chuck_edwards"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/10"
+  },
+  "119|H.J.Res. 12": {
+   "s": "119",
+   "n": "H.J.Res. 12",
+   "c": "house",
+   "t": "Proposing an amendment to the Constitution of the United States to limit the number of terms that a Member of Congress may serve.",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-06"
+   },
+   "sp": {
+    "s": [
+     "ralph_norman"
+    ],
+    "c": [
+     "rick_allen",
+     "nancy_mace",
+     "josh_brecheen",
+     "keith_self",
+     "michael_rulli",
+     "jeff_crank",
+     "jennifer_kiggans",
+     "michelle_fischbach",
+     "gabe_evans",
+     "warren_davidson",
+     "greg_landsman",
+     "scott_perry",
+     "david_taylor",
+     "sheri_biggs",
+     "aaron_bean",
+     "marie_gluesenkamp_perez",
+     "mike_ezell",
+     "andrew_ogles",
+     "nathaniel_moran",
+     "andy_biggs",
+     "jared_golden",
+     "gary_palmer",
+     "chip_roy",
+     "dale_strong",
+     "bmoore",
+     "kat_cammack",
+     "thomas_tiffany",
+     "tom_barrett",
+     "garbarino",
+     "addison_mcdowell",
+     "ryan_mackenzie",
+     "rich_mccormick",
+     "mike_collins",
+     "don_bacon",
+     "ronny_jackson",
+     "ryan_zinke",
+     "mike_haridopolos",
+     "eric_burlison",
+     "robert_onder",
+     "michael_baumgartner",
+     "barry_moore",
+     "hudson",
+     "mark_harris",
+     "tim_burchett",
+     "zach_nunn",
+     "tim_moore",
+     "marlin_stutzman",
+     "stephanie_bice",
+     "tracey_mann",
+     "john_joyce",
+     "laurel_lee",
+     "kevin_hern",
+     "darin_lahood",
+     "comer",
+     "mark_messmer",
+     "boebert",
+     "mike_lawler",
+     "cory_mills",
+     "young_kim",
+     "tony_wied",
+     "jefferson_shreve",
+     "mike_flood",
+     "brad_knott",
+     "diana_harshbarger",
+     "gus_bilirakis",
+     "eli_crane",
+     "jake_ellzey",
+     "c_franklin",
+     "pat_harrigan",
+     "donalds",
+     "nicholas_begich",
+     "david_schweikert",
+     "mike_johnson",
+     "troy_downing",
+     "derek_schmidt",
+     "nicholas_langworthy",
+     "brandon_gill",
+     "eugene_vindman",
+     "frank_lucas",
+     "rob_bresnahan",
+     "mary_miller",
+     "brian_jack",
+     "wesley_hunt",
+     "eric_sorensen",
+     "victoria_spartz",
+     "morgan_luttrell",
+     "josh_riley",
+     "russell_fry",
+     "daniel_meuser",
+     "riley_moore",
+     "rfine",
+     "erin_houchin",
+     "kennedy",
+     "ann_wagner",
+     "mark_alford",
+     "massie",
+     "nicole_malliotakis",
+     "guy_reschenthaler",
+     "owens",
+     "russ_fulcher",
+     "charles_chuck_edwards",
+     "mike_carey",
+     "buddy_carter",
+     "don_davis",
+     "julia_letlow",
+     "crockett",
+     "matt_van_epps",
+     "john_james",
+     "randy_feenstra",
+     "clay_fuller",
+     "ben_cline",
+     "michael_cloud",
+     "juan_ciscomani",
+     "maggie_goodlander"
+    ]
+   },
+   "su": {
+    "c": 2
+   },
+   "h": [
+    {
+     "d": "2025-01-06",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/12"
+  },
+  "119|H.J.Res. 17": {
+   "s": "119",
+   "n": "H.J.Res. 17",
+   "c": "house",
+   "t": "Proposing a balanced budget amendment to the Constitution of the United States.",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-13"
+   },
+   "sp": {
+    "s": [
+     "jay_obernolte"
+    ],
+    "c": [
+     "randy_weber",
+     "c_franklin"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-13",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/17"
+  },
+  "119|H.J.Res. 121": {
+   "s": "119",
+   "n": "H.J.Res. 121",
+   "c": "house",
+   "t": "Proposing an amendment to the Constitution of the United States relating to contributions and expenditures intended to affect elections.",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-11"
+   },
+   "sp": {
+    "s": [
+     "mary_scanlon"
+    ],
+    "c": [
+     "greg_landsman",
+     "donald_norcross",
+     "chris_deluzio",
+     "seth_magaziner",
+     "josh_riley",
+     "raja_krishnamoorthi",
+     "jared_golden",
+     "delbene",
+     "lloyd_doggett",
+     "marilyn_strickland",
+     "brad_sherman",
+     "delia_ramirez",
+     "lori_trahan",
+     "tlaib",
+     "seth_moulton",
+     "diana_degette",
+     "mark_pocan",
+     "john_garamendi",
+     "ed_case",
+     "hank_johnson",
+     "paul_tonko",
+     "madeleine_dean",
+     "bill_foster",
+     "jimmy_panetta",
+     "stephen_lynch",
+     "maxwell_frost",
+     "emanuel_cleaver",
+     "jan_schakowsky",
+     "becca_balint",
+     "mike_quigley",
+     "lois_frankel",
+     "emilia_sykes",
+     "pallone",
+     "sara_jacobs",
+     "haley_stevens",
+     "kelly_morrison",
+     "teresa_leger_fernandez",
+     "jared_huffman",
+     "john_mannion",
+     "marie_gluesenkamp_perez",
+     "john_larson",
+     "eric_sorensen",
+     "george_whitesides",
+     "brendan_boyle",
+     "hillary_scholten",
+     "marcy_kaptur",
+     "lamonica_mciver",
+     "jim_mcgovern",
+     "jennifer_mcclellan"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-09-11",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/121"
+  },
+  "119|H.J.Res. 122": {
+   "s": "119",
+   "n": "H.J.Res. 122",
+   "c": "house",
+   "t": "Proposing an amendment to the Constitution of the United States relating to the authority of Congress and the States to regulate contributions and expenditures intended to affect elections and to enact public financing systems for political campaigns.",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-17"
+   },
+   "sp": {
+    "s": [
+     "neguse"
+    ],
+    "c": [
+     "jim_mcgovern",
+     "summer_lee",
+     "lloyd_doggett",
+     "betty_mccollum",
+     "danny_davis",
+     "julia_brownley",
+     "seth_moulton",
+     "william_keating",
+     "hank_johnson",
+     "kevin_mullin",
+     "delbene",
+     "robin_kelly",
+     "dwight_evans",
+     "cleo_fields",
+     "shontel_brown",
+     "patrick_ryan",
+     "stephen_lynch",
+     "tlaib",
+     "john_garamendi",
+     "gabe_amo",
+     "brendan_boyle",
+     "jimmy_gomez",
+     "yassamin_ansari",
+     "nicole_nikki_budzinski",
+     "shri_thanedar",
+     "jason_crow",
+     "salud_carbajal",
+     "andrea_salinas",
+     "delia_ramirez",
+     "aoc",
+     "dan_goldman",
+     "brittany_pettersen",
+     "johnny_olszewski",
+     "maggie_goodlander",
+     "lizzie_fletcher",
+     "melanie_stansbury",
+     "teresa_leger_fernandez",
+     "becca_balint",
+     "emily_randall",
+     "john_mannion",
+     "john_larson",
+     "donald_beyer",
+     "maxwell_frost",
+     "suzanne_bonamici",
+     "jared_huffman",
+     "nadler",
+     "juan_vargas",
+     "ted_lieu",
+     "delauro",
+     "chellie_pingree",
+     "omar",
+     "chris_deluzio",
+     "ayanna_pressley",
+     "diana_degette",
+     "mike_levin",
+     "valerie_foushee",
+     "mark_desaulnier",
+     "mike_quigley",
+     "angie_craig",
+     "debbie_dingell",
+     "susie_lee",
+     "jared_golden",
+     "chuy_garcia",
+     "jan_schakowsky",
+     "steve_cohen",
+     "mike_thompson",
+     "suhas_subramanyam",
+     "grace_meng",
+     "donald_norcross",
+     "eugene_vindman",
+     "paul_tonko",
+     "george_latimer",
+     "greg_landsman",
+     "sarah_elfreth",
+     "robert_garcia",
+     "analilia_mejia",
+     "josh_gottheimer",
+     "robert_menendez",
+     "laura_friedman",
+     "nikema_williams",
+     "steven_horsford",
+     "kweisi_mfume",
+     "rick_larsen",
+     "jake_auchincloss",
+     "sarah_mcbride",
+     "emanuel_cleaver",
+     "bobby_scott",
+     "dina_titus",
+     "derek_tran",
+     "joyce_beatty",
+     "hillary_scholten",
+     "gabe_vasquez",
+     "lauren_underwood",
+     "lucy_mcbath",
+     "greg_stanton",
+     "linda_sanchez",
+     "lateefah_simon",
+     "frederica_wilson",
+     "raja_krishnamoorthi",
+     "doris_matsui",
+     "deborah_ross",
+     "sydney_kamlager_dove",
+     "andre_carson",
+     "glenn_ivey",
+     "george_whitesides",
+     "torres",
+     "marilyn_strickland",
+     "morgan_mcgarvey",
+     "jonathan_jackson",
+     "dave_min",
+     "sharice_davids",
+     "valerie_hoyle",
+     "judy_chu",
+     "khanna",
+     "j_correa"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-09-17",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/122"
+  },
+  "119|H.J.Res. 127": {
+   "s": "119",
+   "n": "H.J.Res. 127",
+   "c": "house",
+   "t": "Proposing an amendment to the Constitution of the United States relating to parental rights.",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-19"
+   },
+   "sp": {
+    "s": [
+     "mary_miller"
+    ],
+    "c": [
+     "sheri_biggs",
+     "ashley_hinson",
+     "mike_collins",
+     "addison_mcdowell",
+     "ben_cline",
+     "w_steube",
+     "mike_haridopolos",
+     "ralph_norman",
+     "rfine",
+     "john_rutherford",
+     "glenn_grothman",
+     "pat_harrigan",
+     "barry_loudermilk"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-19",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/127"
+  },
+  "119|H.J.Res. 139": {
+   "s": "119",
+   "n": "H.J.Res. 139",
+   "c": "house",
+   "t": "Proposing an amendment to the Constitution of the United States requiring a balanced budget for the Federal Government.",
+   "st": "failed",
+   "sl": "Failed — failed on the floor",
+   "o": {
+    "c": "house",
+    "d": "2026-01-09"
+   },
+   "sp": {
+    "s": [
+     "andy_biggs"
+    ],
+    "c": [
+     "andrew_clyde",
+     "josh_brecheen"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-02-25",
+     "a": "Reported from House committee",
+     "x": "Reported by the Committee on Judiciary. H. Rept. 119-520."
+    },
+    {
+     "d": "2026-03-18",
+     "a": "Failed on the House floor",
+     "x": "Failed of passage/not agreed to in House On motion to suspend the rules and pass the resolution Failed by the Yeas and Nays: (2/3 required): 211 - 207 (Roll no. 95)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/139"
+  },
+  "119|H.R. 24": {
+   "s": "119",
+   "n": "H.R. 24",
+   "c": "house",
+   "t": "Federal Reserve Transparency Act of 2025",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "massie"
+    ],
+    "c": [
+     "andy_biggs",
+     "boebert",
+     "mike_bost",
+     "josh_brecheen",
+     "tim_burchett",
+     "eric_burlison",
+     "kat_cammack",
+     "ben_cline",
+     "michael_cloud",
+     "mike_collins",
+     "eli_crane",
+     "rick_crawford",
+     "warren_davidson",
+     "ron_estes",
+     "brad_finstad",
+     "fitzpatrick",
+     "paul_gosar",
+     "mtg",
+     "h_griffith",
+     "harriet_hageman",
+     "luna",
+     "nancy_mace",
+     "tom_mcclintock",
+     "rich_mccormick",
+     "mary_miller",
+     "john_moolenaar",
+     "barry_moore",
+     "ralph_norman",
+     "andrew_ogles",
+     "gary_palmer",
+     "scott_perry",
+     "chip_roy",
+     "john_rutherford",
+     "victoria_spartz",
+     "w_steube",
+     "claudia_tenney",
+     "randy_weber",
+     "daniel_webster",
+     "gus_bilirakis",
+     "guthrie",
+     "andy_harris",
+     "tony_wied",
+     "abraham_hamadeh",
+     "michael_rulli",
+     "sheri_biggs"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/24"
+  },
+  "119|H.R. 67": {
+   "s": "119",
+   "n": "H.R. 67",
+   "c": "house",
+   "t": "Modernizing Retrospective Regulatory Review",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "andy_biggs"
+    ],
+    "c": [
+     "eli_crane"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/67"
+  },
+  "119|H.R. 142": {
+   "s": "119",
+   "n": "H.R. 142",
+   "c": "house",
+   "t": "Regulations from the Executive in Need of Scrutiny Act of 2025",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "kat_cammack"
+    ],
+    "c": [
+     "charles_chuck_edwards",
+     "clay_higgins",
+     "jack_bergman",
+     "rick_allen",
+     "russ_fulcher",
+     "william_timmons",
+     "brad_finstad",
+     "aaron_bean",
+     "dan_crenshaw",
+     "mariannette_miller_meeks",
+     "nicholas_langworthy",
+     "barry_moore",
+     "bmoore",
+     "ben_cline",
+     "david_rouzer",
+     "jefferson_van_drew",
+     "daniel_meuser",
+     "john_rose",
+     "buddy_carter",
+     "mike_flood",
+     "guy_reschenthaler",
+     "john_rutherford",
+     "emmer",
+     "scott_perry",
+     "randy_feenstra",
+     "dusty_johnson",
+     "adrian_smith",
+     "don_bacon",
+     "luna",
+     "glenn_thompson",
+     "gary_palmer",
+     "andy_biggs",
+     "zach_nunn",
+     "juan_ciscomani",
+     "scott_fitzgerald",
+     "bill_huizenga",
+     "jeff_crank",
+     "derek_schmidt",
+     "pfluger",
+     "h_griffith",
+     "boebert",
+     "massie",
+     "tim_burchett",
+     "cory_mills",
+     "paul_gosar",
+     "chip_roy",
+     "michael_cloud",
+     "mtg",
+     "david_valadao",
+     "brandon_gill",
+     "andy_barr",
+     "hudson",
+     "darrell_issa",
+     "donalds",
+     "tracey_mann",
+     "ron_estes",
+     "tom_barrett",
+     "tom_mcclintock",
+     "david_schweikert",
+     "brian_babin",
+     "frank_lucas",
+     "steve_womack",
+     "jay_obernolte",
+     "carol_miller",
+     "derrick_van_orden",
+     "john_carter",
+     "pat_harrigan",
+     "julie_fedorchak",
+     "randy_weber",
+     "c_franklin",
+     "david_taylor",
+     "garbarino",
+     "laurel_lee",
+     "erin_houchin",
+     "russell_fry",
+     "harriet_hageman",
+     "rudy_yakym",
+     "ashley_hinson",
+     "mike_rogers_al",
+     "lloyd_smucker",
+     "max_miller",
+     "michael_rulli",
+     "tim_moore",
+     "addison_mcdowell",
+     "mike_haridopolos",
+     "kevin_hern",
+     "mark_harris",
+     "rob_bresnahan",
+     "pete_sessions",
+     "brad_knott",
+     "robert_wittman",
+     "ken_calvert"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/142"
+  },
+  "119|H.R. 267": {
+   "s": "119",
+   "n": "H.R. 267",
+   "c": "house",
+   "t": "Health Care PRICE Transparency Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-09"
+   },
+   "sp": {
+    "s": [
+     "warren_davidson"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/267"
+  },
+  "119|H.R. 302": {
+   "s": "119",
+   "n": "H.R. 302",
+   "c": "house",
+   "t": "Water Rights Protection Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-09"
+   },
+   "sp": {
+    "s": [
+     "maloy"
+    ],
+    "c": [
+     "bmoore",
+     "russ_fulcher",
+     "andy_biggs",
+     "ron_estes",
+     "owens",
+     "kennedy"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2025-11-25",
+     "a": "Reported from House committee",
+     "x": "Reported (Amended) by the Committee on Natural Resources. H. Rept. 119-384, Part I."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/302"
+  },
+  "119|H.R. 489": {
+   "s": "119",
+   "n": "H.R. 489",
+   "c": "house",
+   "t": "Federal Agency Sunset Commission Act of 2025",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-16"
+   },
+   "sp": {
+    "s": [
+     "michael_cloud"
+    ],
+    "c": [
+     "donalds",
+     "scott_perry",
+     "beth_van_duyne",
+     "mary_miller",
+     "josh_brecheen",
+     "eric_burlison",
+     "barry_moore",
+     "randy_weber",
+     "boebert",
+     "luna"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-16",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/489"
+  },
+  "119|H.R. 833": {
+   "s": "119",
+   "n": "H.R. 833",
+   "c": "house",
+   "t": "Educational Choice for Children Act of 2025",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-31"
+   },
+   "sp": {
+    "s": [
+     "adrian_smith"
+    ],
+    "c": [
+     "owens",
+     "walberg",
+     "mike_kelly",
+     "rudy_yakym",
+     "darin_lahood",
+     "julia_letlow",
+     "mariannette_miller_meeks",
+     "donalds",
+     "claudia_tenney",
+     "bmoore",
+     "randy_feenstra",
+     "nicole_malliotakis",
+     "kevin_hern",
+     "mike_lawler",
+     "vince_fong",
+     "mike_carey",
+     "hudson",
+     "maria_salazar",
+     "c_franklin",
+     "dan_crenshaw",
+     "joe_wilson",
+     "john_rose",
+     "randy_weber",
+     "juan_ciscomani",
+     "john_moolenaar",
+     "rick_allen",
+     "neal_dunn",
+     "gregory_murphy",
+     "ben_cline",
+     "daniel_meuser",
+     "william_timmons",
+     "jack_bergman",
+     "john_joyce",
+     "ashley_hinson",
+     "michael_turner",
+     "david_kustoff",
+     "brad_finstad",
+     "ryan_mackenzie",
+     "tracey_mann",
+     "john_james",
+     "bryan_steil",
+     "mike_haridopolos",
+     "pete_stauber",
+     "nancy_mace",
+     "lloyd_smucker",
+     "bill_huizenga",
+     "michael_baumgartner",
+     "ken_calvert",
+     "michael_rulli",
+     "laurel_lee",
+     "pat_harrigan",
+     "john_rutherford",
+     "sheri_biggs",
+     "mark_messmer",
+     "rich_mccormick",
+     "david_rouzer",
+     "jeff_hurd",
+     "mary_miller",
+     "young_kim",
+     "mike_bost",
+     "kevin_kiley",
+     "john_mcguire",
+     "guthrie",
+     "stephanie_bice",
+     "chris_smith",
+     "tim_moore",
+     "mike_collins",
+     "max_miller",
+     "troy_balderson",
+     "stefanik",
+     "nicholas_langworthy",
+     "nicolas_lalota",
+     "pete_sessions",
+     "tom_barrett",
+     "jeff_crank",
+     "brian_babin",
+     "thomas_tiffany",
+     "troy_downing",
+     "abraham_hamadeh",
+     "nathaniel_moran",
+     "andy_barr",
+     "eric_burlison",
+     "jim_jordan",
+     "daniel_webster",
+     "robert_onder",
+     "erin_houchin",
+     "french_hill",
+     "vern_buchanan",
+     "gary_palmer",
+     "ann_wagner",
+     "gabe_evans"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-31",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/833"
+  },
+  "119|H.R. 1180": {
+   "s": "119",
+   "n": "H.R. 1180",
+   "c": "house",
+   "t": "To repeal the Impoundment Control Act of 1974.",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-11"
+   },
+   "sp": {
+    "s": [
+     "andrew_clyde"
+    ],
+    "c": [
+     "keith_self",
+     "andy_biggs",
+     "mary_miller",
+     "donalds",
+     "boebert",
+     "barry_moore",
+     "clay_higgins",
+     "eric_burlison",
+     "tim_burchett",
+     "chip_roy",
+     "troy_nehls",
+     "eli_crane",
+     "wesley_hunt",
+     "w_steube",
+     "mark_harris",
+     "thomas_tiffany",
+     "mtg",
+     "randy_weber",
+     "andy_harris",
+     "paul_gosar",
+     "brandon_gill",
+     "mark_amodei",
+     "ben_cline",
+     "cory_mills",
+     "victoria_spartz"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-11",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1180"
+  },
+  "119|H.R. 1416": {
+   "s": "119",
+   "n": "H.R. 1416",
+   "c": "house",
+   "t": "Parental Oversight and Educational Transparency Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-18"
+   },
+   "sp": {
+    "s": [
+     "harriet_hageman"
+    ],
+    "c": [
+     "mary_miller"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-18",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1416"
+  },
+  "119|H.R. 1579": {
+   "s": "119",
+   "n": "H.R. 1579",
+   "c": "house",
+   "t": "Broadband Buildout Accountability Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-25"
+   },
+   "sp": {
+    "s": [
+     "pfluger"
+    ],
+    "c": [
+     "buddy_carter",
+     "neal_dunn",
+     "troy_balderson",
+     "randy_weber",
+     "russ_fulcher"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-25",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1579"
+  },
+  "119|H.R. 1908": {
+   "s": "119",
+   "n": "H.R. 1908",
+   "c": "house",
+   "t": "End Congressional Stock Trading Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-06"
+   },
+   "sp": {
+    "s": [
+     "tim_burchett"
+    ],
+    "c": [
+     "wesley_hunt",
+     "jefferson_van_drew",
+     "john_joyce",
+     "abraham_hamadeh",
+     "chris_smith"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-06",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1908"
+  },
+  "119|H.R. 1979": {
+   "s": "119",
+   "n": "H.R. 1979",
+   "c": "house",
+   "t": "Legislative Line Item Veto Act of 2025",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-10"
+   },
+   "sp": {
+    "s": [
+     "tim_burchett"
+    ],
+    "c": [
+     "brandon_gill"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1979"
+  },
+  "119|H.R. 2352": {
+   "s": "119",
+   "n": "H.R. 2352",
+   "c": "house",
+   "t": "Abolish Super PACs Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-26"
+   },
+   "sp": {
+    "s": [
+     "summer_lee"
+    ],
+    "c": [
+     "khanna",
+     "jim_mcgovern",
+     "jayapal",
+     "tlaib",
+     "chris_deluzio",
+     "delia_ramirez",
+     "chuy_garcia",
+     "kelly_morrison",
+     "melanie_stansbury",
+     "mike_thompson",
+     "casar",
+     "sarah_elfreth",
+     "valerie_foushee",
+     "al_green",
+     "grace_meng",
+     "emily_randall",
+     "yassamin_ansari",
+     "jill_tokuda",
+     "seth_magaziner",
+     "omar",
+     "ayanna_pressley",
+     "robert_garcia",
+     "adelita_grijalva",
+     "mark_desaulnier",
+     "maxine_dexter",
+     "paul_tonko",
+     "maxwell_frost",
+     "frederica_wilson",
+     "zoe_lofgren",
+     "gabe_amo",
+     "mark_pocan",
+     "judy_chu",
+     "neguse"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-03-26",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2352"
+  },
+  "119|H.R. 3125": {
+   "s": "119",
+   "n": "H.R. 3125",
+   "c": "house",
+   "t": "Rural Broadband Assistance Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-04-30"
+   },
+   "sp": {
+    "s": [
+     "david_taylor"
+    ],
+    "c": [
+     "eric_sorensen",
+     "eugene_vindman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-30",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3125"
+  },
+  "119|H.R. 3519": {
+   "s": "119",
+   "n": "H.R. 3519",
+   "c": "house",
+   "t": "Universal School Choice Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-05-20"
+   },
+   "sp": {
+    "s": [
+     "owens"
+    ],
+    "c": [
+     "donalds",
+     "rfine"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-20",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3519"
+  },
+  "119|H.R. 3554": {
+   "s": "119",
+   "n": "H.R. 3554",
+   "c": "house",
+   "t": "Close the Revolving Door Act of 2025",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-05-21"
+   },
+   "sp": {
+    "s": [
+     "neguse"
+    ],
+    "c": [
+     "angie_craig",
+     "chris_deluzio",
+     "patrick_ryan",
+     "hillary_scholten",
+     "aoc",
+     "khanna",
+     "josh_riley"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-21",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3554"
+  },
+  "119|H.R. 4324": {
+   "s": "119",
+   "n": "H.R. 4324",
+   "c": "house",
+   "t": "One Subject at a Time Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-07-10"
+   },
+   "sp": {
+    "s": [
+     "russ_fulcher"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-07-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4324"
+  },
+  "119|H.R. 4890": {
+   "s": "119",
+   "n": "H.R. 4890",
+   "c": "house",
+   "t": "Ending Trading and Holdings in Congressional Stocks (ETHICS) Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-08-05"
+   },
+   "sp": {
+    "s": [
+     "raja_krishnamoorthi"
+    ],
+    "c": [
+     "michael_cloud",
+     "aoc",
+     "neguse",
+     "josh_riley",
+     "jennifer_kiggans",
+     "seth_magaziner",
+     "mary_scanlon",
+     "paul_tonko",
+     "mike_levin",
+     "mike_lawler",
+     "khanna",
+     "chris_deluzio",
+     "keith_self",
+     "fitzpatrick",
+     "seth_moulton",
+     "john_joyce"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-08-05",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4890"
+  },
+  "119|H.R. 4963": {
+   "s": "119",
+   "n": "H.R. 4963",
+   "c": "house",
+   "t": "Marijuana 1-to-3 Act of 2025",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-08-12"
+   },
+   "sp": {
+    "s": [
+     "w_steube"
+    ],
+    "c": [
+     "david_joyce",
+     "troy_carter",
+     "brian_mast"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-08-12",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4963"
+  },
+  "119|H.R. 5068": {
+   "s": "119",
+   "n": "H.R. 5068",
+   "c": "house",
+   "t": "MORE Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-08-29"
+   },
+   "sp": {
+    "s": [
+     "nadler"
+    ],
+    "c": [
+     "dina_titus",
+     "omar",
+     "nydia_velazquez",
+     "ted_lieu",
+     "steve_cohen",
+     "morgan_mcgarvey",
+     "j_correa",
+     "shri_thanedar",
+     "becca_balint",
+     "chellie_pingree",
+     "paul_tonko",
+     "salud_carbajal",
+     "adam_smith",
+     "lloyd_doggett",
+     "jayapal",
+     "tlaib",
+     "emanuel_cleaver",
+     "frederica_wilson",
+     "julia_brownley",
+     "diana_degette",
+     "jared_huffman",
+     "nikema_williams",
+     "maxwell_frost",
+     "bonnie_watson_coleman",
+     "adriano_espaillat",
+     "robin_kelly",
+     "sylvia_garcia",
+     "mark_pocan",
+     "troy_carter",
+     "delbene",
+     "brad_sherman",
+     "chuy_garcia",
+     "crockett",
+     "casar",
+     "khanna",
+     "hank_johnson",
+     "frank_mrvan",
+     "kathy_castor",
+     "raskin",
+     "lateefah_simon",
+     "jason_crow",
+     "ayanna_pressley",
+     "bill_foster",
+     "chris_deluzio",
+     "mary_scanlon",
+     "jahana_hayes",
+     "betty_mccollum",
+     "robert_garcia",
+     "dwight_evans",
+     "shontel_brown",
+     "summer_lee",
+     "delia_ramirez",
+     "teresa_leger_fernandez",
+     "mike_levin",
+     "jennifer_mcclellan",
+     "adelita_grijalva",
+     "emily_randall",
+     "julie_johnson",
+     "emilia_sykes",
+     "joaquin_castro",
+     "kweisi_mfume",
+     "jim_mcgovern",
+     "jan_schakowsky",
+     "torres",
+     "brendan_boyle",
+     "donald_beyer",
+     "nicole_nikki_budzinski",
+     "suzanne_bonamici",
+     "grace_meng",
+     "valerie_hoyle",
+     "melanie_stansbury",
+     "marilyn_strickland",
+     "yassamin_ansari",
+     "valerie_foushee"
+    ]
+   },
+   "su": {
+    "c": 2
+   },
+   "h": [
+    {
+     "d": "2025-08-29",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5068"
+  },
+  "119|H.R. 5238": {
+   "s": "119",
+   "n": "H.R. 5238",
+   "c": "house",
+   "t": "Stop Super PAC-Candidate Coordination Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-09"
+   },
+   "sp": {
+    "s": [
+     "delia_ramirez"
+    ],
+    "c": [
+     "kevin_mullin",
+     "tlaib",
+     "betty_mccollum",
+     "summer_lee",
+     "nanette_barragan",
+     "hank_johnson",
+     "julia_brownley",
+     "valerie_foushee"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5238"
+  },
+  "119|H.R. 5371": {
+   "s": "119",
+   "n": "H.R. 5371",
+   "c": "house",
+   "t": "Continuing Appropriations, Agriculture, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2026",
+   "st": "enacted",
+   "sl": "Enacted — became law",
+   "o": {
+    "c": "house",
+    "d": "2025-09-16"
+   },
+   "sp": {
+    "s": [
+     "tom_cole"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-16",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2025-09-19",
+     "a": "Passed the House",
+     "x": "On passage Passed by the Yeas and Nays: 217 - 212 (Roll no. 281). (text: CR H4462-4471)"
+    },
+    {
+     "d": "2025-09-19",
+     "a": "Failed on the Senate floor",
+     "x": "Under the order of 9/18/2025, not having achieved 60 votes in the affirmative, failed of passage in Senate by Yea-Nay Vote. 44 - 48. Record Vote Number: 528. (consideration: CR S6785)"
+    },
+    {
+     "d": "2025-09-30",
+     "a": "Failed on the Senate floor",
+     "x": "Upon reconsideration, under the order of 9/18/2025, not having achieved 60 votes in the affirmative, failed of passage in Senate by Yea-Nay Vote. 55 - 45. Record Vote Number: 535."
+    },
+    {
+     "d": "2025-10-01",
+     "a": "Senate procedural vote against the measure",
+     "x": "Cloture on the motion to proceed to the measure not invoked in Senate by Yea-Nay Vote. 55 - 45. Record Vote Number: 537."
+    },
+    {
+     "d": "2025-11-10",
+     "a": "Passed the Senate",
+     "x": "Passed Senate with an amendment by Yea-Nay Vote. 60 - 40. Record Vote Number: 618."
+    },
+    {
+     "d": "2025-11-12",
+     "a": "Both chambers agreed to one text",
+     "x": "On motion that the House agree to the Senate amendment Agreed to by the Yeas and Nays: 222 - 209 (Roll no. 285)."
+    },
+    {
+     "d": "2025-11-12",
+     "a": "Presented to the President",
+     "x": "Presented to President."
+    },
+    {
+     "d": "2025-11-12",
+     "a": "Signed by the President",
+     "x": "Signed by President."
+    },
+    {
+     "d": "2025-11-12",
+     "a": "Became law",
+     "x": "Became Public Law No: 119-37."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5371"
+  },
+  "119|H.R. 5582": {
+   "s": "119",
+   "n": "H.R. 5582",
+   "c": "house",
+   "t": "Patients Deserve Price Tags Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-26"
+   },
+   "sp": {
+    "s": [
+     "john_james"
+    ],
+    "c": [
+     "maggie_goodlander",
+     "jennifer_kiggans",
+     "don_davis",
+     "owens",
+     "eugene_vindman",
+     "ken_calvert",
+     "gabe_vasquez",
+     "russ_fulcher",
+     "randy_weber",
+     "victoria_spartz",
+     "cleo_fields",
+     "andre_carson"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-26",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5582"
+  },
+  "119|H.R. 6731": {
+   "s": "119",
+   "n": "H.R. 6731",
+   "c": "house",
+   "t": "Restore Trust in Government Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-12-16"
+   },
+   "sp": {
+    "s": [
+     "seth_magaziner"
+    ],
+    "c": [
+     "jayapal",
+     "joseph_morelle",
+     "jeffries",
+     "kclark",
+     "aguilar",
+     "yassamin_ansari",
+     "emily_randall",
+     "julie_johnson",
+     "george_whitesides",
+     "john_mannion",
+     "norma_torres",
+     "deborah_ross",
+     "stephen_lynch",
+     "jason_crow",
+     "johnny_olszewski",
+     "james_walkinshaw",
+     "joe_courtney",
+     "terri_sewell",
+     "neguse",
+     "sarah_elfreth",
+     "valerie_hoyle",
+     "john_larson",
+     "john_garamendi",
+     "diana_degette",
+     "emanuel_cleaver",
+     "nicole_nikki_budzinski",
+     "chris_deluzio",
+     "tlaib",
+     "timothy_kennedy",
+     "bill_foster",
+     "delia_ramirez",
+     "valerie_foushee",
+     "raskin",
+     "suhas_subramanyam",
+     "mary_scanlon",
+     "shri_thanedar",
+     "donald_norcross",
+     "dina_titus",
+     "robert_menendez",
+     "delauro",
+     "sarah_mcbride",
+     "george_latimer",
+     "angie_craig",
+     "andrea_salinas",
+     "nanette_barragan",
+     "maxine_dexter",
+     "robin_kelly",
+     "jim_mcgovern",
+     "raja_krishnamoorthi",
+     "darren_soto",
+     "ted_lieu",
+     "betty_mccollum",
+     "steve_cohen",
+     "laura_friedman",
+     "william_keating",
+     "paul_tonko",
+     "mike_levin",
+     "morgan_mcgarvey",
+     "kathy_castor",
+     "wesley_bell",
+     "casar",
+     "april_mcclain_delaney",
+     "seth_moulton",
+     "salud_carbajal",
+     "josh_riley",
+     "joaquin_castro",
+     "brittany_pettersen",
+     "adelita_grijalva",
+     "judy_chu",
+     "shontel_brown",
+     "raul_ruiz",
+     "juan_vargas",
+     "chellie_pingree",
+     "grace_meng",
+     "dan_goldman",
+     "greg_landsman",
+     "marcy_kaptur",
+     "jimmy_gomez",
+     "lori_trahan",
+     "christian_menefee",
+     "kim_schrier",
+     "delbene",
+     "nellie_pou",
+     "brad_sherman",
+     "luz_rivas",
+     "mark_pocan",
+     "lois_frankel",
+     "hillary_scholten",
+     "becca_balint",
+     "jennifer_mcclellan",
+     "teresa_leger_fernandez",
+     "eric_sorensen",
+     "jill_tokuda",
+     "melanie_stansbury",
+     "fitzpatrick",
+     "mike_lawler",
+     "kelly_morrison"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-12-16",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6731"
+  },
+  "119|H.R. 6860": {
+   "s": "119",
+   "n": "H.R. 6860",
+   "c": "house",
+   "t": "Parental Rights Relief Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-12-18"
+   },
+   "sp": {
+    "s": [
+     "harriet_hageman"
+    ],
+    "c": [
+     "glenn_grothman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-12-18",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6860"
+  },
+  "119|H.R. 7231": {
+   "s": "119",
+   "n": "H.R. 7231",
+   "c": "house",
+   "t": "Lobbyist Loophole Closure Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-01-22"
+   },
+   "sp": {
+    "s": [
+     "delia_ramirez"
+    ],
+    "c": [
+     "nikema_williams",
+     "kevin_mullin",
+     "lateefah_simon",
+     "paul_tonko",
+     "valerie_hoyle"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-22",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7231"
+  },
+  "119|H.R. 7555": {
+   "s": "119",
+   "n": "H.R. 7555",
+   "c": "house",
+   "t": "Audit the Pentagon Act of 2026",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-02-12"
+   },
+   "sp": {
+    "s": [
+     "mark_pocan"
+    ],
+    "c": [
+     "andy_biggs",
+     "omar",
+     "lateefah_simon",
+     "jim_mcgovern",
+     "delia_ramirez",
+     "jan_schakowsky",
+     "mark_desaulnier",
+     "melanie_stansbury",
+     "nadler",
+     "summer_lee",
+     "gwen_moore",
+     "tlaib",
+     "valerie_foushee",
+     "bonnie_watson_coleman",
+     "chuy_garcia",
+     "danny_davis",
+     "jayapal",
+     "glenn_grothman",
+     "harriet_hageman",
+     "kweisi_mfume",
+     "shri_thanedar",
+     "lloyd_doggett"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-02-12",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7555"
+  },
+  "119|H.R. 7641": {
+   "s": "119",
+   "n": "H.R. 7641",
+   "c": "house",
+   "t": "Transparency in Foreign Assistance Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-02-23"
+   },
+   "sp": {
+    "s": [
+     "mike_lawler"
+    ],
+    "c": [
+     "sara_jacobs",
+     "sarah_mcbride"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-02-23",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7641"
+  },
+  "119|H.R. 7802": {
+   "s": "119",
+   "n": "H.R. 7802",
+   "c": "house",
+   "t": "DISCLOSE Act of 2026",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-03-04"
+   },
+   "sp": {
+    "s": [
+     "chris_pappas"
+    ],
+    "c": [
+     "raskin",
+     "joseph_morelle",
+     "gabe_amo",
+     "becca_balint",
+     "nanette_barragan",
+     "joyce_beatty",
+     "ami_bera",
+     "sanford_bishop",
+     "julia_brownley",
+     "nicole_nikki_budzinski",
+     "salud_carbajal",
+     "andre_carson",
+     "troy_carter",
+     "casar",
+     "ed_case",
+     "sean_casten",
+     "kathy_castor",
+     "joaquin_castro",
+     "emanuel_cleaver",
+     "steve_cohen",
+     "angie_craig",
+     "crockett",
+     "jason_crow",
+     "sharice_davids",
+     "danny_davis",
+     "madeleine_dean",
+     "diana_degette",
+     "delauro",
+     "delbene",
+     "chris_deluzio",
+     "mark_desaulnier",
+     "maxine_dexter",
+     "debbie_dingell",
+     "lloyd_doggett",
+     "sarah_elfreth",
+     "veronica_escobar",
+     "dwight_evans",
+     "lizzie_fletcher",
+     "valerie_foushee",
+     "lois_frankel",
+     "maxwell_frost",
+     "john_garamendi",
+     "robert_garcia",
+     "sylvia_garcia",
+     "jared_golden",
+     "dan_goldman",
+     "jimmy_gomez",
+     "maggie_goodlander",
+     "josh_gottheimer",
+     "al_green",
+     "josh_harder",
+     "jim_himes",
+     "chrissy_houlahan",
+     "steny_hoyer",
+     "valerie_hoyle",
+     "jared_huffman",
+     "glenn_ivey",
+     "jonathan_jackson",
+     "hank_johnson",
+     "sydney_kamlager_dove",
+     "william_keating",
+     "robin_kelly",
+     "timothy_kennedy",
+     "khanna",
+     "raja_krishnamoorthi",
+     "greg_landsman",
+     "rick_larsen",
+     "john_larson",
+     "susie_lee",
+     "summer_lee",
+     "teresa_leger_fernandez",
+     "mike_levin",
+     "ted_lieu",
+     "zoe_lofgren",
+     "stephen_lynch",
+     "seth_magaziner",
+     "john_mannion",
+     "doris_matsui",
+     "sarah_mcbride",
+     "april_mcclain_delaney",
+     "jennifer_mcclellan",
+     "betty_mccollum",
+     "jim_mcgovern",
+     "lamonica_mciver",
+     "grace_meng",
+     "dave_min",
+     "jared_moskowitz",
+     "seth_moulton",
+     "kevin_mullin",
+     "nadler",
+     "neguse",
+     "johnny_olszewski",
+     "jimmy_panetta",
+     "nancy_pelosi",
+     "scott_peters",
+     "brittany_pettersen",
+     "mark_pocan",
+     "mike_quigley",
+     "delia_ramirez",
+     "emily_randall",
+     "deborah_ross",
+     "andrea_salinas",
+     "mary_scanlon",
+     "jan_schakowsky",
+     "brad_schneider",
+     "hillary_scholten",
+     "bobby_scott",
+     "terri_sewell",
+     "brad_sherman",
+     "lateefah_simon",
+     "adam_smith",
+     "melanie_stansbury",
+     "greg_stanton",
+     "haley_stevens",
+     "marilyn_strickland",
+     "tom_suozzi",
+     "takano",
+     "shri_thanedar",
+     "dina_titus",
+     "tlaib",
+     "jill_tokuda",
+     "paul_tonko",
+     "norma_torres",
+     "lori_trahan",
+     "lauren_underwood",
+     "juan_vargas",
+     "marc_veasey",
+     "james_walkinshaw",
+     "bonnie_watson_coleman",
+     "frederica_wilson",
+     "lucy_mcbath",
+     "jim_costa",
+     "torres",
+     "suzanne_bonamici",
+     "debbie_wasserman_schultz",
+     "joe_courtney",
+     "george_latimer",
+     "donald_norcross",
+     "kweisi_mfume",
+     "eugene_vindman",
+     "jahana_hayes",
+     "eric_sorensen",
+     "aguilar",
+     "kelly_morrison",
+     "julie_johnson",
+     "vicente_gonzalez",
+     "suhas_subramanyam",
+     "robert_menendez",
+     "jake_auchincloss",
+     "chellie_pingree",
+     "adriano_espaillat",
+     "judy_chu",
+     "cleo_fields",
+     "bill_foster",
+     "linda_sanchez",
+     "janelle_bynum",
+     "brendan_boyle",
+     "gabe_vasquez",
+     "pallone",
+     "ayanna_pressley",
+     "yassamin_ansari",
+     "chuy_garcia",
+     "laura_friedman",
+     "omar",
+     "herbert_conaway",
+     "nellie_pou",
+     "nikema_williams",
+     "frank_mrvan",
+     "derek_tran",
+     "patrick_ryan",
+     "shontel_brown",
+     "kristen_mcdonald_rivet",
+     "donald_beyer",
+     "marie_gluesenkamp_perez",
+     "don_davis",
+     "analilia_mejia",
+     "josh_riley",
+     "maxine_waters",
+     "adelita_grijalva",
+     "steven_horsford",
+     "wesley_bell",
+     "morgan_mcgarvey",
+     "kclark",
+     "luz_rivas",
+     "jayapal"
+    ]
+   },
+   "su": {
+    "c": 4
+   },
+   "h": [
+    {
+     "d": "2026-03-04",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7802"
+  },
+  "119|H.R. 8147": {
+   "s": "119",
+   "n": "H.R. 8147",
+   "c": "house",
+   "t": "Prioritizing Rural Broadband Affordability Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-03-27"
+   },
+   "sp": {
+    "s": [
+     "april_mcclain_delaney"
+    ],
+    "c": [
+     "rob_bresnahan",
+     "josh_riley",
+     "fitzpatrick"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-03-27",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8147"
+  },
+  "119|H.R. 8402": {
+   "s": "119",
+   "n": "H.R. 8402",
+   "c": "house",
+   "t": "Civics Learning Act of 2026",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-04-21"
+   },
+   "sp": {
+    "s": [
+     "emanuel_cleaver"
+    ],
+    "c": [
+     "terri_sewell",
+     "mark_desaulnier",
+     "kevin_mullin",
+     "linda_sanchez",
+     "frederica_wilson",
+     "jill_tokuda",
+     "robin_kelly",
+     "sean_casten",
+     "jan_schakowsky",
+     "andre_carson",
+     "stephen_lynch",
+     "william_keating",
+     "betty_mccollum",
+     "dina_titus",
+     "josh_gottheimer",
+     "nydia_velazquez",
+     "nadler",
+     "deborah_ross",
+     "dwight_evans",
+     "mary_scanlon",
+     "gwen_moore",
+     "angie_craig"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-04-21",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8402"
+  },
+  "119|H.R. 8469": {
+   "s": "119",
+   "n": "H.R. 8469",
+   "c": "house",
+   "t": "Making appropriations for military construction, the Department of Veterans Affairs, and related agencies for the fiscal year ending September 30, 2027, and for other purposes.",
+   "st": "passed_house",
+   "sl": "Passed the House — not law",
+   "o": {
+    "c": "house",
+    "d": "2026-04-23"
+   },
+   "sp": {
+    "s": [
+     "john_carter"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-04-23",
+     "a": "Introduced in the House",
+     "x": "The House Committee on Appropriations reported an original measure, H. Rept. 119-622, by Mr. Carter (TX)."
+    },
+    {
+     "d": "2026-05-15",
+     "a": "Passed the House",
+     "x": "On passage Passed by the Yeas and Nays: 400 - 15 (Roll no. 175)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8469"
+  },
+  "119|H.R. 9393": {
+   "s": "119",
+   "n": "H.R. 9393",
+   "c": "house",
+   "t": "Lower Costs, More Transparency Act of 2026",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-06-23"
+   },
+   "sp": {
+    "s": [
+     "guthrie"
+    ],
+    "c": [
+     "pallone"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-23",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9393"
+  },
+  "119|H.R. 10786": {
+   "s": "119",
+   "n": "H.R. 10786",
+   "c": "house",
+   "t": "Civic Literacy in Higher Education Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-10-09"
+   },
+   "sp": {
+    "s": [
+     "max_miller"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-10-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10786"
+  },
+  "119|H.R. 10962": {
+   "s": "119",
+   "n": "H.R. 10962",
+   "c": "house",
+   "t": "Justification Oversight and Opportunities for Main Street Act of 2026",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-11-09"
+   },
+   "sp": {
+    "s": [
+     "gilbert_cisneros"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-11-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10962"
+  },
+  "119|S. 45": {
+   "s": "119",
+   "n": "S. 45",
+   "c": "senate",
+   "t": "Balanced Budget Accountability Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-09"
+   },
+   "sp": {
+    "s": [
+     "daines"
+    ],
+    "c": [
+     "mccormick"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-09",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/45"
+  },
+  "119|S. 55": {
+   "s": "119",
+   "n": "S. 55",
+   "c": "senate",
+   "t": "Read the Bills Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-09"
+   },
+   "sp": {
+    "s": [
+     "rand_paul"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-09",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/55"
+  },
+  "119|S. 98": {
+   "s": "119",
+   "n": "S. 98",
+   "c": "senate",
+   "t": "Rural Broadband Protection Act of 2025",
+   "st": "enacted",
+   "sl": "Enacted — became law",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-15"
+   },
+   "sp": {
+    "s": [
+     "capito"
+    ],
+    "c": [
+     "klobuchar",
+     "curtis",
+     "peters",
+     "warnock"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-15",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2025-04-28",
+     "a": "Reported from Senate committee",
+     "x": "Committee on Commerce, Science, and Transportation. Reported by Senator Cruz without amendment. With written report No. 119-14."
+    },
+    {
+     "d": "2025-06-26",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Voice Vote."
+    },
+    {
+     "d": "2026-04-20",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H2977)"
+    },
+    {
+     "d": "2026-04-30",
+     "a": "Presented to the President",
+     "x": "Presented to President."
+    },
+    {
+     "d": "2026-05-11",
+     "a": "Signed by the President",
+     "x": "Signed by President."
+    },
+    {
+     "d": "2026-05-11",
+     "a": "Became law",
+     "x": "Became Public Law No: 119-89."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/98"
+  },
+  "119|S. 154": {
+   "s": "119",
+   "n": "S. 154",
+   "c": "senate",
+   "t": "Colorado River Basin System Conservation Extension Act",
+   "st": "passed_senate",
+   "sl": "Passed the Senate — not law",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-21"
+   },
+   "sp": {
+    "s": [
+     "hickenlooper"
+    ],
+    "c": [
+     "barrasso",
+     "curtis",
+     "lummis",
+     "bennet"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-21",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2025-06-18",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Energy and Natural Resources discharged by Unanimous Consent."
+    },
+    {
+     "d": "2025-06-18",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Voice Vote."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/154"
+  },
+  "119|S. 485": {
+   "s": "119",
+   "n": "S. 485",
+   "c": "senate",
+   "t": "Regulations from the Executive in Need of Scrutiny Act of 2025",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-02-06"
+   },
+   "sp": {
+    "s": [
+     "rand_paul"
+    ],
+    "c": [
+     "blackburn",
+     "britt",
+     "ted_budd",
+     "kevin_cramer",
+     "crapo",
+     "lankford",
+     "lee",
+     "lummis",
+     "roger_marshall",
+     "moreno",
+     "risch",
+     "rick_scott",
+     "mike_rounds",
+     "schmitt",
+     "sheehy",
+     "tommy_tuberville",
+     "grassley",
+     "daines",
+     "curtis",
+     "todd_young",
+     "jon_husted",
+     "barrasso",
+     "dan_sullivan"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-06",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/485"
+  },
+  "119|S. 491": {
+   "s": "119",
+   "n": "S. 491",
+   "c": "senate",
+   "t": "Foreign Assistance Accountability and Oversight Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-02-06"
+   },
+   "sp": {
+    "s": [
+     "kaine"
+    ],
+    "c": [
+     "murray",
+     "schatz",
+     "coons",
+     "merkley",
+     "booker",
+     "van_hollen",
+     "durbin",
+     "welch",
+     "markey",
+     "sanders",
+     "duckworth",
+     "bennet",
+     "whitehouse",
+     "schiff",
+     "rosen",
+     "klobuchar",
+     "peters",
+     "padilla",
+     "tina_smith",
+     "shaheen",
+     "hickenlooper"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-06",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/491"
+  },
+  "119|S. 723": {
+   "s": "119",
+   "n": "S. 723",
+   "c": "senate",
+   "t": "Tribal Trust Land Homeownership Act of 2025",
+   "st": "enacted",
+   "sl": "Enacted — became law",
+   "o": {
+    "c": "senate",
+    "d": "2025-02-25"
+   },
+   "sp": {
+    "s": [
+     "thune"
+    ],
+    "c": [
+     "tina_smith",
+     "mike_rounds",
+     "kevin_cramer"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-25",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2025-09-03",
+     "a": "Reported from Senate committee",
+     "x": "Committee on Indian Affairs. Reported by Senator Murkowski without amendment. With written report No. 119-60."
+    },
+    {
+     "d": "2025-12-11",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-03-04",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 384 - 40 (Roll no. 81)."
+    },
+    {
+     "d": "2026-04-27",
+     "a": "Presented to the President",
+     "x": "Presented to President."
+    },
+    {
+     "d": "2026-05-04",
+     "a": "Signed by the President",
+     "x": "Signed by President."
+    },
+    {
+     "d": "2026-05-04",
+     "a": "Became law",
+     "x": "Became Public Law No: 119-88."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/723"
+  },
+  "119|S. 1244": {
+   "s": "119",
+   "n": "S. 1244",
+   "c": "senate",
+   "t": "Education Savings Accounts for Military Families Act of 2025",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-04-01"
+   },
+   "sp": {
+    "s": [
+     "cruz"
+    ],
+    "c": [
+     "banks",
+     "ted_budd"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-01",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1244"
+  },
+  "119|S. 1498": {
+   "s": "119",
+   "n": "S. 1498",
+   "c": "senate",
+   "t": "Halting Ownership and Non-Ethical Stock Transactions (HONEST) Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-04-28"
+   },
+   "sp": {
+    "s": [
+     "hawley"
+    ],
+    "c": [
+     "moreno",
+     "jon_ossoff",
+     "peters",
+     "merkley",
+     "cortez_masto"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-28",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2025-12-10",
+     "a": "Reported from Senate committee",
+     "x": "Committee on Homeland Security and Governmental Affairs. Reported by Senator Paul with an amendment in the nature of a substitute. Without written report."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1498"
+  },
+  "119|S. 1627": {
+   "s": "119",
+   "n": "S. 1627",
+   "c": "senate",
+   "t": "A bill to require Presidential appointment and Senate confirmation of the Inspector General of the Board of Governors of the Federal Reserve System and the Bureau of Consumer Financial Protection.",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-05-06"
+   },
+   "sp": {
+    "s": [
+     "rick_scott"
+    ],
+    "c": [
+     "warren",
+     "lummis"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-06",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1627"
+  },
+  "119|S. 1850": {
+   "s": "119",
+   "n": "S. 1850",
+   "c": "senate",
+   "t": "Close the Revolving Door Act of 2025",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-05-21"
+   },
+   "sp": {
+    "s": [
+     "bennet"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-21",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1850"
+  },
+  "119|S. 1879": {
+   "s": "119",
+   "n": "S. 1879",
+   "c": "senate",
+   "t": "Ban Congressional Stock Trading Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-05-22"
+   },
+   "sp": {
+    "s": [
+     "jon_ossoff"
+    ],
+    "c": [
+     "mark_kelly",
+     "tammy_baldwin",
+     "duckworth",
+     "schatz",
+     "shaheen",
+     "warnock",
+     "bennet",
+     "gillibrand",
+     "slotkin",
+     "gallego",
+     "alsobrooks",
+     "klobuchar",
+     "hickenlooper",
+     "booker",
+     "coons",
+     "chris_murphy",
+     "markey",
+     "wyden",
+     "blunt_rochester",
+     "reed"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-22",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1879"
+  },
+  "119|S. 2327": {
+   "s": "119",
+   "n": "S. 2327",
+   "c": "senate",
+   "t": "Federal Reserve Transparency Act of 2025",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-07-17"
+   },
+   "sp": {
+    "s": [
+     "rand_paul"
+    ],
+    "c": [
+     "rick_scott",
+     "blackburn",
+     "risch",
+     "cruz",
+     "todd_young",
+     "barrasso"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-07-17",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2327"
+  },
+  "119|S. 2355": {
+   "s": "119",
+   "n": "S. 2355",
+   "c": "senate",
+   "t": "Patients Deserve Price Tags Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-07-17"
+   },
+   "sp": {
+    "s": [
+     "roger_marshall"
+    ],
+    "c": [
+     "hickenlooper",
+     "grassley",
+     "maggie_hassan",
+     "sheehy",
+     "ernst",
+     "tammy_baldwin",
+     "moreno",
+     "rick_scott",
+     "andy_kim",
+     "jon_husted",
+     "blunt_rochester",
+     "tommy_tuberville",
+     "lummis",
+     "coons",
+     "mullin",
+     "booker",
+     "welch",
+     "peters",
+     "warren",
+     "alan_armstrong",
+     "mark_kelly",
+     "schmitt",
+     "fetterman",
+     "gallego",
+     "shaheen"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-07-17",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-07-27",
+     "a": "Reported from Senate committee",
+     "x": "Committee on Health, Education, Labor, and Pensions. Reported by Senator Cassidy with an amendment in the nature of a substitute. Without written report."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2355"
+  },
+  "119|S. 2809": {
+   "s": "119",
+   "n": "S. 2809",
+   "c": "senate",
+   "t": "Transparency in Contracting Act of 2025",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-09-16"
+   },
+   "sp": {
+    "s": [
+     "warren"
+    ],
+    "c": [
+     "grassley",
+     "ernst",
+     "slotkin"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-16",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2809"
+  },
+  "119|S. 2841": {
+   "s": "119",
+   "n": "S. 2841",
+   "c": "senate",
+   "t": "CIVICS Act of 2025",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-09-17"
+   },
+   "sp": {
+    "s": [
+     "angus_king"
+    ],
+    "c": [
+     "lankford",
+     "wicker",
+     "kaine",
+     "schmitt",
+     "van_hollen"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-17",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2841"
+  },
+  "119|S. 3991": {
+   "s": "119",
+   "n": "S. 3991",
+   "c": "senate",
+   "t": "DISCLOSE Act of 2026",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-03-04"
+   },
+   "sp": {
+    "s": [
+     "whitehouse"
+    ],
+    "c": [
+     "wyden",
+     "schumer",
+     "van_hollen",
+     "klobuchar",
+     "padilla",
+     "murray",
+     "durbin",
+     "reed",
+     "cantwell",
+     "sanders",
+     "shaheen",
+     "warner",
+     "merkley",
+     "bennet",
+     "gillibrand",
+     "coons",
+     "blumenthal",
+     "schatz",
+     "tammy_baldwin",
+     "chris_murphy",
+     "hirono",
+     "heinrich",
+     "angus_king",
+     "kaine",
+     "warren",
+     "markey",
+     "booker",
+     "peters",
+     "duckworth",
+     "maggie_hassan",
+     "cortez_masto",
+     "tina_smith",
+     "rosen",
+     "mark_kelly",
+     "lujan",
+     "hickenlooper",
+     "jon_ossoff",
+     "warnock",
+     "welch",
+     "fetterman",
+     "schiff",
+     "andy_kim",
+     "gallego",
+     "blunt_rochester",
+     "slotkin",
+     "alsobrooks"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-03-04",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3991"
+  },
+  "119|S. 4134": {
+   "s": "119",
+   "n": "S. 4134",
+   "c": "senate",
+   "t": "Stop Insider Trading Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-03-18"
+   },
+   "sp": {
+    "s": [
+     "ricketts"
+    ],
+    "c": [
+     "mccormick",
+     "jon_husted",
+     "deb_fischer",
+     "roger_marshall",
+     "cassidy",
+     "todd_young",
+     "dan_sullivan",
+     "grassley",
+     "kevin_cramer",
+     "john_cornyn",
+     "lummis",
+     "daines",
+     "risch",
+     "britt",
+     "rick_scott",
+     "hoeven",
+     "schmitt"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-03-18",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4134"
+  },
+  "119|S. 4602": {
+   "s": "119",
+   "n": "S. 4602",
+   "c": "senate",
+   "t": "Abolish Super PACs Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-05-20"
+   },
+   "sp": {
+    "s": [
+     "sanders"
+    ],
+    "c": [
+     "gillibrand"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-05-20",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4602"
+  },
+  "119|S. 4890": {
+   "s": "119",
+   "n": "S. 4890",
+   "c": "senate",
+   "t": "Protecting Indian Water Rights Settlements Act of 2026",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-06-24"
+   },
+   "sp": {
+    "s": [
+     "lujan"
+    ],
+    "c": [
+     "heinrich"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-24",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4890"
+  },
+  "119|S. 5022": {
+   "s": "119",
+   "n": "S. 5022",
+   "c": "senate",
+   "t": "Cannabis Administration and Opportunity Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-07-16"
+   },
+   "sp": {
+    "s": [
+     "booker"
+    ],
+    "c": [
+     "schumer",
+     "wyden",
+     "bennet",
+     "fetterman",
+     "gillibrand",
+     "hickenlooper",
+     "lujan",
+     "padilla",
+     "peters",
+     "tina_smith",
+     "warnock",
+     "markey",
+     "merkley",
+     "murray",
+     "warren",
+     "welch",
+     "andy_kim"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-16",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5022"
+  },
+  "119|S. 5185": {
+   "s": "119",
+   "n": "S. 5185",
+   "c": "senate",
+   "t": "Audit the Pentagon Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-07-30"
+   },
+   "sp": {
+    "s": [
+     "sanders"
+    ],
+    "c": [
+     "grassley",
+     "wyden",
+     "van_hollen",
+     "warren",
+     "booker",
+     "tina_smith",
+     "markey",
+     "lee",
+     "merkley",
+     "rand_paul",
+     "chris_murphy",
+     "tammy_baldwin",
+     "mark_kelly"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-30",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5185"
+  },
+  "119|S.J.Res. 1": {
+   "s": "119",
+   "n": "S.J.Res. 1",
+   "c": "senate",
+   "t": "A joint resolution proposing an amendment to the Constitution of the United States relative to limiting the number of terms that a Member of Congress may serve.",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-07"
+   },
+   "sp": {
+    "s": [
+     "cruz"
+    ],
+    "c": [
+     "lee",
+     "rick_scott",
+     "schmitt",
+     "rand_paul",
+     "todd_young",
+     "daines",
+     "hagerty",
+     "lummis",
+     "britt",
+     "roger_marshall",
+     "banks",
+     "moreno",
+     "sheehy",
+     "ted_budd",
+     "cassidy",
+     "hawley",
+     "tim_scott",
+     "ricketts",
+     "ernst",
+     "ashley_moody"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-07",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/1"
+  },
+  "119|S.J.Res. 43": {
+   "s": "119",
+   "n": "S.J.Res. 43",
+   "c": "senate",
+   "t": "A joint resolution proposing an amendment to the Constitution of the United States relating to contributions and expenditures intended to affect elections.",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-03-27"
+   },
+   "sp": {
+    "s": [
+     "shaheen"
+    ],
+    "c": [
+     "padilla",
+     "schatz",
+     "van_hollen",
+     "coons",
+     "warnock",
+     "klobuchar",
+     "tina_smith",
+     "wyden",
+     "merkley",
+     "whitehouse",
+     "bennet",
+     "blumenthal",
+     "angus_king",
+     "mark_kelly",
+     "heinrich",
+     "andy_kim",
+     "cortez_masto",
+     "schumer",
+     "maggie_hassan",
+     "welch",
+     "markey",
+     "sanders",
+     "murray",
+     "gillibrand",
+     "warren",
+     "duckworth",
+     "gallego",
+     "rosen",
+     "reed",
+     "kaine",
+     "hirono",
+     "schiff",
+     "fetterman",
+     "peters",
+     "durbin",
+     "tammy_baldwin",
+     "lujan",
+     "warner",
+     "booker",
+     "slotkin",
+     "hickenlooper"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-27",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43"
+  },
+  "119|S.J.Res. 48": {
+   "s": "119",
+   "n": "S.J.Res. 48",
+   "c": "senate",
+   "t": "A joint resolution proposing an amendment to the Constitution of the United States to limit the number of terms an individual may serve as a Member of Congress.",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-04-10"
+   },
+   "sp": {
+    "s": [
+     "mccormick"
+    ],
+    "c": [
+     "ernst"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-10",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/48"
+  },
+  "119|S.J.Res. 97": {
+   "s": "119",
+   "n": "S.J.Res. 97",
+   "c": "senate",
+   "t": "A joint resolution proposing a balanced budget amendment to the Constitution of the United States.",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-11-20"
+   },
+   "sp": {
+    "s": [
+     "jon_husted"
+    ],
+    "c": [
+     "lummis",
+     "rick_scott"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-11-20",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/97"
   }
  }
 }

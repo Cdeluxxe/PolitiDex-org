@@ -12845,7 +12845,15 @@
 //   vote count and no score. v634 is the talk hub, v635 the roster, v636 the
 //   digest fix; if another branch lands first, take the next free number.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v637';
+// v640 - BILL PAGES FOR THE MANDATE BILLS. The precached /bill-pages.js, the list
+//   of federal measures that have a bill page at /b/<congress>/<number>, gains the
+//   70 bills on the People's Mandate cards that had only a Congress.gov link, so
+//   a drawer that names one of them gets the in-site door beside it. The pages
+//   themselves are written by the edge from db/bill-docs.json (not precached),
+//   from the official record in db/mandate-bill-record.json (GovInfo BILLSTATUS).
+//   The mandate cards and "Reforms this touches" link to those pages.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v640';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

@@ -18,8 +18,9 @@
 // drawer needs the list, and the list is this file.
 //
 // THE SAME SET AS THE SITEMAP, NOT A SECOND RULE. The rows come from
-// measureAddresses() in vr-measure-addresses.mjs, the function gen-sitemap.mjs
-// lists bills from, filtered to a numeric sitting (a congress). A Utah bill has
+// measureAddresses() in vr-measure-addresses.mjs, filtered to a numeric sitting
+// (a congress), plus any federal document db/bill-docs.json holds beyond them —
+// db/bill-docs.json is what gen-sitemap.mjs lists bills from. A Utah bill has
 // no Congress.gov door to sit beside, so it is not here. No address is minted:
 // scripts/test-internal-hops.mjs holds every key here to a /b/ line already in
 // sitemap.xml.
@@ -43,9 +44,21 @@ const OUT = path.join(ROOT, "bill-pages.js");
 const CHECK = process.argv.includes("--check");
 
 export function federalBillPages(root) {
-  return measureAddresses(root || ROOT).published
+  const keys = measureAddresses(root || ROOT).published
     .filter((a) => /^\d{2,3}$/.test(String(a.sitting)))
     .map((a) => `${a.sitting}/${a.number}`);
+  // A federal bill document the migrations do not hold (a bill on a People's
+  // Mandate card: db/mandate-bill-record.json, read by gen-bill-docs.mjs) is in
+  // the sitemap too, so it is a page here. Added after every line above, so no
+  // existing key moves. Needs db/bill-docs.json current: gen-bill-docs.mjs runs first.
+  const have = new Set(keys);
+  const f = path.join(root || ROOT, "db", "bill-docs.json");
+  const docs = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")).docs || {} : {};
+  for (const d of Object.values(docs)) {
+    const k = `${d.s}/${d.n}`;
+    if (/^\d{2,3}$/.test(String(d.s)) && !have.has(k)) { have.add(k); keys.push(k); }
+  }
+  return keys;
 }
 
 function render(keys) {
