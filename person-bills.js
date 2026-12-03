@@ -409,7 +409,7 @@
   }
 
   // The stages after `record` in the spine (receipts now sits ABOVE record).
-  var LATER = ['signature', 'tension', 'money', 'you', 'drawers'];
+  var LATER = ['behind', 'signature', 'tension', 'money', 'you', 'drawers'];
   // The 🕳 gaps section's own child of the record stage, or null.
   function gapsBlock(stage) {
     var g = stage.querySelector ? stage.querySelector('#pdxsec-gaps') : null;

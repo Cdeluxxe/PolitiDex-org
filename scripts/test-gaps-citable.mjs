@@ -517,7 +517,7 @@ section('11 · wiring: receipts stage, spine, precache');
 
   // It sits at the foot of the record stage (v598: under the voting highlights and
   // the bills, below the Evidence section), not beside the score.
-  has(SPINE_SRC, "'pdxsec-gaps': 'record'", 'the gaps anchor is not registered in the profile spine');
+  has(SPINE_SRC, "'pdxsec-gaps': 'behind'", 'the gaps anchor is not registered in the profile spine');
   ok(!/'pdxsec-gaps':\s*'(verdict|score|headline)'/.test(SPINE_SRC),
     'the gaps section was placed in the stage where findings are published');
   ok(FULL_SRC.indexOf('window.PDXGaps.sectionHtml') > FULL_SRC.indexOf('_renderEvidenceSummary'),

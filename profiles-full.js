@@ -6768,6 +6768,7 @@
            own sourced record. Both open surfaces that are populated from real data
            and cite it. The overlay's code is left in place and simply unreferenced
            from the profile, so nothing else that may hold a link to it breaks. -->
+      <!--PDXSP:dw:behind-->
       <div class="modal-section" id="pdxsec-verify">
         <button type="button" class="pdx-howchecked"
           onclick="if(window.PDXConsistency&&window.PDXConsistency.openMethodology){window.PDXConsistency.openMethodology(null,'${String(id || '').replace(/[^a-zA-Z0-9_-]/g, '')}');}else{var _m=document.getElementById('methodology');if(_m){if(typeof closeModal==='function')closeModal();_m.scrollIntoView({behavior:'smooth',block:'start'});}}">
@@ -6787,6 +6788,7 @@
           })()} — each one linked in the section it appears in. This opens the scoring methodology: what is counted, how the tiers are weighted, and what is deliberately left out.</p>
       </div>
 
+      <!--PDXSP:record-->
       <!-- ══ WEALTH OVER TIME IS GONE, AND SO IS THE TABLE IT DREW FROM ══════
            WHAT STOOD HERE. A 📈 "Wealth Over Time (Public Disclosures)" panel
            with a Chart.js line for ten hand-picked people: series like
@@ -7163,6 +7165,7 @@
            page), no cap on the tail. Documentation status only: nothing in it is a
            grade, a percentage, or a claim about the person. Renders '' when there
            is nothing honest to name. -->
+      <!--PDXSP:dw:behind-->
       ${(window.PDXGaps && typeof window.PDXGaps.sectionHtml === 'function')
         ? (function(){ try { return window.PDXGaps.sectionHtml(id, p); } catch(e){ return ''; } })()
         : ''}
@@ -7706,6 +7709,15 @@
           // string is a count of what is actually inside, so a drawer never
           // promises more than it holds.
           drawers: [
+            // BEHIND THE FILE — how the profile was checked, what the record can't
+            // test yet, and what is on file but held out of the number. Our own
+            // homework on the file rather than the person's record, so it rides at
+            // the foot of the page behind one closed control. Not deferred: the
+            // gaps list and its #pdxsec-gaps anchor stay in the DOM, and
+            // _pdxNavJump opens this drawer before scrolling to either id.
+            { id: 'behind', stage: 'behind', ico: '🗂️', title: 'Behind the file',
+              meta: 'How this was checked · what the record can’t test yet · what is held out of the number',
+              sub: 'Our own notes on this file — how it was checked and where our documentation stops. Nothing here counts for or against the person.' },
             { id: 'positions', stage: 'drawers', ico: '📋', title: 'Every documented position',
               // Deferred: _renderIssueStances emits the largest single block on a
               // deeply-documented profile — every position with its own evidence

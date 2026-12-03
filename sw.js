@@ -12726,7 +12726,7 @@
 //   precached shell assets, so the shell moves once. The precache list, the
 //   runtime rules and the fingerprinting are unchanged.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v625';
+const CACHE_VERSION = 'v627';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
