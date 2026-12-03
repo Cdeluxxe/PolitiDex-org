@@ -122,8 +122,11 @@ section("2 · bill-pages.js is the sitemap's federal bill set, and nothing else"
   const W = boot(["bill-pages.js"]);
   const keys = Object.keys(W.PDX_BILL_PAGES || {});
   const sitemap = new Set([...R("sitemap.xml").matchAll(/<loc>https:\/\/politidex\.fyi(\/b\/[^<]+)<\/loc>/g)].map((m) => m[1]));
-  const fed = measureAddresses(ROOT).published.filter((a) => /^\d+$/.test(a.sitting));
-  eq(keys.length, fed.length, "one key per federal bill page");
+  // The federal bill pages are the migrations' federal addresses plus any federal
+  // document db/bill-docs.json holds beyond them (the mandate bills): the sitemap's set.
+  const fed = new Set(measureAddresses(ROOT).published.filter((a) => /^\d+$/.test(a.sitting)).map((a) => `${a.sitting}/${a.number}`));
+  for (const d of Object.values(JSON.parse(R("db/bill-docs.json")).docs)) if (/^\d+$/.test(d.s)) fed.add(`${d.s}/${d.n}`);
+  eq(keys.length, fed.size, "one key per federal bill page");
   ok(keys.length >= 200, `only ${keys.length} federal bill pages`);
   const off = keys.filter((k) => {
     const i = k.indexOf("/");

@@ -9804,6 +9804,986 @@
  ],
  "status": [
   {
+   "date": "2026-12-02",
+   "key": "119|H.J.Res. 10",
+   "sitting": "119",
+   "number": "H.J.Res. 10",
+   "title": "Proposing a balanced budget amendment to the Constitution of the United States.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/10"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.J.Res. 12",
+   "sitting": "119",
+   "number": "H.J.Res. 12",
+   "title": "Proposing an amendment to the Constitution of the United States to limit the number of terms that a Member of Congress may serve.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/12"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.J.Res. 121",
+   "sitting": "119",
+   "number": "H.J.Res. 121",
+   "title": "Proposing an amendment to the Constitution of the United States relating to contributions and expenditures intended to affect elections.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/121"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.J.Res. 122",
+   "sitting": "119",
+   "number": "H.J.Res. 122",
+   "title": "Proposing an amendment to the Constitution of the United States relating to the authority of Congress and the States to regulate contributions and expenditures intended to affect elections and to enact public financing systems for political campaigns.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/122"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.J.Res. 127",
+   "sitting": "119",
+   "number": "H.J.Res. 127",
+   "title": "Proposing an amendment to the Constitution of the United States relating to parental rights.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/127"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.J.Res. 139",
+   "sitting": "119",
+   "number": "H.J.Res. 139",
+   "title": "Proposing an amendment to the Constitution of the United States requiring a balanced budget for the Federal Government.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "failed",
+    "sl": "Failed — failed on the floor"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/139"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.J.Res. 17",
+   "sitting": "119",
+   "number": "H.J.Res. 17",
+   "title": "Proposing a balanced budget amendment to the Constitution of the United States.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/17"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.J.Res. 5",
+   "sitting": "119",
+   "number": "H.J.Res. 5",
+   "title": "Proposing an amendment to the Constitution of the United States to limit the number of terms an individual may serve as a Member of Congress.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/5"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.J.Res. 8",
+   "sitting": "119",
+   "number": "H.J.Res. 8",
+   "title": "Proposing an amendment to the Constitution of the United States to provide certain line item veto authority to the President.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/8"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 10786",
+   "sitting": "119",
+   "number": "H.R. 10786",
+   "title": "Civic Literacy in Higher Education Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10786"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 10962",
+   "sitting": "119",
+   "number": "H.R. 10962",
+   "title": "Justification Oversight and Opportunities for Main Street Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10962"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1180",
+   "sitting": "119",
+   "number": "H.R. 1180",
+   "title": "To repeal the Impoundment Control Act of 1974.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1180"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1416",
+   "sitting": "119",
+   "number": "H.R. 1416",
+   "title": "Parental Oversight and Educational Transparency Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1416"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 142",
+   "sitting": "119",
+   "number": "H.R. 142",
+   "title": "Regulations from the Executive in Need of Scrutiny Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/142"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1579",
+   "sitting": "119",
+   "number": "H.R. 1579",
+   "title": "Broadband Buildout Accountability Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1579"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1908",
+   "sitting": "119",
+   "number": "H.R. 1908",
+   "title": "End Congressional Stock Trading Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1908"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1979",
+   "sitting": "119",
+   "number": "H.R. 1979",
+   "title": "Legislative Line Item Veto Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1979"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 2352",
+   "sitting": "119",
+   "number": "H.R. 2352",
+   "title": "Abolish Super PACs Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2352"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 24",
+   "sitting": "119",
+   "number": "H.R. 24",
+   "title": "Federal Reserve Transparency Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/24"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 267",
+   "sitting": "119",
+   "number": "H.R. 267",
+   "title": "Health Care PRICE Transparency Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/267"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 302",
+   "sitting": "119",
+   "number": "H.R. 302",
+   "title": "Water Rights Protection Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/302"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3125",
+   "sitting": "119",
+   "number": "H.R. 3125",
+   "title": "Rural Broadband Assistance Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3125"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3519",
+   "sitting": "119",
+   "number": "H.R. 3519",
+   "title": "Universal School Choice Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3519"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3554",
+   "sitting": "119",
+   "number": "H.R. 3554",
+   "title": "Close the Revolving Door Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3554"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 4324",
+   "sitting": "119",
+   "number": "H.R. 4324",
+   "title": "One Subject at a Time Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/4324"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 489",
+   "sitting": "119",
+   "number": "H.R. 489",
+   "title": "Federal Agency Sunset Commission Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/489"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 4890",
+   "sitting": "119",
+   "number": "H.R. 4890",
+   "title": "Ending Trading and Holdings in Congressional Stocks (ETHICS) Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/4890"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 4963",
+   "sitting": "119",
+   "number": "H.R. 4963",
+   "title": "Marijuana 1-to-3 Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/4963"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 5068",
+   "sitting": "119",
+   "number": "H.R. 5068",
+   "title": "MORE Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5068"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 5238",
+   "sitting": "119",
+   "number": "H.R. 5238",
+   "title": "Stop Super PAC-Candidate Coordination Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5238"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 5371",
+   "sitting": "119",
+   "number": "H.R. 5371",
+   "title": "Continuing Appropriations, Agriculture, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "enacted",
+    "sl": "Enacted — became law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5371"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 5582",
+   "sitting": "119",
+   "number": "H.R. 5582",
+   "title": "Patients Deserve Price Tags Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5582"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 67",
+   "sitting": "119",
+   "number": "H.R. 67",
+   "title": "Modernizing Retrospective Regulatory Review",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/67"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 6731",
+   "sitting": "119",
+   "number": "H.R. 6731",
+   "title": "Restore Trust in Government Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/6731"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 6860",
+   "sitting": "119",
+   "number": "H.R. 6860",
+   "title": "Parental Rights Relief Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/6860"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7231",
+   "sitting": "119",
+   "number": "H.R. 7231",
+   "title": "Lobbyist Loophole Closure Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7231"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7555",
+   "sitting": "119",
+   "number": "H.R. 7555",
+   "title": "Audit the Pentagon Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7555"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7641",
+   "sitting": "119",
+   "number": "H.R. 7641",
+   "title": "Transparency in Foreign Assistance Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7641"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7802",
+   "sitting": "119",
+   "number": "H.R. 7802",
+   "title": "DISCLOSE Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7802"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 8147",
+   "sitting": "119",
+   "number": "H.R. 8147",
+   "title": "Prioritizing Rural Broadband Affordability Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8147"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 833",
+   "sitting": "119",
+   "number": "H.R. 833",
+   "title": "Educational Choice for Children Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/833"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 8402",
+   "sitting": "119",
+   "number": "H.R. 8402",
+   "title": "Civics Learning Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8402"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 8469",
+   "sitting": "119",
+   "number": "H.R. 8469",
+   "title": "Making appropriations for military construction, the Department of Veterans Affairs, and related agencies for the fiscal year ending September 30, 2027, and for other purposes.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_house",
+    "sl": "Passed the House — not law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8469"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 9393",
+   "sitting": "119",
+   "number": "H.R. 9393",
+   "title": "Lower Costs, More Transparency Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9393"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1244",
+   "sitting": "119",
+   "number": "S. 1244",
+   "title": "Education Savings Accounts for Military Families Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1244"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1498",
+   "sitting": "119",
+   "number": "S. 1498",
+   "title": "Halting Ownership and Non-Ethical Stock Transactions (HONEST) Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1498"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 154",
+   "sitting": "119",
+   "number": "S. 154",
+   "title": "Colorado River Basin System Conservation Extension Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_senate",
+    "sl": "Passed the Senate — not law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/154"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1627",
+   "sitting": "119",
+   "number": "S. 1627",
+   "title": "A bill to require Presidential appointment and Senate confirmation of the Inspector General of the Board of Governors of the Federal Reserve System and the Bureau of Consumer Financial Protection.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1627"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1850",
+   "sitting": "119",
+   "number": "S. 1850",
+   "title": "Close the Revolving Door Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1850"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1879",
+   "sitting": "119",
+   "number": "S. 1879",
+   "title": "Ban Congressional Stock Trading Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1879"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2327",
+   "sitting": "119",
+   "number": "S. 2327",
+   "title": "Federal Reserve Transparency Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2327"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2355",
+   "sitting": "119",
+   "number": "S. 2355",
+   "title": "Patients Deserve Price Tags Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2355"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2809",
+   "sitting": "119",
+   "number": "S. 2809",
+   "title": "Transparency in Contracting Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2809"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2841",
+   "sitting": "119",
+   "number": "S. 2841",
+   "title": "CIVICS Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2841"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 3991",
+   "sitting": "119",
+   "number": "S. 3991",
+   "title": "DISCLOSE Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3991"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 4134",
+   "sitting": "119",
+   "number": "S. 4134",
+   "title": "Stop Insider Trading Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4134"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 45",
+   "sitting": "119",
+   "number": "S. 45",
+   "title": "Balanced Budget Accountability Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/45"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 4602",
+   "sitting": "119",
+   "number": "S. 4602",
+   "title": "Abolish Super PACs Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4602"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 485",
+   "sitting": "119",
+   "number": "S. 485",
+   "title": "Regulations from the Executive in Need of Scrutiny Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/485"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 4890",
+   "sitting": "119",
+   "number": "S. 4890",
+   "title": "Protecting Indian Water Rights Settlements Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4890"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 491",
+   "sitting": "119",
+   "number": "S. 491",
+   "title": "Foreign Assistance Accountability and Oversight Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/491"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 5022",
+   "sitting": "119",
+   "number": "S. 5022",
+   "title": "Cannabis Administration and Opportunity Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5022"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 5185",
+   "sitting": "119",
+   "number": "S. 5185",
+   "title": "Audit the Pentagon Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5185"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 55",
+   "sitting": "119",
+   "number": "S. 55",
+   "title": "Read the Bills Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/55"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 723",
+   "sitting": "119",
+   "number": "S. 723",
+   "title": "Tribal Trust Land Homeownership Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "enacted",
+    "sl": "Enacted — became law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/723"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 98",
+   "sitting": "119",
+   "number": "S. 98",
+   "title": "Rural Broadband Protection Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "enacted",
+    "sl": "Enacted — became law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/98"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S.J.Res. 1",
+   "sitting": "119",
+   "number": "S.J.Res. 1",
+   "title": "A joint resolution proposing an amendment to the Constitution of the United States relative to limiting the number of terms that a Member of Congress may serve.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/1"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S.J.Res. 43",
+   "sitting": "119",
+   "number": "S.J.Res. 43",
+   "title": "A joint resolution proposing an amendment to the Constitution of the United States relating to contributions and expenditures intended to affect elections.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S.J.Res. 48",
+   "sitting": "119",
+   "number": "S.J.Res. 48",
+   "title": "A joint resolution proposing an amendment to the Constitution of the United States to limit the number of terms an individual may serve as a Member of Congress.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/48"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S.J.Res. 97",
+   "sitting": "119",
+   "number": "S.J.Res. 97",
+   "title": "A joint resolution proposing a balanced budget amendment to the Constitution of the United States.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/97"
+  },
+  {
    "date": "2026-11-28",
    "key": "119|H.R. 2478",
    "sitting": "119",

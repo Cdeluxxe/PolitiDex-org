@@ -108,7 +108,9 @@ if (MB) {
   ok(h.includes("Bills shaping this"), "render: no section heading");
   ok(h.includes("Directly related"), "render: no Directly related label");
   ok(h.includes('href="/b/119/H.R.%207008"'), "render: a bill with a PolitiDex page does not link to it");
-  ok(/href="https:\/\/www\.congress\.gov\/bill\/119th-congress\/senate-bill\/1498" target="_blank" rel="noopener"/.test(h), "render: a bill without a page does not link to Congress.gov");
+  ok(h.includes('href="/b/119/S.%201498"') && !h.includes("congress.gov/bill/119th-congress/senate-bill/1498"), "render: a bill with a PolitiDex page links to Congress.gov instead");
+  const ext = MB.sectionHtml({ bills: [{ cit: "S. 2", congress: 119, relation: "direct", why: "w", title: "T", status: "committee", latestDate: "2026-01-02", url: "https://www.congress.gov/bill/119th-congress/senate-bill/2" }] }, "2026-12-02");
+  ok(/href="https:\/\/www\.congress\.gov\/bill\/119th-congress\/senate-bill\/2" target="_blank" rel="noopener"/.test(ext), "render: a bill without a page does not link to Congress.gov");
   ok(/Status as of [A-Z][a-z]{2} \d{1,2}, \d{4}/.test(h), "render: no as-of date");
   const lt = MB.sectionHtml({ bills: [{ cit: "H.R. 1", congress: 119, relation: "affects", why: "<img src=x onerror=alert(1)>", title: "A & B", status: "law", law: "119-21", latestDate: "2025-07-04", url: "https://www.congress.gov/bill/119th-congress/house-bill/1" }] }, "2026-12-02");
   ok(!lt.includes("<img"), "render: the reason is not escaped");

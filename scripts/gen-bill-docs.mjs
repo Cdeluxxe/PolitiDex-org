@@ -203,6 +203,26 @@ export function billDocs(root, opts = {}) {
   const records = opts.records || (fs.existsSync(recordFile) ? JSON.parse(fs.readFileSync(recordFile, "utf8")).records || {} : {});
   const T = rosterTables(root || ROOT);
 
+  // The record's fields on a document: status, origin, roster-linked sponsors,
+  // the key actions and the record page. One reading for every document, whichever
+  // file the record came from.
+  const addRecord = (doc, sitting, number, rec) => {
+    const status = deriveStatus(sitting, number, rec);
+    doc.st = status.st;
+    doc.sl = statusLabel(status.st, status.why, sitting);
+    doc.o = { c: rec.ch || "", d: rec.in || "" };
+    const sp = resolveSponsors(T, sitting, rec);
+    const ROLE = { sponsor: "s", floor_sponsor: "f", cosponsor: "c" };
+    const byRole = {};
+    for (const x of sp.linked) (byRole[ROLE[x.r]] = byRole[ROLE[x.r]] || []).push(x.p);
+    if (Object.keys(byRole).length) doc.sp = byRole;
+    const su = {};
+    for (const [r, v] of Object.entries(sp.unlinked)) if (v > 0) su[ROLE[r]] = v;
+    if (Object.keys(su).length) doc.su = su;
+    doc.h = historyRows(sitting, number, rec, status).map(({ d, a: label, x }) => ({ d, a: label, x }));
+    doc.rs = rec.src;
+  };
+
   const docs = {};
   for (const a of index.published) {
     const key = `${a.sitting}|${a.number}`;
@@ -225,23 +245,16 @@ export function billDocs(root, opts = {}) {
     if (m.length) doc.m = m;
     // The official record: status first, then origin, sponsors, history.
     const rec = records[key];
-    if (rec) {
-      const status = deriveStatus(a.sitting, a.number, rec);
-      doc.st = status.st;
-      doc.sl = statusLabel(status.st, status.why, a.sitting);
-      doc.o = { c: rec.ch || "", d: rec.in || "" };
-      const sp = resolveSponsors(T, a.sitting, rec);
-      const ROLE = { sponsor: "s", floor_sponsor: "f", cosponsor: "c" };
-      const byRole = {};
-      for (const x of sp.linked) (byRole[ROLE[x.r]] = byRole[ROLE[x.r]] || []).push(x.p);
-      if (Object.keys(byRole).length) doc.sp = byRole;
-      const su = {};
-      for (const [r, v] of Object.entries(sp.unlinked)) if (v > 0) su[ROLE[r]] = v;
-      if (Object.keys(su).length) doc.su = su;
-      doc.h = historyRows(a.sitting, a.number, rec, status).map(({ d, a: label, x }) => ({ d, a: label, x }));
-      doc.rs = rec.src;
-    }
+    if (rec) addRecord(doc, a.sitting, a.number, rec);
     docs[key] = doc;
+  }
+  if (!opts.noMandate) {
+    // The bills on the People's Mandate cards (db/mandate-bills-source.json) that
+    // the migrations do not hold. They have no issue mapping here — nothing maps
+    // one — so a page says what the official record says (title, status, origin,
+    // sponsors, key actions) and nothing about issues. Where a bill is already a
+    // document above, that document stands: this adds, it never overrides.
+    for (const [key, doc] of Object.entries(mandateDocs(root || ROOT, addRecord))) if (!docs[key]) docs[key] = doc;
   }
   if (!opts.noLedgers) {
     // A ledger-published file whose measure the migrations now also hold (S. 5653,
@@ -255,6 +268,31 @@ export function billDocs(root, opts = {}) {
     }
   }
   return docs;
+}
+
+// ── Bill files for the bills on the People's Mandate cards ──────────────────
+// db/mandate-bill-record.json (scripts/fetch-mandate-bill-records.mjs, GovInfo
+// BILLSTATUS — the Congress.gov bill records) holds, per bill on a mandate card,
+// db/bill-record.json's entry plus the record's own title. A bill with that
+// entry and a title has a page: the same document shape as any other, from the
+// same record reading, with no `m` (no issue is mapped) and no text. The floor is
+// the migrations' floor in kind: a printed number, a congress, a citable record
+// page and a real title. An entry short of any of them publishes nothing.
+export function mandateDocs(root, addRecord) {
+  const f = path.join(root || ROOT, "db", "mandate-bill-record.json");
+  if (!fs.existsSync(f)) return {};
+  const out = {};
+  for (const [key, rec] of Object.entries(JSON.parse(fs.readFileSync(f, "utf8")).records || {})) {
+    const i = key.indexOf("|");
+    const sitting = key.slice(0, i), number = key.slice(i + 1);
+    const title = String((rec && rec.t) || "").trim();
+    if (!/^\d{2,3}$/.test(sitting) || !/^[A-Za-z.]{1,12} \d{1,6}$/.test(number)) continue;
+    if (!rec || !title || PLACEHOLDER.test(title) || !/^https:\/\/www\.congress\.gov\//.test(String(rec.src || ""))) continue;
+    const doc = { s: sitting, n: number, c: rec.ch || "", t: title };
+    addRecord(doc, sitting, number, rec);
+    out[key] = doc;
+  }
+  return out;
 }
 
 // ── Bill files published from a ground-truth ledger (db/bill-standard/) ─────
