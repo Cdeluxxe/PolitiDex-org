@@ -12801,7 +12801,17 @@
 //   entry above (me-desk.js, me-desk.css), re-numbered so the shell moves once
 //   more on top of the mandate bills release.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v633';
+// v634 - TALK HUB (in flight on talk-hub). Reserved so this branch does not
+//   collide with it.
+// v635 - ROSTER MISSING STATES (in flight on roster-missing-states). Reserved
+//   so this branch does not collide with it.
+// v636 - WHAT'S CHANGED VOTE CARDS. The precached '/' (index.html) stacks the
+//   digest kicker above the title so the date no longer runs into the name,
+//   paints the roster's full name (and chamber) on a recorded vote, and drops
+//   "voted yes on On Passage" when the measure row has no bill — the vote
+//   question stays the subtitle. v634 is talk-hub; v635 is roster-missing-states.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v636';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
