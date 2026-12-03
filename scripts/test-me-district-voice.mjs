@@ -667,7 +667,11 @@ function voiceDoorFaults(slot) {
   else if (doors[0][1] !== "/voice") f.push(`the gold control goes to ${doors[0][1]}, not /voice`);
   // Every other link is a seat line's, and it goes to a board path.
   const anchors = [...slot.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
-  const extra = anchors.filter((a) => !/^<a class="pdxhv-door" /.test(a));
+  // The one fixed address that is not a seat: the national room (USA Voice).
+  // It has its own class names, is printed once, and goes to /usa.
+  const NAT = '<a class="me-link me-link--all" href="/usa">';
+  if (anchors.filter((a) => a === NAT).length !== 1) f.push("the national room link is not printed exactly once");
+  const extra = anchors.filter((a) => !/^<a class="pdxhv-door" /.test(a) && a !== NAT);
   for (const a of extra) {
     if (!/^<a class="me-link" href="\/district\/[a-z0-9-]+">$/.test(a)) f.push(`a link that is not a seat's board: ${a}`);
   }
@@ -1045,6 +1049,34 @@ function namedLineFaults(win) {
   ok(mutated !== DESK_JS, "the plain-name mutation found nothing to replace");
   ok(namedLineFaults(bootDeskWith(mutated, LAYTON_NAMED)).length > 0,
     "a desk that prints the plain seat name on a boarded line passed the named-line checks");
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// 10 · THE AMERICAN ROOM: one row to the national board (/usa), in every standing
+// ═════════════════════════════════════════════════════════════════════════════
+section("10 · the card lists the national room (USA Voice) for every reader");
+for (const key of ["out", "unverified", "verified", "dark"]) {
+  const slot = slots[key];
+  has(slot, '<a class="me-link me-link--all" href="/usa">All Americans \u00b7 The American Room</a>',
+    `${key}: the card does not link the national room`);
+  eq((slot.match(/href="\/usa"/g) || []).length, 1, `${key}: the national room is linked once`);
+  has(slot, "Anyone can read it.", `${key}: the row does not say reading is open`);
+  lacks(slot.toLowerCase(), "yet", `${key}: the national row promises something with 'yet'`);
+  // The frame ("Not how the member voted") stays on the card, once.
+  if (key !== "out" || slot.indexOf("how the member voted") >= 0)
+    eq((slot.match(/how the member voted/g) || []).length, 1, `${key}: the frame sentence is not printed exactly once`);
+}
+// The seat rows are still one per resolved seat; the national row is not one.
+eq((slots.verified.match(/class="me-voiceseat"/g) || []).length, 2, "verified: the national row was counted as a seat");
+// The gold door stays the last control in the card.
+ok(slots.verified.indexOf("me-voiceall") < slots.verified.indexOf("Open District Voice"),
+  "verified: the national row sits after the door instead of before it");
+// MUTATION: a desk without the row fails the check above.
+{
+  const mutated = DESK_JS.replace('href="/usa"', 'href="/nowhere"');
+  ok(mutated !== DESK_JS, "the national-row mutation found nothing to replace");
+  ok(!bootDeskWith(mutated, LAYTON_NAMED).__err && slotOf(bootDeskWith(mutated, LAYTON_NAMED)).indexOf('href="/usa"') < 0,
+    "a desk that drops the /usa link still passed");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

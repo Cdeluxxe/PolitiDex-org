@@ -1,0 +1,585 @@
+{
+ "_comment": "REVIEWED BY HAND — the bills shaping each People's Mandate card. Each entry was read against its official record (GovInfo BILLSTATUS / bill text, the Congress.gov data) before it was added. relation: \"direct\" = the bill would do what the card asks, or most of it; \"affects\" = it moves the same issue without doing what the card asks. none = an honest note when no bill does what the card asks. scripts/gen-mandate-bills.mjs adds status and dates and writes mandate-bills.json. No score, no direction: this links bills to cards and does not rate them.",
+ "shortTitles": {
+  "H.R. 8469": "Military Construction, Veterans Affairs, and Related Agencies Appropriations Act, 2027"
+ },
+ "mandates": {
+  "agenda-termlimits": {
+   "title": "Term Limits for Congress",
+   "bills": [
+    {
+     "cit": "H.J.Res. 12",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Constitutional amendment capping House members at 3 terms and senators at 2 — the same limits this card asks for."
+    },
+    {
+     "cit": "S.J.Res. 1",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Senate version of the same amendment: 3 House terms, 2 Senate terms."
+    },
+    {
+     "cit": "H.J.Res. 5",
+     "congress": 119,
+     "relation": "direct",
+     "why": "A separate constitutional amendment that would limit how long a member can serve in Congress."
+    },
+    {
+     "cit": "S.J.Res. 48",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Another Senate joint resolution proposing a constitutional limit on congressional terms."
+    }
+   ]
+  },
+  "agenda-stocks": {
+   "title": "Ban Congressional Stock Trading",
+   "bills": [
+    {
+     "cit": "H.R. 7008",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Bars members, spouses and dependents from buying covered investments and requires public notice before selling. Passed the House."
+    },
+    {
+     "cit": "S. 1498",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would require members of Congress, the President, the Vice President and their families to divest covered investments. On the Senate calendar."
+    },
+    {
+     "cit": "H.R. 6731",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would bar members of Congress, the President and Vice President from owning or trading individual stocks. Has 98 cosponsors."
+    },
+    {
+     "cit": "S. 1879",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would require members, spouses and dependent children to move covered investments into qualified blind trusts."
+    },
+    {
+     "cit": "S. 4134",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Senate companion to the House-passed Stop Insider Trading Act."
+    },
+    {
+     "cit": "H.R. 4890",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would require members, spouses and dependent children to move covered investments into qualified blind trusts."
+    },
+    {
+     "cit": "H.R. 1908",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would prohibit stock trading and ownership by members of Congress and their spouses."
+    }
+   ]
+  },
+  "agenda-campaign": {
+   "title": "Campaign Finance Reform",
+   "bills": [
+    {
+     "cit": "H.R. 7802",
+     "congress": 119,
+     "relation": "direct",
+     "why": "DISCLOSE Act: would require groups spending in elections to name their major donors."
+    },
+    {
+     "cit": "S. 3991",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Senate version of the DISCLOSE Act."
+    },
+    {
+     "cit": "H.J.Res. 122",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Constitutional amendment letting Congress and the states set limits on campaign contributions and spending."
+    }
+   ]
+  },
+  "agenda-budget": {
+   "title": "Balanced Budget Amendment",
+   "bills": [
+    {
+     "cit": "H.J.Res. 139",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Balanced budget amendment that got a House floor vote in March 2026 but fell short of the two-thirds needed."
+    },
+    {
+     "cit": "H.J.Res. 10",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Proposes a balanced budget amendment to the Constitution."
+    },
+    {
+     "cit": "S.J.Res. 97",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Senate joint resolution proposing a balanced budget amendment."
+    },
+    {
+     "cit": "H.J.Res. 17",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Another House proposal for a balanced budget amendment."
+    },
+    {
+     "cit": "S. 45",
+     "congress": 119,
+     "relation": "affects",
+     "why": "A law, not an amendment: members' pay would be held in escrow if Congress doesn't adopt a budget that balances by 2035."
+    }
+   ]
+  },
+  "agenda-fed": {
+   "title": "Full Audit of the Federal Reserve",
+   "bills": [
+    {
+     "cit": "H.R. 24",
+     "congress": 119,
+     "relation": "direct",
+     "why": "\"Audit the Fed\": would order a full GAO audit of the Federal Reserve, including monetary policy."
+    },
+    {
+     "cit": "S. 2327",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Senate version of the Federal Reserve Transparency Act. Hearings held."
+    },
+    {
+     "cit": "S. 1627",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would make the Fed's inspector general a Senate-confirmed post, adding outside oversight."
+    }
+   ]
+  },
+  "agenda-readbills": {
+   "title": "Post Bills 72 Hrs Before Any Vote",
+   "bills": [
+    {
+     "cit": "S. 55",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Read the Bills Act: full bill text must be published online at least 7 days before a final passage vote — longer than this card's 72 hours."
+    }
+   ]
+  },
+  "agenda-omnibus": {
+   "title": "Ban Omnibus Spending Bills",
+   "bills": [
+    {
+     "cit": "H.R. 4324",
+     "congress": 119,
+     "relation": "direct",
+     "why": "One Subject at a Time Act: each bill limited to one subject, and spending bills can't carry unrelated policy."
+    },
+    {
+     "cit": "H.R. 7148",
+     "congress": 119,
+     "relation": "affects",
+     "why": "The FY2026 Consolidated Appropriations Act — a multi-bill spending package signed into law in February 2026, the kind of bundle this card targets."
+    }
+   ]
+  },
+  "agenda-vets": {
+   "title": "Mandatory Funding Floor for VA Healthcare",
+   "bills": [
+    {
+     "cit": "H.R. 8469",
+     "congress": 119,
+     "relation": "affects",
+     "why": "FY2027 VA and military construction spending bill. Passed the House; now in the Senate. Sets VA funding for the year — no fixed floor."
+    },
+    {
+     "cit": "H.R. 5371",
+     "congress": 119,
+     "relation": "affects",
+     "why": "The law that set FY2026 VA funding and FY2027 advance funding for VA medical care. No fixed GDP floor."
+    }
+   ]
+  },
+  "agenda-broadband": {
+   "title": "Universal Rural Broadband Access by 2027",
+   "bills": [
+    {
+     "cit": "S. 98",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Requires the FCC to vet companies seeking rural broadband subsidies so they can actually deliver service. Signed into law."
+    },
+    {
+     "cit": "H.R. 1579",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would open the $42B BEAD broadband grant program to public records requests (FOIA)."
+    },
+    {
+     "cit": "H.R. 3125",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Expands USDA technical help and reporting for rural broadband projects."
+    },
+    {
+     "cit": "H.R. 8147",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would make USDA count price, not just availability, when deciding a rural home is unserved."
+    }
+   ]
+  },
+  "agenda-schoolchoice": {
+   "title": "Federal Education Savings Accounts",
+   "bills": [
+    {
+     "cit": "S. 1244",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would create federally funded education savings accounts for military families' children."
+    },
+    {
+     "cit": "H.R. 1",
+     "congress": 119,
+     "relation": "affects",
+     "why": "The 2025 reconciliation law created a federal tax credit for donations to K-12 scholarship groups — scholarships, not ESAs."
+    },
+    {
+     "cit": "H.R. 833",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Educational Choice for Children Act: tax-credit scholarships for K-12 students."
+    },
+    {
+     "cit": "H.R. 3519",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Universal School Choice Act: a federal tax credit for donations to K-12 scholarship groups."
+    }
+   ]
+  },
+  "agenda-sunset": {
+   "title": "Automatic Sunset on All New Regulations",
+   "bills": [
+    {
+     "cit": "H.R. 142",
+     "congress": 119,
+     "relation": "affects",
+     "why": "REINS Act: major new rules would need a vote of approval from Congress to take effect — a check on new rules, not an expiration date."
+    },
+    {
+     "cit": "S. 485",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Senate version of the REINS Act."
+    },
+    {
+     "cit": "H.R. 67",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would improve how agencies review existing rules after they take effect. Approved by committee."
+    },
+    {
+     "cit": "H.R. 489",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would set up a commission to review federal agencies on a 12-year cycle — agencies, not individual rules."
+    }
+   ],
+   "none": "No bill found that would make every new rule expire after 10 years. These bills take other routes to reviewing rules."
+  },
+  "agenda-water": {
+   "title": "Protect Western Water Compact Rights",
+   "bills": [
+    {
+     "cit": "H.R. 302",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would require federal land agencies to follow state water law and add no stricter conditions when issuing permits. On the House calendar."
+    },
+    {
+     "cit": "S. 154",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Extends the Colorado River Basin system conservation program. Passed the Senate."
+    }
+   ]
+  },
+  "agenda-contracts": {
+   "title": "End No-Bid Federal Contracts Over $1M",
+   "bills": [
+    {
+     "cit": "H.R. 10962",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would strengthen the written justification the Pentagon must file when it skips competitive bidding."
+    },
+    {
+     "cit": "S. 2809",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would require contractors on no-bid Pentagon contracts to report big price increases."
+    }
+   ],
+   "none": "No bill found that would require competitive bidding on every contract over $1M. These bills cover Pentagon no-bid contracts only."
+  },
+  "agenda-healthcare": {
+   "title": "Enforce Hospital Price Transparency",
+   "bills": [
+    {
+     "cit": "S. 2355",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Patients Deserve Price Tags Act: would write hospital and insurer price disclosure into law, with enforcement. On the Senate calendar."
+    },
+    {
+     "cit": "H.R. 9393",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Lower Costs, More Transparency Act of 2026: hospital price disclosure requirements. Approved 45–0 by committee."
+    },
+    {
+     "cit": "H.R. 267",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Health Care PRICE Transparency Act: would require hospitals to publish actual prices."
+    },
+    {
+     "cit": "H.R. 5582",
+     "congress": 119,
+     "relation": "direct",
+     "why": "House version of the Patients Deserve Price Tags Act."
+    }
+   ]
+  },
+  "agenda-parents": {
+   "title": "Federal Parental Rights in Education Act",
+   "bills": [
+    {
+     "cit": "H.J.Res. 127",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Proposes a constitutional amendment on parental rights."
+    },
+    {
+     "cit": "H.R. 1416",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would require written parental consent before certain school surveys and activities."
+    },
+    {
+     "cit": "H.R. 6860",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would let parents enforce federal student privacy laws (FERPA and PPRA), including through a review board and a right to sue."
+    }
+   ]
+  },
+  "agenda-lineitem": {
+   "title": "Line-Item Veto for the President",
+   "bills": [
+    {
+     "cit": "H.J.Res. 8",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Constitutional amendment giving the President line-item veto power over spending."
+    },
+    {
+     "cit": "H.R. 1979",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Legislative Line Item Veto Act: the President could single out spending items for Congress to cancel in a fast-track vote."
+    },
+    {
+     "cit": "H.R. 4",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Rescissions Act of 2025: Congress approved the President's request to cancel already-approved spending — the existing route for cutting individual items."
+    },
+    {
+     "cit": "H.R. 1180",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would repeal the Impoundment Control Act, which limits the President's power to withhold funds Congress approved."
+    }
+   ]
+  },
+  "agenda-foreignaid": {
+   "title": "Full Audit of All U.S. Foreign Aid",
+   "bills": [
+    {
+     "cit": "H.R. 7641",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Transparency in Foreign Assistance Act: a one-year pilot requiring more reporting to Congress on some Africa and counterterrorism aid programs. Approved 44–0 by committee."
+    },
+    {
+     "cit": "H.R. 4",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Rescissions Act of 2025: canceled billions in already-approved foreign aid, including development, disaster and global health funds. Signed into law."
+    },
+    {
+     "cit": "S. 491",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would create a State Department director to manage foreign aid and measure whether it works."
+    }
+   ],
+   "none": "No bill found that would audit every dollar of foreign aid. These bills add reporting or change funding."
+  },
+  "agenda-civics": {
+   "title": "Mandatory Civics & Constitution Test for High School Graduation",
+   "bills": [
+    {
+     "cit": "H.R. 10786",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would require college graduates (not high school) to pass the citizenship civics test."
+    },
+    {
+     "cit": "S. 2841",
+     "congress": 119,
+     "relation": "affects",
+     "why": "CIVICS Act: funds civics and American history education — no test requirement."
+    },
+    {
+     "cit": "H.R. 8402",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Civics Learning Act: aims to expand civics lessons in K-12 schools. No test requirement."
+    }
+   ],
+   "none": "No bill found that would require a civics test for high school graduation. Some states have their own versions."
+  },
+  "agenda-superpac": {
+   "title": "Abolish Super PACs Completely",
+   "bills": [
+    {
+     "cit": "H.J.Res. 121",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Constitutional amendment to let Congress and the states regulate campaign contributions and spending, reversing Citizens United."
+    },
+    {
+     "cit": "S.J.Res. 43",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Senate version of the same constitutional amendment."
+    },
+    {
+     "cit": "H.R. 2352",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Abolish Super PACs Act: would cap contributions to super PACs."
+    },
+    {
+     "cit": "S. 4602",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Senate version of the Abolish Super PACs Act."
+    },
+    {
+     "cit": "H.R. 5238",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would tighten the rules on super PACs coordinating with candidates."
+    }
+   ]
+  },
+  "agenda-prisondrug": {
+   "title": "Decriminalize Personal Drug Possession Nationwide",
+   "bills": [
+    {
+     "cit": "H.R. 5068",
+     "congress": 119,
+     "relation": "affects",
+     "why": "MORE Act: would remove marijuana from the federal controlled substances list and clear past convictions. Marijuana only."
+    },
+    {
+     "cit": "S. 5022",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Cannabis Administration and Opportunity Act: would end federal marijuana prohibition. Marijuana only."
+    },
+    {
+     "cit": "H.R. 4963",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would move marijuana from Schedule I to Schedule III."
+    }
+   ],
+   "none": "No bill found that would decriminalize possession of all drugs. These bills cover marijuana only."
+  },
+  "agenda-lobbyban": {
+   "title": "5-Year Cooling-Off Period for Former Elected Officials",
+   "bills": [
+    {
+     "cit": "S. 1850",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Close the Revolving Door Act: lifetime ban on former members of Congress lobbying Congress, plus 6 years for senior staff — stricter than this card's 5 years."
+    },
+    {
+     "cit": "H.R. 3554",
+     "congress": 119,
+     "relation": "direct",
+     "why": "House version of the Close the Revolving Door Act."
+    },
+    {
+     "cit": "H.R. 7231",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would make more paid \"strategic advice\" work count as lobbying, so it has to be disclosed."
+    }
+   ]
+  },
+  "agenda-militaryaudit": {
+   "title": "Full Department of Defense Financial Audit",
+   "bills": [
+    {
+     "cit": "H.R. 7555",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Audit the Pentagon Act: Pentagon parts that fail their audit would have their budgets cut."
+    },
+    {
+     "cit": "S. 5185",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Senate version of the Audit the Pentagon Act."
+    }
+   ]
+  },
+  "agenda-indigenous": {
+   "title": "Honor All Existing Federal Tribal Land Treaties",
+   "bills": [
+    {
+     "cit": "S. 240",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Amends the Crow Tribe water rights settlement. Signed into law."
+    },
+    {
+     "cit": "S. 4890",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would protect funding for Indian water rights settlements. Hearings held."
+    },
+    {
+     "cit": "S. 723",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Makes it easier to finance homes on tribal trust land. Signed into law."
+    }
+   ],
+   "none": "No bill found on enforcing all tribal treaties. These bills cover tribal water and land rights."
+  }
+ }
+}
