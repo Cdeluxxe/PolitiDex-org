@@ -14463,6 +14463,24 @@
       box-shadow: inset 3px 0 0 #f0b27a, 0 0 16px rgba(240,178,122,0.08);
     }
 
+    /* The Talk door — Community's one card (the hub on /voice), big on
+       purpose so the one place to talk reads as a place, plus one quiet link
+       under it straight to the Evidence Leads tab. */
+    #mobileMenu .mnav-section--community a.mnav-lead--talk {
+      background: linear-gradient(160deg, rgba(240,178,122,0.2), rgba(60,28,14,0.3));
+      border-color: rgba(240, 178, 122, 0.45);
+      padding-top: 0.95rem; padding-bottom: 0.95rem;
+    }
+    #mobileMenu .mnav-section--community a.mnav-lead--talk .mnav-lead-title { color: #ffe8d2; font-size: 1.25rem; }
+    #mobileMenu .mnav-section--community a.mnav-lead--talk .mnav-lead-sub { color: #e7c7a8; }
+    #mobileMenu .mnav-section--community a.mnav-sublink {
+      display: inline-block; margin: 0.5rem 0 0.1rem 0.15rem; padding: 0.3rem 0.1rem;
+      font: 600 0.88rem/1.3 'Barlow', system-ui, sans-serif; color: #f0b27a;
+      text-decoration: underline; text-underline-offset: 3px;
+    }
+    #mobileMenu .mnav-section--community a.mnav-sublink:hover,
+    #mobileMenu .mnav-section--community a.mnav-sublink:focus-visible { color: #ffe8d2; }
+
     /* Submit — a note ready to file, warm orange action. */
     #mobileMenu .mnav-section--submit {
       --mnav-accent: #fb923c;

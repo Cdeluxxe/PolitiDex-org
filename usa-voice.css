@@ -1,0 +1,49 @@
+/* ════════════════════════════════════════════════════════════════════════
+   usa-voice.css — USA VOICE'S OWN SHAPES (the `.pdxus-*` prefix, nothing else).
+   ────────────────────────────────────────────────────────────────────────
+   These rules stood in usa.html's <style> while /usa was the only document
+   that painted the national board. The Talk hub on /voice mounts the same
+   board (PDXUsaVoice.mount) inside its USA tab, so the rules moved here,
+   unchanged, and both documents link this one sheet. No bare element
+   selector lives here: the page ground (html, body, :root) stays in each
+   document's own <style>.
+   ════════════════════════════════════════════════════════════════════════ */
+/* `pdxus-` is this document's own prefix; nothing else ships it. */
+.pdxus-wrap { max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.1rem 2.5rem; }
+.pdxus-kick { margin: 0 0 0.35rem; font: 700 0.72rem/1 'Barlow Condensed', 'Barlow', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #7fb2ff; }
+.pdxus-h1 { margin: 0 0 0.25rem; font: 400 2.5rem/1 'Bebas Neue', 'Barlow Condensed', sans-serif; letter-spacing: 0.01em; color: #f2f7ff; }
+.pdxus-sub { margin: 0 0 1rem; font-size: 0.95rem; line-height: 1.55; color: #b6c6de; max-width: 40rem; }
+.pdxus-switch { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.3rem; padding: 0; list-style: none; }
+.pdxus-switch a { display: inline-block; padding: 0.35rem 0.75rem; border: 1px solid #22324f; border-radius: 999px; color: #cfe0fa; text-decoration: none; font: 600 0.82rem/1.2 'Barlow', sans-serif; }
+.pdxus-switch a[aria-current="page"] { background: #17305a; border-color: #3d6bb3; color: #fff; }
+.pdxus-switch a:hover, .pdxus-switch a:focus-visible { border-color: #7fb2ff; color: #fff; }
+.pdxus-band { margin: 0 0 1.15rem; padding: 1rem 1.05rem; background: #0c1324; border: 1px solid #1b2942; border-radius: 0.65rem; }
+.pdxus-h2 { margin: 0 0 0.5rem; font: 700 0.78rem/1 'Barlow Condensed', 'Barlow', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #8fb6ef; }
+.pdxus-h3 { margin: 1rem 0 0.45rem; font: 700 0.72rem/1 'Barlow Condensed', 'Barlow', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #7d8fa9; }
+.pdxus-note { margin: 0.4rem 0 0.6rem; font-size: 0.82rem; line-height: 1.5; color: #8496b0; }
+.pdxus-wait, .pdxus-none { margin: 0.4rem 0 0; font-size: 0.88rem; line-height: 1.5; color: #93a5bf; }
+.pdxus-locked { margin: 0 0 0.6rem; padding: 0.55rem 0.7rem; border-left: 3px solid #c4b58a; background: #121a2c; font-size: 0.9rem; line-height: 1.45; color: #e2d6ae; }
+.pdxus-open { margin: 0; padding: 0.55rem 0.7rem; border-left: 3px solid #3f8f69; background: #0b1a17; font-size: 0.9rem; line-height: 1.45; color: #d9f5e6; }
+.pdxus-act { margin: 0.5rem 0 0; }
+.pdxus-status { margin: 0.4rem 0 0; font-size: 0.84rem; color: #a9c7f0; }
+.pdxus-form { display: grid; gap: 0.45rem; margin: 0 0 0.9rem; }
+.pdxus-l { font-size: 0.8rem; color: #93a8c6; }
+.pdxus-sel, .pdxus-ta { width: 100%; box-sizing: border-box; padding: 0.55rem 0.65rem; background: #0a1020; color: #e7eefb; border: 1px solid #22324f; border-radius: 0.45rem; font: 400 0.95rem/1.45 'Barlow', system-ui, sans-serif; }
+.pdxus-ta { resize: vertical; min-height: 5rem; }
+.pdxus-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.pdxus-len { font-size: 0.76rem; color: #74849c; }
+.pdxus-btn { display: inline-block; padding: 0.5rem 1.1rem; border: 0; border-radius: 0.45rem; background: #2f6fd6; color: #fff; font: 700 0.85rem/1 'Barlow Condensed', 'Barlow', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; text-decoration: none; }
+.pdxus-btn:disabled, .pdxus-ta:disabled, .pdxus-choice:disabled, .pdxus-like:disabled { opacity: 0.55; cursor: not-allowed; }
+.pdxus-btn:focus-visible, .pdxus-ta:focus-visible, .pdxus-sel:focus-visible, .pdxus-choice:focus-visible, .pdxus-like:focus-visible { outline: 2px solid #7fb2ff; outline-offset: 2px; }
+.pdxus-feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+.pdxus-post { padding: 0.6rem 0 0; border-top: 1px solid #16223a; }
+.pdxus-post-meta { margin: 0 0 0.25rem; display: flex; flex-wrap: wrap; gap: 0.3rem 0.7rem; font-size: 0.74rem; color: #7d8fa9; }
+.pdxus-mine { color: #c4b58a; }
+.pdxus-post-body { margin: 0; font-size: 0.93rem; line-height: 1.5; color: #dbe6f7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pdxus-post-act { margin: 0.3rem 0 0; }
+.pdxus-like { padding: 0.2rem 0.6rem; border: 1px solid #22324f; border-radius: 999px; background: transparent; color: #a9c7f0; font: 600 0.75rem/1.3 'Barlow', sans-serif; cursor: pointer; }
+.pdxus-poll { display: grid; gap: 0.4rem; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+.pdxus-choice { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.5rem 0.7rem; border: 1px solid #22324f; border-radius: 0.45rem; background: #0a1020; color: #dbe6f7; font: 500 0.88rem/1.3 'Barlow', sans-serif; text-align: left; cursor: pointer; }
+.pdxus-choice.is-mine { border-color: #3f8f69; background: #0b1a17; }
+.pdxus-n { font-variant-numeric: tabular-nums; color: #a9c7f0; }
+@media (max-width: 34rem) { .pdxus-h1 { font-size: 2rem; } }
