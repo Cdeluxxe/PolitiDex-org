@@ -49914,6 +49914,10722 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+// ── Sitting state legislators, Arkansas, Delaware, Hawaii, North Dakota, New Mexico, Oklahoma, West Virginia and Wyoming — roster shells (Dec 2026)
+// Every member each chamber seats today in the eight states the roster held no state
+// legislator for, read on 2026-12-03 from the Open States current-legislator lists
+// (data.openstates.org/people/current, compiled from each Legislature's own member
+// pages; CC0). Identity rows only: name, office, exact district, `candidate: false`.
+// No party, bio, score, photo or stances. db/roster-state-legislators-ar-de-hi-nd-nm-ok-wv-wy-2026-12.json
+// is the record of what was read, what was vacant, and who was left off.
+// Six members already on the roster as a 2026 candidacy (Fred Love AR, Brenton Awa HI,
+// Cyndi Munson and Mark Tedford OK, Eric Barlow WY, Martin Zamora NM) have no row here:
+// their seats stay empty, as the California/Texas/Florida pass left its on-file
+// candidates (the record lists them under onFileAsCandidate).
+// Seat spellings the resolver reads: "District n" in every chamber; North Dakota's House
+// splits district 4 into "District 4A" and "District 4B" (one member each) and elects two
+// members from every other district; West Virginia's Senate elects two from each of its
+// 17 districts. Those two chambers carry `position` 1 and 2 — PolitiDex's numbering, in
+// surname order (positionAssignedBy: PolitiDex), printed Seat A and Seat B.
+ // Arkansas — https://data.openstates.org/people/current/ar.csv
+ "wilson_ar": {
+  "name": "Harrell Wilson", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stone_ar": {
+  "name": "Matt Stone", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "crowell_ar": {
+  "name": "Steve Crowell", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hickey_ar": {
+  "name": "Jimmy Hickey", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rice_ar": {
+  "name": "Terry Rice", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mckee_ar": {
+  "name": "Matt McKee", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clark_ar": {
+  "name": "Alan Clark", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "flowers_ar": {
+  "name": "Stephanie Flowers", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "murdock_ar": {
+  "name": "Reginald Murdock", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "caldwell_ar": {
+  "name": "Ron Caldwell", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hill_ar": {
+  "name": "Ricky Hill", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "scott_ar": {
+  "name": "Jamie Scott", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "english_ar": {
+  "name": "Jane English", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tucker_ar": {
+  "name": "Clarke Tucker", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hammer_ar": {
+  "name": "Kim Hammer", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mark_johnson_ar": {
+  "name": "Mark Johnson", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wallace_ar": {
+  "name": "Dave Wallace", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sullivan_ar": {
+  "name": "Dan Sullivan", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "blake_johnson": {
+  "name": "Blake Johnson", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "payton_ar": {
+  "name": "John Payton", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "flippo_ar": {
+  "name": "Scott Flippo", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "irvin_ar": {
+  "name": "Missy Irvin", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "davis_ar": {
+  "name": "Breanne Davis", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "simon_ar": {
+  "name": "Brad Simon", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "boyd_ar": {
+  "name": "Justin Boyd", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "king_ar": {
+  "name": "Bryan King", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "petty_ar": {
+  "name": "Jim Petty", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "greg_leding": {
+  "name": "Greg Leding", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "penzo_ar": {
+  "name": "Clint Penzo", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bryant_ar": {
+  "name": "Josh Bryant", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bart_hester": {
+  "name": "Bart Hester", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dotson_ar": {
+  "name": "Jim Dotson", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dees_ar": {
+  "name": "Tyler Dees", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wooldridge_ar": {
+  "name": "Jeremy Wooldridge", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "steimel_ar": {
+  "name": "Trey Steimel", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "painter_ar": {
+  "name": "Stetson Painter", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nazarenko_ar": {
+  "name": "Jason Nazarenko", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcnair_ar": {
+  "name": "Ron McNair", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "breaux_ar": {
+  "name": "Harlan Breaux", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mckenzie_ar": {
+  "name": "Brit McKenzie", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kara_armas_ar": {
+  "name": "Kara Armas", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gonzales_worthen_ar": {
+  "name": "Diana Gonzales Worthen", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcalindon_ar": {
+  "name": "Mindy McAlindon", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rebecca_burkes_ar": {
+  "name": "Rebecca Burkes", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "duke_ar": {
+  "name": "Hope Duke", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "scott_richardson_ar": {
+  "name": "Scott Richardson", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nick_burkes_ar": {
+  "name": "Nick Burkes", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "john_carr_ar": {
+  "name": "John Carr", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "underwood_ar": {
+  "name": "Kendon Underwood", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "torres_ar": {
+  "name": "Randy Torres", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lundstrum_ar": {
+  "name": "Robin Lundstrum", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "unger_ar": {
+  "name": "Steve Unger", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "garner_ar": {
+  "name": "Denise Garner", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clowney_ar": {
+  "name": "Nicole Clowney", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "whitaker_ar": {
+  "name": "David Whitaker", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kendra_moore_ar": {
+  "name": "Kendra Moore", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hall_ar": {
+  "name": "Brad Hall", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "puryear_ar": {
+  "name": "Chad Puryear", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "eaton_ar": {
+  "name": "James Eaton", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "walker_ar": {
+  "name": "Steven Walker", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "schulz_ar": {
+  "name": "Bart Schulz", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcclure_ar": {
+  "name": "Rick McClure", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cavenaugh_ar": {
+  "name": "Fran Cavenaugh", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gazaway_ar": {
+  "name": "Jimmy Gazaway", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ladyman_ar": {
+  "name": "Jack Ladyman", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "milligan_ar": {
+  "name": "Jon Milligan", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "joey_carr_ar": {
+  "name": "Joey Carr", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcgruder_ar": {
+  "name": "Jessie McGruder", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rye_ar": {
+  "name": "Johnny Rye", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hollowell_ar": {
+  "name": "Steve Hollowell", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tosh_ar": {
+  "name": "Dwight Tosh", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "long_ar": {
+  "name": "Wayne Long", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pearce_ar": {
+  "name": "Shad Pearce", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "alyssa_brown_ar": {
+  "name": "Alyssa Brown", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "meeks_ar": {
+  "name": "Stephen Meeks", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "beck_ar": {
+  "name": "Rick Beck", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 43", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "teeter_ar": {
+  "name": "Bill Teeter", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 44", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pilkington_ar": {
+  "name": "Aaron Pilkington", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 45", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "eubanks_ar": {
+  "name": "Jon Eubanks", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 46", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lee_johnson_ar": {
+  "name": "Lee Johnson", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 47", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rose_ar": {
+  "name": "Ryan Rose", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 48", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jay_richardson_ar": {
+  "name": "Jay Richardson", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 49", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gramlich_ar": {
+  "name": "Zack Gramlich", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 50", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "crawford_ar": {
+  "name": "Cindy Crawford", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 51", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "richmond_ar": {
+  "name": "Marcus Richmond", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 52", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "duffield_ar": {
+  "name": "Matt Duffield", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 53", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bentley_ar": {
+  "name": "Mary Bentley", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 54", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "matt_brown_ar": {
+  "name": "Matt Brown", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 55", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "magie_ar": {
+  "name": "Steve Magie", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 56", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cooper_ar": {
+  "name": "Cameron Cooper", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 57", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "eaves_ar": {
+  "name": "Les Eaves", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 58", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wooten_ar": {
+  "name": "Jim Wooten", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 59", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lynch_ar": {
+  "name": "Roger Lynch", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 60", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jeremiah_moore_ar": {
+  "name": "Jeremiah Moore", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 61", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcelroy_ar": {
+  "name": "Mark McElroy", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 62", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "barnett_ar": {
+  "name": "Lincoln Barnett", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 63", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ferguson_ar": {
+  "name": "Ken Ferguson", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 64", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "barnes_ar": {
+  "name": "Glenn Barnes", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 65", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "perry_ar": {
+  "name": "Mark Perry", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 66", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "karilyn_brown_ar": {
+  "name": "Karilyn Brown", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 67", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "evans_ar": {
+  "name": "Brian Evans", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 68", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ray_ar": {
+  "name": "David Ray", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 69", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "holladay_ar": {
+  "name": "Alex Holladay", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 70", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "achor_ar": {
+  "name": "Brandon Achor", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 71", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "steele_ar": {
+  "name": "Tracy Steele", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 72", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "collins_ar": {
+  "name": "Andrew Collins", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 73", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mccullough_ar": {
+  "name": "Tippi McCullough", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 74", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hudson_ar": {
+  "name": "Ashley Hudson", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 75", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "springer_ar": {
+  "name": "Joy Springer", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 76", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "allen_ar": {
+  "name": "Fred Allen", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 77", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brooks_ar": {
+  "name": "Keith Brooks", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 78", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "shephard_ar": {
+  "name": "Tara Shephard", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 79", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ennett_ar": {
+  "name": "Denise Ennett", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 80", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hawk_ar": {
+  "name": "R.J. Hawk", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 81", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "furman_ar": {
+  "name": "Tony Furman", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 82", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "childress_ar": {
+  "name": "Paul Childress", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 83", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "warren_ar": {
+  "name": "Les Warren", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 84", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcgrew_ar": {
+  "name": "Richard McGrew", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 85", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "maddox_ar": {
+  "name": "John Maddox", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 86", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "vaught_ar": {
+  "name": "DeAnn Vaught", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 87", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "henley_ar": {
+  "name": "Dolly Henley", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 88", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gonzales_ar": {
+  "name": "Justin Gonzales", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 89", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "womack_ar": {
+  "name": "Richard Womack", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 90", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cozart_ar": {
+  "name": "Bruce Cozart", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 91", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mayberry_ar": {
+  "name": "Julie Mayberry", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 92", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "holcomb_ar": {
+  "name": "Mike Holcomb", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 93", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wardlaw_ar": {
+  "name": "Jeff Wardlaw", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 94", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "beaty_ar": {
+  "name": "Howard Beaty", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 95", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "barker_ar": {
+  "name": "Sonia Barker", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 96", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "shepherd_ar": {
+  "name": "Matthew Shepherd", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 97", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "andrews_ar": {
+  "name": "Wade Andrews", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 98", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jean_ar": {
+  "name": "Lane Jean", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 99", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dalby_ar": {
+  "name": "Carol Dalby", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 100", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // Delaware — https://data.openstates.org/people/current/de.csv
+ "cruce_de": {
+  "name": "Dan Cruce", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brown_de": {
+  "name": "Darius Brown", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lockman_de": {
+  "name": "Tizzy Lockman", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sturgeon_de": {
+  "name": "Laura Sturgeon", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "seigfried_de": {
+  "name": "Ray Seigfried", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "huxtable_de": {
+  "name": "Russ Huxtable", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mantzavinos_de": {
+  "name": "Spiros Mantzavinos", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sokola_de": {
+  "name": "Dave Sokola", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "walsh_de": {
+  "name": "Jack Walsh", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hansen_de": {
+  "name": "Stephanie Hansen", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bryan_townsend": {
+  "name": "Bryan Townsend", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "poore_de": {
+  "name": "Nicole Poore", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "marie_pinkney": {
+  "name": "Marie Pinkney", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hoffner_de": {
+  "name": "Kyra Hoffner", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lawson_de": {
+  "name": "Dave Lawson", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "buckson_de": {
+  "name": "Eric Buckson", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "paradee_de": {
+  "name": "Trey Paradee", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wilson_de": {
+  "name": "Dave Wilson", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pettyjohn_de": {
+  "name": "Brian Pettyjohn", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gerald_hocker": {
+  "name": "Gerald Hocker", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "richardson_de": {
+  "name": "Bryant Richardson", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chukwuocha_de": {
+  "name": "Nnamdi Chukwuocha", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bolden_de": {
+  "name": "Stephanie Bolden", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ortega_de": {
+  "name": "Josue Ortega", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hilovsky_de": {
+  "name": "Jeff Hilovsky", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "johnson_de": {
+  "name": "Kendra Johnson", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "heffernan_de": {
+  "name": "Debra Heffernan", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lambert_de": {
+  "name": "Larry Lambert", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "moore_de": {
+  "name": "Rae Moore", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hensley_de": {
+  "name": "Kevin Hensley", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ross_levin_de": {
+  "name": "Melanie Ross Levin", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "spiegelman_de": {
+  "name": "Jeff Spiegelman", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "griffith_de": {
+  "name": "Krista Griffith", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "neal_de": {
+  "name": "DeShanna Neal", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "snyder_hall_de": {
+  "name": "Claire Snyder-Hall", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kam_smith_de": {
+  "name": "Kam Smith", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cooke_de": {
+  "name": "Frank Cooke", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "minor_brown_de": {
+  "name": "Melissa Minor-Brown", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "phillips_de": {
+  "name": "Sophie Phillips", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "williams_de": {
+  "name": "Kim Williams", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "berry_de": {
+  "name": "Alonna Berry", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "burns_de": {
+  "name": "Frank Burns", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mike_smith_de": {
+  "name": "Mike Smith", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gorman_de": {
+  "name": "Mara Gorman", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "osienski_de": {
+  "name": "Ed Osienski", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "romer_de": {
+  "name": "Cyndie Romer", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wilson_anton_de": {
+  "name": "Madinah Wilson-Anton", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "morrison_de": {
+  "name": "Eric Morrison", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "carson_de": {
+  "name": "Bill Carson", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bush_de": {
+  "name": "Bill Bush", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "morris_de": {
+  "name": "Shannon Morris", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lynn_de": {
+  "name": "Sean Lynn", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "harris_de": {
+  "name": "Kerri Harris", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "postles_de": {
+  "name": "Charles Postles", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "yearick_de": {
+  "name": "Lyndon Yearick", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "vanderwende_de": {
+  "name": "Jesse Vanderwende", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "shupe_de": {
+  "name": "Bryan Shupe", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "giltner_de": {
+  "name": "Valerie Giltner", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gray_de": {
+  "name": "Ron Gray", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "short_de": {
+  "name": "Danny Short", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dukes_de": {
+  "name": "Tim Dukes", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "collins_de": {
+  "name": "Rich Collins", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // Hawaii — https://data.openstates.org/people/current/hi.csv
+ "inouye_hi": {
+  "name": "Lorraine Inouye", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "san_buenaventura_hi": {
+  "name": "Joy San Buenaventura", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dru_kanuha": {
+  "name": "Dru Kanuha", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "richards_hi": {
+  "name": "Tim Richards", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hashimoto_hi": {
+  "name": "Troy Hashimoto", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mckelvey_hi": {
+  "name": "Angus McKelvey", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "decoite_hi": {
+  "name": "Lynn DeCoite", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kouchi_hi": {
+  "name": "Ron Kouchi", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chang_hi": {
+  "name": "Stanley Chang", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ihara_hi": {
+  "name": "Les Ihara", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fukunaga_hi": {
+  "name": "Carol Fukunaga", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "moriwaki_hi": {
+  "name": "Sharon Moriwaki", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rhoads_hi": {
+  "name": "Karl Rhoads", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kim_hi": {
+  "name": "Donna Kim", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wakai_hi": {
+  "name": "Glenn Wakai", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "elefante_hi": {
+  "name": "Brandon Elefante", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dela_cruz_hi": {
+  "name": "Donovan Dela Cruz", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bass_hi": {
+  "name": "Danielle Bass", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lamosao_hi": {
+  "name": "Rachele Lamosao", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fevella_hi": {
+  "name": "Kurt Fevella", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gabbard_hi": {
+  "name": "Mike Gabbard", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "decorte_hi": {
+  "name": "Samantha DeCorte", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "keohokalole_hi": {
+  "name": "Jarrett Keohokalole", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chris_lee_hi": {
+  "name": "Chris Lee", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kusch_hi": {
+  "name": "Matthias Kusch", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lee_loy_hi": {
+  "name": "Sue Lee Loy", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "todd_hi": {
+  "name": "Chris Todd", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ilagan_hi": {
+  "name": "Greggor Ilagan", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kapela_hi": {
+  "name": "Jeanné Kapela", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kahaloa_hi": {
+  "name": "Kirstin Kahaloa", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lowen_hi": {
+  "name": "Nicole Lowen", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tarnas_hi": {
+  "name": "David Tarnas", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "woodson_hi": {
+  "name": "Justin Woodson", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "miyake_hi": {
+  "name": "Tyson Miyake", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "amato_hi": {
+  "name": "Terez Amato", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "yamashita_hi": {
+  "name": "Kyle Yamashita", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "poepoe_hi": {
+  "name": "Mahina Poepoe", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cochran_hi": {
+  "name": "Elle Cochran", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nakamura_hi": {
+  "name": "Nadine Nakamura", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "evslin_hi": {
+  "name": "Luke Evslin", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "morikawa_hi": {
+  "name": "Dee Morikawa", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gedeon_hi": {
+  "name": "Joe Gedeon", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hashem_hi": {
+  "name": "Mark Hashem", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "grandinetti_hi": {
+  "name": "Tina Grandinetti", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sayama_hi": {
+  "name": "Jackson Sayama", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "garrett_hi": {
+  "name": "Andrew Garrett", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "olds_hi": {
+  "name": "Ikaika Olds", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tam_hi": {
+  "name": "Adrian Tam", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "iwamoto_hi": {
+  "name": "Kim Coco Iwamoto", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "belatti_hi": {
+  "name": "Della Belatti", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "takenouchi_hi": {
+  "name": "Jenna Takenouchi", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ratcliffe_hi": {
+  "name": "Cov Ratcliffe", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hussey_hi": {
+  "name": "Ikaika Hussey", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "templo_hi": {
+  "name": "Shirley Templo", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ichiyama_hi": {
+  "name": "Linda Ichiyama", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "shimizu_hi": {
+  "name": "Garner Shimizu", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kong_hi": {
+  "name": "Sam Kong", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "takayama_hi": {
+  "name": "Gregg Takayama", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chun_hi": {
+  "name": "Cory Chun", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hartsfield_hi": {
+  "name": "Daisy Hartsfield", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "la_chica_hi": {
+  "name": "Trish La Chica", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "matsumoto_hi": {
+  "name": "Lauren Matsumoto", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pierick_hi": {
+  "name": "Elijah Pierick", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "reyes_oda_hi": {
+  "name": "Julie Reyes Oda", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "alcos_hi": {
+  "name": "David Alcos", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "garcia_hi": {
+  "name": "Diamond Garcia", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "souza_hi": {
+  "name": "Kanani Souza", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 43", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kila_hi": {
+  "name": "Darius Kila", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 44", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "muraoka_hi": {
+  "name": "Chris Muraoka", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 45", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "perruso_hi": {
+  "name": "Amy Perruso", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 46", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "quinlan_hi": {
+  "name": "Sean Quinlan", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 47", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kitagawa_hi": {
+  "name": "Lisa Kitagawa", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 48", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "matayoshi_hi": {
+  "name": "Scot Matayoshi", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 49", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mike_lee_hi": {
+  "name": "Mike Lee", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 50", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "marten_hi": {
+  "name": "Lisa Marten", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 51", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // North Dakota — https://data.openstates.org/people/current/nd.csv
+ "brad_bekkedahl": {
+  "name": "Brad Bekkedahl", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "enget_nd": {
+  "name": "Mark Enget", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "paulson_nd": {
+  "name": "Bob Paulson", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "walen_nd": {
+  "name": "Chuck Walen", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "burckhard_nd": {
+  "name": "Randy Burckhard", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "thomas_nd": {
+  "name": "Paul Thomas", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "axtman_nd": {
+  "name": "Michelle Axtman", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "magrum_nd": {
+  "name": "Jeff Magrum", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "marcellais_nd": {
+  "name": "Richard Marcellais", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "braunberger_nd": {
+  "name": "Ryan Braunberger", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mathern_nd": {
+  "name": "Tim Mathern", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "conley_nd": {
+  "name": "Cole Conley", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lee_nd": {
+  "name": "Judy Lee", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "klein_nd": {
+  "name": "Jerry Klein", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "weston_nd": {
+  "name": "Kent Weston", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clemens_nd": {
+  "name": "David Clemens", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sickler_nd": {
+  "name": "Jonathan Sickler", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "meyer_nd": {
+  "name": "Scott Meyer", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "myrdal_nd": {
+  "name": "Janne Myrdal", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lemm_nd": {
+  "name": "Randy Lemm", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kathy_hogan": {
+  "name": "Kathy Hogan", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "weber_nd": {
+  "name": "Mark Weber", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "beard_nd": {
+  "name": "Todd Beard", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wobbema_nd": {
+  "name": "Mike Wobbema", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "luick_nd": {
+  "name": "Larry Luick", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "patten_nd": {
+  "name": "Dale Patten", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "roers_nd": {
+  "name": "Kristin Roers", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "erbele_nd": {
+  "name": "Robert Erbele", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wanzek_nd": {
+  "name": "Terry Wanzek", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "larson_nd": {
+  "name": "Diane Larson", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "schaible_nd": {
+  "name": "Don Schaible", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dever_nd": {
+  "name": "Dick Dever", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "boehm_nd": {
+  "name": "Keith Boehm", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gerhardt_nd": {
+  "name": "Justin Gerhardt", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cleary_nd": {
+  "name": "Sean Cleary", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "van_oosting_nd": {
+  "name": "Desiree Van Oosting", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rummel_nd": {
+  "name": "Dean Rummel", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "david_hogue": {
+  "name": "David Hogue", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kessel_nd": {
+  "name": "Greg Kessel", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "castaneda_nd": {
+  "name": "Jose Castaneda", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "davison_nd": {
+  "name": "Kyle Davison", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cory_nd": {
+  "name": "Claire Cory", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "barta_nd": {
+  "name": "Jeff Barta", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 43", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "selzler_nd": {
+  "name": "Jamie Selzler", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 44", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sorvaag_nd": {
+  "name": "Ron Sorvaag", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 45", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "powers_nd": {
+  "name": "Michelle Powers", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 46", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dwyer_nd": {
+  "name": "Mike Dwyer", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 47", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hatlestad_nd": {
+  "name": "Patrick Hatlestad", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 1", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "richter_nd": {
+  "name": "David Richter", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 1", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bert_anderson_nd": {
+  "name": "Bert Anderson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 2", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "longmuir_nd": {
+  "name": "Donald Longmuir", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 2", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hoverson_nd": {
+  "name": "Jeff Hoverson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 3", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "vanwinkle_nd": {
+  "name": "Lori VanWinkle", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 3", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "finley_deville_nd": {
+  "name": "Lisa Finley-DeVille", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 4A", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fegley_nd": {
+  "name": "Clayton Fegley", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 4B", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fisher_nd": {
+  "name": "Jay Fisher", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 5", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "louser_nd": {
+  "name": "Scott Louser", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 5", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dick_anderson_nd": {
+  "name": "Dick Anderson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 6", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "vollmer_nd": {
+  "name": "Dan Vollmer", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 6", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dockter_nd": {
+  "name": "Jason Dockter", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 7", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "heilman_nd": {
+  "name": "Matt Heilman", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 7", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "berg_nd": {
+  "name": "Mike Berg", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 8", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "olson_nd": {
+  "name": "SuAnn Olson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 8", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "collette_brown_nd": {
+  "name": "Collette Brown", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 9", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "davis_nd": {
+  "name": "Jayme Davis", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 9", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hendrix_nd": {
+  "name": "Jared Hendrix", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 10", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "swiontek_nd": {
+  "name": "Steve Swiontek", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 10", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dobervich_nd": {
+  "name": "Gretchen Dobervich", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 11", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "goldwyn_nd": {
+  "name": "Adam Goldwyn", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 11", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ostlie_nd": {
+  "name": "Mitch Ostlie", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 12", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "satrom_nd": {
+  "name": "Bernie Satrom", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 12", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jonas_nd": {
+  "name": "Jim Jonas", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 13", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "schauer_nd": {
+  "name": "Austen Schauer", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 13", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nelson_nd": {
+  "name": "Jon Nelson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 14", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "weisz_nd": {
+  "name": "Robin Weisz", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 14", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "frelich_nd": {
+  "name": "Kathy Frelich", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 15", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "henderson_nd": {
+  "name": "Donna Henderson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 15", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "koppelman_nd": {
+  "name": "Ben Koppelman", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 16", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "marschall_nd": {
+  "name": "Andrew Marschall", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 16", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bahl_nd": {
+  "name": "Landon Bahl", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 17", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sanford_nd": {
+  "name": "Mark Sanford", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 17", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "christianson_nd": {
+  "name": "Nels Christianson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 18", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "vetter_nd": {
+  "name": "Steve Vetter", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 18", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "karen_anderson_nd": {
+  "name": "Karen Anderson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 19", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "monson_nd": {
+  "name": "Dave Monson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 19", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "beltz_nd": {
+  "name": "Mike Beltz", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 20", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rustebakke_nd": {
+  "name": "Dave Rustebakke", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 20", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hager_nd": {
+  "name": "LaurieBeth Hager", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 21", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "schneider_nd": {
+  "name": "Mary Schneider", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 21", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pyle_nd": {
+  "name": "Brandy Pyle", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 22", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "warrey_nd": {
+  "name": "Jonathan Warrey", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 22", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nehring_nd": {
+  "name": "Dennis Nehring", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 23", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rios_nd": {
+  "name": "Nico Rios", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 23", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "johnston_nd": {
+  "name": "Dan Johnston", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 24", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kiefert_nd": {
+  "name": "Dwight Kiefert", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 24", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mitskog_nd": {
+  "name": "Alisa Mitskog", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 25", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "skroch_nd": {
+  "name": "Kathy Skroch", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 25", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "maki_nd": {
+  "name": "Roger Maki", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 26", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "timmons_nd": {
+  "name": "Kelby Timmons", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 26", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tj_brown_nd": {
+  "name": "T.J. Brown", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 27", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stemen_nd": {
+  "name": "Greg Stemen", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 27", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brandenburg_nd": {
+  "name": "Mike Brandenburg", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 28", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "grueneich_nd": {
+  "name": "Jim Grueneich", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 28", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "headland_nd": {
+  "name": "Craig Headland", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 29", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "vigesaa_nd": {
+  "name": "Don Vigesaa", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 29", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bosch_nd": {
+  "name": "Glenn Bosch", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 30", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nathe_nd": {
+  "name": "Mike Nathe", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 30", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "holle_nd": {
+  "name": "Dawson Holle", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 31", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rohr_nd": {
+  "name": "Karen Rohr", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 31", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "heinert_nd": {
+  "name": "Pat Heinert", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 32", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "meier_nd": {
+  "name": "Lisa Meier", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 32", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "novak_nd": {
+  "name": "Anna Novak", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 33", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tveit_nd": {
+  "name": "Bill Tveit", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 33", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "porter_nd": {
+  "name": "Todd Porter", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 34", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "toman_nd": {
+  "name": "Nathan Toman", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 34", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "karls_nd": {
+  "name": "Karen Karls", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 35", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "martinson_nd": {
+  "name": "Bob Martinson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 35", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dressler_nd": {
+  "name": "Ty Dressler", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 36", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hauck_nd": {
+  "name": "Dori Hauck", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 36", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lefor_nd": {
+  "name": "Mike Lefor", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 37", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "steiner_nd": {
+  "name": "Vicky Steiner", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 37", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dan_ruby_nd": {
+  "name": "Dan Ruby", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 38", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wolff_nd": {
+  "name": "Christina Wolff", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 38", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kempenich_nd": {
+  "name": "Keith Kempenich", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 39", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "schatz_nd": {
+  "name": "Mike Schatz", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 39", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bolinske_nd": {
+  "name": "Macy Bolinske", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 40", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "matt_ruby_nd": {
+  "name": "Matt Ruby", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 40", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "grindberg_nd": {
+  "name": "Karen Grindberg", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 41", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "johnson_nd": {
+  "name": "Jorin Johnson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 41", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcnally_nd": {
+  "name": "Dustin McNally", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 42", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "osowski_nd": {
+  "name": "Doug Osowski", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 42", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ista_nd": {
+  "name": "Zac Ista", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 43", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "murphy_nd": {
+  "name": "Eric Murphy", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 43", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "foss_nd": {
+  "name": "Austin Foss", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 44", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hanson_nd": {
+  "name": "Karla Rose Hanson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 44", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcleod_nd": {
+  "name": "Carrie McLeod", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 45", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wagner_nd": {
+  "name": "Scott Wagner", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 45", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kasper_nd": {
+  "name": "Jim Kasper", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 46", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "morton_nd": {
+  "name": "Desiree Morton", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 46", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "klemin_nd": {
+  "name": "Larry Klemin", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 47", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "motschenbacher_nd": {
+  "name": "Mike Motschenbacher", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 47", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // New Mexico — https://data.openstates.org/people/current/nm.csv
+ "sharer_nm": {
+  "name": "Bill Sharer", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lanier_nm": {
+  "name": "Steve Lanier", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pinto_nm": {
+  "name": "Shannon Pinto", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "munoz_nm": {
+  "name": "George Muñoz", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jaramillo_nm": {
+  "name": "Leo Jaramillo", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bobby_gonzales_nm": {
+  "name": "Bobby Gonzales", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "woods_nm": {
+  "name": "Pat Woods", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "campos_nm": {
+  "name": "Pete Campos", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nava_nm": {
+  "name": "Cindy Nava", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "duhigg_nm": {
+  "name": "Katy Duhigg", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lopez_nm": {
+  "name": "Linda López", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jay_block_nm": {
+  "name": "Jay Block", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "omalley_nm": {
+  "name": "Debbie O'Malley", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "padilla_nm": {
+  "name": "Michael Padilla", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "berghmans_nm": {
+  "name": "Heather Berghmans", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sedillo_lopez_nm": {
+  "name": "Antoinette Sedillo Lopez", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mimi_stewart": {
+  "name": "Mimi Stewart", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "figueroa_nm": {
+  "name": "Natalie Figueroa", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "thornton_nm": {
+  "name": "Ant Thornton", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hickey_nm": {
+  "name": "Martin Hickey", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tobiassen_nm": {
+  "name": "Nicole Tobiassen", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "shendo_nm": {
+  "name": "Benny Shendo", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pope_nm": {
+  "name": "Harold Pope", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "trujillo_nm": {
+  "name": "Linda Trujillo", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "peter_wirth": {
+  "name": "Peter Wirth", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "maestas_nm": {
+  "name": "Moe Maestas", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "boone_nm": {
+  "name": "Pat Boone", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ramos_nm": {
+  "name": "Gabriel Ramos", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "joshua_sanchez_nm": {
+  "name": "Joshua Sanchez", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "charley_nm": {
+  "name": "Angel Charley", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cervantes_nm": {
+  "name": "Joe Cervantes", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ezzell_nm": {
+  "name": "Candy Ezzell", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wilson_nm": {
+  "name": "Rex Wilson", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "townsend_nm": {
+  "name": "Jim Townsend", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brantley_nm": {
+  "name": "Crystal Brantley", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "steinborn_nm": {
+  "name": "Jeff Steinborn", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "soules_nm": {
+  "name": "Bill Soules", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hamblen_nm": {
+  "name": "Carrie Hamblen", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stefanics_nm": {
+  "name": "Liz Stefanics", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brandt_nm": {
+  "name": "Craig Brandt", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "david_gallegos_nm": {
+  "name": "David Gallegos", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "scott_nm": {
+  "name": "Larry Scott", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "montoya_nm": {
+  "name": "Rod Montoya", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "duncan_nm": {
+  "name": "Mark Duncan", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hall_nm": {
+  "name": "Bill Hall", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "joseph_hernandez_nm": {
+  "name": "Joseph Hernandez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "johnson_nm": {
+  "name": "Wonda Johnson", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "martha_garcia_nm": {
+  "name": "Martha Garcia", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "moya_nm": {
+  "name": "Tanya Moya", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "baca_nm": {
+  "name": "Brian Baca", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lundstrom_nm": {
+  "name": "Patty Lundstrom", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "andres_romero_nm": {
+  "name": "Andrés Romero", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "javier_martinez_nm": {
+  "name": "Javier Martínez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "de_la_cruz_nm": {
+  "name": "Art De La Cruz", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "roybal_caballero_nm": {
+  "name": "Pat Roybal Caballero", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "miguel_garcia_nm": {
+  "name": "Miguel García", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hochman_vigil_nm": {
+  "name": "Day Hochman-Vigil", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gurrola_nm": {
+  "name": "Yanira Gurrola", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "borrego_nm": {
+  "name": "Cynthia Borrego", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "anaya_nm": {
+  "name": "Marianna Anaya", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "anyanonu_nm": {
+  "name": "Janelle Anyanonu", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dixon_nm": {
+  "name": "Meredith Dixon", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sarinana_nm": {
+  "name": "Debbie Sariñana", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lord_nm": {
+  "name": "Stefani Lord", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "alan_martinez_nm": {
+  "name": "Alan Martinez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "thomson_nm": {
+  "name": "Liz Thomson", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "parajon_nm": {
+  "name": "Cristina Parajón", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "eleanor_chavez_nm": {
+  "name": "Eleanor Chávez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "matthews_nm": {
+  "name": "Marian Matthews", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "herndon_nm": {
+  "name": "Pamelya Herndon", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "garratt_nm": {
+  "name": "Joy Garratt", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "torres_velasquez_nm": {
+  "name": "Diane Torres-Velásquez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nicole_chavez_nm": {
+  "name": "Nicole Chavez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jones_nm": {
+  "name": "Jenifer Jones", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cadena_nm": {
+  "name": "Micaela Cadena", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lara_nm": {
+  "name": "Ray Lara", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rubio_nm": {
+  "name": "Angelica Rubio", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "small_nm": {
+  "name": "Nathan Small", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dow_nm": {
+  "name": "Rebecca Dow", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "terrazas_nm": {
+  "name": "Luis Terrazas", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "joseph_sanchez_nm": {
+  "name": "Joseph Sanchez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ortez_nm": {
+  "name": "Kristina Ortez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chandler_nm": {
+  "name": "Chris Chandler", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 43", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cates_nm": {
+  "name": "Kathleen Cates", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 44", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "serrato_nm": {
+  "name": "Linda Serrato", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 45", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "andrea_romero_nm": {
+  "name": "Andrea Romero", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 46", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "szczepanski_nm": {
+  "name": "Reena Szczepanski", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 47", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lujan_nm": {
+  "name": "Tara Luján", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 48", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "armstrong_nm": {
+  "name": "Gail Armstrong", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 49", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcqueen_nm": {
+  "name": "Matthew McQueen", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 50", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "john_block_nm": {
+  "name": "John Block", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 51", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "doreen_gallegos_nm": {
+  "name": "Doreen Gallegos", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 52", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "silva_nm": {
+  "name": "Sarah Silva", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 53", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "henry_nm": {
+  "name": "Jon Henry", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 54", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brown_nm": {
+  "name": "Cathrynn Brown", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 55", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "vincent_nm": {
+  "name": "Harlan Vincent", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 56", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cullen_nm": {
+  "name": "Catherine Cullen", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 57", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mejia_nm": {
+  "name": "Angelita Mejia", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 58", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "murphy_nm": {
+  "name": "Mark Murphy", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 59", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "josh_hernandez_nm": {
+  "name": "Josh Hernandez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 60", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pettigrew_nm": {
+  "name": "Randy Pettigrew", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 61", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sena_cortez_nm": {
+  "name": "Elaine Sena Cortez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 62", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lente_nm": {
+  "name": "Derrick Lente", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 65", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mason_nm": {
+  "name": "Jimmy Mason", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 66", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chatfield_nm": {
+  "name": "Jack Chatfield", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 67", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "little_nm": {
+  "name": "Charlotte Little", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 68", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "abeyta_nm": {
+  "name": "Paulene Abeyta", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 69", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "anita_gonzales_nm": {
+  "name": "Anita Gonzales", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 70", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // Oklahoma — https://data.openstates.org/people/current/ok.csv
+ "bergstrom_ok": {
+  "name": "Micheal Bergstrom", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "seifried_ok": {
+  "name": "Ally Seifried", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcintosh_ok": {
+  "name": "Julie McIntosh", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "woods_ok": {
+  "name": "Tom Woods", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "burns_ok": {
+  "name": "George Burns", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bullard_ok": {
+  "name": "David Bullard", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hamilton_ok": {
+  "name": "Warren Hamilton", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "logan_ok": {
+  "name": "Bryan Logan", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "frix_ok": {
+  "name": "Avery Frix", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "coleman_ok": {
+  "name": "Bill Coleman", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "goodwin_ok": {
+  "name": "Regina Goodwin", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gollihare_ok": {
+  "name": "Todd Gollihare", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wingard_ok": {
+  "name": "Jonathan Wingard", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "alvord_ok": {
+  "name": "Jerry Alvord", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "standridge_ok": {
+  "name": "Lisa Standridge", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "boren_ok": {
+  "name": "Mary Boren", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jett_ok": {
+  "name": "Shane Jett", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jack_stewart_ok": {
+  "name": "Jack Stewart", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pederson_ok": {
+  "name": "Roland Pederson", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chuck_hall_ok": {
+  "name": "Chuck Hall", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "grellner_ok": {
+  "name": "Randy Grellner", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "thompson_ok": {
+  "name": "Kristen Thompson", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lonnie_paxton": {
+  "name": "Lonnie Paxton", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "guthrie_ok": {
+  "name": "Brian Guthrie", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jech_ok": {
+  "name": "Darcy Jech", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "murdock_ok": {
+  "name": "Casey Murdock", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "green_ok": {
+  "name": "Grant Green", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "julie_daniels": {
+  "name": "Julie Daniels", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "julia_kirt": {
+  "name": "Julia Kirt", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kern_ok": {
+  "name": "Spencer Kern", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "deevers_ok": {
+  "name": "Dusty Deevers", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gillespie_ok": {
+  "name": "Christi Gillespie", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "prieto_ok": {
+  "name": "Dana Prieto", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dossett_ok": {
+  "name": "Jo Anna Dossett", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "haste_ok": {
+  "name": "John Haste", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "reinhardt_ok": {
+  "name": "Aaron Reinhardt", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "howard_ok": {
+  "name": "Brent Howard", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rader_ok": {
+  "name": "Dave Rader", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hicks_ok": {
+  "name": "Carri Hicks", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pugh_ok": {
+  "name": "Adam Pugh", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stanley_ok": {
+  "name": "Brenda Stanley", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sacchieri_ok": {
+  "name": "Kendal Sacchieri", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 43", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brooks_ok": {
+  "name": "Michael Brooks", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 44", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rosino_ok": {
+  "name": "Paul Rosino", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 45", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mann_ok": {
+  "name": "Mark Mann", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 46", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hines_ok": {
+  "name": "Kelly Hines", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 47", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nice_ok": {
+  "name": "Nikki Nice", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 48", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dempsey_ok": {
+  "name": "Eddy Dempsey", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "olsen_ok": {
+  "name": "Jim Olsen", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rick_west_ok": {
+  "name": "Rick West", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "culver_ok": {
+  "name": "Bob Culver", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "josh_west_ok": {
+  "name": "Josh West", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cornwell_ok": {
+  "name": "Rusty Cornwell", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bashore_ok": {
+  "name": "Steve Bashore", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gann_ok": {
+  "name": "Tom Gann", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lepak_ok": {
+  "name": "Mark Lepak", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "strom_ok": {
+  "name": "Judd Strom", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kane_ok": {
+  "name": "John Kane", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chapman_ok": {
+  "name": "Mark Chapman", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hays_ok": {
+  "name": "Neil Hays", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sneed_ok": {
+  "name": "Chris Sneed", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "turner_ok": {
+  "name": "Tim Turner", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fetgatter_ok": {
+  "name": "Scott Fetgatter", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "grego_ok": {
+  "name": "Jim Grego", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "smith_ok": {
+  "name": "David Smith", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "humphrey_ok": {
+  "name": "Justin Humphrey", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wilk_ok": {
+  "name": "Jonathan Wilk", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "maynard_ok": {
+  "name": "Cody Maynard", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "eaves_ok": {
+  "name": "Ryan Eaves", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hildebrant_ok": {
+  "name": "Derrick Hildebrant", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "banning_ok": {
+  "name": "Chris Banning", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "johns_ok": {
+  "name": "Ronny Johns", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kerbs_ok": {
+  "name": "Dell Kerbs", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sterling_ok": {
+  "name": "Danny Sterling", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "williams_ok": {
+  "name": "Danny Williams", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hilbert_ok": {
+  "name": "Kyle Hilbert", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lawson_ok": {
+  "name": "Mark Lawson", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "duel_ok": {
+  "name": "Collin Duel", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "shaw_ok": {
+  "name": "Jim Shaw", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jenkins_ok": {
+  "name": "Molly Jenkins", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ranson_ok": {
+  "name": "Trish Ranson", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "travis_ok": {
+  "name": "Dillon Travis", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "george_ok": {
+  "name": "John George", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "luttrell_ok": {
+  "name": "Ken Luttrell", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pfeiffer_ok": {
+  "name": "John Pfeiffer", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "harris_ok": {
+  "name": "Erick Harris", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chad_caldwell_ok": {
+  "name": "Chad Caldwell", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "crosswhite_hader_ok": {
+  "name": "Denise Crosswhite Hader", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "roe_ok": {
+  "name": "Cindy Roe", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "steagall_ok": {
+  "name": "Jay Steagall", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 43", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "deck_ok": {
+  "name": "Jared Deck", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 44", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "menz_ok": {
+  "name": "Annie Menz", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 45", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rosecrants_ok": {
+  "name": "Jacob Rosecrants", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 46", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hill_ok": {
+  "name": "Brian Hill", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 47", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "townley_ok": {
+  "name": "Tammy Townley", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 48", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cantrell_ok": {
+  "name": "Josh Cantrell", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 49", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "adams_ok": {
+  "name": "Stacy Adams", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 50", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "boles_ok": {
+  "name": "Brad Boles", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 51", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kendrix_ok": {
+  "name": "Gerrid Kendrix", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 52", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "blair_ok": {
+  "name": "Jason Blair", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 53", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kevin_west_ok": {
+  "name": "Kevin West", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 54", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "archer_ok": {
+  "name": "Nick Archer", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 55", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lowe_ok": {
+  "name": "Dick Lowe", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 56", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "moore_ok": {
+  "name": "Anthony Moore", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 57", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "newton_ok": {
+  "name": "Carl Newton", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 58", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dobrinski_ok": {
+  "name": "Mike Dobrinski", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 59", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kelley_ok": {
+  "name": "Mike Kelley", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 60", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "patzkowsky_ok": {
+  "name": "Kenton Patzkowsky", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 61", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pae_ok": {
+  "name": "Daniel Pae", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 62", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "trey_caldwell_ok": {
+  "name": "Trey Caldwell", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 63", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "worthen_ok": {
+  "name": "Rande Worthen", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 64", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hasenbeck_ok": {
+  "name": "Toni Hasenbeck", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 65", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "staires_ok": {
+  "name": "Clay Staires", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 66", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rob_hall_ok": {
+  "name": "Rob Hall", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 67", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lay_ok": {
+  "name": "Mike Lay", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 68", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "schreiber_ok": {
+  "name": "Suzanne Schreiber", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 70", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clinton_ok": {
+  "name": "Amanda Clinton", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 71", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mccane_ok": {
+  "name": "Michelle McCane", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 72", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ron_stewart_ok": {
+  "name": "Ron Stewart", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 73", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "norwood_ok": {
+  "name": "Kevin Norwood", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 74", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "marti_ok": {
+  "name": "T.J. Marti", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 75", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ford_ok": {
+  "name": "Ross Ford", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 76", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "blancett_ok": {
+  "name": "Meloyde Blancett", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 78", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "provenzano_ok": {
+  "name": "Melissa Provenzano", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 79", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "may_ok": {
+  "name": "Stan May", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 80", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "osburn_ok": {
+  "name": "Mike Osburn", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 81", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "miller_ok": {
+  "name": "Nicole Miller", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 82", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "roberts_ok": {
+  "name": "Eric Roberts", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 83", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tammy_west_ok": {
+  "name": "Tammy West", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 84", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hardin_ok": {
+  "name": "David Hardin", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 86", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hefner_ok": {
+  "name": "Ellyn Hefner", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 87", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pogemiller_ok": {
+  "name": "Ellen Pogemiller", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 88", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "alonso_ok": {
+  "name": "Arturo Alonso", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 89", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gise_ok": {
+  "name": "Emily Gise", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 90", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kannady_ok": {
+  "name": "Chris Kannady", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 91", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wargin_grimaldo_ok": {
+  "name": "Sam Wargin Grimaldo", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 92", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dollens_ok": {
+  "name": "Mickey Dollens", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 93", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fugate_ok": {
+  "name": "Andy Fugate", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 94", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wolfley_ok": {
+  "name": "Max Wolfley", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 95", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stinson_ok": {
+  "name": "Preston Stinson", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 96", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "timmons_ok": {
+  "name": "Aletia Timmons", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 97", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "woolley_ok": {
+  "name": "Gabe Woolley", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 98", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stark_ok": {
+  "name": "Marilyn Stark", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 100", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "manger_ok": {
+  "name": "Robert Manger", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 101", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // West Virginia — https://data.openstates.org/people/current/wv.csv
+ "chapman_wv": {
+  "name": "Laura Chapman", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 1", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "weld_wv": {
+  "name": "Ryan Weld", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 1", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clements_wv": {
+  "name": "Charles Clements", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 2", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rose_wv": {
+  "name": "Chris Rose", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 2", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "azinger_wv": {
+  "name": "Mike Azinger", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 3", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "barnhart_wv": {
+  "name": "Trenton Barnhart", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 3", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "grady_wv": {
+  "name": "Amy Grady", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 4", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tarr_wv": {
+  "name": "Eric Tarr", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 4", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fuller_wv": {
+  "name": "Scott Fuller", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 5", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mike_woelfel": {
+  "name": "Mike Woelfel", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 5", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hart_wv": {
+  "name": "Craig Hart", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 6", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mark_maynard_wv": {
+  "name": "Mark Maynard", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 6", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "zack_maynard_wv": {
+  "name": "Zack Maynard", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 7", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rupie_phillips_wv": {
+  "name": "Rupie Phillips", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 7", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bartlett_wv": {
+  "name": "Kevan Bartlett", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 8", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "glenn_jeffries_wv": {
+  "name": "Glenn Jeffries", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 8", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "helton_wv": {
+  "name": "Brian Helton", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 9", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "roberts_wv": {
+  "name": "Rollan Roberts", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 9", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "deeds_wv": {
+  "name": "Vince Deeds", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 10", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "woodrum_wv": {
+  "name": "Jack Woodrum", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 10", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bill_hamilton_wv": {
+  "name": "Bill Hamilton", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 11", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "morris_wv": {
+  "name": "Robbie Morris", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 11", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "patrick_martin": {
+  "name": "Patrick Martin", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 12", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "queen_wv": {
+  "name": "Ben Queen", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 12", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "joey_garcia_wv": {
+  "name": "Joey Garcia", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 13", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "oliverio_wv": {
+  "name": "Mike Oliverio", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 13", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "randy_smith": {
+  "name": "Randy Smith", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 14", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "taylor_wv": {
+  "name": "Jay Taylor", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 14", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "thorne_wv": {
+  "name": "Darren Thorne", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 15", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tom_willis_wv": {
+  "name": "Tom Willis", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 15", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "barrett_wv": {
+  "name": "Jason Barrett", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 16", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rucker_wv": {
+  "name": "Patricia Rucker", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 16", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "charnock_wv": {
+  "name": "Anne Charnock", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 17", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "takubo_wv": {
+  "name": "Tom Takubo", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 17", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcgeehan_wv": {
+  "name": "Pat McGeehan", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "zatezalo_wv": {
+  "name": "Mark Zatezalo", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jimmy_willis_wv": {
+  "name": "Jimmy Willis", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stack_wv": {
+  "name": "Shane Stack", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fluharty_wv": {
+  "name": "Shawn Fluharty", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stephens_wv": {
+  "name": "Jeff Stephens", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sheedy_wv": {
+  "name": "Chuck Sheedy", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bell_wv": {
+  "name": "Bill Bell", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kelly_wv": {
+  "name": "Betsy Kelly", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "anderson_wv": {
+  "name": "Bill Anderson", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fehrenbacher_wv": {
+  "name": "Bob Fehrenbacher", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "criss_wv": {
+  "name": "Vernon Criss", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "heckert_wv": {
+  "name": "Scot Heckert", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "foggin_wv": {
+  "name": "Dave Foggin", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "moore_wv": {
+  "name": "Erica Moore", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "parsons_wv": {
+  "name": "Joe Parsons", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pinson_wv": {
+  "name": "Jonathan Pinson", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "butler_wv": {
+  "name": "Jim Butler", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hess_crouse_wv": {
+  "name": "Kathie Hess Crouse", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "drennan_wv": {
+  "name": "Sarah Drennan", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jarred_cannon_wv": {
+  "name": "Jarred Cannon", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "holley_wv": {
+  "name": "Aaron Holley", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "worrell_wv": {
+  "name": "Evan Worrell", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lucas_wv": {
+  "name": "Patrick Lucas", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hornbuckle_wv": {
+  "name": "Sean Hornbuckle", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rohrbach_wv": {
+  "name": "Matthew Rohrbach", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "amos_wv": {
+  "name": "Michael Amos", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "browning_wv": {
+  "name": "Ryan Browning", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dillon_wv": {
+  "name": "Corby Dillon", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "eldridge_wv": {
+  "name": "Jeff Eldridge", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mazzocchi_wv": {
+  "name": "Margitta Mazzocchi", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "holstein_wv": {
+  "name": "Josh Holstein", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bridges_wv": {
+  "name": "Jordan Bridges", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dean_wv": {
+  "name": "Mark Dean", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "vance_wv": {
+  "name": "Adam Vance", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "green_wv": {
+  "name": "David Green", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gearheart_wv": {
+  "name": "Marty Gearheart", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ellington_wv": {
+  "name": "Joe Ellington", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "doug_smith_wv": {
+  "name": "Doug Smith", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cooper_wv": {
+  "name": "Roy Cooper", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "maynor_wv": {
+  "name": "Jordan Maynor", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jordan_wv": {
+  "name": "John Jordan", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "toney_wv": {
+  "name": "Chris Toney", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 43", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "roop_wv": {
+  "name": "Bill Roop", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 44", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brooks_wv": {
+  "name": "Eric Brooks", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 45", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "campbell_wv": {
+  "name": "Jeff Campbell", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 46", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "canterbury_wv": {
+  "name": "Ray Canterbury", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 47", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "watt_wv": {
+  "name": "Greg Watt", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 48", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "adkins_wv": {
+  "name": "Stan Adkins", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 49", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "vest_wv": {
+  "name": "Bill Vest", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 50", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clay_wv": {
+  "name": "Marshall Clay", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 51", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tresa_howell_wv": {
+  "name": "Tresa Howell", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 52", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "leavitt_wv": {
+  "name": "Tristan Leavitt", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 53", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pushkin_wv": {
+  "name": "Mike Pushkin", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 54", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "akers_wv": {
+  "name": "J.B. Akers", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 55", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "young_wv": {
+  "name": "Kayla Young", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 56", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lewis_wv": {
+  "name": "Hollis Lewis", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 57", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hall_wv": {
+  "name": "Walter Hall", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 58", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "shamblin_wv": {
+  "name": "Andy Shamblin", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 59", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ferrell_wv": {
+  "name": "Dana Ferrell", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 60", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dean_jeffries_wv": {
+  "name": "Dean Jeffries", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 61", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hanshaw_wv": {
+  "name": "Roger Hanshaw", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 62", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dittman_wv": {
+  "name": "Lori Dittman", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 63", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "burkhammer_wv": {
+  "name": "Adam Burkhammer", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 64", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "robbie_martin_wv": {
+  "name": "Robbie Martin", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 65", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kyle_wv": {
+  "name": "Jonathan Kyle", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 66", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "coop_gonzalez_wv": {
+  "name": "Elías Coop-González", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 67", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chris_phillips_wv": {
+  "name": "Chris Phillips", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 68", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "marple_wv": {
+  "name": "Keith Marple", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 69", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "petitto_wv": {
+  "name": "Mickey Petitto", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 70", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kimble_wv": {
+  "name": "Laura Kimble", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 71", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "riley_wv": {
+  "name": "Clay Riley", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 72", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bryan_smith_wv": {
+  "name": "Bryan Smith", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 73", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "guy_ward_wv": {
+  "name": "Guy Ward", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 74", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mallow_wv": {
+  "name": "Phil Mallow", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 75", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rick_garcia_wv": {
+  "name": "Rick Garcia", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 76", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "statler_wv": {
+  "name": "Joe Statler", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 77", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chiarelli_wv": {
+  "name": "Geno Chiarelli", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 78", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hansen_wv": {
+  "name": "Evan Hansen", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 79", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "williams_wv": {
+  "name": "John Williams", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 80", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "anitra_hamilton_wv": {
+  "name": "Anitra Hamilton", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 81", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mccormick_wv": {
+  "name": "Dave McCormick", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 82", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "street_wv": {
+  "name": "George Street", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 83", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jennings_wv": {
+  "name": "Buck Jennings", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 84", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hott_wv": {
+  "name": "John Paul Hott", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 85", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bryan_ward_wv": {
+  "name": "Bryan Ward", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 86", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gary_howell_wv": {
+  "name": "Gary Howell", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 87", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hillenbrand_wv": {
+  "name": "Rick Hillenbrand", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 88", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "david_cannon_wv": {
+  "name": "David Cannon", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 89", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "miller_wv": {
+  "name": "George Miller", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 90", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "masters_wv": {
+  "name": "Ian Masters", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 91", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hite_wv": {
+  "name": "Mike Hite", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 92", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hornby_wv": {
+  "name": "Mike Hornby", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 93", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bennett_wv": {
+  "name": "Donald Bennett", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 94", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "horst_wv": {
+  "name": "Chuck Horst", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 95", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "white_wv": {
+  "name": "Lisa White", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 96", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "anders_wv": {
+  "name": "Chris Anders", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 97", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "funkhouser_wv": {
+  "name": "Joe Funkhouser", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 98", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clark_wv": {
+  "name": "Wayne Clark", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 99", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ridenour_wv": {
+  "name": "Bill Ridenour", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 100", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // Wyoming — https://data.openstates.org/people/current/wy.csv
+ "driskill_wy": {
+  "name": "Ogden Driskill", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "boner_wy": {
+  "name": "Brian Boner", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "steinmetz_wy": {
+  "name": "Cheri Steinmetz", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tara_nethercott": {
+  "name": "Tara Nethercott", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hutchings_wy": {
+  "name": "Lynn Hutchings", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "love_wy": {
+  "name": "Taft Love", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pappas_wy": {
+  "name": "Stephan Pappas", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "olsen_wy": {
+  "name": "Jared Olsen", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rothfuss_wy": {
+  "name": "Chris Rothfuss", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "crum_wy": {
+  "name": "Gary Crum", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hicks_wy": {
+  "name": "Larry Hicks", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kolb_wy": {
+  "name": "John Kolb", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jones_wy": {
+  "name": "Stacy Jones", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pearson_wy": {
+  "name": "Laura Pearson", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "schuler_wy": {
+  "name": "Wendy Schuler", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dockstader_wy": {
+  "name": "Dan Dockstader", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mike_gierau": {
+  "name": "Mike Gierau", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "french_wy": {
+  "name": "Tim French", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "laursen_wy": {
+  "name": "Dan Laursen", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cooper_wy": {
+  "name": "Ed Cooper", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bo_biteman": {
+  "name": "Bo Biteman", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "crago_wy": {
+  "name": "Barry Crago", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mckeown_wy": {
+  "name": "Troy McKeown", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "case_wy": {
+  "name": "Cale Case", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "salazar_wy": {
+  "name": "Tim Salazar", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "landen_wy": {
+  "name": "Bill Landen", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "anderson_wy": {
+  "name": "Jim Anderson", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ide_wy": {
+  "name": "Bob Ide", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "scott_wy": {
+  "name": "Charles Scott", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brennan_wy": {
+  "name": "Evie Brennan", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "neiman_wy": {
+  "name": "Chip Neiman", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "williams_wy": {
+  "name": "J.D. Williams", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "angelos_wy": {
+  "name": "Abby Angelos", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "haroldson_wy": {
+  "name": "Jeremy Haroldson", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "smith_wy": {
+  "name": "Scott Smith", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "strock_wy": {
+  "name": "Tomi Strock", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nicholas_wy": {
+  "name": "Bob Nicholas", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "johnson_wy": {
+  "name": "Steve Johnson", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "landon_brown_wy": {
+  "name": "Landon Brown", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fornstrom_wy": {
+  "name": "Justin Fornstrom", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wasserburger_wy": {
+  "name": "Jacob Wasserburger", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "styvar_wy": {
+  "name": "Clarence Styvar", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chestek_wy": {
+  "name": "Ken Chestek", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sherwood_wy": {
+  "name": "Trey Sherwood", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "thayer_wy": {
+  "name": "Pam Thayer", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "yin_wy": {
+  "name": "Mike Yin", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "larson_wy": {
+  "name": "J.T. Larson", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "heiner_wy": {
+  "name": "Scott Heiner", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "webb_wy": {
+  "name": "Joe Webb", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "schmid_wy": {
+  "name": "Mike Schmid", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "erickson_wy": {
+  "name": "McKay Erickson", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "byron_wy": {
+  "name": "Andrew Byron", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "storer_wy": {
+  "name": "Liz Storer", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "webber_wy": {
+  "name": "Nina Webber", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hoeft_wy": {
+  "name": "Paul Hoeft", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "banks_wy": {
+  "name": "Dalton Banks", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lawley_wy": {
+  "name": "Martha Lawley", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "winter_wy": {
+  "name": "John Winter", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pendergraft_wy": {
+  "name": "Ken Pendergraft", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kelly_wy": {
+  "name": "Tom Kelly", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bear_wy": {
+  "name": "John Bear", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clouston_wy": {
+  "name": "Ken Clouston", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "posey_wy": {
+  "name": "Ivan Posey", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ottman_wy": {
+  "name": "Pepper Ottman", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "locke_wy": {
+  "name": "Tony Locke", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "washut_wy": {
+  "name": "Art Washut", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "harshman_wy": {
+  "name": "Steve Harshman", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lien_wy": {
+  "name": "Jayme Lien", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wylie_wy": {
+  "name": "Cody Wylie", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "connolly_wy": {
+  "name": "Marilyn Connolly", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gary_brown_wy": {
+  "name": "Gary Brown", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "geringer_wy": {
+  "name": "Rob Geringer", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lucas_wy": {
+  "name": "Ann Lucas", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 43", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "filer_wy": {
+  "name": "Lee Filer", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 44", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "provenza_wy": {
+  "name": "Karlee Provenza", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 45", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "andrew_wy": {
+  "name": "Ocean Andrew", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 46", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "davis_wy": {
+  "name": "Bob Davis", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 47", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mccann_wy": {
+  "name": "Darin McCann", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 48", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wharff_wy": {
+  "name": "Bob Wharff", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 49", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rodriguez_williams_wy": {
+  "name": "Rachel Rodriguez-Williams", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 50", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bratten_wy": {
+  "name": "Laurie Bratten", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 51", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tarver_wy": {
+  "name": "Reuben Tarver", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 52", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "knapp_wy": {
+  "name": "Chris Knapp", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 53", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "larsen_wy": {
+  "name": "Lloyd Larsen", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 54", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "guggenmos_wy": {
+  "name": "Joel Guggenmos", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 55", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "elissa_campbell_wy": {
+  "name": "Elissa Campbell", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 56", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jarvis_wy": {
+  "name": "Julie Jarvis", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 57", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "allemand_wy": {
+  "name": "Bill Allemand", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 58", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "riggins_wy": {
+  "name": "J.R. Riggins", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 59", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brady_wy": {
+  "name": "Marlene Brady", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 60", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "singh_wy": {
+  "name": "Daniel Singh", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 61", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kevin_campbell_wy": {
+  "name": "Kevin Campbell", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 62", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+// ── Sitting state legislators, Arkansas, Delaware, Hawaii, North Dakota, New Mexico, Oklahoma, West Virginia and Wyoming — roster shells (Dec 2026)
+// Every member each chamber seats today in the eight states the roster held no state
+// legislator for, read on 2026-12-03 from the Open States current-legislator lists
+// (data.openstates.org/people/current, compiled from each Legislature's own member
+// pages; CC0). Identity rows only: name, office, exact district, `candidate: false`.
+// No party, bio, score, photo or stances. db/roster-state-legislators-ar-de-hi-nd-nm-ok-wv-wy-2026-12.json
+// is the record of what was read, what was vacant, and who was left off.
+// Six members already on the roster as a 2026 candidacy (Fred Love AR, Brenton Awa HI,
+// Cyndi Munson and Mark Tedford OK, Eric Barlow WY, Martin Zamora NM) have no row here:
+// their seats stay empty, as the California/Texas/Florida pass left its on-file
+// candidates (the record lists them under onFileAsCandidate).
+// Seat spellings the resolver reads: "District n" in every chamber; North Dakota's House
+// splits district 4 into "District 4A" and "District 4B" (one member each) and elects two
+// members from every other district; West Virginia's Senate elects two from each of its
+// 17 districts. Those two chambers carry `position` 1 and 2 — PolitiDex's numbering, in
+// surname order (positionAssignedBy: PolitiDex), printed Seat A and Seat B.
+ // Arkansas — https://data.openstates.org/people/current/ar.csv
+ "wilson_ar": {
+  "name": "Harrell Wilson", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stone_ar": {
+  "name": "Matt Stone", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "crowell_ar": {
+  "name": "Steve Crowell", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hickey_ar": {
+  "name": "Jimmy Hickey", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rice_ar": {
+  "name": "Terry Rice", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mckee_ar": {
+  "name": "Matt McKee", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clark_ar": {
+  "name": "Alan Clark", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "flowers_ar": {
+  "name": "Stephanie Flowers", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "murdock_ar": {
+  "name": "Reginald Murdock", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "caldwell_ar": {
+  "name": "Ron Caldwell", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hill_ar": {
+  "name": "Ricky Hill", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "scott_ar": {
+  "name": "Jamie Scott", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "english_ar": {
+  "name": "Jane English", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tucker_ar": {
+  "name": "Clarke Tucker", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hammer_ar": {
+  "name": "Kim Hammer", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mark_johnson_ar": {
+  "name": "Mark Johnson", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wallace_ar": {
+  "name": "Dave Wallace", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sullivan_ar": {
+  "name": "Dan Sullivan", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "blake_johnson": {
+  "name": "Blake Johnson", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "payton_ar": {
+  "name": "John Payton", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "flippo_ar": {
+  "name": "Scott Flippo", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "irvin_ar": {
+  "name": "Missy Irvin", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "davis_ar": {
+  "name": "Breanne Davis", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "simon_ar": {
+  "name": "Brad Simon", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "boyd_ar": {
+  "name": "Justin Boyd", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "king_ar": {
+  "name": "Bryan King", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "petty_ar": {
+  "name": "Jim Petty", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "greg_leding": {
+  "name": "Greg Leding", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "penzo_ar": {
+  "name": "Clint Penzo", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bryant_ar": {
+  "name": "Josh Bryant", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bart_hester": {
+  "name": "Bart Hester", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dotson_ar": {
+  "name": "Jim Dotson", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dees_ar": {
+  "name": "Tyler Dees", "office": "Arkansas State Senator",
+  "state": "Arkansas", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wooldridge_ar": {
+  "name": "Jeremy Wooldridge", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "steimel_ar": {
+  "name": "Trey Steimel", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "painter_ar": {
+  "name": "Stetson Painter", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nazarenko_ar": {
+  "name": "Jason Nazarenko", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcnair_ar": {
+  "name": "Ron McNair", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "breaux_ar": {
+  "name": "Harlan Breaux", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mckenzie_ar": {
+  "name": "Brit McKenzie", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kara_armas_ar": {
+  "name": "Kara Armas", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gonzales_worthen_ar": {
+  "name": "Diana Gonzales Worthen", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcalindon_ar": {
+  "name": "Mindy McAlindon", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rebecca_burkes_ar": {
+  "name": "Rebecca Burkes", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "duke_ar": {
+  "name": "Hope Duke", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "scott_richardson_ar": {
+  "name": "Scott Richardson", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nick_burkes_ar": {
+  "name": "Nick Burkes", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "john_carr_ar": {
+  "name": "John Carr", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "underwood_ar": {
+  "name": "Kendon Underwood", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "torres_ar": {
+  "name": "Randy Torres", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lundstrum_ar": {
+  "name": "Robin Lundstrum", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "unger_ar": {
+  "name": "Steve Unger", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "garner_ar": {
+  "name": "Denise Garner", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clowney_ar": {
+  "name": "Nicole Clowney", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "whitaker_ar": {
+  "name": "David Whitaker", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kendra_moore_ar": {
+  "name": "Kendra Moore", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hall_ar": {
+  "name": "Brad Hall", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "puryear_ar": {
+  "name": "Chad Puryear", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "eaton_ar": {
+  "name": "James Eaton", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "walker_ar": {
+  "name": "Steven Walker", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "schulz_ar": {
+  "name": "Bart Schulz", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcclure_ar": {
+  "name": "Rick McClure", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cavenaugh_ar": {
+  "name": "Fran Cavenaugh", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gazaway_ar": {
+  "name": "Jimmy Gazaway", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ladyman_ar": {
+  "name": "Jack Ladyman", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "milligan_ar": {
+  "name": "Jon Milligan", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "joey_carr_ar": {
+  "name": "Joey Carr", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcgruder_ar": {
+  "name": "Jessie McGruder", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rye_ar": {
+  "name": "Johnny Rye", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hollowell_ar": {
+  "name": "Steve Hollowell", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tosh_ar": {
+  "name": "Dwight Tosh", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "long_ar": {
+  "name": "Wayne Long", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pearce_ar": {
+  "name": "Shad Pearce", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "alyssa_brown_ar": {
+  "name": "Alyssa Brown", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "meeks_ar": {
+  "name": "Stephen Meeks", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "beck_ar": {
+  "name": "Rick Beck", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 43", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "teeter_ar": {
+  "name": "Bill Teeter", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 44", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pilkington_ar": {
+  "name": "Aaron Pilkington", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 45", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "eubanks_ar": {
+  "name": "Jon Eubanks", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 46", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lee_johnson_ar": {
+  "name": "Lee Johnson", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 47", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rose_ar": {
+  "name": "Ryan Rose", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 48", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jay_richardson_ar": {
+  "name": "Jay Richardson", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 49", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gramlich_ar": {
+  "name": "Zack Gramlich", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 50", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "crawford_ar": {
+  "name": "Cindy Crawford", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 51", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "richmond_ar": {
+  "name": "Marcus Richmond", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 52", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "duffield_ar": {
+  "name": "Matt Duffield", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 53", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bentley_ar": {
+  "name": "Mary Bentley", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 54", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "matt_brown_ar": {
+  "name": "Matt Brown", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 55", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "magie_ar": {
+  "name": "Steve Magie", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 56", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cooper_ar": {
+  "name": "Cameron Cooper", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 57", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "eaves_ar": {
+  "name": "Les Eaves", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 58", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wooten_ar": {
+  "name": "Jim Wooten", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 59", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lynch_ar": {
+  "name": "Roger Lynch", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 60", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jeremiah_moore_ar": {
+  "name": "Jeremiah Moore", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 61", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcelroy_ar": {
+  "name": "Mark McElroy", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 62", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "barnett_ar": {
+  "name": "Lincoln Barnett", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 63", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ferguson_ar": {
+  "name": "Ken Ferguson", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 64", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "barnes_ar": {
+  "name": "Glenn Barnes", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 65", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "perry_ar": {
+  "name": "Mark Perry", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 66", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "karilyn_brown_ar": {
+  "name": "Karilyn Brown", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 67", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "evans_ar": {
+  "name": "Brian Evans", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 68", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ray_ar": {
+  "name": "David Ray", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 69", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "holladay_ar": {
+  "name": "Alex Holladay", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 70", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "achor_ar": {
+  "name": "Brandon Achor", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 71", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "steele_ar": {
+  "name": "Tracy Steele", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 72", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "collins_ar": {
+  "name": "Andrew Collins", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 73", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mccullough_ar": {
+  "name": "Tippi McCullough", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 74", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hudson_ar": {
+  "name": "Ashley Hudson", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 75", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "springer_ar": {
+  "name": "Joy Springer", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 76", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "allen_ar": {
+  "name": "Fred Allen", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 77", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brooks_ar": {
+  "name": "Keith Brooks", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 78", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "shephard_ar": {
+  "name": "Tara Shephard", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 79", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ennett_ar": {
+  "name": "Denise Ennett", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 80", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hawk_ar": {
+  "name": "R.J. Hawk", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 81", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "furman_ar": {
+  "name": "Tony Furman", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 82", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "childress_ar": {
+  "name": "Paul Childress", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 83", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "warren_ar": {
+  "name": "Les Warren", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 84", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcgrew_ar": {
+  "name": "Richard McGrew", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 85", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "maddox_ar": {
+  "name": "John Maddox", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 86", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "vaught_ar": {
+  "name": "DeAnn Vaught", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 87", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "henley_ar": {
+  "name": "Dolly Henley", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 88", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gonzales_ar": {
+  "name": "Justin Gonzales", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 89", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "womack_ar": {
+  "name": "Richard Womack", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 90", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cozart_ar": {
+  "name": "Bruce Cozart", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 91", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mayberry_ar": {
+  "name": "Julie Mayberry", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 92", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "holcomb_ar": {
+  "name": "Mike Holcomb", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 93", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wardlaw_ar": {
+  "name": "Jeff Wardlaw", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 94", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "beaty_ar": {
+  "name": "Howard Beaty", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 95", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "barker_ar": {
+  "name": "Sonia Barker", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 96", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "shepherd_ar": {
+  "name": "Matthew Shepherd", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 97", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "andrews_ar": {
+  "name": "Wade Andrews", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 98", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jean_ar": {
+  "name": "Lane Jean", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 99", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dalby_ar": {
+  "name": "Carol Dalby", "office": "Arkansas State Representative",
+  "state": "Arkansas", "district": "District 100", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // Delaware — https://data.openstates.org/people/current/de.csv
+ "cruce_de": {
+  "name": "Dan Cruce", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brown_de": {
+  "name": "Darius Brown", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lockman_de": {
+  "name": "Tizzy Lockman", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sturgeon_de": {
+  "name": "Laura Sturgeon", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "seigfried_de": {
+  "name": "Ray Seigfried", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "huxtable_de": {
+  "name": "Russ Huxtable", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mantzavinos_de": {
+  "name": "Spiros Mantzavinos", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sokola_de": {
+  "name": "Dave Sokola", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "walsh_de": {
+  "name": "Jack Walsh", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hansen_de": {
+  "name": "Stephanie Hansen", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bryan_townsend": {
+  "name": "Bryan Townsend", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "poore_de": {
+  "name": "Nicole Poore", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "marie_pinkney": {
+  "name": "Marie Pinkney", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hoffner_de": {
+  "name": "Kyra Hoffner", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lawson_de": {
+  "name": "Dave Lawson", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "buckson_de": {
+  "name": "Eric Buckson", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "paradee_de": {
+  "name": "Trey Paradee", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wilson_de": {
+  "name": "Dave Wilson", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pettyjohn_de": {
+  "name": "Brian Pettyjohn", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gerald_hocker": {
+  "name": "Gerald Hocker", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "richardson_de": {
+  "name": "Bryant Richardson", "office": "Delaware State Senator",
+  "state": "Delaware", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chukwuocha_de": {
+  "name": "Nnamdi Chukwuocha", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bolden_de": {
+  "name": "Stephanie Bolden", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ortega_de": {
+  "name": "Josue Ortega", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hilovsky_de": {
+  "name": "Jeff Hilovsky", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "johnson_de": {
+  "name": "Kendra Johnson", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "heffernan_de": {
+  "name": "Debra Heffernan", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lambert_de": {
+  "name": "Larry Lambert", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "moore_de": {
+  "name": "Rae Moore", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hensley_de": {
+  "name": "Kevin Hensley", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ross_levin_de": {
+  "name": "Melanie Ross Levin", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "spiegelman_de": {
+  "name": "Jeff Spiegelman", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "griffith_de": {
+  "name": "Krista Griffith", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "neal_de": {
+  "name": "DeShanna Neal", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "snyder_hall_de": {
+  "name": "Claire Snyder-Hall", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kam_smith_de": {
+  "name": "Kam Smith", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cooke_de": {
+  "name": "Frank Cooke", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "minor_brown_de": {
+  "name": "Melissa Minor-Brown", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "phillips_de": {
+  "name": "Sophie Phillips", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "williams_de": {
+  "name": "Kim Williams", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "berry_de": {
+  "name": "Alonna Berry", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "burns_de": {
+  "name": "Frank Burns", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mike_smith_de": {
+  "name": "Mike Smith", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gorman_de": {
+  "name": "Mara Gorman", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "osienski_de": {
+  "name": "Ed Osienski", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "romer_de": {
+  "name": "Cyndie Romer", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wilson_anton_de": {
+  "name": "Madinah Wilson-Anton", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "morrison_de": {
+  "name": "Eric Morrison", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "carson_de": {
+  "name": "Bill Carson", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bush_de": {
+  "name": "Bill Bush", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "morris_de": {
+  "name": "Shannon Morris", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lynn_de": {
+  "name": "Sean Lynn", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "harris_de": {
+  "name": "Kerri Harris", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "postles_de": {
+  "name": "Charles Postles", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "yearick_de": {
+  "name": "Lyndon Yearick", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "vanderwende_de": {
+  "name": "Jesse Vanderwende", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "shupe_de": {
+  "name": "Bryan Shupe", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "giltner_de": {
+  "name": "Valerie Giltner", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gray_de": {
+  "name": "Ron Gray", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "short_de": {
+  "name": "Danny Short", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dukes_de": {
+  "name": "Tim Dukes", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "collins_de": {
+  "name": "Rich Collins", "office": "Delaware State Representative",
+  "state": "Delaware", "district": "District 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // Hawaii — https://data.openstates.org/people/current/hi.csv
+ "inouye_hi": {
+  "name": "Lorraine Inouye", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "san_buenaventura_hi": {
+  "name": "Joy San Buenaventura", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dru_kanuha": {
+  "name": "Dru Kanuha", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "richards_hi": {
+  "name": "Tim Richards", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hashimoto_hi": {
+  "name": "Troy Hashimoto", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mckelvey_hi": {
+  "name": "Angus McKelvey", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "decoite_hi": {
+  "name": "Lynn DeCoite", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kouchi_hi": {
+  "name": "Ron Kouchi", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chang_hi": {
+  "name": "Stanley Chang", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ihara_hi": {
+  "name": "Les Ihara", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fukunaga_hi": {
+  "name": "Carol Fukunaga", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "moriwaki_hi": {
+  "name": "Sharon Moriwaki", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rhoads_hi": {
+  "name": "Karl Rhoads", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kim_hi": {
+  "name": "Donna Kim", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wakai_hi": {
+  "name": "Glenn Wakai", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "elefante_hi": {
+  "name": "Brandon Elefante", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dela_cruz_hi": {
+  "name": "Donovan Dela Cruz", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bass_hi": {
+  "name": "Danielle Bass", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lamosao_hi": {
+  "name": "Rachele Lamosao", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fevella_hi": {
+  "name": "Kurt Fevella", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gabbard_hi": {
+  "name": "Mike Gabbard", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "decorte_hi": {
+  "name": "Samantha DeCorte", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "keohokalole_hi": {
+  "name": "Jarrett Keohokalole", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chris_lee_hi": {
+  "name": "Chris Lee", "office": "Hawaii State Senator",
+  "state": "Hawaii", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kusch_hi": {
+  "name": "Matthias Kusch", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lee_loy_hi": {
+  "name": "Sue Lee Loy", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "todd_hi": {
+  "name": "Chris Todd", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ilagan_hi": {
+  "name": "Greggor Ilagan", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kapela_hi": {
+  "name": "Jeanné Kapela", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kahaloa_hi": {
+  "name": "Kirstin Kahaloa", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lowen_hi": {
+  "name": "Nicole Lowen", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tarnas_hi": {
+  "name": "David Tarnas", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "woodson_hi": {
+  "name": "Justin Woodson", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "miyake_hi": {
+  "name": "Tyson Miyake", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "amato_hi": {
+  "name": "Terez Amato", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "yamashita_hi": {
+  "name": "Kyle Yamashita", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "poepoe_hi": {
+  "name": "Mahina Poepoe", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cochran_hi": {
+  "name": "Elle Cochran", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nakamura_hi": {
+  "name": "Nadine Nakamura", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "evslin_hi": {
+  "name": "Luke Evslin", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "morikawa_hi": {
+  "name": "Dee Morikawa", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gedeon_hi": {
+  "name": "Joe Gedeon", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hashem_hi": {
+  "name": "Mark Hashem", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "grandinetti_hi": {
+  "name": "Tina Grandinetti", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sayama_hi": {
+  "name": "Jackson Sayama", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "garrett_hi": {
+  "name": "Andrew Garrett", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "olds_hi": {
+  "name": "Ikaika Olds", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tam_hi": {
+  "name": "Adrian Tam", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "iwamoto_hi": {
+  "name": "Kim Coco Iwamoto", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "belatti_hi": {
+  "name": "Della Belatti", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "takenouchi_hi": {
+  "name": "Jenna Takenouchi", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ratcliffe_hi": {
+  "name": "Cov Ratcliffe", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hussey_hi": {
+  "name": "Ikaika Hussey", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "templo_hi": {
+  "name": "Shirley Templo", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ichiyama_hi": {
+  "name": "Linda Ichiyama", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "shimizu_hi": {
+  "name": "Garner Shimizu", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kong_hi": {
+  "name": "Sam Kong", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "takayama_hi": {
+  "name": "Gregg Takayama", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chun_hi": {
+  "name": "Cory Chun", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hartsfield_hi": {
+  "name": "Daisy Hartsfield", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "la_chica_hi": {
+  "name": "Trish La Chica", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "matsumoto_hi": {
+  "name": "Lauren Matsumoto", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pierick_hi": {
+  "name": "Elijah Pierick", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "reyes_oda_hi": {
+  "name": "Julie Reyes Oda", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "alcos_hi": {
+  "name": "David Alcos", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "garcia_hi": {
+  "name": "Diamond Garcia", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "souza_hi": {
+  "name": "Kanani Souza", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 43", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kila_hi": {
+  "name": "Darius Kila", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 44", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "muraoka_hi": {
+  "name": "Chris Muraoka", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 45", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "perruso_hi": {
+  "name": "Amy Perruso", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 46", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "quinlan_hi": {
+  "name": "Sean Quinlan", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 47", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kitagawa_hi": {
+  "name": "Lisa Kitagawa", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 48", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "matayoshi_hi": {
+  "name": "Scot Matayoshi", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 49", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mike_lee_hi": {
+  "name": "Mike Lee", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 50", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "marten_hi": {
+  "name": "Lisa Marten", "office": "Hawaii State Representative",
+  "state": "Hawaii", "district": "District 51", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // North Dakota — https://data.openstates.org/people/current/nd.csv
+ "brad_bekkedahl": {
+  "name": "Brad Bekkedahl", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "enget_nd": {
+  "name": "Mark Enget", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "paulson_nd": {
+  "name": "Bob Paulson", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "walen_nd": {
+  "name": "Chuck Walen", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "burckhard_nd": {
+  "name": "Randy Burckhard", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "thomas_nd": {
+  "name": "Paul Thomas", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "axtman_nd": {
+  "name": "Michelle Axtman", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "magrum_nd": {
+  "name": "Jeff Magrum", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "marcellais_nd": {
+  "name": "Richard Marcellais", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "braunberger_nd": {
+  "name": "Ryan Braunberger", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mathern_nd": {
+  "name": "Tim Mathern", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "conley_nd": {
+  "name": "Cole Conley", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lee_nd": {
+  "name": "Judy Lee", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "klein_nd": {
+  "name": "Jerry Klein", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "weston_nd": {
+  "name": "Kent Weston", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clemens_nd": {
+  "name": "David Clemens", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sickler_nd": {
+  "name": "Jonathan Sickler", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "meyer_nd": {
+  "name": "Scott Meyer", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "myrdal_nd": {
+  "name": "Janne Myrdal", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lemm_nd": {
+  "name": "Randy Lemm", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kathy_hogan": {
+  "name": "Kathy Hogan", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "weber_nd": {
+  "name": "Mark Weber", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "beard_nd": {
+  "name": "Todd Beard", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wobbema_nd": {
+  "name": "Mike Wobbema", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "luick_nd": {
+  "name": "Larry Luick", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "patten_nd": {
+  "name": "Dale Patten", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "roers_nd": {
+  "name": "Kristin Roers", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "erbele_nd": {
+  "name": "Robert Erbele", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wanzek_nd": {
+  "name": "Terry Wanzek", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "larson_nd": {
+  "name": "Diane Larson", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "schaible_nd": {
+  "name": "Don Schaible", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dever_nd": {
+  "name": "Dick Dever", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "boehm_nd": {
+  "name": "Keith Boehm", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gerhardt_nd": {
+  "name": "Justin Gerhardt", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cleary_nd": {
+  "name": "Sean Cleary", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "van_oosting_nd": {
+  "name": "Desiree Van Oosting", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rummel_nd": {
+  "name": "Dean Rummel", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "david_hogue": {
+  "name": "David Hogue", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kessel_nd": {
+  "name": "Greg Kessel", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "castaneda_nd": {
+  "name": "Jose Castaneda", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "davison_nd": {
+  "name": "Kyle Davison", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cory_nd": {
+  "name": "Claire Cory", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "barta_nd": {
+  "name": "Jeff Barta", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 43", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "selzler_nd": {
+  "name": "Jamie Selzler", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 44", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sorvaag_nd": {
+  "name": "Ron Sorvaag", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 45", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "powers_nd": {
+  "name": "Michelle Powers", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 46", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dwyer_nd": {
+  "name": "Mike Dwyer", "office": "North Dakota State Senator",
+  "state": "North Dakota", "district": "District 47", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hatlestad_nd": {
+  "name": "Patrick Hatlestad", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 1", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "richter_nd": {
+  "name": "David Richter", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 1", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bert_anderson_nd": {
+  "name": "Bert Anderson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 2", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "longmuir_nd": {
+  "name": "Donald Longmuir", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 2", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hoverson_nd": {
+  "name": "Jeff Hoverson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 3", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "vanwinkle_nd": {
+  "name": "Lori VanWinkle", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 3", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "finley_deville_nd": {
+  "name": "Lisa Finley-DeVille", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 4A", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fegley_nd": {
+  "name": "Clayton Fegley", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 4B", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fisher_nd": {
+  "name": "Jay Fisher", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 5", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "louser_nd": {
+  "name": "Scott Louser", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 5", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dick_anderson_nd": {
+  "name": "Dick Anderson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 6", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "vollmer_nd": {
+  "name": "Dan Vollmer", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 6", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dockter_nd": {
+  "name": "Jason Dockter", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 7", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "heilman_nd": {
+  "name": "Matt Heilman", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 7", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "berg_nd": {
+  "name": "Mike Berg", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 8", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "olson_nd": {
+  "name": "SuAnn Olson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 8", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "collette_brown_nd": {
+  "name": "Collette Brown", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 9", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "davis_nd": {
+  "name": "Jayme Davis", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 9", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hendrix_nd": {
+  "name": "Jared Hendrix", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 10", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "swiontek_nd": {
+  "name": "Steve Swiontek", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 10", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dobervich_nd": {
+  "name": "Gretchen Dobervich", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 11", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "goldwyn_nd": {
+  "name": "Adam Goldwyn", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 11", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ostlie_nd": {
+  "name": "Mitch Ostlie", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 12", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "satrom_nd": {
+  "name": "Bernie Satrom", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 12", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jonas_nd": {
+  "name": "Jim Jonas", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 13", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "schauer_nd": {
+  "name": "Austen Schauer", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 13", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nelson_nd": {
+  "name": "Jon Nelson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 14", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "weisz_nd": {
+  "name": "Robin Weisz", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 14", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "frelich_nd": {
+  "name": "Kathy Frelich", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 15", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "henderson_nd": {
+  "name": "Donna Henderson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 15", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "koppelman_nd": {
+  "name": "Ben Koppelman", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 16", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "marschall_nd": {
+  "name": "Andrew Marschall", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 16", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bahl_nd": {
+  "name": "Landon Bahl", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 17", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sanford_nd": {
+  "name": "Mark Sanford", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 17", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "christianson_nd": {
+  "name": "Nels Christianson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 18", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "vetter_nd": {
+  "name": "Steve Vetter", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 18", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "karen_anderson_nd": {
+  "name": "Karen Anderson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 19", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "monson_nd": {
+  "name": "Dave Monson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 19", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "beltz_nd": {
+  "name": "Mike Beltz", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 20", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rustebakke_nd": {
+  "name": "Dave Rustebakke", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 20", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hager_nd": {
+  "name": "LaurieBeth Hager", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 21", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "schneider_nd": {
+  "name": "Mary Schneider", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 21", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pyle_nd": {
+  "name": "Brandy Pyle", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 22", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "warrey_nd": {
+  "name": "Jonathan Warrey", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 22", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nehring_nd": {
+  "name": "Dennis Nehring", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 23", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rios_nd": {
+  "name": "Nico Rios", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 23", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "johnston_nd": {
+  "name": "Dan Johnston", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 24", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kiefert_nd": {
+  "name": "Dwight Kiefert", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 24", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mitskog_nd": {
+  "name": "Alisa Mitskog", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 25", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "skroch_nd": {
+  "name": "Kathy Skroch", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 25", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "maki_nd": {
+  "name": "Roger Maki", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 26", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "timmons_nd": {
+  "name": "Kelby Timmons", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 26", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tj_brown_nd": {
+  "name": "T.J. Brown", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 27", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stemen_nd": {
+  "name": "Greg Stemen", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 27", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brandenburg_nd": {
+  "name": "Mike Brandenburg", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 28", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "grueneich_nd": {
+  "name": "Jim Grueneich", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 28", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "headland_nd": {
+  "name": "Craig Headland", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 29", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "vigesaa_nd": {
+  "name": "Don Vigesaa", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 29", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bosch_nd": {
+  "name": "Glenn Bosch", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 30", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nathe_nd": {
+  "name": "Mike Nathe", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 30", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "holle_nd": {
+  "name": "Dawson Holle", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 31", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rohr_nd": {
+  "name": "Karen Rohr", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 31", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "heinert_nd": {
+  "name": "Pat Heinert", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 32", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "meier_nd": {
+  "name": "Lisa Meier", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 32", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "novak_nd": {
+  "name": "Anna Novak", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 33", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tveit_nd": {
+  "name": "Bill Tveit", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 33", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "porter_nd": {
+  "name": "Todd Porter", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 34", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "toman_nd": {
+  "name": "Nathan Toman", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 34", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "karls_nd": {
+  "name": "Karen Karls", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 35", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "martinson_nd": {
+  "name": "Bob Martinson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 35", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dressler_nd": {
+  "name": "Ty Dressler", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 36", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hauck_nd": {
+  "name": "Dori Hauck", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 36", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lefor_nd": {
+  "name": "Mike Lefor", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 37", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "steiner_nd": {
+  "name": "Vicky Steiner", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 37", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dan_ruby_nd": {
+  "name": "Dan Ruby", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 38", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wolff_nd": {
+  "name": "Christina Wolff", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 38", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kempenich_nd": {
+  "name": "Keith Kempenich", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 39", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "schatz_nd": {
+  "name": "Mike Schatz", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 39", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bolinske_nd": {
+  "name": "Macy Bolinske", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 40", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "matt_ruby_nd": {
+  "name": "Matt Ruby", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 40", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "grindberg_nd": {
+  "name": "Karen Grindberg", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 41", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "johnson_nd": {
+  "name": "Jorin Johnson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 41", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcnally_nd": {
+  "name": "Dustin McNally", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 42", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "osowski_nd": {
+  "name": "Doug Osowski", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 42", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ista_nd": {
+  "name": "Zac Ista", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 43", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "murphy_nd": {
+  "name": "Eric Murphy", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 43", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "foss_nd": {
+  "name": "Austin Foss", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 44", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hanson_nd": {
+  "name": "Karla Rose Hanson", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 44", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcleod_nd": {
+  "name": "Carrie McLeod", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 45", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wagner_nd": {
+  "name": "Scott Wagner", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 45", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kasper_nd": {
+  "name": "Jim Kasper", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 46", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "morton_nd": {
+  "name": "Desiree Morton", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 46", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "klemin_nd": {
+  "name": "Larry Klemin", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 47", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "motschenbacher_nd": {
+  "name": "Mike Motschenbacher", "office": "North Dakota State Representative",
+  "state": "North Dakota", "district": "District 47", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // New Mexico — https://data.openstates.org/people/current/nm.csv
+ "sharer_nm": {
+  "name": "Bill Sharer", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lanier_nm": {
+  "name": "Steve Lanier", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pinto_nm": {
+  "name": "Shannon Pinto", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "munoz_nm": {
+  "name": "George Muñoz", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jaramillo_nm": {
+  "name": "Leo Jaramillo", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bobby_gonzales_nm": {
+  "name": "Bobby Gonzales", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "woods_nm": {
+  "name": "Pat Woods", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "campos_nm": {
+  "name": "Pete Campos", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nava_nm": {
+  "name": "Cindy Nava", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "duhigg_nm": {
+  "name": "Katy Duhigg", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lopez_nm": {
+  "name": "Linda López", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jay_block_nm": {
+  "name": "Jay Block", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "omalley_nm": {
+  "name": "Debbie O'Malley", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "padilla_nm": {
+  "name": "Michael Padilla", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "berghmans_nm": {
+  "name": "Heather Berghmans", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sedillo_lopez_nm": {
+  "name": "Antoinette Sedillo Lopez", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mimi_stewart": {
+  "name": "Mimi Stewart", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "figueroa_nm": {
+  "name": "Natalie Figueroa", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "thornton_nm": {
+  "name": "Ant Thornton", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hickey_nm": {
+  "name": "Martin Hickey", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tobiassen_nm": {
+  "name": "Nicole Tobiassen", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "shendo_nm": {
+  "name": "Benny Shendo", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pope_nm": {
+  "name": "Harold Pope", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "trujillo_nm": {
+  "name": "Linda Trujillo", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "peter_wirth": {
+  "name": "Peter Wirth", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "maestas_nm": {
+  "name": "Moe Maestas", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "boone_nm": {
+  "name": "Pat Boone", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ramos_nm": {
+  "name": "Gabriel Ramos", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "joshua_sanchez_nm": {
+  "name": "Joshua Sanchez", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "charley_nm": {
+  "name": "Angel Charley", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cervantes_nm": {
+  "name": "Joe Cervantes", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ezzell_nm": {
+  "name": "Candy Ezzell", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wilson_nm": {
+  "name": "Rex Wilson", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "townsend_nm": {
+  "name": "Jim Townsend", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brantley_nm": {
+  "name": "Crystal Brantley", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "steinborn_nm": {
+  "name": "Jeff Steinborn", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "soules_nm": {
+  "name": "Bill Soules", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hamblen_nm": {
+  "name": "Carrie Hamblen", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stefanics_nm": {
+  "name": "Liz Stefanics", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brandt_nm": {
+  "name": "Craig Brandt", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "david_gallegos_nm": {
+  "name": "David Gallegos", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "scott_nm": {
+  "name": "Larry Scott", "office": "New Mexico State Senator",
+  "state": "New Mexico", "district": "District 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "montoya_nm": {
+  "name": "Rod Montoya", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "duncan_nm": {
+  "name": "Mark Duncan", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hall_nm": {
+  "name": "Bill Hall", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "joseph_hernandez_nm": {
+  "name": "Joseph Hernandez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "johnson_nm": {
+  "name": "Wonda Johnson", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "martha_garcia_nm": {
+  "name": "Martha Garcia", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "moya_nm": {
+  "name": "Tanya Moya", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "baca_nm": {
+  "name": "Brian Baca", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lundstrom_nm": {
+  "name": "Patty Lundstrom", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "andres_romero_nm": {
+  "name": "Andrés Romero", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "javier_martinez_nm": {
+  "name": "Javier Martínez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "de_la_cruz_nm": {
+  "name": "Art De La Cruz", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "roybal_caballero_nm": {
+  "name": "Pat Roybal Caballero", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "miguel_garcia_nm": {
+  "name": "Miguel García", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hochman_vigil_nm": {
+  "name": "Day Hochman-Vigil", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gurrola_nm": {
+  "name": "Yanira Gurrola", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "borrego_nm": {
+  "name": "Cynthia Borrego", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "anaya_nm": {
+  "name": "Marianna Anaya", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "anyanonu_nm": {
+  "name": "Janelle Anyanonu", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dixon_nm": {
+  "name": "Meredith Dixon", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sarinana_nm": {
+  "name": "Debbie Sariñana", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lord_nm": {
+  "name": "Stefani Lord", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "alan_martinez_nm": {
+  "name": "Alan Martinez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "thomson_nm": {
+  "name": "Liz Thomson", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "parajon_nm": {
+  "name": "Cristina Parajón", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "eleanor_chavez_nm": {
+  "name": "Eleanor Chávez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "matthews_nm": {
+  "name": "Marian Matthews", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "herndon_nm": {
+  "name": "Pamelya Herndon", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "garratt_nm": {
+  "name": "Joy Garratt", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "torres_velasquez_nm": {
+  "name": "Diane Torres-Velásquez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nicole_chavez_nm": {
+  "name": "Nicole Chavez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jones_nm": {
+  "name": "Jenifer Jones", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cadena_nm": {
+  "name": "Micaela Cadena", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lara_nm": {
+  "name": "Ray Lara", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rubio_nm": {
+  "name": "Angelica Rubio", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "small_nm": {
+  "name": "Nathan Small", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dow_nm": {
+  "name": "Rebecca Dow", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "terrazas_nm": {
+  "name": "Luis Terrazas", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "joseph_sanchez_nm": {
+  "name": "Joseph Sanchez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ortez_nm": {
+  "name": "Kristina Ortez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chandler_nm": {
+  "name": "Chris Chandler", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 43", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cates_nm": {
+  "name": "Kathleen Cates", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 44", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "serrato_nm": {
+  "name": "Linda Serrato", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 45", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "andrea_romero_nm": {
+  "name": "Andrea Romero", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 46", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "szczepanski_nm": {
+  "name": "Reena Szczepanski", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 47", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lujan_nm": {
+  "name": "Tara Luján", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 48", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "armstrong_nm": {
+  "name": "Gail Armstrong", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 49", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcqueen_nm": {
+  "name": "Matthew McQueen", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 50", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "john_block_nm": {
+  "name": "John Block", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 51", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "doreen_gallegos_nm": {
+  "name": "Doreen Gallegos", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 52", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "silva_nm": {
+  "name": "Sarah Silva", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 53", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "henry_nm": {
+  "name": "Jon Henry", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 54", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brown_nm": {
+  "name": "Cathrynn Brown", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 55", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "vincent_nm": {
+  "name": "Harlan Vincent", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 56", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cullen_nm": {
+  "name": "Catherine Cullen", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 57", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mejia_nm": {
+  "name": "Angelita Mejia", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 58", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "murphy_nm": {
+  "name": "Mark Murphy", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 59", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "josh_hernandez_nm": {
+  "name": "Josh Hernandez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 60", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pettigrew_nm": {
+  "name": "Randy Pettigrew", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 61", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sena_cortez_nm": {
+  "name": "Elaine Sena Cortez", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 62", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lente_nm": {
+  "name": "Derrick Lente", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 65", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mason_nm": {
+  "name": "Jimmy Mason", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 66", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chatfield_nm": {
+  "name": "Jack Chatfield", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 67", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "little_nm": {
+  "name": "Charlotte Little", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 68", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "abeyta_nm": {
+  "name": "Paulene Abeyta", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 69", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "anita_gonzales_nm": {
+  "name": "Anita Gonzales", "office": "New Mexico State Representative",
+  "state": "New Mexico", "district": "District 70", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // Oklahoma — https://data.openstates.org/people/current/ok.csv
+ "bergstrom_ok": {
+  "name": "Micheal Bergstrom", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "seifried_ok": {
+  "name": "Ally Seifried", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcintosh_ok": {
+  "name": "Julie McIntosh", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "woods_ok": {
+  "name": "Tom Woods", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "burns_ok": {
+  "name": "George Burns", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bullard_ok": {
+  "name": "David Bullard", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hamilton_ok": {
+  "name": "Warren Hamilton", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "logan_ok": {
+  "name": "Bryan Logan", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "frix_ok": {
+  "name": "Avery Frix", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "coleman_ok": {
+  "name": "Bill Coleman", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "goodwin_ok": {
+  "name": "Regina Goodwin", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gollihare_ok": {
+  "name": "Todd Gollihare", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wingard_ok": {
+  "name": "Jonathan Wingard", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "alvord_ok": {
+  "name": "Jerry Alvord", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "standridge_ok": {
+  "name": "Lisa Standridge", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "boren_ok": {
+  "name": "Mary Boren", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jett_ok": {
+  "name": "Shane Jett", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jack_stewart_ok": {
+  "name": "Jack Stewart", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pederson_ok": {
+  "name": "Roland Pederson", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chuck_hall_ok": {
+  "name": "Chuck Hall", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "grellner_ok": {
+  "name": "Randy Grellner", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "thompson_ok": {
+  "name": "Kristen Thompson", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lonnie_paxton": {
+  "name": "Lonnie Paxton", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "guthrie_ok": {
+  "name": "Brian Guthrie", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jech_ok": {
+  "name": "Darcy Jech", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "murdock_ok": {
+  "name": "Casey Murdock", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "green_ok": {
+  "name": "Grant Green", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "julie_daniels": {
+  "name": "Julie Daniels", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "julia_kirt": {
+  "name": "Julia Kirt", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kern_ok": {
+  "name": "Spencer Kern", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "deevers_ok": {
+  "name": "Dusty Deevers", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gillespie_ok": {
+  "name": "Christi Gillespie", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "prieto_ok": {
+  "name": "Dana Prieto", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dossett_ok": {
+  "name": "Jo Anna Dossett", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "haste_ok": {
+  "name": "John Haste", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "reinhardt_ok": {
+  "name": "Aaron Reinhardt", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "howard_ok": {
+  "name": "Brent Howard", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rader_ok": {
+  "name": "Dave Rader", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hicks_ok": {
+  "name": "Carri Hicks", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pugh_ok": {
+  "name": "Adam Pugh", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stanley_ok": {
+  "name": "Brenda Stanley", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sacchieri_ok": {
+  "name": "Kendal Sacchieri", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 43", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brooks_ok": {
+  "name": "Michael Brooks", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 44", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rosino_ok": {
+  "name": "Paul Rosino", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 45", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mann_ok": {
+  "name": "Mark Mann", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 46", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hines_ok": {
+  "name": "Kelly Hines", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 47", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nice_ok": {
+  "name": "Nikki Nice", "office": "Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 48", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dempsey_ok": {
+  "name": "Eddy Dempsey", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "olsen_ok": {
+  "name": "Jim Olsen", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rick_west_ok": {
+  "name": "Rick West", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "culver_ok": {
+  "name": "Bob Culver", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "josh_west_ok": {
+  "name": "Josh West", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cornwell_ok": {
+  "name": "Rusty Cornwell", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bashore_ok": {
+  "name": "Steve Bashore", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gann_ok": {
+  "name": "Tom Gann", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lepak_ok": {
+  "name": "Mark Lepak", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "strom_ok": {
+  "name": "Judd Strom", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kane_ok": {
+  "name": "John Kane", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chapman_ok": {
+  "name": "Mark Chapman", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hays_ok": {
+  "name": "Neil Hays", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sneed_ok": {
+  "name": "Chris Sneed", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "turner_ok": {
+  "name": "Tim Turner", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fetgatter_ok": {
+  "name": "Scott Fetgatter", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "grego_ok": {
+  "name": "Jim Grego", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "smith_ok": {
+  "name": "David Smith", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "humphrey_ok": {
+  "name": "Justin Humphrey", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wilk_ok": {
+  "name": "Jonathan Wilk", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "maynard_ok": {
+  "name": "Cody Maynard", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "eaves_ok": {
+  "name": "Ryan Eaves", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hildebrant_ok": {
+  "name": "Derrick Hildebrant", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "banning_ok": {
+  "name": "Chris Banning", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "johns_ok": {
+  "name": "Ronny Johns", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kerbs_ok": {
+  "name": "Dell Kerbs", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sterling_ok": {
+  "name": "Danny Sterling", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "williams_ok": {
+  "name": "Danny Williams", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hilbert_ok": {
+  "name": "Kyle Hilbert", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lawson_ok": {
+  "name": "Mark Lawson", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "duel_ok": {
+  "name": "Collin Duel", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "shaw_ok": {
+  "name": "Jim Shaw", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jenkins_ok": {
+  "name": "Molly Jenkins", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ranson_ok": {
+  "name": "Trish Ranson", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "travis_ok": {
+  "name": "Dillon Travis", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "george_ok": {
+  "name": "John George", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "luttrell_ok": {
+  "name": "Ken Luttrell", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pfeiffer_ok": {
+  "name": "John Pfeiffer", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "harris_ok": {
+  "name": "Erick Harris", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chad_caldwell_ok": {
+  "name": "Chad Caldwell", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "crosswhite_hader_ok": {
+  "name": "Denise Crosswhite Hader", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "roe_ok": {
+  "name": "Cindy Roe", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "steagall_ok": {
+  "name": "Jay Steagall", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 43", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "deck_ok": {
+  "name": "Jared Deck", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 44", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "menz_ok": {
+  "name": "Annie Menz", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 45", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rosecrants_ok": {
+  "name": "Jacob Rosecrants", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 46", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hill_ok": {
+  "name": "Brian Hill", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 47", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "townley_ok": {
+  "name": "Tammy Townley", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 48", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cantrell_ok": {
+  "name": "Josh Cantrell", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 49", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "adams_ok": {
+  "name": "Stacy Adams", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 50", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "boles_ok": {
+  "name": "Brad Boles", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 51", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kendrix_ok": {
+  "name": "Gerrid Kendrix", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 52", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "blair_ok": {
+  "name": "Jason Blair", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 53", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kevin_west_ok": {
+  "name": "Kevin West", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 54", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "archer_ok": {
+  "name": "Nick Archer", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 55", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lowe_ok": {
+  "name": "Dick Lowe", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 56", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "moore_ok": {
+  "name": "Anthony Moore", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 57", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "newton_ok": {
+  "name": "Carl Newton", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 58", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dobrinski_ok": {
+  "name": "Mike Dobrinski", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 59", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kelley_ok": {
+  "name": "Mike Kelley", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 60", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "patzkowsky_ok": {
+  "name": "Kenton Patzkowsky", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 61", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pae_ok": {
+  "name": "Daniel Pae", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 62", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "trey_caldwell_ok": {
+  "name": "Trey Caldwell", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 63", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "worthen_ok": {
+  "name": "Rande Worthen", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 64", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hasenbeck_ok": {
+  "name": "Toni Hasenbeck", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 65", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "staires_ok": {
+  "name": "Clay Staires", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 66", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rob_hall_ok": {
+  "name": "Rob Hall", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 67", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lay_ok": {
+  "name": "Mike Lay", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 68", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "schreiber_ok": {
+  "name": "Suzanne Schreiber", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 70", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clinton_ok": {
+  "name": "Amanda Clinton", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 71", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mccane_ok": {
+  "name": "Michelle McCane", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 72", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ron_stewart_ok": {
+  "name": "Ron Stewart", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 73", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "norwood_ok": {
+  "name": "Kevin Norwood", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 74", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "marti_ok": {
+  "name": "T.J. Marti", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 75", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ford_ok": {
+  "name": "Ross Ford", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 76", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "blancett_ok": {
+  "name": "Meloyde Blancett", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 78", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "provenzano_ok": {
+  "name": "Melissa Provenzano", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 79", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "may_ok": {
+  "name": "Stan May", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 80", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "osburn_ok": {
+  "name": "Mike Osburn", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 81", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "miller_ok": {
+  "name": "Nicole Miller", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 82", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "roberts_ok": {
+  "name": "Eric Roberts", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 83", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tammy_west_ok": {
+  "name": "Tammy West", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 84", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hardin_ok": {
+  "name": "David Hardin", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 86", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hefner_ok": {
+  "name": "Ellyn Hefner", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 87", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pogemiller_ok": {
+  "name": "Ellen Pogemiller", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 88", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "alonso_ok": {
+  "name": "Arturo Alonso", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 89", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gise_ok": {
+  "name": "Emily Gise", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 90", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kannady_ok": {
+  "name": "Chris Kannady", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 91", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wargin_grimaldo_ok": {
+  "name": "Sam Wargin Grimaldo", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 92", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dollens_ok": {
+  "name": "Mickey Dollens", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 93", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fugate_ok": {
+  "name": "Andy Fugate", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 94", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wolfley_ok": {
+  "name": "Max Wolfley", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 95", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stinson_ok": {
+  "name": "Preston Stinson", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 96", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "timmons_ok": {
+  "name": "Aletia Timmons", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 97", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "woolley_ok": {
+  "name": "Gabe Woolley", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 98", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stark_ok": {
+  "name": "Marilyn Stark", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 100", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "manger_ok": {
+  "name": "Robert Manger", "office": "Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 101", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // West Virginia — https://data.openstates.org/people/current/wv.csv
+ "chapman_wv": {
+  "name": "Laura Chapman", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 1", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "weld_wv": {
+  "name": "Ryan Weld", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 1", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clements_wv": {
+  "name": "Charles Clements", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 2", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rose_wv": {
+  "name": "Chris Rose", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 2", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "azinger_wv": {
+  "name": "Mike Azinger", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 3", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "barnhart_wv": {
+  "name": "Trenton Barnhart", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 3", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "grady_wv": {
+  "name": "Amy Grady", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 4", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tarr_wv": {
+  "name": "Eric Tarr", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 4", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fuller_wv": {
+  "name": "Scott Fuller", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 5", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mike_woelfel": {
+  "name": "Mike Woelfel", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 5", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hart_wv": {
+  "name": "Craig Hart", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 6", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mark_maynard_wv": {
+  "name": "Mark Maynard", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 6", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "zack_maynard_wv": {
+  "name": "Zack Maynard", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 7", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rupie_phillips_wv": {
+  "name": "Rupie Phillips", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 7", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bartlett_wv": {
+  "name": "Kevan Bartlett", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 8", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "glenn_jeffries_wv": {
+  "name": "Glenn Jeffries", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 8", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "helton_wv": {
+  "name": "Brian Helton", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 9", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "roberts_wv": {
+  "name": "Rollan Roberts", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 9", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "deeds_wv": {
+  "name": "Vince Deeds", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 10", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "woodrum_wv": {
+  "name": "Jack Woodrum", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 10", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bill_hamilton_wv": {
+  "name": "Bill Hamilton", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 11", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "morris_wv": {
+  "name": "Robbie Morris", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 11", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "patrick_martin": {
+  "name": "Patrick Martin", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 12", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "queen_wv": {
+  "name": "Ben Queen", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 12", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "joey_garcia_wv": {
+  "name": "Joey Garcia", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 13", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "oliverio_wv": {
+  "name": "Mike Oliverio", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 13", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "randy_smith": {
+  "name": "Randy Smith", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 14", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "taylor_wv": {
+  "name": "Jay Taylor", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 14", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "thorne_wv": {
+  "name": "Darren Thorne", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 15", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tom_willis_wv": {
+  "name": "Tom Willis", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 15", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "barrett_wv": {
+  "name": "Jason Barrett", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 16", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rucker_wv": {
+  "name": "Patricia Rucker", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 16", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "charnock_wv": {
+  "name": "Anne Charnock", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 17", "position": 1, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "takubo_wv": {
+  "name": "Tom Takubo", "office": "West Virginia State Senator",
+  "state": "West Virginia", "district": "District 17", "position": 2, "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcgeehan_wv": {
+  "name": "Pat McGeehan", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "zatezalo_wv": {
+  "name": "Mark Zatezalo", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jimmy_willis_wv": {
+  "name": "Jimmy Willis", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stack_wv": {
+  "name": "Shane Stack", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fluharty_wv": {
+  "name": "Shawn Fluharty", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stephens_wv": {
+  "name": "Jeff Stephens", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sheedy_wv": {
+  "name": "Chuck Sheedy", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bell_wv": {
+  "name": "Bill Bell", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kelly_wv": {
+  "name": "Betsy Kelly", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "anderson_wv": {
+  "name": "Bill Anderson", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fehrenbacher_wv": {
+  "name": "Bob Fehrenbacher", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "criss_wv": {
+  "name": "Vernon Criss", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "heckert_wv": {
+  "name": "Scot Heckert", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "foggin_wv": {
+  "name": "Dave Foggin", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "moore_wv": {
+  "name": "Erica Moore", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "parsons_wv": {
+  "name": "Joe Parsons", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pinson_wv": {
+  "name": "Jonathan Pinson", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "butler_wv": {
+  "name": "Jim Butler", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hess_crouse_wv": {
+  "name": "Kathie Hess Crouse", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "drennan_wv": {
+  "name": "Sarah Drennan", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jarred_cannon_wv": {
+  "name": "Jarred Cannon", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "holley_wv": {
+  "name": "Aaron Holley", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "worrell_wv": {
+  "name": "Evan Worrell", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lucas_wv": {
+  "name": "Patrick Lucas", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hornbuckle_wv": {
+  "name": "Sean Hornbuckle", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rohrbach_wv": {
+  "name": "Matthew Rohrbach", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "amos_wv": {
+  "name": "Michael Amos", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "browning_wv": {
+  "name": "Ryan Browning", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dillon_wv": {
+  "name": "Corby Dillon", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "eldridge_wv": {
+  "name": "Jeff Eldridge", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mazzocchi_wv": {
+  "name": "Margitta Mazzocchi", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "holstein_wv": {
+  "name": "Josh Holstein", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bridges_wv": {
+  "name": "Jordan Bridges", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dean_wv": {
+  "name": "Mark Dean", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "vance_wv": {
+  "name": "Adam Vance", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "green_wv": {
+  "name": "David Green", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gearheart_wv": {
+  "name": "Marty Gearheart", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ellington_wv": {
+  "name": "Joe Ellington", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "doug_smith_wv": {
+  "name": "Doug Smith", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cooper_wv": {
+  "name": "Roy Cooper", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "maynor_wv": {
+  "name": "Jordan Maynor", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jordan_wv": {
+  "name": "John Jordan", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "toney_wv": {
+  "name": "Chris Toney", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 43", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "roop_wv": {
+  "name": "Bill Roop", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 44", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brooks_wv": {
+  "name": "Eric Brooks", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 45", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "campbell_wv": {
+  "name": "Jeff Campbell", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 46", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "canterbury_wv": {
+  "name": "Ray Canterbury", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 47", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "watt_wv": {
+  "name": "Greg Watt", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 48", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "adkins_wv": {
+  "name": "Stan Adkins", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 49", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "vest_wv": {
+  "name": "Bill Vest", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 50", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clay_wv": {
+  "name": "Marshall Clay", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 51", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tresa_howell_wv": {
+  "name": "Tresa Howell", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 52", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "leavitt_wv": {
+  "name": "Tristan Leavitt", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 53", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pushkin_wv": {
+  "name": "Mike Pushkin", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 54", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "akers_wv": {
+  "name": "J.B. Akers", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 55", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "young_wv": {
+  "name": "Kayla Young", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 56", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lewis_wv": {
+  "name": "Hollis Lewis", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 57", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hall_wv": {
+  "name": "Walter Hall", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 58", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "shamblin_wv": {
+  "name": "Andy Shamblin", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 59", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ferrell_wv": {
+  "name": "Dana Ferrell", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 60", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dean_jeffries_wv": {
+  "name": "Dean Jeffries", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 61", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hanshaw_wv": {
+  "name": "Roger Hanshaw", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 62", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dittman_wv": {
+  "name": "Lori Dittman", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 63", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "burkhammer_wv": {
+  "name": "Adam Burkhammer", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 64", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "robbie_martin_wv": {
+  "name": "Robbie Martin", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 65", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kyle_wv": {
+  "name": "Jonathan Kyle", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 66", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "coop_gonzalez_wv": {
+  "name": "Elías Coop-González", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 67", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chris_phillips_wv": {
+  "name": "Chris Phillips", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 68", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "marple_wv": {
+  "name": "Keith Marple", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 69", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "petitto_wv": {
+  "name": "Mickey Petitto", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 70", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kimble_wv": {
+  "name": "Laura Kimble", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 71", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "riley_wv": {
+  "name": "Clay Riley", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 72", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bryan_smith_wv": {
+  "name": "Bryan Smith", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 73", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "guy_ward_wv": {
+  "name": "Guy Ward", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 74", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mallow_wv": {
+  "name": "Phil Mallow", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 75", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rick_garcia_wv": {
+  "name": "Rick Garcia", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 76", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "statler_wv": {
+  "name": "Joe Statler", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 77", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chiarelli_wv": {
+  "name": "Geno Chiarelli", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 78", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hansen_wv": {
+  "name": "Evan Hansen", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 79", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "williams_wv": {
+  "name": "John Williams", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 80", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "anitra_hamilton_wv": {
+  "name": "Anitra Hamilton", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 81", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mccormick_wv": {
+  "name": "Dave McCormick", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 82", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "street_wv": {
+  "name": "George Street", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 83", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jennings_wv": {
+  "name": "Buck Jennings", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 84", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hott_wv": {
+  "name": "John Paul Hott", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 85", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bryan_ward_wv": {
+  "name": "Bryan Ward", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 86", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gary_howell_wv": {
+  "name": "Gary Howell", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 87", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hillenbrand_wv": {
+  "name": "Rick Hillenbrand", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 88", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "david_cannon_wv": {
+  "name": "David Cannon", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 89", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "miller_wv": {
+  "name": "George Miller", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 90", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "masters_wv": {
+  "name": "Ian Masters", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 91", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hite_wv": {
+  "name": "Mike Hite", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 92", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hornby_wv": {
+  "name": "Mike Hornby", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 93", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bennett_wv": {
+  "name": "Donald Bennett", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 94", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "horst_wv": {
+  "name": "Chuck Horst", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 95", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "white_wv": {
+  "name": "Lisa White", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 96", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "anders_wv": {
+  "name": "Chris Anders", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 97", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "funkhouser_wv": {
+  "name": "Joe Funkhouser", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 98", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clark_wv": {
+  "name": "Wayne Clark", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 99", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ridenour_wv": {
+  "name": "Bill Ridenour", "office": "West Virginia State House Delegate",
+  "state": "West Virginia", "district": "District 100", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // Wyoming — https://data.openstates.org/people/current/wy.csv
+ "driskill_wy": {
+  "name": "Ogden Driskill", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "boner_wy": {
+  "name": "Brian Boner", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "steinmetz_wy": {
+  "name": "Cheri Steinmetz", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tara_nethercott": {
+  "name": "Tara Nethercott", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hutchings_wy": {
+  "name": "Lynn Hutchings", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "love_wy": {
+  "name": "Taft Love", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pappas_wy": {
+  "name": "Stephan Pappas", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "olsen_wy": {
+  "name": "Jared Olsen", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rothfuss_wy": {
+  "name": "Chris Rothfuss", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "crum_wy": {
+  "name": "Gary Crum", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hicks_wy": {
+  "name": "Larry Hicks", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kolb_wy": {
+  "name": "John Kolb", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jones_wy": {
+  "name": "Stacy Jones", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pearson_wy": {
+  "name": "Laura Pearson", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "schuler_wy": {
+  "name": "Wendy Schuler", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dockstader_wy": {
+  "name": "Dan Dockstader", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mike_gierau": {
+  "name": "Mike Gierau", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "french_wy": {
+  "name": "Tim French", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "laursen_wy": {
+  "name": "Dan Laursen", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cooper_wy": {
+  "name": "Ed Cooper", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bo_biteman": {
+  "name": "Bo Biteman", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "crago_wy": {
+  "name": "Barry Crago", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mckeown_wy": {
+  "name": "Troy McKeown", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "case_wy": {
+  "name": "Cale Case", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "salazar_wy": {
+  "name": "Tim Salazar", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "landen_wy": {
+  "name": "Bill Landen", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "anderson_wy": {
+  "name": "Jim Anderson", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ide_wy": {
+  "name": "Bob Ide", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "scott_wy": {
+  "name": "Charles Scott", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brennan_wy": {
+  "name": "Evie Brennan", "office": "Wyoming State Senator",
+  "state": "Wyoming", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "neiman_wy": {
+  "name": "Chip Neiman", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "williams_wy": {
+  "name": "J.D. Williams", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "angelos_wy": {
+  "name": "Abby Angelos", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "haroldson_wy": {
+  "name": "Jeremy Haroldson", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "smith_wy": {
+  "name": "Scott Smith", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "strock_wy": {
+  "name": "Tomi Strock", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nicholas_wy": {
+  "name": "Bob Nicholas", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "johnson_wy": {
+  "name": "Steve Johnson", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "landon_brown_wy": {
+  "name": "Landon Brown", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fornstrom_wy": {
+  "name": "Justin Fornstrom", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wasserburger_wy": {
+  "name": "Jacob Wasserburger", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "styvar_wy": {
+  "name": "Clarence Styvar", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chestek_wy": {
+  "name": "Ken Chestek", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sherwood_wy": {
+  "name": "Trey Sherwood", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "thayer_wy": {
+  "name": "Pam Thayer", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "yin_wy": {
+  "name": "Mike Yin", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "larson_wy": {
+  "name": "J.T. Larson", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "heiner_wy": {
+  "name": "Scott Heiner", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "webb_wy": {
+  "name": "Joe Webb", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "schmid_wy": {
+  "name": "Mike Schmid", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "erickson_wy": {
+  "name": "McKay Erickson", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "byron_wy": {
+  "name": "Andrew Byron", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "storer_wy": {
+  "name": "Liz Storer", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "webber_wy": {
+  "name": "Nina Webber", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hoeft_wy": {
+  "name": "Paul Hoeft", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "banks_wy": {
+  "name": "Dalton Banks", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lawley_wy": {
+  "name": "Martha Lawley", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "winter_wy": {
+  "name": "John Winter", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pendergraft_wy": {
+  "name": "Ken Pendergraft", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kelly_wy": {
+  "name": "Tom Kelly", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bear_wy": {
+  "name": "John Bear", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clouston_wy": {
+  "name": "Ken Clouston", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "posey_wy": {
+  "name": "Ivan Posey", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ottman_wy": {
+  "name": "Pepper Ottman", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "locke_wy": {
+  "name": "Tony Locke", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "washut_wy": {
+  "name": "Art Washut", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "harshman_wy": {
+  "name": "Steve Harshman", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lien_wy": {
+  "name": "Jayme Lien", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wylie_wy": {
+  "name": "Cody Wylie", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "connolly_wy": {
+  "name": "Marilyn Connolly", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gary_brown_wy": {
+  "name": "Gary Brown", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "geringer_wy": {
+  "name": "Rob Geringer", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lucas_wy": {
+  "name": "Ann Lucas", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 43", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "filer_wy": {
+  "name": "Lee Filer", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 44", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "provenza_wy": {
+  "name": "Karlee Provenza", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 45", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "andrew_wy": {
+  "name": "Ocean Andrew", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 46", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "davis_wy": {
+  "name": "Bob Davis", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 47", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mccann_wy": {
+  "name": "Darin McCann", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 48", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wharff_wy": {
+  "name": "Bob Wharff", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 49", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rodriguez_williams_wy": {
+  "name": "Rachel Rodriguez-Williams", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 50", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bratten_wy": {
+  "name": "Laurie Bratten", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 51", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tarver_wy": {
+  "name": "Reuben Tarver", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 52", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "knapp_wy": {
+  "name": "Chris Knapp", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 53", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "larsen_wy": {
+  "name": "Lloyd Larsen", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 54", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "guggenmos_wy": {
+  "name": "Joel Guggenmos", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 55", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "elissa_campbell_wy": {
+  "name": "Elissa Campbell", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 56", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jarvis_wy": {
+  "name": "Julie Jarvis", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 57", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "allemand_wy": {
+  "name": "Bill Allemand", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 58", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "riggins_wy": {
+  "name": "J.R. Riggins", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 59", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brady_wy": {
+  "name": "Marlene Brady", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 60", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "singh_wy": {
+  "name": "Daniel Singh", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 61", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kevin_campbell_wy": {
+  "name": "Kevin Campbell", "office": "Wyoming State Representative",
+  "state": "Wyoming", "district": "District 62", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
 // ── 2026 state legislative candidates, Michigan, Tennessee and Vermont (Oct 2026)
 // Every candidate on the November 3, 2026 general-election ballot for a State Senate
 // or State House seat in Michigan, Tennessee and Vermont, read from each state's

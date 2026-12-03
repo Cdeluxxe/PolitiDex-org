@@ -60,6 +60,8 @@ const HOUSE_TITLE_TO = "    if (/^(representative|congress(man|woman|person|memb
 export const REPS_FILES = /^(?:district-.*\.html|scripts\/district-board\.template\.html|scripts\/gen-district-boards\.mjs)$/;
 export const foldReps = (f, src) => (src == null || !REPS_FILES.test(f)) ? src
   : String(src).split('href="/#who-represents-me"').join('href="/reps"');
+const EIGHT_POSITIONS_TO = "  // North Dakota's House elects two members from every district but 4A and 4B\n  // (one member each, so _PDX_LEG_DISTRICT_MEMBERS below says 1 for those two keys),\n  // and West Virginia's Senate elects two from each of its 17 districts. Neither state\n  // numbers the seats within a district, so 1 and 2 are PolitiDex's numbering, in\n  // surname order, printed Seat A and Seat B, as South Dakota's are.\n  var _PDX_LEG_POSITIONS = { washington: { statehouse: 2 }, idaho: { statehouse: 2 },\n                             'south dakota': { statehouse: 2 },\n                             'north dakota': { statehouse: 2 },\n                             'west virginia': { statesenate: 2 },\n                             vermont: { statehouse: 2, statesenate: 3 } };\n  var _PDX_LEG_POSITION_WORDS = { idaho: { statehouse: ['Position A', 'Position B'] },\n                                  'south dakota': { statehouse: ['Seat A', 'Seat B'] },\n                                  'north dakota': { statehouse: ['Seat A', 'Seat B'] },\n                                  'west virginia': { statesenate: ['Seat A', 'Seat B'] },\n";
+const EIGHT_MEMBERS_TO = "  var _PDX_LEG_DISTRICT_MEMBERS = {\n    // North Dakota's House keys follow _PDX_LEG_NAMES: Districts 1-3 and 5-47 (46 keys,\n    // two members each), then 4A and 4B (keys 47 and 48, one member each).\n    'north dakota': {\n      statehouse: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,\n                   2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1]\n    },\n    vermont: {";
 const DECLARED_EDITS = [
   { file: /^(?:mn-ballot-2026\.js|district-mn-(?:hd|sd)-\d+\.html)$/,
     from: "Capital investment (bonding), 2026", to: "Bonding bill, 2026" },
@@ -89,6 +91,17 @@ const DECLARED_EDITS = [
   // insertions, so each applies only while HEAD lacks its result (`once`).
   ...Object.entries(JSON.parse(readFileSync(join(ROOT, "scripts/state-leg-ms-vt-mi-tn-edits.json"), "utf8")))
     .flatMap(([file, pairs]) => pairs.map(([from, to]) => ({ file: new RegExp(`^${file.replace(/[./]/g, "\\$&")}$`), from, to, once: true }))),
+  // The eight-state roster pass gave North Dakota's House and West Virginia's
+  // Senate their position tables in voter-hub-location.js (two members a district,
+  // Seat A / Seat B), and North Dakota's House its per-district member count (4A and
+  // 4B send one). Nothing else in the resolver moved. Each pair applies only while
+  // HEAD lacks its result (`once`).
+  { file: /^voter-hub-location\.js$/, once: true,
+    from: "  var _PDX_LEG_POSITIONS = { washington: { statehouse: 2 }, idaho: { statehouse: 2 },\n                             'south dakota': { statehouse: 2 },\n                             vermont: { statehouse: 2, statesenate: 3 } };\n  var _PDX_LEG_POSITION_WORDS = { idaho: { statehouse: ['Position A', 'Position B'] },\n                                  'south dakota': { statehouse: ['Seat A', 'Seat B'] },\n",
+    to: EIGHT_POSITIONS_TO },
+  { file: /^voter-hub-location\.js$/, once: true,
+    from: "  var _PDX_LEG_DISTRICT_MEMBERS = {\n    vermont: {",
+    to: EIGHT_MEMBERS_TO },
   // The five-location-tests pass taught voter-hub-location.js to merge the
   // reader's own state's roster-seats/<state>.js rows into its roster on a
   // document with no cmp-data.js, and to fetch that one file. No walk, no
@@ -800,6 +813,12 @@ function fourStateRowsOnly(now, was) {
 // must be HEAD's, row for row, and every other table cmp-data.js publishes too.
 export const PRE_MS_VT_MI_TN = "69376e9";
 const MS_VT_MI_TN = new Set(["Mississippi", "Vermont", "Michigan", "Tennessee"]);
+// THE EIGHT-STATE ROSTER PASS (Arkansas, Delaware, Hawaii, North Dakota, New Mexico,
+// Oklahoma, West Virginia, Wyoming): 889 identity-only rows for sitting state
+// legislators, roster only (db/roster-state-legislators-ar-de-hi-nd-nm-ok-wv-wy-2026-12.json,
+// test-eight-state-roster.mjs). With those states' rows set aside on both sides,
+// cmp-data.js must be HEAD's, row for row, and every other table it publishes too.
+const EIGHT_STATES = new Set(["Arkansas", "Delaware", "Hawaii", "North Dakota", "New Mexico", "Oklahoma", "West Virginia", "Wyoming"]);
 const MS_VT_MI_TN_DOC_RE = /^district-(?:ms|vt|mi|tn)-(?:(?:cd|hd|sd)-\d+(?:-p\d)?|gov)\.html$/;
 function statesRowsOnly(now, was, STATES) {
   const load = (src) => { const w = {}; w.window = w; vm.runInContext(src, vm.createContext(w)); return w; };
@@ -962,7 +981,7 @@ export function settled(f) {
   if (f === "cmp-data.js" && was !== null) { const c = withoutWave5Rows(was); if (c !== null) was = c; }
   if (now === was) return true;
   if (now === null) return false;
-  if (f === "cmp-data.js") return shellBlocksOnly(now, was) || fourStateRowsOnly(now, was) || statesRowsOnly(now, was, MS_VT_MI_TN) || electionDayOnly(now, was);
+  if (f === "cmp-data.js") return shellBlocksOnly(now, was) || fourStateRowsOnly(now, was) || statesRowsOnly(now, was, MS_VT_MI_TN) || statesRowsOnly(now, was, EIGHT_STATES) || electionDayOnly(now, was);
   // A board document this pass opened in one of its four states has no HEAD
   // copy until it lands; it is the generator's, and test-ms-vt-mi-tn-deepen.mjs
   // holds every one of them.

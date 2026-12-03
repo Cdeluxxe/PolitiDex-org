@@ -531,6 +531,26 @@ const DISTINCT_PEOPLE = {
   // (election-day candidate rows; the Alabama Secretary of State's
   // certification prints "Doug Jones").
   "doug jones": ["doug_jones", "doug_jones_al"],
+  // Eight-state roster pass (AR, DE, HI, ND, NM, OK, WV, WY, Dec 2026): sitting state
+  // legislators who share a display name with an unrelated person already on the roster.
+  // Each is a different person in a different state or office; Open States and each
+  // Legislature print the name with no initial or suffix to tell them apart.
+  "dave mccormick": ["mccormick", "mccormick_wv"],
+  "dan sullivan": ["dan_sullivan", "sullivan_ar"],
+  "mike lee": ["lee", "mike_lee_hi"],
+  "mark johnson": ["mark_johnson_ar", "mark_johnson_mn"],
+  "mike smith": ["mike_smith_de", "mike_smith_sheriff"],
+  "david smith": ["david_smith_fl", "smith_ok"],
+  "doug smith": ["doug_smith_wv", "smith_ny"],
+  "frank burns": ["burns_de", "burns_pa"],
+  "chris todd": ["todd_hi", "todd_tn"],
+  "david cannon": ["cannon_id", "david_cannon_wv"],
+  "jon nelson": ["jon_nelson", "nelson_nd"],
+  "steve johnson": ["johnson_wy", "steve_johnson"],
+  "jason barrett": ["barrett_ms", "barrett_wv"],
+  "dave wallace": ["dave_wallace", "wallace_ar"],
+  "bill coleman": ["bill_coleman", "coleman_ok"],
+  "roy cooper": ["cooper_wv", "roy_cooper"],
 };
 let nameChecked = 0;
 for (const [key, ids] of byName) {
