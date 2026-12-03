@@ -144,19 +144,19 @@
        them that way — that edge function rewrites by an attribute-ordered
        regex, so a reshuffle here would be a silent no-op there rather than an
        error, on the day /voice is added to its config.path. -->
-  <title>District Voice &middot; the rooms for your seats &middot; PolitiDex</title>
+  <title>Talk &middot; District Voice, USA Voice, the Open Forum and more &middot; PolitiDex</title>
   <link rel="canonical" href="https://politidex.fyi/voice" />
-  <meta name="description" content="District Voice — the rooms for the seats you vote in. Anyone can read a board. Only verified residents of that seat get a voice that counts. Set your location once and this page lists every seat it names, and says plainly which of them have a board on hand." />
+  <meta name="description" content="Talk — every place PolitiDex readers talk to each other, in one hub: District Voice for the seats you vote in, USA Voice for the whole country, the Open Forum, Evidence Leads and the People&#39;s Proposals. Anyone can read. Each room keeps its own rules: only verified residents of a seat get a voice that counts there." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="PolitiDex" />
-  <meta property="og:title" content="District Voice &middot; PolitiDex" />
-  <meta property="og:description" content="The rooms for the seats you vote in. Anyone can read a board. Only verified residents of that seat get a voice that counts." />
+  <meta property="og:title" content="Talk &middot; PolitiDex" />
+  <meta property="og:description" content="District Voice, USA Voice, the Open Forum, Evidence Leads and Proposals in one place. Anyone can read; each room keeps its own rules." />
   <meta property="og:url" content="https://politidex.fyi/voice" />
   <meta property="og:image" content="https://politidex.fyi/og-image.png" />
-  <meta property="og:image:alt" content="PolitiDex — District Voice" />
+  <meta property="og:image:alt" content="PolitiDex — Talk" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="District Voice &middot; PolitiDex" />
-  <meta name="twitter:description" content="The rooms for the seats you vote in. Anyone can read a board; only verified residents of that seat get a voice that counts." />
+  <meta name="twitter:title" content="Talk &middot; PolitiDex" />
+  <meta name="twitter:description" content="District Voice, USA Voice, the Open Forum, Evidence Leads and Proposals in one place. Anyone can read; each room keeps its own rules." />
   <meta name="theme-color" content="#0a0f1e" />
 
   <!-- The two files a first paint actually waits on: the chrome's utilities,
@@ -209,6 +209,39 @@
       font-family: 'Barlow', system-ui, -apple-system, sans-serif;
       padding-top: calc(var(--pdx-chrome) + 0.75rem);
     }
+
+    /* ── TALK: THE HUB'S OWN SHAPES, `pdxth-` and nothing else ─────────────
+       The tab strip wraps rather than scrolling sideways, so a 375 px phone
+       shows all five rooms without a horizontal scrollbar. */
+    .pdxth-lede { margin: 0 0 1rem; max-width: 38rem; font: 400 0.98rem/1.55 'Barlow', system-ui, sans-serif; color: #b6c6de; }
+    .pdxth-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
+    .pdxth-tabs a { display: inline-flex; align-items: center; min-height: 2.35rem; box-sizing: border-box; padding: 0.4rem 0.85rem; border: 1px solid #263a5c; border-radius: 999px; background: rgba(18, 27, 48, 0.72); color: #cfe0fa; text-decoration: none; font: 600 0.9rem/1.15 'Barlow', sans-serif; white-space: nowrap; }
+    .pdxth-tabs a[aria-current="page"] { background: #17305a; border-color: #5b8fdc; color: #fff; box-shadow: 0 0 0 1px rgba(127, 178, 255, 0.25); }
+    .pdxth-tabs a:hover, .pdxth-tabs a:focus-visible { border-color: #7fb2ff; color: #fff; }
+    .pdxth-tabs a:focus-visible { outline: 2px solid #f5c842; outline-offset: 2px; }
+    .pdxvr-kick--room { margin-top: 0.2rem; }
+    .pdxvr-h2 { margin: 0 0 0.6rem; font: 400 clamp(1.6rem, 5vw, 2.2rem)/1.05 'Bebas Neue', 'Barlow Condensed', sans-serif; letter-spacing: 0.01em; color: #eef4ff; }
+    [data-pdx-room-panel][hidden] { display: none !important; }
+    .pdxth-head { margin: 0 0 0.9rem; }
+    .pdxth-h2 { margin: 0 0 0.4rem; font: 400 clamp(1.6rem, 5vw, 2.2rem)/1.05 'Bebas Neue', 'Barlow Condensed', sans-serif; letter-spacing: 0.01em; color: #eef4ff; }
+    .pdxth-gate { margin: 0; padding: 0.5rem 0.7rem; border-left: 3px solid #5b8fdc; background: rgba(18, 27, 48, 0.72); font: 400 0.86rem/1.5 'Barlow', system-ui, sans-serif; color: #b6c6de; }
+    [data-pdx-room-panel="leads"] .pdxth-gate, [data-pdx-room-panel="forum"] .pdxth-gate { border-left-color: #c4b58a; }
+    [data-pdx-room-panel="proposals"] .pdxth-gate { border-left-color: #f5c842; }
+    .pdxth-wait, .pdxth-fail, .pdxth-door-card { margin: 0 0 1rem; padding: 1rem 1.05rem; border: 1px solid rgba(127, 178, 255, 0.18); border-radius: 0.75rem; background: rgba(18, 27, 48, 0.72); font: 400 0.95rem/1.55 'Barlow', system-ui, sans-serif; color: #9fb4d4; }
+    .pdxth-wait { display: flex; align-items: center; gap: 0.6rem; }
+    .pdxth-dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #7fb2ff; flex: 0 0 auto; animation: pdxthPulse 1.2s ease-in-out infinite; }
+    @keyframes pdxthPulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pdxth-dot { animation: none; } }
+    .pdxth-fail p, .pdxth-door-card p { margin: 0 0 0.5rem; }
+    .pdxth-fail a, .pdxth-solo a { color: #9ec8ff; }
+    .pdxth-door { display: inline-flex; padding: 0.55rem 1rem; border-radius: 999px; background: #f5c842; color: #1a1405; font: 700 0.92rem/1 'Barlow', sans-serif; text-decoration: none; }
+    .pdxth-slow { margin: 0 0 0.6rem; font: 400 0.84rem/1.5 'Barlow', system-ui, sans-serif; color: #8fa3c2; }
+    .pdxth-solo { margin: 0.4rem 0 1.5rem; font: 400 0.84rem/1.5 'Barlow', system-ui, sans-serif; }
+    /* The two community boards were laid out for a page of their own: their
+       outer padding and width are trimmed to sit inside a tab. */
+    .pdxth-body #open-forum, .pdxth-body #community-exchange { padding: 0 0 1rem; background: none; }
+    .pdxth-body .cee-shell, .pdxth-body .fbd-shell { max-width: none; }
+    .pdxth-body .pdxus-wrap { padding: 0; }
 
     main#voice-room { padding: 0 0 2rem; }
 
@@ -516,8 +549,28 @@
 
   <main id="voice-room">
     <div class="pdxvr-wrap">
-      <p class="pdxvr-kick">District Voice</p>
-      <h1 class="pdxvr-h1">The rooms for your seats</h1>
+      <!-- ══ TALK — THE HUB, AND THE HALLWAY IS ITS FIRST ROOM ══════════════
+           One address for every place readers talk to each other. The tabs are
+           real links to each room's own page, so a reader with no JavaScript
+           (or a middle-click) simply goes there; talk-hub.js, loaded lazily by
+           the one inline loader at the foot of <main>, turns them into tabs and
+           mounts a room the first time it is opened. The hallway below is the
+           default room and is byte-for-byte what /voice always painted. Each
+           room keeps its own backend, gate and words — see talk-hub.js. -->
+      <p class="pdxvr-kick">PolitiDex Talk</p>
+      <h1 class="pdxvr-h1">Talk to each other</h1>
+      <p class="pdxth-lede">Your district, the whole country, the open forum, evidence leads and proposals &mdash; one place. Each room keeps its own rules.</p>
+      <nav aria-label="Talk rooms" class="pdxth-nav"><ul class="pdxth-tabs" data-pdx-board-switcher="1" data-pdx-talk-tabs="1">
+        <li><a href="/voice" aria-current="page" data-pdx-board="district" data-pdx-room="district"><span aria-hidden="true">📍 </span>My District</a></li>
+        <li><a href="/usa" data-pdx-board="usa" data-pdx-room="usa">USA Voice</a></li>
+        <li><a href="/community#open-forum" data-pdx-room="forum"><span aria-hidden="true">💬 </span>Open Forum</a></li>
+        <li><a href="/community#community-exchange" data-pdx-room="leads"><span aria-hidden="true">🔎 </span>Evidence Leads</a></li>
+        <li><a href="/mandate#peoples-proposals" data-pdx-room="proposals"><span aria-hidden="true">✊ </span>Proposals</a></li>
+      </ul></nav>
+
+      <section id="pdx-talk-district" data-pdx-room-panel="district" aria-labelledby="pdx-talk-district-h">
+      <p class="pdxvr-kick pdxvr-kick--room">District Voice</p>
+      <h2 class="pdxvr-h2" id="pdx-talk-district-h">The rooms for your seats</h2>
       <!-- THE FOUR SENTENCES THAT SAY WHAT THIS ADDRESS IS, and they are in the
            document rather than painted by a module because they are true before
            any location resolves, true while one is resolving and true for a
@@ -546,13 +599,6 @@
            the honest arrival is the immediate one and there is no flash of a
            wrong answer before the deferred resolver lands. voice-room.js
            replaces it in place; it is never appended to. -->
-      <!-- THE BOARD SWITCHER. District Voice lists the reader's own seats below;
-           USA Voice is the one national board, open to any verified U.S. person. -->
-      <nav aria-label="Boards" class="pdxvr-switch-nav"><ul class="pdxvr-switch" data-pdx-board-switcher="1">
-        <li><a href="/voice" aria-current="page" data-pdx-board="district">District Voice</a></li>
-        <li><a href="/usa" data-pdx-board="usa">USA Voice</a></li>
-      </ul></nav>
-      <style>.pdxvr-switch{display:flex;flex-wrap:wrap;gap:0.4rem;margin:0 0 1.1rem;padding:0;list-style:none;}.pdxvr-switch a{display:inline-block;padding:0.35rem 0.75rem;border:1px solid #22324f;border-radius:999px;color:#cfe0fa;text-decoration:none;font:600 0.82rem/1.2 'Barlow',sans-serif;}.pdxvr-switch a[aria-current="page"]{background:#17305a;border-color:#3d6bb3;color:#fff;}.pdxvr-switch a:hover,.pdxvr-switch a:focus-visible{border-color:#7fb2ff;color:#fff;}</style>
 
       <div id="pdx-voice-standing" data-pdxvr-standing="checking">
         <div class="pdxvr-card pdxvr-card--wait" aria-live="polite">
@@ -567,7 +613,18 @@
            state a reader with no saved location stays in — the card above says
            why, and carries the one door that changes it. -->
       <div id="pdx-voice-seats" class="pdxvr-seatwrap"></div>
+      </section>
+
+      <!-- THE OTHER ROOMS' HOST. Empty in the markup; talk-hub.js adds one
+           <section data-pdx-room-panel> per room the first time its tab opens. -->
+      <div id="pdx-talk-panels"></div>
     </div>
+    <!-- THE ONE INLINE LOADER. It picks the room the address names before the
+         first paint (so /voice?room=usa never flashes the hallway), records
+         DOMContentLoaded for the hub, and appends /talk-hub.js without blocking
+         anything. The room table is pinned equal to talk-hub.js's by
+         scripts/test-talk-hub.mjs. -->
+    <script>(function(){var d=document,A={usa:'usa',national:'usa',forum:'forum','open-forum':'forum',discussion:'forum',leads:'leads',exchange:'leads','community-exchange':'leads',evidence:'leads',proposals:'proposals',mandate:'proposals','peoples-proposals':'proposals'},H={'#open-forum':'forum','#community-exchange':'leads','#peoples-proposals':'proposals','#usa':'usa'},r='district',m=/[?&]room=([^&#]*)/.exec(location.search||'');try{var k=m?decodeURIComponent(m[1]).toLowerCase():'';if(A[k])r=A[k];else if(H[String(location.hash||'').toLowerCase()])r=H[String(location.hash||'').toLowerCase()];}catch(e){}d.documentElement.setAttribute('data-pdx-talk',r);if(r!=='district'){var p=d.getElementById('pdx-talk-district');if(p)p.hidden=true;}d.addEventListener('DOMContentLoaded',function(){window.__pdxTalkReady=true;});var s=d.createElement('script');s.src='/talk-hub.js';s.async=true;d.body.appendChild(s);})();</script>
 
     <noscript>
       <p class="pdx-sh-note">
