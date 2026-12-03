@@ -12719,7 +12719,14 @@
 //   once. /reps and /tracker are plain network documents like /about; the
 //   precache list, the runtime rules and the fingerprinting are unchanged.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v624';
+// v625 - MOBILE NAV REGROUP. The precached '/' drawer was regrouped into
+//   compact tile groups (slim account row, Start Here as three tiles, then
+//   Your Vote / Politicians / Issues & Bills / Money / Learn / Community),
+//   and /app.css gained the tile grid and the one-ink label rule. Both are
+//   precached shell assets, so the shell moves once. The precache list, the
+//   runtime rules and the fingerprinting are unchanged.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v625';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
