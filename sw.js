@@ -12845,7 +12845,15 @@
 //   vote count and no score. v634 is the talk hub, v635 the roster, v636 the
 //   digest fix; if another branch lands first, take the next free number.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v637';
+// v638 - TALK HUB TILES. The precached '/' (index.html) folds the homepage
+//   destinations grid's separate District Voice and USA Voice tiles into the
+//   Talk tile, which now carries small My District and USA Voice links. The
+//   PersonalDex District Voice card's "All Americans · The American Room" row
+//   (me-desk.js) points at /voice?room=usa. No new route, function, gate or
+//   migration, and no location key moved. The precache list, the runtime
+//   rules and the fingerprinting are unchanged.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v638';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
