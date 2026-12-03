@@ -123,13 +123,15 @@ const PROSE_FREE = stripComments(INDEX);
 {
   const rows = [...PROSE_FREE.matchAll(/<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?District Voice(?:(?!<\/a>)[\s\S])*?<\/a>/g)]
     .map((m) => m[0]);
-  // PHASE 2: the front door's destinations grid (#pdx-home-destinations) names
-  // every room once, District Voice included — one tile, not a card.
-  eq(rows.filter((r) => /^<a class="pdxdest"/.test(r)).length, 1,
-    "index.html's destinations grid does not carry exactly one District Voice tile");
-  eq(rows.length, 3,
-    `index.html carries ${rows.length} "District Voice" anchors — the desktop menu, the mobile sheet and the ` +
-    "destinations tile are three, and the homepage carries no District Voice card (PHASE 2)");
+  // The destinations grid's District Voice tile folded into the Talk door.
+  // Chrome still has two "District Voice" rows: the desktop Door 2 menu and
+  // the mobile Your Vote tile. The Talk tile's label is "Talk", so it is not
+  // counted here.
+  eq(rows.filter((r) => /^<a class="pdxdest"/.test(r)).length, 0,
+    "index.html's destinations grid still carries a separate District Voice tile");
+  eq(rows.length, 2,
+    `index.html carries ${rows.length} "District Voice" anchors — the desktop menu and the mobile sheet, now that the ` +
+    "destinations tile is the Talk door");
   for (const row of rows) {
     const href = (/href="([^"]*)"/.exec(row) || [, ""])[1];
     eq(href, "/voice", `nav: a District Voice row points at ${JSON.stringify(href)}`);

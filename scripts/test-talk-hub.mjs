@@ -165,7 +165,11 @@ const ddAt = INDEX.indexOf('aria-label="Community menu">');
 const dd = ddAt >= 0 ? INDEX.slice(ddAt, INDEX.indexOf("Donate", ddAt)) : "";
 ok(/<a href="\/voice" role="menuitem"[^>]*data-pdx-talk-door="1"[\s\S]*?>Talk<\/span><\/a>/.test(dd), "the desktop Community dropdown leads with Talk");
 ok(/<a href="\/voice\?room=leads" role="menuitem"[\s\S]*?>Submit evidence lead<\/span>/.test(dd), "…and carries Submit evidence lead");
-ok(/<a class="pdxdest" href="\/voice" data-pdx-talk-door="1"[^>]*>[\s\S]*?pdxdest-lb">Talk</.test(INDEX), "the homepage grid's community tile is the Talk door");
+ok(/data-pdx-talk-door="1"/.test(INDEX) && /pdxdest-lb">Talk</.test(INDEX), "the homepage grid's community tile is the Talk door");
+ok(!/<a class="pdxdest"[^>]*pdxdest-lb">District Voice</.test(INDEX), "the destinations grid no longer has a separate District Voice tile");
+ok(!/<a class="pdxdest"[^>]*href="\/usa"/.test(INDEX), "the destinations grid no longer has a separate USA Voice tile");
+ok(/pdxdest-subs[\s\S]*?href="\/voice">My District<\/a>[\s\S]*?href="\/voice\?room=usa">USA Voice<\/a>/.test(INDEX),
+  "the Talk tile carries My District and USA Voice sub-links");
 ok(/a\.mnav-lead--talk/.test(R("app.css")) && /a\.mnav-sublink/.test(R("app.css")), "app.css dresses the Talk door and the lead link");
 const wl = load("community-link.js", sandbox());
 eq(wl.PDXCommunity.href(""), "/voice?room=leads", "PDXCommunity.href() is the hub's Evidence Leads tab");

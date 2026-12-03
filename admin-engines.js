@@ -60,7 +60,7 @@
         last_run_at: x.last || null, next_run_at: x.next === undefined ? meta.next_run_at || null : x.next, next_note: x.nextNote || '',
         numbers: (x.numbers || []).filter(function (k) { return k && k.value != null && k.value !== '—'; }),
         spark: x.spark && x.spark.values && x.spark.values.length >= 2 ? x.spark : null,
-        gauges: (x.gauges || []).filter(Boolean),
+        gauges: (x.gauges || []).filter(Boolean), details: x.details || null,
         switches: (meta.switches || []).map(function (nm) { return sw[nm]; }).filter(Boolean),
         run_now: meta.run_now || { available: false }, ack: meta.ack || null, notes: x.notes || []
       };
@@ -162,9 +162,14 @@
     var lr = va && va.lastRun;
     var vaNums = va ? [{ label: 'Bills tracked', value: va.bills ? n(va.bills.bills) : null }, { label: 'Roll calls', value: va.votes ? n(va.votes.roll_calls) : null }, { label: 'Votes added last run', value: lr && lr.votesInserted != null ? n(lr.votesInserted) : null }] : [];
     var lrAt = lr && (lr.at || lr.ranAt || lr.finishedAt);
+    // Where the last run's roll calls ended up, so "0 votes added" is explained (done / retrying / parked / no bill / unsupported).
+    var vaRunNotes = function (r) {
+      if (!r || r.processed == null) return [];
+      return ['Last run looked at ' + n(r.processed) + ' roll call(s): ' + n(r.done || 0) + ' done, ' + n(r.incomplete || 0) + ' retrying, ' + n(r.parked || 0) + ' parked, ' + n(r.noMeasure || 0) + ' with no bill attached, ' + n(r.unsupported || 0) + ' with unsupported vote words'];
+    };
     if (!va) add('vote-actions', 'Vote actions', { tone: 'yellow', status: 'Status unavailable.', todo: 'Tap Refresh.' });
     else if (!lr) add('vote-actions', 'Vote actions', { tone: 'yellow', status: 'No run recorded yet.', todo: 'It runs every hour at :23. Check back after the next run.', numbers: vaNums });
-    else if (Array.isArray(lr.errors) && lr.errors.length) add('vote-actions', 'Vote actions', { tone: 'yellow', status: 'The last run had ' + lr.errors.length + ' error(s).', todo: 'A few errors are usually one bad bill page. If the count keeps growing, tell PolitiDex Dev.', last: lrAt, numbers: vaNums });
+    else if (Array.isArray(lr.errors) && lr.errors.length) add('vote-actions', 'Vote actions', { tone: 'yellow', status: 'The last run had ' + lr.errors.length + ' error(s) (listed below). This is the hourly bill & vote actions job, not the voting-record ingest in Engine Health.', todo: 'A few errors are usually one bad bill page or roll call and are retried on later runs. If the same ones keep showing up, tell PolitiDex Dev.', last: lrAt, numbers: vaNums, notes: vaRunNotes(lr), details: { title: 'What the errors say', items: lr.errors.slice(0, 5).map(function (e) { return String(e).slice(0, 240); }), more: Math.max(0, lr.errors.length - 5) } });
     else if (lr.rateLimited) add('vote-actions', 'Vote actions', { tone: 'yellow', status: 'Congress.gov slowed us down (rate limited) last run.', todo: 'Nothing to do; it catches up on later runs.', last: lrAt, numbers: vaNums });
     else if (ms(lrAt) != null && nowMs - ms(lrAt) > 3 * 3600000) add('vote-actions', 'Vote actions', { tone: 'yellow', status: 'Last run was ' + agoText(lrAt, nowMs) + ' (it runs hourly).', todo: 'If the next one does not show up, tell PolitiDex Dev.', last: lrAt, numbers: vaNums });
     else add('vote-actions', 'Vote actions', { tone: 'green', status: 'Running fine — last run ' + (agoText(lrAt, nowMs) || 'recorded') + '.', last: lrAt, numbers: vaNums });
@@ -276,7 +281,8 @@
       '<p class="text-xs text-steel-300 leading-snug mt-0.5" data-eng-status>' + esc(c.status) + '</p>' +
       (c.todo && !c.acked ? '<p class="text-xs text-gold-300 leading-snug mt-1" data-eng-todo><b>What to do:</b> ' + esc(c.todo) + '</p>' : '') +
       (c.acked ? '<p class="text-[11px] text-steel-400 mt-1">Hidden from the banner until ' + esc(new Date(c.ack.until).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '.</p>' : '') +
-      (c.notes.length ? '<p class="text-[11px] text-steel-400 mt-1">' + c.notes.map(esc).join(' · ') + '</p>' : '') + '</div></div>';
+      (c.notes.length ? '<p class="text-[11px] text-steel-400 mt-1">' + c.notes.map(esc).join(' · ') + '</p>' : '') +
+      (c.details && c.details.items && c.details.items.length ? '<details class="mt-2" open data-eng-details><summary class="text-[11px] text-gold-300 cursor-pointer">' + esc(c.details.title) + '</summary><ul class="mt-1 space-y-1">' + c.details.items.map(function (t) { return '<li class="text-[11px] text-steel-300 leading-snug break-words">' + esc(t) + '</li>'; }).join('') + '</ul>' + (c.details.more ? '<p class="text-[11px] text-steel-500 mt-1">+ ' + esc(c.details.more) + ' more in the Netlify log for vote-actions-cron.</p>' : '') + '</details>' : '') + '</div></div>';
     html += '<div class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-steel-400 mt-2" data-eng-times>' + (last ? '<span>Last run: <b class="text-steel-300">' + esc(last) + '</b></span>' : '') + (next ? '<span>Next run: <b class="text-steel-300">' + esc(next) + '</b></span>' : '') + '</div>';
     if (c.numbers.length) html += '<div class="grid grid-cols-3 gap-1.5 mt-2" data-eng-numbers>' + c.numbers.map(function (k) { return '<div class="bg-navy-900 rounded px-2 py-1 min-w-0"><div class="text-[9px] uppercase tracking-wider text-steel-500 leading-tight">' + esc(k.label) + '</div><div class="text-sm text-white font-display leading-tight">' + esc(k.value) + '</div></div>'; }).join('') + '</div>';
     if (c.spark) html += '<div class="mt-2">' + spark(c.spark) + '</div>';

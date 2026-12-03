@@ -42,7 +42,7 @@
 // run by vr-ingest-cron) brings rows stored before that rule into line. The
 // editorial half (measures, mappings, packs) is still decided here.
 
-import { and, eq, inArray, ne, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, ne, notInArray, sql } from "drizzle-orm";
 import { getStore } from "@netlify/blobs";
 import { db } from "../../db/index.js";
 import {
@@ -61,6 +61,7 @@ import { proposeIssuesForMeasures } from "./vr-issue-proposals-db.js";
 import { autoApproveEnabled } from "./vr-auto-approve.js";
 import { fetchSenateRollcalls } from "./vr-senate-source.js";
 import { readHouseMembers } from "./vr-house-members-source.js";
+import { applyClerkLegis, clerkYearOf, enrichHouseVoteFromClerk, fetchClerkRoll } from "./vr-clerk-legis.js";
 import { RAW_VOTES_STORE_NAME, type RawStore } from "./vote-actions-core.js";
 import { overlayFromVoteActions, senateRollcallsFromVoteActions } from "./vr-vote-source-db.js";
 import {
@@ -310,7 +311,10 @@ export async function fetchRollcallsFromCongress(opts: {
         sources[read.source]++;
         container = read.container;
       }
-      const normalized = buildHouseRawVote(row, container, chamber);
+      let normalized = buildHouseRawVote(row, container, chamber);
+      // Congress.gov attaches a roll call's bill some time after it lists the vote;
+      // when it has not, the House Clerk's own roll-call XML names it (vr-clerk-legis.ts).
+      if (normalized && chamber === "house") normalized = await enrichHouseVoteFromClerk(normalized, fetchImpl, clerkYearOf);
       if (normalized) out.push(normalized);
     }
     console.log(`vr-ingest: ${chamber} member votes — ${sources.raw_store} from ${RAW_VOTES_STORE_NAME}, ${sources.congress_gov} from Congress.gov, ${sources.none} unavailable`);
@@ -448,9 +452,9 @@ function isProvisionalTitle(title: string | null | undefined, number: string | n
 // "record corrected" alert for a bill nobody had touched.
 export function measureUpdatePatch(
   existing: { title: string | null; sourceUrl: string | null; sourceLabel: string | null },
-  m: { title: string; number: string | null; sourceUrl: string; sourceLabel?: string | null }
+  m: { title: string; number: string | null; sourceUrl: string; sourceLabel?: string | null; titleFromClerk?: boolean }
 ): Record<string, unknown> | null {
-  const keepTitle = isProvisionalTitle(m.title, m.number) && !isProvisionalTitle(existing.title, m.number);
+  const keepTitle = (isProvisionalTitle(m.title, m.number) || !!m.titleFromClerk) && !isProvisionalTitle(existing.title, m.number);
   const patch: Record<string, unknown> = {};
   if (!keepTitle && m.title !== existing.title) patch.title = m.title;
   if (m.sourceUrl !== existing.sourceUrl) patch.sourceUrl = m.sourceUrl;
@@ -1459,6 +1463,8 @@ export async function runIncrementalIngest(
         session: item.key.session, roll: item.key.roll,
       });
       item.vote = buildHouseRawVote(item.row, read.container, chamber);
+      // The bill the feed had not attached yet, from the Clerk's roll-call XML.
+      if (item.vote) item.vote = await enrichHouseVoteFromClerk(item.vote, fetchImpl, clerkYearOf);
     }
     reached.push(item);
   }
@@ -1513,4 +1519,133 @@ export async function runIncrementalIngest(
     report.remaining = plan.backlog + Math.max(0, plan.batch.length - handled);
   }
   return finish(report, adv.state);
+}
+
+
+// ── Repair: House roll calls stored without their bill ───────────────────────
+// Roll calls ingested before the Clerk fallback existed were stored with
+// number = NULL and a measure titled by the vote question ("On Passage"), and
+// every such roll call of the same question shares ONE measure row. The daily
+// cursor never revisits them, so this walks them newest first, reads the bill
+// from the Clerk's roll-call XML, and loads each through the normal ingestVotes
+// path — whose roll-call upsert already re-points measure_id. Nothing is deleted
+// (the old shared measure row is left in place), the vote question, result,
+// totals and every member position are passed through unchanged, and a second
+// run finds nothing to do. A roll call whose Clerk record names no bill (a
+// quorum call, a Journal vote) is remembered in `checked` so it is not re-fetched
+// every run. No key is needed for the Clerk; Congress.gov is used only by the
+// ordinary load (measure action timeline), exactly as for a new vote.
+export type RepairReport = {
+  candidates: number; checked: number; repaired: number; noBill: number; fetchFailed: number;
+  skippedKnown: number; packsWritten: number; stoppedEarly: boolean; errors: string[];
+  rollsRepaired: string[];
+};
+
+export async function repairNumberlessHouseVotes(
+  opts: { congress: number; limit?: number; deadline?: number | null; checked?: string[] },
+  deps: {
+    fetch?: typeof fetch; now?: () => number; ingest?: typeof ingestVotes;
+    candidates?: (congress: number) => Promise<Array<{ rollcallId: number; vote: RawVote }>>;
+    voters?: (rollcallIds: number[]) => Promise<string[]>;
+    writePack?: (pid: string) => Promise<unknown>;
+  } = {}
+): Promise<{ report: RepairReport; checked: string[] }> {
+  const now = deps.now || Date.now;
+  const clock = budget(opts.deadline, now);
+  const limit = Math.max(1, opts.limit ?? 12);
+  const checked = new Set(opts.checked || []);
+  const report: RepairReport = {
+    candidates: 0, checked: 0, repaired: 0, noBill: 0, fetchFailed: 0, skippedKnown: 0,
+    packsWritten: 0, stoppedEarly: false, errors: [], rollsRepaired: [],
+  };
+  const fetchImpl = fetchWithTimeout(deps.fetch || ((...a: Parameters<typeof fetch>) => fetch(...a)), FETCH_TIMEOUT_MS);
+
+  let cands: Array<{ rollcallId: number; vote: RawVote }>;
+  try {
+    cands = await (deps.candidates || numberlessHouseRollcalls)(opts.congress);
+  } catch (e: any) {
+    report.errors.push(`numberless roll calls unreadable: ${e?.message || String(e)}`);
+    return { report, checked: [...checked] };
+  }
+  report.candidates = cands.length;
+
+  const fixed: Array<{ rollcallId: number; vote: RawVote }> = [];
+  for (const c of cands) {
+    const id = rollId({ session: c.vote.session, roll: c.vote.rollNumber });
+    if (checked.has(id)) { report.skippedKnown++; continue; }
+    if (report.checked >= limit) break;
+    if (clock.expired(INGEST_RESERVE_MS + 4000)) { report.stoppedEarly = true; break; }
+    report.checked++;
+    const clerk = await fetchClerkRoll(fetchImpl, clerkYearOf(c.vote), c.vote.rollNumber);
+    if (!clerk) { report.fetchFailed++; continue; } // not remembered: retried next run
+    const next = applyClerkLegis(c.vote, clerk);
+    if (!next.measure.number) { checked.add(id); report.noBill++; continue; }
+    fixed.push({ rollcallId: c.rollcallId, vote: next });
+  }
+
+  if (fixed.length) {
+    const ingest = deps.ingest || ingestVotes;
+    const loaded = await ingest(fixed.map((f) => f.vote), {
+      ingestActions: !!process.env.CONGRESS_GOV_API_KEY, deadline: opts.deadline ?? null, now,
+    });
+    report.errors.push(...loaded.errors);
+    const done = new Set(loaded.rollsDone || []);
+    const ok = fixed.filter((f) => done.has(rollId({ session: f.vote.session, roll: f.vote.rollNumber })));
+    const failed = new Set((loaded.rollsFailed || []).map((x) => x.id));
+    report.repaired = ok.filter((f) => !failed.has(rollId({ session: f.vote.session, roll: f.vote.rollNumber }))).length;
+    report.rollsRepaired = ok.map((f) => rollId({ session: f.vote.session, roll: f.vote.rollNumber }));
+    // The members who voted on a repaired roll call have a pack that names the old
+    // measure. Rewrite what the time allows; the rest rebuild lazily on read.
+    try {
+      const pids = await (deps.voters || votersOfRollcalls)(ok.map((f) => f.rollcallId));
+      resetMappingVersionMemo();
+      for (const pid of pids) {
+        if (clock.expired(PACK_RESERVE_MS)) { report.stoppedEarly = true; break; }
+        try { await (deps.writePack || writeMemberPack)(pid); report.packsWritten++; }
+        catch (e: any) { report.errors.push(`pack ${pid}: ${e?.message || String(e)}`); }
+      }
+    } catch (e: any) { report.errors.push(`packs: ${e?.message || String(e)}`); }
+  }
+  return { report, checked: [...checked] };
+}
+
+// Newest first. Numberless = the measure the roll call points at has no number and
+// is a plain bill-typed row (amendments and nominations are never touched).
+async function numberlessHouseRollcalls(congress: number): Promise<Array<{ rollcallId: number; vote: RawVote }>> {
+  const rows = await db
+    .select({
+      id: vrRollcalls.id, congress: vrRollcalls.congress, session: vrRollcalls.session, roll: vrRollcalls.rollNumber,
+      voteDate: vrRollcalls.voteDate, question: vrRollcalls.question, actionType: vrRollcalls.actionType,
+      result: vrRollcalls.result, requiredMajority: vrRollcalls.requiredMajority, totals: vrRollcalls.totals,
+      sourceUrl: vrRollcalls.sourceUrl, sourceLabel: vrRollcalls.sourceLabel, mTitle: vrMeasures.title,
+    })
+    .from(vrRollcalls)
+    .innerJoin(vrMeasures, eq(vrRollcalls.measureId, vrMeasures.id))
+    .where(and(
+      eq(vrRollcalls.chamber, "house"), eq(vrRollcalls.congress, congress),
+      sql`${vrMeasures.number} IS NULL`, sql`${vrRollcalls.rollNumber} IS NOT NULL`,
+      notInArray(vrMeasures.measureType, ["amendment", "nomination", "litigation"]),
+    ))
+    .orderBy(desc(vrRollcalls.voteDate))
+    .limit(400);
+  return rows.map((r) => ({
+    rollcallId: r.id,
+    vote: {
+      chamber: "house", congress: r.congress as number, session: (r.session ?? 1) as number, rollNumber: r.roll as number,
+      voteDate: new Date(r.voteDate as any).toISOString(), question: r.question, actionType: r.actionType,
+      result: r.result, requiredMajority: r.requiredMajority || "simple", totals: (r.totals || {}) as Record<string, number>,
+      sourceUrl: r.sourceUrl, sourceLabel: r.sourceLabel || "U.S. House Clerk",
+      measure: {
+        measureType: "bill", number: null, title: r.mTitle, congress: r.congress as number, chamber: "house",
+        sourceUrl: `https://www.congress.gov/roll-call-vote/${r.congress}/house/${r.roll}`, sourceLabel: "Congress.gov",
+      },
+      memberVotes: [],
+    } as RawVote,
+  }));
+}
+
+async function votersOfRollcalls(ids: number[]): Promise<string[]> {
+  if (!ids.length) return [];
+  const rows = await db.selectDistinct({ pid: vrMemberVotes.politicianId }).from(vrMemberVotes).where(inArray(vrMemberVotes.rollcallId, ids));
+  return rows.map((r) => r.pid);
 }
