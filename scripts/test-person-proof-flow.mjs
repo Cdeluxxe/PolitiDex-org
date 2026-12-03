@@ -76,7 +76,7 @@ const WA = win.PDXWordAction, CS = win.PDXConsistency, SPINE = win.PDXProfileSpi
   const K = SPINE.STAGE_KEYS;
   const at = (k) => K.indexOf(k);
   ok(at("standout") + 1 === at("verdict"), "Word vs Action's stage sits directly under the formal-record summary");
-  ok(at("verdict") + 1 === at("explore"), "the topic tree's stage follows Word vs Action");
+  ok(at("verdict") + 2 === at("explore") && at("verdict") + 1 === at("moneyglance"), "the topic tree's stage follows Word vs Action (Money at a glance sits between them since the profile trim)");
   ok(at("explore") + 1 === at("receipts"), "the Evidence stage follows the topic tree's stage");
   ok(at("receipts") + 1 === at("record"), "voting highlights and bills (record stage) follow the Evidence stage");
   for (const later of ["signature", "tension", "money", "you", "drawers"]) {
@@ -108,26 +108,26 @@ const WA = win.PDXWordAction, CS = win.PDXConsistency, SPINE = win.PDXProfileSpi
   ok(stageOf(M.wva) === "verdict" && stageOf(M.tree) === "explore" && stageOf(M.related) === "explore",
     "Word vs Action / tree / related issues are in the verdict / explore / explore stages");
   ok(stageOf(M.evidence) === "receipts" && stageOf(M.locker) === "receipts", "Evidence and the Locker card are in the Evidence stage");
-  ok(stageOf(M.highlights) === "record" && stageOf(M.gaps) === "record", "highlights and gaps are in the record stage");
+  ok(stageOf(M.highlights) === "record" && /behind$/.test(stageOf(M.gaps)), "highlights are in the record stage and gaps in the Behind the file drawer");
   ok(BODY.split("window.PDXRelatedIssues.sectionHtml(id, p)").length === 2, "related issues is mounted exactly once");
   const between = BODY.slice(M.tree, M.related).replace(/<!--[\s\S]*?-->/g, "");
   ok((between.match(/\$\{/g) || []).length === 1, "nothing is mounted between the topic tree and related issues");
   ok(/return html \+ statedListHtml\(pid\);/.test(R("word-action.js")), "Word vs Action's section still ends with the stated-positions list");
   // The spine's registry agrees: gaps ride at the foot of record.
-  ok(SPINE.stageOfTarget ? SPINE.stageOfTarget("pdxsec-gaps") === "record" : /'pdxsec-gaps': 'record'/.test(R("profile-spine.js")),
-    "the gaps anchor is registered in the record stage");
+  ok(SPINE.stageOfTarget ? SPINE.stageOfTarget("pdxsec-gaps") === "behind" : /'pdxsec-gaps': 'behind'/.test(R("profile-spine.js")),
+    "the gaps anchor is registered in the behind stage");
   // The bills section is placed under the highlights, ahead of the gaps list.
   const PB = R("person-bills.js");
   ok(/var gaps = gapsBlock\(stage\);\s*if \(gaps\) stage\.insertBefore\(host, gaps\); else stage\.appendChild\(host\);/.test(PB),
     "the bills section goes ahead of the gaps list in the record stage");
   for (const f of ["person-bills.js", "person-recorded-votes.js", "person-coverage.js"]) {
-    ok(/var LATER = \['signature', 'tension', 'money', 'you', 'drawers'\];/.test(R(f)), `${f}: fallback stages are the ones after record`);
+    ok(/var LATER = \['money', 'tension', 'behind', 'signature', 'you', 'drawers'\];/.test(R(f)), `${f}: fallback stages are the ones after record`);
   }
   // The outline restates the order.
   const PO = R("person-outline.js");
   const mem = PO.slice(PO.indexOf("var MEMBER = ["), PO.indexOf("var JUDGE = ["));
   const keys = [...mem.matchAll(/\{ key: '([a-z]+)'/g)].map((m) => m[1]);
-  ok(JSON.stringify(keys) === JSON.stringify(["identity", "brief", "verdict", "explore", "receipts", "tension", "money"]),
+  ok(JSON.stringify(keys) === JSON.stringify(["identity", "brief", "verdict", "explore", "receipts", "money", "tension"]),
     `outline order is ${keys.join(" → ")}`);
 }
 
