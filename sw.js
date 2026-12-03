@@ -12817,7 +12817,17 @@
 //   NOTE: the roster PR may also want v634; take the next free number if it
 //   lands first.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v634';
+// v635 - roster-missing-states: 889 sitting state legislators for Arkansas,
+//   Delaware, Hawaii, North Dakota, New Mexico, Oklahoma, West Virginia and Wyoming
+//   (identity rows in cmp-data.js, seat rows in roster-seats/<state>.js, nine
+//   same-name alias lines in profile-alias.js, and the seat-position tables for North
+//   Dakota's House and West Virginia's Senate in voter-hub-location.js). Precached
+//   shell assets, so the shell moves once. The precache list, the runtime rules and
+//   the fingerprinting are unchanged. No district boards, no member pages.
+//   NOTE: v634 is reserved for the talk-hub branch, so this one takes v635; if another
+//   branch lands first, take the next free number.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v635';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

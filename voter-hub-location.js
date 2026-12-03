@@ -3343,11 +3343,20 @@
   // are PolitiDex's numbering, in surname order, printed Seat A, Seat B and Seat
   // C, as South Dakota's are. _PDX_LEG_DISTRICT_MEMBERS says how many each
   // district sends, so a two-member district is never printed with a third seat.
+  // North Dakota's House elects two members from every district but 4A and 4B
+  // (one member each, so _PDX_LEG_DISTRICT_MEMBERS below says 1 for those two keys),
+  // and West Virginia's Senate elects two from each of its 17 districts. Neither state
+  // numbers the seats within a district, so 1 and 2 are PolitiDex's numbering, in
+  // surname order, printed Seat A and Seat B, as South Dakota's are.
   var _PDX_LEG_POSITIONS = { washington: { statehouse: 2 }, idaho: { statehouse: 2 },
                              'south dakota': { statehouse: 2 },
+                             'north dakota': { statehouse: 2 },
+                             'west virginia': { statesenate: 2 },
                              vermont: { statehouse: 2, statesenate: 3 } };
   var _PDX_LEG_POSITION_WORDS = { idaho: { statehouse: ['Position A', 'Position B'] },
                                   'south dakota': { statehouse: ['Seat A', 'Seat B'] },
+                                  'north dakota': { statehouse: ['Seat A', 'Seat B'] },
+                                  'west virginia': { statesenate: ['Seat A', 'Seat B'] },
                                   vermont: { statehouse: ['Seat A', 'Seat B'],
                                              statesenate: ['Seat A', 'Seat B', 'Seat C'] } };
   // Members each district elects, index = key − 1, in _PDX_LEG_NAMES order (the
@@ -3355,6 +3364,12 @@
   // listed here varies by district; every other chamber's count is its
   // _PDX_LEG_POSITIONS number, or one.
   var _PDX_LEG_DISTRICT_MEMBERS = {
+    // North Dakota's House keys follow _PDX_LEG_NAMES: Districts 1-3 and 5-47 (46 keys,
+    // two members each), then 4A and 4B (keys 47 and 48, one member each).
+    'north dakota': {
+      statehouse: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+                   2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1]
+    },
     vermont: {
       statesenate: [2, 2, 1, 3, 1, 3, 1, 2, 1, 1, 1, 1, 3, 3, 2, 3],
       statehouse: [2, 1, 2, 2, 1, 1, 1, 2, 1, 2, 2, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 2, 2, 2, 1,
