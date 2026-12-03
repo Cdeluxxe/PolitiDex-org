@@ -2676,6 +2676,35 @@ window.PDXLazy = (function () {
        way past it, which is the opposite of what this rule is for. */
     #pulse-bar .pulse-inner, .hr1-tabs { overscroll-behavior-x: contain; }
 
+    /* ── Phones: no blur surfaces, no looping glows (fast-scroll blank panel) ─────
+       mobile-polish.css (§7d/§7e) used to carry these and index.html stopped
+       linking it, so on a phone: (1) the bare `nav { backdrop-filter: blur(24px)
+       !important }` in app.css blurred EVERY <nav> — the fixed bar plus the 720px
+       #pdx-home-destinations panel and #pdx-door-modes, which sit over the hero
+       glows, so each frame re-sampled a huge backdrop; (2) four hero glows were
+       900/500/450/500px under blur(120-160px) — an output surface well past
+       1800px square at 2.6x each — two of them on infinite loops; (3) a hero-high
+       mix-blend-overlay stripe layer at 2.5% opacity forced the whole hero into an
+       offscreen group. Fast flings on a phone then left a tall panel unpainted
+       until scrolling stopped. Here: opaque-ish bars instead of backdrop blur; the
+       glows keep their colour and soft edge via a radial mask instead of a blur
+       filter and stand still; the near-invisible overlay is dropped. Desktop is
+       untouched. */
+    @media (max-width: 640px) {
+      nav, nav.nav-blur, #pdx-topnav.nav-blur {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        background-color: rgba(10, 15, 30, 0.96) !important;
+      }
+      .animate-pulse2, .animate-float { animation: none !important; }
+      #hero .rounded-full[class*="blur-["] {
+        -webkit-filter: none; filter: none;
+        -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,0.55) 45%, transparent 100%);
+        mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,0.55) 45%, transparent 100%);
+      }
+      #hero .mix-blend-overlay { display: none; }
+    }
+
     /* ── All-Seeing Eye: mobile smoothness ──────────────────────────────────
        (1) The eye's blink + the dropdown reveal/actions animations are purely
            decorative, so honor prefers-reduced-motion (the rest of the eye's

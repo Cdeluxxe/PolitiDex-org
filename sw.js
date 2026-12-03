@@ -12719,6 +12719,14 @@
 //   once. /reps and /tracker are plain network documents like /about; the
 //   precache list, the runtime rules and the fingerprinting are unchanged.
 //   MIGRATION COST: none.
+// v630 - FAST-SCROLL BLANK PANEL. The precached '/' (index.html) gained a
+//   phone-only block in #pdx-perf-styles: no backdrop-filter on any <nav> (the
+//   bare `nav {}` rule in app.css blurred the 720px destinations panel and the
+//   door-modes bar over the hero glows), the hero glows lose blur() and their
+//   loops in favour of a radial mask, and the 2.5%-opacity hero overlay layer is
+//   dropped. Presentation and performance only; desktop is untouched. The
+//   precache list, the runtime rules and the fingerprinting are unchanged.
+//   MIGRATION COST: none.
 // v627 - PROFILE TRIM, PART 1. The person file's reading order changed (Money at a
 //   glance after Word vs Action, Money & Funding before Flashpoints/Spotlight, a
 //   closed 'Behind the file' drawer, one closed 'How we scored this' lid), and
@@ -12746,7 +12754,7 @@
 //   free number if this and that branch land together. This PR already
 //   carries v626, so the MeDex addition stays on that number.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v627';
+const CACHE_VERSION = 'v630';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
