@@ -12827,7 +12827,13 @@
 //   NOTE: v634 is reserved for the talk-hub branch, so this one takes v635; if another
 //   branch lands first, take the next free number.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v635';
+// v636 - WHAT'S CHANGED VOTE CARDS. The precached '/' (index.html) stacks the
+//   digest kicker above the title so the date no longer runs into the name,
+//   paints the roster's full name (and chamber) on a recorded vote, and drops
+//   "voted yes on On Passage" when the measure row has no bill — the vote
+//   question stays the subtitle. v634 is talk-hub; v635 is roster-missing-states.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v636';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

@@ -6509,8 +6509,8 @@ window.PDXLazy = (function () {
         .wc-item.is-kept .wc-item-ico{background:rgba(74,222,128,0.14)}
         .wc-item.is-team .wc-item-ico{background:rgba(245,200,66,0.16)}
         .wc-item-body{min-width:0;flex:1}
-        .wc-item-k{font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:#7f93b3;font-weight:700}
-        .wc-item-t{font-size:0.92rem;font-weight:700;color:#eaf1fe;margin:1px 0;line-height:1.25}
+        .wc-item-k{display:block;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:#7f93b3;font-weight:700}
+        .wc-item-t{display:block;font-size:0.92rem;font-weight:700;color:#eaf1fe;margin:1px 0;line-height:1.25}
         .wc-item-s{font-size:0.8rem;color:#9db0cf;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
         .wc-chip{display:inline-block;font-size:0.62rem;font-weight:700;padding:2px 7px;border-radius:9999px;margin-top:5px;margin-right:5px}
         .wc-chip--issue{color:#bcd2f2;background:rgba(120,160,220,0.16)}
@@ -6845,6 +6845,39 @@ window.PDXLazy = (function () {
           if (isNaN(d.getTime())) return String(iso).slice(0, 10);
           return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
         }
+        // The same id→label transform the email uses (labelForPoliticianId), so
+        // a client can swap that derived name for the roster's display name
+        // without guessing where the name ends.
+        var WC_STATE_SUFFIX = { al:1,ak:1,az:1,ar:1,ca:1,co:1,ct:1,de:1,fl:1,ga:1,hi:1,id:1,il:1,in:1,ia:1,ks:1,ky:1,la:1,me:1,md:1,ma:1,mi:1,mn:1,ms:1,mo:1,mt:1,ne:1,nv:1,nh:1,nj:1,nm:1,ny:1,nc:1,nd:1,oh:1,ok:1,or:1,pa:1,ri:1,sc:1,sd:1,tn:1,tx:1,ut:1,vt:1,va:1,wa:1,wv:1,wi:1,wy:1,dc:1 };
+        function derivedPoliticianLabel(pid) {
+          var parts = String(pid || '').split('_').filter(Boolean);
+          if (parts.length > 2 && WC_STATE_SUFFIX[parts[parts.length - 1].toLowerCase()]) parts.pop();
+          return parts.map(function (w) {
+            return w.length <= 2 ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1);
+          }).join(' ');
+        }
+        // A roll-call question is not a bill. Drop " on On Passage" from a
+        // headline the server (or an older deploy) built when the measure row
+        // had no number and used the question as its title.
+        function isRollCallQuestion(s) {
+          return /^(On|Upon)\s+(Passage|Agreeing|Ordering|Motion|Concurring|Concur|Cloture|Amendment|Amending|the (Journal|Amendment|Resolution|Motion|Previous|Conference)|Commit|Recommit|Adoption|Overriding|Consideration|Instructing|Table|Tabling|Reconsider)\b/i.test(String(s || '').trim());
+        }
+        function recordHeadline(headline, displayName, politicianId) {
+          var h = String(headline || '');
+          var derived = derivedPoliticianLabel(politicianId);
+          var name = String(displayName || '').trim();
+          if (name && derived && h.indexOf(derived) === 0) h = name + h.slice(derived.length);
+          var m = h.match(/\s+on\s+((?:On|Upon)\s+.+)$/i);
+          if (m && isRollCallQuestion(m[1])) h = h.slice(0, h.length - m[0].length);
+          return h;
+        }
+        function recordChamber(rec) {
+          if (!rec) return '';
+          var off = String(rec.office || '');
+          if (/Representative|House/i.test(off)) return 'U.S. House';
+          if (/Senator|Senate/i.test(off)) return 'U.S. Senate';
+          return off;
+        }
         function verdictLabel(v) {
           return ({ kept: 'Now kept', broken: 'Now broken', in_progress: 'In progress', stalled: 'Stalled', compromised: 'Compromised' })[v] || ('Updated · ' + v);
         }
@@ -6900,10 +6933,14 @@ window.PDXLazy = (function () {
                 if (r.politicianId && String(r.path || '').indexOf('/p/') === 0) data = { wc: 'profile', pid: r.politicianId };
                 else if (r.path) data = { wc: 'url', href: r.path };
                 else data = { wc: 'url', href: r.sourceUrl || '' };
+                var rec = r.politicianId ? polRec(r.politicianId) : null;
+                var chamber = recordChamber(rec);
+                var kicker = (RECORD_KICKER[r.kind] || 'Record updated') + (r.date ? ' · ' + fmtRecordDate(r.date) : '') + (chamber ? ' · ' + chamber : '');
+                var title = recordHeadline(r.headline, rec && rec.name ? rec.name : (r.politicianId ? polName(r.politicianId) : ''), r.politicianId);
                 return itemRow({
                   ico: RECORD_ICO[r.kind] || '📜',
-                  k: (RECORD_KICKER[r.kind] || 'Record updated') + (r.date ? ' · ' + fmtRecordDate(r.date) : ''),
-                  title: r.headline, sub: r.detail, chips: chips, data: data
+                  k: kicker,
+                  title: title, sub: r.detail, chips: chips, data: data
                 });
               }
               // Split by category, in the same order the email prints them: formal
