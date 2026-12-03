@@ -432,7 +432,10 @@ const readers = readdirSync(join(ROOT, "netlify/functions")).filter((f) => !f.st
 // The mapping catch-up (vr-mapping-catchup-cron.mts) READS pdx_action_bills'
 // title / short title / summary through netlify/lib/vr-mapping-catchup-db.ts to
 // replace a placeholder vr_measures title; it writes neither action table.
-eq(readers, ["bill-provisions.mts", "changes-feed.mts", "person-coverage.mts", "vote-page.mts", "vr-derive-cron.mts", "vr-ingest-cron.mts", "vr-ingest.mts", "vr-mapping-catchup-cron.mts"], "only the vr ingest, the provisions generator's bill-text read, the mapping catch-up's title read and the Phase 5 publish-gated reads read the action tables");
+// voting-record.mts reads pdx_vote_actions ONLY through netlify/lib/state-votes-db.ts
+// (?view=state-votes): jurisdiction <> 'us', display only, pinned by
+// scripts/test-state-votes-profile.mjs. Its vr_* record reads are unchanged.
+eq(readers.filter((f) => f !== "voting-record.mts"), ["bill-provisions.mts", "changes-feed.mts", "person-coverage.mts", "vote-page.mts", "vr-derive-cron.mts", "vr-ingest-cron.mts", "vr-ingest.mts", "vr-mapping-catchup-cron.mts"], "only the vr ingest, the provisions generator's bill-text read, the mapping catch-up's title read and the Phase 5 publish-gated reads read the action tables");
 for (const f of ["changes-feed.mts", "person-coverage.mts", "vote-page.mts"]) {
   const src = read(`netlify/functions/${f}`);
   ok(/vote-actions-publish/.test(src) && !/pdxVoteActions|pdxActionBills|pdx_vote_actions/.test(src), `${f} reads the action tables only through the publish gate`);

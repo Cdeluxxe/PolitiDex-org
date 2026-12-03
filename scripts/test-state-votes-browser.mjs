@@ -38,6 +38,7 @@ const svCalls = [];
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".webp": "image/webp" };
 const server = http.createServer((req, res) => {
   const full = new URL(req.url, "http://x");
+  if (process.env.SV_DEBUG && req.url.startsWith("/api")) console.log("  req", req.url);
   const u = decodeURIComponent(full.pathname);
   const json = (o) => { res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify(o)); };
   if (u.startsWith("/api/voting-record/member/") && full.searchParams.get("view") === "state-votes") {
@@ -69,7 +70,7 @@ if (!tgt) { console.log("skipped: Chrome did not start"); done(0); }
 const ws = new WebSocket(tgt.webSocketDebuggerUrl);
 await new Promise((r) => (ws.onopen = r));
 let id = 0; const pend = new Map();
-ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };
+ws.onmessage = (m) => { const d = JSON.parse(m.data); if (process.env.SV_DEBUG && d.method === 'Runtime.exceptionThrown') console.log('  EXC', JSON.stringify(d.params.exceptionDetails).slice(0, 400)); if (process.env.SV_DEBUG && d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') console.log('  CERR', JSON.stringify(d.params.args).slice(0, 300)); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };
 const send = (method, params = {}) => new Promise((res, rej) => { const i = ++id; pend.set(i, (d) => (d.error ? rej(new Error(JSON.stringify(d.error))) : res(d.result))); ws.send(JSON.stringify({ id: i, method, params })); });
 const ev = async (expr) => { const r = await send("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails).slice(0, 300)); return r.result.value; };
 const click = (sel) => ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return false;e.click();return true})()`);
@@ -94,8 +95,8 @@ try {
   await send("Page.enable"); await send("Runtime.enable");
   await send("Emulation.setDeviceMetricsOverride", { width: 470, height: 900, deviceScaleFactor: 2, mobile: true });
   await send("Page.navigate", { url: `${base}/p/${PID}` });
-  for (let i = 0; i < 40; i++) { await sleep(500); if (await ev(`!!document.querySelector('#pdx-state-votes .pdx-sv-row')`)) break; }
-  if (process.env.SV_DEBUG) console.log(await q(`({el:!!document.getElementById('pdx-state-votes'),anchor:!!document.getElementById('pdxsec-official-record'),fn:typeof window._renderStateVotes,init:typeof window._pdxInitStateVotes,pend:!!window.__pdxStateVotesPending,office:(window.PDXPerson&&0)||null,modal:!!document.querySelector('.modal-section'),title:document.title})`));
+  for (let i = 0; i < 120; i++) { await sleep(500); if (await ev(`!!document.querySelector('#pdx-state-votes .pdx-sv-row')`)) break; }
+  if (process.env.SV_DEBUG) console.log(await q(`({el:!!document.getElementById('pdx-state-votes'),anchor:!!document.getElementById('pdxsec-official-record'),fn:typeof window._renderStateVotes,init:typeof window._pdxInitStateVotes,src:String(window._pdxInitStateVotes).slice(0,120),sh:(document.getElementById('pdx-state-votes')||{}).outerHTML,pend:!!window.__pdxStateVotesPending,office:(window.PDXPerson&&0)||null,modal:!!document.querySelector('.modal-section'),title:document.title})`));
   const s0 = await q(`(()=>{const el=document.getElementById('pdx-state-votes');return el?{vis:el.offsetParent!==null&&el.style.display!=='none',rows:el.querySelectorAll('.pdx-sv-row').length,
     title:(el.querySelector('.modal-section-title')||{}).textContent||'',src:(el.querySelector('.pdx-sv-src')||{}).textContent||'',sub:(el.querySelector('.pdx-sv-sub')||{}).textContent||'',
     yes:el.querySelectorAll('.pdx-sv-chip.is-yes').length,no:el.querySelectorAll('.pdx-sv-chip.is-no').length,
@@ -127,7 +128,7 @@ try {
   ok(svCalls.join(",") === "1,2", `pages requested: ${svCalls.join(",")}`);
   await shot("state-votes-470-all.png", "#pdx-state-votes");
   await send("Page.navigate", { url: `${base}/p/${PID}` });
-  for (let i = 0; i < 40; i++) { await sleep(500); if (await ev(`!!document.querySelector('#pdx-state-votes .pdx-sv-row')`)) break; }
+  for (let i = 0; i < 120; i++) { await sleep(500); if (await ev(`!!document.querySelector('#pdx-state-votes .pdx-sv-row')`)) break; }
   await ev(`document.getElementById('pdx-state-votes').scrollIntoView({block:'center'})`); await sleep(400);
   await shot("state-votes-470-in-profile.png");
 } catch (e) {

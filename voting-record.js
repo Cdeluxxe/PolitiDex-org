@@ -2410,43 +2410,52 @@
     if (!svIsStateSeat(p && p.office)) return '';
     svInjectStyles();
     window.__pdxStateVotesPending = { id: id };
+    svWatch();
     return '<span id="pdxsec-state-votes" class="pdx-nav-anchor" aria-hidden="true"></span>' +
-      '<section id="pdx-state-votes" class="modal-block pdx-sv" style="display:none;" aria-label="State legislature votes"></section>';
+      '<section id="pdx-state-votes" class="modal-block pdx-sv" style="display:none;" data-sv-pid="' + escAttr(id) + '" aria-label="State legislature votes"></section>';
   };
 
-  // Public: hydrate after the profile renders.
+  // Public: hydrate after the profile renders. Driven by the DOM rather than by
+  // a pending job: the shell carries its politician id, and whichever shell is in
+  // the document and not yet hydrated is the one filled. A profile can mount its
+  // record stage on a path that never reaches the post-render hook (a restored
+  // paint, a stage mounted a frame later), so the shell also starts a short-lived
+  // MutationObserver that hydrates it the moment it appears, and stops after
+  // that or after 60 s.
+  var _svObs = null, _svObsTimer = null;
+  function svStopWatch() {
+    if (_svObs) { try { _svObs.disconnect(); } catch (e) {} _svObs = null; }
+    if (_svObsTimer) { clearTimeout(_svObsTimer); _svObsTimer = null; }
+  }
+  function svWatch() {
+    svStopWatch();
+    if (typeof MutationObserver !== 'function' || !document.documentElement) return;
+    _svObs = new MutationObserver(function () {
+      var el = document.getElementById('pdx-state-votes');
+      if (el && !el.getAttribute('data-sv-started')) window._pdxInitStateVotes();
+    });
+    _svObs.observe(document.documentElement, { childList: true, subtree: true });
+    _svObsTimer = setTimeout(svStopWatch, 60000);
+  }
   window._pdxInitStateVotes = function () {
-    var job = window.__pdxStateVotesPending;
     window.__pdxStateVotesPending = null;
-    if (!job) return;
-    // The shell may not be in the document yet (a deferred stage or a paint that
-    // lands a frame later): it counts as present when the spine holds it.
-    var SP = window.PDXProfileSpine;
-    var present = !!document.getElementById('pdx-state-votes') ||
-      !!(SP && typeof SP.hasTarget === 'function' && SP.hasTarget('pdx-state-votes'));
-    if (!present) {
-      var tries = (job.tries || 0) + 1;
-      if (tries > 20) return;
-      job.tries = tries;
-      setTimeout(function () {
-        if (window.__pdxStateVotesPending) return;   // a newer profile took over
-        window.__pdxStateVotesPending = job;
-        window._pdxInitStateVotes();
-      }, 100);
-      return;
-    }
+    var el = document.getElementById('pdx-state-votes');
+    if (!el || el.getAttribute('data-sv-started')) return;
+    var pid = el.getAttribute('data-sv-pid');
+    if (!pid) return;
+    el.setAttribute('data-sv-started', '1');
+    svStopWatch();
     var token = ++_svToken;
-    _sv = { id: job.id, items: [], shown: SV_STEP, page: 0, hasMore: false, total: 0, hiddenAsCurated: 0, capped: false, source: '', states: [] };
-    svFetch(job.id, 1).then(function (data) {
+    _sv = { id: pid, items: [], shown: SV_STEP, page: 0, hasMore: false, total: 0, hiddenAsCurated: 0, capped: false, source: '', states: [] };
+    svFetch(pid, 1).then(function (data) {
       if (token !== _svToken || !_sv) return;
       if (!data || !data.items || !data.items.length) return;   // nothing on file: stay hidden
       svTakePage(data);
-      if (typeof window._pdxRevealTarget === 'function') { try { window._pdxRevealTarget('pdx-state-votes'); } catch (e) {} }
       svPaint();
-      var el = document.getElementById('pdx-state-votes');
-      if (el && !el.__svBound) {
-        el.__svBound = true;
-        el.addEventListener('click', function (ev) {
+      var live = document.getElementById('pdx-state-votes');
+      if (live && !live.__svBound) {
+        live.__svBound = true;
+        live.addEventListener('click', function (ev) {
           var b = ev.target && ev.target.closest ? ev.target.closest('[data-sv-more]') : null;
           if (b) { ev.preventDefault(); svMore(b); }
         });
