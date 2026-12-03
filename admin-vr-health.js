@@ -44,7 +44,7 @@
   }
 
   function render(h) {
-    $('vrh-meta').textContent = (h.ok === false ? '⚠ Problems found' : h.error ? 'Health check unavailable' : '✓ No errors') +
+    $('vrh-meta').textContent = (h.ok === false ? '⚠ Problems found' : h.error ? 'Health check unavailable' : '✓ No errors in the voting-record ingest or executive-action jobs') +
       (h.checkedAt ? ' · checked ' + new Date(h.checkedAt).toLocaleString() : '');
 
     // Last successful runs
@@ -78,10 +78,17 @@
       $('vrh-parity').innerHTML = empty('—');
       return;
     }
+    // Every checked item lands in exactly one bucket, so the pills add up to "checked":
+    // matched + mismatched + missing (nothing usable on one side) + read errors (the live read failed).
+    var shown = (Number(p.matched) || 0) + (Number(p.mismatched) || 0) + (Number(p.missing) || 0) + (Number(p.failed) || 0);
+    var other = Math.max(0, (Number(p.checked) || 0) - shown);
     $('vrh-parity-counts').innerHTML =
-      '<div class="flex flex-wrap gap-2 mb-2">' + pill(p.matched + ' matched', 'ok') + pill(p.mismatched + ' mismatched', p.mismatched ? 'error' : '') +
-      (p.missing ? pill(p.missing + ' missing', 'warning') : '') + (p.failed ? pill(p.failed + ' read errors', 'warning') : '') + '</div>' +
-      '<div class="text-xs text-steel-400">' + esc(p.checked) + ' item(s) checked · ' + when(p.ranAt) + '</div>' +
+      '<div class="flex flex-wrap gap-2 mb-2">' + pill((p.matched || 0) + ' matched', p.matched ? 'ok' : '') + pill((p.mismatched || 0) + ' mismatched', p.mismatched ? 'error' : '') +
+      pill((p.missing || 0) + ' missing', p.missing ? 'warning' : '') + pill((p.failed || 0) + ' read errors', p.failed ? 'warning' : '') +
+      (other ? pill(other + ' other', 'warning') : '') + '</div>' +
+      '<div class="text-xs text-steel-400">' + esc(p.checked) + ' item(s) checked (' + esc(shown + other) + ' accounted for above) · ' + when(p.ranAt) + '</div>' +
+      '<div class="text-xs text-steel-500 mt-1">A sample of House roll calls and executive orders compared with Congress.gov / the Federal Register. “Missing” and “read errors” mean the live source returned nothing usable, so that item could not be compared. This is separate from the hourly Bill &amp; vote actions job (see Engines).</div>' +
+      (p.stoppedEarly ? '<div class="text-xs text-gold-300 mt-1">Stopped early: ran out of time before checking every sampled item.</div>' : '') +
       (Array.isArray(p.errors) && p.errors.length ? '<div class="text-xs text-gold-300 mt-1">' + esc(p.errors.join(' · ')) + '</div>' : '');
     var results = Array.isArray(p.results) ? p.results : [];
     $('vrh-parity').innerHTML = results.length ? '<ul>' + results.map(function (r) {

@@ -219,22 +219,30 @@ await t('Locker growth: flags a flat or dropped politician count versus a 24 h-o
   assert.deepEqual(withSnap({ samples: [{ at: H(24), locker_politicians: 1, stance_politicians: 1 }] }), []); // grew 1 → 2
 });
 
-await t('discovery budget: flags exhaustion and a pre-day-20 burn rate, not a healthy or early-month pace', () => {
+await t('discovery budget: flags exhaustion and a paced run-out before day 20, not a historical burn rate', () => {
   const w = (status, now) => S.discoveryBudgetPaceWarning(status, now);
   assert.equal(w(null, MID), null);
   assert.equal(w({ limit: 3000, used: 3000, remaining: 0, month: '2026-12' }, MID), 'discovery search budget is exhausted (3000 of 3000 used in 2026-12)');
-  // Day 10, used 2,000 of 3,000: 200/day → exhausts day 15, before 20.
-  assert.match(w({ limit: 3000, used: 2000, remaining: 1000, month: '2026-12' }, MID), /on pace to run out around day 15 of the month \(2000 of 3000 used by day 10; projected 6200 for the month\)/);
-  // Day 10, used 1,000 of 3,000: exhausts day 30, after 20.
+  // Day 10 19:00 UTC, 84 scheduled runs left. A fast start that pacing can still
+  // spread over those runs does not warn (the old used/day projection would have).
+  assert.equal(w({ limit: 3000, used: 2000, remaining: 1000, month: '2026-12' }, MID), null);
   assert.equal(w({ limit: 3000, used: 1000, remaining: 2000, month: '2026-12' }, MID), null);
-  // The cap comes from the status (Colt may raise it to 5,000), not a hardcoded 3,000.
-  assert.equal(w({ limit: 5000, used: 2000, remaining: 3000, month: '2026-12' }, MID), null); // exhaust day 25
-  assert.match(w({ limit: 5000, used: 4000, remaining: 1000, month: '2026-12' }, MID), /around day 13/); // 5,000 / (4,000/10) = 12.5
+  assert.equal(w({ limit: 5000, used: 2000, remaining: 3000, month: '2026-12' }, MID), null);
+  assert.equal(w({ limit: 5000, used: 4000, remaining: 1000, month: '2026-12' }, MID), null);
+  // 800 of 5,000 by Dec 3: historical pace ran out around the 19th; scheduled
+  // pacing (4,200 / 112 runs) fits the month, so the card stays quiet.
+  assert.equal(w({ limit: 5000, used: 800, remaining: 4200, month: '2026-12' }, new Date('2026-12-03T18:26:00Z')), null);
+  // Fewer searches left than runs: later runs send 1 until empty. 36 left from
+  // Dec 11 00:00 exhausts on Dec 19 18:00, before day 20. 37 left lands on day 20.
+  assert.match(w({ limit: 3000, used: 2964, remaining: 36, month: '2026-12' }, MID), /on pace to run out around day 19 of the month \(2964 of 3000 used by day 10; projected 3000 for the month\)/);
+  assert.equal(w({ limit: 3000, used: 2963, remaining: 37, month: '2026-12' }, MID), null);
   // Day 1: pace is too noisy, even with a high burn; remaining 0 still flags.
   assert.equal(w({ limit: 3000, used: 800, remaining: 2200, month: '2026-12' }, NOW), null);
   assert.match(w({ limit: 3000, used: 3000, remaining: 0, month: '2026-12' }, NOW), /exhausted/);
-  const s = S.buildSystemSummary({ roster, discoveryBudget: { limit: 3000, used: 2000, remaining: 1000, month: '2026-12' }, now: MID });
-  assert.ok(s.quality.stale.some((x) => /on pace to run out around day 15/.test(x)));
+  const s = S.buildSystemSummary({ roster, discoveryBudget: { limit: 3000, used: 2964, remaining: 36, month: '2026-12' }, now: MID });
+  assert.ok(s.quality.stale.some((x) => /on pace to run out around day 19/.test(x)));
+  const ok = S.buildSystemSummary({ roster, discoveryBudget: { limit: 5000, used: 800, remaining: 4200, month: '2026-12' }, now: MID });
+  assert.ok(!ok.quality.stale.some((x) => /discovery search budget is on pace/.test(x)));
 });
 
 await t('promotion kill switch off is flagged; unset or on is not', () => {

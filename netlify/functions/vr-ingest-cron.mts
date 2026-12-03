@@ -51,7 +51,7 @@
 
 import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
-import { runIncrementalIngest } from "../lib/vr-ingest.js";
+import { repairNumberlessHouseVotes, runIncrementalIngest } from "../lib/vr-ingest.js";
 import { reconcileAndRefresh } from "../lib/vr-reconcile.js";
 import { runCron, type CronDeps } from "../lib/vr-ingest-run.js";
 import { checkHealth, recordRun } from "../lib/vr-health-run.js";
@@ -69,6 +69,32 @@ async function reconcile(): Promise<any> {
   }
 }
 
+// House roll calls stored without their bill (number NULL, titled by the vote
+// question) get it from the Clerk's roll-call XML, a few per run, newest first.
+// `checked` remembers roll calls whose Clerk record names no bill (quorum calls,
+// Journal votes) so they are not re-fetched every run. Idempotent; see
+// repairNumberlessHouseVotes in vr-ingest.ts. VR_REPAIR_DISABLED=1 turns it off.
+const REPAIR_STATE_KEY = "numberless-repair-state";
+function repairer(store: CronDeps["store"]) {
+  return async (deadline: number) => {
+    if (process.env.VR_REPAIR_DISABLED === "1") return { skipped: "VR_REPAIR_DISABLED=1" };
+    const congress = Number(process.env.VR_INGEST_CONGRESS || 119);
+    let checked: string[] = [];
+    if (store) {
+      try {
+        const s = await store.get(REPAIR_STATE_KEY, { type: "json" });
+        if (s && s.congress === congress && Array.isArray(s.checked)) checked = s.checked;
+      } catch { /* start fresh */ }
+    }
+    const r = await repairNumberlessHouseVotes({ congress, limit: Number(process.env.VR_REPAIR_LIMIT || 12), deadline, checked });
+    if (store) {
+      try { await store.setJSON(REPAIR_STATE_KEY, { congress, checked: r.checked.slice(-2000) }); }
+      catch (e: any) { console.warn("vr-ingest-cron: could not save repair state", e?.message || e); }
+    }
+    return { ...r.report, errors: r.report.errors.slice(0, 10) };
+  };
+}
+
 export default async (): Promise<Response> => {
   let store: CronDeps["store"] = null;
   try { store = getStore("vr-config") as unknown as CronDeps["store"]; }
@@ -80,6 +106,7 @@ export default async (): Promise<Response> => {
       store,
       ingest: runIncrementalIngest,
       reconcile,
+      repair: repairer(store),
       hasKey: !!process.env.CONGRESS_GOV_API_KEY,
       congress: Number(process.env.VR_INGEST_CONGRESS || 119),
       limit: Number(process.env.VR_INGEST_LIMIT || 40),

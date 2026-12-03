@@ -20496,3 +20496,24 @@ button, [role="button"], a, .btn, summary, label[for] { touch-action: manipulati
   .profile-hero-id > .pdx-pnav .pdx-pnav-track::-webkit-scrollbar { display: none; }
   .profile-hero-id > .pdx-pnav .pdx-pnav-track > .pdx-pnav-pill { flex: 0 0 auto; scroll-snap-align: start; }
 }
+
+/* Homepage destinations — the Talk tile is a card, not a single <a>, so it can
+   carry two small room links (My District, USA Voice) without nesting anchors. */
+#pdx-home-destinations .pdxdest-main{
+  display:flex;flex-direction:column;align-items:flex-start;gap:0.3rem;
+  width:100%;text-decoration:none;color:inherit;
+}
+#pdx-home-destinations .pdxdest-main:focus-visible{outline:2px solid #f5c842;outline-offset:2px;}
+#pdx-home-destinations .pdxdest-subs{
+  display:flex;flex-wrap:wrap;gap:0.35rem 0.7rem;margin-top:0.2rem;
+}
+#pdx-home-destinations .pdxdest-subs a{
+  font:600 0.78rem/1.2 'Barlow',system-ui,sans-serif;color:#f0b4b4;
+  text-decoration:underline;text-underline-offset:2px;
+}
+#pdx-home-destinations .pdxdest-subs a:hover,
+#pdx-home-destinations .pdxdest-subs a:focus-visible{color:#fff;}
+#pdx-home-destinations .pdxdest-subs a:focus-visible{outline:2px solid #f5c842;outline-offset:2px;}
+@media (max-width:480px){
+  #pdx-home-destinations .pdxdest-subs a{font-size:0.72rem;}
+}
