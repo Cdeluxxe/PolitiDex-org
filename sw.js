@@ -12746,7 +12746,18 @@
 //   free number if this and that branch land together. This PR already
 //   carries v626, so the MeDex addition stays on that number.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v627';
+// v629 - NOTIFICATION BELL. The header bell and the menu's What Changed
+//   count now mean "new since you last looked." A first visit seeds
+//   last-seen to now and starts at a zero badge, instead of the 14-day
+//   backlog (which is how a new visitor saw 99). Tapping the bell opens
+//   the existing digest panel as a sheet, rather than scrolling to the
+//   hidden homepage section. Badge CSS fits two digits and "99+". The
+//   bell and the menu pill share the same count. index.html is a
+//   precached shell, so the shell moves. Open PR medex-page holds v628,
+//   so this takes v629. The precache list, the runtime rules and the
+//   fingerprinting are unchanged.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v629';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
