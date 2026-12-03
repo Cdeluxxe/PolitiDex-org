@@ -225,6 +225,49 @@
     }
     .pdx-bill-doc .pdx-bill-does-note { margin: 0.2rem 0 0; font-size: 0.8rem; color: #7596c0; }
 
+    /* "Reforms this touches": the People's Mandate reforms a bill is tied to and
+       the other bills on each (bill-mandates.js). Phone-first: one column,
+       long titles and numbers wrap. */
+    .pdx-bill-mandates { min-width: 0; }
+    .pbm-lede { color: #9fb4d4; font-size: 0.88rem; line-height: 1.5; }
+    .pbm-reform {
+      margin: 0 0 0.8rem; padding: 0.75rem 0.85rem; border: 1px solid rgba(159, 180, 212, 0.2);
+      border-radius: 10px; background: rgba(127, 180, 255, 0.04); min-width: 0;
+    }
+    .pbm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; }
+    .pdx-bill-sponsors .pbm-name { font-weight: 700; font-size: 1.02rem; line-height: 1.3; color: #eef4ff; overflow-wrap: anywhere; }
+    .pbm-rel, .pbm-grp {
+      display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px; white-space: nowrap;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .pbm-rel--direct { background: rgba(74, 222, 128, 0.12); border: 1px solid rgba(74, 222, 128, 0.35); color: #86efac; }
+    .pbm-rel--affects { background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; }
+    .pdx-bill-sponsors .pbm-why { margin: 0.35rem 0 0; color: #c9d8f2; font-size: 0.9rem; line-height: 1.5; }
+    .pbm-sub {
+      margin: 0.8rem 0 0.2rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: #7596c0;
+    }
+    .pbm-list { list-style: none; margin: 0; padding: 0; }
+    .pbm-item { padding: 0.5rem 0; border-top: 1px solid rgba(255, 255, 255, 0.07); min-width: 0; }
+    .pbm-item:first-child { border-top: 0; }
+    .pbm-item[hidden] { display: none; }
+    .pbm-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; }
+    .pdx-bill-sponsors .pbm-cit { font-weight: 700; color: #9fdbff; }
+    .pbm-grp--0 { background: rgba(74, 222, 128, 0.14); border: 1px solid rgba(74, 222, 128, 0.4); color: #bbf7d0; }
+    .pbm-grp--1 { background: rgba(245, 200, 66, 0.1); border: 1px solid rgba(245, 200, 66, 0.4); color: #fde68a; }
+    .pbm-grp--2 { background: rgba(148, 163, 184, 0.1); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; }
+    .pbm-grp--3 { background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.4); color: #fecaca; }
+    .pbm-title { margin-top: 0.15rem; color: #dbe6f7; font-size: 0.9rem; line-height: 1.4; overflow-wrap: anywhere; }
+    .pbm-meta { display: flex; flex-wrap: wrap; gap: 0.1rem 0.7rem; margin-top: 0.15rem; font-size: 0.8rem; color: #9fb4d4; }
+    .pbm-st { color: #dbe6f7; font-weight: 600; }
+    .pdx-bill-sponsors p.pbm-none { margin: 0.2rem 0 0.2rem; color: #9fb4d4; font-size: 0.86rem; font-style: italic; }
+    .pbm-toggle {
+      margin-top: 0.35rem; min-height: 2.5rem; padding: 0.3rem 0.9rem; border-radius: 999px; cursor: pointer;
+      border: 1px solid rgba(245, 200, 66, 0.4); background: rgba(245, 200, 66, 0.08); color: #fde68a; font: inherit; font-size: 0.85rem;
+    }
+    .pbm-toggle:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
+    .pdx-bill-sponsors .pbm-asof { margin: 0.2rem 0 0; font-size: 0.76rem; color: #7596c0; }
+
     /* The panel opens below this document's one-row bar rather than over it. */
     .bd-overlay { top: var(--pdx-chrome); }
   </style>
@@ -363,6 +406,10 @@
   <!-- Roster co-sponsors Congress.gov lists that the Sponsors block does not
        already name (bill-cosponsors.js, /api/bill-cosponsors). -->
   <script defer src="/bill-cosponsors.js"></script>
+  <!-- The People's Mandate reforms this bill is tied to, and the other bills on
+       each, read from /mandate-bills.json when the section nears the viewport
+       (bill-mandates.js). Only a bill that file lists gets a section. -->
+  <script defer src="/bill-mandates.js"></script>
   <script defer src="/issue-colors.js"></script>
   <script>
   // Tint each "Also touches" chip with its issue's colour, read from the key the

@@ -12833,7 +12833,19 @@
 //   "voted yes on On Passage" when the measure row has no bill — the vote
 //   question stays the subtitle. v634 is talk-hub; v635 is roster-missing-states.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v636';
+// v637 - "REFORMS THIS TOUCHES" ON A BILL PAGE (the reverse of v632). The
+//   precached /bill.html loads a new bill-mandates.js (not precached) and carries
+//   its styles; the precached /mandate.html gives each reform card a
+//   #reform-<card> anchor, with mandate-lane.js and mandate-lane.css handling a
+//   link to one. On a /b/<congress>/<number> page for a bill that
+//   /mandate-bills.json lists, the script - when the section nears the viewport -
+//   reads that file and shows each reform the bill is tied to (a link to its
+//   /mandate card, "Directly related" or "Closely affects", the one-line reason)
+//   and the other bills on that reform, laws and passed bills first. It adds no
+//   vote count and no score. v634 is the talk hub, v635 the roster, v636 the
+//   digest fix; if another branch lands first, take the next free number.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v637';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

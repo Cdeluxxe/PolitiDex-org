@@ -1506,6 +1506,16 @@
       var grid = document.getElementById('agenda-grid');
       if (!grid) return;
       grid.addEventListener('click', onToggle);
+      // A link from a bill page (/mandate#reform-<card>) lands on one card. Load
+      // the bills now so the lists above it do not push the card out of view
+      // after the browser has scrolled to it, then put it back in view.
+      if (/^#reform-[a-z0-9]+$/.test(String(location.hash || ''))) {
+        load().then(function () {
+          var t = document.getElementById(location.hash.slice(1));
+          if (t && t.scrollIntoView) t.scrollIntoView({ block: 'start' });
+        });
+        return;
+      }
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
           if (entries.some(function (en) { return en.isIntersecting; })) { io.disconnect(); load(); }
