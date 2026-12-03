@@ -95,6 +95,8 @@ import execSummaryKeys from "../../db/exec-summary-keys.json" with { type: "json
 // incoming politician id so a request for an id a merge migration has already folded
 // away returns the real record instead of an empty one.
 import { canonicalPid } from "../lib/vr-normalize.js";
+import { pageParams, readStateVotes } from "../lib/state-votes-read.js";
+import { stateVotesDeps } from "../lib/state-votes-db.js";
 import { measureAxis } from "../lib/vr-axis.js";
 // Offline-pack build/cache lives in the shared lib (shared with the ingest path).
 import {
@@ -716,6 +718,16 @@ async function getMember(politicianId: string, url: URL, req: Request): Promise<
       etag,
       "x-pdx-mapping-version": mv,
     },
+  });
+}
+
+// ── GET /member/:politicianId?view=state-votes ───────────────────────────────
+// See netlify/lib/state-votes-read.ts. Read-only, public record, cached briefly.
+async function getMemberStateVotes(politicianId: string, url: URL): Promise<Response> {
+  const body = await readStateVotes(stateVotesDeps, politicianId, pageParams(url));
+  return new Response(JSON.stringify(body), {
+    status: 200,
+    headers: { "content-type": "application/json", "cache-control": "public, max-age=120, stale-while-revalidate=600" },
   });
 }
 
@@ -2225,6 +2237,12 @@ export default async (req: Request): Promise<Response> => {
     if (memberMatch) {
       const id = canonicalPid(clean(decodeURIComponent(memberMatch[1]), ID_MAX));
       if (!id) return json({ error: "Missing politician id" }, 400);
+      // ?view=state-votes — the member's STATE legislature floor votes (Open
+      // States rows in pdx_vote_actions, jurisdiction <> 'us'), display only.
+      // Same address as the profile's member read, a view of it (like
+      // /measures?view=bill-issue-keys), so no new public route. It never
+      // touches the vr_* record, the issue map or any score.
+      if (url.searchParams.get("view") === "state-votes") return await getMemberStateVotes(id, url);
       return await getMember(id, url, req);
     }
 

@@ -6538,6 +6538,12 @@
       <span id="pdxsec-official-record" class="pdx-nav-anchor" aria-hidden="true"></span>
       ${(window.PDXConsistency && typeof window.PDXConsistency.officialRecordSectionHtml === 'function') ? ('<div class="modal-block" style="margin-bottom:1.25rem;">' + window.PDXConsistency.officialRecordSectionHtml(id) + '</div>') : ''}
 
+      <!-- State legislature votes — a state legislator's recorded floor votes (Open States),
+           display only: no issue mapping, no score, never a federal page. Renders
+           hidden and only for a state legislature seat; reveals itself when at least
+           one vote is on file. See voting-record.js (_renderStateVotes). -->
+      ${(typeof window._renderStateVotes === 'function') ? window._renderStateVotes(id, p) : ''}
+
       <!--PDXSP:tension-->
       <!-- RECORD VS. PUBLIC PICTURE NO LONGER MOUNTS HERE, AND SAY-VS-DO NO LONGER
            MOUNTS BELOW IT. The two sections that used to sit at this point were:
@@ -7827,6 +7833,7 @@
     // Voting Record — lazily fetch /api/voting-record and reveal the section if
     // this member has any record (self-gating; no-ops quietly otherwise).
     if (typeof window._pdxInitVotingRecord === 'function') window._pdxInitVotingRecord();
+    if (typeof window._pdxInitStateVotes === 'function') window._pdxInitStateVotes();
     // Voting Record Highlights — fill the live slot from the real roll-call record
     // if it is ALREADY warm (a member opened earlier this session, or the offline
     // pack is cached). Otherwise this no-ops and the 'pdx-voting-warm' /
