@@ -118,6 +118,9 @@
     { key: 'explore',  label: 'All issues by topic', targets: ['#pdxsec-stancetree', '.pdxsp-stage-explore'] },
     // Evidence sits right under the tree now (receipts is ahead of record).
     { key: 'receipts', label: 'Evidence',           targets: ['#pdxsec-evidence'] },
+    // Money follows the record and precedes Flashpoints/Spotlight (profile trim
+    // part 1). The outline restates the spine's order, it does not get a vote on it.
+    { key: 'money',    label: 'Money',              targets: ['#pdxsec-funding'] },
     // The public lane, under the name it actually ships with, and in the place
     // the spine actually puts it. consistency.js still exports
     // saydoSectionHtml(), but nothing has mounted #pdxsec-saydo on a member
@@ -126,11 +129,7 @@
     // stage `tension`, and the row is named for the heading it lands on rather
     // than for the lane in the abstract. A row whose word and whose destination
     // disagree is a worse failure than a row that is missing.
-    { key: 'tension',  label: 'Flashpoints',        targets: ['#pdxsec-controversies'] },
-    // Money is LAST, because the spine puts it last: after the proof layer, so it
-    // never reads as part of the integrity argument. The outline restates that
-    // order, it does not get a vote on it.
-    { key: 'money',    label: 'Money',              targets: ['#pdxsec-funding'] }
+    { key: 'tension',  label: 'Flashpoints',        targets: ['#pdxsec-controversies'] }
   ];
 
   // A judge file is a different record with different stages, and it has no
