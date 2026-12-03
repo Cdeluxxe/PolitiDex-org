@@ -707,8 +707,20 @@
     var NAV_UNKNOWN_MS = 6000;
     var _navUnknownExpired = false;
 
-    function _navAvatarHtml(photoURL, label, dim) {
+    function _navAvatarHtml(photoURL, label, dim, forMenu) {
       var initial = String(label || 'M').charAt(0).toUpperCase();
+      if (forMenu) {
+        // The menu paints the same crimson initial the header chip uses.
+        // A photo, when it loads, sits on top; a blocked or missing photo
+        // is removed so the letter stays visible instead of a grey silhouette.
+        var cls = 'mnav-avatar' + (dim ? ' mnav-avatar--dim' : '');
+        var inner = '<span class="mnav-avatar-initial">' + initial + '</span>';
+        if (photoURL) {
+          inner += '<img loading="lazy" decoding="async" src="' + photoURL +
+            '" alt="" referrerpolicy="no-referrer" onerror="this.remove()" class="mnav-avatar-photo" />';
+        }
+        return '<span class="' + cls + '" aria-hidden="true">' + inner + '</span>';
+      }
       var ring = dim ? 'border-white/20 bg-white/10' : 'border-crimson-500/50 bg-crimson-600/30';
       var fallback = '<div class="w-8 h-8 rounded-full border-2 ' + ring +
         ' flex items-center justify-center font-display text-xs text-white">' + initial + '</div>';
@@ -762,6 +774,7 @@
       if (st === 'in') {
         const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'Member');
         const avatarHtml = _navAvatarHtml(user.photoURL, displayName, false);
+        const menuAvatarHtml = _navAvatarHtml(user.photoURL, displayName, false, true);
 
         if (desktop) {
           desktop.innerHTML = `
@@ -779,7 +792,7 @@
           mobile.innerHTML = `
             <div class="mnav-account-row">
               <a href="/me" title="Your file — your positions, your starred issues, your ballot picks and your saved evidence" onclick="document.getElementById('mobileMenu')&&document.getElementById('mobileMenu').classList.add('hidden');" class="mnav-account-id">
-                ${avatarHtml}
+                ${menuAvatarHtml}
                 <span class="mnav-account-name">${displayName}</span>
               </a>
               <button type="button" onclick="auth.signOut()" class="mnav-logout">Logout</button>
@@ -790,6 +803,7 @@
         // No Join CTA, no live chip and no "signed out" copy anywhere in here.
         if (last) {
           const avatarHtml = _navAvatarHtml(last.photoURL, last.label, true);
+          const menuAvatarHtml = _navAvatarHtml(last.photoURL, last.label, true, true);
           if (desktop) {
             desktop.innerHTML = `
               <span aria-disabled="true" aria-live="polite" title="Checking your account…" class="flex items-center gap-2 bg-navy-800/60 border border-white/10 rounded-lg px-3 py-1.5 text-left select-none" style="opacity:0.62;cursor:default;">
@@ -804,7 +818,7 @@
           if (mobile) {
             mobile.innerHTML = `
               <div aria-disabled="true" aria-live="polite" class="mnav-account-row select-none" style="opacity:0.62;cursor:default;">
-                ${avatarHtml}
+                ${menuAvatarHtml}
                 <span class="min-w-0 block">
                   <span class="mnav-account-name">${last.label}</span>
                   <span class="text-steel-400 font-condensed font-700 text-[11px] tracking-widest uppercase mt-0.5 block">Checking account…</span>

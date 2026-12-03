@@ -4657,18 +4657,33 @@ window.PDXLazy = (function () {
       <!-- ── PRIMARY · the same hierarchy the bar shows ────────────────────
            One primary group of exactly three destinations — front step, Door 1,
            Door 2, in that order — laid as three tiles side by side so a phone
-           reader can see the two-door shape at a glance. No destination was
-           removed and no new one was added; the rows were regrouped, relabelled
-           and tiled. Each row closes the menu behind it. The eye lives in the
-           bar this menu drops out of, so closing the menu and focusing it puts
-           the cursor exactly where the label promised. -->
-      <div class="mnav-group-label">Start Here · Two Doors</div>
+           reader can see the two-door shape at a glance. The heading is
+           "Start Here" (not "Start Here · Two Doors") because the group is
+           three tiles, not two. No destination was removed and no new one was
+           added; the rows were regrouped, relabelled and tiled. Each row closes
+           the menu behind it. The eye lives in the bar this menu drops out of,
+           so closing the menu and focusing it puts the cursor exactly where
+           the label promised. -->
+      <div class="mnav-section mnav-section--start">
+      <div class="mnav-group-label">Start Here</div>
       <div class="mnav-doors">
         <a href="/reps" title="Your seats &amp; races — who holds power over you, and who else is running for each seat" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}" class="mnav-tile mnav-tile--door">🏛️ Who Represents Me</a>
         <a href="#say-vs-do" title="Find the Record — search the archive by name, bill number or issue, or paste a claim and the Eye finds the voting record behind it" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxOpenEye){event.preventDefault();window.pdxOpenEye();}" class="mnav-tile mnav-tile--door">👁️ Find the Record</a>
         <a href="/ballot" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">⭐ Your Ballot</a>
       </div>
+      </div>
+      <!-- ── SUNLIGHT GOVERNANCE · featured, immediately after Start Here.
+           Moved out of the Money group so the idea stands on its own. The
+           subtitle is the sunlight.html og:description, not a new claim. -->
+      <div class="mnav-section mnav-section--sunlight">
+      <div class="mnav-group-label">Sunlight Governance</div>
+      <a href="/sunlight" data-pdx-sunlight-link title="Sunlight Governance — a full public ledger of costs, profits and contracts for regulated monopolies" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-lead mnav-lead--sunlight flex border-b border-white/5 transition-colors">
+        <span class="mnav-lead-title">☀️ Sunlight Governance</span>
+        <span class="mnav-lead-sub">A full public ledger of costs, profits and contracts for regulated monopolies, so everyone can see the whole picture.</span>
+      </a>
+      </div>
       <!-- ── YOUR VOTE · rooms inside Door 2 ────────────────────────────── -->
+      <div class="mnav-section mnav-section--vote">
       <div class="mnav-group-label">Your Vote</div>
       <div class="mnav-grid">
         <a href="/ballot" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🗳️ Voter Hub</a>
@@ -4676,7 +4691,9 @@ window.PDXLazy = (function () {
         <a href="/courts" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">⚖️ Courts</a>
         <a href="/voice" title="District Voice — the rooms for the seats you vote in" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🗣️ District Voice</a>
       </div>
+      </div>
       <!-- ── POLITICIANS · track and compare ────────────────────────────── -->
+      <div class="mnav-section mnav-section--pols">
       <div class="mnav-group-label">Politicians</div>
       <div class="mnav-grid">
         <a href="/tracker#myteam-browse-panel" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">👥 All Politicians</a>
@@ -4685,11 +4702,13 @@ window.PDXLazy = (function () {
         <a href="/tracker#alignment-panel" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🧭 Alignment Tool</a>
         <a href="#issue-compare" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">↔️ Issue Comparison</a>
       </div>
+      </div>
       <!-- ── ISSUES & BILLS ────────────────────────────────────────────────
            Browse Issues (#issue-front-door on this page) and Issues & Stances
            (/stances) are different rooms, so both stay in this group. Hot
            Topics also lands on /stances (the spotlight collection and the
            stance library are one document) and is kept as the urgency entrance. -->
+      <div class="mnav-section mnav-section--issues">
       <div class="mnav-group-label">Issues &amp; Bills</div>
       <div class="mnav-grid">
         <a href="/stances" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--hot">🔥 Hot Topics / Spotlights</a>
@@ -4698,18 +4717,23 @@ window.PDXLazy = (function () {
         <a href="#hr1-showcase" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxOpenSurface)window.pdxOpenSurface('hr1-showcase');" class="mnav-tile">📑 H.R.1 / Omnibus Showcase</a>
         <a href="#issue-front-door" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🗺️ Browse Issues</a>
       </div>
-      <!-- ── MONEY ──────────────────────────────────────────────────────── -->
+      </div>
+      <!-- ── MONEY ────────────────────────────────────────────────────────
+           Sunlight Governance used to sit in this group; it is now its own
+           featured section above, right after Start Here. -->
+      <div class="mnav-section mnav-section--money">
       <div class="mnav-group-label">Money</div>
       <div class="mnav-grid">
         <a href="/money" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">💰 Follow the Money</a>
-        <a href="/money" title="Federal Spending Tracker — major government contracts by agency, company &amp; state" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.PDXContracts&&window.PDXContracts.open){event.preventDefault();window.PDXContracts.open();}" class="mnav-tile">🏢 Government Contracts &amp; Spending</a>
+        <a href="/money" title="Federal Spending Tracker — major government contracts by agency, company &amp; state" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.PDXContracts&&window.PDXContracts.open){event.preventDefault();window.PDXContracts.open();}" class="mnav-tile">🏢 Contracts &amp; Spending</a>
         <a href="/money#wealth-leaderboard" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📈 Wealth Leaderboard</a>
-        <a href="/sunlight" data-pdx-sunlight-link title="Sunlight Governance — a full public ledger of costs, profits and contracts for regulated monopolies" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">☀️ Sunlight Governance</a>
+      </div>
       </div>
       <!-- ── LEARN · Voter Academy is the one featured card; its curriculum
            tracks sit as tiles beneath it. The "Follow the money" academy track
            is not repeated here — Follow the Money in the Money group is the
            live ledger at /money; the academy still opens from the card. -->
+      <div class="mnav-section mnav-section--learn">
       <div class="mnav-group-label">Learn</div>
       <a href="/library#voter-academy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-lead flex border-b border-white/5 transition-colors">
         <span class="mnav-lead-title">🎓 Voter Academy</span>
@@ -4721,17 +4745,22 @@ window.PDXLazy = (function () {
         <a href="/library#va-track-rights" title="Know your rights" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🛡️ Know Your Rights</a>
         <a href="/library" title="The central searchable archive of everything PolitiDex tracks" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📚 Digital Library</a>
       </div>
+      </div>
       <!-- ── COMMUNITY ──────────────────────────────────────────────────── -->
+      <div class="mnav-section mnav-section--community">
       <div class="mnav-group-label">Community</div>
       <div class="mnav-grid">
         <a href="/community" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🤝 Community Exchange</a>
         <a href="/community#open-forum" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">💬 Open Discussion</a>
       </div>
+      </div>
       <!-- Submit is a single destination (evidence locker intake). It stays
            its own small group so it is not lost under Community. -->
+      <div class="mnav-section mnav-section--submit">
       <div class="mnav-group-label">Submit</div>
       <div class="mnav-grid">
         <a href="/evidence#submit" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📝 Submit</a>
+      </div>
       </div>
       <!-- Footer: Mandate and Support as small links. The drawer's curator
            rows stay gone; those tools live at /admin. -->

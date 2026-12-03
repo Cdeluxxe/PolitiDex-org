@@ -140,7 +140,7 @@ section("the main menu, the mobile menu and the footer link /sunlight");
 {
   const idx = R("index.html");
   ok(/<a href="\/sunlight" role="menuitem" class="pdx-navmenu__item"[^>]*>[\s\S]*?Sunlight Governance<\/span><\/a>/.test(idx), "the main menu has no /sunlight row");
-  ok(/<a href="\/sunlight"[^>]*>☀️ Sunlight Governance<\/a>/.test(idx), "the mobile menu has no /sunlight row");
+  ok(/<a href="\/sunlight"[^>]*>[\s\S]*?☀️ Sunlight Governance/.test(idx), "the mobile menu has no /sunlight row");
   const footer = (/<footer[\s\S]*?<\/footer>/.exec(idx) || [""])[0];
   ok(/<a href="\/sunlight"[^>]*>Sunlight Governance<\/a>/.test(footer), "the footer has no /sunlight link");
   ok(!/href="\/sunlight\/rocky-mountain-power"/.test(idx), "the front page links the Rocky Mountain Power page directly");

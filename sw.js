@@ -12726,7 +12726,17 @@
 //   precached shell assets, so the shell moves once. The precache list, the
 //   runtime rules and the fingerprinting are unchanged.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v625';
+// v626 - MOBILE NAV SECTION THEMES. The precached '/' drawer and /app.css
+//   give each menu group its own accent, header icon and subject flourish
+//   (ballot, parchment, cash, chalkboard, sunburst), move Sunlight
+//   Governance to a featured card after Start Here, and fix the account
+//   avatar, the "Two Doors" heading and the odd-tile gap. Both are
+//   precached shell assets, so the shell moves once. The precache list,
+//   the runtime rules and the fingerprinting are unchanged.
+//   NOTE: profile-trim-part1 may also bump CACHE_VERSION; take the next
+//   free number if this and that branch land together.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v626';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
