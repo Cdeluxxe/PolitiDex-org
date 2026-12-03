@@ -106,7 +106,7 @@
       }, function(e) { console.warn("agenda votes read error:", e); }).then(function() {
         // Recompute the "Total Votes Cast" figure once, after the last card
         // resolves — not once per card.
-        if (--pending <= 0) _updateMandateVoteTotal();
+        if (--pending <= 0) { _updateMandateVoteTotal(); if (typeof _mandateMaybeSortByVotes === 'function') _mandateMaybeSortByVotes(); }
       });
     });
     Object.keys(_agendaVoted).forEach(function(pid) {
@@ -1133,15 +1133,29 @@
       if (show) visible++;
     });
 
-    // Sort visible cards
-    if (sort) {
-      const grid = document.getElementById('agenda-grid');
+    // "Furthest in Congress" needs the bill list; fetch it once and re-sort.
+    if (sort === 'congress' && window.PDXMandateBills && !document.querySelector('#agenda-grid [data-congress-stage]')) {
+      window.PDXMandateBills.load().then(function (j) { if (j) filterAgenda(); });
+    }
+
+    // Sort visible cards. "" is the featured order (data-rank), so switching
+    // back to it restores the order rather than leaving the last sort in place.
+    const grid = document.getElementById('agenda-grid');
+    if (grid) {
       const visCards = cards.filter(c => !c.classList.contains('rh-hidden'));
       const ctaCard  = grid.querySelector('.rh-cta-card');
 
       visCards.sort((a, b) => {
         if (sort === 'popular') {
-          return parseInt(b.dataset.up || 0) - parseInt(a.dataset.up || 0);
+          // LIVE counts only. The cards used to carry hardcoded data-up numbers
+          // (2847 and so on) and this sort read those — a popularity order no
+          // vote had produced. Ties fall back to the featured order.
+          const d = _liveUp(b) - _liveUp(a);
+          return d || (parseInt(a.dataset.rank || 99) - parseInt(b.dataset.rank || 99));
+        } else if (sort === 'congress') {
+          // How far the most advanced linked bill has got (mandate-lane.js §6).
+          const d = parseFloat(b.dataset.congressStage || -1) - parseFloat(a.dataset.congressStage || -1);
+          return d || (parseInt(a.dataset.rank || 99) - parseInt(b.dataset.rank || 99));
         } else if (sort === 'urgent') {
           const uOrder = { 'Immediate': 0, 'Short-term': 1, 'Long-term': 2 };
           return (uOrder[a.dataset.urgency] ?? 9) - (uOrder[b.dataset.urgency] ?? 9);
@@ -1211,11 +1225,31 @@
     filterAgenda();
   }
 
-  // Initialize on load — run default (popular) sort on first paint
+  function _liveUp(card) {
+    const up = card.querySelector('.agenda-vote-up');
+    const n = parseInt(up && up.dataset.count, 10);
+    return isNaN(n) ? 0 : n;
+  }
+
+  // Initialize on load in the FEATURED order. "Most Votes" became the default
+  // only once real votes exist: _loadAgendaVotes calls _mandateMaybeSortByVotes
+  // after the live counts land, and it switches only if at least one card has a
+  // vote and the reader has not picked a sort themselves.
+  function _mandateMaybeSortByVotes() {
+    const sortEl = document.getElementById('rh-sort');
+    if (!sortEl || sortEl.dataset.touched || sortEl.value) return;
+    const any = Array.from(document.querySelectorAll('#agenda-grid .agenda-card')).some(c => _liveUp(c) > 0);
+    if (!any) return;
+    sortEl.value = 'popular';
+    filterAgenda();
+  }
   (function initReformHub() {
     const ready = () => {
       const sortEl = document.getElementById('rh-sort');
-      if (sortEl) sortEl.value = 'popular';
+      if (sortEl) {
+        sortEl.value = '';
+        sortEl.addEventListener('change', () => { sortEl.dataset.touched = '1'; });
+      }
       filterAgenda();
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
@@ -1339,6 +1373,149 @@
     window.rebuildMandateNav = function () { build(); syncActiveByScroll(); };
 
     const start = () => { build(); syncActiveByScroll(); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+  })();
+
+  // ══ 6 · BILLS SHAPING THIS ═══════════════════════════════════════════════
+  //
+  // Each reform card gets the real bills in Congress that would do what it asks
+  // ("Directly related") or move the same issue without doing it ("Closely
+  // affects"). The list is /mandate-bills.json — written by
+  // scripts/gen-mandate-bills.mjs from the hand-reviewed
+  // db/mandate-bills-source.json, with status and latest action read from the
+  // Congress.gov record and stamped with an as-of date that is printed here.
+  //
+  // LAZY. Nothing is fetched until the grid is within a screen of the viewport
+  // (or a sort needs it), and the file is fetched once. A card shows its first
+  // three bills; "Show all" opens the rest.
+  //
+  // A LINK, NOT A RATING. Which bills shape a card says nothing about anyone's
+  // record, and none of this feeds a score. Guarded on #agenda-grid: on a
+  // document without the grid this does nothing.
+  (function _initMandateBills() {
+    var SHOW = 3;
+    var STATUS = {
+      law: 'Became law', passed_both: 'Passed House & Senate', passed_house: 'Passed House',
+      passed_senate: 'Passed Senate', calendar: 'On the floor calendar', reported: 'Approved by committee',
+      committee: 'In committee', introduced: 'Introduced', failed: 'Failed a floor vote'
+    };
+    // How far along a bill is, for the "Furthest in Congress" sort. Higher is further.
+    var STAGE = { law: 6, passed_both: 5, passed_house: 4, passed_senate: 4, failed: 3, calendar: 3, reported: 2, committee: 1, introduced: 0 };
+    var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var data = null, loading = null;
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    // ISO yyyy-mm-dd read as a calendar date — never through Date(), which would
+    // shift it a day west of UTC.
+    function day(iso) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+      return m ? MONTHS[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : '';
+    }
+    function cardId(card) {
+      var up = card.querySelector('.agenda-vote-up');
+      var m = up && /handleAgendaVote\(this,'([^']+)'/.exec(up.getAttribute('onclick') || '');
+      return m ? m[1] : '';
+    }
+    function billHtml(b, i) {
+      var href = b.page || b.url;
+      var ext = !b.page;
+      var st = STATUS[b.status] || 'Introduced';
+      if (b.status === 'law' && b.law) st += ' · P.L. ' + b.law;
+      var rel = b.relation === 'direct' ? 'Directly related' : 'Closely affects';
+      return '<li class="mbill-item"' + (i >= SHOW ? ' hidden data-mbill-more' : '') + '>' +
+        '<div class="mbill-top">' +
+          '<a class="mbill-cit" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') +
+            ' title="' + (ext ? 'Open on Congress.gov' : 'Open the PolitiDex bill page') + '">' + esc(b.cit) + (ext ? ' <span aria-hidden="true">↗</span>' : '') + '</a>' +
+          '<span class="mbill-rel mbill-rel--' + (b.relation === 'direct' ? 'direct' : 'affects') + '">' + rel + '</span>' +
+        '</div>' +
+        '<div class="mbill-title">' + esc(b.title) + '</div>' +
+        '<div class="mbill-meta"><span class="mbill-st mbill-st--' + esc(b.status) + '">' + esc(st) + '</span>' +
+          (b.latestDate ? '<span class="mbill-date">Latest action ' + esc(day(b.latestDate)) + '</span>' : '') + '</div>' +
+        '<p class="mbill-why">' + esc(b.why) + '</p>' +
+      '</li>';
+    }
+    function sectionHtml(m, asOf) {
+      var bills = (m && m.bills) || [];
+      var h = '<div class="mbill" data-mbill>' +
+        '<div class="mbill-head"><span class="mbill-kicker">📜 Bills shaping this</span>' +
+        (bills.length ? '<span class="mbill-count">' + bills.length + '</span>' : '') + '</div>';
+      if (!bills.length) h += '<p class="mbill-none">No bill in Congress yet.</p>';
+      else if (m.none) h += '<p class="mbill-none">' + esc(m.none) + '</p>';
+      if (bills.length) {
+        h += '<ul class="mbill-list">' + bills.map(billHtml).join('') + '</ul>';
+        if (bills.length > SHOW) {
+          h += '<button type="button" class="mbill-toggle" aria-expanded="false" data-more="' + (bills.length - SHOW) + '">Show all ' + bills.length + ' bills</button>';
+        }
+      }
+      h += '<div class="mbill-asof">Status as of ' + esc(day(asOf)) + ' · Congress.gov records</div></div>';
+      return h;
+    }
+    // A card ranks by its furthest DIRECTLY related bill. A closely-affecting
+    // law (a spending package, say) must not put a card at the top as if the
+    // reform itself had passed, so related bills only break ties.
+    function stageOf(m) {
+      var direct = -1, affects = -1;
+      ((m && m.bills) || []).forEach(function (b) {
+        var s = STAGE[b.status] == null ? 0 : STAGE[b.status];
+        if (b.relation === 'direct') { if (s > direct) direct = s; }
+        else if (s > affects) affects = s;
+      });
+      return direct + (affects + 1) / 100;
+    }
+    function paint() {
+      if (!data) return;
+      var cards = document.querySelectorAll('#agenda-grid .agenda-card');
+      for (var i = 0; i < cards.length; i++) {
+        var card = cards[i];
+        if (card.querySelector('[data-mbill]')) continue;
+        var id = cardId(card);
+        var m = data.mandates && data.mandates[id];
+        if (!m) continue;
+        card.setAttribute('data-congress-stage', String(stageOf(m)));
+        var row = card.querySelector('.agenda-vote-up');
+        row = row && row.parentNode;
+        if (!row || !row.parentNode) continue;
+        row.insertAdjacentHTML('beforebegin', sectionHtml(m, data.asOf));
+      }
+    }
+    function load() {
+      if (data) return Promise.resolve(data);
+      if (loading) return loading;
+      loading = fetch('/mandate-bills.json', { credentials: 'omit' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (j) { data = j; paint(); return j; })
+        .catch(function (e) { loading = null; console.warn('mandate bills: not loaded', e && e.message); return null; });
+      return loading;
+    }
+    function onToggle(e) {
+      var btn = e.target && e.target.closest && e.target.closest('.mbill-toggle');
+      if (!btn) return;
+      var box = btn.closest('[data-mbill]');
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      var more = box.querySelectorAll('[data-mbill-more]');
+      for (var i = 0; i < more.length; i++) more[i].hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Show fewer' : 'Show all ' + box.querySelectorAll('.mbill-item').length + ' bills';
+    }
+    function start() {
+      var grid = document.getElementById('agenda-grid');
+      if (!grid) return;
+      grid.addEventListener('click', onToggle);
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          if (entries.some(function (en) { return en.isIntersecting; })) { io.disconnect(); load(); }
+        }, { rootMargin: '600px 0px' });
+        io.observe(grid);
+      } else {
+        setTimeout(load, 1500);
+      }
+    }
+    window.PDXMandateBills = { load: load, paint: paint, sectionHtml: sectionHtml, stageOf: stageOf, STATUS: STATUS };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
     else start();
   })();
