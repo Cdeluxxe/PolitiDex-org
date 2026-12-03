@@ -241,6 +241,12 @@
        outer padding and width are trimmed to sit inside a tab. */
     .pdxth-body #open-forum, .pdxth-body #community-exchange { padding: 0 0 1rem; background: none; }
     .pdxth-body .cee-shell, .pdxth-body .fbd-shell { max-width: none; }
+    /* The hub already prints the room's title and rule; hide the boards' own
+       badge, title and sub so the tab does not say the same thing twice. The
+       track notes, house rules and "not the Locker" notes stay. */
+    .pdxth-body .fbd-badge, .pdxth-body .fbd-title, .pdxth-body .fbd-sub,
+    .pdxth-body .cee-badge, .pdxth-body .cee-title, .pdxth-body .cee-sub { display: none; }
+    .pdxth-body .fbd-head, .pdxth-body .cee-head { margin: 0 0 0.85rem; }
     .pdxth-body .pdxus-wrap { padding: 0; }
 
     main#voice-room { padding: 0 0 2rem; }
