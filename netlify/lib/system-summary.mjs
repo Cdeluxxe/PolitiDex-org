@@ -15,6 +15,8 @@
 //   stances     per-politician aggregate of active pdx_stated_positions rows
 //   formalPids  politician ids holding at least one formal roll-call vote
 //               (vr_member_votes ∪ pdx_vote_actions)
+//   people      optional site-roster identity map (share-index `people`:
+//               pid → { n, o, s }) used to count sitting legislators
 //   ledger      the campaign-pages lane ledger (rotation store,
 //               "campaign-pages/ledger.json"): per pair { at, locker_at, locker_written }
 //   cpRuns      the lane's last per-run summaries (raw-ingest suggestions doc)
@@ -32,6 +34,10 @@
 // before day 20 of the month (or already exhausted), a promotion kill
 // switch that is off, and raw-ingest runs that have not finished in ~20 min
 // (or a streak of hard-stop / slow finishes). Missing inputs produce no warning.
+// quality.pct_with_formal_record uses sitting legislators (currently serving
+// members of Congress or a state legislature, from the office title) as its
+// denominator when office identity is available; otherwise it stays the
+// full-roster share. The card also keeps the full-roster total for context.
 // quality.weekly_growth is the change in Locker / stance politician counts
 // versus the oldest snapshot still inside the last ~7 days (and at least
 // 24 h old). Null when there is no baseline yet.
@@ -314,8 +320,123 @@ export function weeklyCoverageGrowth({ lockerPoliticians = null, stancePoliticia
   };
 }
 
+/**
+ * Currently sitting member of Congress or a state legislature, from the
+ * site-roster office title. Candidates, former holders, governors,
+ * executives and local offices return null. Chamber leadership titles
+ * (Speaker, committee chairs, State Senate President, …) count as the
+ * chamber they lead.
+ */
+export function sittingLegislatorKind(office) {
+  const o = String(office || "").trim();
+  if (!o) return null;
+  if (/\bcandidate\b/i.test(o) || /\bformer\b/i.test(o)) return null;
+  if (/u\.s\.\s+trade\s+representative/i.test(o)) return null;
+
+  if (/^u\.s\.\s+senator\b/i.test(o) || /^u\.s\.\s+representative\b/i.test(o)) return "congress";
+  if (/speaker of the u\.s\.\s+house/i.test(o)) return "congress";
+  if (/u\.s\.\s+senate\s+(majority|minority)\s+(leader|whip)/i.test(o)) return "congress";
+  if (/u\.s\.\s+house\s+(majority|minority)\s+leader/i.test(o)) return "congress";
+  if (/^(assistant\s+)?senate\b.+\b(leader|whip|chair|ranking member|vice chair)\b/i.test(o)) return "congress";
+  if (/^(assistant\s+)?house\b.+\b(leader|whip|chair|ranking member|vice chair|speaker)\b/i.test(o)) return "congress";
+  if (/^congressional\b.+\bchair\b/i.test(o)) return "congress";
+  if (/^(dccc|nrcc)\s+chair\b/i.test(o)) return "congress";
+  if (/^(house|senate)\s+(democratic|republican)\s+(caucus|conference)/i.test(o)) return "congress";
+  if (/^(republican study committee|house freedom caucus)\s+chair\b/i.test(o)) return "congress";
+
+  if (/\b(state senate|state house|ut house|utah house)\b/i.test(o) && /\b(leader|speaker|whip|chair|president)\b/i.test(o)) return "state";
+  if (/\bsenate president\b/i.test(o) && !/u\.s\./i.test(o)) return "state";
+  if (/\bstate\s+(representative|senator|legislator|assembly|house delegate|house member|senate member|house of delegates)\b/i.test(o)) return "state";
+  if (/\b(state )?assembly member\b/i.test(o) || /\bassemblymember\b/i.test(o)) return "state";
+  if (/\bhouse of delegates\b/i.test(o)) return "state";
+  return null;
+}
+
+/** USPS abbreviation → state name, for messy roster `s` values like "UT District 17" or "KY-04". */
+const STATE_NAMES = {
+  AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California",
+  CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia",
+  FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois",
+  IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana",
+  ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota",
+  MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada",
+  NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York",
+  NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon",
+  PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota",
+  TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia",
+  WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming",
+};
+const STATE_BY_NAME = Object.fromEntries(Object.values(STATE_NAMES).map((n) => [n.toLowerCase(), n]));
+const STATE_NAME_LIST = Object.values(STATE_NAMES).sort((a, b) => b.length - a.length);
+
+/** "Florida · FL-04" or "UT District 17 (Davis County)" → "Florida" / "Utah". */
+export function officeStateLabel(state, office = "") {
+  const raw = String(state || "").trim();
+  const left = raw.includes(" · ") ? raw.slice(0, raw.indexOf(" · ")).trim() : raw;
+  if (STATE_BY_NAME[left.toLowerCase()]) return STATE_BY_NAME[left.toLowerCase()];
+  const abbr = left.match(/^([A-Z]{2})(?=\s|-|$)/);
+  if (abbr && STATE_NAMES[abbr[1]]) return STATE_NAMES[abbr[1]];
+  const hay = `${left} ${office || ""}`;
+  for (const name of STATE_NAME_LIST) {
+    if (new RegExp(`(^|\\b)${name}\\b`, "i").test(hay)) return name;
+  }
+  if (/^UT\b/i.test(String(office || "").trim())) return "Utah";
+  return left;
+}
+
+/**
+ * Formal-vote coverage against sitting legislators on the roster.
+ * `people` is the share-index identity map (pid → { o, s }); a row's own
+ * office / state fields win when present. Returns null when no office
+ * identity is available — the card then keeps the full-roster share.
+ */
+export function formalRecordCoverage(roster = [], formalPids = null, people) {
+  const rows = roster || [];
+  const hasIdentity = people != null || rows.some((r) => r?.office || r?.o);
+  if (!hasIdentity) return null;
+
+  const formalSet = Array.isArray(formalPids) ? new Set(formalPids) : null;
+  const seen = new Set();
+  const congress = { sitting: 0, with_record: formalSet ? 0 : null };
+  const state = { sitting: 0, with_record: formalSet ? 0 : null };
+  const byState = new Map();
+
+  for (const r of rows) {
+    const id = r?.politician_id;
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    const ix = (people && people[id]) || {};
+    const office = r.office || r.o || ix.o || "";
+    const kind = sittingLegislatorKind(office);
+    if (!kind) continue;
+    const bucket = kind === "congress" ? congress : state;
+    bucket.sitting++;
+    const st = officeStateLabel(r.state_listed || r.state || r.s || ix.s, office);
+    if (st) {
+      const row = byState.get(st) || { state: st, sitting: 0, with_record: formalSet ? 0 : null };
+      row.sitting++;
+      byState.set(st, row);
+    }
+    if (formalSet && formalSet.has(id)) {
+      bucket.with_record++;
+      if (st) byState.get(st).with_record++;
+    }
+  }
+
+  const sitting = congress.sitting + state.sitting;
+  const with_record = formalSet ? congress.with_record + state.with_record : null;
+  const missing_states = formalSet
+    ? [...byState.values()]
+      .map((x) => ({ ...x, missing: x.sitting - (x.with_record || 0) }))
+      .filter((x) => x.missing > 0)
+      .sort((a, b) => b.missing - a.missing || a.state.localeCompare(b.state))
+      .slice(0, 8)
+    : null;
+  return { sitting, with_record, congress, state, missing_states };
+}
+
 /** The whole summary body. Pure. */
-export function buildSystemSummary({ roster = [], baseline = null, stances = null, formalPids = null, ledger = null, cpRuns = null, cpHealth = null, crec = null, floorTotals = null, snapshots = null, discoveryBudget = null, promotionEnabled = undefined, heartbeat = null, youtubeUnits = null, youtubeGuard = null, now = new Date(), notes = [] } = {}) {
+export function buildSystemSummary({ roster = [], people, baseline = null, stances = null, formalPids = null, ledger = null, cpRuns = null, cpHealth = null, crec = null, floorTotals = null, snapshots = null, discoveryBudget = null, promotionEnabled = undefined, heartbeat = null, youtubeUnits = null, youtubeGuard = null, now = new Date(), notes = [] } = {}) {
   const nowMs = now.getTime();
   const ids = [...new Set((roster || []).map((r) => r?.politician_id).filter(Boolean))];
   const rosterSet = new Set(ids);
@@ -323,6 +444,7 @@ export function buildSystemSummary({ roster = [], baseline = null, stances = nul
   const locker = lockerSection(baseline, rosterSet);
   const st = stancesSection(stances, rosterSet);
   const formal = Array.isArray(formalPids) ? formalPids.filter((p) => rosterSet.has(p)).length : null;
+  const coverage = formalRecordCoverage(roster, formalPids, people);
   const campaign = campaignSection(ledger, cpRuns, nowMs);
   const floor = floorSection(crec, nowMs);
   const lockerOld = locker && locker.counted_at ? nowMs - Date.parse(locker.counted_at) : null;
@@ -343,6 +465,9 @@ export function buildSystemSummary({ roster = [], baseline = null, stances = nul
       with_stance: st ? st.politicians : null,
       with_formal_record: formal,
       with_locker: locker ? locker.politicians : null,
+      sitting_legislators: coverage ? coverage.sitting : null,
+      sitting_with_formal_record: coverage ? coverage.with_record : null,
+      formal_record: coverage ? { congress: coverage.congress, state: coverage.state, missing_states: coverage.missing_states } : null,
     },
     locker,
     stances: st,
@@ -351,7 +476,8 @@ export function buildSystemSummary({ roster = [], baseline = null, stances = nul
     floor_remarks_totals: floorTotalsSection(floorTotals),
     quality: {
       pct_with_stance: st ? pct(st.politicians, total) : null,
-      pct_with_formal_record: formal == null ? null : pct(formal, total),
+      pct_with_formal_record: formal == null ? null
+        : (coverage && coverage.sitting > 0 && coverage.with_record != null ? pct(coverage.with_record, coverage.sitting) : pct(formal, total)),
       pct_with_locker: locker ? pct(locker.politicians, total) : null,
       campaign_pages_health: cpHealth || null,
       stale,
