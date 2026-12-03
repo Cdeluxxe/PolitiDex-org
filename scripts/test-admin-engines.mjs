@@ -368,6 +368,18 @@ await t('status mapping: switched off → gray "Switched off"; exhausted budget 
   assert.match(card(locked, 'exec-fr').status, /by a Netlify setting/);
 });
 
+await t('YouTube card: an overshoot that predates the safe counter says so; a normal full day does not', () => {
+  const { dash } = mountDash();
+  const over = dash.cards({ summary: baseSummary({ youtubeUnits: { day: '2026-12-02', units: 6800, pre_ledger: 6800 } }), engines: engBody({}) }, nowMs);
+  assert.equal(card(over, 'video').tone, 'yellow');
+  assert.match(card(over, 'video').status, /800 over the 6,000 guard — 6,800 of today's units were counted before the safe counter existed/);
+  const full = dash.cards({ summary: baseSummary({ youtubeUnits: { day: '2026-12-03', units: 6000 } }), engines: engBody({}) }, nowMs);
+  assert.equal(card(full, 'video').tone, 'yellow');
+  assert.doesNotMatch(card(full, 'video').status, /over the|before the safe counter/);
+  const live = dash.cards({ summary: baseSummary({ youtubeUnits: { day: '2026-12-03', units: 6100 } }), engines: engBody({}) }, nowMs);
+  assert.match(card(live, 'video').status, /100 over the 6,000 guard\./, 'an overshoot with no pre-ledger units is shown plainly');
+});
+
 await t('banner counts warnings, jumps to them, and skips acknowledged ones', () => {
   const { dash } = mountDash();
   const frozen = baseSummary({ heartbeat: { last_finish_at: M(45), recent: [] } });

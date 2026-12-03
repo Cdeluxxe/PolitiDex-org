@@ -263,7 +263,7 @@ await t("the day's total is kept per Pacific quota day and resets on a new day",
   const m = video.createYoutubeMeter({}); m.charge("search"); m.charge("list");
   await video.saveYoutubeUnits(st, m, { now: at, log: () => {} });
   await video.saveYoutubeUnits(st, m, { now: at, log: () => {} });
-  assert.deepEqual(await video.readYoutubeUnits(st, at), { day: "2026-11-27", units: 202, search: 200, list: 2 });
+  assert.deepEqual(await video.readYoutubeUnits(st, at), { day: "2026-11-27", units: 202, search: 200, list: 2, pre_ledger: 202 });
   assert.equal((await video.readYoutubeUnits(st, new Date("2026-11-29T12:00:00Z"))).units, 0, "a new quota day starts at 0");
 });
 
@@ -397,7 +397,139 @@ await t("every ingest run logs one youtube-api line and stores the day's total",
   assert.equal(lines.length, 1, "one summary line per run");
   assert.match(lines[0], /^youtube-api: 101 units \(search 100, list 1\)/);
   assert.equal(report.youtube_api.units, 101);
-  assert.equal((await rot.get(video.YOUTUBE_UNITS_STATE_KEY)).units, 101, "the day's total is stored");
+  const doc = await rot.get(video.YOUTUBE_UNITS_STATE_KEY);
+  assert.equal(doc.units, 101, "the day's total is stored");
+  assert.equal(doc.ledger, true, "counted through the reserve-then-call ledger, not a run-end save");
+});
+
+console.log(" 3b · one ledger, reserve-then-call (overlapping runs, every caller counted)");
+
+const { memoryBudgetStore } = await imp("netlify/lib/discovery-search-budget.mjs");
+// A conditional-write store that yields between read and write, so overlapping runs really interleave.
+function ledgerStore(init = null, { failRead = false, failWrite = false, conflicts = 0 } = {}) {
+  const base = memoryBudgetStore();
+  let left = conflicts;
+  const tick = () => new Promise((r) => setImmediate(r));
+  const st = {
+    base, writes: 0,
+    async getWithMetadata(k, o) { await tick(); if (failRead) throw new Error("blobs down"); return base.getWithMetadata(k, o); },
+    async get(k) { const r = await base.getWithMetadata(k); return r ? r.data : null; },
+    async setJSON(k, v, o) { await tick(); if (failWrite) throw new Error("blobs write down"); if (left > 0) { left--; return { modified: false }; } st.writes++; return base.setJSON(k, v, o); },
+  };
+  if (init) base._map.set(video.YOUTUBE_UNITS_STATE_KEY, { body: JSON.stringify(init), etag: '"seed"' });
+  return st;
+}
+const LATE = new Date("2026-11-28T07:55:00Z"); // 23:55 Pacific on 2026-11-27: pace allows the whole guard
+const DAY = "2026-11-27";
+const stored = async (st) => (await st.base.getWithMetadata(video.YOUTUBE_UNITS_STATE_KEY))?.data;
+
+await t("three overlapping runs sharing one ledger cannot pass the guard minus the reserve", async () => {
+  const st = ledgerStore({ day: DAY, units: 5_500, search: 5_500, list: 0, ledger: true });
+  const runs = [0, 1, 2].map(() => video.createYoutubeMeter({ day: DAY, now: LATE, ledger: st }));
+  const sent = runs.map(() => 0);
+  await Promise.all(runs.map(async (m, i) => { for (let n = 0; n < 3; n++) { const r = await m.reserveUnits("search", { priority: false }); if (r.ok) sent[i]++; } }));
+  const total = sent.reduce((a, b) => a + b, 0);
+  assert.equal(total, 1, "5,500 + one 100-unit search reaches 5,600 = guard 6,000 minus the 400 reserve; nobody else gets in");
+  assert.equal((await stored(st)).units, 5_600);
+});
+
+await t("overlapping high-value runs stop exactly at the 6,000 guard (never 6,100+)", async () => {
+  const st = ledgerStore({ day: DAY, units: 5_500, search: 5_500, list: 0, ledger: true });
+  const runs = [0, 1, 2].map(() => video.createYoutubeMeter({ day: DAY, now: LATE, ledger: st }));
+  const sent = runs.map(() => 0);
+  await Promise.all(runs.map(async (m, i) => { for (let n = 0; n < 3; n++) { const r = await m.reserveUnits("search", { priority: true }); if (r.ok) sent[i]++; else assert.equal(r.block.kind, "guard"); } }));
+  assert.equal(sent.reduce((a, b) => a + b, 0), 5);
+  assert.equal((await stored(st)).units, 6_000);
+  assert.ok(runs.every((m) => m.search_calls === sent[runs.indexOf(m)]), "each run counted only the requests it was allowed to send");
+});
+
+await t("the old snapshot meter overshoots under the same overlap (what the ledger replaces)", async () => {
+  const runs = [0, 1, 2].map(() => video.createYoutubeMeter({ dayUnits: 5_500, day: DAY, now: LATE }));
+  let sent = 0;
+  await Promise.all(runs.map(async (m) => { for (let n = 0; n < 3; n++) { const r = await m.reserveUnits("search", { priority: true }); if (r.ok) sent++; } }));
+  assert.equal(5_500 + sent * 100 > 6_000, true, "three stale snapshots each spend their own room");
+});
+
+await t("searches AND list reads all draw on the one ledger; a list read is refused past the guard", async () => {
+  const st = ledgerStore({ day: DAY, units: 5_998, search: 5_900, list: 98, ledger: true });
+  const a = video.createYoutubeMeter({ day: DAY, now: LATE, ledger: st });
+  const b = video.createYoutubeMeter({ day: DAY, now: LATE, ledger: st });
+  assert.equal((await a.reserveUnits("list")).ok, true);
+  assert.equal((await b.reserveUnits("list")).ok, true);
+  const third = await a.reserveUnits("list");
+  assert.equal(third.ok, false); assert.equal(third.block.kind, "guard");
+  const d = await stored(st);
+  assert.deepEqual({ units: d.units, search: d.search, list: d.list }, { units: 6_000, search: 5_900, list: 100 });
+});
+
+await t("units are counted BEFORE the request is sent, so a run cut off mid-call still counted it", async () => {
+  const st = ledgerStore({ day: DAY, units: 1_000, search: 1_000, list: 0, ledger: true });
+  const meter = video.createYoutubeMeter({ day: DAY, now: new Date("2026-11-28T07:00:00Z"), ledger: st });
+  let seenAtSend = null;
+  const fetch = async (u) => {
+    if (String(u).includes("/feeds/videos.xml")) return { ok: false, status: 500, text: async () => "" };
+    seenAtSend = (await stored(st)).units;
+    throw new Error("function killed at the hard stop");
+  };
+  await video.discoverVideoSpeech({ politicians: ["massie"], fresh: { frontier: {}, seen: {} }, fetch, state: { last: {} }, youtubeKey: "k", govinfoKey: "", mergeFrontier: freshLib.mergeFrontier, youtubeMeter: meter, now: () => new Date("2026-11-28T07:00:00Z"), log: () => {} });
+  assert.ok(seenAtSend >= 1_100, `the ledger already held the search when the request went out (saw ${seenAtSend})`);
+  assert.equal((await stored(st)).units, 1_000 + meter.units, "failed requests stay counted");
+  // The run-end save does not count them a second time.
+  await video.saveYoutubeUnits(st, meter, { now: new Date("2026-11-28T07:00:00Z"), log: () => {} });
+  assert.equal((await stored(st)).units, 1_000 + meter.units);
+});
+
+await t("an unreadable or unwritable ledger refuses the request (fail closed), nothing is sent", async () => {
+  for (const opts of [{ failRead: true }, { failWrite: true }]) {
+    const st = ledgerStore({ day: DAY, units: 0, search: 0, list: 0, ledger: true }, opts);
+    const meter = video.createYoutubeMeter({ day: DAY, now: LATE, ledger: st });
+    const calls = [];
+    const out = await video.discoverVideoSpeech({ politicians: ["massie"], fresh: { frontier: {}, seen: {} }, fetch: MASSIE_FETCH(calls), state: { last: {} }, youtubeKey: "k", govinfoKey: "", mergeFrontier: freshLib.mergeFrontier, youtubeMeter: meter, now: () => LATE, log: () => {} });
+    assert.ok(!calls.some((c) => c.includes("googleapis")), "no YouTube Data API request");
+    assert.equal(out.youtube_api.units, 0);
+    assert.equal(out.youtube_api.search_skipped_ledger, 1);
+  }
+});
+
+await t("a ledger that keeps changing under one run refuses instead of spending blind", async () => {
+  const st = ledgerStore({ day: DAY, units: 0, search: 0, list: 0, ledger: true }, { conflicts: 99 });
+  const meter = video.createYoutubeMeter({ day: DAY, now: LATE, ledger: st });
+  const r = await meter.reserveUnits("search", { priority: true });
+  assert.equal(r.ok, false); assert.equal(r.block.kind, "ledger"); assert.equal(meter.units, 0);
+  // One lost race is simply retried.
+  const st2 = ledgerStore({ day: DAY, units: 0, search: 0, list: 0, ledger: true }, { conflicts: 2 });
+  const m2 = video.createYoutubeMeter({ day: DAY, now: LATE, ledger: st2 });
+  assert.equal((await m2.reserveUnits("search", { priority: true })).ok, true);
+  assert.equal((await stored(st2)).units, 100);
+});
+
+await t("the per-run cap and pace still apply on top of the ledger", async () => {
+  const st = ledgerStore(null);
+  const start = new Date("2026-11-27T08:00:00Z"); // midnight Pacific: burst of 300
+  const meter = video.createYoutubeMeter({ day: DAY, now: start, ledger: st });
+  const res = []; for (let n = 0; n < 5; n++) res.push((await meter.reserveUnits("search", { priority: true })).ok);
+  assert.deepEqual(res, [true, true, true, false, false]);
+  assert.equal((await stored(st)).units, 300);
+  const other = video.createYoutubeMeter({ day: DAY, now: start, ledger: st });
+  const r = await other.reserveUnits("search", { priority: true });
+  assert.equal(r.ok, false); assert.equal(r.block.kind, "pace", "a second run sees the first run's 300 units and waits for pace");
+});
+
+await t("the ledger rolls over at midnight Pacific and flags units counted before it existed", async () => {
+  const st = ledgerStore({ day: DAY, units: 6_800, search: 6_800, list: 0 }); // written by the old code: no ledger flag
+  assert.equal((await video.readYoutubeUnits(st, LATE)).pre_ledger, 6_800);
+  const meter = video.createYoutubeMeter({ day: "2026-11-28", now: new Date("2026-11-28T08:05:00Z"), ledger: st });
+  assert.equal((await meter.reserveUnits("search", { priority: true })).ok, true);
+  const d = await stored(st);
+  assert.deepEqual({ day: d.day, units: d.units }, { day: "2026-11-28", units: 100 }, "new quota day starts from 0");
+  assert.equal(d.pre_ledger, undefined);
+  // Same old-style day, first write by the new code: the pre-ledger part is kept apart from the ledger's own units.
+  const st2 = ledgerStore({ day: DAY, units: 3_000, search: 3_000, list: 0 });
+  const m2 = video.createYoutubeMeter({ day: DAY, now: LATE, ledger: st2 });
+  assert.equal((await m2.reserveUnits("search", { priority: false })).ok, true);
+  const d2 = await stored(st2);
+  assert.deepEqual({ units: d2.units, pre_ledger: d2.pre_ledger, ledger: d2.ledger }, { units: 3_100, pre_ledger: 3_000, ledger: true });
+  assert.equal((await video.readYoutubeUnits(st2, LATE)).pre_ledger, 3_000);
 });
 
 console.log(" 4 · transcription rate inside the time budget");

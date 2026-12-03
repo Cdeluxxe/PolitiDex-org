@@ -699,7 +699,9 @@ export async function run(deps: {
       const vsConfigs = buildVideoSpeechConfigs(roster.filter((r: any) => vsSet.has(r.politician_id)), { members: (VS_MEMBER_MAP as any).members || [] });
       // YouTube Data API units: today's total so far (the soft search guard), then this run's.
       const day = vo.youtubeUnits ?? await readYoutubeUnits(deps.rotationStore, nowFn());
-      youtubeMeter = createYoutubeMeter({ dayUnits: day?.units || 0, day: day?.day || null, guard: vo.youtubeGuard ?? YOUTUBE_SEARCH_GUARD_UNITS, now: nowFn });
+      youtubeMeter = createYoutubeMeter({ dayUnits: day?.units || 0, day: day?.day || null, guard: vo.youtubeGuard ?? YOUTUBE_SEARCH_GUARD_UNITS, now: nowFn,
+        // The one ledger: every request reserves its units before it is sent (see raw-ingest-video.mjs).
+        ledger: vo.youtubeUnits ? null : deps.rotationStore });
       const searchPriority = vo.searchPriority ?? new Set(roster.filter((r: any) => inScope(scope, r.politician_id) && (Number(r.tier) === 1 || Number(r.tier) === 2)).map((r: any) => r.politician_id));
       const vd = await discoverVideoSpeech({
         configs: vsConfigs, youtubeMeter, searchPriority,

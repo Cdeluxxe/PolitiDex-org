@@ -459,12 +459,24 @@ const safeErr = (e) => oneLine(e?.name === "TimeoutError" ? "timeout" : e?.messa
 // the rest of the day's budget at once. The last YOUTUBE_SEARCH_RESERVE_UNITS
 // of the daily guard are held for high-value (tier 1 / tier 2) C-SPAN
 // searches. A skip log names pacing, the reserve, or the daily cap.
+//
+// ONE LEDGER, RESERVE-THEN-CALL. When the meter is given the rotation store
+// (`ledger`), every YouTube Data API request (search.list 100, playlistItems
+// 1) first RESERVES its units in YOUTUBE_UNITS_STATE_KEY with a conditional
+// write (etag / onlyIfMatch, the same pattern as the Tavily budget). Two
+// overlapping runs cannot both pass the guard: the second one re-reads the
+// first one's total and is refused when the call would cross the guard (or the
+// pace / reserve line for searches). Units are counted before the request, so
+// a run killed at the hard stop still counted what it sent. An unreadable or
+// unwritable ledger refuses the call (fail closed). Without a store (tests,
+// dry runs) the meter falls back to its in-memory snapshot.
 export const YOUTUBE_UNIT_COST = { search: 100, list: 1 };
 export const YOUTUBE_SEARCH_GUARD_UNITS = 6_000;
 export const YOUTUBE_SEARCH_BURST_UNITS = 300;
 export const YOUTUBE_SEARCH_RESERVE_UNITS = 400;
 export const YOUTUBE_SEARCH_MAX_PER_RUN = YOUTUBE_SEARCH_BURST_UNITS / YOUTUBE_UNIT_COST.search;
 export const YOUTUBE_UNITS_STATE_KEY = "youtube-api-units.json";
+const YOUTUBE_LEDGER_CAS_TRIES = 8;
 export const YOUTUBE_QUOTA_TZ = "America/Los_Angeles";
 
 /** The YouTube quota day ("YYYY-MM-DD", America/Los_Angeles) of a Date. */
@@ -533,26 +545,28 @@ function isSearchPriority(searchPriority, pid) {
 export function createYoutubeMeter({
   dayUnits = 0, day = null, guard = YOUTUBE_SEARCH_GUARD_UNITS,
   now = null, burst = YOUTUBE_SEARCH_BURST_UNITS, reserve = YOUTUBE_SEARCH_RESERVE_UNITS,
-  maxPerRun = YOUTUBE_SEARCH_MAX_PER_RUN,
+  maxPerRun = YOUTUBE_SEARCH_MAX_PER_RUN, ledger = null, run = "",
 } = {}) {
+  const useLedger = !!(ledger && typeof ledger.getWithMetadata === "function" && typeof ledger.setJSON === "function");
   const clock = typeof now === "function" ? now : () => (now ? new Date(now) : new Date());
   const m = {
     day, day_before: Math.max(0, Number(dayUnits) || 0), guard,
     burst: Math.max(0, Number(burst) || 0),
     reserve: Math.max(0, Number(reserve) || 0),
     max_per_run: Math.max(0, Number(maxPerRun) || 0),
-    search_calls: 0, list_calls: 0, search_skipped: 0,
-    search_skipped_pace: 0, search_skipped_guard: 0, search_skipped_reserve: 0,
+    search_calls: 0, list_calls: 0, search_skipped: 0, list_skipped: 0,
+    search_skipped_pace: 0, search_skipped_guard: 0, search_skipped_reserve: 0, search_skipped_ledger: 0,
+    ledgered: useLedger, ledger_units: null, ledger_pre: 0,
     get search() { return m.search_calls * YOUTUBE_UNIT_COST.search; },
     get list() { return m.list_calls * YOUTUBE_UNIT_COST.list; },
     get units() { return m.search + m.list; },
-    get day_units() { return m.day_before + m.units; },
+    get day_units() { return m.ledger_units != null ? m.ledger_units : m.day_before + m.units; },
     charge(kind) { if (kind === "search") m.search_calls++; else m.list_calls++; },
     paceAllowance(at = clock()) { return youtubePaceAllowance({ now: at, guard: m.guard, burst: m.burst }); },
-    searchBlock({ priority = false, now: at } = {}) {
+    searchBlock({ priority = false, now: at, used: usedNow } = {}) {
       if (!(m.guard > 0 && Number.isFinite(m.guard))) return null;
       const cost = YOUTUBE_UNIT_COST.search;
-      const used = m.day_units;
+      const used = usedNow ?? m.day_units;
       if (m.max_per_run > 0 && m.search_calls >= m.max_per_run) {
         return { kind: "pace", message: `YouTube API pacing — this run already sent ${m.search_calls} search(es) (cap ${m.max_per_run} per run); further searches wait for a later run` };
       }
@@ -569,9 +583,21 @@ export function createYoutubeMeter({
       return { kind: "reserve", message: `YouTube API reserve — ${used} units used today; the last ${m.reserve} units of the daily guard (${m.guard}) are held for high-value member searches` };
     },
     canSearch(opts) { return !m.searchBlock(opts); },
+    /**
+     * Reserve one request's units BEFORE it is sent. Resolves { ok: true } (the
+     * units are counted; send the request) or { ok: false, block } (do not send).
+     * Calls inside a run are serialised; across runs the ledger's conditional
+     * write decides. Never throws.
+     */
+    reserveUnits(kind, opts = {}) {
+      const p = chain.then(() => doReserve(kind, opts));
+      chain = p.catch(() => null);
+      return p;
+    },
     noteSkipped(kind) {
       m.search_skipped++;
       if (kind === "guard") m.search_skipped_guard++;
+      else if (kind === "ledger") m.search_skipped_ledger++;
       else if (kind === "reserve") m.search_skipped_reserve++;
       else m.search_skipped_pace++;
     },
@@ -580,10 +606,49 @@ export function createYoutubeMeter({
         units: m.units, search: m.search, list: m.list, search_calls: m.search_calls, list_calls: m.list_calls,
         search_skipped: m.search_skipped, search_skipped_pace: m.search_skipped_pace,
         search_skipped_guard: m.search_skipped_guard, search_skipped_reserve: m.search_skipped_reserve,
+        search_skipped_ledger: m.search_skipped_ledger, list_skipped: m.list_skipped,
         day: m.day, day_units: m.day_units, guard: m.guard,
       };
     },
   };
+  let chain = Promise.resolve();
+  const guarded = m.guard > 0 && Number.isFinite(m.guard);
+  const ledgerBlock = (why) => ({ kind: "ledger", message: `YouTube unit ledger ${why} — spending nothing until it can be counted` });
+  async function doReserve(kind, opts = {}) {
+    const k = kind === "search" ? "search" : "list";
+    const cost = YOUTUBE_UNIT_COST[k];
+    const at = opts.now ?? clock();
+    if (k === "search" && m.max_per_run > 0 && m.search_calls >= m.max_per_run) {
+      return { ok: false, block: m.searchBlock({ priority: opts.priority, now: at }) };
+    }
+    if (!useLedger) {
+      if (k === "search") { const block = m.searchBlock({ priority: opts.priority, now: at }); if (block) return { ok: false, block }; }
+      else if (guarded && m.day_units + cost > m.guard) return { ok: false, block: { kind: "guard", message: `daily YouTube API guard — ${m.day_units} units used today (guard ${m.guard})` } };
+      m.charge(k);
+      return { ok: true };
+    }
+    for (let i = 0; i < YOUTUBE_LEDGER_CAS_TRIES; i++) {
+      let cur;
+      try { cur = await readYoutubeLedger(ledger, at); } catch (e) { return { ok: false, block: ledgerBlock(`unreadable (${safeErr(e)})`) }; }
+      m.ledger_units = cur.units; m.ledger_pre = cur.pre_ledger;
+      let block = null;
+      if (k === "search") block = m.searchBlock({ priority: opts.priority, now: at, used: cur.units });
+      else if (guarded && cur.units + cost > m.guard) block = { kind: "guard", message: `daily YouTube API guard — ${cur.units} units used today (guard ${m.guard})` };
+      if (block) return { ok: false, block };
+      const next = {
+        day: cur.day, units: cur.units + cost, search: cur.search + (k === "search" ? cost : 0), list: cur.list + (k === "list" ? cost : 0),
+        ledger: true, ...(cur.pre_ledger ? { pre_ledger: cur.pre_ledger } : {}),
+        updated_at: new Date(at).toISOString(), ...(run ? { last_run: run } : {}),
+      };
+      let res;
+      try { res = await ledger.setJSON(YOUTUBE_UNITS_STATE_KEY, next, cur.etag ? { onlyIfMatch: cur.etag } : { onlyIfNew: true }); }
+      catch (e) { return { ok: false, block: ledgerBlock(`unwritable (${safeErr(e)})`) }; }
+      if (res && res.modified === false) continue; // another run wrote first: read its total and decide again
+      m.charge(k); m.ledger_units = next.units;
+      return { ok: true };
+    }
+    return { ok: false, block: ledgerBlock("kept changing under this run") };
+  }
   return m;
 }
 
@@ -593,16 +658,38 @@ export function youtubeUnitsLine(meter) {
   const pace = s.search_skipped_pace || 0;
   const guard = s.search_skipped_guard || 0;
   const reserve = s.search_skipped_reserve || 0;
+  const ledgerSkips = s.search_skipped_ledger || 0;
   const bits = [`youtube-api: ${s.units} units (search ${s.search}, list ${s.list}) · ${s.search_calls} search call(s), ${s.list_calls} list call(s)`];
   if (s.day) bits[0] += ` · ${s.day_units} units today (${s.day} Pacific)`;
   if (pace) bits.push(`${pace} C-SPAN search(es) skipped by pacing (spread over the quota day)`);
   if (reserve) bits.push(`${reserve} C-SPAN search(es) held for high-value members (daily reserve)`);
+  if (ledgerSkips) bits.push(`${ledgerSkips} C-SPAN search(es) skipped — the unit ledger could not be read or written`);
+  if (s.list_skipped) bits.push(`${s.list_skipped} 1-unit list read(s) skipped by the daily guard / ledger`);
   if (guard) bits.push(`${guard} C-SPAN search(es) skipped by the daily guard (≥ ${s.guard} units)`);
-  else if (s.search_skipped && !pace && !reserve) bits.push(`${s.search_skipped} C-SPAN search(es) skipped by the daily guard (≥ ${s.guard} units)`);
+  else if (s.search_skipped && !pace && !reserve && !ledgerSkips) bits.push(`${s.search_skipped} C-SPAN search(es) skipped by the daily guard (≥ ${s.guard} units)`);
   return bits.join(" · ");
 }
 
-/** Today's stored total ({ day, units, search, list }); a new day starts at 0. */
+/** The day's ledger document with its etag, for conditional writes. Throws if the store cannot be read. */
+async function readYoutubeLedger(store, now = new Date()) {
+  const day = youtubeQuotaDay(now);
+  const empty = { day, units: 0, search: 0, list: 0, pre_ledger: 0, etag: null };
+  const r = await store.getWithMetadata(YOUTUBE_UNITS_STATE_KEY, { type: "json" });
+  let d = r?.data;
+  if (typeof d === "string") { try { d = JSON.parse(d); } catch { d = null; } }
+  if (!d || typeof d !== "object") return { ...empty, etag: r?.etag || null };
+  if (d.day !== day) return { ...empty, etag: r?.etag || null };
+  const units = Number(d.units) || 0;
+  // A total written before the ledger existed (no `ledger` flag) was counted from a stale snapshot.
+  const pre_ledger = d.ledger === true ? (Number(d.pre_ledger) || 0) : units;
+  return { day, units, search: Number(d.search) || 0, list: Number(d.list) || 0, pre_ledger, etag: r?.etag || null };
+}
+
+/**
+ * Today's stored total ({ day, units, search, list }); a new day starts at 0.
+ * `pre_ledger` (only when > 0) is how many of those units were counted before
+ * the reserve-then-call ledger existed.
+ */
 export async function readYoutubeUnits(store, now = new Date()) {
   const day = youtubeQuotaDay(now);
   const empty = { day, units: 0, search: 0, list: 0 };
@@ -611,13 +698,19 @@ export async function readYoutubeUnits(store, now = new Date()) {
     let d = await store.get(YOUTUBE_UNITS_STATE_KEY, { type: "json" });
     if (typeof d === "string") { try { d = JSON.parse(d); } catch { d = null; } }
     if (!d || d.day !== day) return empty;
-    return { day, units: Number(d.units) || 0, search: Number(d.search) || 0, list: Number(d.list) || 0 };
+    const units = Number(d.units) || 0;
+    const pre = d.ledger === true ? (Number(d.pre_ledger) || 0) : units;
+    return { day, units, search: Number(d.search) || 0, list: Number(d.list) || 0, ...(pre > 0 ? { pre_ledger: pre } : {}) };
   } catch { return empty; }
 }
 
-/** Add this run's units to today's total. Never throws. */
+/**
+ * Add this run's units to today's total AFTER the fact. Only for a meter with
+ * no ledger (tests, dry runs): a ledgered meter already counted every request
+ * before sending it. Never throws.
+ */
 export async function saveYoutubeUnits(store, meter, { now = new Date(), log = console.log } = {}) {
-  if (!store || !meter || !meter.units) return;
+  if (!store || !meter || !meter.units || meter.ledgered) return;
   try {
     const cur = await readYoutubeUnits(store, now);
     await store.setJSON(YOUTUBE_UNITS_STATE_KEY, { day: cur.day, units: cur.units + meter.units, search: cur.search + meter.search, list: cur.list + meter.list, updated_at: now.toISOString() });
@@ -637,7 +730,10 @@ async function memberChannelVideos(ch, { fetch, youtubeKey, meter = null }) {
     // Uploads playlist of a channel is its id with the "UC" prefix swapped for "UU".
     try {
       const pl = "UU" + ch.channel_id.slice(2);
-      meter?.charge("list");
+      if (meter) {
+        const r = await meter.reserveUnits("list");
+        if (!r.ok) { meter.list_skipped++; return { items: [], error: `${safeErr(feedErr)}; API fallback skipped: ${r.block.message}` }; }
+      }
       const res = await fetchWithTimeout(fetch, `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=${VIDEO_DISCOVERY_PER_SOURCE}&playlistId=${encodeURIComponent(pl)}&key=${encodeURIComponent(youtubeKey)}`);
       if (!res.ok) throw new Error(`YouTube Data API HTTP ${res.status}`);
       const json = await res.json();
@@ -653,14 +749,13 @@ async function memberChannelVideos(ch, { fetch, youtubeKey, meter = null }) {
 async function searchChannelVideos(ch, { fetch, youtubeKey, meter = null, priority = false }) {
   if (!youtubeKey) return { items: [], skipped: "YouTube Data API key (YOUTUBE_API_KEY) not set" };
   if (meter) {
-    const block = meter.searchBlock({ priority });
-    if (block) {
-      meter.noteSkipped(block.kind);
-      return { items: [], skipped: block.message };
+    const r = await meter.reserveUnits("search", { priority });
+    if (!r.ok) {
+      meter.noteSkipped(r.block.kind);
+      return { items: [], skipped: r.block.message };
     }
   }
   try {
-    meter?.charge("search");
     const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&order=date&maxResults=${VIDEO_DISCOVERY_PER_SOURCE}&channelId=${encodeURIComponent(ch.channel_id)}&q=${encodeURIComponent(ch.query)}&key=${encodeURIComponent(youtubeKey)}`;
     const res = await fetchWithTimeout(fetch, url);
     if (!res.ok) throw new Error(`YouTube Data API HTTP ${res.status}`);

@@ -874,5 +874,11 @@ await t('daily jobs: "No run recorded since …" once a run is more than 26 h la
   assert.ok(!/60s/.test(src) && /30s limit/.test(src), 'exec-fr comments still say 60 s');
 });
 
+await t('budgets: the YouTube gauge carries the units counted before the safe counter existed', () => {
+  const b = S.budgetsSection(null, { day: '2026-12-02', units: 6800, pre_ledger: 6800 }, 6000);
+  assert.deepEqual(b.youtube, { day: '2026-12-02', units: 6800, guard: 6000, pre_ledger: 6800 });
+  assert.equal('pre_ledger' in S.budgetsSection(null, { day: '2026-12-03', units: 100 }, 6000).youtube, false);
+});
+
 console.log(`\n${failures ? '✗' : '✓'} admin system summary: ${passed} passed, ${failures} failed`);
 if (failures) process.exit(1);
