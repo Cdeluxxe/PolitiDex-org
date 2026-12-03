@@ -53,8 +53,8 @@ import {
   ACTION_WORD, CATEGORY_BLURB, CATEGORY_KINDS, CATEGORY_LABEL, CATEGORY_ORDER,
   EVENT_CATEGORY, KIND_KICKER, STAGE_WORD, VOTE_WORD,
   categoryOf, clip, groupRecordByCategory, labelForPoliticianId, measureLabel,
-  personPath, recordEmailRows, recordLink, recordTextBlock, rollcallPath,
-  sortRecordEvents,
+  isRollCallQuestion, personPath, recordEmailRows, recordLink, recordTextBlock,
+  rollcallPath, sortRecordEvents, voteHeadline, voteMeasureLabel,
 } from "../netlify/lib/digest-record-core.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -108,7 +108,7 @@ const APP_HELPERS = (() => {
   return INDEX.slice(s, e);
 })();
 const app = {};
-vm.runInContext(APP_HELPERS + "\n;out.RECORD_KICKER=RECORD_KICKER;out.RECORD_ICO=RECORD_ICO;out.fmt=fmtRecordDate;out.RECORD_CAT=RECORD_CAT;out.CAT_ORDER=RECORD_CAT_ORDER;out.CAT_LABEL=RECORD_CAT_LABEL;out.CAT_BLURB=RECORD_CAT_BLURB;out.catOn=recordCatOn;",
+vm.runInContext(APP_HELPERS + "\n;out.RECORD_KICKER=RECORD_KICKER;out.RECORD_ICO=RECORD_ICO;out.fmt=fmtRecordDate;out.RECORD_CAT=RECORD_CAT;out.CAT_ORDER=RECORD_CAT_ORDER;out.CAT_LABEL=RECORD_CAT_LABEL;out.CAT_BLURB=RECORD_CAT_BLURB;out.catOn=recordCatOn;out.derived=derivedPoliticianLabel;out.recordHeadline=recordHeadline;out.isQ=isRollCallQuestion;out.chamber=recordChamber;",
   vm.createContext({ out: app, console }), { filename: "index.html:record-helpers" });
 
 const SITE = "https://politidex.fyi";
@@ -720,6 +720,45 @@ eq(measureLabel("H.R. 1234", null, "A much longer official title"),
 eq(measureLabel(null, null, "Just a title"), "Just a title", "and by its title when it has no number");
 eq(clip("abcdef", 4), "abc…", "clipping marks that it clipped");
 eq(clip("abc", 4), "abc", "and leaves a short value alone");
+
+// A recorded-vote headline names the bill when we have one, and never says
+// "voted yes on On Passage" when the measure row only holds the question.
+eq(isRollCallQuestion("On Passage"), true, "On Passage is a roll-call question");
+eq(isRollCallQuestion("On Motion to Suspend the Rules and Pass"), true,
+  "and so is a motion to suspend");
+eq(isRollCallQuestion("On Agreeing to the Resolution"), true, "and agreeing to a resolution");
+eq(isRollCallQuestion("American Franchise Act"), false, "a bill title is not a question");
+eq(voteMeasureLabel(null, null, "On Passage", "On Passage"), "",
+  "a question used as the measure title is not treated as a bill");
+eq(voteMeasureLabel("H.R. 5267", "American Franchise Act", "On Passage", "On Passage"),
+  "H.R. 5267 — American Franchise Act",
+  "a real bill number still wins even if a leftover question sits in the title");
+eq(voteHeadline({ name: "Celeste Maloy", position: "yea", number: "H.R. 5267",
+    shortTitle: "American Franchise Act", title: "On Passage", question: "On Passage" }),
+  "Celeste Maloy voted yes on H.R. 5267 — American Franchise Act",
+  "when the data has the bill, the headline is name + vote + bill");
+eq(voteHeadline({ name: "Maloy", position: "yea", number: null, shortTitle: null,
+    title: "On Passage", question: "On Passage" }),
+  "Maloy voted yes",
+  "when it does not, the headline stops at the vote and leaves the question to the subtitle");
+lacks(voteHeadline({ name: "Maloy", position: "yea", title: "On Passage", question: "On Passage" }),
+  "on On", "and it never doubles the preposition");
+has(RECORD_CODE, "voteHeadline", "the builder uses voteHeadline for recorded votes");
+
+// The in-app panel substitutes the roster name and drops a leftover "on On …".
+eq(app.derived("maloy"), "Maloy", "an id of maloy still derives as Maloy");
+eq(app.recordHeadline("Maloy voted yes on On Passage", "Celeste Maloy", "maloy"),
+  "Celeste Maloy voted yes",
+  "the panel swaps in the roster name and drops 'on On Passage'");
+eq(app.recordHeadline("Maloy voted yes on H.R. 5267 — American Franchise Act", "Celeste Maloy", "maloy"),
+  "Celeste Maloy voted yes on H.R. 5267 — American Franchise Act",
+  "and keeps a real bill in the line");
+eq(app.chamber({ office: "U.S. Representative" }), "U.S. House",
+  "a representative is named as U.S. House");
+eq(app.chamber({ office: "U.S. Senator" }), "U.S. Senate",
+  "and a senator as U.S. Senate");
+has(INDEX, ".wc-item-k{display:block", "the kicker is a block, so the date cannot run into the title");
+has(INDEX, ".wc-item-t{display:block", "and the title is a block under it");
 
 // ── Result ───────────────────────────────────────────────────────────────────
 console.log("");

@@ -43,6 +43,7 @@ import {
 import {
   ACTION_WORD, CATEGORY_ORDER, STAGE_WORD, VOTE_WORD,
   categoryOf, clip, labelForPoliticianId, measureLabel, personPath, rollcallPath,
+  voteHeadline,
   sortRecordEvents,
 } from "./digest-record-core.mjs";
 
@@ -481,8 +482,14 @@ export async function buildRecordEvents(
       push({
         kind: "vote",
         id: r.id,
-        headline: `${labelForPoliticianId(r.pid)} ${VOTE_WORD[r.position] || "has a recorded vote"} on ` +
-          measureLabel(r.number, r.shortTitle, r.title),
+        headline: voteHeadline({
+          name: labelForPoliticianId(r.pid),
+          position: r.position,
+          number: r.number,
+          shortTitle: r.shortTitle,
+          title: r.title,
+          question: r.question,
+        }),
         detail: clip(r.question || "", 160),
         date: r.voteDate ? (r.voteDate as Date).toISOString() : null,
         sourceUrl: r.srcUrl,

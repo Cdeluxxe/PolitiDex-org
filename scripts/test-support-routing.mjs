@@ -386,8 +386,10 @@ const NOT_MONEY = [
   // community.html now, which is exactly why the href a HOMEPAGE control wears
   // had to change and the id did not.
   { what: "the People's Mandate", href: "/mandate" },
-  { what: "the Open Discussion forum", href: "/community#open-forum" },
-  { what: "the Community Exchange", href: "/community" },
+  // And then both went into the Talk hub on /voice: the menu's one Community
+  // door is /voice and its small lead link is the Evidence Leads tab.
+  { what: "the Talk hub", href: "/voice" },
+  { what: "the Evidence Leads tab", href: "/voice?room=leads" },
 ];
 NOT_MONEY.forEach(({ what, href }) => {
   const hits = controls(INDEX_H).filter((c) => hrefOf(c) === href);

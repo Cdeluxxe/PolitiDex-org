@@ -3761,6 +3761,15 @@ export const DECLARED_ADMISSIONS = [
     pids: JSON.parse(_readFileSync(new URL("../db/roster-state-legislators-ms-vt-mi-tn-2026-oct.json", import.meta.url), "utf8")).rows.map((r) => r.pid),
   },
   {
+    // Every sitting Arkansas, Delaware, Hawaii, North Dakota, New Mexico, Oklahoma,
+    // West Virginia and Wyoming state legislator the roster did not hold, one
+    // identity row each; the record names the source, the vacancies and the six
+    // seats left empty because the person is on file as a candidate.
+    wave: "state_legislators_ar_de_hi_nd_nm_ok_wv_wy_dec2026",
+    banner: "// ── Sitting state legislators, Arkansas, Delaware, Hawaii, North Dakota, New Mexico, Oklahoma, West Virginia and Wyoming — roster shells (Dec 2026)",
+    pids: JSON.parse(_readFileSync(new URL("../db/roster-state-legislators-ar-de-hi-nd-nm-ok-wv-wy-2026-12.json", import.meta.url), "utf8")).rows.map((r) => r.pid),
+  },
+  {
     // The 2026 State Senate and State House candidates on Michigan's,
     // Tennessee's and Vermont's official lists whom the roster did not already hold.
     wave: "legislative_candidates_mi_tn_vt_oct2026",

@@ -52,7 +52,13 @@
   // On /community itself the controllers own these names. Never shadow them.
   if (window.__PDX_COMMUNITY_DOC) return;
 
-  var ROOM = '/community';
+  // THE ROOMS LIVE IN THE TALK HUB NOW. /voice?room=leads and /voice?room=forum
+  // are the hub's two community tabs (talk-hub.js), which mount the same
+  // sections and controllers /community serves and read the same query and
+  // sessionStorage handoff — so every caller keeps its shape and only the
+  // address moved. /community itself still serves both boards as a page.
+  var LEADS = '/voice?room=leads';
+  var FORUM = '/voice?room=forum';
   var EXCHANGE_KEY = 'pdx_community_open';
   var FORUM_KEY = 'pdx_forum_open';
 
@@ -92,7 +98,7 @@
   }
 
   window.PDXCommunity = {
-    href: function (issueKey) { return issueKey ? ROOM + '?issue=' + q(issueKey) : ROOM; },
+    href: function (issueKey) { return issueKey ? LEADS + '&issue=' + q(issueKey) : LEADS; },
     issuesWithPosts: issuesWithPosts,
     // Open the Exchange scoped to one issue, optionally with a politician as
     // light context for the "Suggest a receipt" on-ramps. Either may be empty —
@@ -100,7 +106,7 @@
     openForIssue: function (issueKey, label, polName) {
       if (!issueKey && !polName) return;
       stash(EXCHANGE_KEY, { kind: 'issue', issue: issueKey || '', label: label || '', pol: polName || '' });
-      go(issueKey ? ROOM + '?issue=' + q(issueKey) : ROOM);
+      go(issueKey ? LEADS + '&issue=' + q(issueKey) : LEADS);
     },
     // Sibling of openForIssue, for a derived coverage gap (see gaps.js). The
     // askable guard is the caller-side copy of the room's own: an explain-only
@@ -110,15 +116,15 @@
       if (!gap || !gap.pid || !gap.type || !gap.key) return;
       if (gap.askable === false) return;
       stash(EXCHANGE_KEY, { kind: 'gap', gap: gap, opts: opts || {} });
-      go(gap.issueKey ? ROOM + '?issue=' + q(gap.issueKey) : ROOM);
+      go(gap.issueKey ? LEADS + '&issue=' + q(gap.issueKey) : LEADS);
     }
   };
 
   window.PDXForum = {
-    href: function (topic) { return (topic ? ROOM + '?topic=' + q(topic) : ROOM) + '#open-forum'; },
+    href: function (topic) { return topic ? FORUM + '&topic=' + q(topic) : FORUM; },
     openForTopic: function (topic) {
       stash(FORUM_KEY, { kind: 'topic', topic: topic || '' });
-      go((topic ? ROOM + '?topic=' + q(topic) : ROOM) + '#open-forum');
+      go(topic ? FORUM + '&topic=' + q(topic) : FORUM);
     },
     // Start a new thread referencing an app item: type + human label + optional
     // href. The label and the reference are the reason this one needs the stash:
@@ -126,7 +132,7 @@
     // URL is the wrong place for either.
     startThreadFor: function (type, label, ref, topic) {
       stash(FORUM_KEY, { kind: 'thread', topic: topic || '', link: { type: type || 'other', label: label || '', ref: ref || '' } });
-      go((topic ? ROOM + '?topic=' + q(topic) : ROOM) + '#open-forum');
+      go(topic ? FORUM + '&topic=' + q(topic) : FORUM);
     }
   };
 })();

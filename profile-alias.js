@@ -154,5 +154,22 @@
       lou_correa:       'j_correa',
       nelida_pou:       'nellie_pou',
       suzanne_lee:      'susie_lee',
+      // SAME DISPLAY NAME, TWO PEOPLE (Dec 2026). A state legislator added for
+      // Arkansas, Delaware, Hawaii, North Dakota, New Mexico, Oklahoma, West
+      // Virginia or Wyoming shares a display name with a person already on the
+      // roster, which makes the name slug ambiguous, so the slug alias the
+      // existing record always had (the display-name rule below) would stop
+      // resolving. Each pair below is that same, already-ruled alias written out,
+      // so it is unchanged: the slug still opens the existing record, and the new
+      // person keeps their own id (db/roster-state-legislators-ar-de-hi-nd-nm-ok-wv-wy-2026-12.json).
+      chris_todd:       'todd_tn',
+      dave_mccormick:   'mccormick',
+      david_cannon:     'cannon_id',
+      doug_smith:       'smith_ny',
+      frank_burns:      'burns_pa',
+      jason_barrett:    'barrett_ms',
+      mark_johnson:     'mark_johnson_mn',
+      mike_lee:         'lee',
+      mike_smith:       'mike_smith_sheriff',
     };
 })();

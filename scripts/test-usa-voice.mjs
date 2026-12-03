@@ -294,7 +294,9 @@ for (const [name, html] of [["/voice", VOICE], ["/usa", USA]]) {
   const sw = (html.match(/<ul[^>]*data-pdx-board-switcher="1"[\s\S]*?<\/ul>/) || [""])[0];
   ok(!!sw, `${name}: carries the board switcher`);
   ok(/<a href="\/usa"[^>]*>USA Voice<\/a>/.test(sw), `${name}: the switcher lists USA Voice at /usa`);
-  ok(/<a href="\/voice"[^>]*>District Voice<\/a>/.test(sw), `${name}: the switcher lists District Voice`);
+  // On /voice the switcher is the Talk hub's tab strip, and the district room's
+  // tab reads "My District" (talk-hub.js); /usa still says District Voice.
+  ok(/<a href="\/voice"[^>]*>(?:<span[^>]*>[^<]*<\/span>)?(?:District Voice|My District)<\/a>/.test(sw), `${name}: the switcher lists District Voice`);
 }
 ok(/<h1[^>]*>USA Voice<\/h1>/.test(USA), "/usa is titled USA Voice");
 ok(/id="pdx-usa-voice" data-pdxus-seat="usa"/.test(USA), "/usa mounts the national board host");

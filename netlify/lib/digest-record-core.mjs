@@ -105,6 +105,45 @@ export function measureLabel(number, shortTitle, title) {
   return clip(shortTitle || title, 90);
 }
 
+// A roll-call QUESTION is not a bill name. Clerk questions almost always
+// start with "On" or "Upon" ("On Passage", "On Motion to Suspend the Rules
+// and Pass"). Using one as the measure in "voted yes on On Passage" doubles
+// the preposition and hides the bill. When the joined measure has no number
+// and its title is the question, the digest should not pretend it is a bill.
+export function isRollCallQuestion(s) {
+  const t = String(s || "").trim();
+  if (!t) return false;
+  return /^(On|Upon)\s+(Passage|Agreeing|Ordering|Motion|Concurring|Concur|Cloture|Amendment|Amending|the (Journal|Amendment|Resolution|Motion|Previous|Conference)|Commit|Recommit|Adoption|Overriding|Consideration|Instructing|Table|Tabling|Reconsider)\b/i.test(t);
+}
+
+// The bill a vote is on, when the data actually has one. An empty string
+// means "don't say 'on <this>'" — the vote question belongs in the subtitle.
+export function voteMeasureLabel(number, shortTitle, title, question) {
+  const label = measureLabel(number, shortTitle, title);
+  if (!label) return "";
+  const q = String(question || "").trim();
+  if (q && label === q) return "";
+  if (!number && isRollCallQuestion(label)) return "";
+  return label;
+}
+
+// One line naming a recorded vote. The bill goes in the line when we have
+// it; the roll-call question does not. The person's display name is passed
+// in — the in-app digest substitutes the roster name, the email uses the
+// id-derived label.
+export function voteHeadline(opts) {
+  const name = String((opts && opts.name) || "").trim();
+  const word = VOTE_WORD[opts && opts.position] || "has a recorded vote";
+  const measure = voteMeasureLabel(
+    opts && opts.number,
+    opts && opts.shortTitle,
+    opts && opts.title,
+    opts && opts.question
+  );
+  const lead = name ? `${name} ${word}` : word;
+  return measure ? `${lead} on ${measure}` : lead;
+}
+
 // The on-site address for a roll call, when the identifiers are all present.
 // /vote/<congress>/<chamber>/<roll> is a Phase-1 rewrite in netlify.toml.
 export function rollcallPath(congress, chamber, rollNumber) {
