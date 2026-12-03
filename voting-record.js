@@ -33,6 +33,8 @@
          read one profile. Rehydrates into the same item shape fetchMember returns.
      window._renderVotingRecord(id, p)            -> shell HTML string
      window._pdxInitVotingRecord()                -> hydrate after modal render
+     window._renderStateVotes(id, p)              -> state legislature votes shell (display only)
+     window._pdxInitStateVotes()                  -> hydrate it after modal render
    ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -2217,6 +2219,230 @@
         } catch (e) {}
       }
     });
+  };
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // State legislature votes — display only
+  // ═══════════════════════════════════════════════════════════════════════════
+  // A state legislator's recorded floor votes from Open States (pdx_vote_actions
+  // rows with jurisdiction = the state code), read from
+  // /api/voting-record/member/<pid>?view=state-votes (netlify/lib/state-votes-read.ts).
+  //
+  // Kept apart from everything above on purpose. These rows are not in _records,
+  // not in the issue map, not in any verdict, pattern, score or Locker list, and
+  // never reach a federal bill or roll-call page: this block fetches, prints and
+  // links out, nothing else. It is labelled as the state legislature on every row
+  // and names its source, so it can never read as a vote in Congress.
+  //
+  // Self-gating like the Voting Record: the shell renders hidden, only for an
+  // office that sits in a state legislature, and reveals itself only when at
+  // least one vote is on file. Five rows first, newest first; "Show more" adds
+  // five at a time, fetching the next page only when the buffer runs out.
+  //
+  // UTAH. Utah's curated floor record renders in the Voting Record section. The
+  // read leaves out any roll call that record already shows, and this block says
+  // so in one line, so a Utah vote never appears twice.
+  var SV_STEP = 5, SV_PAGE = 10;
+  var _sv = null, _svToken = 0;
+
+  var SV_FED_OR_OTHER = /\bu\.\s?s\.|\bcongress|\bcandidate\b|\bformer\b|\bgovernor\b|\bmayor\b|attorney general|secretary of|\bjudge\b|\bjustice\b|\bcouncil|\bcommission|\btreasurer\b|\bauditor\b|\bcomptroller\b|\bpresident of the united states\b/i;
+  var SV_STATE_SEAT = /\bstate\s+(representative|senator|legislator|assembly|house|senate|delegate)|\bassembly\s?member\b|\bhouse of delegates\b|\b(?:ut|utah)\s+(house|senate)\b|\bsenate president\b|\bspeaker of the [a-z ]*house\b/i;
+  /** True when the office is a seat in a state legislature (the only offices with state floor votes). */
+  function svIsStateSeat(office) {
+    var o = String(office || '').trim();
+    if (!o || SV_FED_OR_OTHER.test(o)) return false;
+    return SV_STATE_SEAT.test(o);
+  }
+
+  function svInjectStyles() {
+    if (document.getElementById('pdx-sv-styles')) return;
+    var css = [
+      '.pdx-sv{margin:0 0 1.25rem;}',
+      '.pdx-sv-sub{font-size:.78rem;color:#9fb4d4;line-height:1.45;margin:.15rem 0 .5rem;}',
+      '.pdx-sv-src{font-size:.7rem;color:#8ea4c6;margin:0 0 .55rem;}',
+      '.pdx-sv-src b{color:#c3d4ec;font-weight:700;}',
+      '.pdx-sv-list{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;}',
+      '.pdx-sv-row{border:1px solid rgba(159,180,212,.18);border-radius:.5rem;background:rgba(255,255,255,.025);padding:.5rem .65rem;min-width:0;}',
+      '.pdx-sv-row[data-vote="yes"]{border-left:3px solid #4ade80;}',
+      '.pdx-sv-row[data-vote="no"]{border-left:3px solid #f87171;}',
+      '.pdx-sv-row[data-vote="other"]{border-left:3px solid rgba(159,180,212,.45);}',
+      '.pdx-sv-top{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem;}',
+      '.pdx-sv-chip{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:.66rem;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;padding:.12rem .45rem;border-radius:.25rem;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.06);color:#c3d4ec;}',
+      '.pdx-sv-chip.is-yes{color:#052e16;background:#4ade80;border-color:#4ade80;}',
+      '.pdx-sv-chip.is-no{color:#450a0a;background:#f87171;border-color:#f87171;}',
+      '.pdx-sv-bill{font-size:.8rem;font-weight:700;color:#dbe6f5;white-space:nowrap;}',
+      '.pdx-sv-date{font-size:.7rem;color:#8ea4c6;white-space:nowrap;margin-left:auto;}',
+      '.pdx-sv-title{font-size:.78rem;color:#cbd9ec;line-height:1.35;margin:.25rem 0 0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}',
+      '.pdx-sv-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .45rem;margin-top:.3rem;font-size:.7rem;color:#8ea4c6;line-height:1.35;}',
+      '.pdx-sv-meta>span{overflow-wrap:anywhere;}',
+      '.pdx-sv-res.is-passed{color:#6ee7a0;}.pdx-sv-res.is-failed{color:#fca5a5;}',
+      '.pdx-sv-link{color:#93c5fd;text-decoration:none;white-space:nowrap;}',
+      '.pdx-sv-link:hover{text-decoration:underline;}',
+      '.pdx-sv-more{display:block;width:100%;margin-top:.45rem;min-height:2.5rem;background:rgba(159,180,212,.07);border:1px solid rgba(159,180,212,.2);border-radius:.5rem;color:#9fdbff;font-size:.74rem;font-weight:700;cursor:pointer;}',
+      '.pdx-sv-more:hover{color:#fff;background:rgba(159,180,212,.12);}',
+      '.pdx-sv-more:focus-visible,.pdx-sv-link:focus-visible{outline:2px solid #f5c842;outline-offset:2px;}',
+      '.pdx-sv-more[disabled]{opacity:.6;cursor:default;}',
+      '.pdx-sv-note{font-size:.7rem;color:#8ea4c6;margin:.45rem 0 0;line-height:1.4;}'
+    ].join('');
+    var st = document.createElement('style');
+    st.id = 'pdx-sv-styles';
+    st.textContent = css;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  var SV_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function svDate(d) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || ''));
+    return m ? SV_MONTHS[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : '';
+  }
+  function svSafeUrl(u) {
+    var s = String(u || '');
+    return /^https?:\/\//i.test(s) ? s : 'https://openstates.org/';
+  }
+
+  /** One compact row. Exposed for tests as PDXStateVotes.rowHtml. */
+  function svRowHtml(it) {
+    var v = it.vote === 'yes' || it.vote === 'no' ? it.vote : 'other';
+    var chip = '<span class="pdx-sv-chip is-' + v + '" title="' + escAttr('Their vote: ' + (it.voteWord || v)) + '">' +
+      esc(it.voteWord || (v === 'yes' ? 'Yes' : v === 'no' ? 'No' : 'Other')) + '</span>';
+    var res = '';
+    if (it.resultLabel) {
+      var rc = it.resultLabel === 'Passed' ? ' is-passed' : it.resultLabel === 'Failed' ? ' is-failed' : '';
+      var t = it.tally ? ' ' + it.tally.yes + '–' + it.tally.no : '';
+      res = '<span class="pdx-sv-res' + rc + '">' + esc(it.resultLabel + t) + '</span>';
+    }
+    var meta = [];
+    if (it.motion) meta.push('<span class="pdx-sv-motion">' + esc(it.motion) + '</span>');
+    if (it.chamberLabel) meta.push('<span class="pdx-sv-ch">' + esc(it.chamberLabel) + '</span>');
+    if (res) meta.push(res);
+    meta.push('<a class="pdx-sv-link" href="' + escAttr(svSafeUrl(it.sourceUrl)) + '" target="_blank" rel="noopener noreferrer"' +
+      ' title="' + escAttr('Official record · ' + (it.sourceName || 'Open States')) + '">Official source ↗</a>');
+    return '<li class="pdx-sv-row" data-vote="' + v + '" data-sv-key="' + escAttr(it.key || '') + '">' +
+      '<div class="pdx-sv-top">' + chip +
+        (it.bill ? '<span class="pdx-sv-bill">' + esc(it.bill) + '</span>' : '') +
+        (it.date ? '<span class="pdx-sv-date">' + esc(svDate(it.date)) + '</span>' : '') +
+      '</div>' +
+      (it.title ? '<div class="pdx-sv-title">' + esc(it.title) + '</div>' : '') +
+      '<div class="pdx-sv-meta">' + meta.join('<span aria-hidden="true">·</span>') + '</div>' +
+    '</li>';
+  }
+
+  /** The block body for a state of { items, shown, total, hiddenAsCurated, source, states, done }. */
+  function svBodyHtml(s) {
+    var shown = s.items.slice(0, s.shown);
+    var html = '<ul class="pdx-sv-list">' + shown.map(svRowHtml).join('') + '</ul>';
+    var more = s.shown < s.items.length || s.hasMore;
+    if (more) {
+      var left = Math.max(0, s.total - s.shown);
+      html += '<button type="button" class="pdx-sv-more" data-sv-more="1">Show more' +
+        (left ? ' (' + Math.min(SV_STEP, left) + ' of ' + left + ' left)' : '') + '</button>';
+    }
+    if (s.hiddenAsCurated > 0) {
+      html += '<p class="pdx-sv-note">' + s.hiddenAsCurated + ' vote' + (s.hiddenAsCurated === 1 ? ' is' : 's are') +
+        ' already in the curated state record in the Voting Record below, so ' +
+        (s.hiddenAsCurated === 1 ? 'it is' : 'they are') + ' not repeated here.</p>';
+    }
+    return html;
+  }
+
+  function svHeadHtml(s) {
+    var stName = s.states && s.states.length === 1 ? s.states[0].name : '';
+    return '<div class="modal-section-title">🏛️ State legislature votes' +
+        (s.total ? ' <span class="pdx-sv-count" style="font-size:.7em;color:#9fb4d4;">· ' + s.total + (s.capped ? '+' : '') + ' on file</span>' : '') +
+      '</div>' +
+      '<p class="pdx-sv-sub">Recorded floor votes in the ' + esc(stName ? stName + ' Legislature' : 'state legislature') +
+        ', newest first. These are state votes, not votes in Congress.</p>' +
+      '<p class="pdx-sv-src">Source: <b>' + esc(s.source || 'Open States') + '</b></p>';
+  }
+
+  function svPaint() {
+    var el = document.getElementById('pdx-state-votes');
+    if (!el || !_sv) return;
+    el.innerHTML = svHeadHtml(_sv) + '<div class="pdx-sv-body">' + svBodyHtml(_sv) + '</div>';
+    el.style.display = '';
+  }
+
+  function svFetch(pid, page) {
+    var url = API_BASE + '/member/' + encodeURIComponent(pid) + '?view=state-votes&page=' + page + '&pageSize=' + SV_PAGE;
+    return fetch(url, { headers: { accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+
+  function svTakePage(data) {
+    if (!data || !_sv) return;
+    var have = {};
+    _sv.items.forEach(function (it) { have[it.key] = 1; });
+    (data.items || []).forEach(function (it) { if (!have[it.key]) _sv.items.push(it); });
+    _sv.page = data.page || _sv.page;
+    _sv.hasMore = !!data.hasMore;
+    _sv.total = data.total || _sv.items.length;
+    _sv.hiddenAsCurated = data.hiddenAsCurated || 0;
+    _sv.capped = !!data.capped;
+    _sv.source = data.source || _sv.source;
+    _sv.states = data.states || _sv.states;
+  }
+
+  function svMore(btn) {
+    if (!_sv) return;
+    var want = _sv.shown + SV_STEP;
+    if (want <= _sv.items.length || !_sv.hasMore) {
+      _sv.shown = Math.min(want, _sv.items.length);
+      svPaint();
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = 'Loading…'; }
+    var token = _svToken, pid = _sv.id;
+    svFetch(pid, _sv.page + 1).then(function (data) {
+      if (token !== _svToken || !_sv) return;
+      if (data) svTakePage(data); else _sv.hasMore = false;
+      _sv.shown = Math.min(want, _sv.items.length);
+      svPaint();
+    });
+  }
+
+  // Public: shell, rendered synchronously into the profile (hidden until data).
+  window._renderStateVotes = function (id, p) {
+    try {
+      var E = window.PDXExecRecord;
+      if (E && typeof E.eligible === 'function' && E.eligible(id)) return '';
+    } catch (e) {}
+    if (!svIsStateSeat(p && p.office)) return '';
+    svInjectStyles();
+    window.__pdxStateVotesPending = { id: id };
+    return '<span id="pdxsec-state-votes" class="pdx-nav-anchor" aria-hidden="true"></span>' +
+      '<section id="pdx-state-votes" class="modal-block pdx-sv" style="display:none;" aria-label="State legislature votes"></section>';
+  };
+
+  // Public: hydrate after the profile renders.
+  window._pdxInitStateVotes = function () {
+    var job = window.__pdxStateVotesPending;
+    window.__pdxStateVotesPending = null;
+    if (!job || !document.getElementById('pdx-state-votes')) return;
+    var token = ++_svToken;
+    _sv = { id: job.id, items: [], shown: SV_STEP, page: 0, hasMore: false, total: 0, hiddenAsCurated: 0, capped: false, source: '', states: [] };
+    svFetch(job.id, 1).then(function (data) {
+      if (token !== _svToken || !_sv) return;
+      if (!data || !data.items || !data.items.length) return;   // nothing on file: stay hidden
+      svTakePage(data);
+      svPaint();
+      var el = document.getElementById('pdx-state-votes');
+      if (el && !el.__svBound) {
+        el.__svBound = true;
+        el.addEventListener('click', function (ev) {
+          var b = ev.target && ev.target.closest ? ev.target.closest('[data-sv-more]') : null;
+          if (b) { ev.preventDefault(); svMore(b); }
+        });
+      }
+    });
+  };
+
+  window.PDXStateVotes = {
+    isStateSeat: svIsStateSeat,
+    rowHtml: svRowHtml,
+    bodyHtml: svBodyHtml,
+    headHtml: svHeadHtml,
+    STEP: SV_STEP
   };
 
   // ═══════════════════════════════════════════════════════════════════════════
