@@ -1639,3 +1639,8 @@ nav, #modal-overlay, #comment-overlay, .animate-float, .badge-live, .stars-bg, .
 }
 .mbill-toggle:hover { background: rgba(245, 200, 66, 0.14); }
 .mbill-asof { margin-top: 0.35rem; font-size: 0.58rem; color: #64748b; letter-spacing: 0.02em; }
+
+/* A card linked from a bill page (/mandate#reform-<card>): clear the fixed bar
+   and outline it so it is plain which reform the link meant. */
+.agenda-card[id^="reform-"] { scroll-margin-top: 5rem; }
+.agenda-card[id^="reform-"]:target { outline: 2px solid rgba(245, 200, 66, 0.6); outline-offset: 2px; }
