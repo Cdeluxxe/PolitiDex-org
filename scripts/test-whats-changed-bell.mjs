@@ -116,7 +116,7 @@ eq((INDEX.match(/id="wc-bell-badge-m"/g) || []).length, 1, "exactly one menu pil
 
 section("6 · service worker cache");
 const ver = (/const CACHE_VERSION = '(v\d+)'/.exec(SW) || [])[1];
-eq(ver, "v629", "CACHE_VERSION is v629 (main was v627; open medex-page holds v628)");
+ok(ver && Number(ver.slice(1)) >= 629, "CACHE_VERSION is at least v629, the bell's bump");
 has(SW, "NOTIFICATION BELL", "the changelog names this bump");
 
 if (failures.length) {
