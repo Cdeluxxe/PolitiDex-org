@@ -720,9 +720,23 @@ export function bootWithoutFourStateShells(loc, override) {
 // candidacies sit ahead of the one before it in the table.
 let _noWhole = null;
 export function bootWithoutWholeStateShells(loc, override) {
-  if (_noWhole === null) _noWhole = withoutSixStateShells(withoutFourStateShells(withoutMsVtMiTnShells(R("cmp-data.js"))));
+  if (_noWhole === null) _noWhole = withoutSixStateShells(withoutFourStateShells(withoutMsVtMiTnShells(withoutEightStateShells(R("cmp-data.js")))));
   return boot(loc, Object.assign({ "cmp-data.js": _noWhole }, override || {}));
 }
+// THE ROSTER WITHOUT THE ARKANSAS, DELAWARE, HAWAII, NORTH DAKOTA, NEW MEXICO,
+// OKLAHOMA, WEST VIRGINIA AND WYOMING PASS (Dec 2026): its one block carved out, so a
+// suite that pins "a seat the roster names nobody for" in Delaware or North Dakota
+// still reads the roster as it stood when that state was added. The pass edited no
+// existing row, so there is nothing to put back.
+export const EIGHT_STATE_BANNER = "// ── Sitting state legislators, Arkansas, Delaware, Hawaii, North Dakota, New Mexico, Oklahoma, West Virginia and Wyoming — roster shells (Dec 2026)";
+export const withoutEightStateShells = (src) => {
+  const out = String(src);
+  const a = out.indexOf(EIGHT_STATE_BANNER);
+  if (a < 0) return out;
+  const z = out.indexOf("\n// ── ", a + EIGHT_STATE_BANNER.length);
+  if (z < 0) throw new Error("state-leg-harness: the eight-state block has no following banner");
+  return out.slice(0, a) + out.slice(z + 1);
+};
 // THE ROSTER WITHOUT THE MISSISSIPPI, VERMONT, MICHIGAN AND TENNESSEE PASS, for
 // the Michigan contested cycle, which pins that a seat outside its races names
 // nobody: the pass's two blocks and its candidacies carved out, and every
