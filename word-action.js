@@ -1633,9 +1633,13 @@
   // row resolves .pdxwa-method by query, and the feed rows are jump targets. The
   // index above it IS deferred, because it is 80% of the section's markup and
   // nothing reaches into it except a bucket tap that can mount it first.
-  function apparatusHtml(pid, p, r) {
+  function apparatusHtml(pid, p, r, lead) {
     try {
-      var inner = basisHtml(r) + topRowsHtml(pid) + gapsHtml(pid, p, r) +
+      // `lead` is the shape behind the average (bar, counts, notes). It rides in
+      // this one closed lid so the default read is the score and its five counts,
+      // and everything that explains how the score came about sits behind a single
+      // control. Same markup, same ids; only the fold around it changed.
+      var inner = (lead || '') + basisHtml(r) + topRowsHtml(pid) + gapsHtml(pid, p, r) +
                   feedsHtml(pid, p, r) + methodHtml(r, pid);
       if (!inner) return '';
       // Numbers and ASCII only: the sentinel is parsed out of an HTML comment by
@@ -1652,7 +1656,7 @@
       // said the CLAUSE goes rather than the label: "0 of 0 tested" on a control a
       // reader has to tap is the promise the fraction exists to keep, broken.
       var lidFig = figureOf(pid, r);
-      var label = 'How this score is built · basis, method and sources' +
+      var label = 'How we scored this · the shape, basis, method and sources' +
         (lidFig.fraction ? ' · ' + lidFig.fraction : '');
       return '<div class="pdxwa-how">' +
           '<!--PDXSP:lid id="wa-how" label="' + label + '"-->' + inner + '<!--PDXSP:/lid-->' +
@@ -4355,8 +4359,9 @@
         // index — but the index is behind one control now, so what follows the strip
         // is the one short paragraph that says what the shape means, and then the
         // section stops.
-        compositionHtml(pid) +
-        shapeNotesHtml(pid) +
+        // (The strip and its notes now ride inside the closed 'How we scored this'
+        // lid built by apparatusHtml, so the card's default read is the score and
+        // its five counts.)
         // ─────────────────────────────────────────────────────────────────────
         // EVERYTHING BELOW THIS LINE IS CLOSED BY DEFAULT. Two controls, in the
         // order a reader asks for them: which issues made this number, and how the
@@ -4364,7 +4369,7 @@
         // Issues by Topic in the next section — which is the whole point of the
         // pass. The blocks themselves are unchanged and none of them lost a word.
         indexLidHtml(pid) +
-        apparatusHtml(pid, p, r);
+        apparatusHtml(pid, p, r, compositionHtml(pid) + shapeNotesHtml(pid));
 
       return '' +
         '<span id="pdxsec-wordaction" class="pdx-nav-anchor" aria-hidden="true"></span>' +

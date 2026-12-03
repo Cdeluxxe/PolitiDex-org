@@ -517,7 +517,11 @@ const compOf = (html) => {
   const s = String(html);
   const i = s.indexOf('<div class="pdxwa-comp"');
   if (i === -1) return "";
-  const e = s.indexOf('<div class="pdxwa-oc"', i);
+  // Profile trim part 1: the strip now sits first in the closed 'How we scored this'
+  // lid, followed by its note and then the basis; it ends at the note.
+  const ends = ['<div class="pdxwa-oc"', '<div class="pdxwa-shapenote"']
+    .map((m) => s.indexOf(m, i)).filter((n) => n !== -1);
+  const e = ends.length ? Math.min.apply(null, ends) : -1;
   return s.slice(i, e === -1 ? s.length : e);
 };
 const CLEAN_ROWS = [
