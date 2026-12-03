@@ -2513,7 +2513,7 @@ export function assertWordActionSeams(bodies, api) {
   has(lid, "(lidFig.fraction ? ' · ' + lidFig.fraction : '')",
     "the lid prints the fraction ungated, so a set that cannot be said becomes \"0 of 0 tested\" on " +
     "a control a reader has to spend a tap on");
-  has(lid, "'How this score is built · basis, method and sources'",
+  has(lid, "'How we scored this · the shape, basis, method and sources'",
     "the lid label stopped naming its payload — a label a reader has to tap may not be a bare " +
     "\"See more\"");
   // Two readings of the span: `lidBare` keeps the string literals, because the

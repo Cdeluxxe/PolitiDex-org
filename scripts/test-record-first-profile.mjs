@@ -545,7 +545,7 @@ section("6 · one standout block per profile, and it mounts ahead of the score")
   // v598: the record summary, then Word vs Action with the stated positions,
   // then the gateway — the tree is read against the stated list above it.
   ok(keys.indexOf("verdict") === keys.indexOf("standout") + 1 &&
-     keys.indexOf("explore") === keys.indexOf("verdict") + 1,
+     keys.indexOf("moneyglance") === keys.indexOf("verdict") + 1 && keys.indexOf("explore") === keys.indexOf("moneyglance") + 1,
     "the summary is not followed by Word vs Action and then the gateway — summary, stated positions, then browse");
   // WHAT THE CAPPED SUMMARY POINTS AT HAS TO BE THE WHOLE RECORD. The strip prints
   // two chips and tells the reader the rest is in the topic tree below. That

@@ -2281,12 +2281,12 @@ section("9 · the engines did not move");
           const cut = proveFace("the lid label", now, was,
             "      // …AND IT IS THE SECTION'S FRACTION",
             "      var lidFig = figureOf(pid, r);\n" +
-            "      var label = 'How this score is built · basis, method and sources' +\n" +
+            "      var label = 'How we scored this · the shape, basis, method and sources' +\n" +
             "        (lidFig.fraction ? ' · ' + lidFig.fraction : '');\n",
             ["      var lidFig = figureOf(pid, r);",
-             "      var label = 'How this score is built · basis, method and sources' +",
+             "      var label = 'How we scored this · the shape, basis, method and sources' +",
              "        (lidFig.fraction ? ' · ' + lidFig.fraction : '');"],
-            "      var label = 'How this score is built · basis, method and sources · ' +\n" +
+            "      var label = 'How we scored this · the shape, basis, method and sources · ' +\n" +
             "        r.coverage.tested + ' of ' + r.coverage.scorable + ' tested';\n");
           if (cut !== null) eq(sha(cut), sha(was),
             "the lid minus the owner's fraction is not HEAD's lid — the basis, the method note and " +

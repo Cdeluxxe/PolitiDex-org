@@ -840,7 +840,9 @@ section("9 · the mount");
   eq(SPINE.targetStage("pdxsec-stances"), "explore",
     "…and the anchor the demoted flat section owned, so no old jump lands a stage away");
   // v598: the tree follows Word vs Action's stated positions directly.
-  ok(SPINE.STAGE_KEYS.indexOf("explore") === SPINE.STAGE_KEYS.indexOf("verdict") + 1,
+  // (Profile trim part 1: the one-card Money at a glance stage sits between them.)
+  ok(SPINE.STAGE_KEYS.indexOf("explore") === SPINE.STAGE_KEYS.indexOf("verdict") + 2 &&
+     SPINE.STAGE_KEYS.indexOf("moneyglance") === SPINE.STAGE_KEYS.indexOf("verdict") + 1,
     "the gateway stage no longer follows Word vs Action's stated positions directly");
   ok(R("sw.js").indexOf("'/stance-tree.js'") < 0, "the module is runtime-cached under the v622 gateway-only precache, not on SHELL_ASSETS");
   ok(R("sw.js").indexOf("'/stance-tree.css'") < 0, "…and so is its stylesheet");

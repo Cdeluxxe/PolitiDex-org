@@ -91,10 +91,16 @@ must(bodySrc.length > 100 && bodySrc.length < 4000, 'the headlineHtml body block
 // graph and the one paragraph that reads that graph. Everything else — the score's
 // own tabbed index, and the whole apparatus behind the number — is behind one of
 // two closed controls, declared last.
-const OPEN = ['tallyHtml', 'meansHtml', 'scopeStripHtml', 'compositionHtml', 'shapeNotesHtml'];
+// PROFILE TRIM PART 1: the shape strip and the paragraph that reads it moved INTO the
+// closed 'How we scored this' lid (passed to apparatusHtml as its lead), so the
+// open path is now the figure, the five counts, what the score measures and the
+// term slice. compositionHtml / shapeNotesHtml are FOLDED: still called, still the
+// same markup, declared as arguments of the last control.
+const OPEN = ['tallyHtml', 'meansHtml', 'scopeStripHtml'];
+const FOLDED = ['compositionHtml', 'shapeNotesHtml'];
 const CLOSED = ['indexLidHtml', 'apparatusHtml'];
 const seq = (bodySrc.match(/\b[a-zA-Z]+Html\s*\(/g) || []).map((s) => s.replace(/\s*\($/, ''));
-for (const name of OPEN.concat(CLOSED)) {
+for (const name of OPEN.concat(FOLDED, CLOSED)) {
   must(seq.indexOf(name) !== -1, `headlineHtml no longer calls ${name}`);
 }
 const pos = (n) => seq.indexOf(n);
@@ -103,6 +109,8 @@ const pos = (n) => seq.indexOf(n);
 // finding.
 ok(pos('meansHtml') < pos('compositionHtml'),
   'order: the shape strip is declared before the line that says what the score measures');
+ok(pos('apparatusHtml') < pos('compositionHtml'),
+  'order: the shape strip is not passed into the closed lid — it would sit open above the folds');
 
 // THE SHAPE REACHES THE FIRST SCREEN. On a phone the graph is a screen below the
 // fold — the reader meets the percentage, the "what this measures" line and the
@@ -128,10 +136,10 @@ eq(pos('shapeNotesHtml'), pos('compositionHtml') + 1,
 // THE TWO CONTROLS ARE THE LAST TWO THINGS, IN THAT ORDER. Which issues made the
 // number is the question a reader asks first; how the number is built is the one
 // they ask second.
-eq(pos('indexLidHtml'), seq.length - 2,
+eq(pos('indexLidHtml'), seq.length - 4,
   'order: the score\u2019s issue index is not the second-to-last term of the card. Anything after\n' +
   `    it is open markup between the shape and the tree (sequence: ${seq.join(' → ')})`);
-eq(pos('apparatusHtml'), seq.length - 1,
+eq(pos('apparatusHtml'), seq.length - 3,
   'order: the apparatus fold is not the last term of the card — something renders after the\n' +
   `    machinery behind the score (sequence: ${seq.join(' → ')})`);
 for (const name of OPEN) {
@@ -144,7 +152,7 @@ for (const name of OPEN) {
 must(WA.indexOf('function indexLidHtml') !== -1, 'word-action.js no longer has indexLidHtml');
 must(WA.indexOf('function apparatusHtml') !== -1, 'word-action.js no longer has apparatusHtml');
 const idxSrc = WA.slice(WA.indexOf('function indexLidHtml'), WA.indexOf('function indexLidHtml') + 1600);
-const appSrc = WA.slice(WA.indexOf('function apparatusHtml'), WA.indexOf('function apparatusHtml') + 1800);
+const appSrc = WA.slice(WA.indexOf('function apparatusHtml'), WA.indexOf('function apparatusHtml') + 3200);
 ok(/PDXSP:lid id="' \+ LID_INDEX_KEY \+ '"/.test(idxSrc) && / defer-->/.test(idxSrc),
   'the issue index is not behind a DEFERRED lid — it is the largest single block on a profile\n' +
   '    and holding it as a string is the whole reason the tree arrives sooner');

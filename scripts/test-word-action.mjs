@@ -1221,7 +1221,10 @@ const voteNarration = (issueKey, extra = {}) => ({
   // switcher chips.
   const ocOnly = (h) => {
     const i = h.indexOf('<div class="pdxwa-oc"');
-    return i === -1 ? '' : h.slice(i);
+    // Profile trim part 1: the shape strip now follows the index inside the closed
+    // 'How we scored this' lid, so the index ends where that lid begins.
+    const e = h.indexOf('<div class="pdxwa-how"', i);
+    return i === -1 ? '' : h.slice(i, e === -1 ? undefined : e);
   };
   const ocIdx = ocOnly(mixedBag);
   ok(ocIdx.length > 0, 'the outcomes block is missing entirely — every assertion below is vacuous');
@@ -1417,7 +1420,7 @@ const voteNarration = (issueKey, extra = {}) => ({
   const labels = (out.match(/pdxsp-lid-label">([^<]*)</g) || [])
     .map((m) => m.replace(/^pdxsp-lid-label">/, '').replace(/<$/, ''));
   eq(labels.length, 2, 'the card no longer renders exactly two lid labels');
-  const howLabel = labels.filter((l) => /How this score is built/.test(l))[0] || '';
+  const howLabel = labels.filter((l) => /How we scored this/.test(l))[0] || '';
   ok(/\d+ of \d+ tested/.test(howLabel),
     `the apparatus label does not state its payload with a count — got ${JSON.stringify(howLabel)}`);
   const idxLabel = labels.filter((l) => /Issues in this score/.test(l))[0] || '';
@@ -1568,8 +1571,8 @@ const voteNarration = (issueKey, extra = {}) => ({
   // behind a control now, so the note is the last thing read before the two folds
   // and 🌳 All Issues by Topic. Either way it is not furniture between a navigator
   // and something the reader can already see.
-  ok(calm.indexOf('class="pdxwa-shapenote"') > calm.indexOf('class="pdxwa-comp"') &&
-     calm.indexOf('class="pdxwa-shapenote"') < calm.indexOf('class="pdxwa-oc"'),
+  // (Profile trim part 1: now inside the closed 'How we scored this' lid, after the graph.)
+  ok(calm.indexOf('class="pdxwa-shapenote"') > calm.indexOf('class="pdxwa-comp"'),
     'the shape note is no longer the paragraph that closes the open findings — it belongs\n' +
     '    between the graph it reads and the first closed control');
 

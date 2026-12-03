@@ -108,7 +108,9 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
   // v598 — one reading order on the person page: the record summary, Word vs
   // Action with the stated positions, the topic tree, the evidence, then the
   // voting highlights and bills (record), then everything else.
-  const want = ["identity", "brief", "standout", "verdict", "explore", "receipts", "record", "signature", "tension", "money", "you", "drawers"];
+  // Profile trim part 1: Money at a glance follows the verdict; Money & Funding sits before the
+  // Spotlight/Flashpoints stage; "Behind the file" follows it; stances & connections come after.
+  const want = ["identity", "brief", "standout", "verdict", "moneyglance", "explore", "receipts", "record", "money", "tension", "behind", "signature", "you", "drawers"];
   ok(JSON.stringify(SP.STAGES.map((s) => s.key)) === JSON.stringify(want),
      "order: STAGES is exactly the promised spine — identity, short version, the record, Word vs Action, explore by topic, evidence, official record, stances, flashpoints, money, you, full record");
   ok(SP.STAGES.every((s) => s.label && s.ask && /\?|\./.test(s.ask)),
@@ -137,7 +139,7 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
      "path: the formal record leads the judgment built on top of it");
   ok(kAt("verdict") === kAt("standout") + 1,
      "path: Word vs Action and the stated positions follow the record summary immediately");
-  ok(kAt("explore") === kAt("verdict") + 1,
+  ok(kAt("moneyglance") === kAt("verdict") + 1 && kAt("explore") === kAt("moneyglance") + 1,
      "path: and the topic tree follows the stated positions immediately");
   ok(kAt("receipts") === kAt("explore") + 1 && kAt("record") === kAt("receipts") + 1,
      "path: then the evidence, then the voting highlights and bills — the proof the controls above point into");
@@ -145,7 +147,7 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
   // layer is what the Official Record is a test OF, so it has to be read first,
   // and the flashpoints that follow are heat about specific stances rather than
   // the reader's introduction to the person.
-  ok(kAt("record") < kAt("signature") && kAt("signature") < kAt("tension"),
+  ok(kAt("record") < kAt("money") && kAt("money") < kAt("tension") && kAt("tension") < kAt("behind") && kAt("behind") < kAt("signature"),
      "path: everything else — the archive of positions, then the heat — stays below the record");
   ok(kAt("money") < kAt("you") && kAt("you") < kAt("drawers"),
      "path: the follow-the-money lens precedes the reader's own stake, and the deep record still closes the profile");
@@ -158,8 +160,8 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
   ]);
   const at = (s) => out.indexOf(s);
   ok(at("<i>I</i>") < at("<i>V</i>") && at("<i>V</i>") < at("<i>R</i>") &&
-     at("<i>R</i>") < at("<i>S</i>") && at("<i>S</i>") < at("<i>T</i>") &&
-     at("<i>T</i>") < at("<i>M</i>") && at("<i>M</i>") < at("<i>D</i>"),
+     at("<i>R</i>") < at("<i>M</i>") && at("<i>M</i>") < at("<i>T</i>") &&
+     at("<i>T</i>") < at("<i>S</i>") && at("<i>S</i>") < at("<i>D</i>"),
      "order: assemble() emits stages in spine order regardless of the order they were handed in");
 
   const two = SP.assemble([["money", "<i>first</i>"], ["money", "<i>second</i>"]]);
@@ -489,7 +491,7 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
   //     fallback that renders the old body rather than nothing.
   ok(/assembleTagged\(_profileBody/.test(PF),
      "wiring: the modal body is assembled through the spine rather than written in build order");
-  ok(/_mc\.innerHTML = \([\s\S]{0,200}assembleTagged[\s\S]{0,4000}: _profileBody;/.test(PF),
+  ok(/_mc\.innerHTML = \([\s\S]{0,200}assembleTagged[\s\S]{0,6000}: _profileBody;/.test(PF),
      "wiring: if profile-spine.js is missing the profile still renders — the spine is an ordering layer, not a prerequisite");
   const mount = PF.indexOf("_mc.innerHTML =");
   const hyd = PF.indexOf("_spine.hydrate(_mc)");
@@ -663,8 +665,10 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
   //     real scoring methodology. So this checks placement, singleness AND that the
   //     simulation has not crept back in.
   const verifyAt = PF.indexOf('id="pdxsec-verify"');
-  ok(verifyAt !== -1 && PF.lastIndexOf("<!--PDXSP:record-->", verifyAt) > PF.lastIndexOf("<!--PDXSP:dw:", verifyAt),
-     "reach: the profile's how-was-this-checked action sits on the official-record stage, not inside a full-record drawer");
+  // Profile trim part 1: it now sits in the closed "Behind the file" drawer (stage `behind`),
+  // which is not one of the full-record drawers; the anchor still resolves and _pdxNavJump opens it.
+  ok(verifyAt !== -1 && PF.lastIndexOf("<!--PDXSP:dw:behind-->", verifyAt) > PF.lastIndexOf("<!--PDXSP:record-->", verifyAt),
+     "reach: the profile's how-was-this-checked action sits in the Behind the file drawer, not inside a full-record drawer");
   ok((PF.match(/class="pdx-howchecked"/g) || []).length === 1,
      "reach: and it is still mounted exactly once — lifting it out of the ledger did not duplicate it");
   ok(!/openFullProfileVerify\('/.test(PF),
@@ -1062,7 +1066,7 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
      "    premise that it lives inside the wa-basis lid, and would now pass for the wrong\n" +
      "    reason (indexOf returns -1, and -1 is less than everything)");
   ok(hl.indexOf("pdxwa-num-v") < hl.indexOf("indexLidHtml(pid)") &&
-     hl.indexOf("indexLidHtml(pid)") < hl.indexOf("apparatusHtml(pid, p, r)"),
+     hl.indexOf("indexLidHtml(pid)") < hl.indexOf("apparatusHtml(pid, p, r"),
      "lid: the primary Word vs Action number and verdict are still emitted before both closed\n" +
      "    controls, and the issue index before the apparatus, so the one score is the first\n" +
      "    thing read and the machinery behind it is the last");
@@ -1362,7 +1366,7 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
   //      drawer spec and every deferral flag must be exactly as Phase 2 left them.
   const specs = [...PFL.matchAll(/\{ id: '([a-z]+)', stage: '([a-z]+)',/g)].map((m) => m[1] + ":" + m[2]);
   ok(JSON.stringify(specs) === JSON.stringify([
-    "positions:drawers", "votes:drawers", "promises:drawers", "activity:drawers",
+    "behind:behind", "positions:drawers", "votes:drawers", "promises:drawers", "activity:drawers",
   ]), "keep: the four remaining drawers are untouched and still land in the full-record stage —\n" +
       "    money left this list when its content was deleted, not when the order changed");
   ok((PFL.match(/^\s+defer: true,$/gm) || []).length === 3,
@@ -1399,7 +1403,7 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
     let m, cur = "identity";
     while ((m = re.exec(bodySrc)) !== null) {
       if (m[1]) { cur = m[1]; continue; }
-      realStage[m[2]] = cur.startsWith("dw:") ? "drawers" : cur;
+      realStage[m[2]] = cur === "dw:behind" ? "behind" : cur.startsWith("dw:") ? "drawers" : cur;
     }
   }
   // Several anchors are emitted by other modules, so the template only shows the
@@ -1497,7 +1501,7 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
     { k: "positions", target: "pdxsec-positions" },
     { k: "report" },
     { k: "verdict", target: "pdxsec-wordaction" },
-  ]))) === JSON.stringify(["verdict", "positions", "report", "money"]),
+  ]))) === JSON.stringify(["verdict", "money", "positions", "report"]),
      "railOrder: the Full Report action pill has no anchor of its own, so it inherits the rank of the pill it follows and stays attached to Positions");
   ok(JSON.stringify(keys(SP.railOrder([
     { k: "mystery", target: "pdxsec-not-a-real-anchor" },
@@ -1630,7 +1634,7 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
   //      order; it must not have quietly restated it.
   ok(!/var RAIL_ORDER|railSequence|PILL_ORDER/.test(SPS),
      "keep: there is no second ordered list of pills anywhere in the spine — STAGES plus the anchor registry is the whole declaration");
-  ok(SP.STAGE_KEYS.join(">") === "identity>brief>standout>verdict>explore>receipts>record>signature>tension>money>you>drawers",
+  ok(SP.STAGE_KEYS.join(">") === "identity>brief>standout>verdict>moneyglance>explore>receipts>record>money>tension>behind>signature>you>drawers",
      "keep: and the stage order is the locked spine — the record summary, Word vs Action and the stated\n" +
      "    positions, the tree, the evidence, the voting highlights and bills, then everything else, and\n" +
      "    money stays a lens of its own at the tail");

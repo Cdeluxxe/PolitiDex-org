@@ -1102,10 +1102,10 @@ section("9 · Axis B reaches the reader — a matched action that did not surviv
   ok(card.indexOf('class="pdxwa-shapenote"') !== -1,
     "the shape note is gone from the card — the strip's reading of the record must still\n" +
     "    be printed somewhere");
-  ok(card.indexOf('class="pdxwa-shapenote"') > card.indexOf('class="pdxwa-comp"') &&
-     card.indexOf('class="pdxwa-shapenote"') < card.indexOf('class="pdxwa-oc"'),
-    "the shape note no longer closes the open findings — it belongs between the graph it\n" +
-    "    reads and the first closed control");
+  // Profile trim part 1: the strip and its note ride inside the closed 'How we scored
+  // this' lid, so the note still follows the graph it reads, inside that one fold.
+  ok(card.indexOf('class="pdxwa-shapenote"') > card.indexOf('class="pdxwa-comp"'),
+    "the shape note no longer follows the graph it reads");
   has(plain(note), "carry tension",
     "the strip does not count tension against the whole record");
 

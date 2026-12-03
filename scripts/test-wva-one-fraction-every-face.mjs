@@ -7,7 +7,7 @@
  * print the answer. Three faces of the SAME figure were left building the pair in
  * their own hands, out of the same coverage block, on the same screen:
  *
- *     apparatus lid   How this score is built · basis, method and sources · 5 of 14 tested
+ *     apparatus lid   How we scored this · the shape, basis, method and sources · 5 of 14 tested
  *     feeds panel     🏛️ Official Record …                                    5 of 14 tested
  *     the ring        84%                                                     5 of 14 tested
  *
@@ -175,7 +175,7 @@ must(ROSTER.length > 300, `the roster loaded ${ROSTER.length} people, which is t
 // profile actually mounted: the ring paints it as .pdxwa-hero-sub, and the shape
 // hero — which takes the slot on a file with a deep record and a thin word
 // ledger — paints the same string as .pdxwa-shape-dm-sub.
-const LID_HEAD = "How this score is built · basis, method and sources";
+const LID_HEAD = "How we scored this · the shape, basis, method and sources";
 const faces = (w, pid) => {
   const W = w.PDXWordAction, p = w.CMP_DATA[pid];
   let sec = "", chip = "", mount = "";
@@ -382,7 +382,7 @@ section("5 · one builder in the source");
   has(WA_SRC, "var sr = pre || scopedRead(pid, p);",
     "the owner takes a bare read() instead of the scopedRead() the section and the ring take");
 
-  const lid = span("function apparatusHtml(pid, p, r) {", 'return \'<div class="pdxwa-how">\'');
+  const lid = span("function apparatusHtml(pid, p, r, lead) {", 'return \'<div class="pdxwa-how">\'');
   has(lid, "var lidFig = figureOf(pid, r);", "the apparatus lid does not print the owner's object");
   has(lid, "(lidFig.fraction ? ' · ' + lidFig.fraction : '')",
     "the lid prints its clause ungated, so a set that cannot be said becomes \"0 of 0 tested\" on a " +
@@ -539,9 +539,9 @@ section("8 · the fix is load-bearing");
       warm: true,
       mutants: {
         "word-action.js": [[
-          "      var label = 'How this score is built · basis, method and sources' +\n" +
+          "      var label = 'How we scored this · the shape, basis, method and sources' +\n" +
           "        (lidFig.fraction ? ' · ' + lidFig.fraction : '');",
-          "      var label = 'How this score is built · basis, method and sources · ' +\n" +
+          "      var label = 'How we scored this · the shape, basis, method and sources · ' +\n" +
           "        r.coverage.tested + ' of ' + (r.coverage.scorable + 1) + ' tested';",
         ]],
       },

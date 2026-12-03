@@ -12719,6 +12719,13 @@
 //   once. /reps and /tracker are plain network documents like /about; the
 //   precache list, the runtime rules and the fingerprinting are unchanged.
 //   MIGRATION COST: none.
+// v627 - PROFILE TRIM, PART 1. The person file's reading order changed (Money at a
+//   glance after Word vs Action, Money & Funding before Flashpoints/Spotlight, a
+//   closed 'Behind the file' drawer, one closed 'How we scored this' lid), and
+//   profile-spine.js, profiles-full.js, word-action.js, ftm-data.js, person-file.js,
+//   person-outline.js and the person-* mounts changed with it. All are precached
+//   shell assets, so the shell moves once. Presentation only.
+//   MIGRATION COST: none.
 // v625 - MOBILE NAV REGROUP. The precached '/' drawer was regrouped into
 //   compact tile groups (slim account row, Start Here as three tiles, then
 //   Your Vote / Politicians / Issues & Bills / Money / Learn / Community),
@@ -12739,7 +12746,7 @@
 //   free number if this and that branch land together. This PR already
 //   carries v626, so the MeDex addition stays on that number.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v626';
+const CACHE_VERSION = 'v627';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

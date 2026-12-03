@@ -3545,19 +3545,24 @@
     function stop() { cancelled = true; }
     var evs = ['wheel', 'touchstart', 'keydown', 'mousedown'];
     evs.forEach(function (n) { try { body.addEventListener(n, stop, { passive: true, once: true }); } catch (e) {} });
-    function fix(last) {
+    function fix(last, instant) {
       if (cancelled || !el.isConnected) return;
       var navH = window._pdxNavStickyH();
       var off = el.getBoundingClientRect().top - body.getBoundingClientRect().top - navH - 12;
       if (Math.abs(off) > 24) {
         var top = Math.max(0, body.scrollTop + off);
-        try { body.scrollTo({ top: top, behavior: last ? 'auto' : 'smooth' }); }
+        try { body.scrollTo({ top: top, behavior: (last || instant) ? 'auto' : 'smooth' }); }
         catch (e) { body.scrollTop = top; }
       }
       if (last) evs.forEach(function (n) { try { body.removeEventListener(n, stop); } catch (e) {} });
     }
+    // A long jump through lazily-sized sections keeps growing the page for a couple of
+    // seconds (placeholders become real heights as the scroll passes them), so the
+    // landing is re-checked a few more times instead of once at 1.4s.
     _pdxSettleTimers.push(setTimeout(function () { fix(false); }, 700));
-    _pdxSettleTimers.push(setTimeout(function () { fix(true); }, 1400));
+    _pdxSettleTimers.push(setTimeout(function () { fix(false, true); }, 1400));
+    _pdxSettleTimers.push(setTimeout(function () { fix(false, true); }, 2200));
+    _pdxSettleTimers.push(setTimeout(function () { fix(true); }, 3200));
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -6296,7 +6301,14 @@
            core profile (not only inside the Compare tool). Same window._pdxFunding
            lookup and 🌱/⚖️/🏦 language as Compare, with a calm "Not on file"
            state and one-tap paths to the filings and into a side-by-side. -->
-      ${(typeof window._pdxFundingSection === 'function') ? window._pdxFundingSection(id, p) : ''}
+      <!--PDXSP:moneyglance-->
+      <!-- Money at a glance rides right after the verdict (its own stage); the full
+           Money & Funding section below keeps its Full breakdown. One node, one id. -->
+      ${(window.PDXMoneyGlance && typeof window.PDXMoneyGlance.blockMount === 'function')
+        ? (function(){ try { return window.PDXMoneyGlance.blockMount(id, p) || ''; } catch(e){ return ''; } })()
+        : ''}
+      <!--PDXSP:money-->
+      ${(typeof window._pdxFundingSection === 'function') ? window._pdxFundingSection(id, p, { glance: false }) : ''}
 
       <!--PDXSP:you-->
       <!-- Personalized Alignment Score — a first-class "Your Match" read on every
@@ -6768,6 +6780,7 @@
            own sourced record. Both open surfaces that are populated from real data
            and cite it. The overlay's code is left in place and simply unreferenced
            from the profile, so nothing else that may hold a link to it breaks. -->
+      <!--PDXSP:dw:behind-->
       <div class="modal-section" id="pdxsec-verify">
         <button type="button" class="pdx-howchecked"
           onclick="if(window.PDXConsistency&&window.PDXConsistency.openMethodology){window.PDXConsistency.openMethodology(null,'${String(id || '').replace(/[^a-zA-Z0-9_-]/g, '')}');}else{var _m=document.getElementById('methodology');if(_m){if(typeof closeModal==='function')closeModal();_m.scrollIntoView({behavior:'smooth',block:'start'});}}">
@@ -6787,6 +6800,7 @@
           })()} — each one linked in the section it appears in. This opens the scoring methodology: what is counted, how the tiers are weighted, and what is deliberately left out.</p>
       </div>
 
+      <!--PDXSP:record-->
       <!-- ══ WEALTH OVER TIME IS GONE, AND SO IS THE TABLE IT DREW FROM ══════
            WHAT STOOD HERE. A 📈 "Wealth Over Time (Public Disclosures)" panel
            with a Chart.js line for ten hand-picked people: series like
@@ -7163,6 +7177,7 @@
            page), no cap on the tail. Documentation status only: nothing in it is a
            grade, a percentage, or a claim about the person. Renders '' when there
            is nothing honest to name. -->
+      <!--PDXSP:dw:behind-->
       ${(window.PDXGaps && typeof window.PDXGaps.sectionHtml === 'function')
         ? (function(){ try { return window.PDXGaps.sectionHtml(id, p); } catch(e){ return ''; } })()
         : ''}
@@ -7171,8 +7186,8 @@
       <!-- Extra sections (alerts, info boxes) -->
       ${extraSections}
 
-      <!--PDXSP:receipts-->
-      <!-- In the Spotlight — Current Events & Controversies -->
+      <!--PDXSP:tension-->
+      <!-- In the Spotlight — Current Events & Controversies (rides next to Flashpoints) -->
       ${(function(){
         const spotlightData = (window.SPOTLIGHT_DATA = window.SPOTLIGHT_DATA || {});
         // ── In the Spotlight — politician-specific, accountability-linked ──────
@@ -7706,6 +7721,15 @@
           // string is a count of what is actually inside, so a drawer never
           // promises more than it holds.
           drawers: [
+            // BEHIND THE FILE — how the profile was checked, what the record can't
+            // test yet, and what is on file but held out of the number. Our own
+            // homework on the file rather than the person's record, so it rides at
+            // the foot of the page behind one closed control. Not deferred: the
+            // gaps list and its #pdxsec-gaps anchor stay in the DOM, and
+            // _pdxNavJump opens this drawer before scrolling to either id.
+            { id: 'behind', stage: 'behind', ico: '🗂️', title: 'Behind the file',
+              meta: 'How this was checked · what the record can’t test yet · what is held out of the number',
+              sub: 'Our own notes on this file — how it was checked and where our documentation stops. Nothing here counts for or against the person.' },
             { id: 'positions', stage: 'drawers', ico: '📋', title: 'Every documented position',
               // Deferred: _renderIssueStances emits the largest single block on a
               // deeply-documented profile — every position with its own evidence

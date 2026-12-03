@@ -10,7 +10,7 @@
 //
 // The fold put the argument on top and everything else under two closed
 // controls: "Issues in this score" (deferred — it is four fifths of the
-// section's markup) and "How this score is built" (inline — gaps.js hydrates
+// section's markup) and "How we scored this" (inline — gaps.js hydrates
 // its lead rows and its feed rows are jump targets). What this file pins:
 //
 //   · THE ORDER SURVIVES applyLids. Figure, metric line, scope, tally, shape,
@@ -271,9 +271,15 @@ const ARGUMENT = [
   ["pdxwa-verdict", "the one-line verdict"],
   ["pdxwa-tally", "the formal tally"],
   ["pdxwa-means", "the short “what this measures” line"],
-  ["pdxwa-comp-bar", "the shape graph"],
-  ["pdxwa-shapenote", "the note that reads the shape"],
 ];
+// Profile trim part 1: the shape graph and the note that reads it moved INSIDE the
+// closed 'How we scored this' lid (after it opens), so the open argument is the
+// figure, the verdict, the tally and the measures line.
+for (const [cls, what] of [["pdxwa-comp-bar", "the shape graph"], ["pdxwa-shapenote", "the note that reads the shape"]]) {
+  const p = at('class="' + cls);
+  must(p !== -1, `${what} (.${cls}) is gone from the rendered section`);
+  ok(p > HOW_AT, `fold: ${what} is not inside the closed 'How we scored this' lid`);
+}
 let prev = -1, prevName = "the start of the section";
 for (const [cls, what] of ARGUMENT) {
   const p = at('class="' + cls);
@@ -292,7 +298,7 @@ for (const [cls, what] of [["pdxwa-basis", "the basis table"], ["pdxwa-rows", "t
                            ["pdxwa-feeds", "the feed list"], ["pdxwa-method", "the method prose"]]) {
   const p = at('class="' + cls);
   must(p !== -1, `${what} (.${cls}) no longer renders at all — it was meant to be folded, not deleted`);
-  ok(p > HOW_AT, `fold: ${what} is still in the default path — it sits outside "How this score is built"`);
+  ok(p > HOW_AT, `fold: ${what} is still in the default path — it sits outside "How we scored this"`);
 }
 // …and the apparatus keeps its own internal order inside the one lid.
 ok(at('class="pdxwa-basis') < at('class="pdxwa-feeds'),
@@ -335,7 +341,7 @@ has(idxLabel, "All Issues by Topic",
   "    between a demoted index and a second, competing browse-all surface");
 ok(/\d+ issues? by result/.test(idxLabel),
   `labels: the index lid does not carry its own count, so the shape is hidden behind the tap (${JSON.stringify(idxLabel)})`);
-has(howLabel, "How this score is built", "labels: the apparatus lid is not named for what it holds");
+has(howLabel, "How we scored this", "labels: the apparatus lid is not named for what it holds");
 ok(/basis/.test(howLabel) && /method/.test(howLabel) && /sources/.test(howLabel),
   `labels: the apparatus lid does not list the three things it folded (${JSON.stringify(howLabel)})`);
 ok(/\d+ of \d+ tested/.test(howLabel),
@@ -468,7 +474,7 @@ const THIN_FOLDED = SP.applyLids(String(THIN_HL || ""));
 eq((String(THIN_HL || "").match(/<!--PDXSP:lid /g) || []).length, 0,
   "thin: a profile with nothing on file still declares a lid — an empty fold reads as withheld working");
 hasnt(THIN_FOLDED, "pdxsp-lid-btn", "thin: a lid button minted over an empty record");
-hasnt(THIN_FOLDED, "How this score is built", "thin: the apparatus lid offered on a record with no basis to show");
+hasnt(THIN_FOLDED, "How we scored this", "thin: the apparatus lid offered on a record with no basis to show");
 hasnt(THIN_FOLDED, "Issues in this score", "thin: the index lid offered on a record with no issues in it");
 
 // ── Report ──────────────────────────────────────────────────────────────────
