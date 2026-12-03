@@ -12801,6 +12801,32 @@
 //   entry above (me-desk.js, me-desk.css), re-numbered so the shell moves once
 //   more on top of the mandate bills release.
 //   MIGRATION COST: none.
+// v634 - TALK HUB ON /voice. The precached '/' (index.html) and /app.css change:
+//   the menu's two Community tiles (Community Exchange, Open Discussion) become
+//   one Talk door to /voice plus a small "Submit evidence lead" link to
+//   /voice?room=leads, in the drawer, the desktop dropdown and the homepage
+//   grid. /voice gains a tab strip (My District, USA Voice, Open Forum,
+//   Evidence Leads, Proposals) and a lazily loaded /talk-hub.js that mounts each
+//   room's existing module the first time its tab opens; /usa's board rules
+//   moved from usa.html's <style> to /usa-voice.css, which both documents link;
+//   community-link.js now sends the six community callers to the hub's tabs.
+//   No new route, function, gate or migration, and no location key moved: the
+//   saved location is read by the same resolver it always was. /usa and
+//   /community still serve their boards as pages. The precache list, the
+//   runtime rules and the fingerprinting are unchanged.
+//   NOTE: the roster PR may also want v634; take the next free number if it
+//   lands first.
+//   MIGRATION COST: none.
+// v635 - roster-missing-states: 889 sitting state legislators for Arkansas,
+//   Delaware, Hawaii, North Dakota, New Mexico, Oklahoma, West Virginia and Wyoming
+//   (identity rows in cmp-data.js, seat rows in roster-seats/<state>.js, nine
+//   same-name alias lines in profile-alias.js, and the seat-position tables for North
+//   Dakota's House and West Virginia's Senate in voter-hub-location.js). Precached
+//   shell assets, so the shell moves once. The precache list, the runtime rules and
+//   the fingerprinting are unchanged. No district boards, no member pages.
+//   NOTE: v634 is reserved for the talk-hub branch, so this one takes v635; if another
+//   branch lands first, take the next free number.
+//   MIGRATION COST: none.
 // v634 - TALK HUB (in flight on talk-hub). Reserved so this branch does not
 //   collide with it.
 // v635 - ROSTER MISSING STATES (in flight on roster-missing-states). Reserved

@@ -4109,8 +4109,8 @@ window.PDXLazy = (function () {
             </button>
             <div class="pdx-navmenu__panel" role="menu" aria-label="Community menu">
               <div class="pdx-navmenu__hd">Community</div>
-              <a href="/community" role="menuitem" class="pdx-navmenu__item pdx-navmenu__item--primary"><span class="pdx-navmenu__ico" aria-hidden="true">🧭</span><span class="pdx-navmenu__lb">Community Exchange</span></a>
-              <a href="/community#open-forum" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">💬</span><span class="pdx-navmenu__lb">Open Discussion</span></a>
+              <a href="/voice" role="menuitem" class="pdx-navmenu__item pdx-navmenu__item--primary" data-pdx-talk-door="1" title="Talk — District Voice, USA Voice, the Open Forum, Evidence Leads and Proposals in one place"><span class="pdx-navmenu__ico" aria-hidden="true">💬</span><span class="pdx-navmenu__lb">Talk</span></a>
+              <a href="/voice?room=leads" role="menuitem" class="pdx-navmenu__item" data-pdx-talk-lead="1"><span class="pdx-navmenu__ico" aria-hidden="true">🔎</span><span class="pdx-navmenu__lb">Submit evidence lead</span></a>
               <a href="/library#voter-academy" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🎓</span><span class="pdx-navmenu__lb">Education</span></a>
               <a href="/evidence#submit" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">✍️</span><span class="pdx-navmenu__lb">Submit a Receipt</span></a>
               <a href="/about#support-politidex" data-pdx-support role="menuitem" class="pdx-navmenu__item pdx-navmenu__item--donate" title="Support PolitiDex — help keep the receipts free"><span class="pdx-navmenu__ico" aria-hidden="true">💛</span><span class="pdx-navmenu__lb">Donate</span></a>
@@ -4790,13 +4790,13 @@ window.PDXLazy = (function () {
         <a href="/library" title="The central searchable archive of everything PolitiDex tracks" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📚 Digital Library</a>
       </div>
       </div>
-      <!-- ── COMMUNITY ──────────────────────────────────────────────────── -->
+      <!-- ── COMMUNITY · one door: Talk (/voice), plus a lead link ──────── -->
       <div class="mnav-section mnav-section--community">
       <div class="mnav-group-label">Community</div>
-      <div class="mnav-grid">
-        <a href="/community" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🤝 Community Exchange</a>
-        <a href="/community#open-forum" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">💬 Open Discussion</a>
-      </div>
+      <a href="/voice" data-pdx-talk-door="1" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-lead mnav-lead--talk flex border-b border-white/5 transition-colors"><span class="mnav-lead-title">💬 Talk</span>
+        <span class="mnav-lead-sub">Your district, USA Voice, the open forum, evidence leads and proposals &mdash; one place to talk to each other.</span>
+      </a>
+      <a href="/voice?room=leads" data-pdx-talk-lead="1" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-sublink">🔎 Submit evidence lead</a>
       </div>
       <!-- Submit is a single destination (evidence locker intake). It stays
            its own small group so it is not lost under Community. -->
@@ -5583,7 +5583,7 @@ window.PDXLazy = (function () {
         <a class="pdxdest" href="/mandate" style="--pdxdest-c:#c084fc;"><span class="pdxdest-ico" aria-hidden="true">✊</span><span class="pdxdest-lb">Mandate</span><span class="pdxdest-sub">Reforms the public put forward, and the support behind each one</span></a>
         <a class="pdxdest" href="/money" style="--pdxdest-c:#c9992f;"><span class="pdxdest-ico" aria-hidden="true">💰</span><span class="pdxdest-lb">Follow the Money</span><span class="pdxdest-sub">Who funds them</span></a>
         <a class="pdxdest" href="/library" style="--pdxdest-c:#5eead4;"><span class="pdxdest-ico" aria-hidden="true">📚</span><span class="pdxdest-lb">Digital Library</span><span class="pdxdest-sub">The central searchable archive of everything PolitiDex tracks</span></a>
-        <a class="pdxdest" href="/community" style="--pdxdest-c:#fca5a5;"><span class="pdxdest-ico" aria-hidden="true">🧭</span><span class="pdxdest-lb">Community Exchange</span><span class="pdxdest-sub">Meet, learn and give back</span></a>
+        <a class="pdxdest" href="/voice" data-pdx-talk-door="1" style="--pdxdest-c:#fca5a5;"><span class="pdxdest-ico" aria-hidden="true">💬</span><span class="pdxdest-lb">Talk</span><span class="pdxdest-sub">Every room in one place: district, USA, forum, leads</span></a>
         <a class="pdxdest" href="/me" style="--pdxdest-c:#e6c96a;"><span class="pdxdest-ico" aria-hidden="true">🗂️</span><span class="pdxdest-lb">PersonalDex</span><span class="pdxdest-sub">The receipts, issues and politicians you have saved</span></a>
       </div>
     </nav>
