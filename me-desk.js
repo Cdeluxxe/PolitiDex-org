@@ -1768,16 +1768,17 @@
           '<a class="pdxhv-door" href="' + esc(v.href) + '">Open District Voice</a></p>';
     }
 
-    // THE NATIONAL ROOM, ONE ROW FOR EVERY STANDING. USA Voice (/usa, usa.html,
-    // usa-voice.js) is the one board that is not a seat: reading is open to
-    // everyone and posting opens with a U.S. ID check the server runs. It is a
-    // fixed address, not a seat the location resolved, so it is printed outside
-    // the seat list (the seat rows are one per resolved seat and nothing else)
-    // and carries no gate of its own here. Placed before the gold door so the
-    // door stays the last control in the card.
+    // THE NATIONAL ROOM, ONE ROW FOR EVERY STANDING. USA Voice is the one board
+    // that is not a seat: reading is open to everyone and posting opens with a
+    // U.S. ID check the server runs. The Talk hub opens it at /voice?room=usa
+    // (/usa remains a page — the Didit check returns there). It is a fixed
+    // address, not a seat the location resolved, so it is printed outside the
+    // seat list (the seat rows are one per resolved seat and nothing else) and
+    // carries no gate of its own here. Placed before the gold door so the door
+    // stays the last control in the card.
     var allRow = '<ul class="me-voiceall" aria-label="The national room">' +
       '<li class="me-voiceall-row">' +
-        '<a class="me-link me-link--all" href="/usa">All Americans \u00b7 The American Room</a>' +
+        '<a class="me-link me-link--all" href="/voice?room=usa">All Americans \u00b7 The American Room</a>' +
         ' <span class="me-voicestate">USA Voice, one room for the whole country. Anyone can read it.</span>' +
       '</li></ul>';
     var doorAt = body.lastIndexOf('<p class="me-rline" style="margin:0.7rem 0 0;">');
