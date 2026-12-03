@@ -172,10 +172,10 @@ for (const w of WIDTHS) {
   // THE DOOR HAS TO SAY WHERE IT GOES. An avatar alone is a picture. The
   // desktop chip still names the room as "My Account". The mobile drawer was
   // slimmed in the nav regroup: the painter is avatar + name + Logout, and the
-  // labelled door sits next to it as the static "Your File" tool in index.html.
+  // labelled door sits under it as the static "MeDex" card in index.html.
   if (w.name === 'mobile drawer') {
-    ok(/Your File/i.test(HTML) && /id="mobileMenu"[\s\S]*Your File/.test(HTML),
-      `the ${w.name} no longer names the room — Your File sits next to the slim account row`);
+    ok(/MeDex/.test(HTML) && /id="mobileMenu"[\s\S]*MeDex/.test(HTML),
+      `the ${w.name} no longer names the room — MeDex sits under the slim account row`);
   } else {
     ok(/My Account/i.test(w.inMarkup),
       `the ${w.name} no longer names the room — an avatar with no label is not a door readers can find`);

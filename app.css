@@ -13866,6 +13866,8 @@
     #mobileMenu a.mnav-tile::before,
     #mobileMenu a.mnav-lead::before,
     #mobileMenu a.mnav-tool::before,
+    #mobileMenu a.mnav-medex::before,
+    #mobileMenu a.mnav-changed::before,
     #mobileMenu a.mnav-foot::before,
     #mobileMenu a.mnav-account-id::before,
     #mobileMenu a.mnav-account-id::after {
@@ -14010,6 +14012,175 @@
       background: rgba(255,255,255,0.06);
       color: #fff;
     }
+
+    /* MeDex — full-width voter ID card under the account row. Civic-blue
+       field, portrait window, and a CSS-only holographic sheen. The sheen
+       holds still when the reader has asked for less motion. */
+    #mobileMenu a.mnav-medex {
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      min-height: 84px;
+      margin: 0.15rem 0 0.35rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 0.85rem;
+      border: 1px solid rgba(168, 212, 255, 0.42);
+      background-color: #12203a;
+      background-image:
+        linear-gradient(125deg, rgba(255,255,255,0.08), transparent 36%),
+        linear-gradient(180deg, rgba(70, 130, 200, 0.28), rgba(14, 28, 56, 0.7));
+      color: #e8f2ff;
+      text-decoration: none;
+      text-transform: none;
+      letter-spacing: 0;
+      overflow: hidden;
+      box-shadow: 0 0 22px rgba(96,165,250,0.16), inset 0 1px 0 rgba(255,255,255,0.22);
+    }
+    #mobileMenu a.mnav-medex:hover,
+    #mobileMenu a.mnav-medex:focus-visible {
+      padding-left: 0.85rem;
+      border-color: rgba(196, 228, 255, 0.65);
+      background-image:
+        linear-gradient(125deg, rgba(255,255,255,0.12), transparent 36%),
+        linear-gradient(180deg, rgba(80, 150, 220, 0.36), rgba(16, 34, 68, 0.75));
+      color: #fff;
+    }
+    /* Holographic sheen: a soft iridescent band that drifts slowly. */
+    #mobileMenu a.mnav-medex::after {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -40%;
+      width: 70%;
+      height: 220%;
+      background: linear-gradient(115deg,
+        transparent 35%,
+        rgba(180, 230, 255, 0.08) 44%,
+        rgba(255, 255, 255, 0.28) 50%,
+        rgba(160, 200, 255, 0.14) 54%,
+        rgba(200, 160, 255, 0.08) 58%,
+        transparent 68%);
+      transform: rotate(18deg);
+      pointer-events: none;
+      animation: mnavMedexSheen 7s ease-in-out infinite;
+    }
+    @keyframes mnavMedexSheen {
+      0%   { transform: translateX(-30%) rotate(18deg); }
+      50%  { transform: translateX(160%) rotate(18deg); }
+      100% { transform: translateX(-30%) rotate(18deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #mobileMenu a.mnav-medex::after {
+        animation: none;
+        transform: translateX(40%) rotate(18deg);
+        opacity: 0.7;
+      }
+    }
+    #mobileMenu .mnav-medex-photo {
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+      width: 3.05rem;
+      height: 3.55rem;
+      border-radius: 0.4rem;
+      border: 1px solid rgba(210, 230, 255, 0.45);
+      background: rgba(16, 36, 72, 0.7);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #c5e2ff;
+    }
+    #mobileMenu .mnav-medex-person {
+      width: 1.55rem;
+      height: 1.75rem;
+      fill: currentColor;
+      opacity: 0.9;
+    }
+    #mobileMenu .mnav-medex-photo .mnav-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      border: 0;
+      font-size: 1.15rem;
+    }
+    #mobileMenu .mnav-medex-body {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.12rem;
+      text-align: left;
+    }
+    #mobileMenu a.mnav-medex,
+    #mobileMenu a.mnav-medex .mnav-medex-title,
+    #mobileMenu a.mnav-medex .mnav-medex-sub,
+    #mobileMenu a.mnav-medex .mnav-medex-body {
+      text-transform: none !important;
+    }
+    #mobileMenu .mnav-medex-title {
+      /* Barlow, not Cinzel: Cinzel's lowercase sits so close to its caps
+         that "MeDex" read as "MEDEX". The name has to stay mixed-case. */
+      font-family: 'Barlow', 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.22rem;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      font-variant: normal;
+      font-variant-caps: normal;
+      color: #f4fbff;
+      text-shadow: 0 0 12px rgba(160, 210, 255, 0.35);
+    }
+    #mobileMenu .mnav-medex-sub {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 500;
+      font-size: 0.72rem;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      color: #b9d4f0;
+    }
+    #mobileMenu a.mnav-medex .pdx-saved-count {
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+    #mobileMenu a.mnav-medex[data-mnav-medex="out"] .mnav-medex-title {
+      font-size: 0.98rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* What Changed — slim row under the MeDex card, not competing with it. */
+    #mobileMenu a.mnav-changed {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.4rem;
+      width: 100%;
+      min-height: 40px;
+      margin: 0 0 0.45rem;
+      padding: 0.3rem 0.7rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 0.55rem;
+      color: var(--pdx-mnav-ink);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      background: rgba(255,255,255,0.03);
+    }
+    #mobileMenu a.mnav-changed:hover,
+    #mobileMenu a.mnav-changed:focus-visible {
+      padding-left: 0.7rem;
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+    }
+
     #mobileMenu .mnav-grid,
     #mobileMenu .mnav-doors {
       display: grid;

@@ -743,6 +743,33 @@
     }
 
     var _navAuthSig = null;
+    var _MEDEX_PERSON = '<svg class="mnav-medex-person" viewBox="0 0 32 36" aria-hidden="true"><circle cx="16" cy="12" r="7"/><path d="M5 34c0-8 5-13 11-13s11 5 11 13"/></svg>';
+    // The MeDex card lives in the static drawer, not in the account slot.
+    // updateNavAuth only swaps the portrait and the invite/title; the href
+    // stays /me in every state, matching the old "Your File" tool.
+    function _paintMenuMedex(st, user, last) {
+      var card = document.getElementById('mnav-medex');
+      if (!card) return;
+      var photo = card.querySelector('.mnav-medex-photo');
+      var title = card.querySelector('.mnav-medex-title');
+      var face = _MEDEX_PERSON;
+      var label = 'MeDex';
+      var mode = 'unknown';
+      if (st === 'in' && user) {
+        var displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'Member');
+        face = _navAvatarHtml(user.photoURL, displayName, false, true);
+        mode = 'in';
+      } else if (st === 'unknown' && last) {
+        face = _navAvatarHtml(last.photoURL, last.label, true, true);
+        mode = 'unknown';
+      } else if (st === 'out') {
+        label = 'Start your MeDex';
+        mode = 'out';
+      }
+      if (photo) photo.innerHTML = face;
+      if (title) title.textContent = label;
+      card.setAttribute('data-mnav-medex', mode);
+    }
     function updateNavAuth(user, state) {
       const desktop = document.getElementById('nav-auth-desktop');
       const mobile = document.getElementById('nav-auth-mobile');
@@ -864,6 +891,7 @@
           `;
         }
       }
+      _paintMenuMedex(st, user, last);
     }
 
     // ── THE ACCOUNT PULL, AND WHAT AN OPEN MENU IS ALLOWED TO COST ───────────

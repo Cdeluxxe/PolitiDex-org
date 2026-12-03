@@ -12730,11 +12730,14 @@
 //   give each menu group its own accent, header icon and subject flourish
 //   (ballot, parchment, cash, chalkboard, sunburst), move Sunlight
 //   Governance to a featured card after Start Here, and fix the account
-//   avatar, the "Two Doors" heading and the odd-tile gap. Both are
-//   precached shell assets, so the shell moves once. The precache list,
-//   the runtime rules and the fingerprinting are unchanged.
+//   avatar, the "Two Doors" heading and the odd-tile gap. The drawer also
+//   replaces the "Your File" tool with a full-width MeDex ID card (same
+//   /me href) and a slim What Changed row. Both are precached shell
+//   assets, so the shell moves once. The precache list, the runtime
+//   rules and the fingerprinting are unchanged.
 //   NOTE: profile-trim-part1 may also bump CACHE_VERSION; take the next
-//   free number if this and that branch land together.
+//   free number if this and that branch land together. This PR already
+//   carries v626, so the MeDex addition stays on that number.
 //   MIGRATION COST: none.
 const CACHE_VERSION = 'v626';
 const SHELL_PREFIX = 'politidex-shell-';
