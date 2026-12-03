@@ -6296,7 +6296,14 @@
            core profile (not only inside the Compare tool). Same window._pdxFunding
            lookup and 🌱/⚖️/🏦 language as Compare, with a calm "Not on file"
            state and one-tap paths to the filings and into a side-by-side. -->
-      ${(typeof window._pdxFundingSection === 'function') ? window._pdxFundingSection(id, p) : ''}
+      <!--PDXSP:moneyglance-->
+      <!-- Money at a glance rides right after the verdict (its own stage); the full
+           Money & Funding section below keeps its Full breakdown. One node, one id. -->
+      ${(window.PDXMoneyGlance && typeof window.PDXMoneyGlance.blockMount === 'function')
+        ? (function(){ try { return window.PDXMoneyGlance.blockMount(id, p) || ''; } catch(e){ return ''; } })()
+        : ''}
+      <!--PDXSP:money-->
+      ${(typeof window._pdxFundingSection === 'function') ? window._pdxFundingSection(id, p, { glance: false }) : ''}
 
       <!--PDXSP:you-->
       <!-- Personalized Alignment Score — a first-class "Your Match" read on every
@@ -7174,8 +7181,8 @@
       <!-- Extra sections (alerts, info boxes) -->
       ${extraSections}
 
-      <!--PDXSP:receipts-->
-      <!-- In the Spotlight — Current Events & Controversies -->
+      <!--PDXSP:tension-->
+      <!-- In the Spotlight — Current Events & Controversies (rides next to Flashpoints) -->
       ${(function(){
         const spotlightData = (window.SPOTLIGHT_DATA = window.SPOTLIGHT_DATA || {});
         // ── In the Spotlight — politician-specific, accountability-linked ──────

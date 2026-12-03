@@ -212,7 +212,7 @@
 
   // ── placement ────────────────────────────────────────────────────────────
   // The stages after `record` in the spine (receipts now sits ABOVE record).
-  var LATER = ['behind', 'signature', 'tension', 'money', 'you', 'drawers'];
+  var LATER = ['money', 'tension', 'behind', 'signature', 'you', 'drawers'];
   function placeWrap(body, host) {
     var stage = body.querySelector('.pdxsp-stage-record');
     if (stage) {

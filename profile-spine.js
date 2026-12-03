@@ -174,13 +174,14 @@
     { key: 'brief',     label: 'The short version',   ask: 'What should I look at first?' },
     { key: 'standout',  label: 'The record',          ask: 'What does their record point to?' },
     { key: 'verdict',   label: 'Word vs Action',      ask: 'Do they stand by what they said?' },
+    { key: 'moneyglance', label: 'Money at a glance', ask: 'Who funds them, in a few lines?' },
     { key: 'explore',   label: 'Explore by topic',    ask: 'Where do they land, issue by issue?' },
     { key: 'receipts',  label: 'Evidence',            ask: 'Where are the receipts?' },
     { key: 'record',    label: 'Official record',     ask: 'What did they actually do?' },
+    { key: 'money',     label: 'Money',               ask: 'Who funds them, and who does the record touch?' },
+    { key: 'tension',   label: 'Spotlight and flashpoints', ask: 'Where is the heat?' },
     { key: 'behind',    label: 'Behind the file',     ask: 'How was this file checked, and where does it stop?' },
     { key: 'signature', label: 'Stances & connections', ask: 'What do they stand for?' },
-    { key: 'tension',   label: 'Flashpoints',         ask: 'Where is the heat?' },
-    { key: 'money',     label: 'Money',               ask: 'Who funds them, and who does the record touch?' },
     { key: 'you',       label: 'You and them',        ask: 'How does this map to my own positions?' },
     { key: 'drawers',   label: 'The full record',     ask: 'Show me everything.' }
   ];
@@ -188,7 +189,7 @@
   // Stages whose contents are pure navigation/identity chrome get no visible
   // rail — a heading over the hero would be noise. The rest get one, because the
   // rail is what makes the sequence legible while scrolling on a phone.
-  var SILENT = { identity: 1, brief: 1, behind: 1 };
+  var SILENT = { identity: 1, brief: 1, behind: 1, moneyglance: 1 };
 
   function stageMeta(key) {
     for (var i = 0; i < STAGES.length; i++) if (STAGES[i].key === key) return STAGES[i];

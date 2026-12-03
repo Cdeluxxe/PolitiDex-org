@@ -1505,8 +1505,10 @@
         + '</details>';
     }
 
-    window._pdxFundingSection = function (pid, p) {
+    window._pdxFundingSection = function (pid, p, opts) {
       p = p || {};
+      // opts.glance === false: the caller mounts Money at a glance elsewhere (one node, one id).
+      var _glance = (opts && opts.glance === false) ? function () { return ''; } : _pdxGlance;
       var first = p.name ? String(p.name).split(' ')[0] : 'this official';
       var f = window._pdxFunding(pid);
       var head = '<span id="pdxsec-funding" class="pdx-nav-anchor" aria-hidden="true"></span>'
@@ -1536,7 +1538,7 @@
           ? window.PDXFinanceLane.coverageHtml() : '';
         return head
           + '<p class="modal-section-sub">Who bankrolls ' + _pdxFEsc(first) + ' — from public disclosure filings. This is a coverage statement, not a finding.</p>'
-          + _pdxGlance(pid, p)
+          + _glance(pid, p)
           + _pdxFullBreakdown(''
           + '<div class="pdx-money-block" data-pdx-money-block="filings">'
           +   '<h4 class="pdx-money-block-h">Campaign filings</h4>'
@@ -1601,7 +1603,7 @@
 
       return head
         + '<p class="modal-section-sub">Who bankrolls ' + _pdxFEsc(first) + ' — from public FEC / OpenSecrets filings. Donations are legal and don\'t imply corruption; this is about <em>who has financial access</em>.</p>'
-        + _pdxGlance(pid, p)
+        + _glance(pid, p)
         + _pdxFullBreakdown(''
         + '<div class="pdx-money-block" data-pdx-money-block="filings">'
         +   '<h4 class="pdx-money-block-h">Campaign filings</h4>'

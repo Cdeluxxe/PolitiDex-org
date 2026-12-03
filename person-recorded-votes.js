@@ -146,7 +146,7 @@
   }
 
   // The stages after `record` in the spine (receipts now sits ABOVE record).
-  var LATER = ['behind', 'signature', 'tension', 'money', 'you', 'drawers'];
+  var LATER = ['money', 'tension', 'behind', 'signature', 'you', 'drawers'];
   function mount(pid) {
     var body = document.getElementById('modal-body') || document;
     var host = body.querySelector('#' + TARGET);
