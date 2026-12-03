@@ -1604,9 +1604,17 @@
     if (opts.section && fn(window._pdxNavJump)) {
       // The file must be in the DOM before anything can scroll inside it. Same
       // deferral receipt-cards.js and hero-showcase.js already used.
-      setTimeout(function () {
+      // A cold arrival can reach this before the sections have mounted (and a
+      // section may sit inside a closed drawer, which _pdxNavJump opens), so the
+      // jump is retried a few times until its target exists.
+      var _tries = 0;
+      var _jumpToSection = function () {
+        var present = false;
+        try { present = !!document.getElementById(opts.section) || !!(window._pdxRevealTarget && window._pdxRevealTarget(opts.section)); } catch (e) {}
+        if (!present && _tries++ < 8) { setTimeout(_jumpToSection, 500); return; }
         try { window._pdxNavJump(opts.section); } catch (e) {}
-      }, 250);
+      };
+      setTimeout(_jumpToSection, 250);
     }
     // Already this person's file, and an issue was named: the card is a layer on
     // a document that is already here, so it opens in place and pushes its own

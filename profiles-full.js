@@ -3545,19 +3545,24 @@
     function stop() { cancelled = true; }
     var evs = ['wheel', 'touchstart', 'keydown', 'mousedown'];
     evs.forEach(function (n) { try { body.addEventListener(n, stop, { passive: true, once: true }); } catch (e) {} });
-    function fix(last) {
+    function fix(last, instant) {
       if (cancelled || !el.isConnected) return;
       var navH = window._pdxNavStickyH();
       var off = el.getBoundingClientRect().top - body.getBoundingClientRect().top - navH - 12;
       if (Math.abs(off) > 24) {
         var top = Math.max(0, body.scrollTop + off);
-        try { body.scrollTo({ top: top, behavior: last ? 'auto' : 'smooth' }); }
+        try { body.scrollTo({ top: top, behavior: (last || instant) ? 'auto' : 'smooth' }); }
         catch (e) { body.scrollTop = top; }
       }
       if (last) evs.forEach(function (n) { try { body.removeEventListener(n, stop); } catch (e) {} });
     }
+    // A long jump through lazily-sized sections keeps growing the page for a couple of
+    // seconds (placeholders become real heights as the scroll passes them), so the
+    // landing is re-checked a few more times instead of once at 1.4s.
     _pdxSettleTimers.push(setTimeout(function () { fix(false); }, 700));
-    _pdxSettleTimers.push(setTimeout(function () { fix(true); }, 1400));
+    _pdxSettleTimers.push(setTimeout(function () { fix(false, true); }, 1400));
+    _pdxSettleTimers.push(setTimeout(function () { fix(false, true); }, 2200));
+    _pdxSettleTimers.push(setTimeout(function () { fix(true); }, 3200));
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
