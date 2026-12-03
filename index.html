@@ -4118,10 +4118,10 @@ window.PDXLazy = (function () {
           </div>
         </div>
 
-        <!-- What Changed bell — jumps to the personal digest; badge shows the
-             count of unseen updates (painted by the What Changed module). Visible
-             on every breakpoint, pinned before the account slot. -->
-        <button id="wc-bell" type="button" onclick="window._pdxOpenWhatsChanged&&window._pdxOpenWhatsChanged()" title="What Changed — updates on the people & issues you follow" aria-label="What Changed" class="relative flex items-center justify-center flex-shrink-0 rounded-lg transition-all hover:scale-110" style="width:34px;height:34px;color:#cfe0f5;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.10);">
+        <!-- What Changed bell — opens the digest as a sheet (not a scroll jump).
+             The badge is the count of updates since this device last looked;
+             a first visit starts at zero rather than the whole backlog. -->
+        <button id="wc-bell" type="button" onclick="window._pdxOpenWhatsChanged&&window._pdxOpenWhatsChanged()" title="What Changed — updates on the people & issues you follow" aria-label="What Changed" class="relative flex items-center justify-center flex-shrink-0 rounded-lg transition-all hover:scale-110" style="width:34px;height:34px;overflow:visible;color:#cfe0f5;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.10);">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>
           <span id="wc-bell-badge" class="wc-badge" style="display:none;">0</span>
         </button>
@@ -4668,7 +4668,7 @@ window.PDXLazy = (function () {
       <!-- Account / sign-in — pinned to the top. The #nav-auth-mobile slot is
            populated by updateNavAuth(); the markup below is the 'unknown' state,
            for the same reason the bar's slot carries it — see the note there.
-           MeDex is the full-width voter-ID card under the account row; What
+           PersonalDex is the full-width voter-ID card under the account row; What
            Changed sits as a slim row under the card. The search field stays
            in the chrome above this drawer. -->
       <div class="mnav-topline">
@@ -4679,25 +4679,25 @@ window.PDXLazy = (function () {
           </div>
         </div>
       </div>
-      <!-- MeDex — the labelled door onto /me. Same href as the old "Your File"
+      <!-- PersonalDex — the labelled door onto /me. Same href as the old "Your File"
            tool. The subtitle is a tight cut of the existing /me link title in
            compare-hub.js and shell-account-chip.js (and of me.html's
            description): positions, starred issues, ballot picks, saved
            evidence. The static markup is the named card; updateNavAuth swaps
            in the reader's portrait when they are signed in, and the
-           "Start your MeDex" invite when they are signed out. The card stays
+           "Start your PersonalDex" invite when they are signed out. The card stays
            visible signed-out, as the Your File tool did, and still goes to /me. -->
       <a href="/me" id="mnav-medex" title="Your positions, your starred issues, your ballot picks and your saved evidence" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-medex" data-mnav-medex="unknown">
         <span class="mnav-medex-photo" aria-hidden="true">
           <svg class="mnav-medex-person" viewBox="0 0 32 36" aria-hidden="true"><circle cx="16" cy="12" r="7"/><path d="M5 34c0-8 5-13 11-13s11 5 11 13"/></svg>
         </span>
         <span class="mnav-medex-body">
-          <span class="mnav-medex-title">MeDex</span>
+          <span class="mnav-medex-title">PersonalDex</span>
           <span class="mnav-medex-sub">Your positions, starred issues, ballot picks and saved evidence.</span>
         </span>
         <span class="pdx-saved-count" style="display:none;min-width:1.1rem;height:1.1rem;padding:0 0.32rem;border-radius:9999px;background:#f5c842;color:#0a0f1e;font-size:0.66rem;line-height:1.1rem;text-align:center;font-weight:800;"></span>
       </a>
-      <a href="#whats-changed" onclick="document.getElementById('mobileMenu').classList.add('hidden');window._pdxOpenWhatsChanged&&window._pdxOpenWhatsChanged()" class="mnav-changed">🔔 What Changed<span id="wc-bell-badge-m" class="wc-badge" style="position:static;display:none;margin-left:6px;box-shadow:none;"></span></a>
+      <a href="#whats-changed" onclick="event.preventDefault();document.getElementById('mobileMenu').classList.add('hidden');window._pdxOpenWhatsChanged&&window._pdxOpenWhatsChanged()" class="mnav-changed">🔔 What Changed<span id="wc-bell-badge-m" class="wc-badge" style="position:static;display:none;margin-left:6px;box-shadow:none;"></span></a>
       <!-- ── PRIMARY · the same hierarchy the bar shows ────────────────────
            One primary group of exactly three destinations — front step, Door 1,
            Door 2, in that order — laid as three tiles side by side so a phone
@@ -5584,7 +5584,7 @@ window.PDXLazy = (function () {
         <a class="pdxdest" href="/money" style="--pdxdest-c:#c9992f;"><span class="pdxdest-ico" aria-hidden="true">💰</span><span class="pdxdest-lb">Follow the Money</span><span class="pdxdest-sub">Who funds them</span></a>
         <a class="pdxdest" href="/library" style="--pdxdest-c:#5eead4;"><span class="pdxdest-ico" aria-hidden="true">📚</span><span class="pdxdest-lb">Digital Library</span><span class="pdxdest-sub">The central searchable archive of everything PolitiDex tracks</span></a>
         <a class="pdxdest" href="/community" style="--pdxdest-c:#fca5a5;"><span class="pdxdest-ico" aria-hidden="true">🧭</span><span class="pdxdest-lb">Community Exchange</span><span class="pdxdest-sub">Meet, learn and give back</span></a>
-        <a class="pdxdest" href="/me" style="--pdxdest-c:#e6c96a;"><span class="pdxdest-ico" aria-hidden="true">🗂️</span><span class="pdxdest-lb">Your File</span><span class="pdxdest-sub">The receipts, issues and politicians you have saved</span></a>
+        <a class="pdxdest" href="/me" style="--pdxdest-c:#e6c96a;"><span class="pdxdest-ico" aria-hidden="true">🗂️</span><span class="pdxdest-lb">PersonalDex</span><span class="pdxdest-sub">The receipts, issues and politicians you have saved</span></a>
       </div>
     </nav>
     </div>
@@ -6469,8 +6469,11 @@ window.PDXLazy = (function () {
           }
         };
   </script>
-      <section id="whats-changed" hidden class="mb-14 md:mb-16 animate-on-scroll" aria-label="What Changed — updates on the politicians and issues you follow">
-        <div id="whats-changed-panel" class="wc-panel"></div>
+      <section id="whats-changed" class="wc-overlay" aria-label="What Changed — updates on the politicians and issues you follow" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="wc-sheet">
+          <button type="button" class="wc-overlay-x" data-wc="close-panel" aria-label="Close What Changed">✕</button>
+          <div id="whats-changed-panel" class="wc-panel"></div>
+        </div>
       </section>
       <style id="wc-styles">
         .wc-shell{position:relative;background:linear-gradient(158deg,rgba(20,29,54,0.94),rgba(11,17,33,0.97));border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,0.38)}
@@ -6520,7 +6523,18 @@ window.PDXLazy = (function () {
         .wc-empty-d{font-size:0.86rem;color:#93a6c6;max-width:44ch;margin:0 auto}
         .wc-note{margin-top:16px;font-size:0.74rem;color:#7f93b3;line-height:1.5;border-top:1px solid rgba(255,255,255,0.06);padding-top:12px}
         .wc-note a,.wc-note button{color:#bcd0ee;text-decoration:underline;background:none;border:none;padding:0;cursor:pointer;font:inherit}
-        .wc-badge{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:9999px;background:#e2564d;color:#fff;font-size:0.6rem;font-weight:800;line-height:17px;text-align:center;box-shadow:0 0 0 2px rgba(11,17,33,0.9)}
+        .wc-badge{position:absolute;top:-6px;right:-8px;min-width:1.2rem;height:1.2rem;padding:0 0.32rem;border-radius:9999px;background:#e2564d;color:#fff;font-size:0.62rem;font-weight:800;line-height:1.2rem;text-align:center;box-shadow:0 0 0 2px rgba(11,17,33,0.9);white-space:nowrap;overflow:visible;box-sizing:border-box;z-index:2;font-variant-numeric:tabular-nums;pointer-events:none}
+        /* The digest lives in a sheet, not in the homepage flow. The homepage
+           slim hid this section; the bell still scrolled to it, which landed
+           on a blank jump. Opening it now lifts this existing panel as a
+           overlay — no new route. */
+        #whats-changed.wc-overlay{position:fixed;inset:0;z-index:120;display:none;align-items:flex-end;justify-content:center;background:rgba(4,8,18,0.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);margin:0;padding:0;border:0}
+        #whats-changed.wc-overlay.wc-open{display:flex}
+        #whats-changed .wc-sheet{position:relative;width:100%;max-width:640px;max-height:min(92vh,840px);overflow:auto;margin:0 auto;padding:12px 12px calc(20px + env(safe-area-inset-bottom,0px));}
+        #whats-changed .wc-overlay-x{position:sticky;top:0;z-index:2;float:right;margin:0 0 8px 8px;width:36px;height:36px;border:0;border-radius:10px;background:rgba(255,255,255,0.1);color:#e8f0ff;font-size:18px;cursor:pointer;line-height:36px;text-align:center}
+        #whats-changed .wc-overlay-x:hover{background:rgba(255,255,255,0.16)}
+        @media(min-width:768px){#whats-changed.wc-overlay{align-items:center;padding:24px}#whats-changed .wc-sheet{max-height:90vh}}
+        #wc-bell{overflow:visible}
         /* settings modal */
         .wc-modal{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;background:rgba(4,8,18,0.72);backdrop-filter:blur(3px);padding:16px}
         .wc-modal-card{max-width:460px;width:100%;background:linear-gradient(160deg,#141d36,#0d1425);border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:22px 22px 18px;max-height:90vh;overflow:auto;box-shadow:0 24px 70px rgba(0,0,0,0.55)}
@@ -6569,7 +6583,7 @@ window.PDXLazy = (function () {
         var _prefs = null;       // effective prefs (server when signed in, else local)
         var _promiseChanges = []; // client-detected [{pid,title,to}]
         var _teamChanges = [];    // client-detected [pid,...]
-        var _loading = false, _loaded = false;
+        var _loading = false, _loaded = false, _open = false;
 
         function panel() { return document.getElementById(PANEL_ID); }
         function esc(s) {
@@ -6658,7 +6672,13 @@ window.PDXLazy = (function () {
         function detectPromiseChanges(pids) {
           var cur = currentPromiseMap(pids);
           var base = readJSON(PROMISE_SNAP_KEY, null);
-          if (base === null || typeof base !== 'object') { writeJSON(PROMISE_SNAP_KEY, cur); return []; }
+          // Do not seed an empty snapshot on a first boot before interests have
+          // loaded — that would later paint every promise as "new" and inflate
+          // the bell. Wait until we have people, then baseline and return none.
+          if (base === null || typeof base !== 'object') {
+            if (pids.length) writeJSON(PROMISE_SNAP_KEY, cur);
+            return [];
+          }
           var out = [];
           for (var pid in cur) {
             if (!Object.prototype.hasOwnProperty.call(cur, pid)) continue;
@@ -6675,7 +6695,10 @@ window.PDXLazy = (function () {
         }
         function detectTeamChanges(pids) {
           var base = readJSON(TEAM_SNAP_KEY, null);
-          if (base === null || !Array.isArray(base)) { writeJSON(TEAM_SNAP_KEY, pids); return []; }
+          if (base === null || !Array.isArray(base)) {
+            if (pids.length) writeJSON(TEAM_SNAP_KEY, pids);
+            return [];
+          }
           var bset = {}; base.forEach(function (x) { bset[x] = 1; });
           return pids.filter(function (p) { return !bset[p]; });
         }
@@ -6690,17 +6713,43 @@ window.PDXLazy = (function () {
         function localPrefs() { var p = readJSON(LOCAL_PREFS_KEY, null); return (p && typeof p === 'object') ? Object.assign(defaultPrefs(), p) : defaultPrefs(); }
         function effectivePrefs() { return _prefs || (signedIn() ? defaultPrefs() : localPrefs()); }
 
+        // ── first-visit watermark ──────────────────────────────────────────
+        // "New since you last looked." A visitor with no last-seen record must
+        // not inherit the server's default 14-day backlog as unread — that is
+        // how a first-time phone ended up with a 99 badge for events they had
+        // never been shown. Seed last-seen to now (and ask the server to do
+        // the same when signed in). Existing keys are kept.
+        function localLastSeen() {
+          var ls = readJSON(LAST_SEEN_KEY, 0);
+          return (typeof ls === 'number' && ls > 0) ? ls : 0;
+        }
+        function seedLastSeenIfNeeded() {
+          if (localLastSeen()) return false;
+          if (signedIn() && _prefs && _prefs.lastSeenAt) {
+            var t = Date.parse(_prefs.lastSeenAt);
+            if (t && !isNaN(t)) { writeJSON(LAST_SEEN_KEY, t); return false; }
+          }
+          writeJSON(LAST_SEEN_KEY, Date.now());
+          if (signedIn()) api('/seen', { method: 'POST' }).catch(function () {});
+          return true;
+        }
+
         // ── fetch + refresh ────────────────────────────────────────────────
         function refresh() {
+          if (_open) return Promise.resolve();
           if (_loading) return Promise.resolve();
           _loading = true;
+          seedLastSeenIfNeeded();
           var pids = interestPids(), issues = interestIssues();
           _promiseChanges = detectPromiseChanges(pids);
           _teamChanges = detectTeamChanges(pids);
           var body = { politicianIds: pids, issueKeys: issues };
-          // Signed-out: send our local watermark so the server scopes to "since
-          // last seen". Signed-in: let the server use its stored watermark.
-          if (!signedIn()) { var ls = readJSON(LAST_SEEN_KEY, 0); if (ls) body.since = ls; }
+          // Always send a local watermark when we have one, including the
+          // first-visit "now" seed, so the server cannot fall back to its
+          // 14-day window. A signed-in returning reader with a server
+          // lastSeenAt and no local key is handled in seedLastSeenIfNeeded.
+          var ls = localLastSeen();
+          if (ls) body.since = ls;
           return api('', { method: 'POST', body: body }).then(function (r) { return r.ok ? r.json() : null; })
             .then(function (data) {
               if (data) { _digest = data.digest || null; if (data.prefs && signedIn()) _prefs = data.prefs; }
@@ -6730,8 +6779,9 @@ window.PDXLazy = (function () {
           }
           return { evidence: ev, community: co, promises: pr, team: tm, record: rc, total: ev + co + pr + tm + rc };
         }
+        var _badgeCleared = false; // opening the sheet marks it seen; keep items visible, badge at 0
         function updateBadge() {
-          var n = groupCounts().total;
+          var n = _badgeCleared ? 0 : groupCounts().total;
           ['wc-bell-badge', 'wc-bell-badge-m'].forEach(function (id) {
             var el = document.getElementById(id); if (!el) return;
             if (n > 0) { el.textContent = n > 99 ? '99+' : String(n); el.style.display = ''; }
@@ -7014,14 +7064,21 @@ window.PDXLazy = (function () {
         }
 
         // ── mark seen (advance both watermarks + client baselines) ─────────
-        function markSeen() {
+        // Opening the sheet marks it seen and clears the badge, but keeps the
+        // items on screen so the reader can actually read them. The "Mark all
+        // read" button still wipes the list.
+        function markSeen(opts) {
           var now = Date.now();
+          var keep = !!(opts && opts.keepVisible);
           writeJSON(LAST_SEEN_KEY, now);
           // Advance the client baselines so seen promise/team changes clear.
           writeJSON(PROMISE_SNAP_KEY, currentPromiseMap(interestPids()));
           writeJSON(TEAM_SNAP_KEY, interestPids());
-          _promiseChanges = []; _teamChanges = [];
-          if (_digest) { _digest.evidence = []; _digest.community = []; _digest.record = []; if (_digest.counts) _digest.counts = { evidence: 0, community: 0, record: 0, total: 0 }; }
+          _badgeCleared = true;
+          if (!keep) {
+            _promiseChanges = []; _teamChanges = [];
+            if (_digest) { _digest.evidence = []; _digest.community = []; _digest.record = []; if (_digest.counts) _digest.counts = { evidence: 0, community: 0, record: 0, total: 0 }; }
+          }
           if (signedIn()) { api('/seen', { method: 'POST' }).catch(function () {}); }
           render(); updateBadge();
         }
@@ -7058,6 +7115,7 @@ window.PDXLazy = (function () {
             if (a === 'close') { ev.preventDefault(); closeSettings(); return; }
             if (a === 'save') { ev.preventDefault(); savePrefs(); return; }
             if (a === 'mark') { ev.preventDefault(); markSeen(); return; }
+            if (a === 'close-panel') { ev.preventDefault(); closePanel(); return; }
             if (a === 'signin') { ev.preventDefault(); if (typeof openAuthModal === 'function') openAuthModal(); return; }
             if (a === 'profile') { ev.preventDefault(); var pid = actEl.getAttribute('data-pid'); if (pid && typeof window.showProfile === 'function') window.showProfile(pid); return; }
             if (a === 'go') { ev.preventDefault(); go(actEl.getAttribute('data-href')); return; }
@@ -7073,18 +7131,55 @@ window.PDXLazy = (function () {
           if (fb) { ev.preventDefault(); [].slice.call(fb.parentNode.querySelectorAll('[data-wcfreq]')).forEach(function (x) { x.classList.remove('is-on'); }); fb.classList.add('is-on'); return; }
           // backdrop click closes modal
           if (t.id === 'wc-modal') { closeSettings(); return; }
+          // backdrop of the digest sheet (the overlay itself, not the sheet)
+          if (t.id === 'whats-changed') { ev.preventDefault(); closePanel(); return; }
           // clicking an item row (that carries its own data-wc handled above)
           if (itemEl && !actEl) { var inner = itemEl.querySelector('[data-wc]'); if (inner) inner.click(); }
         });
-        document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeSettings(); });
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key !== 'Escape') return;
+          if (document.getElementById('wc-modal')) { closeSettings(); return; }
+          if (_open) closePanel();
+        });
 
-        // Public hook: the nav bell + deep links call this to jump here, ensure
-        // fresh data, then mark the digest seen.
+        // Public hook: the nav bell, the menu's What Changed row, and a
+        // leftover #whats-changed hash all open the existing panel as a
+        // sheet. There is no standalone /changes page; a new route is not
+        // required. Scrolling to the (now-removed-from-flow) homepage
+        // section is what made the bell feel broken.
+        function setOverlayOpen(on) {
+          var sec = document.getElementById('whats-changed');
+          _open = !!on;
+          if (!sec) return;
+          if (on) {
+            sec.classList.add('wc-open');
+            sec.setAttribute('aria-hidden', 'false');
+            try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
+            try { if (location.hash !== '#whats-changed') history.replaceState(null, '', '#whats-changed'); } catch (e) {}
+          } else {
+            sec.classList.remove('wc-open');
+            sec.setAttribute('aria-hidden', 'true');
+            try { document.documentElement.style.overflow = ''; } catch (e) {}
+            try { if (location.hash === '#whats-changed') history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+          }
+        }
+        function closePanel() {
+          if (!_open) return;
+          setOverlayOpen(false);
+          // Next refresh can now run, with the watermark already advanced.
+          _loaded = false;
+        }
         window._pdxOpenWhatsChanged = function () {
-          go('whats-changed');
-          var run = function () { markSeen(); };
-          if (!_loaded) refresh().then(run); else run();
+          setOverlayOpen(true);
+          var run = function () { markSeen({ keepVisible: true }); };
+          if (!_loaded) {
+            // refresh() no-ops while _open, so drop the flag just long enough
+            // to fetch, then mark seen without wiping the list.
+            _open = false;
+            refresh().then(function () { _open = true; run(); });
+          } else run();
         };
+        window._pdxCloseWhatsChanged = closePanel;
 
         // ── boot + live refresh ────────────────────────────────────────────
         function boot() {
@@ -7100,7 +7195,14 @@ window.PDXLazy = (function () {
         window.addEventListener('pdx-account-change', function () { _prefs = null; _loaded = false; setTimeout(boot, 300); });
 
         // Delay initial load so PROFILES / team / auth have settled.
-        function start() { setTimeout(boot, 2600); }
+        function start() {
+          setTimeout(function () {
+            boot();
+            if (location.hash === '#whats-changed') {
+              setTimeout(function () { window._pdxOpenWhatsChanged(); }, 200);
+            }
+          }, 2600);
+        }
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
       })();
       </script>

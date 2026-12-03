@@ -727,3 +727,546 @@
 .pdxmm-rooms { margin: 0.6rem 0 0; font-size: 0.92rem; }
 .pdxmm-rooms a { color: #7fb2ff; text-decoration: underline; text-underline-offset: 2px; }
 .pdxmm-anchor { display: block; position: relative; top: -5rem; visibility: hidden; }
+
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   PERSONALDEX — the themed /me. (Appended; it wins by order and by specificity.)
+   ─────────────────────────────────────────────────────────────────────────────
+   THE DOCTRINE ABOVE STILL HOLDS FOR EVERYTHING IT WAS WRITTEN FOR, AND THIS
+   BLOCK CHANGES TWO OF ITS RULES ON PURPOSE, BY THE OWNER'S BRIEF:
+
+     · "NO CARD GRID, NO HERO." /me is PersonalDex now: a card hero and per-subject
+       sections are the brief. They are still presentation over the same lists.
+     · "SUPPORT DOES NOT GET THE GREEN." A stance card is the one place a side is
+       the point of the object, so Support is green and Oppose is crimson HERE,
+       on the reader's OWN answer. It is the reader's side, not a verdict on a
+       record: nothing in this file colours a politician, a party or a score.
+
+   WHAT THIS BLOCK STILL DOES NOT DO: no bar, no ring, no fill that is sized by a
+   number, no percentage. "2 of 121 set" is a sentence and the four setup pips
+   are four dots that are on or off. Everything is CSS over existing markup — no
+   image file, no font, no dependency — and every motion below holds still under
+   prefers-reduced-motion.
+
+   Palette is the mobile menu's, copied as literals because app.css is not on
+   this document: civic blue #12203a / #a8d4ff, ballot crimson #e0273f, star
+   gold #f5d77a, cash green #34d399, parchment #d9c9a3.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.me-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── THE SECTION SHELL ────────────────────────────────────────────────────── */
+.me-sec {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  --sec-accent: #7dd3fc;
+  --sec-edge: rgba(148, 163, 184, 0.28);
+  border-color: var(--sec-edge);
+}
+.me-sec .me-rtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  color: var(--sec-accent);
+}
+.me-sec .me-rtitle::before { content: var(--sec-ico, ''); font-size: 1.05rem; letter-spacing: 0; }
+.me-sec .me-rcount {
+  padding: 0.18rem 0.55rem;
+  border: 1px solid var(--sec-edge);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+/* ── a · THE PERSONALDEX CARD ───────────────────────────────────────────────────── */
+.me-hero { padding: 0; border: 0; background: none; border-radius: 18px; overflow: visible; }
+.me-idcard {
+  position: relative;
+  overflow: hidden;
+  padding: 1.05rem 1rem 1rem;
+  border-radius: 18px;
+  border: 1px solid rgba(168, 212, 255, 0.45);
+  background-color: #12203a;
+  background-image:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.09), transparent 34%),
+    radial-gradient(120% 70% at 100% 0%, rgba(96, 165, 250, 0.22), transparent 60%),
+    linear-gradient(180deg, rgba(70, 130, 200, 0.3), rgba(14, 28, 56, 0.78));
+  box-shadow: 0 0 26px rgba(96, 165, 250, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  color: #e8f2ff;
+}
+.me-idcard > * { position: relative; z-index: 1; }
+.me-idcard::after {          /* the holographic sheen — same band as the menu card */
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -60%;
+  left: -40%;
+  width: 70%;
+  height: 220%;
+  background: linear-gradient(115deg, transparent 35%, rgba(180, 230, 255, 0.08) 44%,
+    rgba(255, 255, 255, 0.26) 50%, rgba(160, 200, 255, 0.14) 54%, rgba(200, 160, 255, 0.08) 58%, transparent 68%);
+  transform: rotate(18deg);
+  pointer-events: none;
+  animation: meMedexSheen 8s ease-in-out infinite;
+}
+@keyframes meMedexSheen {
+  0%   { transform: translateX(-30%) rotate(18deg); }
+  50%  { transform: translateX(170%) rotate(18deg); }
+  100% { transform: translateX(-30%) rotate(18deg); }
+}
+.me-idbrand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 0.7rem;
+  min-width: 0;
+}
+.me-logo {
+  flex: 0 0 auto;
+  width: 3.6rem;
+  height: 3.6rem;
+  object-fit: contain;
+  /* pdx-mark-header.png already has the black field keyed out; a light
+     shadow is enough for it to sit on the civic-blue card. */
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.45));
+}
+.me-idbrand-text { min-width: 0; display: flex; flex-direction: column; }
+.me-idcard .me-kick { color: #a8d4ff; letter-spacing: 0.2em; }
+.me-idcard .me-title {
+  margin: 0.1rem 0 0;
+  font-family: 'Barlow', 'Barlow Condensed', system-ui, sans-serif;
+  /* PersonalDex is longer than MeDex: keep it on one line next to the logo
+     at 375px and 470px. */
+  font-size: clamp(1.7rem, 6.8vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  white-space: nowrap;
+  text-transform: none;
+  color: #fff;
+  text-shadow: 0 0 22px rgba(125, 190, 255, 0.35);
+}
+.me-idcard .me-id { gap: 0.85rem; flex-wrap: nowrap; }
+.me-idcard .me-avatar {
+  width: 3.5rem;
+  height: 4.1rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(210, 230, 255, 0.5);
+  background: linear-gradient(160deg, rgba(224, 39, 63, 0.4), rgba(224, 39, 63, 0.14));
+  font-family: 'Barlow', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  color: #ff6b81;
+  text-shadow: 0 1px 8px rgba(224, 39, 63, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.me-idcard .me-avatar--ghost {
+  background: rgba(16, 36, 72, 0.7);
+  color: #c5e2ff;
+  font-size: 1.7rem;
+  text-shadow: none;
+}
+.me-idcard .me-name { font-size: 1.3rem; color: #fff; text-transform: none; letter-spacing: 0.01em; }
+.me-idcard .me-mail { font-size: 0.8rem; color: #b6cdea; }
+.me-idcard .me-signout {
+  align-self: flex-start;
+  min-height: 2.25rem;
+  border-color: rgba(190, 220, 255, 0.4);
+  background: rgba(255, 255, 255, 0.07);
+  color: #dbeafe;
+}
+.me-idcard .me-where { margin-top: 0.8rem; color: #cfe0f5; }
+.me-idcard .me-where strong { color: #fff; }
+.me-idcard .me-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 0.7rem;
+  border: 1px solid rgba(190, 220, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #e0f2fe;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+.me-idcard .me-link:hover, .me-idcard .me-link:focus-visible { background: rgba(255, 255, 255, 0.14); color: #fff; }
+
+/* the ballot-location chips */
+.me-dchips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.65rem 0 0; padding: 0; list-style: none; }
+.me-dchip {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  padding: 0.3rem 0.65rem 0.35rem;
+  border: 1px solid rgba(190, 220, 255, 0.35);
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.07);
+  min-width: 0;
+}
+.me-dchip-l {
+  font: 700 0.6rem/1.2 'Barlow Condensed', 'Barlow', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9ec5ee;
+}
+.me-dchip-v { font-size: 0.86rem; line-height: 1.25; font-weight: 600; color: #fff; }
+.me-dchip--none {
+  border-style: dashed;
+  border-color: rgba(190, 220, 255, 0.42);
+  background: transparent;
+}
+.me-dchip--none .me-dchip-v { font-weight: 500; font-style: italic; color: #b6cdea; }
+
+/* the at-a-glance tiles */
+.me-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; margin: 0.95rem 0 0; }
+.me-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.05rem;
+  min-width: 0;
+  min-height: 4.4rem;
+  padding: 0.5rem 0.5rem 0.55rem;
+  border: 1px solid rgba(190, 220, 255, 0.28);
+  border-radius: 0.75rem;
+  background: rgba(8, 18, 40, 0.42);
+  text-decoration: none;
+  color: #e8f2ff;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.me-stat:hover, .me-stat:focus-visible { transform: translateY(-2px); border-color: rgba(220, 238, 255, 0.7); background: rgba(8, 18, 40, 0.6); }
+.me-stat:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.me-statico { font-size: 0.8rem; line-height: 1; }
+.me-statn { font: 700 1.55rem/1.05 'Barlow', system-ui, sans-serif; color: #fff; font-variant-numeric: tabular-nums; }
+.me-statl { font: 700 0.62rem/1.15 'Barlow Condensed', 'Barlow', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #a8d4ff; }
+.me-statsub { font-size: 0.62rem; line-height: 1.2; color: #8fb0d6; }
+
+/* the setup line — four dots, on or off */
+.me-setup { display: flex; align-items: center; gap: 0.6rem; margin: 0.85rem 0 0; font-size: 0.8rem; color: #cfe0f5; }
+.me-pips { display: inline-flex; gap: 0.3rem; flex: 0 0 auto; }
+.me-pip { width: 0.62rem; height: 0.62rem; border-radius: 50%; border: 1.5px solid rgba(190, 220, 255, 0.55); }
+.me-pip.is-on { background: #7dd3fc; border-color: #7dd3fc; box-shadow: 0 0 8px rgba(125, 211, 252, 0.7); }
+.me-setuptxt strong { color: #fff; }
+.me-idcard .me-lede { margin-top: 0.85rem; font-size: 0.74rem; line-height: 1.5; color: #8fb0d6; }
+
+/* ── b · YOUR POSITIONS — stance cards ────────────────────────────────────── */
+.me-sec--positions {
+  --sec-accent: #a8d4ff;
+  --sec-edge: rgba(125, 211, 252, 0.3);
+  --sec-ico: '\1F5F3\FE0F';
+  background-color: #0d1a30;
+  background-image:
+    radial-gradient(90% 55% at 0% 0%, rgba(52, 211, 153, 0.1), transparent 60%),
+    radial-gradient(90% 55% at 100% 0%, rgba(251, 113, 133, 0.1), transparent 60%);
+}
+.me-nudge { margin: 0 0 0.7rem; font-size: 0.88rem; line-height: 1.45; color: #cfe0f5; }
+.me-nudge strong { color: #fff; }
+
+.me-pcards { display: grid; grid-template-columns: 1fr; gap: 0.55rem; margin: 0.4rem 0 0; padding: 0; list-style: none; }
+@media (min-width: 40rem) { .me-pcards { grid-template-columns: 1fr 1fr; } }
+.me-pchip.me-pcard, .me-pcard {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  padding: 0.65rem 0.7rem 0.7rem;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  border-left: 5px solid #64748b;
+  border-radius: 0.85rem;
+  background: rgba(15, 23, 42, 0.7);
+  color: #e2e8f0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.me-pchip.me-pcard[data-ic] { border-color: rgba(148, 163, 184, 0.26); border-left-color: #64748b; background: rgba(15, 23, 42, 0.7); }
+.me-pcard[data-side="support"], .me-pchip.me-pcard[data-ic][data-side="support"] {
+  border-left-color: #34d399;
+  background-image: linear-gradient(90deg, rgba(52, 211, 153, 0.14), transparent 60%);
+}
+.me-pcard[data-side="oppose"], .me-pchip.me-pcard[data-ic][data-side="oppose"] {
+  border-left-color: #fb4d68;
+  background-image: linear-gradient(90deg, rgba(224, 39, 63, 0.16), transparent 60%);
+}
+.me-pcard[data-side="mixed"], .me-pchip.me-pcard[data-ic][data-side="mixed"] {
+  border-left-color: #fbbf24;
+  background-image: linear-gradient(90deg, rgba(251, 191, 36, 0.13), transparent 60%);
+}
+.me-pcard--sugg { border-left-color: #7dd3fc; border-left-style: solid; background-image: linear-gradient(90deg, rgba(125, 211, 252, 0.1), transparent 60%); }
+.me-pcard:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); }
+.me-pcard-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 0.6rem; min-width: 0; }
+.me-pcard .me-pchip-l { font-size: 0.98rem; font-weight: 700; color: #f1f5f9; }
+.me-pcard[data-ic] .me-pchip-l { color: var(--pdx-ic-ink, #f1f5f9); }
+.me-pcard .me-pchip-s { font-size: 0.7rem; letter-spacing: 0.1em; color: #cbd5e1; }
+.me-pcard[data-side="support"] .me-pchip-s { color: #6ee7b7; }
+.me-pcard[data-side="oppose"] .me-pchip-s { color: #fda4af; }
+.me-pcard[data-side="mixed"] .me-pchip-s { color: #fde68a; }
+.me-pcard--sugg .me-pchip-s { text-transform: none; letter-spacing: 0.02em; font-family: 'Barlow', system-ui, sans-serif; font-weight: 500; color: #9fb4d4; }
+.me-pcard.is-flash { animation: mePcardPop 0.55s ease-out 1; }
+@keyframes mePcardPop {
+  0%   { transform: scale(0.97); box-shadow: 0 0 0 0 rgba(125, 211, 252, 0.7); }
+  60%  { transform: scale(1.015); box-shadow: 0 0 0 8px rgba(125, 211, 252, 0); }
+  100% { transform: scale(1); box-shadow: none; }
+}
+
+.me-flip { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.3rem; }
+.me-flipb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.2rem;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  font: 600 0.78rem/1.1 'Barlow', system-ui, sans-serif;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.me-flipb:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.09); }
+.me-flipb:active { transform: translateY(0) scale(0.97); }
+.me-flipb:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.me-flipico { font-size: 0.95rem; line-height: 1; }
+.me-flipb--support:hover, .me-flipb--support.is-on { border-color: #34d399; }
+.me-flipb--oppose:hover,  .me-flipb--oppose.is-on  { border-color: #fb4d68; }
+.me-flipb--mixed:hover,   .me-flipb--mixed.is-on   { border-color: #fbbf24; }
+.me-flipb--support.is-on { background: rgba(52, 211, 153, 0.24); color: #d1fae5; }
+.me-flipb--oppose.is-on  { background: rgba(224, 39, 63, 0.3);   color: #ffe4e8; }
+.me-flipb--mixed.is-on   { background: rgba(251, 191, 36, 0.24); color: #fef3c7; }
+.me-flipb--unsure.is-on  { background: rgba(148, 163, 184, 0.24); color: #f1f5f9; }
+@media (max-width: 24rem) { .me-fliptxt { font-size: 0.72rem; } .me-flipico { display: none; } }
+
+.me-blank {
+  padding: 1rem 0.9rem 0.9rem;
+  border: 2px dashed rgba(125, 211, 252, 0.4);
+  border-radius: 1rem;
+  background: rgba(125, 211, 252, 0.05);
+  text-align: center;
+}
+.me-blank-ico { display: block; font-size: 2.2rem; line-height: 1; animation: meBob 3s ease-in-out infinite; }
+@keyframes meBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.me-blank-t { margin: 0.45rem 0 0.35rem; font: 700 1.15rem/1.2 'Barlow', system-ui, sans-serif; color: #f1f5f9; }
+.me-blank .me-rline, .me-blank .me-empty { margin: 0 auto; max-width: 28rem; }
+.me-blank .me-empty { border: 0; background: none; padding: 0; color: #b7c6d9; }
+.me-sec--positions .me-gtitle { margin-top: 1.1rem; color: #a8d4ff; font-size: 0.8rem; }
+.me-sec--positions .me-pgo { margin-top: 1rem; }
+.me-sec--positions .me-door {
+  min-height: 3rem;
+  padding: 0.5rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fad96a, #e6b800);
+  color: #0a0f1e;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 16px rgba(230, 184, 0, 0.25);
+}
+.me-sec--positions .me-door:hover, .me-sec--positions .me-door:focus-visible { filter: brightness(1.07); color: #0a0f1e; }
+
+/* ── c · ISSUES YOU RANK HARDER — a gold night sky ────────────────────────── */
+.me-sec--stars {
+  --sec-accent: #f5d77a;
+  --sec-edge: rgba(245, 215, 122, 0.4);
+  --sec-ico: '\2B50';
+  background-color: #0c1226;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(255, 236, 170, 0.9), transparent 60%),
+    radial-gradient(1px 1px at 38% 70%, rgba(255, 236, 170, 0.7), transparent 60%),
+    radial-gradient(1.5px 1.5px at 64% 18%, rgba(255, 236, 170, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 86% 58%, rgba(255, 236, 170, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 92% 14%, rgba(255, 236, 170, 0.6), transparent 60%),
+    radial-gradient(80% 90% at 100% 0%, rgba(245, 215, 122, 0.14), transparent 60%);
+}
+.me-sec--stars .me-star {
+  min-height: 2.25rem;
+  padding: 0.35rem 0.75rem;
+  border-color: rgba(245, 215, 122, 0.55);
+  background: linear-gradient(135deg, rgba(245, 215, 122, 0.22), rgba(245, 215, 122, 0.06));
+  color: #fff3c4;
+  font-weight: 600;
+  box-shadow: 0 0 14px rgba(245, 215, 122, 0.12);
+}
+.me-sec--stars .me-starico { font-size: 0.85rem; filter: drop-shadow(0 0 4px rgba(245, 215, 122, 0.8)); }
+.me-sec--stars .me-link { color: #f5d77a; }
+.me-blank--star { border-color: rgba(245, 215, 122, 0.45); background: rgba(245, 215, 122, 0.05); }
+.me-blank--star .me-blank-ico { filter: drop-shadow(0 0 10px rgba(245, 215, 122, 0.8)); }
+
+/* ── d · YOUR BALLOT — a perforated ballot stub ───────────────────────────── */
+.me-sec--ballot {
+  --sec-accent: #ff8a9a;
+  --sec-edge: rgba(224, 39, 63, 0.5);
+  --sec-ico: '\1F5F3\FE0F';
+  padding-top: 1.55rem;
+  background-color: #170f1a;
+  background-image:
+    linear-gradient(180deg, rgba(224, 39, 63, 0.2), transparent 7rem),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 2rem);
+  border-top: 3px solid #e0273f;
+}
+.me-sec--ballot::before {       /* the perforation: a row of punched half-circles */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0.2rem;
+  height: 0.7rem;
+  background: radial-gradient(circle at 50% 0%, #0a0f1e 0.3rem, transparent 0.34rem) 0 0 / 1.1rem 0.7rem repeat-x;
+  pointer-events: none;
+}
+.me-sec--ballot .me-rhead { border-bottom: 2px dashed rgba(224, 39, 63, 0.35); padding-bottom: 0.5rem; }
+.me-sec--ballot .me-seats { display: grid; gap: 0.5rem; }
+.me-sec--ballot .me-seat {
+  padding: 0.65rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 4px solid #e0273f;
+  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.045);
+}
+.me-sec--ballot .me-seat:first-child { padding-top: 0.65rem; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.me-sec--ballot .me-seat--unres { border-left-color: rgba(148, 163, 184, 0.5); border-left-style: dashed; }
+.me-sec--ballot .me-office { color: #ff9aa8; }
+.me-faces { flex: 0 0 auto; display: inline-flex; }
+.me-faces .me-face { width: 2.1rem; height: 2.1rem; box-shadow: 0 0 0 2px #170f1a; }
+.me-faces .me-face + .me-face { margin-left: -0.7rem; }
+.me-sec--ballot .me-face { width: 2.4rem; height: 2.4rem; }
+.me-sec--ballot .me-faces .me-face { width: 2.1rem; height: 2.1rem; }
+.me-work {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+}
+.me-sec--ballot a.me-work { border-color: rgba(255, 138, 154, 0.7); background: rgba(224, 39, 63, 0.22); color: #ffe4e8; }
+.me-sec--ballot a.me-work:hover, .me-sec--ballot a.me-work:focus-visible { background: rgba(224, 39, 63, 0.4); color: #fff; }
+.me-sec--ballot a.me-work--help { border-style: dashed; background: transparent; }
+.me-work--off {
+  border-style: dashed;
+  border-color: rgba(148, 163, 184, 0.4);
+  background: transparent;
+  color: #8fa3bf;
+  cursor: default;
+}
+.me-sec--ballot .me-link { color: #ffb3bf; }
+
+/* ── e · DISTRICT VOICE — the megaphone ───────────────────────────────────── */
+.me-region#me-voice { padding-right: 4.2rem; }
+#me-voice::after {
+  content: '\1F4E3';
+  position: absolute;
+  right: 0.7rem;
+  top: 0.6rem;
+  font-size: 2.6rem;
+  line-height: 1;
+  opacity: 0.22;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+#me-voice .me-voiceseats { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0.6rem; }
+#me-voice .me-voiceseat {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgba(245, 200, 66, 0.3);
+  border-radius: 0.7rem;
+  background: rgba(10, 25, 24, 0.55);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+#me-voice .me-voiceseat:first-child { border-top: 1px solid rgba(245, 200, 66, 0.3); }
+#me-voice .me-voiceseat .me-link { color: #fff0b8; font-weight: 600; text-underline-offset: 3px; line-height: 1.6; }
+#me-voice .me-voicestate { display: block; margin-top: 0.1rem; white-space: normal; color: #a9bdb0; }
+#me-voice .me-rline { color: #d3e3d8; }
+
+/* ── f · SAVED WORK — a manila folder ─────────────────────────────────────── */
+.me-sec--saved {
+  --sec-accent: #e7d3a0;
+  --sec-edge: rgba(217, 201, 163, 0.38);
+  --sec-ico: '\1F4C1';
+  margin-top: 1.6rem;
+  overflow: visible;
+  border-top-left-radius: 0;
+  background-color: #1c1810;
+  background-image: repeating-linear-gradient(0deg, rgba(231, 211, 160, 0.05) 0 1px, transparent 1px 1.7rem);
+}
+.me-sec--saved::before {        /* the folder tab */
+  content: "Saved";
+  position: absolute;
+  left: -1px;
+  top: -1.55rem;
+  height: 1.55rem;
+  padding: 0 1rem 0 0.8rem;
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(217, 201, 163, 0.38);
+  border-bottom: 0;
+  border-radius: 0.6rem 0.9rem 0 0;
+  background: #1c1810;
+  font: 700 0.68rem/1 'Barlow Condensed', 'Barlow', sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e7d3a0;
+}
+.me-sec--saved .me-gtitle { color: #cdb98a; }
+.me-sec--saved .me-card { border-top-color: rgba(217, 201, 163, 0.18); }
+.me-sec--saved .me-card a { color: #f1e2b8; }
+.me-sec--saved .me-link { color: #f1e2b8; }
+
+/* ── g · THE TOOLS — a toolbox shelf ──────────────────────────────────────── */
+.me-sec--tools { --sec-accent: #9fb4d4; --sec-ico: '\1F9F0'; background: rgba(15, 23, 42, 0.8); border-style: dashed; }
+.me-sec--tools .me-jump { line-height: 2.1; }
+.me-sec--tools .me-jump a { color: #fde9a2; font-weight: 600; }
+
+/* ── h · MEMBERSHIP — warm gold ───────────────────────────────────────────── */
+.pdx-me-membership {
+  position: relative;
+  border-color: rgba(245, 200, 66, 0.5);
+  border-radius: 16px;
+  background-color: #1a1608;
+  background-image:
+    radial-gradient(100% 80% at 100% 0%, rgba(245, 200, 66, 0.2), transparent 60%),
+    linear-gradient(180deg, rgba(245, 200, 66, 0.08), transparent 8rem);
+  box-shadow: 0 0 22px rgba(245, 200, 66, 0.1);
+}
+.pdx-me-membership .pdxmm-kick { color: #f5c842; }
+.pdx-me-membership .pdxmm-kick::before { content: '\1F451  '; letter-spacing: 0; }
+.pdx-me-membership .pdxmm-title { color: #fff3c4; }
+.pdx-me-membership .pdxmm-note, .pdx-me-membership .pdxmm-status { color: #cdbd8a; }
+
+/* page rhythm */
+.me-region { margin-bottom: 1.25rem; }
+.me-foot { text-align: center; }
+
+@media (max-width: 24rem) {
+  .me-stats { gap: 0.3rem; }
+  .me-stat { padding: 0.45rem 0.4rem; }
+  .me-statn { font-size: 1.35rem; }
+  .me-region#me-voice { padding-right: 1.05rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .me-idcard::after { animation: none; transform: translateX(60%) rotate(18deg); opacity: 0.7; }
+  .me-blank-ico, .me-pcard.is-flash { animation: none; }
+  .me-stat, .me-pcard, .me-flipb { transition: none; }
+  .me-stat:hover, .me-stat:focus-visible, .me-pcard:hover, .me-flipb:hover, .me-flipb:active { transform: none; }
+}
+
+/* ── THE HOME BUTTON — an icon, not a glyph ───────────────────────────────── */
+.pdx-me-home { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.25rem; }
+.pdx-me-home:hover, .pdx-me-home:focus-visible { color: #fff; border-color: rgba(125, 211, 252, 0.55); }
+.pdx-me-homeico { flex: 0 0 auto; }
+
+/* the district chips are still a <dl> (label = dt, value = dd); this undoes the old two-column grid and row flex */
+dl.me-dists.me-dchips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.65rem 0 0; }
+.me-dist.me-dchip { display: inline-flex; flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 0.05rem; }
+.me-dist .me-distlb.me-dchip-l { flex: 0 0 auto; }
+.me-dist .me-distv.me-dchip-v { flex: 0 0 auto; margin: 0; }
+.me-dist--none .me-distv { color: #b6cdea; font-style: italic; }
+.me-dist--none .me-distv::first-letter { text-transform: uppercase; }
+.me-pcard .me-pchip-s::before { margin-right: 0.3rem; letter-spacing: 0; }
+.me-pcard[data-side="support"] .me-pchip-s::before { content: '\1F44D'; }
+.me-pcard[data-side="oppose"] .me-pchip-s::before { content: '\1F44E'; }
+.me-pcard[data-side="mixed"] .me-pchip-s::before { content: '\2696\FE0F'; }
+.me-pcard[data-side="unsure"] .me-pchip-s::before { content: '\2754'; }

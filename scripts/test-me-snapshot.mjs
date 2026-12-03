@@ -442,8 +442,13 @@ eq(chipsIn(z).length, 0,
 lacks(z, "pdxyf-row", "region b paints the editor's own rows before any gesture");
 lacks(z, 'data-pdxyf-pos', "region b paints the editor's side controls before any gesture");
 const sideWords = Object.keys(POSITIONS).map((k) => POSITIONS[k].label);
+// MEDEX: the empty desk now offers SUGGESTED issues, each a card with quick
+// Support / Oppose / Not sure buttons (me-pcard--sugg). Those are controls on
+// issues the reader has not answered, not sides held, so they are lifted out
+// before the count: everything ELSE in the region must still carry no side word.
+const zBare = String(z).replace(/<li class="me-pcard me-pcard--sugg"[\s\S]*?<\/li>/g, "");
 const sidesOnFace = sideWords.reduce(
-  (n, w) => n + (String(z).match(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length, 0);
+  (n, w) => n + (zBare.match(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length, 0);
 ok(sidesOnFace === 0,
   `region b prints ${sidesOnFace} side words for a reader with nothing on file — an empty desk offers no sides to choose`);
 // THERE ARE NO STARTER CHIPS HERE ANY MORE, AND THAT IS A FIX, NOT A LOSS.
@@ -692,7 +697,7 @@ must(ballotRegion.length > 120, "region d did not paint for a located reader wit
 has(ballotRegion, "U.S. Senate", "the located reader's slate does not list the Senate seat");
 const senateRow = /<li class="me-seat">(?:(?!<\/li>)[\s\S])*?U\.S\. Senate[\s\S]*?<\/li>/.exec(ballotRegion);
 must(!!senateRow, "the U.S. Senate row could not be found in region d");
-const workHref = (/<a class="me-work" href="([^"]+)">([^<]*)<\/a>/.exec(senateRow[0]) || [])[1];
+const workHref = (/<a class="me-work[^"]*" href="([^"]+)">([^<]*)<\/a>/.exec(senateRow[0]) || [])[1];
 ok(!!workHref, "the U.S. Senate row has no Work seat control");
 ok(String(workHref).startsWith("/"),
   `the Work seat href is not root-absolute (${workHref}) — it would resolve differently per document`);
@@ -702,8 +707,8 @@ if (workHref) {
   eq(u.searchParams.get("seat"), "senate",
     "the Work seat control does not name the seat it was printed on");
 }
-const workLabel = (/<a class="me-work" href="[^"]+">([^<]*)<\/a>/.exec(senateRow[0]) || [])[1];
-ok(/Work seat|Change/.test(String(workLabel)),
+const workLabel = (/<a class="me-work[^"]*" href="[^"]+">([^<]*)<\/a>/.exec(senateRow[0]) || [])[1];
+ok(/Work seat|Change|Find candidates/.test(String(workLabel)),
   `the Work seat control reads "${workLabel}" rather than naming the job it opens`);
 // A CONTROL THAT ONLY RESTYLES THE ROW IS THE MISS THIS GUARDS. An <a href> is
 // the navigation; a button with a class toggle is not.
@@ -1184,7 +1189,9 @@ section("9 · the desk resolves officeholders through the resolver the rest of t
     "which of the two is missing");
   ok(/map/i.test(NOMAP), `the state-legislative blank ("${NOMAP}") does not name the missing map`);
   const la = regionOf(live, "me-identity");
-  has(la, ">" + NOMAP + "</dd>", "the map-missing sentence is not painted on the row that needs it");
+  // MEDEX: the row is a dashed "Map needed" chip; the full sentence rides on its title.
+has(la, ">Map needed</dd>", "the map-missing chip is not painted on the row that needs it");
+has(la, 'title="' + NOMAP + '"', "the map-missing chip does not carry the full sentence as its title");
   // AND NOTHING WAS INVENTED. No shapefile shipped in this pass, so no state
   // legislative number may appear for this county.
   ok(!/District\s*(22|15)\b/.test(la),

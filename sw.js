@@ -12719,6 +12719,28 @@
 //   once. /reps and /tracker are plain network documents like /about; the
 //   precache list, the runtime rules and the fingerprinting are unchanged.
 //   MIGRATION COST: none.
+// v628 - MEDEX PAGE. /me is now PersonalDex: an ID-card hero with at-a-glance counts, a
+//   themed section per subject, stance cards that flip Support / Oppose / Mixed in
+//   place through the stance studio's own write path, suggested issues, and a
+//   renamed 'Your file' -> 'PersonalDex' on the page, the account chip, the homepage
+//   destinations tile, the menu card and your-file.js's copy. (The visible name
+//   was briefly MeDex; this same cache number also carries the rename to
+//   PersonalDex.) me.html, me-desk.js, me-desk.css, your-file.js, compare-hub.js,
+//   shell-account-chip.js, app.css and index.html are precached shell assets, so
+//   the shell moves once. Presentation and wiring to existing functions only: no
+//   new routes, keys or backend calls. CACHE_VERSION stays v628 for this PR.
+//   MIGRATION COST: none.
+// v629 - NOTIFICATION BELL. The header bell and the menu's What Changed
+//   count now mean "new since you last looked." A first visit seeds
+//   last-seen to now and starts at a zero badge, instead of the 14-day
+//   backlog (which is how a new visitor saw 99). Tapping the bell opens
+//   the existing digest panel as a sheet, rather than scrolling to the
+//   hidden homepage section. Badge CSS fits two digits and "99+". The
+//   bell and the menu pill share the same count. index.html is a
+//   precached shell, so the shell moves. medex-page (#1334) took v628,
+//   so this takes v629. The precache list, the runtime rules and the
+//   fingerprinting are unchanged.
+//   MIGRATION COST: none.
 // v630 - FAST-SCROLL BLANK PANEL. The precached '/' (index.html) gained a
 //   phone-only block in #pdx-perf-styles: no backdrop-filter on any <nav> (the
 //   bare `nav {}` rule in app.css blurred the 720px destinations panel and the

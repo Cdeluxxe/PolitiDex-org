@@ -14013,7 +14013,7 @@
       color: #fff;
     }
 
-    /* MeDex — full-width voter ID card under the account row. Civic-blue
+    /* PersonalDex — full-width voter ID card under the account row. Civic-blue
        field, portrait window, and a CSS-only holographic sheen. The sheen
        holds still when the reader has asked for less motion. */
     #mobileMenu a.mnav-medex {
@@ -14127,12 +14127,13 @@
     }
     #mobileMenu .mnav-medex-title {
       /* Barlow, not Cinzel: Cinzel's lowercase sits so close to its caps
-         that "MeDex" read as "MEDEX". The name has to stay mixed-case. */
+         that "PersonalDex" would read as "PERSONALDEX". The name has to stay mixed-case. */
       font-family: 'Barlow', 'Barlow Condensed', sans-serif;
       font-weight: 800;
-      font-size: 1.22rem;
-      letter-spacing: 0.02em;
+      font-size: 1.15rem;
+      letter-spacing: 0;
       line-height: 1.1;
+      white-space: nowrap;
       font-variant: normal;
       font-variant-caps: normal;
       color: #f4fbff;
@@ -14153,11 +14154,11 @@
       flex-shrink: 0;
     }
     #mobileMenu a.mnav-medex[data-mnav-medex="out"] .mnav-medex-title {
-      font-size: 0.98rem;
-      letter-spacing: 0.05em;
+      font-size: 0.92rem;
+      letter-spacing: 0;
     }
 
-    /* What Changed — slim row under the MeDex card, not competing with it. */
+    /* What Changed — slim row under the PersonalDex card, not competing with it. */
     #mobileMenu a.mnav-changed {
       display: flex;
       align-items: center;
