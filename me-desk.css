@@ -818,9 +818,26 @@
   50%  { transform: translateX(170%) rotate(18deg); }
   100% { transform: translateX(-30%) rotate(18deg); }
 }
+.me-idbrand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 0.7rem;
+  min-width: 0;
+}
+.me-logo {
+  flex: 0 0 auto;
+  width: 3.6rem;
+  height: 3.6rem;
+  object-fit: contain;
+  /* pdx-mark-header.png already has the black field keyed out; a light
+     shadow is enough for it to sit on the civic-blue card. */
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.45));
+}
+.me-idbrand-text { min-width: 0; display: flex; flex-direction: column; }
 .me-idcard .me-kick { color: #a8d4ff; letter-spacing: 0.2em; }
 .me-idcard .me-title {
-  margin: 0.15rem 0 0.7rem;
+  margin: 0.1rem 0 0;
   font-family: 'Barlow', 'Barlow Condensed', system-ui, sans-serif;
   font-size: clamp(2rem, 8vw, 2.7rem);
   font-weight: 700;

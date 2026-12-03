@@ -867,8 +867,13 @@
 
     return '<section class="' + cls + '" id="me-identity" aria-labelledby="me-identity-t">' +
       '<div class="me-idcard">' +
-        '<p class="me-kick">PolitiDex \u00B7 Your card</p>' +
-        '<h1 class="me-title" id="me-identity-t">MeDex</h1>' +
+        '<div class="me-idbrand">' +
+          '<img class="me-logo" src="/assets/pdx-mark-header.png" alt="PolitiDex" width="128" height="128" decoding="async" />' +
+          '<span class="me-idbrand-text">' +
+            '<p class="me-kick">PolitiDex \u00B7 Your card</p>' +
+            '<h1 class="me-title" id="me-identity-t">MeDex</h1>' +
+          '</span>' +
+        '</div>' +
         head + where + stats + setup +
         '<p class="me-lede">Everything this account holds, in one place, with the tool that owns ' +
           'each part one tap away. Nothing here is published, nothing here is a score, and no ' +
