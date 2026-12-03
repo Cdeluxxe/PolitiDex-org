@@ -133,6 +133,54 @@ const MAP = { G000386: "grassley", T000250: "thune", D000631: "madeleine_dean", 
   const r5 = await runCrecFloor({ fetch: fakeFetch, apiKey: "", repo, state: null });
   ok(!r5.report.configured && /no api\.data\.gov key/.test(summaryLine(r5.report)), "no key → skipped with a clear log line");
 }
+// 5b. govinfo retries: 5xx and timeouts are retried (3 tries, backoff); 429 and 4xx are not
+{
+  const page1 = (t, b) => `<html><body><pre>\n  ${b}\n</pre></body></html>`;
+  const mk = (failPlan) => {
+    const counts = {}; const calls = [];
+    const f = async (url) => {
+      const u = String(url); calls.push(u);
+      const key = u.replace(/[?&]api_key=.*/, "");
+      counts[key] = (counts[key] || 0) + 1;
+      const plan = failPlan(key, counts[key]);
+      if (plan === "timeout") { const e = new Error("The operation was aborted due to timeout"); e.name = "TimeoutError"; throw e; }
+      if (plan) return { ok: false, status: plan };
+      const j = (o) => ({ ok: true, status: 200, json: async () => o, text: async () => JSON.stringify(o) });
+      if (u.includes("/published/")) return j({ packages: [{ packageId: "CREC-2026-11-20", dateIssued: "2026-11-20", lastModified: "x" }] });
+      if (/\/granules\?/.test(u)) return j({ granules: [{ granuleId: "G1-PgS1", granuleClass: "SENATE", title: "T" }], nextPage: null });
+      if (/summary/.test(u)) return j({ title: "T", members: [member("Mr. GRASSLEY", "Grassley, Charles", "Charles Grassley", "G000386")] });
+      return { ok: true, status: 200, text: async () => page1("T", "Mr. GRASSLEY. Mr. President, welfare.") };
+    };
+    return { f, counts, calls };
+  };
+  const repo = { insertRemarks: async (rows) => rows.length };
+  const sleeps = []; const sleep = async (ms) => { sleeps.push(ms); };
+  // one 502 on each step, then fine → no error recorded at all
+  let m = mk((k, n) => (n === 1 ? 502 : null));
+  let r = await runCrecFloor({ fetch: m.f, apiKey: "k", repo, state: null, memberMap: MAP, sleep });
+  ok(r.report.errors.length === 0 && r.report.complete && r.report.remarksStored === 1, "a single transient 502 per request is retried and leaves no error");
+  ok(sleeps.length >= 3 && sleeps.every((x) => x > 0), "backoff is applied between tries");
+  // a timeout then success
+  m = mk((k, n) => (n === 1 && k.includes("/published/") ? "timeout" : null));
+  r = await runCrecFloor({ fetch: m.f, apiKey: "k", repo, state: null, memberMap: MAP, sleep });
+  ok(r.report.errors.length === 0 && r.report.complete, "a timeout is retried");
+  // persistent 502 → exactly 3 tries then an error
+  m = mk((k) => (k.includes("/published/") ? 502 : null));
+  r = await runCrecFloor({ fetch: m.f, apiKey: "k", repo, state: null, memberMap: MAP, sleep });
+  ok(m.calls.length === 3 && r.report.errors.length === 1 && /HTTP 502/.test(r.report.errors[0]), "a persistent 502 is tried 3 times then reported once");
+  // 429 and 404 are not retried
+  for (const code of [429, 404]) {
+    m = mk((k) => (k.includes("/published/") ? code : null));
+    r = await runCrecFloor({ fetch: m.f, apiKey: "k", repo, state: null, memberMap: MAP, sleep });
+    ok(m.calls.length === 1 && r.report.errors[0].includes("HTTP " + code), `HTTP ${code} is not retried`);
+  }
+  // no retry once the time budget is spent
+  m = mk((k) => (k.includes("/published/") ? 502 : null));
+  r = await runCrecFloor({ fetch: m.f, apiKey: "k", repo, state: null, memberMap: MAP, sleep, budgetMs: 0 });
+  ok(m.calls.length === 1, "no retry starts when the budget is already spent");
+  // every run stamps checkedAt, including a failed or up-to-date one
+  ok(typeof r.report.checkedAt === "string" && !isNaN(Date.parse(r.report.checkedAt)), "report carries checkedAt on every run");
+}
 // 6. Scope guards
 {
   const cron = readFileSync(new URL("../netlify/functions/crec-floor-cron.mts", import.meta.url), "utf8");

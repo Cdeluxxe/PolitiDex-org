@@ -43,10 +43,15 @@ export default async (): Promise<void> => {
     memberMap: await loadMemberMap(),
     log: (l: string) => console.log(l),
   });
-  if (next) {
-    try { await store.setJSON(STATE_KEY, next); }
-    catch (e: any) { console.log(`crec-floor: state not saved — ${e?.message || e}`); }
-  }
+  // Every run saves when it checked and how it went (even when nothing is new),
+  // so /admin can say "checked N min ago, nothing new" on a quiet or recess day.
+  const saved = {
+    ...(next ?? state ?? {}),
+    checkedAt: report.checkedAt || new Date().toISOString(),
+    lastCheck: { ok: report.errors.length === 0, upToDate: !!report.upToDate, errors: report.errors.length },
+  };
+  try { await store.setJSON(STATE_KEY, saved); }
+  catch (e: any) { console.log(`crec-floor: state not saved — ${e?.message || e}`); }
   const line = summaryLine(report);
   console.log(line);
   for (const err of report.errors.slice(0, 10)) console.log(`crec-floor: ERROR ${err}`);

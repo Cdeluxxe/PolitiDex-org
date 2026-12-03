@@ -171,13 +171,19 @@
       var cr = Array.isArray(c.runs) ? c.runs : [], last = cr[0], sc = c.scoring;
       var errd = function (x) { return x && Array.isArray(x.errors) && x.errors.length > 0; };
       var ft = 'green', fs = '', ftodo = '';
-      if (!last) { ft = 'red'; fs = 'No pull recorded yet.'; ftodo = 'Tap Run now. If nothing shows up, tell PolitiDex Dev.'; }
+      // Every pull run saves when it last checked govinfo. A clean "nothing new" check
+      // newer than the last logged pull (those are not logged) clears an old error and
+      // covers quiet days: it says so instead of warning.
+      var ck = c.check || null, ckAt = ck ? ms(ck.at) : null, lastAt = last ? ms(last.ranAt) : null;
+      var quiet = !!(ck && ck.ok && ck.upToDate && ckAt != null && nowMs - ckAt <= 60 * 60000 && (lastAt == null || ckAt > lastAt));
+      if (quiet) { fs = 'Checked ' + agoText(ck.at, nowMs) + ', nothing new' + (ck.packageId ? ' (' + String(ck.packageId).replace(/^CREC-/, '') + ' is fully pulled)' : '') + '.'; }
+      else if (!last) { ft = 'red'; fs = 'No pull recorded yet.'; ftodo = 'Tap Run now. If nothing shows up, tell PolitiDex Dev.'; }
       else if (cr.slice(0, 3).length >= 3 && cr.slice(0, 3).every(errd)) { ft = 'red'; fs = 'The last 3 pulls had errors.'; ftodo = 'Tap Run now once; if it errors again, tell PolitiDex Dev.'; }
       else if (errd(last)) { ft = 'yellow'; fs = 'The latest pull had errors (partly stored).'; ftodo = 'Usually clears on the next pull in 20 minutes.'; }
       else if (nowMs - (ms(last.ranAt) || 0) > 60 * 60000) { ft = 'yellow'; fs = 'Last pull was ' + agoText(last.ranAt, nowMs) + ' (it runs every 20 min).'; ftodo = 'Tap Run now.'; }
       if (ft === 'green' && sc && Number(sc.errors) > 0) { ft = 'yellow'; fs = 'The latest scoring pass had ' + sc.errors + ' error(s).'; ftodo = 'Usually one bad read; tell PolitiDex Dev if it repeats.'; }
-      if (ft === 'green') fs = 'Running fine — last pull ' + agoText(last.ranAt, nowMs) + '.';
-      add('floor', 'Floor remarks', { tone: ft, status: fs, todo: ftodo, last: last && last.ranAt,
+      if (ft === 'green' && !quiet) fs = 'Running fine — last pull ' + agoText(last.ranAt, nowMs) + '.';
+      add('floor', 'Floor remarks', { tone: ft, status: fs, todo: ftodo, last: quiet ? ck.at : last && last.ranAt,
         numbers: [{ label: 'Remarks stored last pull', value: last && storedOf(last) != null ? n(storedOf(last)) : null }, { label: 'Locker items in 24 h', value: fl ? n(fl.locker_promoted_24h) : null }],
         spark: { label: 'Remarks stored per pull', values: cr.slice(0, 12).reverse().map(function (x) { return Number(storedOf(x)) || 0; }) } });
     }

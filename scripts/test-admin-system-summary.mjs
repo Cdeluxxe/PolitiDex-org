@@ -832,5 +832,34 @@ await t('remarksStored (camelCase) is read by the dashboard and the summary; rem
   assert.equal(engineTone(legacy, 'scoring'), 'yellow');
 });
 
+await t('floor card: a clean "nothing new" check says so, clears an old error, and goes stale after an hour', () => {
+  const m = mountCard({ current: {} }, { withEngines: true });
+  const floor = (crec) => m.engines.cards({ summary, vrHealth: okVr, crec }, NOW.getTime()).find((c) => c.key === 'floor');
+  const runs = [{ ranAt: H(5), errors: ['x: HTTP 502'], remarksStored: 0 }];
+  const sc = { ranAt: H(0.1), scored: 1, errors: 0 };
+  let c = floor({ runs, scoring: sc, check: { at: H(0.1), ok: true, upToDate: true, errors: 0, packageId: 'CREC-2026-12-01' } });
+  assert.equal(c.tone, 'green'); assert.match(c.status, /^Checked 6 min ago, nothing new/);
+  c = floor({ runs, scoring: sc, check: { at: H(0.1), ok: false, upToDate: false, errors: 2 } });
+  assert.equal(c.tone, 'yellow'); // a failed check does not clear the error
+  c = floor({ runs, scoring: sc, check: { at: H(2), ok: true, upToDate: true, errors: 0 } });
+  assert.equal(c.tone, 'yellow'); // a check older than an hour is not "fresh"
+  c = floor({ runs: [{ ranAt: H(0.1), errors: [], remarksStored: 4 }], scoring: sc, check: { at: H(0.2), ok: true, upToDate: true } });
+  assert.equal(c.tone, 'green'); assert.match(c.status, /^Running fine — last pull/); // check older than the last pull → ordinary text
+});
+
+await t('/api/admin/crec-floor: pullCheck reads the saved checkedAt; the cron saves it on every run', async () => {
+  const adminSrc = readFileSync(path.join(root, 'netlify/functions/crec-floor-admin.mts'), 'utf8');
+  assert.ok(/pullCheck\(\)/.test(adminSrc) && /recentPromoted, wrongReads, check/.test(adminSrc), 'route does not return check');
+  const cronSrc = readFileSync(path.join(root, 'netlify/functions/crec-floor-cron.mts'), 'utf8');
+  assert.ok(/checkedAt: report\.checkedAt/.test(cronSrc) && !/if \(next\) \{\s*try \{ await store\.setJSON/.test(cronSrc), 'cron saves state only when there is a new cursor');
+  try {
+    const adm = await imp('netlify/functions/crec-floor-admin.mts');
+    const store = { get: async () => ({ packageId: 'CREC-2026-12-01', complete: true, checkedAt: H(0.1), lastCheck: { ok: true, upToDate: true, errors: 0 } }) };
+    assert.deepEqual(await adm.pullCheck(store), { at: H(0.1), ok: true, upToDate: true, errors: 0, packageId: 'CREC-2026-12-01', complete: true });
+    assert.equal(await adm.pullCheck({ get: async () => ({ packageId: 'x' }) }), null);
+    assert.equal(await adm.pullCheck({ get: async () => { throw new Error('down'); } }), null);
+  } catch (e) { if (/DATABASE_URL|Cannot find|drizzle|neon/i.test(String(e && e.message))) console.log('    (route import skipped: ' + e.message.slice(0, 80) + ')'); else throw e; }
+});
+
 console.log(`\n${failures ? '✗' : '✓'} admin system summary: ${passed} passed, ${failures} failed`);
 if (failures) process.exit(1);
