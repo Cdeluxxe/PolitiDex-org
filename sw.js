@@ -12776,7 +12776,16 @@
 //   free number if this and that branch land together. This PR already
 //   carries v626, so the MeDex addition stays on that number.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v630';
+// v631 - THE AMERICAN ROOM ON /me. The District Voice card on the PersonalDex
+//   page (me-desk.js, me-desk.css) lists one more row for every reader:
+//   "All Americans \u00b7 The American Room", a link to the existing national
+//   board (/usa, USA Voice). No new route, gate or API. Both files are
+//   precached shell assets, so the shell moves once. The precache list, the
+//   runtime rules and the fingerprinting are unchanged.
+//   NOTE: other open PRs may also bump CACHE_VERSION; take the next free number
+//   if they land together.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v631';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
