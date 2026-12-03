@@ -343,7 +343,8 @@ async function getJson(deps: RunDeps, url: string): Promise<any> {
 
 export const billsUrl = (st: string, session: string, page: number) =>
   `${API_BASE}/bills?jurisdiction=${encodeURIComponent(jurisdictionId(st))}&session=${encodeURIComponent(session)}&sort=latest_action_desc&include=votes&per_page=${PER_PAGE}&page=${page}`;
-export const sessionsUrl = (st: string) => `${API_BASE}/jurisdictions/${encodeURIComponent(jurisdictionId(st))}?include=legislative_sessions`;
+// The documented path form: the ocd id unencoded (".../jurisdictions/ocd-jurisdiction/country:us/state:nc/government").
+export const sessionsUrl = (st: string) => `${API_BASE}/jurisdictions/${jurisdictionId(st)}?include=legislative_sessions`;
 
 export async function runStatesLane(deps: RunDeps): Promise<{ summary: RunSummary; doc: StatesDoc | null }> {
   const now = deps.now ?? (() => new Date());
@@ -439,6 +440,8 @@ export async function runStatesLane(deps: RunDeps): Promise<{ summary: RunSummar
       const msg = String(e?.message || e).slice(0, 300);
       cur.last_error = msg;
       summary.errors.push(`${st.toUpperCase()}: ${msg}`);
+      // A rejected key fails the same way for every state: stop instead of spending the day's budget.
+      if (e?.status === 401 || e?.status === 403) { await save(); finish("Open States rejected the key (check OPENSTATES_API_KEY)"); break; }
       if (e instanceof RateLimited) {
         if (e.daily) doc.budget.used = Math.max(doc.budget.used, limit);
         await save();
