@@ -13,8 +13,8 @@
      "title": "Proposing an amendment to the Constitution of the United States to limit the number of terms that a Member of Congress may serve.",
      "why": "Constitutional amendment capping House members at 3 terms and senators at 2 — the same limits this card asks for.",
      "status": "committee",
-     "latestDate": "2025-01-07",
-     "latestAction": "Read twice and referred to the Committee on the Judiciary.",
+     "latestDate": "2025-01-06",
+     "latestAction": "Referred to the House Committee on the Judiciary.",
      "introduced": "2025-01-06",
      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/12"
     },
@@ -25,8 +25,8 @@
      "title": "A joint resolution proposing an amendment to the Constitution of the United States relative to limiting the number of terms that a Member of Congress may serve.",
      "why": "Senate version of the same amendment: 3 House terms, 2 Senate terms.",
      "status": "committee",
-     "latestDate": "2025-01-06",
-     "latestAction": "Referred to the House Committee on the Judiciary.",
+     "latestDate": "2025-01-07",
+     "latestAction": "Read twice and referred to the Committee on the Judiciary.",
      "introduced": "2025-01-07",
      "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/1"
     },
@@ -37,8 +37,8 @@
      "title": "Proposing an amendment to the Constitution of the United States to limit the number of terms an individual may serve as a Member of Congress.",
      "why": "A separate constitutional amendment that would limit how long a member can serve in Congress.",
      "status": "committee",
-     "latestDate": "2025-04-10",
-     "latestAction": "Read twice and referred to the Committee on the Judiciary.",
+     "latestDate": "2025-01-03",
+     "latestAction": "Referred to the House Committee on the Judiciary.",
      "introduced": "2025-01-03",
      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/5"
     },
@@ -49,8 +49,8 @@
      "title": "A joint resolution proposing an amendment to the Constitution of the United States to limit the number of terms an individual may serve as a Member of Congress.",
      "why": "Another Senate joint resolution proposing a constitutional limit on congressional terms.",
      "status": "committee",
-     "latestDate": "2025-01-03",
-     "latestAction": "Referred to the House Committee on the Judiciary.",
+     "latestDate": "2025-04-10",
+     "latestAction": "Read twice and referred to the Committee on the Judiciary.",
      "introduced": "2025-04-10",
      "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/48"
     }
@@ -66,8 +66,8 @@
      "title": "Stop Insider Trading Act",
      "why": "Bars members, spouses and dependents from buying covered investments and requires public notice before selling. Passed the House.",
      "status": "passed_house",
-     "latestDate": "2026-03-18",
-     "latestAction": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs.",
+     "latestDate": "2026-09-30",
+     "latestAction": "Cloture on the motion to proceed to the measure not invoked in Senate by Yea-Nay Vote. 53 - 47. Record Vote Number: 253.",
      "introduced": "2026-01-12",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7008",
      "page": "/b/119/H.R.%207008"
@@ -91,8 +91,8 @@
      "title": "Restore Trust in Government Act",
      "why": "Would bar members of Congress, the President and Vice President from owning or trading individual stocks. Has 98 cosponsors.",
      "status": "committee",
-     "latestDate": "2025-09-03",
-     "latestAction": "Referred to the House Committee on House Administration.",
+     "latestDate": "2025-12-16",
+     "latestAction": "Referred to the Committee on Oversight and Government Reform, and in addition to the Committees on House Administration, and Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
      "introduced": "2025-12-16",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6731"
     },
@@ -115,8 +115,8 @@
      "title": "Stop Insider Trading Act",
      "why": "Senate companion to the House-passed Stop Insider Trading Act.",
      "status": "committee",
-     "latestDate": "2026-09-30",
-     "latestAction": "Cloture on the motion to proceed to the measure not invoked in Senate by Yea-Nay Vote. 53 - 47. Record Vote Number: 253.",
+     "latestDate": "2026-03-18",
+     "latestAction": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs.",
      "introduced": "2026-03-18",
      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4134"
     },
@@ -157,7 +157,7 @@
      "why": "DISCLOSE Act: would require groups spending in elections to name their major donors.",
      "status": "committee",
      "latestDate": "2026-03-04",
-     "latestAction": "Read twice and referred to the Committee on Rules and Administration.",
+     "latestAction": "Referred to the Committee on House Administration, and in addition to the Committees on Ways and Means, and the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
      "introduced": "2026-03-04",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7802"
     },
@@ -169,7 +169,7 @@
      "why": "Senate version of the DISCLOSE Act.",
      "status": "committee",
      "latestDate": "2026-03-04",
-     "latestAction": "Referred to the Committee on House Administration, and in addition to the Committees on Ways and Means, and the Judiciary, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
+     "latestAction": "Read twice and referred to the Committee on Rules and Administration.",
      "introduced": "2026-03-04",
      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/3991"
     },
@@ -181,7 +181,7 @@
      "why": "Constitutional amendment letting Congress and the states set limits on campaign contributions and spending.",
      "status": "committee",
      "latestDate": "2025-09-17",
-     "latestAction": "Read twice and referred to the Committee on the Judiciary.",
+     "latestAction": "Referred to the House Committee on the Judiciary.",
      "introduced": "2025-09-17",
      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/122"
     }
@@ -233,7 +233,7 @@
      "title": "Proposing a balanced budget amendment to the Constitution of the United States.",
      "why": "Another House proposal for a balanced budget amendment.",
      "status": "committee",
-     "latestDate": "2025-01-03",
+     "latestDate": "2025-01-13",
      "latestAction": "Referred to the House Committee on the Judiciary.",
      "introduced": "2025-01-13",
      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/17"
@@ -262,8 +262,8 @@
      "title": "Federal Reserve Transparency Act of 2025",
      "why": "\"Audit the Fed\": would order a full GAO audit of the Federal Reserve, including monetary policy.",
      "status": "committee",
-     "latestDate": "2025-12-11",
-     "latestAction": "Committee on Homeland Security and Governmental Affairs. Hearings held.",
+     "latestDate": "2025-01-03",
+     "latestAction": "Referred to the House Committee on Oversight and Government Reform.",
      "introduced": "2025-01-03",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/24"
     },
@@ -274,8 +274,8 @@
      "title": "Federal Reserve Transparency Act of 2025",
      "why": "Senate version of the Federal Reserve Transparency Act. Hearings held.",
      "status": "committee",
-     "latestDate": "2025-01-03",
-     "latestAction": "Referred to the House Committee on Oversight and Government Reform.",
+     "latestDate": "2025-12-11",
+     "latestAction": "Committee on Homeland Security and Governmental Affairs. Hearings held.",
      "introduced": "2025-07-17",
      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2327"
     },
@@ -320,8 +320,8 @@
      "title": "One Subject at a Time Act",
      "why": "One Subject at a Time Act: each bill limited to one subject, and spending bills can't carry unrelated policy.",
      "status": "committee",
-     "latestDate": "2025-01-09",
-     "latestAction": "Read twice and referred to the Committee on Rules and Administration.",
+     "latestDate": "2025-07-10",
+     "latestAction": "Referred to the House Committee on the Judiciary.",
      "introduced": "2025-07-10",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4324"
     },
@@ -333,8 +333,8 @@
      "why": "The FY2026 Consolidated Appropriations Act — a multi-bill spending package signed into law in February 2026, the kind of bundle this card targets.",
      "status": "law",
      "law": "119-75",
-     "latestDate": "2025-07-25",
-     "latestAction": "Placed on the Union Calendar, Calendar No. 177.",
+     "latestDate": "2026-02-03",
+     "latestAction": "Became Public Law No: 119-75.",
      "introduced": "2026-01-20",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7148",
      "page": "/b/119/H.R.%207148"
@@ -351,8 +351,8 @@
      "title": "Military Construction, Veterans Affairs, and Related Agencies Appropriations Act, 2027",
      "why": "FY2027 VA and military construction spending bill. Passed the House; now in the Senate. Sets VA funding for the year — no fixed floor.",
      "status": "passed_house",
-     "latestDate": "2026-05-13",
-     "latestAction": "Motion to reconsider laid on the table Agreed to without objection.",
+     "latestDate": "2026-11-20",
+     "latestAction": "Motion to proceed to consideration of measure made in Senate. (consideration: CR S5847)",
      "introduced": "2026-04-23",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8469"
     },
@@ -364,8 +364,8 @@
      "why": "The law that set FY2026 VA funding and FY2027 advance funding for VA medical care. No fixed GDP floor.",
      "status": "law",
      "law": "119-37",
-     "latestDate": "2025-09-18",
-     "latestAction": "Message on House action received in Senate and at desk: House requests a conference.",
+     "latestDate": "2025-11-12",
+     "latestAction": "Became Public Law No: 119-37.",
      "introduced": "2025-09-16",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5371"
     }
@@ -382,8 +382,8 @@
      "why": "Requires the FCC to vet companies seeking rural broadband subsidies so they can actually deliver service. Signed into law.",
      "status": "law",
      "law": "119-89",
-     "latestDate": "2025-04-29",
-     "latestAction": "Received in the Senate. Read twice. Placed on Senate Legislative Calendar under General Orders. Calendar No. 61.",
+     "latestDate": "2026-05-11",
+     "latestAction": "Became Public Law No: 119-89.",
      "introduced": "2025-01-15",
      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/98"
     },
@@ -395,7 +395,7 @@
      "why": "Would open the $42B BEAD broadband grant program to public records requests (FOIA).",
      "status": "committee",
      "latestDate": "2025-02-25",
-     "latestAction": "Read twice and referred to the Committee on the Judiciary.",
+     "latestAction": "Referred to the House Committee on Energy and Commerce.",
      "introduced": "2025-02-25",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1579"
     },
@@ -406,8 +406,8 @@
      "title": "Rural Broadband Assistance Act",
      "why": "Expands USDA technical help and reporting for rural broadband projects.",
      "status": "committee",
-     "latestDate": "2026-05-19",
-     "latestAction": "Received in the Senate.",
+     "latestDate": "2025-04-30",
+     "latestAction": "Referred to the Committee on Agriculture, and in addition to the Committee on Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
      "introduced": "2025-04-30",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3125"
     },
@@ -448,8 +448,8 @@
      "why": "The 2025 reconciliation law created a federal tax credit for donations to K-12 scholarship groups — scholarships, not ESAs.",
      "status": "law",
      "law": "119-21",
-     "latestDate": "2026-04-21",
-     "latestAction": "Referred to the House Committee on Ways and Means.",
+     "latestDate": "2025-07-04",
+     "latestAction": "Became Public Law No: 119-21.",
      "introduced": "2025-05-20",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1",
      "page": "/b/119/H.R.%201"
@@ -461,7 +461,7 @@
      "title": "Educational Choice for Children Act of 2025",
      "why": "Educational Choice for Children Act: tax-credit scholarships for K-12 students.",
      "status": "committee",
-     "latestDate": "2025-01-28",
+     "latestDate": "2025-01-31",
      "latestAction": "Referred to the Committee on Ways and Means, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
      "introduced": "2025-01-31",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/833"
@@ -474,7 +474,7 @@
      "why": "Universal School Choice Act: a federal tax credit for donations to K-12 scholarship groups.",
      "status": "committee",
      "latestDate": "2025-05-20",
-     "latestAction": "Read twice and referred to the Committee on Finance.",
+     "latestAction": "Referred to the Committee on Ways and Means, and in addition to the Committee on Education and Workforce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
      "introduced": "2025-05-20",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3519"
     }
@@ -490,8 +490,8 @@
      "title": "Regulations from the Executive in Need of Scrutiny Act of 2025",
      "why": "REINS Act: major new rules would need a vote of approval from Congress to take effect — a check on new rules, not an expiration date.",
      "status": "committee",
-     "latestDate": "2025-02-27",
-     "latestAction": "Read twice and referred to the Committee on Finance.",
+     "latestDate": "2025-01-03",
+     "latestAction": "Referred to the Committee on the Judiciary, and in addition to the Committees on Rules, and the Budget, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
      "introduced": "2025-01-03",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/142"
     },
@@ -502,7 +502,7 @@
      "title": "Regulations from the Executive in Need of Scrutiny Act of 2025",
      "why": "Senate version of the REINS Act.",
      "status": "committee",
-     "latestDate": "2024-09-18",
+     "latestDate": "2025-02-06",
      "latestAction": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs.",
      "introduced": "2025-02-06",
      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/485"
@@ -514,8 +514,8 @@
      "title": "Modernizing Retrospective Regulatory Review",
      "why": "Would improve how agencies review existing rules after they take effect. Approved by committee.",
      "status": "reported",
-     "latestDate": "2025-02-20",
-     "latestAction": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs.",
+     "latestDate": "2025-05-21",
+     "latestAction": "Ordered to be Reported by the Yeas and Nays: 24 - 18.",
      "introduced": "2025-01-03",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/67"
     },
@@ -556,8 +556,8 @@
      "title": "Colorado River Basin System Conservation Extension Act",
      "why": "Extends the Colorado River Basin system conservation program. Passed the Senate.",
      "status": "passed_senate",
-     "latestDate": "2025-02-12",
-     "latestAction": "Ordered to be Reported (Amended) by Unanimous Consent.",
+     "latestDate": "2025-06-23",
+     "latestAction": "Held at the desk.",
      "introduced": "2025-01-21",
      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/154"
     }
@@ -585,8 +585,8 @@
      "title": "Transparency in Contracting Act of 2025",
      "why": "Would require contractors on no-bid Pentagon contracts to report big price increases.",
      "status": "committee",
-     "latestDate": "2026-06-15",
-     "latestAction": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 436.",
+     "latestDate": "2025-09-16",
+     "latestAction": "Read twice and referred to the Committee on Armed Services.",
      "introduced": "2025-09-16",
      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2809"
     }
@@ -603,8 +603,8 @@
      "title": "Patients Deserve Price Tags Act",
      "why": "Patients Deserve Price Tags Act: would write hospital and insurer price disclosure into law, with enforcement. On the Senate calendar.",
      "status": "calendar",
-     "latestDate": "2026-04-16",
-     "latestAction": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Ways and Means, Education and Workforce, the Judiciary, Armed Services, Veterans' Affairs, and Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
+     "latestDate": "2026-07-27",
+     "latestAction": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 522.",
      "introduced": "2025-07-17",
      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2355"
     },
@@ -639,8 +639,8 @@
      "title": "Patients Deserve Price Tags Act",
      "why": "House version of the Patients Deserve Price Tags Act.",
      "status": "committee",
-     "latestDate": "2026-04-16",
-     "latestAction": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Ways and Means, Education and Workforce, the Judiciary, Armed Services, Veterans' Affairs, and Foreign Affairs, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
+     "latestDate": "2025-09-26",
+     "latestAction": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Education and Workforce, and Ways and Means, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
      "introduced": "2025-09-26",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5582"
     }
@@ -697,7 +697,7 @@
      "title": "Proposing an amendment to the Constitution of the United States to provide certain line item veto authority to the President.",
      "why": "Constitutional amendment giving the President line-item veto power over spending.",
      "status": "committee",
-     "latestDate": "2023-01-09",
+     "latestDate": "2025-01-03",
      "latestAction": "Referred to the House Committee on the Judiciary.",
      "introduced": "2025-01-03",
      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/8"
@@ -722,8 +722,8 @@
      "why": "Rescissions Act of 2025: Congress approved the President's request to cancel already-approved spending — the existing route for cutting individual items.",
      "status": "law",
      "law": "119-28",
-     "latestDate": "2025-06-11",
-     "latestAction": "Motion to reconsider laid on the table Agreed to without objection.",
+     "latestDate": "2025-07-24",
+     "latestAction": "Became Public Law No: 119-28.",
      "introduced": "2025-06-06",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4",
      "page": "/b/119/H.R.%204"
@@ -736,7 +736,7 @@
      "why": "Would repeal the Impoundment Control Act, which limits the President's power to withhold funds Congress approved.",
      "status": "committee",
      "latestDate": "2025-02-11",
-     "latestAction": "Read twice and referred to the Committee on the Budget.",
+     "latestAction": "Referred to the Committee on the Budget, and in addition to the Committee on Rules, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
      "introduced": "2025-02-11",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1180"
     }
@@ -765,8 +765,8 @@
      "why": "Rescissions Act of 2025: canceled billions in already-approved foreign aid, including development, disaster and global health funds. Signed into law.",
      "status": "law",
      "law": "119-28",
-     "latestDate": "2025-06-11",
-     "latestAction": "Motion to reconsider laid on the table Agreed to without objection.",
+     "latestDate": "2025-07-24",
+     "latestAction": "Became Public Law No: 119-28.",
      "introduced": "2025-06-06",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4",
      "page": "/b/119/H.R.%204"
@@ -838,8 +838,8 @@
      "title": "Proposing an amendment to the Constitution of the United States relating to contributions and expenditures intended to affect elections.",
      "why": "Constitutional amendment to let Congress and the states regulate campaign contributions and spending, reversing Citizens United.",
      "status": "committee",
-     "latestDate": "2025-03-27",
-     "latestAction": "Read twice and referred to the Committee on the Judiciary.",
+     "latestDate": "2025-09-11",
+     "latestAction": "Referred to the House Committee on the Judiciary.",
      "introduced": "2025-09-11",
      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/121"
     },
@@ -850,8 +850,8 @@
      "title": "A joint resolution proposing an amendment to the Constitution of the United States relating to contributions and expenditures intended to affect elections.",
      "why": "Senate version of the same constitutional amendment.",
      "status": "committee",
-     "latestDate": "2025-09-11",
-     "latestAction": "Referred to the House Committee on the Judiciary.",
+     "latestDate": "2025-03-27",
+     "latestAction": "Read twice and referred to the Committee on the Judiciary.",
      "introduced": "2025-03-27",
      "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43"
     },
@@ -862,8 +862,8 @@
      "title": "Abolish Super PACs Act",
      "why": "Abolish Super PACs Act: would cap contributions to super PACs.",
      "status": "committee",
-     "latestDate": "2026-05-20",
-     "latestAction": "Read twice and referred to the Committee on Rules and Administration.",
+     "latestDate": "2025-03-26",
+     "latestAction": "Referred to the House Committee on House Administration.",
      "introduced": "2025-03-26",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2352"
     },
@@ -874,8 +874,8 @@
      "title": "Abolish Super PACs Act",
      "why": "Senate version of the Abolish Super PACs Act.",
      "status": "committee",
-     "latestDate": "2025-03-26",
-     "latestAction": "Referred to the House Committee on House Administration.",
+     "latestDate": "2026-05-20",
+     "latestAction": "Read twice and referred to the Committee on Rules and Administration.",
      "introduced": "2026-05-20",
      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4602"
     },
@@ -903,8 +903,8 @@
      "title": "MORE Act",
      "why": "MORE Act: would remove marijuana from the federal controlled substances list and clear past convictions. Marijuana only.",
      "status": "committee",
-     "latestDate": "2024-12-17",
-     "latestAction": "Referred to the Subcommittee on Trade.",
+     "latestDate": "2026-01-13",
+     "latestAction": "Referred to the Subcommittee on Conservation, Research, and Biotechnology.",
      "introduced": "2025-08-29",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5068"
     },
@@ -915,7 +915,7 @@
      "title": "Cannabis Administration and Opportunity Act",
      "why": "Cannabis Administration and Opportunity Act: would end federal marijuana prohibition. Marijuana only.",
      "status": "committee",
-     "latestDate": "2022-07-21",
+     "latestDate": "2026-07-16",
      "latestAction": "Read twice and referred to the Committee on Finance.",
      "introduced": "2026-07-16",
      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5022"
@@ -946,7 +946,7 @@
      "why": "Close the Revolving Door Act: lifetime ban on former members of Congress lobbying Congress, plus 6 years for senior staff — stricter than this card's 5 years.",
      "status": "committee",
      "latestDate": "2025-05-21",
-     "latestAction": "Referred to the House Committee on the Judiciary.",
+     "latestAction": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs.",
      "introduced": "2025-05-21",
      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1850"
     },
@@ -958,7 +958,7 @@
      "why": "House version of the Close the Revolving Door Act.",
      "status": "committee",
      "latestDate": "2025-05-21",
-     "latestAction": "Read twice and referred to the Committee on Homeland Security and Governmental Affairs.",
+     "latestAction": "Referred to the House Committee on the Judiciary.",
      "introduced": "2025-05-21",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3554"
     },
@@ -998,7 +998,7 @@
      "title": "Audit the Pentagon Act",
      "why": "Senate version of the Audit the Pentagon Act.",
      "status": "committee",
-     "latestDate": "2023-06-20",
+     "latestDate": "2026-07-30",
      "latestAction": "Read twice and referred to the Committee on Armed Services.",
      "introduced": "2026-07-30",
      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5185"
@@ -1016,8 +1016,8 @@
      "why": "Amends the Crow Tribe water rights settlement. Signed into law.",
      "status": "law",
      "law": "119-122",
-     "latestDate": "2026-08-27",
-     "latestAction": "Placed on the Union Calendar, Calendar No. 670.",
+     "latestDate": "2026-10-15",
+     "latestAction": "Became Public Law No: 119-122.",
      "introduced": "2025-01-24",
      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/240",
      "page": "/b/119/S.%20240"
@@ -1029,8 +1029,8 @@
      "title": "Protecting Indian Water Rights Settlements Act of 2026",
      "why": "Would protect funding for Indian water rights settlements. Hearings held.",
      "status": "committee",
-     "latestDate": "2026-06-10",
-     "latestAction": "Read twice and referred to the Committee on Finance.",
+     "latestDate": "2026-07-29",
+     "latestAction": "Committee on Indian Affairs. Hearings held.",
      "introduced": "2026-06-24",
      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4890"
     },
@@ -1042,8 +1042,8 @@
      "why": "Makes it easier to finance homes on tribal trust land. Signed into law.",
      "status": "law",
      "law": "119-88",
-     "latestDate": "2026-02-23",
-     "latestAction": "Placed on the Union Calendar, Calendar No. 439.",
+     "latestDate": "2026-05-04",
+     "latestAction": "Became Public Law No: 119-88.",
      "introduced": "2025-02-25",
      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/723"
     }
