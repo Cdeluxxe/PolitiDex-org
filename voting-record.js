@@ -2418,13 +2418,30 @@
   window._pdxInitStateVotes = function () {
     var job = window.__pdxStateVotesPending;
     window.__pdxStateVotesPending = null;
-    if (!job || !document.getElementById('pdx-state-votes')) return;
+    if (!job) return;
+    // The shell may not be in the document yet (a deferred stage or a paint that
+    // lands a frame later): it counts as present when the spine holds it.
+    var SP = window.PDXProfileSpine;
+    var present = !!document.getElementById('pdx-state-votes') ||
+      !!(SP && typeof SP.hasTarget === 'function' && SP.hasTarget('pdx-state-votes'));
+    if (!present) {
+      var tries = (job.tries || 0) + 1;
+      if (tries > 20) return;
+      job.tries = tries;
+      setTimeout(function () {
+        if (window.__pdxStateVotesPending) return;   // a newer profile took over
+        window.__pdxStateVotesPending = job;
+        window._pdxInitStateVotes();
+      }, 100);
+      return;
+    }
     var token = ++_svToken;
     _sv = { id: job.id, items: [], shown: SV_STEP, page: 0, hasMore: false, total: 0, hiddenAsCurated: 0, capped: false, source: '', states: [] };
     svFetch(job.id, 1).then(function (data) {
       if (token !== _svToken || !_sv) return;
       if (!data || !data.items || !data.items.length) return;   // nothing on file: stay hidden
       svTakePage(data);
+      if (typeof window._pdxRevealTarget === 'function') { try { window._pdxRevealTarget('pdx-state-votes'); } catch (e) {} }
       svPaint();
       var el = document.getElementById('pdx-state-votes');
       if (el && !el.__svBound) {
