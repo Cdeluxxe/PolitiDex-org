@@ -39,6 +39,8 @@
   function inText(iso, nowMs) { var t = ms(iso); if (t == null) return null; return t - nowMs < 60000 ? 'any moment' : 'in ' + span(t - nowMs); }
   function staleLine(s, re) { var q = s && s.quality && Array.isArray(s.quality.stale) ? s.quality.stale : []; for (var i = 0; i < q.length; i++) if (re.test(q[i])) return q[i]; return null; }
   function worst(a, b) { return RANK[b] > RANK[a] ? b : a; }
+  // The crec-floor API returns camelCase (remarksStored); older fixtures used remarks_stored.
+  function storedOf(x) { var v = x && (x.remarksStored != null ? x.remarksStored : x.remarks_stored); return v == null || !isFinite(Number(v)) ? null : Number(v); }
 
   // ── status mapping (pure; tested) ─────────────────────────────────────────
   function switchMap(eng) { var m = {}; ((eng && eng.switches) || []).forEach(function (s) { m[s.name] = s; }); return m; }
@@ -176,8 +178,8 @@
       if (ft === 'green' && sc && Number(sc.errors) > 0) { ft = 'yellow'; fs = 'The latest scoring pass had ' + sc.errors + ' error(s).'; ftodo = 'Usually one bad read; tell PolitiDex Dev if it repeats.'; }
       if (ft === 'green') fs = 'Running fine — last pull ' + agoText(last.ranAt, nowMs) + '.';
       add('floor', 'Floor remarks', { tone: ft, status: fs, todo: ftodo, last: last && last.ranAt,
-        numbers: [{ label: 'Remarks stored last pull', value: last && last.remarks_stored != null ? n(last.remarks_stored) : null }, { label: 'Locker items in 24 h', value: fl ? n(fl.locker_promoted_24h) : null }],
-        spark: { label: 'Remarks stored per pull', values: cr.slice(0, 12).reverse().map(function (x) { return Number(x && x.remarks_stored) || 0; }) } });
+        numbers: [{ label: 'Remarks stored last pull', value: last && storedOf(last) != null ? n(storedOf(last)) : null }, { label: 'Locker items in 24 h', value: fl ? n(fl.locker_promoted_24h) : null }],
+        spark: { label: 'Remarks stored per pull', values: cr.slice(0, 12).reverse().map(function (x) { return Number(storedOf(x)) || 0; }) } });
     }
 
     add('money', 'Money', { tone: 'none', status: 'No status is recorded for these on this page yet — the switches still work.', next: null, nextNote: 'FEC every 6 min · trades hourly · lobbying every minute' });

@@ -431,7 +431,7 @@ await t('the API surfaces a stale raw-ingest heartbeat and stays quiet when it i
 
 // ── The browser card ──
 const fakeEl = () => ({ innerHTML: '', textContent: '', handlers: {}, addEventListener(ev, fn) { this.handlers[ev] = fn; } });
-function mountCard(responses) {
+function mountCard(responses, { withEngines = false } = {}) {
   const els = { 'sys-summary': fakeEl(), 'sys-summary-meta': fakeEl(), 'sys-summary-refresh': fakeEl() };
   const calls = [];
   const sandbox = {
@@ -445,8 +445,9 @@ function mountCard(responses) {
       return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(r)) };
     },
   };
+  if (withEngines) vm.runInNewContext(readFileSync(path.join(root, 'admin-engines.js'), 'utf8'), sandbox);
   vm.runInNewContext(readFileSync(path.join(root, 'admin-system-summary.js'), 'utf8'), sandbox);
-  return { els, calls, card: sandbox.window.pdxSystemSummary };
+  return { els, calls, card: sandbox.window.pdxSystemSummary, engines: sandbox.window.pdxEngines };
 }
 const valueOf = (html, key) => {
   const i = html.indexOf(`data-sys="${key}"`);
@@ -788,6 +789,47 @@ await t('the cron writes a heartbeat on finish, and a write failure never breaks
   const broken = { async get() { throw new Error('boom'); }, async setJSON() { throw new Error('boom'); } };
   const { value: res3 } = await stubScheduled(broken);
   assert.equal(res3.status, 200, 'a broken heartbeat store must not fail the run');
+});
+
+
+// ── Single source of truth: the summary badge IS the dashboard banner ──
+await t('the System summary badge and the engines banner always agree (count and list)', () => {
+  const m = mountCard({ current: {} }, { withEngines: true });
+  const data = () => JSON.parse(JSON.stringify({
+    summary: S.buildSystemSummary({ roster, cpRuns, now: NOW, cpHealth: { tone: 'green', label: 'Pulling from Blobs', reasons: [] } }),
+    vrHealth: { health: { ok: true, failures: [], lastSuccessfulRuns: { 'vr-ingest-cron': { lastSuccessAt: H(3), lastRunAt: H(3) }, 'exec-fr-cron': { lastSuccessAt: H(34), lastRunAt: H(1) } } } },
+    crec: { runs: [{ ranAt: H(0.2), errors: ['x: HTTP 502'], remarksStored: 0 }], scoring: { ranAt: H(0.1), scored: 1, errors: 0, promoteErrors: 0 } },
+    voteActions: { lastRun: { at: H(0.5), errors: ['bad bill'] }, bills: { bills: 1 }, votes: { roll_calls: 1 } },
+  }));
+  const scenarios = [data(), (() => { const d = data(); d.crec.runs[0].errors = []; d.voteActions.lastRun.errors = []; d.vrHealth.health.lastSuccessfulRuns['exec-fr-cron'].lastRunAt = H(34); return d; })(), (() => { const d = data(); d.crec = null; return d; })()];
+  for (const d of scenarios) {
+    const banner = m.engines.banner(m.engines.cards(d, NOW.getTime()));
+    const es = m.card.engineStatus(d, NOW.getTime());
+    assert.equal(es.label, banner.label, 'label differs');
+    assert.equal(es.tone, banner.tone);
+    const needNow = es.engines.filter((e) => e.tone === 'yellow' || e.tone === 'red').map((e) => e.key).sort();
+    assert.deepEqual(needNow, banner.need.map((x) => x.key).sort(), 'list differs');
+    const html = m.card.render(d, NOW.getTime());
+    assert.equal(valueOf(html, 'engines'), banner.label);
+  }
+  // Engines the old summary omitted are now listed: video, executive orders, vote actions.
+  const keys = m.card.engineStatus(scenarios[0], NOW.getTime()).engines.map((e) => e.key);
+  for (const k of ['video', 'exec-fr', 'vote-actions', 'floor', 'campaign']) assert.ok(keys.includes(k), k + ' missing from the summary badge');
+});
+
+await t('remarksStored (camelCase) is read by the dashboard and the summary; remarks_stored still works', () => {
+  const m = mountCard({ current: {} }, { withEngines: true });
+  const base = () => ({ summary, vrHealth: okVr, crec: { runs: [{ ranAt: H(0.2), errors: [], remarksStored: 7 }, { ranAt: H(0.5), errors: [], remarksStored: 3 }], scoring: { ranAt: H(0.1), scored: 1, errors: 0 } } });
+  const card = m.engines.cards(base(), NOW.getTime()).find((c) => c.key === 'floor');
+  assert.equal(card.numbers.find((x) => x.label === 'Remarks stored last pull').value, '7');
+  assert.deepEqual(Array.from(card.spark.values), [3, 7]);
+  const old = base(); old.crec.runs.forEach((r) => { r.remarks_stored = r.remarksStored; delete r.remarksStored; });
+  assert.equal(m.engines.cards(old, NOW.getTime()).find((c) => c.key === 'floor').numbers.find((x) => x.label === 'Remarks stored last pull').value, '7');
+  // The scoring-lag check sees camelCase pulls: stored remarks long after the last pass → yellow.
+  const lag = base(); lag.crec.scoring.ranAt = H(3);
+  assert.equal(m.card.engineStatus(lag, NOW.getTime()).engines.length > 0, true);
+  const legacy = mountCard({ current: {} }).card.engineStatus(lag, NOW.getTime());
+  assert.equal(engineTone(legacy, 'scoring'), 'yellow');
 });
 
 console.log(`\n${failures ? '✗' : '✓'} admin system summary: ${passed} passed, ${failures} failed`);
