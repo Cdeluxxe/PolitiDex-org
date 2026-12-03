@@ -707,8 +707,20 @@
     var NAV_UNKNOWN_MS = 6000;
     var _navUnknownExpired = false;
 
-    function _navAvatarHtml(photoURL, label, dim) {
+    function _navAvatarHtml(photoURL, label, dim, forMenu) {
       var initial = String(label || 'M').charAt(0).toUpperCase();
+      if (forMenu) {
+        // The menu paints the same crimson initial the header chip uses.
+        // A photo, when it loads, sits on top; a blocked or missing photo
+        // is removed so the letter stays visible instead of a grey silhouette.
+        var cls = 'mnav-avatar' + (dim ? ' mnav-avatar--dim' : '');
+        var inner = '<span class="mnav-avatar-initial">' + initial + '</span>';
+        if (photoURL) {
+          inner += '<img loading="lazy" decoding="async" src="' + photoURL +
+            '" alt="" referrerpolicy="no-referrer" onerror="this.remove()" class="mnav-avatar-photo" />';
+        }
+        return '<span class="' + cls + '" aria-hidden="true">' + inner + '</span>';
+      }
       var ring = dim ? 'border-white/20 bg-white/10' : 'border-crimson-500/50 bg-crimson-600/30';
       var fallback = '<div class="w-8 h-8 rounded-full border-2 ' + ring +
         ' flex items-center justify-center font-display text-xs text-white">' + initial + '</div>';
@@ -731,6 +743,33 @@
     }
 
     var _navAuthSig = null;
+    var _MEDEX_PERSON = '<svg class="mnav-medex-person" viewBox="0 0 32 36" aria-hidden="true"><circle cx="16" cy="12" r="7"/><path d="M5 34c0-8 5-13 11-13s11 5 11 13"/></svg>';
+    // The MeDex card lives in the static drawer, not in the account slot.
+    // updateNavAuth only swaps the portrait and the invite/title; the href
+    // stays /me in every state, matching the old "Your File" tool.
+    function _paintMenuMedex(st, user, last) {
+      var card = document.getElementById('mnav-medex');
+      if (!card) return;
+      var photo = card.querySelector('.mnav-medex-photo');
+      var title = card.querySelector('.mnav-medex-title');
+      var face = _MEDEX_PERSON;
+      var label = 'MeDex';
+      var mode = 'unknown';
+      if (st === 'in' && user) {
+        var displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'Member');
+        face = _navAvatarHtml(user.photoURL, displayName, false, true);
+        mode = 'in';
+      } else if (st === 'unknown' && last) {
+        face = _navAvatarHtml(last.photoURL, last.label, true, true);
+        mode = 'unknown';
+      } else if (st === 'out') {
+        label = 'Start your MeDex';
+        mode = 'out';
+      }
+      if (photo) photo.innerHTML = face;
+      if (title) title.textContent = label;
+      card.setAttribute('data-mnav-medex', mode);
+    }
     function updateNavAuth(user, state) {
       const desktop = document.getElementById('nav-auth-desktop');
       const mobile = document.getElementById('nav-auth-mobile');
@@ -762,6 +801,7 @@
       if (st === 'in') {
         const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'Member');
         const avatarHtml = _navAvatarHtml(user.photoURL, displayName, false);
+        const menuAvatarHtml = _navAvatarHtml(user.photoURL, displayName, false, true);
 
         if (desktop) {
           desktop.innerHTML = `
@@ -779,7 +819,7 @@
           mobile.innerHTML = `
             <div class="mnav-account-row">
               <a href="/me" title="Your file — your positions, your starred issues, your ballot picks and your saved evidence" onclick="document.getElementById('mobileMenu')&&document.getElementById('mobileMenu').classList.add('hidden');" class="mnav-account-id">
-                ${avatarHtml}
+                ${menuAvatarHtml}
                 <span class="mnav-account-name">${displayName}</span>
               </a>
               <button type="button" onclick="auth.signOut()" class="mnav-logout">Logout</button>
@@ -790,6 +830,7 @@
         // No Join CTA, no live chip and no "signed out" copy anywhere in here.
         if (last) {
           const avatarHtml = _navAvatarHtml(last.photoURL, last.label, true);
+          const menuAvatarHtml = _navAvatarHtml(last.photoURL, last.label, true, true);
           if (desktop) {
             desktop.innerHTML = `
               <span aria-disabled="true" aria-live="polite" title="Checking your account…" class="flex items-center gap-2 bg-navy-800/60 border border-white/10 rounded-lg px-3 py-1.5 text-left select-none" style="opacity:0.62;cursor:default;">
@@ -804,7 +845,7 @@
           if (mobile) {
             mobile.innerHTML = `
               <div aria-disabled="true" aria-live="polite" class="mnav-account-row select-none" style="opacity:0.62;cursor:default;">
-                ${avatarHtml}
+                ${menuAvatarHtml}
                 <span class="min-w-0 block">
                   <span class="mnav-account-name">${last.label}</span>
                   <span class="text-steel-400 font-condensed font-700 text-[11px] tracking-widest uppercase mt-0.5 block">Checking account…</span>
@@ -850,6 +891,7 @@
           `;
         }
       }
+      _paintMenuMedex(st, user, last);
     }
 
     // ── THE ACCOUNT PULL, AND WHAT AN OPEN MENU IS ALLOWED TO COST ───────────
