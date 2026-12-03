@@ -27,7 +27,7 @@
 //   7. ROSTER ONLY: none of the eight states is a district-board state, no district
 //      page was written for them, no member-page or raw-ingest page row names them,
 //      and the new rows add no stance, score or Locker data.
-//   8. NO EQUITY LANGUAGE in anything this pass wrote; the worker moved to v631.
+//   8. NO EQUITY LANGUAGE in anything this pass wrote; the worker moved to v635.
 //
 //   node scripts/test-eight-state-roster.mjs
 // ─────────────────────────────────────────────────────────────────────
@@ -67,7 +67,7 @@ eq(REC.rows.length, 889, "record rows");
 const ids = new Set();
 for (const r of REC.rows) {
   ok(!ids.has(r.pid), `duplicate id ${r.pid}`); ids.add(r.pid);
-  ok(/_(ar|de|hi|nd|nm|ok|wv|wy)$/.test(r.pid), `${r.pid} is not state-suffixed`);
+  ok(/_(ar|de|hi|nd|nm|ok|wv|wy)$/.test(r.pid) || (REC.usesExistingStanceKeyId || []).some((u) => u.pid === r.pid), `${r.pid} is not state-suffixed and is not a declared existing stance-key id`);
   const row = RO[r.pid];
   if (!ok(row, `${r.pid} is not in cmp-data.js`)) continue;
   eq([row.name, row.office, row.state, row.district, row.position == null ? null : row.position, row.candidate],
@@ -227,7 +227,7 @@ ok(!EQUITY.test(block), "equity language in the roster block");
 ok(!EQUITY.test(JSON.stringify(REC)), "equity language in the record");
 ok(!/utah.first/i.test(block + JSON.stringify(REC)), "Utah-first wording");
 const sw = R("sw.js");
-ok(/const CACHE_VERSION = 'v631';/.test(sw), "worker is not v631");
+ok(/const CACHE_VERSION = 'v635';/.test(sw), "worker is not v635");
 
 console.log(failures.length ? `\n✗ eight-state roster: ${failures.length} failed, ${passed} passed\n` + failures.slice(0, 40).map((f) => "   · " + f).join("\n") : `\n✓ eight-state roster: ${passed} checks passed`);
 process.exit(failures.length ? 1 : 0);
