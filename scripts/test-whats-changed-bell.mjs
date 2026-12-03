@@ -77,12 +77,14 @@ ok(badgeRule.length > 0, "found the .wc-badge rule");
 has(badgeRule, "white-space:nowrap", "the badge cannot wrap '99+' onto a second line");
 has(badgeRule, "overflow:visible", "the badge paint is not clipped by its own box");
 has(badgeRule, "box-sizing:border-box", "min-width accounts for padding under the border-box reset");
-// Tailwind preflight is border-box, so min-width must have room for "99+" plus
-// horizontal padding. 2.1rem ≈ 33.6px at 16px root, enough for three figures.
+// Tailwind preflight is border-box. min-width is the one-digit floor (a circle);
+// two digits and "99+" grow past it because the rule has no max-width and
+// white-space:nowrap, so the label is never forced into a 17px box.
 const minW = /min-width:([^;]+)/.exec(badgeRule);
-ok(minW && /rem$/.test(minW[1].trim()) && parseFloat(minW[1]) >= 2,
-  `badge min-width is at least 2rem so '99+' fits under border-box (got ${minW && minW[1]})`);
+ok(minW && /rem$/.test(minW[1].trim()) && parseFloat(minW[1]) >= 1.2,
+  `badge min-width is at least 1.2rem so a single digit stays a circle (got ${minW && minW[1]})`);
 lacks(badgeRule, "min-width:17px", "the old 17px min-width (9px of content under border-box) is gone");
+lacks(badgeRule, "max-width", "no max-width, so '99+' can grow instead of clipping");
 has(INDEX, 'id="wc-bell"', "the header bell is still in the bar");
 ok(/id="wc-bell"[^>]*overflow:visible/.test(INDEX) || /#wc-bell\{overflow:visible\}/.test(INDEX),
   "the bell button itself will not clip a hanging badge");
