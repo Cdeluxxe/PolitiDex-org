@@ -39662,10 +39662,6 @@
      "l": "This bill limits the transfer of water rights from water users to the Department of the Interior or the Department of Agriculture (USDA)."
     },
     {
-     "i": "Housing Affordability",
-     "k": "housing"
-    },
-    {
      "i": "Protect Public Lands",
      "k": "lands_preserve"
     }
@@ -40277,12 +40273,6 @@
    "n": "H.R. 3554",
    "c": "house",
    "t": "Close the Revolving Door Act of 2025",
-   "m": [
-    {
-     "i": "Term Limits for Congress",
-     "k": "term_limits"
-    }
-   ],
    "st": "pending",
    "sl": "Pending — no final action yet",
    "o": {
@@ -40613,6 +40603,285 @@
    "n": "H.R. 5371",
    "c": "house",
    "t": "Continuing Appropriations, Agriculture, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2026",
+   "m": [
+    {
+     "i": "Affordable Child Care",
+     "k": "child_care"
+    },
+    {
+     "i": "Affordable Housing & Renters",
+     "k": "housing_support"
+    },
+    {
+     "i": "America First Foreign Aid & Commitments",
+     "k": "america_first_fp"
+    },
+    {
+     "i": "Audit Spending & the Fed",
+     "k": "audit_spending"
+    },
+    {
+     "i": "Congressional Oversight",
+     "k": "congress_oversight"
+    },
+    {
+     "i": "Cut Federal Spending & Reduce Debt",
+     "k": "cut_spending"
+    },
+    {
+     "i": "Expand Healthcare Access",
+     "k": "healthcare"
+    },
+    {
+     "i": "Farmers & Rural Communities",
+     "k": "rural_ag"
+    },
+    {
+     "i": "Homelessness Policy",
+     "k": "homeless"
+    },
+    {
+     "i": "Housing Affordability",
+     "k": "housing"
+    },
+    {
+     "i": "Mental Health & Addiction",
+     "k": "health_mental"
+    },
+    {
+     "i": "Peace Through Strength",
+     "k": "strong_defense"
+    },
+    {
+     "i": "Power of the Purse",
+     "k": "power_of_purse"
+    },
+    {
+     "i": "Protect American Jobs",
+     "k": "econ_trade"
+    },
+    {
+     "i": "Protect Public Lands",
+     "k": "lands_preserve"
+    },
+    {
+     "i": "Protect Rural Hospitals",
+     "k": "health_rural"
+    },
+    {
+     "i": "Protect Social Security & Medicare",
+     "k": "social_security"
+    },
+    {
+     "i": "Tackle the National Debt",
+     "k": "national_debt"
+    },
+    {
+     "i": "Take Care of Veterans",
+     "k": "veterans"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency"
+    },
+    {
+     "i": "Universal Broadband",
+     "k": "broadband"
+    },
+    {
+     "i": "Who Commands the National Guard",
+     "k": "guard_authority"
+    },
+    {
+     "i": "Wildfire & Disaster Resilience",
+     "k": "disaster_resilience"
+    }
+   ],
+   "dv": [
+    {
+     "d": "Division A",
+     "h": "Continuing Appropriations Act, 2026",
+     "m": [
+      {
+       "i": "Power of the Purse",
+       "k": "power_of_purse"
+      }
+     ]
+    },
+    {
+     "d": "Division B",
+     "h": "Agriculture, Rural Development, Food and Drug Administration, and Related Agency Appropriations Act, 2026",
+     "m": [
+      {
+       "i": "Affordable Housing & Renters",
+       "k": "housing_support"
+      },
+      {
+       "i": "America First Foreign Aid & Commitments",
+       "k": "america_first_fp"
+      },
+      {
+       "i": "Audit Spending & the Fed",
+       "k": "audit_spending"
+      },
+      {
+       "i": "Farmers & Rural Communities",
+       "k": "rural_ag"
+      },
+      {
+       "i": "Housing Affordability",
+       "k": "housing"
+      },
+      {
+       "i": "Power of the Purse",
+       "k": "power_of_purse"
+      },
+      {
+       "i": "Protect American Jobs",
+       "k": "econ_trade"
+      },
+      {
+       "i": "Protect Public Lands",
+       "k": "lands_preserve"
+      },
+      {
+       "i": "Transparency & Anti-Corruption",
+       "k": "gov_transparency"
+      },
+      {
+       "i": "Universal Broadband",
+       "k": "broadband"
+      },
+      {
+       "i": "Wildfire & Disaster Resilience",
+       "k": "disaster_resilience"
+      }
+     ]
+    },
+    {
+     "d": "Division C",
+     "h": "Legislative Branch Appropriations Act, 2026",
+     "m": [
+      {
+       "i": "Affordable Child Care",
+       "k": "child_care"
+      },
+      {
+       "i": "Cut Federal Spending & Reduce Debt",
+       "k": "cut_spending"
+      },
+      {
+       "i": "Power of the Purse",
+       "k": "power_of_purse"
+      },
+      {
+       "i": "Tackle the National Debt",
+       "k": "national_debt"
+      },
+      {
+       "i": "Transparency & Anti-Corruption",
+       "k": "gov_transparency"
+      }
+     ]
+    },
+    {
+     "d": "Division D",
+     "h": "Military Construction, Veterans Affairs, and Related Agencies Appropriations Act, 2026",
+     "m": [
+      {
+       "i": "Audit Spending & the Fed",
+       "k": "audit_spending"
+      },
+      {
+       "i": "Housing Affordability",
+       "k": "housing"
+      },
+      {
+       "i": "Peace Through Strength",
+       "k": "strong_defense"
+      },
+      {
+       "i": "Power of the Purse",
+       "k": "power_of_purse"
+      },
+      {
+       "i": "Take Care of Veterans",
+       "k": "veterans"
+      },
+      {
+       "i": "Who Commands the National Guard",
+       "k": "guard_authority"
+      }
+     ]
+    },
+    {
+     "d": "Division E",
+     "h": "Extension of Agricultural Programs",
+     "m": [
+      {
+       "i": "Farmers & Rural Communities",
+       "k": "rural_ag"
+      }
+     ]
+    },
+    {
+     "d": "Division F",
+     "h": "Health Extenders",
+     "m": [
+      {
+       "i": "Expand Healthcare Access",
+       "k": "healthcare"
+      },
+      {
+       "i": "Protect Rural Hospitals",
+       "k": "health_rural"
+      },
+      {
+       "i": "Protect Social Security & Medicare",
+       "k": "social_security"
+      }
+     ]
+    },
+    {
+     "d": "Division G",
+     "h": "Department of Veterans Affairs Extenders",
+     "m": [
+      {
+       "i": "Audit Spending & the Fed",
+       "k": "audit_spending"
+      },
+      {
+       "i": "Congressional Oversight",
+       "k": "congress_oversight"
+      },
+      {
+       "i": "Expand Healthcare Access",
+       "k": "healthcare"
+      },
+      {
+       "i": "Homelessness Policy",
+       "k": "homeless"
+      },
+      {
+       "i": "Housing Affordability",
+       "k": "housing"
+      },
+      {
+       "i": "Mental Health & Addiction",
+       "k": "health_mental"
+      },
+      {
+       "i": "Take Care of Veterans",
+       "k": "veterans"
+      }
+     ]
+    },
+    {
+     "d": "Division H",
+     "h": "Miscellaneous",
+     "m": []
+    }
+   ],
    "st": "enacted",
    "sl": "Enacted — became law",
    "o": {
@@ -41382,55 +41651,90 @@
    "t": "Making appropriations for military construction, the Department of Veterans Affairs, and related agencies for the fiscal year ending September 30, 2027, and for other purposes.",
    "m": [
     {
-     "i": "Congressional Oversight",
-     "k": "congress_oversight"
+     "i": "Audit Spending & the Fed",
+     "k": "audit_spending"
     },
     {
-     "i": "Homelessness Policy",
-     "k": "homeless"
+     "i": "Cut Federal Spending & Reduce Debt",
+     "k": "cut_spending"
     },
     {
      "i": "Housing Affordability",
      "k": "housing"
     },
     {
-     "i": "Mental Health & Addiction",
-     "k": "health_mental"
-    },
-    {
      "i": "Peace Through Strength",
-     "k": "strong_defense",
-     "l": "This bill provides FY2027 appropriations for military construction, the Department of Veterans Affairs (VA), and related agencies."
-    },
-    {
-     "i": "Power of the Purse",
-     "k": "power_of_purse",
-     "l": "This bill provides FY2027 appropriations for military construction, the Department of Veterans Affairs (VA), and related agencies."
-    },
-    {
-     "i": "Protect Reproductive Rights",
-     "k": "pro_choice"
-    },
-    {
-     "i": "Smart Tech Guardrails",
-     "k": "tech_balance"
-    },
-    {
-     "i": "Strategic Engagement",
-     "k": "foreign_balance"
+     "k": "strong_defense"
     },
     {
      "i": "Take Care of Veterans",
-     "k": "veterans",
-     "l": "This bill provides FY2027 appropriations for military construction, the Department of Veterans Affairs (VA), and related agencies."
-    },
-    {
-     "i": "Tobacco & Vaping Rules",
-     "k": "tobacco_nicotine"
+     "k": "veterans"
     },
     {
      "i": "Who Commands the National Guard",
      "k": "guard_authority"
+    }
+   ],
+   "dv": [
+    {
+     "d": "Title I",
+     "h": "Department of Defense",
+     "m": [
+      {
+       "i": "Housing Affordability",
+       "k": "housing"
+      },
+      {
+       "i": "Peace Through Strength",
+       "k": "strong_defense"
+      },
+      {
+       "i": "Who Commands the National Guard",
+       "k": "guard_authority"
+      }
+     ]
+    },
+    {
+     "d": "Title II",
+     "h": "Department of Veterans Affairs",
+     "m": [
+      {
+       "i": "Audit Spending & the Fed",
+       "k": "audit_spending"
+      },
+      {
+       "i": "Housing Affordability",
+       "k": "housing"
+      },
+      {
+       "i": "Take Care of Veterans",
+       "k": "veterans"
+      }
+     ]
+    },
+    {
+     "d": "Title III",
+     "h": "Related Agencies",
+     "m": [
+      {
+       "i": "Peace Through Strength",
+       "k": "strong_defense"
+      },
+      {
+       "i": "Take Care of Veterans",
+       "k": "veterans"
+      }
+     ]
+    },
+    {
+     "d": "Title IV",
+     "h": "General Provisions",
+     "m": [
+      {
+       "i": "Cut Federal Spending & Reduce Debt",
+       "k": "cut_spending"
+      }
+     ]
     }
    ],
    "st": "passed_house",

@@ -3429,9 +3429,6 @@
      "k": "gov_regulation"
     },
     {
-     "k": "housing"
-    },
-    {
      "k": "lands_preserve"
     },
     {
@@ -4886,11 +4883,6 @@
     }
    ],
    "t": "Close the Revolving Door Act of 2025",
-   "m": [
-    {
-     "k": "term_limits"
-    }
-   ],
    "tx": {
     "v": "Introduced in House",
     "d": "2025-05-21"
@@ -5748,6 +5740,262 @@
     }
    ],
    "t": "Continuing Appropriations, Agriculture, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2026",
+   "m": [
+    {
+     "k": "america_first_fp"
+    },
+    {
+     "k": "audit_spending"
+    },
+    {
+     "k": "broadband"
+    },
+    {
+     "k": "child_care"
+    },
+    {
+     "k": "congress_oversight"
+    },
+    {
+     "k": "cut_spending"
+    },
+    {
+     "k": "disaster_resilience"
+    },
+    {
+     "k": "econ_trade"
+    },
+    {
+     "k": "gov_transparency"
+    },
+    {
+     "k": "guard_authority"
+    },
+    {
+     "k": "health_mental"
+    },
+    {
+     "k": "health_rural"
+    },
+    {
+     "k": "healthcare"
+    },
+    {
+     "k": "homeless"
+    },
+    {
+     "k": "housing"
+    },
+    {
+     "k": "housing_support"
+    },
+    {
+     "k": "lands_preserve"
+    },
+    {
+     "k": "national_debt"
+    },
+    {
+     "k": "power_of_purse"
+    },
+    {
+     "k": "rural_ag"
+    },
+    {
+     "k": "social_security"
+    },
+    {
+     "k": "strong_defense"
+    },
+    {
+     "k": "veterans"
+    }
+   ],
+   "dv": [
+    {
+     "d": "Division A",
+     "h": "Continuing Appropriations Act, 2026",
+     "m": [
+      {
+       "k": "power_of_purse",
+       "w": "CONTINUING APPROPRIATIONS ACT, 2026"
+      }
+     ]
+    },
+    {
+     "d": "Division B",
+     "h": "Agriculture, Rural Development, Food and Drug Administration, and Related Agency Appropriations Act, 2026",
+     "m": [
+      {
+       "k": "america_first_fp",
+       "w": "FOREIGN ASSISTANCE AND RELATED PROGRAMS"
+      },
+      {
+       "k": "audit_spending",
+       "w": "Office of Inspector General"
+      },
+      {
+       "k": "broadband",
+       "w": "distance learning, telemedicine, and broadband program"
+      },
+      {
+       "k": "disaster_resilience",
+       "w": "watershed and flood prevention operations"
+      },
+      {
+       "k": "econ_trade",
+       "w": "commodity credit corporation export (loans) credit guarantee program account"
+      },
+      {
+       "k": "gov_transparency",
+       "w": "Office of Ethics"
+      },
+      {
+       "k": "housing",
+       "w": "Rural Housing Service"
+      },
+      {
+       "k": "housing_support",
+       "w": "rental assistance program"
+      },
+      {
+       "k": "lands_preserve",
+       "w": "FARM PRODUCTION AND CONSERVATION PROGRAMS"
+      },
+      {
+       "k": "power_of_purse",
+       "w": "AGRICULTURE, RURAL DEVELOPMENT, FOOD AND DRUG ADMINISTRATION, AND RELATED AGENCY APPROP…"
+      },
+      {
+       "k": "rural_ag",
+       "w": "AGRICULTURE, RURAL DEVELOPMENT, FOOD AND DRUG ADMINISTRATION, AND RELATED AGENCY APPROP…"
+      }
+     ]
+    },
+    {
+     "d": "Division C",
+     "h": "Legislative Branch Appropriations Act, 2026",
+     "m": [
+      {
+       "k": "child_care",
+       "w": "use of child care center revolving fund"
+      },
+      {
+       "k": "cut_spending",
+       "w": "requiring amounts remaining in senators’ official personnel and office expense account …"
+      },
+      {
+       "k": "gov_transparency",
+       "w": "requiring senate notification for disclosure of senate data"
+      },
+      {
+       "k": "national_debt",
+       "w": "requiring amounts remaining in senators’ official personnel and office expense account …"
+      },
+      {
+       "k": "power_of_purse",
+       "w": "LEGISLATIVE BRANCH APPROPRIATIONS ACT, 2026"
+      }
+     ]
+    },
+    {
+     "d": "Division D",
+     "h": "Military Construction, Veterans Affairs, and Related Agencies Appropriations Act, 2026",
+     "m": [
+      {
+       "k": "audit_spending",
+       "w": "office of inspector general"
+      },
+      {
+       "k": "guard_authority",
+       "w": "Military Construction, Army National Guard"
+      },
+      {
+       "k": "housing",
+       "w": "Family Housing Construction, Army"
+      },
+      {
+       "k": "power_of_purse",
+       "w": "MILITARY CONSTRUCTION, VETERANS AFFAIRS, AND RELATED AGENCIES APPROPRIATIONS ACT, 2026"
+      },
+      {
+       "k": "strong_defense",
+       "w": "MILITARY CONSTRUCTION, VETERANS AFFAIRS, AND RELATED AGENCIES APPROPRIATIONS ACT, 2026"
+      },
+      {
+       "k": "veterans",
+       "w": "MILITARY CONSTRUCTION, VETERANS AFFAIRS, AND RELATED AGENCIES APPROPRIATIONS ACT, 2026"
+      }
+     ]
+    },
+    {
+     "d": "Division E",
+     "h": "Extension of Agricultural Programs",
+     "m": [
+      {
+       "k": "rural_ag",
+       "w": "EXTENSION OF AGRICULTURAL PROGRAMS"
+      }
+     ]
+    },
+    {
+     "d": "Division F",
+     "h": "Health Extenders",
+     "m": [
+      {
+       "k": "health_rural",
+       "w": "EXTENSION OF ADD-ON PAYMENTS FOR AMBULANCE SERVICES."
+      },
+      {
+       "k": "healthcare",
+       "w": "EXTENSION OF INCREASED INPATIENT HOSPITAL PAYMENT ADJUSTMENT FOR CERTAIN LOW-VOLUME HOS…"
+      },
+      {
+       "k": "social_security",
+       "w": "MEDICARE"
+      }
+     ]
+    },
+    {
+     "d": "Division G",
+     "h": "Department of Veterans Affairs Extenders",
+     "m": [
+      {
+       "k": "audit_spending",
+       "w": "EXTENSION OF SUBPOENA AUTHORITY OF INSPECTOR GENERAL OF DEPARTMENT OF VETERANS AFFAIRS."
+      },
+      {
+       "k": "congress_oversight",
+       "w": "EXTENSION OF SUBPOENA AUTHORITY OF INSPECTOR GENERAL OF DEPARTMENT OF VETERANS AFFAIRS."
+      },
+      {
+       "k": "health_mental",
+       "w": "EXTENSION OF STAFF SERGEANT PARKER GORDON FOX SUICIDE PREVENTION GRANT PROGRAM."
+      },
+      {
+       "k": "healthcare",
+       "w": "EXTENSION OF AUTHORITY FOR COLLECTION OF COPAYMENTS FOR HOSPITAL CARE AND NURSING HOME …"
+      },
+      {
+       "k": "homeless",
+       "w": "EXTENSION OF AUTHORIZATION OF APPROPRIATIONS FOR HOMELESS WOMEN VETERANS AND HOMELESS V…"
+      },
+      {
+       "k": "housing",
+       "w": "HOUSING"
+      },
+      {
+       "k": "veterans",
+       "w": "DEPARTMENT OF VETERANS AFFAIRS EXTENDERS"
+      }
+     ]
+    },
+    {
+     "d": "Division H",
+     "h": "Miscellaneous",
+     "m": []
+    }
+   ],
    "tx": {
     "v": "United States Legislative Markup",
     "d": "2025-11-13"
@@ -8857,43 +9105,84 @@
    "t": "Making appropriations for military construction, the Department of Veterans Affairs, and related agencies for the fiscal year ending September 30, 2027, and for other purposes.",
    "m": [
     {
-     "k": "congress_oversight"
+     "k": "audit_spending"
     },
     {
-     "k": "foreign_balance"
+     "k": "cut_spending"
     },
     {
      "k": "guard_authority"
     },
     {
-     "k": "health_mental"
-    },
-    {
-     "k": "homeless"
-    },
-    {
      "k": "housing"
     },
     {
-     "k": "power_of_purse",
-     "l": "This bill provides FY2027 appropriations for military construction, the Department of Veterans Affairs (VA), and related agencies."
+     "k": "strong_defense"
     },
     {
-     "k": "pro_choice"
+     "k": "veterans"
+    }
+   ],
+   "dv": [
+    {
+     "d": "Title I",
+     "h": "Department of Defense",
+     "m": [
+      {
+       "k": "guard_authority",
+       "w": "Military construction, army national guard"
+      },
+      {
+       "k": "housing",
+       "w": "Family housing construction, army"
+      },
+      {
+       "k": "strong_defense",
+       "w": "DEPARTMENT OF DEFENSE"
+      }
+     ]
     },
     {
-     "k": "strong_defense",
-     "l": "This bill provides FY2027 appropriations for military construction, the Department of Veterans Affairs (VA), and related agencies."
+     "d": "Title II",
+     "h": "Department of Veterans Affairs",
+     "m": [
+      {
+       "k": "audit_spending",
+       "w": "OFFICE OF INSPECTOR GENERAL"
+      },
+      {
+       "k": "housing",
+       "w": "VETERANS HOUSING BENEFIT PROGRAM FUND"
+      },
+      {
+       "k": "veterans",
+       "w": "DEPARTMENT OF VETERANS AFFAIRS"
+      }
+     ]
     },
     {
-     "k": "tech_balance"
+     "d": "Title III",
+     "h": "Related Agencies",
+     "m": [
+      {
+       "k": "strong_defense",
+       "w": "Department of defense—Civil"
+      },
+      {
+       "k": "veterans",
+       "w": "United states court of appeals for veterans claims"
+      }
+     ]
     },
     {
-     "k": "tobacco_nicotine"
-    },
-    {
-     "k": "veterans",
-     "l": "This bill provides FY2027 appropriations for military construction, the Department of Veterans Affairs (VA), and related agencies."
+     "d": "Title IV",
+     "h": "General Provisions",
+     "m": [
+      {
+       "k": "cut_spending",
+       "w": "SPENDING REDUCTION ACCOUNT"
+      }
+     ]
     }
    ],
    "tx": {

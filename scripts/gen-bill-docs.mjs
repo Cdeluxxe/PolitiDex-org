@@ -36,6 +36,10 @@
 //                         h   the key actions: { d: date, a: the stage label,
 //                             x: the record's own text }
 //                         rs  the official record page the above was read from
+//                         dv  (omnibus mandate bills only) the bill broken into its
+//                             divisions, or titles where it has none: [{ d: "Division B",
+//                             h: its heading, m: [{ i, k }] the issues its own
+//                             headings name }]. No score, no direction.
 //                         tx  (mandate bills only) the newest text version the
 //                             record lists: { v: its label, d: its date }. The
 //                             page links the text on Congress.gov, <rs>/text.
@@ -302,6 +306,14 @@ export function mandateDocs(root, addRecord, labels = {}) {
       .filter((x) => x.i && /^[a-z][a-z0-9_]*$/.test(x.k))
       .sort((p, q) => p.i.localeCompare(q.i));
     if (m.length) doc.m = m;
+    // An omnibus bill's breakdown (scripts/mandate-bill-divisions.mjs): each
+    // division or title with the issues its own headings name. { d, h, m: [{ i, k }] }.
+    const dv = (Array.isArray(rec.dv) ? rec.dv : []).filter((u) => u && u.d)
+      .map((u) => ({
+        d: String(u.d), h: String(u.h || ""),
+        m: (u.m || []).map((x) => ({ i: stripEmoji(labels[x && x.k] || ""), k: x && x.k })).filter((x) => x.i && /^[a-z][a-z0-9_]*$/.test(x.k)).sort((p, q) => p.i.localeCompare(q.i)),
+      }));
+    if (dv.length) doc.dv = dv;
     addRecord(doc, sitting, number, rec);
     // The bill text: the newest text version's label and date. The page links the
     // text on Congress.gov (<record page>/text); no word of it is copied.

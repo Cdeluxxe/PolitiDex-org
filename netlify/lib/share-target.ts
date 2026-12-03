@@ -106,6 +106,8 @@ type BillDocRec = {
   h?: { d: string; a: string; x: string }[]; rs?: string;
   // The newest text version the record lists (a mandate bill's page links it).
   tx?: { v?: string; d?: string };
+  // An omnibus bill broken into its divisions (or titles): each with the issues its own headings name.
+  dv?: { d?: string; h?: string; m?: { i?: string; k?: string }[] }[];
   // A bill file published from its ground-truth ledger (db/bill-standard/).
   ld?: LedgerRec;
 };
@@ -153,6 +155,10 @@ export type BillDoc = {
   //                snapshot stores one (the bills on the People's Mandate cards).
   //                A link, never the words of the bill.
   text?: { url: string; label: string; date: string } | null;
+  //   packed       an omnibus bill's parts — "Division B", its heading, and the
+  //                issues its own headings name (gen-bill-docs.mjs `dv`). A list of
+  //                topics by part; no score, no direction. Absent on every other bill.
+  packed?: { part: string; heading: string; issues: { issue: string; key: string }[] }[];
   // THE LEDGER'S MAPPING TABLE, only on a bill file published from a ledger
   // (scripts/gen-bill-docs.mjs ledgerDocs): every row in ledger order, each
   // with its key, label, direction, sections, quote and rationale; the
@@ -181,6 +187,14 @@ function textOf(r: BillDocRec): BillDoc["text"] {
   const v = r.tx && typeof r.tx.v === "string" ? r.tx.v.trim() : "";
   const d = r.tx && typeof r.tx.d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.tx.d) ? r.tx.d : "";
   return rs && v && d ? { url: `${rs}/text`, label: v, date: d } : null;
+}
+function packedOf(r: BillDocRec): BillDoc["packed"] {
+  if (!Array.isArray(r.dv)) return [];
+  return r.dv.filter((u) => u && typeof u.d === "string" && u.d).slice(0, 40).map((u) => ({
+    part: u.d as string,
+    heading: typeof u.h === "string" ? u.h : "",
+    issues: (u.m || []).filter((x) => x && x.i && typeof x.k === "string" && /^[A-Za-z0-9_]+$/.test(x.k)).map((x) => ({ issue: x.i as string, key: x.k as string })),
+  }));
 }
 function sponsorsOf(r: BillDocRec): BillDoc["sponsors"] {
   const out: BillDoc["sponsors"] = [];
@@ -242,6 +256,7 @@ function billDocOf(r: BillDocRec): BillDoc {
     history: (r.h || []).filter((x) => x && x.a).map((x) => ({ date: x.d || "", stage: x.a, text: x.x || "" })),
     recordUrl: typeof r.rs === "string" && /^https:\/\/(www\.congress\.gov|le\.utah\.gov)\//.test(r.rs) ? r.rs : "",
     text: textOf(r),
+    packed: packedOf(r),
     ledger: ledgerOf(r.ld),
     provisions: null,
     held: "doc",

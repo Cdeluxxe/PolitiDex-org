@@ -44,7 +44,7 @@ import path from "node:path";
 import url from "node:url";
 import { federalReader } from "../netlify/lib/bill-record-federal.mjs";
 import { parseCitation, displayTitle, tag, unx } from "./gen-mandate-bills.mjs";
-import { issuesAndText } from "./mandate-bill-issues.mjs";
+import { issuesAndText, readBillText } from "./mandate-bill-issues.mjs";
 
 const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, "db", "mandate-bills-source.json");
@@ -93,6 +93,19 @@ export function apiShape(xml) {
     actions,
     title: displayTitle(bill) || tag(bill, "title"),
   };
+}
+
+// The newest text version's XML (GovInfo BILLS / PLAW), for the omnibus breakdown.
+async function fetchTextXml(u, cacheDir) {
+  if (!/^https:\/\/www\.govinfo\.gov\//.test(u || "")) return "";
+  const cp = cacheDir ? path.join(cacheDir, "text", path.basename(u)) : "";
+  if (cp && fs.existsSync(cp)) return fs.readFileSync(cp, "utf8");
+  for (let i = 0; i < 3; i++) {
+    const res = await fetch(u, { headers: { accept: "application/xml" } });
+    if (res.ok) { const x = await res.text(); if (cp) { fs.mkdirSync(path.dirname(cp), { recursive: true }); fs.writeFileSync(cp, x); } return x; }
+    await sleep(1500 * (i + 1));
+  }
+  return "";
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -152,7 +165,7 @@ async function main() {
     const cit = rest.join("|");
     const xml = await fetchXml(congress, cit, cacheDir);
     // A bill the Voting Record holds (db/bill-record.json) has its issues from the migrations; none is read here.
-    const { _read, ...more } = held.has(key) ? {} : await issuesAndText(xml, `us-${congress}-${parseCitation(cit).code}-${parseCitation(cit).num}`);
+    const { _read, ...more } = held.has(key) ? {} : await issuesAndText(xml, key, await fetchTextXml(readBillText(xml).textXmlUrl, cacheDir));
     records[key] = { ...(await recordFromXml(congress, cit, xml)), ...more };
     process.stdout.write(".");
   }

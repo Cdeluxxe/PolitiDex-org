@@ -163,6 +163,24 @@
       border-color: var(--pdx-ic); background: var(--pdx-ic-wash, transparent); color: var(--pdx-ic-ink, #eef4ff);
     }
     .pdx-bill-tag:hover, .pdx-bill-tag:focus-visible { border-color: #9fdbff; outline: none; }
+    /* "What's packed in": an omnibus bill's divisions, each with its issue chips.
+       Folded when long; chips are the "Also touches" chips. */
+    .pdx-bill-packed { margin: 0 0 1rem; }
+    .pdx-bill-packed h2, .pdx-bill-packed summary h2 {
+      display: inline; margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #7596c0;
+    }
+    .pdx-bill-packed summary { cursor: pointer; min-height: 32px; padding: 0.35rem 0; }
+    .pdx-bill-packed summary:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
+    .pdx-bill-packed-n { margin-left: 0.4rem; color: #9fb4d4; font-weight: 400; letter-spacing: 0.04em; }
+    .pdx-bill-packed ul { margin: 0.4rem 0 0; padding: 0; list-style: none; }
+    .pdx-bill-packed li { margin: 0 0 0.7rem; padding: 0 0 0 0.7rem; border-left: 2px solid rgba(159, 180, 212, 0.2); }
+    .pdx-bill-part-k {
+      display: inline-block; margin-right: 0.35rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: #9fb4d4;
+    }
+    .pdx-bill-part-h { color: #dbe6f7; font-size: 0.92rem; line-height: 1.4; }
+    .pdx-bill-packed .pdx-bill-also { margin: 0.35rem 0 0; }
     .pdx-bill-panel button {
       display: inline-block; margin-top: 0.6rem; padding: 0.6rem 1.1rem; border: 0; border-radius: 10px;
       background: #f5c842; color: #0a0f1e; font: inherit; font-weight: 700; cursor: pointer;

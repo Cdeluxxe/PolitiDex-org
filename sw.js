@@ -12861,7 +12861,15 @@
 //   from the official record in db/mandate-bill-record.json (GovInfo BILLSTATUS).
 //   The mandate cards and "Reforms this touches" link to those pages.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v640';
+// v641 - WHAT'S PACKED IN, ON AN OMNIBUS BILL'S PAGE. The precached /bill.html
+//   gains the styles for a new block on /b/<congress>/<number>: for the two
+//   mandate bills written as omnibus acts (H.R. 5371, H.R. 8469) the edge now
+//   prints each division (or title) with its heading and the issue chips its own
+//   headings name, folded when long, in place of one long list of every keyword
+//   the bill's text hit. The data is db/bill-docs.json (not precached), cut from
+//   GovInfo's official bill text. No count, no score, no direction.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v641';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
