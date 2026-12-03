@@ -4639,7 +4639,7 @@ window.PDXLazy = (function () {
       <!-- Account / sign-in — pinned to the top. The #nav-auth-mobile slot is
            populated by updateNavAuth(); the markup below is the 'unknown' state,
            for the same reason the bar's slot carries it — see the note there.
-           MeDex is the full-width voter-ID card under the account row; What
+           PersonalDex is the full-width voter-ID card under the account row; What
            Changed sits as a slim row under the card. The search field stays
            in the chrome above this drawer. -->
       <div class="mnav-topline">
@@ -4650,20 +4650,20 @@ window.PDXLazy = (function () {
           </div>
         </div>
       </div>
-      <!-- MeDex — the labelled door onto /me. Same href as the old "Your File"
+      <!-- PersonalDex — the labelled door onto /me. Same href as the old "Your File"
            tool. The subtitle is a tight cut of the existing /me link title in
            compare-hub.js and shell-account-chip.js (and of me.html's
            description): positions, starred issues, ballot picks, saved
            evidence. The static markup is the named card; updateNavAuth swaps
            in the reader's portrait when they are signed in, and the
-           "Start your MeDex" invite when they are signed out. The card stays
+           "Start your PersonalDex" invite when they are signed out. The card stays
            visible signed-out, as the Your File tool did, and still goes to /me. -->
       <a href="/me" id="mnav-medex" title="Your positions, your starred issues, your ballot picks and your saved evidence" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-medex" data-mnav-medex="unknown">
         <span class="mnav-medex-photo" aria-hidden="true">
           <svg class="mnav-medex-person" viewBox="0 0 32 36" aria-hidden="true"><circle cx="16" cy="12" r="7"/><path d="M5 34c0-8 5-13 11-13s11 5 11 13"/></svg>
         </span>
         <span class="mnav-medex-body">
-          <span class="mnav-medex-title">MeDex</span>
+          <span class="mnav-medex-title">PersonalDex</span>
           <span class="mnav-medex-sub">Your positions, starred issues, ballot picks and saved evidence.</span>
         </span>
         <span class="pdx-saved-count" style="display:none;min-width:1.1rem;height:1.1rem;padding:0 0.32rem;border-radius:9999px;background:#f5c842;color:#0a0f1e;font-size:0.66rem;line-height:1.1rem;text-align:center;font-weight:800;"></span>
@@ -5555,7 +5555,7 @@ window.PDXLazy = (function () {
         <a class="pdxdest" href="/money" style="--pdxdest-c:#c9992f;"><span class="pdxdest-ico" aria-hidden="true">💰</span><span class="pdxdest-lb">Follow the Money</span><span class="pdxdest-sub">Who funds them</span></a>
         <a class="pdxdest" href="/library" style="--pdxdest-c:#5eead4;"><span class="pdxdest-ico" aria-hidden="true">📚</span><span class="pdxdest-lb">Digital Library</span><span class="pdxdest-sub">The central searchable archive of everything PolitiDex tracks</span></a>
         <a class="pdxdest" href="/community" style="--pdxdest-c:#fca5a5;"><span class="pdxdest-ico" aria-hidden="true">🧭</span><span class="pdxdest-lb">Community Exchange</span><span class="pdxdest-sub">Meet, learn and give back</span></a>
-        <a class="pdxdest" href="/me" style="--pdxdest-c:#e6c96a;"><span class="pdxdest-ico" aria-hidden="true">🗂️</span><span class="pdxdest-lb">MeDex</span><span class="pdxdest-sub">The receipts, issues and politicians you have saved</span></a>
+        <a class="pdxdest" href="/me" style="--pdxdest-c:#e6c96a;"><span class="pdxdest-ico" aria-hidden="true">🗂️</span><span class="pdxdest-lb">PersonalDex</span><span class="pdxdest-sub">The receipts, issues and politicians you have saved</span></a>
       </div>
     </nav>
     </div>

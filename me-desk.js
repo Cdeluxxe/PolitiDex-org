@@ -809,8 +809,8 @@
       head = '<div class="me-id">' +
         '<span class="me-avatar me-avatar--ghost" aria-hidden="true">\u{1F464}</span>' +
         '<span class="me-idtext">' +
-          '<span class="me-name">Start your MeDex</span>' +
-          '<span class="me-mail">Your MeDex lives in this browser until you sign in.</span>' +
+          '<span class="me-name">Start your PersonalDex</span>' +
+          '<span class="me-mail">Your PersonalDex lives in this browser until you sign in.</span>' +
         '</span></div>' +
         '<p class="me-where"><button type="button" class="me-link" data-me-signin="1">Sign in</button>' +
         ' to keep it on your account and read it on another device.</p>';
@@ -839,7 +839,7 @@
       sc.forEach(function (c) { if (c.type === 'receipt') nReceipts++; });
     } catch (e) {}
     var W = '\u2026';
-    var stats = '<div class="me-stats" role="group" aria-label="Your MeDex at a glance">' +
+    var stats = '<div class="me-stats" role="group" aria-label="Your PersonalDex at a glance">' +
       statTile('positions', '\u{1F44D}', known ? String(nPos) : W, nPos === 1 ? 'Position set' : 'Positions set',
         known && nKeys ? 'of ' + nKeys + ' issues' : '') +
       statTile('stars', '\u2B50', known ? String(nStar) : W, nStar === 1 ? 'Issue starred' : 'Issues starred', '') +
@@ -871,7 +871,7 @@
           '<img class="me-logo" src="/assets/pdx-mark-header.png" alt="PolitiDex" width="128" height="128" decoding="async" />' +
           '<span class="me-idbrand-text">' +
             '<p class="me-kick">PolitiDex \u00B7 Your card</p>' +
-            '<h1 class="me-title" id="me-identity-t">MeDex</h1>' +
+            '<h1 class="me-title" id="me-identity-t">PersonalDex</h1>' +
           '</span>' +
         '</div>' +
         head + where + stats + setup +
@@ -1160,7 +1160,7 @@
       // that does what it says. "Nothing on file yet." stays, because it is true.
       body = '<div class="me-blank">' +
         '<span class="me-blank-ico" aria-hidden="true">\u{1F5F3}\uFE0F</span>' +
-        '<p class="me-blank-t">Your MeDex is a blank slate.</p>' +
+        '<p class="me-blank-t">Your PersonalDex is a blank slate.</p>' +
         '<p class="me-rline">Nothing on file yet. Pick an issue and say where you stand \u2014 it takes ' +
         'one tap, and every seat on your ballot is read against it afterwards.</p>' +
       '</div>';

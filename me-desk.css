@@ -730,12 +730,12 @@
 
 
 /* ═════════════════════════════════════════════════════════════════════════════
-   MEDEX — the themed /me. (Appended; it wins by order and by specificity.)
+   PERSONALDEX — the themed /me. (Appended; it wins by order and by specificity.)
    ─────────────────────────────────────────────────────────────────────────────
    THE DOCTRINE ABOVE STILL HOLDS FOR EVERYTHING IT WAS WRITTEN FOR, AND THIS
    BLOCK CHANGES TWO OF ITS RULES ON PURPOSE, BY THE OWNER'S BRIEF:
 
-     · "NO CARD GRID, NO HERO." /me is MeDex now: a card hero and per-subject
+     · "NO CARD GRID, NO HERO." /me is PersonalDex now: a card hero and per-subject
        sections are the brief. They are still presentation over the same lists.
      · "SUPPORT DOES NOT GET THE GREEN." A stance card is the one place a side is
        the point of the object, so Support is green and Oppose is crimson HERE,
@@ -782,7 +782,7 @@
   font-weight: 600;
 }
 
-/* ── a · THE MEDEX CARD ───────────────────────────────────────────────────── */
+/* ── a · THE PERSONALDEX CARD ───────────────────────────────────────────────────── */
 .me-hero { padding: 0; border: 0; background: none; border-radius: 18px; overflow: visible; }
 .me-idcard {
   position: relative;
@@ -839,9 +839,13 @@
 .me-idcard .me-title {
   margin: 0.1rem 0 0;
   font-family: 'Barlow', 'Barlow Condensed', system-ui, sans-serif;
-  font-size: clamp(2rem, 8vw, 2.7rem);
+  /* PersonalDex is longer than MeDex: keep it on one line next to the logo
+     at 375px and 470px. */
+  font-size: clamp(1.7rem, 6.8vw, 2.2rem);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  white-space: nowrap;
   text-transform: none;
   color: #fff;
   text-shadow: 0 0 22px rgba(125, 190, 255, 0.35);

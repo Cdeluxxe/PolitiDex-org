@@ -744,7 +744,7 @@
 
     var _navAuthSig = null;
     var _MEDEX_PERSON = '<svg class="mnav-medex-person" viewBox="0 0 32 36" aria-hidden="true"><circle cx="16" cy="12" r="7"/><path d="M5 34c0-8 5-13 11-13s11 5 11 13"/></svg>';
-    // The MeDex card lives in the static drawer, not in the account slot.
+    // The PersonalDex card lives in the static drawer, not in the account slot.
     // updateNavAuth only swaps the portrait and the invite/title; the href
     // stays /me in every state, matching the old "Your File" tool.
     function _paintMenuMedex(st, user, last) {
@@ -753,7 +753,7 @@
       var photo = card.querySelector('.mnav-medex-photo');
       var title = card.querySelector('.mnav-medex-title');
       var face = _MEDEX_PERSON;
-      var label = 'MeDex';
+      var label = 'PersonalDex';
       var mode = 'unknown';
       if (st === 'in' && user) {
         var displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'Member');
@@ -763,7 +763,7 @@
         face = _navAvatarHtml(last.photoURL, last.label, true, true);
         mode = 'unknown';
       } else if (st === 'out') {
-        label = 'Start your MeDex';
+        label = 'Start your PersonalDex';
         mode = 'out';
       }
       if (photo) photo.innerHTML = face;
@@ -805,7 +805,7 @@
 
         if (desktop) {
           desktop.innerHTML = `
-            <a href="/me" title="MeDex — your positions, your starred issues, your ballot picks and your saved evidence" class="flex items-center gap-2 bg-navy-800/90 hover:bg-navy-700/90 border border-crimson-500/40 hover:border-crimson-500/60 rounded-lg px-3 py-1.5 transition-all text-left shadow-lg no-underline" style="box-shadow:0 4px 16px rgba(192,21,42,0.15);">
+            <a href="/me" title="PersonalDex — your positions, your starred issues, your ballot picks and your saved evidence" class="flex items-center gap-2 bg-navy-800/90 hover:bg-navy-700/90 border border-crimson-500/40 hover:border-crimson-500/60 rounded-lg px-3 py-1.5 transition-all text-left shadow-lg no-underline" style="box-shadow:0 4px 16px rgba(192,21,42,0.15);">
               ${avatarHtml}
               <div class="hidden lg:flex flex-col leading-none">
                 <span class="text-white font-display text-sm tracking-wider max-w-[100px] truncate">${displayName}</span>
@@ -818,7 +818,7 @@
         if (mobile) {
           mobile.innerHTML = `
             <div class="mnav-account-row">
-              <a href="/me" title="MeDex — your positions, your starred issues, your ballot picks and your saved evidence" onclick="document.getElementById('mobileMenu')&&document.getElementById('mobileMenu').classList.add('hidden');" class="mnav-account-id">
+              <a href="/me" title="PersonalDex — your positions, your starred issues, your ballot picks and your saved evidence" onclick="document.getElementById('mobileMenu')&&document.getElementById('mobileMenu').classList.add('hidden');" class="mnav-account-id">
                 ${menuAvatarHtml}
                 <span class="mnav-account-name">${displayName}</span>
               </a>

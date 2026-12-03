@@ -298,13 +298,13 @@
   var LEVEL = { support: 'support', oppose: 'oppose', mixed: 'neutral' };
 
   var COPY = {
-    kick: 'MeDex',
+    kick: 'PersonalDex',
     title: 'Your positions on the issues',
     line: 'Your positions. Used to compare formal records. Not a vote. Not a district poll.',
     signedIn: 'Saved to your account.',
-    signedOut: 'Sign in to keep your MeDex.',
+    signedOut: 'Sign in to keep your PersonalDex.',
     signIn: 'Sign in',
-    close: 'Close your MeDex',
+    close: 'Close your PersonalDex',
     countOne: 'answer on file',
     countMany: 'answers on file',
     // Printed on a family's <summary>. The denominator is that family's own row
