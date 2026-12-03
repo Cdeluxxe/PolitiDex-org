@@ -106,7 +106,7 @@
       }, function(e) { console.warn("agenda votes read error:", e); }).then(function() {
         // Recompute the "Total Votes Cast" figure once, after the last card
         // resolves — not once per card.
-        if (--pending <= 0) _updateMandateVoteTotal();
+        if (--pending <= 0) { _updateMandateVoteTotal(); if (typeof _mandateMaybeSortByVotes === 'function') _mandateMaybeSortByVotes(); }
       });
     });
     Object.keys(_agendaVoted).forEach(function(pid) {
@@ -1133,15 +1133,29 @@
       if (show) visible++;
     });
 
-    // Sort visible cards
-    if (sort) {
-      const grid = document.getElementById('agenda-grid');
+    // "Furthest in Congress" needs the bill list; fetch it once and re-sort.
+    if (sort === 'congress' && window.PDXMandateBills && !document.querySelector('#agenda-grid [data-congress-stage]')) {
+      window.PDXMandateBills.load().then(function (j) { if (j) filterAgenda(); });
+    }
+
+    // Sort visible cards. "" is the featured order (data-rank), so switching
+    // back to it restores the order rather than leaving the last sort in place.
+    const grid = document.getElementById('agenda-grid');
+    if (grid) {
       const visCards = cards.filter(c => !c.classList.contains('rh-hidden'));
       const ctaCard  = grid.querySelector('.rh-cta-card');
 
       visCards.sort((a, b) => {
         if (sort === 'popular') {
-          return parseInt(b.dataset.up || 0) - parseInt(a.dataset.up || 0);
+          // LIVE counts only. The cards used to carry hardcoded data-up numbers
+          // (2847 and so on) and this sort read those — a popularity order no
+          // vote had produced. Ties fall back to the featured order.
+          const d = _liveUp(b) - _liveUp(a);
+          return d || (parseInt(a.dataset.rank || 99) - parseInt(b.dataset.rank || 99));
+        } else if (sort === 'congress') {
+          // How far the most advanced linked bill has got (mandate-lane.js §6).
+          const d = parseFloat(b.dataset.congressStage || -1) - parseFloat(a.dataset.congressStage || -1);
+          return d || (parseInt(a.dataset.rank || 99) - parseInt(b.dataset.rank || 99));
         } else if (sort === 'urgent') {
           const uOrder = { 'Immediate': 0, 'Short-term': 1, 'Long-term': 2 };
           return (uOrder[a.dataset.urgency] ?? 9) - (uOrder[b.dataset.urgency] ?? 9);
@@ -1211,11 +1225,31 @@
     filterAgenda();
   }
 
-  // Initialize on load — run default (popular) sort on first paint
+  function _liveUp(card) {
+    const up = card.querySelector('.agenda-vote-up');
+    const n = parseInt(up && up.dataset.count, 10);
+    return isNaN(n) ? 0 : n;
+  }
+
+  // Initialize on load in the FEATURED order. "Most Votes" became the default
+  // only once real votes exist: _loadAgendaVotes calls _mandateMaybeSortByVotes
+  // after the live counts land, and it switches only if at least one card has a
+  // vote and the reader has not picked a sort themselves.
+  function _mandateMaybeSortByVotes() {
+    const sortEl = document.getElementById('rh-sort');
+    if (!sortEl || sortEl.dataset.touched || sortEl.value) return;
+    const any = Array.from(document.querySelectorAll('#agenda-grid .agenda-card')).some(c => _liveUp(c) > 0);
+    if (!any) return;
+    sortEl.value = 'popular';
+    filterAgenda();
+  }
   (function initReformHub() {
     const ready = () => {
       const sortEl = document.getElementById('rh-sort');
-      if (sortEl) sortEl.value = 'popular';
+      if (sortEl) {
+        sortEl.value = '';
+        sortEl.addEventListener('change', () => { sortEl.dataset.touched = '1'; });
+      }
       filterAgenda();
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
@@ -1421,14 +1455,17 @@
       h += '<div class="mbill-asof">Status as of ' + esc(day(asOf)) + ' · Congress.gov records</div></div>';
       return h;
     }
+    // A card ranks by its furthest DIRECTLY related bill. A closely-affecting
+    // law (a spending package, say) must not put a card at the top as if the
+    // reform itself had passed, so related bills only break ties.
     function stageOf(m) {
-      var best = -1;
+      var direct = -1, affects = -1;
       ((m && m.bills) || []).forEach(function (b) {
         var s = STAGE[b.status] == null ? 0 : STAGE[b.status];
-        if (b.relation !== 'direct') s -= 0.5; // a direct bill that far along outranks a related one
-        if (s > best) best = s;
+        if (b.relation === 'direct') { if (s > direct) direct = s; }
+        else if (s > affects) affects = s;
       });
-      return best;
+      return direct + (affects + 1) / 100;
     }
     function paint() {
       if (!data) return;

@@ -464,8 +464,9 @@
         <div class="rh-filter-wrap">
         <label class="rh-filter-label">↕ Sort By</label>
         <select id="rh-sort" class="rh-select " onchange="filterAgenda()">
-          <option value="">All</option>
-          <option value="popular">Most Popular</option>
+          <option value="">Featured</option>
+          <option value="popular">Most Votes</option>
+          <option value="congress">Furthest in Congress</option>
           <option value="urgent">Most Urgent</option>
           <option value="az">A → Z</option>
           <option value="za">Z → A</option>
@@ -1038,13 +1039,6 @@
         </div>
       </div>
 
-      <!-- Submit CTA card (always last, never filtered) -->
-      <div class="rh-cta-card card-holo bg-gradient-to-br from-crimson-600/10 to-navy-800 rounded-2xl border border-crimson-600/25 overflow-hidden flex flex-col items-center justify-center p-6 text-center min-h-[200px] animate-on-scroll" style="transition-delay:0.66s;">
-        <div class="w-14 h-14 rounded-2xl bg-crimson-600/20 border border-crimson-600/35 flex items-center justify-center text-2xl mb-4">✊</div>
-        <h4 class="font-display text-xl tracking-wider mb-2" style="color:#f5c842;">Your Voice Matters</h4>
-        <p class="text-steel-400 text-xs leading-relaxed mb-5">Have a policy reform <strong style="color:#fff;">We the People</strong> need? Submit it and let the community vote it into action.</p>
-        <button onclick="openAgendaSubmit()" class="bg-crimson-600 hover:bg-crimson-500 active:bg-crimson-400 text-white font-condensed font-700 text-xs tracking-widest uppercase px-5 py-3 rounded-lg btn-glow transition-all" style="border:1px solid rgba(245,200,66,0.3);box-shadow:0 4px 16px rgba(192,21,42,0.3);">+ Submit Your Idea</button>
-      </div>
     </div><!-- /agenda-grid -->
 
     <!-- No results state -->
@@ -1102,10 +1096,6 @@
           <button type="button" class="pp-team-btn" id="pp-team-toggle" style="display:none;" aria-pressed="false" title="Show only proposals that involve your representatives or the people you follow" onclick="toggleProposalTeamFilter(this)">
             🎯 <span id="pp-team-toggle-label">Involves my picks</span>
           </button>
-          <button type="button" class="pp-propose-btn" onclick="openAgendaSubmit()">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-            Propose a Change
-          </button>
         </div>
       </div>
 
@@ -1119,11 +1109,7 @@
       <div id="pp-empty" class="pp-state" style="display:none;">
         <div style="font-size:2.75rem;margin-bottom:0.5rem;">✊</div>
         <div class="font-display text-2xl sm:text-3xl tracking-wider text-white mb-2">Be The First To Forge Tomorrow</div>
-        <p class="text-steel-400 text-sm leading-relaxed max-w-md mx-auto mb-5">No community proposals yet — the board is wide open. Drop the first bold reform idea and rally the votes behind it.</p>
-        <button type="button" class="pp-propose-btn pp-propose-btn--lg" onclick="openAgendaSubmit()">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-          Submit The First Idea
-        </button>
+        <p class="text-steel-400 text-sm leading-relaxed max-w-md mx-auto mb-5">No community proposals yet — the board is wide open. Use the Submit button at the top or bottom of this page to add the first idea.</p>
       </div>
 
       <!-- Error / offline state -->
@@ -1144,7 +1130,7 @@
     <div id="mandate-submit" class="mandate-bottom-bar animate-on-scroll" style="transition-delay:0.7s;">
       <div class="flex items-center gap-3">
         <span class="w-3 h-3 rounded-full badge-live" style="background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,0.5), 0 0 16px rgba(74,222,128,0.2);"></span>
-        <p class="text-steel-500 text-xs font-condensed tracking-wider">★ Ranked by community upvotes · <span style="color:#f5c842;">Your ideas shape America's future</span> · New ideas reviewed within 48 hrs ★</p>
+        <p class="text-steel-500 text-xs font-condensed tracking-wider">★ Votes here show momentum, not a record, and feed no score · <span style="color:#f5c842;">Bills on each card come from Congress.gov records</span> ★</p>
       </div>
       <button onclick="openAgendaSubmit()" class="mandate-bottom-cta">✦ Submit New Reform Idea</button>
     </div>
