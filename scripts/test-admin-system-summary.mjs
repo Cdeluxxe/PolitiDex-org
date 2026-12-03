@@ -67,7 +67,10 @@ const crec = { latest: { ranAt: H(1), scored: 20, clear: 6, promoted: 3 }, recen
 
 await t('the builder computes roster, Locker, stance, lane and quality totals', () => {
   const s = S.buildSystemSummary({ roster, baseline, stances, formalPids, ledger, cpRuns, crec, now: NOW });
-  assert.deepEqual(s.roster, { total: 10, with_stance: 2, with_formal_record: 4, with_locker: 2 });
+  assert.deepEqual(s.roster, {
+    total: 10, with_stance: 2, with_formal_record: 4, with_locker: 2,
+    sitting_legislators: null, sitting_with_formal_record: null, formal_record: null,
+  });
   assert.equal(s.locker.total, 8); // 4 + 1 + 2 + zz 1 (zero pair skipped)
   assert.equal(s.locker.strong, 5);
   assert.equal(s.locker.by_source.video_or_speech, 2);
@@ -82,6 +85,82 @@ await t('the builder computes roster, Locker, stance, lane and quality totals', 
   assert.equal(s.quality.pct_with_formal_record, 40);
   assert.deepEqual(s.quality.stale, []);
 });
+
+await t('sittingLegislatorKind classifies sitting Congress and state legislators, including leadership', () => {
+  const kind = S.sittingLegislatorKind;
+  assert.equal(kind('U.S. Representative'), 'congress');
+  assert.equal(kind('U.S. Senator'), 'congress');
+  assert.equal(kind('U.S. Senator (Independent)'), 'congress');
+  assert.equal(kind('Speaker of the U.S. House'), 'congress');
+  assert.equal(kind('House Majority Whip'), 'congress');
+  assert.equal(kind('U.S. Senate Minority Leader'), 'congress');
+  assert.equal(kind('Senate Agriculture Chair'), 'congress');
+  assert.equal(kind('DCCC Chair'), 'congress');
+  assert.equal(kind('Congressional Progressive Caucus Chair'), 'congress');
+  assert.equal(kind('Texas State Representative'), 'state');
+  assert.equal(kind('New York State Assembly Member'), 'state');
+  assert.equal(kind('Virginia State House Delegate'), 'state');
+  assert.equal(kind('Nebraska State Senator'), 'state');
+  assert.equal(kind('State Senate President'), 'state');
+  assert.equal(kind('Utah Senate President'), 'state');
+  assert.equal(kind('UT House Speaker'), 'state');
+  assert.equal(kind('State Senate Majority Leader'), 'state');
+  assert.equal(kind('U.S. House Candidate (TX-01)'), null);
+  assert.equal(kind('Utah State Senate Candidate (District 18)'), null);
+  assert.equal(kind('Former U.S. Rep'), null);
+  assert.equal(kind('Former Utah House Speaker'), null);
+  assert.equal(kind('Governor'), null);
+  assert.equal(kind('Lieutenant Governor'), null);
+  assert.equal(kind('U.S. Trade Representative'), null);
+  assert.equal(kind('Mayor of Houston'), null);
+  assert.equal(kind('Logan City School Board · President (District 4)'), null);
+});
+
+await t('officeStateLabel normalizes district and abbreviation state fields', () => {
+  assert.equal(S.officeStateLabel('Florida · FL-04'), 'Florida');
+  assert.equal(S.officeStateLabel('Texas'), 'Texas');
+  assert.equal(S.officeStateLabel('UT District 17 (Davis County)', 'Utah State Representative'), 'Utah');
+  assert.equal(S.officeStateLabel('KY-04', 'U.S. Representative'), 'Kentucky');
+  assert.equal(S.officeStateLabel('', 'Utah Senate President'), 'Utah');
+  assert.equal(S.officeStateLabel('', 'UT House Speaker'), 'Utah');
+});
+
+
+await t('the builder counts formal-vote coverage against sitting legislators when office identity is provided', () => {
+  const people = {
+    a: { o: 'U.S. Representative', s: 'Texas · TX-01' },
+    b: { o: 'U.S. Senate Candidate', s: 'Texas' },
+    c: { o: 'Texas State Representative', s: 'Texas' },
+    d: { o: 'Governor', s: 'Texas' },
+    e: { o: 'Utah State Senator', s: 'Utah' },
+    f: { o: 'House Majority Whip', s: 'Florida' },
+    g: { o: 'Mayor of Houston', s: 'Texas' },
+  };
+  const s = S.buildSystemSummary({ roster, people, formalPids, now: NOW });
+  assert.equal(s.roster.total, 10);
+  assert.equal(s.roster.with_formal_record, 4); // a, c, d, e (d is governor)
+  assert.equal(s.roster.sitting_legislators, 4); // a, c, e, f
+  assert.equal(s.roster.sitting_with_formal_record, 3); // a, c, e
+  assert.equal(s.quality.pct_with_formal_record, 75);
+  assert.deepEqual(s.roster.formal_record.congress, { sitting: 2, with_record: 1 });
+  assert.deepEqual(s.roster.formal_record.state, { sitting: 2, with_record: 2 });
+  assert.deepEqual(s.roster.formal_record.missing_states, [
+    { state: 'Florida', sitting: 1, with_record: 0, missing: 1 },
+  ]);
+});
+
+await t('a row office field wins over the people map, and coverage is omitted without identity', () => {
+  const people = { a: { o: 'Governor', s: 'Texas' } };
+  const rows = [{ politician_id: 'a', office: 'U.S. Senator', state: 'Texas' }, { politician_id: 'b' }];
+  const s = S.buildSystemSummary({ roster: rows, people, formalPids: ['a'], now: NOW });
+  assert.equal(s.roster.sitting_legislators, 1);
+  assert.equal(s.roster.sitting_with_formal_record, 1);
+  assert.equal(s.roster.formal_record.congress.sitting, 1);
+  const bare = S.buildSystemSummary({ roster, formalPids, now: NOW });
+  assert.equal(bare.roster.sitting_legislators, null);
+  assert.equal(bare.quality.pct_with_formal_record, 40);
+});
+
 
 await t('the builder derives lifetime lane totals and recent-run efficiency from the same inputs', () => {
   const runs = [
@@ -403,6 +482,31 @@ await t('the card renders the key totals from fixture data', () => {
   // No snapshot history on the default fixture: a quiet note, not a number.
   assert.ok(html.includes('data-sys-growth="stance">not enough history yet'));
   assert.ok(html.includes('data-sys-growth="locker">not enough history yet'));
+  assert.ok(html.includes('PAGES &amp; OTHER SOURCES') || /Pages &amp; other sources/i.test(html), 'Pages & other sources label missing');
+  assert.ok(!html.includes('&amp;amp;'), 'a label is double-escaped');
+  assert.ok(/Voting record &amp; bills/i.test(html), 'Voting record & bills label missing');
+});
+
+await t('the formal-vote tile uses sitting legislators as the denominator and keeps the full roster as context', () => {
+  const { card } = mountCard({ current: {} });
+  const people = {
+    a: { o: 'U.S. Representative', s: 'Texas · TX-01' },
+    b: { o: 'U.S. Senate Candidate', s: 'Texas' },
+    c: { o: 'Texas State Representative', s: 'Texas' },
+    d: { o: 'Governor', s: 'Texas' },
+    e: { o: 'Utah State Senator', s: 'Utah' },
+    f: { o: 'House Majority Whip', s: 'Florida' },
+  };
+  const s = S.buildSystemSummary({ roster, people, baseline, stances, formalPids, ledger, cpRuns, crec, now: NOW });
+  const html = card.render({ summary: s, voteActions, vrHealth }, NOW.getTime());
+  assert.equal(valueOf(html, 'roster-formal'), '3');
+  assert.ok(html.includes('of 4 sitting legislators · 75%'), 'sitting denominator missing');
+  assert.ok(html.includes('10 on full roster'), 'full-roster context missing');
+  assert.ok(html.includes('Congress 1 of 2 · state 2 of 2'), 'Congress / state breakdown missing');
+  assert.ok(html.includes('Biggest gaps: Florida'), 'missing-state line missing');
+  assert.equal(valueOf(html, 'pct-formal'), '75%');
+  assert.ok(html.includes('Sitting legislators with a formal record'), 'meter label not updated');
+  assert.ok(!html.includes('&amp;amp;'), 'a label is double-escaped');
 });
 
 await t('the card renders weekly growth under the roster tiles and coverage meters', () => {

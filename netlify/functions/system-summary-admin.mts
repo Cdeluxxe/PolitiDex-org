@@ -18,7 +18,7 @@ import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { sql } from "drizzle-orm";
 import { requireAdmin } from "../lib/admin-auth.mjs";
-import { ROSTER, ROTATION_STORE_NAME } from "../lib/raw-ingest-core.mjs";
+import { ROSTER, ROTATION_STORE_NAME, RESOLVER_PEOPLE } from "../lib/raw-ingest-core.mjs";
 import { BASELINE_CACHE_KEY } from "../lib/evidence-locker-core.mjs";
 import { CAMPAIGN_PAGES_LEDGER_KEY } from "../lib/raw-ingest-campaign-pages.mjs";
 import { SUGGESTIONS_KEY, SUGGESTIONS_STORE_NAME, normaliseDoc } from "../lib/raw-ingest-suggestions.mjs";
@@ -74,6 +74,7 @@ export type Deps = {
   auth?: any; now?: () => Date; roster?: any[];
   rotationStore?: any; suggestionsStore?: any; crecStore?: any; budgetStore?: any;
   stances?: () => Promise<any[]>; formalPids?: () => Promise<string[]>; floorTotals?: () => Promise<any>;
+  people?: Record<string, any>;
   discoveryBudget?: () => Promise<any>; snapshots?: () => Promise<any>; writeSnapshots?: (doc: any) => Promise<void>;
   heartbeat?: () => Promise<any>;
   promotionEnabled?: boolean;
@@ -110,7 +111,9 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
   const promotionEnabled = deps.promotionEnabled ?? stancePromotionEnabled(env);
   const cpRuns = sugg ? normaliseDoc(sugg).campaign_pages_runs : null;
   const body = buildSystemSummary({
-    roster: deps.roster ?? (ROSTER as any[]), baseline, stances, formalPids, ledger, cpRuns,
+    roster: deps.roster ?? (ROSTER as any[]),
+    people: deps.people ?? RESOLVER_PEOPLE,
+    baseline, stances, formalPids, ledger, cpRuns,
     cpHealth: cpRuns ? campaignPagesHealth(cpRuns, { now }) : null, crec, floorTotals,
     snapshots, discoveryBudget, promotionEnabled, heartbeat, now, notes,
     youtubeUnits, youtubeGuard: YOUTUBE_SEARCH_GUARD_UNITS,

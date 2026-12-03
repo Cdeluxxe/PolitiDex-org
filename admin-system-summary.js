@@ -249,7 +249,7 @@
     // Voting record & bills
     var vf = failuresInWeek(d, /^vr-ingest/, nowMs);
     var lr = va && va.lastRun;
-    rows.push({ key: 'vr', label: 'Voting record &amp; bills', totals: [
+    rows.push({ key: 'vr', label: 'Voting record & bills', totals: [
       ['vr-politicians', 'politicians with vote data', r.with_formal_record],
       ['vr-bills', 'bills', va && va.bills ? va.bills.bills : null],
       ['vr-rollcalls', 'roll calls', va && va.votes ? va.votes.roll_calls : null],
@@ -275,7 +275,7 @@
 
     // Stance scoring & the Locker
     var sc = c && c.scoring;
-    rows.push({ key: 'scoring', label: 'Stance scoring &amp; Locker', totals: [
+    rows.push({ key: 'scoring', label: 'Stance scoring & Locker', totals: [
       ['st-locker', 'Locker items', L ? L.total : null],
       ['st-locker-politicians', 'politicians with Locker items', L ? L.politicians : null],
       ['st-pairs', 'scored pairs', st ? st.pairs : null],
@@ -292,7 +292,7 @@
       '<div class="mt-2 divide-y divide-white/5">' + rows.map(function (row) {
         return '<div class="py-2" data-life-row="' + esc(row.key) + '">' +
           '<div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">' +
-          '<span class="font-condensed text-xs font-700 tracking-wider uppercase text-white w-full sm:w-48">' + row.label + '</span>' +
+          '<span class="font-condensed text-xs font-700 tracking-wider uppercase text-white w-full sm:w-48">' + esc(row.label) + '</span>' +
           row.totals.map(function (t) {
             return '<span class="text-xs text-steel-300"><span class="font-display text-base text-white" data-life="' + esc(t[0]) + '">' + n(t[2]) + '</span> ' + esc(t[1]) + '</span>';
           }).join('') + '</div>' +
@@ -318,12 +318,35 @@
     var wg = q.weekly_growth || {};
     var total = r.total;
     var of = function (x) { return x == null ? '' : 'of ' + n(total) + ' · ' + pctText(total ? Math.round(x / total * 1000) / 10 : null); };
+    var formalSub = function () {
+      var sitting = r.sitting_legislators;
+      var have = r.sitting_with_formal_record != null ? r.sitting_with_formal_record : r.with_formal_record;
+      if (have == null) return '';
+      if (!(sitting > 0)) return of(r.with_formal_record);
+      var lines = 'of ' + n(sitting) + ' sitting legislators · ' + pctText(q.pct_with_formal_record);
+      if (total != null) lines += '<div>' + n(total) + ' on full roster</div>';
+      var fr = r.formal_record || {};
+      var c = fr.congress, st = fr.state;
+      if (c && st) {
+        var cRec = c.with_record == null ? '—' : n(c.with_record);
+        var sRec = st.with_record == null ? '—' : n(st.with_record);
+        lines += '<div>Congress ' + cRec + ' of ' + n(c.sitting) + ' · state ' + sRec + ' of ' + n(st.sitting) + '</div>';
+      }
+      if (fr.missing_states && fr.missing_states.length) {
+        lines += '<div>Biggest gaps: ' + fr.missing_states.slice(0, 3).map(function (x) { return esc(x.state); }).join(', ') + '</div>';
+      }
+      return lines;
+    };
+    var formalValue = r.sitting_legislators > 0 && r.sitting_with_formal_record != null ? r.sitting_with_formal_record : r.with_formal_record;
+    var formalMeterCaption = r.sitting_legislators > 0
+      ? '<div class="text-steel-400">' + n(r.sitting_with_formal_record) + ' of ' + n(r.sitting_legislators) + ' who hold a voting seat · ' + n(total) + ' on full roster</div>'
+      : '';
 
     var html = engineBadge(engineStatus(d, nowMs));
     html += group('Politicians · roster', [
       tile('On the roster', n(total), 'full raw-ingest roster', 'roster-total'),
       tile('With a stated position', r.with_stance == null ? unavailable() : n(r.with_stance), of(r.with_stance) + growthLine(r.with_stance, wg.stance, 'stance'), 'roster-stance'),
-      tile('With formal vote data', r.with_formal_record == null ? unavailable() : n(r.with_formal_record), of(r.with_formal_record), 'roster-formal'),
+      tile('With formal vote data', formalValue == null ? unavailable() : n(formalValue), formalSub(), 'roster-formal'),
       tile('With Locker items', r.with_locker == null ? unavailable() : n(r.with_locker), of(r.with_locker) + growthLine(r.with_locker, wg.locker, 'locker'), 'roster-locker')
     ]);
 
@@ -333,7 +356,7 @@
       tile('Written last 24 h', written24(cp, fl),
         'campaign pages ' + n(cp ? cp.locker_written_24h : null) + ' · floor remarks ' + floor24 + ' (other lanes not tracked per day)', 'locker-24h'),
       tile('Video / official speech', n(L.by_source && L.by_source.video_or_speech), 'items from video or floor/official speech', 'locker-video'),
-      tile('Pages &amp; other sources', n(L.by_source && L.by_source.other), 'campaign, official and news pages', 'locker-other')
+      tile('Pages & other sources', n(L.by_source && L.by_source.other), 'campaign, official and news pages', 'locker-other')
     ] : [tile('Locker items', unavailable(), 'baseline counts not cached yet', 'locker-total')]);
 
     html += group('Stances', [
@@ -351,7 +374,7 @@
     ] : [tile('Campaign pages', unavailable(), 'no lane status recorded', 'cp-discovered')]);
 
     var lr = va && va.lastRun;
-    html += group('Voting record &amp; bills', [
+    html += group('Voting record & bills', [
       tile('Politicians with votes', r.with_formal_record == null ? unavailable() : n(r.with_formal_record), 'formal roll-call record', 'vr-politicians'),
       tile('Bills tracked', va && va.bills ? n(va.bills.bills) : '—', va && va.bills ? n(va.bills.tagged) + ' issue-tagged' : (d.voteActionsError ? 'unavailable' : ''), 'vr-bills'),
       tile('Roll calls', va && va.votes ? n(va.votes.roll_calls) : '—', va && va.votes && va.votes.newest_vote ? 'newest ' + esc(String(va.votes.newest_vote).slice(0, 10)) : '', 'vr-rollcalls'),
@@ -363,7 +386,7 @@
       '<div class="space-y-2" data-sys="quality">' +
       '<h5 class="font-condensed text-[11px] font-700 tracking-widest uppercase text-steel-400">Quality signals</h5>' +
       meter('Roster with a stance', q.pct_with_stance, 'pct-stance', growthLine(r.with_stance, wg.stance, 'stance-meter')) +
-      meter('Roster with formal record', q.pct_with_formal_record, 'pct-formal') +
+      meter(r.sitting_legislators > 0 ? 'Sitting legislators with a formal record' : 'Roster with formal record', q.pct_with_formal_record, 'pct-formal', formalMeterCaption) +
       meter('Roster with Locker evidence', q.pct_with_locker, 'pct-locker', growthLine(r.with_locker, wg.locker, 'locker-meter')) + '</div>' +
       '<div data-sys="problems"><h5 class="font-condensed text-[11px] font-700 tracking-widest uppercase text-steel-400 mb-2">Generators</h5>' +
       (probs.length
