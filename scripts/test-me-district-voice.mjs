@@ -826,6 +826,13 @@ const VERIFIED_OPTS = { uid: "u_7", loc: { state: "Utah", city: "Layton", county
   const PHASE2_MONEY = [
     /^'dig-deeper': '\/money#dig-deeper',$/,
     /^<a href="\/library#va-track-money" onclick="document\.getElementById\('mobileMenu'\)\.classList\.add\('hidden'\)" class="mnav-sub [^"]*">💰 Follow the money<\/a>$/,
+    // Nav menu regroup: the money drawer rows became tiles (same hrefs). The
+    // academy "Follow the money" sub-link was dropped because it duplicated
+    // the Money group's label; /library#va-track-money is still reached from
+    // the Voter Academy card.
+    /^<a href="\/money" onclick="document\.getElementById\('mobileMenu'\)\.classList\.add\('hidden'\)" class="mnav-tile">💰 Follow the Money<\/a>$/,
+    /^<a href="\/money" title="Federal Spending Tracker — major government contracts by agency, company &amp; state" onclick="document\.getElementById\('mobileMenu'\)\.classList\.add\('hidden'\);if\(window\.PDXContracts&&window\.PDXContracts\.open\)\{event\.preventDefault\(\);window\.PDXContracts\.open\(\);\}" class="mnav-tile">🏢 Government Contracts &amp; Spending<\/a>$/,
+    /^<a href="\/money#wealth-leaderboard" onclick="document\.getElementById\('mobileMenu'\)\.classList\.add\('hidden'\)" class="mnav-tile">📈 Wealth Leaderboard<\/a>$/,
     /^<a class="pdxdest" href="\/money" style="--pdxdest-c:#c9992f;"><span class="pdxdest-ico" aria-hidden="true">💰<\/span><span class="pdxdest-lb">Follow the Money<\/span><span class="pdxdest-sub">Who funds them<\/span><\/a>$/,
     /^· Dig Deeper · tools & references\s+→ \/money$/,
     /^<a href="\/money#dig-deeper" class="hover:text-white transition-colors">Dig Deeper(?: · Tools)?<\/a>$/,

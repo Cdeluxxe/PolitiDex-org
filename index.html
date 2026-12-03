@@ -4636,108 +4636,110 @@ window.PDXLazy = (function () {
       #mobileMenu::-webkit-scrollbar-thumb{ background: rgba(148,163,184,0.28); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
     </style>
     <div id="mobileMenu" class="hidden lg:hidden border-t border-white/5 bg-navy-900/98 px-4 py-3 flex flex-col gap-0.5 font-condensed font-600 text-sm tracking-widest uppercase text-steel-300">
-      <!-- Account / sign-in — pinned to the very top of the menu so the full
-           profile + logout controls are always reachable on mobile. The
-           #nav-auth-mobile slot is populated by updateNavAuth(); the markup
-           below is the 'unknown' state, for the same reason the bar's slot
-           carries it — see the note there. -->
-      <div id="nav-auth-mobile" class="-mx-4 -mt-3 mb-2 px-4 pt-3.5 pb-4 border-b border-white/10 bg-gradient-to-b from-crimson-950/30 to-transparent" data-pdx-nav-sig="unknown">
-        <div aria-live="polite" class="w-full flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-navy-800/50 select-none" style="padding:14px 16px;opacity:0.72;cursor:default;">
-          <span class="animate-pulse2 rounded-full" aria-hidden="true" style="width:8px;height:8px;background:#94a3b8;flex-shrink:0;"></span>
-          <span class="text-steel-300 font-condensed font-700" style="font-size:13px;letter-spacing:0.11em;text-transform:uppercase;">Checking account&hellip;</span>
+      <!-- Account / sign-in — pinned to the top. The #nav-auth-mobile slot is
+           populated by updateNavAuth(); the markup below is the 'unknown' state,
+           for the same reason the bar's slot carries it — see the note there.
+           Your File and What Changed sit in the account tools row so a phone
+           reader reaches personal surfaces without scrolling the long list.
+           The search field stays in the chrome above this drawer. -->
+      <div class="mnav-topline">
+        <div id="nav-auth-mobile" class="mnav-account" data-pdx-nav-sig="unknown">
+          <div aria-live="polite" class="mnav-checking w-full flex items-center gap-2 select-none">
+            <span class="animate-pulse2 rounded-full" aria-hidden="true" style="width:8px;height:8px;background:#94a3b8;flex-shrink:0;"></span>
+            <span class="text-steel-300 font-condensed font-700" style="font-size:12px;letter-spacing:0.11em;text-transform:uppercase;">Checking account&hellip;</span>
+          </div>
+        </div>
+        <div class="mnav-tools">
+          <a href="/me" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tool">🗂️ Your File<span class="pdx-saved-count" style="display:none;margin-left:6px;min-width:1.1rem;height:1.1rem;padding:0 0.32rem;border-radius:9999px;background:#f5c842;color:#0a0f1e;font-size:0.66rem;line-height:1.1rem;text-align:center;font-weight:800;"></span></a>
+          <a href="#whats-changed" onclick="document.getElementById('mobileMenu').classList.add('hidden');window._pdxOpenWhatsChanged&&window._pdxOpenWhatsChanged()" class="mnav-tool">🔔 What Changed<span id="wc-bell-badge-m" class="wc-badge" style="position:static;display:none;margin-left:6px;box-shadow:none;"></span></a>
         </div>
       </div>
       <!-- ── PRIMARY · the same hierarchy the bar shows ────────────────────
-           The drawer used to open with "The Record" (one item) and then "Your
-           Vote" (seven items), which meant Door 1 and Door 2 were three rows
-           apart with the front step and a returning-visitor destination in
-           between. On a phone this menu IS the navigation, so a reader could not
-           see the two-door shape at all.
-           Phase 3 gives the drawer the bar's own ranking. One primary group of
-           exactly three rows — front step, Door 1, Door 2, in that order — and
-           then every other Door 2 surface under a clearly secondary heading. No
-           destination was removed and no new one was added; the rows were
-           regrouped and relabelled.
-           Each row closes the menu behind it, or the visitor scrolls to a band
-           they cannot see under a full-screen overlay. The eye lives in the bar
-           this menu drops out of, so closing the menu and focusing it puts the
-           cursor exactly where the label promised. -->
+           One primary group of exactly three destinations — front step, Door 1,
+           Door 2, in that order — laid as three tiles side by side so a phone
+           reader can see the two-door shape at a glance. No destination was
+           removed and no new one was added; the rows were regrouped, relabelled
+           and tiled. Each row closes the menu behind it. The eye lives in the
+           bar this menu drops out of, so closing the menu and focusing it puts
+           the cursor exactly where the label promised. -->
       <div class="mnav-group-label">Start Here · Two Doors</div>
-      <a href="/reps" title="Your seats &amp; races — who holds power over you, and who else is running for each seat" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}" class="flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase" style="color:#a8d4ff;">🏛️ Who Represents Me</a>
-      <a href="#say-vs-do" title="Find the Record — search the archive by name, bill number or issue, or paste a claim and the Eye finds the voting record behind it" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxOpenEye){event.preventDefault();window.pdxOpenEye();}" class="flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase" style="color:#9ec8ff;">👁️ Find the Record</a>
-      <a href="/ballot" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="clr-mypol flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">⭐ Your Ballot</a>
-      <!-- ── SECONDARY · rooms inside Door 2, plus the personal surfaces ──
-           These are views of the ballot workspace and the reader's own account
-           pages. They came off the DESKTOP row in Phase 3 (Voter Hub, Your
-           Ballot, Local Issues) or in earlier phases (My Stances, My Profile),
-           and they are all still here because this menu has the vertical room
-           the bar does not. Local Issues only resolves once a location is
-           confirmed, which is why it asks for one rather than scrolling to a
-           hidden band. -->
-      <div class="mnav-group-label">More of Your Vote</div>
-      <a href="/ballot" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="clr-voter flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors">🏛️ Voter Hub</a>
-      <!-- "Your Ballot" is not repeated here. It is the third row of the primary
-           group above, at the one address Door 2 has. -->
-      <a href="/stances" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="clr-voter flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors">🔦 Local Issues</a>
-      <!-- COURTS. The third branch has its own document now (/courts): the
-           retention questions this browser's location can defend, and below
-           them the full archive, labelled so the two cannot be read as one. -->
-      <a href="/courts" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="clr-voter flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors">⚖️ Courts</a>
-      <a href="/voice" title="District Voice — the rooms for the seats you vote in" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="clr-voter flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors">🗣️ District Voice</a>
-      <!-- YOUR FILE. Was "🎯 My Stances" pointing at #my-stances, a scroll to a
-           region of this same page. It is the reader's own file and it has its
-           own address, so this is a plain link to it — one row, one destination,
-           and the same destination the account menu's two entries now have. -->
-      <a href="/me" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="clr-voter flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors">🗂️ Your File<span class="pdx-saved-count" style="display:none;margin-left:6px;min-width:1.1rem;height:1.1rem;padding:0 0.32rem;border-radius:9999px;background:#f5c842;color:#0a0f1e;font-size:0.66rem;line-height:1.1rem;text-align:center;font-weight:800;"></span></a>
-      <div class="mnav-group-label">Track &amp; Compare</div>
-      <a href="#say-vs-do" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-gold-300 hover:text-gold-200 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">🧾 Say vs. Do</a>
-      <a href="/evidence" title="Evidence locker — every receipt in one place" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-blue-300 hover:text-blue-200 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">📂 Evidence Locker</a>
-      <!-- No "🎯 Evidence for My Vote" row. It and My Saved are one region of
-           /me, and "🗂️ Your File" above is the drawer's one way there. -->
-      <a href="/tracker#alignment-panel" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-blue-300 hover:text-blue-200 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">🧭 Alignment Tool</a>
-      <a href="#issue-compare" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-blue-300 hover:text-blue-200 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">⚖️ Issue Comparison</a>
-      <div class="mnav-group-label">Explore &amp; Discover</div>
-      <a href="/stances" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-orange-300 hover:text-orange-200 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">🔥 Hot Topics / Spotlights</a>
-      <a href="/stances" title="Browse by issue: who stands where, the receipts, and every Issue Spotlight" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-blue-300 hover:text-blue-200 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">🎯 Issues &amp; Stances</a>
-      <a href="/library" title="The central searchable archive of everything PolitiDex tracks" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase" style="color:#9ec8ff;">📚 Digital Library</a>
-      <a href="/library?mode=legislation" title="Bills &amp; measures — the Legislation library" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase" style="color:#9ff0bd;">🏛️ Legislation / Bills</a>
-      <a href="#hr1-showcase" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxOpenSurface)window.pdxOpenSurface('hr1-showcase');" class="text-gold-300 hover:text-gold-200 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">🏛️ H.R.1 / Omnibus Showcase</a>
-      <div class="mnav-group-label mnav-group-label--money">💰 Money &amp; Spending</div>
-      <a href="/money" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="clr-money flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors">💰 Follow the Money</a>
-      <a href="/money" title="Federal Spending Tracker — major government contracts by agency, company &amp; state" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.PDXContracts&&window.PDXContracts.open){event.preventDefault();window.PDXContracts.open();}" class="clr-money flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">🏛️ Government Contracts &amp; Spending</a>
-      <a href="/money#wealth-leaderboard" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="clr-wealth flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors">📈 Wealth Leaderboard</a> <a href="/sunlight" data-pdx-sunlight-link title="Sunlight Governance — a full public ledger of costs, profits and contracts for regulated monopolies" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="clr-money flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors">☀️ Sunlight Governance</a>
-      <!-- ── Education, elevated to its own hub. Was a single buried "Education"
-           row; now a lead destination with jump-links straight into each Voter
-           Academy curriculum track so the connection to the deep-dive content
-           reads clearly on mobile. ── -->
-      <div class="mnav-group-label mnav-group-label--edu">🎓 Learn &amp; Understand</div>
+      <div class="mnav-doors">
+        <a href="/reps" title="Your seats &amp; races — who holds power over you, and who else is running for each seat" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}" class="mnav-tile mnav-tile--door">🏛️ Who Represents Me</a>
+        <a href="#say-vs-do" title="Find the Record — search the archive by name, bill number or issue, or paste a claim and the Eye finds the voting record behind it" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxOpenEye){event.preventDefault();window.pdxOpenEye();}" class="mnav-tile mnav-tile--door">👁️ Find the Record</a>
+        <a href="/ballot" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">⭐ Your Ballot</a>
+      </div>
+      <!-- ── YOUR VOTE · rooms inside Door 2 ────────────────────────────── -->
+      <div class="mnav-group-label">Your Vote</div>
+      <div class="mnav-grid">
+        <a href="/ballot" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🗳️ Voter Hub</a>
+        <a href="/stances" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🔦 Local Issues</a>
+        <a href="/courts" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">⚖️ Courts</a>
+        <a href="/voice" title="District Voice — the rooms for the seats you vote in" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🗣️ District Voice</a>
+      </div>
+      <!-- ── POLITICIANS · track and compare ────────────────────────────── -->
+      <div class="mnav-group-label">Politicians</div>
+      <div class="mnav-grid">
+        <a href="/tracker#myteam-browse-panel" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">👥 All Politicians</a>
+        <a href="#say-vs-do" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🧾 Say vs. Do</a>
+        <a href="/evidence" title="Evidence locker — every receipt in one place" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📂 Evidence Locker</a>
+        <a href="/tracker#alignment-panel" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🧭 Alignment Tool</a>
+        <a href="#issue-compare" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">↔️ Issue Comparison</a>
+      </div>
+      <!-- ── ISSUES & BILLS ────────────────────────────────────────────────
+           Browse Issues (#issue-front-door on this page) and Issues & Stances
+           (/stances) are different rooms, so both stay in this group. Hot
+           Topics also lands on /stances (the spotlight collection and the
+           stance library are one document) and is kept as the urgency entrance. -->
+      <div class="mnav-group-label">Issues &amp; Bills</div>
+      <div class="mnav-grid">
+        <a href="/stances" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--hot">🔥 Hot Topics / Spotlights</a>
+        <a href="/stances" title="Browse by issue: who stands where, the receipts, and every Issue Spotlight" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🎯 Issues &amp; Stances</a>
+        <a href="/library?mode=legislation" title="Bills &amp; measures — the Legislation library" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📜 Legislation / Bills</a>
+        <a href="#hr1-showcase" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxOpenSurface)window.pdxOpenSurface('hr1-showcase');" class="mnav-tile">📑 H.R.1 / Omnibus Showcase</a>
+        <a href="#issue-front-door" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🗺️ Browse Issues</a>
+      </div>
+      <!-- ── MONEY ──────────────────────────────────────────────────────── -->
+      <div class="mnav-group-label">Money</div>
+      <div class="mnav-grid">
+        <a href="/money" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">💰 Follow the Money</a>
+        <a href="/money" title="Federal Spending Tracker — major government contracts by agency, company &amp; state" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.PDXContracts&&window.PDXContracts.open){event.preventDefault();window.PDXContracts.open();}" class="mnav-tile">🏢 Government Contracts &amp; Spending</a>
+        <a href="/money#wealth-leaderboard" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📈 Wealth Leaderboard</a>
+        <a href="/sunlight" data-pdx-sunlight-link title="Sunlight Governance — a full public ledger of costs, profits and contracts for regulated monopolies" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">☀️ Sunlight Governance</a>
+      </div>
+      <!-- ── LEARN · Voter Academy is the one featured card; its curriculum
+           tracks sit as tiles beneath it. The "Follow the money" academy track
+           is not repeated here — Follow the Money in the Money group is the
+           live ledger at /money; the academy still opens from the card. -->
+      <div class="mnav-group-label">Learn</div>
       <a href="/library#voter-academy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-lead flex border-b border-white/5 transition-colors">
         <span class="mnav-lead-title">🎓 Voter Academy</span>
         <span class="mnav-lead-sub">Guided lessons on how power, money &amp; your vote really work — jump into any track:</span>
       </a>
-      <a href="/library#va-track-foundations" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-sub flex items-center gap-2 border-b border-white/5 transition-colors">🏛️ Foundations — how power is built</a>
-      <a href="/library#va-track-documents" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-sub flex items-center gap-2 border-b border-white/5 transition-colors">📄 Decode the documents</a>
-      <a href="/library#va-track-money" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-sub flex items-center gap-2 border-b border-white/5 transition-colors">💰 Follow the money</a>
-      <a href="/library#va-track-rights" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-sub flex items-center gap-2 border-b border-white/5 transition-colors">🗳️ Know your rights</a>
+      <div class="mnav-grid">
+        <a href="/library#va-track-foundations" title="Foundations — how power is built" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🧱 Foundations</a>
+        <a href="/library#va-track-documents" title="Decode the documents" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📄 Decode the Documents</a>
+        <a href="/library#va-track-rights" title="Know your rights" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🛡️ Know Your Rights</a>
+        <a href="/library" title="The central searchable archive of everything PolitiDex tracks" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📚 Digital Library</a>
+      </div>
+      <!-- ── COMMUNITY ──────────────────────────────────────────────────── -->
       <div class="mnav-group-label">Community</div>
-      <a href="/community" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-gold-300 hover:text-gold-200 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">🧭 Community Exchange</a>
-      <a href="/community#open-forum" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-gold-300 hover:text-gold-200 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">💬 Open Discussion</a>
-      <!-- Deeper reference + utilities -->
-      <div class="mnav-group-label">More</div>
-      <a href="#whats-changed" onclick="document.getElementById('mobileMenu').classList.add('hidden');window._pdxOpenWhatsChanged&&window._pdxOpenWhatsChanged()" class="flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase" style="color:#cfe0f5;">🔔 What Changed<span id="wc-bell-badge-m" class="wc-badge" style="position:static;display:none;margin-left:6px;box-shadow:none;"></span></a>
-      <!-- No "🔖 My Saved Evidence" row here either. The saved count rides on
-           "🗂️ Your File" in More of Your Vote above, which is where the saved
-           work is. -->
-      <!-- No "📌 All Spotlights" row. The Spotlight collection and the Stance
-           Library are one document now (/stances), and the "🎯 Issues & Stances"
-           row in Explore & Discover above is the drawer's one way there. -->
-      <a href="#issue-front-door" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-gold-300 hover:text-gold-200 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">🧭 Browse Issues</a>
-      <a href="/tracker#myteam-browse-panel" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-gold-400 hover:text-gold-300 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700 w-full text-left font-condensed text-sm tracking-widest uppercase">🏛 All Politicians</a>
-      <a href="/mandate" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="text-gold-300 hover:text-gold-200 flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors font-700">✊ Mandate</a>
-      <a href="/about#support-politidex" data-pdx-support onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="flex items-center gap-2 py-3.5 border-b border-white/5 transition-colors" style="color:#f2d38a;">💛 Support PolitiDex</a>
-      <!-- The drawer's two curator rows are gone for the same reason as the
-           desktop pair above: the tools they pointed at are /admin now. -->
-      <a href="/evidence#submit" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="hover:text-white active:text-crimson-400 flex items-center py-3.5 transition-colors">Submit</a>
+      <div class="mnav-grid">
+        <a href="/community" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🤝 Community Exchange</a>
+        <a href="/community#open-forum" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">💬 Open Discussion</a>
+      </div>
+      <!-- Submit is a single destination (evidence locker intake). It stays
+           its own small group so it is not lost under Community. -->
+      <div class="mnav-group-label">Submit</div>
+      <div class="mnav-grid">
+        <a href="/evidence#submit" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📝 Submit</a>
+      </div>
+      <!-- Footer: Mandate and Support as small links. The drawer's curator
+           rows stay gone; those tools live at /admin. -->
+      <div class="mnav-footer">
+        <a href="/mandate" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-foot">✊ Mandate</a>
+        <span class="mnav-foot-dot" aria-hidden="true">·</span>
+        <a href="/about#support-politidex" data-pdx-support onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-foot">💛 Support PolitiDex</a>
+      </div>
     </div>
   </nav>
 

@@ -243,7 +243,8 @@ ok(!/rgba\(192,21,42/.test(authRest[1]),
 
 /* The drawer's copy of the same control, likewise intact. */
 ok(/<span>JOIN THE PEOPLE<\/span>/.test(DRAWER + _hubNav.mobile), 'the drawer CTA still says JOIN THE PEOPLE');
-ok(/padding:14px 16px/.test(DRAWER + _hubNav.mobile), 'at its full drawer size');
+ok(/padding:10px 14px/.test(DRAWER + _hubNav.mobile),
+  'the drawer CTA is still a full-width filled button — padding was tightened with the slim account row, not removed');
 
 /* ───────────────────────────────────────────────────────────────────────────
    4 · THE LADDER

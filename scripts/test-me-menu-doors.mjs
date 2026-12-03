@@ -169,11 +169,17 @@ for (const w of WIDTHS) {
   eq(me.length, 1, `the ${w.name} does not carry exactly one door onto /me`);
   if (me[0]) DOORS.push({ width: w.name, ...me[0] });
 
-  // THE DOOR HAS TO SAY WHERE IT GOES. An avatar alone is a picture; the chip
-  // names the room in words at both widths, which is what makes it findable by
-  // a reader who has never hovered it.
-  ok(/My Account/i.test(w.inMarkup),
-    `the ${w.name} no longer names the room — an avatar with no label is not a door readers can find`);
+  // THE DOOR HAS TO SAY WHERE IT GOES. An avatar alone is a picture. The
+  // desktop chip still names the room as "My Account". The mobile drawer was
+  // slimmed in the nav regroup: the painter is avatar + name + Logout, and the
+  // labelled door sits next to it as the static "Your File" tool in index.html.
+  if (w.name === 'mobile drawer') {
+    ok(/Your File/i.test(HTML) && /id="mobileMenu"[\s\S]*Your File/.test(HTML),
+      `the ${w.name} no longer names the room — Your File sits next to the slim account row`);
+  } else {
+    ok(/My Account/i.test(w.inMarkup),
+      `the ${w.name} no longer names the room — an avatar with no label is not a door readers can find`);
+  }
 
   // MY VIEWS IS NOT A DESTINATION. It was a second name for this same room, and
   // a menu offering one room under two names teaches the reader there are two.

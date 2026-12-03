@@ -777,15 +777,12 @@
 
         if (mobile) {
           mobile.innerHTML = `
-            <div class="flex items-center gap-3 px-3.5 py-3 bg-navy-800/60 border border-crimson-500/40 rounded-xl" style="box-shadow:0 4px 18px rgba(192,21,42,0.15);">
-              <a href="/me" onclick="document.getElementById('mobileMenu')&&document.getElementById('mobileMenu').classList.add('hidden');" class="flex items-center gap-3 flex-1 min-w-0 no-underline">
+            <div class="mnav-account-row">
+              <a href="/me" title="Your file — your positions, your starred issues, your ballot picks and your saved evidence" onclick="document.getElementById('mobileMenu')&&document.getElementById('mobileMenu').classList.add('hidden');" class="mnav-account-id">
                 ${avatarHtml}
-                <span class="flex-1 min-w-0 block">
-                  <span class="text-white font-display text-base tracking-wider truncate block">${displayName}</span>
-                  <span class="text-gold-400 font-condensed font-700 text-[11px] tracking-widest uppercase mt-0.5 block">My Account</span>
-                </span>
+                <span class="mnav-account-name">${displayName}</span>
               </a>
-              <button onclick="auth.signOut()" class="bg-red-950/40 border border-red-500/20 text-red-400 px-3 py-1.5 rounded-lg text-xs font-700 tracking-wider hover:bg-red-900/30 transition-colors flex-shrink-0">Logout</button>
+              <button type="button" onclick="auth.signOut()" class="mnav-logout">Logout</button>
             </div>
           `;
         }
@@ -806,10 +803,10 @@
           }
           if (mobile) {
             mobile.innerHTML = `
-              <div aria-disabled="true" aria-live="polite" class="flex items-center gap-3 px-3.5 py-3 bg-navy-800/50 border border-white/10 rounded-xl select-none" style="opacity:0.62;cursor:default;">
+              <div aria-disabled="true" aria-live="polite" class="mnav-account-row select-none" style="opacity:0.62;cursor:default;">
                 ${avatarHtml}
-                <span class="flex-1 min-w-0 block">
-                  <span class="text-white font-display text-base tracking-wider truncate block">${last.label}</span>
+                <span class="min-w-0 block">
+                  <span class="mnav-account-name">${last.label}</span>
                   <span class="text-steel-400 font-condensed font-700 text-[11px] tracking-widest uppercase mt-0.5 block">Checking account…</span>
                 </span>
               </div>
@@ -826,9 +823,9 @@
           }
           if (mobile) {
             mobile.innerHTML = `
-              <div aria-live="polite" class="w-full flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-navy-800/50 select-none" style="padding:14px 16px;opacity:0.72;cursor:default;">
+              <div aria-live="polite" class="mnav-checking w-full flex items-center gap-2 select-none">
                 <span class="animate-pulse2 rounded-full" aria-hidden="true" style="width:8px;height:8px;background:#94a3b8;flex-shrink:0;"></span>
-                <span class="text-steel-300 font-condensed font-700" style="font-size:13px;letter-spacing:0.11em;text-transform:uppercase;">Checking account…</span>
+                <span class="text-steel-300 font-condensed font-700" style="font-size:12px;letter-spacing:0.11em;text-transform:uppercase;">Checking account…</span>
               </div>
             `;
           }
@@ -845,10 +842,10 @@
         }
         if (mobile) {
           mobile.innerHTML = `
-            <button onclick="openAuthModal();document.getElementById('mobileMenu').classList.add('hidden');" class="w-full relative bg-gradient-to-r from-crimson-600 via-crimson-500 to-crimson-600 hover:from-crimson-500 hover:via-crimson-400 hover:to-crimson-500 text-white rounded-xl text-center font-display tracking-widest uppercase flex items-center justify-center gap-2" style="font-size:15px;letter-spacing:0.11em;padding:14px 16px;border:1.5px solid rgba(255,255,255,0.25);text-shadow:0 1px 4px rgba(0,0,0,0.4);">
-              <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM3 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 019.374 21c-2.331 0-4.512-.645-6.374-1.766z"/></svg>
+            <button onclick="openAuthModal();document.getElementById('mobileMenu').classList.add('hidden');" class="mnav-join relative bg-gradient-to-r from-crimson-600 via-crimson-500 to-crimson-600 hover:from-crimson-500 hover:via-crimson-400 hover:to-crimson-500 text-white rounded-xl text-center font-display tracking-widest uppercase" style="font-size:13px;letter-spacing:0.11em;padding:10px 14px;border:1.5px solid rgba(255,255,255,0.25);text-shadow:0 1px 4px rgba(0,0,0,0.4);">
+              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM3 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 019.374 21c-2.331 0-4.512-.645-6.374-1.766z"/></svg>
               <span>JOIN THE PEOPLE</span>
-              <span style="font-size:9px;background:rgba(255,255,255,0.22);padding:1.5px 7px;border-radius:4px;letter-spacing:0.06em;font-weight:700;">FREE</span>
+              <span style="font-size:8.5px;background:rgba(255,255,255,0.22);padding:1.5px 7px;border-radius:4px;letter-spacing:0.06em;font-weight:700;">FREE</span>
             </button>
           `;
         }
