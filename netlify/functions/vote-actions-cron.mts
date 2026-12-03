@@ -23,9 +23,16 @@
 // side still runs from senate.gov with vote-document titles only, and no
 // Congress is marked complete (Congress.gov is the record of what exists).
 //   VOTE_ACTIONS_DISABLED=1   — turn the job off without a deploy
+//   VOTE_ACTIONS_NO_MEASURE_WINDOW_DAYS   — days to keep retrying a roll with
+//     no bill yet (default 14); after that it stays no_measure and is final
+//   VOTE_ACTIONS_NO_MEASURE_MAX_ATTEMPTS  — max checks including the first
+//     (default 8)
+//   VOTE_ACTIONS_NO_MEASURE_RETRY_PER_RUN — max such re-checks per run
+//     (default 4; 0 turns retries off). New rolls still use the remaining
+//     MAX_ROLLS_PER_RUN slots. This job uses Congress.gov, not Open States.
 import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
-import { runVoteActions, summaryLine, STATE_STORE_NAME, STATE_KEY, RAW_VOTES_STORE_NAME } from "../lib/vote-actions-core.js";
+import { runVoteActions, summaryLine, STATE_STORE_NAME, STATE_KEY, RAW_VOTES_STORE_NAME, NO_MEASURE_WINDOW_DAYS, NO_MEASURE_MAX_ATTEMPTS, NO_MEASURE_RETRY_PER_RUN } from "../lib/vote-actions-core.js";
 import { BILL_PAGES_STORE_NAME } from "../lib/vote-actions-pages.js";
 import { voteActionsRepo } from "../lib/vote-actions-db.js";
 import { loadMemberMap } from "../lib/vr-ingest.js";
@@ -36,6 +43,12 @@ import { switchedEnv } from "../lib/runtime-switches.mjs";
 
 // Bills the build-time snapshot already gives a page: "<sitting>|<number>".
 const SNAPSHOT_PAGES = new Set(Object.keys((billDocsFile as any).docs || {}));
+
+function envInt(name: string, fallback: number, min: number, max: number): number {
+  const n = Number(process.env[name]);
+  if (!Number.isFinite(n) || n < min) return fallback;
+  return Math.min(max, Math.floor(n));
+}
 
 export default async (): Promise<void> => {
   const startedAt = Date.now();
@@ -68,6 +81,9 @@ export default async (): Promise<void> => {
     pageStore,
     existingPages: SNAPSHOT_PAGES,
     apiKey: process.env.CONGRESS_GOV_API_KEY || null,
+    noMeasureWindowDays: envInt("VOTE_ACTIONS_NO_MEASURE_WINDOW_DAYS", NO_MEASURE_WINDOW_DAYS, 1, 90),
+    noMeasureMaxAttempts: envInt("VOTE_ACTIONS_NO_MEASURE_MAX_ATTEMPTS", NO_MEASURE_MAX_ATTEMPTS, 1, 30),
+    noMeasureRetryPerRun: envInt("VOTE_ACTIONS_NO_MEASURE_RETRY_PER_RUN", NO_MEASURE_RETRY_PER_RUN, 0, 12),
   });
   try { await store.setJSON(STATE_KEY, state); }
   catch (e: any) { console.log(`vote-actions: state not saved — ${e?.message || e}`); }
