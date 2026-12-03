@@ -99,7 +99,7 @@ export function canonicalPersonId(id: string): string {
 // the effect line stored for that pair, where one is. The same set
 // the sitemap lists bills from, so an advertised address is always one of these.
 type BillDocRec = {
-  s: string; n: string; c?: string; t?: string; m?: { i: string; k?: string; l?: string }[];
+  s: string; n: string; c?: string; t?: string; m?: { i: string; k?: string; l?: string; d?: string }[];
   // From the official record (db/bill-record.json via gen-bill-docs.mjs).
   st?: string; sl?: string; o?: { c?: string; d?: string };
   sp?: { s?: string[]; f?: string[]; c?: string[] }; su?: { s?: number; f?: number; c?: number };
@@ -340,10 +340,15 @@ export function billDocPath(d: { sitting: string; number: string }): string {
 // list and its counts. Newer sittings first; no score, no direction.
 export type IssueBillHit = { sitting: string; number: string; title: string };
 
+// How many bills a Yea supports / opposes on each issue, from the same snapshot:
+// `d` on an issue entry is only ever the Voting Record's curated support_meaning
+// (gen-bill-docs.mjs), and is never set on an issue with no side to give.
+let _issueSides: Record<string, { sup: number; opp: number }> = {};
 let _issueBills: Record<string, IssueBillHit[]> | null = null;
 function issueBillsIndex(): Record<string, IssueBillHit[]> {
   if (_issueBills) return _issueBills;
   const out: Record<string, IssueBillHit[]> = {};
+  const sides: Record<string, { sup: number; opp: number }> = {};
   for (const r of Object.values(BILL_DOCS)) {
     if (!r || !r.s || !r.n) continue;
     const hit: IssueBillHit = { sitting: r.s, number: r.n, title: r.t || "" };
@@ -353,12 +358,17 @@ function issueBillsIndex(): Record<string, IssueBillHit[]> {
       if (!k || !/^[A-Za-z0-9_]+$/.test(k) || seen.has(k)) continue;
       seen.add(k);
       (out[k] || (out[k] = [])).push(hit);
+      if (x.d === "s" || x.d === "o") {
+        const c = sides[k] || (sides[k] = { sup: 0, opp: 0 });
+        if (x.d === "s") c.sup++; else c.opp++;
+      }
     }
   }
   for (const k of Object.keys(out)) {
     out[k].sort((a, b) => b.sitting.localeCompare(a.sitting) || a.number.localeCompare(b.number));
   }
   _issueBills = out;
+  _issueSides = sides;
   return out;
 }
 
@@ -373,8 +383,8 @@ export function billsTouchingIssue(key: string): IssueBillHit[] {
 export function topicBillsForDoc(
   d: BillDoc,
   othersLimit = 3,
-): { issue: string; key: string; count: number; others: IssueBillHit[] }[] {
-  const rows: { issue: string; key: string; count: number; others: IssueBillHit[] }[] = [];
+): { issue: string; key: string; count: number; others: IssueBillHit[]; sup: number; opp: number }[] {
+  const rows: { issue: string; key: string; count: number; others: IssueBillHit[]; sup: number; opp: number }[] = [];
   const seen = new Set<string>();
   for (const x of d.issues || []) {
     if (!x || !x.key || !/^[A-Za-z0-9_]+$/.test(x.key) || seen.has(x.key)) continue;
@@ -382,11 +392,14 @@ export function topicBillsForDoc(
     const all = issueBillsIndex()[x.key] || [];
     const same = (h: IssueBillHit) => h.sitting === d.sitting && h.number === d.number;
     const on = all.some(same);
+    const sd = _issueSides[x.key] || { sup: 0, opp: 0 };
     rows.push({
       issue: x.issue,
       key: x.key,
       count: all.length + (on ? 0 : 1),
       others: all.filter((h) => !same(h)).slice(0, Math.max(0, othersLimit)),
+      sup: sd.sup,
+      opp: sd.opp,
     });
   }
   return rows;

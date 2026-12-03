@@ -225,7 +225,9 @@ section("5 · the snapshot is the stores, corrections honoured");
       continue;
     }
     // Each entry carries the issue's own key (the page's "Also touches" chips link to it).
-    const want = expected(d.s, d.n).map((w) => (w.l ? { i: w.i, k: w.k, l: w.l } : { i: w.i, k: w.k }));
+    // `d` (a curated direction) is read and held to the migrations by test-topic-bill-sides.mjs.
+    const dirOf = (k) => { const x = (d.m || []).find((y) => y.k === k); return x && (x.d === "s" || x.d === "o") ? { d: x.d } : {}; };
+    const want = expected(d.s, d.n).map((w) => (w.l ? { i: w.i, k: w.k, l: w.l, ...dirOf(w.k) } : { i: w.i, k: w.k, ...dirOf(w.k) }));
     if (JSON.stringify(d.m || []) !== JSON.stringify(want)) { drift++; if (drift <= 3) ok(false, `${d.s}|${d.n}: db/bill-docs.json's issue list is not the stores'`); }
   }
   eq(drift, 0, "every document's issue list is the projection's issues with each pair's own line");

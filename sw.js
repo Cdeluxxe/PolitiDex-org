@@ -12876,7 +12876,12 @@
 //   db/bill-docs.json (not precached) and up to three other bill titles. Folded
 //   when the bill touches many issues, so an omnibus stays short at phone width.
 //   The issue file itself lists every bill page tagged with that key, including
-//   mandate bills the formal measure list does not carry. No score, no direction.
+//   mandate bills the formal measure list does not carry. No score.
+//   Same version: the topic list is also grouped by what a Yea does on it (issue
+//   file: Supports this topic / Opposes this topic / Not yet rated; bill page:
+//   "Supports N · Opposes M"), only from the Voting Record's curated
+//   support_meaning, and only on topics the stance engine gives a side to.
+//   bill.html, issue-file.js/.css and bill-search-index.js change again here.
 //   MIGRATION COST: none.
 const CACHE_VERSION = 'v642';
 const SHELL_PREFIX = 'politidex-shell-';

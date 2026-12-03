@@ -579,6 +579,9 @@
   text-decoration: none; padding: 0.28rem 0; overflow-wrap: anywhere;
 }
 .pdxif-topics a:hover, .pdxif-topics a:focus-visible { color: rgb(159, 219, 255); outline: none; }
+.pdxif-topics-group { margin: 0.7rem 0 0; }
+.pdxif-topics-group h3 { margin: 0 0 0.1rem; font-size: 0.92rem; font-weight: 600; color: rgb(220, 232, 250); line-height: 1.3; }
+.pdxif-topics-note { margin: 0 0 0.25rem; color: rgb(159, 180, 212); font-size: 0.8rem; line-height: 1.35; }
 .pdxif-topics-empty { margin: 0; color: rgb(159, 180, 212); font-size: 0.88rem; line-height: 1.4; }
 .pdxif-topics-more summary {
   cursor: pointer; color: rgb(159, 219, 255); font-size: 0.88rem; min-height: 32px;

@@ -482,7 +482,9 @@ function billPackedBlock(d: BillDoc): string {
 // "All bills that touch this topic": one row per issue this bill is stored on,
 // linking to that issue page's complete bill list, with a count from the same
 // snapshot and up to three other bill titles. Folded when the bill touches many
-// issues, so an omnibus page stays short on a phone. No score, no direction.
+// issues, so an omnibus page stays short on a phone. No score. A pole topic also
+// prints "Supports N · Opposes M", counted from the Voting Record's curated
+// reading of a Yea on each bill (the issue file groups the same bills by it).
 function billTopicBillsBlock(d: BillDoc): string {
   const rows = topicBillsForDoc(d, 3);
   if (!rows.length) return "";
@@ -494,7 +496,12 @@ function billTopicBillsBlock(d: BillDoc): string {
           `<li><a href="${attr(billDocPath(h))}">${text(h.number)}${h.title ? " — " + text(squeeze(h.title, 72)) : ""}</a></li>`
         ).join("") + `</ul>`
       : "";
-    return `<li data-pdx-bill-topic="${attr(r.key)}"><a class="pdx-bill-topics-all" href="${href}">${text(label)}</a>${more}</li>`;
+    // Pole topics only: the generator sets a direction on no other issue, so a
+    // topic with no curated side prints no split.
+    const split = r.sup + r.opp > 0
+      ? `<span class="pdx-bill-topics-split" data-pdx-topic-split="${r.sup}-${r.opp}">Supports ${r.sup} · Opposes ${r.opp}</span>`
+      : "";
+    return `<li data-pdx-bill-topic="${attr(r.key)}"><a class="pdx-bill-topics-all" href="${href}">${text(label)}</a>${split}${more}</li>`;
   }).join("");
   const head = rows.length === 1
     ? "All bills that touch this topic"

@@ -181,7 +181,7 @@ const ROWS = (() => { const w = {}; vm.runInNewContext(R("bill-search-index.js")
 const ROW = ROWS.find((r) => r[0] === "119" && r[1] === NUM);
 ok(!!ROW, "S. 5653 is in the eye's bill index");
 ok(ROW && /\(BAAJA\)$/.test(ROW[2]) && /American Affordability/.test(ROW[2]), "the index row's searched title carries the short names");
-eq(ROW && ROW.length, 6, "the row keeps the index's six-field shape");
+ok(ROW && (ROW.length === 6 || (ROW.length === 7 && ROW[6] && typeof ROW[6] === "object")), "the row keeps the index's shape (a seventh member only for curated directions)");
 function stubNode() {
   const set = new Set();
   const n = {
@@ -258,7 +258,7 @@ ok(!!migrationOnly[KEY], "the migrations alone now hold an S. 5653 document");
 eq(Object.keys(DOCS).filter((k) => !migrationOnly[k]).length, 0, "the ledger adds no document the migrations lack");
 eq(DOC.ld.vr, true, "the doc says the Voting Record holds the measure");
 ok(Object.keys(migrationOnly).filter((k) => k !== KEY).every((k) => JSON.stringify(migrationOnly[k]) === JSON.stringify(DOCS[k])), "every other bill document is unchanged");
-ok(ROWS.every((r) => r.length === 6), "every index row keeps the six-field shape");
+ok(ROWS.every((r) => r.length === 6 || (r.length === 7 && r[6] && typeof r[6] === "object")), "every index row keeps its shape (a seventh member only for curated directions)");
 ok(ROWS.every((r) => r[1] === NUM || !DOCS[`${r[0]}|${r[1]}`] || r[2] === (DOCS[`${r[0]}|${r[1]}`].t || "")), "only the ledger-published row's searched title differs from its stored title");
 eq(R("all-seeing-eye.js"), execFileSync("git", ["show", "HEAD:all-seeing-eye.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }), "the eye itself is unchanged");
 

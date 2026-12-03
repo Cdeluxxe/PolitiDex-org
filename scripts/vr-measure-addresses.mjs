@@ -393,7 +393,9 @@ function readCorrection(stmt, local) {
     return { kind: "delete", from, scope };
   }
   if (!from) return { kind: "unresolved", why: "re-key that names no key it moves from" };
-  return { kind: "rekey", from, to, scope };
+  // A re-key that also rewrites support_meaning restates the direction in a table
+  // this reader does not model; the moved row then carries no direction here.
+  return { kind: "rekey", from, to, scope, resetsMeaning: /\bsupport_meaning\s*=/i.test(stmt.slice(0, wFrom)) };
 }
 
 // Every mapping correction in one file, with its position. A `FOR r IN SELECT *
@@ -554,6 +556,10 @@ function valuesLoop(raw, at, rowVar, rows, issueKeys, stats) {
     const r = rows.get(k);
     r.mappings++; stats.mappings++;
     issueKeys.add(ik); r.issueKeys.push(ik); r.issues.add(ik);
+    const smTok = at2("support_meaning");
+    const si = smTok == null ? -1 : ref(smTok);
+    const sm = smTok == null ? null : (si !== -1 ? literal(t[si]) : literal(smTok));
+    if (sm && !r.dirs.has(ik)) r.dirs.set(ik, sm);
   }
   return done;
 }
@@ -617,6 +623,9 @@ export function measureAddresses(ROOT, opts = {}) {
             // A move onto a key the measure already holds is what the NOT EXISTS
             // guards in these files refuse; the old row stays where it was.
             r.issues.delete(op.from); r.issues.add(op.to); stats.corrections++;
+            const was = r.dirs.get(op.from);
+            r.dirs.delete(op.from);
+            if (was && !op.resetsMeaning) r.dirs.set(op.to, was);
           }
         }
       }
@@ -675,6 +684,7 @@ export function measureAddresses(ROOT, opts = {}) {
                 acts: 0,
                 issueKeys: [],
                 issues: new Set(),
+                dirs: new Map(), // issue key -> curated support_meaning, as inserted
                 files: [file],
               });
             } else {
@@ -718,7 +728,12 @@ export function measureAddresses(ROOT, opts = {}) {
             // issue_key is a bound variable is not resolved, and an unresolved
             // key must never become a published address.
             const ik = literal(col(t, "issue_key"));
-            if (ik) { issueKeys.add(ik); r.issueKeys.push(ik); r.issues.add(ik); }
+            if (ik) {
+              issueKeys.add(ik); r.issueKeys.push(ik); r.issues.add(ik);
+              // The curated reading of a Yea on this measure, for the same pair.
+              const sm = literal(col(t, "support_meaning"));
+              if (sm && !r.dirs.has(ik)) r.dirs.set(ik, sm);
+            }
           }
           else { r.acts++; stats.acts++; }
         }

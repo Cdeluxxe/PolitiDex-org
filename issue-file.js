@@ -681,7 +681,11 @@
       if (!r || !r[1]) continue;
       var keys = r[5];
       if (!Array.isArray(keys) || keys.indexOf(k) < 0) continue;
-      out.push({ sitting: String(r[0] || ''), number: String(r[1] || ''), title: String(r[2] || '') });
+      // r[6], when present, is { issue key: 's' | 'o' }: the Voting Record's curated
+      // reading of a Yea on this bill for that issue. Nothing else sets it.
+      var d = r[6] && typeof r[6] === 'object' ? r[6][k] : '';
+      out.push({ sitting: String(r[0] || ''), number: String(r[1] || ''), title: String(r[2] || ''),
+        dir: d === 's' || d === 'o' ? d : '' });
     }
     out.sort(function (a, b) {
       var s = String(b.sitting).localeCompare(String(a.sitting));
@@ -694,6 +698,22 @@
     return h.sitting ? '/b/' + e(h.sitting) + '/' + e(h.number) : '/b/' + e(h.number);
   }
   var TOPIC_SHOW = 12;
+  // A topic the stance engine gives no side to (stance-helpers.js: _RD_NO_POLE and
+  // every *_balance key) is never split. If that table is not loaded the list
+  // stays whole rather than guess.
+  function topicHasPole(key) {
+    var k = String(key || '');
+    if (!k || /_balance$/.test(k)) return false;
+    var np = null;
+    try { np = window._PDX_RD_NO_POLE; } catch (e) {}
+    if (!np || typeof np !== 'object') return false;
+    return !Object.prototype.hasOwnProperty.call(np, k);
+  }
+  var TOPIC_GROUPS = [
+    { id: 'supports', dir: 's', title: 'Supports this topic', note: 'A Yea on these advances it.' },
+    { id: 'opposes', dir: 'o', title: 'Opposes this topic', note: 'A Yea on these works against it.' },
+    { id: 'unrated', dir: '', title: 'Not yet rated', note: 'No curated reading of a Yea yet.' }
+  ];
   function topicBillsHtml(key, rows) {
     var list = billSearchRowsFor(key, rows);
     var n = list.length;
@@ -708,17 +728,29 @@
       var label = esc(h.number) + (h.title ? ' — ' + esc(h.title) : '');
       return '<li><a href="' + esc(billDocHref(h)) + '">' + label + '</a></li>';
     }
-    var shown = list.slice(0, TOPIC_SHOW);
-    var rest = list.slice(TOPIC_SHOW);
-    var lis = shown.map(item).join('');
-    if (rest.length) {
-      lis += '<li class="pdxif-topics-more"><details><summary>Show all ' + n + ' bills</summary><ul>' +
-        rest.map(item).join('') + '</ul></details></li>';
+    function folded(items) {
+      var lis = items.slice(0, TOPIC_SHOW).map(item).join('');
+      var rest = items.slice(TOPIC_SHOW);
+      if (rest.length) {
+        lis += '<li class="pdxif-topics-more"><details><summary>Show all ' + items.length + ' bills</summary><ul>' +
+          rest.map(item).join('') + '</ul></details></li>';
+      }
+      return '<ul>' + lis + '</ul>';
     }
-    return '<section class="pdxif-topics" data-pdx-issue-bills>' +
-      '<h2>' + esc(head) + ' <span class="pdxif-topics-n">' + n +
-      (n === 1 ? ' bill' : ' bills') + '</span></h2>' +
-      '<ul>' + lis + '</ul></section>';
+    var h2 = '<h2>' + esc(head) + ' <span class="pdxif-topics-n">' + n +
+      (n === 1 ? ' bill' : ' bills') + '</span></h2>';
+    var rated = list.filter(function (h) { return h.dir; }).length;
+    if (!topicHasPole(key) || !rated) {
+      return '<section class="pdxif-topics" data-pdx-issue-bills>' + h2 + folded(list) + '</section>';
+    }
+    var groups = TOPIC_GROUPS.map(function (g) {
+      var items = list.filter(function (h) { return h.dir === g.dir; });
+      if (!items.length) return '';
+      return '<div class="pdxif-topics-group" data-pdx-topic-group="' + g.id + '">' +
+        '<h3>' + esc(g.title) + ' <span class="pdxif-topics-n">' + items.length + '</span></h3>' +
+        '<p class="pdxif-topics-note">' + esc(g.note) + '</p>' + folded(items) + '</div>';
+    }).join('');
+    return '<section class="pdxif-topics" data-pdx-issue-bills data-pdx-topic-grouped>' + h2 + groups + '</section>';
   }
   function wantsTopicBills() {
     try { return (location.hash || '') === '#pdx-issue-bills'; } catch (e) { return false; }
@@ -1206,6 +1238,7 @@
     _ledger: ledger,
     _topicBills: topicBillsHtml,
     _topicRows: billSearchRowsFor,
+    _topicHasPole: topicHasPole,
     _node: function () { return el(ID); }
   };
 })();
