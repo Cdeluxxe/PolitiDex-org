@@ -48,6 +48,10 @@
 // INCOMPLETE / DELAYED DATA:
 //   • a roll call whose member list is missing or empty is NOT marked done — it
 //     is retried on later runs (MAX_ATTEMPTS), then parked as "incomplete"
+//   • a roll call with no linked bill (Congress.gov lists some House votes
+//     before the measure is attached) is marked "no_measure" and re-checked
+//     later with backoff (NO_MEASURE_*) for up to 14 days / 8 attempts, then
+//     left as "no_measure" and never retried (Journal / quorum calls stay here)
 //   • a roll call with a vote word outside yes/no/present/not voting (Speaker
 //     elections, impeachment "Guilty") is parked "unsupported" — nothing is
 //     flattened into the four values
@@ -82,6 +86,16 @@ export const META_MAX_ATTEMPTS = 6;
 export const RETAG_PER_RUN = 200;             // local re-tags after a tagger version bump
 export const LIS_INDEX_MAX_AGE_DAYS = 7;
 export const MULTI_TOPIC_CATEGORIES = 3;
+// A roll with no linked bill is re-fetched later: the House list often names
+// the vote before it names the measure. Backoff hours are after attempt 1, 2, …
+// (then the last value repeats). The per-run cap keeps retries from using up
+// MAX_ROLLS_PER_RUN — new rolls still get the remaining slots. This job talks
+// to Congress.gov / senate.gov, not Open States, so the 200/day state cap is
+// not in play; the bound is the function budget and this cap.
+export const NO_MEASURE_WINDOW_DAYS = 14;
+export const NO_MEASURE_MAX_ATTEMPTS = 8;
+export const NO_MEASURE_RETRY_PER_RUN = 4;
+export const NO_MEASURE_BACKOFF_HOURS = [1, 3, 6, 12, 24, 48, 72] as const;
 
 const CONGRESS_API = "https://api.congress.gov/v3";
 const SENATE_LIS = "https://www.senate.gov/legislative/LIS";
@@ -1150,9 +1164,12 @@ export async function replayRawRolls(deps: {
 // ── Run state (Blobs) ────────────────────────────────────────────────────────
 // ledger: "<chamber>|<congress>|<session>|<roll>" → { status, attempts, date, at }
 //   status: done | incomplete (retrying) | parked (gave up) | unsupported | no_measure
+//   no_measure is retried (backoff, firstAt window, attempt cap) then left as
+//   no_measure and treated as final. firstAt is the first no_measure check;
+//   existing rows without it fall back to `at`.
 // congresses: "<congress>" → that Congress's progress (see CongressProgress)
 // pages: bill key → the page last generated for it (signature, time, address)
-export type LedgerEntry = { status: string; attempts: number; date: string; at: string; note?: string };
+export type LedgerEntry = { status: string; attempts: number; date: string; at: string; note?: string; firstAt?: string };
 // status: active (work left) · caught_up (the sitting Congress, nothing left
 // right now — re-queried every run) · complete (an ended Congress with every roll
 // call final and every page generated; never queried again)
@@ -1182,7 +1199,52 @@ export function normaliseState(doc: any): RunState {
 export const billNumFromKey = (b: { billKey: string; congress: number; billType: string }) =>
   b.billKey.slice(`us-${b.congress}-${b.billType}-`.length);
 export const rollKey = (chamber: string, c: number, s: number, roll: number) => `${chamber}|${c}|${s}|${roll}`;
-const FINAL = new Set(["done", "parked", "unsupported", "no_measure"]);
+const HARD_FINAL = new Set(["done", "parked", "unsupported"]);
+
+export type NoMeasureRetryOpts = { windowDays?: number; maxAttempts?: number };
+
+function nmDefaults(opts?: NoMeasureRetryOpts): { windowDays: number; maxAttempts: number } {
+  return {
+    windowDays: opts?.windowDays ?? NO_MEASURE_WINDOW_DAYS,
+    maxAttempts: opts?.maxAttempts ?? NO_MEASURE_MAX_ATTEMPTS,
+  };
+}
+
+export function noMeasureBackoffMs(attempts: number): number {
+  const hours = NO_MEASURE_BACKOFF_HOURS;
+  const i = Math.min(Math.max(Number(attempts) || 1, 1), hours.length) - 1;
+  return hours[i] * 3_600_000;
+}
+
+export function noMeasureFirstAt(entry: { firstAt?: string; at?: string } | null | undefined): string | null {
+  const raw = entry?.firstAt || entry?.at || "";
+  return Number.isFinite(Date.parse(raw)) ? raw : null;
+}
+
+// True once the window or attempt cap has been reached — never fetched again.
+export function isNoMeasureFinal(entry: LedgerEntry | null | undefined, now: Date, opts?: NoMeasureRetryOpts): boolean {
+  if (!entry || entry.status !== "no_measure") return false;
+  const { windowDays, maxAttempts } = nmDefaults(opts);
+  if ((entry.attempts || 0) >= maxAttempts) return true;
+  const start = noMeasureFirstAt(entry);
+  if (!start) return false;
+  return now.getTime() - Date.parse(start) >= windowDays * DAY;
+}
+
+export function isNoMeasureDue(entry: LedgerEntry | null | undefined, now: Date, opts?: NoMeasureRetryOpts): boolean {
+  if (!entry || entry.status !== "no_measure") return false;
+  if (isNoMeasureFinal(entry, now, opts)) return false;
+  const last = Date.parse(entry.at || "");
+  if (!Number.isFinite(last)) return true;
+  return now.getTime() >= last + noMeasureBackoffMs(entry.attempts || 1);
+}
+
+export function isLedgerFinal(entry: LedgerEntry | null | undefined, now: Date, opts?: NoMeasureRetryOpts): boolean {
+  const status = entry?.status || "";
+  if (HARD_FINAL.has(status)) return true;
+  if (status === "no_measure") return isNoMeasureFinal(entry, now, opts);
+  return false;
+}
 
 // Oldest Congress the job walks back to: senate.gov's LIS roll-call XML starts
 // with the 101st. Congress.gov's House roll-call list covers fewer; a Congress it
@@ -1217,6 +1279,9 @@ export type RunDeps = {
   pageStore?: PageStore | null;      // Blobs "bill-pages"; absent → no page is generated (and no Congress completes)
   existingPages?: Set<string> | null; // "<congress>|<number>" already paged by the build-time snapshot
   floorCongress?: number;
+  noMeasureWindowDays?: number;
+  noMeasureMaxAttempts?: number;
+  noMeasureRetryPerRun?: number;
 };
 export type CongressRun = {
   congress: number; listed: boolean; discovered: { house: number; senate: number }; pendingRolls: number;
@@ -1228,6 +1293,7 @@ export type RunReport = {
   congresses: CongressRun[];
   candidates: { house: number; senate: number }; processed: number;
   done: number; incomplete: number; parked: number; unsupported: number; noMeasure: number;
+  noMeasureRetried: number; noMeasureResolved: number;
   billsTagged: number; billsUntagged: number; votesInserted: number; votesRevised: number; membersUnmapped: number;
   // Report-only (summary-line rates): rows built this run, and of them how many
   // had a known kind and how many of those were procedural.
@@ -1244,7 +1310,7 @@ type Listing = { cands: Cand[]; listed: boolean; total: number };
 // Every House roll call of one Congress (Congress.gov), not yet final. `listed`
 // is false when a page could not be read — the Congress is then never marked
 // complete on this run. 400 / 404 = Congress.gov holds no House votes for it.
-async function houseCandidates(deps: RunDeps, congress: number, ledger: Record<string, LedgerEntry>): Promise<Listing> {
+async function houseCandidates(deps: RunDeps, congress: number, ledger: Record<string, LedgerEntry>, now: Date, nmOpts: NoMeasureRetryOpts): Promise<Listing> {
   const rows: any[] = [];
   let offset = 0, total = Infinity, listed = true;
   while (offset < total && offset < 5000) {
@@ -1261,14 +1327,14 @@ async function houseCandidates(deps: RunDeps, congress: number, ledger: Record<s
     .map((row) => ({ row, session: Number(row.sessionNumber), roll: Number(row.rollCallNumber), date: new Date(row.startDate || row.date || 0) }))
     .filter((x) => Number.isFinite(x.session) && Number.isFinite(x.roll) && !Number.isNaN(x.date.getTime()));
   const cands = all
-    .filter((x) => !FINAL.has(ledger[rollKey("house", congress, x.session, x.roll)]?.status || ""))
+    .filter((x) => !isLedgerFinal(ledger[rollKey("house", congress, x.session, x.roll)], now, nmOpts))
     .map((x) => ({ chamber: "house" as const, congress, session: x.session, roll: x.roll, date: x.date.toISOString(), row: x.row }));
   return { cands, listed, total: all.length };
 }
 
 // Every Senate roll call of one Congress (senate.gov LIS vote menus, one per
 // session — for the sitting Congress, only sessions that have begun).
-async function senateCandidates(deps: RunDeps, congress: number, sessions: number[], ledger: Record<string, LedgerEntry>): Promise<Listing> {
+async function senateCandidates(deps: RunDeps, congress: number, sessions: number[], ledger: Record<string, LedgerEntry>, now: Date, nmOpts: NoMeasureRetryOpts): Promise<Listing> {
   const cands: Cand[] = [];
   let listed = true, total = 0;
   for (const s of sessions) {
@@ -1276,7 +1342,7 @@ async function senateCandidates(deps: RunDeps, congress: number, sessions: numbe
     if (!r.ok || !r.body) { if (r.status !== 404) listed = false; continue; }
     for (const v of parseSenateMenu(r.body, congress, s)) {
       total++;
-      if (FINAL.has(ledger[rollKey("senate", congress, s, v.roll)]?.status || "")) continue;
+      if (isLedgerFinal(ledger[rollKey("senate", congress, s, v.roll)], now, nmOpts)) continue;
       cands.push({ chamber: "senate" as const, congress, session: s, roll: v.roll, date: v.date });
     }
   }
@@ -1362,16 +1428,32 @@ export async function runVoteActions(deps: RunDeps): Promise<{ report: RunReport
   const chambers = deps.chambers || ["house", "senate"];
   const maxRolls = deps.maxRolls ?? MAX_ROLLS_PER_RUN;
   const maxPages = deps.maxPages ?? PAGES_PER_RUN;
+  const nmOpts: NoMeasureRetryOpts = {
+    windowDays: deps.noMeasureWindowDays ?? NO_MEASURE_WINDOW_DAYS,
+    maxAttempts: deps.noMeasureMaxAttempts ?? NO_MEASURE_MAX_ATTEMPTS,
+  };
+  const noMeasureRetryPerRun = deps.noMeasureRetryPerRun ?? NO_MEASURE_RETRY_PER_RUN;
   const report: RunReport = {
     congress: current, targetCongress: current, congresses: [],
     candidates: { house: 0, senate: 0 }, processed: 0, done: 0, incomplete: 0, parked: 0, unsupported: 0, noMeasure: 0,
+    noMeasureRetried: 0, noMeasureResolved: 0,
     billsTagged: 0, billsUntagged: 0, votesInserted: 0, votesRevised: 0, membersUnmapped: 0, votesWritten: 0, votesKindKnown: 0, votesProcedural: 0, membersRemapped: 0,
     pagesGenerated: 0, pagesFailed: 0, pagesRefreshed: 0, metaRefreshed: 0, retagged: 0,
     rateLimited: false, budgetHit: false, errors: [], tagCounts: {}, houseConfigured: !!deps.apiKey,
   };
   const ledgerSet = (key: string, status: string, date: string, note?: string) => {
     const prev = state.ledger[key];
-    state.ledger[key] = { status, attempts: (prev?.attempts || 0) + (status === "done" ? 0 : 1), date, at: now.toISOString(), ...(note ? { note } : {}) };
+    const entry: LedgerEntry = {
+      status,
+      attempts: (prev?.attempts || 0) + (status === "done" ? 0 : 1),
+      date,
+      at: now.toISOString(),
+      ...(note ? { note } : {}),
+    };
+    if (status === "no_measure") {
+      entry.firstAt = prev?.firstAt || (prev?.status === "no_measure" ? prev.at : undefined) || now.toISOString();
+    }
+    state.ledger[key] = entry;
   };
   let lis: Record<string, string> | null = null;
   const pagesUsed = () => report.pagesGenerated + report.pagesFailed + report.pagesRefreshed;
@@ -1420,7 +1502,14 @@ export async function runVoteActions(deps: RunDeps): Promise<{ report: RunReport
       log(`vote-actions: UNSUPPORTED ${key} — vote words ${[...new Set(rec.unsupported)].slice(0, 3).join(", ")}`);
       return;
     }
-    if (!rec.measure) { ledgerSet(key, "no_measure", c.date, rec.question || ""); report.noMeasure++; return; }
+    if (!rec.measure) {
+      ledgerSet(key, "no_measure", c.date, rec.question || "");
+      report.noMeasure++;
+      const entry = state.ledger[key];
+      const final = isNoMeasureFinal(entry, now, nmOpts);
+      log(`vote-actions: ${final ? "NO MEASURE (final)" : "NO MEASURE, RETRY LATER"} ${key} — ${rec.question || "no bill attached"} (attempt ${entry.attempts})`);
+      return;
+    }
 
     // One roll call's bill / tag / write step failing must not end the run:
     // it is retried on later runs like a missing member list, then parked.
@@ -1538,7 +1627,7 @@ export async function runVoteActions(deps: RunDeps): Promise<{ report: RunReport
     if (chambers.includes("house")) {
       if (deps.apiKey) {
         try {
-          const h = await houseCandidates(deps, congress, state.ledger);
+          const h = await houseCandidates(deps, congress, state.ledger, now, nmOpts);
           run.discovered.house = h.total; run.listed &&= h.listed; cands.push(...h.cands);
           report.candidates.house += h.cands.length;
         } catch (e: any) { if (e instanceof RateLimited) throw e; run.listed = false; report.errors.push(`house list ${congress}: ${e?.message || e}`); }
@@ -1547,7 +1636,7 @@ export async function runVoteActions(deps: RunDeps): Promise<{ report: RunReport
     if (chambers.includes("senate")) {
       const sessions = sitting ? Array.from({ length: Math.max(1, sessionForDate(now)) }, (_, i) => i + 1) : [1, 2];
       try {
-        const s = await senateCandidates(deps, congress, sessions, state.ledger);
+        const s = await senateCandidates(deps, congress, sessions, state.ledger, now, nmOpts);
         run.discovered.senate = s.total; run.listed &&= s.listed; cands.push(...s.cands);
         report.candidates.senate += s.cands.length;
       } catch (e: any) { if (e instanceof RateLimited) throw e; run.listed = false; report.errors.push(`senate menu ${congress}: ${e?.message || e}`); }
@@ -1555,14 +1644,37 @@ export async function runVoteActions(deps: RunDeps): Promise<{ report: RunReport
     cands.sort((a, b) => b.date.localeCompare(a.date) || a.chamber.localeCompare(b.chamber) || b.roll - a.roll);
     if (cands.some((c) => c.chamber === "senate") && !lis) lis = await ensureLisIndex(deps, state, now, log);
 
-    // 2. Roll calls, newest first, inside the run's shared cap and time budget.
+    // Due no_measure retries first (capped) so a late bill can be picked up
+    // before the run spends its slots on brand-new rolls that may still lack one.
+    // Not-yet-due no_measure rows stay in `cands` for pendingRolls, but are
+    // left off the queue this run.
+    const dueRetries: Cand[] = [];
+    const fresh: Cand[] = [];
     for (const c of cands) {
+      const e = state.ledger[rollKey(c.chamber, c.congress, c.session, c.roll)];
+      if (e?.status === "no_measure") {
+        if (isNoMeasureDue(e, now, nmOpts)) dueRetries.push(c);
+      } else {
+        fresh.push(c);
+      }
+    }
+    const retryCap = Math.max(0, Math.min(noMeasureRetryPerRun, maxRolls));
+    const queue = [...dueRetries.slice(0, retryCap), ...fresh];
+
+    // 2. Roll calls, newest first, inside the run's shared cap and time budget.
+    for (const c of queue) {
       if (report.processed >= maxRolls) break;
       if (overBudget()) { report.budgetHit = true; break; }
+      const key = rollKey(c.chamber, c.congress, c.session, c.roll);
+      const wasNoMeasure = state.ledger[key]?.status === "no_measure";
       await processRoll(c);
+      if (wasNoMeasure) {
+        report.noMeasureRetried++;
+        if (state.ledger[key]?.status === "done") report.noMeasureResolved++;
+      }
       run.processed++;
     }
-    run.pendingRolls = cands.filter((c) => !FINAL.has(state.ledger[rollKey(c.chamber, c.congress, c.session, c.roll)]?.status || "")).length;
+    run.pendingRolls = cands.filter((c) => !isLedgerFinal(state.ledger[rollKey(c.chamber, c.congress, c.session, c.roll)], now, nmOpts)).length;
 
     // 3. Pages for the Congress's bills that lack a current one — the bills just
     //    written first (they sort with the rest by key; all pending are taken).
@@ -1713,5 +1825,8 @@ export function summaryLine(r: RunReport): string {
   const q = runQuality(r);
   const top = Object.entries(r.tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, n]) => `${k}:${n}`).join(" ");
   const cg = (r.congresses || []).map((c) => `${c.congress}:${c.status}${c.pendingRolls ? `/${c.pendingRolls} rolls left` : ""}${c.pagesPending > 0 ? `/${c.pagesPending} pages left` : ""}`).join(" ");
-  return `vote-actions: run — congress ${r.congress}${r.targetCongress !== r.congress ? ` → target ${r.targetCongress}` : ""}${cg ? ` [${cg}]` : ""} · candidates house ${r.candidates.house} senate ${r.candidates.senate} · processed ${r.processed} (done ${r.done}, retry ${r.incomplete}, parked ${r.parked}, unsupported ${r.unsupported}, no measure ${r.noMeasure}) · bills tagged ${r.billsTagged} untagged ${r.billsUntagged} · votes new ${r.votesInserted} revised ${r.votesRevised} · off-roster members ${r.membersUnmapped} · late summaries ${r.metaRefreshed} · retagged ${r.retagged} · pages new ${r.pagesGenerated || 0} refreshed ${r.pagesRefreshed || 0} failed ${r.pagesFailed || 0}${r.membersRemapped ? ` · remapped ${r.membersRemapped}` : ""} · rates no-politician ${pctText(q.noPolitician)} untagged-bills ${pctText(q.untaggedBills)} procedural ${pctText(q.procedural)} done ${pctText(q.done)}${r.rateLimited ? " · RATE LIMITED" : ""}${r.budgetHit ? " · budget reached" : ""}${r.houseConfigured ? "" : " · house skipped (no key)"}${top ? ` · tags ${top}` : ""}${r.errors.length ? ` · errors ${r.errors.length}` : ""}`;
+  const nmRetry = (r.noMeasureRetried || r.noMeasureResolved)
+    ? ` · no-measure retried ${r.noMeasureRetried || 0} resolved ${r.noMeasureResolved || 0}`
+    : "";
+  return `vote-actions: run — congress ${r.congress}${r.targetCongress !== r.congress ? ` → target ${r.targetCongress}` : ""}${cg ? ` [${cg}]` : ""} · candidates house ${r.candidates.house} senate ${r.candidates.senate} · processed ${r.processed} (done ${r.done}, retry ${r.incomplete}, parked ${r.parked}, unsupported ${r.unsupported}, no measure ${r.noMeasure})${nmRetry} · bills tagged ${r.billsTagged} untagged ${r.billsUntagged} · votes new ${r.votesInserted} revised ${r.votesRevised} · off-roster members ${r.membersUnmapped} · late summaries ${r.metaRefreshed} · retagged ${r.retagged} · pages new ${r.pagesGenerated || 0} refreshed ${r.pagesRefreshed || 0} failed ${r.pagesFailed || 0}${r.membersRemapped ? ` · remapped ${r.membersRemapped}` : ""} · rates no-politician ${pctText(q.noPolitician)} untagged-bills ${pctText(q.untaggedBills)} procedural ${pctText(q.procedural)} done ${pctText(q.done)}${r.rateLimited ? " · RATE LIMITED" : ""}${r.budgetHit ? " · budget reached" : ""}${r.houseConfigured ? "" : " · house skipped (no key)"}${top ? ` · tags ${top}` : ""}${r.errors.length ? ` · errors ${r.errors.length}` : ""}`;
 }
