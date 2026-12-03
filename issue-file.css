@@ -564,6 +564,54 @@
    above it. Under the letterhead it needs less, not more. */
 #pdx-issue-file-ledger > .d1-scope { margin-top: 0.55rem; }
 
+/* All bills that touch this topic — a sibling of the ledger, never inside it.
+   Compact at phone width; the count is how many bill pages carry this key. */
+#pdx-issue-bills { margin: 0.9rem 0 0; }
+.pdxif-topics h2 {
+  margin: 0 0 0.4rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(117, 150, 192);
+}
+.pdxif-topics-n { margin-left: 0.4rem; color: rgb(159, 180, 212); font-weight: 400; letter-spacing: 0.04em; }
+.pdxif-topics ul { margin: 0; padding: 0; list-style: none; }
+.pdxif-topics li { margin: 0; padding: 0; }
+.pdxif-topics a {
+  display: block; color: rgb(201, 216, 242); font-size: 0.9rem; line-height: 1.35;
+  text-decoration: none; padding: 0.28rem 0; overflow-wrap: anywhere;
+}
+.pdxif-topics a:hover, .pdxif-topics a:focus-visible { color: rgb(159, 219, 255); outline: none; }
+.pdxif-topics-group { margin: 0.7rem 0 0; }
+.pdxif-topics-group h3 { margin: 0 0 0.1rem; font-size: 0.92rem; font-weight: 600; color: rgb(220, 232, 250); line-height: 1.3; }
+/* The site's support / oppose palette (ballot-axes, issue-view, alignment-tool):
+   green #4ade80 / #86efac, red #f87171 / #fca5a5. Same weight on both sides,
+   so the two lists are obvious at a glance. Not yet rated stays neutral. The
+   issue file is dark-only (color-scheme on /i/ and this overlay). */
+.pdxif-topics-group[data-pdx-topic-group="supports"],
+.pdxif-topics-group[data-pdx-topic-group="opposes"] {
+  padding: 0.45rem 0.65rem 0.5rem 0.7rem;
+  border-left: 3px solid;
+  border-radius: 0 6px 6px 0;
+}
+.pdxif-topics-group[data-pdx-topic-group="supports"] {
+  border-left-color: rgba(74, 222, 128, 0.85);
+  background: rgba(74, 222, 128, 0.1);
+}
+.pdxif-topics-group[data-pdx-topic-group="supports"] h3,
+.pdxif-topics-group[data-pdx-topic-group="supports"] h3 .pdxif-topics-n { color: #86efac; }
+.pdxif-topics-group[data-pdx-topic-group="opposes"] {
+  border-left-color: rgba(248, 113, 113, 0.85);
+  background: rgba(248, 113, 113, 0.1);
+}
+.pdxif-topics-group[data-pdx-topic-group="opposes"] h3,
+.pdxif-topics-group[data-pdx-topic-group="opposes"] h3 .pdxif-topics-n { color: #fca5a5; }
+.pdxif-topics-note { margin: 0 0 0.25rem; color: rgb(159, 180, 212); font-size: 0.8rem; line-height: 1.35; }
+.pdxif-topics-empty { margin: 0; color: rgb(159, 180, 212); font-size: 0.88rem; line-height: 1.4; }
+.pdxif-topics-more summary {
+  cursor: pointer; color: rgb(159, 219, 255); font-size: 0.88rem; min-height: 32px;
+  padding: 0.25rem 0;
+}
+.pdxif-topics-more summary:focus-visible { outline: 2px solid rgb(159, 219, 255); outline-offset: 2px; }
+.pdxif-topics-more ul { margin: 0.15rem 0 0; }
+
 @media (max-width: 420px) {
   .pdxif-top { padding: 0.85rem 0.9rem 0.7rem; }
   .pdxif-body { padding: 0.35rem 0.9rem 1.4rem; }
@@ -586,13 +634,16 @@
    WHAT THIS BLOCK DOES, AND THE ONE THING IT DOES NOT. It reorders. It does not
    fork a renderer, hide a block, restyle a card or change a single figure: every
    piece of this page is still on this page, in the same markup, at the same
-   size, saying the same thing. Three items in the scroller —
+   size, saying the same thing. Four items in the scroller —
 
      1  .pdxif-hid            who this file is: the chip, the scope sentence, the
                               counts, the clip note that qualifies them
      2  #pdx-issue-file-ledger  the record, whose own first child is reordered
                               below so the measures lead it
-     3  .pdxif-htail          how the issue was tested, the desk and share
+     3  #pdx-issue-bills      every bill page tagged with this key, from the
+                              bill-search index — including bills the formal
+                              measure list does not yet carry
+     4  .pdxif-htail          how the issue was tested, the desk and share
                               jumps, the district room
 
    — because the work order's rule is that if something has to fold it is the
@@ -625,7 +676,8 @@
   .pdxif-htail { flex: 0 0 auto; min-width: 0; }
   .pdxif-hid { order: 1; }
   #pdx-issue-file-ledger { order: 2; }
-  .pdxif-htail { order: 3; }
+  #pdx-issue-bills { flex: 0 0 auto; min-width: 0; order: 3; }
+  .pdxif-htail { order: 4; }
   /* The letterhead's card, on each half. */
   .pdxif-hid,
   .pdxif-htail {

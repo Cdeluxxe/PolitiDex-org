@@ -168,7 +168,11 @@ no(body, "data-pdx-bill-empty", "a held bill is not the empty");
 // The history block (v392) quotes the official record's action entries, vote
 // totals and all, and links the record page; test-bill-sponsors-history.mjs
 // holds every row to the record verbatim. Outside it the rule is unchanged.
-const BODY_SAID = body.replace(/<section class="pdx-bill-history"[^>]*>[\s\S]*?<\/section>/, "");
+// The one other exception: a pole topic's "Supports N · Opposes M" on the topic list,
+// the count of the Voting Record's curated readings (scripts/test-topic-bill-sides.mjs).
+const BODY_SAID = body
+  .replace(/<section class="pdx-bill-history"[^>]*>[\s\S]*?<\/section>/, "")
+  .replace(/<span class="pdx-bill-topics-split"[^>]*>[\s\S]*?<\/span><\/span>/g, "");
 ok(!SCORE.test(BODY_SAID.replace(/<[^>]+>/g, " ")), `the body prints a score, a direction or a tally: ${BODY_SAID.replace(/<[^>]+>/g, " ").match(SCORE)}`);
 no(BODY_SAID.toLowerCase(), "congress.gov", "the body carries no scraped Congress.gov text or citation-as-content");
 has(doc.html, `<link rel="canonical" href="${ORIGIN}${ACCEPT}"`, "the document canonicalises to itself");
