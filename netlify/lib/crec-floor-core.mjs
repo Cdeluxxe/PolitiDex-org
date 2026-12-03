@@ -163,34 +163,69 @@ export function remarksFromGranule({ packageId, granuleId, recordDate, chamber, 
 }
 
 // ── govinfo ──────────────────────────────────────────────────────────────────
+// govinfo answers a share of requests with a temporary 5xx (502 in particular)
+// and sometimes hangs. A read is tried up to ATTEMPTS times with a short backoff
+// on a 5xx, a timeout or a dropped connection. A 429 (rate limit) and any other
+// 4xx are NOT retried: asking again only makes a rate limit worse. Retries only
+// run while the run still has time: no retry starts once the budget is spent,
+// and a request never runs past the hard stop (budget + HARD_STOP_EXTRA_MS), so
+// the scheduled function still ends inside its 30 s.
+export const ATTEMPTS = 3;
+export const BACKOFF_MS = [400, 1200];
+export const HARD_STOP_EXTRA_MS = 5_000;
+const defaultSleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const withKey = (url, key) => url + (url.includes("?") ? "&" : "?") + "api_key=" + encodeURIComponent(key);
-async function getJson(fetch, url, key, timeoutMs = 10_000) {
-  const res = await fetch(withKey(url, key), { signal: AbortSignal.timeout(timeoutMs), headers: { accept: "application/json" } });
-  if (!res.ok) throw new Error(`HTTP ${res.status} ${url.replace(API, "")}`);
-  return res.json();
+const isRetryable = (e) => (e && e.status != null ? e.status >= 500 : true); // no status = timeout / network error
+async function withRetry(label, attemptFn, ctx, timeoutMs) {
+  let lastErr;
+  for (let i = 0; i < ATTEMPTS; i++) {
+    const now = Date.now();
+    const hardLeft = ctx ? ctx.started + ctx.budgetMs + HARD_STOP_EXTRA_MS - now : Infinity;
+    if (i > 0 && hardLeft < 1500) break; // no time for another try
+    try {
+      return await attemptFn(Math.max(1000, Math.min(timeoutMs, hardLeft)));
+    } catch (e) {
+      lastErr = e;
+      if (!isRetryable(e) || i === ATTEMPTS - 1) break;
+      const wait = BACKOFF_MS[i] ?? 1200;
+      if (ctx && Date.now() + wait - ctx.started >= ctx.budgetMs) break; // budget spent: leave it for the next run
+      await (ctx?.sleep ?? defaultSleep)(wait);
+    }
+  }
+  if (lastErr && !lastErr.message.includes(label)) lastErr.message = `${lastErr.message} ${label}`;
+  throw lastErr;
 }
-async function getText(fetch, url, timeoutMs = 10_000) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
-  if (!res.ok) throw new Error(`HTTP ${res.status} ${url.replace(PUBLIC, "")}`);
-  return res.text();
+async function getJson(fetch, url, key, timeoutMs = 10_000, ctx = null) {
+  return withRetry(url.replace(API, ""), async (t) => {
+    const res = await fetch(withKey(url, key), { signal: AbortSignal.timeout(t), headers: { accept: "application/json" } });
+    if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+    return res.json();
+  }, ctx, timeoutMs);
+}
+async function getText(fetch, url, timeoutMs = 10_000, ctx = null) {
+  return withRetry(url.replace(PUBLIC, ""), async (t) => {
+    const res = await fetch(url, { signal: AbortSignal.timeout(t) });
+    if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+    return res.text();
+  }, ctx, timeoutMs);
 }
 
 /** The newest CREC issue in the look-back window: { packageId, dateIssued, lastModified } | null. */
-export async function latestPackage({ fetch, apiKey, now = new Date() }) {
+export async function latestPackage({ fetch, apiKey, now = new Date(), ctx = null }) {
   const end = now.toISOString().slice(0, 10);
   const start = new Date(now.getTime() - LOOKBACK_DAYS * 86_400_000).toISOString().slice(0, 10);
-  const d = await getJson(fetch, `${API}/published/${start}/${end}?collection=CREC&pageSize=100&offsetMark=*`, apiKey);
+  const d = await getJson(fetch, `${API}/published/${start}/${end}?collection=CREC&pageSize=100&offsetMark=*`, apiKey, 10_000, ctx);
   const pk = (d.packages || []).filter((p) => p && p.packageId && p.dateIssued);
   pk.sort((a, b) => (a.dateIssued < b.dateIssued ? 1 : a.dateIssued > b.dateIssued ? -1 : 0));
   return pk[0] ? { packageId: pk[0].packageId, dateIssued: pk[0].dateIssued, lastModified: pk[0].lastModified || null } : null;
 }
 
 /** House + Senate granules of one issue: [{ granuleId, chamber, title }]. */
-export async function floorGranules({ fetch, apiKey, packageId }) {
+export async function floorGranules({ fetch, apiKey, packageId, ctx = null }) {
   const out = [];
   let url = `${API}/packages/${packageId}/granules?pageSize=1000&offsetMark=*`;
   for (let guard = 0; url && guard < 10; guard++) {
-    const d = await getJson(fetch, url, apiKey);
+    const d = await getJson(fetch, url, apiKey, 10_000, ctx);
     for (const g of d.granules || []) {
       const chamber = FLOOR_CLASSES[g.granuleClass];
       if (chamber && g.granuleId && !/FrontMatter/i.test(g.granuleId)) out.push({ granuleId: g.granuleId, chamber, title: g.title || "" });
@@ -221,14 +256,16 @@ export function summaryLine(r) {
  * One scheduled pass. `state` is the Blobs cursor ({ packageId, lastModified, done[] , complete }).
  * repo.insertRemarks(rows) → number of newly inserted rows (idempotent on granule + turn).
  */
-export async function runCrecFloor({ fetch, apiKey, repo, state, memberMap = {}, now = new Date(), budgetMs = 22_000, concurrency = 4, log = () => {} }) {
+export async function runCrecFloor({ fetch, apiKey, repo, state, memberMap = {}, now = new Date(), budgetMs = 22_000, concurrency = 4, log = () => {}, sleep }) {
   const started = Date.now();
+  const ctx = { started, budgetMs, sleep };
   const report = emptyReport();
+  report.checkedAt = new Date().toISOString(); // every run, even when nothing is new
   if (!apiKey) { report.configured = false; return { report, state }; }
   let st = state && typeof state === "object" ? { ...state, done: Array.isArray(state.done) ? state.done : [] } : null;
 
   let latest;
-  try { latest = await latestPackage({ fetch, apiKey, now }); }
+  try { latest = await latestPackage({ fetch, apiKey, now, ctx }); }
   catch (e) { report.errors.push(`latest issue: ${e?.message || e}`); return { report, state }; }
 
   // Finish an issue already in progress before moving to a newer one.
@@ -253,7 +290,7 @@ export async function runCrecFloor({ fetch, apiKey, repo, state, memberMap = {},
   }
 
   if (!Array.isArray(st.granules)) {
-    try { st.granules = await floorGranules({ fetch, apiKey, packageId: st.packageId }); }
+    try { st.granules = await floorGranules({ fetch, apiKey, packageId: st.packageId, ctx }); }
     catch (e) { report.errors.push(`granule list: ${e?.message || e}`); return { report, state: st }; }
   }
   const doneSet = new Set(st.done);
@@ -265,9 +302,9 @@ export async function runCrecFloor({ fetch, apiKey, repo, state, memberMap = {},
     while (next < queue.length && Date.now() - started < budgetMs) {
       const g = queue[next++];
       try {
-        const summary = await getJson(fetch, `${API}/packages/${st.packageId}/granules/${g.granuleId}/summary`, apiKey);
+        const summary = await getJson(fetch, `${API}/packages/${st.packageId}/granules/${g.granuleId}/summary`, apiKey, 10_000, ctx);
         const members = Array.isArray(summary.members) ? summary.members : [];
-        const html = await getText(fetch, `${PUBLIC}/content/pkg/${st.packageId}/html/${g.granuleId}.htm`);
+        const html = await getText(fetch, `${PUBLIC}/content/pkg/${st.packageId}/html/${g.granuleId}.htm`, 10_000, ctx);
         const rows = remarksFromGranule({
           packageId: st.packageId, granuleId: g.granuleId, recordDate: st.dateIssued, chamber: g.chamber,
           title: summary.title || g.title, members, html, memberMap,

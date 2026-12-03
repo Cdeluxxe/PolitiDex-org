@@ -28,6 +28,8 @@ import { DISCOVERY_BUDGET_STORE, monthOf, monthlyLimit, readBudget } from "../li
 import { stancePromotionEnabled } from "../lib/stated-positions-core.mjs";
 import { buildSystemSummary, SYSTEM_SUMMARY_SNAPSHOT_KEY, recordSummarySnapshot } from "../lib/system-summary.mjs";
 import { RAW_INGEST_HEARTBEAT_KEY } from "../lib/raw-ingest-heartbeat.mjs";
+import { heartbeatKey } from "../lib/engine-heartbeat.mjs";
+import { PROVISIONS_STORE_NAME, PROVISIONS_STATE_KEY } from "../lib/bill-provisions-core.ts";
 import { readYoutubeUnits, YOUTUBE_SEARCH_GUARD_UNITS } from "../lib/raw-ingest-video.mjs";
 import { switchedEnv } from "../lib/runtime-switches.mjs";
 
@@ -64,6 +66,24 @@ async function dbFloorTotals() {
   return row ?? null;
 }
 
+// Run status for Money (FEC, trades, lobbying) and Bill provisions — read-only.
+//   FEC     pdx_fec_runs (one row per run)
+//   trades / lobbying   max(last_attempt_at) / max(as_of) / failed count over the per-person rows,
+//                       plus the engine-heartbeat/<job>.json run records
+//   bills   engine-heartbeat/bill-provisions.json and the worker's own state/v1 lastRun
+async function dbPersonStats(table: "pdx_ptr_trades" | "pdx_lda_lobbying") {
+  const { db } = await import("../../db/index.js");
+  const q = table === "pdx_ptr_trades"
+    ? sql`SELECT max(last_attempt_at) AS last_attempt_at, max(as_of) AS last_good_at, count(*)::int AS total, count(*) FILTER (WHERE last_status = 'error')::int AS errors FROM pdx_ptr_trades`
+    : sql`SELECT max(last_attempt_at) AS last_attempt_at, max(as_of) AS last_good_at, count(*)::int AS total, count(*) FILTER (WHERE last_status = 'error')::int AS errors FROM pdx_lda_lobbying`;
+  const [row] = rowsOf(await db.execute(q));
+  return row ?? null;
+}
+async function dbFecRuns() {
+  const { db } = await import("../../db/index.js");
+  return { runs: rowsOf(await db.execute(sql`SELECT ran_at AS "ranAt", attempted, ok, no_data AS "noData", failed, stopped_by AS "stoppedBy" FROM pdx_fec_runs ORDER BY ran_at DESC LIMIT 20`)) };
+}
+
 const readJson = async (store: any, key: string) => {
   let d = await store.get(key, { type: "json" });
   if (typeof d === "string") { try { d = JSON.parse(d); } catch { d = null; } }
@@ -81,6 +101,7 @@ export type Deps = {
   // Engines dashboard switches: an env-like object (tests), else env var > /admin switch > default.
   switchEnv?: Record<string, string | undefined>; switchStore?: any;
   youtubeUnits?: () => Promise<any>;
+  engineJobs?: () => Promise<any>;
 };
 
 export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
@@ -108,6 +129,22 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
     safe("raw-ingest heartbeat", () => deps.heartbeat ? deps.heartbeat() : readJson(rotation(), RAW_INGEST_HEARTBEAT_KEY)),
     safe("YouTube units today", () => deps.youtubeUnits ? deps.youtubeUnits() : readYoutubeUnits(rotation(), now)),
   ]);
+  const engineJobs = await safe("engine run status", async () => {
+    if (deps.engineJobs) return deps.engineJobs();
+    const hb = (job: string) => readJson(rotation(), heartbeatKey(job)).catch(() => null);
+    const part = async <T>(fn: () => Promise<T>) => { try { return await fn(); } catch { return null; } };
+    const [fec, ptrDb, ldaDb, ptrHb, ldaHb, billHb, billState] = await Promise.all([
+      part(dbFecRuns), part(() => dbPersonStats("pdx_ptr_trades")), part(() => dbPersonStats("pdx_lda_lobbying")),
+      hb("ptr-trades"), hb("lda-lobbying"), hb("bill-provisions"),
+      part(() => readJson(getStore(PROVISIONS_STORE_NAME), PROVISIONS_STATE_KEY)),
+    ]);
+    return {
+      fec,
+      ptr: ptrDb || ptrHb ? { db: ptrDb, hb: ptrHb } : null,
+      lda: ldaDb || ldaHb ? { db: ldaDb, hb: ldaHb } : null,
+      bills: billHb || billState ? { hb: billHb, last_run: (billState as any)?.lastRun ?? null } : null,
+    };
+  });
   const promotionEnabled = deps.promotionEnabled ?? stancePromotionEnabled(env);
   const cpRuns = sugg ? normaliseDoc(sugg).campaign_pages_runs : null;
   const body = buildSystemSummary({
@@ -115,7 +152,7 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
     people: deps.people ?? RESOLVER_PEOPLE,
     baseline, stances, formalPids, ledger, cpRuns,
     cpHealth: cpRuns ? campaignPagesHealth(cpRuns, { now }) : null, crec, floorTotals,
-    snapshots, discoveryBudget, promotionEnabled, heartbeat, now, notes,
+    snapshots, discoveryBudget, promotionEnabled, heartbeat, engineJobs, now, notes,
     youtubeUnits, youtubeGuard: YOUTUBE_SEARCH_GUARD_UNITS,
   });
   // Best-effort admin metadata only: a coverage snapshot so the next load can

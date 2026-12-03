@@ -12,6 +12,16 @@ import { getStore } from "@netlify/blobs";
 import { crecLatestPull } from "../lib/crec-floor-db.js";
 import { setWrongRead, clearWrongRead, wrongReadSummary, flaggedPairs, WRONG_READ_NOTE_MAX } from "../lib/crec-wrong-read-db.js";
 import { SCORE_STATE_STORE, SCORE_STATE_KEY } from "../lib/crec-floor-score.mjs";
+import { STATE_STORE_NAME, STATE_KEY } from "../lib/crec-floor-core.mjs";
+
+// When the pull last checked govinfo (every run saves it, even when nothing was new).
+export async function pullCheck(store?: any) {
+  try {
+    const st: any = await (store ?? getStore(STATE_STORE_NAME)).get(STATE_KEY, { type: "json" });
+    if (!st?.checkedAt) return null;
+    return { at: st.checkedAt, ok: st.lastCheck ? !!st.lastCheck.ok : null, upToDate: !!st.lastCheck?.upToDate, errors: st.lastCheck?.errors ?? null, packageId: st.packageId || null, complete: !!st.complete };
+  } catch { return null; }
+}
 
 // The latest scoring pass (crec-floor-score-cron): counts + recent promotions.
 async function scoringState() {
@@ -60,7 +70,7 @@ export default async (req: Request): Promise<Response> => {
   }
 
   try {
-    const [pull, sc] = await Promise.all([crecLatestPull(), scoringState()]);
+    const [pull, sc, check] = await Promise.all([crecLatestPull(), scoringState(), pullCheck()]);
     // Flag data is optional on the card: if it cannot be read, the rest still loads.
     let wrongReads: any = null;
     let flagged = new Set<string>();
@@ -69,7 +79,7 @@ export default async (req: Request): Promise<Response> => {
       flagged = await flaggedPairs(sc.recentPromoted.map((p: any) => Number(p.remark_id)));
     } catch (e: any) { wrongReads = { error: e?.message || String(e) }; }
     const recentPromoted = sc.recentPromoted.map((p: any) => ({ ...p, flagged: flagged.has(`${p.remark_id}|${p.topic}`) }));
-    return json(200, { ...pull, scoring: sc.scoring, recentPromoted, wrongReads });
+    return json(200, { ...pull, scoring: sc.scoring, recentPromoted, wrongReads, check });
   } catch (e: any) {
     return json(500, { error: "floor remarks unavailable", detail: e?.message || String(e) });
   }

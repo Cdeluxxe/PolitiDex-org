@@ -25,6 +25,7 @@ import namesFile from "../../db/person-lda-names.json" with { type: "json" };
 import { runLda, summaryLine } from "../lib/lda-core.mjs";
 import { ldaRepo } from "../lib/lda-db.js";
 import { switchedEnv } from "../lib/runtime-switches.mjs";
+import { recordEngineHeartbeat, openHeartbeatStore } from "../lib/engine-heartbeat.mjs";
 
 export default async (): Promise<void> => {
   // env var > /admin engines switch > default (runtime-switches.mjs); read once per run.
@@ -33,14 +34,25 @@ export default async (): Promise<void> => {
     console.log("lda-lobbying: disabled (LDA_LOBBYING_DISABLED=1) — no-op.");
     return;
   }
+  const started = new Date().toISOString();
   let report: any;
   try {
     report = await runLda({ names: (namesFile as any).people, repo: ldaRepo, fetch, apiKey: process.env.LDA_API_KEY || "", log: (l: string) => console.log(l) });
   } catch (e: any) {
     // The queue could not be read (database down). Nothing was written.
     console.log(`lda-lobbying: run aborted — ${e?.message || e}`);
+    await recordEngineHeartbeat(await openHeartbeatStore(), "lda-lobbying", { started, finished: new Date().toISOString(), ok: false, error: `run aborted — ${e?.message || e}`, counts: {} });
     return;
   }
+  // Run record for /admin (engine-heartbeat/lda-lobbying.json). A run with nothing due
+  // (attempted 0) is normal: it still moves last_finished but not last_work_at.
+  await recordEngineHeartbeat(await openHeartbeatStore(), "lda-lobbying", {
+    started, finished: new Date().toISOString(),
+    ok: !(report.attempted > 0 && report.ok === 0 && report.pending === 0 && report.failed > 0),
+    error: report.errors?.[0] || (report.failed ? `${report.failed} of ${report.attempted} reads failed` : null),
+    counts: { attempted: report.attempted, ok: report.ok, failed: report.failed, pending: report.pending, calls: report.calls, ms: report.ms },
+    work: report.attempted > 0,
+  });
   if (report.attempted) console.log(summaryLine(report));
   for (const err of report.errors.slice(0, 10)) console.log(`lda-lobbying: ERROR ${err}`);
 };

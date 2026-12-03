@@ -30,7 +30,9 @@
   var TONE = {
     green: { dot: '#22c55e', text: 'text-green-200' },
     yellow: { dot: '#eab308', text: 'text-gold-300' },
-    red: { dot: '#ef4444', text: 'text-crimson-200' }
+    red: { dot: '#ef4444', text: 'text-crimson-200' },
+    off: { dot: '#64748b', text: 'text-steel-300' },
+    none: { dot: '#475569', text: 'text-steel-400' }
   };
 
   function esc(s) {
@@ -91,7 +93,25 @@
   // is non-empty (a 'Data freshness' entry is added then). Red: failing
   // or no recorded run.
   function worst(a, b) { return RANK[b] > RANK[a] ? b : a; }
+  // /api/admin/crec-floor rows use camelCase (remarksStored); older fixtures used remarks_stored.
+  function stored(x) { var v = x && (x.remarksStored != null ? x.remarksStored : x.remarks_stored); return Number(v) || 0; }
+  // One source of truth: when the engines dashboard (admin-engines.js) is loaded,
+  // the badge's count and list ARE the dashboard banner's (same cards, same
+  // acknowledgements), so the two can never disagree. The older four-generator
+  // check below is only the fallback when that script is not on the page.
   function engineStatus(d, nowMs) {
+    var pe = root && root.pdxEngines;
+    if (pe && typeof pe.cards === 'function' && typeof pe.banner === 'function') {
+      var list = pe.cards(d || {}, nowMs || Date.now());
+      var b = pe.banner(list);
+      return {
+        tone: b.tone, label: b.label, source: 'engines',
+        engines: list.map(function (c) { return { key: c.key, label: c.label, tone: c.acked ? 'green' : c.tone, reason: c.acked ? 'acknowledged — ' + c.status : c.status }; })
+      };
+    }
+    return legacyEngineStatus(d, nowMs);
+  }
+  function legacyEngineStatus(d, nowMs) {
     d = d || {};
     nowMs = nowMs || Date.now();
     var engines = [];
@@ -152,7 +172,7 @@
         // The pass records a time only when it had remarks to read, so it is
         // behind only when a pull stored remarks well after it.
         var scT = new Date(sc.ranAt || '').getTime();
-        var behind = runs.some(function (x) { return Number(x && x.remarks_stored) > 0 && new Date(x.ranAt).getTime() - (isNaN(scT) ? 0 : scT) > SCORE_LAG_MS; });
+        var behind = runs.some(function (x) { return stored(x) > 0 && new Date(x.ranAt).getTime() - (isNaN(scT) ? 0 : scT) > SCORE_LAG_MS; });
         if (behind) add('scoring', 'Stance scoring', 'yellow', 'new floor remarks stored since the last scoring pass');
         else add('scoring', 'Stance scoring', 'green', sc.ranAt ? 'last pass ' + new Date(sc.ranAt).toLocaleString() : 'up to date');
       }
@@ -262,9 +282,9 @@
     var floorEff = 'pull history unavailable';
     if (runs) {
       var clean = runs.filter(function (x) { return x && !(Array.isArray(x.errors) && x.errors.length); });
-      var stored = clean.reduce(function (a, x) { return a + (Number(x.remarks_stored) || 0); }, 0);
+      var storedTotal = clean.reduce(function (a, x) { return a + stored(x); }, 0);
       floorEff = !runs.length ? 'no pulls recorded'
-        : clean.length + ' of ' + runs.length + ' recent pulls clean (' + rate(clean.length, runs.length) + ') · ' + per(stored, clean.length) + ' remarks stored per clean pull';
+        : clean.length + ' of ' + runs.length + ' recent pulls clean (' + rate(clean.length, runs.length) + ') · ' + per(storedTotal, clean.length) + ' remarks stored per clean pull';
     }
     rows.push({ key: 'floor', label: 'Floor remarks', totals: [
       ['floor-remarks', 'remarks stored', ft ? ft.remarks : null],
