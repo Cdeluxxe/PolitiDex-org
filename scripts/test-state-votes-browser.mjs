@@ -14,6 +14,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
+import net from "node:net";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -35,6 +36,7 @@ const ALL = BILLS.map(([bill, title], i) => ({
 const svPage = (page, size) => ({ politicianId: PID, kind: "state-legislature-votes", total: ALL.length, hiddenAsCurated: 0, capped: false, page, pageSize: size,
   hasMore: page * size < ALL.length, states: [{ code: "GA", name: "Georgia" }], source: "Open States / Georgia Legislature", items: ALL.slice((page - 1) * size, page * size) });
 const svCalls = [];
+let svDropped = 0;   // the first state-votes request is cut off on the wire: the page must retry
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".webp": "image/webp" };
 const server = http.createServer((req, res) => {
   const full = new URL(req.url, "http://x");
@@ -43,6 +45,7 @@ const server = http.createServer((req, res) => {
   const json = (o) => { res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify(o)); };
   if (u.startsWith("/api/voting-record/member/") && full.searchParams.get("view") === "state-votes") {
     const page = +full.searchParams.get("page") || 1, size = +full.searchParams.get("pageSize") || 10;
+    if (!svDropped++) { req.socket.destroy(); return; }
     svCalls.push(page); return json(svPage(page, size));
   }
   if (u.startsWith("/api/voting-record/member/")) return json({ items: [], total: 0, page: 1, pageSize: 50, summary: { totalRecords: 0 } });
@@ -55,7 +58,7 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
-const dbg = 9600 + Math.floor(Math.random() * 300);
+const dbg = await new Promise((r) => { const s = net.createServer(); s.listen(0, "127.0.0.1", () => { const p = s.address().port; s.close(() => r(p)); }); });
 const profile = fs.mkdtempSync("/tmp/pdx-sv-chrome-");
 const chrome = spawn(CHROME, ["--headless=new", "--no-sandbox", "--disable-gpu", `--remote-debugging-port=${dbg}`, `--user-data-dir=${profile}`, "--window-size=470,900", "about:blank"], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -106,6 +109,7 @@ try {
     w:el.getBoundingClientRect().width,overflowX:document.documentElement.scrollWidth>window.innerWidth+1,
     rowOverflow:[...el.querySelectorAll('.pdx-sv-row')].some(r=>r.scrollWidth>r.clientWidth+1),
     afterOR:!!(document.getElementById('pdxsec-official-record')&&(document.getElementById('pdxsec-official-record').compareDocumentPosition(el)&4))}:null})()`);
+  ok(svDropped >= 2, `the first request was dropped and the page asked again (${svDropped} requests seen)`);
   ok(s0 && s0.vis, "the State legislature votes block reveals itself for a state legislator with votes on file");
   if (s0) {
     ok(s0.rows === 5, `five rows first (${s0.rows})`);
@@ -117,6 +121,11 @@ try {
     ok(!s0.overflowX && !s0.rowOverflow && s0.w <= 470, `fits 470px with nothing overflowing (block ${Math.round(s0.w)}px)`);
     ok(s0.afterOR, "the block sits after the Official Record");
   }
+  // Cold load, nothing touched so far: the block above was filled with no scroll, tap or focus.
+  // Now a normal wheel scroll down the page and back to the block.
+  for (let k = 0; k < 6; k++) { await send("Input.dispatchMouseEvent", { type: "mouseWheel", x: 200, y: 400, deltaX: 0, deltaY: 400 }); await sleep(120); }
+  const sc = await q(`({y:(()=>{let e=document.getElementById('pdx-state-votes');while(e&&e!==document.documentElement){const o=getComputedStyle(e).overflowY;if((o==='auto'||o==='scroll')&&e.scrollHeight>e.clientHeight)return e.scrollTop;e=e.parentElement}return window.scrollY})(), rows:document.querySelectorAll('#pdx-state-votes .pdx-sv-row').length})`);
+  ok(sc.y > 0 && sc.rows === 5, `scrolling the page leaves the block as it was (scrolled ${Math.round(sc.y)}px, ${sc.rows} rows)`);
   await shot("state-votes-470-first5.png", "#pdx-state-votes");
   await click("[data-sv-more]"); await sleep(600);
   const n2 = await ev(`document.querySelectorAll('#pdx-state-votes .pdx-sv-row').length`);
@@ -125,7 +134,7 @@ try {
   for (let i = 0; i < 10; i++) { await sleep(300); if (await ev(`document.querySelectorAll('#pdx-state-votes .pdx-sv-row').length`) === 12) break; }
   const s3 = await q(`({rows:document.querySelectorAll('#pdx-state-votes .pdx-sv-row').length, more:!!document.querySelector('#pdx-state-votes [data-sv-more]')})`);
   ok(s3.rows === 12 && !s3.more, `the next page is fetched when the buffer runs out, then Show more goes away (${s3.rows} rows)`);
-  ok(svCalls.join(",") === "1,2", `pages requested: ${svCalls.join(",")}`);
+  ok(svCalls.join(",") === "1,2", `pages answered: ${svCalls.join(",")}`);
   await shot("state-votes-470-all.png", "#pdx-state-votes");
   await send("Page.navigate", { url: `${base}/p/${PID}` });
   for (let i = 0; i < 120; i++) { await sleep(500); if (await ev(`!!document.querySelector('#pdx-state-votes .pdx-sv-row')`)) break; }

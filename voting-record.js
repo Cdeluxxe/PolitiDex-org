@@ -2362,11 +2362,23 @@
     el.style.display = '';
   }
 
-  function svFetch(pid, page) {
+  // One page of the member's state votes. A request can be cancelled by the
+  // browser before it reaches the network (seen on a cold first load, where the
+  // profile opens within the first second and a few in-flight fetches are
+  // dropped), so a thrown error or a 5xx is retried twice (0.7 s, then 2 s)
+  // before this gives up with null. A 4xx is an answer, not a hiccup: no retry.
+  var SV_RETRY_MS = [700, 2000];
+  function svFetch(pid, page, attempt) {
+    attempt = attempt || 0;
     var url = API_BASE + '/member/' + encodeURIComponent(pid) + '?view=state-votes&page=' + page + '&pageSize=' + SV_PAGE;
+    function again() {
+      if (attempt >= SV_RETRY_MS.length) return null;
+      return new Promise(function (resolve) { setTimeout(resolve, SV_RETRY_MS[attempt]); })
+        .then(function () { return svFetch(pid, page, attempt + 1); });
+    }
     return fetch(url, { headers: { accept: 'application/json' } })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .catch(function () { return null; });
+      .then(function (r) { return r.ok ? r.json() : (r.status >= 500 ? again() : null); },
+            function () { return again(); });
   }
 
   function svTakePage(data) {
@@ -2449,7 +2461,24 @@
     _sv = { id: pid, items: [], shown: SV_STEP, page: 0, hasMore: false, total: 0, hiddenAsCurated: 0, capped: false, source: '', states: [] };
     svFetch(pid, 1).then(function (data) {
       if (token !== _svToken || !_sv) return;
-      if (!data || !data.items || !data.items.length) return;   // nothing on file: stay hidden
+      if (!data) {
+        // Every attempt failed (offline, or the request kept being dropped): let the
+        // section try again later, twice at most, instead of staying blank for good.
+        var el2 = document.getElementById('pdx-state-votes');
+        var again = el2 ? (+el2.getAttribute('data-sv-again') || 0) : 9;
+        if (el2 && again < 2) {
+          el2.setAttribute('data-sv-again', String(again + 1));
+          setTimeout(function () {
+            var e3 = document.getElementById('pdx-state-votes');
+            if (e3 && e3.getAttribute('data-sv-pid') === pid && !e3.querySelector('.pdx-sv-row')) {
+              e3.removeAttribute('data-sv-started');
+              window._pdxInitStateVotes();
+            }
+          }, 8000);
+        }
+        return;
+      }
+      if (!data.items || !data.items.length) return;   // nothing on file: stay hidden
       svTakePage(data);
       svPaint();
       var live = document.getElementById('pdx-state-votes');
