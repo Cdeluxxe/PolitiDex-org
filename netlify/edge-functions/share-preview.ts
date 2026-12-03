@@ -454,6 +454,29 @@ function billAlsoLine(d: BillDoc): string {
   );
 }
 
+// "What's packed in": an omnibus bill's parts, from the bill's own structure
+// (scripts/mandate-bill-divisions.mjs → db/bill-docs.json `dv`). One row per
+// division (or title), its heading, and a chip for each issue its own headings
+// name — the same chips, links and colours as "Also touches". It lists topics by
+// part and nothing else: no count, no score, no direction. A long list is folded
+// behind its summary; a short one is open.
+function billPackedBlock(d: BillDoc): string {
+  const P = d.packed || [];
+  if (!P.length) return "";
+  const rows = P.map((u) =>
+    `<li data-pdx-bill-part><span class="pdx-bill-part-k">${text(u.part)}</span> <span class="pdx-bill-part-h">${text(u.heading)}</span>` +
+    (u.issues.length
+      ? `<span class="pdx-bill-also">` + u.issues.map((x) =>
+          `<a class="pdx-bill-tag" href="/i/${attr(encodeURIComponent(x.key))}" data-pdx-bill-tag="${attr(x.key)}">${text(x.issue)}</a>`).join(" ") + `</span>`
+      : "") +
+    `</li>`).join("");
+  const kind = /^Division/.test(P[0].part) ? "divisions" : "titles";
+  const head = `What’s packed in <span class="pdx-bill-packed-n">${P.length} ${kind}</span>`;
+  return P.length > 4
+    ? `<section class="pdx-bill-packed" data-pdx-bill-packed><details><summary><h2>${head}</h2></summary><ul>${rows}</ul></details></section>`
+    : `<section class="pdx-bill-packed" data-pdx-bill-packed><h2>${head}</h2><ul>${rows}</ul></section>`;
+}
+
 // ── Who wrote it, and what happened to it ───────────────────────────────────
 // Four blocks out of the official record (db/bill-record.json, read through
 // gen-bill-docs.mjs), and nothing the record does not say:
@@ -542,6 +565,9 @@ function billHistoryBlock(d: BillDoc): string {
     ).join("") +
     `</ol>` +
     (d.recordUrl ? `<p class="pdx-bill-src">Record: <a href="${attr(d.recordUrl)}" rel="noopener" target="_blank" data-pdx-bill-record>${text(host)}</a></p>` : "") +
+    // The bill text: a link to Congress.gov's text page, labelled with the newest
+    // version the record lists. Only where the snapshot stores one. Never the words.
+    (d.text ? `<p class="pdx-bill-src">Bill text: <a href="${attr(d.text.url)}" rel="noopener" target="_blank" data-pdx-bill-text>${text(host)}</a> · ${text(d.text.label)}${isoOk(d.text.date) ? ` (${text(dayText(d.text.date))})` : ""}</p>` : "") +
     `</section>`;
 }
 
@@ -655,6 +681,7 @@ function billDocBlock(d: BillDoc, forPath: string): string {
     billSponsorBlock(d) +
     billHistoryBlock(d) +
     billAlsoLine(d) +
+    billPackedBlock(d) +
     issues +
     billProvisionsBlock(d) +
     billLedgerBlock(d) +

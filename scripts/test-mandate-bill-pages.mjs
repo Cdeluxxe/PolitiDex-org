@@ -24,6 +24,8 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { apiShape, recordFromXml, mandateKeys, render } from "./fetch-mandate-bill-records.mjs";
 import { billDocs } from "./gen-bill-docs.mjs";
+import { unitsOf, nice } from "./mandate-bill-divisions.mjs";
+import { SKIP } from "./mandate-bill-issues.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const R = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
@@ -51,8 +53,58 @@ for (const k of keys) {
   ok(Array.isArray(d.h) && d.h.length >= 1 && d.h.every((x) => x.d && x.a), `docs: ${k} has no key actions`);
   ok(/^https:\/\/www\.congress\.gov\/bill\/\d+th-congress\//.test(d.rs || ""), `docs: ${k} has no Congress.gov record page`);
   eq(`${d.s}|${d.n}`, k, `docs: ${k} key`);
-  if (!OLD.has(k)) ok(!("m" in d) && !("ld" in d), `docs: ${k} carries an issue mapping nothing made`);
+  if (!OLD.has(k)) {
+    ok(!("ld" in d), `docs: ${k} carries a ledger nothing made`);
+    // Issues are the record file's `m` (the bill job's tagger, scripts/mandate-bill-issues.mjs): register keys only, at most 25, no score or direction.
+    const want = (MREC[k].m || []).map((x) => x.k).sort();
+    eq(JSON.stringify((d.m || []).map((x) => x.k).sort()), JSON.stringify(want), `docs: ${k} issues are the record file's`);
+    ok((d.m || []).every((x) => x.i && x.k && !("w" in x) && !("d" in x)), `docs: ${k} issue rows carry a label and a key only (plus a line)`);
+    // The bill text: a label, a date, nothing else; the edge links <record page>/text.
+    ok(d.tx && d.tx.v && /^\d{4}-\d{2}-\d{2}$/.test(d.tx.d) && Object.keys(d.tx).length === 2, `docs: ${k} has no bill text version`);
+  } else {
+    ok(!("tx" in d), `docs: ${k} (held by the Voting Record) carries a text link nothing made`);
+  }
 }
+// ── 2b · omnibus bills are broken into their parts, not capped ──────────────
+{
+  const OMNI = ["119|H.R. 5371", "119|H.R. 8469"];
+  for (const k of keys) {
+    const d = DOCS[k], r = MREC[k];
+    if (OLD.has(k)) continue;
+    if (!OMNI.includes(k)) { ok(!("dv" in d) && !("dv" in r), `omnibus: ${k} is not an omnibus and has no breakdown`); continue; }
+    ok(Array.isArray(d.dv) && d.dv.length >= 4, `omnibus: ${k} has no breakdown`);
+    // the bill-level list is exactly the union of its parts' issues
+    const union = [...new Set(d.dv.flatMap((u) => u.m.map((x) => x.k)))].sort();
+    eq(JSON.stringify((d.m || []).map((x) => x.k).sort()), JSON.stringify(union), `omnibus: ${k} issue list is the union of its parts`);
+    ok(d.dv.every((u) => /^(Division|Title) [A-Z0-9]+$/.test(u.d) && u.h), `omnibus: ${k} a part has no label or heading`);
+    ok(d.dv.every((u) => u.m.every((x) => x.i && x.k && Object.keys(x).length === 2)), `omnibus: ${k} a part's issue carries more than a label and a key`);
+    // every issue rests on a heading inside its own part, and none is a hand-removed one
+    for (const u of r.dv) for (const x of u.m) {
+      ok(x.w && x.w.length > 2, `omnibus: ${k} ${u.d} ${x.k} has no trigger heading`);
+      ok(!(SKIP[k] || []).some((s) => s.k === x.k && (!s.d || s.d === u.d)), `omnibus: ${k} ${u.d} carries a hand-removed ${x.k}`);
+    }
+  }
+  ok(DOCS["119|H.R. 5371"].dv.length === 8 && DOCS["119|H.R. 5371"].dv[0].d === "Division A", "omnibus: H.R. 5371 is eight divisions");
+  ok(DOCS["119|H.R. 8469"].dv.length === 4 && /^Title I$/.test(DOCS["119|H.R. 8469"].dv[0].d), "omnibus: H.R. 8469 is four titles");
+  // the hand-checked removals hold on the data
+  const has = (k, key) => ((DOCS[k].m || []).some((x) => x.k === key));
+  ok(!has("119|H.R. 8469", "pro_choice") && !has("119|H.R. 8469", "tobacco_nicotine"), "hand-check: H.R. 8469 carries pro_choice or tobacco_nicotine");
+  ok(!has("119|H.R. 3554", "term_limits"), "hand-check: H.R. 3554 carries term_limits");
+  ok(!has("119|H.R. 302", "housing"), "hand-check: H.R. 302 carries housing");
+  ok(Object.values(SKIP).flat().every((s) => s.k && s.why && s.why.length > 20), "hand-check: a removal has no reason");
+  // the structure reader, on both of GovInfo's formats
+  const bill = `<bill><legis-body style="appropriations"><title style="appropriations"><enum>I</enum><header>DEPARTMENT OF DEFENSE</header><appropriations-intermediate><header>Military construction, army</header><text>For $5.</text></appropriations-intermediate></title><title style="appropriations"><enum>II</enum><appropriations-major><header>DEPARTMENT OF VETERANS AFFAIRS</header></appropriations-major></title></legis-body></bill>`;
+  const u1 = unitsOf(bill);
+  eq(u1 && u1.map((x) => x.d + ":" + x.h).join("|"), "Title I:Department of Defense|Title II:Department of Veterans Affairs", "structure: appropriations titles");
+  eq(u1 && u1[0].evidence.join("|"), "Military construction, army", "structure: a title's own headings, not its body text");
+  const uslm = `<pl><division identifier="/us/pl/1/dA"><num value="A">DIVISION A—</num><heading><sidenote><p>Toc line.</p></sidenote>HEALTH EXTENDERS</heading><section><num>SEC. 1.</num><heading>EXTENSION OF MEDICARE TELEHEALTH.</heading><subsection><heading>Run-in fragment.</heading></subsection></section></division><division identifier="/us/pl/1/dB"><num value="B">DIVISION B—</num><heading>MISCELLANEOUS</heading></division></pl>`;
+  const u2 = unitsOf(uslm);
+  eq(u2 && u2.map((x) => x.d + ":" + x.h).join("|"), "Division A:Health Extenders|Division B:Miscellaneous", "structure: USLM divisions, side notes left out");
+  eq(u2 && u2[0].evidence.join("|"), "EXTENSION OF MEDICARE TELEHEALTH.", "structure: a subsection's run-in heading is not read");
+  eq(unitsOf(`<bill><legis-body><section><enum>1.</enum><header>Short title</header></section></legis-body></bill>`), null, "structure: an ordinary bill is not an omnibus");
+  eq(nice("MILITARY CONSTRUCTION, AND THE VA"), "Military Construction, and the VA".replace("VA", "Va"), "structure: caps heading to title case");
+}
+
 // the generator is current, and the migrations' documents are not touched
 const fresh = billDocs(ROOT);
 eq(JSON.stringify(fresh), JSON.stringify(DOCS), "docs: db/bill-docs.json is the generator's output");
@@ -154,6 +206,8 @@ for (const [id, m] of Object.entries(CARDS.mandates)) for (const b of m.bills) {
     ok(body.includes(`data-pdx-bill-held="doc"`) && !body.includes("data-pdx-bill-empty"), `edge: ${k} is the empty document`);
     ok(body.includes(DOCS[k].sl.replace(/&/g, "&amp;")) , `edge: ${k} body does not print its status`);
     ok(/data-pdx-bill-record/.test(body), `edge: ${k} has no record link`);
+    if (DOCS[k].dv) ok(/data-pdx-bill-packed/.test(body) && /data-pdx-bill-part/.test(body), `edge: ${k} prints no breakdown`); else ok(!/data-pdx-bill-packed/.test(body), `edge: ${k} prints a breakdown it does not have`);
+    if (!OLD.has(k)) ok(new RegExp(`data-pdx-bill-text[^>]*>[^<]*</a> · [^<]+\\(`).test(body) && body.includes(`href="${DOCS[k].rs}/text"`), `edge: ${k} has no bill text link`);
     ok(!SCORE.test(body.replace(/<section class="pdx-bill-history"[^>]*>[\s\S]*?<\/section>/, "").replace(/<[^>]+>/g, " ")), `edge: ${k} prints a score or direction`);
     ok(!/name="robots" content="noindex"/.test(html), `edge: ${k} is noindex`);
   }

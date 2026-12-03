@@ -36,6 +36,13 @@
 //                         h   the key actions: { d: date, a: the stage label,
 //                             x: the record's own text }
 //                         rs  the official record page the above was read from
+//                         dv  (omnibus mandate bills only) the bill broken into its
+//                             divisions, or titles where it has none: [{ d: "Division B",
+//                             h: its heading, m: [{ i, k }] the issues its own
+//                             headings name }]. No score, no direction.
+//                         tx  (mandate bills only) the newest text version the
+//                             record lists: { v: its label, d: its date }. The
+//                             page links the text on Congress.gov, <rs>/text.
 //
 //   person-bills.json   the same sponsor resolution turned around: roster id →
 //                       every bill that person sponsored or co-sponsored, with
@@ -254,7 +261,7 @@ export function billDocs(root, opts = {}) {
     // one — so a page says what the official record says (title, status, origin,
     // sponsors, key actions) and nothing about issues. Where a bill is already a
     // document above, that document stands: this adds, it never overrides.
-    for (const [key, doc] of Object.entries(mandateDocs(root || ROOT, addRecord))) if (!docs[key]) docs[key] = doc;
+    for (const [key, doc] of Object.entries(mandateDocs(root || ROOT, addRecord, labels))) if (!docs[key]) docs[key] = doc;
   }
   if (!opts.noLedgers) {
     // A ledger-published file whose measure the migrations now also hold (S. 5653,
@@ -275,10 +282,11 @@ export function billDocs(root, opts = {}) {
 // BILLSTATUS — the Congress.gov bill records) holds, per bill on a mandate card,
 // db/bill-record.json's entry plus the record's own title. A bill with that
 // entry and a title has a page: the same document shape as any other, from the
-// same record reading, with no `m` (no issue is mapped) and no text. The floor is
+// same record reading, with the issues the bill job's tagger maps it to (`m`, from
+// the record file) and a link to the bill text (`tx`). The floor is
 // the migrations' floor in kind: a printed number, a congress, a citable record
 // page and a real title. An entry short of any of them publishes nothing.
-export function mandateDocs(root, addRecord) {
+export function mandateDocs(root, addRecord, labels = {}) {
   const f = path.join(root || ROOT, "db", "mandate-bill-record.json");
   if (!fs.existsSync(f)) return {};
   const out = {};
@@ -289,7 +297,27 @@ export function mandateDocs(root, addRecord) {
     if (!/^\d{2,3}$/.test(sitting) || !/^[A-Za-z.]{1,12} \d{1,6}$/.test(number)) continue;
     if (!rec || !title || PLACEHOLDER.test(title) || !/^https:\/\/www\.congress\.gov\//.test(String(rec.src || ""))) continue;
     const doc = { s: sitting, n: number, c: rec.ch || "", t: title };
+    // Issues: the record's `m` (scripts/mandate-bill-issues.mjs — the bill job's
+    // own tagger over the bill's title, CRS summary and subject terms), in the
+    // snapshot's entry shape: label, key, and the effect line where one passes the
+    // row rule. A key with no label in issue-map.js is not printed.
+    const m = (Array.isArray(rec.m) ? rec.m : [])
+      .map((x) => { const i = stripEmoji(labels[x && x.k] || ""); const l = i ? effectOk(x.l) : ""; return l ? { i, k: x.k, l } : { i, k: x && x.k }; })
+      .filter((x) => x.i && /^[a-z][a-z0-9_]*$/.test(x.k))
+      .sort((p, q) => p.i.localeCompare(q.i));
+    if (m.length) doc.m = m;
+    // An omnibus bill's breakdown (scripts/mandate-bill-divisions.mjs): each
+    // division or title with the issues its own headings name. { d, h, m: [{ i, k }] }.
+    const dv = (Array.isArray(rec.dv) ? rec.dv : []).filter((u) => u && u.d)
+      .map((u) => ({
+        d: String(u.d), h: String(u.h || ""),
+        m: (u.m || []).map((x) => ({ i: stripEmoji(labels[x && x.k] || ""), k: x && x.k })).filter((x) => x.i && /^[a-z][a-z0-9_]*$/.test(x.k)).sort((p, q) => p.i.localeCompare(q.i)),
+      }));
+    if (dv.length) doc.dv = dv;
     addRecord(doc, sitting, number, rec);
+    // The bill text: the newest text version's label and date. The page links the
+    // text on Congress.gov (<record page>/text); no word of it is copied.
+    if (rec.tx && rec.tx.v && /^\d{4}-\d{2}-\d{2}$/.test(rec.tx.d || "")) doc.tx = { v: String(rec.tx.v), d: rec.tx.d };
     out[key] = doc;
   }
   return out;
