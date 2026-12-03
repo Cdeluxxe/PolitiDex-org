@@ -36,6 +36,9 @@ export type CronDeps = {
     opts: { congress: number; chamber: string; limit: number; state: ChamberState | null; deadline?: number | null; applyIssueSeed?: boolean },
   ) => Promise<{ report: IncrementalReport; state: ChamberState | null }>;
   reconcile: () => Promise<any>;
+  // Optional: repair House roll calls stored without their bill (repairNumberlessHouseVotes).
+  // Runs only while the ingest budget has headroom, with its own deadline.
+  repair?: (deadline: number) => Promise<any>;
   hasKey: boolean;
   congress: number;
   limit: number;
@@ -48,6 +51,8 @@ export type CronDeps = {
 // there is still headroom under the platform's 30 s limit.
 const SENATE_RESERVE_MS = 3000;
 const RECONCILE_GRACE_MS = 5000;
+const REPAIR_MIN_HEADROOM_MS = 3000;
+const REPAIR_EXTRA_MS = 2000;
 
 export type ChamberSummary = Record<string, unknown>;
 
@@ -140,6 +145,14 @@ export async function runCron(deps: CronDeps) {
     }
   }
 
+  let repair: any;
+  if (deps.repair) {
+    if (now() < deadline - REPAIR_MIN_HEADROOM_MS) {
+      try { repair = await deps.repair(deadline + REPAIR_EXTRA_MS); }
+      catch (e: any) { repair = { error: e?.message || String(e) }; }
+    } else repair = { skipped: "time budget reached — next run repairs" };
+  }
+
   let reconcile: any;
   if (now() < deadline + RECONCILE_GRACE_MS) reconcile = await deps.reconcile();
   else reconcile = { skipped: "time budget reached — next run reconciles" };
@@ -155,6 +168,7 @@ export async function runCron(deps: CronDeps) {
     configured: deps.hasKey,
     stateSaved,
     chambers,
+    ...(repair !== undefined ? { repair } : {}),
     reconcile,
   };
   if (deps.store) {

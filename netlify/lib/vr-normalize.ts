@@ -69,6 +69,9 @@ export type RawVote = {
     sourceUrl: string; // measure source (Congress.gov) — required
     sourceLabel?: string;
     externalIds?: Record<string, string>;
+    // True when `title` is the House Clerk's description (vr-clerk-legis.ts): a label
+    // that must never replace a better title already stored for the measure.
+    titleFromClerk?: boolean;
   };
   memberVotes: RawMemberVote[];
 };
