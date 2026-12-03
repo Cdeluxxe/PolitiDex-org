@@ -218,7 +218,7 @@
     var cp = q.campaign_pages_health;
     if (cp && cp.tone && cp.tone !== 'green') out.push({ tone: cp.tone, text: 'Campaign-pages lane: ' + cp.label });
     var lr = d.voteActions && d.voteActions.lastRun;
-    if (lr && Array.isArray(lr.errors) && lr.errors.length) out.push({ tone: 'yellow', text: 'Vote-actions ingest: ' + lr.errors.length + ' error(s) in the last run' });
+    if (lr && Array.isArray(lr.errors) && lr.errors.length) out.push({ tone: 'yellow', text: 'Vote-actions ingest (hourly bill & vote actions job, separate from the voting-record ingest): ' + lr.errors.length + ' error(s) in the last run. First: ' + String(lr.errors[0]).slice(0, 160) });
     if (lr && lr.rateLimited) out.push({ tone: 'yellow', text: 'Vote-actions ingest was rate limited in the last run' });
     (Array.isArray(q.stale) ? q.stale : []).forEach(function (x) { out.push({ tone: 'yellow', text: x }); });
     return out;
