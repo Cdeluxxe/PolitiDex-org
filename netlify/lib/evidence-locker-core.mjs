@@ -40,6 +40,13 @@
 //       agency and other members' pages are refused unless the quote is
 //       attributed to the politician by name. Items already stored from such
 //       pages are not served (ownEvidenceRows) and the re-score pass retires them.
+//       locker-attrib-v1 (page-ownership.mjs attributedEvidence): a page that is
+//       NOT theirs counts when the item itself is correctly attributed to them —
+//       a quote attributed to them by name, or a line naming them on a specific
+//       vote or bill, with their office / state / district confirming who it
+//       is. Opinion pieces, scorecards, endorsements and reference pages about
+//       them never count. Such an item rests only on that line (ownWordsCheck
+//       `attributedLine`), and its citation says it is not their own page.
 //   W6  A WEAK cross-topic read (a candidate scored from a page filed under
 //       another topic — `page_topic`) never writes a position that conflicts
 //       with a stance the Locker already holds for that politician + topic
@@ -74,7 +81,7 @@ import { createHash } from "node:crypto";
 import { ISSUE_TOPIC_LABELS } from "./stance-topic-vocab.mjs";
 import { statedSourceRuleFor, r8Label, namesBillOrOutcome, quotedSpeakerOf, KIND_LABELS, WEIGHTS as SCORE_WEIGHTS } from "./stance-score-core.mjs";
 import { readLockerDocs } from "./locker-read.mjs";
-import { pageOwnership, itemOwnership, discoveryMatch, discoveryAttribution } from "./page-ownership.mjs";
+import { pageOwnership, itemOwnership, discoveryMatch, discoveryAttribution, attributedLine, ATTRIBUTION_ONLY_KINDS } from "./page-ownership.mjs";
 import { lockedLabelFor } from "./locked-ground-truth.mjs";
 import { statementDateFor, statementDateLine, ownWordsCheck } from "./evidence-statement.mjs";
 
@@ -355,15 +362,7 @@ export function lockerDecision(candidate, raw, gt = null) {
   // not a committee, Clerk, White House or agency page, another member's site,
   // or any site that is not theirs (page-ownership.mjs). A committee / agency
   // page counts only when the quote the item rests on is attributed to them.
-  const owner = pageOwnership({
-    link: raw?.final_url || raw?.url || src.link,
-    politicianId: candidate.politician_id,
-    sourceType: raw?.source_type ?? src.type,
-    quotes: [...citationExcerpts(candidate), src.excerpt].filter(Boolean),
-    // Campaign-pages lane only (cp- source id): the discovery match.
-    sourceId: raw?.source_id,
-    urls: [raw?.url].filter(Boolean),
-  });
+  const owner = candidateOwnership(candidate, raw);
   if (!owner.own) return { write: false, reason: `not the politician's own page: ${owner.reason}`, ownership: owner.kind };
   // `gt` is the locked ground-truth index (locked-ground-truth.mjs), an array
   // of records, or one record. A pair with a locked label only takes a clear
@@ -385,13 +384,51 @@ export function lockerDecision(candidate, raw, gt = null) {
   // A floor speech, press release or co-sponsor statement that the scorer read
   // as a stated position (R8, phase8-v2) is the candidate's own first-party
   // words too; any other read from those sources stays out, as before.
-  if (!isOwnPage(candidate, raw)) {
+  // locker-attrib-v1: a page that is not theirs, whose item is correctly
+  // attributed to them (a named quote or a vote / bill naming them), counts.
+  const attributed = owner.attributed === true;
+  if (!isOwnPage(candidate, raw) && !attributed) {
     return { write: false, reason: `source "${raw?.source_type ?? src.type}" is not a campaign/official page` };
   }
   // A clear-position item is a citation: it needs at least one verbatim
   // excerpt the scorer used.
   if (strength !== "mention" && !citationExcerpts(candidate).length) return { write: false, reason: "no verbatim excerpt to cite" };
+  if (attributed && restsOnAttribution(owner, candidate, raw)) return { write: true, strength, reason: `${reason}; ${owner.reason}`, ownership: owner.kind };
   return { write: true, strength, reason: `${reason} on a campaign/official page` };
+}
+
+/** pageOwnership for a scored candidate + its raw record (the Locker writer's W7 read). */
+export function candidateOwnership(candidate, raw) {
+  const src = candidate?.sources?.[0] || {};
+  return pageOwnership({
+    link: raw?.final_url || raw?.url || src.link,
+    politicianId: candidate?.politician_id,
+    sourceType: raw?.source_type ?? src.type,
+    quotes: [...citationExcerpts(candidate), src.excerpt].filter(Boolean),
+    // Campaign-pages lane only (cp- source id): the discovery match.
+    sourceId: raw?.source_id,
+    urls: [raw?.url].filter(Boolean),
+  });
+}
+
+/**
+ * Does this item stand only on its attributed line? Yes for a page that is not
+ * theirs accepted by attribution (locker-attrib-v1); an official page's older
+ * named-speaker acceptance that already counted as campaign/official (a .gov
+ * committee site) is read as before.
+ */
+export function restsOnAttribution(owner, candidate, raw) {
+  return owner?.attributed === true && (ATTRIBUTION_ONLY_KINDS.has(owner.kind) || !isOwnPage(candidate, raw));
+}
+
+/** Own-words options for a candidate: an attributed item rests only on its attributed lines. */
+export function ownWordsOptions(candidate, raw) {
+  const owner = candidateOwnership(candidate, raw);
+  if (!restsOnAttribution(owner, candidate, raw)) return { ownPage: isOwnPage(candidate, raw) };
+  const link = raw?.final_url || raw?.url || candidate?.sources?.[0]?.link;
+  let host = ""; try { host = new URL(String(link)).hostname.toLowerCase().replace(/^www\d?\./, ""); } catch {}
+  const sourceType = raw?.source_type ?? candidate?.sources?.[0]?.type;
+  return { ownPage: false, attributedLine: (text) => attributedLine(text, candidate?.politician_id, { host, sourceType }).ok };
 }
 
 /** Evidence tier of a raw record / item: 2 when tagged so, else 1 (older items carry no field). */
@@ -422,6 +459,10 @@ export function buildLockerItem(candidate, raw, strength = lockerStrength(candid
   const dm = discoveryMatchFor(candidate, raw);
   const source_type = dm ? dm.source_type : (raw?.source_type ?? src.type);
   const date = String(raw?.fetched_at ?? candidate.raw_fetched_at ?? "").slice(0, 10);
+  // locker-attrib-v1: an item from a page that is not theirs shows the line that
+  // ties it to them (their quote, or the vote / bill naming them), not the page's
+  // other text; the page stays the source link.
+  const tied = attributedExcerpts(candidate, raw);
   return {
     politician_id: candidate.politician_id,
     topic: candidate.topic,
@@ -431,7 +472,7 @@ export function buildLockerItem(candidate, raw, strength = lockerStrength(candid
     link,
     // A weak signal or mention keeps only its clean readable text; a strong
     // stance's excerpt is stored exactly as before.
-    excerpt: strength === "strong" ? trimExcerpt(src.excerpt) : trimExcerpt(cleanReadableText(src.excerpt)),
+    excerpt: tied?.length ? trimExcerpt(tied[0]) : strength === "strong" ? trimExcerpt(src.excerpt) : trimExcerpt(cleanReadableText(src.excerpt)),
     // phase9-v2 R18(b): the excerpt is the page's own headline, not a sentence they said.
     ...(src.excerpt_kind === "headline" ? { excerpt_kind: "headline" } : {}),
     date,
@@ -473,6 +514,20 @@ export function buildLockerItem(candidate, raw, strength = lockerStrength(candid
   };
 }
 
+/**
+ * For an item accepted only by attribution (restsOnAttribution): the excerpts
+ * that are themselves attributed to the politician, in citation order. null for
+ * every other item (their own page: excerpts exactly as before).
+ */
+export function attributedExcerpts(candidate, raw) {
+  const owner = candidateOwnership(candidate, raw);
+  if (!restsOnAttribution(owner, candidate, raw)) return null;
+  const opts = ownWordsOptions(candidate, raw);
+  const src = candidate?.sources?.[0] || {};
+  const all = [...citationExcerpts(candidate), src.excerpt].filter((x, i, a) => typeof x === "string" && x.trim() && a.indexOf(x) === i);
+  return all.filter((x) => opts.attributedLine(x));
+}
+
 /** statement_date / statement_date_source / statement_date_via for a raw record ({} when none). */
 export function statementDateFields(raw) {
   if (!raw) return {};
@@ -486,10 +541,17 @@ export function statementDateFields(raw) {
  * excerpts the scorer used, and that the source is the politician's own page.
  */
 function citationFields(candidate, raw, { link, source_type, date }) {
+  // locker-attrib-v1: an item from a page that is not theirs says so, and says
+  // what ties it to them.
+  const owner = candidateOwnership(candidate, raw);
+  const attributed = restsOnAttribution(owner, candidate, raw);
+  const ownPage = isOwnPage(candidate, raw) && !attributed;
+  const tie = owner.kind === "cited_action" ? "names them on a specific vote or bill" : "a quote attributed to them by name";
+  const excerpts = (attributed && attributedExcerpts(candidate, raw)) || citationExcerpts(candidate);
   return {
     issue_key: candidate.topic,
-    excerpts: citationExcerpts(candidate),
-    own_page: isOwnPage(candidate, raw),
+    excerpts,
+    own_page: ownPage,
     citation: {
       politician_id: candidate.politician_id,
       issue_key: candidate.topic,
@@ -499,9 +561,9 @@ function citationFields(candidate, raw, { link, source_type, date }) {
       source_date: date,
       ...(statementDateFields(raw).statement_date ? { statement_date: statementDateFields(raw).statement_date, statement_date_source: statementDateFields(raw).statement_date_source } : {}),
       url: link,
-      excerpts: citationExcerpts(candidate),
-      attribution: `${attributionFor(source_type, link)} — the politician's own page`,
-      own_page: isOwnPage(candidate, raw),
+      excerpts,
+      attribution: attributed ? `${attributionFor(source_type, link)} — not their own page; ${tie}` : `${attributionFor(source_type, link)} — the politician's own page`,
+      own_page: ownPage,
     },
   };
 }
@@ -615,7 +677,7 @@ export async function maybeWriteLockerItem(candidate, raw, { store, gt = null, l
     // Own-words filter (evidence-statement.mjs): after scoring, a clear-position
     // read must rest on the politician's own words — not a reporter's
     // paraphrase, someone else's quote, a third-party description or boilerplate.
-    const own = ownWordsCheck(candidate, raw, { ownPage: isOwnPage(candidate, raw) });
+    const own = ownWordsCheck(candidate, raw, ownWordsOptions(candidate, raw));
     if (!own.ok) {
       log(`evidence-locker: FILTERED ${id} — not the politician's own words (${own.code}): ${own.reason}; not written`);
       return { written: false, reason: `not own words (${own.code}): ${own.reason}`, filtered: own.code };

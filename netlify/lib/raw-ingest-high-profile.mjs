@@ -22,7 +22,7 @@ import { scoreRecordCandidates } from "./video-transcripts.mjs";
 import { gateForScoring, gateLine } from "./raw-ingest-score-gate.mjs";
 import { filterToScope } from "./raw-ingest-scope.mjs";
 import { statementDateFor, statementDateLine, ownWordsCheck } from "./evidence-statement.mjs";
-import { isOwnPage } from "./evidence-locker-core.mjs";
+import { ownWordsOptions } from "./evidence-locker-core.mjs";
 
 export const HIGH_PROFILE_DEFAULT_TOPIC = "cost_living";
 // Per-URL fetch ceiling. The cron passes min(this, what is left of the run
@@ -136,7 +136,7 @@ export async function runHighProfile(deps = {}) {
       if (scored.length) log(`high-profile: ${statementDateLine(`${rec.politician_id}|${rec.source_id}`, sd)}`);
       for (const { candidate: c, raw } of scored) {
         // The same own-words filter the Locker writer applies, reported here.
-        const own = ownWordsCheck(c, raw, { ownPage: isOwnPage(c, raw) });
+        const own = ownWordsCheck(c, raw, ownWordsOptions(c, raw));
         candidates.push({ topic: c.topic, position: c.position, confidence: c.confidence, takes_clear_position: !!c.takes_clear_position, statement_date: sd.date, statement_date_source: sd.source, own_words: own.ok, ...(own.ok ? {} : { filtered: own.code, filter_reason: own.reason }) });
         log(`high-profile: CANDIDATE ${rec.politician_id}|${c.topic}|${rec.source_id} — ${c.position} (confidence ${c.confidence}) · statement date ${sd.date} (${sd.source}) · ${own.ok ? "own words" : `FILTERED (${own.code}): ${own.reason}`} · log-only, not written`);
       }

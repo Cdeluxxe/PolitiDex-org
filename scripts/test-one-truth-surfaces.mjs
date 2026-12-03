@@ -263,9 +263,12 @@ ok(/const page = number && b\.congress && b\.measureType !== "nomination"/.test(
 
 // ── 5 · walls ────────────────────────────────────────────────────────────────
 section("5 · walls");
+// evidence-locker-core.mjs is intentionally out of this wall: locker-attrib-v1
+// changes its write / serve gate. Scoring, promotion thresholds and the other
+// locked files stay untouched.
 const untouched = ["person-recorded-votes.js", "bill-roll-calls.js", "stance-helpers.js", "consistency.js", "word-action.js",
   "netlify/lib/stance-score-core.mjs", "netlify/lib/stance-check.mjs", "profile-locker.js", "evidence-locker.js",
-  "netlify/lib/evidence-locker-core.mjs", "profiles-full.js", "person-bills.js", "all-seeing-eye.js"];
+  "profiles-full.js", "person-bills.js", "all-seeing-eye.js"];
 let headOk = true, compared = 0;
 for (const f of untouched) {
   let head;

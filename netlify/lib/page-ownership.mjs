@@ -1,13 +1,32 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// page-ownership.mjs — is this page the politician's OWN? (locker-own-v1)
+// page-ownership.mjs — is this item THEIRS? (locker-own-v1 + locker-attrib-v1)
 // ─────────────────────────────────────────────────────────────────────────────
-// Evidence is what a politician said on their own pages. This module decides,
-// from a page's address (and, for a few kinds of site, the quote itself),
-// whether a page belongs to the politician it is filed under. It is applied:
+// Evidence is what a politician said or did, correctly attributed to them. It
+// does not have to sit on their own page. This module decides, from a page's
+// address and the item's own text, whether an item may be stored, served or
+// promoted as theirs. It is applied:
 //   · when the cron is about to store a Locker item (lockerDecision);
 //   · when the Locker is served and promoted (ownEvidenceRows) — so an item
-//     already stored from a foreign page stops counting at once;
+//     already stored that is not correctly tied to them stops counting at once;
 //   · by the re-score pass, which retires those items to the retired store.
+//
+// THEIR OWN PAGE (locker-own-v1, unchanged): accepted by address, as before.
+// ATTRIBUTED EVIDENCE (locker-attrib-v1): a page that is not theirs counts
+// when the item itself names them and quotes their words or cites a vote or
+// bill of theirs, and the line confirms it is this person (office, state,
+// district, or a federal host for a federal official). A line that points at
+// a different person is refused (identity_mismatch).
+//   TIER 1  official pages that are not theirs (caucus / leadership sites,
+//           legislature archives, committee / agency / other members' sites,
+//           government sites): a quote attributed to them by name, or a line
+//           naming them on a specific vote or bill.
+//   TIER 2  any other host (newsrooms, interviews, outside sites): the same
+//           two tests. The item rests on that quote or vote; the article is
+//           kept as the source link.
+//   TIER 3  never evidence: opinion / op-ed / editorial / letters, advocacy
+//           scorecards, ratings, endorsements and voter guides, and reference
+//           pages ABOUT them (encyclopedias, profile and money-tracking sites).
+//           Discovery may still use them to find sources.
 //
 // ACCEPTED (own: true)
 //   member_site    a House / Senate office site whose name is the politician's
@@ -28,8 +47,15 @@
 //                  own words), and Congress.gov pages of their own record.
 //   video          own-channel video (the video pipeline is out of scope here
 //                  and keeps its own rules).
-//   named_speaker  a committee or agency site, accepted ONLY because the quote
-//                  itself is attributed to this politician ("…,” said Rep. X).
+//   named_speaker  a committee or agency site, accepted because the quote is
+//                  attributed to this politician ("…,” said Rep. X). Under
+//                  locker-attrib-v1 the line must not point at someone else.
+//   attributed_quote  a page that is not theirs, accepted because it carries
+//                  a quote attributed to them by name, with an identity check.
+//   cited_action   a page that is not theirs, accepted because it names them
+//                  on a specific vote or sponsored / introduced bill.
+//   discovery_match  a campaign-pages URL the discovery job already matched
+//                  to them as their own site.
 //
 // REJECTED (own: false) — never scored into, stored in or served from the Locker
 //   clerk          clerk.house.gov (disclosure menus, not anyone's statement).
@@ -43,7 +69,10 @@
 //                  (bill pages, other members, chamber news).
 //   agency         a federal agency site, unless the quote names them.
 //   foreign_site   any other site that neither names the politician nor is on
-//                  file as theirs.
+//                  file as theirs, and has no attributed quote or cited act.
+//   not_evidence   a tier-3 page (opinion, scorecard, endorsement, reference).
+//   identity_mismatch  the line names someone else (another first name with
+//                  their surname, another office, or another state's tag).
 //
 // Pure apart from the read-only data imports below. Nothing here writes.
 
@@ -350,9 +379,269 @@ export const discoveryAttribution = (m) => (/\bpersonal\b/i.test(`${m?.source_ty
  */
 export function pageOwnership(args = {}, opts = {}) {
   const base = ruleOwnership(args, opts);
-  if (base.own || !args.sourceId) return base;
-  const m = discoveryMatch({ sourceId: args.sourceId, politicianId: args.politicianId, urls: [args.link, ...(args.urls || [])] }, opts);
-  return m ? { own: true, kind: "discovery_match", reason: `discovery matched ${m.url} to them as their own site (${m.source_type})`, discovery: m } : base;
+  // Their own page: accepted exactly as before.
+  if (base.own && base.kind !== "named_speaker") return base;
+  // A quote attributed to them on an official page that is not theirs: the
+  // attribution rule below now also checks who is named (locker-attrib-v1).
+  if (base.own) {
+    const g = attributedEvidence(base, args, opts);
+    if (g.own || !args.sourceId) return g;
+  }
+  if (args.sourceId) {
+    const m = discoveryMatch({ sourceId: args.sourceId, politicianId: args.politicianId, urls: [args.link, ...(args.urls || [])] }, opts);
+    if (m) return { own: true, kind: "discovery_match", reason: `discovery matched ${m.url} to them as their own site (${m.source_type})`, discovery: m };
+  }
+  // Not their page: evidence only when it is correctly attributed to them.
+  return attributedEvidence(base, args, opts);
+}
+
+// ── ATTRIBUTED EVIDENCE FROM ANY HOST (locker-attrib-v1) ────────────────────
+// Evidence does not have to sit on the politician's own page. It has to be
+// THEIRS — their own words or their own act — and correctly tied to them.
+// A page that is not theirs counts only through the item's own text:
+//
+//   TIER 1  official pages that are not theirs (caucus and leadership sites,
+//           legislature archives, committee / agency / other members' sites,
+//           state government sites): an official statement, release or
+//           transcript line that quotes them by name, or names them casting a
+//           vote on / sponsoring / introducing a specific bill.
+//   TIER 2  any other host (newsrooms, interviews, outside sites): ONLY a direct
+//           quote attributed to them by name, or a line naming them on a
+//           specific vote or bill. The item rests on that quote or vote; the
+//           article is kept as the source link.
+//   TIER 3  never evidence, whatever it quotes: opinion pieces / op-eds /
+//           editorials / letters, advocacy scorecards, ratings, report cards,
+//           endorsements and voter guides, and reference pages ABOUT them
+//           (encyclopedias, profile and money-tracking sites). Discovery may
+//           still use them to find sources; the Locker never stores them.
+//
+// IDENTITY. Every accepted line must name them (surname, not just "he" or
+// "she") AND carry something that confirms it is this person: their office
+// title ("state Rep.", "Sen."), their state (a "(D-Pa.)" tag, the state's
+// name, a host in their state), their district, or — for a federal official —
+// a federal host. Anything on the line that points at a different person
+// rejects it: another first name with their surname ("Shontel Brown" for Amen
+// Brown), another office ("Sen." for a representative, "U.S." for a state
+// legislator) or another state's tag. The Clerk stays refused.
+//
+// Older named-speaker acceptances (an official page quoting them, which could
+// already be written before this rule) keep their looser name test — "…,” she
+// said" on a committee site — but are now refused when the line points at a
+// different person. Pure; nothing here writes.
+export const ATTRIBUTION_VERSION = "locker-attrib-v1";
+/** Kinds accepted because the item's own text ties it to them, not the page. */
+export const ATTRIBUTED_KINDS = new Set(["named_speaker", "attributed_quote", "cited_action"]);
+/** The kinds this rule adds (not their page, accepted only by attribution). */
+export const ATTRIBUTION_ONLY_KINDS = new Set(["attributed_quote", "cited_action"]);
+
+const TIER3_PATH = /\/(?:opinions?|op-?eds?|editorials?|commentary|columns?|columnists?|letters?(?:-to-(?:the-)?editor)?|perspectives?|viewpoints?|guest-?(?:columns?|essays?|opinions?)|scorecards?|score-cards?|report-?cards?|ratings?|voter-?guides?|endorsements?)(?:[\/._-]|$)/i;
+const TIER3_TYPE = /\b(?:editorial|letters? to the editor|scorecards?|score cards?|report cards?|ratings?|voter guides?|endorsements?|advocacy group)\b/i;
+const TIER3_HOST = /(?:^|\.)(?:wikipedia\.org|wikiwand\.com|ballotpedia\.org|votesmart\.org|opensecrets\.org|followthemoney\.org|influencewatch\.org|politicalgraveyard\.com)$/;
+const OFFICIAL_TYPE = /\b(?:official|caucus|legislat\w*|congressional record|hearing transcript|floor speech)\b/i;
+
+/** Tier 3 reason for a page, or "". */
+export function tierThreeReason(link, sourceType = "") {
+  const host = hostOf(link);
+  if (TIER3_HOST.test(host)) return `${host} is a reference page about them, not their words or act`;
+  let p = ""; try { p = new URL(String(link)).pathname; } catch { p = ""; }
+  if (TIER3_PATH.test(p)) return `an opinion, scorecard, rating or endorsement page (${p}) is never evidence of their position`;
+  if (TIER3_TYPE.test(String(sourceType || ""))) return `an opinion, scorecard, rating or endorsement source ("${sourceType}") is never evidence of their position`;
+  return "";
+}
+
+const FEDERAL_HOST = (host) => CHAMBER_HOST.test(host) || FEDERAL_AGENCY.test(host) || RECORD_HOST.test(host) || host === "whitehouse.gov" || host.endsWith(".whitehouse.gov");
+/** Tier 1 (an official page) or 2 (any other host) for a page that is not theirs. */
+export function attributionTier(link, sourceType = "") {
+  const host = hostOf(link);
+  return FEDERAL_HOST(host) || STATE_GOV.test(host) || LEGISLATURE_HOST.test(host) || OFFICIAL_TYPE.test(String(sourceType || "")) ? 1 : 2;
+}
+
+const STATE_NAMES = Object.fromEntries(Object.keys(STATE_ABBR).map((k) => [k, k]));
+// AP-style state abbreviations used in party-state tags ("D-Pa.", "R-Calif.").
+const AP_STATE = { ala: "al", ariz: "az", ark: "ar", calif: "ca", cal: "ca", colo: "co", conn: "ct", del: "de", fla: "fl", ga: "ga", ill: "il", ind: "in", kan: "ks", kans: "ks", ky: "ky", la: "la", md: "md", mass: "ma", mich: "mi", minn: "mn", miss: "ms", mo: "mo", mont: "mt", neb: "ne", nebr: "ne", nev: "nv", nh: "nh", nj: "nj", nm: "nm", ny: "ny", nc: "nc", nd: "nd", okla: "ok", ore: "or", oreg: "or", pa: "pa", penn: "pa", ri: "ri", sc: "sc", sd: "sd", tenn: "tn", tex: "tx", vt: "vt", va: "va", wash: "wa", wva: "wv", wis: "wi", wisc: "wi", wyo: "wy" };
+const ABBR_SET = new Set(Object.values(STATE_ABBR));
+/** "Pa." / "Pennsylvania" / "PA" → "pa"; anything else (a city, "Philadelphia") → "". */
+function stateOfPlace(place) {
+  const q = squash(place);
+  if (!q) return "";
+  if (STATE_ABBR[q]) return STATE_ABBR[q];
+  if (AP_STATE[q]) return AP_STATE[q];
+  if (q.length === 2 && ABBR_SET.has(q) && /^[A-Z]{2}$/.test(String(place).trim())) return q;
+  return "";
+}
+
+const officeClassOf = (o) => {
+  const s = String(o || "");
+  if (/\blieutenant governor|\blt\.? gov/i.test(s)) return "ltgov";
+  if (/\bgovernor\b/i.test(s)) return "gov";
+  if (/\battorney general\b/i.test(s)) return "ag";
+  if (/\bmayor\b/i.test(s)) return "mayor";
+  if (/\bsenat/i.test(s)) return "sen";
+  if (/\b(?:representative|assembly|delegate|house)\b/i.test(s)) return "rep";
+  return null;
+};
+const officeLevelOf = (o) => {
+  const s = String(o || "");
+  if (/^\s*U\.?S\.?\b|\bcongress|\bpresident\b/i.test(s)) return "federal";
+  if (/\bstate\b/i.test(s) || /\b(?:governor|attorney general|assembly|delegate)\b/i.test(s)) return "state";
+  return null;
+};
+const HONORIFIC_RE = /((?:U\.\s?S\.|US|State|state)\s+)?(Sens?\.|Senators?|Reps?\.|Representatives?|Congress(?:wo)?man|Congressmember|Assembly\s?(?:[Mm]ember|man|woman)|Del\.|Delegate|Lt\.\s?Gov\.|Lieutenant Governor|Gov\.|Governor|Mayor|Attorney General|Atty\.\s?Gen\.)\s+(?:[A-Z][\p{L}.'’-]*\s+){0,3}$/u;
+const honorClass = (h) => /^lt|^lieutenant/i.test(h) ? "ltgov" : /^gov/i.test(h) ? "gov" : /^att/i.test(h) ? "ag" : /^mayor/i.test(h) ? "mayor" : /^sen/i.test(h) ? "sen" : "rep";
+const honorLevel = (prefix, h) => /^u\.?\s?s/i.test(prefix || "") || /^congress/i.test(h) ? "federal" : /^state/i.test(prefix || "") || /^(?:assembly|del)/i.test(h) ? "state" : null;
+// Words that may stand right before a surname without being another first name.
+const TITLE_WORDS = new Set(["rep", "reps", "sen", "sens", "senator", "representative", "congressman", "congresswoman", "congressmember", "assemblymember", "assemblyman", "assemblywoman", "member", "delegate", "del", "gov", "governor", "lt", "lieutenant", "mayor", "attorney", "general", "atty", "gen", "state", "us", "u", "s", "ranking", "chair", "chairman", "chairwoman", "chairs", "vice", "leader", "majority", "minority", "whip", "speaker", "democratic", "republican", "democrat", "independent", "caucus", "president", "pro", "tem", "commissioner", "secretary", "treasurer", "auditor", "comptroller", "dr", "mr", "mrs", "ms", "mx", "hon", "honorable", "the", "and", "but", "when", "while", "as", "if", "then", "today", "said", "says", "told", "according", "to", "by", "with", "from", "for", "of", "in", "on", "at", "that", "since", "after", "before", "freshman", "former", "incumbent", "district"]);
+
+/**
+ * Who does this line name? → { named, conflict, anchor } for politician
+ * tokens `t`, on `host` (with `sourceType`). `named`: their surname is on the
+ * line; `conflict`: a reason the line points at someone else; `anchor`: what
+ * confirms it is this person (office, state, district or a federal host).
+ */
+export function identityOnLine(text, t, host = "", sourceType = "") {
+  const out = { named: false, conflict: "", anchor: "" };
+  const s = String(text || "");
+  if (!t || !t.known || !s) return out;
+  const sc = stateCode(t.state);
+  const stName = Object.keys(STATE_ABBR).find((k) => STATE_ABBR[k] === sc) || "";
+  const cls = officeClassOf(t.office), lvl = officeLevelOf(t.office);
+  const toks = [...s.matchAll(/[\p{L}][\p{L}'’.-]*/gu)];
+  const words = toks.map((m) => ({ raw: m[0].replace(/[.'’]+$/, ""), sq: squash(m[0].replace(/['’]s$/i, "")), at: m.index }));
+  const firstNames = new Set([...t.first, ...t.middle]);
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (!(w.sq.length >= 3 && t.surnames.includes(w.sq))) continue;
+    out.named = true;
+    // Another first name right before the surname: a different person.
+    let j = i - 1;
+    while (j >= 0 && (/^[A-Z]$/.test(words[j].raw) || (t.middle.includes(words[j].sq) && !t.first.includes(words[j].sq)))) j--;
+    if (j >= 0 && /^[A-Z]/.test(words[j].raw) && !TITLE_WORDS.has(words[j].sq) && !firstNames.has(words[j].sq) && !t.surnames.includes(words[j].sq) && !STATE_NAMES[words[j].sq] && s.slice(words[j].at + words[j].raw.length, w.at).trim().length <= 3) {
+      if (!/(?<!\b(?:Rep|Reps|Sen|Sens|Gov|Lt|Dr|Mr|Mrs|Ms|Mx|Del|Hon|Atty|Gen|S|U))[.!?]\s*$/.test(s.slice(0, words[j].at))) { out.conflict = `names ${words[j].raw} ${w.raw}, not ${t.first[0] ? t.first[0].charAt(0).toUpperCase() + t.first[0].slice(1) + " " : ""}${w.raw}`; return out; }
+    }
+    // An office title right before the name.
+    const h = HONORIFIC_RE.exec(s.slice(Math.max(0, w.at - 60), w.at));
+    if (h) {
+      const hc = honorClass(h[2]), hl = honorLevel(h[1], h[2]);
+      const title = `${h[1] || ""}${h[2]}`.trim();
+      if (cls && hc !== cls) { out.conflict = `"${title}" is a different office from ${t.office}`; return out; }
+      if (lvl && hl && hl !== lvl) { out.conflict = `"${title}" is a ${hl} office, not ${t.office}`; return out; }
+      if (cls && hc === cls && (lvl === "federal" || hl === "state" || (lvl !== "state" && !hl))) out.anchor ||= `office title "${title}"`;
+    }
+    // A party-state tag right after the name: "(D-Pa.)", ", R-Texas,".
+    const tag = /^\s*[,(]\s*([DRI])\s*[-–—]\s*([A-Z][A-Za-z.]*(?:\s[A-Z][A-Za-z.]*)?)/.exec(s.slice(w.at + w.raw.length, w.at + w.raw.length + 40));
+    if (tag) {
+      const ts = stateOfPlace(tag[2]);
+      if (ts && sc && ts !== sc) { out.conflict = `"${tag[1]}-${tag[2]}" is another state's member`; return out; }
+      if (ts && ts === sc) out.anchor ||= `state tag "${tag[1]}-${tag[2]}"`;
+    }
+  }
+  if (!out.named) return out;
+  // The rest of the line, the host and the source type.
+  if (namesState(s, stName)) out.anchor ||= `their state (${t.state.split(/[·,]/)[0].trim()}) is named`;
+  const seat = /\bDistrict\s*0*(\d{1,3})\b/i.exec(`${t.state} ${t.office}`);
+  const dist = /\b(?:District\s*0*(\d{1,3})|0*(\d{1,3})(?:st|nd|rd|th)\s+(?:Legislative\s+|Senatorial\s+|Congressional\s+|Assembly\s+)?District)\b/i.exec(s);
+  if (seat && dist && (dist[1] || dist[2]) === seat[1]) out.anchor ||= `their district (${seat[1]})`;
+  if (lvl === "federal" && FEDERAL_HOST(host)) out.anchor ||= `a federal page (${host})`;
+  if (lvl !== "federal" && sc) {
+    const labels = host.split(".");
+    const legish = STATE_GOV.test(host) || LEGISLATURE_HOST.test(host) || OFFICIAL_TYPE.test(String(sourceType || ""));
+    const inState = labels.slice(0, -1).includes(sc) || (stName && squash(host).includes(stName)) || OPEN_STATES_MEMBER_HOSTS[host]?.state?.toLowerCase().replace(/\s+/g, "") === stName
+      || (legish && labels.slice(0, -1).some((l) => l.startsWith(sc) || l.endsWith(sc)));
+    if (inState && legish) out.anchor ||= `a ${t.state.split(/[·,]/)[0].trim()} government or legislature page (${host})`;
+  }
+  return out;
+}
+
+/** Does `text` name the state (squashed key, "northcarolina")? "Virginia" inside "West Virginia" does not count. */
+function namesState(text, stName) {
+  if (!stName) return false;
+  const words = String(text || "").split(/[^\p{L}]+/u).map(squash).filter(Boolean);
+  for (let i = 0; i < words.length; i++) {
+    if (words[i] === stName && !(stName === "virginia" && words[i - 1] === "west")) return true;
+    if (i + 1 < words.length && words[i] + words[i + 1] === stName) return true;
+  }
+  return false;
+}
+
+// Who a quoted line says is speaking: the phrase after "…,” said" (up to a
+// comma or bracket), before "said" right after the closing quote ("…,” Brown
+// said"), or before "said, “…" at the start. ("said state Rep. Jane Doe" is read
+// here; the scorer's own speaker reader is left as it is.)
+const SAY_WORDS = "(?:said|says|added|adds|stated|states|noted|notes|explained|continued|remarked|declared|urged|wrote|told)";
+const TRAIL_SPEAKER = new RegExp(`^\\s*,?\\s*${SAY_WORDS}\\s+([^,(;:]{1,80})`, "i");
+const TRAIL_SPEAKER_SAY = new RegExp(`^\\s*,?\\s*([^,;:“”"]{1,80}?)\\s+${SAY_WORDS}\\b`, "i");
+const LEAD_SPEAKER = new RegExp(`([^,;:”"]{1,80}?)\\s+${SAY_WORDS}\\s*[,:]?\\s*$`, "i");
+export function quoteSpeakerPhrases(text) {
+  const s = String(text || "");
+  const out = [];
+  const close = Math.max(s.lastIndexOf("”"), s.lastIndexOf('"'));
+  if (close >= 0) {
+    const tail = s.slice(close + 1);
+    const a = TRAIL_SPEAKER.exec(tail) || TRAIL_SPEAKER_SAY.exec(tail);
+    if (a) out.push(a[1].trim());
+  }
+  const opens = [s.indexOf("“"), s.indexOf('"')].filter((i) => i > 0);
+  if (opens.length) {
+    const b = LEAD_SPEAKER.exec(s.slice(0, Math.min(...opens)));
+    if (b) out.push(b[1].trim());
+  }
+  return out;
+}
+
+const ACTION_VERB = /\b(?:voted|votes|vote)\s+(?:yes|no|yea|nay|aye|for|against|in favor of|to)\b|\b(?:co-?sponsor(?:ed|s|ing)?|sponsor(?:ed|s|ing)|(?:re)?introduc(?:ed|es|ing)|authored|filed|prime[- ]sponsored)\b/i;
+const BILL_REF = /\b(?:H\.\s?R\.?|S\.|H\.\s?B\.?|S\.\s?B\.?|A\.\s?B\.?|HB|SB|AB|HR|LB|House Bill|Senate Bill|Assembly Bill|House Resolution|Senate Resolution)\s?\d{1,5}\b|\b(?:[A-Z][\w'’-]*,?\s+(?:(?:of|for|and|the|to|in|on|&)\s+)*){1,10}Act\b/;
+
+/**
+ * Is `text` one line tying this item to the politician, on a page that is not
+ * theirs? → { ok, how: "quote" | "action", reason, conflict? }.
+ */
+export function attributedLine(text, politicianId, { host = "", sourceType = "", people = PEOPLE } = {}) {
+  const s = String(text || "");
+  const t = nameTokens(politicianId, people);
+  const id = identityOnLine(s, t, host, sourceType);
+  if (id.conflict) return { ok: false, conflict: id.conflict, reason: `the line points at someone else: ${id.conflict}` };
+  if (!t || !t.known) return { ok: false, reason: "no roster name on file to confirm who the line names" };
+  // A direct quote whose named speaker is them (their surname in the speaker phrase).
+  const quoted = /[“”"]/.test(s) && quoteSpeakerPhrases(s).some((p) => identityOnLine(p, t).named);
+  const verb = ACTION_VERB.exec(s);
+  const action = !quoted && verb && BILL_REF.test(s) && quotedSpeakerOf(s, politicianId) !== "other" && id.named
+    && t.surnames.some((sn) => { const i = squash(s.slice(0, verb.index)).lastIndexOf(sn); return i >= 0; });
+  if (!quoted && !action) return { ok: false, reason: "no quote attributed to them by name and no vote or bill of theirs on the line" };
+  if (!id.anchor) return { ok: false, reason: "nothing on the line confirms it is them (no office title, state, district or federal page)" };
+  return { ok: true, how: quoted ? "quote" : "action", reason: `${quoted ? "a quote attributed to them by name" : "names them on a specific vote or bill"}, confirmed by ${id.anchor}` };
+}
+
+/**
+ * The attribution rule for a page that is not the politician's own (or an
+ * official page's named-speaker acceptance, `base.kind` "named_speaker").
+ * → { own, kind, reason, tier? }.
+ */
+function attributedEvidence(base, { link, politicianId, sourceType = "", quotes = [] } = {}, { people = PEOPLE } = {}) {
+  if (base.kind === "clerk") return base;
+  const host = hostOf(link);
+  if (!host) return base;
+  const t3 = tierThreeReason(link, sourceType);
+  if (t3) return { own: false, kind: "not_evidence", reason: t3 };
+  const tier = attributionTier(link, sourceType);
+  // Only an official page's named-speaker acceptance keeps the older name test.
+  const legacy = base.own && base.kind === "named_speaker" && tier === 1;
+  let conflict = "", why = "";
+  for (const q of quotes || []) {
+    if (typeof q !== "string" || !q.trim()) continue;
+    const a = attributedLine(q, politicianId, { host, sourceType, people });
+    if (a.ok) {
+      // `attributed`: accepted because the line is correctly attributed to them
+      // (the Locker writer then rests the item on that line, evidence-locker-core).
+      if (base.own && base.kind === "named_speaker") return { ...base, attributed: true, tier, reason: `${base.reason}; ${a.reason} — tier ${tier}` };
+      return { own: true, kind: a.how === "quote" ? "attributed_quote" : "cited_action", attributed: true, tier, reason: `not their page (${base.reason}), but ${a.reason} — tier ${tier}` };
+    }
+    if (a.conflict && !conflict) conflict = a.conflict;
+    if (!why) why = a.reason;
+  }
+  if (conflict) return { own: false, kind: "identity_mismatch", reason: `${host}: the item names someone else (${conflict})` };
+  if (legacy) return base;
+  const refused = base.own ? { own: false, kind: "foreign_site", reason: `${host} is not their site` } : base;
+  return why ? { ...refused, reason: `${refused.reason}; ${why}` } : refused;
 }
 
 function ruleOwnership({ link, politicianId, sourceType = "", quotes = [] } = {}, { people = PEOPLE } = {}) {
