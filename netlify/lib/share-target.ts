@@ -335,6 +335,64 @@ export function billDocPath(d: { sitting: string; number: string }): string {
   return d.sitting ? `/b/${e(d.sitting)}/${e(d.number)}` : `/b/${e(d.number)}`;
 }
 
+// Bills on file for each issue key, from the same snapshot the bill pages print
+// (db/bill-docs.json). Used by a bill page's "All bills that touch this topic"
+// list and its counts. Newer sittings first; no score, no direction.
+export type IssueBillHit = { sitting: string; number: string; title: string };
+
+let _issueBills: Record<string, IssueBillHit[]> | null = null;
+function issueBillsIndex(): Record<string, IssueBillHit[]> {
+  if (_issueBills) return _issueBills;
+  const out: Record<string, IssueBillHit[]> = {};
+  for (const r of Object.values(BILL_DOCS)) {
+    if (!r || !r.s || !r.n) continue;
+    const hit: IssueBillHit = { sitting: r.s, number: r.n, title: r.t || "" };
+    const seen = new Set<string>();
+    for (const x of r.m || []) {
+      const k = x && typeof x.k === "string" ? x.k : "";
+      if (!k || !/^[A-Za-z0-9_]+$/.test(k) || seen.has(k)) continue;
+      seen.add(k);
+      (out[k] || (out[k] = [])).push(hit);
+    }
+  }
+  for (const k of Object.keys(out)) {
+    out[k].sort((a, b) => b.sitting.localeCompare(a.sitting) || a.number.localeCompare(b.number));
+  }
+  _issueBills = out;
+  return out;
+}
+
+export function billsTouchingIssue(key: string): IssueBillHit[] {
+  return (issueBillsIndex()[String(key || "")] || []).slice();
+}
+
+// One row per issue this bill is stored on, in the document's own order: the
+// issue's label and key, how many bill pages share that key (this bill counted),
+// and up to `othersLimit` other titles to preview. A live-only key that is not
+// in the snapshot still counts this bill once.
+export function topicBillsForDoc(
+  d: BillDoc,
+  othersLimit = 3,
+): { issue: string; key: string; count: number; others: IssueBillHit[] }[] {
+  const rows: { issue: string; key: string; count: number; others: IssueBillHit[] }[] = [];
+  const seen = new Set<string>();
+  for (const x of d.issues || []) {
+    if (!x || !x.key || !/^[A-Za-z0-9_]+$/.test(x.key) || seen.has(x.key)) continue;
+    seen.add(x.key);
+    const all = issueBillsIndex()[x.key] || [];
+    const same = (h: IssueBillHit) => h.sitting === d.sitting && h.number === d.number;
+    const on = all.some(same);
+    rows.push({
+      issue: x.issue,
+      key: x.key,
+      count: all.length + (on ? 0 : 1),
+      others: all.filter((h) => !same(h)).slice(0, Math.max(0, othersLimit)),
+    });
+  }
+  return rows;
+}
+
+
 // The SAID half, keyed "<rosterId>|<issueKey>" (see scripts/gen-share-index.mjs).
 // t=position text, w=support/oppose/mixed, h=topic headline, s=source label.
 // There is deliberately no date field: the stance data has none.

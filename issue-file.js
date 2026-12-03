@@ -109,6 +109,7 @@
   var ID_CHROME = 'pdx-issue-file-chrome';
   var ID_HEAD = 'pdx-issue-file-head';
   var ID_LEDGER = 'pdx-issue-file-ledger';
+  var ID_TOPIC_BILLS = 'pdx-issue-bills';
   var ID_TITLE = 'pdx-issue-file-title';
   var ARROW = ' → ';
   var SEP = ' · ';
@@ -636,6 +637,120 @@
       '</div>';
   }
 
+
+  // ── All bills that touch this topic ─────────────────────────────────────
+  // The ledger's measure list is the formal record (bills-index plus acts on
+  // this key). It does not include every bill page tagged with the key — the
+  // mandate bills and other documents in bill-search-index.js would otherwise
+  // be missing. This block is a SIBLING of the ledger host, never inside it,
+  // so the builder's string stays byte-identical. Filled from
+  // bill-search-index.js, loaded once when a file opens.
+  var _billSearchPromise = null;
+  function loadBillSearch(cb) {
+    try {
+      if (Array.isArray(window.PDX_BILL_SEARCH)) { cb(window.PDX_BILL_SEARCH); return; }
+    } catch (e) {}
+    if (_billSearchPromise) {
+      _billSearchPromise.then(function (rows) { try { cb(rows); } catch (e2) {} });
+      return;
+    }
+    _billSearchPromise = new Promise(function (resolve) {
+      try {
+        if (Array.isArray(window.PDX_BILL_SEARCH)) { resolve(window.PDX_BILL_SEARCH); return; }
+      } catch (e) {}
+      try {
+        var d = document;
+        var s = d.createElement('script');
+        s.src = '/bill-search-index.js';
+        s.onload = function () {
+          try { resolve(Array.isArray(window.PDX_BILL_SEARCH) ? window.PDX_BILL_SEARCH : []); }
+          catch (e) { resolve([]); }
+        };
+        s.onerror = function () { resolve([]); };
+        (d.head || d.documentElement).appendChild(s);
+      } catch (e) { resolve([]); }
+    });
+    _billSearchPromise.then(function (rows) { try { cb(rows); } catch (e2) {} });
+  }
+  function billSearchRowsFor(key, rows) {
+    var k = String(key || '');
+    var out = [];
+    if (!k || !Array.isArray(rows)) return out;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (!r || !r[1]) continue;
+      var keys = r[5];
+      if (!Array.isArray(keys) || keys.indexOf(k) < 0) continue;
+      out.push({ sitting: String(r[0] || ''), number: String(r[1] || ''), title: String(r[2] || '') });
+    }
+    out.sort(function (a, b) {
+      var s = String(b.sitting).localeCompare(String(a.sitting));
+      return s || String(a.number).localeCompare(String(b.number));
+    });
+    return out;
+  }
+  function billDocHref(h) {
+    var e = encodeURIComponent;
+    return h.sitting ? '/b/' + e(h.sitting) + '/' + e(h.number) : '/b/' + e(h.number);
+  }
+  var TOPIC_SHOW = 12;
+  function topicBillsHtml(key, rows) {
+    var list = billSearchRowsFor(key, rows);
+    var n = list.length;
+    var head = 'All bills that touch this topic';
+    if (!n) {
+      return '<section class="pdxif-topics" data-pdx-issue-bills>' +
+        '<h2>' + esc(head) + '</h2>' +
+        '<p class="pdxif-topics-empty">No bill pages on file for this topic yet.</p>' +
+        '</section>';
+    }
+    function item(h) {
+      var label = esc(h.number) + (h.title ? ' — ' + esc(h.title) : '');
+      return '<li><a href="' + esc(billDocHref(h)) + '">' + label + '</a></li>';
+    }
+    var shown = list.slice(0, TOPIC_SHOW);
+    var rest = list.slice(TOPIC_SHOW);
+    var lis = shown.map(item).join('');
+    if (rest.length) {
+      lis += '<li class="pdxif-topics-more"><details><summary>Show all ' + n + ' bills</summary><ul>' +
+        rest.map(item).join('') + '</ul></details></li>';
+    }
+    return '<section class="pdxif-topics" data-pdx-issue-bills>' +
+      '<h2>' + esc(head) + ' <span class="pdxif-topics-n">' + n +
+      (n === 1 ? ' bill' : ' bills') + '</span></h2>' +
+      '<ul>' + lis + '</ul></section>';
+  }
+  function wantsTopicBills() {
+    try { return (location.hash || '') === '#pdx-issue-bills'; } catch (e) { return false; }
+  }
+  function scrollTopicBills() {
+    if (!wantsTopicBills()) return;
+    try {
+      var host = el(ID_TOPIC_BILLS);
+      if (!host) return;
+      var scroller = host.closest ? host.closest('.pdxif-body') : null;
+      if (scroller && fn(host.getBoundingClientRect) && fn(scroller.getBoundingClientRect)) {
+        var top = host.getBoundingClientRect().top - scroller.getBoundingClientRect().top + (scroller.scrollTop || 0);
+        scroller.scrollTop = Math.max(0, top - 8);
+      } else if (fn(host.scrollIntoView)) {
+        host.scrollIntoView({ block: 'start' });
+      }
+    } catch (e) {}
+  }
+  function paintTopicBills(key) {
+    var host = el(ID_TOPIC_BILLS);
+    if (!host) return;
+    var k = String(key || '');
+    try { host.hidden = !k; } catch (e) {}
+    if (!k) { try { host.innerHTML = ''; } catch (e2) {} return; }
+    loadBillSearch(function (rows) {
+      if (_key && k !== _key) return;
+      try { host.innerHTML = topicBillsHtml(k, rows); } catch (e) { return; }
+      try { host.hidden = false; } catch (e2) {}
+      scrollTopicBills();
+    });
+  }
+
   // ── The stage ─────────────────────────────────────────────────────────────
   // Built once, from real elements rather than one innerHTML, for two reasons:
   // the close control keeps its own listener across a chrome repaint (it is a
@@ -701,7 +816,11 @@
     led.id = ID_LEDGER;
     led.className = 'pdxif-led';
 
-    try { body.appendChild(head); body.appendChild(led); } catch (e) {}
+    var topics = d.createElement('div');
+    topics.id = ID_TOPIC_BILLS;
+    topics.className = 'pdxif-topics-host';
+
+    try { body.appendChild(head); body.appendChild(led); body.appendChild(topics); } catch (e) {}
     try { top.appendChild(idHost); top.appendChild(x); } catch (e) {}
     // THE BRAND MARK, TOP-LEFT — ON THE /i/ DOCUMENT ONLY. issue.html's shell
     // bar carries the PolitiDex mark, but this panel is fixed, full-bleed and
@@ -796,8 +915,9 @@
     // otherwise start halfway down the previous one's bands.
     try {
       var scroller = overlay.querySelector ? overlay.querySelector('.pdxif-body') : null;
-      if (scroller) scroller.scrollTop = 0;
+      if (scroller && !wantsTopicBills()) scroller.scrollTop = 0;
     } catch (e) {}
+    paintTopicBills(k);
     return true;
   }
 
@@ -899,6 +1019,7 @@
     // half of an honest gate.
     var headHost = el(ID_HEAD);
     if (headHost) { try { headHost.innerHTML = headHtml(_key); } catch (e) {} }
+    paintTopicBills(_key);
     return true;
   }
 
@@ -925,6 +1046,8 @@
     if (host) { try { host.innerHTML = ''; } catch (e) {} }
     var headHost = el(ID_HEAD);
     if (headHost) { try { headHost.innerHTML = ''; } catch (e) {} }
+    var topicHost = el(ID_TOPIC_BILLS);
+    if (topicHost) { try { topicHost.innerHTML = ''; } catch (e) {} }
     _key = '';
     _open = false;
     unwatchModal();
@@ -1035,11 +1158,13 @@
   } catch (e) {}
 
   try { window.addEventListener('pdx-issue-votes', function () { repaint(); }); } catch (e) {}
+  try { window.addEventListener('hashchange', function () { if (_open) scrollTopicBills(); }); } catch (e) {}
 
   window.PDXIssueFile = {
     ID: ID,
     ID_CHROME: ID_CHROME,
     ID_LEDGER: ID_LEDGER,
+    ID_TOPIC_BILLS: ID_TOPIC_BILLS,
     ID_TITLE: ID_TITLE,
     ID_HEAD: ID_HEAD,
     open: open,
@@ -1079,6 +1204,8 @@
     },
     _relock: lock,
     _ledger: ledger,
+    _topicBills: topicBillsHtml,
+    _topicRows: billSearchRowsFor,
     _node: function () { return el(ID); }
   };
 })();

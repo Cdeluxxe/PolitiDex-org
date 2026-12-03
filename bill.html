@@ -181,6 +181,33 @@
     }
     .pdx-bill-part-h { color: #dbe6f7; font-size: 0.92rem; line-height: 1.4; }
     .pdx-bill-packed .pdx-bill-also { margin: 0.35rem 0 0; }
+    /* "All bills that touch this topic": one row per issue, a count, and a
+       short list of other bills on that issue. Folded when the bill touches
+       many issues so an omnibus stays short at phone width. */
+    .pdx-bill-topics { margin: 0 0 1rem; }
+    .pdx-bill-topics h2, .pdx-bill-topics summary h2 {
+      display: inline; margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #7596c0;
+    }
+    .pdx-bill-topics summary { cursor: pointer; min-height: 32px; padding: 0.35rem 0; }
+    .pdx-bill-topics summary:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
+    .pdx-bill-topics-n { margin-left: 0.4rem; color: #9fb4d4; font-weight: 400; letter-spacing: 0.04em; }
+    .pdx-bill-topics > ul, .pdx-bill-topics details > ul { margin: 0.4rem 0 0; padding: 0; list-style: none; }
+    .pdx-bill-topics > ul > li, .pdx-bill-topics details > ul > li {
+      margin: 0 0 0.65rem; padding: 0 0 0 0.7rem; border-left: 2px solid rgba(159, 180, 212, 0.2);
+    }
+    .pdx-bill-topics-all {
+      display: inline-block; color: #9fdbff; font-size: 0.92rem; line-height: 1.35; text-decoration: none;
+      max-width: 100%;
+    }
+    .pdx-bill-topics-all:hover, .pdx-bill-topics-all:focus-visible { text-decoration: underline; outline: none; }
+    .pdx-bill-topics-more { margin: 0.2rem 0 0; padding: 0; list-style: none; }
+    .pdx-bill-topics-more li { margin: 0; padding: 0; border: 0; }
+    .pdx-bill-topics-more a {
+      display: block; color: #c9d8f2; font-size: 0.84rem; line-height: 1.35; text-decoration: none;
+      padding: 0.12rem 0; overflow-wrap: anywhere;
+    }
+    .pdx-bill-topics-more a:hover, .pdx-bill-topics-more a:focus-visible { color: #9fdbff; outline: none; }
     .pdx-bill-panel button {
       display: inline-block; margin-top: 0.6rem; padding: 0.6rem 1.1rem; border: 0; border-radius: 10px;
       background: #f5c842; color: #0a0f1e; font: inherit; font-weight: 700; cursor: pointer;

@@ -36,7 +36,9 @@ import {
   pageTitle,
   canonicalPath,
   billDocPath,
+  topicBillsForDoc,
   positionsPhrase,
+  squeeze,
   type Resolved,
   type RecordLine,
   type BillDoc,
@@ -477,6 +479,32 @@ function billPackedBlock(d: BillDoc): string {
     : `<section class="pdx-bill-packed" data-pdx-bill-packed><h2>${head}</h2><ul>${rows}</ul></section>`;
 }
 
+// "All bills that touch this topic": one row per issue this bill is stored on,
+// linking to that issue page's complete bill list, with a count from the same
+// snapshot and up to three other bill titles. Folded when the bill touches many
+// issues, so an omnibus page stays short on a phone. No score, no direction.
+function billTopicBillsBlock(d: BillDoc): string {
+  const rows = topicBillsForDoc(d, 3);
+  if (!rows.length) return "";
+  const items = rows.map((r) => {
+    const href = `/i/${attr(encodeURIComponent(r.key))}#pdx-issue-bills`;
+    const label = `All bills on ${r.issue} (${r.count}) →`;
+    const more = r.others.length
+      ? `<ul class="pdx-bill-topics-more">` + r.others.map((h) =>
+          `<li><a href="${attr(billDocPath(h))}">${text(h.number)}${h.title ? " — " + text(squeeze(h.title, 72)) : ""}</a></li>`
+        ).join("") + `</ul>`
+      : "";
+    return `<li data-pdx-bill-topic="${attr(r.key)}"><a class="pdx-bill-topics-all" href="${href}">${text(label)}</a>${more}</li>`;
+  }).join("");
+  const head = rows.length === 1
+    ? "All bills that touch this topic"
+    : `All bills that touch this topic <span class="pdx-bill-topics-n">${rows.length} topics</span>`;
+  const inner = `<h2>${head}</h2><ul>${items}</ul>`;
+  return rows.length > 6
+    ? `<section class="pdx-bill-topics" data-pdx-bill-topics><details><summary><h2>${head}</h2></summary><ul>${items}</ul></details></section>`
+    : `<section class="pdx-bill-topics" data-pdx-bill-topics>${inner}</section>`;
+}
+
 // ── Who wrote it, and what happened to it ───────────────────────────────────
 // Four blocks out of the official record (db/bill-record.json, read through
 // gen-bill-docs.mjs), and nothing the record does not say:
@@ -682,6 +710,7 @@ function billDocBlock(d: BillDoc, forPath: string): string {
     billHistoryBlock(d) +
     billAlsoLine(d) +
     billPackedBlock(d) +
+    billTopicBillsBlock(d) +
     issues +
     billProvisionsBlock(d) +
     billLedgerBlock(d) +

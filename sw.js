@@ -12869,7 +12869,16 @@
 //   the bill's text hit. The data is db/bill-docs.json (not precached), cut from
 //   GovInfo's official bill text. No count, no score, no direction.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v641';
+// v642 - ALL BILLS THAT TOUCH THIS TOPIC, ON A BILL PAGE. The precached /bill.html
+//   gains the styles for a block under "Also touches" (and "What's packed in" on
+//   an omnibus): one row per issue the bill is stored on, "All bills on <Topic>
+//   (N) →", linking to /i/<key>#pdx-issue-bills, with a count from
+//   db/bill-docs.json (not precached) and up to three other bill titles. Folded
+//   when the bill touches many issues, so an omnibus stays short at phone width.
+//   The issue file itself lists every bill page tagged with that key, including
+//   mandate bills the formal measure list does not carry. No score, no direction.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v642';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

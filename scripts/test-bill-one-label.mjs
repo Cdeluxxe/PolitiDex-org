@@ -203,7 +203,12 @@ const RECORD = [
   /<section class="pdx-bill-history"[^>]*>[\s\S]*?<\/section>/,
 ];
 ok(RECORD.every((re) => re.test(SEAM)), "the seam carries the official-record blocks");
-const BASE = RECORD.reduce((h, re) => h.replace(re, ""), SEAM.replace(ALSO, ""));
+// The "All bills that touch this topic" list (v642) is another addition: one row
+// per Also-touches issue, a count, and a link to that issue's bill list. Held by
+// scripts/test-bill-topic-bills.mjs; taken out here so the pinned copy still holds.
+const TOPICS = (SEAM.match(/<section class="pdx-bill-topics" data-pdx-bill-topics>[\s\S]*?<\/section>/) || [""])[0];
+ok(!!TOPICS, "the seam carries the All bills that touch this topic list");
+const BASE = RECORD.reduce((h, re) => h.replace(re, ""), SEAM.replace(ALSO, "").replace(TOPICS, ""));
 eq(createHash("sha256").update(BASE, "utf8").digest("hex"), SEAM_SHA256, "H.J.Res. 131's seam is byte-identical");
 {
   const tags = [...ALSO.matchAll(/<a class="pdx-bill-tag" href="\/i\/([A-Za-z0-9_]+)" data-pdx-bill-tag="([A-Za-z0-9_]+)">([^<]*)<\/a>/g)];
