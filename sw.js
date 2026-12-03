@@ -12827,10 +12827,6 @@
 //   NOTE: v634 is reserved for the talk-hub branch, so this one takes v635; if another
 //   branch lands first, take the next free number.
 //   MIGRATION COST: none.
-// v634 - TALK HUB (in flight on talk-hub). Reserved so this branch does not
-//   collide with it.
-// v635 - ROSTER MISSING STATES (in flight on roster-missing-states). Reserved
-//   so this branch does not collide with it.
 // v636 - WHAT'S CHANGED VOTE CARDS. The precached '/' (index.html) stacks the
 //   digest kicker above the title so the date no longer runs into the name,
 //   paints the roster's full name (and chamber) on a recorded vote, and drops
