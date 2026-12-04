@@ -91,12 +91,12 @@ ok(stp.texts.some((t) => /income|tax/i.test(t)) && stp.ops.some((o) => o.op === 
 const stItems = [{ kind: "vote", chamber: "senate", rollNumber: 372, congress: 119, session: 1, position: "yea", number: "H.R. 1", title: "H.R. 1 — One Big Beautiful Bill Act (reconciliation, title II of H. Con. Res. 14)", action: "On Passage of the Bill", result: "passed", date: "2025-07-01T00:00:00.000Z", source: { url: "https://www.senate.gov/x" } },
   { kind: "vote", chamber: "senate", rollNumber: 354, congress: 119, session: 1, position: "nay", number: "H.R. 1" }];
 const widParts = [
-  { label: "Permanent", span: "From 2025 → no end date", text: "The individual income tax rates from the 2017 tax law (from 2026) and the higher standard deduction (from 2025).", start: 2025 },
-  { label: "Temporary", span: "2025 → 2028", text: "New deductions for tip income, overtime pay, car-loan interest, and taxpayers age 65 or older.", start: 2025, end: 2028 }
+  { label: "Permanent", span: "From 2025 → no end date", text: "The 2017 tax law's rates stay in place: 12% instead of 15% on a middle slice of income, and 37% instead of 39.6% at the top. A married couple can take $31,500 off their taxable income before tax is figured (IRS, 2025).", start: 2025 },
+  { label: "Temporary", span: "2025 → 2028", text: "Through 2028, new deductions cover qualified tip income, overtime pay, some car-loan interest, and people age 65 or older. Example: a worker can take up to $25,000 of qualified tips off taxable income (IRS).", start: 2025, end: 2028 }
 ];
 const stData = { topic: "H.R. 1: Extending the 2017 Tax Law", issueKey: "lower_taxes", issueStance: "support", text: "As Majority Whip, counted and secured votes for the One Big Beautiful Bill Act.",
   evidence: "Recorded a Yea vote on H.R. 1, Senate Roll Call Vote 372, July 1, 2025.", source: { label: "U.S. Senate", url: "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00372.htm" }, evidenceType: "vote",
-  whatItDoes: { text: "Makes permanent the individual income tax rates the 2017 tax law set through 2025 (from 2026) and the higher standard deduction (from 2025). The new deductions for tip income, overtime pay, car-loan interest and taxpayers age 65 or older apply from 2025 through 2028.",
+  whatItDoes: { text: "Keeps the 2017 tax law's rates in place (12% instead of 15% on a middle slice of income, and 37% instead of 39.6% at the top) and the higher standard deduction. A married couple can take $31,500 off their taxable income before tax is figured (IRS, 2025). Through 2028, new deductions cover qualified tip income, overtime pay, some car-loan interest, and people age 65 or older.",
     parts: widParts,
     source: { label: "Congressional Research Service, Tax Provisions in P.L. 119-21 (R48611)", url: "https://www.congress.gov/crs-product/R48611", date: "2025-07-29", cite: "Congressional Research Service, R48611, Jul 29, 2025" } } };
 const lv = R.findLinkedVote(stData, stItems);
