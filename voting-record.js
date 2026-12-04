@@ -2786,12 +2786,49 @@
     var on = recs.filter(function (it) {
       return it && it.issues && it.issues.some(function (m) { return m.issueKey === issueKey; });
     });
-    if (!on.length) return null;
+    // No votes of its own and no declared parent: nothing to read, as before.
+    if (!on.length && !parentKeyOf(issueKey)) return null;
     var cmp = window.CMP_DATA && window.CMP_DATA[pid];
     var pm = (window._polPositionMap && cmp) ? (window._polPositionMap(pid, cmp) || {}) : {};
     var stance = pm[issueKey] ? pm[issueKey].stance : null;
+    // No votes of its own: a specific key may borrow its declared parent's votes.
+    // See PARENT-ONLY FALLBACK below. Only when there is a stance to test.
+    if (!on.length && stance) on = parentRecords(recs, issueKey);
+    if (!on.length) return null;
     return window._issueRecordSummary(issueKey, stance, on);
   };
+
+  // ── PARENT-ONLY FALLBACK ────────────────────────────────────────────────────
+  // A specific issue key (say `great_salt_lake`) can name ONE parent key in
+  // ISSUE_MAP (`parent: 'water'`). A stance on the specific key is tested against
+  // its own votes first. Only when it has NO votes of its own does it test against
+  // votes filed under that one parent key — never the parent's parent, never the
+  // other keys in the same core family, and never on top of its own votes.
+  // Each borrowed vote keeps its own "what a yes means" tag; only the key it is
+  // read under changes. A key with no `parent` behaves exactly as before.
+  function parentKeyOf(issueKey) {
+    try {
+      var M = window.ISSUE_MAP;
+      var e = M && issueKey ? M[issueKey] : null;
+      var par = (e && typeof e.parent === 'string') ? e.parent : '';
+      return (par && par !== issueKey && M[par]) ? par : '';
+    } catch (e2) { return ''; }
+  }
+  function parentRecords(recs, issueKey) {
+    var par = parentKeyOf(issueKey);
+    if (!par) return [];
+    var out = [];
+    (recs || []).forEach(function (it) {
+      if (!it || !it.issues) return;
+      var ms = it.issues.filter(function (m) { return m && m.issueKey === par; });
+      if (!ms.length) return;
+      out.push(Object.assign({}, it, {
+        issues: ms.map(function (m) { return Object.assign({}, m, { issueKey: issueKey, viaParent: par }); })
+      }));
+    });
+    return out;
+  }
+  window._pdxIssueParentOf = parentKeyOf;
 
   // The RAW records behind a (member, issue) summary, newest first. Same filter and
   // same warm cache as _pdxRecordIssueSummary above — this simply hands back the
@@ -2809,6 +2846,13 @@
     var on = recs.filter(function (it) {
       return it && it.issues && it.issues.some(function (m) { return m && m.issueKey === issueKey; });
     });
+    // Same parent-only fallback as the summary above, so a verdict borrowed from
+    // the parent key can still name the votes it rests on.
+    if (!on.length && parentKeyOf(issueKey)) {
+      var cmp = window.CMP_DATA && window.CMP_DATA[pid];
+      var pm = (window._polPositionMap && cmp) ? (window._polPositionMap(pid, cmp) || {}) : {};
+      if (pm[issueKey] && pm[issueKey].stance) on = parentRecords(recs, issueKey);
+    }
     // Newest first, so the proof line quotes the most recent vote on the issue.
     // Undated records sort last rather than being dropped.
     return on.slice().sort(function (a, b) {

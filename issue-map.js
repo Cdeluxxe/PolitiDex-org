@@ -609,7 +609,7 @@
       // Climate, Energy & Land family. Existing stance cards and evidence stay on
       // `water` until they are re-filed; `great salt lake` remains in water's
       // keywords so current routing is unchanged.
-      great_salt_lake:    { label: '🏞️ Great Salt Lake', chip: 'Keep the Great Salt Lake from drying up — water for the lake, dust and wildlife protection', cat: 'enviro', stanceKeys: [], keywords: ['great salt lake','gsl'] },
+      great_salt_lake:    { label: '🏞️ Great Salt Lake', chip: 'Keep the Great Salt Lake from drying up — water for the lake, dust and wildlife protection', cat: 'enviro', parent: 'water', stanceKeys: [], keywords: ['great salt lake','gsl'] },
       water_storage:      { label: '🚰 Water Storage & Infrastructure', chip: 'Build reservoirs, pipelines and recycling to secure future water supply', cat: 'enviro', stanceKeys: [], keywords: ['water','water storage','reservoir','dam','pipeline','infrastructure','water supply','recycling','water reuse','aquifer','lake powell pipeline','drought','colorado river'] },
       enviro_balance:     { label: '⚖️ Practical Stewardship', chip: 'Protect clean air and water while keeping responsible jobs in farming and energy', cat: 'enviro', stanceKeys: [], keywords: ['conservation','environment','stewardship','clean air','clean water','recreation','balance','wildlife','land','responsible'] },
       // SCOPE (climate_action): programmes, subsidies and rules that cut emissions —
