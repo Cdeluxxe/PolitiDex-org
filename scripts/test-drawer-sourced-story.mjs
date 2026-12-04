@@ -137,8 +137,9 @@ for (const [vocab, pages] of [["alignment-tool.js", "homepage, ballot"], ["issue
       // The sentence is the register's line, word for word.
       const chip = win.ISSUE_MAP[r.key] && win.ISSUE_MAP[r.key].chip;
       if (chip) {
-        const m = /<p class="pdxgap-sum" data-pdxgap-sec="sentence">([^<]*)<\/p>/.exec(h);
+        const m = /<(?:p|a)\b[^>]*data-pdxgap-sec="sentence"[^>]*>([^<]*)<\/(?:p|a)>/.exec(h);
         eq(m && text(m[1]), text(chip.replace(/&/g, "&amp;")), `${tag}: the issue sentence is not the register's line`);
+        ok(m && /\bpdxgap-sumchip\b/.test(m[0]), `${tag}: the issue sentence is not a topic chip`);
       } else ok(h.indexOf(M.sentence) < 0, `${tag}: a sentence printed for a key with no register line`);
       // Signal only with a stance.
       ok(!!s === (h.indexOf(M.signal) >= 0), `${tag}: the stance signal does not follow the stance store`);
@@ -324,6 +325,34 @@ for (const [page, vocab] of [["index.html", "alignment-tool.js"], ["person.html"
   ok(/v542 - [\s\S]*?MIGRATION COST: none/.test(sw), "the shell's v542 note is missing or does not say no migration");
   ok(Number((sw.match(/const CACHE_VERSION = 'v(\d+)'/) || [])[1]) >= 542, "the shell did not move for the Stated: chip");
   ok(!sw.includes("  '/consistency.js',\n"), "consistency.js is runtime-cached, not on the v622 gateway-only precache");
+}
+
+
+// ── 1c · the issue sentence is a coloured door to the issue file ───────────
+// Under the person, the register line is a topic chip in the issue's family
+// colour. When PDXIssueFamily can build the address it is an <a href="/i/<key>">
+// (with the pid so the file can offer a way back). Text stays escaped. Without
+// the family table the chip still paints, but stays an inert <p>.
+{
+  const win = boot({ vocab: "issue-map.js" });
+  vm.runInContext(R("pdx-issue-family.js"), win, { filename: "pdx-issue-family.js" });
+  const h = win.PDXConsistency.gapViewHtml("cox", "water") || "";
+  const m = /<(?:p|a)\b[^>]*data-pdxgap-sec="sentence"[^>]*>([^<]*)<\/(?:p|a)>/.exec(h);
+  ok(!!m, "water drawer: the issue sentence is present");
+  eq(m && text(m[1]), "Conserve water and protect rivers and lakes", "water drawer: the chip text is the register line");
+  ok(m && m[0].startsWith("<a "), "water drawer: the sentence is a link when the family table is present");
+  ok(m && /href="\/i\/water/.test(m[0]), "water drawer: the sentence links to the /i/water issue page");
+  ok(m && /\bpdxc-ic\b/.test(m[0]) && /--pdx-ic:/.test(m[0]), "water drawer: the chip carries the issue family colour");
+  ok(/class="pdxgap-brand"/.test(h) && /politidex-wordmark-360\.png/.test(h),
+    "water drawer: the wordmark opens the header, top left");
+  ok(h.indexOf("pdxgap-brand") < h.indexOf("pdxgap-id"), "water drawer: the wordmark precedes the identity strip");
+  // Fail-closed: no family table, still a coloured chip, not a guessed href.
+  const bare = boot({ vocab: "issue-map.js" });
+  const h2 = bare.PDXConsistency.gapViewHtml("cox", "water") || "";
+  const m2 = /<(?:p|a)\b[^>]*data-pdxgap-sec="sentence"[^>]*>/.exec(h2);
+  ok(m2 && m2[0].startsWith("<p "), "water drawer: without the family table the sentence stays an inert <p>");
+  ok(m2 && /\bpdxc-ic\b/.test(m2[0]), "water drawer: the chip still carries the issue colour when unlinked");
+  ok(!/href="\/i\//.test(m2[0]), "water drawer: no guessed issue href when the family table is absent");
 }
 
 if (failures.length) {

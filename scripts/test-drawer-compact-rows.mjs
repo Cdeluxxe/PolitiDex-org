@@ -274,6 +274,10 @@ if (HEAD_SRC && HEAD_SRC !== SRC) {
   // The 🧾 Quick proof block under the Formal record head (v598) is new; set aside.
   const noQp = (s) => String(s || "").replace(/<section class="pdxgap-qp"[\s\S]*?<\/section><!--\/pdxgap-qp-->/g, "");
   const norm = (s) => noQp(s)
+    // Header polish: wordmark at the top left, and the register line under the
+    // person is a topic chip (and a link when the family table is present).
+    .replace(/<a\b[^>]*class="pdxgap-brand"[\s\S]*?<\/a>/g, "")
+    .replace(/<(?:p|a)\b[^>]*data-pdxgap-sec="sentence"[^>]*>[\s\S]*?<\/(?:p|a)>/g, "")
     .replace(NOTE_RE, "")
     .replace(/: what it did, full title, the bill/g, ": full title, the bill")
     // The coding block is now labelled as technical detail (v595); set aside.

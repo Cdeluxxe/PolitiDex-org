@@ -2056,7 +2056,7 @@
       '.pdxgap-back.pdxgap-arrive{align-items:stretch;}' +
       '.pdxgap-arrive .pdxgap-sheet{min-height:100%;max-height:100%;border-radius:0;padding-bottom:2rem;}' +
       '@media (min-width:560px){.pdxgap-back.pdxgap-arrive{align-items:center;}.pdxgap-arrive .pdxgap-sheet{min-height:0;max-height:92vh;border-radius:1rem;padding-bottom:1.4rem;}}' +
-      '.pdxgap-x{position:absolute;top:0.45rem;right:0.5rem;width:1.85rem;height:1.85rem;border-radius:50%;border:1px solid rgba(255,255,255,0.15);background:rgba(10,15,30,0.6);color:#c6d4ec;font-size:1.15rem;line-height:1;cursor:pointer;z-index:2;}' +
+      '.pdxgap-sheet button.pdxgap-x{position:absolute;top:0.45rem;right:0.5rem;width:1.85rem;height:1.85rem;min-width:1.85rem;min-height:1.85rem;border-radius:50%;border:1px solid rgba(255,255,255,0.15);background:rgba(10,15,30,0.6);color:#c6d4ec;font-size:1.15rem;line-height:1;cursor:pointer;z-index:2;overflow:visible;}' +
       '.pdxgap-x:hover{background:rgba(10,15,30,0.9);}' +
       '.pdxgap-eyebrow{font-weight:700;font-size:0.62rem;letter-spacing:0.06em;text-transform:uppercase;color:#7e93b3;}' +
       // ── Header identity strip ───────────────────────────────────────────────
@@ -2064,28 +2064,30 @@
       // very top — a 3.1rem face, an eyebrow, the name at 1.02rem and a sub-line —
       // which on a 360px phone pushed the issue title and the verdict chip off the
       // first screen on the one surface whose whole job is to answer "what did the
-      // record say about this issue". Same facts, one row, far less height. The
-      // photo still comes from _getPhotoUrl (the app's single headshot source) and
-      // still degrades to party-tinted initials, never to a broken image frame.
-      '.pdxgap-id{display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem;}' +
-      // The PolitiDex mark closes the identity row — the same compact tile the
-      // person letterhead and the shell bars carry. Drawn by the stylesheet, so
-      // the drawer's markup (and every byte the ledger suites compare) is as it was.
-      '.pdxgap-id::after{content:"";flex:none;order:99;margin-left:auto;width:1.25rem;height:1.25rem;border-radius:0.3rem;background:url("/assets/pdx-mark-192.png") center/cover no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,0.12);}' +
-      '.pdxgap-id:has(.pdxgap-eyebrow)::after{margin-left:0.4rem;}' +
-      '.pdxgap-face{flex:none;position:relative;width:1.85rem;height:1.85rem;border-radius:0.45rem;overflow:hidden;background:#0a0f1e;border:1px solid var(--c,#8fa5c4);box-shadow:0 0 0 1px rgba(0,0,0,0.4);}' +
+      // record say about this issue". Same facts, one row. The face is large
+      // enough to read on a 470px phone; the name stacks above the office so a
+      // long name wraps instead of colliding with the lane cue. The photo still
+      // comes from _getPhotoUrl and still degrades to party-tinted initials.
+      // The PolitiDex wordmark no longer closes this row: it sits at the top
+      // left of the sheet (see .pdxgap-brand), the same asset the person-file
+      // header uses in #modal-icon.
+      '.pdxgap-brand{display:block;width:fit-content;line-height:0;margin:0 4.3rem 0.35rem 0;text-decoration:none;background:transparent;border:0;padding:0;}' +
+      '.pdxgap-brand img{display:block;width:3.5rem;max-width:3.5rem;height:auto;}' +
+      '.pdxgap-brand:hover,.pdxgap-brand:focus-visible{opacity:0.92;outline:2px solid rgba(127,180,255,0.7);outline-offset:2px;border-radius:0.2rem;}' +
+      '.pdxgap-id{display:flex;align-items:center;gap:0.65rem;margin-top:0.5rem;}' +
+      '.pdxgap-face{flex:none;position:relative;width:3.5rem;height:3.5rem;border-radius:0.6rem;overflow:hidden;background:#0a0f1e;border:1px solid var(--c,#8fa5c4);box-shadow:0 0 0 1px rgba(0,0,0,0.4);}' +
       '.pdxgap-face img{width:100%;height:100%;object-fit:cover;display:block;}' +
-      '.pdxgap-face-ph::after{content:attr(data-fb);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue",sans-serif;font-size:0.72rem;letter-spacing:0.02em;color:var(--c,#8fa5c4);background:linear-gradient(135deg,rgba(255,255,255,0.06),rgba(0,0,0,0.25));}' +
-      '.pdxgap-idmain{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0.2rem 0.45rem;}' +
+      '.pdxgap-face-ph::after{content:attr(data-fb);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue",sans-serif;font-size:1.15rem;letter-spacing:0.02em;color:var(--c,#8fa5c4);background:linear-gradient(135deg,rgba(255,255,255,0.06),rgba(0,0,0,0.25));}' +
+      '.pdxgap-idmain{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;gap:0.12rem;}' +
       // The member's name. Wraps rather than truncates — a clipped name on a page
       // that has to identify someone is worse than a second line — but it is no
       // longer the largest thing in the header; the issue title is.
-      '.pdxgap-who{font-weight:700;font-size:0.84rem;color:#e8eefc;line-height:1.2;}' +
+      '.pdxgap-who{font-weight:700;font-size:0.92rem;color:#e8eefc;line-height:1.2;overflow-wrap:anywhere;}' +
       '.pdxgap-who-sub{display:flex;flex-wrap:wrap;align-items:center;gap:0.3rem;font-weight:600;font-size:0.66rem;color:#8fa5c4;line-height:1.3;margin-top:0;}' +
       // The lane cue, pushed to the end of the strip. It is chrome that names which
       // record is speaking, so it reads last rather than first.
-      '.pdxgap-id .pdxgap-eyebrow{margin-left:auto;flex:none;font-size:0.58rem;text-align:right;}' +
-      '@media (max-width:420px){.pdxgap-id .pdxgap-eyebrow{display:none;}.pdxgap-id:has(.pdxgap-eyebrow)::after{margin-left:auto;}}' +
+      '.pdxgap-id .pdxgap-eyebrow{margin-left:auto;flex:none;font-size:0.58rem;text-align:right;max-width:7.5rem;}' +
+      '@media (max-width:420px){.pdxgap-id .pdxgap-eyebrow{display:none;}}' +
       '.pdxgap-party{font-weight:700;font-size:0.62rem;letter-spacing:0.04em;padding:0.05rem 0.34rem;border-radius:999px;color:var(--c,#8fa5c4);border:1px solid var(--c,#8fa5c4);background:rgba(10,15,30,0.5);}' +
       // The issue leads the sheet, so it starts at the top of the header with no
       // margin above it — the tight sheet padding is the only gap.
@@ -2104,7 +2106,7 @@
       // replaced, with the underline a reader needs to know it goes somewhere.
       'a.pdxgap-title{text-decoration:none;color:#e8eefc;border-bottom:1px solid rgba(232,238,252,0.3);}' +
       'a.pdxgap-title:hover,a.pdxgap-title:focus-visible{border-bottom-color:#e8eefc;}' +
-      '@media (max-width:380px){.pdxgap-title{font-size:1.3rem;}.pdxgap-face{width:1.65rem;height:1.65rem;}}' +
+      '@media (max-width:380px){.pdxgap-title{font-size:1.3rem;}.pdxgap-face{width:3.1rem;height:3.1rem;}}' +
       '.pdxgap-meta{display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;}' +
       // The verdict, sized so it is the thing the eye lands on. Same colour and
       // wording as the chip everywhere else; only the scale changes.
@@ -2157,6 +2159,12 @@
       '.pdxgap-sec-h{font-size:0.66rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#7e93b3;margin:0.75rem 0 0.3rem;}' +
       '.pdxgap-sec-k{font-size:0.62rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#7e93b3;margin-right:0.2rem;}' +
       '.pdxgap-sum{margin:0.45rem 0 0;font-size:0.86rem;line-height:1.45;color:#dbe5f5;}' +
+      // The register line, painted as a topic chip in the issue's family colour
+      // and (when the issue file exists) a door to /i/<key>. Long chip sentences
+      // wrap inside the chip rather than overflowing a 470px sheet.
+      '.pdxgap-sum.pdxgap-sumchip{display:inline-block;box-sizing:border-box;max-width:100%;padding:0.28rem 0.7rem;font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.35;color:var(--pdx-ic-ink,#dbe5f5);text-decoration:none;border:1px solid var(--pdx-ic-soft,rgba(159,180,212,0.28));border-left:3px solid var(--pdx-ic,rgba(159,180,212,0.5));border-radius:10px;background:var(--pdx-ic-wash,rgba(10,15,30,0.45));overflow-wrap:anywhere;}' +
+      'a.pdxgap-sumchip:hover,a.pdxgap-sumchip:focus-visible{color:var(--pdx-ic-ink,#e8eefc);border-color:var(--pdx-ic,rgba(159,180,212,0.55));outline:2px solid var(--pdx-ic,#7fb4ff);outline-offset:2px;text-decoration:underline;text-underline-offset:0.15em;}' +
+
       '.pdxgap-sig{margin-top:0.6rem;font-size:0.8rem;line-height:1.45;color:#c9d6ea;}' +
       '.pdxgap-sig-side{color:#e8eefc;}' +
       '.pdxgap-sig-w{color:#9fb4d4;}' +
@@ -20789,9 +20797,29 @@
       return t;
     } catch (e2) { return ''; }
   }
-  function _gapIssueLineHtml(issueKey) {
+  // The site wordmark opens the sheet, top left, the same asset #modal-icon
+  // uses on the person file. It is a link home. The close button (and the
+  // share icon) stay in the top-right corner, so the brand carries a right
+  // margin that clears them.
+  function _gapBrandHtml() {
+    return '<a href="/" class="pdxgap-brand" aria-label="PolitiDex home" title="PolitiDex \u2014 Bound by Truth">' +
+      '<img src="/assets/politidex-wordmark-360.png" alt="PolitiDex" width="360" height="197" decoding="async" />' +
+    '</a>';
+  }
+  function _gapIssueLineHtml(issueKey, pid) {
     var t = _gapIssueLineText(issueKey);
-    return t ? '<p class="pdxgap-sum" data-pdxgap-sec="sentence">' + esc(t) + '</p>' : '';
+    if (!t) return '';
+    var href = _issueFileHref(issueKey, pid);
+    var skin = _icSkin(issueKey);
+    var cls = 'pdxgap-sum pdxgap-sumchip' + (skin.cls || '');
+    var style = skin.on ? ' style="' + skin.style + '"' : '';
+    var body = esc(t);
+    if (href) {
+      return '<a class="' + cls + '" href="' + escAttr(href) + '"' + style +
+        ' data-pdxgap-sec="sentence" data-pdxgap-file="' + escAttr(issueKey) + '"' +
+        ' title="' + escAttr('Open the issue page for ' + t) + '">' + body + '</a>';
+    }
+    return '<p class="' + cls + '" data-pdxgap-sec="sentence"' + style + '>' + body + '</p>';
   }
   // THE STANCE SIGNAL — what kind of stance the header's position is: a curated
   // card or a pipeline read, and how strong. The same entry the header prints
@@ -21325,6 +21353,7 @@
     var _metaHtml = (stance || '') + (_noSide ? _toRec + _verdictHtml : _verdictHtml + _toRec);
     var head =
       '<div class="pdxgap-h pdxgap-h2">' +
+        _gapBrandHtml() +
         '<div class="pdxgap-hrow" data-pdxgap-sec="header">' +
           _issueTitleHtml(issueKey, lbl, _titleAttr, pid) +
           '<div class="pdxgap-meta pdxgap-hmeta"' + (_noSide ? ' data-pdxgap-noside="1"' : '') + '>' + _metaHtml + '</div>' +
@@ -21540,7 +21569,7 @@
     var _st = statedStance(pid, issueKey);
     return head +
       // THE ISSUE IN ONE SENTENCE — the register's own line for this key.
-      _gapIssueLineHtml(issueKey) +
+      _gapIssueLineHtml(issueKey, pid) +
       // POSITION AND CONNECTIONS. The stance signal, then RELATED ISSUES
       // (related-issues.js): every issue the map relates to this one, with a
       // stated line and / or a record line for each, then WHERE THIS CONFLICTS.
