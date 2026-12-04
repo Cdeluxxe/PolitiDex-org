@@ -22,6 +22,10 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const R = (f) => readFileSync(join(ROOT, f), "utf8");
 
+// One shared address: legal-contact.js is the source of truth. Change it there
+// when the mailbox moves; this suite fails if the pages drift.
+const EMAIL = (R("legal-contact.js").match(/window\.PDX_LEGAL_EMAIL\s*=\s*["']([^"']+)["']/) || [])[1] || "";
+
 let passed = 0;
 const failures = [];
 const ok = (c, m) => { if (c) passed++; else failures.push(m); };
@@ -40,6 +44,12 @@ const AI_BOTS = [
   "Webzio-Extended",
 ];
 
+section("one shared contact address");
+{
+  ok(EMAIL, "legal-contact.js does not declare window.PDX_LEGAL_EMAIL");
+  ok(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(EMAIL), `legal-contact.js email looks wrong: "${EMAIL}"`);
+}
+
 section("terms and privacy are public documents");
 {
   for (const [file, slug, heading] of [
@@ -56,7 +66,12 @@ section("terms and privacy are public documents");
     ok(new RegExp(`<h1[^>]*>[\\s\\S]*${heading}`).test(html), `${file} has no ${heading} heading`);
     const text = strip(html);
     ok(!BANNED.test(text), `${file} contains banned wording`);
-    ok(/\[contact email\]/.test(html), `${file} invented a contact address instead of the placeholder`);
+    ok(!/\[contact email\]/.test(html), `${file} still has the contact-email placeholder`);
+    ok(html.includes('src="/legal-contact.js"'), `${file} does not load legal-contact.js`);
+    const mailtos = [...html.matchAll(/href="mailto:([^"]+)"/g)].map((m) => m[1]);
+    ok(mailtos.length > 0, `${file} has no mailto contact link`);
+    ok(mailtos.every((e) => e === EMAIL), `${file} mailto does not match the shared contact address`);
+    ok(html.includes(">" + EMAIL + "<"), `${file} does not show the shared contact address`);
   }
 
   const terms = strip(R("terms.html"));
