@@ -12975,7 +12975,17 @@
 //   promotion change. v651 and v652 are reserved for in-flight bill/issue
 //   branches; if another branch lands first, take the next free number.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v653';
+// v655 - THE LIBRARY OPENS ON THE BILLS, AND A TOPIC SORTS THEM BY DIRECTION.
+//   The precached-at-runtime /digital-library.js: on /library the Legislation
+//   tab is first and is the default room (?mode=library still opens the
+//   archive). A "Bills by topic" picker lists issue-register keys that bill pages
+//   touch; a picked topic shows its bills grouped Supports / Opposes / Mixed from
+//   the curated r[6] reading in bill-search-index.js, with a plain "Not yet rated"
+//   group, tinted like the /i/ page's cards. Cards open /b/, the topic opens /i/.
+//   Display only: no score, mapping, locker or promotion change. Built on #1368
+//   (v653); v654 is #1369. If another lands first, take the next free number.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v655';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

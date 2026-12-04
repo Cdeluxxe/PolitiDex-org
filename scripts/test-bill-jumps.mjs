@@ -412,7 +412,9 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
 // the archive fails here rather than on a phone.
 {
   const render = DLIB.slice(DLIB.indexOf("\n  function render() {"), DLIB.indexOf("\n  function boot("));
-  ok(/_state\.mode === 'legislation'\) loadBills\(\);/.test(render),
+  // setMode('legislation') runs loadBills() too, and also paints the Legislation
+  // chrome, which render() needs now that Legislation is the default on /library.
+  ok(/_state\.mode === 'legislation'\) (?:loadBills\(\)|setMode\('legislation'\));/.test(render),
     "render() no longer branches on the selected mode. It is re-run every time a lazy dataset arrives,\n" +
     "    so an unconditional archive repaint there is a bill list that disappears on its own");
   const sStart = DLIB.indexOf("\n  function setMode(");
