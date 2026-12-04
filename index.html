@@ -9125,7 +9125,7 @@ window.PDXLazy = (function () {
        the line above, because `defer` runs in document order) and CMP_DATA
        lazily at call time, so every consumer is guarded.
        See FINANCE_INTEGRITY.md and scripts/test-finance-lane.mjs. -->
-  <script defer src="/ftm-data.js"></script>
+  <script type="text/plain" data-pdx-lazy="money" src="/ftm-data.js"></script>
   <!-- 💰 The personal-disclosure read: PDXFinance.filing(pid) / .wealth(pid),
        the two helpers behind the letterhead's TWO money chips. Loaded between
        the filings index and the lane because `defer` runs in document order and
@@ -9134,8 +9134,60 @@ window.PDXLazy = (function () {
        in its stated empty state on every profile rather than absent. It does no
        arithmetic on a disclosed range and nothing in it can add the two chips
        together. See FINANCE_INTEGRITY.md and scripts/test-money-two-chips.mjs. -->
-  <script defer src="/pdx-finance.js"></script>
-  <script defer src="/finance-lane.js"></script><script defer src="/pdx-aipac.js"></script>
+  <script type="text/plain" data-pdx-lazy="money" src="/pdx-finance.js"></script>
+  <script type="text/plain" data-pdx-lazy="money" src="/finance-lane.js"></script><script type="text/plain" data-pdx-lazy="money" src="/pdx-aipac.js"></script>
+  <!-- THE MONEY FILES ARE NOT LOADED UP FRONT ON THE FRONT PAGE. The four tags
+       above and the contracts tag below are type="text/plain": the browser does
+       not fetch them, and scripts/build-assets.mjs still fingerprints them, so
+       this loader reads each tag's src and injects the real script (in order)
+       only when a surface on this page needs it. A person file is not one of
+       them: openModal navigates to /p/<pid>, and person.html loads the lane
+       eagerly as before. What does need it here:
+         · the compare overlay's "Money & Funding" rows (#compare-float-btn)
+         · the Federal Spending Tracker menu items (window.PDXContracts)
+       Each is intercepted once in the capture phase, the files are loaded, and
+       the same click is replayed, so its own handler runs with the globals
+       present. PDXMoneyLazy.money() / .contracts() return a promise for any
+       other caller; 'pdx:money-ready' fires when the lane is attached. -->
+  <script>
+  (function () {
+    var done = {};
+    function load(group) {
+      if (done[group]) return done[group];
+      var tags = Array.prototype.slice.call(document.querySelectorAll('script[data-pdx-lazy="' + group + '"]'));
+      done[group] = Promise.all(tags.map(function (t) {
+        return new Promise(function (res) {
+          var s = document.createElement('script');
+          s.src = t.getAttribute('src');
+          s.async = false; // keep document order: ftm-data → pdx-finance → finance-lane → pdx-aipac
+          s.onload = s.onerror = function () { res(); };
+          document.head.appendChild(s);
+        });
+      })).then(function () {
+        try { document.dispatchEvent(new CustomEvent('pdx:' + group + '-ready')); } catch (e) {}
+      });
+      return done[group];
+    }
+    window.PDXMoneyLazy = {
+      money: function () { return load('money'); },
+      contracts: function () { return load('contracts'); }
+    };
+    function replay(group, el, ev) {
+      if (done[group + ':settled']) return;
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      load(group).then(function () { done[group + ':settled'] = true; try { el.click(); } catch (e) {} });
+    }
+    document.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target : null;
+      if (!t) return;
+      var c = t.closest('a[onclick*="PDXContracts"],button[onclick*="PDXContracts"]');
+      if (c && !window.PDXContracts) return replay('contracts', c, ev);
+      var b = t.closest('#compare-float-btn');
+      if (b && !t.closest('#cmp-float-clear') && !window.PDXFinanceLane) return replay('money', b, ev);
+    }, true);
+  })();
+  </script>
   <!-- The canonical person file — the one funnel every "open this politician"
        path routes through, and the owner of the durable /p/<id> address.
        Deferred, which puts it AFTER the sync /profiles-full.js above: that is
@@ -9452,7 +9504,7 @@ window.PDXLazy = (function () {
        State/District" section (window._renderMajorContracts). Loads before the
        Digital Library so its "Federal Spending Tracker" collection + contract
        cards appear on the Library's first render. -->
-  <script defer src="/gov-contracts.js"></script>
+  <script type="text/plain" data-pdx-lazy="contracts" src="/gov-contracts.js"></script>
   <!-- Bills/Legislation client (window.PDXBills) — thin data source over the Voting
        Record browse route, feeding the Digital Library's Legislation tab. Tiny;
        the inline bill index + live list load on demand when that tab opens. -->

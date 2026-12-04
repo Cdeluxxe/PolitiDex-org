@@ -185,7 +185,7 @@ const L = laneBox().PDXFinanceLane;
   has(FTM_SRC, "function _financeSignal(p) {", "the accessor is still there for its callers");
   has(FTM_SRC, "return L.compose(p, { asOf: FTM_AS_OF });",
     "…and it delegates to the single composition read");
-  has(INDEX, '<script defer src="/finance-lane.js"></script>', "the lane is shipped");
+  has(INDEX, '<script type="text/plain" data-pdx-lazy="money" src="/finance-lane.js"></script>', "the lane is shipped (lazily, on the front page)");
 
   // No user-visible string anywhere still grades anyone. Comments are exempt on
   // purpose — they are how the retirement stays explained — so this strips them.
@@ -506,7 +506,7 @@ const L = laneBox().PDXFinanceLane;
     const src = R(doc);
     ok(!SEAM.test(src),
       `${doc} carries not one filings literal — every figure has exactly one home`);
-    has(src, '<script defer src="/ftm-data.js"></script>',
+    has(src, doc === "index.html" ? '<script type="text/plain" data-pdx-lazy="money" src="/ftm-data.js"></script>' : '<script defer src="/ftm-data.js"></script>',
       `${doc} loads the shared filings module`);
     // ORDER IS THE CONTRACT: both tags are `defer`, deferred scripts run in
     // document order, and the lane reads what the data module attaches. On

@@ -533,10 +533,15 @@ section("4 · the lane moved off the front page, and the front page kept a door"
   // It is finance-lane.js's, computed off /ftm-data.js, and it was never in the
   // sections above. Both script tags stay on the front page for exactly that
   // reason, and the test that would otherwise catch their removal is this one.
-  has(INDEX, '<script defer src="/ftm-data.js"></script>',
-    "chip: index.html stopped loading the filings module — the person-file 💰 chip reads it directly");
-  has(INDEX, '<script defer src="/finance-lane.js"></script>',
-    "chip: index.html stopped loading the finance lane — the 💰 chip is painted by it");
+  // The front page lists both as LAZY tags (type="text/plain", data-pdx-lazy="money"):
+  // a person file opened from it navigates to /p/<pid>, which loads them eagerly,
+  // and the inline PDXMoneyLazy loader injects them, in this order, for the
+  // surfaces on the front page that do read them (the compare overlay).
+  has(INDEX, '<script type="text/plain" data-pdx-lazy="money" src="/ftm-data.js"></script>',
+    "chip: index.html stopped listing the filings module for its money loader");
+  has(INDEX, '<script type="text/plain" data-pdx-lazy="money" src="/finance-lane.js"></script>',
+    "chip: index.html stopped listing the finance lane for its money loader");
+  has(INDEX, "window.PDXMoneyLazy = {", "chip: index.html lost the loader that injects the lazy money tags");
   ok(INDEX.indexOf('src="/ftm-data.js"') < INDEX.indexOf('src="/finance-lane.js"'),
     "chip: index.html loads /ftm-data.js AFTER /finance-lane.js — the lane would read an index that is not there yet");
 
