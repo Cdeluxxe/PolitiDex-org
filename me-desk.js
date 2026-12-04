@@ -1076,6 +1076,76 @@
     '</div>';
   }
 
+  // The issue name is a real <button>: tapping it opens that issue (what it is,
+  // the bills that moved it). Same label span inside, so the text is unchanged.
+  function issueBtn(k) {
+    return '<button type="button" class="me-pchip-btn" data-me-issue="' + esc(k) + '"' +
+      ' aria-label="Open the issue: ' + esc(issueLabel(k)) + '">' +
+      '<span class="me-pchip-l">' + esc(issueLabel(k)) + '</span></button>';
+  }
+  // Lazy-load the issue overlay (PDXIssuePage) on first tap — scope sentence,
+  // bills list and how-lines — instead of shipping door1-workspace / consistency
+  // on every /me visit. /i/<key> remains the fallback if the load fails.
+  var _issuePageLoad = null;
+  function loadScriptOnce(src) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var ready = {
+          '/issue-page.js': function () { return !!(window.PDXIssuePage && window.PDXIssuePage.open); },
+          '/issue-scope.js': function () { return !!window.PDXIssueScope; },
+          '/bills.js': function () { return !!window.PDXBills; }
+        };
+        if (ready[src] && ready[src]()) { resolve(); return; }
+        var found = document.querySelector('script[src="' + src + '"]');
+        if (found) {
+          found.addEventListener('load', function () { resolve(); });
+          found.addEventListener('error', function () { reject(new Error(src)); });
+          return;
+        }
+        var sc = document.createElement('script');
+        sc.src = src;
+        sc.onload = function () { resolve(); };
+        sc.onerror = function () { reject(new Error(src)); };
+        (document.head || document.documentElement).appendChild(sc);
+      } catch (e) { reject(e); }
+    });
+  }
+  function ensureIssuePage() {
+    if (window.PDXIssuePage && typeof window.PDXIssuePage.open === 'function') {
+      return Promise.resolve(window.PDXIssuePage);
+    }
+    if (_issuePageLoad) return _issuePageLoad;
+    _issuePageLoad = Promise.all([
+      loadScriptOnce('/issue-scope.js'),
+      loadScriptOnce('/bills.js'),
+      loadScriptOnce('/issue-page.js')
+    ]).then(function () {
+      if (!window.PDXIssuePage || typeof window.PDXIssuePage.open !== 'function') {
+        throw new Error('PDXIssuePage missing');
+      }
+      return window.PDXIssuePage;
+    }).catch(function (err) {
+      _issuePageLoad = null;
+      throw err;
+    });
+    return _issuePageLoad;
+  }
+  function goIssueFile(k) {
+    try { location.href = '/i/' + encodeURIComponent(k); } catch (e) {}
+  }
+  function openIssueFor(k) {
+    if (!k) return false;
+    try {
+      var IP0 = window.PDXIssuePage;
+      if (IP0 && IP0.has && IP0.has(k) && IP0.open(k, { keepUrl: true })) return true;
+    } catch (e) {}
+    ensureIssuePage().then(function (IP) {
+      if (IP.has && !IP.has(k)) { goIssueFile(k); return; }
+      if (!IP.open(k, { keepUrl: true })) goIssueFile(k);
+    }).catch(function () { goIssueFile(k); });
+    return true;
+  }
+
   // A chip is now a CARD: the issue, the side this reader chose, and — where the
   // setter can write the key — the row to change it. A key it cannot write (one
   // the alignment signature carries that ISSUE_MAP does not name) stays a plain
@@ -1086,7 +1156,7 @@
     return '<li class="me-pchip me-pcard' + (_flash === k ? ' is-flash' : '') + '"' +
       ' data-side="' + esc(pos) + '"' + icAttr(k) + '>' +
       '<span class="me-pcard-top">' +
-        '<span class="me-pchip-l">' + esc(issueLabel(k)) + '</span>' +
+        issueBtn(k) +
         (side ? '<span class="me-pchip-s">' + esc(side) + '</span>' : '') +
       '</span>' +
       (can ? flipRow(k, pos, null, 'Change your position on ' + issueLabel(k)) : '') +
@@ -1122,7 +1192,7 @@
   }
   function suggCard(k) {
     return '<li class="me-pcard me-pcard--sugg"' + icAttr(k) + '>' +
-      '<span class="me-pcard-top"><span class="me-pchip-l">' + esc(issueLabel(k)) + '</span>' +
+      '<span class="me-pcard-top">' + issueBtn(k) +
         '<span class="me-pchip-s">Where do you stand?</span></span>' +
       flipRow(k, '', ['support', 'oppose', 'unsure'], 'Set your position on ' + issueLabel(k)) +
     '</li>';
@@ -2104,6 +2174,8 @@
         if (t.closest('[data-me-signin]')) { ev.preventDefault(); signIn(); return; }
         if (t.closest('[data-me-signout]')) { ev.preventDefault(); signOut(); return; }
         if (t.closest('[data-me-loc]')) { ev.preventDefault(); finderTrip(); return; }
+        var ib = t.closest('[data-me-issue]');
+        if (ib) { ev.preventDefault(); openIssueFor(ib.getAttribute('data-me-issue') || ''); return; }
         var pb = t.closest('[data-me-pos]');
         if (pb) { ev.preventDefault(); answerCard(pb); return; }
         var tab = t.closest('[data-me-tab]');
