@@ -4,7 +4,8 @@
 # only; no secrets, no production data-store writes) and then gen-hero-showcase.mjs,
 # which reorders the homepage cards from the new file. If anything changed it
 # opens (or updates) ONE pull request on a fixed branch. Nothing reaches the site
-# until that PR is merged.
+# until that PR is merged. The PR body ends with a "Missing profiles" section: the
+# top high-attention politicians who have no profile (report only, never auto-added).
 name: Most talked about
 
 on:
@@ -51,10 +52,17 @@ jobs:
           git add db/most-talked-about.json hero-showcase-data.js index.html
           git commit -m "Refresh most-talked-about ranking (Wikipedia pageviews)"
           git push --force origin "$BRANCH"
+          # The PR body: what the refresh is, then a "Missing profiles" section (report only;
+          # nothing is added automatically) listing the top high-attention politicians who have no profile.
+          {
+            echo "Weekly refresh of db/most-talked-about.json (English Wikipedia pageviews, human readers, trailing 90 days) and the homepage record-card order derived from it. Read-only public data; merging deploys it."
+            echo
+            node scripts/gen-most-talked-about.mjs --missing-md
+          } > "$RUNNER_TEMP/pr-body.md"
           if gh pr view "$BRANCH" --json state -q .state 2>/dev/null | grep -q OPEN; then
-            gh pr edit "$BRANCH" --title "Refresh most-talked-about ranking"
+            gh pr edit "$BRANCH" --title "Refresh most-talked-about ranking" --body-file "$RUNNER_TEMP/pr-body.md"
           else
             gh pr create --base main --head "$BRANCH" \
               --title "Refresh most-talked-about ranking" \
-              --body "Weekly refresh of db/most-talked-about.json (English Wikipedia pageviews, human readers, trailing 90 days) and the homepage record-card order derived from it. Read-only public data; merging deploys it."
+              --body-file "$RUNNER_TEMP/pr-body.md"
           fi
