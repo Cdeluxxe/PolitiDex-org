@@ -13,10 +13,19 @@
 //   node scripts/gen-mandate-bills.mjs --check    exit 1 if the json is missing a
 //                                                  source bill (no network)
 //
+// Official CRS summaries (db/crs-bill-summaries.json, written by
+// scripts/fetch-crs-summaries.mjs) are folded onto a bill as summary / summaryMore
+// / summarySource / summaryUrl when one exists. A bill CRS has not written up is
+// left with its title only. The wording is not rewritten.
+//
+//   node scripts/gen-mandate-bills.mjs --fold-summaries   attach summaries to the
+//                                                         existing json (no network)
+//
 // No score, no direction: this links bills to cards and rates nothing.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { lookup as crsLookup, sourceLabel as crsSourceLabel } from './crs-summary-core.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'db/mandate-bills-source.json');
@@ -93,6 +102,25 @@ async function fetchStatus(cit, congress) {
   };
 }
 
+const CRS_FILE = path.join(ROOT, 'db/crs-bill-summaries.json');
+function crsBills() {
+  if (!fs.existsSync(CRS_FILE)) return {};
+  return JSON.parse(fs.readFileSync(CRS_FILE, 'utf8')).bills || {};
+}
+// Attach the official CRS blurb when we hold one. Leaves the bill unchanged when
+// we do not, so the title stays what the page already prints.
+export function attachCrsFields(bill, bills) {
+  const rec = crsLookup({ bills: bills || {} }, bill.congress, bill.cit);
+  if (!rec || !rec.blurb) return bill;
+  return {
+    ...bill,
+    summary: rec.blurb,
+    ...(rec.more ? { summaryMore: rec.more } : {}),
+    summarySource: crsSourceLabel(rec),
+    summaryUrl: rec.url || bill.url,
+  };
+}
+
 function billPages() {
   const js = fs.readFileSync(path.join(ROOT, 'bill-pages.js'), 'utf8');
   return new Set([...js.matchAll(/^\s*"([^"]+)": 1,?$/gm)].map((m) => m[1]));
@@ -100,6 +128,21 @@ function billPages() {
 
 async function main() {
   const src = JSON.parse(fs.readFileSync(SRC, 'utf8'));
+  const crs = crsBills();
+  if (process.argv.includes('--fold-summaries')) {
+    const out = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+    let n = 0;
+    for (const m of Object.values(out.mandates || {})) {
+      m.bills = (m.bills || []).map((b) => {
+        const next = attachCrsFields(b, crs);
+        if (next.summary) n++;
+        return next;
+      });
+    }
+    fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');
+    console.log(`folded CRS summaries into ${path.relative(ROOT, OUT)}: ${n} bill entries`);
+    return;
+  }
   if (process.argv.includes('--check')) {
     const out = JSON.parse(fs.readFileSync(OUT, 'utf8'));
     let bad = 0;
@@ -123,14 +166,14 @@ async function main() {
       if (!cache.has(key)) cache.set(key, await fetchStatus(b.cit, b.congress));
       const s = cache.get(key);
       const pageKey = `${b.congress}/${b.cit}`;
-      bills.push({
+      bills.push(attachCrsFields({
         cit: b.cit, congress: b.congress, relation: b.relation,
         title: (src.shortTitles && src.shortTitles[b.cit]) || s.title,
         why: b.why, status: s.status, ...(s.law ? { law: s.law } : {}),
         latestDate: s.latestDate, latestAction: s.latestAction, introduced: s.introduced,
         url: congressGovUrl(b.cit, b.congress),
         ...(pages.has(pageKey) ? { page: '/b/' + encodeURIComponent(String(b.congress)) + '/' + encodeURIComponent(b.cit) } : {}),
-      });
+      }, crs));
     }
     out.mandates[id] = { title: m.title, bills, ...(m.none ? { none: m.none } : {}) };
   }
