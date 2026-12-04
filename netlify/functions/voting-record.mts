@@ -97,6 +97,7 @@ import execSummaryKeys from "../../db/exec-summary-keys.json" with { type: "json
 import { canonicalPid } from "../lib/vr-normalize.js";
 import { pageParams, readStateVotes } from "../lib/state-votes-read.js";
 import { stateVotesDeps } from "../lib/state-votes-db.js";
+import { wyStateVotesPage } from "../lib/wy-legislature-votes.js";
 import { measureAxis } from "../lib/vr-axis.js";
 // Offline-pack build/cache lives in the shared lib (shared with the ingest path).
 import {
@@ -724,8 +725,10 @@ async function getMember(politicianId: string, url: URL, req: Request): Promise<
 
 // ── GET /member/:politicianId?view=state-votes ───────────────────────────────
 // See netlify/lib/state-votes-read.ts. Read-only, public record, cached briefly.
+// A Wyoming legislator with roll calls in db/wy-legislature-votes.json reads the
+// Legislature's own feed (netlify/lib/wy-legislature-votes.ts) instead.
 async function getMemberStateVotes(politicianId: string, url: URL): Promise<Response> {
-  const body = await readStateVotes(stateVotesDeps, politicianId, pageParams(url));
+  const body = wyStateVotesPage(politicianId, pageParams(url)) ?? await readStateVotes(stateVotesDeps, politicianId, pageParams(url));
   return new Response(JSON.stringify(body), {
     status: 200,
     headers: { "content-type": "application/json", "cache-control": "public, max-age=120, stale-while-revalidate=600" },
