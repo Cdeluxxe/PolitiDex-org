@@ -12944,6 +12944,12 @@
 //   S. 5653. Display only: no score, mapping, locker or promotion change. If
 //   another branch lands first, take the next free number.
 //   MIGRATION COST: none.
+// v651 - ROLL CALLS IN THE HISTORY, ONE LINE PER TOPIC. bill.html, bill-roll-calls.js
+//   and bill-detail.js (precached shell assets) now put each roll call inside the
+//   history timeline on the day it happened (the panel gets the same three-milestone
+//   default and "Show full timeline"), and the edge writes one plain line under each
+//   topic a bill touches, taken from its mapped-provision text. Display only: no vote
+//   data, scoring, mapping or locker change. v650 is the other worker's PR.
 // v649 - BILL HISTORY SHOWS THREE MILESTONES. The precached /bill.html (and the
 //   edge-written seam it carries) tightens the "History · from the official
 //   record" list: the compact default now shows the three most recent
@@ -12953,18 +12959,7 @@
 //   no score, mapping, locker or promotion change. v648 is issue-page fixes
 //   (now on main); if another branch lands first, take the next free number.
 //   MIGRATION COST: none.
-// v650 - BILL SEARCH OPENS THE BILL FILE, AND A TOPIC CHIP LEAVES THE PANEL
-//   UNDER THE ISSUE PAGE. The precached /all-seeing-eye.js, /bill-detail.js and
-//   /issue-page.js: a search hit for a bill that has its own /b/ page now goes
-//   to that document (the framed header and the compact history) instead of
-//   opening the in-page panel over the homepage at the same address. A topic
-//   chip on the panel leaves the panel open under the issue overlay, so closing
-//   the issue page returns to the bill; closing the issue overlay never puts
-//   focus back in the search box. Display only: no score, mapping, locker or
-//   promotion change. v649 is the three-milestone history (now on main); if
-//   another branch lands first, take the next free number.
-//   MIGRATION COST: none.
-const CACHE_VERSION = 'v650';
+const CACHE_VERSION = 'v651';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

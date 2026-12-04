@@ -45,6 +45,7 @@ import {
 } from "../lib/share-target.ts";
 import { installBillPagesReader } from "../lib/bill-pages-reader.ts";
 import { compactVisibleFrom, groupHistory } from "../lib/bill-history-milestones.ts";
+import { topicLineFrom } from "../lib/bill-topic-line.ts";
 
 // /b/ addresses the snapshot does not hold are also looked up among the bill
 // pages the scheduled bill job generates (Blobs "bill-pages").
@@ -770,6 +771,18 @@ function billProvisionsBlock(d: BillDoc): string {
   );
 }
 
+// ONE PLAIN LINE UNDER A TOPIC: what this bill does on it, taken word for word
+// from the ledger's provisions[].plain (bill-topic-line.ts). The rationale is a
+// fallback only, and only when it does not judge. One line per topic, even when
+// the mapping is split. A topic with no usable sentence gets nothing. Display only.
+function billTopicLines(d: BillDoc, key: string): string {
+  if (!d.ledger || !key) return "";
+  const plains = d.ledger.plains[key] || [];
+  const rationale = (d.ledger.rows.find((r) => r.key === key && r.rationale) || { rationale: "" }).rationale;
+  const t = topicLineFrom(plains, rationale);
+  return t ? `<span class="pdx-bill-iss-s" data-pdx-bill-topic-line>${text(t)}</span>` : "";
+}
+
 function billDocBlock(d: BillDoc, forPath: string): string {
   // The docket line: bill file · the sitting · the chamber it started in.
   const chamber = d.origin && d.origin.chamber === "house" ? (/GS$/i.test(d.sitting) ? "Utah House" : "House")
@@ -781,6 +794,7 @@ function billDocBlock(d: BillDoc, forPath: string): string {
       d.issues.map((x) =>
         `<li data-pdx-bill-issue><span class="pdx-bill-iss-i">${text(x.issue)}</span>` +
         (x.line ? ` <span class="pdx-bill-iss-l">${text(x.line)}</span>` : "") +
+        billTopicLines(d, x.key) +
         `</li>`
       ).join("") +
       `</ul></section>`

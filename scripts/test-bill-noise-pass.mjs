@@ -252,7 +252,9 @@ section("1 · the cold open: title, identity, chips, both rolls, then the prose"
     // restating the roll-call card it sits a screen above.
     {
       const TL = HTML.indexOf("\ud83d\udd52 How it moved");
-      const CENSUS = TL > 0 ? HTML.slice(0, TL) : HTML;
+      // The roll calls now ride INSIDE the history ("How it moved"), each printed once,
+      // so the census is the whole face: the letterhead still must not restate them.
+      const CENSUS = HTML;
       ok(TL > 0, "the chronology section has moved or gone, so this count has lost its boundary");
       for (const rc of ROLLS) {
         hasNot(RAIL, rc.question, "the motion title is on the letterhead as well as in the roll-call section");
@@ -484,7 +486,10 @@ section("5 · twin boot — no scrubber is a quieter page, never a leaking one")
   // disclosure is what goes when the sentence does.
   const strip = (h) => h.replace(/<details class="bd-omni-more" data-bd-more><summary class="bd-omni-more-sum">More<\/summary><div class="bd-omni-why">[^<]*<\/div><\/details>/g, "")
     .replace(/<div class="bd-omni-why">[^<]*<\/div>/g, "")
-    .replace(/<p class="bd-lh-gap">[^<]*<\/p>/g, "");
+    .replace(/<p class="bd-lh-gap">[^<]*<\/p>/g, "")
+    // The one line under a topic is taken from the same scrubbed sentence, so it goes too.
+    .replace(/<div class="bd-lh-topic">(.*?)<p class="bd-lh-sum" data-bd-topic-line>[^<]*<\/p><\/div>/g, "$1")
+    .replace(/<div class="bd-lh-chips" data-bd-sum>/g, '<div class="bd-lh-chips">');
   eq(strip(COLD), strip(HTML), "the two boots differ somewhere other than the scope sentences");
   // And it says so: with nothing publishable on any row, the letterhead declares
   // every topic unexplained rather than leaving the silence unexplained.
