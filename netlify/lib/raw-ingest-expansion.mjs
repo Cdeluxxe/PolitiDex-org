@@ -1237,13 +1237,15 @@ export const REQUESTED_POLITICIANS = [
   {
     "name": "Katie Britt",
     "politician_id": "britt",
+    // /news/ (still cited on her stance cards) now redirects to the newsletter
+    // sign-up; the official press-releases page is recorded in raw-ingest-corrections.mjs.
     "tier": 1,
     "has_board": true,
     "has_stances": true,
     "page": {
-      "url": "https://www.britt.senate.gov/news/",
+      "url": "https://www.britt.senate.gov/media/press-releases/",
       "source_type": "official page",
-      "known_from": "politician-stances.js"
+      "known_from": "netlify/lib/raw-ingest-corrections.mjs"
     }
   },
   {
