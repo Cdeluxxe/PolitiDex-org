@@ -2284,7 +2284,8 @@
       '.pdx-sv-more:hover{color:#fff;background:rgba(159,180,212,.12);}',
       '.pdx-sv-more:focus-visible,.pdx-sv-link:focus-visible{outline:2px solid #f5c842;outline-offset:2px;}',
       '.pdx-sv-more[disabled]{opacity:.6;cursor:default;}',
-      '.pdx-sv-note{font-size:.7rem;color:#8ea4c6;margin:.45rem 0 0;line-height:1.4;}'
+      '.pdx-sv-note{font-size:.7rem;color:#8ea4c6;margin:.45rem 0 0;line-height:1.4;}',
+      '.pdx-ba-item{display:block;-webkit-line-clamp:unset;overflow:visible;}'
     ].join('');
     var st = document.createElement('style');
     st.id = 'pdx-sv-styles';
