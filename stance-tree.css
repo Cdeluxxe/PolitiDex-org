@@ -63,6 +63,8 @@
 }
 .pdxtree-panel { padding: .1rem .45rem .5rem; display: flex; flex-direction: column; gap: .22rem; }
 .pdxtree-panel[hidden] { display: none; }
+.pdxtree-fam { margin: .1rem .15rem .2rem; font-size: .76rem; color: #9fb4d4; display: flex; align-items: baseline; gap: .4rem; }
+.pdxtree-fam-v { font-size: .95rem; font-weight: 800; color: var(--pdx-ic-ink, var(--pdx-ic, #e2e8f0)); }
 
 /* ── the branch's state summary ─────────────────────────────────────────────
    Counts of rows, in the bands' own words, so a CLOSED header still says what is
