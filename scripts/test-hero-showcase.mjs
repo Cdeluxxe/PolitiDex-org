@@ -792,6 +792,59 @@ for (const c of seed) {
   ok(!/pdx-hs-dot/.test(h.html), "rotation: no dots for a set of one");
 }
 {
+  // THE DECK HOLDS STILL WHILE THE RECORDS LAND (Colt's phone video). Seed order is
+  // trump, talarico, massie, thompson, lee, jayapal, scalise… and Talarico (a candidate: no
+  // roll calls) never becomes publishable. The old deck narrowed to "publishable
+  // only" at the first arrival, so a reader on card 2 or 3 got the card swapped, the
+  // count dropped to a deck of one (no dots), and the next Next jumped over people.
+  const order = seed.slice(0, 7).map((c) => c.pid);
+  const NEVER = "james_talarico";
+  const run = () => {
+    const arrived = new Set();
+    const h = harness({
+      seed, dataLoaded: true,
+      answer: (pid) => (pid === NEVER ? (arrived.has(pid) ? thinRead({ pid }) : warmingRead({ pid }))
+        : arrived.has(pid) ? pubRead({ pid }) : warmingRead({ pid })),
+    });
+    const pos = () => { const m = /(\d+) of (\d+)/.exec(h.html); return m ? [+m[1], +m[2]] : null; };
+    return { h, arrived, pos };
+  };
+  for (const target of ["massie", NEVER]) {
+    const { h, arrived, pos } = run();
+    // Walk to the person the reader chose, in strict sequence from wherever the day-based start put us.
+    for (let n = 0; n < 8 && h.pidOf() !== target; n++) h.click(".pdx-hs-next");
+    eq(h.pidOf(), target, `deck: reader reached ${target}`);
+    const p0 = pos();
+    // Every other record lands, one at a time, then the grace sweep runs.
+    const land = order.filter((pid) => pid !== NEVER);
+    for (const pid of land) {
+      arrived.add(pid); h.warmEvent(pid);
+      eq(h.pidOf(), target, `deck: ${target} stays up when ${pid}'s record lands`);
+      eq(pos() && pos()[1], p0[1], `deck: the "of N" count does not change when ${pid}'s record lands`);
+      ok(/pdx-hs-dot/.test(h.html), `deck: the dots stay when ${pid}'s record lands`);
+    }
+    arrived.add(NEVER); h.warmEvent(NEVER);
+    h.runTimers(3000);
+    const survivors = order.filter((pid) => pid !== NEVER);
+    const seq = (from, k) => survivors[(survivors.indexOf(from) + k) % survivors.length];
+    if (target === NEVER) {
+      // Their card is the one leaving: land on the NEXT card in the deck, not the first.
+      eq(h.pidOf(), "massie", "deck: when the card on screen is ruled out the reader lands on the next card");
+    } else {
+      eq(h.pidOf(), target, "deck: ruling out someone else leaves the reader where they are");
+    }
+    ok(/pdx-hs-dot/.test(h.html), "deck: the dots survive the rule-out");
+    // Strict sequence from here, no skips, no reverts, one full lap.
+    let cur = h.pidOf();
+    for (let k = 0; k < survivors.length; k++) {
+      h.click(".pdx-hs-next");
+      eq(h.pidOf(), seq(cur, 1), `deck: Next from ${cur} goes to the next card in order`);
+      cur = h.pidOf();
+    }
+    ok(!survivors.includes(NEVER) && h.pidOf() !== NEVER, "deck: the person without a publishable read stays out");
+  }
+}
+{
   // The reduced-motion media query is honoured in CSS too, not just in JS.
   ok(/@media \(prefers-reduced-motion: reduce\)[\s\S]{0,200}#hero-showcase/.test(INDEX),
     "motion: the critical CSS disables transitions under prefers-reduced-motion");

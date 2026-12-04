@@ -102,11 +102,10 @@
   var autoTimer = null;
   var paused = false;
 
-  // Before the engine speaks every candidate is in play; after, only publishable ones.
+  // Every candidate not ruled out, in seed order. It used to narrow to "publishable
+  // only" when the first record landed, pulling the chosen card from under the reader.
   function visible() {
-    var pub = pool.filter(function (c) { return c.state === 'publishable'; });
-    if (pub.length) return pub.slice(0, SHOW_MAX);
-    return pool.filter(function (c) { return c.state === 'unknown'; }).slice(0, SHOW_MAX);
+    return pool.filter(function (c) { return c.state !== 'ruled-out'; }).slice(0, SHOW_MAX);
   }
 
   // Cached per pid, dropped whenever a record warms — the only thing that can
@@ -542,7 +541,7 @@
       c = list[idx];
       d = (c.state === 'publishable') ? liveRead(c.pid) : null;
       if (d || c.state !== 'publishable') break;
-      c.state = 'ruled-out';
+      holdPlace(function () { c.state = 'ruled-out'; });
       c = null;
       list = visible();
     }
@@ -785,17 +784,18 @@
     c.state = 'ruled-out';
   }
 
-  // Hold the reader's place across a state change: stay on their card if it
-  // survived, else land on the first survivor, not wherever idx points.
+  // Hold the reader's place: stay on their card, or if it leaves, go to the next one.
   function holdPlace(mutate) {
-    var wasPid = null;
-    var list = visible();
-    if (list.length) wasPid = list[idx] && list[idx].pid;
+    var before = visible();
+    var wasPid = before[idx] ? before[idx].pid : null;
     mutate();
     var now = visible();
-    var keep = -1;
-    for (var n = 0; n < now.length; n++) { if (now[n].pid === wasPid) { keep = n; break; } }
-    idx = keep === -1 ? 0 : keep;
+    var ids = now.map(function (x) { return x.pid; });
+    var at = ids.indexOf(wasPid);
+    if (at === -1 && wasPid !== null) {
+      for (var n = idx + 1; n < before.length && at === -1; n++) at = ids.indexOf(before[n].pid);
+    }
+    idx = at === -1 ? 0 : at;
   }
 
   // ONE member's record landed. Settle that member and nobody else.
