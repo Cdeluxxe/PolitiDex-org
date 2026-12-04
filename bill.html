@@ -209,6 +209,10 @@
       display: block; margin-bottom: 0.15rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
       font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #9fb4d4;
     }
+    /* One plain line under a topic: what this bill does on it, from its mapped-provision text. */
+    .pdx-bill-iss-s { display: block; margin-top: 0.1rem; font-size: 0.9rem; line-height: 1.45; color: #c9d8f2; }
+    .pdx-bill-iss-s + .pdx-bill-iss-s { margin-top: 0.3rem; }
+    .pdx-bill-iss-s b { font-weight: 600; color: #9fb4d4; }
     /* "Also touches": the issues this bill is stored on, each a link to its issue page. */
     .pdx-bill-also { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0 0 1rem; }
     .pdx-bill-also-k {
@@ -528,7 +532,9 @@
       var folds = sec.querySelectorAll('[data-pdx-bill-hx]');
       for (var i = 0; i < folds.length; i++) { if (open) folds[i].setAttribute('open', ''); else folds[i].removeAttribute('open'); }
       var sum = d.querySelector('summary');
-      if (sum) sum.textContent = open ? 'Show milestones only' : 'Show full timeline (' + sec.querySelectorAll('[data-pdx-bill-step]').length + ' actions)';
+      var votes = sec.querySelectorAll('[data-pdx-bill-roll]').length;
+      if (sum) sum.textContent = open ? 'Show milestones only' : 'Show full timeline (' + sec.querySelectorAll('[data-pdx-bill-step]').length + ' actions' +
+        (votes ? ' \u00b7 ' + votes + (votes === 1 ? ' roll call' : ' roll calls') : '') + ')';
     }, true);
 
     // THE DOCUMENT'S ONE CONTROL. The panel does not open on load here (see
