@@ -145,5 +145,84 @@ await t("a stated-positions database error names its cause, not just the SQL", (
   assert.equal(SP.describeDbError(e), "query on pdx_stated_positions failed — cause: fetch failed ← ENOTFOUND getaddrinfo ENOTFOUND db.example");
 });
 
+// ── Cross-cycle cooldowns ───────────────────────────────────────────────────
+const fail = (host, cls = "http_403", path = "/p") => ({ ok: false, url: `https://${host}${path}`, error_class: cls, error: cls === "http_403" ? "HTTP 403" : "fetch failed" });
+const DAY = 86400000;
+const T0 = new Date("2026-12-04T12:00:00Z");
+const at = (days = 0, mins = 0) => new Date(T0.getTime() + days * DAY + mins * 60000).toISOString();
+
+await t("a feed URL has its own health key; a blocked page does not cool the feed", () => {
+  assert.equal(H.healthKey("https://www.moody.senate.gov/press-releases/"), "moody.senate.gov");
+  for (const u of ["https://www.moody.senate.gov/press-releases/feed/", "https://garbarino.house.gov/rss.xml", "https://huffman.house.gov/rss/feeds/", "https://www.youtube.com/feeds/videos.xml?channel_id=UCx"]) assert.match(H.healthKey(u), /~feed$/, u);
+  const h = H.normaliseHostHealth(null, 1);
+  for (let i = 0; i < 3; i++) H.recordHostResults(h, [fail("moody.senate.gov"), { ok: true, url: "https://www.moody.senate.gov/press-releases/feed/" }], { at: at(0, i) });
+  assert.ok(H.coolingHosts(h, new Date(at(0, 5))).has("moody.senate.gov"));
+  assert.ok(!H.coolingHosts(h, new Date(at(0, 5))).has("moody.senate.gov~feed"));
+  const kept = H.filterSkippedHosts([{ url: "https://www.moody.senate.gov/press-releases/" }, { url: "https://www.moody.senate.gov/press-releases/feed/" }], H.skippedHosts(h, new Date(at(0, 5))));
+  assert.deepEqual(kept.kept.map((s) => s.url), ["https://www.moody.senate.gov/press-releases/feed/"]);
+});
+
+await t("three 403 runs in a row start a 3-day cooldown; a success in between resets the count", () => {
+  const h = H.normaliseHostHealth(null, 1);
+  H.recordHostResults(h, [fail("a.gov")], { at: at(0, 0) });
+  H.recordHostResults(h, [fail("a.gov")], { at: at(0, 5) });
+  assert.equal(H.coolingHosts(h, new Date(at(0, 6))).size, 0, "two 403s are not enough");
+  H.recordHostResults(h, [{ ok: true, url: "https://a.gov/x" }], { at: at(0, 10) });
+  assert.equal(h.cooldowns["a.gov"], undefined, "a success clears the streak");
+  for (let i = 0; i < 2; i++) H.recordHostResults(h, [fail("a.gov")], { at: at(0, 15 + i) });
+  const r = H.recordHostResults(h, [fail("a.gov")], { at: at(0, 20) });
+  assert.deepEqual(r.newlyCooled, ["a.gov"]);
+  assert.equal(h.cooldowns["a.gov"].until, new Date(new Date(at(0, 20)).getTime() + 3 * DAY).toISOString());
+  assert.ok(H.skippedHosts(h, new Date(at(2))).has("a.gov"));
+  assert.ok(!H.skippedHosts(h, new Date(at(3, 21))).has("a.gov"), "retried after the cooldown");
+});
+
+await t("other failures need four runs in a row; 404s, empty pages and run-side outages never count", () => {
+  const h = H.normaliseHostHealth(null, 1);
+  for (let i = 0; i < 3; i++) H.recordHostResults(h, [fail("b.gov", "timeout")], { at: at(0, i) });
+  assert.equal(H.coolingHosts(h, new Date(at(0, 4))).size, 0);
+  H.recordHostResults(h, [fail("b.gov", "reset")], { at: at(0, 4) });
+  assert.ok(H.coolingHosts(h, new Date(at(0, 5))).has("b.gov"));
+  const h2 = H.normaliseHostHealth(null, 1);
+  for (let i = 0; i < 6; i++) H.recordHostResults(h2, [{ ok: false, url: "https://c.gov/x", error_class: "http_404", error: "HTTP 404" }, { ok: false, url: "https://c.gov/y", error_class: "empty", error: "empty body" }], { at: at(0, i) });
+  assert.equal(Object.keys(h2.cooldowns).length, 0);
+  const h3 = H.normaliseHostHealth(null, 1);
+  for (let i = 0; i < 6; i++) H.recordHostResults(h3, ["a", "b", "c", "d"].map((x) => fail(`${x}.gov`, "dns")), { at: at(0, i) });
+  assert.equal(Object.keys(h3.cooldowns).length, 0, "an outage penalises nobody");
+});
+
+await t("cooldowns double after each failed comeback, up to 30 days, and survive a new cycle", () => {
+  const h = H.normaliseHostHealth(null, 1);
+  let now = 0; const days = [];
+  for (let strike = 1; strike <= 7; strike++) {
+    const need = strike === 1 ? 3 : 1; // the first try after a cooldown is a probation
+    for (let i = 0; i < need; i++) H.recordHostResults(h, [fail("d.gov")], { at: at(now, i) });
+    days.push(h.cooldowns["d.gov"].days);
+    now = Math.ceil((new Date(h.cooldowns["d.gov"].until).getTime() - T0.getTime()) / DAY) + 0.01;
+  }
+  assert.deepEqual(days, [3, 6, 12, 24, 30, 30, 30]);
+  const next = H.normaliseHostHealth(JSON.parse(JSON.stringify(h)), 2);
+  assert.deepEqual(next.hosts, {});
+  assert.equal(next.cooldowns["d.gov"].strikes, 7, "cooldowns are kept across cycles");
+  H.recordHostResults(next, [{ ok: true, url: "https://d.gov/" }], { at: at(now) });
+  assert.equal(next.cooldowns["d.gov"], undefined, "a success clears the host");
+});
+
+await t("cooldownSummary lists active and past cooldowns for the admin chips", () => {
+  const h = H.normaliseHostHealth(null, 1);
+  for (let i = 0; i < 3; i++) H.recordHostResults(h, [fail("e.gov")], { at: at(0, i) });
+  const s = H.cooldownSummary(h, new Date(at(1)));
+  assert.equal(s.length, 1); assert.equal(s[0].active, true); assert.equal(s[0].host, "e.gov"); assert.equal(s[0].strikes, 1);
+  assert.equal(H.cooldownSummary(h, new Date(at(4)))[0].active, false);
+});
+
+await t("probe-first groups a feed apart from its host's pages", async () => {
+  const seen = [];
+  const pull = async (s) => { seen.push(s.url); return s.url.endsWith("/feed/") ? { ok: true, url: s.url } : { ok: false, url: s.url, error_class: "http_403", error: "HTTP 403" }; };
+  const res = await H.pullProbeFirst([{ url: "https://x.gov/a" }, { url: "https://x.gov/b" }, { url: "https://x.gov/feed/" }], pull, { log: () => {} });
+  assert.equal(res[2].ok, true, "the feed is pulled although the page failed");
+  assert.equal(res[1].host_skipped, true);
+});
+
 console.log(failures ? `✗ raw-ingest hosts: ${passed} passed, ${failures} failed` : `✓ raw-ingest hosts: ${passed} passed`);
 process.exit(failures ? 1 : 0);
