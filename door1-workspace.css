@@ -947,3 +947,14 @@
 @media (prefers-reduced-motion: reduce) {
   .d1-mode, .d1-next { transition: none; }
 }
+
+/* HOW TO READ THIS PAGE: the badge explainer, closed, at the foot of the measure list. */
+.d1-led-how { margin: 0.8rem 0 0; padding: 0.1rem 0 0.2rem; border-top: 1px solid rgba(159, 180, 212, 0.14); }
+.d1-led-howsum {
+  cursor: pointer; display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 0.1rem;
+  font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; color: #9fdbff; list-style: none;
+}
+.d1-led-howsum::-webkit-details-marker { display: none; }
+.d1-led-howsum::before { content: "+"; margin-right: 0.45rem; }
+.d1-led-how[open] > .d1-led-howsum::before { content: "\2212"; }
+.d1-led-howsum:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
