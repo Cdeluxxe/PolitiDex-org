@@ -108,6 +108,18 @@ section("1 · the address: an exact pair, no splat");
   must(adminAt >= 0, "the /admin rule vanished between two assertions");
   const earlier = RULES.slice(0, adminAt).filter((x) => x.from === "/*" || x.from === "/**");
   eq(earlier.join(","), "", "a catch-all is declared before /admin and would eat it");
+
+  // THE OLD SUGGESTIONS PAGE IS A BOOKMARK NOW. Its address hops to the section
+  // inside the room; no rule serves a second document, and the page file is gone.
+  for (const path of ["/admin/suggestions", "/admin-suggestions.html"]) {
+    const r = RULES.filter((x) => x.from === path);
+    eq(r.length, 1, `netlify.toml declares ${path} exactly once`);
+    if (r.length === 1) {
+      eq(r[0].to, "/admin#suggestions", `${path} hops to the Generator suggestions section of /admin`);
+      eq(r[0].status, "301", `${path} is a permanent redirect`);
+    }
+  }
+  ok(!existsSync(join(ROOT, "admin-suggestions.html")), "admin-suggestions.html ships again — a second curator document with its own, weaker gate");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -201,6 +213,7 @@ const TPL_OPEN = '<template id="pdx-admin-tools">';
   const css = DOC.slice(cssAt, DOC.indexOf("</style>", cssAt));
   for (const sel of ["html:not(.pdx-admin) #system-summary-section",
                      "html:not(.pdx-admin) #vr-health",
+                     "html:not(.pdx-admin) #suggestions",
                      "html:not(.pdx-admin) #politician-manager"]) {
     has(css, sel, "the CSS lock does not cover it");
   }
@@ -218,7 +231,7 @@ const TPL_OPEN = '<template id="pdx-admin-tools">';
   const tplClose = MARKUP.indexOf("</template>", tplOpen);
   must(tplClose > tplOpen, "the admin template is never closed");
   ok(!MARKUP.includes('id="database-expansion"'), "the bulk import section is back on admin.html");
-  for (const id of ["system-summary-section", "vr-health", "politician-manager"]) {
+  for (const id of ["system-summary-section", "vr-health", "suggestions", "politician-manager"]) {
     const at = MARKUP.indexOf(`<section id="${id}"`);
     must(at > 0, `<section id="${id}"> was renamed — this suite no longer knows what it is guarding`);
     ok(at > tplOpen && at < tplClose,
@@ -268,7 +281,7 @@ section("5 · the gate, run, across every session state");
       parentNode: {
         insertBefore() {
           state.mounted++;
-          for (const id of ["system-summary-section", "vr-health", "politician-manager"]) state.sections[id] = mkSection(id);
+          for (const id of ["system-summary-section", "vr-health", "suggestions", "politician-manager"]) state.sections[id] = mkSection(id);
         },
       },
     };
@@ -316,16 +329,17 @@ section("5 · the gate, run, across every session state");
     a.fire({ isAnonymous: false, email });
     ok(a.mounted === 1, `the admin (${email}) did not get the tools mounted exactly once (got ${a.mounted})`);
     ok(a.cls.has("pdx-admin"), `the admin (${email}) did not get .pdx-admin on <html>`);
-    for (const id of ["system-summary-section", "vr-health", "politician-manager"]) {
+    for (const id of ["system-summary-section", "vr-health", "suggestions", "politician-manager"]) {
       ok(a.sections[id] && a.sections[id].style.display === "",
         `the admin (${email}) got #${id} mounted but still display:none`);
     }
+    ok(/#suggestions/.test(DOC) && /scrollIntoView/.test(DOC), "the gate does not scroll to #suggestions after mounting, so the old address lands at the top");
     ok(a.injected.join(",") === "/admin-politician-manager.js",
       `the admin (${email}) did not fetch exactly the Politician Manager — got ${JSON.stringify(a.injected)}`);
     // Signing out must take the markup back out of the document.
     a.fire(null);
     ok(!a.cls.has("pdx-admin"), "signing out left .pdx-admin on <html>");
-    ok(a.unmounted.sort().join(",") === "politician-manager,system-summary-section,vr-health",
+    ok(a.unmounted.sort().join(",") === "politician-manager,suggestions,system-summary-section,vr-health",
       `signing out left admin markup standing — removed ${JSON.stringify(a.unmounted)}`);
     ok(a.sections["politician-manager"] === undefined,
       "signing out left #politician-manager reachable by getElementById");
@@ -347,7 +361,7 @@ section("6 · one owner of the allow-list, and the markup arrived intact");
   // rewrote the tool on the way is a redesign nobody reviewed. Spot-pinned on
   // the labels the brief named plus the two section shells, which is enough to
   // fail on a truncated paste.
-  for (const marker of ['id="system-summary-section"', 'id="vr-health"', 'id="politician-manager"']) {
+  for (const marker of ['id="system-summary-section"', 'id="vr-health"', 'id="suggestions"', 'id="politician-manager"']) {
     has(DOC, marker, "admin.html is missing a piece of the curator tools");
   }
   // THE BULK IMPORT TOOL WAS REMOVED, NOT HIDDEN. None of its blocks — the AI
