@@ -16,11 +16,18 @@ const ok = (c, m) => { c ? passed++ : failures.push(m); };
 
 const win = { location: { origin: "https://politidex.fyi" }, PROFILES: {
   barrasso: { name: "John Barrasso", office: "U.S. Senator", state: "Wyoming", party: "R" },
+  emmer: { name: "Tom Emmer", office: "U.S. House Majority Whip", state: "Minnesota", party: "R" },
   harshman_wy: { name: "Steve Harshman", office: "Wyoming State Representative", state: "Wyoming", party: "R" } } };
 win.window = win;
 win.ISSUE_MAP = {
   lower_taxes: { label: "💰 Cut Income & Business Taxes" },
   iran_hostilities: { label: "Congress Must Authorize Hostilities with Iran" }
+};
+win.PDXIssueColors = {
+  getIssueColor(k) {
+    if (k === "lower_taxes") return { mapped: true, color: "#FF6B4A", soft: "rgba(255, 107, 74, 0.14)", ink: "#FF6B4A", label: "Spending, Debt & Waste" };
+    return { mapped: false, color: "#94A3B8", soft: "rgba(148, 163, 184, 0.12)", ink: "#94A3B8", label: "Other issue" };
+  }
 };
 const ctx = vm.createContext(win);
 vm.runInContext(read("share-record-image.js"), ctx);
@@ -94,9 +101,15 @@ ok(R.findLinkedVote({ source: { url: "https://www.senate.gov/x/vote_119_1_00999.
 const full = R.plan(R.normalize("stance", stData, "barrasso", { vote: lv }), measure);
 const ft = full.texts.join("\n");
 ok(!full.texts.some((t) => /WHIPPING/i.test(t)), "the opaque curated topic is not printed");
-ok(full.texts.some((t) => /H\.R\. 1: Extending the 2017 Tax Law/i.test(t)), "stance chip is the stance's own specific topic text");
-ok(full.texts.some((t) => /Cut Income & Business Taxes/i.test(t)), "broad issue-map label is a small secondary label");
-ok(full.texts.some((t) => /^SUPPORTS$/.test(t)) && full.texts.some((t) => /^H\.R\. 1, One Big Beautiful Bill Act$/.test(t)), "headline is direction + bill, built from the data");
+ok(!full.texts.some((t) => /H\.R\. 1:\s*Extending the 2017 Tax Law/i.test(t)), "the bill ident is not glued onto the specific topic as one label");
+ok(full.texts.some((t) => /Cut Income & Business Taxes/i.test(t)), "broad issue-map label is the family-colour topic chip");
+ok(full.texts.some((t) => /^Extending the 2017 Tax Law$/.test(t)), "specific sub-topic sits under the family chip, with the bill prefix stripped");
+ok(full.texts.some((t) => /^One topic in this bill$/.test(t)), "a short connector says this is one topic in the bill");
+ok(full.texts.some((t) => /^SUPPORTS$/.test(t)) && full.texts.some((t) => /^H\.R\. 1$/.test(t)) && full.texts.some((t) => /^One Big Beautiful Bill Act$/.test(t)), "the bill block is ident + title with the SUPPORTS badge");
+const famToken = win.PDXIssueColors.getIssueColor("lower_taxes");
+ok(famToken.mapped && famToken.color === "#FF6B4A", "lower_taxes resolves to the Spending/Debt family colour");
+ok(full.ops.some((o) => o.op === "pill" && String(o.line).toUpperCase() === "#FF6B4A"), "family topic chip stroke uses the family colour");
+ok(full.ops.some((o) => o.op === "text" && o.t === "Extending the 2017 Tax Law" && String(o.color).toUpperCase() === "#FF6B4A"), "specific sub-topic is drawn in the family colour, not gray");
 ok(full.texts.includes("THEIR WORDS") && full.texts.includes("EVIDENCE") && full.texts.includes("VOTE RECORD") && full.texts.includes("VOTED YEA"), "card shows words, evidence and the backing vote");
 ok(full.texts.includes("WHAT IT DOES") && /Makes permanent the individual income tax rates/.test(ft), "card shows the sourced What it does line");
 ok(full.texts.some((t) => /Source: Congressional Research Service, R48611, Jul 29, 2025/.test(t)), "What it does names CRS R48611 and the July 29, 2025 date");
@@ -106,7 +119,20 @@ ok(!/#4ade80|#f87171|#22c55e|#ef4444/i.test(JSON.stringify(full.ops)), "no green
 const sd = R.plan(R.normalize("state_vote", { bill: "SF 110", title: "Residential property tax revisions.", longTitle: "AN ACT relating to taxation and revenue; providing for administration of the property tax.", motion: "H 3rd Reading", voteWord: "No", date: "2026-03-05", sourceUrl: "https://lso.wyoleg.gov/x", stateName: "Wyoming" }, "harshman_wy"), measure);
 ok(sd.texts.includes("OFFICIAL TITLE") && sd.texts.some((t) => /^AN ACT relating to taxation/.test(t)), "state vote shows the official long title when the row carries it");
 ok(!R.plan(R.normalize("state_vote", { bill: "SF 110", title: "Residential property tax revisions.", voteWord: "No", date: "2026-03-05" }, "harshman_wy"), measure).texts.includes("OFFICIAL TITLE"), "no long-title block when the row has none (nothing invented)");
+const emData = { topic: "H.R. 1: Extending the 2017 Tax Law", issueKey: "lower_taxes", issueStance: "support", text: "As Majority Whip, counted votes to pass the One Big Beautiful Bill Act 218–214 on July 3, 2025.",
+  evidence: "H.R. 1 passed the House 218–214, Roll Call 190, July 3, 2025.", source: { label: "House Clerk", url: "https://clerk.house.gov/Votes/2025190" }, evidenceType: "vote",
+  whatItDoes: stData.whatItDoes };
+const emItems = [{ kind: "vote", chamber: "house", rollNumber: 190, congress: 119, session: 1, position: "yea", number: "H.R. 1", title: "H.R. 1 — One Big Beautiful Bill Act", action: "On Passage of the Bill", result: "Passed", date: "2025-07-03T00:00:00.000Z", source: { url: "https://clerk.house.gov/Votes/2025190" } }];
+const emLv = R.findLinkedVote(emData, emItems);
+ok(emLv && emLv.rollNumber === 190, "House clerk /Votes/YYYYNNN links the exact roll");
+const em = R.plan(R.normalize("stance", emData, "emmer", { vote: emLv }), measure);
+ok(em.texts.some((t) => /Tom Emmer/i.test(t)) && em.texts.some((t) => /^H\.R\. 1$/.test(t)) && em.texts.some((t) => /Cut Income & Business Taxes/i.test(t)) && em.texts.some((t) => /^Extending the 2017 Tax Law$/.test(t)), "Emmer's card uses the same who / bill / topic / specific story");
+ok(!em.texts.some((t) => /H\.R\. 1:\s*Extending/i.test(t)), "Emmer's card is not hard-coded and does not glue the bill onto the topic");
+const plain = R.plan(R.normalize("stance", { topic: "Cut Income & Business Taxes", issueKey: "lower_taxes", issueStance: "support", text: "Supports lower taxes." }, "barrasso"), measure);
+ok(plain.texts.some((t) => /Cut Income & Business Taxes/i.test(t)) && !plain.texts.some((t) => /^One topic in this bill$/.test(t)) && !plain.texts.some((t) => /^Extending the 2017 Tax Law$/.test(t)), "when the topic is just the family label, there is no invented specific part or bill connector");
+
 function cardContains(p, msg) {
+
   const card = p.ops.find((o) => o.op === "card");
   ok(!!card && card.h > 0, msg + " — has a card");
   if (!card) return;
@@ -122,6 +148,7 @@ function cardContains(p, msg) {
   ok(leaks.length === 0, msg + " — card contains its content (leaks: " + leaks.map((o) => (o.t || o.op) + "@" + Math.round(o.y) + "/" + Math.round(bottom)).join(", ") + ")");
 }
 cardContains(full, "stance card with a vote record");
+cardContains(em, "emmer stance card");
 cardContains(pv, "senate vote card");
 cardContains(sd, "state vote card");
 ok(/PDXIssueColors/.test(read("share-record-image.js")) && !/#4ade80|#f87171/i.test(read("share-record-image.js")), "topic chips read PDXIssueColors; no green/red vote colours in the renderer");

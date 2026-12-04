@@ -203,6 +203,23 @@
     if (id && title) return id + ', ' + title;
     return id || title;
   }
+  // The specific part of a stance topic, when the topic is more precise than the
+  // broad issue-map key. "H.R. 1: Extending the 2017 Tax Law" under lower_taxes
+  // becomes "Extending the 2017 Tax Law" once the bill ident is already on the card.
+  // Never invents a label: if the topic is just the family name, there is no specific part.
+  function specificTopicOf(topic, familyLabel, ident) {
+    var t = clean(topic);
+    if (!t) return '';
+    if (familyLabel && t.toLowerCase() === familyLabel.toLowerCase()) return '';
+    var id = clean(ident);
+    if (id) {
+      var esc = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*');
+      var stripped = t.replace(new RegExp('^' + esc + '\\s*[:—–-]\\s*', 'i'), '').trim();
+      if (stripped && stripped.toLowerCase() !== t.toLowerCase()) return stripped;
+    }
+    var m = /^(?:[A-Z]{1,4}\.?\s*)+\d+[A-Z]?\s*[:—–-]\s*(.+)$/i.exec(t);
+    return m ? clean(m[1]) : t;
+  }
   function citeOf(src) {
     src = src || {};
     var label = clean(src.label).replace(/^Source:\s*/i, '');
@@ -215,14 +232,15 @@
     return out.join(' · ');
   }
   // Find the roll call a stance's own source or evidence line names. Exact match only: a
-  // Senate LIS url (vote_<congress>_<session>_<roll>), a House clerk url, or "<Chamber> Roll
-  // Call Vote N" with a year in the evidence line. Zero or several matches = no linked vote.
+  // Senate LIS url (vote_<congress>_<session>_<roll>), a House clerk url (evs/YEAR/rollN.xml
+  // or /Votes/YEARNNN), or "<Chamber> Roll Call Vote N" with a year in the evidence line. Zero or several matches = no linked vote.
   function findLinkedVote(s, items) {
     if (!s || !items || !items.length) return null;
     var url = str(s.source && s.source.url), ev = str(s.evidence) + ' ' + str(s.detail);
     var want = null, m;
     if ((m = /vote_(\d+)_(\d)_0*(\d+)\.htm/i.exec(url))) want = { chamber: 'senate', congress: +m[1], session: +m[2], roll: +m[3] };
     else if ((m = /clerk\.house\.gov\/evs\/(\d{4})\/roll0*(\d+)\.xml/i.exec(url))) want = { chamber: 'house', year: +m[1], roll: +m[2] };
+    else if ((m = /clerk\.house\.gov\/Votes\/(\d{4})(\d+)/i.exec(url))) want = { chamber: 'house', year: +m[1], roll: +m[2] };
     else if ((m = /\b(Senate|House)\s+Roll\s*Call(?:\s+Vote)?\s+#?(\d+)/i.exec(ev))) {
       var y = /\b(20\d\d)\b/.exec(ev);
       if (y) want = { chamber: m[1].toLowerCase(), year: +y[1], roll: +m[2] };
@@ -260,7 +278,10 @@
     var key = str(s.issueKey);
     var topicLabel = clean(s.topic) || (key ? issueLabelOf(key) : '');
     var familyLabel = key ? issueLabelOf(key) : '';
-    if (familyLabel && topicLabel && familyLabel.toLowerCase() === topicLabel.toLowerCase()) familyLabel = '';
+    var billIdent = linked ? clean(linked.ident) : '';
+    var billTitle = linked ? stripIdent(linked.title).replace(/\s*\([^)]*\)\s*$/, '').trim() : '';
+    var specificTopic = specificTopicOf(topicLabel, familyLabel, billIdent);
+    var connector = (billIdent || billTitle) && familyLabel ? 'One topic in this bill' : '';
     var wid = whatItDoesOf(s);
     // Further evidence lines, each with its own outlet and date, from the stance's own sources list.
     var more = [];
@@ -278,12 +299,18 @@
     if (linked) cites.push('Vote: ' + linked.citation);
     return {
       kind: 'stance', pid: str(pid || s.pid), evType: t,
-      eyebrow: 'Stated position' + (clean(s.topic) ? ' · ' + clean(s.topic) : ''),
-      topics: topicLabel ? [{ key: key, label: topicLabel }] : [],
+      eyebrow: 'Stated position' + (specificTopic ? ' · ' + specificTopic : (familyLabel ? ' · ' + familyLabel : (topicLabel ? ' · ' + topicLabel : ''))),
+      // The broad issue-map label is the coloured topic chip. The specific part of
+      // the stance topic sits under it, not in this list.
+      topics: familyLabel ? [{ key: key, label: familyLabel }] : (topicLabel ? [{ key: key, label: topicLabel }] : []),
       familyLabel: familyLabel,
+      specificTopic: specificTopic,
+      billIdent: billIdent,
+      billTitle: billTitle,
+      connector: connector,
       tags: [],
       stance: STANCE_WORD[str(s.issueStance || s.pos).toLowerCase()] || '',
-      headline: linked ? billSubject(linked) : clean(s.topic),
+      headline: linked ? billSubject(linked) : (specificTopic || topicLabel),
       text: clean(s.text), evidence: clean(s.evidence), moreEvidence: more, date: date,
       whatItDoes: wid,
       voteRec: linked,
@@ -437,20 +464,20 @@
     var tall = limitFrom || Hh;
     var SRC_TOP = tall - FOOT_H - sourceBlock;
     var FOOT = Hh - FOOT_H;
-    var cardY = hy + PH + 40, cardX = PAD, cardW = W - PAD * 2, ix = cardX + 40, iw = cardW - 80;
+    var cardY = hy + PH + 32, cardX = PAD, cardW = W - PAD * 2, ix = cardX + 40, iw = cardW - 80;
     var cardOp = { op: 'card', x: cardX, y: cardY, w: cardW, h: 0, accent: fam.color };
     ops.push(cardOp);
     var y = cardY + 36;
     var tagRow = (rec.tags || []).map(function (t) { return { label: t, bg: NEUTRAL.bg, line: NEUTRAL.line, ink: NEUTRAL.ink }; });
-    (rec.topics || []).forEach(function (t) {
-      var tc = familyColor(t.key);
-      tagRow.push({ label: t.label, bg: tc.soft, line: tc.color, ink: tc.ink, color: tc.color, dot: true });
-    });
-    if (tagRow.length) y = chips(tagRow, ix, y, iw) + 22;
-    if (rec.kind === 'stance' && rec.familyLabel) {
-      text(rec.familyLabel, ix, y, '600 24px ' + COND, INK3, 'left', 1.2);
-      y += 28;
+    // Stance cards tell the topic later, in colour, under the bill. Vote cards
+    // still lead with the family chip in this tag row.
+    if (rec.kind !== 'stance') {
+      (rec.topics || []).forEach(function (t) {
+        var tc = familyColor(t.key);
+        tagRow.push({ label: t.label, bg: tc.soft, line: tc.color, ink: tc.ink, color: tc.color, dot: true });
+      });
     }
+    if (tagRow.length) y = chips(tagRow, ix, y, iw) + 22;
     var limit = SRC_TOP - CARD_GAP - 8;
 
     if (rec.kind === 'vote' || rec.kind === 'state_vote') {
@@ -479,20 +506,54 @@
       });
       if (rec.note) { if (y + 40 <= limit) y = lines(rec.note, ix, y + 30, 'italic 500 27px ' + SANS, INK3, 34, iw, 1) + 4; else overflow = true; }
     } else {
-      // 1. The direction first and biggest, then a plain headline built from the data.
-      var sp = rec.stance ? STANCE_PILL[rec.stance] : null, hx = ix, hw = iw;
+      // Story order: the bill and their direction, then the topic in its family
+      // colour, then the specific part of that topic, then what it does, their
+      // words, the evidence, and the vote. Built from the stance's own fields,
+      // not hard-coded to any one person or bill.
+      var sp = rec.stance ? STANCE_PILL[rec.stance] : null;
+      var sf, sw;
       if (sp) {
-        var sf = '800 36px ' + SANS, sw = measure(rec.stance, sf) + 40 + 44;
+        sf = '800 36px ' + SANS;
+        sw = measure(rec.stance, sf) + 40 + 44;
+      }
+      if (rec.billIdent || rec.billTitle) {
+        var identH = rec.billIdent ? 78 : 0;
+        if (sp) {
+          var badgeY = rec.billIdent ? y + Math.max(0, (identH - 76) / 2) : y;
+          ops.push({ op: 'pill', x: ix + iw - sw, y: badgeY, w: sw, h: 76, fill: sp.bg, line: sp.line, lw: 3, r: 18 });
+          ops.push({ op: 'dot', x: ix + iw - sw + 32, y: badgeY + 38, r: 9, fill: sp.c });
+          text(rec.stance, ix + iw - sw + 58, badgeY + 51, sf, sp.c);
+        }
+        if (rec.billIdent) {
+          text(rec.billIdent, ix, y + 62, '400 84px ' + DISPLAY, INK, 'left', 2);
+          y += identH;
+        } else if (sp) {
+          y += 76;
+        }
+        if (rec.billTitle) {
+          y = lines(rec.billTitle, ix, y + 38, '600 36px ' + SANS, '#e8eefc', 44, iw, 3) - 26;
+        }
+        y += 12;
+      } else if (sp) {
         ops.push({ op: 'pill', x: ix, y: y, w: sw, h: 76, fill: sp.bg, line: sp.line, lw: 3, r: 18 });
         ops.push({ op: 'dot', x: ix + 32, y: y + 38, r: 9, fill: sp.c });
         text(rec.stance, ix + 58, y + 51, sf, sp.c);
-        hx = ix + sw + 24; hw = iw - sw - 24;
+        y += 76 + 18;
       }
-      var hl = rec.headline ? wrap(measure, rec.headline, '700 38px ' + SANS, hw, 2) : { lines: [], clipped: false };
-      if (hl.clipped) overflow = true;
-      var hlh = 44, hstart = hl.lines.length > 1 ? y + 36 : y + 50;
-      hl.lines.forEach(function (ln, i) { text(ln, hx, hstart + i * hlh, '700 38px ' + SANS, INK, 'left'); });
-      y += Math.max(76, hl.lines.length * hlh + 14) + 30;
+      if (rec.connector) {
+        text(rec.connector, ix, y + 22, '600 24px ' + COND, META_K, 'left', 1.2);
+        y += 34;
+      }
+      var topicChips = (rec.topics || []).map(function (t) {
+        var tc = familyColor(t.key);
+        return { label: t.label, bg: tc.soft, line: tc.color, ink: tc.ink, color: tc.color, dot: true };
+      });
+      if (topicChips.length) y = chips(topicChips, ix, y, iw) + 14;
+      if (rec.specificTopic) {
+        var specInk = fam.mapped ? fam.color : INK2;
+        y = lines(rec.specificTopic, ix, y + 32, '700 34px ' + SANS, specInk, 40, iw, 2) - 8;
+        y += 10;
+      }
       // Reserve the evidence and vote blocks first; the claim gets what is left.
       var evItems = [];
       if (rec.evidence) evItems.push({ text: rec.evidence, cite: '' });
@@ -512,10 +573,11 @@
       }
       var vr = rec.voteRec, vrH = 0, vrTitle = null;
       if (vr) {
-        vrTitle = wrap(measure, stripIdent(vr.title), '500 28px ' + SANS, iw - 56, 2);
-        vrH = 8 + 190 + vrTitle.lines.length * 36 + 8;
+        // Same short title as the bill block (no trailing parenthetical) so the mini-card stays tight.
+        vrTitle = wrap(measure, stripIdent(vr.title).replace(/\s*\([^)]*\)\s*$/, ''), '500 28px ' + SANS, iw - 56, 2);
+        vrH = 8 + 164 + vrTitle.lines.length * 36 + 8;
       }
-      var room = limit - y - 56 - evH - vrH - widH;
+      var room = limit - y - 100 - evH - vrH - widH;
       var sizes = [46, 42, 38, 34, 30], chosen = null;
       for (var si = 0; si < sizes.length; si++) {
         var f = '500 ' + sizes[si] + 'px ' + SANS, lh = Math.round(sizes[si] * 1.34);
@@ -523,7 +585,7 @@
         chosen = { f: f, lh: lh, maxL: maxL };
         if (wrap(measure, rec.text, f, iw).lines.length <= maxL) break;
       }
-      if (chosen.f.indexOf('34px') > 0 || chosen.f.indexOf('30px') > 0) overflow = true;   // prefer a taller card to small type
+      if (chosen.f.indexOf('30px') > 0) overflow = true;   // last-resort type: the canvas is as tall as it can be
       // 1b. What the bill does, from the official source stored on the stance — never invented here.
       if (wid && wid.text) {
         text('WHAT IT DOES', ix, y + 22, '700 22px ' + COND, META_K, 'left', 2.6);
@@ -553,16 +615,16 @@
       }
       // 4. The vote that backs it, when the stance data links one: neutral, no green or red.
       if (vr) {
-        var vy = y + 8, ty = vy + 150;
-        var qy = ty + vrTitle.lines.length * 36 + 14;
-        var vh = Math.max(vrH - 8, qy + 28 - vy);
+        var vy = y + 4, ty = vy + 128;
+        var qy = ty + vrTitle.lines.length * 36 + 10;
+        var vh = Math.max(vrH - 8, qy + 20 - vy);
         ops.push({ op: 'pill', x: ix, y: vy, w: iw, h: vh, fill: 'rgba(255,255,255,0.04)', line: 'rgba(255,255,255,0.10)', lw: 2, r: 18 });
-        text('VOTE RECORD', ix + 28, vy + 44, '700 22px ' + COND, META_K, 'left', 2.6);
-        text(vr.ident, ix + 28, vy + 106, '400 62px ' + DISPLAY, INK, 'left', 2);
+        text('VOTE RECORD', ix + 28, vy + 38, '700 22px ' + COND, META_K, 'left', 2.6);
+        text(vr.ident, ix + 28, vy + 94, '400 58px ' + DISPLAY, INK, 'left', 2);
         var vl = (/^(DID NOT VOTE|PRESENT)/.test(vr.vote) ? '' : 'VOTED ') + vr.vote, vf2 = '700 36px ' + COND;
         var vw2 = measure(vl, vf2) + 1.4 * vl.length + 44;
-        ops.push({ op: 'pill', x: ix + iw - 28 - vw2, y: vy + 62, w: vw2, h: 56, fill: NEUTRAL_BG, line: NEUTRAL_LINE, lw: 2, r: 14 });
-        text(vl, ix + iw - 28 - vw2 + 22, vy + 100, vf2, NEUTRAL_INK, 'left', 1.4);
+        ops.push({ op: 'pill', x: ix + iw - 28 - vw2, y: vy + 52, w: vw2, h: 52, fill: NEUTRAL_BG, line: NEUTRAL_LINE, lw: 2, r: 14 });
+        text(vl, ix + iw - 28 - vw2 + 22, vy + 88, vf2, NEUTRAL_INK, 'left', 1.4);
         vrTitle.lines.forEach(function (ln, i) { text(ln, ix + 28, ty + i * 36, '500 28px ' + SANS, INK2); });
         if (vrTitle.clipped) overflow = true;
         var qline = [vr.question, vr.result, vr.date].filter(Boolean).join(' · ');
