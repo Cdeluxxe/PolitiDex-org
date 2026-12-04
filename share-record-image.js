@@ -503,7 +503,7 @@
     var citeLines = [];
     cites.forEach(function (c) { var r = wrap(measure, c, '500 30px ' + SANS, W - PAD * 2, 2); if (r.clipped) overflow = true; r.lines.forEach(function (l) { citeLines.push(l); }); });
     citeLines = citeLines.slice(0, 5);
-    var FOOT_H = 90, SRC_HEAD = 44, CITE_LH = 34, CARD_PAD = 24, CARD_GAP = 14;
+    var FOOT_H = 90, SRC_HEAD = 54, CITE_LH = 38, CARD_PAD = 24, CARD_GAP = 20;
     var sourceBlock = SRC_HEAD + citeLines.length * CITE_LH + 10;
     // Room is always measured against the tallest canvas so a later shrink does not re-wrap.
     var tall = limitFrom || Hh;
@@ -607,12 +607,17 @@
       function layWid(x, y0, paint) {
         if (!wid || (!(wid.parts && wid.parts.length) && !wid.text)) return y0;
         var y = y0;
-        if (paint) text('WHAT IT DOES', x, y + 20, '700 22px ' + COND, META_K, 'left', 2.6);
-        y += 24;
+        if (paint) text('WHAT IT DOES', x, y + 22, '700 22px ' + COND, META_K, 'left', 2.6);
+        y += 44;
         if (wid.parts && wid.parts.length) {
           var scale = whatItDoesScale(wid.parts);
+          var BAR_H = 18;
           var arrowZone = scale && scale.open ? Math.round(iw * 0.24) : 0;
-          var trackFill = 'rgba(159,180,212,0.10)', barFill = 'rgba(159,180,212,0.34)', barLine = 'rgba(159,180,212,0.48)';
+          // Two neutral slates: lighter for an open-ended (permanent) bar, darker
+          // with a stop cap for a bar that ends. Never green or red.
+          var TONE_OPEN = { fill: 'rgba(186, 204, 226, 0.78)', line: 'rgba(210, 222, 238, 0.95)', cap: null };
+          var TONE_END  = { fill: 'rgba(96, 118, 148, 0.92)', line: 'rgba(150, 170, 196, 0.95)', cap: '#c5d4e8' };
+          var trackFill = 'rgba(159,180,212,0.14)';
           function xAt(year) {
             var usable = iw - arrowZone;
             return x + (year - scale.from) / (scale.to - scale.from) * usable;
@@ -622,33 +627,42 @@
               var yr, step = (scale.to - scale.from > 8) ? 2 : 1;
               for (yr = scale.from; yr <= scale.to; yr += step) {
                 var tx = xAt(yr);
-                var al = yr === scale.from ? 'left' : (yr === scale.to ? 'center' : 'center');
-                text(String(yr), tx, y + 16, '600 18px ' + COND, META_K, al, 0.4);
+                var al = yr === scale.from ? 'left' : 'center';
+                text(String(yr), tx, y + 26, '700 26px ' + COND, INK2, al, 0.8);
               }
             }
-            y += 20;
+            y += 42;
           }
           wid.parts.forEach(function (p) {
-            if (paint) {
-              if (p.label) text(p.label.toUpperCase(), x, y + 20, '700 22px ' + COND, INK2, 'left', 1.8);
-              if (p.span) text(p.span, x + iw, y + 20, '600 22px ' + COND, INK3, 'right', 0.4);
-            }
-            y += 24;
+            if (paint && p.label) text(p.label.toUpperCase(), x, y + 22, '700 26px ' + COND, INK2, 'left', 1.8);
+            y += 30;
             if (scale && p.start) {
+              var tone = p.open ? TONE_OPEN : TONE_END;
+              var x0 = xAt(p.start);
+              var x1 = p.end ? xAt(p.end) : (x + iw - 16);
+              if (x1 < x0 + 24) x1 = x0 + 24;
               if (paint) {
-                ops.push({ op: 'pill', x: x, y: y, w: iw, h: 14, fill: trackFill, r: 7 });
-                var x0 = xAt(p.start);
-                var x1 = p.end ? xAt(p.end) : (x + iw - 14);
-                if (x1 < x0 + 18) x1 = x0 + 18;
-                ops.push({ op: 'pill', x: x0, y: y, w: x1 - x0, h: 14, fill: barFill, line: barLine, lw: 1.5, r: 7 });
-                if (p.open) ops.push({ op: 'arrow', x: x1, y: y + 7, w: 11, h: 14, fill: barFill });
+                ops.push({ op: 'pill', x: x, y: y, w: iw, h: BAR_H, fill: trackFill, r: BAR_H / 2 });
+                ops.push({ op: 'pill', x: x0, y: y, w: x1 - x0, h: BAR_H, fill: tone.fill, line: tone.line, lw: 2, r: BAR_H / 2 });
+                if (p.open) ops.push({ op: 'arrow', x: x1, y: y + BAR_H / 2, w: 14, h: BAR_H, fill: tone.fill });
+                if (tone.cap) {
+                  // A visible stop at the end year, so the bar does not look like it continues.
+                  ops.push({ op: 'rect', x: x1 - 5, y: y - 4, w: 5, h: BAR_H + 8, fill: tone.cap });
+                }
               }
-              y += 18;
+              y += BAR_H + 16;
+              if (p.span) {
+                if (paint) text(p.span, x1, y + 22, '600 24px ' + COND, INK2, 'right', 0.4);
+                y += 30;
+              }
+            } else if (p.span) {
+              if (paint) text(p.span, x, y + 22, '600 24px ' + COND, INK2, 'left', 0.4);
+              y += 30;
             }
             var tl = wrap(measure, p.text, '500 26px ' + SANS, iw, 3);
             if (tl.clipped) overflow = true;
-            if (paint) tl.lines.forEach(function (ln, i) { text(ln, x, y + 22 + i * 30, '500 26px ' + SANS, '#d5e2f4'); });
-            y += tl.lines.length * 30 + 6;
+            if (paint) tl.lines.forEach(function (ln, i) { text(ln, x, y + 24 + i * 32, '500 26px ' + SANS, '#d5e2f4'); });
+            y += tl.lines.length * 32 + 18;
           });
         } else {
           var widLines = wrap(measure, wid.text, '500 28px ' + SANS, iw, 5);
@@ -676,7 +690,7 @@
       if (vr) {
         // Same short title as the bill block (no trailing parenthetical) so the mini-card stays tight.
         vrTitle = wrap(measure, stripIdent(vr.title).replace(/\s*\([^)]*\)\s*$/, ''), '500 28px ' + SANS, iw - 56, 2);
-        vrH = 8 + 148 + vrTitle.lines.length * 36 + 8;
+        vrH = 8 + 190 + vrTitle.lines.length * 36 + 8;
       }
       var room = limit - y - 100 - evH - vrH - widH;
       var sizes = [46, 42, 38, 34, 30], chosen = null;
@@ -697,7 +711,7 @@
       // 3. The evidence behind it, with its type label and where it came from.
       if (evItems.length || rec.evType) {
         ops.push({ op: 'rect', x: ix, y: y, w: iw, h: 1.5, fill: 'rgba(255,255,255,0.08)' });
-        y += 24;
+        y += 36;
         text('EVIDENCE', ix, y + 4, '700 22px ' + COND, META_K, 'left', 2.6);
         if (rec.evType) {
           var tl = EV_LABEL[rec.evType], tf = '700 22px ' + COND, tw = measure(tl, tf) + 2 * tl.length + 32;
@@ -713,16 +727,16 @@
       }
       // 4. The vote that backs it, when the stance data links one: neutral, no green or red.
       if (vr) {
-        var vy = y + 4, ty = vy + 116;
-        var qy = ty + vrTitle.lines.length * 36 + 10;
-        var vh = Math.max(vrH - 8, qy + 20 - vy);
+        var vy = y + 8, ty = vy + 150;
+        var qy = ty + vrTitle.lines.length * 36 + 14;
+        var vh = Math.max(vrH - 8, qy + 28 - vy);
         ops.push({ op: 'pill', x: ix, y: vy, w: iw, h: vh, fill: 'rgba(255,255,255,0.04)', line: 'rgba(255,255,255,0.10)', lw: 2, r: 18 });
-        text('VOTE RECORD', ix + 28, vy + 38, '700 22px ' + COND, META_K, 'left', 2.6);
-        text(vr.ident, ix + 28, vy + 94, '400 58px ' + DISPLAY, INK, 'left', 2);
+        text('VOTE RECORD', ix + 28, vy + 44, '700 22px ' + COND, META_K, 'left', 2.6);
+        text(vr.ident, ix + 28, vy + 106, '400 62px ' + DISPLAY, INK, 'left', 2);
         var vl = (/^(DID NOT VOTE|PRESENT)/.test(vr.vote) ? '' : 'VOTED ') + vr.vote, vf2 = '700 36px ' + COND;
         var vw2 = measure(vl, vf2) + 1.4 * vl.length + 44;
-        ops.push({ op: 'pill', x: ix + iw - 28 - vw2, y: vy + 52, w: vw2, h: 52, fill: NEUTRAL_BG, line: NEUTRAL_LINE, lw: 2, r: 14 });
-        text(vl, ix + iw - 28 - vw2 + 22, vy + 88, vf2, NEUTRAL_INK, 'left', 1.4);
+        ops.push({ op: 'pill', x: ix + iw - 28 - vw2, y: vy + 62, w: vw2, h: 56, fill: NEUTRAL_BG, line: NEUTRAL_LINE, lw: 2, r: 14 });
+        text(vl, ix + iw - 28 - vw2 + 22, vy + 100, vf2, NEUTRAL_INK, 'left', 1.4);
         vrTitle.lines.forEach(function (ln, i) { text(ln, ix + 28, ty + i * 36, '500 28px ' + SANS, INK2); });
         if (vrTitle.clipped) overflow = true;
         var qline = [vr.question, vr.result, vr.date].filter(Boolean).join(' · ');
@@ -754,7 +768,7 @@
 
   // 1080x1350 when the record fits; taller, in 30px steps up to 1920, only when it would otherwise
   // be trimmed. At the tallest size anything still too long is cut with an ellipsis, never overflowed.
-  var MAX_H = 1980, MIN_H = 1350, STEP = 30;
+  var MAX_H = 2400, MIN_H = 1350, STEP = 30;
   function plan(rec, measure) {
     // Lay out against the tallest canvas (so shrinking does not re-wrap), then
     // cut the canvas to the stacked height of card + SOURCE + footer.

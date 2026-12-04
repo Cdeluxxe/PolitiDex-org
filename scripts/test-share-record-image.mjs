@@ -120,7 +120,11 @@ ok(full.texts.includes("WHAT IT DOES") && full.texts.some((t) => /^PERMANENT$/.t
 ok(full.texts.some((t) => /2017 tax law/.test(t)) && !full.texts.some((t) => /TCJA/i.test(t)), "the card spells out the 2017 tax law and does not print TCJA");
 ok(full.texts.some((t) => /no end date/.test(t)) && full.texts.some((t) => /2025 → 2028/.test(t)), "each row has a time label: no end date vs 2025–2028");
 ok(full.texts.some((t) => /tip income/.test(t)) && full.texts.some((t) => /overtime pay/.test(t)), "the temporary row names the tips, overtime, car-loan and over-65 deductions");
-ok(full.ops.some((o) => o.op === "arrow") && full.ops.filter((o) => o.op === "pill" && o.h === 14).length >= 3, "a time scale draws an open-ended permanent bar (arrow) and a track plus a temporary bar");
+ok(full.ops.some((o) => o.op === "arrow") && full.ops.filter((o) => o.op === "pill" && o.h === 18).length >= 3, "a time scale draws an open-ended permanent bar (arrow) and a track plus a temporary bar");
+const barFills = [...new Set(full.ops.filter((o) => o.op === "pill" && o.h === 18 && o.line).map((o) => o.fill))];
+ok(barFills.length >= 2, "permanent and temporary bars use two distinguishable neutral tones");
+ok(barFills.every((c) => !/#4ade80|#f87171|#22c55e|#ef4444|#16a34a|#dc2626/i.test(String(c))), "timeline tones are not green or red");
+ok(full.ops.some((o) => o.op === "text" && /700 26px/.test(o.font) && /^20\d\d$/.test(o.t)), "year tick labels are 26px on the time scale");
 ok(full.texts.some((t) => /Source: Congressional Research Service, R48611, Jul 29, 2025/.test(t)), "What it does names CRS R48611 and the July 29, 2025 date");
 const plainWid = R.plan(R.normalize("stance", { topic: "Cut Income & Business Taxes", issueKey: "lower_taxes", issueStance: "support", text: "Supports lower taxes.",
   whatItDoes: { text: "Cuts income tax rates.", source: { cite: "Congressional Research Service, R48611, Jul 29, 2025" } } }, "barrasso"), measure);
@@ -143,6 +147,34 @@ ok(!em.texts.some((t) => /H\.R\. 1:\s*Extending/i.test(t)), "Emmer's card is not
 const plain = R.plan(R.normalize("stance", { topic: "Cut Income & Business Taxes", issueKey: "lower_taxes", issueStance: "support", text: "Supports lower taxes." }, "barrasso"), measure);
 ok(plain.texts.some((t) => /Cut Income & Business Taxes/i.test(t)) && !plain.texts.some((t) => /^One topic in this bill$/.test(t)) && !plain.texts.some((t) => /^Extending the 2017 Tax Law$/.test(t)), "when the topic is just the family label, there is no invented specific part or bill connector");
 
+function fontPx(font) {
+  const m = /(\d+)px/.exec(font || "");
+  return m ? +m[1] : 16;
+}
+function lineBox(o) {
+  const size = fontPx(o.font);
+  const display = /Bebas/i.test(o.font || "");
+  const ascent = size * (display ? 0.92 : 0.8);
+  const descent = size * (display ? 0.1 : 0.22);
+  const w = measure(o.t || "", o.font || "500 30px sans-serif") + (o.ls || 0) * String(o.t || "").length;
+  let left = o.x;
+  if (o.align === "right") left = o.x - w;
+  else if (o.align === "center") left = o.x - w / 2;
+  return { top: o.y - ascent, bottom: o.y + descent, left, right: left + w, t: o.t, y: o.y };
+}
+function noTextCollisions(p, msg) {
+  const boxes = (p.ops || []).filter((o) => o.op === "text" && o.t).map(lineBox);
+  const hits = [];
+  for (let i = 0; i < boxes.length; i++) {
+    for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i], b = boxes[j];
+      if (a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1) {
+        hits.push((a.t + " @ " + Math.round(a.y) + " × " + b.t + " @ " + Math.round(b.y)));
+      }
+    }
+  }
+  ok(hits.length === 0, msg + " — no text line-box collisions" + (hits.length ? " (" + hits.slice(0, 6).join("; ") + ")" : ""));
+}
 function cardContains(p, msg) {
 
   const card = p.ops.find((o) => o.op === "card");
@@ -163,6 +195,10 @@ cardContains(full, "stance card with a vote record");
 cardContains(em, "emmer stance card");
 cardContains(pv, "senate vote card");
 cardContains(sd, "state vote card");
+noTextCollisions(full, "stance card with a vote record");
+noTextCollisions(em, "emmer stance card");
+noTextCollisions(pv, "senate vote card");
+noTextCollisions(sd, "state vote card");
 ok(/PDXIssueColors/.test(read("share-record-image.js")) && !/#4ade80|#f87171/i.test(read("share-record-image.js")), "topic chips read PDXIssueColors; no green/red vote colours in the renderer");
 
 // button + lazy loading
