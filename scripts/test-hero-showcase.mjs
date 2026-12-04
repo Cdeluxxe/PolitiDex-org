@@ -44,6 +44,7 @@ import {
   OUT_PATH, MAX_CANDIDATES, MIN_SCORABLE,
   loadEngine, buildFeatured, buildData,
 } from "./gen-hero-showcase.mjs";
+import { loadRanking } from "./gen-most-talked-about.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -286,8 +287,9 @@ function harness(opts = {}) {
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const engine = loadEngine(ROOT);
-  const featured = buildFeatured(engine);
-  const rebuilt = buildData(featured);
+  const attention = loadRanking(ROOT);
+  const featured = buildFeatured(engine, attention);
+  const rebuilt = buildData(featured, attention);
   ok(shipped === rebuilt,
     `drift: ${OUT_PATH} does not match the current generator output — run \`node scripts/gen-hero-showcase.mjs\``);
   ok(featured.length > 0, "drift: the generator found at least one eligible profile");
@@ -318,6 +320,10 @@ ok(seed.length <= MAX_CANDIDATES, `seed: at most ${MAX_CANDIDATES} candidates ri
     if (c._coverage) {
       ok(!new RegExp("_coverage").test(RENDERER),
         "seed: _coverage is ranking metadata and must never be read by the renderer");
+    }
+    if (c._attention) {
+      ok(/PDX_HERO_ATTENTION/.test(RENDERER) && /Most talked about/.test(RENDERER),
+        "seed: _attention is ranking metadata; the renderer may print the source label only");
     }
   }
   // No consistency vocabulary anywhere in the file, including comments-as-data.
@@ -792,6 +798,60 @@ for (const c of seed) {
   ok(!/pdx-hs-dot/.test(h.html), "rotation: no dots for a set of one");
 }
 {
+  // THE DECK HOLDS STILL WHILE THE RECORDS LAND (Colt's phone video). A mid-deck
+  // card never becomes publishable. The old deck narrowed to "publishable only" at
+  // the first arrival, so a reader on card 2 or 3 got the card swapped, the count
+  // dropped to a deck of one (no dots), and the next Next jumped over people.
+  // Pids are taken from the current seed (attention order), not hard-coded names.
+  const order = seed.slice(0, 7).map((c) => c.pid);
+  const NEVER = order.includes("james_talarico") ? "james_talarico" : order[2];
+  const NEXT = order[order.indexOf(NEVER) + 1];
+  const run = () => {
+    const arrived = new Set();
+    const h = harness({
+      seed, dataLoaded: true,
+      answer: (pid) => (pid === NEVER ? (arrived.has(pid) ? thinRead({ pid }) : warmingRead({ pid }))
+        : arrived.has(pid) ? pubRead({ pid }) : warmingRead({ pid })),
+    });
+    const pos = () => { const m = /(\d+) of (\d+)/.exec(h.html); return m ? [+m[1], +m[2]] : null; };
+    return { h, arrived, pos };
+  };
+  for (const target of [NEXT, NEVER]) {
+    const { h, arrived, pos } = run();
+    // Walk to the person the reader chose, in strict sequence from the start card.
+    for (let n = 0; n < 8 && h.pidOf() !== target; n++) h.click(".pdx-hs-next");
+    eq(h.pidOf(), target, `deck: reader reached ${target}`);
+    const p0 = pos();
+    // Every other record lands, one at a time, then the grace sweep runs.
+    const land = order.filter((pid) => pid !== NEVER);
+    for (const pid of land) {
+      arrived.add(pid); h.warmEvent(pid);
+      eq(h.pidOf(), target, `deck: ${target} stays up when ${pid}'s record lands`);
+      eq(pos() && pos()[1], p0[1], `deck: the "of N" count does not change when ${pid}'s record lands`);
+      ok(/pdx-hs-dot/.test(h.html), `deck: the dots stay when ${pid}'s record lands`);
+    }
+    arrived.add(NEVER); h.warmEvent(NEVER);
+    h.runTimers(3000);
+    const survivors = order.filter((pid) => pid !== NEVER);
+    const seq = (from, k) => survivors[(survivors.indexOf(from) + k) % survivors.length];
+    if (target === NEVER) {
+      // Their card is the one leaving: land on the NEXT card in the deck, not the first.
+      eq(h.pidOf(), NEXT, "deck: when the card on screen is ruled out the reader lands on the next card");
+    } else {
+      eq(h.pidOf(), target, "deck: ruling out someone else leaves the reader where they are");
+    }
+    ok(/pdx-hs-dot/.test(h.html), "deck: the dots survive the rule-out");
+    // Strict sequence from here, no skips, no reverts, one full lap.
+    let cur = h.pidOf();
+    for (let k = 0; k < survivors.length; k++) {
+      h.click(".pdx-hs-next");
+      eq(h.pidOf(), seq(cur, 1), `deck: Next from ${cur} goes to the next card in order`);
+      cur = h.pidOf();
+    }
+    ok(!survivors.includes(NEVER) && h.pidOf() !== NEVER, "deck: the person without a publishable read stays out");
+  }
+}
+{
   // The reduced-motion media query is honoured in CSS too, not just in JS.
   ok(/@media \(prefers-reduced-motion: reduce\)[\s\S]{0,200}#hero-showcase/.test(INDEX),
     "motion: the critical CSS disables transitions under prefers-reduced-motion");
@@ -901,9 +961,12 @@ for (const c of seed) {
   // on the critical path — figure() reads the same warm record the card's read()
   // was already paying for, and word-action.js is not parser-blocking.
   ok(dataGz < 3 * 1024, `payload: seed is ${dataGz} B gzipped (budget 3 KB)`);
+  // BUDGET NOTE · combined raised to 19 KB when the seed started carrying the
+  // public "most talked about" ranking (a rank and a 90-day view count on each
+  // invited card, plus a source label). The renderer itself stayed inside 16.5 KB.
   ok(rendGz < 16.5 * 1024, `payload: renderer is ${rendGz} B gzipped (budget 16.5 KB)`);
-  ok(dataGz + rendGz < 18 * 1024,
-    `payload: ${dataGz + rendGz} B gzipped on the parser-blocking critical path (budget 18 KB)`);
+  ok(dataGz + rendGz < 19 * 1024,
+    `payload: ${dataGz + rendGz} B gzipped on the parser-blocking critical path (budget 19 KB)`);
   console.log(`  critical path: ${dataGz} B + ${rendGz} B = ${dataGz + rendGz} B gzipped`);
 }
 

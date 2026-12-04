@@ -80,6 +80,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { loadRanking } from "./gen-most-talked-about.mjs";
 
 export const OUT_PATH = "hero-showcase-data.js";
 export const INDEX_PATH = "index.html";
@@ -301,7 +302,11 @@ export function rank(win) {
 // party. Order within a party is preserved, so this balances without ever
 // promoting a weaker candidate over a stronger one from the same party. Lifted
 // wholesale from gen-hero-receipt.mjs, whose hero has the same problem.
-export function interleaveByParty(list) {
+//
+// `leadWithFirst` (the attention ranking uses it): the first card is the first
+// entry of the list itself rather than whichever party happens to have the most
+// candidates, so "most talked about" is never decided by party headcount.
+export function interleaveByParty(list, leadWithFirst = false) {
   const buckets = new Map();
   for (const r of list) {
     const k = (r.party && r.party.label) || "?";
@@ -313,8 +318,12 @@ export function interleaveByParty(list) {
     .map(([, v]) => v);
   const out = [];
   let last = null;
+  const firstKey = list.length ? ((list[0].party && list[0].party.label) || "?") : null;
   while (queues.some((q) => q.length)) {
-    const pick =
+    const lead = leadWithFirst && !out.length
+      ? queues.find((q) => q.length && ((q[0].party && q[0].party.label) || "?") === firstKey)
+      : null;
+    const pick = lead ||
       queues.filter((q) => q.length && ((q[0].party && q[0].party.label) || "?") !== last)
             .sort((a, b) => b.length - a.length)[0] ||
       queues.filter((q) => q.length).sort((a, b) => b.length - a.length)[0];
@@ -336,13 +345,42 @@ function slim(r) {
     // build-time figure on screen beside a runtime one is how two numbers that
     // disagree end up on the same card.
     _coverage: { scorable: r.scorable, word: r.word, actionIssues: r.actionIssues },
+    // Present only for people on the committed "most talked about" ranking
+    // (db/most-talked-about.json): where they stand among ALL profiled people.
+    ...(r._attention ? { _attention: r._attention } : {}),
   };
 }
 
-export function buildFeatured(win) {
+// `attention` is the parsed db/most-talked-about.json (or null). When present,
+// eligible people on that ranking come first, ordered by it; everyone else keeps
+// the coverage order behind them. Party interleaving then runs over that whole
+// list as before — it keeps each party's own order, so it never promotes someone
+// over a more-talked-about person of the same party — and the first card is the
+// overall most talked-about eligible person. When absent or empty, nothing
+// changes from the coverage order.
+export function buildFeatured(win, attention = null) {
+  const rows = rank(win);
+  const ranked = attention && Array.isArray(attention.ranking) ? attention.ranking : [];
+  const at = new Map(ranked.map((r) => [r.pid, r]));
+  if (!at.size) return interleaveByParty(rows).slice(0, MAX_CANDIDATES).map(slim);
+  const lead = rows.filter((r) => at.has(r.pid))
+    .map((r) => ({ ...r, _attention: { rank: at.get(r.pid).rank, views: at.get(r.pid).views90 } }))
+    .sort((a, b) => a._attention.rank - b._attention.rank);
+  const rest = rows.filter((r) => !at.has(r.pid));
   // Interleave the FULL eligible pool before truncating. Slicing first would
   // balance only whatever the top-N happened to be.
-  return interleaveByParty(rank(win)).slice(0, MAX_CANDIDATES).map(slim);
+  return interleaveByParty(lead.concat(rest), true).slice(0, MAX_CANDIDATES).map(slim);
+}
+
+// What the card's "Most talked about" label prints. Source text comes from the
+// committed ranking file, never typed here.
+export function attentionMeta(attention, featured) {
+  if (!attention || !(featured || []).some((r) => r._attention)) return null;
+  return {
+    label: String(attention.source.label),
+    start: String(attention.window.start),
+    end: String(attention.window.end),
+  };
 }
 
 // ── The static strip ─────────────────────────────────────────────────────────
@@ -412,8 +450,12 @@ export function readCrawlBlock(html) {
   return html.slice(b + CRAWL_BEGIN.length, e).replace(/^\n/, "").replace(/\n?[ \t]*$/, "");
 }
 
-export function buildData(featured) {
+export function buildData(featured, attention = null) {
   const body = JSON.stringify(featured, null, 2).replace(/\n/g, "\n  ");
+  const meta = attentionMeta(attention, featured);
+  const metaLine = meta
+    ? `\n  // Where "Most talked about" comes from (scripts/gen-most-talked-about.mjs).\n  window.PDX_HERO_ATTENTION = ${JSON.stringify(meta)};`
+    : "";
   return `// ─────────────────────────────────────────────────────────────────────────────
 // GENERATED FILE — do not edit by hand.
 //   source:    cmp-data.js + the stance bundles + acct-spotlight-data.js,
@@ -423,8 +465,8 @@ export function buildData(featured) {
 //
 // The homepage showcase's INVITATION LIST: who is eligible to appear in the
 // rotating summary cards, ranked by the coverage that can be measured without a
-// network, and party-interleaved so the rotation cannot open with a run of one
-// party.
+// network (people on db/most-talked-about.json lead, in that order), and
+// party-interleaved so the rotation cannot open with a run of one party.
 //
 // THERE ARE NO VERDICTS IN THIS FILE, AND THERE CANNOT BE. A summary card's
 // ⚖️ Word vs Action read is pooled across every documented position, and the
@@ -439,7 +481,7 @@ export function buildData(featured) {
   'use strict';
   // Idempotent, and never clobbers a payload another surface already installed.
   if (window.PDX_HERO_SHOWCASE) return;
-  window.PDX_HERO_SHOWCASE = ${body};
+  window.PDX_HERO_SHOWCASE = ${body};${metaLine}
 })();
 `;
 }
@@ -450,8 +492,9 @@ const ROOT = join(HERE, "..");
 // Run directly → write the file. Imported by the test → just the pure builders.
 if (process.argv[1] && process.argv[1].endsWith("gen-hero-showcase.mjs")) {
   const win = loadEngine(ROOT, [ALIAS_FILE]);
-  const featured = buildFeatured(win);
-  const text = buildData(featured);
+  const attention = loadRanking(ROOT);
+  const featured = buildFeatured(win, attention);
+  const text = buildData(featured, attention);
   writeFileSync(join(ROOT, OUT_PATH), text);
 
   // Second output: the same people, as real links, inside index.html.

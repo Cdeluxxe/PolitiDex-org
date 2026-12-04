@@ -1,0 +1,1365 @@
+{
+ "_comment": "Reviewed map: PolitiDex roster id \u2192 English Wikipedia article + Wikidata Q-id, for profiled people WITHOUT a Bioguide id (members of Congress are joined by Bioguide id instead \u2014 see scripts/gen-most-talked-about.mjs). Proposed by `--resolve` (a Wikipedia search whose hit must be a living US politician on Wikidata and share the roster surname), then reviewed: the article's intro must name the roster state, and name variants (middle initials, nicknames) were checked by hand; same-surname look-alikes were rejected. The generator re-checks each Q-id against the live article on every run and drops the person on any mismatch.",
+ "titles": {
+  "aaron_frey": {
+   "title": "Aaron Frey",
+   "qid": "Q59660288"
+  },
+  "abdul_el_sayed": {
+   "title": "Abdul El-Sayed",
+   "qid": "Q25752879"
+  },
+  "adam_hamilton": {
+   "title": "Adam Hamilton",
+   "qid": "Q4679181"
+  },
+  "adrian_boafo": {
+   "title": "Adrian Boafo",
+   "qid": "Q115916258"
+  },
+  "adrian_fontes": {
+   "title": "Adrian Fontes",
+   "qid": "Q115177238"
+  },
+  "aisha_wahab": {
+   "title": "Aisha Wahab",
+   "qid": "Q115794283"
+  },
+  "al_schmidt": {
+   "title": "Al Schmidt",
+   "qid": "Q101486630"
+  },
+  "alan_wilson": {
+   "title": "Alan Wilson (politician)",
+   "qid": "Q4708077"
+  },
+  "alexander_kolodin": {
+   "title": "Alexander Kolodin",
+   "qid": "Q116058524"
+  },
+  "amish_shah": {
+   "title": "Amish Shah",
+   "qid": "Q60736979"
+  },
+  "amy_acton": {
+   "title": "Amy Acton",
+   "qid": "Q87773723"
+  },
+  "andrea_joy_campbell": {
+   "title": "Andrea Campbell",
+   "qid": "Q47541808"
+  },
+  "andy_beshear": {
+   "title": "Andy Beshear",
+   "qid": "Q21572825"
+  },
+  "angela_torres": {
+   "title": "Angela Gonzales-Torres",
+   "qid": "Q141322192"
+  },
+  "angie_nixon": {
+   "title": "Angie Nixon",
+   "qid": "Q98690818"
+  },
+  "anne_lopez": {
+   "title": "Anne E. Lopez",
+   "qid": "Q117451119"
+  },
+  "annie_andrews": {
+   "title": "Annie Andrews",
+   "qid": "Q90094834"
+  },
+  "anthony_brown": {
+   "title": "Anthony Brown (Maryland politician)",
+   "qid": "Q4772558"
+  },
+  "anthony_forlini": {
+   "title": "Anthony Forlini",
+   "qid": "Q4772559"
+  },
+  "austin_davis": {
+   "title": "Austin Davis (politician)",
+   "qid": "Q48743521"
+  },
+  "austin_knudsen": {
+   "title": "Austin Knudsen",
+   "qid": "Q4823159"
+  },
+  "austin_rogers": {
+   "title": "Austin Rogers (politician)",
+   "qid": "Q142089183"
+  },
+  "beau_bayh": {
+   "title": "Beau Bayh",
+   "qid": "Q136812860"
+  },
+  "ben_mcadams": {
+   "title": "Ben McAdams",
+   "qid": "Q4886138"
+  },
+  "bessent": {
+   "title": "Scott Bessent",
+   "qid": "Q7435987"
+  },
+  "biden": {
+   "title": "Joe Biden",
+   "qid": "Q6279"
+  },
+  "bill_lee": {
+   "title": "Bill Lee (Tennessee politician)",
+   "qid": "Q58321685"
+  },
+  "blake_miguez": {
+   "title": "Blake Miguez",
+   "qid": "Q4924433"
+  },
+  "bob_brooks": {
+   "title": "Bob Brooks (Pennsylvania politician)",
+   "qid": "Q139676532"
+  },
+  "bob_ferguson": {
+   "title": "Bob Ferguson (politician)",
+   "qid": "Q4932411"
+  },
+  "bob_harvie": {
+   "title": "Bob Harvie (politician)",
+   "qid": "Q142021417"
+  },
+  "bobby_pulido": {
+   "title": "Bobby Pulido",
+   "qid": "Q3297865"
+  },
+  "bondi": {
+   "title": "Pam Bondi",
+   "qid": "Q7128915"
+  },
+  "brad_lander": {
+   "title": "Brad Lander",
+   "qid": "Q15109509"
+  },
+  "brad_little": {
+   "title": "Brad Little",
+   "qid": "Q4954097"
+  },
+  "brad_raffensperger": {
+   "title": "Brad Raffensperger",
+   "qid": "Q55314981"
+  },
+  "brandon_johnson": {
+   "title": "Brandon Johnson",
+   "qid": "Q73917865"
+  },
+  "brenna_bird": {
+   "title": "Brenna Bird",
+   "qid": "Q115193455"
+  },
+  "brenton_awa": {
+   "title": "Brenton Awa",
+   "qid": "Q116286920"
+  },
+  "brett_lindstrom": {
+   "title": "Brett Lindstrom",
+   "qid": "Q19979399"
+  },
+  "brian_kemp": {
+   "title": "Brian Kemp",
+   "qid": "Q4964973"
+  },
+  "brian_strickland": {
+   "title": "Brian Strickland",
+   "qid": "Q65095374"
+  },
+  "bridget_hill": {
+   "title": "Bridget Hill (politician)",
+   "qid": "Q64930004"
+  },
+  "bruce_blakeman": {
+   "title": "Bruce Blakeman",
+   "qid": "Q110712423"
+  },
+  "burgum": {
+   "title": "Doug Burgum",
+   "qid": "Q22095395"
+  },
+  "burt_jones": {
+   "title": "Burt Jones",
+   "qid": "Q19661353"
+  },
+  "cait_conley": {
+   "title": "Cait Conley",
+   "qid": "Q141205753"
+  },
+  "catherine_hanaway": {
+   "title": "Catherine Hanaway",
+   "qid": "Q5052709"
+  },
+  "charity_clark": {
+   "title": "Charity Clark",
+   "qid": "Q115168213"
+  },
+  "charles_booker": {
+   "title": "Charles Booker (American politician)",
+   "qid": "Q80812546"
+  },
+  "charlie_hatcher": {
+   "title": "Charlie Hatcher",
+   "qid": "Q140928033"
+  },
+  "cherelle_parker": {
+   "title": "Cherelle Parker",
+   "qid": "Q5091873"
+  },
+  "chris_beck": {
+   "title": "Chris Beck (politician)",
+   "qid": "Q139023521"
+  },
+  "chris_carr": {
+   "title": "Chris Carr (politician)",
+   "qid": "Q28051714"
+  },
+  "chris_jones": {
+   "title": "Chris Jones (Arkansas politician)",
+   "qid": "Q115173915"
+  },
+  "christina_bohannan": {
+   "title": "Christina Bohannan",
+   "qid": "Q106588848"
+  },
+  "christine_drazan": {
+   "title": "Christine Drazan",
+   "qid": "Q71332580"
+  },
+  "chuck_gray": {
+   "title": "Chuck Gray (Wyoming politician)",
+   "qid": "Q28132603"
+  },
+  "chuck_hubbard": {
+   "title": "Chuck Hubbard",
+   "qid": "Q141995224"
+  },
+  "cinde_warmington": {
+   "title": "Cinde Warmington",
+   "qid": "Q113245223"
+  },
+  "cindy_holscher": {
+   "title": "Cindy Holscher",
+   "qid": "Q60609936"
+  },
+  "cisco_aguilar": {
+   "title": "Cisco Aguilar",
+   "qid": "Q115180679"
+  },
+  "claire_valdez": {
+   "title": "Claire Valdez",
+   "qid": "Q126911137"
+  },
+  "colin_allred": {
+   "title": "Colin Allred",
+   "qid": "Q5144845"
+  },
+  "connie_chan": {
+   "title": "Connie Chan (politician)",
+   "qid": "Q105663114"
+  },
+  "cox": {
+   "title": "Spencer Cox",
+   "qid": "Q16208237"
+  },
+  "cyndi_munson": {
+   "title": "Cyndi Munson",
+   "qid": "Q21066789"
+  },
+  "cyril_jefferson": {
+   "title": "Cyril Jefferson",
+   "qid": "Q124332362"
+  },
+  "dan_ahlers": {
+   "title": "Dan Ahlers",
+   "qid": "Q5216369"
+  },
+  "dan_bongino": {
+   "title": "Dan Bongino",
+   "qid": "Q16200445"
+  },
+  "dan_cox": {
+   "title": "Dan Cox",
+   "qid": "Q84523051"
+  },
+  "dan_koh": {
+   "title": "Dan Koh",
+   "qid": "Q115558843"
+  },
+  "dan_mckee": {
+   "title": "Dan McKee",
+   "qid": "Q5218111"
+  },
+  "dan_osborn": {
+   "title": "Dan Osborn",
+   "qid": "Q124633008"
+  },
+  "dan_patrick": {
+   "title": "Dan Patrick (politician)",
+   "qid": "Q5214174"
+  },
+  "dan_rayfield": {
+   "title": "Dan Rayfield",
+   "qid": "Q19360693"
+  },
+  "dana_nessel": {
+   "title": "Dana Nessel",
+   "qid": "Q58333624"
+  },
+  "daniel_biss": {
+   "title": "Daniel Biss",
+   "qid": "Q3013758"
+  },
+  "daniel_lurie": {
+   "title": "Daniel Lurie",
+   "qid": "Q66336085"
+  },
+  "darializa_chevalier": {
+   "title": "Darializa Avila Chevalier",
+   "qid": "Q140033138"
+  },
+  "darren_bailey": {
+   "title": "Darren Bailey",
+   "qid": "Q59781882"
+  },
+  "dave_bronson": {
+   "title": "Dave Bronson",
+   "qid": "Q106950068"
+  },
+  "dave_dawson": {
+   "title": "David Dawson (politician)",
+   "qid": "Q5232875"
+  },
+  "dave_sunday": {
+   "title": "Dave Sunday (politician)",
+   "qid": "Q131015170"
+  },
+  "dave_yost": {
+   "title": "Dave Yost",
+   "qid": "Q5230165"
+  },
+  "david_crowley": {
+   "title": "David Crowley",
+   "qid": "Q28151883"
+  },
+  "david_jolly": {
+   "title": "David Jolly",
+   "qid": "Q15963996"
+  },
+  "david_pepper": {
+   "title": "David Pepper (politician)",
+   "qid": "Q5230509"
+  },
+  "david_smith": {
+   "title": "David Brock Smith",
+   "qid": "Q28370154"
+  },
+  "deb_haaland": {
+   "title": "Deb Haaland",
+   "qid": "Q54860790"
+  },
+  "delbert_hosemann": {
+   "title": "Delbert Hosemann",
+   "qid": "Q5253534"
+  },
+  "derek_brown_ut": {
+   "title": "Derek Brown (politician)",
+   "qid": "Q5261843"
+  },
+  "derek_merrin": {
+   "title": "Derek Merrin",
+   "qid": "Q26703250"
+  },
+  "doug_collins": {
+   "title": "Doug Collins (politician)",
+   "qid": "Q3162841"
+  },
+  "doug_jones_al": {
+   "title": "Doug Jones (politician)",
+   "qid": "Q30122825"
+  },
+  "drew_wrigley": {
+   "title": "Drew Wrigley",
+   "qid": "Q5307301"
+  },
+  "duffy": {
+   "title": "Sean Duffy",
+   "qid": "Q1729888"
+  },
+  "dunleavy": {
+   "title": "Mike Dunleavy (politician)",
+   "qid": "Q16209663"
+  },
+  "edmonds": {
+   "title": "Rick Edmonds",
+   "qid": "Q55314987"
+  },
+  "elaine_luria": {
+   "title": "Elaine Luria",
+   "qid": "Q58323073"
+  },
+  "eleni_kounalakis": {
+   "title": "Eleni Kounalakis",
+   "qid": "Q5359190"
+  },
+  "eli_savit": {
+   "title": "Eli Savit",
+   "qid": "Q105283085"
+  },
+  "emendenhall": {
+   "title": "Erin Mendenhall",
+   "qid": "Q74262272"
+  },
+  "eric_barlow": {
+   "title": "Eric Barlow",
+   "qid": "Q16147585"
+  },
+  "eric_johnson_dallas": {
+   "title": "Eric Johnson (Texas politician)",
+   "qid": "Q5386829"
+  },
+  "eric_jones": {
+   "title": "Eric Jones (American politician)",
+   "qid": "Q142154239"
+  },
+  "evers": {
+   "title": "Tony Evers",
+   "qid": "Q7822309"
+  },
+  "fiona_ma": {
+   "title": "Fiona Ma",
+   "qid": "Q2355703"
+  },
+  "firment": {
+   "title": "Gabe Firment",
+   "qid": "Q113133384"
+  },
+  "frank_larose": {
+   "title": "Frank LaRose",
+   "qid": "Q5487827"
+  },
+  "fred_clark": {
+   "title": "Fred Clark (politician)",
+   "qid": "Q5494839"
+  },
+  "fred_love": {
+   "title": "Fredrick Love",
+   "qid": "Q16731650"
+  },
+  "fred_wellman": {
+   "title": "Fred Wellman",
+   "qid": "Q131344046"
+  },
+  "frederick_haynes": {
+   "title": "Frederick Haynes III",
+   "qid": "Q138029769"
+  },
+  "garlin_gilchrist": {
+   "title": "Garlin Gilchrist",
+   "qid": "Q58323075"
+  },
+  "gavin_newsom": {
+   "title": "Gavin Newsom",
+   "qid": "Q461391"
+  },
+  "gentner_drummond": {
+   "title": "Gentner Drummond",
+   "qid": "Q112895271"
+  },
+  "gina_hinojosa": {
+   "title": "Gina Hinojosa",
+   "qid": "Q28314533"
+  },
+  "glenn_youngkin": {
+   "title": "Glenn Youngkin",
+   "qid": "Q100963892"
+  },
+  "gloria_romero": {
+   "title": "Gloria Romero (politician)",
+   "qid": "Q5571451"
+  },
+  "greg_abbott": {
+   "title": "Greg Abbott",
+   "qid": "Q5605224"
+  },
+  "greg_ballard": {
+   "title": "Greg Ballard",
+   "qid": "Q5251212"
+  },
+  "greg_dolezal": {
+   "title": "Greg Dolezal",
+   "qid": "Q61892605"
+  },
+  "greg_gianforte": {
+   "title": "Greg Gianforte",
+   "qid": "Q5605607"
+  },
+  "greg_lopez": {
+   "title": "Greg Lopez",
+   "qid": "Q126910689"
+  },
+  "gretchen_whitmer": {
+   "title": "Gretchen Whitmer",
+   "qid": "Q5607720"
+  },
+  "gwbush": {
+   "title": "George W. Bush",
+   "qid": "Q207"
+  },
+  "hallie_shoffner": {
+   "title": "Hallie Shoffner",
+   "qid": "Q135413853"
+  },
+  "hannah_pingree": {
+   "title": "Hannah Pingree",
+   "qid": "Q5648933"
+  },
+  "hassett": {
+   "title": "Kevin Hassett",
+   "qid": "Q6396461"
+  },
+  "hegseth": {
+   "title": "Pete Hegseth",
+   "qid": "Q7172014"
+  },
+  "helena_foulkes": {
+   "title": "Helena Foulkes",
+   "qid": "Q21067177"
+  },
+  "henry_mcmaster": {
+   "title": "Henry McMaster",
+   "qid": "Q5725737"
+  },
+  "hilda_solis": {
+   "title": "Hilda Solis",
+   "qid": "Q50610"
+  },
+  "houston_gaines": {
+   "title": "Houston Gaines",
+   "qid": "Q104433053"
+  },
+  "jace_yarbrough": {
+   "title": "Jace Yarbrough",
+   "qid": "Q142025246"
+  },
+  "jacqui_irwin": {
+   "title": "Jacqui Irwin",
+   "qid": "Q18687938"
+  },
+  "james_byrd": {
+   "title": "James W. Byrd",
+   "qid": "Q16186169"
+  },
+  "james_marchant": {
+   "title": "Jim Marchant",
+   "qid": "Q47003563"
+  },
+  "james_talarico": {
+   "title": "James Talarico",
+   "qid": "Q100742942"
+  },
+  "james_uthmeier": {
+   "title": "James Uthmeier",
+   "qid": "Q131765900"
+  },
+  "jane_nelson_tx": {
+   "title": "Jane Nelson",
+   "qid": "Q6152586"
+  },
+  "janet_mills": {
+   "title": "Janet Mills",
+   "qid": "Q6153618"
+  },
+  "jared_polis": {
+   "title": "Jared Polis",
+   "qid": "Q935734"
+  },
+  "jasmine_clark": {
+   "title": "Jasmine Clark",
+   "qid": "Q59209397"
+  },
+  "jay_bhattacharya": {
+   "title": "Jay Bhattacharya",
+   "qid": "Q59748007"
+  },
+  "jay_jones": {
+   "title": "Jay Jones",
+   "qid": "Q46996210"
+  },
+  "jb_mccuskey": {
+   "title": "JB McCuskey",
+   "qid": "Q15991555"
+  },
+  "jb_pritzker": {
+   "title": "JB Pritzker",
+   "qid": "Q6103950"
+  },
+  "jd_ford": {
+   "title": "J. D. Ford",
+   "qid": "Q58755278"
+  },
+  "jeff_jackson": {
+   "title": "Jeff Jackson (politician)",
+   "qid": "Q17183308"
+  },
+  "jeff_landry": {
+   "title": "Jeff Landry",
+   "qid": "Q1686330"
+  },
+  "jeff_mclaughlin": {
+   "title": "Jeff McLaughlin",
+   "qid": "Q6176162"
+  },
+  "jena_griswold": {
+   "title": "Jena Griswold",
+   "qid": "Q58333633"
+  },
+  "jennifer_balkcom": {
+   "title": "Jennifer Balkcom",
+   "qid": "Q124668538"
+  },
+  "jennifer_day": {
+   "title": "Jennifer Day (Kansas politician)",
+   "qid": "Q96065290"
+  },
+  "jermaine_johnson": {
+   "title": "Jermaine Johnson (politician)",
+   "qid": "Q91625887"
+  },
+  "jerome_powell": {
+   "title": "Jerome Powell",
+   "qid": "Q6182718"
+  },
+  "jerry_carl": {
+   "title": "Jerry Carl",
+   "qid": "Q102277702"
+  },
+  "jessica_killin": {
+   "title": "Jessica Killin",
+   "qid": "Q142075974"
+  },
+  "jim_desmond": {
+   "title": "Jim Desmond",
+   "qid": "Q16728515"
+  },
+  "jim_pillen": {
+   "title": "Jim Pillen",
+   "qid": "Q111961602"
+  },
+  "jim_tressel": {
+   "title": "Jim Tressel",
+   "qid": "Q6198584"
+  },
+  "joanna_mendoza": {
+   "title": "JoAnna Mendoza",
+   "qid": "Q141993947"
+  },
+  "jocelyn_benson": {
+   "title": "Jocelyn Benson",
+   "qid": "Q13562375"
+  },
+  "joe_lombardo": {
+   "title": "Joe Lombardo",
+   "qid": "Q28033703"
+  },
+  "joe_mitchell": {
+   "title": "Joe Mitchell (politician)",
+   "qid": "Q61788559"
+  },
+  "john_cowan": {
+   "title": "John Cowan (Georgia politician)",
+   "qid": "Q142081512"
+  },
+  "john_sununu": {
+   "title": "John E. Sununu",
+   "qid": "Q1699908"
+  },
+  "john_whitmire": {
+   "title": "John Whitmire",
+   "qid": "Q6263891"
+  },
+  "johnny_garcia": {
+   "title": "Johnny Garcia (politician)",
+   "qid": "Q142089244"
+  },
+  "jon_echols": {
+   "title": "Jon Echols",
+   "qid": "Q65031072"
+  },
+  "jonathan_skrmetti": {
+   "title": "Jonathan Skrmetti",
+   "qid": "Q115521228"
+  },
+  "josh_green": {
+   "title": "Josh Green (politician)",
+   "qid": "Q16224583"
+  },
+  "josh_kaul": {
+   "title": "Josh Kaul",
+   "qid": "Q58333621"
+  },
+  "josh_mclaurin": {
+   "title": "Josh McLaurin",
+   "qid": "Q65553802"
+  },
+  "josh_shapiro": {
+   "title": "Josh Shapiro",
+   "qid": "Q6289368"
+  },
+  "josh_stein": {
+   "title": "Josh Stein",
+   "qid": "Q6289402"
+  },
+  "josh_turek": {
+   "title": "Josh Turek",
+   "qid": "Q108470940"
+  },
+  "juliana_stratton": {
+   "title": "Juliana Stratton",
+   "qid": "Q27787878"
+  },
+  "karen_bass": {
+   "title": "Karen Bass",
+   "qid": "Q461739"
+  },
+  "kate_gallego": {
+   "title": "Kate Gallego",
+   "qid": "Q62050652"
+  },
+  "kathy_hochul": {
+   "title": "Kathy Hochul",
+   "qid": "Q45956"
+  },
+  "kathy_jennings": {
+   "title": "Kathy Jennings",
+   "qid": "Q58494466"
+  },
+  "katie_hobbs": {
+   "title": "Katie Hobbs",
+   "qid": "Q16226012"
+  },
+  "kay_ivey": {
+   "title": "Kay Ivey",
+   "qid": "Q6380211"
+  },
+  "kc_ohaebosim": {
+   "title": "KC Ohaebosim",
+   "qid": "Q30166065"
+  },
+  "keisha_bottoms": {
+   "title": "Keisha Lance Bottoms",
+   "qid": "Q42770663"
+  },
+  "keith_ellison": {
+   "title": "Keith Ellison",
+   "qid": "Q40589"
+  },
+  "keith_faber": {
+   "title": "Keith Faber",
+   "qid": "Q6384332"
+  },
+  "kelly_armstrong": {
+   "title": "Kelly Armstrong",
+   "qid": "Q50362353"
+  },
+  "kelly_ayotte": {
+   "title": "Kelly Ayotte",
+   "qid": "Q22354"
+  },
+  "kelly_loeffler": {
+   "title": "Kelly Loeffler",
+   "qid": "Q76570207"
+  },
+  "ken_paxton": {
+   "title": "Ken Paxton",
+   "qid": "Q6388290"
+  },
+  "kenneth_block": {
+   "title": "Ken Block (politician)",
+   "qid": "Q16195907"
+  },
+  "kevin_lincoln": {
+   "title": "Kevin Lincoln (politician)",
+   "qid": "Q110622361"
+  },
+  "kevin_stitt": {
+   "title": "Kevin Stitt",
+   "qid": "Q58322517"
+  },
+  "kim_reynolds": {
+   "title": "Kim Reynolds",
+   "qid": "Q6409269"
+  },
+  "kris_kobach": {
+   "title": "Kris Kobach",
+   "qid": "Q6437211"
+  },
+  "kris_mayes": {
+   "title": "Kris Mayes",
+   "qid": "Q6438168"
+  },
+  "kristina_knickerbocker": {
+   "title": "Kristina Knickerbocker",
+   "qid": "Q142027531"
+  },
+  "kurt_alme": {
+   "title": "Kurt Alme",
+   "qid": "Q40342099"
+  },
+  "kwame_raoul": {
+   "title": "Kwame Raoul",
+   "qid": "Q3200804"
+  },
+  "la_ford": {
+   "title": "La Shawn Ford",
+   "qid": "Q6465272"
+  },
+  "lance_russell": {
+   "title": "Lance Russell (politician)",
+   "qid": "Q16875211"
+  },
+  "larry_rhoden": {
+   "title": "Larry Rhoden",
+   "qid": "Q16193325"
+  },
+  "laura_kelly": {
+   "title": "Laura Kelly",
+   "qid": "Q6499080"
+  },
+  "laurie_buckhout": {
+   "title": "Laurie Buckhout",
+   "qid": "Q124749721"
+  },
+  "leticia_gutierrez": {
+   "title": "Leticia Gutierrez",
+   "qid": "Q141995218"
+  },
+  "letitia_james": {
+   "title": "Letitia James",
+   "qid": "Q6533414"
+  },
+  "lily_williams": {
+   "title": "Lily Tang Williams",
+   "qid": "Q130280879"
+  },
+  "lindsay_james": {
+   "title": "Lindsay James (politician)",
+   "qid": "Q85776738"
+  },
+  "lisa_kinney": {
+   "title": "Lisa Kinney",
+   "qid": "Q124832758"
+  },
+  "liz_murrill": {
+   "title": "Liz Murrill",
+   "qid": "Q123575850"
+  },
+  "luke_bronin": {
+   "title": "Luke Bronin",
+   "qid": "Q21572863"
+  },
+  "lutnick": {
+   "title": "Howard Lutnick",
+   "qid": "Q16194176"
+  },
+  "lyman": {
+   "title": "Phil Lyman",
+   "qid": "Q104434174"
+  },
+  "lynn_fitch": {
+   "title": "Lynn Fitch",
+   "qid": "Q13562388"
+  },
+  "lynne_walz": {
+   "title": "Lynne Walz",
+   "qid": "Q52637290"
+  },
+  "maggie_toulouse_oliver": {
+   "title": "Maggie Toulouse Oliver",
+   "qid": "Q27864085"
+  },
+  "mai_vang": {
+   "title": "Mai Vang",
+   "qid": "Q138199857"
+  },
+  "manny_rutinel": {
+   "title": "Manny Rutinel",
+   "qid": "Q122958684"
+  },
+  "mark_gordon": {
+   "title": "Mark Gordon",
+   "qid": "Q6767775"
+  },
+  "mark_lamb": {
+   "title": "Mark Lamb (sheriff)",
+   "qid": "Q96460391"
+  },
+  "mark_tedford": {
+   "title": "Mark Tedford",
+   "qid": "Q111709692"
+  },
+  "mark_teixeira": {
+   "title": "Mark Teixeira",
+   "qid": "Q928196"
+  },
+  "marni_wilpert": {
+   "title": "Marni von Wilpert",
+   "qid": "Q104165719"
+  },
+  "marquita_bradshaw": {
+   "title": "Marquita Bradshaw",
+   "qid": "Q98125045"
+  },
+  "marsha_judkins_provo": {
+   "title": "Marsha Judkins",
+   "qid": "Q61775026"
+  },
+  "martin_zamora": {
+   "title": "Martin R. Zamora",
+   "qid": "Q91139434"
+  },
+  "mary_peltola": {
+   "title": "Mary Peltola",
+   "qid": "Q13562231"
+  },
+  "matt_little": {
+   "title": "Matt Little",
+   "qid": "Q16731557"
+  },
+  "matt_meyer": {
+   "title": "Matt Meyer",
+   "qid": "Q26703331"
+  },
+  "mattie_parker": {
+   "title": "Mattie Parker",
+   "qid": "Q107304138"
+  },
+  "maura_healey": {
+   "title": "Maura Healey",
+   "qid": "Q16205062"
+  },
+  "mayes_middleton": {
+   "title": "Mayes Middleton",
+   "qid": "Q79585969"
+  },
+  "mcmahon": {
+   "title": "Linda McMahon",
+   "qid": "Q233905"
+  },
+  "mehmet_oz": {
+   "title": "Mehmet Oz",
+   "qid": "Q2537149"
+  },
+  "melat_kiros": {
+   "title": "Melat Kiros",
+   "qid": "Q140389773"
+  },
+  "melissa_bean": {
+   "title": "Melissa Bean",
+   "qid": "Q445046"
+  },
+  "micah_lasher": {
+   "title": "Micah Lasher",
+   "qid": "Q127978568"
+  },
+  "michael_alfonso": {
+   "title": "Michael Alfonso (politician)",
+   "qid": "Q138798000"
+  },
+  "michael_bouchard": {
+   "title": "Mike Bouchard",
+   "qid": "Q6846094"
+  },
+  "michael_echols": {
+   "title": "Michael Echols",
+   "qid": "Q104720559"
+  },
+  "michael_katz": {
+   "title": "Michael Katz (politician)",
+   "qid": "Q120416048"
+  },
+  "michael_watson_ms": {
+   "title": "Michael Watson (Mississippi politician)",
+   "qid": "Q85785236"
+  },
+  "michael_whatley": {
+   "title": "Michael Whatley",
+   "qid": "Q124450754"
+  },
+  "michelle_lujan_grisham": {
+   "title": "Michelle Lujan Grisham",
+   "qid": "Q3917203"
+  },
+  "mike_beltran": {
+   "title": "Mike Beltran",
+   "qid": "Q60735806"
+  },
+  "mike_braun": {
+   "title": "Mike Braun",
+   "qid": "Q42804470"
+  },
+  "mike_dewine": {
+   "title": "Mike DeWine",
+   "qid": "Q1363468"
+  },
+  "mike_hilgers": {
+   "title": "Mike Hilgers",
+   "qid": "Q61647203"
+  },
+  "mike_johnston": {
+   "title": "Mike Johnston (Colorado politician)",
+   "qid": "Q6831696"
+  },
+  "mike_kehoe": {
+   "title": "Mike Kehoe",
+   "qid": "Q6847475"
+  },
+  "mike_mazzei": {
+   "title": "Mike Mazzei",
+   "qid": "Q6847863"
+  },
+  "mikie_sherrill": {
+   "title": "Mikie Sherrill",
+   "qid": "Q47087146"
+  },
+  "mitchell_berman": {
+   "title": "Mitchell Berman (politician)",
+   "qid": "Q142030177"
+  },
+  "nancy_lacore": {
+   "title": "Nancy Lacore",
+   "qid": "Q61953884"
+  },
+  "nate_willems": {
+   "title": "Nathan Willems",
+   "qid": "Q6969419"
+  },
+  "nathan_johnson": {
+   "title": "Nathan Johnson (politician)",
+   "qid": "Q58756295"
+  },
+  "ned_lamont": {
+   "title": "Ned Lamont",
+   "qid": "Q1973878"
+  },
+  "nhaley": {
+   "title": "Nikki Haley",
+   "qid": "Q11668"
+  },
+  "noem": {
+   "title": "Kristi Noem",
+   "qid": "Q465749"
+  },
+  "obama": {
+   "title": "Barack Obama",
+   "qid": "Q76"
+  },
+  "paige_cognetti": {
+   "title": "Paige Cognetti",
+   "qid": "Q107057623"
+  },
+  "pat_proctor": {
+   "title": "Pat Proctor",
+   "qid": "Q7143931"
+  },
+  "patel": {
+   "title": "Kash Patel",
+   "qid": "Q104639732"
+  },
+  "patricia_moore": {
+   "title": "Pat Moore (Louisiana politician)",
+   "qid": "Q121354070"
+  },
+  "patrick_halpin": {
+   "title": "Patrick G. Halpin",
+   "qid": "Q7146535"
+  },
+  "patrick_morrisey": {
+   "title": "Patrick Morrisey",
+   "qid": "Q7147254"
+  },
+  "paul_lepage": {
+   "title": "Paul LePage",
+   "qid": "Q881196"
+  },
+  "peggy_flanagan": {
+   "title": "Peggy Flanagan",
+   "qid": "Q21662866"
+  },
+  "peter_neronha": {
+   "title": "Peter Neronha",
+   "qid": "Q18387852"
+  },
+  "phil_scott": {
+   "title": "Phil Scott",
+   "qid": "Q7185808"
+  },
+  "phil_weiser": {
+   "title": "Phil Weiser",
+   "qid": "Q30253168"
+  },
+  "phillip_ensler": {
+   "title": "Phillip Ensler",
+   "qid": "Q122822564"
+  },
+  "pia_dandiya": {
+   "title": "Pia Dandiya",
+   "qid": "Q136163054"
+  },
+  "pro_life": {
+   "title": "Pro-Life (politician)",
+   "qid": "Q7246596"
+  },
+  "ralph_alvarado": {
+   "title": "Ralph Alvarado",
+   "qid": "Q19519302"
+  },
+  "randy_villegas": {
+   "title": "Randy Villegas",
+   "qid": "Q139551327"
+  },
+  "ratcliffe": {
+   "title": "John Ratcliffe",
+   "qid": "Q16980175"
+  },
+  "raul_labrador": {
+   "title": "Ra\u00fal Labrador",
+   "qid": "Q555393"
+  },
+  "raymond_smith": {
+   "title": "Raymond Smith Jr.",
+   "qid": "Q58494746"
+  },
+  "rebecca_bennett": {
+   "title": "Rebecca Bennett (politician)",
+   "qid": "Q141373045"
+  },
+  "rebecca_cooke": {
+   "title": "Rebecca Cooke",
+   "qid": "Q139997274"
+  },
+  "rfkjr": {
+   "title": "Robert F. Kennedy Jr.",
+   "qid": "Q1352872"
+  },
+  "rhett_marques": {
+   "title": "Rhett Marques",
+   "qid": "Q64010211"
+  },
+  "richard_pan": {
+   "title": "Richard Pan",
+   "qid": "Q7328265"
+  },
+  "rick_brattin": {
+   "title": "Rick Brattin",
+   "qid": "Q18684980"
+  },
+  "rob_bonta": {
+   "title": "Rob Bonta",
+   "qid": "Q7339983"
+  },
+  "rob_sand": {
+   "title": "Rob Sand",
+   "qid": "Q58756126"
+  },
+  "robert_sprague": {
+   "title": "Robert Sprague",
+   "qid": "Q7349966"
+  },
+  "robin_ficker": {
+   "title": "Robin Ficker",
+   "qid": "Q16106255"
+  },
+  "rollins": {
+   "title": "Brooke Rollins",
+   "qid": "Q4974474"
+  },
+  "ron_desantis": {
+   "title": "Ron DeSantis",
+   "qid": "Q3105215"
+  },
+  "roy_cooper": {
+   "title": "Roy Cooper",
+   "qid": "Q7372694"
+  },
+  "ryan_fazio": {
+   "title": "Ryan Fazio",
+   "qid": "Q108130263"
+  },
+  "s_marshall_wilson": {
+   "title": "S. Marshall Wilson",
+   "qid": "Q62652486"
+  },
+  "sadams": {
+   "title": "Stuart Adams",
+   "qid": "Q16146633"
+  },
+  "sarah_huckabee_sanders": {
+   "title": "Sarah Huckabee Sanders",
+   "qid": "Q27986907"
+  },
+  "sarah_trone_garriott": {
+   "title": "Sarah Trone Garriott",
+   "qid": "Q106762645"
+  },
+  "scott_colom": {
+   "title": "Scott Colom",
+   "qid": "Q115492489"
+  },
+  "scott_turner": {
+   "title": "Scott Turner (politician)",
+   "qid": "Q7437419"
+  },
+  "shannon": {
+   "title": "T. W. Shannon",
+   "qid": "Q19391782"
+  },
+  "sherrod_brown": {
+   "title": "Sherrod Brown",
+   "qid": "Q381880"
+  },
+  "shirley_weber": {
+   "title": "Shirley Weber",
+   "qid": "Q7498880"
+  },
+  "shiva_ayyadurai": {
+   "title": "Shiva Ayyadurai",
+   "qid": "Q7499234"
+  },
+  "stefany_shaheen": {
+   "title": "Stefany Shaheen",
+   "qid": "Q141419284"
+  },
+  "stephen_miller": {
+   "title": "Stephen Miller",
+   "qid": "Q27996060"
+  },
+  "stephen_miran": {
+   "title": "Stephen Miran",
+   "qid": "Q131543198"
+  },
+  "steve_hobbs": {
+   "title": "Steve Hobbs (Washington politician)",
+   "qid": "Q16729857"
+  },
+  "steve_marshall": {
+   "title": "Steve Marshall",
+   "qid": "Q28756479"
+  },
+  "steve_simon": {
+   "title": "Steve Simon",
+   "qid": "Q7613930"
+  },
+  "steve_toth": {
+   "title": "Steve Toth",
+   "qid": "Q16193904"
+  },
+  "stewart_cathey": {
+   "title": "Stewart Cathey Jr.",
+   "qid": "Q83890084"
+  },
+  "tad_jude": {
+   "title": "Tad Jude",
+   "qid": "Q66901892"
+  },
+  "tanya_miller": {
+   "title": "Tanya Miller",
+   "qid": "Q124646523"
+  },
+  "tate_reeves": {
+   "title": "Tate Reeves",
+   "qid": "Q7687964"
+  },
+  "teresa_benitez_thompson": {
+   "title": "Teresa Benitez-Thompson",
+   "qid": "Q16217188"
+  },
+  "tgabbard": {
+   "title": "Tulsi Gabbard",
+   "qid": "Q32620"
+  },
+  "tim_fleming": {
+   "title": "Tim Fleming (politician)",
+   "qid": "Q124714226"
+  },
+  "tim_walz": {
+   "title": "Tim Walz",
+   "qid": "Q2434360"
+  },
+  "tina_kotek": {
+   "title": "Tina Kotek",
+   "qid": "Q1452454"
+  },
+  "todd_achilles": {
+   "title": "Todd Achilles",
+   "qid": "Q125791858"
+  },
+  "todd_rokita": {
+   "title": "Todd Rokita",
+   "qid": "Q1521384"
+  },
+  "troy_jackson": {
+   "title": "Troy Jackson",
+   "qid": "Q7846807"
+  },
+  "trump": {
+   "title": "Donald Trump",
+   "qid": "Q22686"
+  },
+  "vance": {
+   "title": "JD Vance",
+   "qid": "Q28935729"
+  },
+  "victoria_broderick": {
+   "title": "Victoria Broderick",
+   "qid": "Q141992951"
+  },
+  "vikki_goodwin": {
+   "title": "Vikki Goodwin",
+   "qid": "Q88693641"
+  },
+  "vivek_ramaswamy": {
+   "title": "Vivek Ramaswamy",
+   "qid": "Q27881473"
+  },
+  "vought": {
+   "title": "Russell Vought",
+   "qid": "Q29963497"
+  },
+  "wes_allen": {
+   "title": "Wes Allen",
+   "qid": "Q106920123"
+  },
+  "wes_climer": {
+   "title": "Wes Climer",
+   "qid": "Q96361629"
+  },
+  "wes_moore": {
+   "title": "Wes Moore",
+   "qid": "Q7983732"
+  },
+  "william_tong": {
+   "title": "William Tong",
+   "qid": "Q8019460"
+  },
+  "xavier_becerra": {
+   "title": "Xavier Becerra",
+   "qid": "Q1855840"
+  },
+  "zach_dembo": {
+   "title": "Zach Dembo",
+   "qid": "Q141808919"
+  },
+  "zack_mullock": {
+   "title": "Zack Mullock",
+   "qid": "Q131752057"
+  },
+  "zohran_mamdani": {
+   "title": "Zohran Mamdani",
+   "qid": "Q28034971"
+  }
+ }
+}
