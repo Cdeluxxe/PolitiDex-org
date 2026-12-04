@@ -47,6 +47,8 @@
 //   node scripts/gen-most-talked-about.mjs            # fetch + write db/most-talked-about.json
 //   node scripts/gen-most-talked-about.mjs --resolve  # also propose titles for unmapped profiles
 //   node scripts/gen-most-talked-about.mjs --check    # offline: validate the committed file
+//   node scripts/gen-most-talked-about.mjs --missing-md [N]  # offline: print the "Missing profiles" section
+//                                                     # (the top N notProfiled rows) the weekly PR body carries
 //
 // Network, read-only. No database, blob or secret is touched; the output is a
 // small committed file. scripts/gen-hero-showcase.mjs reads it at build time.
@@ -62,6 +64,7 @@ export const OUT_PATH = "db/most-talked-about.json";
 export const TITLES_PATH = "db/most-talked-about-titles.json";
 export const TOP_N = 30;
 export const NOT_PROFILED_N = 25;
+export const MISSING_PROFILES_N = 10; // rows of the weekly PR body's "Missing profiles" section
 export const WINDOW_DAYS = 90; // the ranking window
 export const RECENT_DAYS = 30; // carried alongside as "this month"
 export const SOURCE_LABEL = "Wikipedia pageviews, 90 days";
@@ -269,6 +272,32 @@ export function validateFile(f) {
   return errs;
 }
 
+// The "Missing profiles" section of the weekly PR body: the top-N high-attention living
+// US politicians with no PolitiDex profile, straight from the file's `notProfiled` list
+// (same numbers, same order). REPORT ONLY. Nothing here adds a person: a profile is a
+// reviewed change (identity, office, portrait, sources), made by hand in its own PR.
+export function missingProfilesSection(f, n = MISSING_PROFILES_N) {
+  const rows = ((f && f.notProfiled) || []).slice(0, n);
+  const out = ["## Missing profiles", ""];
+  if (!rows.length) {
+    out.push("None. Every high-attention living US politician in this week's list already has a PolitiDex profile.");
+    return out.join("\n") + "\n";
+  }
+  const w = f.window ? ` (${f.window.start}–${f.window.end})` : "";
+  out.push(`The ${rows.length} most-viewed living US politicians on English Wikipedia over the last ${WINDOW_DAYS} days${w} who have **no PolitiDex profile yet**. This list is report-only: nothing is added automatically.`, "");
+  out.push("| # | Person | 90-day views | 30-day views | Note |", "|---|---|---:|---:|---|");
+  for (const r of rows) {
+    const url = `https://en.wikipedia.org/wiki/${encodeURIComponent(String(r.title).replace(/ /g, "_")).replace(/%28/g, "(").replace(/%29/g, ")")}`;
+    const note = [
+      r.description || "",
+      r.nameMatchesProfile ? "a profile with this name exists; check it is the same person" : "",
+    ].filter(Boolean).join(" · ").replace(/\|/g, "/");
+    out.push(`| ${r.rank} | [${String(r.title).replace(/[\[\]|]/g, "")}](${url}) | ${Number(r.views90).toLocaleString("en-US")} | ${Number(r.views30).toLocaleString("en-US")} | ${note} |`);
+  }
+  out.push("", "A profile is added by hand in its own PR (office and dates from an official source, party, public-domain portrait). Add the person's Wikipedia article and Q-id to db/most-talked-about-titles.json (or give a former member of Congress a Bioguide-bearing portrait) so this ranking can pick them up.");
+  return out.join("\n") + "\n";
+}
+
 // Read the committed ranking for the homepage generator. Returns null when the
 // file is absent or invalid, which sends the deck back to its coverage order.
 export function loadRanking(root = ROOT) {
@@ -338,6 +367,15 @@ async function main() {
     const errs = validateFile(f);
     if (errs.length) { console.error(errs.join("\n")); process.exit(1); }
     console.log(`✓ ${OUT_PATH} valid — ${f.ranking.length} ranked, window ${f.window.start}–${f.window.end}`);
+    return;
+  }
+  if (args.has("--missing-md")) {
+    const f = JSON.parse(readFileSync(join(ROOT, OUT_PATH), "utf8"));
+    const errs = validateFile(f);
+    if (errs.length) { console.error(errs.join("\n")); process.exit(1); }
+    const argv = process.argv.slice(2);
+    const nArg = Number(argv[argv.indexOf("--missing-md") + 1]);
+    process.stdout.write(missingProfilesSection(f, Number.isInteger(nArg) && nArg > 0 ? nArg : MISSING_PROFILES_N));
     return;
   }
   const w = windows();

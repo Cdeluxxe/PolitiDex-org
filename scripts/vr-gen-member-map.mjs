@@ -143,6 +143,13 @@ const SEED_SLUGS = {
   hyde_smith: "H001079",             // Cindy Hyde-Smith — Sen, MS (LIS S395)
   alan_armstrong: "A000383",         // Alan Armstrong — Sen, OK (LIS S440; sworn 2026-03-24)
 
+  // ── Former officials the most-talked-about ranking named (Dec 2026) ─────────
+  // Al Gore has no file in unitedstates/images, so his official Vice Presidential portrait
+  // (a Commons upload) carries no readable Bioguide. G000321 is Albert Gore Jr. — Rep and
+  // Sen, TN, 1983–1993 — read from legislators-historical.json (wikidata Q19673). The other
+  // five members of that wave resolve from their congress-images portraits.
+  al_gore: "G000321",                // Al Gore — former Sen, TN (historical dataset)
+
   // ── Federal roster wave R1: the whole sitting House ───────────────────────
   // Wave F9 recorded 2,245 judged House votes it could not place, and it was not the
   // only one: across the twenty-three House rolls the F6/F7/F9 seeds put on disk,

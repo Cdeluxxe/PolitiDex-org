@@ -105,6 +105,10 @@
    "title": "Joe Biden",
    "qid": "Q6279"
   },
+  "bill_clinton": {
+   "title": "Bill Clinton",
+   "qid": "Q1124"
+  },
   "bill_lee": {
    "title": "Bill Lee (Tennessee politician)",
    "qid": "Q58321685"
@@ -1089,6 +1093,10 @@
    "title": "Peggy Flanagan",
    "qid": "Q21662866"
   },
+  "pete_buttigieg": {
+   "title": "Pete Buttigieg",
+   "qid": "Q7173106"
+  },
   "peter_neronha": {
    "title": "Peter Neronha",
    "qid": "Q18387852"
@@ -1201,6 +1209,10 @@
    "title": "Sarah Huckabee Sanders",
    "qid": "Q27986907"
   },
+  "sarah_palin": {
+   "title": "Sarah Palin",
+   "qid": "Q43144"
+  },
   "sarah_trone_garriott": {
    "title": "Sarah Trone Garriott",
    "qid": "Q106762645"
@@ -1260,6 +1272,10 @@
   "stewart_cathey": {
    "title": "Stewart Cathey Jr.",
    "qid": "Q83890084"
+  },
+  "susie_wiles": {
+   "title": "Susie Wiles",
+   "qid": "Q113560461"
   },
   "tad_jude": {
    "title": "Tad Jude",
