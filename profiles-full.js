@@ -6554,6 +6554,11 @@
            one vote is on file. See voting-record.js (_renderStateVotes). -->
       ${(typeof window._renderStateVotes === 'function') ? window._renderStateVotes(id, p) : ''}
 
+      <!-- Board actions — Wyoming State Board of Land Commissioners members only. Display
+           only, from /land-board-actions.json: no issue mapping, no score, no stance, no
+           Locker. See voting-record.js (_renderBoardActions). -->
+      ${(typeof window._renderBoardActions === 'function') ? window._renderBoardActions(id) : ''}
+
       <!--PDXSP:tension-->
       <!-- RECORD VS. PUBLIC PICTURE NO LONGER MOUNTS HERE, AND SAY-VS-DO NO LONGER
            MOUNTS BELOW IT. The two sections that used to sit at this point were:
@@ -7856,6 +7861,7 @@
     // this member has any record (self-gating; no-ops quietly otherwise).
     if (typeof window._pdxInitVotingRecord === 'function') window._pdxInitVotingRecord();
     if (typeof window._pdxInitStateVotes === 'function') window._pdxInitStateVotes();
+    if (typeof window._pdxInitBoardActions === 'function') window._pdxInitBoardActions();
     // Voting Record Highlights — fill the live slot from the real roll-call record
     // if it is ALREADY warm (a member opened earlier this session, or the offline
     // pack is cached). Otherwise this no-ops and the 'pdx-voting-warm' /

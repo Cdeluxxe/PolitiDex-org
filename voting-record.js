@@ -35,6 +35,8 @@
      window._pdxInitVotingRecord()                -> hydrate after modal render
      window._renderStateVotes(id, p)              -> state legislature votes shell (display only)
      window._pdxInitStateVotes()                  -> hydrate it after modal render
+     window._renderBoardActions(id)               -> Land Board 'Board actions' shell (display only)
+     window._pdxInitBoardActions()                -> hydrate it after modal render
    ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -2282,7 +2284,8 @@
       '.pdx-sv-more:hover{color:#fff;background:rgba(159,180,212,.12);}',
       '.pdx-sv-more:focus-visible,.pdx-sv-link:focus-visible{outline:2px solid #f5c842;outline-offset:2px;}',
       '.pdx-sv-more[disabled]{opacity:.6;cursor:default;}',
-      '.pdx-sv-note{font-size:.7rem;color:#8ea4c6;margin:.45rem 0 0;line-height:1.4;}'
+      '.pdx-sv-note{font-size:.7rem;color:#8ea4c6;margin:.45rem 0 0;line-height:1.4;}',
+      '.pdx-ba-item{display:block;-webkit-line-clamp:unset;overflow:visible;}'
     ].join('');
     var st = document.createElement('style');
     st.id = 'pdx-sv-styles';
@@ -2498,6 +2501,123 @@
     bodyHtml: svBodyHtml,
     headHtml: svHeadHtml,
     STEP: SV_STEP
+  };
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // Board actions — display only (Wyoming State Board of Land Commissioners)
+  // ═══════════════════════════════════════════════════════════════════════════
+  // What the Land Board did at a meeting, on each member's profile: date, item,
+  // action, how THAT member voted, and a link to the official source. The data is
+  // one static file, /land-board-actions.json, fetched only when a Land Board
+  // member's profile opens.
+  //
+  // Kept apart on purpose, the same way "State legislature votes" is: these rows
+  // are not in _records, not in the issue map, not in any verdict, pattern, stance,
+  // alignment or score, and never reach the Evidence Locker or publish/promotion.
+  // This block fetches, prints and links out, nothing else. A member's vote is
+  // shown only when the file carries it from the official record (minutes or the
+  // board's meeting video); until then it reads "pending". A tabling is printed as
+  // "voted to table", never as for or against a lease, public lands or data centers.
+  var BA_PIDS = { mark_gordon: 1, chuck_gray: 1, megan_degenfelder: 1, kristi_racines: 1, curt_meier: 1 };
+  var BA_VOTE = { table: 'Voted to table', yes: 'Voted yes', no: 'Voted no', abstain: 'Abstained', absent: 'Absent', pending: 'Vote pending official minutes' };
+  var _baData = null, _baLoading = null, _baObs = null, _baObsTimer = null;
+
+  function baLink(l, cls) {
+    return '<a class="pdx-sv-link' + (cls ? ' ' + cls : '') + '" href="' + escAttr(svSafeUrl(l && l.url)) + '" target="_blank" rel="noopener noreferrer">' +
+      esc((l && l.label) || 'Source') + ' ↗</a>';
+  }
+
+  /** One action for one member. Exposed for tests as PDXBoardActions.rowHtml. */
+  function baRowHtml(a, pid) {
+    var mv = (a.votes && a.votes[pid]) || { vote: 'pending' };
+    var key = BA_VOTE[mv.vote] ? mv.vote : 'pending';
+    var chip = '<span class="pdx-sv-chip pdx-ba-vote" data-ba-vote="' + key + '">' + esc(BA_VOTE[key]) + '</span>';
+    var html = '<li class="pdx-sv-row pdx-ba-row" data-vote="other" data-ba-id="' + escAttr(a.id || '') + '">' +
+      '<div class="pdx-sv-top">' + chip +
+        '<span class="pdx-sv-bill">' + esc(a.action || '') + '</span>' +
+        (a.date ? '<span class="pdx-sv-date">' + esc(svDate(a.date)) + '</span>' : '') +
+      '</div>' +
+      (a.item ? '<div class="pdx-sv-title pdx-ba-item">' + esc(a.item) + '</div>' : '') +
+      '<div class="pdx-sv-meta">' + (a.body ? '<span>' + esc(a.body) + '</span>' : '') + '</div>';
+    if (a.outcome) html += '<p class="pdx-sv-note pdx-ba-outcome">' + esc(a.outcome) + '</p>';
+    if (mv.said && mv.said.text) {
+      html += '<p class="pdx-sv-note pdx-ba-said">' + esc(mv.said.text) +
+        (mv.said.quote ? ' “' + esc(mv.said.quote) + '”' : '') + ' ' +
+        (mv.said.source ? baLink(mv.said.source) : '') +
+        (mv.said.alsoReportedBy ? ' <span aria-hidden="true">·</span> also ' + baLink(mv.said.alsoReportedBy) : '') + '</p>';
+    }
+    if (a.note) html += '<p class="pdx-sv-note pdx-ba-note">' + esc(a.note) + '</p>';
+    var links = (a.official || []).map(function (l) { return baLink(l, 'pdx-ba-official'); });
+    var press = (a.press || []).map(function (l) { return baLink(l, 'pdx-ba-press'); });
+    html += '<div class="pdx-sv-meta">' + links.join('<span aria-hidden="true">·</span>') + '</div>';
+    if (press.length) html += '<div class="pdx-sv-meta"><span>Press (context only):</span>' + press.join('<span aria-hidden="true">·</span>') + '</div>';
+    return html + '</li>';
+  }
+
+  /** Whole block for a member, or '' when the file has nothing for them. */
+  function baBlockHtml(data, pid) {
+    if (!data || !BA_PIDS[pid]) return '';
+    var rows = (data.actions || []).filter(function (a) { return a && a.votes && a.votes[pid]; })
+      .sort(function (x, y) { return String(y.date || '').localeCompare(String(x.date || '')); });
+    if (!rows.length) return '';
+    var b = data.body || {};
+    return '<div class="modal-section-title">🏛️ Board actions <span style="font-size:.7em;color:#9fb4d4;">· ' + rows.length + ' on file</span></div>' +
+      '<p class="pdx-sv-sub">Actions taken by the ' + esc(b.name || 'board') + ', newest first. These are board actions, not votes in Congress or the legislature, and they do not count toward scores, stances or alignment.</p>' +
+      '<p class="pdx-sv-src">Source: <b>' + esc(b.name || 'Board') + '</b> agendas, minutes and meeting video</p>' +
+      '<ul class="pdx-sv-list">' + rows.map(function (a) { return baRowHtml(a, pid); }).join('') + '</ul>';
+  }
+
+  function baLoad() {
+    if (_baData) return Promise.resolve(_baData);
+    if (!_baLoading) {
+      _baLoading = fetch('/land-board-actions.json', { headers: { accept: 'application/json' } })
+        .then(function (r) { return r.ok ? r.json() : null; }, function () { return null; })
+        .then(function (d) { if (d) _baData = d; else _baLoading = null; return d; });
+    }
+    return _baLoading;
+  }
+
+  function baStopWatch() {
+    if (_baObs) { try { _baObs.disconnect(); } catch (e) {} _baObs = null; }
+    if (_baObsTimer) { clearTimeout(_baObsTimer); _baObsTimer = null; }
+  }
+  function baHydrate() {
+    var el = document.getElementById('pdx-board-actions');
+    if (!el || el.getAttribute('data-ba-started')) return;
+    var pid = el.getAttribute('data-ba-pid');
+    el.setAttribute('data-ba-started', '1');
+    baStopWatch();
+    baLoad().then(function (d) {
+      var live = document.getElementById('pdx-board-actions');
+      if (!live || live.getAttribute('data-ba-pid') !== pid) return;
+      var h = baBlockHtml(d, pid);
+      if (!h) return;                      // nothing on file: stay hidden
+      live.innerHTML = h;
+      live.style.display = '';
+    });
+  }
+
+  // Public: shell, rendered synchronously into the profile (hidden until data).
+  window._renderBoardActions = function (id) {
+    if (!BA_PIDS[id]) return '';
+    svInjectStyles();
+    baStopWatch();
+    if (typeof MutationObserver === 'function' && document.documentElement) {
+      _baObs = new MutationObserver(function () { if (document.getElementById('pdx-board-actions')) baHydrate(); });
+      _baObs.observe(document.documentElement, { childList: true, subtree: true });
+      _baObsTimer = setTimeout(baStopWatch, 60000);
+    }
+    return '<span id="pdxsec-board-actions" class="pdx-nav-anchor" aria-hidden="true"></span>' +
+      '<section id="pdx-board-actions" class="modal-block pdx-sv pdx-ba" style="display:none;" data-ba-pid="' + escAttr(id) + '" aria-label="Board actions"></section>';
+  };
+
+  window._pdxInitBoardActions = baHydrate;
+
+  window.PDXBoardActions = {
+    isMember: function (pid) { return !!BA_PIDS[pid]; },
+    rowHtml: baRowHtml,
+    blockHtml: baBlockHtml,
+    VOTE_LABELS: BA_VOTE
   };
 
   // ═══════════════════════════════════════════════════════════════════════════
