@@ -13010,7 +13010,16 @@
 //   Display only: no score, mapping, locker or promotion change. Built on #1368
 //   (v653); v654 is #1369. If another lands first, take the next free number.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v655';
+// v656 - BATCH PICKUP FOR THE NO-BUMP MERGES. Topic lines on the bill file
+//   (#1371): one row per topic, two-line preview with a "Show full" tap, and
+//   "changes X to Y" only where the ledger already records the current rule.
+//   The library split (#1372): /library is the bills home, Voter Academy moves
+//   to /academy (already rewritten in netlify.toml; a runtime document like
+//   /about and /library, not added to the gateway precache), and the menu
+//   names each room once. Evidence Locker (#1374): 24 items at a time with
+//   "Show more". Display only: no score, mapping, locker or promotion change.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v656';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
