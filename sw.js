@@ -12991,7 +12991,16 @@
 //   promotion change. v651 and v652 are reserved for in-flight bill/issue
 //   branches; if another branch lands first, take the next free number.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v653';
+// v654 - PICK YOUR PATH: TWO EQUAL LANES AT THE TOP OF THE PHONE MENU. The
+//   index.html drawer's first group is renamed from "Start Here" to "Pick Your
+//   Path" and laid as two lanes: Your Vote (Who Represents Me, Your Ballot) and
+//   The Record (Bills, Politicians, Evidence), all on existing routes. A menu
+//   link that leaves the page keeps the drawer painted until the next page
+//   arrives, so the page underneath no longer flashes for a frame. Display only.
+//   v651-v653 are open PRs (#1366-#1368); if another lands first, take the next
+//   free number.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v654';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
