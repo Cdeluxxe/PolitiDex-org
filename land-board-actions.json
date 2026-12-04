@@ -1,0 +1,46 @@
+{
+  "_readme": "Board actions: display-only record of what Wyoming's State Board of Land Commissioners did, shown on each member's profile (voting-record.js, _renderBoardActions). NOT a vote record the scoring, stance, alignment, Evidence Locker, publish or promotion code reads. An individual member's vote is entered only from the official record (Land Board minutes, or the board's own meeting video). Until then the member's entry is \"pending\". Never fill a vote in from news. Press links are context only.",
+  "body": {
+    "id": "wy-sblc",
+    "name": "Wyoming State Board of Land Commissioners",
+    "homepage": "https://lands.wyo.gov/boards/state-board-of-land-commissioners",
+    "members": ["mark_gordon", "chuck_gray", "megan_degenfelder", "kristi_racines", "curt_meier"]
+  },
+  "updated": "2026-12-04",
+  "actions": [
+    {
+      "id": "2026-12-03-sblc-sulease-1178-1179",
+      "date": "2026-12-03",
+      "body": "State Board of Land Commissioners",
+      "item": "Special-use lease applications SU-1178 and SU-1179, Laramie County (Jupiter Star Holdings, LLC and Cheyenne Power Hub, LLC): proposed long-term leases of state trust land south of Cheyenne",
+      "action": "Tabled",
+      "outcome": "The board tabled both lease applications. Nothing was approved or rejected. Press reports put the next regular meeting in February 2027.",
+      "voteLabel": "Voted to table",
+      "official": [
+        { "label": "Official agenda, Dec 3, 2026 (items E-4, E-5)", "url": "https://drive.google.com/file/d/1ehXHBM4UaNJPZplIXQvpLhbrheYCtxHM/view?usp=drive_link" },
+        { "label": "Official meeting video (Office of State Lands and Investments)", "url": "https://www.youtube.com/watch?v=ryz0L0lbmo8" }
+      ],
+      "press": [
+        { "label": "WyoFile", "url": "https://wyofile.com/wyoming-delays-decision-on-google-tallgrass-data-center-lease-that-would-block-public-access-to-1700-acres/" },
+        { "label": "Cowboy State Daily", "url": "https://cowboystatedaily.com/2026/12/03/gordon-gray-clash-again-as-board-delays-vote-on-public-land-data-center-lease/" },
+        { "label": "Cap City News", "url": "https://capcity.news/community/business/2026/12/03/wyoming-land-board-tables-70-year-land-leases-for-cheyenne-data-center-project/" }
+      ],
+      "note": "Press reports say Superintendent Degenfelder moved to table. How each member voted on the motion is not yet confirmed from the official minutes or the board's video, so it is not shown. A tabling delays a decision. It is not a vote for or against the leases, public lands or data centers.",
+      "votes": {
+        "mark_gordon": { "vote": "pending" },
+        "chuck_gray": {
+          "vote": "pending",
+          "said": {
+            "text": "Said before the motion that he planned to vote no on the lease. (A statement, not a recorded vote.)",
+            "quote": "I just can't see any way on earth that this lease was in the best interest of the beneficiaries.",
+            "source": { "label": "Cowboy State Daily", "url": "https://cowboystatedaily.com/2026/12/03/gordon-gray-clash-again-as-board-delays-vote-on-public-land-data-center-lease/" },
+            "alsoReportedBy": { "label": "WyoFile", "url": "https://wyofile.com/wyoming-delays-decision-on-google-tallgrass-data-center-lease-that-would-block-public-access-to-1700-acres/" }
+          }
+        },
+        "megan_degenfelder": { "vote": "pending" },
+        "kristi_racines": { "vote": "pending" },
+        "curt_meier": { "vote": "pending" }
+      }
+    }
+  ]
+}
