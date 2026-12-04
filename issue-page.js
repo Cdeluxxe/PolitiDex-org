@@ -406,6 +406,9 @@
         '</span>' +
         '<span class="pdxip-go" aria-hidden="true">›</span>' +
       '</a>' +
+      (r.number
+        ? '<span class="pdxip-how" data-pdx-bill-how="' + escAttr(String(r.sitting || '') + '|' + String(r.number)) + '"></span>'
+        : '') +
     '</li>';
   }
 
@@ -951,17 +954,123 @@
     } catch (e) {}
   }
 
+
+  // WHAT EACH BILL DOES ON THIS TOPIC (same data and rules as issue-file.js / #1378).
+  // Existing data only: ledger plains via bill-topic-lines.js, else the stored
+  // effect line in bill-official.json. A bill with neither prints nothing extra.
+  // Both files load on demand; a failed load leaves the list as it was.
+  var _howOfficial = null, _howLib = null;
+  function fn(x) { return typeof x === 'function'; }
+  function issueCopy(key) {
+    var out = [];
+    try {
+      var S = G('PDXIssueScope');
+      var r = (S && fn(S.read)) ? S.read(key) : null;
+      if (r) {
+        if (r.def) out.push(r.def);
+        if (r.inn) out.push(r.inn);
+        if (r.chip) out.push(r.chip);
+        if (r.label) out.push(r.label);
+      } else if (S) {
+        if (S.DEFS && S.DEFS[key]) out.push(S.DEFS[key]);
+        if (S.SCOPE && S.SCOPE[key] && S.SCOPE[key].inn) out.push(S.SCOPE[key].inn);
+      }
+    } catch (e) {}
+    try {
+      var lab = issueLabel(key);
+      if (lab) out.push(lab);
+    } catch (e2) {}
+    return out;
+  }
+  function loadHowOfficial(cb) {
+    if (!_howOfficial) {
+      _howOfficial = (typeof fetch === 'function'
+        ? fetch('/bill-official.json', { headers: { accept: 'application/json' } })
+            .then(function (r) { return r.ok ? r.json() : null; })
+        : Promise.resolve(null)).catch(function () { return null; });
+    }
+    _howOfficial.then(function (d) { try { cb(d); } catch (e) {} });
+  }
+  function loadHowLib(cb) {
+    try { if (window.PDXBillTopicLines) { cb(window.PDXBillTopicLines); return; } } catch (e) {}
+    if (!_howLib) {
+      _howLib = new Promise(function (resolve) {
+        try {
+          var sc = document.createElement('script');
+          sc.src = '/bill-topic-lines.js';
+          sc.onload = function () { resolve(window.PDXBillTopicLines || null); };
+          sc.onerror = function () { resolve(null); };
+          (document.head || document.documentElement).appendChild(sc);
+        } catch (e2) { resolve(null); }
+      });
+    }
+    _howLib.then(function (L) { try { cb(L); } catch (e) {} });
+  }
+  function howLinesFor(official, L, bill, key) {
+    var lines = [];
+    var plains = official && official.plains && official.plains[bill] && official.plains[bill][key];
+    if (L && fn(L.from) && plains && plains.length) {
+      try { lines = L.from(plains, '', { forbidden: issueCopy(key) }) || []; } catch (e) { lines = []; }
+    }
+    if (!lines.length) {
+      var fx = official && official.effects && official.effects[bill] && official.effects[bill][key];
+      if (typeof fx === 'string' && fx.trim()) lines = [fx.trim()];
+    }
+    return lines;
+  }
+  function howHtml(lines) {
+    var body = lines.length === 1
+      ? '<p>' + esc(lines[0]) + '</p>'
+      : '<ul>' + lines.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+    return '<span class="pdxip-how-t" data-pdx-how-text>' + body + '</span>' +
+      '<button type="button" class="pdxip-how-more" hidden aria-expanded="false">Show full</button>';
+  }
+  function fillBillHow(host, key) {
+    var slots;
+    try { slots = host && host.querySelectorAll('[data-pdx-bill-how]'); } catch (e) { return; }
+    if (!slots || !slots.length) return;
+    loadHowOfficial(function (official) {
+      if (!official) return;
+      loadHowLib(function (L) {
+        if (_key && String(key) !== _key) return;
+        for (var i = 0; i < slots.length; i++) {
+          var slot = slots[i];
+          var lines = howLinesFor(official, L, slot.getAttribute('data-pdx-bill-how'), key);
+          if (!lines.length) continue;
+          try { slot.innerHTML = howHtml(lines); } catch (e2) { continue; }
+          try { slot.setAttribute('data-pdx-how-has', ''); } catch (e3) {}
+          var t = slot.querySelector('[data-pdx-how-text]');
+          var btn = slot.querySelector('.pdxip-how-more');
+          if (!t || !btn) continue;
+          if (t.clientHeight > 0 && t.scrollHeight > t.clientHeight + 1) {
+            btn.hidden = false;
+            btn.addEventListener('click', function (ev) {
+              var b = ev.currentTarget, w = b.parentNode;
+              var open = w.getAttribute('data-open') !== '1';
+              w.setAttribute('data-open', open ? '1' : '0');
+              b.setAttribute('aria-expanded', open ? 'true' : 'false');
+              b.textContent = open ? 'Show less' : 'Show full';
+            });
+          } else if (t.clientHeight === 0) {
+            slot.setAttribute('data-open', '1');
+          }
+        }
+      });
+    });
+  }
+
   function open(key, opts) {
     key = String(key == null ? '' : key);
     opts = opts || {};
     if (!has(key)) return false;
     _key = key;
     if (!show(bodyHtml({ key: key, loading: true }))) return false;
-    if (!opts.fromPop) pushPath(key);
+    if (!opts.fromPop && !opts.keepUrl) pushPath(key);
     load(key).then(function (st) {
       if (_key !== key) return; // the reader moved on while the archive answered
       _state = st;
       show(bodyHtml(st));
+      fillBillHow(document.getElementById('pdx-ip-scroll'), key);
     }).catch(function () {
       if (_key !== key) return;
       _state = { key: key, rows: [], people: [], error: true };
@@ -1054,6 +1163,9 @@
         'letter-spacing:0.12em;text-transform:uppercase;color:#7596c0;}',
       '.pdxip-rows,.pdxip-ps{list-style:none;margin:0;padding:0;}',
       '.pdxip-row+.pdxip-row{margin-top:0.5rem;}',
+      // The <li> is the card so the how-line (what the bill does on this topic)
+      // sits inside the same rounded panel as the title, not between cards.
+      '.pdxip-row{background:rgba(127,180,255,0.05);border:1px solid rgba(159,180,212,0.16);border-radius:12px;}',
       '.pdxip-p+.pdxip-p{margin-top:0.35rem;}',
       // ON THE SITE'S OWN FACE. Nothing sets a font on buttons globally, so these
       // rows were rendering their titles and names in the browser's button font
@@ -1061,12 +1173,14 @@
       // header read as on-theme and the list did not.
       '.pdxip-open,.pdxip-p-open{display:grid;grid-template-columns:auto 1fr auto;gap:0.15rem 0.5rem;width:100%;',
         'font-family:\'Barlow\',sans-serif;',
-        'text-align:left;background:rgba(127,180,255,0.05);border:1px solid rgba(159,180,212,0.16);',
+        'text-align:left;background:transparent;border:0;',
         'border-radius:12px;padding:0.6rem 0.7rem;color:#eef4ff;cursor:pointer;}',
+      '.pdxip-p-open{background:rgba(127,180,255,0.05);border:1px solid rgba(159,180,212,0.16);}',
       // The row is an <a> now; an anchor does not inherit a button's box or lose
       // its underline on its own.
       'a.pdxip-open{box-sizing:border-box;text-decoration:none;}',
-      '.pdxip-open:hover,.pdxip-open:focus-visible,.pdxip-p-open:hover,.pdxip-p-open:focus-visible{',
+      '.pdxip-row:hover,.pdxip-row:focus-within{background:rgba(127,180,255,0.12);border-color:rgba(159,180,212,0.32);}',
+      '.pdxip-p-open:hover,.pdxip-p-open:focus-visible{',
         'background:rgba(127,180,255,0.12);border-color:rgba(159,180,212,0.32);}',
       // THE LOUD LINE. The number and the short title are the row, and they are
       // the largest type in it; everything else in the row is smaller than both.
@@ -1103,14 +1217,14 @@
       //   `--pdx-ic` arrives by inheritance from the section, so a boot without the
       // colour table falls back to the neutral rule underneath rather than to no
       // border at all, and a browser without color-mix drops only the wash.
-      '.pdxip-row[data-pdxip-lane="on"]>.pdxip-open{',
+      '.pdxip-row[data-pdxip-lane="on"]{',
         'border-left:3px solid color-mix(in srgb,var(--pdx-ic,#9fb4d4) 55%,transparent);',
         'background:linear-gradient(90deg,color-mix(in srgb,var(--pdx-ic,#9fb4d4) 11%,transparent),',
         'rgba(127,180,255,0.05) 40%);}',
       '.pdxip-row[data-pdxip-lane="on"] .pdxip-lane-t{color:#eef4ff;',
         'border-color:color-mix(in srgb,var(--pdx-ic,#9fb4d4) 55%,transparent);',
         'background:color-mix(in srgb,var(--pdx-ic,#9fb4d4) 20%,transparent);}',
-      '.pdxip-row[data-pdxip-lane="off"]>.pdxip-open{background:rgba(127,180,255,0.025);',
+      '.pdxip-row[data-pdxip-lane="off"]{background:rgba(127,180,255,0.025);',
         'border-color:rgba(159,180,212,0.13);}',
       '.pdxip-row[data-pdxip-lane="off"] .pdxip-lane-t{color:#9fb4d4;background:none;',
         'border-color:rgba(159,180,212,0.24);}',
@@ -1137,7 +1251,17 @@
       // stands - and it does not stand for long, because the warm repaint replaces
       // it the moment the lane answers.
       '.pdxip-p-pat.is-warm{color:#7596c0;font-style:italic;}',
-      '.pdxip-p-pat.is-warm b{font-style:normal;opacity:0.75;}'
+      '.pdxip-p-pat.is-warm b{font-style:normal;opacity:0.75;}',
+      '.pdxip-how{display:block;margin:0;padding:0 0.7rem 0.65rem;font-size:0.86rem;line-height:1.45;color:#c9d8f2;}',
+      '.pdxip-how:empty{display:none;}',
+      '.pdxip-how-t{display:block;}',
+      '.pdxip-how p,.pdxip-how ul{margin:0;padding:0;}',
+      '.pdxip-how ul{list-style:disc;padding-left:1.1rem;}',
+      '.pdxip-how li{margin:0 0 0.2rem;}',
+      '.pdxip-how:not([data-open="1"]) .pdxip-how-t{-webkit-line-clamp:3;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;}',
+      '.pdxip-how-more{display:inline-flex;align-items:center;margin:0.25rem 0 0;min-height:44px;padding:0 0.2rem;border:0;background:none;color:#9fdbff;font:inherit;font-size:0.8rem;cursor:pointer;}',
+      '.pdxip-how-more[hidden]{display:none;}',
+      '.pdxip-how-more:focus-visible{outline:2px solid #9fdbff;outline-offset:2px;}'
     ].join('');
     var st = document.createElement('style');
     st.id = 'pdxip-css';

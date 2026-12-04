@@ -1083,11 +1083,67 @@
       ' aria-label="Open the issue: ' + esc(issueLabel(k)) + '">' +
       '<span class="me-pchip-l">' + esc(issueLabel(k)) + '</span></button>';
   }
+  // Lazy-load the issue overlay (PDXIssuePage) on first tap — scope sentence,
+  // bills list and how-lines — instead of shipping door1-workspace / consistency
+  // on every /me visit. /i/<key> remains the fallback if the load fails.
+  var _issuePageLoad = null;
+  function loadScriptOnce(src) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var ready = {
+          '/issue-page.js': function () { return !!(window.PDXIssuePage && window.PDXIssuePage.open); },
+          '/issue-scope.js': function () { return !!window.PDXIssueScope; },
+          '/bills.js': function () { return !!window.PDXBills; }
+        };
+        if (ready[src] && ready[src]()) { resolve(); return; }
+        var found = document.querySelector('script[src="' + src + '"]');
+        if (found) {
+          found.addEventListener('load', function () { resolve(); });
+          found.addEventListener('error', function () { reject(new Error(src)); });
+          return;
+        }
+        var sc = document.createElement('script');
+        sc.src = src;
+        sc.onload = function () { resolve(); };
+        sc.onerror = function () { reject(new Error(src)); };
+        (document.head || document.documentElement).appendChild(sc);
+      } catch (e) { reject(e); }
+    });
+  }
+  function ensureIssuePage() {
+    if (window.PDXIssuePage && typeof window.PDXIssuePage.open === 'function') {
+      return Promise.resolve(window.PDXIssuePage);
+    }
+    if (_issuePageLoad) return _issuePageLoad;
+    _issuePageLoad = Promise.all([
+      loadScriptOnce('/issue-scope.js'),
+      loadScriptOnce('/bills.js'),
+      loadScriptOnce('/issue-page.js')
+    ]).then(function () {
+      if (!window.PDXIssuePage || typeof window.PDXIssuePage.open !== 'function') {
+        throw new Error('PDXIssuePage missing');
+      }
+      return window.PDXIssuePage;
+    }).catch(function (err) {
+      _issuePageLoad = null;
+      throw err;
+    });
+    return _issuePageLoad;
+  }
+  function goIssueFile(k) {
+    try { location.href = '/i/' + encodeURIComponent(k); } catch (e) {}
+  }
   function openIssueFor(k) {
-    try { var IP = window.PDXIssuePage; if (IP && IP.has && IP.has(k) && IP.open(k)) return true; } catch (e) {}
-    try { var IV = window.PDXIssueView; if (IV && IV.open) { IV.open(k); return true; } } catch (e2) {}
-    try { location.href = '/i/' + encodeURIComponent(k); return true; } catch (e3) {}
-    return false;
+    if (!k) return false;
+    try {
+      var IP0 = window.PDXIssuePage;
+      if (IP0 && IP0.has && IP0.has(k) && IP0.open(k, { keepUrl: true })) return true;
+    } catch (e) {}
+    ensureIssuePage().then(function (IP) {
+      if (IP.has && !IP.has(k)) { goIssueFile(k); return; }
+      if (!IP.open(k, { keepUrl: true })) goIssueFile(k);
+    }).catch(function () { goIssueFile(k); });
+    return true;
   }
 
   // A chip is now a CARD: the issue, the side this reader chose, and — where the
