@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<!-- ═══════════════════════════════════════════════════════════════════════
+     privacy.html — PRIVACY (/privacy)
+     ───────────────────────────────────────────────────────────────────────
+     A plain-language privacy page describing only what the site actually collects.
+     Follows the same chrome as about.html. Linked from the site footer.
+     ═══════════════════════════════════════════════════════════════════════ -->
+  <title>Privacy &middot; PolitiDex</title>
+  <link rel="canonical" href="https://politidex.fyi/privacy" />
+  <meta name="description" content="What PolitiDex collects, why, who it is shared with, and how to ask for deletion. We do not sell your data." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PolitiDex" />
+  <meta property="og:title" content="Privacy · PolitiDex" />
+  <meta property="og:url" content="https://politidex.fyi/privacy" />
+  <meta property="og:image" content="https://politidex.fyi/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0a0f1e" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" onload="this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/css/tailwind.css" />
+  <link rel="stylesheet" href="/shell-chrome.css" />
+  <link rel="stylesheet" href="/room-sections.css" />
+  <style>
+    :root { --pdx-chrome: 3.25rem; color-scheme: dark; }
+    @supports (padding-top: env(safe-area-inset-top)) {
+      :root { --pdx-chrome: calc(3.25rem + env(safe-area-inset-top, 0px)); }
+    }
+    html { scroll-padding-top: calc(var(--pdx-chrome) + 0.75rem); }
+    body { margin: 0; background: #0a0f1e; color: #e2e8f0; font-family: 'Barlow', system-ui, sans-serif; }
+    .pdx-legal p, .pdx-legal li { color: #cbd5e1; line-height: 1.65; }
+    .pdx-legal a { color: #f2d38a; text-decoration: underline; text-underline-offset: 2px; }
+    .pdx-legal a:hover { color: #fff7d6; }
+    .pdx-legal h2 { font-family: 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #f2d38a; font-size: 1.05rem; font-weight: 700; margin: 2rem 0 0.7rem; }
+    .pdx-legal ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+    .pdx-legal li { margin: 0 0 0.45rem; }
+    .pdx-legal-foot { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 2.5rem; padding-top: 1.25rem; }
+  </style>
+  <script defer src="/legal-contact.js"></script>
+</head>
+<body>
+  <header class="pdx-sh-bar">
+    <a class="pdx-sh-wordmark" href="/" title="PolitiDex — the front page">POLITI<span>DEX</span></a>
+    <nav class="pdx-sh-links" aria-label="PolitiDex">
+      <a class="pdx-sh-link" href="/reps"><span class="pdx-sh-full">🏛️ Who Represents Me</span><span class="pdx-sh-short">Reps</span></a>
+      <a class="pdx-sh-link" href="/#say-vs-do"><span class="pdx-sh-full">👁️ Find the Record</span><span class="pdx-sh-short">Record</span></a>
+      <a class="pdx-sh-link" href="/ballot"><span class="pdx-sh-full">⭐ Your Ballot</span><span class="pdx-sh-short">Ballot</span></a>
+      <a class="pdx-sh-link" href="/mandate"><span class="pdx-sh-full">✊ Mandate</span><span class="pdx-sh-short">Mandate</span></a>
+      <a class="pdx-sh-link" href="/voice"><span class="pdx-sh-full">📣 District Voice</span><span class="pdx-sh-short">Voice</span></a>
+      <a class="pdx-sh-link" href="/money"><span class="pdx-sh-full">💰 Follow the Money</span><span class="pdx-sh-short">Money</span></a>
+      <a class="pdx-sh-link" href="/"><span class="pdx-sh-full">&larr; Home</span><span class="pdx-sh-short">&larr; Home</span></a>
+    </nav>
+  </header>
+
+  <main id="privacy-room">
+  <section class="section-py py-16 md:py-24 px-4 max-w-3xl mx-auto">
+    <div class="text-center mb-10">
+      <div class="inline-flex items-center gap-2 bg-navy-700/60 border border-steel-300/20 rounded-full px-4 py-1.5 mb-3">
+        <span class="w-2 h-2 rounded-full bg-steel-300 opacity-70"></span>
+        <span class="font-condensed text-xs tracking-widest uppercase text-steel-300">Legal</span>
+      </div>
+      <h1 class="section-title font-display text-5xl md:text-6xl tracking-wider mb-3">PRIVACY</h1>
+      <p class="text-steel-300 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">This page describes what PolitiDex actually collects when you use the site, why, who it is shared with, and how to ask us to delete it. We do not sell your data.</p>
+      <p class="text-steel-500 text-xs font-condensed tracking-widest uppercase mt-3">Last updated December 3, 2026</p>
+    </div>
+
+    <div class="pdx-legal bg-navy-800/70 border border-white/8 rounded-2xl p-5 sm:p-7">
+      <p>PolitiDex is operated by PolitiDex LLC. These practices are based on how the site works today. If they change, we will update this page. Our <a href="/terms">Terms of Use</a> cover how you may use the site.</p>
+
+      <h2>When you visit</h2>
+      <p>The site is hosted by Netlify. We do not run a third-party advertising or analytics tracker on PolitiDex pages. Like most hosts, Netlify may keep ordinary server logs — such as your IP address, browser, and the pages requested — as part of running and securing the site. We did not find PolitiDex itself setting first-party cookies for tracking. If you sign in, Firebase Authentication may use your browser's storage to keep you signed in.</p>
+
+      <h2>What stays on your device</h2>
+      <p>Many features save your choices in your browser (for example in localStorage) so the site can remember them on this device. That includes things like your ballot and saved people, your own stances, first-visit tips, and the location you enter so we can show who represents you. Browser geolocation is used only if you ask the site to detect your location. This on-device data stays on your device unless you sign in with a real account and sync, as described below.</p>
+
+      <h2>Accounts</h2>
+      <p>An account is optional. You can create one with an email address and password, or sign in with Google. If you use Google, Google will see that you signed in to PolitiDex. The site may also use an anonymous Firebase session so it can read public data; that session is not used to sync your personal file across devices.</p>
+
+      <h2>What is saved to your account</h2>
+      <p>If you sign in with a real (non-anonymous) account, we can sync your personal file across your devices. That synced data may include your saved items, ballot or team, evidence you have saved, impact-tracker notes, your stances, and the issue positions in your file. It is stored in our database, keyed to your account, and is not shown as a public profile.</p>
+
+      <h2>Email digest</h2>
+      <p>Email updates are off unless you turn them on. If you opt in, we store your email address and notification preferences and send the digest through our email provider, Resend. Every digest includes a way to unsubscribe, and you can also turn email off in notification settings. Unsubscribing stops the email; it does not delete your account.</p>
+
+      <h2>Posts and comments you make</h2>
+      <p>If you post or comment in Community, the forum, or District Voice (Talk), that text is stored and may be shown publicly. Community posts may include a display name. District Voice posts are stored with a hashed identifier rather than your raw account id. Please do not post information you are not comfortable making public.</p>
+
+      <h2>Membership</h2>
+      <p>Membership is optional. If you choose the yearly membership, payment is handled by Stripe. PolitiDex stores a membership status tied to a hashed account identifier. We do not store your card number. Stripe processes the payment and will have the payment details you give them.</p>
+
+      <h2>Residency checks</h2>
+      <p>On some district boards, you can optionally verify residency through Didit, which runs an ID-document and proof-of-address check. PolitiDex stores only whether that check passed for a seat, using a hashed identifier. We do not keep your ID images, name, or address from that check. Didit, as the vendor, handles the documents you submit to them.</p>
+
+      <h2>People's Mandate and similar actions</h2>
+      <p>Some write actions on the site, such as supporting a People's Mandate item, are rate-limited. Those limits are stored as hashed counters for a short window so one script cannot flood the count. They are not a profile of you, and they are not published.</p>
+
+      <h2>Who this is shared with</h2>
+      <p>We share data with the services that actually run these features, and only as needed to provide them:</p>
+      <ul>
+        <li>Netlify, for hosting, functions and our database.</li>
+        <li>Google Firebase, for accounts and sign-in.</li>
+        <li>Stripe, if you become a member, for payment.</li>
+        <li>Didit, if you use a residency check, for identity verification.</li>
+        <li>Resend, if you opt into the email digest, for sending that email.</li>
+      </ul>
+      <p>We do not sell your data. We do not share it with advertisers. We may disclose information if the law requires it.</p>
+
+      <h2>How to request deletion</h2>
+      <p>To ask us to delete your account and the synced data attached to it, email <a href="mailto:clreber@gmail.com" data-pdx-legal-email>clreber@gmail.com</a> from the address on the account and say that you want it deleted. We will also remove Community or Voice posts on request when we can identify them. You can delete on-device data yourself by clearing this site's data in your browser. There is not currently a self-serve “delete my account” button in the app.</p>
+    </div>
+
+    <div class="pdx-legal-foot">
+      <p class="text-xs text-steel-400 font-condensed tracking-wider">© PolitiDex LLC 2026 · All Rights Reserved · Trademark Pending</p>
+      <p class="text-xs text-steel-500 mt-2"><a href="/terms">Terms of Use</a> · <a href="/privacy">Privacy</a> · <a href="/about">About</a> · <a href="/">Home</a></p>
+    </div>
+    </div>
+  </section>
+  </main>
+</body>
+</html>

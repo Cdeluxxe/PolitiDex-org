@@ -229,6 +229,10 @@ const ROOMS = [
   // The Promise Tracker joined them when it left the front page; /reps did not,
   // because it is one reader's own seats, the /ballot and /me case.
   ORIGIN + "/tracker",
+  // Terms of Use and Privacy are public legal documents with their own
+  // canonicals, the /about case.
+  ORIGIN + "/terms",
+  ORIGIN + "/privacy",
 ];
 for (const room of ROOMS) {
   eq(locs.filter((u) => u === room).length, 1, `${room} is advertised exactly once`);
