@@ -38100,6 +38100,21 @@
   to = "/about.html"
   status = 200
 
+# /academy — Voter Academy, the ten lessons that sat at the foot of /library as
+# the "Educational Library" until they got their own document. Same shape as
+# /library and /about: an exact path and its trailing-slash form, both 200
+# rewrites, both disjoint from every rule above. library.html and index.html
+# forward the old #voter-academy and #va-track-* fragments here.
+[[redirects]]
+  from = "/academy"
+  to = "/academy.html"
+  status = 200
+
+[[redirects]]
+  from = "/academy/"
+  to = "/academy.html"
+  status = 200
+
 # /terms and /privacy — plain-language legal pages, same shape as /about: an
 # exact path and its trailing-slash form, both 200 rewrites to the document.
 [[redirects]]
