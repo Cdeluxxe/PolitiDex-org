@@ -764,6 +764,25 @@
   border-color: rgba(245, 200, 66, 0.4); background: rgba(245, 200, 66, 0.1);
 }
 .pdxif-topics .pdxif-bill a { padding: 0.15rem 0 0; }
+/* HOW the bill touches this topic: its own plain line under the title. Empty (no
+   line on file) prints nothing. Clamped to three lines; "Show full" appears only
+   when the text is cut, as a 44px target. */
+.pdxif-how { display: block; margin: 0.3rem 0 0; font-size: 0.86rem; line-height: 1.45; color: #c9d8f2; }
+.pdxif-how:empty { display: none; }
+.pdxif-how-t { display: block; }
+.pdxif-how p, .pdxif-how ul { margin: 0; padding: 0; }
+.pdxif-how ul { list-style: disc; padding-left: 1.1rem; }
+.pdxif-how li { margin: 0 0 0.2rem; }
+.pdxif-how:not([data-open="1"]) .pdxif-how-t {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+}
+.pdxif-how-more {
+  display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin: 0; padding: 0 0.2rem;
+  border: 0; background: none; cursor: pointer; color: #9fdbff;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.pdxif-how-more[hidden] { display: none; }
+.pdxif-how-more:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
 .pdxif-dir {
   display: inline-flex; align-items: center; margin: 0 0 0.2rem; padding: 0.05rem 0.5rem;
   border-radius: 999px; white-space: nowrap; max-width: 100%;

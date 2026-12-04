@@ -227,6 +227,27 @@
     .pdx-bill-iss-s[open] .pdx-bill-iss-more::before { content: "Show less"; }
     .pdx-bill-iss-s[data-expandable] > summary { cursor: pointer; }
     .pdx-bill-iss-s[data-expandable] .pdx-bill-iss-more { display: inline-block; min-height: 1.5rem; }
+    /* A topic row takes its core family's colour (the same table the "Also touches"
+       chips read, applied by the tint script at the foot of the page): a spine, a
+       wash that fades out before the text, a family-coloured heading. A key the
+       table does not hold keeps the plain navy row. */
+    .pdx-bill-issues li { scroll-margin-top: 76px; transition: outline-color 0.5s ease; outline: 2px solid transparent; outline-offset: 2px; }
+    .pdx-bill-issues li[data-ic="on"] {
+      border-color: var(--pdx-ic-soft, rgba(159, 180, 212, 0.16)); border-left: 3px solid var(--pdx-ic);
+      background: linear-gradient(90deg, var(--pdx-ic-wash, rgba(127, 180, 255, 0.04)) 0%, rgba(127, 180, 255, 0.04) 70%);
+    }
+    .pdx-bill-issues li[data-ic="on"] > .pdx-bill-iss-i { color: var(--pdx-ic-ink, #9fb4d4); }
+    /* The brief highlight when an "Also touches" chip (or a #pdx-topic-<key> link) lands here. */
+    .pdx-bill-issues li.pdx-flash { outline-color: var(--pdx-ic, #9fdbff); }
+    /* Two doors per topic: the issue drawer and the issue page. 44px targets, side by side. */
+    .pdx-bill-acts { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+    .pdx-bill-act {
+      flex: 1 1 0; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+      padding: 0 0.6rem; border-radius: 10px; border: 1px solid var(--pdx-ic, rgba(159, 180, 212, 0.4));
+      background: var(--pdx-ic-soft, transparent); color: var(--pdx-ic-ink, #dbe6f7); text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .pdx-bill-act:hover, .pdx-bill-act:focus-visible { border-color: #9fdbff; outline: none; }
     /* "Also touches": the issues this bill is stored on, each a link to its issue page. */
     .pdx-bill-also { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0 0 1rem; }
     .pdx-bill-also-k {
@@ -621,22 +642,82 @@
   <script defer src="/bill-mandates.js"></script>
   <script defer src="/issue-colors.js"></script>
   <script>
-  // Tint each "Also touches" chip with its issue's colour, read from the key the
-  // edge wrote on it. A key the colour table does not hold stays the plain chip.
+  // Tint each "Also touches" chip, and each row of "Every topic this act touches",
+  // with its core family's colour, read from the key the edge wrote on it. A key the
+  // colour table does not hold stays plain. Then wire the chip → row scroll, the
+  // #pdx-topic-<key> arrival highlight and the row's "Open drawer" door.
   (function () {
-    function tint() {
+    var KEY_RE = /^[A-Za-z0-9_]+$/;
+    function skinOne(el, key) {
       var IC = window.PDXIssueColors;
       if (!IC || typeof IC.skin !== 'function') return;
+      try {
+        var sk = IC.skin(key || '');
+        if (sk && sk.on && sk.style) { el.setAttribute('style', sk.style); el.setAttribute('data-ic', 'on'); }
+      } catch (e) { /* leave it plain */ }
+    }
+    function tint() {
       var tags = document.querySelectorAll('[data-pdx-bill-tag]');
-      for (var i = 0; i < tags.length; i++) {
-        try {
-          var sk = IC.skin(tags[i].getAttribute('data-pdx-bill-tag') || '');
-          if (sk && sk.on && sk.style) { tags[i].setAttribute('style', sk.style); tags[i].setAttribute('data-ic', 'on'); }
-        } catch (e) { /* leave the chip plain */ }
-      }
+      for (var i = 0; i < tags.length; i++) skinOne(tags[i], tags[i].getAttribute('data-pdx-bill-tag'));
+      var rows = document.querySelectorAll('[data-pdx-bill-issue-key]');
+      for (var j = 0; j < rows.length; j++) skinOne(rows[j], rows[j].getAttribute('data-pdx-bill-issue-key'));
     }
     if (document.readyState === 'complete') tint();
     else window.addEventListener('load', tint);
+
+    function rowFor(key) { return KEY_RE.test(key || '') ? document.getElementById('pdx-topic-' + key) : null; }
+    function flash(row) {
+      row.classList.add('pdx-flash');
+      clearTimeout(row.__pdxFlash);
+      row.__pdxFlash = setTimeout(function () { row.classList.remove('pdx-flash'); }, 2200);
+    }
+    function reduced() {
+      try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+    }
+    function goTo(key, smooth) {
+      var row = rowFor(key);
+      if (!row) return false;
+      try { row.scrollIntoView({ block: 'start', behavior: smooth && !reduced() ? 'smooth' : 'auto' }); } catch (e) { row.scrollIntoView(); }
+      flash(row);
+      return true;
+    }
+    function plainClick(ev) {
+      return ev.button === 0 && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey;
+    }
+    document.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target : null;
+      if (!t || !plainClick(ev)) return;
+      // The top "Also touches" chips scroll to their row; with no row they stay links.
+      var chip = t.closest('p[data-pdx-bill-also] a[data-pdx-bill-tag]');
+      if (chip) {
+        var key = chip.getAttribute('data-pdx-bill-tag') || '';
+        if (rowFor(key)) {
+          ev.preventDefault();
+          goTo(key, true);
+          try { history.replaceState(history.state, '', '#pdx-topic-' + key); } catch (e) {}
+        }
+        return;
+      }
+      // "Open drawer": the in-page issue drawer where this document has one, else the
+      // issue address, which opens the same drawer on arrival.
+      var door = t.closest('[data-pdx-open-drawer]');
+      if (door) {
+        var F = window.PDXIssueFile;
+        if (F && typeof F.open === 'function') {
+          ev.preventDefault();
+          var opened = false;
+          try { opened = F.open(door.getAttribute('data-pdx-open-drawer')) !== false; } catch (e) { opened = false; }
+          if (!opened) location.href = door.getAttribute('href');
+        }
+      }
+    });
+    // Arriving on /b/…#pdx-topic-<key> (an issue drawer's bill link): land on that row.
+    function arrive() {
+      var m = /^#pdx-topic-([A-Za-z0-9_]+)$/.exec(location.hash || '');
+      if (m) goTo(m[1], false);
+    }
+    window.addEventListener('load', function () { arrive(); setTimeout(arrive, 700); });
+    window.addEventListener('hashchange', arrive);
   })();
   </script>
 </body>
