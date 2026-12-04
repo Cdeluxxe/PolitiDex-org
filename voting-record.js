@@ -1279,6 +1279,25 @@
       item.number || '', item.date || '', item.action || ''].join('|');
   };
 
+  // "Share image" chip for one roll call (share-links.js owns the button and the lazy
+  // renderer). Only the fields the picture prints are carried, never the issue mapping.
+  function shareBtn(kind, data, pid) {
+    try {
+      var L = window.PDXShareLinks;
+      return (L && typeof L.recordImageButtonHtml === 'function') ? L.recordImageButtonHtml(kind, data, pid || '') : '';
+    } catch (e) { return ''; }
+  }
+  function voteShareBtn(item) {
+    if (!item || item.kind !== 'vote' || !/^(yea|nay|present|not_voting)$/.test(String(item.position))) return '';
+    return shareBtn('vote', {
+      number: item.number, title: item.title, chamber: item.chamber, date: item.date, action: item.action,
+      position: item.position, result: item.result, isProcedural: !!item.isProcedural,
+      congress: item.congress, session: item.session, rollNumber: item.rollNumber,
+      source: item.source ? { url: item.source.url, label: item.source.label } : null,
+      issues: (item.issues && item.issues[0]) ? [{ issueKey: item.issues[0].issueKey }] : []
+    }, '');
+  }
+
   function cardHtml(item, positionMap) {
     var num = item.number ? '<span class="vr-num">' + LNUM(item.number) + '</span>' : '';
     var date = item.date ? '<span class="vr-date-txt">' + esc(fmtDate(item.date)) + '</span>' : '';
@@ -1376,7 +1395,7 @@
       '<div class="vr-card-top"><div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;">' + num + date + '</div>' + verdictHtml + '</div>' +
       (item.title ? '<div class="vr-card-title">' + esc(item.title) + '</div>' : '') +
       '<div class="vr-meta">' + meta.join('') + '</div>' +
-      note + componentBreakdownHtml(item, positionMap) + src +
+      note + componentBreakdownHtml(item, positionMap) + src + voteShareBtn(item) +
       '</div>';
   }
   // Exported for the same reason _vrTeachHtml is: a pure item → HTML function that a
@@ -2320,6 +2339,11 @@
     if (res) meta.push(res);
     meta.push('<a class="pdx-sv-link" href="' + escAttr(svSafeUrl(it.sourceUrl)) + '" target="_blank" rel="noopener noreferrer"' +
       ' title="' + escAttr('Official record · ' + (it.sourceName || 'Open States')) + '">Official source ↗</a>');
+    meta.push(shareBtn('state_vote', {
+      stateName: it.stateName, chamberLabel: it.chamberLabel, bill: it.bill, title: it.title, motion: it.motion,
+      date: it.date, voteWord: it.voteWord, vote: it.vote, resultLabel: it.resultLabel, tally: it.tally,
+      sourceUrl: it.sourceUrl
+    }, ''));
     return '<li class="pdx-sv-row" data-vote="' + v + '" data-sv-key="' + escAttr(it.key || '') + '">' +
       '<div class="pdx-sv-top">' + chip +
         (it.bill ? '<span class="pdx-sv-bill">' + esc(it.bill) + '</span>' : '') +

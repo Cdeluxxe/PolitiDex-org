@@ -15241,6 +15241,23 @@
   // and the mechanism lines. No percentage: a per-item weight printed as a number
   // reads as a second score, and "primary / supporting / narrow link" is the same
   // fact in the vocabulary the ✒️ section already uses.
+  // "Share image" for one cast vote in the issue drawer: the vote itself, nothing the
+  // row was scored as. Executive acts, held rows and non-ballots get no button.
+  function _dosShareBtn(d, pid) {
+    try {
+      var it = d && d.item, L = window.PDXShareLinks;
+      if (!it || d.held || _dosIsExecRow(d) || it.kind !== 'vote' || !L || typeof L.recordImageButtonHtml !== 'function') return '';
+      if (!/^(yea|nay|present|not_voting)$/.test(String(it.position))) return '';
+      return '<div class="pdxdos-rec-share">' + L.recordImageButtonHtml('vote', {
+        number: it.number, title: it.title, chamber: it.chamber, date: it.date, action: it.action,
+        position: it.position, result: it.result, isProcedural: !!it.isProcedural,
+        congress: it.congress, session: it.session, rollNumber: it.rollNumber,
+        source: it.source ? { url: it.source.url, label: it.source.label } : null,
+        issues: [{ issueKey: d.issueKey || '' }]
+      }, pid) + '</div>';
+    } catch (e) { return ''; }
+  }
+
   function _dosRowHtml(d, i, pid, issueKey, teach, led) {
     var v = d.held ? null : (VERDICTS[d.verdict] || VERDICTS.limited);
     // THREE STANDINGS, NOT TWO. A row is scored, or it is held back for a stated
@@ -15355,7 +15372,7 @@
         (stand ? '<div class="pdxdos-rec-stand">' + stand + '</div>' : '') +
         (also || d.multi ? '<div class="pdxlg-more-also"><span class="pdxlg-more-k">Also on</span> ' +
           (d.multi ? '<span class="pdxdos-rec-tag">🧩 ' + d.item.issues.length + ' issues</span>' : '') + also + '</div>' : '') +
-        rec + (d.held ? '' : _dosCodedHtml(m, d)) +
+        rec + (d.held ? '' : _dosCodedHtml(m, d)) + _dosShareBtn(d, pid) +
       '</div>';
     return '<details class="pdxdos-rec' + (nos ? ' pdxdos-rec-nos' : '') + '"' +
         ' data-pdxdos-i="' + i + '"' +

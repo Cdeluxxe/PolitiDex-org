@@ -614,6 +614,82 @@
     resolve: resolve
   };
 
+  // ══════════════════════════════════════════════════════════════════════════
+  // SHARE ONE RECORD AS AN IMAGE  ·  the button, and the lazy loader behind it
+  // ──────────────────────────────────────────────────────────────────────────
+  // Links get stripped from social posts, so a post about one vote or one quote
+  // needs the record itself in the picture. A row that can be shared prints
+  // recordImageButtonHtml(kind, data, pid, extra): a small "Share image" chip
+  // carrying the row's own fields as JSON. Nothing else happens until it is
+  // tapped. The first tap loads /share-record-image.js (the canvas renderer —
+  // no document references it, so no page pays for it up front), which draws a
+  // 1080×1350 PNG and opens the share sheet through API.native above.
+  //   kind: 'vote' (a roll call, /api/voting-record item), 'state_vote' (a state
+  //   legislature floor vote), 'stance' (a stated position card).
+  // The click is taken in the CAPTURE phase so a row that is itself a button
+  // (a stance card opens the Evidence Locker; a drawer row toggles) does not
+  // also fire.
+  var SRI_SRC = '/share-record-image.js';
+  var _sriLoad = null;
+  function loadRecordImage() {
+    if (window.PDXShareRecordImage) return Promise.resolve(window.PDXShareRecordImage);
+    if (_sriLoad) return _sriLoad;
+    _sriLoad = new Promise(function (ok, no) {
+      var s = document.createElement('script');
+      s.src = SRI_SRC; s.async = true;
+      s.onload = function () { window.PDXShareRecordImage ? ok(window.PDXShareRecordImage) : no(new Error('renderer missing')); };
+      s.onerror = function () { _sriLoad = null; no(new Error('renderer failed to load')); };
+      (document.head || document.documentElement).appendChild(s);
+    });
+    return _sriLoad;
+  }
+  function recordImageStyles() {
+    if (document.getElementById('pdx-shr-styles')) return;
+    var st = document.createElement('style');
+    st.id = 'pdx-shr-styles';
+    st.textContent =
+      '.pdx-shr-btn{display:inline-flex;align-items:center;gap:.3rem;min-height:32px;padding:.2rem .6rem;' +
+      'border-radius:999px;border:1px solid rgba(159,180,212,.3);background:rgba(159,180,212,.08);color:#c3d4ec;' +
+      'font:700 .7rem/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;white-space:nowrap;}' +
+      '.pdx-shr-btn:hover{color:#fff;background:rgba(159,180,212,.16);}' +
+      '.pdx-shr-btn:focus-visible{outline:2px solid #f5c842;outline-offset:2px;}' +
+      '.pdx-shr-btn[aria-busy="true"]{opacity:.6;cursor:progress;}';
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function recordImageButtonHtml(kind, data, pid, extra) {
+    if (!kind || !data) return '';
+    var payload;
+    try { payload = JSON.stringify({ k: kind, d: data, p: pid || '', x: extra || null }); } catch (e) { return ''; }
+    try { recordImageStyles(); } catch (e) {}
+    return '<button type="button" class="pdx-shr-btn" data-pdx-shr="' + esc(payload).replace(/"/g, '&quot;').replace(/'/g, '&#39;') + '"' +
+      ' aria-label="Share this record as an image" title="Share this record as an image">' +
+      '<span aria-hidden="true">⤴</span> Share image</button>';
+  }
+  function onRecordImageTap(ev) {
+    var t = ev.target;
+    var b = t && t.closest ? t.closest('[data-pdx-shr]') : null;
+    if (!b) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    if (b.getAttribute('aria-busy') === 'true') return;
+    var req;
+    try { req = JSON.parse(b.getAttribute('data-pdx-shr')); } catch (e) { req = null; }
+    if (!req) return;
+    var pid = req.p || String(window._pdxCurrentProfileId || '');
+    b.setAttribute('aria-busy', 'true');
+    loadRecordImage().then(function (R) {
+      b.removeAttribute('aria-busy');
+      var rec = R.normalize(req.k, req.d, pid, req.x);
+      return R.share(rec, b);
+    }).catch(function () {
+      b.removeAttribute('aria-busy');
+      notice('pdx-shr-fail', 'Share image', 'Could not load the image maker. Check your connection and try again.');
+    });
+  }
+  try { document.addEventListener('click', onRecordImageTap, true); } catch (e) {}
+  API.recordImageButtonHtml = recordImageButtonHtml;
+  API.loadRecordImage = loadRecordImage;
+
   window.PDXShareLinks = API;
 
   // Run as early as possible so later modules find the hash already set, and once
