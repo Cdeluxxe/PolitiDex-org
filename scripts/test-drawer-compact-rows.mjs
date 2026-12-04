@@ -278,7 +278,9 @@ if (HEAD_SRC && HEAD_SRC !== SRC) {
     // person is a topic chip (and a link when the family table is present).
     .replace(/<a\b[^>]*class="pdxgap-brand"[\s\S]*?<\/a>/g, "")
     .replace(/<(?:p|a)\b[^>]*data-pdxgap-sec="sentence"[^>]*>[\s\S]*?<\/(?:p|a)>/g, "")
-    .replace(/<div class="pdxgap-htally"[^>]*>[\s\S]*?<\/div>/g, "")
+    .replace(/<(?:div|button)\b[^>]*class="pdxgap-htally[^"]*"[^>]*>[\s\S]*?<\/(?:div|button)>/g, "")
+    // The header "Formal record · N acts on file" pill moved onto the tally.
+    .replace(/<button type="button" class="pdxgap-torec"[\s\S]*?<\/button>/g, "")
     .replace(/Words vs\. action: /g, "")
     .replace(NOTE_RE, "")
     .replace(/: what it did, full title, the bill/g, ": full title, the bill")

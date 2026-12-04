@@ -2130,11 +2130,6 @@
         'font-weight:800;letter-spacing:0.01em;line-height:1.15;padding:0.16rem 0.75rem;border-width:2px;}' +
       '.pdxgap-hmeta .pdxgap-stance .pdxgap-locker-said{font-family:"Barlow Condensed",sans-serif;font-size:1rem;' +
         'font-weight:700;line-height:1.2;}' +
-      // The door to the formal record, in the header: one tap down to the acts.
-      '.pdxgap-torec{cursor:pointer;display:inline-flex;align-items:center;gap:0.3rem;font-family:inherit;' +
-        'font-size:0.74rem;font-weight:700;color:#cfe0ff;background:rgba(127,180,255,0.1);' +
-        'border:1px solid rgba(127,180,255,0.45);border-radius:999px;padding:0.22rem 0.7rem;min-height:1.9rem;}' +
-      '.pdxgap-torec:hover,.pdxgap-torec:focus-visible{background:rgba(127,180,255,0.2);color:#fff;}' +
       // "No side published on this subject" is true about the SUBJECT, not about
       // the person: it says the record cannot be read for a direction. Beside a
       // stated position and a record on file it is a footnote, not the headline.
@@ -2159,7 +2154,15 @@
       '.pdxgap-sec-h{font-size:0.66rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#7e93b3;margin:0.75rem 0 0.3rem;}' +
       '.pdxgap-sec-k{font-size:0.62rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#7e93b3;margin-right:0.2rem;}' +
       '.pdxgap-sum{margin:0.45rem 0 0;font-size:0.86rem;line-height:1.45;color:#dbe5f5;}' +
-      '.pdxgap-htally{margin:0.45rem 0 0;font-size:0.72rem;font-weight:700;letter-spacing:0.02em;line-height:1.35;color:#9fb4d4;}' +
+      // The compact formal-record tally is itself the jump-to-record control:
+      // text-sized, not a pill, with a visible focus ring. min-height:0 beats
+      // the site-wide 48px button floor so it stays a line of type.
+      '.pdxgap-sheet button.pdxgap-htally{display:inline;margin:0.45rem 0 0;padding:0;border:0;background:none;' +
+        'font:inherit;font-size:0.72rem;font-weight:700;letter-spacing:0.02em;line-height:1.35;color:#9fb4d4;' +
+        'cursor:pointer;text-align:left;width:auto;min-height:0 !important;min-width:0;border-radius:0;' +
+        'appearance:none;-webkit-appearance:none;}' +
+      '.pdxgap-sheet button.pdxgap-htally:hover{color:#cfe0ff;text-decoration:underline;text-underline-offset:0.15em;}' +
+      '.pdxgap-sheet button.pdxgap-htally:focus-visible{outline:2px solid #7fb4ff;outline-offset:3px;color:#fff;border-radius:2px;}' +
       '.pdxgap-htally-a{color:#7fd4c1;}' +
       '.pdxgap-htally-o{color:#f2a3a3;}' +
       // The register line, painted as a topic chip in the issue's family colour
@@ -20733,18 +20736,8 @@
   // Locker line with the same lead word and its Stronger signal and
   // Pipeline-sourced chips unchanged. Every other surface keeps its wording.
   // ── THE DOOR TO THE FORMAL RECORD, IN THE HEADER ────────────────────────────
-  // The record section sits several blocks down the drawer (sentence, signal,
-  // related issues, evidence first). A reader who opened the issue to see what
-  // they DID gets one scannable control at the top that lands on it. Printed only
-  // when there are acts on file to land on; the count is the ledger's own.
-  function _gapToRecordHtml(acts) {
-    var n = (typeof acts === 'number' && isFinite(acts) && acts > 0) ? Math.round(acts) : 0;
-    if (!n) return '';
-    return '<button type="button" class="pdxgap-torec" onclick="event.stopPropagation();' +
-      'if(window._pdxGapToRecord)window._pdxGapToRecord(this);">' +
-      '<span aria-hidden="true">🏛️</span> Formal record · ' + n + ' act' + (n === 1 ? '' : 's') + ' on file' +
-      ' <span aria-hidden="true">↓</span></button>';
-  }
+  // The record section sits several blocks down the drawer. The compact tally
+  // at the top is the jump control (printed only when there are acts on file).
   // Lands through the sheet's own scroll-and-flash helper, the one the 🧾 tally
   // and the lane line already use, so this door scrolls the sheet (not the page
   // behind it) and lights the heading it stops on.
@@ -21206,14 +21199,21 @@
   function _gapHeadTallyHtml(t, issueKey) {
     if (!t || !t.acts) return '';
     var noun = t.bill ? (t.bills === 1 ? 'bill' : 'bills') : (t.bills === 1 ? 'measure' : 'measures');
-    var html = '<div class="pdxgap-htally" data-pdxgap-htally="1">' +
+    var spoken = t.bills + ' ' + noun + ' \u00b7 ' +
+      t.acts + ' formal ' + (t.acts === 1 ? 'act' : 'acts');
+    if (!_DOS_LEDGER_NO_SIDE[issueKey]) {
+      spoken += ' \u00b7 ' + t.advances + ' for \u00b7 ' + t.opposes + ' against';
+    }
+    var html = '<button type="button" class="pdxgap-htally" data-pdxgap-htally="1"' +
+      ' aria-label="' + escAttr('Jump to formal record: ' + spoken) + '"' +
+      ' onclick="event.stopPropagation();if(window._pdxGapToRecord)window._pdxGapToRecord(this);">' +
       esc(t.bills + ' ' + noun) + ' \u00b7 ' +
       esc(t.acts + ' formal ' + (t.acts === 1 ? 'act' : 'acts'));
     if (!_DOS_LEDGER_NO_SIDE[issueKey]) {
       html += ' \u00b7 <span class="pdxgap-htally-a">' + esc(String(t.advances)) + ' for</span>' +
         ' \u00b7 <span class="pdxgap-htally-o">' + esc(String(t.opposes)) + ' against</span>';
     }
-    return html + '</div>';
+    return html + '</button>';
   }
   function _gapViewHtml(pid, issueKey) {
     var off = officialIssue(pid, issueKey);
@@ -21375,8 +21375,7 @@
     // sits after the stance and the record door, never ahead of them.
     var _noSide = false;
     try { _noSide = _lgOn && _dosFinding(_dosRow, _lgT).rule === 'no_side'; } catch (e) { _noSide = false; }
-    var _toRec = _gapToRecordHtml(_lgOn ? _lgT.acts : 0);
-    var _metaHtml = (stance || '') + (_noSide ? _toRec + _verdictHtml : _verdictHtml + _toRec);
+    var _metaHtml = (stance || '') + _verdictHtml;
     var head =
       '<div class="pdxgap-h pdxgap-h2">' +
         _gapBrandHtml() +
