@@ -18,8 +18,10 @@
 //      bill's page, /b/<sitting>/<number> — including H.B. 585, S.B. 282 and
 //      S.B. 318 of 2026GS. A bare "585" and "282" find their bill too, and a
 //      Utah number shared across sessions returns every session's page.
-//   3. A ROW OPENS THE RIGHT BILL. Tapping a row hands PDXBills.open the number
-//      AND its sitting; the five corrected Utah bills read Enacted.
+//   3. A ROW OPENS THE RIGHT BILL. Tapping a row for a bill that has its own
+//      /b/ page (PDX_BILL_SEARCH) goes to that document. A bill without a page
+//      still hands PDXBills.open the number AND its sitting. The five corrected
+//      Utah bills read Enacted.
 //   4. MUTATIONS ARE CAUGHT: a bill dropped from the index, the sitting dropped
 //      from the key, a row's href pointing at another session.
 //
@@ -176,9 +178,11 @@ section("3 · a row opens the right bill");
   const html = E.search("H.B. 585");
   ok(/data-kind="bill" data-number="H\.B\. 585" data-sitting="2026GS"/.test(html), "the row carries its sitting");
   ok(EYE.includes("navigate('bill', { number: e.number, id: e.id, sitting: e.sitting || '' })") &&
+    EYE.includes("hasBillDoc(data.sitting, data.number)") &&
+    EYE.includes("location.href = billPageHref(data.sitting, data.number)") &&
     EYE.includes("window.PDXBills.open(data.number || data.id, data.sitting || '')") &&
     EYE.includes("window.PDXBills.open(e.number || e.id, e.sitting || '')"),
-    "a tap hands PDXBills.open the number and its sitting");
+    "a tap on a billed page goes to /b/; a bill without a page still hands PDXBills.open the number and its sitting");
   for (const n of ["S.B. 16", "S.B. 288"]) ok(/Enacted/.test((E.search(n).match(new RegExp(`data-number="${n.replace(/\./g, "\\.")}" data-sitting="2023GS"[\\s\\S]*?<\\/a>`)) || [""])[0]), `2023GS ${n} reads Enacted in the eye`);
   for (const n of ["H.B. 153", "H.B. 182", "H.B. 529"]) ok(/Enacted/.test((E.search(n).match(new RegExp(`data-number="${n.replace(/\./g, "\\.")}" data-sitting="2024GS"[\\s\\S]*?<\\/a>`)) || [""])[0]), `2024GS ${n} reads Enacted in the eye`);
 }

@@ -1327,12 +1327,20 @@
   // fallback for a boot without the page module, and the library after it.
   function openIssue(key) {
     if (!key) return;
+    // THE PANEL STAYS UNDER THE ISSUE PAGE. The issue page sits above this
+    // overlay and pushes /issue/<key>; closing it (X, backdrop, Back) gives
+    // the bar back to this bill's /b/ address. Closing the panel here used to
+    // leave that /b/ address over the bare homepage, so any close of the issue
+    // page dropped the reader on the front page with a stale search box open
+    // instead of back on the bill they came from.
     try {
       var IP = window.PDXIssuePage;
-      if (IP && typeof IP.has === 'function' && IP.has(key) && IP.open(key)) { close(); return; }
+      if (IP && typeof IP.has === 'function' && IP.has(key) && IP.open(key)) return;
     } catch (e0) {}
     try { if (window.PDXIssueView && window.PDXIssueView.open) { close(); window.PDXIssueView.open(key); return; } } catch (e) {}
     try { if (window.PDXDigitalLibrary && window.PDXDigitalLibrary.focus) { close(); window.PDXDigitalLibrary.focus({ mode: 'library', issue: key }); return; } } catch (e) {}
+    // No in-page issue surface (the /b/ document): the Issue File is the door.
+    try { location.href = '/i/' + encodeURIComponent(key); } catch (e) {}
   }
   // Jump into the Legislation library filtered by an issue.
   function browseLegislation(key) {
@@ -1935,7 +1943,12 @@
       var box = e.target && e.target.hasAttribute && e.target.hasAttribute('data-bd-roll-find') ? e.target : null;
       if (box) findInRoll(box);
     });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || ov.hidden) return;
+      // The issue page can sit above this panel; its own Escape closes it first.
+      try { if (window.PDXIssuePage && window.PDXIssuePage.isOpen && window.PDXIssuePage.isOpen()) return; } catch (e2) {}
+      close();
+    });
     return ov;
   }
 

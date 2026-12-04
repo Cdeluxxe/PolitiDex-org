@@ -906,7 +906,9 @@
     if (ov.hidden) {
       try {
         var ae = document.activeElement;
-        _opener = (ae && ae !== document.body && !ov.contains(ae)) ? ae : null;
+        // Never the site search box: it keeps its query, and focusing it on
+        // close reopens search over the page ("baaja" over the homepage).
+        _opener = (ae && ae !== document.body && !ov.contains(ae) && !(ae.closest && ae.closest('#pdx-eye'))) ? ae : null;
       } catch (e) { _opener = null; }
     }
     ov.hidden = false;
