@@ -1,0 +1,143 @@
+# Money refresh: re-runs the money generators that need public downloads, then
+# opens (or updates) a pull request. It never commits to main.
+#
+# generator-freshness.yml leaves these out on purpose, because their inputs are
+# not in the repo (see scripts/generators.mjs). This job downloads those inputs:
+#   FEC bulk     fec.gov/files/bulk-downloads/<year>/pas2<yy>.zip (committee → candidate
+#                contributions) and cm<yy>.zip (committee master), cycles 2024 + 2026.
+#                FEC rebuilds these files about weekly.
+#   legislators  unitedstates.github.io/congress-legislators (current + historical)
+# Then it runs, in dependency order:
+#   gen-fec-ids     → db/person-fec-ids.json   (the OpenFEC engine's id map)
+#   gen-ptr-roster  → db/person-ptr-roster.json (the STOCK Act job's roster)
+#   gen-lda-names   → db/person-lda-names.json  (the LDA job's names)
+#   gen-funding     → db/person-funding.json    (committee PAC money, asOf = today)
+#   gen-aipac-pac   → AIPAC_PAC block in pdx-aipac.js
+# It also folds the scheduled campaign-site discovery results into
+# ftm-data.js's FTM_FEC_SUMMARY and db/raw-ingest-discovered-2026-11.json.
+# This is the same scripts/fold-campaign-site-discovery.mjs the Netlify build
+# runs, so the committed files catch up with what production already serves.
+# It reads Netlify Blobs through the NETLIFY_SITE_ID / NETLIFY_AUTH_TOKEN
+# repository secrets (the ones generator-freshness uses). Without them, that
+# step is skipped and the rest of the job still runs.
+#
+# NOT AUTOMATED: gen-aipac-tracker.mjs. It reads a saved trackaipac.com listing
+# page and stays a by-hand step.
+#
+# Every downloaded file is public. No API key is used. Requests go out under an
+# honest User-Agent.
+name: Money refresh
+
+on:
+  schedule:
+    # Mondays 10:23 UTC (off the hour; after FEC's weekend bulk rebuild).
+    - cron: "23 10 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: money-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BRANCH: automation/money-refresh
+      UA: "PolitiDex money refresh (+https://politidex.fyi)"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The generators need no packages; the discovery fold needs @netlify/blobs.
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Download FEC bulk files and congress-legislators
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/money"; mkdir -p "$D"
+          for y in 2024 2026; do
+            yy="${y:2}"
+            curl -fsSL --retry 3 -A "$UA" -o "$D/pas2$yy.zip" "https://www.fec.gov/files/bulk-downloads/$y/pas2$yy.zip"
+            curl -fsSL --retry 3 -A "$UA" -o "$D/cm$yy.zip"   "https://www.fec.gov/files/bulk-downloads/$y/cm$yy.zip"
+            unzip -o -q "$D/pas2$yy.zip" -d "$D/pas2$yy"
+            unzip -o -q "$D/cm$yy.zip"   -d "$D/cm$yy"
+          done
+          curl -fsSL --retry 3 -A "$UA" -o "$D/legislators-current.json"    https://unitedstates.github.io/congress-legislators/legislators-current.json
+          curl -fsSL --retry 3 -A "$UA" -o "$D/legislators-historical.json" https://unitedstates.github.io/congress-legislators/legislators-historical.json
+          ls -la "$D" "$D"/pas2* "$D"/cm*
+
+      - name: Regenerate the money files
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/money"
+          L="--legislators $D/legislators-current.json --legislators $D/legislators-historical.json"
+          PAS="--pas2 $D/pas224/itpas2.txt --pas2 $D/pas226/itpas2.txt"
+          # Current + historical: a member who left Congress but still has a
+          # profile keeps their FEC mapping (marked former: true). The
+          # generators also preserve a previously committed row for anyone
+          # still on the roster whom neither file lists.
+          node scripts/gen-fec-ids.mjs    $L
+          node scripts/gen-ptr-roster.mjs --legislators "$D/legislators-current.json"
+          node scripts/gen-lda-names.mjs  $L
+          node scripts/gen-funding.mjs    $PAS --cm "$D/cm24/cm.txt" --cm "$D/cm26/cm.txt" $L --as-of "$(date -u +%F)"
+          node scripts/gen-aipac-pac.mjs  $PAS $L
+          # gen-funding stamps asOf with today's date. When that date is the only
+          # change, the funding file gets no new figures, so drop it from the PR.
+          git show HEAD:db/person-funding.json > "$RUNNER_TEMP/funding-head.json"
+          if node -e 'const f=require("fs"),a=JSON.parse(f.readFileSync(process.argv[1])),b=JSON.parse(f.readFileSync(process.argv[2]));delete a.asOf;delete b.asOf;process.exit(JSON.stringify(a)===JSON.stringify(b)?0:1)' "$RUNNER_TEMP/funding-head.json" db/person-funding.json; then
+            git checkout -- db/person-funding.json
+          fi
+
+      - name: Fold the scheduled discovery money into ftm-data.js
+        continue-on-error: true
+        env:
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: |
+          if [ -z "$NETLIFY_SITE_ID" ] || [ -z "$NETLIFY_AUTH_TOKEN" ]; then
+            echo "NETLIFY_SITE_ID / NETLIFY_AUTH_TOKEN not set; skipping the discovery fold."
+            exit 0
+          fi
+          node scripts/fold-campaign-site-discovery.mjs
+
+      - name: Related tests
+        id: tests
+        continue-on-error: true
+        run: |
+          fail=0
+          for t in test-finance-lane test-money-glance test-money-shell test-aipac-chip test-person-aipac-tracker test-ptr-trades test-lda-lobbying test-money-two-chips; do
+            echo "── $t"; node "scripts/$t.mjs" > "$RUNNER_TEMP/$t.log" 2>&1 || { fail=1; echo "FAIL $t"; tail -20 "$RUNNER_TEMP/$t.log"; }
+          done
+          echo "fail=$fail" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and open / update the pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet; then echo "No money file changed."; exit 0; fi
+          title="Refresh money data (FEC bulk, rosters, AIPAC PAC, discovery fold)"
+          [ "${{ steps.tests.outputs.fail }}" = "1" ] && title="$title (related tests FAIL, review)"
+          { echo "Automated by .github/workflows/money-refresh.yml on $(date -u +%F)."; echo; git diff --stat; } > "$RUNNER_TEMP/body.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add -A db/ ftm-data.js pdx-aipac.js
+          git commit -m "$title" -m "$(cat "$RUNNER_TEMP/body.md")"
+          git push --force origin "$BRANCH"
+          if gh pr view "$BRANCH" --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          fi

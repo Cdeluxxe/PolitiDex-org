@@ -86,7 +86,7 @@
       {
         id:'trump', name:'Donald Trump', office:'President',
         photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Donald_Trump_official_portrait.jpg/500px-Donald_Trump_official_portrait.jpg',
-        totalRaised: 774200000,
+        totalRaised: 780000000,
         topDonors: [
           { name:'Small Individual Contributions', amount:218500000, type:'individual' },
           { name:'Timothy Mellon (Shipping)', amount:150000000, type:'individual' },
@@ -102,7 +102,7 @@
       {
         id:'cox', name:'Spencer Cox', office:'Governor · Utah',
         photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Spencer_Cox_official_photo.jpg/440px-Spencer_Cox_official_photo.jpg',
-        totalRaised: 11200000,
+        totalRaised: 3600000,
         topDonors: [
           { name:'Real Estate Industry', amount:1850000, type:'industry' },
           { name:'Health Professionals', amount:890000, type:'industry' },
@@ -118,7 +118,7 @@
       {
         id:'lee', name:'Mike Lee', office:'U.S. Senator · Utah',
         photo:'https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/L000577.jpg',
-        totalRaised: 16800000,
+        totalRaised: 8600000,
         topDonors: [
           { name:'Club for Growth', amount:1200000, type:'pac' },
           { name:'Securities & Investment', amount:980000, type:'industry' },
@@ -134,7 +134,7 @@
       {
         id:'curtis', name:'John Curtis', office:'U.S. Senator · Utah',
         photo:'https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001114.jpg',
-        totalRaised: 9400000,
+        totalRaised: 6900000,
         topDonors: [
           { name:'Real Estate Industry', amount:720000, type:'industry' },
           { name:'Health Professionals', amount:480000, type:'industry' },
@@ -150,7 +150,7 @@
       {
         id:'massie', name:'Thomas Massie', office:'U.S. Representative · KY',
         photo:'https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001184.jpg',
-        totalRaised: 4200000,
+        totalRaised: 2900000,
         topDonors: [
           { name:'Small Individual Contributions', amount:1800000, type:'individual' },
           { name:'Gun Rights Groups', amount:320000, type:'pac' },
@@ -167,7 +167,7 @@
 
         id:'owens', name:'Burgess Owens', office:'U.S. Representative · UT',
         photo:'https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/O000086.jpg',
-        totalRaised: 8600000,
+        totalRaised: 4500000,
         topDonors: [
           { name:'Small Individual Contributions', amount:3200000, type:'individual' },
           { name:'Real Estate Industry', amount:580000, type:'industry' },
@@ -183,7 +183,7 @@
       {
         id:'maloy', name:'Celeste Maloy', office:'U.S. Representative · UT',
         photo:'https://bioguide.congress.gov/bioguide/photo/M/M001228.jpg',
-        totalRaised: 3100000,
+        totalRaised: 2100000,
         topDonors: [
           { name:'Small Individual Contributions', amount:980000, type:'individual' },
           { name:'Republican Party Committees', amount:520000, type:'pac' },
@@ -332,6 +332,12 @@
     // of Direction Match and the formal tiers.
     // Freshness: the campaign-finance data below was last reviewed on this date.
     // Per-record `asOf` overrides it when a single filing is refreshed on its own.
+    // totalRaised ON EACH FTM_DATA CARD IS THE CYCLE'S receipts BELOW. Seven cards
+    // (trump, cox, lee, curtis, massie, owens, maloy) printed a headline that
+    // disagreed with their own FTM_FUNDING.receipts for the same cycle; the card
+    // now carries the cycle-stamped, sourced figure, and on /money it is labelled
+    // with that cycle and topped by the live OpenFEC engine's current-cycle
+    // totals where the engine holds a record (see _ftmLive below).
     var FTM_AS_OF = 'July 2026';
     var FTM_FUNDING = {
       trump:     { cycle:'2024', receipts:780000000, smallDollar:218000000, largeIndividual:351000000, pac:172000000, selfFunded:0, party:39000000,
@@ -1045,10 +1051,7 @@
               '<div class="font-display text-xl sm:text-2xl tracking-wider text-white leading-tight">' + p.name + '</div>' +
               '<div style="font-family:\'Barlow Condensed\',sans-serif;font-size:0.68rem;letter-spacing:0.09em;text-transform:uppercase;color:#7596c0;margin-top:0.15rem;">' + p.office + '</div>' +
             '</div>' +
-            '<div style="text-align:right;flex-shrink:0;">' +
-              '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:1.7rem;line-height:1;color:#4ade80;">' + ftmFmt(p.totalRaised) + '</div>' +
-              '<div style="font-family:\'Barlow Condensed\',sans-serif;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:#7596c0;">Total Raised</div>' +
-            '</div>' +
+            '<div style="text-align:right;flex-shrink:0;" data-ftm-live="' + _ftmRosterPid(p.id) + '">' + _ftmHandHeadline(p) + '</div>' +
           '</div>' +
           '<div style="display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;">' +
             '<span style="display:inline-flex;align-items:center;gap:0.25rem;background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.3);color:#4ade80;font-family:\'Barlow Condensed\',sans-serif;font-weight:700;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.18rem 0.5rem;border-radius:999px;">💰 ' + ftmFmt(p.totalRaised) + ' RAISED</span>' +
@@ -1102,6 +1105,71 @@
       '</div>';
     }
 
+    // ── /money headline: live current-cycle FEC totals, hand figure labelled ──
+    // The card's headline used to be one unlabelled "Total Raised" number from a
+    // hand file reviewed in July 2026, mostly the 2024 cycle. It now opens on that
+    // figure WITH its cycle, then asks the OpenFEC engine's record
+    // (/api/person-coverage?fields=money → fec) for the person and, when one is on
+    // file, prints the engine's current-cycle raised and cash on hand with the
+    // filing's coverage-end date, the pull date and the FEC source link. No record
+    // → the hand figure stays, with a plain "no current-cycle FEC record on file
+    // here" line. Nothing is estimated and nothing is summed across cycles.
+    // Card key → roster pid (bking → brian_king). FTM_ID_ALIAS is declared further
+    // down, so this is read at call time, not at parse time.
+    function _ftmRosterPid(id) {
+      var a = FTM_ID_ALIAS || {};
+      for (var k in a) if (Object.prototype.hasOwnProperty.call(a, k) && a[k] === id) return k;
+      return id;
+    }
+    var _FTM_LBL = 'font-family:\'Barlow Condensed\',sans-serif;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:#7596c0;';
+    var _FTM_BIG = 'font-family:\'Bebas Neue\',sans-serif;font-size:1.7rem;line-height:1;color:#4ade80;';
+    function _ftmHandHeadline(p) {
+      var f = FTM_FUNDING[p.id] || {};
+      return '<div style="' + _FTM_BIG + '">' + ftmFmt(p.totalRaised) + '</div>' +
+        '<div style="' + _FTM_LBL + '">Raised · ' + (f.cycle ? f.cycle + ' cycle' : 'cycle on source') + '</div>';
+    }
+    function _ftmDate(iso) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+      if (!m) return '';
+      return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1];
+    }
+    function _ftmLiveHeadline(p, rec) {
+      var hand = FTM_FUNDING[p.id] || {};
+      var handLine = '<div style="' + _FTM_LBL + 'margin-top:0.3rem;">' + (hand.cycle ? hand.cycle + ' cycle (hand-reviewed): ' : 'Hand-reviewed: ') + ftmFmt(p.totalRaised) + '</div>';
+      if (!rec || !rec.totals || typeof rec.totals.raised !== 'number') {
+        return _ftmHandHeadline(p) +
+          '<div style="' + _FTM_LBL + 'margin-top:0.3rem;max-width:9rem;margin-left:auto;text-transform:none;letter-spacing:0;">No current-cycle FEC record on file here yet</div>';
+      }
+      var src = (rec.sources && (rec.sources.candidate || rec.sources.receipts)) || ('https://www.fec.gov/data/committee/' + encodeURIComponent(rec.committeeId || '') + '/');
+      return '<div style="' + _FTM_BIG + '">' + ftmFmt(rec.totals.raised) + '</div>' +
+        '<div style="' + _FTM_LBL + '">Raised · ' + (rec.cycle || '') + ' cycle · FEC</div>' +
+        (typeof rec.totals.cashOnHand === 'number' ? '<div style="' + _FTM_LBL + 'margin-top:0.2rem;">Cash on hand ' + ftmFmt(rec.totals.cashOnHand) + '</div>' : '') +
+        '<div style="' + _FTM_LBL + 'margin-top:0.2rem;text-transform:none;letter-spacing:0;">Filed through ' + (_ftmDate(rec.coverageEnd) || 'n/a') + ' · pulled ' + (_ftmDate(rec.asOf) || 'n/a') + '</div>' +
+        '<a href="' + src + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" style="' + _FTM_LBL + 'color:#4ade80;text-decoration:underline;">FEC source ↗</a>' +
+        handLine;
+    }
+    var _ftmLive = {};      // roster pid → engine record | null, once settled
+    var _ftmLiveReq = {};
+    function _ftmPaintLive() {
+      var slots = document.querySelectorAll('#ftm-grid [data-ftm-live]');
+      for (var i = 0; i < slots.length; i++) {
+        var pid = slots[i].getAttribute('data-ftm-live');
+        if (!Object.prototype.hasOwnProperty.call(_ftmLive, pid)) continue;
+        var p = _ftmHandRecord(pid);
+        if (p) slots[i].innerHTML = _ftmLiveHeadline(p, _ftmLive[pid]);
+      }
+    }
+    function _ftmLoadLive(pids) {
+      if (typeof fetch !== 'function') return;
+      pids.forEach(function (pid) {
+        if (_ftmLiveReq[pid]) return;
+        _ftmLiveReq[pid] = fetch('/api/person-coverage?fields=money&pid=' + encodeURIComponent(pid), { headers: { accept: 'application/json' } })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; })
+          .then(function (d) { _ftmLive[pid] = d && d.fec && typeof d.fec === 'object' ? d.fec : null; _ftmPaintLive(); });
+      });
+    }
+
     function ftmHasSector(p, sector) {
       if (sector === 'all') return true;
       if (sector === 'others') {
@@ -1134,7 +1202,9 @@
       var countEl = document.getElementById('ftm-count');
       if (countEl) countEl.textContent = filtered.length + ' politicians tracked';
       var asofEl = document.getElementById('ftm-asof');
-      if (asofEl) asofEl.textContent = '🕒 Data last reviewed ' + FTM_AS_OF;
+      if (asofEl) asofEl.textContent = '🕒 Headline totals: live from the FEC, dated on each card · contributor and sector detail: hand-reviewed ' + FTM_AS_OF + ', cycle on each card';
+      _ftmPaintLive();
+      _ftmLoadLive(filtered.map(function (p) { return _ftmRosterPid(p.id); }));
 
       var sectors = ['all','tech','finance','realestate','energy','pharma','defense','others'];
       sectors.forEach(function(s) {

@@ -126,22 +126,38 @@ function shipped() {
 }
 
 // ── Federal candidate ids ─────────────────────────────────────────────────
-// The ONLY hand-kept table here, and it holds identifiers rather than figures:
-// an FEC candidate id is a stable key, not data that goes stale. A shipped
-// record missing from this map is reported as blocked-on with its own source
-// link, never skipped and never guessed at — fetching the wrong candidate's
-// totals is worse than fetching none.
-const FEC_IDS = {
+// Read from db/person-fec-ids.json — the same roster → FEC candidate id map the
+// scheduled OpenFEC engine reads (scripts/gen-fec-ids.mjs, from
+// congress-legislators). This used to be a hand-kept table, and it drifted:
+// massie and lee pointed at FEC ids the engine no longer uses, so a --fetch
+// would have diffed the shipped figure against the wrong candidate. Where the
+// map lists more than one id (a member who ran for both chambers), the id whose
+// first letter is the member's current office (H/S) wins, latest listed first.
+// FEC_IDS_EXTRA holds only people congress-legislators does not carry (a
+// president, a challenger) — identifiers, not figures, and named so the report
+// can say where each id came from. A shipped record in neither map is reported
+// as blocked-on, never guessed at.
+const FEC_IDS_EXTRA = {
   trump: 'P80001571',
-  lee: 'S0UT00089',
-  curtis: 'S4UT00189',
-  massie: 'H2KY04101',
-  owens: 'H0UT04124',
-  maloy: 'H4UT02132',
-  kennedy: 'H4UT03119',
-  bmoore: 'H8UT01143',
   gleich: 'S4UT00195'
 };
+// Card key → roster pid, the same alias table ftm-data.js publishes.
+const CARD_ALIAS = { bking: 'brian_king', gleich: 'caroline_gleich' };
+function fecIdsFromMap() {
+  let people = {};
+  try { people = JSON.parse(readFileSync(join(ROOT, 'db/person-fec-ids.json'), 'utf8')).people || {}; } catch (e) { people = {}; }
+  return (id) => {
+    const rec = people[CARD_ALIAS[id] || id] || people[id];
+    if (!rec || !Array.isArray(rec.fec) || !rec.fec.length) return null;
+    const same = rec.fec.filter((f) => String(f)[0] === rec.office);
+    return (same.length ? same : rec.fec)[(same.length ? same : rec.fec).length - 1];
+  };
+}
+const _fromMap = fecIdsFromMap();
+const FEC_IDS = new Proxy({}, {
+  get: (t, id) => (typeof id === 'string' ? (_fromMap(id) || FEC_IDS_EXTRA[id] || undefined) : undefined),
+  has: (t, id) => !!(_fromMap(id) || FEC_IDS_EXTRA[id]),
+});
 // Records the site carries that are state/local or otherwise not FEC-fetchable.
 // Named explicitly so "no FEC id" and "not a federal filing" stay different
 // facts in the report.
