@@ -12964,7 +12964,18 @@
 //   promotion change. v649 is the three-milestone history (now on main); if
 //   another branch lands first, take the next free number.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v650';
+// v653 - LIBRARY LEGISLATION LIST. bills.js loads /bills-index.js itself when
+//   pdx-lazy-data.js is not on the page (the library document omits that
+//   loader on purpose), so a failed or late /api/voting-record/measures
+//   fetch no longer leaves the Legislation tab with 0 counts and "No
+//   legislation matches those filters". The live list is now paged through
+//   to the full catalog so chip counts are of every measure, not the first
+//   100. The Enacted chip no longer carries a permanent checkmark that made
+//   it look selected next to All. Display only: no score, mapping, locker or
+//   promotion change. v651 and v652 are reserved for in-flight bill/issue
+//   branches; if another branch lands first, take the next free number.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v653';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

@@ -881,21 +881,46 @@
 
   // Load the bill set once — inline light index for instant paint, then the live
   // list (which replaces it). Facet/search changes filter this set client-side.
+  function acceptBills(items) {
+    if (!items || !items.length) return false;
+    _bills = items;
+    if (_state.mode === 'legislation') { renderBillFacets(); applyBills(); }
+    return true;
+  }
   function loadBills() {
     var bills = G('PDXBills');
-    if (!bills) { _bills = _bills || []; renderBillFacets(); applyBills(); return; }
-    if (!_bills) {
-      bills.ensureIndex().then(function () {
-        if (_state.mode !== 'legislation' || _bills) return;
-        _bills = (bills.listSync().items) || [];
-        renderBillFacets(); applyBills();
-      });
-    }
+    // Stay on the skeleton (applyBills treats null as "still loading") rather than
+    // publishing an empty array, which used to paint "No legislation matches"
+    // with 0 counts before the live list — or instead of it, when the fetch failed
+    // and there was no inline index on this document.
+    if (!bills) { applyBills(); return; }
     if (!_billsLoading) {
       _billsLoading = true;
-      bills.list({ pageSize: 100, sort: 'recent' }).then(function (d) {
+      bills.ensureIndex().then(function (idx) {
+        if (_state.mode !== 'legislation') return;
+        if (!_bills && idx && idx.length) acceptBills(idx);
+        var listAll = (typeof bills.listAll === 'function')
+          ? function (f, cb) { return bills.listAll(f, cb); }
+          : function (f, cb) { return bills.list(Object.assign({ pageSize: 100 }, f || {})).then(function (d) { if (cb && d) cb(d.items || [], d); return d; }); };
+        return listAll({ sort: 'recent' }, function (items) {
+          if (_state.mode !== 'legislation') return;
+          if (items && items.length) acceptBills(items);
+        }).then(function (d) {
+          _billsLoading = false;
+          var items = (d && d.items) ? d.items : [];
+          if (!acceptBills(items) && !_bills) {
+            var fallback = (bills.listSync().items) || [];
+            _bills = fallback;
+            if (_state.mode === 'legislation') { renderBillFacets(); applyBills(); }
+          } else if (_state.mode === 'legislation') {
+            renderBillFacets(); applyBills();
+          }
+        });
+      }).catch(function () {
         _billsLoading = false;
-        _bills = (d && d.items) ? d.items : (_bills || []);
+        if (!_bills) {
+          try { _bills = (bills.listSync().items) || []; } catch (e) { _bills = []; }
+        }
         if (_state.mode === 'legislation') { renderBillFacets(); applyBills(); }
       });
     } else {
@@ -1095,15 +1120,16 @@
     });
     var isAll = !_billFilters.phase && !_billFilters.followed;
     function jump(key, label, on, n) {
-      return '<button type="button" class="dlib-jump' + (on ? ' is-on' : '') + '" data-jump="' + key + '">' +
+      return '<button type="button" class="dlib-jump' + (on ? ' is-on' : '') + '" data-jump="' + key + '"' +
+        ' aria-pressed="' + (on ? 'true' : 'false') + '">' +
         label + (n != null ? ' <span class="dlib-jump-n">' + n + '</span>' : '') + '</button>';
     }
     var jumps = '<div class="dlib-jumps" role="group" aria-label="Quick jumps">' +
       jump('all', 'All', isAll) +
-      jump('active', '🟢 Currently Active', _billFilters.phase === 'active', counts.active) +
-      jump('upcoming', '🔜 Upcoming', _billFilters.phase === 'upcoming', counts.upcoming) +
-      jump('enacted', '✅ Enacted', _billFilters.phase === 'enacted', counts.enacted) +
-      jump('followed', '★ Followed', _billFilters.followed, followN) +
+      jump('active', 'Currently Active', _billFilters.phase === 'active', counts.active) +
+      jump('upcoming', 'Upcoming', _billFilters.phase === 'upcoming', counts.upcoming) +
+      jump('enacted', 'Enacted', _billFilters.phase === 'enacted', counts.enacted) +
+      jump('followed', 'Followed', _billFilters.followed, followN) +
     '</div>';
     // Topic chips — one-tap filter by broad issue category (scannable + mobile-friendly),
     // complementing the precise Issue dropdown below. A bill matches a topic if any of
@@ -1209,7 +1235,7 @@
     var empty = document.getElementById('dlib-empty');
     var more = document.getElementById('dlib-more');
     if (!grid) return;
-    if (!_bills) {
+    if (!_bills || (!_bills.length && _billsLoading)) {
       grid.innerHTML = billSkeletonHtml(6);
       if (count) count.textContent = 'Loading legislation…';
       if (empty) empty.hidden = true;
