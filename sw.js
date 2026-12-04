@@ -12959,7 +12959,17 @@
 //   no score, mapping, locker or promotion change. v648 is issue-page fixes
 //   (now on main); if another branch lands first, take the next free number.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v651';
+// v652 - ISSUE PAGE HIERARCHY. The precached /issue-file.css (and the
+//   /issue-file.js that paints the chrome) makes the topic name the headline
+//   of /i/<key>, puts the one-line definition then the position statement
+//   at the top, and leads the phone scroll with the tinted bill cards and
+//   the roll-call record. The family crumb in the chrome no longer repeats
+//   the title, and the ledger's duplicate crumb is hidden on the file only.
+//   Display only: no score, mapping, locker, route or promotion change.
+//   v650 and v651 are reserved for in-flight bill-page branches; if another
+//   branch lands first, take the next free number.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v652';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
