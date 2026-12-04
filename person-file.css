@@ -1,8 +1,9 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   person-file.css — the one line of chrome that says which file you are in
+   person-file.css — the chrome that says which file you are in, and whose site
    ────────────────────────────────────────────────────────────────────────────
-   Everything here styles a single element: #modal-file-kicker, in the profile
-   modal's sticky top bar, above the name that was already there.
+   Two things in the profile modal's sticky top bar live here: the site wordmark
+   in #modal-icon, so PolitiDex is named at the top of every person file, and
+   #modal-file-kicker, the quiet line above the name that was already there.
 
    It is deliberately the quietest thing in that bar. The bar's job is identity
    — name, office, close, share — and this line sits under the name at kicker
@@ -206,3 +207,41 @@
   text-underline-offset: 2px;
 }
 .pdxri-go:hover, .pdxri-go:focus-visible { text-decoration-color: currentColor; }
+
+
+/* ── Site wordmark in the person-file top bar ───────────────────────────────
+   Replaces the boxed Capitol-building emoji so the PolitiDex name is always
+   at the top of a profile, including on a 470px phone. The <img> also carries
+   these sizes inline, because this sheet is loaded late (media=print, then
+   swapped to all) and a 360×197 flash would overflow the bar. Keep the two
+   in step. The crimson tile and the politician's office emoji must not return:
+   profiles-full.js and judge-file.js no longer write into #modal-icon.
+   ────────────────────────────────────────────────────────────────────────── */
+#modal-icon.pdx-modal-brand {
+  flex-shrink: 0;
+  display: block;
+  line-height: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  width: auto;
+  height: auto;
+  padding: 0;
+  text-decoration: none;
+}
+#modal-icon.pdx-modal-brand:hover,
+#modal-icon.pdx-modal-brand:focus-visible {
+  opacity: 0.92;
+}
+#modal-icon.pdx-modal-brand img {
+  display: block;
+  height: 2.75rem;
+  width: auto;
+  max-width: 7.25rem;
+  object-fit: contain;
+}
+/* On the tightest phones, give the name a little more room. 2.25rem still
+   leaves the wordmark's "PolitiDex" lettering legible. */
+@media (max-width: 379px) {
+  #modal-icon.pdx-modal-brand img { height: 2.25rem; max-width: 6rem; }
+}

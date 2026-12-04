@@ -383,14 +383,8 @@
     var st = statusOf(j);
     host.innerHTML = html(j, st);
 
-    var ico = document.getElementById('modal-icon');
-    if (ico) {
-      ico.textContent = '⚖';
-      try {
-        ico.style.background = 'rgba(148,163,184,0.20)';
-        ico.style.borderColor = 'rgba(148,163,184,0.42)';
-      } catch (e) {}
-    }
+    // The top-bar icon is the site wordmark, shared with person files. Do not
+    // replace it with a scales emoji; the court and seat still fill below.
     var nm = document.getElementById('modal-name-small');
     if (nm) nm.textContent = j.name;
     var of = document.getElementById('modal-office-small');
