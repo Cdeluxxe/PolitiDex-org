@@ -195,6 +195,12 @@ export function parseAction(a, amendmentNumber) {
   }
   if (/^veto override$/i.test(s)) return { motion: "Veto override", result: "Passed" };
   if (/^did not override veto$/i.test(s)) return { motion: "Veto override", result: "Failed" };
+  if (/^line item veto override$/i.test(s)) return { motion: "Line item veto override", result: "Passed" };
+  if (/^did not override line item veto$/i.test(s)) return { motion: "Line item veto override", result: "Failed" };
+  // Introduction votes (budget session): the feed's wording says which way it went.
+  if ((m = /^(?:H|S)\s+introduced and referred to\s+(.*)$/i.exec(s))) return { motion: "Introduction, referred to " + m[1].trim(), result: "Passed" };
+  if (/^(?:H|S)\s+failed introduction$/i.test(s)) return { motion: "Introduction", result: "Failed" };
+  if ((m = /^:?\s*recalled from committee pursuant to (.*)$/i.exec(s))) return { motion: "Recalled from committee (" + m[1].replace(/:\s*$/, "").trim() + ")", result: null };
   if ((m = /^(?:H|S)\s+adopted\s*(\S*)\s*:?$/i.exec(s))) return { motion: ("Adopted " + m[1]).trim(), result: "Adopted" };
   if ((m = /^(?:H|S)\s+(.*?)\s*:\s*(passed|failed)$/i.exec(s))) {
     const mo = m[1].replace(/^COW$/i, "Committee of the Whole");
@@ -237,7 +243,8 @@ function build() {
   const stats = { years: YEARS, billsRead: 0, billsWithFloorVotes: 0, floorRollCalls: 0, rollCallsSkippedCountMismatch: 0,
     committeeRollCallsSkipped: 0, memberVotes: 0, memberVotesUnmatched: 0 };
   const matchedPids = new Set();
-  stats.rollCallsSkippedChamberMismatch = 0;
+  stats.rollCallsSkippedChamberMismatch = 0; stats.duplicateRollCallsDropped = 0;
+  const seenRolls = new Set();
   // Every name the Legislature itself lists for a member (by legID), across the years read.
   const namesByLegId = new Map();
   for (const year of YEARS) for (const ch of ["H", "S"]) {
@@ -285,6 +292,10 @@ function build() {
         const own = (p) => (roster[ch] || []).some((l) => rosterHas(l, p, namesByLegId));
         const theirs = (p) => (roster[other] || []).some((l) => rosterHas(l, p, namesByLegId));
         if (allNames.some((p) => !own(p) && theirs(p))) { stats.rollCallsSkippedChamberMismatch++; continue; }
+        // The feed can list one roll call twice under the same vote id: keep one.
+        const dupKey = `${bk}|${r.voteID}|${ch}`;
+        if (seenRolls.has(dupKey)) { stats.duplicateRollCallsDropped++; continue; }
+        seenRolls.add(dupKey);
         const idx = rolls.length;
         const act = parseAction(r.action, r.amendmentNumber);
         rolls.push({ b: bk, v: r.voteID, c: ch, d: day, m: act.motion, r: act.result,

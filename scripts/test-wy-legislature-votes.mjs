@@ -94,6 +94,9 @@ section("2. the Legislature's action line → motion + result");
 eq(I.parseAction("S 3rd Reading:Passed 29-2-0-0-0"), { motion: "3rd Reading", result: "Passed" }, "3rd reading");
 eq(I.parseAction("H COW:Failed 20-40-2-0-0"), { motion: "Committee of the Whole", result: "Failed" }, "committee of the whole");
 eq(I.parseAction("Amendment failed 20-40-2-0-0", "SF0110H3001"), { motion: "Amendment SF0110H3001", result: "Failed" }, "amendment");
+eq(I.parseAction("H Introduced and Referred to H06 - Travel 44-17-1-0-0"), { motion: "Introduction, referred to H06 - Travel", result: "Passed" }, "introduction vote");
+eq(I.parseAction("S Failed Introduction 13-18-0-0-0"), { motion: "Introduction", result: "Failed" }, "failed introduction");
+eq(I.parseAction("Did Not Override Line Item Veto 30-30-2-0-0"), { motion: "Line item veto override", result: "Failed" }, "line item veto");
 eq(I.parseAction("H Concur:Passed 50-10-2-0-0"), { motion: "Concur", result: "Passed" }, "concurrence");
 
 // ── 3. the read ─────────────────────────────────────────────────────────────
@@ -169,6 +172,7 @@ for (const v of Object.values(F.votes)) {
 }
 const over = F.rolls.filter((r, i) => per[i].Y > r.t[0] || per[i].N > r.t[1] || per[i].E > r.t[2] || per[i].A > r.t[3] || per[i].C > r.t[4]);
 eq(over.length, 0, "no roll call credits more yes/no/excused/absent/conflict votes than its own tally");
+eq(new Set(F.rolls.map((r) => `${r.b}|${r.v}|${r.c}`)).size, F.rolls.length, "no roll call is listed twice");
 ok(F.stats.rollCallsSkippedChamberMismatch >= 0, "mislabeled-chamber roll calls are counted, not used");
 ok(F.rolls.every((r) => /^20(25|26)\/(HB|SF|HJ|SJ)\d{4}$/.test(r.b) && /^\d{4}-\d{2}-\d{2}$/.test(r.d) && (r.c === "H" || r.c === "S")), "rolls are 2025/2026 floor votes with a bill, a date and a chamber");
 ok(!/"(score|stance|issue|issueKey|direction|locker|weight)"\s*:/i.test(read("db/wy-legislature-votes.json")), "the file carries no score, stance, issue, direction or Locker field");
