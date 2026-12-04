@@ -3432,17 +3432,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Civil Liberties"
   ]
  },
- // Lindsey Graham died 2026-07-11; his Senate term ended that day (congress-legislators, Bioguide G000359,
- // read 2026-12-04; senate.gov now lists Darline Graham in the seat). FORMER office with termStart/termEnd,
- // like the former officials above.
  "graham": {
   "name": "Lindsey Graham",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/G000359.jpg",
-  "office": "Former U.S. Senator",
+  "office": "Senate Budget Committee Chair",
   "state": "South Carolina",
   "party": "R",
-  "termStart": "2003-01",
-  "termEnd": "2026-07",
   "score": 58,
   "kept": 0,
   "broken": 0,
