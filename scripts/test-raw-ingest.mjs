@@ -549,7 +549,7 @@ await t('roster: priority flags are true to the data, and prioritised people com
       // may attach an interview or caucus page typed as what it is; the Locker
       // applies its own campaign/official gate to those, unchanged.
       // A newly elected member's own campaign page (NEWLY_ELECTED_SOURCES) is the one configured exception.
-      assert.ok(r.sources.every((s) => (s.newly_elected_batch && s.politician_id === r.politician_id && SCORED.has(s.topic) && locker.isCampaignOrOfficial(s.source_type, s.url)) || s.resolved_by && s.politician_id === r.politician_id && SCORED.has(s.topic)
+      assert.ok(r.sources.every((s) => s.source_class === "official_feed" || (s.newly_elected_batch && s.politician_id === r.politician_id && SCORED.has(s.topic) && locker.isCampaignOrOfficial(s.source_type, s.url)) || s.resolved_by && s.politician_id === r.politician_id && SCORED.has(s.topic)
         && (s.resolved_by === "direct_source" ? s.source_class in resolveMod.DIRECT_CLASSES
           // Step 5 (discovered, test-raw-ingest-discovery.mjs): a reviewable entry of a discovery class.
           : s.resolved_by === "discovered" ? resolveMod.DISCOVERED_CLASSES.includes(s.source_class) && s.accepted_because?.length > 0
@@ -575,7 +575,7 @@ await t('roster: priority flags are true to the data, and prioritised people com
       // Tier 1 = curated first-party pages; tier 2 (pool v2) = official
       // government sources and own-channel YouTube videos, tagged as such.
       // Own-site priority newsrooms (OWN_SITE_NEWSROOMS) join pool rows as official pages.
-      assert.ok(r.sources.length && r.sources.every((s) => core.isPriorityNewsroom(s) || (s.source_class === 'curated_page' && s.source_tier === 1)
+      assert.ok(r.sources.length && r.sources.every((s) => core.isPriorityNewsroom(s) || s.source_class === 'official_feed' || (s.source_class === 'curated_page' && s.source_tier === 1)
         || (['congress_gov', 'official_gov', 'youtube_video'].includes(s.source_class) && s.source_tier === 2)), `${r.politician_id}: pool rows carry curated (tier 1) or official (tier 2) pages`);
       continue;
     }
@@ -927,7 +927,7 @@ await t('requested national expansion: all 212 unique names, known URLs or expli
       // Only the offline discovery step (resolver step 5) may give such a row pages.
       // …or an own-site newsroom index added on request (OWN_SITE_NEWSROOMS),
       // …or a newly elected member's own campaign page (NEWLY_ELECTED_SOURCES).
-      else assert.ok(row.sources.every((s) => s.resolved_by === "discovered" || core.isPriorityNewsroom(s) || s.newly_elected_batch), `${person.name}: no page but discovered ones, an own-site newsroom or a newly elected batch page`);
+      else assert.ok(row.sources.every((s) => s.resolved_by === "discovered" || s.source_class === "official_feed" || core.isPriorityNewsroom(s) || s.newly_elected_batch), `${person.name}: no page but discovered ones, an own-site newsroom or a newly elected batch page`);
     }
   }
   const noSourceIds = core.ROSTER.filter((r) => !r.sources.length && !r.official).map((r) => r.politician_id);
@@ -949,10 +949,10 @@ await t('requested national expansion: all 212 unique names, known URLs or expli
 // ── Extra source types: member press/issue pages, Congress.gov, state legislature,
 //    governor/statewide, campaign Issues/Priorities sub-pages ──
 const types = await import('../netlify/lib/raw-ingest-source-types.mjs');
-const CLASSES = ['congress_member', 'congress_gov', 'state_legislature', 'statewide_official', 'campaign_issues', 'official_gov'];
+const CLASSES = ['congress_member', 'congress_gov', 'state_legislature', 'statewide_official', 'campaign_issues', 'official_gov', 'official_feed'];
 // congress_gov: every configured page retired (pool v2 brings cited ones back as
-// tier 2); official_gov: pool-only (tier 2).
-const LIVE_CLASSES = CLASSES.filter((c) => c !== 'congress_gov' && c !== 'official_gov');
+// tier 2); official_gov: pool-only (tier 2); official_feed: its own list (test-raw-ingest-feeds.mjs).
+const LIVE_CLASSES = CLASSES.filter((c) => c !== 'congress_gov' && c !== 'official_gov' && c !== 'official_feed');
 const rowOf = (pid) => core.ROSTER.find((r) => r.politician_id === pid);
 const pagesOf = (r) => [...r.sources, ...(r.official ? [r.official] : [])];
 // source_tier: the evidence tier, on pages the pool tags (pool v2).
@@ -1305,7 +1305,7 @@ await t('full roster: every politician already in tier 1 or tier 2 keeps that ti
     assert.equal(r.tier, b.tier, `${b.politician_id}: tier ${b.tier} unchanged`);
     assert.ok(!r.full_roster, `${b.politician_id} is not a full-roster row`);
     // A page-less tier-3 row may gain discovered pages (resolver step 5); nothing else changes.
-    const kept = b.sources.length ? r.sources : r.sources.filter((s) => s.resolved_by !== "discovered");
+    const kept = b.sources.length ? r.sources : r.sources.filter((s) => s.resolved_by !== "discovered" && s.source_class !== "official_feed");
     if (r.sources.some((s) => s.resolved_by === "discovered")) assert.ok(b.tier === 3 && !b.sources.length && !b.official, `${b.politician_id}: only a page-less tier-3 row gains discovered pages`);
     assert.deepEqual(kept.map((s) => s.url), b.sources.map((s) => s.url), `${b.politician_id}: pages unchanged`);
     assert.equal(r.official?.url, b.official?.url, `${b.politician_id}: official pattern unchanged`);
@@ -1337,7 +1337,7 @@ await t('full roster: a politician previously absent is now present and tier 3; 
     // No page is guessed: a full-roster row carries only pages the URL resolver
     // attached on a clean official match (raw-ingest-resolve.mjs).
     // …or a newly elected member's own campaign page (NEWLY_ELECTED_SOURCES).
-    assert.ok(r.sources.every((s) => s.resolved_by || s.newly_elected_batch), 'no configured page; resolved or newly elected batch pages only');
+    assert.ok(r.sources.every((s) => s.resolved_by || s.source_class === 'official_feed' || s.newly_elected_batch), 'no configured page; resolved or newly elected batch pages only');
     assert.equal(r.has_board, hasBoard(r.politician_id), `${r.politician_id}: has_board matches SEAT_HOLDERS`);
     assert.equal(r.has_stances, hasStances(r.politician_id), `${r.politician_id}: has_stances matches the stance data`);
   }
@@ -1366,7 +1366,7 @@ await t('full roster: the planner still prefers tier 1, then tier 2, then tier 3
   // Rows without pages are skipped exactly as before; the active order is
   // unchanged for every row that had pages before the URL resolver.
   // (Rows that only discovery gave pages to are left out: they had none before.)
-  const discoveredOnly = new Set(core.ROSTER.filter((r) => r.sources.length && r.sources.every((s) => s.resolved_by === "discovered")).map((r) => r.politician_id));
+  const discoveredOnly = new Set(core.ROSTER.filter((r) => r.sources.length && r.sources.filter((s) => s.source_class !== "official_feed").every((s) => s.resolved_by === "discovered")).map((r) => r.politician_id));
   assert.deepEqual(core.priorityOrder(ACTIVE_ROSTER.filter((r) => !r.full_roster), {}).filter((x) => (x.open.length || x.filled.length) && !discoveredOnly.has(x.r.politician_id)).map((x) => x.r.politician_id),
     baseCore.priorityOrder(baseCore.ROSTER, {}).filter((x) => x.open.length || x.filled.length).map((x) => x.r.politician_id), 'planned order unchanged for rows with pages');
   // A full-roster row that gains a page is planned — after tier 1 and tier 2.
