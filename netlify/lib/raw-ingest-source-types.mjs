@@ -395,3 +395,74 @@ export const NEWLY_ELECTED_SOURCES = [
 //   troy_jackson, juliana_stratton, adam_hamilton, sean_mccann, mitchell_berman,
 //   rebecca_cooke — their one issues page is already pulled and links no sub-pages.
 export const NEWLY_ELECTED_SKIPPED = ["jeff_livingston", "stefany_shaheen", "troy_jackson", "juliana_stratton", "adam_hamilton", "sean_mccann", "mitchell_berman", "rebecca_cooke"];
+
+// ── Focus list (db/priority-people.json): official pages for members with none ──
+// The focus list's 35 members had no page the rotation could pull, so the planner
+// skipped them. Each row is the person's own official office site or own campaign
+// site. Nothing was guessed: House sites are copied from the House directory
+// (house.gov/representatives); governor pages from the governor's own .gov site;
+// campaign sites from Wikidata's "official website" (P856) or the candidate's own
+// site, then opened. `found_on` names where each came from. Every URL answered
+// HTTP 200 with HTML, on its own host, to a plain curl (no custom user agent) on
+// 2026-12-04. No news or social pages. Merged into ROSTER by raw-ingest-core.mjs.
+export const FOCUS_LIST_SOURCES_CHECKED = "2026-12-04";
+export const FOCUS_LIST_SOURCES = [
+  { politician_id: "chris_pappas", topic: "cost_living", source_type: "official House site",
+    url: "https://pappas.house.gov/", found_on: "https://www.house.gov/representatives" },
+  { politician_id: "nancy_pelosi", topic: "cost_living", source_type: "official House site",
+    url: "https://pelosi.house.gov/", found_on: "https://www.house.gov/representatives" },
+  { politician_id: "julia_letlow", topic: "cost_living", source_type: "official House site",
+    url: "https://letlow.house.gov/", found_on: "https://www.house.gov/representatives" },
+  { politician_id: "andy_barr", topic: "cost_living", source_type: "official House site",
+    url: "https://barr.house.gov/", found_on: "https://www.house.gov/representatives" },
+  { politician_id: "andy_biggs", topic: "cost_living", source_type: "official House site",
+    url: "https://biggs.house.gov/", found_on: "https://www.house.gov/representatives" },
+  { politician_id: "barry_moore", topic: "cost_living", source_type: "official House site",
+    url: "https://barrymoore.house.gov/", found_on: "https://www.house.gov/representatives" },
+  { politician_id: "tina_kotek", topic: "cost_living", source_type: "official governor newsroom",
+    url: "https://www.oregon.gov/gov/news/Pages/default.aspx", found_on: "https://www.oregon.gov/gov/" },
+  { politician_id: "maura_healey", topic: "cost_living", source_type: "official governor office page",
+    url: "https://www.mass.gov/orgs/governor-maura-healey-and-lt-governor-kim-driscoll", found_on: "https://www.mass.gov/orgs/office-of-the-governor" },
+  { politician_id: "katie_hobbs", topic: "cost_living", source_type: "official governor newsroom",
+    url: "https://azgovernor.gov/news-releases", found_on: "https://azgovernor.gov/" },
+  { politician_id: "amy_acton", topic: "cost_living", source_type: "campaign homepage",
+    url: "https://actonforgovernor.com/", found_on: "wikidata:Q87773723" },
+  { politician_id: "vivek_ramaswamy", topic: "cost_living", source_type: "campaign homepage",
+    url: "https://vivekforohio.com/", found_on: "wikidata:Q27881473" },
+  { politician_id: "keisha_bottoms", topic: "cost_living", source_type: "campaign homepage",
+    url: "https://www.keishaforgovernor.com/", found_on: "wikidata:Q42770663" },
+  { politician_id: "sherrod_brown", topic: "cost_living", source_type: "campaign homepage",
+    url: "https://www.sherrodbrown.com/", found_on: "wikidata:Q381880" },
+  { politician_id: "xavier_becerra", topic: "cost_living", source_type: "campaign homepage",
+    url: "https://www.xavierbecerra2026.com/", found_on: "wikidata:Q1855840" },
+  { politician_id: "peggy_flanagan", topic: "cost_living", source_type: "campaign homepage",
+    url: "https://peggyflanagan.com/", found_on: "wikidata:Q21662866" },
+  { politician_id: "roy_cooper", topic: "cost_living", source_type: "campaign homepage",
+    url: "https://roycooper.com/", found_on: "wikidata:Q7372694" },
+  { politician_id: "darializa_chevalier", topic: "cost_living", source_type: "campaign homepage",
+    url: "https://www.darializaforcongress.com/", found_on: "wikidata:Q140033138" },
+  { politician_id: "cindy_holscher", topic: "cost_living", source_type: "campaign homepage",
+    url: "https://www.cindyforkansas.com/", found_on: "wikidata:Q60609936" },
+  { politician_id: "amish_shah", topic: "cost_living", source_type: "campaign homepage",
+    url: "https://www.amishforarizona.com/", found_on: "wikidata:Q60736979" },
+  { politician_id: "hannah_pingree", topic: "cost_living", source_type: "campaign homepage",
+    url: "https://hannahforgovernor.com/", found_on: "wikidata:Q5648933" },
+  { politician_id: "victoria_broderick", topic: "cost_living", source_type: "campaign issues page",
+    url: "https://www.victoria4tennessee.org/more-about-my-platform", found_on: "https://www.victoria4tennessee.org/" },
+  { politician_id: "doug_jones_al", topic: "cost_living", source_type: "campaign priorities page",
+    url: "https://www.dougjones.com/priorities", found_on: "https://www.dougjones.com/" },
+  { politician_id: "jd_ford", topic: "cost_living", source_type: "campaign platform page",
+    url: "https://www.electjdford.com/platform", found_on: "https://www.electjdford.com/" },
+  { politician_id: "paige_cognetti", topic: "cost_living", source_type: "campaign homepage",
+    url: "https://paigeforpa.com/", found_on: "web search for her campaign site (the page names her and PA-08)" },
+];
+
+// Left out (no page to add yet; see the PR):
+//   abdul_el_sayed — abdulforsenate.com answers 403 (Cloudflare check).
+//   pia_dandiya — piaforcongress.com answers 202 with a bot-check page.
+//   david_jolly, bruce_blakeman — campaign sites answer 403/500 or do not connect.
+//   john_sununu — sununusenator.com answers 404 (domain not connected).
+//   hegseth, rfkjr — defense.gov / war.gov and hhs.gov answer 403.
+//   gretchen_whitmer, kelly_ayotte, phil_scott — their governor sites answer 403.
+//   jared_polis — governor.colorado.gov does not connect.
+export const FOCUS_LIST_SOURCES_SKIPPED = ["abdul_el_sayed", "pia_dandiya", "david_jolly", "bruce_blakeman", "john_sununu", "hegseth", "rfkjr", "gretchen_whitmer", "kelly_ayotte", "phil_scott", "jared_polis"];

@@ -811,7 +811,26 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "pending": 0,
   "icon": "🦅",
   "issues": []
+ },// Mike Rogers (Michigan): the former House Intelligence chair and 2026 Republican U.S. Senate nominee in
+// Michigan. His stances and rotation row already use `mike_rogers`; this is the missing identity row (same
+// shape as the rows above). Terms from congress-legislators (Bioguide R000572), read 2026-12-04. Not
+// mike_rogers_al (Alabama's 3rd), a different person.
+ "mike_rogers": {
+  "name": "Mike Rogers",
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/R000572.jpg",
+  "office": "Former U.S. Representative",
+  "state": "Michigan",
+  "party": "R",
+  "termStart": "2001-01",
+  "termEnd": "2015-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
  },
+
 // National — state Attorneys General (AG wave 3, July 2026)
  "russell_coleman": {
   "name": "Russell Coleman",
@@ -3413,12 +3432,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Civil Liberties"
   ]
  },
+ // Lindsey Graham died 2026-07-11; his Senate term ended that day (congress-legislators, Bioguide G000359,
+ // read 2026-12-04; senate.gov now lists Darline Graham in the seat). FORMER office with termStart/termEnd,
+ // like the former officials above.
  "graham": {
   "name": "Lindsey Graham",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/G000359.jpg",
-  "office": "Senate Budget Committee Chair",
+  "office": "Former U.S. Senator",
   "state": "South Carolina",
   "party": "R",
+  "termStart": "2003-01",
+  "termEnd": "2026-07",
   "score": 58,
   "kept": 0,
   "broken": 0,
@@ -65325,8 +65349,10 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // U.S. Senate · Republican
+ // Sitting U.S. Senator: appointed, took the seat 2026-07-14, term ends 2027-01-03 (senate.gov senators list
+ // and congress-legislators, Bioguide G000608, read 2026-12-04). She lost the Nov 3, 2026 election.
  "darline_graham": {
-  "name": "Darline Graham", "office": "U.S. Senate Candidate",
+  "name": "Darline Graham", "office": "U.S. Senator",
   "state": "South Carolina",
   "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
