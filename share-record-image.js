@@ -237,6 +237,17 @@
     });
     return hits.length === 1 ? hits[0] : null;
   }
+  function whatItDoesOf(s) {
+    var w = s && s.whatItDoes;
+    if (!w || !clean(w.text)) return null;
+    var src = w.source || {};
+    var cite = clean(src.cite);
+    if (!cite) {
+      var lab = clean(src.label), d = dayText(src.date || '');
+      cite = [lab, d].filter(Boolean).join(', ');
+    }
+    return { text: clean(w.text), cite: cite };
+  }
   function fromStance(s, pid, extra) {
     s = s || {};
     extra = extra || {};
@@ -247,7 +258,10 @@
     var t = evTypeOf(s);
     var linked = extra.vote ? fromVrItem(extra.vote, pid) : null;
     var key = str(s.issueKey);
-    var topicLabel = key ? issueLabelOf(key) : clean(s.topic);
+    var topicLabel = clean(s.topic) || (key ? issueLabelOf(key) : '');
+    var familyLabel = key ? issueLabelOf(key) : '';
+    if (familyLabel && topicLabel && familyLabel.toLowerCase() === topicLabel.toLowerCase()) familyLabel = '';
+    var wid = whatItDoesOf(s);
     // Further evidence lines, each with its own outlet and date, from the stance's own sources list.
     var more = [];
     srcs.forEach(function (x) {
@@ -266,10 +280,12 @@
       kind: 'stance', pid: str(pid || s.pid), evType: t,
       eyebrow: 'Stated position' + (clean(s.topic) ? ' · ' + clean(s.topic) : ''),
       topics: topicLabel ? [{ key: key, label: topicLabel }] : [],
+      familyLabel: familyLabel,
       tags: [],
       stance: STANCE_WORD[str(s.issueStance || s.pos).toLowerCase()] || '',
       headline: linked ? billSubject(linked) : clean(s.topic),
       text: clean(s.text), evidence: clean(s.evidence), moreEvidence: more, date: date,
+      whatItDoes: wid,
       voteRec: linked,
       issueKey: key,
       name: extra.name || '', office: extra.office || '',
@@ -426,6 +442,10 @@
       tagRow.push({ label: t.label, bg: tc.soft, line: tc.color, ink: tc.ink, color: tc.color, dot: true });
     });
     if (tagRow.length) y = chips(tagRow, ix, y, iw) + 22;
+    if (rec.kind === 'stance' && rec.familyLabel) {
+      text(rec.familyLabel, ix, y, '600 24px ' + COND, INK3, 'left', 1.2);
+      y += 28;
+    }
     var limit = SRC_TOP - 30;
 
     if (rec.kind === 'vote' || rec.kind === 'state_vote') {
@@ -472,6 +492,12 @@
       var evItems = [];
       if (rec.evidence) evItems.push({ text: rec.evidence, cite: '' });
       (rec.moreEvidence || []).forEach(function (m) { evItems.push(m); });
+      var wid = rec.whatItDoes, widH = 0, widLines = null;
+      if (wid && wid.text) {
+        widLines = wrap(measure, wid.text, '500 28px ' + SANS, iw, 5);
+        if (widLines.clipped) overflow = true;
+        widH = 40 + widLines.lines.length * 36 + (wid.cite ? 34 : 0) + 18;
+      }
       var evH = 0;
       if (evItems.length || rec.evType) {
         evH = 56;
@@ -484,7 +510,7 @@
         vrTitle = wrap(measure, stripIdent(vr.title), '500 28px ' + SANS, iw - 56, 2);
         vrH = 8 + 190 + vrTitle.lines.length * 36 + 8;
       }
-      var room = limit - y - 56 - evH - vrH;
+      var room = limit - y - 56 - evH - vrH - widH;
       var sizes = [46, 42, 38, 34, 30], chosen = null;
       for (var si = 0; si < sizes.length; si++) {
         var f = '500 ' + sizes[si] + 'px ' + SANS, lh = Math.round(sizes[si] * 1.34);
@@ -493,6 +519,13 @@
         if (wrap(measure, rec.text, f, iw).lines.length <= maxL) break;
       }
       if (chosen.f.indexOf('34px') > 0 || chosen.f.indexOf('30px') > 0) overflow = true;   // prefer a taller card to small type
+      // 1b. What the bill does, from the official source stored on the stance — never invented here.
+      if (wid && wid.text) {
+        text('WHAT IT DOES', ix, y + 22, '700 22px ' + COND, META_K, 'left', 2.6);
+        y = lines(wid.text, ix, y + 22 + 36, '500 28px ' + SANS, '#d5e2f4', 36, iw, 5) - 36 + 44;
+        if (wid.cite) { text('Source: ' + wid.cite, ix, y, '600 24px ' + COND, INK3, 'left', 0.4); y += 36; }
+        y += 8;
+      }
       // 2. Their words.
       text('THEIR WORDS', ix, y + 22, '700 22px ' + COND, META_K, 'left', 2.6);
       y = lines(rec.text || '', ix, y + 22 + chosen.lh + 4, chosen.f, '#e8eefc', chosen.lh, iw, chosen.maxL) - chosen.lh + 30;

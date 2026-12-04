@@ -7568,7 +7568,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             label: 'Passed the Senate · 51–50',
             people: [
               { id: 'thune', name: 'John Thune', office: 'Senate Majority Leader', icon: '🏛', topic: 'Shepherded H.R.1', strength: 'strong', impact: 'Floor manager' },
-              { id: 'barrasso', name: 'John Barrasso', office: 'Senate Majority Whip', icon: '🏛', topic: 'Whipping H.R.1', strength: 'strong', impact: 'Whipped the votes' },
+              { id: 'barrasso', name: 'John Barrasso', office: 'Senate Majority Whip', icon: '🏛', topic: 'Counted votes for H.R.1', strength: 'strong', impact: 'Whipped the votes' },
               { id: 'cruz', name: 'Ted Cruz', office: 'U.S. Senator', icon: '🏛', topic: 'Voted for H.R.1', strength: 'strong', impact: 'Voted Yea' }
             ]
           },
@@ -7577,7 +7577,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             people: [
               { id: 'mike_johnson', name: 'Mike Johnson', office: 'Speaker of the House', icon: '🏛', topic: 'Shepherded H.R.1', strength: 'strong', impact: 'Speaker' },
               { id: 'scalise', name: 'Steve Scalise', office: 'House Majority Leader', icon: '🏛', topic: 'Floor Leadership on H.R.1', strength: 'strong' },
-              { id: 'emmer', name: 'Tom Emmer', office: 'House Majority Whip', icon: '🏛', topic: 'Whipping H.R.1', strength: 'strong' },
+              { id: 'emmer', name: 'Tom Emmer', office: 'House Majority Whip', icon: '🏛', topic: 'Counted votes for H.R.1', strength: 'strong' },
               { id: 'jason_smith', name: 'Jason Smith', office: 'House Ways & Means Chair', icon: '🏛', topic: 'Chief Author of H.R.1 Tax Title', strength: 'strong', impact: 'Wrote the tax title' }
             ]
           },

@@ -18,6 +18,10 @@ const win = { location: { origin: "https://politidex.fyi" }, PROFILES: {
   barrasso: { name: "John Barrasso", office: "U.S. Senator", state: "Wyoming", party: "R" },
   harshman_wy: { name: "Steve Harshman", office: "Wyoming State Representative", state: "Wyoming", party: "R" } } };
 win.window = win;
+win.ISSUE_MAP = {
+  lower_taxes: { label: "💰 Cut Income & Business Taxes" },
+  iran_hostilities: { label: "Congress Must Authorize Hostilities with Iran" }
+};
 const ctx = vm.createContext(win);
 vm.runInContext(read("share-record-image.js"), ctx);
 const R = win.PDXShareRecordImage;
@@ -50,7 +54,7 @@ ok(/Steve Harshman/i.test(ts) && /SF 110/.test(ts) && /VOTED NO/.test(ts) && /Ma
 ok(/Wyoming Legislature floor vote/.test(ts) && /wyoleg\.gov/.test(ts) && /Open States/.test(ts), "state vote image cites the legislature and source in text");
 ok(/Failed 30–31/.test(ts) && /not a vote in Congress/.test(ts), "state vote image prints the result and says it is a state vote");
 
-const st = R.normalize("stance", { topic: "Whipping H.R.1", issueKey: "lower_taxes", issueStance: "support", text: "As Majority Whip, counted and secured votes for the One Big Beautiful Bill Act.",
+const st = R.normalize("stance", { topic: "H.R. 1: Extending the 2017 Tax Law", issueKey: "lower_taxes", issueStance: "support", text: "As Majority Whip, counted and secured votes for the One Big Beautiful Bill Act.",
   evidence: "Recorded a Yea vote on H.R. 1, Senate Roll Call Vote 372, July 1, 2025.", source: { label: "U.S. Senate", url: "https://www.senate.gov/x" }, evidenceType: "vote" }, "barrasso");
 const tt = R.plan(st, measure).texts.join("\n");
 ok(/SUPPORTS/.test(tt) && /Majority Whip/.test(tt) && /Roll Call Vote 372/.test(tt), "stance image: stance word, text, record line");
@@ -79,17 +83,23 @@ ok(stp.texts.some((t) => /income|tax/i.test(t)) && stp.ops.some((o) => o.op === 
 // v3: whole picture in one card
 const stItems = [{ kind: "vote", chamber: "senate", rollNumber: 372, congress: 119, session: 1, position: "yea", number: "H.R. 1", title: "H.R. 1 — One Big Beautiful Bill Act (reconciliation, title II of H. Con. Res. 14)", action: "On Passage of the Bill", result: "passed", date: "2025-07-01T00:00:00.000Z", source: { url: "https://www.senate.gov/x" } },
   { kind: "vote", chamber: "senate", rollNumber: 354, congress: 119, session: 1, position: "nay", number: "H.R. 1" }];
-const stData = { topic: "Whipping H.R.1", issueKey: "lower_taxes", issueStance: "support", text: "As Majority Whip, counted and secured votes for the One Big Beautiful Bill Act.",
-  evidence: "Recorded a Yea vote on H.R. 1, Senate Roll Call Vote 372, July 1, 2025.", source: { label: "U.S. Senate", url: "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00372.htm" }, evidenceType: "vote" };
+const stData = { topic: "H.R. 1: Extending the 2017 Tax Law", issueKey: "lower_taxes", issueStance: "support", text: "As Majority Whip, counted and secured votes for the One Big Beautiful Bill Act.",
+  evidence: "Recorded a Yea vote on H.R. 1, Senate Roll Call Vote 372, July 1, 2025.", source: { label: "U.S. Senate", url: "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00372.htm" }, evidenceType: "vote",
+  whatItDoes: { text: "Makes permanent the individual income tax rates the TCJA set through 2025 (from 2026) and the higher standard deduction (from 2025). The new deductions for tip income, overtime pay, car-loan interest and taxpayers age 65 or older apply from 2025 through 2028.",
+    source: { label: "Congressional Research Service, Tax Provisions in P.L. 119-21 (R48611)", url: "https://www.congress.gov/crs-product/R48611", date: "2025-07-29", cite: "Congressional Research Service, R48611, Jul 29, 2025" } } };
 const lv = R.findLinkedVote(stData, stItems);
 ok(lv && lv.rollNumber === 372, "linked vote found by exact chamber + roll + congress/session from the stance source");
 ok(R.findLinkedVote({ source: { url: "https://a.com" }, evidence: "nothing" }, stItems) === null, "no linked vote when the stance data names none");
 ok(R.findLinkedVote({ source: { url: "https://www.senate.gov/x/vote_119_1_00999.htm" } }, stItems) === null, "no linked vote when the roll is not in the record");
 const full = R.plan(R.normalize("stance", stData, "barrasso", { vote: lv }), measure);
 const ft = full.texts.join("\n");
-ok(!full.texts.some((t) => /WHIPPING/i.test(t)), "with a linked vote the opaque curated topic is not printed");
+ok(!full.texts.some((t) => /WHIPPING/i.test(t)), "the opaque curated topic is not printed");
+ok(full.texts.some((t) => /H\.R\. 1: Extending the 2017 Tax Law/i.test(t)), "stance chip is the stance's own specific topic text");
+ok(full.texts.some((t) => /Cut Income & Business Taxes/i.test(t)), "broad issue-map label is a small secondary label");
 ok(full.texts.some((t) => /^SUPPORTS$/.test(t)) && full.texts.some((t) => /^H\.R\. 1, One Big Beautiful Bill Act$/.test(t)), "headline is direction + bill, built from the data");
 ok(full.texts.includes("THEIR WORDS") && full.texts.includes("EVIDENCE") && full.texts.includes("VOTE RECORD") && full.texts.includes("VOTED YEA"), "card shows words, evidence and the backing vote");
+ok(full.texts.includes("WHAT IT DOES") && /Makes permanent the individual income tax rates/.test(ft), "card shows the sourced What it does line");
+ok(full.texts.some((t) => /Source: Congressional Research Service, R48611, Jul 29, 2025/.test(t)), "What it does names CRS R48611 and the July 29, 2025 date");
 ok(/Jul 1, 2025/.test(ft) && /Vote: U\.S\. Senate roll call 372/.test(ft), "the vote's date and citation are written out (midnight-UTC date reads as Jul 1)");
 ok(full.H <= R.MAX_H && full.H >= 1350, "canvas grows only as far as needed");
 ok(!/#4ade80|#f87171|#22c55e|#ef4444/i.test(JSON.stringify(full.ops)), "no green/red on the vote block");
