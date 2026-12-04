@@ -2075,9 +2075,9 @@
       '.pdxgap-brand img{display:block;width:3.5rem;max-width:3.5rem;height:auto;}' +
       '.pdxgap-brand:hover,.pdxgap-brand:focus-visible{opacity:0.92;outline:2px solid rgba(127,180,255,0.7);outline-offset:2px;border-radius:0.2rem;}' +
       '.pdxgap-id{display:flex;align-items:center;gap:0.65rem;margin-top:0.5rem;}' +
-      '.pdxgap-face{flex:none;position:relative;width:3.5rem;height:3.5rem;border-radius:0.6rem;overflow:hidden;background:#0a0f1e;border:1px solid var(--c,#8fa5c4);box-shadow:0 0 0 1px rgba(0,0,0,0.4);}' +
+      '.pdxgap-face{flex:none;position:relative;width:4.75rem;height:4.75rem;border-radius:0.7rem;overflow:hidden;background:#0a0f1e;border:1px solid var(--c,#8fa5c4);box-shadow:0 0 0 1px rgba(0,0,0,0.4);}' +
       '.pdxgap-face img{width:100%;height:100%;object-fit:cover;display:block;}' +
-      '.pdxgap-face-ph::after{content:attr(data-fb);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue",sans-serif;font-size:1.15rem;letter-spacing:0.02em;color:var(--c,#8fa5c4);background:linear-gradient(135deg,rgba(255,255,255,0.06),rgba(0,0,0,0.25));}' +
+      '.pdxgap-face-ph::after{content:attr(data-fb);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue",sans-serif;font-size:1.45rem;letter-spacing:0.02em;color:var(--c,#8fa5c4);background:linear-gradient(135deg,rgba(255,255,255,0.06),rgba(0,0,0,0.25));}' +
       '.pdxgap-idmain{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;gap:0.12rem;}' +
       // The member's name. Wraps rather than truncates — a clipped name on a page
       // that has to identify someone is worse than a second line — but it is no
@@ -2086,12 +2086,12 @@
       '.pdxgap-who-sub{display:flex;flex-wrap:wrap;align-items:center;gap:0.3rem;font-weight:600;font-size:0.66rem;color:#8fa5c4;line-height:1.3;margin-top:0;}' +
       // The lane cue, pushed to the end of the strip. It is chrome that names which
       // record is speaking, so it reads last rather than first.
-      '.pdxgap-id .pdxgap-eyebrow{margin-left:auto;flex:none;font-size:0.58rem;text-align:right;max-width:7.5rem;}' +
+      '.pdxgap-id .pdxgap-eyebrow{margin-left:auto;flex:none;font-size:0.58rem;text-align:right;white-space:nowrap;}' +
       '@media (max-width:420px){.pdxgap-id .pdxgap-eyebrow{display:none;}}' +
       '.pdxgap-party{font-weight:700;font-size:0.62rem;letter-spacing:0.04em;padding:0.05rem 0.34rem;border-radius:999px;color:var(--c,#8fa5c4);border:1px solid var(--c,#8fa5c4);background:rgba(10,15,30,0.5);}' +
       // The issue leads the sheet, so it starts at the top of the header with no
       // margin above it — the tight sheet padding is the only gap.
-      '.pdxgap-title{font-family:"Bebas Neue",sans-serif;font-size:1.5rem;letter-spacing:0.02em;color:#e8eefc;line-height:1;margin:0 2.1rem 0.4rem 0;}' +
+      '.pdxgap-title{font-family:"Bebas Neue",sans-serif;font-size:1.85rem;letter-spacing:0.02em;color:#e8eefc;line-height:1;margin:0 2.1rem 0.4rem 0;}' +
       // The issue's own colour, carried in from the row that was tapped. Only ever
       // painted when the key resolved to a real core issue — an unmapped key gets no
       // spine rather than a neutral one that looks like a colour that failed.
@@ -2106,7 +2106,7 @@
       // replaced, with the underline a reader needs to know it goes somewhere.
       'a.pdxgap-title{text-decoration:none;color:#e8eefc;border-bottom:1px solid rgba(232,238,252,0.3);}' +
       'a.pdxgap-title:hover,a.pdxgap-title:focus-visible{border-bottom-color:#e8eefc;}' +
-      '@media (max-width:380px){.pdxgap-title{font-size:1.3rem;}.pdxgap-face{width:3.1rem;height:3.1rem;}}' +
+      '@media (max-width:380px){.pdxgap-title{font-size:1.65rem;}.pdxgap-face{width:4.5rem;height:4.5rem;}}' +
       '.pdxgap-meta{display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;}' +
       // The verdict, sized so it is the thing the eye lands on. Same colour and
       // wording as the chip everywhere else; only the scale changes.
@@ -2126,9 +2126,9 @@
       // the drawer's own voice, on a line of its own under the issue name — not a
       // small pill beside a louder sentence about something else.
       '.pdxgap-hrow>.pdxgap-hmeta{flex-basis:100%;}' +
-      '.pdxgap-hmeta .pdxgap-stance .pdxor-stance{font-family:"Barlow Condensed",sans-serif;font-size:1.35rem;' +
+      '.pdxgap-hmeta .pdxgap-stance .pdxor-stance{font-family:"Barlow Condensed",sans-serif;font-size:1.05rem;' +
         'font-weight:800;letter-spacing:0.01em;line-height:1.15;padding:0.16rem 0.75rem;border-width:2px;}' +
-      '.pdxgap-hmeta .pdxgap-stance .pdxgap-locker-said{font-family:"Barlow Condensed",sans-serif;font-size:1.2rem;' +
+      '.pdxgap-hmeta .pdxgap-stance .pdxgap-locker-said{font-family:"Barlow Condensed",sans-serif;font-size:1rem;' +
         'font-weight:700;line-height:1.2;}' +
       // The door to the formal record, in the header: one tap down to the acts.
       '.pdxgap-torec{cursor:pointer;display:inline-flex;align-items:center;gap:0.3rem;font-family:inherit;' +
@@ -2159,6 +2159,9 @@
       '.pdxgap-sec-h{font-size:0.66rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#7e93b3;margin:0.75rem 0 0.3rem;}' +
       '.pdxgap-sec-k{font-size:0.62rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#7e93b3;margin-right:0.2rem;}' +
       '.pdxgap-sum{margin:0.45rem 0 0;font-size:0.86rem;line-height:1.45;color:#dbe5f5;}' +
+      '.pdxgap-htally{margin:0.45rem 0 0;font-size:0.72rem;font-weight:700;letter-spacing:0.02em;line-height:1.35;color:#9fb4d4;}' +
+      '.pdxgap-htally-a{color:#7fd4c1;}' +
+      '.pdxgap-htally-o{color:#f2a3a3;}' +
       // The register line, painted as a topic chip in the issue's family colour
       // and (when the issue file exists) a door to /i/<key>. Long chip sentences
       // wrap inside the chip rather than overflowing a 470px sheet.
@@ -2175,6 +2178,8 @@
       '.pdxgap-ev-src{font-size:0.72rem;font-weight:600;color:#7fb4ff;text-decoration:none;word-break:break-word;}' +
       '.pdxgap-ev-src:hover,.pdxgap-ev-src:focus-visible{text-decoration:underline;}' +
       // 🧾 Quick proof: a short evidence + votes block under the Formal record head.
+      '.pdxgap-sheet section:not(#hero){padding-top:0 !important;padding-bottom:0 !important;}' +
+      '.pdxgap-sheet section.pdxgap-qp:not(#hero){padding:0.55rem 0.65rem !important;}' +
       '.pdxgap-qp{margin:0.35rem 0 0.7rem;padding:0.55rem 0.65rem;border:1px solid rgba(127,180,255,0.22);border-radius:0.6rem;background:rgba(18,30,58,0.45);}' +
       '.pdxgap-qp-h{font-size:0.7rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#cfe0fa;margin:0 0 0.35rem;}' +
       '.pdxgap-qp-g{margin:0.25rem 0 0.4rem;}' +
@@ -17776,8 +17781,12 @@
   }
   function _dosFindHtml(r, t) {
     var f = _dosFinding(r, t);
+    // Label text only: say this chip is the words-vs-action check. The word
+    // itself (Backed up, Mixed, Contradicted) and the colour stay as they were.
+    var wva = /^(Backed up|Mixed|Contradicted)$/.test(f.word);
+    var findLabel = wva ? ('Words vs. action: ' + f.ico + ' ' + f.word) : (f.ico + ' ' + f.word);
     return '<div class="pdxlg-find" style="--c:' + f.color + '">' +
-      '<span>' + esc(f.ico + ' ' + f.word) + '</span>' +
+      '<span>' + esc(findLabel) + '</span>' +
       (f.q ? '<span class="pdxlg-find-q">' + esc('— ' + f.q) + '</span>' : '') +
     '</div>';
   }
@@ -21189,6 +21198,23 @@
     } catch (e) { return ''; }
   }
 
+
+  // A compact recap of the Formal record tally, for the top of the drawer.
+  // Display only: it prints the same `_dosTally` object the "On this issue"
+  // line and the for/against tiles already use, so the two can never disagree.
+  // '' when that section would itself be empty.
+  function _gapHeadTallyHtml(t, issueKey) {
+    if (!t || !t.acts) return '';
+    var noun = t.bill ? (t.bills === 1 ? 'bill' : 'bills') : (t.bills === 1 ? 'measure' : 'measures');
+    var html = '<div class="pdxgap-htally" data-pdxgap-htally="1">' +
+      esc(t.bills + ' ' + noun) + ' \u00b7 ' +
+      esc(t.acts + ' formal ' + (t.acts === 1 ? 'act' : 'acts'));
+    if (!_DOS_LEDGER_NO_SIDE[issueKey]) {
+      html += ' \u00b7 <span class="pdxgap-htally-a">' + esc(String(t.advances)) + ' for</span>' +
+        ' \u00b7 <span class="pdxgap-htally-o">' + esc(String(t.opposes)) + ' against</span>';
+    }
+    return html + '</div>';
+  }
   function _gapViewHtml(pid, issueKey) {
     var off = officialIssue(pid, issueKey);
     var say = saydoIssue(pid, issueKey);
@@ -21382,6 +21408,7 @@
         // issue" is an account of the denominator, and the counts a reader needs
         // first are the ones in the tally directly below.
         (_lgOn ? '' : gapNote) +
+        _gapHeadTallyHtml(_lgT, issueKey) +
       '</div>';
 
     // 🏛️ Official Record side. omniBlock: the multi-issue disclosure on each vote
