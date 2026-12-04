@@ -1645,7 +1645,8 @@
   }
 
   // Text only: no glyph, no logo. The label is the link; the line beside it is
-  // the tracker's finding, in its own words where it has a figure.
+  // the tracker's finding, in its own words where it has a figure. Kept as a
+  // module surface; the letterhead now mounts trackerChipHtml() instead.
   function trackerHtml(pid) {
     try {
       var r = trackerRead(pid);
@@ -1655,6 +1656,37 @@
           ' aria-label="' + esc(trackerLabel(r)) + '">AIPAC Tracker</a>' +
         '<span class="pdx-atk-line">' + esc(trackerLine(r)) + '</span>' +
       '</div>';
+    } catch (e) { return ''; }
+  }
+
+  // Letterhead chip, same token as the FEC pill (.pdx-mchip): the tracker's
+  // own figure when it has one, or "Has not accepted funds" when the tracker
+  // lists $0. Hidden when there is no tracker page or figure — never a
+  // invented amount, and never a "no data" chip that could be read as a finding.
+  function trackerChipHtml(pid) {
+    try {
+      var r = trackerRead(pid);
+      if (r.state !== 'accepted' && r.state !== 'none') return '';
+      var fig = r.state === 'accepted'
+        ? (r.shown || dollars(r.amount)) + ' accepted'
+        : 'Has not accepted funds';
+      return '<a class="pdx-mchip" data-pdx-atk-chip="' + esc(pid || '') + '"' +
+        ' data-pdx-atk-state="' + r.state + '"' +
+        ' href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer"' +
+        ' aria-label="' + esc(trackerLabel(r)) + '">' +
+        '<span class="pdx-mchip-ico" aria-hidden="true">💰</span>' +
+        '<span class="pdx-mchip-fig">' + esc(fig) + '</span>' +
+        '<span class="pdx-mchip-sep" aria-hidden="true">·</span>' +
+        '<span class="pdx-mchip-hi">AIPAC Tracker</span>' +
+      '</a>';
+    } catch (e) { return ''; }
+  }
+
+  function trackerChipMount(pid) {
+    try {
+      var inner = trackerChipHtml(pid);
+      if (!inner) return '';
+      return '<span class="pdx-mchip-host" data-pdx-atk-host="' + esc(String(pid || '')) + '">' + inner + '</span>';
     } catch (e) { return ''; }
   }
 
@@ -1672,6 +1704,8 @@
     chipMount: chipMount,
     trackerRead: trackerRead,
     trackerHtml: trackerHtml,
+    trackerChipHtml: trackerChipHtml,
+    trackerChipMount: trackerChipMount,
     // One publisher's vote reading for one person — { state, source, reading }
     // or null below MIN_SCORED. Read by the Trackers line of PDXMoneyGlance (finance-lane.js), which
     // prints it as the publisher's reading, never as a figure.

@@ -113,6 +113,9 @@
   outline: 2px solid rgba(96, 165, 250, 0.8);
   outline-offset: 2px;
 }
+/* The AIPAC Tracker chip is an <a>, so it can open the outside tracker without
+   looking like a text link sitting in the money row. */
+a.pdx-mchip { text-decoration: none; color: var(--pdx-money-text); }
 
 /* The 💰 in gold. It is the one glyph that says "money lane" at a glance from
    across the letterhead, which is most of what this token exists to do. */
