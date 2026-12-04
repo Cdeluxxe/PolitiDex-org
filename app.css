@@ -4125,6 +4125,22 @@
       text-decoration: none; transition: all 0.15s; white-space: nowrap;
     }
     .dd-source-chip:hover { background: rgba(30,53,96,1); color: #9fb4d4; border-color: rgba(159,180,212,0.4); }
+    /* Evidence-type pill — Vote / Own words / Quoted in news, next to the
+       source chip on a stance card. Same type scale as .dd-source-chip, muted
+       slate so it does not compete with the SUPPORTS / OPPOSES colours. */
+    .stance-ev-src {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+      margin-top: 0.45rem;
+    }
+    .stance-ev-src .dd-source-chip { margin-top: 0; }
+    .stance-ev-type {
+      display: inline-flex; align-items: center;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.55rem; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.12rem 0.45rem; border-radius: 999px; white-space: nowrap;
+      color: #8aa0c4; background: rgba(159,180,212,0.10);
+      border: 1px solid rgba(159,180,212,0.22);
+    }
     .dd-promise-row {
       padding: 0.7rem 0.875rem; border-bottom: 1px solid rgba(255,255,255,0.04);
       transition: background 0.12s;

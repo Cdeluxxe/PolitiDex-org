@@ -12890,7 +12890,15 @@
 //   fingerprinting are unchanged. If another branch lands first, take the next
 //   free number.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v643';
+// v644 - EVIDENCE-TYPE PILLS ON STANCE CARDS. The precached app.css gains a
+//   small muted "Vote" / "Own words" / "Quoted in news" pill next to the
+//   source chip. profiles-full.js and stance-helpers.js (runtime-cached) paint
+//   it from a display-only type on the stated-positions card; a card the
+//   classifier is not sure about gets no pill. Scoring, locker acceptance and
+//   promotion are unchanged. If another branch lands first, take the next
+//   free number.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v644';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

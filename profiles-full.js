@@ -982,7 +982,8 @@
       // Optional second line of context — the "why" or scope behind the stance.
       var det = s.detail ? '<p style="font-size:0.74rem;color:#7e98bc;line-height:1.6;margin:0.35rem 0 0;">' + s.detail + '</p>' : '';
       var ev = s.evidence ? '<div style="font-size:0.7rem;color:#7596c0;line-height:1.5;margin-top:0.4rem;"><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:700;font-size:0.55rem;letter-spacing:0.08em;text-transform:uppercase;color:#4e72a0;">Record:</span> ' + s.evidence + '</div>' : '';
-      var src = s.source && s.source.url ? '<a href="' + s.source.url + '" target="_blank" rel="noopener" class="dd-source-chip" style="margin-top:0.45rem;" onclick="event.stopPropagation();">🔗 ' + s.source.label + '</a>' : '';
+      var src = s.source && s.source.url ? '<a href="' + s.source.url + '" target="_blank" rel="noopener" class="dd-source-chip" onclick="event.stopPropagation();">🔗 ' + s.source.label + '</a>' : '';
+      var evTypePill = (typeof window._pdxEvidenceTypePill === 'function') ? window._pdxEvidenceTypePill(s) : '';
       // If the visitor selected the matching Alignment Tool position, tag the card
       // with their own view + a colored match indicator — the at-a-glance linkage.
       var youPill = '';
@@ -1013,7 +1014,7 @@
         '<p style="font-size:0.78rem;color:#9fb4d4;line-height:1.6;margin:0;">' + s.text + '</p>' +
         det +
         ev +
-        (src ? '<div>' + src + '</div>' : '') +
+        ((src || evTypePill) ? '<div class="stance-ev-src">' + evTypePill + src + '</div>' : '') +
         ((typeof window._pdxStanceEvidenceLink === 'function') ? window._pdxStanceEvidenceLink(id, p, s) : '') +
         // Connect the dots: link this stated position out to the topic's ranked
         // view, its sourced Issue Spotlight, and any citizen-backed reform tied
