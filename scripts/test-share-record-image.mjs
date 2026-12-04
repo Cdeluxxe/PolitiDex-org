@@ -116,11 +116,12 @@ ok(famToken.mapped && famToken.color === "#FF6B4A", "lower_taxes resolves to the
 ok(full.ops.some((o) => o.op === "pill" && String(o.line).toUpperCase() === "#FF6B4A"), "family topic chip stroke uses the family colour");
 ok(full.ops.some((o) => o.op === "text" && o.t === "Extending the 2017 Tax Law" && String(o.color).toUpperCase() === "#FF6B4A"), "specific sub-topic is drawn in the family colour, not gray");
 ok(full.texts.includes("THEIR WORDS") && full.texts.includes("EVIDENCE") && full.texts.includes("VOTE RECORD") && full.texts.includes("VOTED YEA"), "card shows words, evidence and the backing vote");
-ok(full.texts.includes("WHAT IT DOES") && full.texts.some((t) => /^PERMANENT$/.test(t)) && full.texts.some((t) => /^TEMPORARY$/.test(t)), "What it does is split into Permanent and Temporary rows from the stance data");
+ok(full.texts.includes("WHAT IT DOES") && full.texts.some((t) => /^PERMANENT\b/.test(t)) && full.texts.some((t) => /^TEMPORARY\b/.test(t)), "What it does is split into Permanent and Temporary rows from the stance data");
+ok(full.texts.includes("Permanent: no end date") && full.texts.includes("Temporary part ends 2028") && full.ops.filter((o) => o.op === "arrow").length === 1, "one shared timeline marks both end points: no end date and ends 2028");
 ok(full.texts.some((t) => /2017 tax law/.test(t)) && !full.texts.some((t) => /TCJA/i.test(t)), "the card spells out the 2017 tax law and does not print TCJA");
 ok(full.texts.some((t) => /no end date/.test(t)) && full.texts.some((t) => /2025 → 2028/.test(t)), "each row has a time label: no end date vs 2025–2028");
 ok(full.texts.some((t) => /tip income/.test(t)) && full.texts.some((t) => /overtime pay/.test(t)), "the temporary row names the tips, overtime, car-loan and over-65 deductions");
-ok(full.ops.some((o) => o.op === "arrow") && full.ops.filter((o) => o.op === "pill" && o.h === 18).length >= 3, "a time scale draws an open-ended permanent bar (arrow) and a track plus a temporary bar");
+ok(full.ops.some((o) => o.op === "arrow") && full.ops.filter((o) => o.op === "pill" && o.h === 18).length >= 2, "a time scale draws an open-ended permanent bar (arrow) and a track plus a temporary bar");
 const barFills = [...new Set(full.ops.filter((o) => o.op === "pill" && o.h === 18 && o.line).map((o) => o.fill))];
 ok(barFills.length >= 2, "permanent and temporary bars use two distinguishable neutral tones");
 ok(barFills.every((c) => !/#4ade80|#f87171|#22c55e|#ef4444|#16a34a|#dc2626/i.test(String(c))), "timeline tones are not green or red");

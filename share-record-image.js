@@ -610,59 +610,69 @@
         if (paint) text('WHAT IT DOES', x, y + 22, '700 22px ' + COND, META_K, 'left', 2.6);
         y += 44;
         if (wid.parts && wid.parts.length) {
+          // ONE shared timeline: a single year axis, every part drawn on the same
+          // track. Open parts run on with an arrow; parts that end get a stop cap
+          // and an end label. Two neutral slates, never green or red.
           var scale = whatItDoesScale(wid.parts);
-          var BAR_H = 18;
-          var arrowZone = scale && scale.open ? Math.round(iw * 0.24) : 0;
-          // Two neutral slates: lighter for an open-ended (permanent) bar, darker
-          // with a stop cap for a bar that ends. Never green or red.
-          var TONE_OPEN = { fill: 'rgba(186, 204, 226, 0.78)', line: 'rgba(210, 222, 238, 0.95)', cap: null };
-          var TONE_END  = { fill: 'rgba(96, 118, 148, 0.92)', line: 'rgba(150, 170, 196, 0.95)', cap: '#c5d4e8' };
-          var trackFill = 'rgba(159,180,212,0.14)';
-          function xAt(year) {
-            var usable = iw - arrowZone;
-            return x + (year - scale.from) / (scale.to - scale.from) * usable;
-          }
+          var TONES = [
+            { fill: 'rgba(186, 204, 226, 0.85)', line: 'rgba(210, 222, 238, 0.95)', key: '#bacce2' },
+            { fill: 'rgba(96, 118, 148, 0.95)', line: 'rgba(150, 170, 196, 0.95)', key: '#607694' }
+          ];
+          var BAR_H = 18, LANE = 26;
           if (scale) {
+            var arrowZone = scale.open ? Math.round(iw * 0.18) : 0;
+            var xAt = function (year) { return x + (year - scale.from) / (scale.to - scale.from) * (iw - arrowZone); };
             if (paint) {
-              var yr, step = (scale.to - scale.from > 8) ? 2 : 1;
-              for (yr = scale.from; yr <= scale.to; yr += step) {
-                var tx = xAt(yr);
-                var al = yr === scale.from ? 'left' : 'center';
-                text(String(yr), tx, y + 26, '700 26px ' + COND, INK2, al, 0.8);
+              var yr;
+              for (yr = scale.from; yr <= scale.to; yr++) {
+                text(String(yr), xAt(yr), y + 26, '700 26px ' + COND, INK2, yr === scale.from ? 'left' : 'center', 0.8);
               }
+              if (scale.open) text(String(scale.to) + '+', x + iw, y + 26, '700 26px ' + COND, INK2, 'right', 0.8);
             }
-            y += 42;
-          }
-          wid.parts.forEach(function (p) {
-            if (paint && p.label) text(p.label.toUpperCase(), x, y + 22, '700 26px ' + COND, INK2, 'left', 1.8);
-            y += 30;
-            if (scale && p.start) {
-              var tone = p.open ? TONE_OPEN : TONE_END;
-              var x0 = xAt(p.start);
-              var x1 = p.end ? xAt(p.end) : (x + iw - 16);
-              if (x1 < x0 + 24) x1 = x0 + 24;
+            y += 40;
+            var timed = wid.parts.filter(function (q) { return q.start; });
+            var trackH = timed.length * LANE + 8;
+            if (paint) ops.push({ op: 'pill', x: x, y: y, w: iw, h: trackH, fill: 'rgba(159,180,212,0.10)', r: 12 });
+            var ends = [];
+            timed.forEach(function (q, i) {
+              var tone = TONES[Math.min(i, 1)];
+              var by = y + 4 + i * LANE + (LANE - BAR_H) / 2;
+              var x0 = xAt(q.start), x1 = q.end ? xAt(q.end) : (x + iw - 18);
               if (paint) {
-                ops.push({ op: 'pill', x: x, y: y, w: iw, h: BAR_H, fill: trackFill, r: BAR_H / 2 });
-                ops.push({ op: 'pill', x: x0, y: y, w: x1 - x0, h: BAR_H, fill: tone.fill, line: tone.line, lw: 2, r: BAR_H / 2 });
-                if (p.open) ops.push({ op: 'arrow', x: x1, y: y + BAR_H / 2, w: 14, h: BAR_H, fill: tone.fill });
-                if (tone.cap) {
-                  // A visible stop at the end year, so the bar does not look like it continues.
-                  ops.push({ op: 'rect', x: x1 - 5, y: y - 4, w: 5, h: BAR_H + 8, fill: tone.cap });
-                }
+                ops.push({ op: 'pill', x: x0, y: by, w: Math.max(24, x1 - x0), h: BAR_H, fill: tone.fill, line: tone.line, lw: 2, r: BAR_H / 2 });
+                if (q.open) ops.push({ op: 'arrow', x: x1, y: by + BAR_H / 2, w: 16, h: BAR_H + 4, fill: tone.fill });
+                else ops.push({ op: 'rect', x: x1 - 3, y: y - 2, w: 6, h: trackH + 4, fill: '#c5d4e8' });
               }
-              y += BAR_H + 16;
-              if (p.span) {
-                if (paint) text(p.span, x1, y + 22, '600 24px ' + COND, INK2, 'right', 0.4);
-                y += 30;
+              ends.push({ q: q, x: x1, tone: tone });
+            });
+            y += trackH + 8;
+            // End-point labels under the track, one line each, at the mark.
+            ends.forEach(function (e) {
+              var lab = e.q.open ? (e.q.label ? e.q.label + ': no end date' : 'No end date')
+                : ((e.q.label ? e.q.label + ' part ends ' : 'Ends ') + e.q.end);
+              lab = lab.charAt(0).toUpperCase() + lab.slice(1);
+              if (paint) {
+                var lw = measure(lab, '700 24px ' + COND) + 0.4 * lab.length;
+                var lx = Math.min(Math.max(e.x, x + lw), x + iw);
+                ops.push({ op: 'dot', x: lx - lw - 16, y: y + 15, r: 7, fill: e.tone.key });
+                text(lab, lx, y + 23, '700 24px ' + COND, INK2, 'right', 0.4);
               }
-            } else if (p.span) {
-              if (paint) text(p.span, x, y + 22, '600 24px ' + COND, INK2, 'left', 0.4);
-              y += 30;
+              y += 32;
+            });
+            y += 10;
+          }
+          // Short descriptions, keyed to the marks by the same tone.
+          wid.parts.forEach(function (q, i) {
+            var tone = TONES[Math.min(i, 1)];
+            if (paint) {
+              ops.push({ op: 'dot', x: x + 8, y: y + 15, r: 8, fill: tone.key });
+              text((q.label || '').toUpperCase() + (q.span ? '  ·  ' + q.span : ''), x + 26, y + 24, '700 24px ' + COND, INK2, 'left', 1.2);
             }
-            var tl = wrap(measure, p.text, '500 26px ' + SANS, iw, 3);
+            y += 32;
+            var tl = wrap(measure, q.text, '500 26px ' + SANS, iw - 26, 3);
             if (tl.clipped) overflow = true;
-            if (paint) tl.lines.forEach(function (ln, i) { text(ln, x, y + 24 + i * 32, '500 26px ' + SANS, '#d5e2f4'); });
-            y += tl.lines.length * 32 + 18;
+            if (paint) tl.lines.forEach(function (ln, k) { text(ln, x + 26, y + 24 + k * 32, '500 26px ' + SANS, '#d5e2f4'); });
+            y += tl.lines.length * 32 + 16;
           });
         } else {
           var widLines = wrap(measure, wid.text, '500 28px ' + SANS, iw, 5);
