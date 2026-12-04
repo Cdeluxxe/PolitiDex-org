@@ -133,10 +133,19 @@
     </svg>`;
   }
 
+  // One rounded badge: small label + the figure. Text colour is chosen by the caller for contrast
+  // against its own tinted background on the navy card.
+  function wlChip(label, value, color, bg, border) {
+    return `<span role="listitem" style="display:inline-flex;align-items:baseline;gap:0.45rem;max-width:100%;background:${bg};border:1px solid ${border};border-radius:999px;padding:0.4rem 0.85rem;">` +
+      `<span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.64rem;letter-spacing:0.09em;text-transform:uppercase;color:${color};opacity:0.9;white-space:nowrap;">${label}</span>` +
+      `<span style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:0.02em;color:${color};line-height:1;white-space:nowrap;">${value}</span></span>`;
+  }
+
   function buildWealthCard(p, rank) {
     const s = getStatusInfo(p.pctChange, currentTab);
     const sign = p.pctChange >= 0 ? '+' : '';
     const dollarSign = p.dollarChange >= 0 ? '+' : '';
+    const arrow = p.dollarChange >= 0 ? '▲' : '▼';
     const icon = currentTab === 'integrity'
       ? (p.pctChange <= 0 ? '🟢' : p.pctChange <= 40 ? '🟢' : p.pctChange <= 80 ? '🟡' : '🟠')
       : (p.pctChange > 80 ? '🔴' : p.pctChange > 40 ? '🟠' : p.pctChange > 0 ? '🟡' : '🟢');
@@ -166,26 +175,14 @@
         </div>
       </div>
       <div class="px-4 py-3 sm:px-5 sm:py-4">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.75rem;">
-          <div style="background:rgba(10,15,30,0.5);border:1px solid rgba(255,255,255,0.06);border-radius:0.625rem;padding:0.6rem 0.75rem;">
-            <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:#7596c0;margin-bottom:0.2rem;">Before Office</div>
-            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.35rem;color:#9fb4d4;line-height:1;">${fmt$(p.before, p.unit)}</div>
-          </div>
-          <div style="background:rgba(10,15,30,0.5);border:1px solid rgba(255,255,255,0.06);border-radius:0.625rem;padding:0.6rem 0.75rem;">
-            <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:#7596c0;margin-bottom:0.2rem;">Current Net Worth</div>
-            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.35rem;color:white;line-height:1;">${fmt$(p.current, p.unit)}</div>
-          </div>
-        </div>
-        <div style="background:rgba(10,15,30,0.5);border:1px solid rgba(255,255,255,0.06);border-radius:0.625rem;padding:0.6rem 0.75rem;margin-bottom:0.75rem;display:flex;align-items:center;justify-content:space-between;">
-          <div>
-            <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:#7596c0;margin-bottom:0.2rem;">$ Change</div>
-            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:${s.color};line-height:1;">${dollarSign}${fmt$(Math.abs(p.dollarChange), p.unit)}</div>
-          </div>
-          <div style="height:28px;width:1px;background:rgba(255,255,255,0.08);"></div>
-          <div style="text-align:right;">
-            <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:#7596c0;margin-bottom:0.2rem;">% Change</div>
-            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:${s.color};line-height:1;">${sign}${Math.abs(p.pctChange).toFixed(1)}%</div>
-          </div>
+        <!-- The four figures as chips. Before / Current are neutral; $ and % Change carry the card's
+             own status colour (the same palette as the stripe and the status badge) plus an arrow, so the
+             direction never rests on colour alone. -->
+        <div role="list" aria-label="Net worth before office, now, and the change" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+          ${wlChip('Before Office', fmt$(p.before, p.unit), '#c9d8ee', 'rgba(159,180,212,0.12)', 'rgba(159,180,212,0.32)')}
+          ${wlChip('Current Net Worth', fmt$(p.current, p.unit), '#ffffff', 'rgba(96,165,250,0.16)', 'rgba(96,165,250,0.45)')}
+          ${wlChip('$ Change', arrow + ' ' + dollarSign + fmt$(Math.abs(p.dollarChange), p.unit), s.color, s.bg, s.border)}
+          ${wlChip('% Change', arrow + ' ' + sign + Math.abs(p.pctChange).toFixed(1) + '%', s.color, s.bg, s.border)}
         </div>
         <!-- Sparkline -->
         <div style="background:rgba(10,15,30,0.5);border:1px solid rgba(255,255,255,0.06);border-radius:0.625rem;padding:0.5rem 0.75rem;margin-bottom:0.75rem;display:flex;align-items:center;justify-content:space-between;">
