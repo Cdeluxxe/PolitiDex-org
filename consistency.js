@@ -21137,6 +21137,30 @@
         (more.length ? '<div class="pdxgap-qp-foot">' + more.join('') + '</div>' : '') +
       '</section><!--/pdxgap-qp-->';
   }
+  // STATE LEGISLATURE FLOOR VOTES, BY TOPIC — DISPLAY ONLY. A state legislator's
+  // Open States floor votes whose bill is filed under this issue key (generated
+  // file db/state-bill-topics.json) are listed in their own labelled block, built
+  // by voting-record.js. The block is appended to the sheet and nothing reads it
+  // back: it never enters _dosTally, a verdict, a chip, Direction Match, the
+  // Evidence Locker, a conflict or words-vs-actions line. '' until the votes are
+  // read; the open sheet is repainted once when they land.
+  function _gapStateVotesHtml(pid, issueKey) {
+    var SV = window.PDXStateVotes;
+    if (!SV || typeof SV.drawerHtml !== 'function') return '';
+    try {
+      return SV.drawerHtml(pid, issueKey, function () {
+        if (!_gapOpen || String(_gapOpen.pid) !== String(pid) || _gapOpen.key !== issueKey) return;
+        var sheet = _gapSheet, back = sheet && sheet.parentNode;
+        if (!sheet || (back && back.hidden)) return;
+        var gbx = sheet.querySelector('.pdxgap-body');
+        if (!gbx) return;
+        var now = '';
+        try { now = _gapViewHtml(pid, issueKey) || ''; } catch (e) { return; }
+        if (now) { gbx.innerHTML = now; gbx.__pdxgapHtml = now; }
+      }) || '';
+    } catch (e) { return ''; }
+  }
+
   function _gapViewHtml(pid, issueKey) {
     var off = officialIssue(pid, issueKey);
     var say = saydoIssue(pid, issueKey);
@@ -21528,6 +21552,8 @@
       // 🧾 QUICK PROOF, first thing under the section header: a few evidence
       // snippets and the latest vote lines, so most proof is on the first screen.
       _gapQuickProofHtml(pid, issueKey, _st, _lgT) +
+      // STATE FLOOR VOTES ON THIS TOPIC — display only (see _gapStateVotesHtml).
+      _gapStateVotesHtml(pid, issueKey) +
       // Not in Direction Match: once, never on each row. On a ledger sheet it is
       // the first thing inside How this is scored rather than a gray box between
       // the finding and the tally: a reader meets the votes first, and the note

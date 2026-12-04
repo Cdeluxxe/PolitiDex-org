@@ -2233,7 +2233,15 @@
   // Kept apart from everything above on purpose. These rows are not in _records,
   // not in the issue map, not in any verdict, pattern, score or Locker list, and
   // never reach a federal bill or roll-call page: this block fetches, prints and
-  // links out, nothing else. It is labelled as the state legislature on every row
+  // links out, nothing else.
+  //
+  // BY TOPIC (display only). A vote whose bill is filed under an issue key in
+  // db/state-bill-topics.json (generated, reviewed rules; most bills untagged)
+  // carries that key in `topics`. The block prints one chip per topic; a chip
+  // opens that issue's drawer, which lists the matching votes in its own
+  // "<State> Legislature floor votes" block (PDXStateVotes.drawerHtml). A topic
+  // names what the bill was about, never a side: nothing here scores, counts
+  // toward Direction Match, reaches the Locker or a conflict line. It is labelled as the state legislature on every row
   // and names its source, so it can never read as a vote in Congress.
   //
   // Self-gating like the Voting Record: the shell renders hidden, only for an
@@ -2285,7 +2293,33 @@
       '.pdx-sv-more:focus-visible,.pdx-sv-link:focus-visible{outline:2px solid #f5c842;outline-offset:2px;}',
       '.pdx-sv-more[disabled]{opacity:.6;cursor:default;}',
       '.pdx-sv-note{font-size:.7rem;color:#8ea4c6;margin:.45rem 0 0;line-height:1.4;}',
-      '.pdx-ba-item{display:block;-webkit-line-clamp:unset;overflow:visible;}'
+      '.pdx-ba-item{display:block;-webkit-line-clamp:unset;overflow:visible;}',
+      '.pdx-sv-topics{display:flex;flex-wrap:wrap;gap:.3rem;margin:0 0 .6rem;align-items:center;}',
+      '.pdx-sv-topics-h{font-size:.68rem;color:#8ea4c6;margin-right:.15rem;}',
+      '.pdx-sv-topic{font-size:.7rem;font-weight:700;line-height:1.2;padding:.28rem .55rem;min-height:1.9rem;border-radius:999px;border:1px solid rgba(159,180,212,.3);background:rgba(159,180,212,.08);color:#cbd9ec;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left;}',
+      '.pdx-sv-topic[data-ic="on"]{background:var(--pdx-ic-wash);border-color:color-mix(in srgb,var(--pdx-ic) 52%,transparent);color:var(--pdx-ic-ink);}',
+      '.pdx-sv-topics-more{display:contents;}',
+      '.pdx-sv-topics-more>summary{list-style:none;font-size:.7rem;font-weight:700;color:#9fdbff;cursor:pointer;padding:.28rem .5rem;min-height:1.9rem;display:inline-flex;align-items:center;border-radius:999px;border:1px dashed rgba(159,180,212,.35);}',
+      '.pdx-sv-topics-more>summary::-webkit-details-marker{display:none;}',
+      '.pdx-sv-topics-more[open]>summary{display:none;}',
+      '.pdx-sv-topic:focus-visible{outline:2px solid #f5c842;outline-offset:2px;}',
+      // A site-wide rule, section:not(#hero), sets padding-top/bottom: 3.5rem !important
+      // on every <section> (app.css / the page shell). The drawer block is a <div>
+      // so that rule never applies; these paddings are the ones that show.
+      '.pdx-sv.pdx-sv-dr[data-sv-drawer]{margin:.6rem 0 .9rem;padding:.6rem .65rem;}',
+      '.pdx-sv-dr{border:1px solid rgba(159,180,212,.22);border-radius:.6rem;background:rgba(255,255,255,.02);}',
+      '.pdx-sv-dr[data-ic="on"]{border-color:color-mix(in srgb,var(--pdx-ic) 45%,transparent);border-left:3px solid var(--pdx-ic);}',
+      '.pdx-sv-dr[data-ic="on"] .pdx-sv-dr-h{color:var(--pdx-ic-ink);}',
+      '.pdx-sv-dr-h{font-size:.82rem;font-weight:800;color:#dbe6f5;margin:0 0 .15rem;}',
+      '.pdx-sv-dr .pdx-sv-sub{margin:.1rem 0 .45rem;}',
+      '.pdx-sv-ot{margin:.3rem 0 0;}',
+      '.pdx-sv-ot>summary{list-style:none;display:inline-flex;align-items:center;gap:.3rem;min-height:1.75rem;font-family:inherit;font-size:.7rem;font-weight:700;line-height:1.2;color:#9fdbff;cursor:pointer;}',
+      '.pdx-sv-ot>summary::-webkit-details-marker{display:none;}',
+      '.pdx-sv-ot>summary::before{content:"\\25B8";font-size:.7rem;color:#8ea4c6;transition:transform .15s;}',
+      '.pdx-sv-ot[open]>summary::before{transform:rotate(90deg);}',
+      '.pdx-sv-ot>summary:focus-visible{outline:2px solid #f5c842;outline-offset:2px;border-radius:.25rem;}',
+      '.pdx-sv-ot-t{margin:.15rem 0 0;padding:.1rem 0 .1rem .6rem;border-left:2px solid rgba(159,180,212,.3);font-family:inherit;font-size:.74rem;font-weight:400;line-height:1.45;color:#b8c9e2;overflow-wrap:anywhere;}',
+      '.pdx-sv-kind{font-size:.62rem;font-weight:700;letter-spacing:.03em;color:#9fb4d4;border:1px dashed rgba(159,180,212,.4);border-radius:.25rem;padding:.08rem .35rem;white-space:nowrap;}'
     ].join('');
     var st = document.createElement('style');
     st.id = 'pdx-sv-styles';
@@ -2304,7 +2338,14 @@
   }
 
   /** One compact row. Exposed for tests as PDXStateVotes.rowHtml. */
-  function svRowHtml(it) {
+  /** The Legislature's own long title, word for word, folded under "Official title" (tap to read). Nothing when the source has none. */
+  function svLongTitleHtml(it) {
+    var lt = it && typeof it.longTitle === 'string' ? it.longTitle.trim() : '';
+    if (!lt || lt === String(it.title || '').trim()) return '';
+    return '<details class="pdx-sv-ot"><summary>Official title</summary><p class="pdx-sv-ot-t">' + esc(lt) + '</p></details>';
+  }
+
+  function svRowHtml(it, opts) {
     var v = it.vote === 'yes' || it.vote === 'no' ? it.vote : 'other';
     var chip = '<span class="pdx-sv-chip is-' + v + '" title="' + escAttr('Their vote: ' + (it.voteWord || v)) + '">' +
       esc(it.voteWord || (v === 'yes' ? 'Yes' : v === 'no' ? 'No' : 'Other')) + '</span>';
@@ -2320,12 +2361,14 @@
     if (res) meta.push(res);
     meta.push('<a class="pdx-sv-link" href="' + escAttr(svSafeUrl(it.sourceUrl)) + '" target="_blank" rel="noopener noreferrer"' +
       ' title="' + escAttr('Official record · ' + (it.sourceName || 'Open States')) + '">Official source ↗</a>');
+    var kind = opts && opts.kind ? '<span class="pdx-sv-kind">' + esc(svKindLabel(it)) + '</span>' : '';
     return '<li class="pdx-sv-row" data-vote="' + v + '" data-sv-key="' + escAttr(it.key || '') + '">' +
       '<div class="pdx-sv-top">' + chip +
-        (it.bill ? '<span class="pdx-sv-bill">' + esc(it.bill) + '</span>' : '') +
+        (it.bill ? '<span class="pdx-sv-bill">' + esc(it.bill) + '</span>' : '') + kind +
         (it.date ? '<span class="pdx-sv-date">' + esc(svDate(it.date)) + '</span>' : '') +
       '</div>' +
       (it.title ? '<div class="pdx-sv-title">' + esc(it.title) + '</div>' : '') +
+      svLongTitleHtml(it) +
       '<div class="pdx-sv-meta">' + meta.join('<span aria-hidden="true">·</span>') + '</div>' +
     '</li>';
   }
@@ -2333,7 +2376,7 @@
   /** The block body for a state of { items, shown, total, hiddenAsCurated, source, states, done }. */
   function svBodyHtml(s) {
     var shown = s.items.slice(0, s.shown);
-    var html = '<ul class="pdx-sv-list">' + shown.map(svRowHtml).join('') + '</ul>';
+    var html = '<ul class="pdx-sv-list">' + shown.map(function (it) { return svRowHtml(it); }).join('') + '</ul>';
     var more = s.shown < s.items.length || s.hasMore;
     if (more) {
       var left = Math.max(0, s.total - s.shown);
@@ -2355,7 +2398,109 @@
       '</div>' +
       '<p class="pdx-sv-sub">Recorded floor votes in the ' + esc(stName ? stName + ' Legislature' : 'state legislature') +
         ', newest first. These are state votes, not votes in Congress.</p>' +
-      '<p class="pdx-sv-src">Source: <b>' + esc(s.source || 'Open States') + '</b></p>';
+      '<p class="pdx-sv-src">Source: <b>' + esc(s.source || 'Open States') + '</b></p>' +
+      svTopicsHtml(s);
+  }
+
+  // "Wyoming Legislature floor vote" — what every row in a drawer says it is.
+  function svKindLabel(it) {
+    return (it && it.stateName ? it.stateName + ' Legislature' : 'State legislature') + ' floor vote';
+  }
+  function svIssueLabel(k) {
+    try { var m = window.ISSUE_MAP && window.ISSUE_MAP[k]; if (m && m.label) return String(m.label); } catch (e) {}
+    return '';
+  }
+  // The issue's own family colours, through the shared chip skin
+  // (PDXIssueColors.skin → ` data-ic="on" style="--pdx-ic…"`), the same token
+  // every other topic chip on the site prints. '' when the module is absent or
+  // the key is not a core child, so the chip falls back to the plain slate look.
+  function svIssueSkin(k) {
+    try {
+      var IC = window.PDXIssueColors;
+      if (IC && typeof IC.skin === 'function') { var sk = IC.skin(k); return sk && sk.on && sk.attr ? String(sk.attr) : ''; }
+    } catch (e) {}
+    return '';
+  }
+  var SV_TOPICS_FIRST = 6;
+  /** One chip per tagged topic, most votes first. Only keys with a label print. */
+  function svTopicsHtml(s) {
+    var t = s && s.topics, keys = [];
+    if (!t || typeof t !== 'object') return '';
+    for (var k in t) if (Object.prototype.hasOwnProperty.call(t, k) && t[k] > 0 && svIssueLabel(k)) keys.push(k);
+    if (!keys.length) return '';
+    keys.sort(function (a, b) { return (t[b] - t[a]) || (a < b ? -1 : 1); });
+    var chip = function (k) {
+        return '<button type="button" class="pdx-sv-topic" data-sv-topic="' + escAttr(k) + '"' + svIssueSkin(k) +
+          ' title="' + escAttr('Open the ' + svIssueLabel(k) + ' drawer — state floor votes on bills about this topic') + '">' +
+          esc(svIssueLabel(k)) + ' · ' + t[k] + '</button>';
+    };
+    // Six chips on the closed face; the rest one tap away, so a long list never
+    // pushes the votes themselves off a phone screen.
+    var first = keys.slice(0, SV_TOPICS_FIRST), rest = keys.slice(SV_TOPICS_FIRST);
+    return '<div class="pdx-sv-topics" data-sv-topics="1"><span class="pdx-sv-topics-h">By topic:</span>' +
+      first.map(chip).join('') +
+      (rest.length ? '<details class="pdx-sv-topics-more"><summary>+' + rest.length + ' more topic' + (rest.length === 1 ? '' : 's') + '</summary>' +
+        rest.map(chip).join('') + '</details>' : '') + '</div>';
+  }
+
+  // ── In the issue drawer ─────────────────────────────────────────────────────
+  // consistency.js asks PDXStateVotes.drawerHtml(pid, key, repaint) while it
+  // assembles a drawer. The answer is '' until this person's votes on this topic
+  // have been read once (GET ?view=state-votes&issue=<key>); repaint() is called
+  // when they land. Only for a state legislative seat, and only when at least
+  // one vote is filed under the key. Display only: the block is appended to the
+  // sheet and feeds nothing — no tally, chip, verdict, Locker or conflict.
+  var SV_DRAWER_MAX = 25;
+  var _svDr = {}, _svDrWait = {};
+  function svProfileOffice(pid) {
+    try {
+      var p = (window.PROFILES && window.PROFILES[pid]) || (window.CMP_DATA && window.CMP_DATA[pid]) || null;
+      return p ? String(p.office || p.title || '') : '';
+    } catch (e) { return ''; }
+  }
+  function svDrawerBlock(d) {
+    if (!d || !d.items || !d.items.length) return '';
+    var stName = d.states && d.states.length === 1 ? d.states[0].name : '';
+    var where = stName ? stName + ' Legislature' : 'State legislature';
+    var more = d.total > d.items.length
+      ? '<p class="pdx-sv-note">' + (d.total - d.items.length) + ' more in State legislature votes on the profile.</p>' : '';
+    return '<div class="pdx-sv pdx-sv-dr" data-pdxgap-sec="state-votes" data-sv-drawer="' + escAttr(d.issue || '') + '"' + svIssueSkin(d.issue) + ' aria-label="' + escAttr(where + ' floor votes') + '">' +
+      '<div class="pdx-sv-dr-h">🏛️ ' + esc(where) + ' floor votes · ' + d.total + '</div>' +
+      '<p class="pdx-sv-sub">State votes, not votes in Congress, on bills filed under this topic. Shown for the record only: ' +
+        'not scored, not in Direction Match, the Evidence Locker or any conflict line.</p>' +
+      '<ul class="pdx-sv-list">' + d.items.map(function (it) { return svRowHtml(it, { kind: true }); }).join('') + '</ul>' + more +
+      '<p class="pdx-sv-src">Source: <b>' + esc(d.source || 'Open States') + '</b></p>' +
+    '</div>';
+  }
+  function svDrawerHtml(pid, key, repaint) {
+    if (!pid || !key || !/^[a-z][a-z0-9_]{1,47}$/.test(String(key))) return '';
+    if (!svIsStateSeat(svProfileOffice(pid))) return '';
+    var ck = pid + '|' + key;
+    if (Object.prototype.hasOwnProperty.call(_svDr, ck)) return _svDr[ck];
+    if (typeof fetch !== 'function') return '';
+    if (_svDrWait[ck]) { if (typeof repaint === 'function') _svDrWait[ck].push(repaint); return ''; }
+    _svDrWait[ck] = typeof repaint === 'function' ? [repaint] : [];
+    var url = API_BASE + '/member/' + encodeURIComponent(pid) + '?view=state-votes&issue=' + encodeURIComponent(key) + '&pageSize=' + SV_DRAWER_MAX;
+    fetch(url, { headers: { accept: 'application/json' } })
+      .then(function (r) { return r && r.ok ? r.json() : null; }, function () { return null; })
+      .then(function (d) {
+        var waiting = _svDrWait[ck] || [];
+        delete _svDrWait[ck];
+        if (!d) return;   // a failed read is asked again next time the drawer opens
+        _svDr[ck] = d.issue === key ? svDrawerBlock(d) : '';
+        if (!_svDr[ck]) return;
+        for (var i = 0; i < waiting.length; i++) { try { waiting[i](); } catch (e) {} }
+      });
+    return '';
+  }
+
+  // A topic chip opens that issue's drawer for this person.
+  function svOpenTopic(pid, key) {
+    try {
+      var CS = window.PDXConsistency;
+      if (CS && typeof CS.openGap === 'function') return CS.openGap(pid, key, { origin: 'pdx-state-votes' });
+    } catch (e) {}
+    return false;
   }
 
   function svPaint() {
@@ -2396,6 +2541,7 @@
     _sv.capped = !!data.capped;
     _sv.source = data.source || _sv.source;
     _sv.states = data.states || _sv.states;
+    if (data.topics && typeof data.topics === 'object') _sv.topics = data.topics;
   }
 
   function svMore(btn) {
@@ -2461,7 +2607,7 @@
     el.setAttribute('data-sv-started', '1');
     svStopWatch();
     var token = ++_svToken;
-    _sv = { id: pid, items: [], shown: SV_STEP, page: 0, hasMore: false, total: 0, hiddenAsCurated: 0, capped: false, source: '', states: [] };
+    _sv = { id: pid, items: [], shown: SV_STEP, page: 0, hasMore: false, total: 0, hiddenAsCurated: 0, capped: false, source: '', states: [], topics: {} };
     svFetch(pid, 1).then(function (data) {
       if (token !== _svToken || !_sv) return;
       if (!data) {
@@ -2489,7 +2635,9 @@
         live.__svBound = true;
         live.addEventListener('click', function (ev) {
           var b = ev.target && ev.target.closest ? ev.target.closest('[data-sv-more]') : null;
-          if (b) { ev.preventDefault(); svMore(b); }
+          if (b) { ev.preventDefault(); svMore(b); return; }
+          var tp = ev.target && ev.target.closest ? ev.target.closest('[data-sv-topic]') : null;
+          if (tp && _sv) { ev.preventDefault(); svOpenTopic(_sv.id, tp.getAttribute('data-sv-topic')); }
         });
       }
     });
@@ -2500,6 +2648,10 @@
     rowHtml: svRowHtml,
     bodyHtml: svBodyHtml,
     headHtml: svHeadHtml,
+    topicsHtml: svTopicsHtml,
+    drawerHtml: svDrawerHtml,
+    drawerBlock: svDrawerBlock,
+    kindLabel: svKindLabel,
     STEP: SV_STEP
   };
 

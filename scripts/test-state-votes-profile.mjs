@@ -90,7 +90,9 @@ section("1. state read path");
   const p3 = await R.readStateVotes(depsFor(many), "a", { page: 3, pageSize: 10 });
   eq([p1.items.length, p1.hasMore, p1.items[0].bill], [10, true, "HB 22"], "page 1: 10 rows, more to come, newest first");
   eq([p3.items.length, p3.hasMore, p3.total], [3, false, 23], "last page: the remainder, no more");
-  eq(R.pageParams(new URL("https://x/?page=0&pageSize=999")), { page: 1, pageSize: 25 }, "page params are clamped");
+  eq(R.pageParams(new URL("https://x/?page=0&pageSize=999")), { page: 1, pageSize: 25, issue: null }, "page params are clamped");
+  eq(R.pageParams(new URL("https://x/?issue=Water")).issue, "water", "issue param is read lower-case");
+  eq(R.pageParams(new URL("https://x/?issue=%3Cscript%3E")).issue, null, "a malformed issue param is dropped");
 
   const failing = await R.readStateVotes({ ...depsFor([row({ rawRef: "boom" })]), loadCurated: async () => { throw new Error("vr down"); } }, "a", { page: 1, pageSize: 5 });
   eq([failing.total, failing.items[0].title, failing.items[0].bill], [1, null, "HB 1"], "an unreadable raw payload or curated record still shows the vote, identifier only");
@@ -130,12 +132,20 @@ section("2. isolation in source, both ways");
   const vadb = read("netlify/lib/vote-actions-db.ts");
   ok((vadb.match(/jurisdiction(\s*=\s*'us'|,\s*"us"\))/g) || []).length >= 8, "federal reads in vote-actions-db.ts still filter jurisdiction = 'us'");
   for (const f of ["netlify/lib/vote-actions-db.ts", "netlify/lib/vote-actions-publish.ts", "netlify/functions/vote-page.mts", "netlify/functions/vote-actions-bill.mts",
-    "netlify/functions/vote-actions-published.mts", "netlify/functions/vote-actions-cross-links.mts", "netlify/lib/vr-derive.ts", "word-action.js", "consistency.js"]) {
+    "netlify/functions/vote-actions-published.mts", "netlify/functions/vote-actions-cross-links.mts", "netlify/lib/vr-derive.ts", "word-action.js"]) {
     ok(!/state-votes-(read|db)|PDXStateVotes|view=state-votes/.test(read(f)), `${f} does not touch the state read path`);
   }
+  // consistency.js reaches state votes in exactly one place: the drawer's
+  // display-only block (_gapStateVotesHtml → PDXStateVotes.drawerHtml).
+  {
+    const cs = read("consistency.js");
+    ok(!/state-votes-(read|db)|view=state-votes/.test(cs), "consistency.js never reads the state endpoint itself");
+    ok((cs.match(/PDXStateVotes/g) || []).length === 1 && /var SV = window\.PDXStateVotes;/.test(cs), "consistency.js names PDXStateVotes once, in the drawer hook");
+  }
   const lib = read("netlify/lib/state-votes-read.ts");
-  ok(!/^import\s/m.test(lib), "the read module imports nothing (no scoring, stance, Locker or issue map)");
-  ok(!/\b(issueKey|issue_key|topicTags|topic_tags|stances?|scores?)\b/i.test(lib.replace(/\/\/.*$/gm, "")), "the read module emits no issue key, tag, stance or score");
+  const imports = lib.match(/^import\s.*$/gm) || [];
+  ok(imports.length === 1 && /from "\.\.\/\.\.\/db\/state-bill-topics\.json"/.test(imports[0]), "the read module imports only the static topic file (no scoring, stance, Locker or issue map)");
+  ok(!/\b(topicTags|topic_tags|stances?|scores?|locker|verdict|direction)\b/i.test(lib.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "")), "the read module emits no tag column, stance, score, Locker item or direction");
 }
 
 section("3. endpoint");

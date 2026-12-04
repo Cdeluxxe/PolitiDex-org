@@ -111,10 +111,13 @@ const data = {
   ],
   votes: { harshman_wy: { c: "H", s: "YN-" }, smith_wy: { c: "H", s: "--E" } },
 };
+data.billTitles = { "2025/SF0110": "AN ACT relating to governmental claims; including crossing guards." };
 const p1 = W.wyStateVotesPageFrom(data, "harshman_wy", { page: 1, pageSize: 10 });
 eq(p1.items.map((x) => x.key), ["WY-2026-50-H", "WY-2025-1372-H"], "newest first; a '-' (not printed for them) is not a row");
 const it = p1.items[1];
 eq([it.vote, it.voteWord, it.bill, it.chamberLabel, it.resultLabel, it.date], ["yes", "Yes", "SF 110", "Wyoming House", "Passed", "2025-02-25"], "fields");
+eq(it.longTitle, "AN ACT relating to governmental claims; including crossing guards.", "the official long title rides on the row, word for word");
+eq(p1.items[0].longTitle, null, "no long title on file → null");
 eq(it.tally, { yes: 58, no: 3, other: 1 }, "tally: excused + absent + conflict count as other");
 eq(it.sourceUrl, "https://wyoleg.gov/Legislation/2025/SF0110", "links the official bill page on wyoleg.gov");
 ok(it.sourceName === "Wyoming Legislature roll call" && /^Wyoming Legislature roll call · 3rd Reading$/.test(it.motion), "every row is labelled a Wyoming Legislature roll call");
@@ -133,6 +136,8 @@ ok(!/\b(db|getStore|insert|update)\s*\(/.test(lib.replace(/\/\/.*$/gm, "")), "th
 const allowed = new Set([
   "netlify/lib/wy-legislature-votes.ts", "netlify/functions/voting-record.mts",
   "scripts/wy-legislature-votes-ingest.mjs", "scripts/test-wy-legislature-votes.mjs", "db/wy-legislature-votes.json",
+  // Topic tagging (display only): reads the bill and long titles to file each bill under a topic.
+  "scripts/gen-state-bill-topics.mjs", "scripts/test-state-vote-topics.mjs",
 ]);
 const hits = [];
 const walk = (d) => {
