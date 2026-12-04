@@ -1,0 +1,11 @@
+# PolitiDex AI preferences
+#
+# PolitiDex is free for people to read, share and quote with attribution.
+# Commercial use of this site to train or fine-tune AI or machine-learning
+# models is not allowed without written permission. See /terms.
+#
+# robots.txt is the main machine-readable signal. This file restates the
+# training opt-out for tools that look for /ai.txt.
+
+User-Agent: *
+Disallow: /

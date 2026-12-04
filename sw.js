@@ -12883,7 +12883,14 @@
 //   support_meaning, and only on topics the stance engine gives a side to.
 //   bill.html, issue-file.js/.css and bill-search-index.js change again here.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v642';
+// v643 - TERMS, PRIVACY, AND THE FOOTER LINKS. The precached '/' (index.html)
+//   footer Share column now points Terms of Use at /terms and Privacy at
+//   /privacy, instead of dead hashes. The legal pages themselves are not
+//   precached; they arrive fresh. The precache list, the runtime rules and the
+//   fingerprinting are unchanged. If another branch lands first, take the next
+//   free number.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v643';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

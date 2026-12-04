@@ -38100,6 +38100,28 @@
   to = "/about.html"
   status = 200
 
+# /terms and /privacy — plain-language legal pages, same shape as /about: an
+# exact path and its trailing-slash form, both 200 rewrites to the document.
+[[redirects]]
+  from = "/terms"
+  to = "/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms/"
+  to = "/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy/"
+  to = "/privacy.html"
+  status = 200
+
 # /reps and /tracker — WHO REPRESENTS ME AND THE PROMISE TRACKER, the last two
 # tools the front page held closed in its own document because their scripts
 # ran only there. Each is its own document now, with its own scripts: reps.html
@@ -38511,6 +38533,9 @@
   for = "/*"
   [headers.values]
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    # Courtesy AI opt-out used by some crawlers. It does not replace robots.txt,
+    # and it is not a noindex: ordinary search engines may still index the site.
+    X-Robots-Tag = "noai, noimageai"
 
 # The raw-ingest cron's read-only opposing-evidence check (netlify/lib/stance-check.mjs)
 # reads the committed curated stance cards, so the stance data files ship with it.
