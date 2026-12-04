@@ -307,7 +307,8 @@
       if (starts[j] > to) to = starts[j];
     }
     for (j = 0; j < ends.length; j++) if (ends[j] > to) to = ends[j];
-    if (open) to = Math.max(to, from + 3);
+    // An open-ended part runs well past the last end year, so an early stop reads as early.
+    if (open) to = Math.max(to + 8, from + 11);
     if (to <= from) to = from + 3;
     return { from: from, to: to, open: open };
   }
@@ -624,9 +625,16 @@
             var xAt = function (year) { return x + (year - scale.from) / (scale.to - scale.from) * (iw - arrowZone); };
             if (paint) {
               var yr;
-              for (yr = scale.from; yr <= scale.to; yr++) {
-                text(String(yr), xAt(yr), y + 26, '700 26px ' + COND, INK2, yr === scale.from ? 'left' : 'center', 0.8);
+              // Ticks: the start, every end year, then even years, skipping any that would crowd a kept tick.
+              var ticks = [scale.from];
+              wid.parts.forEach(function (q) { if (q.end && ticks.indexOf(q.end) < 0) ticks.push(q.end); });
+              for (yr = scale.from + 1; yr <= scale.to; yr++) {
+                if (yr % 2 || yr === scale.to && scale.open) continue;
+                if (ticks.every(function (t) { return Math.abs(t - yr) > 1; })) ticks.push(yr);
               }
+              ticks.forEach(function (t) {
+                text(String(t), xAt(t), y + 26, '700 26px ' + COND, INK2, t === scale.from ? 'left' : 'center', 0.8);
+              });
               if (scale.open) text(String(scale.to) + '+', x + iw, y + 26, '700 26px ' + COND, INK2, 'right', 0.8);
             }
             y += 40;
@@ -653,9 +661,16 @@
               lab = lab.charAt(0).toUpperCase() + lab.slice(1);
               if (paint) {
                 var lw = measure(lab, '700 24px ' + COND) + 0.4 * lab.length;
-                var lx = Math.min(Math.max(e.x, x + lw), x + iw);
-                ops.push({ op: 'dot', x: lx - lw - 16, y: y + 15, r: 7, fill: e.tone.key });
-                text(lab, lx, y + 23, '700 24px ' + COND, INK2, 'right', 0.4);
+                if (e.x - lw - 26 < x) {
+                  // Too close to the left edge to end at the mark: start just after the dot instead.
+                  var sx = Math.max(x, e.x - 26);
+                  ops.push({ op: 'dot', x: sx + 8, y: y + 15, r: 7, fill: e.tone.key });
+                  text(lab, sx + 24, y + 23, '700 24px ' + COND, INK2, 'left', 0.4);
+                } else {
+                  var lx = Math.min(e.x, x + iw);
+                  ops.push({ op: 'dot', x: lx - lw - 16, y: y + 15, r: 7, fill: e.tone.key });
+                  text(lab, lx, y + 23, '700 24px ' + COND, INK2, 'right', 0.4);
+                }
               }
               y += 32;
             });
