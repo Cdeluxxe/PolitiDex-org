@@ -20566,3 +20566,37 @@ button, [role="button"], a, .btn, summary, label[for] { touch-action: manipulati
 
 /* Issue chips: no long-press selection / search overlay on a phone. */
 button[data-issue], a[data-issue], [data-issue].chip, .issue-chip { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* ── Money direction (gain green / loss red) ────────────────────────────────
+   Shared convention for a dollar or percent CHANGE — up or down. Not the
+   money-lane gold (wayfinding), not stance yes/no, and not accountability
+   stripes or badges where red means concern. Ink is for contrast on this
+   site's dark navy; [data-pdx-delta-on="light"] darkens the ink for a light
+   surface. wealth-lane.js also injects the same tokens if this sheet is not
+   on the page (/money loads money-lane.css instead). */
+:root {
+  --pdx-delta-gain: #3ee08a;
+  --pdx-delta-gain-bg: rgba(16, 185, 129, 0.16);
+  --pdx-delta-gain-line: rgba(52, 211, 153, 0.55);
+  --pdx-delta-loss: #ff8080;
+  --pdx-delta-loss-bg: rgba(239, 68, 68, 0.16);
+  --pdx-delta-loss-line: rgba(248, 113, 113, 0.55);
+}
+.pdx-delta-gain {
+  color: var(--pdx-delta-gain);
+  background: var(--pdx-delta-gain-bg);
+  border-color: var(--pdx-delta-gain-line);
+}
+.pdx-delta-loss {
+  color: var(--pdx-delta-loss);
+  background: var(--pdx-delta-loss-bg);
+  border-color: var(--pdx-delta-loss-line);
+}
+[data-pdx-delta-on="light"] {
+  --pdx-delta-gain: #0f7a45;
+  --pdx-delta-gain-bg: rgba(16, 185, 129, 0.14);
+  --pdx-delta-gain-line: rgba(15, 122, 69, 0.45);
+  --pdx-delta-loss: #b42318;
+  --pdx-delta-loss-bg: rgba(180, 35, 24, 0.1);
+  --pdx-delta-loss-line: rgba(180, 35, 24, 0.4);
+}

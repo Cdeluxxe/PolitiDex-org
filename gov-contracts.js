@@ -325,50 +325,63 @@
   function injectCss() {
     if (document.getElementById('gcx-css')) return;
     var css =
-      '.gcx-overlay{position:fixed;inset:0;z-index:9600;display:flex;flex-direction:column;background:rgba(6,10,20,.94);' +
+      '.gcx-overlay{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;z-index:9600;background:rgba(6,10,20,.96);' +
+        'overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;' +
         'backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}' +
       '.gcx-overlay[hidden]{display:none;}' +
-      '.gcx-shell{max-width:70rem;width:100%;margin:0 auto;display:flex;flex-direction:column;height:100%;padding:0 1rem;}' +
-      '.gcx-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.1rem 0 .5rem;}' +
+      '.gcx-shell{max-width:70rem;width:100%;margin:0 auto;padding:0 1rem 2.5rem;box-sizing:border-box;}' +
+      '.gcx-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;' +
+        'padding:.7rem 0 .6rem;background:rgba(6,10,20,.96);}' +
+      '.gcx-top{padding:.2rem 0 .7rem;}' +
       '.gcx-eyebrow{font:700 .68rem/1 "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7fb4ff;}' +
-      '.gcx-title{font:800 clamp(1.5rem,4vw,2.3rem)/1 "Bebas Neue","Barlow Condensed",sans-serif;letter-spacing:.03em;color:#fff;margin:.25rem 0 .2rem;}' +
-      '.gcx-sub{font:500 .85rem/1.5 "Barlow",sans-serif;color:#9fb4d4;max-width:46rem;}' +
-      '.gcx-close{flex-shrink:0;background:rgba(159,180,212,.1);border:1px solid rgba(159,180,212,.28);color:#dbe6f7;' +
+      '.gcx-title{font:800 clamp(2.5rem,11.5vw,4rem)/.95 "Bebas Neue","Barlow Condensed",sans-serif;letter-spacing:.03em;color:#fff;margin:0;}' +
+      '.gcx-sub{font:500 .85rem/1.5 "Barlow",sans-serif;color:#9fb4d4;max-width:46rem;margin:0 0 .6rem;}' +
+      '.gcx-about{margin-top:1.4rem;padding-top:1rem;border-top:1px solid rgba(159,180,212,.14);}' +
+      '.gcx-about-h{font:700 .68rem/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7fb4ff;margin-bottom:.55rem;}' +
+      '.gcx-close{flex-shrink:0;min-width:2.75rem;min-height:2.75rem;background:rgba(159,180,212,.1);border:1px solid rgba(159,180,212,.28);color:#dbe6f7;' +
         'border-radius:.6rem;cursor:pointer;font-size:1.2rem;line-height:1;padding:.5rem .7rem;}' +
       '.gcx-close:hover{background:rgba(159,180,212,.2);color:#fff;}' +
       '.gcx-note{font:500 .72rem/1.5 "Barlow",sans-serif;color:#8aa0c4;background:rgba(96,165,250,.06);' +
         'border:1px solid rgba(96,165,250,.18);border-radius:.6rem;padding:.55rem .75rem;margin:.2rem 0 .7rem;}' +
-      '.gcx-controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding-bottom:.6rem;}' +
-      '.gcx-search{flex:1;min-width:12rem;display:flex;align-items:center;gap:.5rem;background:rgba(10,15,30,.7);' +
+      '.gcx-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;align-items:center;padding-bottom:.6rem;}' +
+      '.gcx-search{grid-column:1/-1;min-width:0;display:flex;align-items:center;gap:.5rem;background:rgba(10,15,30,.7);' +
         'border:1px solid rgba(159,180,212,.28);border-radius:.7rem;padding:.55rem .8rem;}' +
       '.gcx-search:focus-within{border-color:rgba(96,165,250,.55);}' +
       '.gcx-search input{flex:1;background:transparent;border:0;outline:0;color:#e6eefc;font:500 .92rem/1.2 "Barlow",sans-serif;min-width:0;}' +
       '.gcx-search input::placeholder{color:#6d84a8;}' +
       '.gcx-sel{background:rgba(10,15,30,.7);color:#e6eefc;border:1px solid rgba(159,180,212,.24);border-radius:.55rem;' +
-        'padding:.5rem .55rem;font:500 .8rem/1 "Barlow",sans-serif;max-width:100%;}' +
+        'padding:.55rem .55rem;min-height:2.6rem;width:100%;box-sizing:border-box;font:500 .88rem/1 "Barlow",sans-serif;max-width:100%;text-overflow:ellipsis;}' +
       '.gcx-reset{cursor:pointer;font:700 .7rem/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;' +
-        'color:#9ec8ff;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.32);border-radius:999px;padding:.5rem .8rem;}' +
+        'color:#9ec8ff;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.32);border-radius:999px;padding:.55rem .9rem;min-height:2.2rem;flex-shrink:0;}' +
       '.gcx-reset:hover{background:rgba(96,165,250,.2);}' +
-      '.gcx-count{font:700 .68rem/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7d97bd;padding:.1rem 0 .6rem;}' +
-      '.gcx-list{flex:1;overflow-y:auto;display:grid;gap:.7rem;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));' +
-        'align-content:start;padding-bottom:1.4rem;}' +
+      '.gcx-active{display:flex;flex-wrap:wrap;gap:.4rem;padding-bottom:.6rem;}' +
+      '.gcx-active:empty{display:none;}' +
+      '.gcx-chip{cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;min-height:2rem;font:700 .74rem/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;' +
+        'text-transform:uppercase;color:#dbe9ff;background:rgba(96,165,250,.16);border:1px solid rgba(96,165,250,.45);border-radius:999px;padding:.3rem .7rem;}' +
+      '.gcx-chip:hover{background:rgba(96,165,250,.28);}' +
+      '.gcx-resultbar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.2rem 0 .7rem;}' +
+      '.gcx-count{font:700 .8rem/1.3 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#a9c1e6;}' +
+      '.gcx-list{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));' +
+        'align-content:start;}' +
       '.gcx-card{display:flex;flex-direction:column;gap:.4rem;background:linear-gradient(160deg,rgba(18,28,48,.9),rgba(11,18,33,.94));' +
         'border:1px solid rgba(159,180,212,.14);border-left:3px solid var(--gcx-accent,#7fb4ff);border-radius:.8rem;padding:.85rem .9rem;}' +
-      '.gcx-card-top{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;}' +
-      '.gcx-recipient{font:700 1rem/1.2 "Barlow Condensed",sans-serif;color:#fff;}' +
-      '.gcx-amount{font:800 1.05rem/1 "Bebas Neue","Barlow Condensed",sans-serif;letter-spacing:.02em;color:#9ff0bd;white-space:nowrap;}' +
+      '.gcx-card-top{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;}' +
+      '.gcx-recipient{font:700 1.15rem/1.2 "Barlow Condensed",sans-serif;color:#fff;}' +
+      '.gcx-amount{font:800 1.35rem/1 "Bebas Neue","Barlow Condensed",sans-serif;letter-spacing:.02em;color:#9ff0bd;white-space:nowrap;}' +
       '.gcx-meta{display:flex;flex-wrap:wrap;gap:.3rem;}' +
-      '.gcx-pill{font:700 .58rem/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;' +
-        'border-radius:999px;padding:.22rem .5rem;color:#bcd0f0;background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.28);}' +
+      '.gcx-pill{font:700 .68rem/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;' +
+        'border-radius:999px;padding:.3rem .6rem;color:#bcd0f0;background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.28);}' +
       '.gcx-pill.cat{color:#0a0f1e;}' +
-      '.gcx-desc{font:500 .8rem/1.45 "Barlow",sans-serif;color:#a9bdd9;}' +
-      '.gcx-basis{font:500 .64rem/1.3 "Barlow Condensed",sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#6d84a8;}' +
+      '.gcx-desc{font:500 .88rem/1.5 "Barlow",sans-serif;color:#a9bdd9;}' +
+      '.gcx-basis{font:500 .7rem/1.3 "Barlow Condensed",sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#8aa0c4;}' +
       '.gcx-links{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.15rem;padding-top:.35rem;border-top:1px solid rgba(159,180,212,.1);}' +
-      '.gcx-link{cursor:pointer;font:700 .64rem/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;' +
-        'color:#9ec8ff;background:none;border:1px solid rgba(96,165,250,.3);border-radius:999px;padding:.28rem .55rem;text-decoration:none;display:inline-block;}' +
+      '.gcx-link{cursor:pointer;font:700 .72rem/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;' +
+        'color:#9ec8ff;background:none;border:1px solid rgba(96,165,250,.3);border-radius:999px;padding:.4rem .7rem;text-decoration:none;display:inline-block;}' +
       '.gcx-link:hover{background:rgba(96,165,250,.16);}' +
       '.gcx-empty{grid-column:1/-1;text-align:center;color:#8aa0c4;font:500 .9rem/1.5 "Barlow",sans-serif;padding:2rem 1rem;}' +
-      '@media (max-width:640px){.gcx-list{grid-template-columns:1fr;}.gcx-search{min-width:100%;}}';
+      '.gcx-empty .gcx-reset{margin-top:.7rem;}' +
+      '@media (min-width:641px){.gcx-controls{grid-template-columns:repeat(3,minmax(0,1fr));}}' +
+      '@media (max-width:640px){.gcx-list{grid-template-columns:1fr;}}';
     var st = document.createElement('style');
     st.id = 'gcx-css';
     st.textContent = css;
@@ -451,18 +464,54 @@
     var rows = sorted(CONTRACTS.filter(passes));
     var list = _wrap.querySelector('#gcx-list');
     var count = _wrap.querySelector('#gcx-count');
+    var filtered = activeFilters().length > 0;
     list.innerHTML = rows.length
       ? rows.map(cardHtml).join('')
-      : '<div class="gcx-empty">No contracts match these filters. Try clearing them.</div>';
+      : (CONTRACTS.length
+        ? '<div class="gcx-empty">No tracked contracts match these filters.' +
+          (filtered ? '<br><button type="button" class="gcx-reset" data-gcx-clear="1">Clear filters</button>' : '') + '</div>'
+        : '<div class="gcx-empty">No contract records are loaded right now, so there is nothing to list. Nothing is being estimated or filled in.</div>');
     if (count) {
       var total = rows.reduce(function (s, c) { return s + (c.amount || 0); }, 0);
-      count.textContent = 'Showing ' + rows.length + ' of ' + CONTRACTS.length + ' tracked contracts · ' + money(total) + ' combined (approx.)';
+      count.textContent = rows.length
+        ? (filtered ? rows.length + ' of ' + CONTRACTS.length + ' contracts' : rows.length + ' contract' + (rows.length === 1 ? '' : 's')) + ' · ' + money(total) + ' combined (approx.)'
+        : '0 of ' + CONTRACTS.length + ' contracts';
+    }
+    var act = _wrap.querySelector('#gcx-active');
+    if (act) {
+      act.innerHTML = activeFilters().map(function (f) {
+        return '<button type="button" class="gcx-chip" data-gcx-drop="' + f.key + '" aria-label="Remove filter ' + esc(f.label) + '">' + esc(f.label) + ' <span aria-hidden="true">✕</span></button>';
+      }).join('');
+      act.querySelectorAll('[data-gcx-drop]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          _state[b.getAttribute('data-gcx-drop')] = '';
+          syncControls(); apply();
+        });
+      });
     }
     wireCards();
   }
 
+  function resetFilters() {
+    _state = { q: '', agency: '', recipient: '', stateAbbr: '', category: '', issue: '', sort: _state.sort };
+    syncControls(); apply();
+  }
+
+  // The filters currently narrowing the list, as removable chips.
+  function activeFilters() {
+    var out = [];
+    if (_state.q) out.push({ key: 'q', label: '“' + _state.q + '”' });
+    if (_state.category) out.push({ key: 'category', label: catMeta(_state.category).label });
+    if (_state.agency) out.push({ key: 'agency', label: _state.agency });
+    if (_state.recipient) out.push({ key: 'recipient', label: _state.recipient });
+    if (_state.stateAbbr) out.push({ key: 'stateAbbr', label: stateLabel(_state.stateAbbr) });
+    if (_state.issue) out.push({ key: 'issue', label: issueLabel(_state.issue) });
+    return out;
+  }
+
   function wireCards() {
     if (!_wrap) return;
+    _wrap.querySelectorAll('[data-gcx-clear]').forEach(function (b) { b.addEventListener('click', resetFilters); });
     _wrap.querySelectorAll('[data-gcx-spotlight]').forEach(function (b) {
       b.addEventListener('click', function () {
         var slug = b.getAttribute('data-gcx-spotlight');
@@ -473,13 +522,13 @@
     _wrap.querySelectorAll('[data-gcx-state]').forEach(function (b) {
       b.addEventListener('click', function () {
         _state.stateAbbr = b.getAttribute('data-gcx-state') || '';
-        syncControls(); apply();
+        syncControls(); apply(); _wrap.scrollTop = 0;
       });
     });
     _wrap.querySelectorAll('[data-gcx-issue]').forEach(function (b) {
       b.addEventListener('click', function () {
         _state.issue = b.getAttribute('data-gcx-issue') || '';
-        syncControls(); apply();
+        syncControls(); apply(); _wrap.scrollTop = 0;
       });
     });
   }
@@ -504,12 +553,11 @@
     _wrap.setAttribute('aria-label', 'Federal Spending Tracker');
     _wrap.innerHTML =
       '<div class="gcx-shell">' +
-        '<div class="gcx-top"><div>' +
+        '<div class="gcx-bar">' +
           '<div class="gcx-eyebrow">💰 Federal Spending Tracker</div>' +
-          '<div class="gcx-title">Government Contracts</div>' +
-          '<div class="gcx-sub">Where a large share of federal money goes — searchable and filterable by agency, company, state and issue. Every entry links to its public source.</div>' +
-        '</div><button type="button" class="gcx-close" aria-label="Close">✕</button></div>' +
-        '<div class="gcx-note">Figures are rounded and approximate, drawn from public records (USAspending.gov, GAO, agency releases) — follow each source link for the authoritative, current amount. A contract’s state shows where the work or company is based; it is geographic context only and does not imply that any official steered or benefited from the award.</div>' +
+          '<button type="button" class="gcx-close" aria-label="Close">✕</button>' +
+        '</div>' +
+        '<div class="gcx-top"><h2 class="gcx-title">Government Contracts</h2></div>' +
         '<div class="gcx-controls">' +
           '<label class="gcx-search"><span aria-hidden="true">🔍</span><input id="gcx-q" type="search" placeholder="Search company, agency, state, keyword…" autocomplete="off"></label>' +
           selHtml('category', 'All categories', optionList(f.categories, function (k) { return catMeta(k).label; }), _state.category) +
@@ -522,10 +570,16 @@
             { value: 'amount_asc', label: 'Smallest first' },
             { value: 'recipient', label: 'Company A–Z' }
           ].map(function (o) { return o; }), _state.sort) +
-          '<button type="button" class="gcx-reset" id="gcx-reset">Reset</button>' +
         '</div>' +
-        '<div class="gcx-count" id="gcx-count"></div>' +
+        '<div class="gcx-active" id="gcx-active"></div>' +
+        '<div class="gcx-resultbar"><div class="gcx-count" id="gcx-count" role="status" aria-live="polite"></div>' +
+          '<button type="button" class="gcx-reset" id="gcx-reset">Reset</button></div>' +
         '<div class="gcx-list" id="gcx-list"></div>' +
+        '<div class="gcx-about">' +
+          '<div class="gcx-about-h">About these figures</div>' +
+          '<div class="gcx-sub">Where a large share of federal money goes — searchable and filterable by agency, company, state and issue. Every entry links to its public source.</div>' +
+          '<div class="gcx-note">Figures are rounded and approximate, drawn from public records (USAspending.gov, GAO, agency releases) — follow each source link for the authoritative, current amount. A contract’s state shows where the work or company is based; it is geographic context only and does not imply that any official steered or benefited from the award.</div>' +
+        '</div>' +
       '</div>';
     document.body.appendChild(_wrap);
 
@@ -566,8 +620,13 @@
     document.body.style.overflow = 'hidden';
     syncControls();
     apply();
+    _wrap.scrollTop = 0;
+    // On a phone, focusing the search box raises the keyboard over most of the screen
+    // before the reader has seen a single contract. Only auto-focus with a real pointer.
+    var coarse = false;
+    try { coarse = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches); } catch (e) {}
     var input = _wrap.querySelector('#gcx-q');
-    if (input && !filters.state) input.focus();
+    if (input && !coarse && !filters.state) input.focus();
   }
 
   function close() {

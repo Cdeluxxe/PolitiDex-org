@@ -297,10 +297,49 @@
     }
   }
 
+  // ── /money#wealth-leaderboard lands ON the leaderboard ────────────────────
+  // The two grids above it (and the leaderboard's own cards) are painted by deferred
+  // scripts after the browser has already done its one native jump to the fragment, so
+  // the page grows under the reader and the jump ends up far from the heading. This
+  // re-seats the heading at the top a few times while the page settles, and lets go the
+  // moment the reader touches, scrolls or types. "#wealth" is accepted as a short
+  // spelling of the same section and is rewritten to the real id.
+  var HOLD_ALIAS = { '#wealth': 'wealth-leaderboard', '#wealth-leaderboard': 'wealth-leaderboard' };
+
+  function holdHash() {
+    var id = '';
+    try { id = HOLD_ALIAS[String(location.hash || '').toLowerCase()] || ''; } catch (e) { id = ''; }
+    if (!id) return;
+    try {
+      if (location.hash.toLowerCase() !== '#' + id && history && fn(history.replaceState)) {
+        history.replaceState(null, '', location.pathname + (location.search || '') + '#' + id);
+      }
+    } catch (e) {}
+    var touched = false;
+    function stop() { touched = true; }
+    ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach(function (t) {
+      try { window.addEventListener(t, stop, { passive: true, once: true }); } catch (e) {}
+    });
+    function seat() {
+      if (touched) return;
+      var t = el(id);
+      if (!t || !fn(t.scrollIntoView)) return;
+      var top = 0;
+      try { top = t.getBoundingClientRect().top; } catch (e) { return; }
+      // scroll-margin-top (money-lane.css) is the offset; anything within a few px is seated.
+      var want = 0;
+      try { want = parseFloat(window.getComputedStyle(t).scrollMarginTop) || 0; } catch (e) {}
+      if (Math.abs(top - want) > 6) { try { t.scrollIntoView({ block: 'start', behavior: 'instant' }); } catch (e) {} }
+    }
+    [0, 300, 800, 1500, 2500, 4000, 6500].forEach(function (ms) { setTimeout(seat, ms); });
+    try { window.addEventListener('load', function () { setTimeout(seat, 0); }); } catch (e) {}
+  }
+
   var COV_TICKS = [0, 500, 1500, 3500, 6000];
 
   function boot() {
     clearOldHash();
+    holdHash();
     rehomeGrid();
     watch();
     for (var i = 0; i < COV_TICKS.length; i++) {
