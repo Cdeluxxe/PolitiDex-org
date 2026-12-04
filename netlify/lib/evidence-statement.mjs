@@ -95,6 +95,16 @@ const CLEAR = (p) => p === "support" || p === "oppose";
 const HAS_QUOTE = /[“”"]/;
 const FIRST_PERSON = /\b(?:I|I['’](?:m|ve|ll|d)|we|we['’](?:re|ve|ll)|my|our|us)\b/;
 const BOILERPLATE = /\b(?:sign up|subscribe|newsletter|donate|contribute|paid for by|privacy policy|terms of (?:use|service)|cookie|skip to (?:main )?content|all rights reserved|contact us|follow us|share (?:this|on)|click here|read more|learn more|get involved|volunteer|join (?:us|our team)|menu|search)\b/i;
+
+// Privacy-policy / site-terms sentences are page chrome at ANY length: "We take
+// reasonable measures to protect your personal information from unauthorized
+// access, disclosure, and use." is 16 words, past the short-boilerplate cut above,
+// and was promoted as a stance. Narrow on purpose: a politician's own line about
+// protecting people's data ("I will protect Americans' personal information") is
+// not site policy.
+export const SITE_POLICY = /\b(?:privacy (?:policy|notice|statement)|terms (?:of|and) (?:use|service|conditions)|cookie (?:policy|settings|consent|notice)|we use cookies|all rights reserved|(?:we|this (?:web)?site) (?:collects?|uses?|stores?|shares?|takes?|may (?:collect|share|use))\b[^.]{0,80}\b(?:personal information|your (?:information|data)|cookies|reasonable (?:measures|steps|precautions))|reasonable (?:measures|steps|precautions) to (?:protect|safeguard)|unauthorized access,? (?:or )?(?:disclosure|use))/i;
+/** Site chrome: short generic boilerplate, or a privacy-policy / terms sentence of any length. */
+const isChrome = (t) => (BOILERPLATE.test(t) && words(t) < 15) || SITE_POLICY.test(t);
 const OUTLET_VIA = /\b(?:reporter|outlet|news|article|press coverage|media)\b/i;
 // Reported speech: a line that says someone else relayed it.
 const REPORTED_SPEECH = /\b(?:according to|reportedly|(?:the|a|his|her|their)\s+(?:report|article|story|outlet|reporter|newspaper|paper|aide|aides|spokesperson|spokesman|spokeswoman|office)\s+(?:said|says|noted|reported|wrote|told)|(?:aides|officials|sources|staff(?:ers)?)\s+(?:said|say)|told (?:reporters|the press)|(?:was|were|has been) quoted as)\b/i;
@@ -142,7 +152,7 @@ export function ownWordsCheck(candidate, raw, { ownPage = true, attributedLine =
   if (typeof attributedLine === "function") {
     const tied = voiced.filter((s) => attributedLine(s.text));
     if (!tied.length) return { ok: false, code: "not_attributed", reason: "no supporting line is a quote attributed to them by name, or a vote or bill naming them" };
-    const solid = tied.filter((s) => !s.headline && words(s.text) >= 4 && !(BOILERPLATE.test(s.text) && words(s.text) < 15));
+    const solid = tied.filter((s) => !s.headline && words(s.text) >= 4 && !isChrome(s.text));
     if (!solid.length) return { ok: false, code: "no_own_words", reason: "no clear own words — the attributed line is only a heading or boilerplate" };
     return { ok: true, reason: `${solid.length} attributed line(s)` };
   }
@@ -155,7 +165,7 @@ export function ownWordsCheck(candidate, raw, { ownPage = true, attributedLine =
     const own = voiced.filter((s) => HAS_QUOTE.test(s.text) || FIRST_PERSON.test(s.text) || !thirdPersonAbout(s.text, raw));
     if (!own.length) return { ok: false, code: "third_party", reason: "third-party description of the politician's position (third-person, no quote) on a page that is not theirs" };
   }
-  const substantive = voiced.filter((s) => !s.headline && words(s.text) >= 4 && !(BOILERPLATE.test(s.text) && words(s.text) < 15));
+  const substantive = voiced.filter((s) => !s.headline && words(s.text) >= 4 && !isChrome(s.text));
   if (!substantive.length) {
     return { ok: false, code: "no_own_words", reason: voiced.every((s) => s.headline) ? "no clear own words — only the page headline states it" : "no clear own words — only generic page boilerplate" };
   }

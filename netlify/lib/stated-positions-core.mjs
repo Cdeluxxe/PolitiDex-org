@@ -58,8 +58,10 @@
 // database is reached only through the injected `db` adapter (dbAdapter below
 // builds the production one).
 
-import { toSpotlightEntry, reviewFor, regradeStatedPosition, collapseRestatedItems, ownEvidenceRows } from "./evidence-locker-core.mjs";
-import { readLockerDocs } from "./locker-read.mjs";
+import { toSpotlightEntry, reviewFor, regradeStatedPosition, collapseRestatedItems, ownEvidenceRows, lockerItemAccepted } from "./evidence-locker-core.mjs";
+import { readLockerDocs, mapLimit, LOCKER_READ_CONCURRENCY } from "./locker-read.mjs";
+import { itemOwnership } from "./page-ownership.mjs";
+import { SITE_POLICY } from "./evidence-statement.mjs";
 import { LOCKED_GROUND_TRUTH_INDEX, contradictsLockedLabel, lockedLabelFor } from "./locked-ground-truth.mjs";
 
 export const PROMOTE_WEAK_N = 3;
@@ -427,14 +429,71 @@ export function toCard(row, labels = {}) {
   };
 }
 
+// ── A card is served only while accepted evidence stands behind it ──────────
+// A stance row rests on Locker items (row.evidence = their keys). It may be
+// served only while at least ONE of those items is accepted evidence
+// (lockerItemAccepted: their own page or an attributed quote, not privacy-policy
+// text, not hidden by review). Promotion already builds rows from accepted items
+// only (lockerEntriesFor → ownEvidenceRows); this is the same test applied again
+// when a card is served, for rows promoted before the test was shared (the
+// withdrawal in syncPolitician only happens on a recompute).
+
+/** The Source label ("Source: campaign page") as the Locker's source_type ("campaign page"). */
+const typeOfLabel = (l) => String(l || "").replace(/^Source:\s*/i, "").trim();
+
+/**
+ * Cheap pre-check on the card's own fields, no Blobs read: can this row's source
+ * be judged theirs from the page alone? Rows that pass are served as they are;
+ * the rest ("at risk") are verified against their stored evidence. Reading every
+ * row's evidence on each cold start would be ~10k+ blob reads for nothing.
+ */
+export function rowAtRisk(row) {
+  if (SITE_POLICY.test(String(row?.text || ""))) return true;
+  const o = itemOwnership({ politician_id: row?.politicianId, link: row?.sourceUrl, source_type: typeOfLabel(row?.sourceLabel), excerpt: row?.text });
+  return !o.own;
+}
+
+export const rowId = (r) => `${r.politicianId}|${r.issueKey}`;
+
+/**
+ * Active rows that no accepted evidence backs: Set of rowId. `readDoc(key)` →
+ * the stored doc, null when there is none, and THROWS when it could not be read.
+ * A read that throws leaves the row served (fail open: a Blobs outage must not
+ * blank every at-risk card); a doc that is gone, hidden, foreign or policy text
+ * does not back the row. A row with no evidence keys is unbacked. `budgetMs`
+ * (when > 0) bounds the whole check; rows not reached in time are served.
+ */
+export async function unbackedRows(rows, { readDoc, flags = null, concurrency = LOCKER_READ_CONCURRENCY, cap = 2000, budgetMs = 0 } = {}) {
+  const stop = budgetMs > 0 ? Date.now() + budgetMs : Infinity;
+  const out = new Set();
+  const risky = (rows || []).filter((r) => r && r.status === "active" && r.provenance === PROVENANCE && (!Array.isArray(r.evidence) || !r.evidence.length || rowAtRisk(r))).slice(0, cap);
+  await mapLimit(risky, concurrency, async (r) => {
+    if (Date.now() > stop) return; // out of time: the rest are served as before (fail open)
+    const keys = Array.isArray(r.evidence) ? r.evidence : [];
+    if (!keys.length) { out.add(rowId(r)); return; }
+    let backed = false, failed = false;
+    for (const key of keys) {
+      let doc;
+      try { doc = await readDoc(key); } catch { failed = true; continue; }
+      if (!doc || doc.politician_id !== r.politicianId || !doc.link) continue;
+      const review = reviewFor(doc, key, flags);
+      if (review?.status === "hidden") continue;
+      if (lockerItemAccepted(regradeStatedPosition(doc), review).ok) { backed = true; break; }
+    }
+    if (!backed && !failed) out.add(rowId(r));
+  });
+  return out;
+}
+
 /**
  * Rows → { cards: { pid: [card] }, count }. Only active, sourced rows. A row
  * whose stance differs from a LOCKED ground-truth label for the same
  * politician + issue is never served (a row promoted before the promotion step
  * checked every locked label stays in the table until the next recompute
- * withdraws it, but no surface shows it).
+ * withdraws it, but no surface shows it). A row with no evidence, or whose
+ * evidence is all unaccepted (`unbacked`, from unbackedRows), is not served either.
  */
-export function cardsBody(rows, labels = {}, { hiddenKey = () => false, groundTruth = LOCKED_GROUND_TRUTH_INDEX } = {}) {
+export function cardsBody(rows, labels = {}, { hiddenKey = () => false, groundTruth = LOCKED_GROUND_TRUTH_INDEX, unbacked = null } = {}) {
   const cards = {};
   let count = 0;
   for (const r of rows || []) {
@@ -445,6 +504,8 @@ export function cardsBody(rows, labels = {}, { hiddenKey = () => false, groundTr
     // A promotion whose every piece of evidence has since been hidden is not served.
     const ev = Array.isArray(r.evidence) ? r.evidence : [];
     if (ev.length && ev.every((k) => hiddenKey(k))) continue;
+    // No accepted evidence behind it (unbackedRows): a card is never served on its own say-so.
+    if (!ev.length || (unbacked && unbacked.has(rowId(r)))) continue;
     (cards[r.politicianId] ||= []).push(toCard(r, labels));
     count++;
   }

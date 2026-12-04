@@ -83,7 +83,7 @@ import { statedSourceRuleFor, r8Label, namesBillOrOutcome, quotedSpeakerOf, KIND
 import { readLockerDocs } from "./locker-read.mjs";
 import { pageOwnership, itemOwnership, discoveryMatch, discoveryAttribution, attributedLine, ATTRIBUTION_ONLY_KINDS } from "./page-ownership.mjs";
 import { lockedLabelFor } from "./locked-ground-truth.mjs";
-import { statementDateFor, statementDateLine, ownWordsCheck } from "./evidence-statement.mjs";
+import { statementDateFor, statementDateLine, ownWordsCheck, SITE_POLICY } from "./evidence-statement.mjs";
 
 export const LOCKER_STORE_NAME = "evidence-locker";
 export const LOCKER_MIN_CONFIDENCE = 0.8;
@@ -1043,6 +1043,9 @@ export function collapseRestatedItems(rows) {
 // collapseRestatedItems:
 //   1. FOREIGN PAGE — an item whose page is not the politician's own
 //      (itemOwnership) is dropped. An editor-reviewed item stays (their call).
+//      A stored privacy-policy / site-terms sentence (SITE_POLICY) is dropped the
+//      same way: it is page chrome, not a statement. This is the ONE test of
+//      "accepted evidence" that promotion and serving share (lockerItemAccepted).
 //   2. SITE MENU — a sentence that one politician's items quote from
 //      MENU_MIN_PAGES (a heading / label) or SENTENCE_MENU_MIN_PAGES (a full
 //      sentence) or more different ARTICLE pages of the SAME site (listing
@@ -1082,6 +1085,19 @@ export const sameTextKey = (t) => String(t || "").toLowerCase().normalize("NFKC"
  * rows [{ key, doc, review }] → { kept, dropped: { foreign, menu, repeated },
  * reasons: { [key]: reason } }. Pure; works on one or many politicians.
  */
+/**
+ * Is one stored Locker item accepted evidence: a page that is theirs (or an
+ * attributed quote), and not a privacy-policy / terms sentence? An editor-reviewed
+ * item always is. { ok, reason } — the same gate ownEvidenceRows applies first.
+ */
+export function lockerItemAccepted(doc, review = null) {
+  if (review?.status === "reviewed") return { ok: true, reason: "editor-reviewed" };
+  const o = itemOwnership(doc);
+  if (!o.own) return { ok: false, reason: `not their own page (${o.kind}): ${o.reason}` };
+  if (SITE_POLICY.test(String(doc?.excerpt || ""))) return { ok: false, reason: "privacy-policy or site-terms text, not a statement" };
+  return { ok: true, reason: o.reason };
+}
+
 export function ownEvidenceRows(rows, { menuMinPages = MENU_MIN_PAGES, sentenceMenuMinPages = SENTENCE_MENU_MIN_PAGES } = {}) {
   const dropped = { foreign: 0, menu: 0, repeated: 0 };
   const reasons = {};
@@ -1089,9 +1105,9 @@ export function ownEvidenceRows(rows, { menuMinPages = MENU_MIN_PAGES, sentenceM
   // 1. Foreign pages.
   const own = [];
   for (const r of rows || []) {
-    const o = reviewed(r) ? { own: true } : itemOwnership(r.doc);
-    if (o.own) own.push(r);
-    else { dropped.foreign++; reasons[r.key] = `not their own page (${o.kind}): ${o.reason}`; }
+    const o = lockerItemAccepted(r.doc, r.review);
+    if (o.ok) own.push(r);
+    else { dropped.foreign++; reasons[r.key] = o.reason; }
   }
   // 2. Site menus: the same sentence on many pages of one site, per politician.
   const pages = new Map();
