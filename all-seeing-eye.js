@@ -1132,8 +1132,50 @@
             });
           });
         }
+        // A LIVE ROW MUST NOT ERASE A PAGE'S SEARCH WORDS. The live list is
+        // first so it wins identity (id, status, sitting), but its title is
+        // often the official short title without the acronym the bill page
+        // is searched by — "BAAJA" lives on S. 5653's page-index row as
+        // "(BAAJA)", not in the Voting Record title. Skipping a later row
+        // for the same sitting|number used to drop those words, so "baaj"
+        // (typed while only the page index was loaded) found the bill and
+        // "baaja" (typed after the live list arrived) found nothing.
+        function billWords(b) {
+          var out = [], seenW = {};
+          function add(s) {
+            s = String(s == null ? '' : s).trim();
+            if (!s) return;
+            var k = norm(s);
+            if (!k || seenW[k]) return;
+            seenW[k] = 1; out.push(s);
+          }
+          add(b.title); add(b.shortTitle); add(b.acronym); add(b.keywords);
+          var joined = out.join(' ');
+          var re = /\(([A-Za-z][A-Za-z0-9]{1,11})\)/g, m;
+          while ((m = re.exec(joined))) add(m[1]);
+          return out;
+        }
+        function foldBillWords(entry, b) {
+          var words = billWords(b);
+          for (var wi = 0; wi < words.length; wi++) {
+            var lc = norm(words[wi]);
+            if (!lc) continue;
+            if (entry.hay.indexOf(lc) === -1) entry.hay += ' ' + lc;
+            if (entry.titleLc.indexOf(lc) === -1) entry.titleLc += ' ' + lc;
+            lc.split(/[^\p{L}\p{N}]+/u).filter(Boolean).forEach(function (tok) {
+              if (tok && entry.tokens.indexOf(tok) === -1) entry.tokens.push(tok);
+            });
+          }
+          // Prefer a display title that already carries the short name in
+          // parentheses, so the row a reader sees matches the page.
+          var incoming = String(b.shortTitle || b.title || '').trim();
+          if (incoming && /\(([A-Za-z][A-Za-z0-9]{1,11})\)/.test(incoming) &&
+              !/\(([A-Za-z][A-Za-z0-9]{1,11})\)/.test(entry.title || '')) {
+            entry.title = incoming;
+          }
+        }
         var billSeen = {}, billPools = [];
-        if (Array.isArray(window.__pdxEyeBillsLive)) billPools.push(window.__pdxEyeBillsLive); // full live list wins
+        if (Array.isArray(window.__pdxEyeBillsLive)) billPools.push(window.__pdxEyeBillsLive); // full live list wins identity
         if (Array.isArray(window.PDX_BILLS_INDEX)) billPools.push(window.PDX_BILLS_INDEX);
         if (pageRows.length) billPools.push(pageRows);
         billPools.forEach(function (pool) {
@@ -1141,8 +1183,7 @@
             if (!b || !b.number) return;
             var sitting = sittingOf(b);
             var natKey = sitting + '|' + b.number;
-            if (billSeen[natKey]) return;
-            billSeen[natKey] = 1;
+            if (billSeen[natKey]) { foldBillWords(billSeen[natKey], b); return; }
             var numRaw = String(b.number);
             var numCompact = numRaw.replace(/[^a-z0-9]/gi, '');          // "hr7567"
             var numDigits = (numRaw.match(/\d+/g) || []).join(' ');       // "7567"
@@ -1185,14 +1226,14 @@
             // the digit lands on the title the way a bill number's digits do. One
             // rule for every bill; the printed title is not changed.
             var romanW = romanDigits([b.title, b.shortTitle].filter(Boolean).join(' '));
-            var parts = [numRaw, numCompact, numDigits, b.title, b.shortTitle, romanW, kw, typeW, chamberW,
+            var parts = [numRaw, numCompact, numDigits, b.title, b.shortTitle, b.acronym, romanW, kw, typeW, chamberW,
               ('congress ' + (b.congress || '')), b.status].concat(ikeys).concat(issueLabels);
             var chamberLbl = chamberW === 'senate' ? 'Senate' : chamberW === 'house' ? 'House' : '';
-            bills.push({
+            var billEntry = {
               kind: 'bill', number: numRaw, id: (b.id != null ? b.id : null), sitting: sitting,
               title: disp,
-              titleLc: norm(numRaw + ' ' + disp),
-              tokens: norm(numRaw + ' ' + numCompact + ' ' + disp + ' ' + romanW + ' ' + kw).split(/[^\p{L}\p{N}]+/u).filter(Boolean),
+              titleLc: norm(numRaw + ' ' + disp + (b.acronym ? ' ' + b.acronym : '')),
+              tokens: norm(numRaw + ' ' + numCompact + ' ' + disp + ' ' + (b.acronym || '') + ' ' + romanW + ' ' + kw).split(/[^\p{L}\p{N}]+/u).filter(Boolean),
               sub: numRaw + (chamberLbl ? ' · ' + chamberLbl : '') +
                 (sitting ? ' · ' + (/^\d+$/.test(sitting) ? sitting + 'th Congress' : (/GS$/i.test(sitting) ? 'Utah ' + sitting.slice(0, 4) : sitting)) : '') +
                 (b.isOmnibus ? ' · omnibus' : ''),
@@ -1207,7 +1248,10 @@
               icon: '🏛️', issueKey: b.primaryIssue || (ikeys[0] || ''), issueKeys: ikeys,
               status: b.status || '',
               hay: parts.filter(Boolean).join(' ').toLowerCase()
-            });
+            };
+            foldBillWords(billEntry, b);
+            billSeen[natKey] = billEntry;
+            bills.push(billEntry);
           });
         });
       } catch (e) {}
@@ -4785,7 +4829,15 @@
     } catch (e) {}
     input.addEventListener('blur', function () {
       // defer so an item click (which blurs the input) can still fire
-      setTimeout(function () { if (!eye.contains(document.activeElement)) { eye.classList.remove('is-focus'); if (!eye.matches(':hover')) close(); } }, 120);
+      setTimeout(function () {
+        if (!eye.contains(document.activeElement)) {
+          eye.classList.remove('is-focus');
+          // Keep the panel open while the field still has a query. A phone
+          // blur (the keyboard, a roster toast, a late paint) is not a
+          // dismiss. Outside taps already close via mousedown / pointerup.
+          if (!String(input.value || '').trim() && !eye.matches(':hover')) close();
+        }
+      }, 120);
     });
 
     // Global "/" to focus search (nice-to-have) — ignored while typing elsewhere.

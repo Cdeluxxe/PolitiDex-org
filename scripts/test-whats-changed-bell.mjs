@@ -114,7 +114,31 @@ has(CODE, "['wc-bell-badge', 'wc-bell-badge-m']",
 eq((INDEX.match(/id="wc-bell-badge"/g) || []).length, 1, "exactly one header badge");
 eq((INDEX.match(/id="wc-bell-badge-m"/g) || []).length, 1, "exactly one menu pill");
 
-section("6 · service worker cache");
+section("6 · compact notice for new items, not a full auto-pop");
+has(INDEX, ".wc-toast{", "the compact notice has a .wc-toast rule");
+has(CODE, "maybeToast", "the digest decides whether to show a compact notice");
+has(CODE, "showToast", "the compact notice is painted by showToast");
+has(CODE, "dismissToast", "the compact notice can be dismissed");
+has(CODE, "1 new update on people you follow", "the notice uses a short count line");
+has(CODE, "new updates on people you follow", "the notice pluralizes the count line");
+has(CODE, "TOAST_SEEN_KEY", "the notice is remembered for this visit");
+has(CODE, "pdx_wc_notice", "the notice uses a sessionStorage key");
+has(CODE, "noticeBusy", "the notice checks for the start menu before showing");
+has(CODE, "pdx-first-visit-coach", "the notice will not stack over the start menu");
+has(CODE, "PDXCoach.shouldShow", "the notice also holds off if the start menu is about to appear");
+has(CODE, "_autoOff", "dismissing the notice or the sheet blocks further auto-opens");
+ok(/if \(location\.hash === '#whats-changed' && !_autoOff\)/.test(CODE)
+  || /location\.hash === '#whats-changed' && !_autoOff/.test(CODE),
+  "a leftover hash does not reopen the sheet after the reader closed it");
+has(CODE, "if (_autoOff)", "a hashchange after dismiss clears the hash instead of reopening");
+ok(/all caught up/.test(INDEX) && /maybeToast/.test(CODE),
+  "the caught-up empty state still exists for the full sheet");
+has(CODE, "if (n <= 0) return", "a caught-up digest does not auto-show the notice");
+has(CODE, "opts.openFull", "tapping the notice opens the existing full digest");
+has(CODE, "window._pdxOpenWhatsChanged", "the full sheet is still the existing open hook");
+lacks(CODE, "first-visit-coach.js", "this module does not restyle the start menu");
+
+section("7 · service worker cache");
 const ver = (/const CACHE_VERSION = '(v\d+)'/.exec(SW) || [])[1];
 ok(ver && Number(ver.slice(1)) >= 629, "CACHE_VERSION is at least v629, the bell's bump");
 has(SW, "NOTIFICATION BELL", "the changelog names this bump");
