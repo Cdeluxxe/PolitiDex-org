@@ -555,6 +555,12 @@
       #suggestions .sg-badge { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border: 1px solid; }
       #suggestions .sg-badge[data-shipped="yes"] { color: #6fd39b; border-color: rgba(111,211,155,.5); background: rgba(111,211,155,.12); }
       #suggestions .sg-badge[data-shipped="no"] { color: #f5d77a; border-color: rgba(245,215,122,.5); background: rgba(245,215,122,.1); }
+      #suggestions .sg-badge[data-reason] { color: #ff9a9a; border-color: rgba(255,122,122,.5); background: rgba(255,122,122,.1); }
+      #suggestions .sg-raw { display: flex; align-items: center; gap: 8px; margin: 6px 0 2px; font-size: 13px; color: #9fb4d4; min-height: 32px; }
+      #suggestions .sg-more { margin-top: 6px; }
+      #suggestions .sg-more summary { cursor: pointer; font-size: 13px; color: #dbe6f6; min-height: 30px; }
+      #suggestions .sg-sublist { list-style: none; margin: 4px 0 0; padding: 0; max-height: 320px; overflow-y: auto; }
+      #suggestions .sg-sublist li { padding: 6px 0; border-top: 1px solid rgba(255,255,255,.06); overflow-wrap: anywhere; font-size: 13px; }
       #suggestions .sg-note { color: #9fb4d4; padding: 14px 2px; font-size: 14px; }
       #suggestions .cg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
       #suggestions .cg-stat { background: #0b1424; border: 1px solid #1f2d46; border-radius: 8px; padding: 8px 10px; }
@@ -595,6 +601,7 @@
           <button type="button" class="sg-btn" data-filter="key" aria-pressed="false">New keys</button>
           <button type="button" class="sg-btn" data-filter="fail" aria-pressed="false">Failing</button>
         </div>
+        <label class="sg-raw"><input type="checkbox" id="sg-raw"> Show every raw entry (turns off grouping)</label>
         <p class="sg-note" id="sg-note">Loading…</p>
         <ul class="sg-list" id="sg-list"></ul>
       </div>

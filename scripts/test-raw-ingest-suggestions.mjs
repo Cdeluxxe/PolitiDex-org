@@ -322,6 +322,9 @@ await t('the /admin section shows the entries when mounted for the curator, newe
   const { els, fetched } = await runSection({ user: curator() });
   assert.equal(fetched[0].url, '/api/admin/raw-ingest-suggestions');
   assert.match(fetched[0].opts.headers.authorization, /^Bearer /, 'sends the Firebase ID token');
+  // Default view is grouped; "Show every raw entry" gives one row per log entry.
+  assert.ok(els['sg-list'].innerHTML.includes('data-group="politician"'), 'new URLs / scores group by politician by default');
+  els['sg-raw'].listeners.change({ currentTarget: { checked: true } });
   const html = els['sg-list'].innerHTML;
   assert.ok(html.includes('data-type="url"') && html.includes('data-type="score"'), 'both entry types listed');
   assert.ok(html.includes('https://www.cornyn.senate.gov/key-issues/health-care/'), 'the discovered URL is shown');
@@ -383,6 +386,91 @@ await t('with no register on the page, issue-map.js is fetched once (admin only)
   // A section with no key entries never pulls the 160 KB register for the log alone.
   const none = await runSection({ user: curator(), fetchImpl: async (url) => (url === '/api/admin/raw-ingest-coverage' ? jsonRes(500, {}) : jsonRes(200, { entries: [{ ts: '2026-11-13T03:00:00Z', type: 'url', details: { url: 'https://x.test' } }] })) });
   assert.equal(none.appended.length, 0);
+});
+
+
+// Entries shaped like the live failing log: several pages on one host, "host skipped" echoes.
+const FAIL = (n, url, err, run, extra = {}) => ({ ts: `2026-12-03T${String(20 - n).padStart(2, '0')}:00:00Z`, type: 'fail', details: { url, consecutive_failures: run, first_failed_at: '2026-12-01T10:00:00Z', last_error: err, ...extra } });
+const ECHO = (host, cls) => `host skipped — ${host} failed (${cls}) earlier in this run`;
+const FAILING = [
+  FAIL(1, 'https://www.king.senate.gov/issues/health', 'HTTP 403 (http_403)', 6),
+  FAIL(2, 'https://www.king.senate.gov/issues/energy', ECHO('king.senate.gov', 'http_403'), 3),
+  FAIL(3, 'https://www.king.senate.gov/issues/taxes', 'HTTP 403 (http_403)', 5),
+  FAIL(4, 'https://www.murray.senate.gov/issues/housing', 'fetch failed (dns: ENOTFOUND: getaddrinfo ENOTFOUND www.murray.senate.gov)', 4),
+  FAIL(5, 'https://murray.senate.gov/issues/water', ECHO('murray.senate.gov', 'dns'), 3),
+  FAIL(6, 'https://dancoxforgovernor.com/issues', 'The operation was aborted due to timeout (timeout: no response before the fetch deadline)', 3),
+  FAIL(7, 'https://old.example.test/page', 'HTTP 404', 3),
+];
+await t('Failing groups by host: one row per host with the latest error, page count, reason type, and "host skipped" echoes folded in', async () => {
+  const fetchImpl = async (url) => (url === '/api/admin/raw-ingest-coverage' ? jsonRes(200, COVERAGE) : jsonRes(200, { updated_at: '2026-12-03T21:00:00Z', total: 7, max: 400, entries: FAILING }));
+  const { els, ctx } = await runSection({ user: curator(), fetchImpl });
+  els['btn-fail'].listeners.click({ currentTarget: els['btn-fail'] });
+  const html = els['sg-list'].innerHTML;
+  const rows = html.match(/<li class="sg-item"[^>]*data-group="host"/g) || [];
+  assert.equal(rows.length, 4, 'king, murray, dancoxforgovernor, old.example → four host rows from seven entries');
+  assert.match(els['btn-fail'].textContent, /^Failing · 7 · 4 hosts$/);
+  const king = html.slice(html.indexOf('data-host="king.senate.gov"'), html.indexOf('data-host="murray.senate.gov"'));
+  assert.ok(king.includes('data-reason="http_403">403 blocked'), 'reason type');
+  assert.ok(king.includes('3 pages failing') && king.includes('up to <b>6</b> failed pulls in a row'), 'page count and longest streak');
+  assert.ok(king.includes('1 “host skipped” echo folded in'), 'the echo is folded in, not a row of its own');
+  assert.ok(king.includes('Latest: HTTP 403 (http_403)'), 'the latest REAL error is shown, not the echo');
+  const murray = html.slice(html.indexOf('data-host="murray.senate.gov"'), html.indexOf('data-host="dancoxforgovernor.com"'));
+  assert.ok(murray.includes('data-reason="dns">DNS: host not found') && murray.includes('2 pages failing'), 'www. and bare host are one host');
+  assert.ok(html.includes('data-reason="timeout">timeout') && html.includes('data-reason="http_404">404 not found'));
+  assert.ok(!/<li class="sg-item"[^>]*>(?:(?!<\/li>).)*Latest: host skipped/s.test(html), 'no row leads with an echo when a real error exists');
+  // Raw view keeps every entry.
+  els['sg-raw'].listeners.change({ currentTarget: { checked: true } });
+  assert.equal((els['sg-list'].innerHTML.match(/<li class="sg-item"/g) || []).length, 7);
+  // Only echoes for a host → its row still shows the reason from the echo.
+  const rows2 = ctx.PDXAdminSuggestions.buildRows([FAIL(1, 'https://only-echo.test/a', ECHO('only-echo.test', 'http_5xx'), 3)], false);
+  assert.equal(rows2[0].kind, 'fail');
+  assert.equal(JSON.stringify(rows2[0].group.classes), '["http_5xx"]');
+});
+
+await t('failInfo reads the reason from the error text, including older entries with no class tag', async () => {
+  const { ctx } = await runSection({ user: curator() });
+  const f = ctx.PDXAdminSuggestions.failInfo;
+  assert.equal(f('HTTP 403 (http_403)', 'https://a.test/x').cls, 'http_403');
+  assert.equal(f('HTTP 503', 'https://a.test/x').cls, 'http_5xx');
+  assert.equal(f('HTTP 410', 'https://a.test/x').cls, 'http_404');
+  assert.equal(f('fetch failed (dns: ENOTFOUND)', 'https://a.test/x').cls, 'dns');
+  assert.equal(f('fetch failed (network)', 'https://a.test/x').cls, 'network');
+  assert.equal(f('empty body', 'https://a.test/x').cls, 'empty');
+  assert.deepEqual({ ...f(ECHO('www.B.test', 'tls'), 'https://b.test/x') }, { cls: 'tls', echo: true, host: 'b.test' });
+  assert.equal(f('', 'https://www.a.test/x').host, 'a.test');
+});
+
+await t('New URLs and Scores group by politician when there are two or more; a lone entry stays a plain row', async () => {
+  const U = (m, pid, topic, url) => ({ ts: `2026-12-03T10:${String(m).padStart(2, '0')}:00Z`, type: 'url', details: { politician_id: pid, topic, source_type: 'campaign', url } });
+  const S = (m, pid, topic, position, extra = {}) => ({ ts: `2026-12-03T09:${String(m).padStart(2, '0')}:00Z`, type: 'score', details: { politician_id: pid, topic, position, confidence: 0.8, url: `https://x.test/${m}`, ...extra } });
+  const entries = [U(9, 'ann', 'housing', 'https://a.test/1'), U(8, 'ann', 'water', 'https://a.test/2'), U(7, 'bob', 'housing', 'https://b.test/1'),
+    S(9, 'ann', 'water', 'support'), S(8, 'ann', 'tax_middle_class', 'oppose', { page_topic: 'housing', previous_position: 'support' }), S(7, 'cat', 'water', 'support')];
+  const fetchImpl = async (url) => (url === '/api/admin/raw-ingest-coverage' ? jsonRes(200, COVERAGE) : jsonRes(200, { updated_at: null, total: 6, max: 400, entries }));
+  const { els } = await runSection({ user: curator(), fetchImpl });
+  const html = els['sg-list'].innerHTML;
+  assert.equal((html.match(/data-group="politician"/g) || []).length, 2, 'ann URLs + ann scores');
+  assert.ok(html.includes('<b>ann</b> · 2 new URLs') && html.includes('topics: housing, water'));
+  assert.ok(html.includes('<b>ann</b> · 2 cross-topic reads') && html.includes('1 support') && html.includes('1 oppose'));
+  assert.ok(html.includes('from a housing page · was support'), 'details survive inside the group');
+  assert.ok(html.includes('data-type="url"') && html.includes('b.test/1') && html.includes('<b>cat</b>'), 'lone entries stay plain');
+  els['sg-raw'].listeners.change({ currentTarget: { checked: true } });
+  assert.ok(!els['sg-list'].innerHTML.includes('data-group='), 'raw view is ungrouped');
+  assert.equal((els['sg-list'].innerHTML.match(/<li class="sg-item"/g) || []).length, 6);
+});
+
+await t('an empty New keys tab says why, in plain words, with when the last run was', async () => {
+  const entries = [{ ts: '2026-12-03T10:00:00Z', type: 'url', details: { politician_id: 'p', topic: 't', source_type: 's', url: 'https://x.test/u' } }];
+  const fetchImpl = async (url) => (url === '/api/admin/raw-ingest-coverage' ? jsonRes(200, COVERAGE) : jsonRes(200, { updated_at: '2026-12-03T21:00:00Z', total: 1, max: 400, entries }));
+  const { els } = await runSection({ user: curator(), fetchImpl, register: { a: { label: 'A' }, b: { label: 'B' } } });
+  els['btn-key'].listeners.click({ currentTarget: els['btn-key'] });
+  const n = els['sg-note'].textContent;
+  assert.match(n, /^No new keys proposed\./);
+  assert.match(n, /names all 2 keys in the issue register/);
+  assert.match(n, /None on record · last run /);
+  assert.match(n, /this log holds 1 entry, oldest /);
+  assert.equal(els['sg-note'].hidden, false);
+  els['btn-fail'].listeners.click({ currentTarget: els['btn-fail'] });
+  assert.match(els['sg-note'].textContent, /^No entries of this type/);
 });
 
 await t('the coverage-gaps panel reads /api/admin/raw-ingest-coverage and shows totals, thresholds and all three lists', async () => {
