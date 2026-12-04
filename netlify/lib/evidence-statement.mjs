@@ -113,7 +113,7 @@ function thirdPersonAbout(text, raw) {
  * `ownPage` = the source is the politician's own page (isOwnPage); passed in so
  * this module does not re-derive the Locker's own-page rules.
  */
-export function ownWordsCheck(candidate, raw, { ownPage = true } = {}) {
+export function ownWordsCheck(candidate, raw, { ownPage = true, attributedLine = null } = {}) {
   if (!candidate || !CLEAR(candidate.position)) return { ok: true, reason: "not a clear position (mention) — not filtered" };
   const src = candidate.sources?.[0] || {};
   // The scorer records each statement's text and side; a list without any text
@@ -135,6 +135,16 @@ export function ownWordsCheck(candidate, raw, { ownPage = true } = {}) {
         ? ["paraphrase", "reporter / outlet paraphrase only"]
         : ["third_party", `a third party describing the position (${[...new Set(supporting.filter(thirdParty).map((s) => s.attributed_via || s.attributed_to))].join(", ")})`];
     return { ok: false, code, reason: what };
+  }
+  // locker-attrib-v1: on a page that is not theirs, accepted because the item is
+  // attributed to them, the position must rest on those attributed lines — a
+  // quote attributed to them by name, or a line naming them on a vote or bill.
+  if (typeof attributedLine === "function") {
+    const tied = voiced.filter((s) => attributedLine(s.text));
+    if (!tied.length) return { ok: false, code: "not_attributed", reason: "no supporting line is a quote attributed to them by name, or a vote or bill naming them" };
+    const solid = tied.filter((s) => !s.headline && words(s.text) >= 4 && !(BOILERPLATE.test(s.text) && words(s.text) < 15));
+    if (!solid.length) return { ok: false, code: "no_own_words", reason: "no clear own words — the attributed line is only a heading or boilerplate" };
+    return { ok: true, reason: `${solid.length} attributed line(s)` };
   }
   // A news article reposted on their site: only a quote or first-person line is theirs.
   if (isNewsRepost(raw) && !voiced.some((s) => HAS_QUOTE.test(s.text) || FIRST_PERSON.test(s.text))) {
