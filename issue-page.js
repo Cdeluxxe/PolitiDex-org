@@ -416,7 +416,7 @@
       var s = scopeOf(key);
       return '<section class="pdxip-sect pdxip-empty" data-pdxip-empty="1">' +
         '<p class="pdxip-empty-h">' + esc(EMPTY) + '</p>' +
-        '<p class="pdxip-empty-b">' + esc(s.defined ? s.inn : noDef()) + '</p>' +
+        '<p class="pdxip-empty-b">' + esc(s.defined ? s.inn : (s.def || noDef())) + '</p>' +
       '</section>';
     }
     // The tint rides on the SECTION, not just the header chip: `--pdx-ic` is a
@@ -704,7 +704,7 @@
         scopeControlHtml(key) +
       '</div>' +
       (s.chip ? '<p class="pdxip-chipline">' + esc(s.chip) + '</p>' : '') +
-      '<p class="pdxip-scope">' + esc(s.defined ? s.inn : noDef()) + '</p>' +
+      '<p class="pdxip-scope">' + esc(s.defined ? s.inn : (s.def || noDef())) + '</p>' +
       (c ? '<p class="pdxip-counts">' + esc(countsLine(c)) + '</p>' : '') +
     '</header>';
   }

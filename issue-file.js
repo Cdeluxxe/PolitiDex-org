@@ -297,6 +297,9 @@
     var r = null;
     try { if (S && fn(S.read)) r = S.read(key); } catch (e) { r = null; }
     if (r && r.defined && r.inn) return { defined: true, text: String(r.inn) };
+    // A key with no argued-out scope but a written one-line definition prints that,
+    // not the blank (it is a plain definition, not an error state).
+    if (r && r.def) return { defined: false, written: true, text: String(r.def) };
     return { defined: false, text: blank };
   }
 
@@ -532,7 +535,7 @@
     return '<div class="pdxif-head"' + skinAttr(key) + '>' +
         '<div class="pdxif-hid">' +
           (chip ? '<p class="pdxif-chip">' + esc(chip) + '</p>' : '') +
-          '<p class="pdxif-scope' + (sc.defined ? '' : ' is-blank') + '">' + esc(sc.text) + '</p>' +
+          '<p class="pdxif-scope' + (sc.defined ? '' : (sc.written ? ' is-def' : ' is-blank')) + '">' + esc(sc.text) + '</p>' +
           (reading(c)
             ? '<p class="pdxif-busy" role="status">' + esc(BUSY) +
                 '<span class="pdxif-sofar">' + esc(SO_FAR) + '</span></p>'
@@ -685,7 +688,7 @@
       // reading of a Yea on this bill for that issue. Nothing else sets it.
       var d = r[6] && typeof r[6] === 'object' ? r[6][k] : '';
       out.push({ sitting: String(r[0] || ''), number: String(r[1] || ''), title: String(r[2] || ''),
-        dir: d === 's' || d === 'o' ? d : '' });
+        dir: d === 's' || d === 'o' || d === 'm' ? d : '' });
     }
     out.sort(function (a, b) {
       var s = String(b.sitting).localeCompare(String(a.sitting));
@@ -709,6 +712,17 @@
     if (!np || typeof np !== 'object') return false;
     return !Object.prototype.hasOwnProperty.call(np, k);
   }
+  // The word for a bill's curated direction on this issue. 's' / 'o' are what the
+  // Voting Record stores; 'm' (a bill mapped both ways) is accepted if it ever
+  // arrives. Anything else, including '', is unknown: no label.
+  var DIR_WORDS = {
+    s: { id: 'supports', word: 'Supports', tip: 'A yea vote supports this issue' },
+    o: { id: 'opposes', word: 'Opposes', tip: 'A yea vote opposes this issue' },
+    m: { id: 'mixed', word: 'Mixed', tip: 'A yea vote supports this issue in part and opposes it in part' }
+  };
+  function dirLabel(d) {
+    return Object.prototype.hasOwnProperty.call(DIR_WORDS, d) ? DIR_WORDS[d] : null;
+  }
   var TOPIC_GROUPS = [
     { id: 'supports', dir: 's', title: 'Supports this topic', note: 'A Yea on these advances it.' },
     { id: 'opposes', dir: 'o', title: 'Opposes this topic', note: 'A Yea on these works against it.' },
@@ -724,9 +738,15 @@
         '<p class="pdxif-topics-empty">No bill pages on file for this topic yet.</p>' +
         '</section>';
     }
+    // A small direction pill per bill, from the curated reading already stored on
+    // the row (h.dir). Shown whenever that reading exists, including on a no-pole
+    // or *_balance key: it is a fact about the mapping, not a stance-engine side.
+    // Nothing is printed when the direction is unknown. Display only.
     function item(h) {
       var label = esc(h.number) + (h.title ? ' — ' + esc(h.title) : '');
-      return '<li><a href="' + esc(billDocHref(h)) + '">' + label + '</a></li>';
+      var dl = dirLabel(h.dir);
+      var pill = dl ? ' <span class="pdxif-dir is-' + dl.id + '" data-pdx-dir="' + dl.id + '" title="' + esc(dl.tip) + '">' + esc(dl.word) + '</span>' : '';
+      return '<li><a href="' + esc(billDocHref(h)) + '">' + label + '</a>' + pill + '</li>';
     }
     function folded(items) {
       var lis = items.slice(0, TOPIC_SHOW).map(item).join('');

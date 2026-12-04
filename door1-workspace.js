@@ -1172,6 +1172,7 @@
         'vote, an amendment call. The vote still counts, and each card keeps the ' +
         'on-axis or off-axis badge it came with.' }
   ];
+  function cap1(t) { t = String(t == null ? '' : t); return t.charAt(0).toUpperCase() + t.slice(1); }
   function measBandOf(m) {
     if (!m) return '';
     if (m.procOnly) return 'procedural';
@@ -2151,7 +2152,6 @@
           esc(measBandAnchor(key, b.id)) + '">' +
         '<div class="d1-led-bh"><span class="d1-led-bt">' + esc(b.lb) + '</span>' +
           '<span class="d1-led-bn">' + b.rows.length + '</span></div>' +
-        '<p class="d1-led-bnote">' + esc(b.note) + '</p>' +
         '<ul class="d1-led-bills">' + shown.map(card).join('') + '</ul>' +
         (rest.length
           ? '<details class="d1-led-bmore"><summary class="d1-led-bmsum">' + rest.length +
@@ -2163,15 +2163,23 @@
     return '<section class="d1-led-meas" id="' + esc(measAnchor(led.key)) + '">' +
       '<div class="d1-led-bh"><span class="d1-led-bt">Measures on file</span>' +
         '<span class="d1-led-bn">' + led.measures.length + '</span></div>' +
-      '<p class="d1-led-bnote">On-axis means this issue is in the measure’s main category; off-axis ' +
-        'means it rode in from a different topic. Either way the vote counts — the badge is here so you ' +
-        'can see which it was.</p>' +
-      '<p class="d1-led-bnote">Banded by that badge, and the bands add up: every measure below is in ' +
-        'exactly one of them, and each band opens its own remainder without opening the others. ' +
-        'One row per instrument, because one row opens one measure — a bill that reached this key ' +
-        'more than once is a single card, and a card whose appearances disagreed about the badge ' +
-        'says so on itself.</p>' +
       measureBands(led.measures).map(function (b) { return bandOf(b, led.key); }).join('') +
+      // HOW TO READ THIS PAGE. The explainer that used to sit between the heading and
+      // the first card now sits at the bottom, closed. Same words; the page opens on
+      // the measures instead of on a paragraph about the badges.
+      '<details class="d1-led-how" data-d1-how><summary class="d1-led-howsum">How to read this page</summary>' +
+        '<p class="d1-led-bnote">On-axis means this issue is in the measure’s main category; off-axis ' +
+          'means it rode in from a different topic. Either way the vote counts — the badge is here so you ' +
+          'can see which it was.</p>' +
+        '<p class="d1-led-bnote">Banded by that badge, and the bands add up: every measure above is in ' +
+          'exactly one of them, and each band opens its own remainder without opening the others. ' +
+          'One row per instrument, because one row opens one measure — a bill that reached this key ' +
+          'more than once is a single card, and a card whose appearances disagreed about the badge ' +
+          'says so on itself.</p>' +
+        measureBands(led.measures).map(function (b) {
+          return '<p class="d1-led-bnote"><b>' + esc(cap1(b.lb)) + '</b> (' + b.rows.length + '). ' + esc(b.note) + '</p>';
+        }).join('') +
+      '</details>' +
     '</section>';
   }
 
