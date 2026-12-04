@@ -183,18 +183,22 @@ section('3 · the mobile drawer tells the same story, in the same order');
 
 const labels = [...DRAWER.matchAll(/<div class="mnav-group-label">([^<]+)<\/div>/g)].map(m => m[1].trim());
 ok(labels.length >= 2, `the drawer is grouped (${labels.length} headings)`);
-ok(/^Start Here$/i.test(labels[0]),
-  `the drawer's FIRST heading is "Start Here" (got "${labels[0]}") — it used to read ` +
-  '"Start Here · Two Doors" over three tiles, which miscounted the group');
+ok(/^Pick Your Path$/i.test(labels[0]),
+  `the drawer's FIRST heading is "Pick Your Path" (got "${labels[0]}") — it used to read ` +
+  '"Start Here", over three tiles that were really two directions');
 
-/* The primary group: the same three, in the same order, ahead of everything else. */
+/* The primary group: two equal lanes, Your Vote (reps, ballot) and The Record
+   (bills, the eye, the evidence locker), ahead of everything else. The bills
+   tile carries a query (?mode=legislation), which this href pattern skips. */
 const g1From = DRAWER.indexOf(`<div class="mnav-group-label">${labels[0]}</div>`);
 const g1To = DRAWER.indexOf('<div class="mnav-group-label">', g1From + 10);
 const G1 = DRAWER.slice(g1From, g1To);
 const g1Hrefs = [...G1.matchAll(/<a href="((?:#|\/)[\w/-]*)"/g)].map(m => m[1]).filter(h => h !== '/');
-eq(g1Hrefs.join(' → '), '/reps → #say-vs-do → /ballot',
-  'the drawer\'s primary group is the same three rows in the same order as the bar');
-eq(labels.filter(l => /^Start Here$/i.test(l)).length, 1, 'and there is only one primary group');
+eq(g1Hrefs.join(' → '), '/reps → /ballot → #say-vs-do → /evidence',
+  'the drawer\'s primary group is Your Vote (reps, ballot) then The Record (eye, evidence)');
+ok(G1.includes('href="/library?mode=legislation"'), 'and The Record lane opens with the bills');
+eq((G1.match(/class="mnav-lane /g) || []).length, 2, 'the primary group is exactly two lanes');
+eq(labels.filter(l => /^Pick Your Path$/i.test(l)).length, 1, 'and there is only one primary group');
 
 /* The demoted views are in the drawer too, and below the primary group — the
    drawer has the vertical room the bar does not, so nesting there means ordering,
@@ -206,7 +210,7 @@ for (const [, href, label] of DEMOTED) {
   ok(at > g1To, `${href} is below the primary group, not inside it`);
 }
 /* The drawer is not the sitemap either: the primary group is small. */
-ok(g1Hrefs.length === 3, `the primary group is three rows, not a menu (${g1Hrefs.length})`);
+ok(g1Hrefs.length === 4, `the primary group is five doors in two lanes, not a menu (${g1Hrefs.length} path-only hrefs + bills)`);
 
 /* ═══════════════════════════════════════════════════════════════════════════
    4 · NO THIRD DOOR, IN ANY COPY A READER SEES
@@ -261,8 +265,10 @@ for (const bad of ['#follow-the-money', '#mandate', '#peoples-mandate']) {
 section('6 · the labels stand, and the homepage promises nothing it cannot show');
 
 ok(/👁️ Find the Record<\/a>/.test(HTML), 'Door 1 is still labelled "Find the Record"');
-eq((HTML.match(/👁️ Find the Record<\/a>/g) || []).length, 2,
-  'in both the bar and the drawer, and nowhere else');
+eq((HTML.match(/👁️ Find the Record<\/a>/g) || []).length, 1,
+  'in the bar; the drawer\'s eye tile sits in The Record lane as "Politicians"');
+ok(/<a href="#say-vs-do" title="Find the Record[^"]*"[^>]*>👁️ Politicians<\/a>/.test(DRAWER),
+  'and the drawer\'s eye tile still opens the eye, its tooltip still says Find the Record');
 ok(!/Check a Claim<\/a>/.test(VISIBLE),
   'the retired "Check a Claim" label — which named a verdict the eye does not deliver — stays retired');
 // Door 2's own name. It used to read "My Voting Team", which named a loyalty

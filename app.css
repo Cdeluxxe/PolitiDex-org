@@ -14241,6 +14241,36 @@
     #mobileMenu .mnav-grid > a.mnav-tile:last-child:nth-child(odd) {
       grid-column: 1 / -1;
     }
+    /* Pick Your Path: two equal lanes side by side. Each lane is a column of
+       doors under a small lane head; the doors stretch so both lanes end on the
+       same line even though Your Vote has two doors and The Record has three. */
+    #mobileMenu .mnav-lanes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+    #mobileMenu .mnav-lane {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 0;
+      padding: 0.35rem;
+      border: 1px solid rgba(168, 212, 255, 0.16);
+      border-radius: 0.7rem;
+      background: rgba(8, 14, 28, 0.30);
+    }
+    #mobileMenu .mnav-lane-head {
+      padding: 0.05rem 0.15rem 0.1rem;
+      color: #c5e2ff;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-align: center;
+    }
+    #mobileMenu .mnav-lane > a.mnav-tile {
+      flex: 1 1 auto;
+      min-height: 48px;
+    }
     #mobileMenu a.mnav-tile--door {
       min-height: 68px;
       font-size: 0.6rem;
@@ -14309,7 +14339,7 @@
       box-shadow: inset 3px 0 0 var(--mnav-accent);
     }
 
-    /* Start Here — the most prominent group: civic blue doors, a gateway glow. */
+    /* Pick Your Path — the most prominent group: civic blue doors, a gateway glow. */
     #mobileMenu .mnav-section--start {
       --mnav-accent: #a8d4ff;
       --mnav-ink: #e8f2ff;

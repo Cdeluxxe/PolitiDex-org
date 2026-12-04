@@ -748,7 +748,9 @@ section("8 · the copy says Find the Record");
   const eyeEntries = [...PAGE.matchAll(/<a href="#say-vs-do"[^>]*title="([^"]*)"[^>]*>(👁️[^<]*)<\/a>/g)];
   eq(eyeEntries.length, 2, "both eye entries (desktop bar + mobile menu) are not present with a tooltip");
   for (const [, title, label] of eyeEntries) {
-    has(label, "Find the Record", "an eye nav entry is not labelled Find the Record");
+    // The drawer's eye tile sits in The Record lane, labelled for what a reader
+    // finds there (the politicians); its tooltip still names the panel.
+    ok(/Find the Record|Politicians/.test(label), "an eye nav entry is not labelled Find the Record or Politicians");
     has(title, "Find the Record", "an eye nav entry's tooltip does not say what the panel is");
     has(title, "search the archive", "an eye nav entry's tooltip does not say it searches the archive");
     no(title.toLowerCase(), "all politicians", "an eye nav entry promises every politician in America");
@@ -771,7 +773,7 @@ section("8 · the copy says Find the Record");
   }
   // And no new nav item was added to carry any of it: two rendered entries, both
   // of them anchors that open the panel already in the shell.
-  const navEyes = (PAGE.match(/>👁️ Find the Record<\/a>/g) || []).length;
+  const navEyes = (PAGE.match(/>👁️ (?:Find the Record|Politicians)<\/a>/g) || []).length;
   eq(navEyes, 2, `the shell renders ${navEyes} eye entries — this pass adds no nav item`);
   console.log(`      2 nav entries, both Find the Record · placeholder invites a claim · no roster promise`);
 }

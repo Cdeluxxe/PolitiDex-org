@@ -84,8 +84,10 @@ section("1 · the pill names what happens, not a verdict");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const EYE = "Find the Record";
-  eq((INDEX.match(/👁️ Find the Record<\/a>/g) || []).length, 2,
-    "the eye entry is labelled 'Find the Record' in exactly two places (desktop bar + mobile menu)");
+  eq((INDEX.match(/👁️ Find the Record<\/a>/g) || []).length, 1,
+    "the desktop eye entry is labelled 'Find the Record' (the mobile tile is 'Politicians' in The Record lane)");
+  ok(/<a href="#say-vs-do" title="Find the Record[^"]*"[^>]*>👁️ Politicians<\/a>/.test(INDEX),
+    "the mobile eye tile's tooltip still says Find the Record");
   // Comment-stripped: the nav's own note explains what "Check a Claim" promised
   // and why it went, and a doctrine note quoting a retired string is the record
   // of the decision, not the string coming back.
@@ -99,7 +101,9 @@ section("1 · the pill names what happens, not a verdict");
   const pills = [...HTML.matchAll(/<a href="#say-vs-do"[^>]*>(👁️[^<]*)<\/a>/g)];
   eq(pills.length, 2, "both eye entries (desktop bar + mobile menu) survive");
   for (const [whole, label] of pills) {
-    has(label, EYE, "a #say-vs-do entry is not labelled with the behaviour");
+    // The drawer tile is labelled for what a reader finds in The Record lane
+    // (the politicians); its tooltip, checked above, still names the panel.
+    ok(label.includes(EYE) || label.includes("Politicians"), "a #say-vs-do entry is not labelled with the behaviour");
     has(whole, "window.pdxOpenEye", "…and it no longer opens the All-Seeing Eye");
   }
   // The tooltip has to describe finding, not judging.
