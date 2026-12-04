@@ -65349,10 +65349,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // U.S. Senate · Republican
- // Sitting U.S. Senator: appointed, took the seat 2026-07-14, term ends 2027-01-03 (senate.gov senators list
- // and congress-legislators, Bioguide G000608, read 2026-12-04). She lost the Nov 3, 2026 election.
  "darline_graham": {
-  "name": "Darline Graham", "office": "U.S. Senator",
+  "name": "Darline Graham", "office": "U.S. Senate Candidate",
   "state": "South Carolina",
   "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
