@@ -273,7 +273,7 @@ import { buildTopicRules, buildDirectionalTopicRules, ISSUE_TOPIC_VOCAB, ISSUE_T
 import { PERSON_SURNAMES, PLACE_SURNAMES, PLACE_SURNAME_FULL_NAMES } from "./stance-person-names.mjs";
 // Roster names and host kinds (R18c). page-ownership imports this module too;
 // both only call each other inside functions, so the cycle is safe.
-import { pageOwnership, nameTokens, discoveryMatch } from "./page-ownership.mjs";
+import { pageOwnership, nameTokens, discoveryMatch, identityOnLine } from "./page-ownership.mjs";
 
 export const RULES_VERSION = "phase9-v3";
 // Vocabulary version for the issue keys scored from stance-topic-vocab.mjs
@@ -697,10 +697,15 @@ export function actorFor(prefix, politicianId) {
 // (X said, “…) attribution; a quote that runs over several sentences takes the
 // speaker named where it closes (or opens). Unknown speaker → no change.
 const SAY_VERB = "(?:said|says|added|adds|stated|states|noted|notes|explained|continued|remarked|declared|urged|wrote)";
-const HONORIFIC = "(?:(?:Rep|Reps|Sen|Sens|Gov|Lt|Dr|Mr|Mrs|Ms|Rev|Hon|Del|Amb|Sec|Gen)\\.\\s+)";
+// An office qualifier may sit before the honorific ("state Rep. Jane Doe",
+// "U.S. Sen. John Roe"); the honorific also covers the spelled-out titles.
+const HONORIFIC = "(?:(?:(?:U\\.\\s?S\\.|US|[Ss]tate|[Ff]ederal|[Cc]ongressional)\\s+)?(?:(?:Rep|Reps|Sen|Sens|Gov|Lt|Dr|Mr|Mrs|Ms|Rev|Hon|Del|Amb|Sec|Gen)\\.|Senator|Representative|Congressman|Congresswoman|Congressmember|Assemblymember|Assemblyman|Assemblywoman|Delegate|Governor)\\s+)";
 const TRAIL_SAY_X = new RegExp(`[”"]\\s*,?\\s*${SAY_VERB}\\s+(${HONORIFIC}?[^,.;:”"]{1,80}?)\\s*(?:[,.;:]|$)`);
 const TRAIL_X_SAY = new RegExp(`[”"]\\s*,?\\s*(${HONORIFIC}?[A-Za-z][^,.;:”"]{0,60}?)\\s+${SAY_VERB}\\b`);
 const LEAD_X_SAY = new RegExp(`^\\s*(${HONORIFIC}?[A-Za-z][^,.;:”"]{0,60}?)\\s+${SAY_VERB}\\s*[,:]?\\s*[“"]`);
+// "…,” according to state Sen. Jane Doe." / "According to Rep. John Roe, “…"
+const TRAIL_ACCORDING = new RegExp(`[”"]\\s*,?\\s*[Aa]ccording to\\s+(${HONORIFIC}?[^,.;:”"]{1,80}?)\\s*(?:[,.;:]|$)`);
+const LEAD_ACCORDING = new RegExp(`^\\s*[Aa]ccording to\\s+(${HONORIFIC}?[A-Za-z][^,.;:”"]{0,80}?)\\s*,\\s*[“"]`);
 
 /**
  * Does `text` name the politician of `politicianId` (phase9-v2)? Full name,
@@ -725,12 +730,29 @@ export function namesSelf(text, politicianId) {
   return false;
 }
 
+/**
+ * The speaker phrase names this politician AND nothing in it points at a
+ * different person (locker-attrib-v1's identity check, page-ownership.mjs): another
+ * first name with the same surname, another office ("Sen." for a representative),
+ * or another state's tag. A roster entry that is still a candidacy keeps the
+ * office check off (the title they hold now may be the older office).
+ */
+function sameLegislator(phrase, politicianId) {
+  let t = null;
+  try { t = nameTokens(politicianId); } catch { t = null; }
+  if (!t || !t.known) return true;
+  const id = identityOnLine(phrase, t);
+  if (!id.conflict) return true;
+  if (/\bcandidate\b/i.test(t.office || "") && /different office|is a (?:federal|state) office/.test(id.conflict)) return true;
+  return false;
+}
+
 /** "self" | "other" | null for a speaker phrase ("Rep. Jane Doe", "she", "Crockett"). */
 function speakerKind(phrase, politicianId) {
   const p = String(phrase || "").trim();
   if (!p) return null;
   if (/^(?:I|we|he|she)$/i.test(p)) return "self";
-  if (namesSelf(p, politicianId)) return "self";
+  if (namesSelf(p, politicianId)) return sameLegislator(p, politicianId) ? "self" : "other";
   // A named person or group (a capitalised word, after any honorific).
   if (/[A-Z]/.test(p.replace(new RegExp(`^${HONORIFIC}`), ""))) return "other";
   return null;
@@ -739,7 +761,7 @@ function speakerKind(phrase, politicianId) {
 /** The speaker one sentence names for its own quote → "self" | "other" | null. */
 export function quotedSpeakerOf(sentence, politicianId = null) {
   const s = String(sentence || "");
-  const m = TRAIL_SAY_X.exec(s) || TRAIL_X_SAY.exec(s) || LEAD_X_SAY.exec(s);
+  const m = TRAIL_SAY_X.exec(s) || TRAIL_X_SAY.exec(s) || LEAD_X_SAY.exec(s) || TRAIL_ACCORDING.exec(s) || LEAD_ACCORDING.exec(s);
   return m ? speakerKind(m[1], politicianId) : null;
 }
 

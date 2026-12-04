@@ -112,14 +112,16 @@ await t("tier 1: a caucus page that is not theirs is accepted when it quotes the
   const state = own("https://www.pahousegop.com/News/12345", "borowicz_pa", "legislative caucus page naming the member",
     ["“I will keep fighting to cut property taxes for every senior in Pennsylvania,” said state Rep. Stephanie Borowicz."]);
   assert.equal(state.own, true, state.reason);
-  assert.equal(state.kind, "attributed_quote");
+  // "said state Rep. X" now reads as theirs in the scorer's own quote reader too
+  // (quote-reader fix), so it can come back through either path.
+  assert.ok(state.kind === "attributed_quote" || state.kind === "named_speaker", state.kind);
   assert.equal(state.tier, 1);
 });
 
 await t("tier 2: a news article is accepted when it quotes them by name, with an identity check", () => {
   const o = own("https://www.inquirer.com/politics/pennsylvania/x.html", "amen_brown_pa", "interview / candidate statement cited for the politician", [NEWS_QUOTE]);
   assert.equal(o.own, true, o.reason);
-  assert.equal(o.kind, "attributed_quote");
+  assert.ok(o.kind === "attributed_quote" || o.kind === "named_speaker", o.kind);
   assert.equal(o.tier, 2);
 });
 
