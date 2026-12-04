@@ -14,6 +14,265 @@
       "note": "Misfiled: moved to heinrich/datacenter_power/29063d8011949cbb.json (statement is about data centers paying their own energy costs). Flag keeps the ingest cron from recreating the old key.",
       "by": "manual review",
       "date": "2026-11-19"
+    },
+    {
+      "key": "mike_collins/congress_oversight/cbfcf1c5ca0eeccf.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this hearing transcript excerpt to Mike Collins; it was said by Ambiguous \u2014 the hearing also includes witness Derrick Collins (not Rep. Mike Collins, R-GA). Several excerpts are from Derrick Collins's prepared statement (GAO/DOT). Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "mike_collins/cost_living/cbfcf1c5ca0eeccf.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this hearing transcript excerpt to Mike Collins; it was said by Ambiguous \u2014 the hearing also includes witness Derrick Collins (not Rep. Mike Collins, R-GA). Several excerpts are from Derrick Collins's prepared statement (GAO/DOT). Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "mike_collins/energy_production/cbfcf1c5ca0eeccf.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this hearing transcript excerpt to Mike Collins; it was said by Ambiguous \u2014 the hearing also includes witness Derrick Collins (not Rep. Mike Collins, R-GA). Several excerpts are from Derrick Collins's prepared statement (GAO/DOT). Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "mike_collins/infrastructure/cbfcf1c5ca0eeccf.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this hearing transcript excerpt to Mike Collins; it was said by Ambiguous \u2014 the hearing also includes witness Derrick Collins (not Rep. Mike Collins, R-GA). Several excerpts are from Derrick Collins's prepared statement (GAO/DOT). Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "mike_collins/power_of_purse/cbfcf1c5ca0eeccf.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this hearing transcript excerpt to Mike Collins; it was said by Ambiguous \u2014 the hearing also includes witness Derrick Collins (not Rep. Mike Collins, R-GA). Several excerpts are from Derrick Collins's prepared statement (GAO/DOT). Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "mike_collins/rural_ag/cbfcf1c5ca0eeccf.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this hearing transcript excerpt to Mike Collins; it was said by Ambiguous \u2014 the hearing also includes witness Derrick Collins (not Rep. Mike Collins, R-GA). Several excerpts are from Derrick Collins's prepared statement (GAO/DOT). Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "mike_collins/social_security/cbfcf1c5ca0eeccf.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this hearing transcript excerpt to Mike Collins; it was said by Ambiguous \u2014 the hearing also includes witness Derrick Collins (not Rep. Mike Collins, R-GA). Several excerpts are from Derrick Collins's prepared statement (GAO/DOT). Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "austin_scott/cost_living/e7806a4afe985f81.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Austin Scott; it was said by Robert C. \"Bobby\" Scott (D-VA), labeled \"Mr. SCOTT of Virginia.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "austin_scott/econ_smallbiz/a744bdfef6f4c037.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Austin Scott; it was said by Robert C. \"Bobby\" Scott (D-VA), labeled \"Mr. SCOTT of Virginia.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "austin_scott/econ_workers/c5946f7c46f1032f.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Austin Scott; it was said by Robert C. \"Bobby\" Scott (D-VA), labeled \"Mr. SCOTT of Virginia.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "austin_scott/gun_safety/a744bdfef6f4c037.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Austin Scott; it was said by Robert C. \"Bobby\" Scott (D-VA), labeled \"Mr. SCOTT of Virginia.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "glenn_thompson/infrastructure/660f9956651d20c4.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this hearing transcript excerpt to Glenn Thompson; it was said by Bennie G. Thompson (D-MS), Ranking Member of Homeland Security, speaking at a Homeland subcommittee hearing (Glenn Thompson chairs Agriculture, not this committee). Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "glenn_thompson/rural_ag/9bdcd239bfe0af9f.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Glenn Thompson; it was said by Bennie G. Thompson (D-MS). The page is headed \"HON. BENNIE G. THOMPSON\" and the turn is labeled \"Mr. THOMPSON of Mississippi.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "chuy_garcia/cost_living/a8a1c618cc27e1e4.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Jes\u00fas G. \"Chuy\" Garc\u00eda; it was said by Robert Garcia (D-CA), labeled \"Mr. GARCIA of California.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "chuy_garcia/transit/7046a326fa6412b1.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Jes\u00fas G. \"Chuy\" Garc\u00eda; it was said by Robert Garcia (D-CA), labeled \"Mr. GARCIA of California.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "ronny_jackson/rural_ag/45bfed156b48b0e0.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this hearing transcript excerpt to Ronny Jackson; it was said by Jonathan L. Jackson (D-IL), labeled \"Mr. Jackson of Illinois.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "mark_harris/enviro_energy/d7c6d5bfd8a66477.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this hearing transcript excerpt to Mark Harris; it was said by Texas state Rep. Cody Harris, a witness, not Rep. Mark Harris (R-NC). Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "mark_harris/gov_regulation/d7c6d5bfd8a66477.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this hearing transcript excerpt to Mark Harris; it was said by Texas state Rep. Cody Harris, a witness, not Rep. Mark Harris (R-NC). Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "mark_harris/infrastructure/d7c6d5bfd8a66477.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this hearing transcript excerpt to Mark Harris; it was said by Texas state Rep. Cody Harris, a witness, not Rep. Mark Harris (R-NC). Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "mike_thompson/rural_ag/6569caad1252e324.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Mike Thompson; it was said by Glenn Thompson (R-PA), labeled \"Mr. THOMPSON of Pennsylvania.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "mike_thompson/strong_defense/e8e3b2c79a40173f.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Mike Thompson; it was said by Glenn Thompson (R-PA), labeled \"Mr. THOMPSON of Pennsylvania.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "adam_gray/election_integrity/777518900444a3c4.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this hearing transcript excerpt to Adam Gray; it was said by Wyoming Secretary of State Chuck Gray, a witness, not Rep. Adam Gray (D-CA). Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "adam_gray/voter_id/777518900444a3c4.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this hearing transcript excerpt to Adam Gray; it was said by Wyoming Secretary of State Chuck Gray, a witness, not Rep. Adam Gray (D-CA). Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "david_joyce/congress_oversight/fe9d829fcb97e46f.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to David P. Joyce; it was said by John Joyce (R-PA), labeled \"Mr. JOYCE of Pennsylvania.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "david_joyce/healthcare_costs/b9a707820921130d.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to David P. Joyce; it was said by John Joyce (R-PA), labeled \"Mr. JOYCE of Pennsylvania.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "david_joyce/rural_ag/fe9d829fcb97e46f.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to David P. Joyce; it was said by John Joyce (R-PA), labeled \"Mr. JOYCE of Pennsylvania.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "frederica_wilson/border_security/a8ebe613c95f2e0b.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Frederica S. Wilson; it was said by Joe Wilson (R-SC), labeled \"Mr. WILSON of South Carolina.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "frederica_wilson/econ_growth/e819a8b42dc20de7.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Frederica S. Wilson; it was said by Joe Wilson (R-SC), labeled \"Mr. WILSON of South Carolina.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "frederica_wilson/strong_defense/ffb282991517dc81.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Frederica S. Wilson; it was said by Joe Wilson (R-SC), labeled \"Mr. WILSON of South Carolina.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "frederica_wilson/tariffs_growth/e819a8b42dc20de7.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Frederica S. Wilson; it was said by Joe Wilson (R-SC), labeled \"Mr. WILSON of South Carolina.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "sylvia_garcia/cost_living/a8a1c618cc27e1e4.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Sylvia R. Garcia; it was said by Robert Garcia (D-CA), labeled \"Mr. GARCIA of California.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "sylvia_garcia/transit/7046a326fa6412b1.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Sylvia R. Garcia; it was said by Robert Garcia (D-CA), labeled \"Mr. GARCIA of California.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "danny_davis/cost_living/80623b446c2533f8.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Danny K. Davis; it was said by Donald G. Davis (D-NC), labeled \"Mr. DAVIS of North Carolina.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "danny_davis/edu_college_cost/db6f52ae1f8b1bef.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Danny K. Davis; it was said by Donald G. Davis (D-NC), labeled \"Mr. DAVIS of North Carolina.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "danny_davis/rural_ag/ddbfa0ba5e9a7dd1.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this hearing transcript excerpt to Danny K. Davis; it was said by Dusty Johnson (R-SD), the committee chairman (\"She and I served 20 years ago as Board Members on the South Dakota Rural Development Council\"). A nearby \"Mr. Davis\" is Donald G. Davis (D-NC), not Danny K. Davis (D-IL). Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "troy_carter/cost_living/eb71cd487d6bf79d.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Troy A. Carter; it was said by Earl L. \"Buddy\" Carter (R-GA), labeled \"Mr. CARTER of Georgia.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
+    },
+    {
+      "key": "troy_carter/veterans/eb71cd487d6bf79d.json",
+      "status": "hidden",
+      "note": "Wrong-person speaker: the surname-only matcher credited this Congressional Record excerpt to Troy A. Carter; it was said by Earl L. \"Buddy\" Carter (R-GA), labeled \"Mr. CARTER of Georgia.\" Hidden so the card comes down on deploy with the speaker-matcher fix.",
+      "by": "speaker-match audit",
+      "date": "2026-12-03"
     }
   ]
 }

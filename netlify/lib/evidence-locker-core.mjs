@@ -81,7 +81,7 @@ import { createHash } from "node:crypto";
 import { ISSUE_TOPIC_LABELS } from "./stance-topic-vocab.mjs";
 import { statedSourceRuleFor, r8Label, namesBillOrOutcome, quotedSpeakerOf, KIND_LABELS, WEIGHTS as SCORE_WEIGHTS } from "./stance-score-core.mjs";
 import { readLockerDocs } from "./locker-read.mjs";
-import { pageOwnership, itemOwnership, discoveryMatch, discoveryAttribution, attributedLine, bioSiteMatch, ATTRIBUTION_ONLY_KINDS } from "./page-ownership.mjs";
+import { pageOwnership, isCspanSource, itemOwnership, discoveryMatch, discoveryAttribution, attributedLine, bioSiteMatch, ATTRIBUTION_ONLY_KINDS } from "./page-ownership.mjs";
 import { lockedLabelFor } from "./locked-ground-truth.mjs";
 import { statementDateFor, statementDateLine, ownWordsCheck, SITE_POLICY } from "./evidence-statement.mjs";
 
@@ -1093,6 +1093,8 @@ export const sameTextKey = (t) => String(t || "").toLowerCase().normalize("NFKC"
  * item always is. { ok, reason } — the same gate ownEvidenceRows applies first.
  */
 export function lockerItemAccepted(doc, review = null) {
+  // C-SPAN is not a source: not even an editor-reviewed item stands on it.
+  if (isCspanSource({ sourceType: doc?.source_type, attribution: doc?.attribution, link: doc?.link })) return { ok: false, reason: "C-SPAN video is not used as a source" };
   if (review?.status === "reviewed") return { ok: true, reason: "editor-reviewed" };
   const o = itemOwnership(doc);
   if (!o.own) return { ok: false, reason: `not their own page (${o.kind}): ${o.reason}` };

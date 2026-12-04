@@ -420,11 +420,27 @@ export function bioSiteMatch({ link, politicianId, urls = [] } = {}, { bioSites 
 export const discoveryAttribution = (m) => (/\bpersonal\b/i.test(`${m?.source_type || ""} ${m?.kind || ""}`) ? "Source: personal site" : "Source: campaign page");
 
 /**
+ * Is this a C-SPAN source? By the source label ("official House proceedings
+ * video (C-SPAN)", "Source: C-SPAN video") or the c-span.org host. Only the
+ * C-SPAN label and host: other YouTube channels are not touched. Pure.
+ * Accepts the pageOwnership args ({ sourceType, link, attribution }).
+ */
+export function isCspanSource({ sourceType = "", attribution = "", link = "", sourceLabel = "", sourceUrl = "" } = {}) {
+  if (/\bc-span\b/i.test(`${sourceType} ${attribution} ${sourceLabel}`)) return true;
+  for (const u of [link, sourceUrl]) {
+    try { if (/(?:^|\.)c-span\.org$/i.test(new URL(String(u)).hostname)) return true; } catch { /* not a URL */ }
+  }
+  return false;
+}
+
+/**
  * Is this page the politician's own? The ownership rules below, then — for a
  * campaign-pages source only (`sourceId` "cp-…") — the discovery match: the
  * discovery job linked the page (`link` or one of `urls`) to them.
  */
 export function pageOwnership(args = {}, opts = {}) {
+  // C-SPAN is not a source (see isCspanSource): never theirs, whatever the page.
+  if (isCspanSource(args)) return { own: false, kind: "cspan", reason: "C-SPAN video is not used as a source" };
   const base = ruleOwnership(args, opts);
   // Their own page: accepted exactly as before.
   if (base.own && base.kind !== "named_speaker") return base;
@@ -791,6 +807,7 @@ export function itemOwnership(doc) {
     link: d.link || d.source?.url,
     politicianId: d.politician_id || pl.politician_id,
     sourceType: d.source_type || pl.source_type,
+    attribution: d.attribution || pl.attribution,
     // Campaign-pages items only: the discovery match (see discoveryMatch).
     sourceId: d.source_id || pl.source_id,
     urls: [d.discovery_match?.url || pl.discovery_match?.url].filter(Boolean),

@@ -80,7 +80,7 @@ const laneFrontier = () => ({ frontier: {
     fe("t1_member", "T1Hearing01", { kind: "hearing", type: "official House committee video (House Judiciary Committee) — hearing", published: "2026-11-10" }),
     fe("t1_member", "T1Official1", { published: "2026-11-25" }),
   ],
-  zero_ev: [fe("zero_ev", "ZeroCspan01", { kind: "video post", type: "official House proceedings video (C-SPAN) — video post" })],
+  zero_ev: [fe("zero_ev", "ZeroComm001", { kind: "video post", type: "official House committee video (House Judiciary Committee) — video post" })],
   t2_covered: [fe("t2_covered", "T2Floor0001", { kind: "floor speech", type: "official YouTube video (own channel) — floor speech" })],
 }, seen: {} });
 
@@ -138,7 +138,7 @@ await t("the lane stays on one member until covered, then: a member who got VIDE
 
 await t("entries already in the pull list, already read or waiting in the transcript queue are not given a lane slot", async () => {
   const fr = laneFrontier();
-  fr.seen[freshLib.normUrl(W("ZeroCspan01"))] = "2026-11-27";
+  fr.seen[freshLib.normUrl(W("ZeroComm001"))] = "2026-11-27";
   const lane = video.planVideoLane(fr, { roster: LANE_ROSTER, counts: LANE_COUNTS, known: new Set([freshLib.normUrl(W("T1Hearing01"))]), pendingVideoIds: new Set(["T1Official1"]), log: () => {} });
   assert.deepEqual(lane.picks.map((p) => p.url), [W("T1Campaign1"), W("T2Floor0001")], "tier 1 first; the spare slot goes to the tier-2 member's floor speech");
   assert.equal(video.planVideoLane({ frontier: {}, seen: {} }, { roster: LANE_ROSTER, counts: {}, log: () => {} }).reserved, 0, "nothing waiting → nothing reserved");

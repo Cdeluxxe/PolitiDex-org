@@ -39,6 +39,7 @@
 
 import { logCandidateStances, hasRulesFor, TOPIC_RULES, NO_POLE_TOPICS, SCORED_TOPICS, WEIGHTS } from "./stance-score-core.mjs";
 import { maybeWriteLockerItem, citationExcerpts } from "./evidence-locker-core.mjs";
+import { isCspanSource } from "./page-ownership.mjs";
 
 export const TRANSCRIPT_STORE_NAME = "video-transcripts";
 export const TRANSCRIPT_PROVIDER = "gemini";
@@ -846,6 +847,12 @@ export async function processTranscriptQueue({
       const videoId = entry?.video_id;
       if (!videoId || !entry?.src?.politician_id) { try { await store.delete(key); } catch {} return; }
       const pid = entry.src.politician_id;
+      // C-SPAN is not a source: an entry queued before that is dropped, no transcription call.
+      if (isCspanSource({ sourceType: entry.src.source_type })) {
+        log(`video-transcribe: SKIP ${pid} ${watchUrl(videoId)} — C-SPAN video is not used as a source; queue entry dropped`);
+        try { await store.delete(key); } catch {}
+        return;
+      }
       let doc = await readTranscript(store, videoId);
       // Re-transcription (requestRetranscribe): the cached doc is set aside —
       // unless it is already at the current versions and no force was asked.

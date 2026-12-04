@@ -33,6 +33,7 @@
 import { cleanReadableText } from "./evidence-locker-core.mjs";
 import { fetchOEmbed } from "./youtube-oembed.mjs";
 import { readTranscript, hasOwnSpeech, enqueueTranscript, buildVideoRecord, videoRecordKey } from "./video-transcripts.mjs";
+import { isCspanSource } from "./page-ownership.mjs";
 
 export const SOCIAL_CLASSES = {
   youtube: "official YouTube channel — recent videos (transcript, else description)",
@@ -152,6 +153,11 @@ export async function pullYouTubeVideo(src, { fetch, store, now = () => new Date
   const fetchedAt = now().toISOString();
   const stats = { videos: 1, stored: 0, transcript: 0, fallback: 0, seen: 0, queued: 0 };
   const id = youtubeVideoId(src.url);
+  // C-SPAN is not a source: no oEmbed call, no transcript queue entry, nothing stored.
+  if (isCspanSource({ sourceType: src.source_type, link: src.url })) {
+    log(`raw-ingest: SKIP ${src.politician_id} ${src.url} — C-SPAN video is not used as a source`);
+    return { ok: true, key: null, url: src.url, fetched_at: fetchedAt, skipped: "C-SPAN is not a source", youtube: stats };
+  }
   try {
     if (!id) throw new Error("not a YouTube video URL");
     const meta = await fetchOEmbed(id, { fetch, timeoutMs: VIDEO_META_TIMEOUT_MS });

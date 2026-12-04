@@ -226,6 +226,13 @@ await t("search costs 100 units, a list call 1; the summary line has the request
   assert.match(video.youtubeUnitsLine(video.createYoutubeMeter({})), /^youtube-api: 0 units \(search 0, list 0\)/);
 });
 
+// A non-C-SPAN search channel so meter tests still exercise search units. Production configs have none.
+const OTHER_SEARCH = { channel_id: "UCffffffffffffffffffffff", label: "member mention", query: "Thomas Massie", title_must: /\bmassie\b/i };
+const withSearch = (pid = "massie", over = {}) => {
+  const base = video.VIDEO_SPEECH_SOURCES.massie;
+  return { [pid]: { ...base, ...over, name: over.name || (pid === "massie" ? base.name : "Pat Doe"), search_channels: [OTHER_SEARCH] } };
+};
+
 const MASSIE_FETCH = (calls) => async (u) => {
   const url = String(u); calls.push(url);
   if (url.includes("/feeds/videos.xml")) return { ok: false, status: 500, text: async () => "" };
@@ -234,25 +241,25 @@ const MASSIE_FETCH = (calls) => async (u) => {
   return { ok: false, status: 404, text: async () => "" };
 };
 
-await t("discovery counts the units it sends: uploads fallback (list) + C-SPAN search", async () => {
+await t("discovery counts the units it sends: uploads fallback (list) + a non-C-SPAN search", async () => {
   const calls = [];
   const meter = video.createYoutubeMeter({ dayUnits: 0, day: "2026-11-27" });
-  const out = await video.discoverVideoSpeech({ politicians: ["massie"], fresh: { frontier: {}, seen: {} }, fetch: MASSIE_FETCH(calls), state: { last: {} }, youtubeKey: "k", govinfoKey: "", mergeFrontier: freshLib.mergeFrontier, youtubeMeter: meter, log: () => {} });
+  const out = await video.discoverVideoSpeech({ politicians: ["massie"], configs: withSearch(), fresh: { frontier: {}, seen: {} }, fetch: MASSIE_FETCH(calls), state: { last: {} }, youtubeKey: "k", govinfoKey: "", mergeFrontier: freshLib.mergeFrontier, youtubeMeter: meter, log: () => {} });
   assert.deepEqual({ units: out.youtube_api.units, search: out.youtube_api.search, list: out.youtube_api.list }, { units: 101, search: 100, list: 1 });
   assert.equal(calls.filter((c) => c.includes("googleapis")).length, 2);
   assert.equal(video.youtubeUnitsLine(meter), "youtube-api: 101 units (search 100, list 1) · 1 search call(s), 1 list call(s) · 101 units today (2026-11-27 Pacific)");
 });
 
-await t("the soft daily guard skips new C-SPAN searches past ~6,000 units; list calls still run", async () => {
+await t("the soft daily guard skips new searches past ~6,000 units; list calls still run", async () => {
   assert.equal(video.YOUTUBE_SEARCH_GUARD_UNITS, 6_000);
   const calls = []; const logs = [];
   const meter = video.createYoutubeMeter({ dayUnits: 5_950, day: "2026-11-27" });
-  const out = await video.discoverVideoSpeech({ politicians: ["massie"], fresh: { frontier: {}, seen: {} }, fetch: MASSIE_FETCH(calls), state: { last: {} }, youtubeKey: "k", govinfoKey: "", mergeFrontier: freshLib.mergeFrontier, youtubeMeter: meter, log: (l) => logs.push(l) });
+  const out = await video.discoverVideoSpeech({ politicians: ["massie"], configs: withSearch(), fresh: { frontier: {}, seen: {} }, fetch: MASSIE_FETCH(calls), state: { last: {} }, youtubeKey: "k", govinfoKey: "", mergeFrontier: freshLib.mergeFrontier, youtubeMeter: meter, log: (l) => logs.push(l) });
   assert.ok(!calls.some((c) => c.includes("/youtube/v3/search")), "no search request sent");
   assert.ok(calls.some((c) => c.includes("/youtube/v3/playlistItems")));
   assert.equal(out.youtube_api.search, 0); assert.equal(out.youtube_api.list, 1); assert.equal(out.youtube_api.search_skipped, 1);
-  assert.ok(logs.some((l) => /SKIP massie YouTube C-SPAN search .* daily YouTube API guard/.test(l)));
-  assert.match(video.youtubeUnitsLine(meter), /1 C-SPAN search\(es\) skipped by the daily guard/);
+  assert.ok(logs.some((l) => /SKIP massie YouTube member mention search .* daily YouTube API guard/.test(l)));
+  assert.match(video.youtubeUnitsLine(meter), /1 search\(es\) skipped by the daily guard/);
 });
 
 await t("the day's total is kept per Pacific quota day and resets on a new day", async () => {
@@ -294,23 +301,23 @@ await t("a new quota day resets stored units and the pace allowance to the burst
   assert.equal(video.youtubePaceAllowance({ now: after, guard: 6_000, burst: 300 }), 300, "the new day starts at the burst");
 });
 
-await t("pacing skips C-SPAN searches ahead of the day's schedule; list calls still run", async () => {
+await t("pacing skips searches ahead of the day's schedule; list calls still run", async () => {
   const calls = []; const logs = [];
   // 3 hours into the Pacific day: 6_000 * 3/24 + 300 = 1_050 allowed.
   const now = new Date("2026-11-27T11:00:00Z");
   const meter = video.createYoutubeMeter({ dayUnits: 1_050, day: "2026-11-27", now });
   assert.equal(meter.paceAllowance(), 1_050);
   const out = await video.discoverVideoSpeech({
-    politicians: ["massie"], fresh: { frontier: {}, seen: {} }, fetch: MASSIE_FETCH(calls),
+    politicians: ["massie"], configs: withSearch(), fresh: { frontier: {}, seen: {} }, fetch: MASSIE_FETCH(calls),
     state: { last: {} }, youtubeKey: "k", govinfoKey: "", mergeFrontier: freshLib.mergeFrontier,
     youtubeMeter: meter, now: () => now, log: (l) => logs.push(l),
   });
   assert.ok(!calls.some((c) => c.includes("/youtube/v3/search")), "no search request sent");
   assert.ok(calls.some((c) => c.includes("/youtube/v3/playlistItems")));
   assert.equal(out.youtube_api.search, 0); assert.equal(out.youtube_api.search_skipped_pace, 1);
-  assert.ok(logs.some((l) => /SKIP massie YouTube C-SPAN search .* YouTube API pacing/.test(l)));
+  assert.ok(logs.some((l) => /SKIP massie YouTube member mention search .* YouTube API pacing/.test(l)));
   assert.ok(!logs.some((l) => /daily YouTube API guard/.test(l)), "pacing is not logged as the daily cap");
-  assert.match(video.youtubeUnitsLine(meter), /1 C-SPAN search\(es\) skipped by pacing \(spread over the quota day\)/);
+  assert.match(video.youtubeUnitsLine(meter), /1 search\(es\) skipped by pacing \(spread over the quota day\)/);
 });
 
 await t("the burst lets a few searches run at the start of the quota day", async () => {
@@ -356,20 +363,18 @@ await t("the last 400 units of the daily guard are held for high-value member se
   assert.equal(general.canSearch({ priority: true }), true, "a tier-1 / tier-2 search may use the reserve");
   const calls = []; const logs = [];
   const meter = video.createYoutubeMeter({ dayUnits: 5_650, day: "2026-11-27", now });
-  const configs = {
-    pat_doe: { name: "Pat Doe", default_topic: "cost_living", youtube_channels: [], search_channels: [{ channel_id: "UCb--64Gl51jIEVE-GLDAVTg", label: "C-SPAN", query: "Pat Doe", title_must: /\bdoe\b/i }], govinfo: { collections: [] } },
-  };
+  const configs = withSearch("pat_doe", { youtube_channels: [], govinfo: { collections: [] } });
   await video.discoverVideoSpeech({
     politicians: ["pat_doe"], configs, fresh: { frontier: {}, seen: {} }, fetch: MASSIE_FETCH(calls),
     state: { last: {} }, youtubeKey: "k", govinfoKey: "", mergeFrontier: freshLib.mergeFrontier,
     youtubeMeter: meter, now: () => now, log: (l) => logs.push(l),
   });
   assert.ok(!calls.some((c) => c.includes("/youtube/v3/search")));
-  assert.ok(logs.some((l) => /SKIP pat_doe YouTube C-SPAN search .* YouTube API reserve/.test(l)));
+  assert.ok(logs.some((l) => /SKIP pat_doe YouTube member mention search .* YouTube API reserve/.test(l)));
   const priCalls = [];
   const pri = video.createYoutubeMeter({ dayUnits: 5_650, day: "2026-11-27", now });
   await video.discoverVideoSpeech({
-    politicians: ["massie"], fresh: { frontier: {}, seen: {} }, fetch: MASSIE_FETCH(priCalls),
+    politicians: ["massie"], configs: withSearch(), fresh: { frontier: {}, seen: {} }, fetch: MASSIE_FETCH(priCalls),
     state: { last: {} }, youtubeKey: "k", govinfoKey: "", mergeFrontier: freshLib.mergeFrontier,
     youtubeMeter: pri, searchPriority: new Set(["massie"]), now: () => now, log: () => {},
   });
@@ -395,10 +400,10 @@ await t("every ingest run logs one youtube-api line and stores the day's total",
   const report = await res.json();
   const lines = logs.filter((l) => l.startsWith("youtube-api: "));
   assert.equal(lines.length, 1, "one summary line per run");
-  assert.match(lines[0], /^youtube-api: 101 units \(search 100, list 1\)/);
-  assert.equal(report.youtube_api.units, 101);
+  assert.match(lines[0], /^youtube-api: 1 units \(search 0, list 1\)/);
+  assert.equal(report.youtube_api.units, 1);
   const doc = await rot.get(video.YOUTUBE_UNITS_STATE_KEY);
-  assert.equal(doc.units, 101, "the day's total is stored");
+  assert.equal(doc.units, 1, "the day's total is stored");
   assert.equal(doc.ledger, true, "counted through the reserve-then-call ledger, not a run-end save");
 });
 
@@ -471,7 +476,7 @@ await t("units are counted BEFORE the request is sent, so a run cut off mid-call
     seenAtSend = (await stored(st)).units;
     throw new Error("function killed at the hard stop");
   };
-  await video.discoverVideoSpeech({ politicians: ["massie"], fresh: { frontier: {}, seen: {} }, fetch, state: { last: {} }, youtubeKey: "k", govinfoKey: "", mergeFrontier: freshLib.mergeFrontier, youtubeMeter: meter, now: () => new Date("2026-11-28T07:00:00Z"), log: () => {} });
+  await video.discoverVideoSpeech({ politicians: ["massie"], configs: withSearch(), fresh: { frontier: {}, seen: {} }, fetch, state: { last: {} }, youtubeKey: "k", govinfoKey: "", mergeFrontier: freshLib.mergeFrontier, youtubeMeter: meter, now: () => new Date("2026-11-28T07:00:00Z"), log: () => {} });
   assert.ok(seenAtSend >= 1_100, `the ledger already held the search when the request went out (saw ${seenAtSend})`);
   assert.equal((await stored(st)).units, 1_000 + meter.units, "failed requests stay counted");
   // The run-end save does not count them a second time.
@@ -484,7 +489,7 @@ await t("an unreadable or unwritable ledger refuses the request (fail closed), n
     const st = ledgerStore({ day: DAY, units: 0, search: 0, list: 0, ledger: true }, opts);
     const meter = video.createYoutubeMeter({ day: DAY, now: LATE, ledger: st });
     const calls = [];
-    const out = await video.discoverVideoSpeech({ politicians: ["massie"], fresh: { frontier: {}, seen: {} }, fetch: MASSIE_FETCH(calls), state: { last: {} }, youtubeKey: "k", govinfoKey: "", mergeFrontier: freshLib.mergeFrontier, youtubeMeter: meter, now: () => LATE, log: () => {} });
+    const out = await video.discoverVideoSpeech({ politicians: ["massie"], configs: withSearch(), fresh: { frontier: {}, seen: {} }, fetch: MASSIE_FETCH(calls), state: { last: {} }, youtubeKey: "k", govinfoKey: "", mergeFrontier: freshLib.mergeFrontier, youtubeMeter: meter, now: () => LATE, log: () => {} });
     assert.ok(!calls.some((c) => c.includes("googleapis")), "no YouTube Data API request");
     assert.equal(out.youtube_api.units, 0);
     assert.equal(out.youtube_api.search_skipped_ledger, 1);

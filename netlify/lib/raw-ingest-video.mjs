@@ -11,8 +11,7 @@
 // ingest roster by videoSpeechConfigFromRoster:
 //   · member channel feed — only channel ids already verified on the roster
 //     (a "youtube" source with a channel_id); none are guessed;
-//   · C-SPAN search — the politician's full name, a clip title must name them
-//     (full name, or an office title + surname);
+//   · (C-SPAN search was dropped: C-SPAN is not a source — see isCspanSource);
 //   · GovInfo floor speeches / hearings — sitting House / Senate members only
 //     (chamber from the member map, else the official .house.gov /
 //     .senate.gov host); the speaking-turn match uses their surname;
@@ -30,9 +29,7 @@
 //     channel id is the one the channel's own feed reports for its handle.
 //     When the feed fails and a YouTube Data API key is set, the channel's
 //     uploads playlist is read through the API instead.
-//   · youtube_video (C-SPAN) — recent C-SPAN clips whose title names the
-//     member, found through the YouTube Data API search endpoint
-//     (YOUTUBE_API_KEY). No key → logged and skipped.
+//   · (youtube_video from C-SPAN — no longer discovered, pulled or transcribed.)
 //   · floor_speech — the member's own House floor remarks and extensions of
 //     remarks in the Congressional Record (GovInfo search, CREC collection).
 //   · hearing_transcript — published House hearing transcripts that list the
@@ -69,7 +66,9 @@ import { parseYouTubeFeed, youtubeFeedUrl, youtubeWatchUrl } from "./raw-ingest-
 import { topicHits, normUrl } from "./raw-ingest-fresh.mjs";
 import { hasRulesFor } from "./stance-score-core.mjs";
 import { describeFetchError } from "./raw-ingest-hosts.mjs";
+import { isCspanSource } from "./page-ownership.mjs";
 import { wordGapRank, GAP_RANK } from "./raw-ingest-word-gap.mjs";
+import MEMBER_MAP from "../../db/vr-member-map.json" with { type: "json" };
 
 export const VIDEO_SPEECH_STATE_KEY = "video-speech-discovery.json";
 export const VIDEO_DISCOVERY_INTERVAL_MS = 60 * 60_000;   // one discovery pass per politician per hour
@@ -80,7 +79,7 @@ export const SPEECH_FETCH_TIMEOUT_MS = 12_000;
 export const MAX_SPEECH_BODY_CHARS = 200_000;
 
 export const VIDEO_SPEECH_CLASSES = {
-  youtube_video: "YouTube video — member channel upload or C-SPAN clip (transcribed, member's own words scored)",
+  youtube_video: "YouTube video — member channel upload (transcribed, member's own words scored)",
   floor_speech: "House floor remarks / extension of remarks in the Congressional Record (member's own turns scored)",
   hearing_transcript: "published House hearing transcript (member's own turns scored)",
   facebook_video: "video post on the member's own Facebook page (not available: no Facebook access configured)",
@@ -106,10 +105,7 @@ export const VIDEO_SPEECH_SOURCES = {
       // reports this channel id; oEmbed author of its uploads is @RepThomasMassie.
       { channel_id: "UCpmXOtvvXC3GE8o9VxYNK7g", handle: "@RepThomasMassie", label: "member channel" },
     ],
-    search_channels: [
-      // C-SPAN's own channel feed reports this id. Searched for clips naming the member.
-      { channel_id: "UCb--64Gl51jIEVE-GLDAVTg", label: "C-SPAN", query: "Thomas Massie", title_must: /\bmassie\b/i },
-    ],
+    search_channels: [], // C-SPAN is not a source (isCspanSource); no search channels
     govinfo: { collections: ["CREC", "CHRG"] },
     facebook_pages: [],
   },
@@ -276,6 +272,10 @@ export const isVideoSpeechClass = (c) => Object.prototype.hasOwnProperty.call(VI
 /** A frontier entry / pull-list source queued by this module. */
 export const isVideoSpeechEntry = (s) => String(s?.source_id || "").startsWith(VS_PREFIX) && isVideoSpeechClass(s?.source_class);
 const CSPAN_CHANNEL_ID = "UCb--64Gl51jIEVE-GLDAVTg";
+/** A search channel that is C-SPAN's (never searched: C-SPAN is not a source). */
+const isCspanChannel = (ch) => ch?.channel_id === CSPAN_CHANNEL_ID || /\bc-span\b/i.test(String(ch?.label || ""));
+/** A frontier / source entry that is a C-SPAN clip. */
+const isCspanEntry = (e) => isCspanSource({ sourceType: e?.source_type, link: e?.url });
 const NAME_SUFFIX = /^(?:jr|sr|ii|iii|iv|v|md|phd|esq)\.?$/i;
 const asciiName = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "");
 const reEsc = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -344,7 +344,6 @@ export function videoSpeechConfigFromRoster(row, { member = null } = {}) {
   const display = oneLine(row.name || member?.name || "");
   const name = oneLine(member?.name || row.name || "");
   const np = nameParts(display) || nameParts(name);
-  const firsts = [...new Set([nameParts(display)?.first, nameParts(name)?.first].filter(Boolean))];
   const chamber = chamberForRow(row, member);
   const channels = [];
   for (const s of [row.official, ...(row.sources || [])]) {
@@ -355,17 +354,13 @@ export function videoSpeechConfigFromRoster(row, { member = null } = {}) {
   }
   if (!np && !channels.length) return null;
   const topics = [row.official?.topic, ...(row.sources || []).map((s) => s?.topic)].filter((t) => t && hasRulesFor(t));
-  const office = "(?:rep|sen|gov|senator|representative|congressman|congresswoman|governor|speaker|leader)\\.?";
   return {
     name: display || name || row.politician_id,
     ...(np ? { surname: np.last } : {}),
     chamber,
     default_topic: topics[0] || "cost_living",
     youtube_channels: channels,
-    search_channels: np ? [{
-      channel_id: CSPAN_CHANNEL_ID, label: "C-SPAN", query: `${np.first} ${np.last}`,
-      title_must: new RegExp(`\\b(?:(?:${firsts.map(reEsc).join("|")})\\s+(?:[A-Z]\\.\\s+)?${reEsc(np.last)}|${office}\\s+${reEsc(np.last)})\\b`, "i"),
-    }] : [],
+    search_channels: [], // C-SPAN is not a source (isCspanSource)
     govinfo: { collections: np && chamber ? ["CREC", "CHRG"] : [] },
     facebook_pages: [],
     derived: true,
@@ -661,12 +656,12 @@ export function youtubeUnitsLine(meter) {
   const ledgerSkips = s.search_skipped_ledger || 0;
   const bits = [`youtube-api: ${s.units} units (search ${s.search}, list ${s.list}) · ${s.search_calls} search call(s), ${s.list_calls} list call(s)`];
   if (s.day) bits[0] += ` · ${s.day_units} units today (${s.day} Pacific)`;
-  if (pace) bits.push(`${pace} C-SPAN search(es) skipped by pacing (spread over the quota day)`);
-  if (reserve) bits.push(`${reserve} C-SPAN search(es) held for high-value members (daily reserve)`);
-  if (ledgerSkips) bits.push(`${ledgerSkips} C-SPAN search(es) skipped — the unit ledger could not be read or written`);
+  if (pace) bits.push(`${pace} search(es) skipped by pacing (spread over the quota day)`);
+  if (reserve) bits.push(`${reserve} search(es) held for high-value members (daily reserve)`);
+  if (ledgerSkips) bits.push(`${ledgerSkips} search(es) skipped — the unit ledger could not be read or written`);
   if (s.list_skipped) bits.push(`${s.list_skipped} 1-unit list read(s) skipped by the daily guard / ledger`);
-  if (guard) bits.push(`${guard} C-SPAN search(es) skipped by the daily guard (≥ ${s.guard} units)`);
-  else if (s.search_skipped && !pace && !reserve && !ledgerSkips) bits.push(`${s.search_skipped} C-SPAN search(es) skipped by the daily guard (≥ ${s.guard} units)`);
+  if (guard) bits.push(`${guard} search(es) skipped by the daily guard (≥ ${s.guard} units)`);
+  else if (s.search_skipped && !pace && !reserve && !ledgerSkips) bits.push(`${s.search_skipped} search(es) skipped by the daily guard (≥ ${s.guard} units)`);
   return bits.join(" · ");
 }
 
@@ -845,7 +840,7 @@ export async function discoverVideoSpeech({
         source_type: `official YouTube video (own channel) — ${speechKindOf(v.title)}`,
         title: v.title, published: v.published, found_from: youtubeFeedUrl(ch.channel_id), kind: speechKindOf(v.title), rank: 6, now: at,
       }) }))),
-      ...cfg.search_channels.map((ch) => searchChannelVideos(ch, { fetch, youtubeKey, meter, priority: isSearchPriority(searchPriority, pid) }).then((r) => ({ r, source: `YouTube ${ch.label} search "${ch.query}"`, make: (v) => entry(pid, cfg, {
+      ...(cfg.search_channels || []).filter((ch) => !isCspanChannel(ch)).map((ch) => searchChannelVideos(ch, { fetch, youtubeKey, meter, priority: isSearchPriority(searchPriority, pid) }).then((r) => ({ r, source: `YouTube ${ch.label} search "${ch.query}"`, make: (v) => entry(pid, cfg, {
         url: youtubeWatchUrl(v.video_id), source_class: "youtube_video",
         source_type: cspanSourceType(cfg.chamber, speechKindOf(v.title)),
         title: v.title, published: v.published, found_from: `youtube:${ch.channel_id}?q=${ch.query}`, kind: speechKindOf(v.title), rank: 6, now: at,
@@ -916,7 +911,7 @@ export function addVideoSpeechSources(sources, fresh, { politicians = [], max, p
   const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, "").toLowerCase(); } catch { return ""; } };
   for (const pid of politicians) {
     if (!videoSpeechConfigFor(pid, configs)) continue;
-    const list = (fresh?.frontier?.[pid] || []).filter(isVideoSpeechEntry)
+    const list = (fresh?.frontier?.[pid] || []).filter((e) => isVideoSpeechEntry(e) && !isCspanEntry(e))
       .sort((a, b) => String(b.published || b.found_at || "").localeCompare(String(a.published || a.found_at || "")) || (Number(b.rank) || 0) - (Number(a.rank) || 0));
     let n = 0, waiting = 0;
     for (const cand of list) {
@@ -1087,7 +1082,7 @@ export function planVideoLane(fresh, {
   const st = normaliseVideoLaneState(state);
   const out = { picks: [], reserved: 0, members: [], eligible: [], covered: [], targets: null, state: st };
   const vid = (u) => (/[?&]v=([A-Za-z0-9_-]{11})/.exec(String(u || "")) || [])[1] || null;
-  const open = (pid) => (fresh?.frontier?.[pid] || []).filter((e) => isVideoSpeechEntry(e))
+  const open = (pid) => (fresh?.frontier?.[pid] || []).filter((e) => isVideoSpeechEntry(e) && !isCspanEntry(e))
     .filter((e) => { const u = normUrl(e.url); const id = vid(e.url); return !known.has(u) && !fresh.seen?.[u] && !(id && pendingVideoIds.has(id)); });
   const gapWaiting = (pid) => !!wordGaps?.[pid] && open(pid).some((e) => isWvaGapEntry(e, wordGaps));
   // Tier-1 / tier-2 standing (logged every run) and who has left the lane.
@@ -1152,13 +1147,155 @@ export function planVideoLane(fresh, {
 
 // ── Speech transcript pull (floor_speech / hearing_transcript) ─────────────
 
-const SPEAKER_LINE = /^\s{2,}((?:(?:Mr|Ms|Mrs|Miss|Dr)\.\s+[A-Z][A-Za-z'’-]+(?:\s+of\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)?)|(?:The\s+(?:SPEAKER|CHAIR|CHAIRMAN|CHAIRWOMAN|PRESIDING OFFICER|ACTING PRESIDENT|CLERK|VICE PRESIDENT|PRESIDENT)(?:\s+pro\s+tempore)?(?:\s+\([^)]*\))?)|(?:(?:Chairman|Chairwoman|Chair|Ranking Member|Senator|Representative|Secretary|Director|General|Judge|Attorney General)\s+[A-Z][A-Za-z'’-]+))\.\s+/;
+// A speaker label opens a turn: "Mr. THOMPSON of Pennsylvania.", "Ms. DEAN of
+// Pennsylvania.", "Mr. MASSIE.", "Chairman ELLZEY.", "Senator Fischer.", "The
+// SPEAKER pro tempore (Mr. Bost).". A name may be up to three words ("Blunt
+// Rochester", "McClain Delaney"); a label that cannot be read still ENDS the
+// turn before it, so its words are never added to the previous speaker's.
+const NAME_TOKEN = "[A-Z][A-Za-z'’-]+";
+const SPEAKER_LINE = new RegExp(`^\\s{2,}((?:(?:Mr|Ms|Mrs|Miss|Dr)\\.\\s+${NAME_TOKEN}(?:\\s+${NAME_TOKEN}){0,2}(?:\\s+of\\s+[A-Z][a-z]+(?:\\s+[A-Z][a-z]+)*)?)|(?:The\\s+(?:SPEAKER|CHAIR|CHAIRMAN|CHAIRWOMAN|PRESIDING OFFICER|ACTING PRESIDENT|CLERK|VICE PRESIDENT|PRESIDENT)(?:\\s+pro\\s+tempore)?(?:\\s+\\([^)]*\\))?)|(?:(?:Chairman|Chairwoman|Chair|Ranking Member|Senator|Representative|Secretary|Director|General|Judge|Attorney General)\\s+${NAME_TOKEN}(?:\\s+${NAME_TOKEN}){0,2}))\\.\\s+`);
 const NOISE_LINE = /^\s*(?:\{time\}\s*\d+|\[\[Page [^\]]+\]\]|_{5,}|-{5,}|\[.*Congressional Record.*\]|\[(?:House|Senate)\]|\[Pages? [^\]]+\]|From the Congressional Record Online.*)\s*$/i;
 
-/** The member's own speaking turns in a Congressional Record / hearing text, joined. */
-export function ownSpeakingTurns(html, surname) {
+export const STATE_NAMES = {
+  AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", FL: "Florida", GA: "Georgia",
+  HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland",
+  MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey",
+  NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina",
+  SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming",
+  DC: "District of Columbia", PR: "Puerto Rico", GU: "Guam", VI: "Virgin Islands", AS: "American Samoa", MP: "Northern Mariana Islands",
+};
+// GPO prints the territory both ways ("Northern Mariana Islands", "Northern Marina Islands" in one hearing).
+const STATE_ALIASES = { "northern marina islands": "northern mariana islands", "u.s. virgin islands": "virgin islands" };
+const foldName = (s) => asciiName(s).toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ").trim();
+const stateKey = (s) => { const k = foldName(s); return STATE_ALIASES[k] || k; };
+const STATE_RE_SRC = [...Object.values(STATE_NAMES), ...Object.keys(STATE_ALIASES).map((k) => k.replace(/\b\w/g, (c) => c.toUpperCase()))].sort((a, b) => b.length - a.length).map(reEsc).join("|");
+
+/** Last word of a name ("Frederica S. Wilson" → "wilson", "Lisa Blunt Rochester" → "rochester"), folded for comparing. */
+export function surnameKey(name) {
+  const parts = asciiName(name).replace(/["“”(].*?["“”)]/g, " ").split(/[\s,]+/).filter(Boolean);
+  while (parts.length > 1 && NAME_SUFFIX.test(parts[parts.length - 1])) parts.pop();
+  return foldName(parts[parts.length - 1] || "").replace(/\.$/, "");
+}
+
+/** { title, surname, state } of one speaker label as printed, or null (the Chair, the Clerk …). */
+export function parseSpeakerLabel(label) {
+  const m = /^(Mr|Ms|Mrs|Miss|Dr|Chairman|Chairwoman|Chair|Ranking Member|Senator|Representative)\.?\s+(.+?)(?:\s+of\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)*))?$/.exec(oneLine(label));
+  if (!m) return null;
+  return { title: m[1], surname: surnameKey(m[2]), state: m[3] ? stateKey(m[3]) : "" };
+}
+
+// Member roster for "is this surname shared?": current members of one chamber.
+const MEMBERS = (MEMBER_MAP?.members || []).filter((m) => m && m.slug && m.serving119 !== false);
+const MEMBER_BY_SLUG = new Map(MEMBERS.map((m) => [m.slug, m]));
+
+/**
+ * Who a politician is, for matching speaker labels: { name, surname, state (full
+ * name, folded), chamber, shared, sameState }. State and chamber come from the
+ * member map (by politician id), else the configuration, else the page address.
+ * `shared` is true when another current member of that chamber has the same
+ * surname; `sameState` when one of them is from the same state too.
+ */
+export function speakerIdentity({ pid = "", name = "", surname = "", state = "", chamber = "", url = "" } = {}, { members = MEMBERS, bySlug = MEMBER_BY_SLUG } = {}) {
+  const m = bySlug.get(String(pid)) || null;
+  const sk = surnameKey(surname || m?.name || name);
+  let ch = chamber || m?.chamber || "";
+  if (!ch) { const g = /-Pg([HSE])\d/.exec(String(url)) || /(hhrg|jhrg|shrg)/.exec(String(url)); ch = g ? (/^[HE]$|^[hj]hrg$/.test(g[1]) ? "house" : "senate") : ""; }
+  const abbr = String(state || m?.state || "").toUpperCase();
+  const st = stateKey(STATE_NAMES[abbr] || state || "");
+  const same = members.filter((x) => (!ch || x.chamber === ch) && surnameKey(x.name) === sk && x.slug !== String(pid));
+  return {
+    name: oneLine(name || m?.name || pid), surname: sk, state: st, chamber: ch,
+    shared: same.length > 0,
+    sameState: !!st && same.some((x) => stateKey(STATE_NAMES[String(x.state).toUpperCase()] || "") === st),
+  };
+}
+
+const HEARING_END = /^\s*(?:APPENDIX|Appendix|PREPARED STATEMENTS?|Prepared Statements?:?|Questions and Answers|QUESTIONS AND ANSWERS|Response to written|Submitted Material|Material Submitted|Additional Material)/;
+const ROSTER_NAME = "[A-Z][A-Za-z'’.-]*(?:\\s+[A-Z][A-Za-z'’.-]*){1,3}";
+
+/**
+ * Who a hearing transcript says was there: the committee roster ("ROGER WILLIAMS,
+ * Texas, Chairman", also two-column Senate rosters), the "Members present:" /
+ * "Present:" / "Also present:" lists, and the witnesses named in the contents.
+ * Returns { members: [{ surname, state }], witnesses: Set of surnames }. Pure
+ * text; the lists are empty when the transcript carries none (the caller then
+ * drops every label it cannot confirm).
+ */
+export function hearingParticipants(text) {
+  const lines = String(text || "").replace(/\r\n?/g, "\n").split("\n");
+  const members = [];
+  const add = (surname, state) => { if (surname && !members.some((x) => x.surname === surname && x.state === (state || ""))) members.push({ surname, state: state || "" }); };
+  let head = lines.findIndex((l) => /^\s*C\s?O\s?N\s?T\s?E\s?N\s?T\s?S\s*$/.test(l));
+  if (head < 0) head = Math.min(lines.length, 400);
+  // Committee roster, before the contents: "FIRST LAST, State[, Chairman]" (capitals or mixed case).
+  const rosterRe = new RegExp(`(${ROSTER_NAME})(?:,\\s+(?:Jr|Sr|II|III)\\.?)?,\\s+(${STATE_RE_SRC})\\b`, "g");
+  for (const line of lines.slice(0, head)) for (const m of line.matchAll(rosterRe)) add(surnameKey(m[1]), stateKey(m[2]));
+  // "Members present: Hudson, Allen, Carter of Georgia, … and Pallone (ex officio)." / "Present: Senators Fischer [presiding], …" / "Also present: Representative Joyce."
+  const body = lines.join(" ").replace(/\s+/g, " ");
+  for (const m of body.matchAll(/(?:Members\s+present|Also\s+present|Present)\s*:\s*(?:(?:Representatives?|Senators?|Members?)\s+)?([^.]*?)\.(?=\s|$)/gi)) {
+    for (const nm of m[1].replace(/\([^)]*\)|\[[^\]]*\]/g, " ").split(/,|\band\b/)) {
+      const t = /^\s*(?:Hon\.|Dr\.|Mr\.|Ms\.|Mrs\.)?\s*(.+?)(?:\s+of\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)*))?\s*$/.exec(nm);
+      const k = t ? surnameKey(t[1]) : "";
+      if (!k) continue;
+      const st = t[2] ? stateKey(t[2]) : "";
+      if (st || !members.some((x) => x.surname === k)) add(k, st);
+    }
+  }
+  // Witnesses: the column-0 entries of the WITNESSES block, "Mr. Ted Ellis, Deputy Policy Director, …".
+  const witnesses = new Set();
+  const w = lines.findIndex((l, i) => i >= head && i < head + 120 && /^\s*WITNESSES\s*$/i.test(l));
+  if (w >= 0) {
+    for (let i = w + 1; i < lines.length; i++) {
+      const l = lines[i];
+      if (HEARING_END.test(l) || /^\s{12,}\S/.test(l)) break; // a centred heading ends the block
+      const e = /^(?=\S)([^,\n]+?),\s+\S/.exec(l);
+      if (e) { const k = surnameKey(e[1].replace(/^(?:Mr|Ms|Mrs|Miss|Dr|Prof|Hon)\.\s+/, "").replace(/\b(?:Representative|Senator|The Honorable|Honorable)\s+/g, "")); if (k && /^[a-z'-]+$/.test(k)) witnesses.add(k); }
+    }
+  }
+  return { members, witnesses };
+}
+
+/**
+ * The member's own speaking turns in a Congressional Record / hearing text.
+ * `who` is a speakerIdentity (a bare surname string is read as { surname } with no
+ * state — nothing then tells two members of the same name apart). `kind`:
+ *   "floor"   — Congressional Record. A label with a state ("Mr. THOMPSON of
+ *               Pennsylvania") counts only when the state is theirs. A label
+ *               without one counts only when no other member of the chamber
+ *               shares the surname.
+ *   "hearing" — a hearing transcript. "Mr./Ms./Chairman SURNAME." counts only
+ *               when that member is on the hearing's member list (committee
+ *               roster or Present lists). A speaker who is not is a witness
+ *               and is dropped; so is a surname the witness list shares.
+ * Returns { turns, dropped: { ambiguous, other_state, witness } }.
+ */
+export function ownSpeakingTurnsDetailed(html, who, { kind = "floor" } = {}) {
+  const id = typeof who === "string" ? { surname: surnameKey(who), state: "", chamber: "", shared: false, sameState: false } : { ...who, surname: surnameKey(who?.surname || who?.name || "") };
   const text = decodeEntities(String(html || "").replace(/<[^>]+>/g, ""));
-  const own = new RegExp(`^(?:(?:Mr|Ms|Mrs|Miss|Dr)\\.|Representative|Senator)\\s+${String(surname).replace(/[^A-Za-z'-]/g, "")}(?:\\s+of\\s+[A-Z][a-z]+(?:\\s+[A-Z][a-z]+)?)?$`, "i");
+  const dropped = { ambiguous: 0, other_state: 0, witness: 0 };
+  const hearing = kind === "hearing" ? hearingParticipants(text) : null;
+  const sameName = hearing ? hearing.members.filter((x) => x.surname === id.surname) : [];
+  const verdict = (label) => {
+    const p = parseSpeakerLabel(label);
+    if (!p || p.surname !== id.surname) return "other";
+    // A committee chair / ranking member is a hearing title; the Record's labels are Mr. / Ms. / Dr.
+    if (!hearing && /^(?:Chair|Ranking)/.test(p.title)) return "other";
+    if (p.state) {
+      if (id.state && p.state !== id.state) return "other_state";
+      if (!id.state && id.shared) return "ambiguous";
+      if (id.sameState) return "ambiguous";
+    } else if (!hearing && (id.shared || id.sameState)) return "ambiguous";
+    if (!hearing) return "own";
+    // Hearing: they must be on the member list.
+    const onList = sameName.some((x) => !x.state || !id.state || x.state === id.state);
+    if (!onList) return "witness";
+    if (!p.state) {
+      // Two people of this surname on the list, or a witness who shares it: an unstated label cannot say which.
+      const states = new Set(sameName.map((x) => x.state || "?"));
+      if (states.size > 1 || hearing.witnesses.has(id.surname) || id.sameState) return "ambiguous";
+    }
+    return "own";
+  };
   const turns = [];
   let cur = null;
   for (const line of text.split(/\r?\n/)) {
@@ -1166,14 +1303,19 @@ export function ownSpeakingTurns(html, surname) {
     const m = SPEAKER_LINE.exec(line);
     if (m) {
       if (cur) turns.push(cur);
-      cur = own.test(m[1].trim()) ? [line.slice(m[0].length)] : null;
+      const v = verdict(m[1].trim());
+      if (v in dropped) dropped[v]++;
+      cur = v === "own" ? [line.slice(m[0].length)] : null;
       continue;
     }
     if (cur) cur.push(line);
   }
   if (cur) turns.push(cur);
-  return turns.map((t) => oneLine(t.join(" "))).filter(Boolean);
+  return { turns: turns.map((t) => oneLine(t.join(" "))).filter(Boolean), dropped };
 }
+
+/** The member's own speaking turns, joined (see ownSpeakingTurnsDetailed). */
+export const ownSpeakingTurns = (html, who, opts) => ownSpeakingTurnsDetailed(html, who, opts).turns;
 
 const speechKey = (src, fetchedAt) => `${[src.politician_id, src.topic, src.source_id].filter(Boolean).join("/")}/${fetchedAt.replace(/[:.]/g, "-")}.json`;
 
@@ -1192,8 +1334,14 @@ export async function pullSpeechTranscript(src, { fetch, store, now = () => new 
     const res = await fetch(src.url, { headers: { "user-agent": UA, accept: "text/html,*/*" }, redirect: "follow", signal: AbortSignal.timeout(SPEECH_FETCH_TIMEOUT_MS) });
     const html = await res.text();
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const turns = ownSpeakingTurns(html, cfg.surname);
+    // Who they are, for matching the printed labels (state, chamber, whether the
+    // surname is shared): a "Mr. THOMPSON of Pennsylvania" is not the other Thompson,
+    // and a witness called Harris is not the member called Harris.
+    const who = speakerIdentity({ pid: src.politician_id, name: cfg.name, surname: cfg.surname, state: src.speaker_state || cfg.state || "", chamber: cfg.chamber || "", url: src.url });
+    const { turns, dropped } = ownSpeakingTurnsDetailed(html, who, { kind: src.source_class === "hearing_transcript" ? "hearing" : "floor" });
     speech.own_turns = turns.length;
+    const dropNote = Object.entries(dropped).filter(([, n]) => n).map(([k, n]) => `${n} ${k.replace("_", " ")}`).join(", ");
+    if (dropNote) log(`raw-ingest: SPEECH MATCH ${src.politician_id} ${src.url} — not counted as ${cfg.name}'s: ${dropNote} turn(s)`);
     if (!turns.length) {
       log(`raw-ingest: SPEECH SKIP ${src.politician_id} ${src.url} (${src.source_class}) — no speaking turn by ${cfg.name} in the text; nothing scored`);
       return { ok: true, key: null, url: src.url, fetched_at: fetchedAt, speech };
