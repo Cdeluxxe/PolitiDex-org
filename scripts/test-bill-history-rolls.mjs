@@ -85,12 +85,14 @@ ok(!M.isMilestoneRoll({ question: "On Passage of the Bill", procedural: true }),
 // ── topic lines ────────────────────────────────────────────────────────────
 const out = mkdtempSync(join(tmpdir(), "btl-"));
 execFileSync(join(ROOT, "node_modules/.bin/esbuild"), [join(ROOT, "netlify/lib/bill-topic-line.ts"), "--bundle", "--platform=node", "--format=esm", `--outfile=${out}/t.mjs`, "--log-level=error"]);
-const { topicLineFrom, isJudging, isConcreteChange, isTopicish, overlapsIssueCopy } = await import(`${out}/t.mjs`);
+const { topicLineFrom, topicLinesFrom, uniqueTopicItems, isJudging, isConcreteChange, isTopicish, overlapsIssueCopy } = await import(`${out}/t.mjs`);
 const a = BD.indexOf("  // <topic-line>"), b = BD.indexOf("  // </topic-line>");
 ok(a > 0 && b > a, "bill-detail.js carries the topic-line block");
 const jctx = vm.createContext({});
-vm.runInContext(BD.slice(a, b) + "\nthis.topicLineFrom = topicLineFrom; this.overlapsIssueCopy = overlapsIssueCopy; this.isConcreteChange = isConcreteChange;", jctx);
+vm.runInContext(BD.slice(a, b) + "\nthis.topicLineFrom = topicLineFrom; this.topicLinesFrom = topicLinesFrom; this.uniqueTopicItems = uniqueTopicItems; this.overlapsIssueCopy = overlapsIssueCopy; this.isConcreteChange = isConcreteChange;", jctx);
 const jsFrom = jctx.topicLineFrom;
+const jsLines = jctx.topicLinesFrom;
+const jsUnique = jctx.uniqueTopicItems;
 const jsOverlap = jctx.overlapsIssueCopy;
 
 const PLAIN_LANDS = "Shortens Endangered Species Act section 7 consultations from 90 to 60 days, and the outer limit from 150 to 100 days.";
@@ -109,7 +111,18 @@ eq(topicLineFrom(["Chip: ignored.", "Requires Interior to act on State wildlife 
 eq(topicLineFrom(["", ""]), "", "no usable plain and no rationale → no line");
 eq(topicLineFrom(["Who pays for the electricity data centers use, and whether they must supply their own power rather than raise utility bills for other customers."], "Requires FERC to make data centers pay the full transmission costs they cause."), "Requires FERC to make data centers pay the full transmission costs they cause.", "a topic definition is never used; a concrete rationale may fill in");
 eq(topicLineFrom(["NEPA is a procedure, not an outcome", PLAIN_NEPA_FINDING], "", { titles: ["NEPA is a procedure, not an outcome", "Narrower major Federal action"] }), "", "topic-ish plains and titles produce no line when nothing concrete is left");
-ok(topicLineFrom(["Sec. 2215 " + "lets a claimant locate mill sites ".repeat(10)]).endsWith("…") || topicLineFrom(["Requires " + "FERC to assign transmission costs ".repeat(10)]).endsWith("…"), "a long sentence is cut on a word with an ellipsis");
+eq(topicLineFrom(["Requires challenges to a biological opinion to be filed in the D.C. Circuit within 150 days of its publication."]), "Requires challenges to a biological opinion to be filed in the D.C. Circuit within 150 days of its publication.", "D.C. is not treated as the end of the sentence");
+eq(jsFrom(["Requires challenges to a biological opinion to be filed in the D.C. Circuit within 150 days of its publication."]), "Requires challenges to a biological opinion to be filed in the D.C. Circuit within 150 days of its publication.", "the panel keeps the D.C. Circuit sentence intact");
+const LONG = "Requires FERC to assign transmission costs " + "to data-center owners and operators ".repeat(8) + "and bars passing them on.";
+ok(!topicLineFrom([LONG]).endsWith("…") && topicLineFrom([LONG]).includes("and bars passing them on."), "a long sentence is kept in full, not cut with an ellipsis");
+eq(jsFrom([LONG]), topicLineFrom([LONG]), "the panel also keeps a long sentence in full");
+eq(JSON.stringify(topicLinesFrom([PLAIN_NEPA_CHANGE, PLAIN_NEPA_CHANGE, PLAIN_LANDS])), JSON.stringify([PLAIN_NEPA_CHANGE, PLAIN_LANDS]), "identical effect lines are dropped; distinct ones are kept in order");
+eq(JSON.stringify(jsLines([PLAIN_NEPA_CHANGE, PLAIN_NEPA_CHANGE, PLAIN_LANDS])), JSON.stringify([PLAIN_NEPA_CHANGE, PLAIN_LANDS]), "the panel drops identical effect lines too");
+eq(uniqueTopicItems([{ issueKey: "tribal_consultation" }, { issueKey: "tribal_consultation" }, { issueKey: "mine_cleanup" }, { key: "mine_cleanup" }, { issueKey: "property_rights" }]).map((x) => x.issueKey || x.key).join(","), "tribal_consultation,mine_cleanup,property_rights", "split mapping rows collapse to one item per topic");
+eq(jsUnique([{ issueKey: "tribal_consultation" }, { issueKey: "tribal_consultation" }, { issueKey: "mine_cleanup" }]).length, 2, "the panel unique helper agrees");
+ok(isConcreteChange("Has condemnation actions brought by FERC transmission permit holders follow the federal rule for condemning property (Rule 71.1) instead of the practice of the State's courts."), "Has condemnation… is a concrete change");
+ok(isConcreteChange("Interior may not require a federal drilling permit for wells on non-federal land where the federal mineral interest is small."), "Interior may not require… is a concrete change");
+eq(topicLineFrom(["Has condemnation actions brought by FERC transmission permit holders follow the federal rule."]), "Has condemnation actions brought by FERC transmission permit holders follow the federal rule.", "a Has… provision is used as a line");
 ok(isConcreteChange("Bars NEPA lawsuits filed more than 150 days after a permit is published."), "Bars… is a concrete change");
 ok(isConcreteChange(PLAIN_LANDS) && isConcreteChange(PLAIN_NEPA_CHANGE), "Protect Public Lands and the NEPA change are concrete");
 ok(!isConcreteChange(PLAIN_NEPA_FINDING) && !isConcreteChange("Who pays for the electricity data centers use."), "a findings sentence and a 'Who pays…' definition are not concrete");
@@ -177,6 +190,16 @@ eq(notConcrete, 0, "every printed line describes a concrete bill change");
 eq(overlap, 0, "no topic line equals or substantially overlaps the issue's DEFS, scope or chip text");
 eq(s5653.permitting_reform, topicLineFrom([PLAIN_NEPA_CHANGE]), "S. 5653 Faster Permits uses the concrete NEPA-review change, not the findings sentence");
 eq(s5653.lands_preserve, PLAIN_LANDS, "S. 5653 Protect Public Lands stays the ESA-consultation line");
+const s5653Path = join(dir, "119-s-5653.json");
+const s5653Doc = JSON.parse(readFileSync(s5653Path, "utf8"));
+const s5653Rows = (s5653Doc.issues || []).map((r) => ({ issueKey: r.issueKey }));
+eq(s5653Rows.length, 18, "S. 5653's ledger still has 18 mapping rows");
+eq(uniqueTopicItems(s5653Rows).length, 15, "those rows collapse to 15 unique topics");
+eq(jsUnique(s5653Rows).length, 15, "the panel collapses them to 15 too");
+const tribalPlains = [];
+for (const p of s5653Doc.provisions || []) if ((p.issueKeys || []).includes("tribal_consultation") && p.plain) tribalPlains.push(p.plain);
+ok(topicLinesFrom(tribalPlains).length >= 1, "Tribal Consultation has at least one concrete line");
+eq(JSON.stringify(topicLinesFrom(tribalPlains)), JSON.stringify(jsLines(tribalPlains)), "TS and JS agree on Tribal Consultation's distinct lines");
 
 // A couple of other mapped bills: their stored effect lines (bill-docs `l`) are
 // also concrete changes, not topic definitions.
