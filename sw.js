@@ -12890,8 +12890,14 @@
 //   fingerprinting are unchanged. If another branch lands first, take the next
 //   free number.
 //   MIGRATION COST: none.
-// v644 was taken by the in-progress evidence-type labels work, so this branch
-// moves to v645. If that PR has not landed, leave v644 for it.
+// v644 - EVIDENCE-TYPE PILLS ON STANCE CARDS. The precached app.css gains a
+//   small muted "Vote" / "Own words" / "Quoted in news" pill next to the
+//   source chip. profiles-full.js and stance-helpers.js (runtime-cached) paint
+//   it from a display-only type on the stated-positions card; a card the
+//   classifier is not sure about gets no pill. Scoring, locker acceptance and
+//   promotion are unchanged. If another branch lands first, take the next
+//   free number.
+//   MIGRATION COST: none.
 // v645 - CRS SUMMARIES ON MANDATE BILLS. The precached /mandate-lane.js and
 //   /mandate-lane.css, and the precached /bill.html, gain an official
 //   Congressional Research Service blurb under a People's Mandate bill's title
