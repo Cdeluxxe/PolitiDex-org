@@ -56,14 +56,44 @@ const T = A.TRACKER;
 const LINES = [/^Accepted (\$\d{1,3}(,\d{3})*|\$\d+[KMB]\+) \(AIPAC Tracker\)$/, /^Has not accepted funds \(AIPAC Tracker\)$/, /^No data on AIPAC Tracker$/];
 const dollars = (n) => "$" + n.toLocaleString("en-US");
 
-section("1 · moved off the letterhead into Money at a glance");
+section("1 · the letterhead mounts the AIPAC Tracker chip next to the FEC chip");
 {
-  // The AIPAC Tracker line used to sit under the letterhead chip row. It is the
-  // "Trackers" line of Money at a glance now (PDXMoneyGlance, finance-lane.js),
-  // labelled third-party; trackerHtml() stays a module surface.
-  ok(!PFF.includes("PDXAipac.trackerHtml(id)"), "the AIPAC Tracker line is still mounted on the letterhead");
+  // The text-only trackerHtml() line is still a module surface, and Money at a
+  // glance still has a third-party Trackers line. The letterhead now also
+  // mounts a matching money-token chip when the tracker itself has a finding.
+  ok(!PFF.includes("PDXAipac.trackerHtml(id)"), "the old text-only tracker line is not remounted on the letterhead");
+  ok(PFF.includes("PDXAipac.trackerChipMount(id)"), "the letterhead does not mount trackerChipMount");
+  const fec = PFF.indexOf("PDXMoneyGlance.chipMount(id)");
+  const atk = PFF.indexOf("PDXAipac.trackerChipMount(id)");
+  const party = PFF.indexOf('<span class="profile-party">', fec);
+  ok(fec > 0 && atk > fec && party > atk, "the AIPAC Tracker chip is not between the FEC chip and the party pill");
   const LANE = R("finance-lane.js");
   ok(/A\.trackerRead\(pid\)/.test(LANE) && /Third-party readings, not FEC filings/.test(LANE), "the glance's Trackers line does not read trackerRead() as third-party");
+}
+
+section("1b · letterhead chip only when the tracker has a finding, never a guessed figure");
+{
+  const accepted = Object.keys(T).sort().find((p) => roster.includes(p) && T[p][1] > 0);
+  const none = Object.keys(T).sort().find((p) => roster.includes(p) && T[p][1] === 0);
+  ok(!!accepted && !!none, "the shipped table has no accepted or no-funds case");
+  const hA = A.trackerChipHtml(accepted);
+  const hN = A.trackerChipHtml(none);
+  const hEmpty = A.trackerChipHtml("nobody_at_all");
+  const vis = (h) => unesc(String(h).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim());
+  ok(/class="pdx-mchip"/.test(hA) && /data-pdx-atk-state="accepted"/.test(hA), `${accepted}: accepted chip missing`);
+  ok(vis(hA) === `💰 ${dollars(T[accepted][1])} accepted · AIPAC Tracker`, `${accepted} visible: ${vis(hA)}`);
+  ok(href(hA).includes("/tracker/people/") && /target="_blank" rel="noopener noreferrer"/.test(hA), `${accepted}: link`);
+  ok(/AIPAC Tracker.?s, not PolitiDex/.test(aria(hA)), `${accepted}: aria lost attribution: ${aria(hA)}`);
+  ok(/class="pdx-mchip"/.test(hN) && /data-pdx-atk-state="none"/.test(hN), `${none}: none chip missing`);
+  ok(vis(hN) === "💰 Has not accepted funds · AIPAC Tracker", `${none} visible: ${vis(hN)}`);
+  eq(hEmpty, "", "a person with no tracker data still renders a chip");
+  eq(A.trackerChipMount("nobody_at_all"), "", "the mount is empty when there is no finding");
+  ok(A.trackerChipMount(accepted).includes(hA), "the mount wraps the accepted chip");
+  // Jayapal is the profile that showed the gap: tracker finding, no relationship chip.
+  ok(roster.includes("jayapal") && T.jayapal && T.jayapal[1] === 136204, "jayapal is missing from the tracker table");
+  eq(A.read("jayapal").state, "empty", "jayapal unexpectedly has a relationship chip");
+  const j = A.trackerChipHtml("jayapal");
+  ok(vis(j) === "💰 $136,204 accepted · AIPAC Tracker", `jayapal visible: ${vis(j)}`);
 }
 
 section("2 · every roster profile shows the chip and one status line");

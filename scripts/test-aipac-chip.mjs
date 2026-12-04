@@ -166,16 +166,19 @@ section("4 · the scorecard counts only formal acts already in the archive");
   ok(w.PDXAipac.read("other").state === "empty", "a vote outside the scorecard was counted");
 }
 
-section("5 · the letterhead: one money chip, and the AIPAC chip is no longer on it");
+section("5 · the letterhead: FEC + AIPAC Tracker chips; the relationship chip stays unmounted");
 {
-  // The person-file letterhead carries ONE money chip now (PDXMoneyGlance in finance-lane.js, the
-  // FEC raised total). The AIPAC relationship is the Pro-Israel and Trackers
-  // lines of "Money at a glance"; this chip stays a module surface, unmounted.
+  // The person-file letterhead carries the FEC raised total (PDXMoneyGlance) and,
+  // when AIPAC Tracker has a finding, a matching tracker chip. The AIPAC
+  // relationship chip stays a module surface, unmounted; that read still lives
+  // on the Pro-Israel and Trackers lines of "Money at a glance".
   const MG = "PDXMoneyGlance.chipMount(id)";
+  const AT = "PDXAipac.trackerChipMount(id)";
   const mg = PFF.indexOf(MG);
+  const at = PFF.indexOf(AT);
   const party = PFF.indexOf('<span class="profile-party">', mg);
-  ok(mg > 0 && party > mg, "the one money chip is not before the party");
-  ok(!PFF.includes("PDXAipac.chipMount(id)"), "the AIPAC chip is still mounted on the letterhead");
+  ok(mg > 0 && at > mg && party > at, "the FEC and AIPAC Tracker chips are not before the party, in that order");
+  ok(!PFF.includes("PDXAipac.chipMount(id)"), "the AIPAC relationship chip is still mounted on the letterhead");
   ok(!PFF.includes("PDXFinanceLane.letterheadChipMount(id)") && !PFF.includes("PDXFinanceLane.wealthLetterheadChipMount(id, p)"), "an old money pill is still mounted");
   const html = boot().PDXAipac.chipMount("x");
   ok(!/data-pdx-mchip-lane=|data-pdx-mchip=/.test(html), "the AIPAC chip claims to be a money lane");

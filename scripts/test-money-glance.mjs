@@ -517,7 +517,7 @@ eq(MX.moreHtml({ key: "x", state: "file", more: [{ title: "t", items: [] }] }), 
 ok(!/pdx-glance-more/.test(HG.glanceHtml("hand_person", null, {})), "hand file: no control (the engine holds no detail)");
 ok(!/fetch\(/.test(MX.moreHtml.toString()), "opening it fetches nothing");
 
-section("7. one chip, and the stage layout");
+section("7. the FEC chip, the AIPAC Tracker chip, and the stage layout");
 const chip = G.chipHtml("test_person", rec);
 eq(strip(chip), "|💰|$2.68M raised|·|FEC 2026|", "the chip: FEC raised total and cycle");
 ok(/data-pdx-mchip-lane="fec" data-pdx-mchip-state="file"/.test(chip), "the chip's lane and state");
@@ -526,11 +526,14 @@ eq(strip(G.chipHtml("nobody", null)), "|💰|No campaign money file on hand|", "
 eq(strip(G.chipHtml("nobody", undefined)), "|💰|Checking the FEC file…|", "the chip's loading state");
 const PFF = R("profiles-full.js");
 eq((PFF.match(/PDXMoneyGlance\.chipMount\(id\)/g) || []).length, 1, "the letterhead mounts the FEC chip, once");
-ok(/\(window\.PDXMoneyGlance && typeof window\.PDXMoneyGlance\.chipMount === 'function'\) \? window\.PDXMoneyGlance\.chipMount\(id\) : ''/.test(PFF), "the mount is guarded");
+ok(/\(window\.PDXMoneyGlance && typeof window\.PDXMoneyGlance\.chipMount === 'function'\) \? window\.PDXMoneyGlance\.chipMount\(id\) : ''/.test(PFF), "the FEC mount is guarded");
+eq((PFF.match(/PDXAipac\.trackerChipMount\(id\)/g) || []).length, 1, "the letterhead mounts the AIPAC Tracker chip, once");
+ok(/\(window\.PDXAipac && typeof window\.PDXAipac\.trackerChipMount === 'function'\) \? window\.PDXAipac\.trackerChipMount\(id\) : ''/.test(PFF), "the AIPAC Tracker mount is guarded");
 for (const gone of ["PDXFinanceLane.letterheadChipMount(id)", "PDXFinanceLane.wealthLetterheadChipMount(id, p)", "PDXAipac.chipMount(id)", "PDXAipac.trackerHtml(id)"]) {
   ok(!PFF.includes(gone), `the letterhead no longer mounts ${gone}`);
 }
-ok(PFF.indexOf("PDXMoneyGlance.chipMount(id)") < PFF.indexOf('<span class="profile-party">'), "the chip sits in the pill row, before the party");
+ok(PFF.indexOf("PDXMoneyGlance.chipMount(id)") < PFF.indexOf("PDXAipac.trackerChipMount(id)"), "the FEC chip sits before the AIPAC Tracker chip");
+ok(PFF.indexOf("PDXAipac.trackerChipMount(id)") < PFF.indexOf('<span class="profile-party">'), "the AIPAC Tracker chip sits in the pill row, before the party");
 
 // The Money stage: glance first, every old block under Full breakdown.
 const win = makeSandbox();
