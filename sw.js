@@ -13017,7 +13017,9 @@
 //   to /academy (already rewritten in netlify.toml; a runtime document like
 //   /about and /library, not added to the gateway precache), and the menu
 //   names each room once. Evidence Locker (#1374): 24 items at a time with
-//   "Show more". Display only: no score, mapping, locker or promotion change.
+//   "Show more". The AIPAC Tracker chip (#1373) is back next to the FEC chip
+//   on profiles that have a tracker figure. Display only: no score, mapping,
+//   locker or promotion change.
 //   MIGRATION COST: none.
 const CACHE_VERSION = 'v656';
 const SHELL_PREFIX = 'politidex-shell-';
