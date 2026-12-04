@@ -366,7 +366,7 @@ import {
 import { coverageGaps, coverageGapLine } from "../lib/raw-ingest-coverage.mjs";
 import { checkOpposingEvidence, opposingSummaryLine, loadCuratedStances } from "../lib/stance-check.mjs";
 import {
-  readHostHealth, saveHostHealth, normaliseHostHealth, skippedHosts, filterSkippedHosts, recordHostResults, HOST_LEVEL,
+  readHostHealth, saveHostHealth, normaliseHostHealth, skippedHosts, filterSkippedHosts, recordHostResults, HOST_LEVEL, healthKey, cooldownSummary,
 } from "../lib/raw-ingest-hosts.mjs";
 import { retiredSourcesLine, RETIRED_VERSION, RETIRED_LOG_KEY } from "../lib/raw-ingest-retired.mjs";
 import { TRANSCRIPT_STORE_NAME, lockerRawFor, scoreRecordCandidates } from "../lib/video-transcripts.mjs";
@@ -665,13 +665,14 @@ export async function run(deps: {
     // Hosts that failed at host level earlier this cycle: their pages, patterns
     // and frontier pages are left out before any slot is spent on them.
     hostHealth = deps.hostHealth ? normaliseHostHealth({ ...deps.hostHealth, cycle: plan.cycle }, plan.cycle) : await readHostHealth(deps.rotationStore, plan.cycle, log);
-    skipHosts = skippedHosts(hostHealth);
+    skipHosts = skippedHosts(hostHealth, nowFn());
     const protect = new Set([normUrl(SOURCES[0].url)]);
     const ps = filterSkippedHosts(plan.sources, skipHosts, { protect, norm: normUrl });
     const pp = filterSkippedHosts(plan.patterns, skipHosts, { protect, norm: normUrl });
     for (const [h, x] of skipHosts) {
-      const n = [...ps.dropped, ...pp.dropped].filter((s: any) => hostOfUrl(s.url) === h).length;
-      log(`raw-ingest: HOST-SKIP ${h} — ${x.fails} host-level failure(s) this cycle, none OK (last: ${x.last_error || x.cls}); ${n} planned page(s) left out for the rest of cycle ${plan.cycle}`);
+      const n = [...ps.dropped, ...pp.dropped].filter((s: any) => healthKey(s.url) === h).length;
+      if (x.cooling) log(`raw-ingest: HOST-COOLDOWN ${h} — cooling down until ${x.until} (strike ${x.strikes}, last: ${x.last_error || x.cls}); ${n} planned page(s) left out`);
+      else log(`raw-ingest: HOST-SKIP ${h} — ${x.fails} host-level failure(s) this cycle, none OK (last: ${x.last_error || x.cls}); ${n} planned page(s) left out for the rest of cycle ${plan.cycle}`);
     }
     const d = await discoverSources(ps.kept, { fetch: deps.fetch, log, patterns: pp.kept, max: planMax, restrict: false, onBody });
     sources = d.sources;
@@ -680,7 +681,7 @@ export async function run(deps: {
     if (videoLane?.picks?.length) {
       const have = new Set(sources.map((x: any) => normUrl(x.url)));
       const skipNow = new Set(skipHosts.keys());
-      const lanePicks = videoLane.picks.filter((p: any) => !have.has(normUrl(p.url)) && !skipNow.has(hostOfUrl(p.url)));
+      const lanePicks = videoLane.picks.filter((p: any) => !have.has(normUrl(p.url)) && !skipNow.has(healthKey(p.url)));
       sources = [...sources, ...lanePicks];
       discovered = [...discovered, ...lanePicks];
       videoLane.pulled = lanePicks.map((p: any) => ({ politician_id: p.politician_id, url: p.url, speech_kind: p.speech_kind || null, source_class: p.source_class, ...(p.wva_gap ? { wva_gap: true } : {}) }));
@@ -993,9 +994,10 @@ export async function run(deps: {
     const hr = recordHostResults(hostHealth, report.results, { at: nowFn().toISOString() });
     outage = hr.outage;
     if (hr.outage) log(`raw-ingest: RUN-SIDE OUTAGE — every fetch failed at the network level across several hosts (${[...new Set(report.results.map((r: any) => r.error_class))].join(", ")}); no host penalised, the function's own network is the likely cause`);
-    for (const h of hr.newlySkipped) log(`raw-ingest: HOST-SKIP ${h} — now skipped for the rest of cycle ${plan.cycle} (${hostHealth.hosts[h].fails} host-level failure(s): ${hostHealth.hosts[h].last_error})`);
+    for (const h of hr.newlyCooled) log(`raw-ingest: HOST-COOLDOWN ${h} — cooling down until ${hostHealth.cooldowns[h].until} (strike ${hostHealth.cooldowns[h].strikes}, ${hostHealth.cooldowns[h].days} day(s); last: ${hostHealth.cooldowns[h].last_error})`);
+    for (const h of hr.newlySkipped.filter((k: string) => !hr.newlyCooled.includes(k))) log(`raw-ingest: HOST-SKIP ${h} — now skipped for the rest of cycle ${plan.cycle} (${hostHealth.hosts[h].fails} host-level failure(s): ${hostHealth.hosts[h].last_error})`);
     if (!deps.hostHealth) await saveHostHealth(deps.rotationStore, hostHealth, { now: nowFn(), log });
-    report.host_health = { cycle: hostHealth.cycle, skipped: [...skippedHosts(hostHealth).keys()], outage };
+    report.host_health = { cycle: hostHealth.cycle, skipped: [...skippedHosts(hostHealth, nowFn()).keys()], cooling: cooldownSummary(hostHealth, nowFn()).filter((c: any) => c.active).map((c: any) => c.host), outage };
   }
   if (fresh) {
     // Each fresh page this run: fetched? a new Locker item, or why not.
