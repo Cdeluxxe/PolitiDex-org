@@ -721,7 +721,15 @@ function ruleOwnership({ link, politicianId, sourceType = "", quotes = [] } = {}
   return { own: false, kind: "foreign_site", reason: `${host} neither names them nor is on file as their site` };
 }
 
-/** pageOwnership for a stored Locker item (or a spotlight-shape entry). */
+/**
+ * pageOwnership for a stored Locker item (or a spotlight-shape entry).
+ *
+ * Judged against the discovery file shipped with the deploy ONLY — never the list
+ * the raw-ingest cron loads from Blobs at run time (setRuntimeDiscovered, which
+ * only that cron sets). The Locker, the rescore, the serve path and the promotion
+ * must all reach the same answer for the same item; when the cron alone judged
+ * with the wider list it promoted stance cards that every other path then withheld.
+ */
 export function itemOwnership(doc) {
   const d = doc || {};
   const pl = d.pipeline || {};
@@ -733,5 +741,5 @@ export function itemOwnership(doc) {
     sourceId: d.source_id || pl.source_id,
     urls: [d.discovery_match?.url || pl.discovery_match?.url].filter(Boolean),
     quotes: [...(Array.isArray(d.excerpts) ? d.excerpts : []), d.excerpt || pl.excerpt].filter(Boolean),
-  });
+  }, { discovered: DISCOVERED });
 }
