@@ -156,7 +156,7 @@ export function bioguideOf(pid, rec, fecIds, memberMap) {
 }
 
 // ── Wikidata / Wikipedia lookups ─────────────────────────────────────────────
-async function bioguideTitles(ids) {
+export async function bioguideTitles(ids) {
   const out = {};
   for (let i = 0; i < ids.length; i += 200) {
     const slice = ids.slice(i, i + 200);

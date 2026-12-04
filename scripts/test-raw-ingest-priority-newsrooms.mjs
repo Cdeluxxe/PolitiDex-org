@@ -3,6 +3,9 @@
 // (OWN_SITE_NEWSROOMS) join the roster, the planner's priority lane rotates
 // through zero-evidence members first, spare frontier slots prefer them, the
 // harvester reads their release-link shapes, and the cron runs every 5 minutes.
+// These tests cover the planner lanes that existed before the focus list (db/priority-people.json),
+// so they run with the focus lane off; scripts/test-priority-people.mjs covers the lane itself.
+process.env.PDX_RAW_INGEST_NO_FOCUS_LIST = "1";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import path from "node:path";
 import fs from "node:fs";
