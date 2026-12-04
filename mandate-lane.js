@@ -1421,6 +1421,23 @@
       var m = up && /handleAgendaVote\(this,'([^']+)'/.exec(up.getAttribute('onclick') || '');
       return m ? m[1] : '';
     }
+    // Official CRS blurb when we hold one. The title stays; the blurb is what
+    // the bill actually does, in CRS's own words. "Read more" opens the rest.
+    // A bill with no summary is unchanged — the title is still what we print.
+    function summaryHtml(b) {
+      var blurb = String((b && b.summary) || '').trim();
+      if (!blurb) return '';
+      var more = String((b && b.summaryMore) || '').trim();
+      var src = String((b && b.summarySource) || 'CRS summary');
+      var href = b.summaryUrl || b.url || '';
+      var cite = href
+        ? '<a class="mbill-sum-src" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(src) + ' <span aria-hidden="true">↗</span></a>'
+        : '<span class="mbill-sum-src">' + esc(src) + '</span>';
+      var extra = more
+        ? '<details class="mbill-more"><summary>Read more</summary><p class="mbill-more-body">' + esc(more) + '</p>' + cite + '</details>'
+        : cite;
+      return '<div class="mbill-sum" data-mbill-sum><p class="mbill-blurb">' + esc(blurb) + '</p>' + extra + '</div>';
+    }
     function billHtml(b, i) {
       var href = b.page || b.url;
       var ext = !b.page;
@@ -1434,6 +1451,7 @@
           '<span class="mbill-rel mbill-rel--' + (b.relation === 'direct' ? 'direct' : 'affects') + '">' + rel + '</span>' +
         '</div>' +
         '<div class="mbill-title">' + esc(b.title) + '</div>' +
+        summaryHtml(b) +
         '<div class="mbill-meta"><span class="mbill-st mbill-st--' + esc(b.status) + '">' + esc(st) + '</span>' +
           (b.latestDate ? '<span class="mbill-date">Latest action ' + esc(day(b.latestDate)) + '</span>' : '') + '</div>' +
         '<p class="mbill-why">' + esc(b.why) + '</p>' +
@@ -1525,7 +1543,7 @@
         setTimeout(load, 1500);
       }
     }
-    window.PDXMandateBills = { load: load, paint: paint, sectionHtml: sectionHtml, stageOf: stageOf, STATUS: STATUS };
+    window.PDXMandateBills = { load: load, paint: paint, sectionHtml: sectionHtml, stageOf: stageOf, summaryHtml: summaryHtml, STATUS: STATUS };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
     else start();
   })();

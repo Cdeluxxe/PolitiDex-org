@@ -43,6 +43,11 @@
 //                         tx  (mandate bills only) the newest text version the
 //                             record lists: { v: its label, d: its date }. The
 //                             page links the text on Congress.gov, <rs>/text.
+//                         crs (when an official CRS summary is on file)
+//                             { b: the short blurb, x: the Read-more stretch
+//                             when the text is longer, d: the CRS action
+//                             description, a: its date }. Official wording,
+//                             not a rewrite.
 //
 //   person-bills.json   the same sponsor resolution turned around: roster id →
 //                       every bill that person sponsored or co-sponsored, with
@@ -112,11 +117,16 @@
 //     bare, and a line stored for an issue the measure is NOT mapped to is
 //     not printed — there is no row in any drawer for it to sit under.
 //
-// WHAT IT DELIBERATELY DOES NOT CARRY. No scraped Congress.gov text, no summary,
-// no score, no percentage, no support/oppose direction, no tally of members, no
-// mapping weight, no primary flag. An entry is an issue's name and, where one is
-// stored, what the act did to it; which way a vote on it "counts" is not on the
+// WHAT IT DELIBERATELY DOES NOT CARRY. No scraped Congress.gov text, no score,
+// no percentage, no support/oppose direction, no tally of members, no mapping
+// weight, no primary flag. An entry is an issue's name and, where one is stored,
+// what the act did to it; which way a vote on it "counts" is not on the
 // document.
+//   THE ONE SUMMARY IT DOES CARRY. `crs` is the official Congressional Research
+//   Service blurb for a People's Mandate bill (and any mandate omnibus with a
+//   "What's packed in" breakdown), read from db/crs-bill-summaries.json — the
+//   CRS text Congress.gov publishes, HTML stripped, not rewritten. A bill with
+//   no CRS summary has no `crs` field, and the page keeps printing its title.
 //
 // THE SITEMAP READS THIS FILE. gen-sitemap.mjs lists a bill only if it has an
 // entry here, so every advertised /b/ address is a document the edge can write.
@@ -299,6 +309,27 @@ export function billDocs(root, opts = {}) {
       const side = x.k && !noSide(x.k) ? SIDE[a.dirs.get(x.k)] : "";
       if (side) x.d = side;
     }
+  }
+  // Official CRS blurbs, last of all, on any document we have a summary for
+  // (mandate bills, including ones the migrations already hold). A bill with
+  // no CRS summary is left alone. Display only: this does not map or score.
+  if (!opts.noCrs) attachCrsSummaries(docs, root || ROOT);
+  return docs;
+}
+
+
+// Fold official CRS summaries onto documents we already built. Display only.
+export function attachCrsSummaries(docs, root) {
+  const f = path.join(root || ROOT, "db", "crs-bill-summaries.json");
+  if (!fs.existsSync(f)) return docs;
+  const bills = JSON.parse(fs.readFileSync(f, "utf8")).bills || {};
+  for (const [key, rec] of Object.entries(bills)) {
+    if (!docs[key] || !rec || !rec.blurb) continue;
+    const crs = { b: String(rec.blurb) };
+    if (rec.more) crs.x = String(rec.more);
+    if (rec.actionDesc) crs.d = String(rec.actionDesc);
+    if (rec.actionDate) crs.a = String(rec.actionDate);
+    docs[key] = { ...docs[key], crs };
   }
   return docs;
 }

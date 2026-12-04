@@ -134,7 +134,28 @@
       box-shadow: 0 0 0 1px rgba(255,255,255,0.12);
     }
     .pdx-bill-num { margin: 0 0 0.6rem; font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.15; color: #eef4ff; }
-    .pdx-bill-title { margin: 0 0 1rem; font-size: 1.02rem; line-height: 1.6; color: #c9d8f2; }
+    .pdx-bill-title { margin: 0 0 0.7rem; font-size: 1.02rem; line-height: 1.6; color: #c9d8f2; }
+    /* Official CRS summary under the title, on a People's Mandate bill. */
+    .pdx-bill-crs { margin: 0 0 1rem; padding: 0.7rem 0.8rem; border-radius: 10px;
+      border: 1px solid rgba(159, 180, 212, 0.16); background: rgba(127, 180, 255, 0.05); }
+    .pdx-bill-crs h2 {
+      margin: 0 0 0.35rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #7596c0;
+    }
+    .pdx-bill-crs-blurb { margin: 0; color: #e6eefc !important; font-size: 0.95rem; line-height: 1.55; }
+    .pdx-bill-crs-more { margin-top: 0.25rem; }
+    .pdx-bill-crs-more > summary {
+      cursor: pointer; display: inline-flex; align-items: center; min-height: 32px; padding: 0.15rem 0;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.7rem;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #9fdbff;
+    }
+    .pdx-bill-crs-more > summary:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
+    .pdx-bill-crs-more p { margin: 0.2rem 0 0; color: #c9d8f2 !important; font-size: 0.9rem; line-height: 1.55; }
+    .pdx-bill-crs-src {
+      display: inline-block; margin-top: 0.4rem; font-size: 0.78rem; color: #9fb4d4;
+      text-decoration: underline; text-decoration-color: rgba(159, 180, 212, 0.4); text-underline-offset: 2px;
+    }
+    a.pdx-bill-crs-src:hover, a.pdx-bill-crs-src:focus-visible { color: #9fdbff; outline: none; }
     .pdx-bill-doc p { color: #9fb4d4; line-height: 1.6; }
     .pdx-bill-issues h2 {
       margin: 1.4rem 0 0.5rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;

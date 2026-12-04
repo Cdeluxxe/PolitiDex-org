@@ -84,7 +84,13 @@ for (const [id, m] of Object.entries(OUT.mandates)) {
 ok(nBills >= 40, `json: only ${nBills} bill entries`);
 
 // ── 3 · wording ───────────────────────────────────────────────────────────
-const words = JSON.stringify(SRC) + JSON.stringify(OUT).replace(/"latestAction":"[^"]*"/g, "").replace(/"title":"[^"]*"/g, "");
+// Official CRS summaries are the record's own words (e.g. the Broadband Equity,
+// Access, and Deployment Program). They are not scanned for banned framing;
+// the reviewed source, reasons and our own labels still are.
+const words = JSON.stringify(SRC) + JSON.stringify(OUT)
+  .replace(/"latestAction":"[^"]*"/g, "")
+  .replace(/"title":"[^"]*"/g, "")
+  .replace(/"summary(?:More|Source|Url)?":"[^"]*"/g, "");
 for (const bad of [/\bequity\b/i, /utah[- ]first/i, /\bscore[sd]?\b(?!,? no direction)/i, /Direction Match/]) {
   const hit = words.replace(/No score, no direction/g, "").match(bad);
   ok(!hit, `wording: "${hit && hit[0]}" appears in the mandate bills data`);
@@ -108,7 +114,9 @@ if (MB) {
   ok(h.includes("Bills shaping this"), "render: no section heading");
   ok(h.includes("Directly related"), "render: no Directly related label");
   ok(h.includes('href="/b/119/H.R.%207008"'), "render: a bill with a PolitiDex page does not link to it");
-  ok(h.includes('href="/b/119/S.%201498"') && !h.includes("congress.gov/bill/119th-congress/senate-bill/1498"), "render: a bill with a PolitiDex page links to Congress.gov instead");
+  ok(/class="mbill-cit" href="\/b\/119\/S\.%201498"/.test(h), "render: a bill with a PolitiDex page does not link to it");
+  // The CRS citation may (and should) link to Congress.gov; the bill's own cit must not.
+  ok(!/class="mbill-cit"[^>]*congress\.gov\/bill\/119th-congress\/senate-bill\/1498/.test(h), "render: a bill with a PolitiDex page links to Congress.gov instead");
   const ext = MB.sectionHtml({ bills: [{ cit: "S. 2", congress: 119, relation: "direct", why: "w", title: "T", status: "committee", latestDate: "2026-01-02", url: "https://www.congress.gov/bill/119th-congress/senate-bill/2" }] }, "2026-12-02");
   ok(/href="https:\/\/www\.congress\.gov\/bill\/119th-congress\/senate-bill\/2" target="_blank" rel="noopener"/.test(ext), "render: a bill without a page does not link to Congress.gov");
   ok(/Status as of [A-Z][a-z]{2} \d{1,2}, \d{4}/.test(h), "render: no as-of date");

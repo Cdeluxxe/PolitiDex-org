@@ -413,11 +413,17 @@ function genericCrawlBlock(forPath: string): string {
 //     history row quotes one action entry as the record prints it; that is the
 //     only record text on the page, and it is never a summary.
 //
-// WHAT IT DELIBERATELY DOES NOT SAY. No Congress.gov summary or scraped text, no
-// score, no percentage, no support/oppose direction, no "primary", no weight,
-// no member tally. The effect
-// line is what the act did to one issue; how a vote on it reads is the panel's
-// business, with its sources beside it.
+// WHAT IT DELIBERATELY DOES NOT SAY. No scraped text, no score, no percentage,
+// no support/oppose direction, no "primary", no weight, no member tally. The
+// effect line is what the act did to one issue; how a vote on it reads is the
+// panel's business, with its sources beside it.
+//   THE ONE SUMMARY IT DOES PRINT. When db/crs-bill-summaries.json holds an
+//   official Congressional Research Service summary for a People's Mandate bill,
+//   the page prints that blurb under the title (with "Read more" for the rest),
+//   attributed to CRS, wording untouched. A bill with no CRS summary — a state
+//   measure, or a federal bill CRS has not written up — keeps its title only.
+//   This is not the "What this bill does" block below, which rewrites a summary
+//   into short points and only appears on a generated page.
 //
 // A GENERATED PAGE MAY ALSO CARRY "WHAT THIS BILL DOES" (billProvisionsBlock):
 // plain-language points rewritten from the bill's CRS summary (or measure
@@ -624,6 +630,28 @@ function billShortNames(d: BillDoc): string {
   if (!names.length) return "";
   return `<p class="pdx-bill-aka" data-pdx-bill-aka><span class="pdx-bill-k">Short names</span> ${names.map(text).join(" · ")}</p>`;
 }
+
+// Official CRS blurb under the title, when we hold one. The wording is CRS's,
+// not a rewrite. "Read more" opens the rest; the citation names CRS and the
+// version it summarises. A bill with no summary yields "".
+function billCrsBlock(d: BillDoc): string {
+  const c = d.crs;
+  if (!c || !c.blurb) return "";
+  const cite = c.url
+    ? `<a class="pdx-bill-crs-src" href="${attr(c.url)}" target="_blank" rel="noopener">${text(c.label)} ↗</a>`
+    : `<span class="pdx-bill-crs-src">${text(c.label)}</span>`;
+  const more = c.more
+    ? `<details class="pdx-bill-crs-more"><summary>Read more</summary><p>${text(c.more)}</p></details>`
+    : "";
+  return (
+    `<section class="pdx-bill-crs" data-pdx-bill-crs>` +
+    `<h2>What this does</h2>` +
+    `<p class="pdx-bill-crs-blurb">${text(c.blurb)}</p>` +
+    more +
+    cite +
+    `</section>`
+  );
+}
 function billLedgerBlock(d: BillDoc): string {
   const L = d.ledger;
   if (!L || !L.rows.length) return "";
@@ -712,6 +740,7 @@ function billDocBlock(d: BillDoc, forPath: string): string {
     `<h1 class="pdx-bill-num">${text(d.number)}</h1>` +
     (d.title ? `<p class="pdx-bill-title">${text(d.title)}</p>` : "") +
     billShortNames(d) +
+    billCrsBlock(d) +
     billOriginLine(d) +
     billSponsorBlock(d) +
     billHistoryBlock(d) +

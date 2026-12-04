@@ -208,7 +208,9 @@ for (const [id, m] of Object.entries(CARDS.mandates)) for (const b of m.bills) {
     ok(/data-pdx-bill-record/.test(body), `edge: ${k} has no record link`);
     if (DOCS[k].dv) ok(/data-pdx-bill-packed/.test(body) && /data-pdx-bill-part/.test(body), `edge: ${k} prints no breakdown`); else ok(!/data-pdx-bill-packed/.test(body), `edge: ${k} prints a breakdown it does not have`);
     if (!OLD.has(k)) ok(new RegExp(`data-pdx-bill-text[^>]*>[^<]*</a> · [^<]+\\(`).test(body) && body.includes(`href="${DOCS[k].rs}/text"`), `edge: ${k} has no bill text link`);
-    ok(!SCORE.test(body.replace(/<section class="pdx-bill-history"[^>]*>[\s\S]*?<\/section>/, "").replace(/<[^>]+>/g, " ")), `edge: ${k} prints a score or direction`);
+    // Official CRS wording (percentages, "direction of the Federal Open Market
+    // Committee") is not a PolitiDex score, same as the history section.
+    ok(!SCORE.test(body.replace(/<section class="pdx-bill-history"[^>]*>[\s\S]*?<\/section>/, "").replace(/<section class="pdx-bill-crs"[^>]*>[\s\S]*?<\/section>/, "").replace(/<[^>]+>/g, " ")), `edge: ${k} prints a score or direction`);
     ok(!/name="robots" content="noindex"/.test(html), `edge: ${k} is noindex`);
   }
   globalThis.fetch = realFetch;
