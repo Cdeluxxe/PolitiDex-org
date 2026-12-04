@@ -93,6 +93,14 @@ section("3. read path");
   ok(one.issue === "water_storage" && one.total === 1 && one.items.length === 1 && one.items[0].bill === "SF 70", "?issue= narrows to the bills under that key");
   eq(R.topicsFor("us-119-hr1"), [], "a federal bill key is never tagged, even if the table names it");
   ok(all.items.every((i) => !("score" in i) && !("direction" in i) && !("side" in i)), "rows carry no score, direction or side");
+  // LSO / Open States key alignment (for the #1393 Wyoming official-feed rebase).
+  eq(R.topicBillKey("2026/HB0116"), "wy-2026-hb116", "LSO 2026/HB0116 → wy-2026-hb116");
+  eq(R.topicBillKey("wy-2026-hb0116"), "wy-2026-hb116", "a zero-padded Open States key collapses the same way");
+  eq(R.topicBillKey("wy-2026-hb116"), "wy-2026-hb116", "an already-canonical key is unchanged");
+  eq(R.topicBillKey("2026/HB0002"), "wy-2026-hb2", "LSO 2026/HB0002 → wy-2026-hb2");
+  eq(R.topicBillKey("us-119-hr1"), "", "a federal bill key normalises to empty and is never tagged");
+  eq(R.topicsFor("2026/HB0002"), ["permitting_reform"], "topicsFor looks up an LSO key against the Open States topic file");
+  eq(R.topicsFor("2026/SF0070"), ["water_storage"], "topicsFor looks up LSO SF0070 as wy-2026-sf70");
   R.setTopicsForTest(null);
 }
 

@@ -26,6 +26,18 @@
 // key. Nothing here or downstream turns a topic into a score, a Locker item, a
 // conflict or an alignment.
 //
+// REBASE WITH #1393 (wy-legislature-votes.ts). That PR serves Wyoming rows from
+// the official LSO feed and returns this same page shape, but (as of its current
+// branch) it does not set billKey/topics, does not count topics, and does not
+// honour ?issue=. Its bill ids look like "2026/HB0116". After the two branches
+// meet, wyStateVotesPageFrom MUST, before it pages: set each row's billKey with
+// topicBillKey(roll.b) ("2026/HB0116" → "wy-2026-hb116"), set topics from
+// topicsFor(billKey), count topics over the full list, and if opts.issue is set
+// filter to that key, then slice. pageParams already returns `issue`, and
+// getMemberStateVotes already passes pageParams(url) into the WY reader, so the
+// filter starts working as soon as the WY reader reads opts.issue. Do not edit
+// the #1393 branch from here; this is the hook that branch should call.
+//
 // WHERE EACH FIELD COMES FROM. Everything but two fields is a pdx_vote_actions
 // column: bill identifier (measure_number), motion (question), date
 // (vote_date), the member's vote (vote / vote_raw), the chamber result
@@ -129,11 +141,33 @@ type TopicFile = { bills?: Record<string, string[]> };
 let TOPICS: Record<string, string[]> = ((stateBillTopicsFile as TopicFile)?.bills) || {};
 /** Test hook: swap the topic table. */
 export function setTopicsForTest(t: Record<string, string[]> | null) { TOPICS = t || ((stateBillTopicsFile as TopicFile)?.bills) || {}; }
+/**
+ * Canonical key for the topic file. Open States writes "wy-2026-hb116"
+ * (session + identifier, punctuation stripped). The Wyoming LSO feed uses
+ * "2026/HB0116". Both, and a zero-padded "wy-2026-hb0116", become
+ * "wy-2026-hb116" so a topic filed under one still hits the other. Federal
+ * "us-…" keys are empty and never tagged.
+ *
+ * When #1393 (wy-legislature-votes.ts) lands, each Wyoming row MUST set
+ * `billKey: topicBillKey(roll.b)` and run the ?issue= filter + topic counts
+ * over the full list BEFORE paging — see the rebase note at the top of this
+ * file. This helper only looks keys up; it does not change scores.
+ */
+export function topicBillKey(billKey: unknown): string {
+  const raw = str(billKey).toLowerCase().replace(/\s+/g, "");
+  if (!raw || raw.startsWith("us-")) return "";
+  const lso = /^(\d{4})\/([a-z]+0*\d+[a-z]*)$/.exec(raw);
+  if (lso) return `wy-${lso[1]}-${normBillNumber(lso[2])}`;
+  const st = /^([a-z]{2})-([a-z0-9_]+)-([a-z0-9]+)$/.exec(raw);
+  if (st) return `${st[1]}-${st[2]}-${normBillNumber(st[3])}`;
+  return raw;
+}
+
 /** The issue keys a state bill is filed under ([] when untagged). Never a 'us-' bill. */
 export function topicsFor(billKey: unknown): string[] {
-  const k = str(billKey).toLowerCase();
-  if (!k || k.startsWith("us-")) return [];
-  const t = TOPICS[k];
+  const k = topicBillKey(billKey);
+  if (!k) return [];
+  const t = TOPICS[k] || TOPICS[str(billKey).toLowerCase()];
   return Array.isArray(t) ? t.filter((x) => typeof x === "string" && ISSUE_PARAM.test(x)) : [];
 }
 

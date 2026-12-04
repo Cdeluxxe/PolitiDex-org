@@ -145,7 +145,7 @@ section("2. isolation in source, both ways");
   const lib = read("netlify/lib/state-votes-read.ts");
   const imports = lib.match(/^import\s.*$/gm) || [];
   ok(imports.length === 1 && /from "\.\.\/\.\.\/db\/state-bill-topics\.json"/.test(imports[0]), "the read module imports only the static topic file (no scoring, stance, Locker or issue map)");
-  ok(!/\b(topicTags|topic_tags|stances?|scores?|locker|verdict|direction)\b/i.test(lib.replace(/\/\/.*$/gm, "")), "the read module emits no tag column, stance, score, Locker item or direction");
+  ok(!/\b(topicTags|topic_tags|stances?|scores?|locker|verdict|direction)\b/i.test(lib.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "")), "the read module emits no tag column, stance, score, Locker item or direction");
 }
 
 section("3. endpoint");
