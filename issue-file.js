@@ -520,7 +520,7 @@
     // one thing that can move the measures up is `order` — and `order` only
     // reaches flex ITEMS, so the pieces that go above the record and the pieces
     // that go below it have to be two boxes rather than nine loose paragraphs.
-    //   · .pdxif-hid   — WHO this file is: the chip, the scope, the counts, the
+    //   · .pdxif-hid   — WHO this file is: the scope, the chip, the counts, the
     //                    clip note that qualifies them. Never folds, on any
     //                    width; it is the identity the address resolved to.
     //   · .pdxif-htail — everything that ELABORATES: how the issue was tested,
@@ -534,8 +534,8 @@
     // breakpoint they are not in the layout at all.
     return '<div class="pdxif-head"' + skinAttr(key) + '>' +
         '<div class="pdxif-hid">' +
-          (chip ? '<p class="pdxif-chip">' + esc(chip) + '</p>' : '') +
           '<p class="pdxif-scope' + (sc.defined ? '' : (sc.written ? ' is-def' : ' is-blank')) + '">' + esc(sc.text) + '</p>' +
+          (chip ? '<p class="pdxif-chip">' + esc(chip) + '</p>' : '') +
           (reading(c)
             ? '<p class="pdxif-busy" role="status">' + esc(BUSY) +
                 '<span class="pdxif-sofar">' + esc(SO_FAR) + '</span></p>'
@@ -612,10 +612,6 @@
           '<span class="pdxif-kick-what">Issue file</span>' +
           (p ? '<a class="pdxif-kick-addr" href="' + esc(p) + '">' + esc(p) + '</a>' : '') +
         '</p>' +
-        '<h2 class="pdxif-title" id="' + ID_TITLE + '">' +
-          '<span class="pdxif-name">' + esc(labelOf(key)) + '</span>' +
-          scopeControl(key) +
-        '</h2>' +
         (c
           ? '<p class="pdxif-crumb">' +
               // ── THE FAMILY CRUMB IS A DOOR NOW, AND IT OPENS THE DESK ─────
@@ -637,6 +633,10 @@
               '<span class="pdxif-child">' + esc(c.childLabel) + '</span>' +
             '</p>'
           : '') +
+        '<h2 class="pdxif-title" id="' + ID_TITLE + '">' +
+          '<span class="pdxif-name">' + esc(labelOf(key)) + '</span>' +
+          scopeControl(key) +
+        '</h2>' +
       '</div>';
   }
 
