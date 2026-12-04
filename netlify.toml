@@ -38244,14 +38244,22 @@
   to = "/admin.html"
   status = 200
 
-# /admin/suggestions — the raw-ingest suggestions log (admin-suggestions.html).
-# Same curator login as /admin; the data comes from
-# /api/admin/raw-ingest-suggestions, which re-verifies that login server-side.
-# A literal path, not a splat: /admin/* stays undeclared (see above).
+# /admin/suggestions — RETIRED AS A PAGE, KEPT AS A BOOKMARK. The raw-ingest
+# suggestions log is now the "Generator suggestions" section of /admin (with the
+# coverage-gap panel), behind the same gate, so there is one curator room and one
+# allow-list. The old address hops to that section; the section only exists once
+# the gate has mounted the template, and admin.html scrolls to it then. A literal
+# path, not a splat: /admin/* stays undeclared (see above). The standalone
+# /admin-suggestions.html is gone, and its old direct address hops the same way.
 [[redirects]]
   from = "/admin/suggestions"
-  to = "/admin-suggestions.html"
-  status = 200
+  to = "/admin#suggestions"
+  status = 301
+
+[[redirects]]
+  from = "/admin-suggestions.html"
+  to = "/admin#suggestions"
+  status = 301
 
 # /api/votes IS RETIRED, AND ON PURPOSE THERE IS NO RULE FOR IT HERE.
 #
@@ -38487,12 +38495,6 @@
 
 [[headers]]
   for = "/admin/suggestions"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-    Cache-Control = "no-store"
-
-[[headers]]
-  for = "/admin-suggestions.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
