@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 // test-raw-ingest-suggestions.mjs — the raw-ingest suggestions log and its
-// curator view (/admin/suggestions).
+// curator view: the "Generator suggestions" section of /admin (the standalone
+// /admin/suggestions page is gone; that address redirects to /admin#suggestions).
 //   · A real run (the scheduled wrapper around the unchanged `run`) that finds a
 //     new URL and a cross-topic support/oppose score writes both to the log.
 //   · Repeats are not re-suggested; a source that keeps failing is; a scorer key
 //     missing from the related-issues map is; each type is capped (oldest dropped), 400 overall.
 //   · The API serves the entries newest first only to the curator's verified
-//     Firebase token, and the page renders them when signed in as the curator.
+//     Firebase token, and the /admin section renders them (filters, counts, a
+//     SHIPPED mark on new keys the issue register already carries) beside the
+//     coverage-gap panel, mounted only for the curator.
 //   · The generated related-issues key list matches related-issues.js.
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -272,73 +275,175 @@ await t('the API serves the entries newest first, only to the curator account', 
   assert.ok(onlyScores.entries.length && onlyScores.entries.every((e) => e.type === 'score'));
 });
 
-// A tiny DOM for the page script.
-const makeDom = () => {
+// A tiny DOM for the /admin section script. `mounted: false` is a signed-out
+// document: the gate never cloned the template, so none of the section's ids exist.
+const makeDom = (mounted = true) => {
   const els = {};
+  const BUTTONS = [];
   const el = (id) => (els[id] ||= { id, innerHTML: '', textContent: '', hidden: false, attrs: {}, listeners: {},
     setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k]; },
     addEventListener(t, f) { this.listeners[t] = f; },
     querySelectorAll() { return BUTTONS; } });
-  const BUTTONS = ['', 'url', 'score', 'key', 'fail'].map((f) => { const b = el(`btn-${f || 'all'}`); b.attrs['data-filter'] = f; return b; });
-  return { els, document: { readyState: 'complete', getElementById: el, addEventListener() {} } };
+  for (const f of ['', 'url', 'score', 'key', 'fail']) { const b = el(`btn-${f || 'all'}`); b.attrs['data-filter'] = f; BUTTONS.push(b); }
+  const appended = [];
+  const document = { readyState: 'complete', addEventListener() {},
+    getElementById: (id) => (mounted || id.startsWith('btn-') ? (mounted ? el(id) : null) : null),
+    createElement: () => ({}), head: { appendChild(s) { appended.push(s); if (appended.hook) appended.hook(s); } } };
+  return { els, document, appended };
 };
-const runPage = async (user) => {
-  const dom = makeDom(); let authCb = null; const fetched = [];
+const jsonRes = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+const COVERAGE = (await imp('netlify/lib/raw-ingest-coverage.mjs')).coverageGaps({
+  roster: [{ politician_id: 'a_one', name: 'A One', tier: 1 }, { politician_id: 'b_two', name: 'B Two', tier: 2 }],
+  counts: { 'a_one|housing': { strong: 4 } }, frontier: { b_two: [{ topic: 'water' }] }, topics: ['housing', 'water'],
+  now: new Date('2026-11-13T16:00:00.000Z') });
+const runSection = async ({ user, mounted = true, fetchImpl, register } = {}) => {
+  const dom = makeDom(mounted); const fetched = [];
   const ctx = {
     document: dom.document,
-    auth: { onAuthStateChanged: (cb) => { authCb = cb; } },
-    fetch: async (url, opts) => { fetched.push({ url, opts }); const tok = (opts.headers.authorization || '').slice(7); return call(tok); },
-    Promise, Date, Array, String, Number, JSON, isNaN, console,
+    auth: { currentUser: user || null },
+    fetch: async (url, opts) => {
+      fetched.push({ url, opts });
+      if (fetchImpl) return fetchImpl(url, opts);
+      const tok = (opts.headers.authorization || '').slice(7);
+      return url === '/api/admin/raw-ingest-coverage' ? jsonRes(200, COVERAGE) : call(tok);
+    },
+    Promise, Date, Array, String, Number, JSON, isNaN, console, Object,
   };
+  if (register) ctx.ISSUE_MAP = register;
   ctx.window = ctx;
+  dom.appended.hook = (s) => { if (s.onload) { ctx.ISSUE_MAP = { israel_offensive_arms: { label: '🚀 Offensive Arms Sales to Israel' } }; s.onload(); } };
   vm.runInNewContext(readFileSync(path.join(root, 'admin-suggestions.js'), 'utf8'), ctx);
-  authCb(user);
-  for (let i = 0; i < 20; i++) await new Promise((r) => setImmediate(r));
+  for (let i = 0; i < 30; i++) await new Promise((r) => setImmediate(r));
   return { ...dom, fetched, ctx };
 };
+const curator = () => ({ email: 'cdeluxxe@gmail.com', getIdToken: async () => token() });
 
-await t('the admin page shows the entries when signed in as the curator, newest first', async () => {
-  const { els, fetched } = await runPage({ email: 'cdeluxxe@gmail.com', getIdToken: async () => token() });
+await t('the /admin section shows the entries when mounted for the curator, newest first, with every filter and a count on each', async () => {
+  const { els, fetched } = await runSection({ user: curator() });
   assert.equal(fetched[0].url, '/api/admin/raw-ingest-suggestions');
   assert.match(fetched[0].opts.headers.authorization, /^Bearer /, 'sends the Firebase ID token');
   const html = els['sg-list'].innerHTML;
   assert.ok(html.includes('data-type="url"') && html.includes('data-type="score"'), 'both entry types listed');
   assert.ok(html.includes('https://www.cornyn.senate.gov/key-issues/health-care/'), 'the discovered URL is shown');
   assert.ok(/john_cornyn<\/b> · border_security · <span class="sg-pos-support">support<\/span>/.test(html), 'the cross-topic score is shown');
-  assert.equal((html.match(/<li /g) || []).length, SHARED.data.get(sug.SUGGESTIONS_KEY).entries.length);
+  const kept = SHARED.data.get(sug.SUGGESTIONS_KEY).entries;
+  assert.equal((html.match(/<li /g) || []).length, kept.length);
+  assert.ok(/<time>/.test(html), 'timestamps are shown');
   assert.equal(els['sg-filters'].hidden, false);
   assert.match(els['sg-meta'].textContent, /newest first/);
-  // The filter narrows the list.
+  assert.match(els['btn-all'].textContent, new RegExp(`^All · ${kept.length}$`), 'the All count');
+  for (const ty of ['url', 'score', 'key', 'fail']) assert.match(els[`btn-${ty}`].textContent, new RegExp(` · ${kept.filter((e) => e.type === ty).length}`), `the ${ty} count`);
+  // The filter narrows the list, and the pressed state follows it.
   els['btn-score'].listeners.click({ currentTarget: els['btn-score'] });
   assert.ok(!els['sg-list'].innerHTML.includes('data-type="url"'));
+  assert.equal(els['btn-score'].attrs['aria-pressed'], 'true');
+  assert.equal(els['btn-all'].attrs['aria-pressed'], 'false');
+  els['btn-fail'].listeners.click({ currentTarget: els['btn-fail'] });
+  assert.match(els['sg-note'].textContent, /No entries of this type/);
 });
 
-await t('the admin page shows nothing to a guest or another account', async () => {
-  const guest = await runPage(null);
-  assert.equal(guest.fetched.length, 0);
-  assert.equal(guest.els['sg-list'].innerHTML, '');
-  const other = await runPage({ email: 'x@example.com', getIdToken: async () => token({ email: 'x@example.com' }) });
-  assert.equal(other.fetched.length, 0);
+await t('every entry type renders its details (url, score with its flip, key, failing source)', async () => {
+  const { ctx } = await runSection({ user: curator() });
+  const r = ctx.PDXAdminSuggestions.renderEntry;
+  const url = r({ ts: '2026-11-13T00:00:00Z', type: 'url', details: { politician_id: 'p1', topic: 'housing', source_type: 'campaign', url: 'https://x.test/a' } });
+  assert.ok(url.includes('p1') && url.includes('housing') && url.includes('campaign') && url.includes('href="https://x.test/a"'));
+  const sc = r({ ts: '2026-11-13T00:00:00Z', type: 'score', details: { politician_id: 'p1', topic: 'water', position: 'oppose', confidence: 0.8, page_topic: 'housing', previous_position: 'support', url: 'https://x.test/b' } });
+  assert.ok(sc.includes('sg-pos-oppose') && sc.includes('from a housing page') && sc.includes('was support') && sc.includes('0.8'));
+  const fl = r({ ts: '2026-11-13T00:00:00Z', type: 'fail', details: { consecutive_failures: 4, first_failed_at: '2026-11-12T00:00:00Z', last_error: 'HTTP 404', url: 'https://x.test/c' } });
+  assert.ok(fl.includes('<b>4</b> failed pulls in a row') && fl.includes('HTTP 404') && fl.includes('href="https://x.test/c"'));
+  const key = r({ ts: '2026-11-13T00:00:00Z', type: 'key', details: { key: 'k1', note: 'a note' } });
+  assert.ok(key.includes('k1') && key.includes('a note'));
+  assert.ok(!key.includes('sg-badge'), 'no shipped mark until the register has loaded');
+});
+
+await t('a new key is marked SHIPPED when the issue register already has it, and "not in register" when it does not', async () => {
+  const entries = [
+    { ts: '2026-11-13T03:00:00Z', type: 'key', details: { key: 'housing', note: 'used by the scorer but not in the related-issues map' } },
+    { ts: '2026-11-13T02:00:00Z', type: 'key', details: { key: 'brand_new_topic', note: 'used by the scorer but not in the related-issues map' } },
+    { ts: '2026-11-13T01:00:00Z', type: 'url', details: { politician_id: 'p', topic: 't', source_type: 's', url: 'https://x.test/u' } },
+  ];
+  const fetchImpl = async (url) => (url === '/api/admin/raw-ingest-coverage' ? jsonRes(200, COVERAGE) : jsonRes(200, { updated_at: null, total: 3, max: 400, entries }));
+  const { els, appended } = await runSection({ user: curator(), fetchImpl, register: { housing: { label: '🏠 Housing Affordability' } } });
+  assert.equal(appended.length, 0, 'the register is already on the page, so issue-map.js is not fetched again');
+  els['btn-key'].listeners.click({ currentTarget: els['btn-key'] });
+  const html = els['sg-list'].innerHTML;
+  assert.match(html, /housing<\/b><span class="sg-badge" data-shipped="yes">Shipped<\/span>/);
+  assert.match(html, /brand_new_topic<\/b><span class="sg-badge" data-shipped="no">Not in register<\/span>/);
+  assert.ok(html.includes('In the issue register as “Housing Affordability”'));
+  assert.match(els['btn-key'].textContent, /New keys · 2 \(1 shipped\)/);
+});
+
+await t('with no register on the page, issue-map.js is fetched once (admin only) and the marks appear after it loads', async () => {
+  const entries = [{ ts: '2026-11-13T03:00:00Z', type: 'key', details: { key: 'israel_offensive_arms', note: 'n' } }];
+  const fetchImpl = async (url) => (url === '/api/admin/raw-ingest-coverage' ? jsonRes(200, COVERAGE) : jsonRes(200, { updated_at: null, total: 1, max: 400, entries }));
+  const { els, appended } = await runSection({ user: curator(), fetchImpl });
+  assert.equal(appended.length, 1, 'one script injected, not one per view');
+  assert.equal(appended[0].src, '/issue-map.js');
+  assert.match(els['sg-list'].innerHTML, /data-shipped="yes">Shipped/);
+  // A section with no key entries never pulls the 160 KB register for the log alone.
+  const none = await runSection({ user: curator(), fetchImpl: async (url) => (url === '/api/admin/raw-ingest-coverage' ? jsonRes(500, {}) : jsonRes(200, { entries: [{ ts: '2026-11-13T03:00:00Z', type: 'url', details: { url: 'https://x.test' } }] })) });
+  assert.equal(none.appended.length, 0);
+});
+
+await t('the coverage-gaps panel reads /api/admin/raw-ingest-coverage and shows totals, thresholds and all three lists', async () => {
+  const { els, fetched } = await runSection({ user: curator() });
+  const hit = fetched.find((f) => f.url === '/api/admin/raw-ingest-coverage');
+  assert.ok(hit, 'the existing coverage endpoint is called');
+  assert.match(hit.opts.headers.authorization, /^Bearer /);
+  const html = els['cg-body'].innerHTML;
+  assert.ok(html.includes('data-cg-list="topics"') && html.includes('data-cg-list="politicians"') && html.includes('data-cg-list="frontier"'));
+  assert.ok(html.includes('<b>water</b>') && html.includes('B Two') && !html.includes('A One'), 'topic rows, and only the thin politician (A One has 4 strong items)');
+  assert.ok(html.includes(`under ${COVERAGE.thresholds.min_politicians_per_topic} politicians`), 'the threshold is stated');
+  assert.ok(html.includes('data-cg="Roster"'), 'totals are shown');
+  assert.match(els['cg-meta'].textContent, /^Generated /);
+  assert.ok(!/<script|onerror/i.test(html));
+});
+
+await t('one panel failing does not take the other down; errors read as plain sentences', async () => {
+  const a = await runSection({ user: curator(), fetchImpl: async (url) => (url === '/api/admin/raw-ingest-coverage' ? jsonRes(500, {}) : call(token())) });
+  assert.match(a.els['cg-body'].innerHTML, /Could not load the coverage gaps \(HTTP 500\)/);
+  assert.ok(a.els['sg-list'].innerHTML.includes('data-type="url"'), 'the log still shows');
+  const b = await runSection({ user: curator(), fetchImpl: async (url) => (url === '/api/admin/raw-ingest-coverage' ? jsonRes(200, COVERAGE) : jsonRes(500, {})) });
+  assert.match(b.els['sg-note'].textContent, /Could not load the suggestions log \(HTTP 500\)/);
+  assert.ok(b.els['cg-body'].innerHTML.includes('data-cg-list="topics"'), 'the gaps still show');
+});
+
+await t('a signed-out document and a non-curator get nothing: no fetch from an unmounted section, 403 from the server', async () => {
+  const guest = await runSection({ user: null, mounted: false });
+  assert.equal(guest.fetched.length, 0, 'an unmounted section fetches nothing');
+  assert.equal(guest.els['sg-list'], undefined);
+  const noUser = await runSection({ user: null });
+  assert.equal(noUser.fetched.length, 0);
+  assert.match(noUser.els['sg-note'].textContent, /Sign in as the curator/);
+  const other = await runSection({ user: { email: 'x@example.com', getIdToken: async () => token({ email: 'x@example.com' }) }, fetchImpl: async (url, opts) => jsonRes(403, { error: 'not the curator account' }) });
   assert.match(other.els['sg-note'].textContent, /curator account only/);
-  // Even a page that skips the client check gets nothing from the server.
+  assert.match(other.els['cg-body'].innerHTML, /curator account only/);
   assert.equal((await call(token({ email: 'x@example.com' }))).status, 403);
   // Entry text is escaped.
   const li = other.ctx.PDXAdminSuggestions.renderEntry({ ts: '2026-11-13T00:00:00Z', type: 'key', details: { key: '<img src=x onerror=alert(1)>', note: 'n' } });
   assert.ok(!li.includes('<img'), 'markup in an entry is escaped');
+  assert.ok(!other.ctx.PDXAdminSuggestions.renderCoverage({ topics_under_politicians: [{ topic: '<img src=x>', politicians: 0 }] }).includes('<img'), 'markup in a coverage row is escaped');
 });
 
-await t('page shell: noindex, literal /admin/suggestions route, not precached, not linked from reader pages', () => {
-  const html = readFileSync(path.join(root, 'admin-suggestions.html'), 'utf8');
+await t('the page is folded into /admin: no standalone page, a 301 to /admin#suggestions, same gate, not precached', () => {
   const toml = readFileSync(path.join(root, 'netlify.toml'), 'utf8');
-  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
-  assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1/);
-  assert.match(html, /src="\/admin-suggestions\.js"/);
-  assert.match(html, /src="\/firebase-boot\.js"/, 'the same Firebase login boot as /admin');
-  assert.match(toml, /from = "\/admin\/suggestions"\s*\n\s*to = "\/admin-suggestions\.html"\s*\n\s*status = 200/);
+  const admin = readFileSync(path.join(root, 'admin.html'), 'utf8');
+  assert.ok(!existsSync(path.join(root, 'admin-suggestions.html')), 'admin-suggestions.html is removed');
+  assert.match(toml, /from = "\/admin\/suggestions"\s*\n\s*to = "\/admin#suggestions"\s*\n\s*status = 301/);
+  assert.match(toml, /from = "\/admin-suggestions\.html"\s*\n\s*to = "\/admin#suggestions"\s*\n\s*status = 301/);
+  assert.ok(!/to = "\/admin-suggestions\.html"/.test(toml), 'nothing serves the old page any more');
   assert.match(toml, /for = "\/admin\/suggestions"\s*\n\s*\[headers\.values\]\s*\n\s*X-Robots-Tag = "noindex, nofollow"/);
+  const tplOpen = admin.indexOf('<template id="pdx-admin-tools">'), tplClose = admin.indexOf('</template>', tplOpen);
+  const at = admin.indexOf('<section id="suggestions"');
+  assert.ok(at > tplOpen && at < tplClose, 'the section is inside the gated template');
+  assert.ok(at > admin.indexOf('<section id="vr-health"') && at < admin.indexOf('<section id="politician-manager"'), 'after Engine Health');
+  assert.ok(admin.indexOf('src="/admin-suggestions.js"') > at && admin.indexOf('src="/admin-suggestions.js"') < tplClose, 'its controller is inside the template too');
+  assert.ok(!/<script[^>]*admin-suggestions/.test(admin.slice(0, tplOpen)), 'the controller is not loaded outside the template');
+  assert.ok(!readFileSync(path.join(root, 'admin-suggestions.js'), 'utf8').includes('ADMIN_EMAILS'), 'the allow-list still has exactly one owner, admin.html');
   const sw = readFileSync(path.join(root, 'sw.js'), 'utf8');
   assert.ok(!sw.includes('admin-suggestions'), 'not in the service worker');
   assert.match(readFileSync(path.join(root, 'netlify/functions/raw-ingest-suggestions.mts'), 'utf8'), /path: "\/api\/admin\/raw-ingest-suggestions"/);
+  assert.match(readFileSync(path.join(root, 'netlify/functions/raw-ingest-coverage.mts'), 'utf8'), /path: "\/api\/admin\/raw-ingest-coverage"/);
 });
 
 if (failures) { console.error(`${failures} failing`); process.exit(1); }

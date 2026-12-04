@@ -7,7 +7,8 @@
   <!-- ════════════════════════════════════════════════════════════════════════════════
        /admin — THE CURATOR'S ROOM. THE TOOLS ARE HERE AND NOWHERE ELSE.
 
-       WHAT THIS DOCUMENT IS. The System Summary, Engine Health and the
+       WHAT THIS DOCUMENT IS. The System Summary, Engine Health, the
+       Generator Suggestions log (formerly /admin/suggestions) and the
        Politician Manager. (The Bulk Import / Database Expansion tool that came
        here with the manager has since been removed.) Both tools were markup on index.html for their whole life,
        and the front page is where they stopped being defensible: 650 lines of
@@ -222,7 +223,8 @@
   <style id="pdx-admin-gate-css">
     html:not(.pdx-admin) #system-summary-section,
     html:not(.pdx-admin) #politician-manager,
-    html:not(.pdx-admin) #vr-health { display: none !important; }
+    html:not(.pdx-admin) #vr-health,
+    html:not(.pdx-admin) #suggestions { display: none !important; }
   </style>
 
   <!-- ══ THE FLAG — ONE DECLARATION, READ THROUGH ONE MODULE ══════════════
@@ -398,7 +400,7 @@
   <template id="pdx-admin-tools">
   <!-- ═══════════════════════ ADMIN: SYSTEM SUMMARY ═══════════════════════
        First thing on the page. Admin order: System Summary → Engine Health →
-       Politician Manager, and that is the whole page. The Database Expansion /
+       Generator Suggestions → Politician Manager, and that is the whole page. The Database Expansion /
        bulk import tool (AI search, paste-a-list, Suggested Discoveries) was
        removed outright, not collapsed or hidden.
        ───────────────────────────────────────────────────────────────────────── -->
@@ -518,6 +520,93 @@
     <script src="/admin-vr-health.js"></script>
     <script src="/admin-crec-floor.js"></script>
     <script src="/admin-campaign-pages-health.js"></script>
+  </section>
+
+  <!-- ═══════════════════ ADMIN: GENERATOR SUGGESTIONS ═══════════════════
+       The raw-ingest suggestions log (it used to be its own page at
+       /admin/suggestions, which now redirects here) plus the stance generator's
+       coverage-gap report. Both are read-only views: the log from
+       GET /api/admin/raw-ingest-suggestions, the gaps from
+       GET /api/admin/raw-ingest-coverage, each re-verified server-side against the
+       curator's Firebase login. Lives inside the admin template like the tools
+       above, so it exists only for the curator, and its controller
+       (/admin-suggestions.js) is inside it too and is fetched only when the gate
+       mounts the template. It holds no allow-list of its own.
+       ───────────────────────────────────────────────────────────────────────── -->
+  <section id="suggestions" class="py-14 md:py-20 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(14,12,30,0.92) 0%,rgba(5,8,20,0.95) 100%);">
+    <style>
+      #suggestions .sg-btn { font: inherit; font-size: 13px; color: #dbe6f6; background: #15233a; border: 1px solid #2a3c5c; border-radius: 999px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
+      #suggestions .sg-btn[aria-pressed="true"] { background: #f5d77a; color: #0b1424; border-color: #f5d77a; font-weight: 600; }
+      #suggestions .sg-filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 4px; }
+      #suggestions .sg-list, #suggestions .cg-list { list-style: none; margin: 0; padding: 0; }
+      #suggestions .sg-item { background: #111e33; border: 1px solid #1f2d46; border-left-width: 4px; border-radius: 10px; padding: 10px 12px; margin: 8px 0; overflow-wrap: anywhere; font-size: 14px; }
+      #suggestions .sg-item[data-type="url"] { border-left-color: #5aa9ff; }
+      #suggestions .sg-item[data-type="score"] { border-left-color: #6fd39b; }
+      #suggestions .sg-item[data-type="key"] { border-left-color: #c79bff; }
+      #suggestions .sg-item[data-type="fail"] { border-left-color: #ff7a7a; }
+      #suggestions .sg-head { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #8ea3c4; }
+      #suggestions .sg-type { text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+      #suggestions .sg-line { margin-top: 4px; }
+      #suggestions .sg-line b { color: #fff; }
+      #suggestions .sg-sub { font-size: 13px; color: #9fb4d4; }
+      #suggestions .sg-pos-support { color: #6fd39b; font-weight: 700; }
+      #suggestions .sg-pos-oppose { color: #ff8f8f; font-weight: 700; }
+      #suggestions .sg-item a, #suggestions .cg-box a { color: #9cc8ff; word-break: break-all; font-size: 13px; }
+      #suggestions .sg-badge { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border: 1px solid; }
+      #suggestions .sg-badge[data-shipped="yes"] { color: #6fd39b; border-color: rgba(111,211,155,.5); background: rgba(111,211,155,.12); }
+      #suggestions .sg-badge[data-shipped="no"] { color: #f5d77a; border-color: rgba(245,215,122,.5); background: rgba(245,215,122,.1); }
+      #suggestions .sg-note { color: #9fb4d4; padding: 14px 2px; font-size: 14px; }
+      #suggestions .cg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+      #suggestions .cg-stat { background: #0b1424; border: 1px solid #1f2d46; border-radius: 8px; padding: 8px 10px; }
+      #suggestions .cg-stat .k { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #6f84a6; font-weight: 700; }
+      #suggestions .cg-stat .v { font-size: 18px; color: #fff; }
+      #suggestions .cg-box details { border-top: 1px solid #1f2d46; padding: 8px 0; }
+      #suggestions .cg-box summary { cursor: pointer; font-size: 14px; color: #dbe6f6; min-height: 32px; }
+      #suggestions .cg-list { max-height: 360px; overflow-y: auto; margin-top: 6px; }
+      #suggestions .cg-list li { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.05); font-size: 13px; overflow-wrap: anywhere; }
+      #suggestions .cg-sub { color: #8ea3c4; }
+      @media (min-width: 640px) { #suggestions .cg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    </style>
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center gap-2 bg-crimson-600/25 border border-crimson-500/50 rounded-full px-4 py-1.5 mb-4" style="box-shadow:0 0 18px rgba(220,38,38,0.35);">
+          <span aria-hidden="true">🔒</span>
+          <span class="font-condensed text-xs font-700 tracking-widest uppercase text-crimson-200">ADMIN: Generator Suggestions</span>
+        </div>
+        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl tracking-wider mb-4">GENERATOR <span class="text-crimson-400">SUGGESTIONS</span></h2>
+        <p class="text-steel-300 font-body max-w-2xl mx-auto leading-relaxed">
+          What the raw-ingest job is finding: new pages, cross-topic stance reads, issue keys the scorer used that the register may not carry, and sources that keep failing, plus where the Evidence Locker is thin.
+        </p>
+        <div class="mt-5">
+          <button type="button" id="sg-refresh"
+            class="inline-flex items-center gap-2 bg-navy-800/80 hover:bg-navy-700/80 border border-gold-500/30 hover:border-gold-400/60 text-gold-300 hover:text-gold-200 font-condensed text-xs font-700 tracking-widest uppercase px-4 py-2 rounded-full transition-all">
+            <span aria-hidden="true">🔄</span> <span>Refresh</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-4 md:p-6 mb-6" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+        <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-1">Raw-ingest suggestions log</h4>
+        <div id="sg-meta" class="font-condensed text-[10px] font-700 tracking-widest uppercase text-steel-500">Loading…</div>
+        <div class="sg-filters" id="sg-filters" role="group" aria-label="Filter by type" hidden>
+          <button type="button" class="sg-btn" data-filter="" aria-pressed="true">All</button>
+          <button type="button" class="sg-btn" data-filter="url" aria-pressed="false">New URLs</button>
+          <button type="button" class="sg-btn" data-filter="score" aria-pressed="false">Scores</button>
+          <button type="button" class="sg-btn" data-filter="key" aria-pressed="false">New keys</button>
+          <button type="button" class="sg-btn" data-filter="fail" aria-pressed="false">Failing</button>
+        </div>
+        <p class="sg-note" id="sg-note">Loading…</p>
+        <ul class="sg-list" id="sg-list"></ul>
+      </div>
+
+      <div class="bg-navy-800/80 border border-white/10 rounded-2xl p-4 md:p-6 cg-box" style="box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+        <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-400 mb-1">Coverage gaps</h4>
+        <div id="cg-meta" class="font-condensed text-[10px] font-700 tracking-widest uppercase text-steel-500 mb-3">Loading…</div>
+        <div id="cg-body" class="text-sm text-steel-200 font-body">—</div>
+        <p class="mt-3 text-xs text-steel-400 font-body leading-relaxed">Where the Evidence Locker is thin, so the rotation can be steered by hand. Read-only: nothing here scores, promotes or writes.</p>
+      </div>
+    </div>
+    <script src="/admin-suggestions.js"></script>
   </section>
 
   <!-- ═══════════════════════ ADMIN: POLITICIAN MANAGER ═══════════════════════
@@ -929,7 +1018,7 @@
         // not leave the tools standing. REMOVED, not re-hidden: hidden admin
         // markup in a non-admin document is the defect, not the remedy.
         if (!adminMounted) return;
-        var ids = ['system-summary-section', 'politician-manager', 'vr-health'];
+        var ids = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions'];
         for (var i = 0; i < ids.length; i++) {
           var el = document.getElementById(ids[i]);
           if (el && el.parentNode) el.parentNode.removeChild(el);
@@ -961,11 +1050,20 @@
         // what paints that list on a first admin load.
         if (allowed) {
           mountAdminTools();
-          var sectionIds = ['system-summary-section', 'politician-manager', 'vr-health'];
+          var sectionIds = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions'];
           for (var s = 0; s < sectionIds.length; s++) {
             var section = document.getElementById(sectionIds[s]);
             if (section) section.style.display = '';
           }
+          // /admin/suggestions redirects to /admin#suggestions. The section does
+          // not exist until this mount, so the browser's own hash scroll found
+          // nothing; do it now.
+          try {
+            if (window.location && window.location.hash === '#suggestions') {
+              var sg = document.getElementById('suggestions');
+              if (sg && sg.scrollIntoView) sg.scrollIntoView();
+            }
+          } catch (e) {}
           loadAdminModules(function () {
             if (typeof window.pmRenderList === 'function') window.pmRenderList();
           });
