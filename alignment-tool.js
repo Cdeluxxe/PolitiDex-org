@@ -537,8 +537,17 @@
       // the regulatory budget rather than small business as such, the weight is held
       // below the primary to say so.
       econ_smallbiz:      { label: '🏪 Help Small Businesses', chip: 'Cut the licensing fees, permits and paperwork that fall hardest on small businesses', cat: 'econ', stanceKeys: [], keywords: ['small business','main street','entrepreneur','startup','licensing','permitting','red tape','paperwork','local business','self-employed','franchise'] },
+      // POLARITY FIX (Dec 2026): 'support' = the action imposes or keeps tariffs and trade
+      // barriers to defend U.S. industry. S.J.Res. 37 and Oregon v. Trump (1:25-cv-00077) end or
+      // challenge tariffs, so they now read yea_opposes here; federal wave F4 had flagged the
+      // contradiction. Who may set tariffs is a separate question, held by tariffs_authority.
+      // Parent of tariffs_growth and tariffs_china.
       econ_trade:         { label: '🏭 Protect American Jobs', chip: 'Use tariffs and trade rules to defend American manufacturing', cat: 'econ', lean: 'R', stanceKeys: [], keywords: ['trade','tariff','manufacturing','factory','american made','buy american','offshoring','supply chain','industry','china','jobs'] },
-      tariffs_china:      { label: '🇨🇳 Tariffs on China & Unfair Trade', chip: 'Use tariffs to counter China and unfair trade practices and protect American workers', cat: 'econ', lean: 'R', stanceKeys: [], keywords: ['tariffs','tariff','china tariffs','china trade','china','trade war','unfair trade','trade deficit','offshoring','decoupling','made in america','protect american jobs'] },
+      // PARENT (Dec 2026): econ_trade. Its own votes win; with none, a stance here is read
+      // against econ_trade's votes, which since the Dec 2026 polarity fix all point one way:
+      // a yea that imposes or keeps tariffs supports, a yea that ends them (S.J.Res. 37,
+      // Oregon v. Trump) opposes. Who may set tariffs stays on tariffs_authority.
+      tariffs_china:      { label: '🇨🇳 Tariffs on China & Unfair Trade', chip: 'Use tariffs to counter China and unfair trade practices and protect American workers', cat: 'econ', parent: 'econ_trade', lean: 'R', stanceKeys: [], keywords: ['tariffs','tariff','china tariffs','china trade','china','trade war','unfair trade','trade deficit','offshoring','decoupling','made in america','protect american jobs'] },
       // ── Tariffs & Trade (the 'tariffs' facet family) ──
       // Modeled on the data-center family above: three flat keys let a record be
       // pro-tariff yet cost- or authority-skeptical at once — the tension is the
@@ -549,7 +558,11 @@
       // 'mixed' = "backs tariffs WITH conditions". Every card's issueStance is
       // written relative to its own chip. All three sit under 'econ' so they roll
       // into the Taxes & Economy evidence Category and the Economy core issue.
-      tariffs_growth:     { label: '🏭 Tariffs & American Industry', chip: 'Use tariffs to reshore manufacturing, protect American jobs and gain leverage over unfair traders', cat: 'econ', lean: 'R', stanceKeys: [], keywords: ['tariff','tariffs','reciprocal tariff','reshoring','reshore','manufacturing','american jobs','factory','trade deficit','leverage','made in america','protect american workers','domestic industry','ieepa','liberation day'] },
+      // PARENT (Dec 2026): econ_trade. Its own votes win; with none, a stance here is read
+      // against econ_trade's votes, which since the Dec 2026 polarity fix all point one way:
+      // a yea that imposes or keeps tariffs supports, a yea that ends them (S.J.Res. 37,
+      // Oregon v. Trump) opposes. Who may set tariffs stays on tariffs_authority.
+      tariffs_growth:     { label: '🏭 Tariffs & American Industry', chip: 'Use tariffs to reshore manufacturing, protect American jobs and gain leverage over unfair traders', cat: 'econ', parent: 'econ_trade', lean: 'R', stanceKeys: [], keywords: ['tariff','tariffs','reciprocal tariff','reshoring','reshore','manufacturing','american jobs','factory','trade deficit','leverage','made in america','protect american workers','domestic industry','ieepa','liberation day'] },
       tariffs_prices:     { label: '💵 Tariffs & Household Prices', chip: 'Shield families from tariff-driven price increases — pair any tariffs with exemptions or relief so everyday costs don’t rise', cat: 'econ', stanceKeys: [], keywords: ['tariff','tariffs','prices','price increase','inflation','cost of living','consumer prices','import costs','tax on consumers','household costs','small business costs','exemptions','carve-out','affordability'] },
       tariffs_authority:  { label: '⚖️ Tariffs & Trade Authority', chip: 'Keep Congress’s constitutional role over tariffs rather than open-ended, unilateral executive tariff power', cat: 'econ', stanceKeys: [], keywords: ['tariff','tariffs','trade authority','congressional authority','ieepa','emergency powers','separation of powers','executive power','constitution','article i','delegation','section 122','major questions','rein in tariffs','congressional approval'] },
       econ_balance:       { label: '⚖️ Balanced Prosperity', chip: 'Support business growth but keep worker protections, overtime and benefit rules in place', cat: 'econ', stanceKeys: [], keywords: ['economy','jobs','small business','workers','wage','cost of living','middle class','manufacturing','affordable','growth','opportunity'] },
@@ -1021,6 +1034,10 @@
       // umbrella. POLARITY is the leaf's own: 'support' = send further aid to Ukraine;
       // 'support' = Congress must authorize hostilities with Iran; 'support' = keep
       // U.S. military aid and arms sales to Israel. No `lean`.
+      // VOTES (Dec 2026): mapped directly, not borrowed. ukraine_policy names a country and
+      // carries no pole, so it cannot be a parent here. H.R. 8035 and H.R. 815 (Division B) are
+      // yea_supports (a yea sends the aid); H.Amdt. 252 (119th) is yea_opposes (a yea bars
+      // Defense funds for Ukraine security assistance). Rows in 20261222000000_vr_key_direction_splits.
       ukraine_aid:        { label: '🇺🇦 Further U.S. Aid to Ukraine', chip: 'Send further U.S. aid to Ukraine (supplemental appropriations, security and economic assistance)', cat: 'foreign', stanceKeys: [], keywords: ['further aid to ukraine','ukraine supplemental appropriations'] },
       iran_hostilities:   { label: '⚔️ Congress Must Authorize Hostilities with Iran', chip: 'Require Congress to authorize U.S. hostilities against Iran, and end hostilities it has not authorized', cat: 'foreign', stanceKeys: [], keywords: ['unauthorized hostilities against iran','hostilities against iran'] },
       israel_military_aid: { label: '🇮🇱 U.S. Military Support for Israel', chip: 'Keep providing U.S. military aid and arms sales to Israel, offensive and defensive alike', cat: 'foreign', parent: 'israel_support', stanceKeys: [], keywords: ['military aid to israel','arms sales to israel'] },

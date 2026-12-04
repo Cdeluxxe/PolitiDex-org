@@ -32,12 +32,13 @@ const EXPECT = {
   housing_build: "housing", housing_first_time: "housing", health_drug_prices: "healthcare_costs",
   student_debt_college_access: "edu_college_cost", voter_id: "election_integrity",
   election_security: "election_integrity", deportations: "border_security",
+  tariffs_growth: "econ_trade", tariffs_china: "econ_trade",
 };
 const parents = Object.keys(W.ISSUE_MAP).filter((k) => W.ISSUE_MAP[k].parent);
 eq(parents.sort().join(","), Object.keys(EXPECT).sort().join(","), "exactly the reviewed pairs declare a parent");
 Object.entries(EXPECT).forEach(([k, par]) => eq(W.ISSUE_MAP[k].parent, par, `${k} → ${par}`));
 // pairs reviewed and LEFT OUT (direction or scope not clean) must stay without a parent
-["ukraine_aid", "iran_hostilities", "no_new_wars", "america_first_fp", "housing_support", "tariffs_growth", "tariffs_china",
+["ukraine_aid", "iran_hostilities", "no_new_wars", "america_first_fp", "housing_support",
  "national_debt", "gov_waste", "end_fed", "lands_keep_public", "datacenter_water", "water_storage", "stock_trading_ban",
  "war_powers", "immig_fentanyl", "immigration_reform", "epstein_files_transparency"].forEach((k) =>
   eq(W.ISSUE_MAP[k].parent, undefined, `${k} was reviewed and left out — it declares no parent`));
