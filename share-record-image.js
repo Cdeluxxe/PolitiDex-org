@@ -357,7 +357,7 @@
   // browser. Returns { ops, texts, family, person }.
   // One layout pass at a given canvas height. `overflow` is true when something had to be
   // trimmed, which is the cue (see plan) to try a taller canvas.
-  function planAt(rec, measure, Hh) {
+  function planAt(rec, measure, Hh, limitFrom) {
     var overflow = false;
     var who = personFor(rec);
     var fam = familyColor(rec.issueKey);
@@ -431,7 +431,12 @@
     var citeLines = [];
     cites.forEach(function (c) { var r = wrap(measure, c, '500 30px ' + SANS, W - PAD * 2, 2); if (r.clipped) overflow = true; r.lines.forEach(function (l) { citeLines.push(l); }); });
     citeLines = citeLines.slice(0, 5);
-    var FOOT = Hh - 96, SRC_TOP = FOOT - 70 - citeLines.length * 38 - 6;
+    var FOOT_H = 90, SRC_HEAD = 54, CITE_LH = 38, CARD_PAD = 24, CARD_GAP = 20;
+    var sourceBlock = SRC_HEAD + citeLines.length * CITE_LH + 10;
+    // Room is always measured against the tallest canvas so a later shrink does not re-wrap.
+    var tall = limitFrom || Hh;
+    var SRC_TOP = tall - FOOT_H - sourceBlock;
+    var FOOT = Hh - FOOT_H;
     var cardY = hy + PH + 40, cardX = PAD, cardW = W - PAD * 2, ix = cardX + 40, iw = cardW - 80;
     var cardOp = { op: 'card', x: cardX, y: cardY, w: cardW, h: 0, accent: fam.color };
     ops.push(cardOp);
@@ -446,7 +451,7 @@
       text(rec.familyLabel, ix, y, '600 24px ' + COND, INK3, 'left', 1.2);
       y += 28;
     }
-    var limit = SRC_TOP - 30;
+    var limit = SRC_TOP - CARD_GAP - 8;
 
     if (rec.kind === 'vote' || rec.kind === 'state_vote') {
       if (rec.ident) { text(rec.ident, ix, y + 62, '400 84px ' + DISPLAY, INK, 'left', 2); }
@@ -548,7 +553,9 @@
       }
       // 4. The vote that backs it, when the stance data links one: neutral, no green or red.
       if (vr) {
-        var vy = y + 8, vh = vrH - 8;
+        var vy = y + 8, ty = vy + 150;
+        var qy = ty + vrTitle.lines.length * 36 + 14;
+        var vh = Math.max(vrH - 8, qy + 28 - vy);
         ops.push({ op: 'pill', x: ix, y: vy, w: iw, h: vh, fill: 'rgba(255,255,255,0.04)', line: 'rgba(255,255,255,0.10)', lw: 2, r: 18 });
         text('VOTE RECORD', ix + 28, vy + 44, '700 22px ' + COND, META_K, 'left', 2.6);
         text(vr.ident, ix + 28, vy + 106, '400 62px ' + DISPLAY, INK, 'left', 2);
@@ -556,38 +563,44 @@
         var vw2 = measure(vl, vf2) + 1.4 * vl.length + 44;
         ops.push({ op: 'pill', x: ix + iw - 28 - vw2, y: vy + 62, w: vw2, h: 56, fill: NEUTRAL_BG, line: NEUTRAL_LINE, lw: 2, r: 14 });
         text(vl, ix + iw - 28 - vw2 + 22, vy + 100, vf2, NEUTRAL_INK, 'left', 1.4);
-        var ty = vy + 150;
         vrTitle.lines.forEach(function (ln, i) { text(ln, ix + 28, ty + i * 36, '500 28px ' + SANS, INK2); });
         if (vrTitle.clipped) overflow = true;
         var qline = [vr.question, vr.result, vr.date].filter(Boolean).join(' · ');
-        text(qline, ix + 28, ty + vrTitle.lines.length * 36 + 14, '600 25px ' + COND, INK3, 'left', 0.6);
+        text(qline, ix + 28, qy, '600 25px ' + COND, INK3, 'left', 0.6);
         y = vy + vh;
       }
     }
-    if (y + 30 > SRC_TOP - 24) overflow = true;
-    cardOp.h = Math.min(SRC_TOP - 24 - cardY, y + 30 - cardY);
+    // The card's height is its content. It is never cropped to make room for SOURCE;
+    // SOURCE sits below it, and the canvas grows (up to MAX_H) to hold both.
+    var cardBottom = y + CARD_PAD;
+    cardOp.h = cardBottom - cardY;
+    var srcY = cardBottom + CARD_GAP;
+    var neededH = srcY + sourceBlock + FOOT_H;
+    if (neededH > tall) overflow = true;
+    if (neededH > Hh) overflow = true;
 
     // Source, written out so the image verifies itself without a link.
-    text('SOURCE', PAD, SRC_TOP + 22, '700 24px ' + COND, META_K, 'left', 3);
-    citeLines.forEach(function (l, i) { text(l, PAD, SRC_TOP + 66 + i * 38, '500 30px ' + SANS, INK2); });
+    text('SOURCE', PAD, srcY + 22, '700 24px ' + COND, META_K, 'left', 3);
+    citeLines.forEach(function (l, i) { text(l, PAD, srcY + SRC_HEAD + i * CITE_LH, '500 30px ' + SANS, INK2); });
 
     // Footer: the address that survives a stripped link.
-    ops.push({ op: 'rect', x: 0, y: FOOT, w: W, h: 1.5, fill: 'rgba(255,255,255,0.08)' });
-    ops.push({ op: 'rect', x: 0, y: FOOT + 1.5, w: W, h: Hh - FOOT, fill: 'rgba(0,0,0,0.25)' });
-    text(slugUrl(rec.pid), PAD, Hh - 34, '700 44px ' + COND, GOLD, 'left', 1.2);
-    text('Check the record yourself', W - PAD, Hh - 36, '600 24px ' + COND, META_K, 'right', 2.6);
-    return { ops: ops, texts: texts, family: fam, person: who, H: Hh, overflow: overflow };
+    var footY = srcY + sourceBlock;
+    ops.push({ op: 'rect', x: 0, y: footY, w: W, h: 1.5, fill: 'rgba(255,255,255,0.08)' });
+    ops.push({ op: 'rect', x: 0, y: footY + 1.5, w: W, h: (Hh > footY ? Hh - footY : FOOT_H), fill: 'rgba(0,0,0,0.25)' });
+    text(slugUrl(rec.pid), PAD, footY + 56, '700 44px ' + COND, GOLD, 'left', 1.2);
+    text('Check the record yourself', W - PAD, footY + 54, '600 24px ' + COND, META_K, 'right', 2.6);
+    return { ops: ops, texts: texts, family: fam, person: who, H: Hh, overflow: overflow, neededH: neededH };
   }
 
   // 1080x1350 when the record fits; taller, in 30px steps up to 1920, only when it would otherwise
   // be trimmed. At the tallest size anything still too long is cut with an ellipsis, never overflowed.
-  var MAX_H = 1920, MIN_H = 1350, STEP = 30;
+  var MAX_H = 1980, MIN_H = 1350, STEP = 30;
   function plan(rec, measure) {
-    var p;
-    for (var h = MIN_H; h <= MAX_H; h += STEP) {
-      p = planAt(rec, measure, h);
-      if (!p.overflow) return p;
-    }
+    // Lay out against the tallest canvas (so shrinking does not re-wrap), then
+    // cut the canvas to the stacked height of card + SOURCE + footer.
+    var p = planAt(rec, measure, MAX_H, MAX_H);
+    var h = Math.min(MAX_H, Math.max(MIN_H, Math.ceil((p.neededH || p.H) / STEP) * STEP));
+    if (h !== MAX_H) p = planAt(rec, measure, h, MAX_H);
     return p;
   }
 

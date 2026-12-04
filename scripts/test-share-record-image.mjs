@@ -106,6 +106,24 @@ ok(!/#4ade80|#f87171|#22c55e|#ef4444/i.test(JSON.stringify(full.ops)), "no green
 const sd = R.plan(R.normalize("state_vote", { bill: "SF 110", title: "Residential property tax revisions.", longTitle: "AN ACT relating to taxation and revenue; providing for administration of the property tax.", motion: "H 3rd Reading", voteWord: "No", date: "2026-03-05", sourceUrl: "https://lso.wyoleg.gov/x", stateName: "Wyoming" }, "harshman_wy"), measure);
 ok(sd.texts.includes("OFFICIAL TITLE") && sd.texts.some((t) => /^AN ACT relating to taxation/.test(t)), "state vote shows the official long title when the row carries it");
 ok(!R.plan(R.normalize("state_vote", { bill: "SF 110", title: "Residential property tax revisions.", voteWord: "No", date: "2026-03-05" }, "harshman_wy"), measure).texts.includes("OFFICIAL TITLE"), "no long-title block when the row has none (nothing invented)");
+function cardContains(p, msg) {
+  const card = p.ops.find((o) => o.op === "card");
+  ok(!!card && card.h > 0, msg + " — has a card");
+  if (!card) return;
+  const bottom = card.y + card.h;
+  const leaks = p.ops.filter((o) => {
+    if (o.op !== "text" && o.op !== "pill") return false;
+    // Interior of the card only (SOURCE and the footer sit at the page pad).
+    if (o.x < card.x + 16 || o.x > card.x + card.w - 8) return false;
+    if (o.y < card.y) return false;
+    const yb = o.op === "pill" ? o.y + o.h : o.y + 8;
+    return yb > bottom + 1;
+  });
+  ok(leaks.length === 0, msg + " — card contains its content (leaks: " + leaks.map((o) => (o.t || o.op) + "@" + Math.round(o.y) + "/" + Math.round(bottom)).join(", ") + ")");
+}
+cardContains(full, "stance card with a vote record");
+cardContains(pv, "senate vote card");
+cardContains(sd, "state vote card");
 ok(/PDXIssueColors/.test(read("share-record-image.js")) && !/#4ade80|#f87171/i.test(read("share-record-image.js")), "topic chips read PDXIssueColors; no green/red vote colours in the renderer");
 
 // button + lazy loading
