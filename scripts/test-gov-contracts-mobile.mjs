@@ -42,5 +42,18 @@ for (const l of ['Before Office', 'Current Net Worth', '$ Change', '% Change']) 
 ok(/border-radius:999px/.test(/function wlChip[\s\S]*?\n  }/.exec(wl)?.[0] || ''), 'wlChip is a pill');
 
 ok(/id = 'wl-asof'/.test(wl) && /No as-of date is recorded/.test(wl), 'wealth board states honestly that it has no as-of date');
+
+ok(/window\.PDXMoneyDelta/.test(wl) && /deltaTone/.test(wl), 'wealth-lane publishes the shared gain/loss convention');
+ok(/pdx-delta-gain/.test(wl) && /pdx-delta-loss/.test(wl), 'change chips wear the gain-green / loss-red classes');
+ok(/wlChip\('\$ Change'[^\n]*d\.color/.test(wl) && /wlChip\('% Change'[^\n]*d\.color/.test(wl),
+  '$ Change and % Change chips use the direction tone, not the accountability palette');
+ok(/getStatusInfo/.test(wl) && /s\.stripe/.test(wl) && /s\.label/.test(wl),
+  'accountability stripe and badge still use getStatusInfo (red = concern)');
+const appCss = read('app.css');
+ok(/--pdx-delta-gain:\s*#3ee08a/.test(appCss) && /--pdx-delta-loss:\s*#ff8080/.test(appCss),
+  'app.css declares the shared delta tokens');
+ok(/\[data-pdx-delta-on="light"\]/.test(appCss) && /#0f7a45/.test(appCss) && /#b42318/.test(appCss),
+  'light-surface delta modifier uses darker ink for contrast');
+
 if (fails.length) { console.log(`✗ gov-contracts-mobile: ${fails.length} failed, ${passed} passed\n` + fails.map(f => '   ✗ ' + f).join('\n')); process.exit(1); }
 console.log(`✓ gov-contracts-mobile: all ${passed} assertions passed`);

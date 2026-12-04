@@ -98,6 +98,36 @@
   let currentTab = 'gainers';
   let currentSort = 'dollar';
 
+  // ── Money direction (gain green / loss red) ────────────────────────────────
+  // Shared convention for a dollar or percent CHANGE — up or down — anywhere on
+  // the site. Not the money-lane gold (wayfinding), not stance yes/no, and not
+  // the accountability stripe/badge on this board, where red still means
+  // "worth watching" and green still means "low / declining growth".
+  // Ink is tuned for contrast on this site's dark navy (and, via the
+  // [data-pdx-delta-on=light] modifier, on a light surface). Direction also
+  // always carries an arrow, so it never rests on colour alone.
+  var DELTA = {
+    gain: { color: '#3ee08a', bg: 'rgba(16, 185, 129, 0.16)', border: 'rgba(52, 211, 153, 0.55)' },
+    loss: { color: '#ff8080', bg: 'rgba(239, 68, 68, 0.16)',  border: 'rgba(248, 113, 113, 0.55)' },
+    flat: { color: '#9fb4d4', bg: 'rgba(159, 180, 212, 0.12)', border: 'rgba(159, 180, 212, 0.32)' }
+  };
+  function deltaTone(n) {
+    return n > 0 ? DELTA.gain : n < 0 ? DELTA.loss : DELTA.flat;
+  }
+  function injectDeltaCss() {
+    if (document.getElementById('pdx-delta-css')) return;
+    var st = document.createElement('style');
+    st.id = 'pdx-delta-css';
+    st.textContent =
+      ':root{--pdx-delta-gain:#3ee08a;--pdx-delta-gain-bg:rgba(16,185,129,.16);--pdx-delta-gain-line:rgba(52,211,153,.55);' +
+        '--pdx-delta-loss:#ff8080;--pdx-delta-loss-bg:rgba(239,68,68,.16);--pdx-delta-loss-line:rgba(248,113,113,.55);}' +
+      '.pdx-delta-gain{color:var(--pdx-delta-gain);background:var(--pdx-delta-gain-bg);border-color:var(--pdx-delta-gain-line);}' +
+      '.pdx-delta-loss{color:var(--pdx-delta-loss);background:var(--pdx-delta-loss-bg);border-color:var(--pdx-delta-loss-line);}' +
+      '[data-pdx-delta-on="light"]{--pdx-delta-gain:#0f7a45;--pdx-delta-gain-bg:rgba(16,185,129,.14);--pdx-delta-gain-line:rgba(15,122,69,.45);' +
+        '--pdx-delta-loss:#b42318;--pdx-delta-loss-bg:rgba(180,35,24,.1);--pdx-delta-loss-line:rgba(180,35,24,.4);}';
+    document.head.appendChild(st);
+  }
+
   function fmt$(val, unit) {
     if (Math.abs(val) >= 1000) return '$' + (val/1000).toFixed(1) + (unit === 'B' ? 'T' : 'B');
     return '$' + val.toFixed(1) + unit;
@@ -135,8 +165,8 @@
 
   // One rounded badge: small label + the figure. Text colour is chosen by the caller for contrast
   // against its own tinted background on the navy card.
-  function wlChip(label, value, color, bg, border) {
-    return `<span role="listitem" style="display:inline-flex;align-items:baseline;gap:0.45rem;max-width:100%;background:${bg};border:1px solid ${border};border-radius:999px;padding:0.4rem 0.85rem;">` +
+  function wlChip(label, value, color, bg, border, cls) {
+    return `<span role="listitem" class="${cls || ''}" style="display:inline-flex;align-items:baseline;gap:0.45rem;max-width:100%;background:${bg};border:1px solid ${border};border-radius:999px;padding:0.4rem 0.85rem;">` +
       `<span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.64rem;letter-spacing:0.09em;text-transform:uppercase;color:${color};opacity:0.9;white-space:nowrap;">${label}</span>` +
       `<span style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:0.02em;color:${color};line-height:1;white-space:nowrap;">${value}</span></span>`;
   }
@@ -146,6 +176,8 @@
     const sign = p.pctChange >= 0 ? '+' : '';
     const dollarSign = p.dollarChange >= 0 ? '+' : '';
     const arrow = p.dollarChange >= 0 ? '▲' : '▼';
+    const d = deltaTone(p.dollarChange);
+    const dCls = p.dollarChange > 0 ? 'pdx-delta-gain' : p.dollarChange < 0 ? 'pdx-delta-loss' : '';
     const icon = currentTab === 'integrity'
       ? (p.pctChange <= 0 ? '🟢' : p.pctChange <= 40 ? '🟢' : p.pctChange <= 80 ? '🟡' : '🟠')
       : (p.pctChange > 80 ? '🔴' : p.pctChange > 40 ? '🟠' : p.pctChange > 0 ? '🟡' : '🟢');
@@ -175,14 +207,15 @@
         </div>
       </div>
       <div class="px-4 py-3 sm:px-5 sm:py-4">
-        <!-- The four figures as chips. Before / Current are neutral; $ and % Change carry the card's
-             own status colour (the same palette as the stripe and the status badge) plus an arrow, so the
-             direction never rests on colour alone. -->
+        <!-- The four figures as chips. Before / Current are neutral. $ and % Change use the
+             shared gain-green / loss-red convention (PDXMoneyDelta) plus an arrow, so direction
+             never rests on colour alone. The stripe, status badge and big % still use the
+             accountability palette, where red means concern. -->
         <div role="list" aria-label="Net worth before office, now, and the change" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
           ${wlChip('Before Office', fmt$(p.before, p.unit), '#c9d8ee', 'rgba(159,180,212,0.12)', 'rgba(159,180,212,0.32)')}
           ${wlChip('Current Net Worth', fmt$(p.current, p.unit), '#ffffff', 'rgba(96,165,250,0.16)', 'rgba(96,165,250,0.45)')}
-          ${wlChip('$ Change', arrow + ' ' + dollarSign + fmt$(Math.abs(p.dollarChange), p.unit), s.color, s.bg, s.border)}
-          ${wlChip('% Change', arrow + ' ' + sign + Math.abs(p.pctChange).toFixed(1) + '%', s.color, s.bg, s.border)}
+          ${wlChip('$ Change', arrow + ' ' + dollarSign + fmt$(Math.abs(p.dollarChange), p.unit), d.color, d.bg, d.border, dCls)}
+          ${wlChip('% Change', arrow + ' ' + sign + Math.abs(p.pctChange).toFixed(1) + '%', d.color, d.bg, d.border, dCls)}
         </div>
         <!-- Sparkline -->
         <div style="background:rgba(10,15,30,0.5);border:1px solid rgba(255,255,255,0.06);border-radius:0.625rem;padding:0.5rem 0.75rem;margin-bottom:0.75rem;display:flex;align-items:center;justify-content:space-between;">
@@ -227,6 +260,7 @@
         ? a.pctChange - b.pctChange
         : normalizeForDollarSort(a) - normalizeForDollarSort(b);
     });
+    injectDeltaCss();
     grid.innerHTML = sorted.map((p, i) => buildWealthCard(p, i)).join('');
 
     const count = document.getElementById('wl-count');
@@ -300,6 +334,13 @@
       }
     }
   }
+
+  window.PDXMoneyDelta = {
+    gain: DELTA.gain,
+    loss: DELTA.loss,
+    flat: DELTA.flat,
+    tone: deltaTone
+  };
 
   window.setWealthTab = function(tab) {
     currentTab = tab;
