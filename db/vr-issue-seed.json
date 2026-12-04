@@ -239,8 +239,8 @@
           "issueKey": "econ_trade",
           "weight": 70,
           "isPrimary": false,
-          "supportMeaning": "yea_supports",
-          "rationale": "Removes the duties on Canadian imports; a yea favors lower trade barriers with a top trading partner."
+          "supportMeaning": "yea_opposes",
+          "rationale": "The resolution ends the national emergency declared in Executive Order 14193, the legal basis for the duties on goods from Canada. A yea votes to remove those tariffs, so it is read against using tariffs here. Who gets to set tariffs is read on its own key, tariffs_authority."
         },
         {
           "issueKey": "tariffs_prices",
@@ -1750,6 +1750,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Ukraine is the subject of the package's Division B, the Ukraine Security Supplemental Appropriations Act, 2024, which became law through this vehicle. Filed here alongside its existing rows, not in place of them; weighted below H.R. 8035 because four other divisions ride with it. No side is read on this key.",
           "sourceUrl": "https://www.congress.gov/bill/118th-congress/house-bill/815"
+        },
+        {
+          "issueKey": "ukraine_aid",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Division B, the Ukraine Security Supplemental Appropriations Act, 2024, sends more U.S. aid to Ukraine, including Ukraine Security Assistance Initiative funds. The package became Public Law 118-50. A yea votes for the package that carries the aid; weighted below H.R. 8035 because four other divisions ride with it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-118publ50/html/PLAW-118publ50.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/118/hr/BILLSTATUS-118hr815.xml"
@@ -1788,6 +1796,14 @@
           "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "Ukraine is the bill's own subject: supplemental appropriations to respond to the situation in Ukraine, including the Ukraine Security Assistance Initiative and replacement of defense articles already provided to Ukraine. Filed here alongside its alliance, America First and restraint rows, not in place of them; no side is read on this key.",
+          "sourceUrl": "https://www.congress.gov/bill/118th-congress/house-bill/8035"
+        },
+        {
+          "issueKey": "ukraine_aid",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill's own subject is more U.S. aid to Ukraine: emergency supplemental appropriations \"to respond to the situation in Ukraine,\" including money for the Ukraine Security Assistance Initiative. A yea votes to send that aid.",
           "sourceUrl": "https://www.congress.gov/bill/118th-congress/house-bill/8035"
         }
       ],
