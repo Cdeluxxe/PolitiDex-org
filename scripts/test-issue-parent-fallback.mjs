@@ -27,19 +27,34 @@ const vote = (n, key, pos, meaning) => ({ kind: "vote", rollcallId: 900 + n, mea
 // 1 · the declared parent
 const CHILD = "great_salt_lake", PARENT = "water";
 eq(W.ISSUE_MAP[CHILD].parent, PARENT, "great_salt_lake declares water as its parent");
+const EXPECT = {
+  great_salt_lake: "water", israel_military_aid: "israel_support", property_tax: "prop_tax",
+  housing_build: "housing", housing_first_time: "housing", health_drug_prices: "healthcare_costs",
+  student_debt_college_access: "edu_college_cost", voter_id: "election_integrity",
+  election_security: "election_integrity", deportations: "border_security",
+};
 const parents = Object.keys(W.ISSUE_MAP).filter((k) => W.ISSUE_MAP[k].parent);
-eq(parents.join(","), CHILD, "only great_salt_lake declares a parent for now");
+eq(parents.sort().join(","), Object.keys(EXPECT).sort().join(","), "exactly the reviewed pairs declare a parent");
+Object.entries(EXPECT).forEach(([k, par]) => eq(W.ISSUE_MAP[k].parent, par, `${k} → ${par}`));
+// pairs reviewed and LEFT OUT (direction or scope not clean) must stay without a parent
+["ukraine_aid", "iran_hostilities", "no_new_wars", "america_first_fp", "housing_support", "tariffs_growth", "tariffs_china",
+ "national_debt", "gov_waste", "end_fed", "lands_keep_public", "datacenter_water", "water_storage", "stock_trading_ban",
+ "war_powers", "immig_fentanyl", "immigration_reform", "epstein_files_transparency"].forEach((k) =>
+  eq(W.ISSUE_MAP[k].parent, undefined, `${k} was reviewed and left out — it declares no parent`));
+const kids = new Set(parents);
 parents.forEach((k) => {
   const par = W.ISSUE_MAP[k].parent;
   ok(!!W.ISSUE_MAP[par], `${k}: the parent is a real key`);
   ok(par !== k, `${k}: not its own parent`);
   ok(!W.ISSUE_MAP[par].parent, `${k}: the parent has no parent (one level only)`);
+  ok(!kids.has(par), `${k}: the parent is not itself a child`);
   const a = W.coreIssueForKey(k), b = W.coreIssueForKey(par);
   ok(a && b && a.key === b.key, `${k}: parent sits in the same core family`);
+  ok(W.ISSUE_MAP[par].label && W.ISSUE_MAP[k].label, `${k}: child and parent both have labels`);
 });
 // both copies of the register agree
-const rowOf = (f) => (R(f).match(/great_salt_lake:\s*\{[^\n]*/) || [""])[0];
-eq(rowOf("alignment-tool.js"), rowOf("issue-map.js"), "alignment-tool.js and issue-map.js carry the same great_salt_lake row");
+const rowOf = (f, k) => (R(f).match(new RegExp(k + ":\\s*\\{[^\\n]*")) || [""])[0];
+Object.keys(EXPECT).concat(Object.values(EXPECT)).forEach((k) => { ok(rowOf("alignment-tool.js", k).length > 10, `${k}: row found in alignment-tool.js`); eq(rowOf("alignment-tool.js", k), rowOf("issue-map.js", k), `${k}: alignment-tool.js and issue-map.js carry the same row`); });
 eq(W._pdxIssueParentOf(CHILD), PARENT, "_pdxIssueParentOf reads it");
 eq(W._pdxIssueParentOf(PARENT), "", "a key with no parent reads ''");
 
@@ -92,6 +107,25 @@ const sum = (w, k) => w._pdxRecordIssueSummary(PID, k);
   const w = setup("climate_action", "support", [vote(1, PARENT, "yea")]);
   eq(sum(w, "climate_action"), null, "a key with no parent never borrows");
   eq(w._pdxRecordIssueItems(PID, "climate_action").length, 0, "…and its proof-line items stay empty");
+}
+// 6b · every declared pair borrows, labelled, and gives the same side
+Object.entries(EXPECT).forEach(([child, par]) => {
+  const w = setup(child, "support", [vote(1, par, "yea"), vote(2, par, "yea")]);
+  const s = sum(w, child);
+  ok(s && s.total === 2 && s.consistent === 2, `${child}: borrows ${par}'s votes and a Supports stance reads them as consistent`);
+  const items = w._pdxRecordIssueItems(PID, child) || [];
+  ok(items.length === 2 && items.every((it) => it.issues.some((m) => m.issueKey === child && m.viaParent === par)), `${child}: borrowed votes are marked viaParent=${par}`);
+  const own = setup(child, "support", [vote(1, child, "yea"), vote(2, par, "nay")]);
+  eq(sum(own, child).total, 1, `${child}: own votes win over ${par}`);
+});
+// 6c · the proof line says a vote was on the broader topic (record-view label)
+{
+  const w = setup("housing_build", "support", [vote(1, "housing", "yea"), vote(2, "housing", "yea")]);
+  const html = String((w.PDXConsistency && w.PDXConsistency.officialRecordSectionHtml && w.PDXConsistency.officialRecordSectionHtml(PID)) || "");
+  ok(/Vote on the broader topic: [^<]*Housing/.test(html), "the record view labels borrowed votes as votes on the broader topic");
+  const own = setup("housing_build", "support", [vote(3, "housing_build", "yea")]);
+  ok(!/Vote on the broader topic/.test(String(own.PDXConsistency.officialRecordSectionHtml(PID))), "a vote on the exact issue carries no such label");
+  ok(/_orViaParentTag\(p\.item, issueKey\)/.test(R("consistency.js")), "the proof line calls the via-parent tag");
 }
 // 7 · floors and formula untouched
 eq(W.PDXWordAction.MIN_TESTED_ITEMS, 3, "MIN_TESTED_ITEMS is still 3");
