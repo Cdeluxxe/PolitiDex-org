@@ -149,7 +149,7 @@ ok(MAIN_N > 0 && OTHER_N > 0, `fixture drift: H.R. 1 no longer splits into two n
 // ── read the ledger back off the markup ───────────────────────────────────────
 const LIST_OPEN = HTML.match(/<div class="bd-omni-list"([^>]*)>/);
 if (!LIST_OPEN) die("the topic list element is not in the markup");
-const ROWS = [...HTML.matchAll(/<div class="bd-omni-row[^"]*" data-bd-lane="(on|off)">[\s\S]*?data-issue="([^"]+)"/g)]
+const ROWS = [...HTML.matchAll(/<div class="bd-omni-row[^"]*" data-bd-lane="(on|off)"[^>]*>[\s\S]*?data-issue="([^"]+)"/g)]
   .map((m) => ({ lane: m[1], key: m[2] }));
 if (ROWS.length !== N) die(`read ${ROWS.length} ledger rows off the markup, expected ${N}`);
 

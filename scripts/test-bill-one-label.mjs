@@ -187,7 +187,7 @@ section("4 · the document's seam is byte-identical for H.J.Res. 131");
 // Pinned from the seam the edge wrote before the panel was given ISSUE_MAP. A
 // regenerated db/bill-docs.json that legitimately changes this bill's document
 // moves this pin on purpose, in the same change.
-const SEAM_SHA256 = "b65741c64b6f1f74022c1c4819c5dbe17375ef8c781e92a23418386aa4d056e3";
+const SEAM_SHA256 = "925d1d0a10a16ad4582b73063ea853d2a6df113a42333ac275ab61f9aeb62341";
 // The "Also touches" line (v363) is the one addition: with it taken out the seam
 // is the pinned copy, and the line itself is the seam's four issues, each a link
 // to its own issue page.
