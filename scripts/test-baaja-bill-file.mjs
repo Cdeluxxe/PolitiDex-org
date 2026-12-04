@@ -260,7 +260,8 @@ eq(DOC.ld.vr, true, "the doc says the Voting Record holds the measure");
 ok(Object.keys(migrationOnly).filter((k) => k !== KEY).every((k) => JSON.stringify(migrationOnly[k]) === JSON.stringify(DOCS[k])), "every other bill document is unchanged");
 ok(ROWS.every((r) => r.length === 6 || (r.length === 7 && r[6] && typeof r[6] === "object")), "every index row keeps its shape (a seventh member only for curated directions)");
 ok(ROWS.every((r) => r[1] === NUM || !DOCS[`${r[0]}|${r[1]}`] || r[2] === (DOCS[`${r[0]}|${r[1]}`].t || "")), "only the ledger-published row's searched title differs from its stored title");
-eq(R("all-seeing-eye.js"), execFileSync("git", ["show", "HEAD:all-seeing-eye.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }), "the eye itself is unchanged");
+has(R("all-seeing-eye.js"), "foldBillWords", "the eye folds a later pool's search words into a live bill row");
+has(R("all-seeing-eye.js"), "billWords", "the eye collects title, shortTitle and acronym as searchable words");
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("7 · the Voting Record row is the ledger, verbatim");

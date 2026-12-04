@@ -12909,7 +12909,17 @@
 //   empty. Display only: no score, mapping, locker or promotion change.
 //   If another branch lands first, take the next free number.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v645';
+// v646 - SEARCH ACRONYMS, AND A SMALL WHAT'S CHANGED NOTICE. The precached
+//   '/' (index.html) and /all-seeing-eye.js: a live bills list no longer
+//   erases a bill page's acronym (so "baaja" finds S. 5653), the search
+//   panel stays open while the field has text, and What's Changed auto-shows
+//   only a compact "N new updates" notice — never when the reader is caught
+//   up, and never stacked over the start menu. Tapping the notice opens the
+//   existing full digest. v644 is evidence-type labels (now on main); v645 is
+//   CRS summaries on mandate bills (now on main); if another branch lands
+//   first, take the next free number.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v646';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

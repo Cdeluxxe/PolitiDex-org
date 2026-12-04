@@ -6534,6 +6534,17 @@ window.PDXLazy = (function () {
         #whats-changed .wc-overlay-x{position:sticky;top:0;z-index:2;float:right;margin:0 0 8px 8px;width:36px;height:36px;border:0;border-radius:10px;background:rgba(255,255,255,0.1);color:#e8f0ff;font-size:18px;cursor:pointer;line-height:36px;text-align:center}
         #whats-changed .wc-overlay-x:hover{background:rgba(255,255,255,0.16)}
         @media(min-width:768px){#whats-changed.wc-overlay{align-items:center;padding:24px}#whats-changed .wc-sheet{max-height:90vh}}
+        /* Compact "something new" notice. It is not a takeover and it never
+           covers the first-visit menu (that popup sits at a much higher
+           z-index). Tapping the card opens the existing full digest sheet. */
+        .wc-toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:110;display:none;align-items:stretch;gap:8px;margin:0;padding:0;border:0;background:transparent;pointer-events:none}
+        .wc-toast.wc-toast-open{display:flex;pointer-events:auto}
+        .wc-toast-card{flex:1;display:flex;align-items:center;gap:10px;margin:0;padding:10px 12px;border:1px solid rgba(245,200,66,0.35);border-radius:14px;background:linear-gradient(158deg,rgba(20,29,54,0.96),rgba(11,17,33,0.98));box-shadow:0 10px 28px rgba(0,0,0,0.45);color:#eaf1fe;font:700 0.88rem/1.3 'Barlow',system-ui,sans-serif;text-align:left;cursor:pointer}
+        .wc-toast-ico{flex-shrink:0;font-size:1.15rem}
+        .wc-toast-line{min-width:0}
+        .wc-toast-x{flex-shrink:0;width:36px;height:36px;align-self:center;border:1px solid rgba(255,255,255,0.12);border-radius:10px;background:rgba(15,23,42,0.95);color:#e8f0ff;font-size:20px;line-height:1;cursor:pointer}
+        .wc-toast-x:hover{background:rgba(255,255,255,0.12)}
+        @media(min-width:540px){.wc-toast{left:auto;right:16px;width:min(22rem,calc(100vw - 24px))}}
         #wc-bell{overflow:visible}
         /* settings modal */
         .wc-modal{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;background:rgba(4,8,18,0.72);backdrop-filter:blur(3px);padding:16px}
@@ -6584,6 +6595,12 @@ window.PDXLazy = (function () {
         var _promiseChanges = []; // client-detected [{pid,title,to}]
         var _teamChanges = [];    // client-detected [pid,...]
         var _loading = false, _loaded = false, _open = false;
+        // Once the reader dismisses the compact notice or the full sheet,
+        // nothing auto-opens again this visit — that is what stopped the
+        // digest from popping back up after the start menu was closed.
+        var _autoOff = false;
+        var TOAST_ID = 'wc-toast';
+        var TOAST_SEEN_KEY = 'pdx_wc_notice';
 
         function panel() { return document.getElementById(PANEL_ID); }
         function esc(s) {
@@ -6754,9 +6771,9 @@ window.PDXLazy = (function () {
             .then(function (data) {
               if (data) { _digest = data.digest || null; if (data.prefs && signedIn()) _prefs = data.prefs; }
               _loaded = true; _loading = false;
-              render(); updateBadge();
+              render(); updateBadge(); maybeToast();
             })
-            .catch(function () { _loading = false; _loaded = true; render(); updateBadge(); });
+            .catch(function () { _loading = false; _loaded = true; render(); updateBadge(); maybeToast(); });
         }
 
         // ── counts / badge ─────────────────────────────────────────────────
@@ -7184,11 +7201,76 @@ window.PDXLazy = (function () {
         // sheet. There is no standalone /changes page; a new route is not
         // required. Scrolling to the (now-removed-from-flow) homepage
         // section is what made the bell feel broken.
+        function toastEl() { return document.getElementById(TOAST_ID); }
+        function hideToast() {
+          var el = toastEl();
+          if (!el) return;
+          el.classList.remove('wc-toast-open');
+          el.setAttribute('hidden', '');
+        }
+        function noticeBusy() {
+          // Do not stack over the "Pick a place to start" menu, or show the
+          // notice in the seconds before that menu is scheduled to appear.
+          try { if (document.getElementById('pdx-first-visit-coach')) return true; } catch (e) {}
+          try {
+            if (window.PDXCoach && typeof window.PDXCoach.shouldShow === 'function' && window.PDXCoach.shouldShow()) return true;
+          } catch (e) {}
+          return false;
+        }
+        function ensureToast() {
+          var el = toastEl();
+          if (el) return el;
+          el = document.createElement('div');
+          el.id = TOAST_ID;
+          el.className = 'wc-toast';
+          el.setAttribute('hidden', '');
+          el.setAttribute('role', 'status');
+          el.setAttribute('aria-live', 'polite');
+          el.addEventListener('click', function (ev) {
+            var x = ev.target && ev.target.closest ? ev.target.closest('[data-wc="toast-close"]') : null;
+            if (x) { ev.preventDefault(); ev.stopPropagation(); dismissToast(); return; }
+            ev.preventDefault();
+            dismissToast({ openFull: true });
+          });
+          (document.body || document.documentElement).appendChild(el);
+          return el;
+        }
+        function showToast(n) {
+          var el = ensureToast();
+          var line = n === 1
+            ? '1 new update on people you follow'
+            : (n + ' new updates on people you follow');
+          el.innerHTML = '<button type="button" class="wc-toast-card">' +
+            '<span class="wc-toast-ico" aria-hidden="true">🔔</span>' +
+            '<span class="wc-toast-line">' + esc(line) + '</span></button>' +
+            '<button type="button" class="wc-toast-x" data-wc="toast-close" aria-label="Dismiss">×</button>';
+          el.removeAttribute('hidden');
+          el.classList.add('wc-toast-open');
+          try { sessionStorage.setItem(TOAST_SEEN_KEY, '1'); } catch (e) {}
+        }
+        function dismissToast(opts) {
+          _autoOff = true;
+          try { sessionStorage.setItem(TOAST_SEEN_KEY, '1'); } catch (e) {}
+          hideToast();
+          if (opts && opts.openFull) window._pdxOpenWhatsChanged();
+        }
+        function maybeToast() {
+          if (_open || _autoOff) return;
+          if (!effectivePrefs().inApp) return;
+          var n = _badgeCleared ? 0 : groupCounts().total;
+          if (n <= 0) return;
+          try { if (sessionStorage.getItem(TOAST_SEEN_KEY)) return; } catch (e) {}
+          // If the start menu is up, or is about to be, skip the notice for
+          // this visit. Closing that menu must not be answered with another popup.
+          if (noticeBusy()) return;
+          showToast(n);
+        }
         function setOverlayOpen(on) {
           var sec = document.getElementById('whats-changed');
           _open = !!on;
           if (!sec) return;
           if (on) {
+            hideToast();
             sec.classList.add('wc-open');
             sec.setAttribute('aria-hidden', 'false');
             try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
@@ -7202,11 +7284,13 @@ window.PDXLazy = (function () {
         }
         function closePanel() {
           if (!_open) return;
+          _autoOff = true;
           setOverlayOpen(false);
           // Next refresh can now run, with the watermark already advanced.
           _loaded = false;
         }
         window._pdxOpenWhatsChanged = function () {
+          hideToast();
           setOverlayOpen(true);
           var run = function () { markSeen({ keepVisible: true }); };
           if (!_loaded) {
@@ -7217,6 +7301,7 @@ window.PDXLazy = (function () {
           } else run();
         };
         window._pdxCloseWhatsChanged = closePanel;
+        window._pdxDismissWhatsChangedNotice = dismissToast;
 
         // ── boot + live refresh ────────────────────────────────────────────
         function boot() {
@@ -7235,11 +7320,25 @@ window.PDXLazy = (function () {
         function start() {
           setTimeout(function () {
             boot();
-            if (location.hash === '#whats-changed') {
+            // A #whats-changed address (an email link, a bookmark) still
+            // opens the full sheet. An empty "you're all caught up" digest
+            // never auto-pops; new items get a compact notice instead, via
+            // maybeToast() after the fetch, and only if the start menu is
+            // not about to appear.
+            if (location.hash === '#whats-changed' && !_autoOff) {
               setTimeout(function () { window._pdxOpenWhatsChanged(); }, 200);
             }
           }, 2600);
         }
+        window.addEventListener('hashchange', function () {
+          if (location.hash !== '#whats-changed') return;
+          if (_open) return;
+          if (_autoOff) {
+            try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+            return;
+          }
+          window._pdxOpenWhatsChanged();
+        });
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
       })();
       </script>
