@@ -12944,6 +12944,12 @@
 //   S. 5653. Display only: no score, mapping, locker or promotion change. If
 //   another branch lands first, take the next free number.
 //   MIGRATION COST: none.
+// v651 - ROLL CALLS IN THE HISTORY, ONE LINE PER TOPIC. bill.html, bill-roll-calls.js
+//   and bill-detail.js (precached shell assets) now put each roll call inside the
+//   history timeline on the day it happened (the panel gets the same three-milestone
+//   default and "Show full timeline"), and the edge writes one plain line under each
+//   topic a bill touches, taken from its mapped-provision text. Display only: no vote
+//   data, scoring, mapping or locker change. v650 is the other worker's PR.
 // v649 - BILL HISTORY SHOWS THREE MILESTONES. The precached /bill.html (and the
 //   edge-written seam it carries) tightens the "History · from the official
 //   record" list: the compact default now shows the three most recent
