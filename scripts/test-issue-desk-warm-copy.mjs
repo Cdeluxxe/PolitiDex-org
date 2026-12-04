@@ -564,7 +564,9 @@ section("5 · the key's boundary is read, never generated");
   const NO_DEF = S.NO_DEF || "";
   eq(NO_DEF, "No definition on file yet.", "the blank-scope sentence changed wording");
   const bh = String(S.controlHtml(BLANK_SCOPE) || "") + String(S.cardHtml(BLANK_SCOPE) || "");
-  has(bh, NO_DEF, `${BLANK_SCOPE} does not say it has no definition on file`);
+  // v648: the blank key now reads a plain one-line definition (DEFS), not the blank.
+  has(bh, S.DEFS[BLANK_SCOPE], `${BLANK_SCOPE} does not carry its one-line definition`);
+  ok(!String(S.cardHtml(BLANK_SCOPE) || "").includes(NO_DEF), `${BLANK_SCOPE} still says it has no definition on file`);
 
   // Neither key's boundary is written by a machine: the table is prose in the
   // repo, argued key by argued key, and it does not cover the register.

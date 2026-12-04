@@ -12931,14 +12931,27 @@
 //   mapping, locker or promotion change. If another branch lands first, take the
 //   next free number.
 //   MIGRATION COST: none.
+// v648 - ISSUE PAGE FIXES (/i/<key>). The precached /issue.html loses a stray
+//   `═══ -->` line that leaked as visible text after a closed HTML comment: on a
+//   phone it was one 764px unbreakable word, so the layout viewport grew past the
+//   470px screen (text off the right edge, page drifting, pinch-zoom out) and the
+//   fixed-position ⓘ card opened off-screen. issue-scope.js gains one-line
+//   definitions for keys with no written scope (replacing "No definition on file
+//   yet."), door1-workspace.js folds the badge explainer into a closed "How to
+//   read this page" at the foot of the measure list, issue-file.js prints a small
+//   Supports / Opposes / Mixed pill per bill from the existing curated mapping
+//   direction, and bill-search-index.js now carries the ledger's direction for
+//   S. 5653. Display only: no score, mapping, locker or promotion change. If
+//   another branch lands first, take the next free number.
+//   MIGRATION COST: none.
 // v649 - BILL HISTORY SHOWS THREE MILESTONES. The precached /bill.html (and the
 //   edge-written seam it carries) tightens the "History · from the official
 //   record" list: the compact default now shows the three most recent
 //   milestones, in the record's order. Earlier milestones and the in-between
 //   actions sit behind "Show full timeline". Display only: every action still
 //   prints in the record's order and its own words when the timeline is open;
-//   no score, mapping, locker or promotion change. v648 is the issue-page
-//   fixes PR; if another branch lands first, take the next free number.
+//   no score, mapping, locker or promotion change. v648 is issue-page fixes
+//   (now on main); if another branch lands first, take the next free number.
 //   MIGRATION COST: none.
 const CACHE_VERSION = 'v649';
 const SHELL_PREFIX = 'politidex-shell-';

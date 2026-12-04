@@ -584,6 +584,12 @@ export function billSearchRows(docs) {
       // A seventh member only where a curated direction exists: { issue key: "s" | "o" }.
       const dir = {};
       for (const x of d.m || []) if (x.k && x.d) dir[x.k] = x.d;
+      // A ledger-published file (S. 5653) carries its direction on the ledger's own rows
+      // (yea_supports | yea_opposes), not on `m`. Same two-valued reading, from the same
+      // ground-truth rows the bill page prints; it only fills a key `m` left blank.
+      for (const x of (d.ld && d.ld.rows) || []) {
+        if (x.k && !dir[x.k] && (x.d === "yea_supports" || x.d === "yea_opposes")) dir[x.k] = x.d === "yea_supports" ? "s" : "o";
+      }
       if (Object.keys(dir).length) row.push(dir);
       return row;
     });

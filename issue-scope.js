@@ -464,6 +464,100 @@
   var POLE_BALANCE = 'This key has no for-or-against. It states a blend of two positions, so the record engine will not read a side on it and no pattern is published here — only the inventory of what is on file.';
   var POLE_NONE = 'This key names a subject or a contested authority rather than a proposition, so the record engine will not read a side on it. An arithmetic direction exists in the mappings, but printing it would assert a pole nobody curated.';
   var NO_DEF = 'No definition on file yet.';
+  // ONE-LINE DEFINITIONS, for the keys whose argued-out scope (SCOPE above) was never
+  // written. Plain, neutral and factual: what the issue is about, not which side is
+  // right. The key's own chip is still the position statement; this line says what
+  // the topic is. A key whose SCOPE entry has its own sentence (`inn`) ignores this
+  // table; a key in neither still gets the honest blank, NO_DEF. Display copy only:
+  // nothing here is read by scoring, mapping, direction or promotion.
+  var DEFS = {
+    lands_balance: "A middle-ground view of federal land: allow some grazing, recreation and limited energy use, while keeping the most sensitive wild areas protected.",
+    lands_local: "Whether decisions about federal land should shift from Washington to state and county governments.",
+    tribal_consultation: "Whether the federal government must consult tribal governments, and respect their sovereignty, before decisions that affect tribal land, resources and cultural sites.",
+    lands_keep_public: "Whether federal public lands should stay in public ownership rather than be sold or transferred to states or private developers.",
+    mine_cleanup: "Cleaning up abandoned mines and setting limits on mining waste left on public land.",
+    lower_taxes: "Lowering income and business tax rates, with the aim of a smaller government role.",
+    tax_middle_class: "Tax cuts aimed at middle-income households, such as credits or a larger standard deduction.",
+    wealth_inequality_tax_fairness: "Whether the highest-earning households and largest corporations should pay a larger share of taxes.",
+    gov_waste: "Cutting duplicate programs and improper payments before any tax increase.",
+    gov_balance: "A middle-ground view on the federal budget: balance it over time using both spending cuts and closing tax loopholes.",
+    gov_services: "Protecting Social Security, Medicaid and other public services, including by raising taxes on top earners if needed.",
+    social_security: "Protecting Social Security and Medicare benefits from cuts or privatization.",
+    immig_legal: "Expanding and speeding up legal immigration, especially merit-based and employment visas.",
+    immig_balance: "A middle-ground view on immigration: strong border security paired with earned legal pathways.",
+    immigration_reform: "Whether long-settled immigrants should be able to earn a path to citizenship.",
+    birthright_citizenship: "Whether children born on U.S. soil keep automatic citizenship, as the Fourteenth Amendment has long been read.",
+    edu_balance: "A middle-ground view on schools: fund public schools fully while letting some funding follow students to other options.",
+    edu_college_cost: "Making college and trade school more affordable and reducing student debt.",
+    student_debt_college_access: "Relief for student debt and wider access to college for students who might not otherwise attend.",
+    child_care: "Lowering child-care costs and expanding pre-K and early learning.",
+    paid_leave: "Whether workers should be guaranteed paid time off for a new child or a serious family or medical need.",
+    family_support: "Government help with the cost of raising children, such as an expanded child tax credit.",
+    healthcare_market: "Lowering health costs through competition and price transparency.",
+    health_drug_prices: "Capping or negotiating the prices of prescription drugs.",
+    health_balance: "A middle-ground view on health care: keep private insurance and add a public option to compete with it.",
+    healthcare_costs: "Bringing down the price of health care, hospital bills and medical services for families.",
+    health_mental: "Expanding mental-health care and addressing the opioid and fentanyl crisis.",
+    health_rural: "Keeping rural hospitals, maternity wards and emergency care open and funded.",
+    safety_net_work_requirements: "Whether adults able to work must work, train or volunteer to keep Medicaid or SNAP benefits.",
+    medical_freedom: "Personal choice over vaccines and over government medical mandates.",
+    public_health_vs_chemical_liability: "Whether chemical and pesticide makers can be sued over health harm, including state failure-to-warn claims.",
+    econ_growth: "Rolling back federal business regulation and keeping taxes low to encourage hiring and investment.",
+    econ_trade: "Using tariffs and trade rules to defend American manufacturing and jobs.",
+    tariffs_china: "Using tariffs to counter China and unfair trade practices.",
+    econ_balance: "A middle-ground view on the economy: support business growth while keeping worker protections such as overtime and benefit rules.",
+    econ_workers: "Raising the minimum wage and strengthening protections for workers.",
+    econ_corp_account: "Using antitrust and anti-price-gouging enforcement to check large corporations.",
+    infrastructure: "Public investment in roads, bridges, water systems and the power grid.",
+    broadband: "Bringing fast, affordable internet to rural and underserved communities.",
+    water_storage: "Building reservoirs, pipelines and water recycling to secure future water supply.",
+    enviro_balance: "A middle-ground view on environment and the economy: protect clean air and water while keeping farming, energy and other jobs going.",
+    enviro_energy: "Relying on a mix of energy sources (gas, nuclear and renewables) to keep power reliable and affordable.",
+    disaster_resilience: "Preparing for wildfires, floods and droughts, and speeding recovery afterward.",
+    cost_living: "Making lower rent, grocery, gas and utility prices the top economic priority.",
+    homeless: "How to respond to homelessness: shelter, mental-health and addiction services, and keeping public spaces clear.",
+    housing_first_time: "Helping first-time and younger buyers afford a home.",
+    back_police: "Funding police and imposing tougher penalties for violent crime.",
+    justice_balance: "A middle-ground view on policing: fund police while adding training, body cameras and accountability for misconduct.",
+    justice_reform: "Reforming sentencing and reducing the number of people in prison.",
+    cannabis_reform: "Legalizing or decriminalizing cannabis and clearing past low-level convictions.",
+    pro_life: "Protecting unborn life through limits on abortion.",
+    repro_balance: "A middle-ground view on abortion: allow early-term access with limits and clear exceptions.",
+    pro_choice: "Protecting access to abortion and other reproductive health care.",
+    rights_balance: "A middle-ground view on civil rights: protect equal treatment in jobs and housing while also protecting religious conscience.",
+    free_speech: "Protecting free speech and limiting censorship by government and large technology companies.",
+    end_dei: "Ending government and school requirements for diversity and inclusion programs, in favor of merit-based decisions.",
+    foreign_balance: "A middle-ground view on foreign policy: keep a strong military but work through NATO and allied diplomacy.",
+    no_new_wars: "A pledge that the United States will not start any new wars.",
+    america_first: "Putting U.S. interests first and avoiding foreign entanglements.",
+    ukraine_aid: "Whether the U.S. should send further aid to Ukraine, through supplemental spending and security or economic assistance.",
+    iran_hostilities: "Whether Congress must authorize U.S. military hostilities against Iran, and end any it has not authorized.",
+    israel_military_aid: "Whether the U.S. should keep providing military aid and arms sales to Israel.",
+    veterans: "Better health care, benefits and support for people who served in the military.",
+    tech_innovation: "Letting American technology and AI companies innovate with few regulatory limits.",
+    crypto_cbdc: "Setting clear rules for digital assets, and whether to create a government digital dollar.",
+    tech_balance: "A middle-ground view on technology: allow innovation but require data-privacy, online-safety and age-verification rules.",
+    election_integrity: "Securing elections through measures such as voter ID and audits.",
+    voter_id: "Requiring photo ID to vote and tightening safeguards against voter fraud.",
+    democracy_balance: "A middle-ground view on voting: require voter ID while keeping early voting and mail ballots widely available.",
+    redistricting_gerrymandering: "Whether congressional and legislative maps should be drawn by independent, nonpartisan processes rather than by partisan legislators.",
+    term_limits: "Whether members of Congress should face a limit on how long they can serve.",
+    epstein_files_transparency: "Whether the federal government must release its Epstein files in full and on the deadline set by law.",
+    campaign_finance: "Limiting large donations and super-PAC spending in elections.",
+    audit_spending: "Auditing federal agencies and the Federal Reserve and rooting out wasteful spending.",
+    fed_independence: "Keeping the Federal Reserve independent, so presidents cannot fire its governors or set interest rates.",
+    end_fed: "Abolishing the Federal Reserve.",
+    stock_trading_ban: "Banning members of Congress from trading individual stocks while in office.",
+    scotus_reform: "Setting an ethics code and term limits for Supreme Court justices.",
+    reform_balance: "A middle-ground view on government reform: make government work better through efficiency, ethics and accountability.",
+    senate_filibuster: "Whether to keep the Senate rule that most legislation needs 60 votes to advance.",
+    tariffs_growth: "Using tariffs to bring manufacturing back to the U.S., protect American jobs and gain leverage in trade disputes.",
+    tariffs_prices: "Limiting the effect of tariffs on household prices, such as through exemptions or relief for families.",
+    tariffs_authority: "Whether Congress or the President has the power to set tariffs, and how far presidential tariff power should reach.",
+    datacenter_growth: "Welcoming data-center and AI investment for the jobs, tax revenue and economic competitiveness it can bring.",
+    datacenter_water: "Whether data centers must show that their water use will not strain scarce local water supplies.",
+    datacenter_power: "Who pays for the electricity data centers use, and whether they must supply their own power rather than raise utility bills for other customers."
+  };
 
   // The keys the pattern engine refuses a direction on, read from the engine itself
   // rather than copied. A list typed here would go stale the first time the engine's
@@ -505,6 +599,7 @@
       chip: e.chip || '',
       cat: e.cat || '',
       defined: !!s,
+      def: (!(s && s.inn) && DEFS[k]) ? DEFS[k] : '',
       inn: s && s.inn ? s.inn : '',
       out: s && s.out ? s.out : '',
       note: s && s.note ? s.note : '',
@@ -554,10 +649,13 @@
       (r.chip ? '<p class="pdxis-chip">' + esc(r.chip) + '</p>' : '') +
       sectHtml('What a count here means', r.pole) +
       (r.defined
-        ? sectHtml('What it covers', r.inn) + sectHtml('What it does not', r.out) + sectHtml('Worth knowing', r.note)
+        ? (r.inn ? sectHtml('What it covers', r.inn) : sectHtml('What it covers', r.def)) + sectHtml('What it does not', r.out) + sectHtml('Worth knowing', r.note)
         // THE HONEST BLANK. See wall item 1: a key whose scope was never argued out
         // gets told on, not filled in.
-        : '<div class="pdxis-sect"><div class="pdxis-sect-h">What it covers</div>' +
+        : r.def
+          // A plain one-line definition, written for keys with no argued-out scope.
+          ? sectHtml('What it covers', r.def)
+          : '<div class="pdxis-sect"><div class="pdxis-sect-h">What it covers</div>' +
             '<p class="pdxis-sect-b pdxis-off">' + esc(NO_DEF) + '</p></div>') +
       billsDoorHtml(r.key) +
       '<p class="pdxis-wall">This is what the issue key means, and it is the same for ' +
@@ -764,7 +862,7 @@
       var r = read(key);
       return r ? cardHtml(r) : '';
     }, open: open, close: close,
-    SCOPE: SCOPE, NO_DEF: NO_DEF, BILLS_DOOR: BILLS_DOOR,
+    SCOPE: SCOPE, DEFS: DEFS, NO_DEF: NO_DEF, BILLS_DOOR: BILLS_DOOR,
     POLE_DEFAULT: POLE_DEFAULT, POLE_BALANCE: POLE_BALANCE, POLE_NONE: POLE_NONE,
     selfTest: selfTest
   };

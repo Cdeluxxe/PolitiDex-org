@@ -501,7 +501,11 @@ const S = probe.PDXIssueScope;
   lacks(card, PID, "the scope card names a politician");
   // The undefined key gets the blank, in the card, not just in the read.
   const blank = S.cardHtml(SPLIT_KEY);
-  has(blank, S.NO_DEF, "an undefined key's card does not say the definition is missing");
+  // v648: a key with no argued-out scope now carries a plain one-line definition
+  // (issue-scope.js DEFS) in the card instead of the blank; a key in neither still
+  // gets the blank (checked in test-issue-page-fixes.mjs).
+  has(blank, S.DEFS[SPLIT_KEY], "an undefined key's card does not carry its one-line definition");
+  lacks(blank, S.NO_DEF, "an undefined key's card still says the definition is missing");
   lacks(blank, "What it does not", "an undefined key's card invented a boundary section");
   eq(S.cardHtml("not_a_real_issue_key"), "", "the card rendered for an unknown key");
 
