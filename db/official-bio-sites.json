@@ -1,13 +1,18 @@
 {
- "_note": "Sites an official state legislature member page links as the member's own web page (page-ownership.mjs official_bio_site). Generated OFFLINE by scripts/gen-official-bio-sites.mjs from the official member pages in db/raw-ingest-openstates-member-pages-2026-12.json; public pages only. Hosts linked by more than one member are dropped (shared caucus / party sites). The cron and the build never fetch for it; re-run the script to refresh.",
- "version": "official-bio-sites-2026-12-v1",
+ "_note": "Sites an official state legislature member page links as the member's own web page (page-ownership.mjs official_bio_site). Generated OFFLINE by scripts/gen-official-bio-sites.mjs from the official member pages in db/raw-ingest-openstates-member-pages-2026-12.json; public pages only. When the linked address redirects to a different host, that final host is recorded too (and counts as theirs). Hosts linked by more than one member, and final hosts that several members redirect to or that are a broader caucus / root of the linked host, are dropped. The cron and the build never fetch for it; re-run the script to refresh.",
+ "version": "official-bio-sites-2026-12-v2",
  "fetched_on": "2026-12-04",
  "summary": {
   "bio_pages_read": 3091,
   "bio_pages_failed": 542,
+  "sites_resolved": 228,
+  "sites_resolve_failed": 2,
   "politicians_with_site": 135,
   "sites": 135,
-  "shared_hosts_dropped": 8
+  "sites_with_final_host": 34,
+  "shared_hosts_dropped": 8,
+  "final_hosts_dropped_shared": 1,
+  "final_hosts_dropped_root": 0
  },
  "shared_hosts_dropped": [
   "bluehousegroup.com",
@@ -27,7 +32,9 @@
     {
      "host": "a04.asmdc.org",
      "url": "https://a04.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "aguiar-curry.asmdc.org",
+     "final_url": "https://aguiar-curry.asmdc.org/"
     }
    ]
   },
@@ -38,7 +45,9 @@
     {
      "host": "a26.asmdc.org",
      "url": "https://a26.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "ahrens.asmdc.org",
+     "final_url": "https://ahrens.asmdc.org/"
     }
    ]
   },
@@ -71,7 +80,9 @@
     {
      "host": "a15.asmdc.org",
      "url": "https://a15.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "avilafarias.asmdc.org",
+     "final_url": "https://avilafarias.asmdc.org/"
     }
    ]
   },
@@ -82,7 +93,9 @@
     {
      "host": "a35.asmdc.org",
      "url": "https://a35.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "bains.asmdc.org",
+     "final_url": "https://bains.asmdc.org/"
     }
    ]
   },
@@ -126,7 +139,9 @@
     {
      "host": "a23.asmdc.org",
      "url": "https://a23.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "berman.asmdc.org",
+     "final_url": "https://berman.asmdc.org/"
     }
    ]
   },
@@ -148,7 +163,9 @@
     {
      "host": "a48.asmdc.org",
      "url": "https://a48.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "rubio.asmdc.org",
+     "final_url": "https://rubio.asmdc.org/"
     }
    ]
   },
@@ -214,7 +231,9 @@
     {
      "host": "a55.asmdc.org",
      "url": "https://a55.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "bryan.asmdc.org",
+     "final_url": "https://bryan.asmdc.org/"
     }
    ]
   },
@@ -225,7 +244,9 @@
     {
      "host": "a52.asmdc.org",
      "url": "https://a52.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "caloza.asmdc.org",
+     "final_url": "https://caloza.asmdc.org/"
     }
    ]
   },
@@ -236,7 +257,9 @@
     {
      "host": "votecarriebuck.com",
      "url": "https://www.votecarriebuck.com/",
-     "label": "Website for Senator Carrie Ann Buck"
+     "label": "Website for Senator Carrie Ann Buck",
+     "final_host": "carriebuckforcongress.com",
+     "final_url": "https://carriebuckforcongress.com/"
     }
    ]
   },
@@ -247,7 +270,9 @@
     {
      "host": "a39.asmdc.org",
      "url": "https://a39.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "carrillo.asmdc.org",
+     "final_url": "https://carrillo.asmdc.org/"
     }
    ]
   },
@@ -269,7 +294,9 @@
     {
      "host": "a43.asmdc.org",
      "url": "https://a43.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "crodriguez.asmdc.org",
+     "final_url": "https://crodriguez.asmdc.org/"
     }
    ]
   },
@@ -390,7 +417,9 @@
     {
      "host": "a57.asmdc.org",
      "url": "https://a57.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "elhawary.asmdc.org",
+     "final_url": "https://elhawary.asmdc.org/"
     }
    ]
   },
@@ -456,7 +485,9 @@
     {
      "host": "a49.asmdc.org",
      "url": "https://a49.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "fong.asmdc.org",
+     "final_url": "https://fong.asmdc.org/"
     }
    ]
   },
@@ -511,7 +542,9 @@
     {
      "host": "a65.asmdc.org",
      "url": "https://a65.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "gipson.asmdc.org",
+     "final_url": "https://gipson.asmdc.org/"
     }
    ]
   },
@@ -577,7 +610,9 @@
     {
      "host": "a41.asmdc.org",
      "url": "https://a41.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "harabedian.asmdc.org",
+     "final_url": "https://harabedian.asmdc.org/"
     }
    ]
   },
@@ -599,7 +634,9 @@
     {
      "host": "a37.asmdc.org",
      "url": "https://a37.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "hart.asmdc.org",
+     "final_url": "https://hart.asmdc.org/"
     }
    ]
   },
@@ -665,7 +702,9 @@
     {
      "host": "a60.asmdc.org",
      "url": "https://a60.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "jackson.asmdc.org",
+     "final_url": "https://jackson.asmdc.org/"
     }
    ]
   },
@@ -696,8 +735,8 @@
    "state": "PA",
    "sites": [
     {
-     "host": "protect-us.mimecast.com",
-     "url": "https://protect-us.mimecast.com/s/1LE2CwpvzMSLXZjUqr53a?domain=senatorpittman.com",
+     "host": "senatorpittman.com",
+     "url": "https://senatorpittman.com/",
      "label": "Webpage - opens in a new tab"
     }
    ]
@@ -797,7 +836,9 @@
     {
      "host": "a06.asmdc.org",
      "url": "https://a06.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "krell.asmdc.org",
+     "final_url": "https://krell.asmdc.org/"
     }
    ]
   },
@@ -896,7 +937,9 @@
     {
      "host": "a54.asmdc.org",
      "url": "https://a54.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "gonzalez.asmdc.org",
+     "final_url": "https://gonzalez.asmdc.org/"
     }
    ]
   },
@@ -951,7 +994,9 @@
     {
      "host": "a53.asmdc.org",
      "url": "https://a53.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "mrodriguez.asmdc.org",
+     "final_url": "https://mrodriguez.asmdc.org/"
     }
    ]
   },
@@ -1039,7 +1084,9 @@
     {
      "host": "a21.asmdc.org",
      "url": "https://a21.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "papan.asmdc.org",
+     "final_url": "https://papan.asmdc.org/"
     }
    ]
   },
@@ -1061,7 +1108,9 @@
     {
      "host": "a76.asmdc.org",
      "url": "https://a76.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "patel.asmdc.org",
+     "final_url": "https://patel.asmdc.org/"
     }
    ]
   },
@@ -1105,7 +1154,9 @@
     {
      "host": "a45.asmdc.org",
      "url": "https://a45.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "ramos.asmdc.org",
+     "final_url": "https://ramos.asmdc.org/"
     }
    ]
   },
@@ -1116,7 +1167,9 @@
     {
      "host": "a13.asmdc.org",
      "url": "https://a13.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "ransom.asmdc.org",
+     "final_url": "https://ransom.asmdc.org/"
     }
    ]
   },
@@ -1160,7 +1213,9 @@
     {
      "host": "a02.asmdc.org",
      "url": "https://a02.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "rogers.asmdc.org",
+     "final_url": "https://rogers.asmdc.org/"
     }
    ]
   },
@@ -1171,7 +1226,9 @@
     {
      "host": "lorirogichforsenate.com",
      "url": "https://www.lorirogichforsenate.com/",
-     "label": "Website for Senator Lori Rogich"
+     "label": "Website for Senator Lori Rogich",
+     "final_host": "senatorlorirogich.com",
+     "final_url": "https://senatorlorirogich.com/"
     }
    ]
   },
@@ -1193,7 +1250,9 @@
     {
      "host": "a40.asmdc.org",
      "url": "https://a40.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "schiavo.asmdc.org",
+     "final_url": "https://schiavo.asmdc.org/"
     }
    ]
   },
@@ -1226,7 +1285,9 @@
     {
      "host": "a44.asmdc.org",
      "url": "https://a44.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "schultz.asmdc.org",
+     "final_url": "https://schultz.asmdc.org/"
     }
    ]
   },
@@ -1237,7 +1298,9 @@
     {
      "host": "a79.asmdc.org",
      "url": "https://a79.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "sharp-collins.asmdc.org",
+     "final_url": "https://sharp-collins.asmdc.org/"
     }
    ]
   },
@@ -1270,7 +1333,9 @@
     {
      "host": "a62.asmdc.org",
      "url": "https://a62.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "solache.asmdc.org",
+     "final_url": "https://solache.asmdc.org/"
     }
    ]
   },
@@ -1303,7 +1368,9 @@
     {
      "host": "a19.asmdc.org",
      "url": "https://a19.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "stefani.asmdc.org",
+     "final_url": "https://stefani.asmdc.org/"
     }
    ]
   },
@@ -1402,7 +1469,9 @@
     {
      "host": "a78.asmdc.org",
      "url": "https://a78.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "ward.asmdc.org",
+     "final_url": "https://ward.asmdc.org/"
     }
    ]
   },
@@ -1468,7 +1537,9 @@
     {
      "host": "a11.asmdc.org",
      "url": "https://a11.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "wilson.asmdc.org",
+     "final_url": "https://wilson.asmdc.org/"
     }
    ]
   },
@@ -1490,7 +1561,9 @@
     {
      "host": "a51.asmdc.org",
      "url": "https://a51.asmdc.org/",
-     "label": "Website"
+     "label": "Website",
+     "final_host": "zbur.asmdc.org",
+     "final_url": "https://zbur.asmdc.org/"
     }
    ]
   },

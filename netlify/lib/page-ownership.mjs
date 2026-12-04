@@ -61,8 +61,10 @@
 //                  built offline by scripts/gen-official-bio-sites.mjs). The
 //                  legislature published the link, so the site is theirs even
 //                  when its address does not name them (repstephanie.com).
-//                  Only pages on that host; the boilerplate, third-party and
-//                  quote rules for what a page SAYS are unchanged.
+//                  Only pages on that host, or on the host the link redirects
+//                  to (a04.asmdc.org → aguiar-curry.asmdc.org). The
+//                  boilerplate, third-party and quote rules for what a page
+//                  SAYS are unchanged.
 //
 // REJECTED (own: false) — never scored into, stored in or served from the Locker
 //   clerk          clerk.house.gov (disclosure menus, not anyone's statement).
@@ -379,8 +381,9 @@ export function discoveryMatch({ sourceId, politicianId, urls = [] } = {}, { dis
 }
 // ── Official bio link (official_bio_site) ───────────────────────────────────
 // db/official-bio-sites.json: per politician, the sites their official state
-// legislature member page links as their web page. A page on one of those hosts
-// (or a subdomain of it) is their own page. Hosts linked by several members were
+// legislature member page links as their web page. A page on one of those hosts,
+// on the host the link redirects to (final_host), or on a subdomain of either,
+// is their own page. Hosts linked (or redirected to) by several members were
 // dropped by the generator, so a caucus or party site is never matched.
 const BIO_INDEXES = new WeakMap();
 function bioIndex(doc) {
@@ -389,7 +392,10 @@ function bioIndex(doc) {
   if (idx) return idx;
   idx = new Map();
   for (const [pid, p] of Object.entries(doc.politicians || {})) {
-    const sites = (Array.isArray(p?.sites) ? p.sites : []).filter((x) => x && x.host).map((x) => ({ host: String(x.host).toLowerCase(), url: x.url, bio: p.bio }));
+    const sites = (Array.isArray(p?.sites) ? p.sites : []).filter((x) => x && x.host).map((x) => {
+      const hosts = [...new Set([x.host, x.final_host].filter(Boolean).map((h) => String(h).toLowerCase()))];
+      return { host: hosts[0], hosts, url: x.final_url || x.url, bio: p.bio };
+    });
     if (sites.length) idx.set(pid, sites);
   }
   BIO_INDEXES.set(doc, idx);
@@ -404,7 +410,7 @@ export function bioSiteMatch({ link, politicianId, urls = [] } = {}, { bioSites 
   for (const u of [link, ...urls]) {
     const h = bioHostOf(u);
     if (!h) continue;
-    const hit = sites.find((x) => h === x.host || h.endsWith(`.${x.host}`));
+    const hit = sites.find((x) => (x.hosts || [x.host]).some((k) => h === k || h.endsWith(`.${k}`)));
     if (hit) return hit;
   }
   return null;

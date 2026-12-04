@@ -40,7 +40,7 @@ const doc = (pid, link, excerpt, extra = {}) => ({ politician_id: pid, topic: "c
 console.log("official bio sites: a site their legislature bio links is theirs");
 
 await t("the shipped map: versioned, one host per site, no host shared by two politicians, official bio pages only", () => {
-  assert.equal(MAP.version, "official-bio-sites-2026-12-v1");
+  assert.equal(MAP.version, "official-bio-sites-2026-12-v2");
   const owners = new Map();
   let sites = 0;
   for (const [pid, p] of Object.entries(MAP.politicians)) {
@@ -73,6 +73,31 @@ await t("generator link reader: the PA 'Webpage' button, a 'Website:' label, and
     <a href="https://www.pacapitol.com/">PA Capitol</a>`;
   const got = GEN.webpageLinks(html, "https://www.palegis.us/house/members/bio/1838/rep-borowicz").map((x) => GEN.hostOf(x.url));
   assert.deepEqual(got.sort(), ["janedoeforsenate.com", "repstephanie.com"]);
+});
+
+await t("Aguiar-Curry: both the linked short host and the host it redirects to are hers, and nobody else's", () => {
+  const a = MAP.politicians.aguiar_curry_ca;
+  assert.ok(a, "aguiar_curry_ca is in the map");
+  assert.equal(a.sites[0].host, "a04.asmdc.org");
+  assert.equal(a.sites[0].final_host, "aguiar-curry.asmdc.org");
+  const short = own("https://a04.asmdc.org/", "aguiar_curry_ca");
+  assert.equal(short.own, true, short.reason);
+  assert.equal(short.kind, "official_bio_site", "the short host does not name her, so the bio-link rule has to accept it");
+  const live = own("https://aguiar-curry.asmdc.org/press-releases", "aguiar_curry_ca");
+  assert.equal(live.own, true, live.reason);
+  // The live host often already passes as a campaign_site (it names her); either kind is theirs.
+  assert.ok(live.kind === "official_bio_site" || live.kind === "campaign_site", live.kind);
+  assert.equal(own("https://aguiar-curry.asmdc.org/", "ahrens_ca").own, false, "not Ahrens's site");
+  assert.equal(own("https://aguiar-curry.asmdc.org/", "borowicz_pa").own, false, "not Borowicz's site");
+  assert.equal(own("https://ahrens.asmdc.org/", "aguiar_curry_ca").own, false, "Ahrens's live host is not hers");
+});
+
+await t("generator: a redirect to a different unique host is kept; a redirect up to a broader root is dropped", () => {
+  assert.deepEqual(GEN.siteHosts({ host: "a04.asmdc.org", final_host: "aguiar-curry.asmdc.org" }).sort(), ["a04.asmdc.org", "aguiar-curry.asmdc.org"]);
+  assert.equal(GEN.isBroaderHost("asmdc.org", "a04.asmdc.org"), true);
+  assert.equal(GEN.isBroaderHost("aguiar-curry.asmdc.org", "a04.asmdc.org"), false);
+  assert.equal(GEN.isWrapperHost("protect-us.mimecast.com"), true);
+  assert.equal(GEN.isWrapperHost("senatorpittman.com"), false);
 });
 
 await t("rule: Borowicz's site is her own page; kind official_bio_site, with the bio it came from", () => {
