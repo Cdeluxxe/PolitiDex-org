@@ -1,0 +1,60 @@
+# Most talked about — weekly refresh of the homepage record-card ranking.
+#
+# Runs scripts/gen-most-talked-about.mjs (public Wikimedia pageview counts, read
+# only; no secrets, no production data-store writes) and then gen-hero-showcase.mjs,
+# which reorders the homepage cards from the new file. If anything changed it
+# opens (or updates) ONE pull request on a fixed branch. Nothing reaches the site
+# until that PR is merged.
+name: Most talked about
+
+on:
+  schedule:
+    # Mondays 10:23 UTC (off the hour).
+    - cron: "23 10 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: most-talked-about
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BRANCH: automation/most-talked-about
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refresh the ranking and the homepage seed
+        run: |
+          node scripts/gen-most-talked-about.mjs
+          node scripts/gen-hero-showcase.mjs
+          node scripts/test-most-talked-about.mjs
+          node scripts/test-hero-showcase.mjs
+      - name: Commit and open / update the pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet; then echo "No change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add db/most-talked-about.json hero-showcase-data.js index.html
+          git commit -m "Refresh most-talked-about ranking (Wikipedia pageviews)"
+          git push --force origin "$BRANCH"
+          if gh pr view "$BRANCH" --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$BRANCH" --title "Refresh most-talked-about ranking"
+          else
+            gh pr create --base main --head "$BRANCH" \
+              --title "Refresh most-talked-about ranking" \
+              --body "Weekly refresh of db/most-talked-about.json (English Wikipedia pageviews, human readers, trailing 90 days) and the homepage record-card order derived from it. Read-only public data; merging deploys it."
+          fi

@@ -50,6 +50,7 @@
         party: c.party && c.party.label
           ? { label: String(c.party.label), color: String(c.party.color || '#94a3b8') }
           : null,
+        attention: !!(c._attention && c._attention.rank),
         // 'unknown' until a settled read either publishes it or rules it out.
         state: 'unknown'
       };
@@ -464,6 +465,12 @@
   }
 
   // ── FRAME · chrome that does not change between slides ─────────────────────
+  function talkedHtml(c) {
+    var src = window.PDX_HERO_ATTENTION;
+    return (c && c.attention && src && src.label)
+      ? '<p class="pdx-hs-talk">Most talked about · ' + esc(src.label) + '</p>' : '';
+  }
+
   function frame(c, inner, pos, count) {
     var many = count > 1;
     return '' +
@@ -482,6 +489,7 @@
             '</span>'
           : '') +
       '</div>' +
+      talkedHtml(c) +
       '<p class="pdx-hs-intro">' +
         'This is the whole read on one person — what they said, what the record shows, ' +
         'and how much of it we could actually test. ' +
@@ -925,8 +933,12 @@
   }
 
   // ── Phase 1 · identity, now. No engine, no data file, no network ────────────
-  idx = (((dayIndex % pool.length) + pool.length) % pool.length);
-  if (idx >= SHOW_MAX) idx = idx % SHOW_MAX;
+  if (pool[0] && pool[0].attention) {
+    idx = 0;
+  } else {
+    idx = (((dayIndex % pool.length) + pool.length) % pool.length);
+    if (idx >= SHOW_MAX) idx = idx % SHOW_MAX;
+  }
   paint();
 
   // ── Phase 2 · the read, when the engine warms ──────────────────────────────
