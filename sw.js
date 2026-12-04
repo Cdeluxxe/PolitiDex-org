@@ -12970,6 +12970,16 @@
 //   promotion change. v649 is the three-milestone history (now on main); if
 //   another branch lands first, take the next free number.
 //   MIGRATION COST: none.
+// v652 - ISSUE PAGE HIERARCHY. The precached /issue-file.css (and the
+//   /issue-file.js that paints the chrome) makes the topic name the headline
+//   of /i/<key>, puts the one-line definition then the position statement
+//   at the top, and leads the phone scroll with the tinted bill cards and
+//   the roll-call record. The family crumb in the chrome no longer repeats
+//   the title, and the ledger's duplicate crumb is hidden on the file only.
+//   Display only: no score, mapping, locker, route or promotion change.
+//   v650 and v651 are reserved for in-flight bill-page branches; if another
+//   branch lands first, take the next free number.
+//   MIGRATION COST: none.
 // v653 - LIBRARY LEGISLATION LIST. bills.js loads /bills-index.js itself when
 //   pdx-lazy-data.js is not on the page (the library document omits that
 //   loader on purpose), so a failed or late /api/voting-record/measures
