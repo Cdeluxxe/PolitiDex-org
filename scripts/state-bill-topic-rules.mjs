@@ -21,7 +21,7 @@
 // EVERY KEY IS AN EXISTING ISSUE_MAP KEY WITH ONE PARENT AMONG THE THIRTEEN
 // CORE FAMILIES (CORE_NATIONAL_ISSUES in alignment-tool.js), so it takes that
 // family's colours. assertRulesValid() fails the generator on any other key.
-export const RULES_VERSION = "state-topic-rules-v1";
+export const RULES_VERSION = "state-topic-rules-v2";
 
 // 1. Never tag (checked first, over the title).
 export const NEVER = [
@@ -138,8 +138,21 @@ export function tagStateBill({ title, subjects } = {}) {
   const t = norm(title);
   const why = {};
   const hit = (k, r) => { (why[k] ||= []).includes(r) || why[k].push(r); };
+  // TITLE MATCHES USE THE LEADING CLAUSE on a multi-clause act. A short
+  // title ("Fast Track Permits Act.") or a structured local title
+  // ("Damascus, City of; ad valorem tax; provide homestead exemption") is
+  // matched in full. An "An Act relating to X; relating to Y; relating to
+  // opioid" bill is tagged only on the text before the first semicolon, so
+  // a word deep in a later clause never files the bill under that topic.
+  // The never-tag list and a rule's exclusion still read the whole title.
+  const lead = (() => {
+    const multi = /;\s*relating to\b/i.test(t) || (/^\s*(an act|a bill)\b/i.test(t) && t.includes(";"));
+    if (!multi) return t;
+    const i = t.indexOf(";");
+    return i >= 0 ? t.slice(0, i) : t;
+  })();
   if (!t || NEVER.some((re) => re.test(t))) return { keys: [], why: {}, never: !!t };
-  for (const [id, key, re, not] of TITLE_RULES) if (re.test(t) && !(not && not.test(t))) hit(key, `title:${id}`);
+  for (const [id, key, re, not] of TITLE_RULES) if (re.test(lead) && !(not && not.test(t))) hit(key, `title:${id}`);
   const terms = (subjects || []).map((s) => norm(s).toLowerCase()).filter(Boolean);
   for (const [key, list] of Object.entries(SUBJECT_TERMS)) for (const term of terms) if (why[key] && list.includes(term)) hit(key, `subject:${term}`);
   // A Medicaid work-requirement bill is that, not a coverage expansion.

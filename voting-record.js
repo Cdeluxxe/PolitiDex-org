@@ -2303,7 +2303,10 @@
       '.pdx-sv-topics-more>summary::-webkit-details-marker{display:none;}',
       '.pdx-sv-topics-more[open]>summary{display:none;}',
       '.pdx-sv-topic:focus-visible{outline:2px solid #f5c842;outline-offset:2px;}',
-      'section.pdx-sv.pdx-sv-dr[data-sv-drawer]{margin:.6rem 0 .9rem;padding:.6rem .65rem;',
+      // A site-wide rule, section:not(#hero), sets padding-top/bottom: 3.5rem !important
+      // on every <section> (app.css / the page shell). The drawer block is a <div>
+      // so that rule never applies; these paddings are the ones that show.
+      '.pdx-sv.pdx-sv-dr[data-sv-drawer]{margin:.6rem 0 .9rem;padding:.6rem .65rem;',
       '.pdx-sv-dr{border:1px solid rgba(159,180,212,.22);border-radius:.6rem;background:rgba(255,255,255,.02);}',
       '.pdx-sv-dr[data-ic="on"]{border-color:color-mix(in srgb,var(--pdx-ic) 45%,transparent);border-left:3px solid var(--pdx-ic);}',
       '.pdx-sv-dr[data-ic="on"] .pdx-sv-dr-h{color:var(--pdx-ic-ink);}',
@@ -2446,13 +2449,13 @@
     var where = stName ? stName + ' Legislature' : 'State legislature';
     var more = d.total > d.items.length
       ? '<p class="pdx-sv-note">' + (d.total - d.items.length) + ' more in State legislature votes on the profile.</p>' : '';
-    return '<section class="pdx-sv pdx-sv-dr" data-pdxgap-sec="state-votes" data-sv-drawer="' + escAttr(d.issue || '') + '"' + svIssueSkin(d.issue) + ' aria-label="' + escAttr(where + ' floor votes') + '">' +
+    return '<div class="pdx-sv pdx-sv-dr" data-pdxgap-sec="state-votes" data-sv-drawer="' + escAttr(d.issue || '') + '"' + svIssueSkin(d.issue) + ' aria-label="' + escAttr(where + ' floor votes') + '">' +
       '<div class="pdx-sv-dr-h">🏛️ ' + esc(where) + ' floor votes · ' + d.total + '</div>' +
       '<p class="pdx-sv-sub">State votes, not votes in Congress, on bills filed under this topic. Shown for the record only: ' +
         'not scored, not in Direction Match, the Evidence Locker or any conflict line.</p>' +
       '<ul class="pdx-sv-list">' + d.items.map(function (it) { return svRowHtml(it, { kind: true }); }).join('') + '</ul>' + more +
       '<p class="pdx-sv-src">Source: <b>' + esc(d.source || 'Open States') + '</b></p>' +
-    '</section>';
+    '</div>';
   }
   function svDrawerHtml(pid, key, repaint) {
     if (!pid || !key || !/^[a-z][a-z0-9_]{1,47}$/.test(String(key))) return '';

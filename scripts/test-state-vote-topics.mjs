@@ -56,7 +56,10 @@ section("1. rules");
   eq(tag("A resolution honoring the state water engineer"), [], "honorary resolutions are never tagged");
   eq(tag("Relating to the university institute", ["Water", "Elections"]), [], "subjects alone never tag");
   ok(RULES.tagStateBill({ title: "Water rights adjudication", subjects: ["Water"] }).why.water.includes("subject:water"), "a subject confirms a title match");
-  eq(tag("Relating to water rights; property tax; firearms concealed carry; medicaid; school choice vouchers"), [], "a title matching more than MAX_KEYS topics stays untagged");
+  eq(tag("Water rights, property tax, concealed carry, medicaid coverage and school choice vouchers"), [], "a title matching more than MAX_KEYS topics stays untagged");
+  eq(tag("An Act changing the term 'physician assistant' to 'physician associate'; relating to physician associates; relating to opioid treatment"), [], "a topic word in a later clause of a long title does not tag");
+  eq(tag("An Act relating to optional municipal property tax exemptions; relating to something else"), ["prop_tax"], "a match in the leading clause of a long title still tags");
+  eq(tag("Damascus, City of; ad valorem tax; provide homestead exemption"), ["prop_tax"], "a structured local title with semicolons is matched in full");
 }
 
 section("2. the generated file");
@@ -99,7 +102,7 @@ section("4. never a score, Locker item or conflict");
     "acct-spotlight-data.js", "say-vs-do.js", "exec-action-data.js", "exec-record.js", "exec-record-ui.js", "consistency.js", "voting-record.js",
     "word-action.js", "profile-spine.js", "profiles-full.js"];
   const corpus = buildCorpus(ROOT);
-  const BLOCK = '<section class="pdx-sv pdx-sv-dr" data-pdxgap-sec="state-votes" data-sv-drawer="KEY">STATEBLOCK</section>';
+  const BLOCK = '<div class="pdx-sv pdx-sv-dr" data-pdxgap-sec="state-votes" data-sv-drawer="KEY">STATEBLOCK</section>';
   function boot(withBlock) {
     const win = makeSandbox();
     const ctx = vm.createContext(win);
@@ -163,6 +166,9 @@ section("5. render");
     const it = { key: "WY-1", state: "WY", stateName: "Wyoming", vote: "no", voteWord: "No", bill: "HB 2", title: "Fast Track Permits Act.", date: "2026-02-20", chamberLabel: "Wyoming House", sourceUrl: "https://wyoleg.gov/x", sourceName: "Open States / Wyoming Legislature", topics: ["permitting_reform"] };
     const blk = S.drawerBlock({ issue: "permitting_reform", total: 1, items: [it], states: [{ code: "WY", name: "Wyoming" }], source: "Open States / Wyoming Legislature" });
     ok(/Wyoming Legislature floor votes · 1/.test(blk) && /Wyoming Legislature floor vote</.test(blk), "the drawer block and each row say Wyoming Legislature floor vote");
+    const ga = S.drawerBlock({ issue: "prop_tax", total: 1, items: [{ ...it, key: "GA-1", state: "GA", stateName: "Georgia", bill: "HB 31", title: "Damascus homestead exemption", chamberLabel: "Georgia House", sourceName: "Open States / Georgia Legislature" }], states: [{ code: "GA", name: "Georgia" }], source: "Open States / Georgia Legislature" });
+    ok(/Georgia Legislature floor votes · 1/.test(ga) && /Georgia Legislature floor vote</.test(ga) && !/Wyoming/.test(ga), "a Georgia member's drawer names the Georgia Legislature, not Wyoming");
+    eq(S.kindLabel({ stateName: "Georgia" }), "Georgia Legislature floor vote", "kindLabel uses the row's own state");
     ok(/not votes in Congress/.test(blk) && /not scored, not in Direction Match, the Evidence Locker or any conflict line/.test(blk), "the block says it is not scored");
     ok(/data-ic="on"/.test(blk), "the drawer block wears the issue's family colours");
     const chips = S.topicsHtml({ topics: { water: 3, permitting_reform: 1, not_a_key: 9 } });
