@@ -4835,6 +4835,22 @@
   // row's own expand control for the keyboard. Keyboard and screen-reader users get the
   // same destination from real buttons in the expanded body (see _orRowEvidenceHtml),
   // so the shortcut is additive rather than the only way through.
+  // The broader topic a borrowed vote was filed on, as a short tag — '' for a vote on
+  // this exact issue. Reads only the `viaParent` mark voting-record.js puts on a copy.
+  function _orViaParentTag(item, issueKey) {
+    try {
+      var ms = (item && item.issues) || [];
+      for (var i = 0; i < ms.length; i++) {
+        if (ms[i] && ms[i].issueKey === issueKey && ms[i].viaParent) {
+          var e = window.ISSUE_MAP && window.ISSUE_MAP[ms[i].viaParent];
+          var lab = (e && e.label) ? e.label : ms[i].viaParent;
+          return ' <span class="pdxor-proof-dir pdxor-proof-via" data-pdxor-via="' + escAttr(ms[i].viaParent) +
+            '">Vote on the broader topic: ' + esc(lab) + '</span>';
+        }
+      }
+    } catch (e2) {}
+    return '';
+  }
   function _orProofHtml(pid, issueKey, ov, limit) {
     // The ✒️ executive lane names a document, not a roll call — so it renders here
     // rather than falling through to the vote line. Two differences carry the whole
@@ -4917,6 +4933,11 @@
       // measure and the mapping, and it is the only thing on the line that tells a
       // reader what a Yea meant here.
       var pDir = _ledDirShort(_ledItemDir(p.item, 'record', issueKey));
+      // A VOTE BORROWED FROM THE PARENT TOPIC SAYS SO. When this stance had no votes
+      // of its own, voting-record.js tested it against votes filed on its declared
+      // parent key and marked each one `viaParent`. The line names that broader topic
+      // so nobody reads it as a vote on this exact issue.
+      var parTag = _orViaParentTag(p.item, issueKey);
       return '<div class="pdxor-proof pdxor-proof-act"' +
           ' data-pdxc-vrvote="' + escAttr(_orVoteKey(p.item)) + '"' +
           ' data-pdxc-vrissue="' + escAttr(issueKey) + '"' +
@@ -4925,6 +4946,7 @@
             (led ? _LED.ico : mv.ico) + '</span>' +
           '<span class="pdxor-proof-txt">' + bill + rest +
             (pDir ? ' <span class="pdxor-proof-dir">' + esc(pDir) + '</span>' : '') +
+            parTag +
             (multi ? '<span class="pdxor-proof-multi">🧩 ' + esc(multi) + '</span>' : '') +
           '</span>' +
           '<span class="pdxor-proof-go" aria-hidden="true">→</span>' +
