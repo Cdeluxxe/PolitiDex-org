@@ -139,9 +139,9 @@ await t('a scorer key the related-issues map does not name is logged once; mappe
 const urlLine = (i) => `discovery: NEW p|cost_living https://p.example.gov/${i} (official page) — added to this run's pull list`;
 const scoreLine = (pid, topic, position, url = `https://${pid}.example.gov/`) => `stance-score: cross-topic candidate ${JSON.stringify({ politician_id: pid, topic, page_topic: 'cost_living', url, position, confidence: 0.6 })}`;
 
-await t('each type keeps at most its own cap (oldest of that type dropped); overall limit 400', () => {
-  assert.deepEqual(sug.TYPE_CAPS, { url: 100, score: 200, key: 50, fail: 50 });
-  assert.equal(sug.MAX_ENTRIES, 400);
+await t('each type keeps at most its own cap (oldest of that type dropped); overall limit 450', () => {
+  assert.deepEqual(sug.TYPE_CAPS, { url: 100, score: 200, key: 100, fail: 50 });
+  assert.equal(sug.MAX_ENTRIES, 450);
   let doc = null;
   for (let i = 0; i < sug.TYPE_CAPS.url + 40; i++) {
     doc = sug.foldRun(doc, { lines: [urlLine(i)], now: new Date(Date.UTC(2026, 10, 1, 0, i)) }).doc;
@@ -153,7 +153,7 @@ await t('each type keeps at most its own cap (oldest of that type dropped); over
   // A flood of one type never pushes out another.
   doc = sug.foldRun(doc, { lines: [scoreLine('keep', 'climate_action', 'support')], report: {} }).doc;
   for (let i = 0; i < 300; i++) doc = sug.foldRun(doc, { lines: [scoreLine(`p${i}`, 'border_security', 'oppose')] }).doc;
-  for (let i = 0; i < 80; i++) doc = sug.foldRun(doc, { lines: [`stance-score: candidate ${JSON.stringify({ politician_id: 'x', topic: `new_key_${i}`, position: 'no clear position' })}`] }).doc;
+  for (let i = 0; i < 130; i++) doc = sug.foldRun(doc, { lines: [`stance-score: candidate ${JSON.stringify({ politician_id: 'x', topic: `new_key_${i}`, position: 'no clear position' })}`] }).doc;
   for (let i = 0; i < 80; i++) for (let j = 0; j < sug.FAIL_THRESHOLD; j++) doc = sug.foldRun(doc, { report: { results: [{ ok: false, url: `https://dead${i}.example.gov/`, error: 'HTTP 404' }] } }).doc;
   const n = (ty) => doc.entries.filter((e) => e.type === ty).length;
   for (const ty of sug.SUGGESTION_TYPES) assert.equal(n(ty), sug.TYPE_CAPS[ty], `${ty}: ${n(ty)} kept, cap ${sug.TYPE_CAPS[ty]}`);
@@ -464,9 +464,10 @@ await t('an empty New keys tab says why, in plain words, with when the last run 
   const { els } = await runSection({ user: curator(), fetchImpl, register: { a: { label: 'A' }, b: { label: 'B' } } });
   els['btn-key'].listeners.click({ currentTarget: els['btn-key'] });
   const n = els['sg-note'].textContent;
-  assert.match(n, /^No new keys proposed\./);
-  assert.match(n, /names all 2 keys in the issue register/);
-  assert.match(n, /None on record · last run /);
+  assert.match(n, /^No new keys proposed yet\./);
+  assert.match(n, /takes a position on something no issue key covers/);
+  assert.match(n, /Nothing found yet; the register has 2 keys · last run /);
+  assert.match(n, /ISSUE_KEYS\.md/);
   assert.match(n, /this log holds 1 entry, oldest /);
   assert.equal(els['sg-note'].hidden, false);
   els['btn-fail'].listeners.click({ currentTarget: els['btn-fail'] });
@@ -549,6 +550,114 @@ await t('host cooldowns: a Failing host row shows a "cooling down until" chip, o
   const src = readFileSync(path.join(root, 'admin-suggestions.js'), 'utf8');
   assert.match(src, /cooling down until/); assert.match(src, /data-cooldown/);
   assert.match(readFileSync(path.join(root, 'admin.html'), 'utf8'), /sg-badge\[data-cooldown\]/);
+});
+
+
+// ── "no good key" signal: the unplaced line → one ranked entry per suggested key ──
+const unplacedLine = (pid, key, url, extra = {}) => `stance-score: unplaced ${JSON.stringify({ politician_id: pid, url, page_topic: 'cost_living', suggested_key: key, family: 'climate_energy', family_basis: 'nearest_key', nearest_key: 'water', parent: 'water', sentences: 2, cue: 'oppose', sample: 'I oppose draining the lake.', ...extra })}`;
+
+await t('an unplaced line becomes ONE key entry per suggested key: pages, people, 3 example urls, family and parent', () => {
+  let r = sug.foldRun(null, { lines: [unplacedLine('a', 'lake_levels', 'https://a.example.gov/1')], now: new Date('2026-12-04T10:00:00Z') });
+  assert.equal(r.added.length, 1);
+  assert.equal(r.added[0].type, 'key');
+  const d = r.added[0].details;
+  assert.deepEqual([d.key, d.count, d.people_count, d.family, d.parent, d.nearest_key], ['lake_levels', 1, 1, 'climate_energy', 'water', 'water']);
+  r = sug.foldRun(r.doc, { lines: [unplacedLine('a', 'lake_levels', 'https://a.example.gov/2'), unplacedLine('b', 'lake_levels', 'https://b.example.gov/1'),
+    unplacedLine('c', 'lake_levels', 'https://c.example.gov/1'), unplacedLine('d', 'lake_levels', 'https://d.example.gov/1')], now: new Date('2026-12-04T11:00:00Z') });
+  assert.equal(r.added.length, 0, 'an update is not a new entry');
+  const keys = r.doc.entries.filter((e) => e.type === 'key');
+  assert.equal(keys.length, 1, 'still one row for the key');
+  const k = keys[0].details;
+  assert.deepEqual([k.count, k.people_count, k.people], [5, 4, ['a', 'b', 'c', 'd']]);
+  assert.equal(k.urls.length, sug.MAX_EXAMPLE_URLS, 'at most 3 example urls');
+  assert.deepEqual([k.first_ts, k.last_ts, keys[0].ts], ['2026-12-04T10:00:00.000Z', '2026-12-04T11:00:00.000Z', '2026-12-04T11:00:00.000Z']);
+});
+
+await t('a page is counted once per suggested key, so the crawler re-reading it does not inflate the count', () => {
+  const line = unplacedLine('a', 'lake_levels', 'https://a.example.gov/1');
+  let r = sug.foldRun(null, { lines: [line, line] });
+  for (let i = 0; i < 5; i++) r = sug.foldRun(r.doc, { lines: [line] });
+  assert.equal(r.doc.entries.find((e) => e.type === 'key').details.count, 1);
+  const other = sug.foldRun(r.doc, { lines: [unplacedLine('a', 'lake_levels', 'HTTPS://A.example.gov/1')] });
+  assert.equal(other.doc.entries.find((e) => e.type === 'key').details.count, 1, 'url case does not matter');
+  const two = sug.foldRun(r.doc, { lines: [unplacedLine('a', 'other_topic', 'https://a.example.gov/1')] });
+  assert.equal(two.doc.entries.filter((e) => e.type === 'key').length, 2, 'the same page can back two different suggested keys');
+});
+
+await t('an unplaced line is not a suggestion when the key is already in the register, or when it is malformed', () => {
+  const placed = sug.foldRun(null, { lines: [unplacedLine('a', 'housing', 'https://a.example.gov/1')] });
+  assert.equal(placed.added.length, 0, 'housing is a key the related-issues map already names');
+  const bad = [
+    'stance-score: unplaced {not json}', 'stance-score: unplaced {"politician_id":"a","url":"u","suggested_key":"Bad Key!"}',
+    'stance-score: unplaced {"url":"u","suggested_key":"fine_key"}', 'stance-score: unplaced {"politician_id":"a","suggested_key":"fine_key"}',
+  ];
+  assert.equal(sug.foldRun(null, { lines: bad }).added.length, 0);
+  assert.deepEqual(sug.parseRunLines(bad).unplaced, []);
+});
+
+await t('unplaced lines never touch the url / score / fail logic, and parseRunLines still reads the others as before', () => {
+  const lines = [urlLine(1), scoreLine('p', 'climate_action', 'support'), unplacedLine('a', 'lake_levels', 'https://a.example.gov/1')];
+  const r = sug.foldRun(null, { lines });
+  assert.deepEqual(r.added.map((e) => e.type).sort(), ['key', 'score', 'url']);
+  const parsed = sug.parseRunLines(lines);
+  assert.equal(parsed.urls.length, 1); assert.equal(parsed.scores.length, 1); assert.equal(parsed.unplaced.length, 1);
+});
+
+await t('the key cap (100) keeps the most recently seen suggestions; a repeat moves a key to the front', () => {
+  let doc = null;
+  for (let i = 0; i < 120; i++) doc = sug.foldRun(doc, { lines: [unplacedLine('p', `topic_${String(i).padStart(3, '0')}`, `https://p.example.gov/${i}`)], now: new Date(Date.UTC(2026, 11, 1, 0, i)) }).doc;
+  assert.equal(doc.entries.filter((e) => e.type === 'key').length, sug.TYPE_CAPS.key);
+  assert.ok(!doc.entries.some((e) => e.details.key === 'topic_000'), 'the oldest was dropped');
+  doc = sug.foldRun(doc, { lines: [unplacedLine('q', 'topic_050', 'https://q.example.gov/1')], now: new Date(Date.UTC(2026, 11, 2)) }).doc;
+  assert.equal(doc.entries[doc.entries.length - 1].details.key, 'topic_050');
+  assert.equal(doc.entries[doc.entries.length - 1].details.count, 2);
+});
+
+await t('the memory of counted pages is capped and an older doc without it loads clean', () => {
+  const old = { entries: [], seen: { url: {}, key: {}, score: {} } };
+  const d = sug.normaliseDoc(old);
+  assert.deepEqual(d.seen.unplaced, {});
+  assert.deepEqual(Object.keys(sug.emptyDoc().seen).sort(), ['key', 'score', 'unplaced', 'url']);
+  assert.ok(sug.MAX_SEEN_UNPLACED <= 5000);
+});
+
+await t('admin: New keys is ranked by pages, shows family / parent / people / examples / SHIPPED and a Draft key checklist', async () => {
+  const mk = (key, count, people, extra = {}) => ({ ts: '2026-12-04T10:00:00Z', type: 'key', details: { key, note: 'n', family: 'climate_energy', family_basis: 'nearest_key', parent: 'water', nearest_key: 'water', count, people: Array.from({ length: people }, (_, i) => `pol_${i}`), people_count: people, urls: ['https://a.example.gov/1', 'https://b.example.gov/2'], sample: 'I oppose draining the lake.', first_ts: '2026-12-01T00:00:00Z', last_ts: '2026-12-04T10:00:00Z', ...extra } });
+  const entries = [mk('rare_topic', 1, 1, { parent: null, family_basis: 'page_topic' }), mk('housing', 4, 2), mk('lake_levels', 9, 5), { ts: '2026-12-04T09:00:00Z', type: 'key', details: { key: 'old_style_key', note: 'used by the scorer but not in the related-issues map' } }];
+  const fetchImpl = async (url) => (url === '/api/admin/raw-ingest-coverage' ? jsonRes(200, COVERAGE) : jsonRes(200, { updated_at: null, total: 4, max: 450, entries }));
+  const { els } = await runSection({ user: curator(), fetchImpl, register: { housing: { label: '🏠 Housing Affordability' } } });
+  els['btn-key'].listeners.click({ currentTarget: els['btn-key'] });
+  const html = els['sg-list'].innerHTML;
+  const order = ['lake_levels', 'housing', 'rare_topic', 'old_style_key'].map((k) => html.indexOf(`<b>${k}</b>`));
+  assert.ok(order.every((n) => n >= 0) && order.every((n, i) => !i || n > order[i - 1]), `ranked most pages first, older-style entries last: ${order}`);
+  assert.match(html, /<b>9<\/b> pages · <b>5<\/b> politicians/);
+  assert.match(html, /Suggested family: <b>Climate, Energy &amp; Land<\/b> · parent: <b>water<\/b>/);
+  assert.match(html, /data-recurs="yes">Recurring/, '3+ people is marked recurring');
+  assert.equal((html.match(/data-recurs="yes"/g) || []).length, 1, 'only the 5-person key recurs; the 2-person and 1-person ones do not');
+  assert.match(html, /housing<\/b><span class="sg-badge" data-shipped="yes">Shipped/, 'the SHIPPED mark still works on a suggested key');
+  assert.match(html, /rare_topic<\/b><span class="sg-badge" data-shipped="no">Not in register/);
+  assert.match(html, /<summary>People \(5\)<\/summary>/);
+  assert.match(html, /<summary>Example pages \(2\)<\/summary>/);
+  assert.match(html, /e\.g\. “I oppose draining the lake\.”/);
+  assert.match(html, /<summary>Draft key<\/summary>/, 'a recurring key has a plain Draft key summary');
+  assert.match(html, /<summary>Draft key \(not yet recurring\)<\/summary>/);
+  assert.match(html, /re-tag already-mapped bills/, 'the checklist names the bill backfill');
+  assert.match(html, /rules-version bump, which needs the owner/, 'and the Locker re-read rule');
+  assert.match(html, /\(parent:\)|<code>parent:<\/code>/);
+  assert.match(html, /href="https:\/\/github\.com\/Cdeluxxe\/PolitiDex-org\/blob\/main\/ISSUE_KEYS\.md"/);
+  assert.match(html, /From the page topic, a weaker guess|from the page topic, a weaker guess/);
+  assert.match(html, /old_style_key<\/b>/, 'an older-style key entry (no count) still renders');
+  assert.match(els['btn-key'].textContent, /New keys · 4 \(1 shipped\)/);
+  els['sg-raw'].listeners.change({ currentTarget: { checked: true } });
+  assert.ok(els['sg-list'].innerHTML.indexOf('<b>rare_topic</b>') < els['sg-list'].innerHTML.indexOf('<b>lake_levels</b>'), 'the raw view keeps log order (not ranked)');
+});
+
+await t('admin: markup in a suggested key, sample, people, family or url is escaped, and only http(s) urls become links', async () => {
+  const { ctx } = await runSection({ user: curator(), fetchImpl: async (url) => jsonRes(url === '/api/admin/raw-ingest-coverage' ? 500 : 200, { entries: [] }) });
+  const li = ctx.PDXAdminSuggestions.renderEntry({ ts: '2026-12-04T00:00:00Z', type: 'key', details: { key: '<img src=x onerror=1>', count: 2, people: ['<b>p'], people_count: 1,
+    urls: ['javascript:alert(1)', '<img src=y>'], sample: '<script>x</script>', family: '<i>', parent: '<u>', nearest_key: '<s>' } });
+  for (const bad of ['<img', '<script', '<b>p', '<u>', '<s>']) assert.ok(!li.includes(bad), `${bad} is escaped`);
+  assert.ok(!li.includes('href="javascript:'), 'javascript: is not linked');
 });
 
 if (failures) { console.error(`${failures} failing`); process.exit(1); }

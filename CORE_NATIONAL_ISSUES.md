@@ -104,6 +104,14 @@ in `alignment-tool.js`, which is what
 `assertParentTableIsTheOnlyMove()` in `scripts/v103-chrome-seams.mjs` proves to the
 seven suites that pin that file against `HEAD`.
 
+## Adding a key
+
+A new key must land under exactly one of these thirteen cores, and share its color.
+When a new key is justified, when a `parent:` fits better, and the step-by-step
+checklist (both `ISSUE_MAP` copies, the generated lists, the scorer vocabulary, the bill
+re-tag, the Locker re-read rule) are in [`ISSUE_KEYS.md`](ISSUE_KEYS.md). The admin
+**New keys** list (`/admin` → Generator suggestions) shows what the crawler found that no key covers.
+
 ## How it surfaces
 
 - **Evidence Locker → By Politician:** the footprint summary shows an
