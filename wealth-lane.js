@@ -231,6 +231,15 @@
 
     const count = document.getElementById('wl-count');
     if (count) count.textContent = sorted.length + ' politicians tracked';
+    // Honest provenance: these are hand-entered records and the file stores no as-of date for
+    // them, so say that rather than imply a freshness the data does not carry.
+    if (count && !document.getElementById('wl-asof')) {
+      const note = document.createElement('div');
+      note.id = 'wl-asof';
+      note.style.cssText = "font-family:'Barlow',sans-serif;font-size:0.72rem;line-height:1.5;color:#9fb4d4;margin-top:0.35rem;";
+      note.textContent = 'Hand-entered estimates from public disclosures and OpenSecrets-style sources. No as-of date is recorded for these figures, so use each card’s source link for the current number.';
+      count.insertAdjacentElement('afterend', note);
+    }
 
     // The five controls are painted, not queried: the tabs and the two sort
     // buttons carry no state of their own, so a document that ships the grid

@@ -41,5 +41,6 @@ const wl = read('wealth-lane.js');
 for (const l of ['Before Office', 'Current Net Worth', '$ Change', '% Change']) ok(wl.includes(`wlChip('${l}'`), `${l} renders as a chip`);
 ok(/border-radius:999px/.test(/function wlChip[\s\S]*?\n  }/.exec(wl)?.[0] || ''), 'wlChip is a pill');
 
+ok(/id = 'wl-asof'/.test(wl) && /No as-of date is recorded/.test(wl), 'wealth board states honestly that it has no as-of date');
 if (fails.length) { console.log(`✗ gov-contracts-mobile: ${fails.length} failed, ${passed} passed\n` + fails.map(f => '   ✗ ' + f).join('\n')); process.exit(1); }
 console.log(`✓ gov-contracts-mobile: all ${passed} assertions passed`);
