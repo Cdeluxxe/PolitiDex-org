@@ -84,7 +84,7 @@ async function page(sitting, number) {
 const docBody = (html) => (html.match(/<!--pdx:bill-doc-->([\s\S]*?)<!--\/pdx:bill-doc-->/) || [])[1] || "";
 const tagsOn = (html) => [...docBody(html).matchAll(/data-pdx-bill-tag="([^"]+)"/g)].map((m) => m[1]);
 const unesc = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
-const listedOn = (html) => [...docBody(html).matchAll(/<li data-pdx-bill-issue><span class="pdx-bill-iss-i">([^<]*)<\/span>/g)].map((m) => unesc(m[1]));
+const listedOn = (html) => [...docBody(html).matchAll(/<li data-pdx-bill-issue[^>]*><span class="pdx-bill-iss-i">([^<]*)<\/span>/g)].map((m) => unesc(m[1]));
 
 // The live table every scenario starts from: the snapshot's own keys, as curated.
 const rowsFromSnapshot = () => Object.values(DOCS).flatMap((d) =>

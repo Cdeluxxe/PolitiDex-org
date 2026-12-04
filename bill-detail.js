@@ -533,8 +533,12 @@
       // sets no default, hides nothing on its own, and no styling reads it except
       // the two display rules the filter itself installs.
       var a = ax ? ax.axisOf(it.issueKey) : '';
+      // THE ROW TAKES ITS CORE FAMILY'S COLOUR, from the same table the chips and
+      // the issue tree read (icSkin → PDXIssueColors). A key the table does not hold
+      // keeps the plain row. Which way the act cuts is the chip's job, not the spine's.
       return '<div class="bd-omni-row' + (opposes ? ' bd-omni-opp' : '') + '"' +
-          ' data-bd-lane="' + (a || 'on') + '">' +
+          ' data-bd-lane="' + (a || 'on') + '"' +
+          ' id="bd-topic-' + escAttr(it.issueKey) + '"' + icAttr(sk) + '>' +
         '<div class="bd-omni-head">' +
           '<button type="button" class="bd-omni-issue bd-omni-link' + sk.cls + '"' + icAttr(sk) + ' data-issue="' + escAttr(it.issueKey) + '" title="See the ' + escAttr(issueLabel(it.issueKey)) + ' spotlight">' + esc(issueLabel(it.issueKey)) + '</button>' +
           (a ? '<span class="bd-omni-lane-l" data-pdx-axis="' + a + '" title="' + escAttr(axisTip(a)) + '">' + esc(laneLabel(a)) + '</span>' : '') +
@@ -544,6 +548,12 @@
         (why && why !== line
           ? '<details class="bd-omni-more" data-bd-more><summary class="bd-omni-more-sum">More</summary><div class="bd-omni-why">' + esc(why) + '</div></details>'
           : '') +
+        // Two doors per topic. "Open drawer" is the same delegate the issue name uses
+        // (data-issue → openIssue); "Issue page" is the issue's own address.
+        '<div class="bd-omni-acts">' +
+          '<button type="button" class="bd-omni-act" data-issue="' + escAttr(it.issueKey) + '" aria-label="Open the issue drawer for ' + escAttr(issueLabel(it.issueKey)) + '">Open drawer</button>' +
+          '<a class="bd-omni-act" href="/i/' + encodeURIComponent(it.issueKey) + '" aria-label="Open the issue page for ' + escAttr(issueLabel(it.issueKey)) + '">Issue page</a>' +
+        '</div>' +
       '</div>';
     }).join('');
     return '<section class="bd-sec"><h3 class="bd-h">📦 Every topic this act touches</h3>' +
@@ -2858,6 +2868,14 @@
       '.bd-lead{font:500 .86rem/1.5 "Barlow",sans-serif;color:#9fb4d4;margin:0 0 .8rem;}' +
       '.bd-empty,.bd-note{font:500 .82rem/1.5 "Barlow",sans-serif;color:#8aa0c4;}' +
       '.bd-omni-row{border:1px solid rgba(159,180,212,.12);border-left:3px solid rgba(96,165,250,.5);border-radius:.6rem;padding:.6rem .7rem;margin-bottom:.5rem;background:rgba(255,255,255,.02);}' +
+      // Family colour on the row: spine, soft border, and a wash that fades out before
+      // the text. Wins over the plain/opposes spine; only a row that resolved to a core
+      // family carries [data-ic]. Same custom properties as the chips (issue-colors.js).
+      '.bd-omni-row[data-ic="on"],.bd-omni-row[data-ic="on"].bd-omni-opp{border-color:var(--pdx-ic-soft,rgba(159,180,212,.12));border-left:3px solid var(--pdx-ic);background:linear-gradient(90deg,var(--pdx-ic-wash,rgba(255,255,255,.02)) 0%,rgba(255,255,255,.02) 70%);}' +
+      '.bd-omni-row[data-ic="on"] .bd-omni-issue.pdxc-ic{border-left:0;padding-left:0;}' +
+      '.bd-omni-acts{display:flex;gap:.5rem;margin-top:.45rem;}' +
+      '.bd-omni-act{flex:1 1 0;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 .6rem;border-radius:.6rem;border:1px solid var(--pdx-ic,rgba(159,180,212,.4));background:var(--pdx-ic-soft,transparent);color:var(--pdx-ic-ink,#dbe6f7);font:700 .72rem/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;}' +
+      '.bd-omni-act:focus-visible{outline:2px solid #7fb4ff;outline-offset:2px;}' +
       '.bd-omni-opp{border-left-color:rgba(251,146,60,.55);}' +
       '.bd-omni-head{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;}' +
       '.bd-omni-issue{font:700 .9rem/1.2 "Barlow Condensed",sans-serif;color:#e6eefc;}' +

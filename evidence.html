@@ -646,6 +646,16 @@
           <span class="el-section-sub">Jump straight to a topic — tap a subject to filter the whole library.</span>
         </div>
         <div class="el-qc-row" id="el-qc-row" role="group" aria-label="Browse evidence by category"></div>
+        <div class="el-topics" id="el-topics" role="group" aria-label="Narrow this category to one topic" hidden></div>
+        <style>
+          .el-topics{margin-top:.75rem;padding:.7rem;border:1px solid rgba(148,163,184,.25);border-radius:.9rem;background:rgba(15,23,42,.55)}
+          .el-topics-h{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#cbd5e1;margin:0 0 .5rem}
+          .el-topics-row{display:flex;flex-wrap:wrap;gap:.45rem}
+          .el-topic{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.4rem .8rem;border-radius:9999px;border:1px solid var(--pdx-ic,rgba(148,163,184,.45));background:var(--pdx-ic-wash,rgba(30,41,59,.7));color:var(--pdx-ic-ink,#e2e8f0);font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+          .el-topic.is-active{background:var(--pdx-ic,#f5c842);color:#0b1220}
+          .el-topic-n{font-size:.72rem;opacity:.85}
+          .el-topic--all{--pdx-ic:rgba(245,200,66,.7)}
+        </style>
       </div>
 
       <div id="el-showcase" class="el-showcase" style="display:none;">

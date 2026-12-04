@@ -20564,6 +20564,9 @@ button, [role="button"], a, .btn, summary, label[for] { touch-action: manipulati
   #pdx-home-destinations .pdxdest-subs a{font-size:0.72rem;}
 }
 
+/* Issue chips: no long-press selection / search overlay on a phone. */
+button[data-issue], a[data-issue], [data-issue].chip, .issue-chip { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
 /* ── Money direction (gain green / loss red) ────────────────────────────────
    Shared convention for a dollar or percent CHANGE — up or down. Not the
    money-lane gold (wayfinding), not stance yes/no, and not accountability

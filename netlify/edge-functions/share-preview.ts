@@ -801,12 +801,26 @@ function billDocBlock(d: BillDoc, forPath: string): string {
   const issues = d.issues.length
     ? `<section class="pdx-bill-issues" data-pdx-bill-issues>` +
       `<h2>Every topic this act touches</h2><ul>` +
-      uniqueTopicItems(d.issues).map((x) =>
-        `<li data-pdx-bill-issue><span class="pdx-bill-iss-i">${text(x.issue)}</span>` +
-        (x.line ? ` <span class="pdx-bill-iss-l">${text(x.line)}</span>` : "") +
-        billTopicLines(d, x.key) +
-        `</li>`
-      ).join("") +
+      uniqueTopicItems(d.issues).map((x) => {
+        // A row with an issue key is an anchor target (#pdx-topic-<key>, which the
+        // "Also touches" chips scroll to), takes its core family's colour from
+        // bill.html's tint script (data-pdx-bill-issue-key), and carries two doors:
+        // the in-page issue drawer where one is loaded, and the issue page.
+        const k = x.key && /^[A-Za-z0-9_]+$/.test(x.key) ? x.key : "";
+        const idAttr = k ? ` id="pdx-topic-${attr(k)}" data-pdx-bill-issue-key="${attr(k)}"` : "";
+        const href = k ? `/i/${attr(encodeURIComponent(k))}` : "";
+        const acts = k
+          ? `<span class="pdx-bill-acts" data-pdx-bill-acts>` +
+            `<a class="pdx-bill-act" href="${href}" data-pdx-open-drawer="${attr(k)}" aria-label="${attr("Open the issue drawer for " + x.issue)}">Open drawer</a>` +
+            `<a class="pdx-bill-act" href="${href}" data-pdx-issue-page="${attr(k)}" aria-label="${attr("Open the issue page for " + x.issue)}">Issue page</a>` +
+            `</span>`
+          : "";
+        return `<li data-pdx-bill-issue${idAttr}><span class="pdx-bill-iss-i">${text(x.issue)}</span>` +
+          (x.line ? ` <span class="pdx-bill-iss-l">${text(x.line)}</span>` : "") +
+          billTopicLines(d, x.key) +
+          acts +
+          `</li>`;
+      }).join("") +
       `</ul></section>`
     : "";
   return (

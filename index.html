@@ -4177,8 +4177,8 @@ window.PDXLazy = (function () {
          field owns the padding), and an explicit line-height so growField() can
          do exact arithmetic instead of guessing at scrollHeight. */
       .pdx-eye-input{flex:1;min-width:0;background:transparent;border:none;outline:none;color:#e7eefb;font-family:'Barlow',sans-serif;font-size:0.92rem;letter-spacing:0.01em;display:block;margin:0;padding:0;resize:none;overflow-y:hidden;line-height:1.4rem;height:1.4rem;max-height:5.6rem;}
-      .pdx-eye-input.is-multiline{overflow-y:auto;}
-      .pdx-eye-input::placeholder{color:#7f93b3;opacity:1;}
+      .pdx-eye-input.is-multiline{overflow-y:auto;} #pdx-eye .pdx-eye-input{min-height:0 !important;} /* app.css forces 48px !important on phone textareas; that inflated this pill to 68px */
+      .pdx-eye-input::placeholder{color:#7f93b3;opacity:1;white-space:nowrap;text-overflow:ellipsis;}
       .pdx-eye-input::-webkit-search-cancel-button{display:none;}
       /* ── The eye glyph — its own iris that opens on focus ─────────── */
       .pdx-eye-glyph{flex-shrink:0;width:1.4rem;height:1.4rem;color:#9fb4d4;display:flex;align-items:center;justify-content:center;transition:color .22s ease,transform .22s ease;}
@@ -4635,7 +4635,7 @@ window.PDXLazy = (function () {
                    aria-label="Find the record — search the archive by name, bill number or issue, or paste a claim to check"
                    autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
                    inputmode="search" enterkeyhint="search"
-                   placeholder="Find the record — a name, a bill number, an issue, or paste a claim…"></textarea>
+                   placeholder="Find a name, bill, issue — or paste a claim…"></textarea>
             <button id="pdx-eye-clear" class="pdx-eye-clear" type="button" aria-label="Clear search" tabindex="-1">&times;</button>
             <kbd class="pdx-eye-key" aria-hidden="true">/</kbd>
           </div>
