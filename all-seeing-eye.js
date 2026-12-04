@@ -2129,6 +2129,10 @@
     // related-connection chips, so every path lands in the same place.
     function navigate(kind, data) {
       close();
+      // A hop to a /b/ or /p/ document leaves the field with its query. Without
+      // this blur, a later close of an overlay can put focus back in the box
+      // and reopen search over the page.
+      try { input.blur(); } catch (e) {}
       // A PERSON HIT OPENS THE PERSON FILE. Not a summary, not a preview, not a
       // second card that has to be tapped again — the same document /p/<pid>
       // serves, through the same funnel the row's own href hands its clicks to.
@@ -2186,7 +2190,13 @@
       else if (kind === 'bill') {
         // The sitting rides along: a bill number alone names a different Utah
         // bill every session. Without the panel, the bill's own page is the door.
-        if (window.PDXBills && typeof window.PDXBills.open === 'function') window.PDXBills.open(data.number || data.id, data.sitting || '');
+        // A BILL WITH ITS OWN DOCUMENT OPENS THE DOCUMENT. PDX_BILL_SEARCH is one
+        // row per /b/ page, so a hit there means the bill-file header and the
+        // milestone history exist at that address. The panel claimed the same
+        // /b/ address over the homepage with its older layout, which is why a
+        // search for "baaja" showed the old header and the full history.
+        if (data.sitting && data.number && hasBillDoc(data.sitting, data.number)) location.href = billPageHref(data.sitting, data.number);
+        else if (window.PDXBills && typeof window.PDXBills.open === 'function') window.PDXBills.open(data.number || data.id, data.sitting || '');
         else if (data.sitting && data.number) location.href = billPageHref(data.sitting, data.number);
         else { var dl = document.getElementById('digital-library'); if (dl) dl.scrollIntoView({ behavior: 'smooth' }); }
       }
@@ -2677,6 +2687,17 @@
     // so it is copyable and opens in a new tab. A plain tap is still the eye's
     // and opens the bill in place. A row with no sitting has no page address to
     // print and stays a button.
+    function hasBillDoc(sitting, number) {
+      try {
+        var rows = window.PDX_BILL_SEARCH;
+        if (!Array.isArray(rows)) return false;
+        for (var i = 0; i < rows.length; i++) {
+          var r = rows[i];
+          if (r && String(r[0]) === String(sitting) && String(r[1]) === String(number)) return true;
+        }
+      } catch (e) {}
+      return false;
+    }
     function billPageHref(sitting, number) {
       return '/b/' + encodeURIComponent(String(sitting)) + '/' + encodeURIComponent(String(number));
     }

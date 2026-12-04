@@ -548,6 +548,9 @@ has(BD, "PDXIssuePage", "the bill letterhead's topic chip still does not know ab
 ok(BD.indexOf("PDXIssuePage") < BD.indexOf("window.PDXIssueView && window.PDXIssueView.open) { close(); window.PDXIssueView.open(key)"),
   "the ranked overlay is still tried before the issue page");
 has(BD, "IP.has(key) && IP.open(key)", "the bill chip does not check the key before it jumps");
+ok(!/IP\.has\(key\) && IP\.open\(key\)\) \{ close\(\); return; \}/.test(BD),
+  "the bill chip no longer closes the panel before the issue page opens");
+has(BD, "location.href = '/i/' + encodeURIComponent(key)", "on a page without the issue overlay the chip still goes to the Issue File");
 const PS = strip(readFileSync(join(ROOT, "profile-spine.js"), "utf8"));
 has(PS, "window.PDXIssuePage&&window.PDXIssuePage.has(K)", "the person's signature chip does not reach the issue page");
 has(PS, "else if(window.PDXIssueView&&window.PDXIssueView.open)", "the person's chip lost its fallback");
