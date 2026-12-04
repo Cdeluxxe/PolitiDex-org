@@ -992,7 +992,7 @@
             evidenceType: (typeof window._pdxEvidenceType === 'function' ? window._pdxEvidenceType(s) : null) || undefined,
             date: s.date || undefined,
             sources: Array.isArray(s.sources) ? s.sources.slice(0, 3).map(function (x) { return { label: x.label, date: x.date, link: x.link, excerpt: x.excerpt }; }) : undefined,
-            whatItDoes: s.whatItDoes ? { text: s.whatItDoes.text, source: s.whatItDoes.source ? { label: s.whatItDoes.source.label, url: s.whatItDoes.source.url, date: s.whatItDoes.source.date, cite: s.whatItDoes.source.cite } : undefined } : undefined
+            whatItDoes: (s.whatItDoes || s.whatItDoesParts) ? { text: s.whatItDoes && s.whatItDoes.text, parts: (s.whatItDoes && s.whatItDoes.parts) || s.whatItDoesParts, source: s.whatItDoes && s.whatItDoes.source ? { label: s.whatItDoes.source.label, url: s.whatItDoes.source.url, date: s.whatItDoes.source.date, cite: s.whatItDoes.source.cite } : undefined } : undefined
           }, id, { name: p && p.name, office: p && p.office }) : '';
       // If the visitor selected the matching Alignment Tool position, tag the card
       // with their own view + a colored match indicator — the at-a-glance linkage.

@@ -90,9 +90,14 @@ ok(stp.texts.some((t) => /income|tax/i.test(t)) && stp.ops.some((o) => o.op === 
 // v3: whole picture in one card
 const stItems = [{ kind: "vote", chamber: "senate", rollNumber: 372, congress: 119, session: 1, position: "yea", number: "H.R. 1", title: "H.R. 1 — One Big Beautiful Bill Act (reconciliation, title II of H. Con. Res. 14)", action: "On Passage of the Bill", result: "passed", date: "2025-07-01T00:00:00.000Z", source: { url: "https://www.senate.gov/x" } },
   { kind: "vote", chamber: "senate", rollNumber: 354, congress: 119, session: 1, position: "nay", number: "H.R. 1" }];
+const widParts = [
+  { label: "Permanent", span: "From 2025 → no end date", text: "The individual income tax rates from the 2017 tax law (from 2026) and the higher standard deduction (from 2025).", start: 2025 },
+  { label: "Temporary", span: "2025 → 2028", text: "New deductions for tip income, overtime pay, car-loan interest, and taxpayers age 65 or older.", start: 2025, end: 2028 }
+];
 const stData = { topic: "H.R. 1: Extending the 2017 Tax Law", issueKey: "lower_taxes", issueStance: "support", text: "As Majority Whip, counted and secured votes for the One Big Beautiful Bill Act.",
   evidence: "Recorded a Yea vote on H.R. 1, Senate Roll Call Vote 372, July 1, 2025.", source: { label: "U.S. Senate", url: "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00372.htm" }, evidenceType: "vote",
-  whatItDoes: { text: "Makes permanent the individual income tax rates the TCJA set through 2025 (from 2026) and the higher standard deduction (from 2025). The new deductions for tip income, overtime pay, car-loan interest and taxpayers age 65 or older apply from 2025 through 2028.",
+  whatItDoes: { text: "Makes permanent the individual income tax rates the 2017 tax law set through 2025 (from 2026) and the higher standard deduction (from 2025). The new deductions for tip income, overtime pay, car-loan interest and taxpayers age 65 or older apply from 2025 through 2028.",
+    parts: widParts,
     source: { label: "Congressional Research Service, Tax Provisions in P.L. 119-21 (R48611)", url: "https://www.congress.gov/crs-product/R48611", date: "2025-07-29", cite: "Congressional Research Service, R48611, Jul 29, 2025" } } };
 const lv = R.findLinkedVote(stData, stItems);
 ok(lv && lv.rollNumber === 372, "linked vote found by exact chamber + roll + congress/session from the stance source");
@@ -111,8 +116,15 @@ ok(famToken.mapped && famToken.color === "#FF6B4A", "lower_taxes resolves to the
 ok(full.ops.some((o) => o.op === "pill" && String(o.line).toUpperCase() === "#FF6B4A"), "family topic chip stroke uses the family colour");
 ok(full.ops.some((o) => o.op === "text" && o.t === "Extending the 2017 Tax Law" && String(o.color).toUpperCase() === "#FF6B4A"), "specific sub-topic is drawn in the family colour, not gray");
 ok(full.texts.includes("THEIR WORDS") && full.texts.includes("EVIDENCE") && full.texts.includes("VOTE RECORD") && full.texts.includes("VOTED YEA"), "card shows words, evidence and the backing vote");
-ok(full.texts.includes("WHAT IT DOES") && /Makes permanent the individual income tax rates/.test(ft), "card shows the sourced What it does line");
+ok(full.texts.includes("WHAT IT DOES") && full.texts.some((t) => /^PERMANENT$/.test(t)) && full.texts.some((t) => /^TEMPORARY$/.test(t)), "What it does is split into Permanent and Temporary rows from the stance data");
+ok(full.texts.some((t) => /2017 tax law/.test(t)) && !full.texts.some((t) => /TCJA/i.test(t)), "the card spells out the 2017 tax law and does not print TCJA");
+ok(full.texts.some((t) => /no end date/.test(t)) && full.texts.some((t) => /2025 → 2028/.test(t)), "each row has a time label: no end date vs 2025–2028");
+ok(full.texts.some((t) => /tip income/.test(t)) && full.texts.some((t) => /overtime pay/.test(t)), "the temporary row names the tips, overtime, car-loan and over-65 deductions");
+ok(full.ops.some((o) => o.op === "arrow") && full.ops.filter((o) => o.op === "pill" && o.h === 14).length >= 3, "a time scale draws an open-ended permanent bar (arrow) and a track plus a temporary bar");
 ok(full.texts.some((t) => /Source: Congressional Research Service, R48611, Jul 29, 2025/.test(t)), "What it does names CRS R48611 and the July 29, 2025 date");
+const plainWid = R.plan(R.normalize("stance", { topic: "Cut Income & Business Taxes", issueKey: "lower_taxes", issueStance: "support", text: "Supports lower taxes.",
+  whatItDoes: { text: "Cuts income tax rates.", source: { cite: "Congressional Research Service, R48611, Jul 29, 2025" } } }, "barrasso"), measure);
+ok(plainWid.texts.includes("WHAT IT DOES") && plainWid.texts.some((t) => /Cuts income tax rates/.test(t)) && !plainWid.texts.some((t) => /^PERMANENT$/.test(t)), "with no parts, the card falls back to the plain What it does paragraph");
 ok(/Jul 1, 2025/.test(ft) && /Vote: U\.S\. Senate roll call 372/.test(ft), "the vote's date and citation are written out (midnight-UTC date reads as Jul 1)");
 ok(full.H <= R.MAX_H && full.H >= 1350, "canvas grows only as far as needed");
 ok(!/#4ade80|#f87171|#22c55e|#ef4444/i.test(JSON.stringify(full.ops)), "no green/red on the vote block");

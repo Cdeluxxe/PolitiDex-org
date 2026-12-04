@@ -255,16 +255,61 @@
     });
     return hits.length === 1 ? hits[0] : null;
   }
+  function yearOf(v) {
+    var n = +v;
+    return (n >= 1900 && n <= 2100) ? n : null;
+  }
+  // Official "what this part of the bill does," including optional timed parts
+  // stored on the stance (label, span, text, start, end). The renderer never
+  // invents a split: no parts means the plain paragraph is drawn instead.
   function whatItDoesOf(s) {
     var w = s && s.whatItDoes;
-    if (!w || !clean(w.text)) return null;
-    var src = w.source || {};
+    var raw = (w && Array.isArray(w.parts) && w.parts.length) ? w.parts
+      : (s && Array.isArray(s.whatItDoesParts) ? s.whatItDoesParts : null);
+    var parts = [];
+    if (raw) {
+      raw.forEach(function (p) {
+        if (!p || !clean(p.text)) return;
+        var start = yearOf(p.start);
+        var hasEnd = p.end != null && p.end !== '';
+        var end = hasEnd ? yearOf(p.end) : null;
+        parts.push({
+          label: clean(p.label),
+          span: clean(p.span),
+          text: clean(p.text),
+          start: start,
+          end: end,
+          open: !!start && !hasEnd
+        });
+      });
+    }
+    var text = w ? clean(w.text) : '';
+    if (!text && !parts.length) return null;
+    var src = (w && w.source) || {};
     var cite = clean(src.cite);
     if (!cite) {
       var lab = clean(src.label), d = dayText(src.date || '');
       cite = [lab, d].filter(Boolean).join(', ');
     }
-    return { text: clean(w.text), cite: cite };
+    return { text: text, cite: cite, parts: parts };
+  }
+  function whatItDoesScale(parts) {
+    var starts = [], ends = [], open = false, i;
+    for (i = 0; i < (parts || []).length; i++) {
+      if (parts[i].start) starts.push(parts[i].start);
+      if (parts[i].end) ends.push(parts[i].end);
+      else if (parts[i].start) open = true;
+    }
+    if (!starts.length) return null;
+    var from = starts[0], to = starts[0], j;
+    for (j = 1; j < starts.length; j++) {
+      if (starts[j] < from) from = starts[j];
+      if (starts[j] > to) to = starts[j];
+    }
+    for (j = 0; j < ends.length; j++) if (ends[j] > to) to = ends[j];
+    if (open) to = Math.max(to, from + 3);
+    if (to <= from) to = from + 3;
+    return { from: from, to: to, open: open };
   }
   function fromStance(s, pid, extra) {
     s = s || {};
@@ -458,7 +503,7 @@
     var citeLines = [];
     cites.forEach(function (c) { var r = wrap(measure, c, '500 30px ' + SANS, W - PAD * 2, 2); if (r.clipped) overflow = true; r.lines.forEach(function (l) { citeLines.push(l); }); });
     citeLines = citeLines.slice(0, 5);
-    var FOOT_H = 90, SRC_HEAD = 54, CITE_LH = 38, CARD_PAD = 24, CARD_GAP = 20;
+    var FOOT_H = 90, SRC_HEAD = 44, CITE_LH = 34, CARD_PAD = 24, CARD_GAP = 14;
     var sourceBlock = SRC_HEAD + citeLines.length * CITE_LH + 10;
     // Room is always measured against the tallest canvas so a later shrink does not re-wrap.
     var tall = limitFrom || Hh;
@@ -558,12 +603,68 @@
       var evItems = [];
       if (rec.evidence) evItems.push({ text: rec.evidence, cite: '' });
       (rec.moreEvidence || []).forEach(function (m) { evItems.push(m); });
-      var wid = rec.whatItDoes, widH = 0, widLines = null;
-      if (wid && wid.text) {
-        widLines = wrap(measure, wid.text, '500 28px ' + SANS, iw, 5);
-        if (widLines.clipped) overflow = true;
-        widH = 40 + widLines.lines.length * 36 + (wid.cite ? 34 : 0) + 18;
+      var wid = rec.whatItDoes, widH = 0;
+      function layWid(x, y0, paint) {
+        if (!wid || (!(wid.parts && wid.parts.length) && !wid.text)) return y0;
+        var y = y0;
+        if (paint) text('WHAT IT DOES', x, y + 20, '700 22px ' + COND, META_K, 'left', 2.6);
+        y += 24;
+        if (wid.parts && wid.parts.length) {
+          var scale = whatItDoesScale(wid.parts);
+          var arrowZone = scale && scale.open ? Math.round(iw * 0.24) : 0;
+          var trackFill = 'rgba(159,180,212,0.10)', barFill = 'rgba(159,180,212,0.34)', barLine = 'rgba(159,180,212,0.48)';
+          function xAt(year) {
+            var usable = iw - arrowZone;
+            return x + (year - scale.from) / (scale.to - scale.from) * usable;
+          }
+          if (scale) {
+            if (paint) {
+              var yr, step = (scale.to - scale.from > 8) ? 2 : 1;
+              for (yr = scale.from; yr <= scale.to; yr += step) {
+                var tx = xAt(yr);
+                var al = yr === scale.from ? 'left' : (yr === scale.to ? 'center' : 'center');
+                text(String(yr), tx, y + 16, '600 18px ' + COND, META_K, al, 0.4);
+              }
+            }
+            y += 20;
+          }
+          wid.parts.forEach(function (p) {
+            if (paint) {
+              if (p.label) text(p.label.toUpperCase(), x, y + 20, '700 22px ' + COND, INK2, 'left', 1.8);
+              if (p.span) text(p.span, x + iw, y + 20, '600 22px ' + COND, INK3, 'right', 0.4);
+            }
+            y += 24;
+            if (scale && p.start) {
+              if (paint) {
+                ops.push({ op: 'pill', x: x, y: y, w: iw, h: 14, fill: trackFill, r: 7 });
+                var x0 = xAt(p.start);
+                var x1 = p.end ? xAt(p.end) : (x + iw - 14);
+                if (x1 < x0 + 18) x1 = x0 + 18;
+                ops.push({ op: 'pill', x: x0, y: y, w: x1 - x0, h: 14, fill: barFill, line: barLine, lw: 1.5, r: 7 });
+                if (p.open) ops.push({ op: 'arrow', x: x1, y: y + 7, w: 11, h: 14, fill: barFill });
+              }
+              y += 18;
+            }
+            var tl = wrap(measure, p.text, '500 26px ' + SANS, iw, 3);
+            if (tl.clipped) overflow = true;
+            if (paint) tl.lines.forEach(function (ln, i) { text(ln, x, y + 22 + i * 30, '500 26px ' + SANS, '#d5e2f4'); });
+            y += tl.lines.length * 30 + 6;
+          });
+        } else {
+          var widLines = wrap(measure, wid.text, '500 28px ' + SANS, iw, 5);
+          if (widLines.clipped) overflow = true;
+          if (paint) {
+            widLines.lines.forEach(function (ln, i) { text(ln, x, y + 28 + i * 36, '500 28px ' + SANS, '#d5e2f4'); });
+          }
+          y += widLines.lines.length * 36 + 8;
+        }
+        if (wid.cite) {
+          if (paint) text('Source: ' + wid.cite, x, y + 22, '600 24px ' + COND, INK3, 'left', 0.4);
+          y += 34;
+        }
+        return y + 8;
       }
+      if (wid) widH = layWid(ix, 0, false);
       var evH = 0;
       if (evItems.length || rec.evType) {
         evH = 56;
@@ -575,7 +676,7 @@
       if (vr) {
         // Same short title as the bill block (no trailing parenthetical) so the mini-card stays tight.
         vrTitle = wrap(measure, stripIdent(vr.title).replace(/\s*\([^)]*\)\s*$/, ''), '500 28px ' + SANS, iw - 56, 2);
-        vrH = 8 + 164 + vrTitle.lines.length * 36 + 8;
+        vrH = 8 + 148 + vrTitle.lines.length * 36 + 8;
       }
       var room = limit - y - 100 - evH - vrH - widH;
       var sizes = [46, 42, 38, 34, 30], chosen = null;
@@ -587,19 +688,16 @@
       }
       if (chosen.f.indexOf('30px') > 0) overflow = true;   // last-resort type: the canvas is as tall as it can be
       // 1b. What the bill does, from the official source stored on the stance — never invented here.
-      if (wid && wid.text) {
-        text('WHAT IT DOES', ix, y + 22, '700 22px ' + COND, META_K, 'left', 2.6);
-        y = lines(wid.text, ix, y + 22 + 36, '500 28px ' + SANS, '#d5e2f4', 36, iw, 5) - 36 + 44;
-        if (wid.cite) { text('Source: ' + wid.cite, ix, y, '600 24px ' + COND, INK3, 'left', 0.4); y += 36; }
-        y += 8;
-      }
+      // Timed parts (when the stance carries them) are drawn as separate rows
+      // on a shared year scale; otherwise the plain paragraph is used.
+      if (wid) y = layWid(ix, y, true);
       // 2. Their words.
       text('THEIR WORDS', ix, y + 22, '700 22px ' + COND, META_K, 'left', 2.6);
       y = lines(rec.text || '', ix, y + 22 + chosen.lh + 4, chosen.f, '#e8eefc', chosen.lh, iw, chosen.maxL) - chosen.lh + 30;
       // 3. The evidence behind it, with its type label and where it came from.
       if (evItems.length || rec.evType) {
         ops.push({ op: 'rect', x: ix, y: y, w: iw, h: 1.5, fill: 'rgba(255,255,255,0.08)' });
-        y += 36;
+        y += 24;
         text('EVIDENCE', ix, y + 4, '700 22px ' + COND, META_K, 'left', 2.6);
         if (rec.evType) {
           var tl = EV_LABEL[rec.evType], tf = '700 22px ' + COND, tw = measure(tl, tf) + 2 * tl.length + 32;
@@ -615,7 +713,7 @@
       }
       // 4. The vote that backs it, when the stance data links one: neutral, no green or red.
       if (vr) {
-        var vy = y + 4, ty = vy + 128;
+        var vy = y + 4, ty = vy + 116;
         var qy = ty + vrTitle.lines.length * 36 + 10;
         var vh = Math.max(vrH - 8, qy + 20 - vy);
         ops.push({ op: 'pill', x: ix, y: vy, w: iw, h: vh, fill: 'rgba(255,255,255,0.04)', line: 'rgba(255,255,255,0.10)', lw: 2, r: 18 });
@@ -759,6 +857,13 @@
         roundRect(ctx, o.x, o.y, o.w, o.h, o.r != null ? o.r : o.h / 2);
         ctx.fillStyle = o.fill; ctx.fill();
         if (o.line) { ctx.strokeStyle = o.line; ctx.lineWidth = o.lw || 2; ctx.stroke(); }
+      } else if (o.op === 'arrow') {
+        ctx.beginPath();
+        ctx.moveTo(o.x, o.y - o.h / 2);
+        ctx.lineTo(o.x + o.w, o.y);
+        ctx.lineTo(o.x, o.y + o.h / 2);
+        ctx.closePath();
+        ctx.fillStyle = o.fill; ctx.fill();
       } else if (o.op === 'dot') {
         ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fillStyle = o.fill; ctx.fill();
       } else if (o.op === 'card') {
