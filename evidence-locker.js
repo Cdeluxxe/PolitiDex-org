@@ -2571,6 +2571,39 @@
       var tb = document.querySelector('#evidence-locker .el-toolbar');
       if (tb && tb.scrollIntoView) tb.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    // DRILL-DOWN (UI only): once a category is picked, offer the narrower topic keys
+    // inside it, each with its item count and its issue-family colours. Picking one
+    // sets the same Issue filter the dropdown sets; "All in category" clears it.
+    // Counts are read from the already-loaded items; no data or filter logic changes.
+    function _renderTopics() {
+      var box = document.getElementById('el-topics');
+      if (!box) return;
+      if (!_items || !_state.category) { box.hidden = true; box.innerHTML = ''; return; }
+      var counts = {}, labels = {}, total = 0;
+      _items.forEach(function (it) {
+        if (it.category !== _state.category) return;
+        total++;
+        var k = it.issueKey || '';
+        counts[k] = (counts[k] || 0) + 1;
+        labels[k] = it.issueLabel || 'General';
+      });
+      var keys = Object.keys(counts).filter(function (k) { return k; })
+        .sort(function (a, b) { return (counts[b] - counts[a]) || labels[a].localeCompare(labels[b]); });
+      if (!keys.length) { box.hidden = true; box.innerHTML = ''; return; }
+      var catLabel = _state.category;
+      try {
+        (window._pdxEvidenceCategories ? window._pdxEvidenceCategories() : []).forEach(function (c) { if (c.key === _state.category) catLabel = c.label; });
+      } catch (e) {}
+      var C = window.PDXIssueColors;
+      box.innerHTML = '<p class="el-topics-h">Narrow ' + _esc(catLabel) + ' by topic</p><div class="el-topics-row">' +
+        '<button type="button" class="el-topic el-topic--all' + (!_state.issue ? ' is-active' : '') + '" data-topic="">All in category <span class="el-topic-n">' + total + '</span></button>' +
+        keys.map(function (k) {
+          var sk = ''; try { if (C && C.skin) sk = C.skin(k).attr || ''; } catch (e2) {}
+          return '<button type="button" class="el-topic' + (_state.issue === k ? ' is-active' : '') + '"' + sk +
+            ' data-topic="' + _esc(k) + '">' + _esc(labels[k]) + ' <span class="el-topic-n">' + counts[k] + '</span></button>';
+        }).join('') + '</div>';
+      box.hidden = false;
+    }
     // Keep the showcase visibility + active category chip in step with filters.
     function _syncDiscovery() {
       var qc = document.getElementById('el-quickcats');
@@ -2581,6 +2614,7 @@
       if (row) row.querySelectorAll('.el-qc').forEach(function (btn) {
         btn.classList.toggle('is-active', btn.getAttribute('data-cat') === _state.category);
       });
+      _renderTopics();
     }
 
     // ── Detail modal ───────────────────────────────────────────────────────
@@ -3207,12 +3241,25 @@
         if (!btn) return;
         var k = btn.getAttribute('data-cat') || '';
         _state.category = (_state.category === k) ? '' : k;
+        _state.issue = '';
+        if (iss) iss.value = '';
         if (cat) cat.value = _state.category;
         _render();
         if (_state.category) {
           var tb = document.querySelector('#evidence-locker .el-toolbar');
           if (tb && tb.scrollIntoView) tb.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
+      });
+      var topicBox = document.getElementById('el-topics');
+      if (topicBox) topicBox.addEventListener('click', function (e) {
+        var tb = e.target.closest('.el-topic');
+        if (!tb) return;
+        _state.issue = tb.getAttribute('data-topic') || '';
+        _state.compare = null;
+        if (iss) iss.value = _state.issue;
+        _render();
+        var tl = document.querySelector('#evidence-locker .el-toolbar');
+        if (tl && tl.scrollIntoView) tl.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
       if (reset) reset.addEventListener('click', function () {
         _state = { search: '', category: '', issue: '', pol: '', bill: '', type: '', mandate: '', sort: 'date_desc', compare: null, relevant: false };
