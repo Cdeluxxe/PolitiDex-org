@@ -12959,6 +12959,17 @@
 //   no score, mapping, locker or promotion change. v648 is issue-page fixes
 //   (now on main); if another branch lands first, take the next free number.
 //   MIGRATION COST: none.
+// v650 - BILL SEARCH OPENS THE BILL FILE, AND A TOPIC CHIP LEAVES THE PANEL
+//   UNDER THE ISSUE PAGE. The precached /all-seeing-eye.js, /bill-detail.js and
+//   /issue-page.js: a search hit for a bill that has its own /b/ page now goes
+//   to that document (the framed header and the compact history) instead of
+//   opening the in-page panel over the homepage at the same address. A topic
+//   chip on the panel leaves the panel open under the issue overlay, so closing
+//   the issue page returns to the bill; closing the issue overlay never puts
+//   focus back in the search box. Display only: no score, mapping, locker or
+//   promotion change. v649 is the three-milestone history (now on main); if
+//   another branch lands first, take the next free number.
+//   MIGRATION COST: none.
 // v652 - ISSUE PAGE HIERARCHY. The precached /issue-file.css (and the
 //   /issue-file.js that paints the chrome) makes the topic name the headline
 //   of /i/<key>, puts the one-line definition then the position statement
@@ -12969,7 +12980,18 @@
 //   v650 and v651 are reserved for in-flight bill-page branches; if another
 //   branch lands first, take the next free number.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v652';
+// v653 - LIBRARY LEGISLATION LIST. bills.js loads /bills-index.js itself when
+//   pdx-lazy-data.js is not on the page (the library document omits that
+//   loader on purpose), so a failed or late /api/voting-record/measures
+//   fetch no longer leaves the Legislation tab with 0 counts and "No
+//   legislation matches those filters". The live list is now paged through
+//   to the full catalog so chip counts are of every measure, not the first
+//   100. The Enacted chip no longer carries a permanent checkmark that made
+//   it look selected next to All. Display only: no score, mapping, locker or
+//   promotion change. v651 and v652 are reserved for in-flight bill/issue
+//   branches; if another branch lands first, take the next free number.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v653';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
