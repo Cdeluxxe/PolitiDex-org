@@ -18,7 +18,7 @@
 //   5. RENDER: drawer rows say "<State> Legislature floor vote" and "not scored";
 //      topic chips use the shared family-colour skin.
 //   node scripts/test-state-vote-topics.mjs   (no database, no network)
-import { readFileSync, mkdtempSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -104,6 +104,57 @@ section("3. read path");
   R.setTopicsForTest(null);
 }
 
+section("3b. Wyoming official feed: topics, ?issue=, long titles");
+{
+  const dir = mkdtempSync(join(tmpdir(), "svw-"));
+  const ent = join(dir, "entry.ts"), out = join(dir, "w.mjs");
+  writeFileSync(ent, `export * from ${JSON.stringify(join(ROOT, "netlify/lib/wy-legislature-votes.ts"))};\nexport { setTopicsForTest, topicBillKey } from ${JSON.stringify(join(ROOT, "netlify/lib/state-votes-read.ts"))};\n`);
+  await esbuild.build({ entryPoints: [ent], bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "silent" });
+  const W = await import(pathToFileURL(out).href);
+  rmSync(dir, { recursive: true, force: true });
+  W.setTopicsForTest({ "wy-2026-hb116": ["water"], "wy-2025-sf110": ["water", "enviro_energy"], "wy-2026-hb2": ["permitting_reform"] });
+  const LONG = "AN ACT relating to water; specifying that destruction of water is not beneficial use; providing for the rejection of specified applications; and providing for an effective date.";
+  const data = {
+    bills: { "2026/HB0116": "Destruction of water is not beneficial use.", "2025/SF0110": "Water bill.", "2026/HB0002": "Fast Track Permits Act.", "2026/HB0003": "Something else." },
+    billTitles: { "2026/HB0116": LONG, "2026/HB0002": "AN ACT relating to permits; creating a fast track." },
+    rolls: [
+      { b: "2025/SF0110", v: 1, c: "H", d: "2025-02-25", m: "3rd Reading", r: "Passed", t: [58, 3, 1, 0, 0] },
+      { b: "2026/HB0116", v: 2, c: "H", d: "2026-02-11", m: "3rd Reading", r: "Failed", t: [39, 20, 2, 0, 0] },
+      { b: "2026/HB0002", v: 3, c: "H", d: "2026-02-12", m: "3rd Reading", r: "Passed", t: [50, 10, 2, 0, 0] },
+      { b: "2026/HB0003", v: 4, c: "H", d: "2026-02-13", m: "3rd Reading", r: "Passed", t: [50, 10, 2, 0, 0] },
+      { b: "2026/HB0116", v: 5, c: "S", d: "2026-02-14", m: "3rd Reading", r: "Failed", t: [9, 20, 2, 0, 0] },
+    ],
+    votes: { h_wy: { c: "H", s: "YNYY" } },
+  };
+  const all = W.wyStateVotesPageFrom(data, "h_wy", { page: 1, pageSize: 2 });
+  eq(all.items.map((i) => i.billKey), ["wy-2026-hb3", "wy-2026-hb2"], "rows carry billKey from topicBillKey(roll.b), newest first");
+  eq(Object.entries(all.topics).sort(), [["enviro_energy", 1], ["permitting_reform", 1], ["water", 2]], "topic counts are taken over the whole list, not the page");
+  ok(all.total === 4 && all.hasMore === true && all.issue === null, "unfiltered: total, hasMore, issue null");
+  const w = W.wyStateVotesPageFrom(data, "h_wy", { page: 1, pageSize: 1, issue: "water" });
+  eq([w.total, w.hasMore, w.issue, w.items.map((i) => i.billKey)], [2, true, "water", ["wy-2026-hb116"]], "?issue= filters before paging; total and hasMore follow the filtered list");
+  eq(W.wyStateVotesPageFrom(data, "h_wy", { page: 2, pageSize: 1, issue: "water" }).items.map((i) => i.billKey), ["wy-2025-sf110"], "page 2 of a topic is that topic's next vote");
+  eq(W.wyStateVotesPageFrom(data, "h_wy", { page: 1, pageSize: 5, issue: "water" }).topics, all.topics, "chip counts do not change when a topic is open");
+  eq(W.wyStateVotesPageFrom(data, "h_wy", { page: 1, pageSize: 5, issue: "<bad>" }).total, 4, "a malformed issue key is ignored");
+  eq(W.wyStateVotesPageFrom(data, "h_wy", { page: 1, pageSize: 5, issue: "veterans" }).items, [], "a topic with no votes lists none");
+  const full = W.wyStateVotesPageFrom(data, "h_wy", { page: 1, pageSize: 10 });
+  const by = Object.fromEntries(full.items.map((i) => [i.billKey, i]));
+  eq(by["wy-2026-hb116"].longTitle, LONG, "longTitle is the Legislature's official text, unchanged");
+  ok(by["wy-2025-sf110"].longTitle === null && by["wy-2026-hb116"].subjects.length === 0, "a bill with no official long title carries null");
+  eq(by["wy-2026-hb116"].topics, ["water"], "rows carry their topics");
+  // The generator's Wyoming key is the same canonical key as topicBillKey.
+  const wy = JSON.parse(read("db/wy-legislature-votes.json"));
+  const gk = (b) => { const m = /^(\d{4})\/([A-Za-z]+)0*(\d+)([A-Za-z]*)$/.exec(b); return m ? `wy-${m[1]}-${m[2].toLowerCase()}${m[3]}${m[4].toLowerCase()}` : null; };
+  ok(Object.keys(wy.bills).every((b) => gk(b) === W.topicBillKey(b)), "the generator's Wyoming bill keys equal topicBillKey for every bill on file");
+  const titles = wy.billTitles || {};
+  const tk = Object.keys(titles);
+  ok(tk.length > 0 && tk.every((b) => b in wy.bills), `official long titles are on file for ${tk.length} of ${Object.keys(wy.bills).length} bills, all for bills with votes`);
+  ok(tk.every((b) => /^(AN ACT|A (JOINT |CONCURRENT )?RESOLUTION)\b/i.test(titles[b])), "each long title is the Legislature's own 'AN ACT …' or 'A JOINT RESOLUTION …' text");
+  const tf = JSON.parse(read("db/state-bill-topics.json")).bills;
+  const w25 = Object.keys(tf).filter((k) => k.startsWith("wy-2025-")).length, w26 = Object.keys(tf).filter((k) => k.startsWith("wy-2026-")).length;
+  ok(w25 > 0 && w26 > 0, `Wyoming 2025 (${w25}) and 2026 (${w26}) bills from the official feed are tagged`);
+  ok(Object.keys(tf).filter((k) => k.startsWith("wy-")).every((k) => Object.keys(wy.bills).some((b) => gk(b) === k) || /^wy-2026-/.test(k)), "every Wyoming tag is for a bill on file (2026 Open States-only keys aside)");
+}
+
 section("4. never a score, Locker item or conflict");
 {
   const FILES = ["cmp-data.js", "politician-stances-core.js", "politician-stances-ext.js", "state-senate-stances.js", "stance-helpers.js", "alignment-tool.js",
@@ -184,6 +235,11 @@ section("5. render");
     ok(!/not_a_key/.test(chips), "a key without a label prints no chip");
     ok(chips.indexOf('"water"') < chips.indexOf('"permitting_reform"'), "most votes first");
     eq(S.drawerHtml("harshman_wy", "<bad>"), "", "a malformed key asks nothing");
+    const LT = "AN ACT relating to water; specifying that destruction of water is not beneficial use; and <b>providing</b> for an effective date.";
+    const row = S.rowHtml({ ...it, longTitle: LT });
+    ok(/<details class="pdx-sv-ot"><summary>Official title<\/summary><p class="pdx-sv-ot-t">AN ACT relating to water; specifying/.test(row) && !/<details[^>]*\sopen/.test(row), "a row with a long title folds it under a collapsed 'Official title' line");
+    ok(row.includes("&lt;b&gt;providing&lt;/b&gt;") && !row.includes("<b>providing"), "the official title is escaped");
+    ok(!/pdx-sv-ot/.test(S.rowHtml(it)) && !/pdx-sv-ot/.test(S.rowHtml({ ...it, longTitle: it.title })), "no long title (or one identical to the short title) adds no line");
   }
 }
 

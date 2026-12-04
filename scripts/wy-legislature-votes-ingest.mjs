@@ -67,7 +67,9 @@ async function getJson(url) {
 
 // Only the fields this lane reads are cached; the bill payload also carries the
 // full bill, fiscal note and digest HTML, which are not needed here.
-const KEEP_BILL = ["bill", "year", "catchTitle", "billStatus", "specialSessionValue", "rollCalls"];
+// billTitle is the Legislature's official long title ("AN ACT relating to …"), kept
+// next to the short catchTitle so a vote can say what the bill actually does.
+const KEEP_BILL = ["bill", "year", "catchTitle", "billTitle", "billStatus", "specialSessionValue", "rollCalls"];
 
 async function fetchAll() {
   fs.mkdirSync(CACHE, { recursive: true });
@@ -95,7 +97,11 @@ async function fetchAll() {
     for (const num of nums) {
       n++;
       const f = path.join(CACHE, `bill-${year}-${num}.json`);
-      if (fs.existsSync(f)) continue;
+      // A cached bill from before billTitle was kept is read again (once, politely).
+      if (fs.existsSync(f)) {
+        let c = null; try { c = JSON.parse(fs.readFileSync(f, "utf8")); } catch { /* refetch */ }
+        if (c && (c.missing || Object.prototype.hasOwnProperty.call(c, "billTitle"))) continue;
+      }
       const b = await getJson(`${API}/BillInformation/${year}/${num}`);
       const keep = {};
       if (b) for (const k of KEEP_BILL) keep[k] = b[k] ?? null;
@@ -239,7 +245,7 @@ const COUNT = { yesVotes: "yesVotesCount", noVotes: "noVotesCount", excusedVotes
 
 function build() {
   const pools = profilePool();
-  const bills = {}, rolls = [], votes = {}, unmatched = new Map();
+  const bills = {}, billTitles = {}, rolls = [], votes = {}, unmatched = new Map();
   const stats = { years: YEARS, billsRead: 0, billsWithFloorVotes: 0, floorRollCalls: 0, rollCallsSkippedCountMismatch: 0,
     committeeRollCallsSkipped: 0, memberVotes: 0, memberVotesUnmatched: 0 };
   const matchedPids = new Set();
@@ -321,7 +327,11 @@ function build() {
           }
         }
       }
-      if (used) { stats.billsWithFloorVotes++; bills[bk] = b.catchTitle || null; }
+      if (used) {
+        stats.billsWithFloorVotes++; bills[bk] = b.catchTitle || null;
+        const long = String(b.billTitle || "").replace(/\s+/g, " ").trim();
+        if (long) billTitles[bk] = long;
+      }
     }
   }
   const allPids = [...pools.H, ...pools.S].map((x) => x.pid);
@@ -331,7 +341,7 @@ function build() {
     _generatedBy: "scripts/wy-legislature-votes-ingest.mjs build (from the Wyoming LSO public feed, lsoservice.wyoleg.gov)",
     _note: "DISPLAY ONLY. Wyoming Legislature floor roll calls for the profile's State legislature votes block " +
       "(netlify/lib/wy-legislature-votes.ts). Never read by scoring, Direction Match, the Evidence Locker, conflicts or alignment. " +
-      "rolls[i]: b bill (year/number), v the Legislature's vote id, c chamber H|S, d date, m motion, r result, " +
+      "billTitles[b]: the Legislature's official long title (billTitle, \"AN ACT relating to …\"), word for word. rolls[i]: b bill (year/number), v the Legislature's vote id, c chamber H|S, d date, m motion, r result, " +
       "t tally [yes,no,excused,absent,conflict]. votes[pid] = {c, s}: s[k] is the member's vote on the k-th roll " +
       "of chamber c (rolls filtered to c, in file order): Y yes, N no, E excused, A absent, C conflict, - not printed for them.",
     source: { name: "Wyoming Legislature roll call", feed: "https://lsoservice.wyoleg.gov/api/BillInformation/<year>/<bill>", billPage: "https://wyoleg.gov/Legislation/<year>/<bill>" },
@@ -340,6 +350,7 @@ function build() {
     unmatched: [...unmatched.values()].sort((a, b) => b.votes - a.votes || a.printed.localeCompare(b.printed)),
     profilesWithoutVotes: allPids.filter((p) => !matchedPids.has(p)).sort(),
     bills,
+    billTitles,
     rolls,
     votes: Object.fromEntries(Object.keys(votes).sort().map((p) => [p, packVotes(rolls, votes[p])])),
   };

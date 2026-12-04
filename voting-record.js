@@ -2312,6 +2312,13 @@
       '.pdx-sv-dr[data-ic="on"] .pdx-sv-dr-h{color:var(--pdx-ic-ink);}',
       '.pdx-sv-dr-h{font-size:.82rem;font-weight:800;color:#dbe6f5;margin:0 0 .15rem;}',
       '.pdx-sv-dr .pdx-sv-sub{margin:.1rem 0 .45rem;}',
+      '.pdx-sv-ot{margin:.3rem 0 0;}',
+      '.pdx-sv-ot>summary{list-style:none;display:inline-flex;align-items:center;gap:.3rem;min-height:1.75rem;font-size:.7rem;font-weight:700;color:#9fdbff;cursor:pointer;}',
+      '.pdx-sv-ot>summary::-webkit-details-marker{display:none;}',
+      '.pdx-sv-ot>summary::before{content:"\\25B8";font-size:.7rem;color:#8ea4c6;transition:transform .15s;}',
+      '.pdx-sv-ot[open]>summary::before{transform:rotate(90deg);}',
+      '.pdx-sv-ot>summary:focus-visible{outline:2px solid #f5c842;outline-offset:2px;border-radius:.25rem;}',
+      '.pdx-sv-ot-t{margin:.15rem 0 0;padding:.1rem 0 .1rem .6rem;border-left:2px solid rgba(159,180,212,.3);font-size:.74rem;line-height:1.45;color:#b8c9e2;overflow-wrap:anywhere;}',
       '.pdx-sv-kind{font-size:.62rem;font-weight:700;letter-spacing:.03em;color:#9fb4d4;border:1px dashed rgba(159,180,212,.4);border-radius:.25rem;padding:.08rem .35rem;white-space:nowrap;}'
     ].join('');
     var st = document.createElement('style');
@@ -2331,6 +2338,13 @@
   }
 
   /** One compact row. Exposed for tests as PDXStateVotes.rowHtml. */
+  /** The Legislature's own long title, word for word, folded under "Official title" (tap to read). Nothing when the source has none. */
+  function svLongTitleHtml(it) {
+    var lt = it && typeof it.longTitle === 'string' ? it.longTitle.trim() : '';
+    if (!lt || lt === String(it.title || '').trim()) return '';
+    return '<details class="pdx-sv-ot"><summary>Official title</summary><p class="pdx-sv-ot-t">' + esc(lt) + '</p></details>';
+  }
+
   function svRowHtml(it, opts) {
     var v = it.vote === 'yes' || it.vote === 'no' ? it.vote : 'other';
     var chip = '<span class="pdx-sv-chip is-' + v + '" title="' + escAttr('Their vote: ' + (it.voteWord || v)) + '">' +
@@ -2354,6 +2368,7 @@
         (it.date ? '<span class="pdx-sv-date">' + esc(svDate(it.date)) + '</span>' : '') +
       '</div>' +
       (it.title ? '<div class="pdx-sv-title">' + esc(it.title) + '</div>' : '') +
+      svLongTitleHtml(it) +
       '<div class="pdx-sv-meta">' + meta.join('<span aria-hidden="true">·</span>') + '</div>' +
     '</li>';
   }

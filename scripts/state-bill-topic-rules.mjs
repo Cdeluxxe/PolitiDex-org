@@ -21,7 +21,7 @@
 // EVERY KEY IS AN EXISTING ISSUE_MAP KEY WITH ONE PARENT AMONG THE THIRTEEN
 // CORE FAMILIES (CORE_NATIONAL_ISSUES in alignment-tool.js), so it takes that
 // family's colours. assertRulesValid() fails the generator on any other key.
-export const RULES_VERSION = "state-topic-rules-v2";
+export const RULES_VERSION = "state-topic-rules-v3";
 
 // 1. Never tag (checked first, over the title).
 export const NEVER = [
@@ -43,7 +43,7 @@ export const TITLE_RULES = [
   ["grid", "enviro_energy", /\b(energy|electric(al|ity)?|power) (transmission|grid|generation|utilit\w+|rates?|reliability)\b|\btransmission lines?\b|\bnuclear (energy|power|reactor|facilit\w*)\b|\bsmall modular reactors?\b|\bpublic utilit\w+ (commission|rates?)\b/i],
   ["clean-energy", "climate_action", /\b(solar|wind) (energy|power|farms?|facilit\w*|turbines?)\b|\brenewable (energy|portfolio)\b|\bcarbon (capture|sequestration|dioxide|emissions?|tax)\b|\bgreenhouse gas\b|\bclimate change\b|\belectric vehicles?\b/i],
   ["datacenter", "datacenter_growth", /\bdata cent(er|re)s?\b|\bartificial intelligence (infrastructure|facilit\w*)\b/i],
-  ["public-lands", "lands_keep_public", /\bpublic lands?\b|\bstate (trust )?lands?\b|\bfederal lands?\b|\bstate parks?\b|\bnational (forest|monument)s?\b/i],
+  ["public-lands", "lands_keep_public", /\bpublic lands?\b|\bstate (trust )?lands?\b|\bfederal lands?\b|\bstate parks?\b|\bnational (forest|monument)s?\b/i, /\boffice of state lands\b/i],
   ["property-rights", "property_rights", /\beminent domain\b|\bcondemnation\b|\bprivate property rights?\b|\bproperty owners?'? rights?\b|\btakings?\b(?= of private)|\bannexation\b/i],
   ["mines", "mine_cleanup", /\babandoned mines?\b|\bmine (reclamation|cleanup)\b|\bmining waste\b/i],
   ["disaster", "disaster_resilience", /\bwildfires?\b|\bdisaster (relief|recovery|preparedness|resilience)\b|\bflood (control|mitigation|insurance)\b|\bemergency management\b/i],

@@ -13,18 +13,24 @@
 // unchanged. For a Wyoming legislator on file here, this official source is what
 // the block shows; everyone else still reads the Open States path.
 //
-// WHAT IT NEVER DOES. No database, no Blobs, no issue mapping, no stance, no
-// score, no Direction Match, no Evidence Locker item, no conflict or alignment
-// input. Its output goes to the ?view=state-votes response and nowhere else.
+// TOPICS. Each row carries its bill's topic keys, read from the static
+// db/state-bill-topics.json (state-votes-read.ts topicsFor), and the page can be
+// narrowed with ?issue=<key>. A topic names what a bill is about, never a side.
+// Each row also carries the Legislature's official long title (longTitle).
+//
+// WHAT IT NEVER DOES. No database, no Blobs, no stance, no score, no Direction
+// Match, no Evidence Locker item, no conflict or alignment input. Its output goes
+// to the ?view=state-votes response and nowhere else.
 // Every row says it is a Wyoming Legislature roll call and links the official
 // bill page on wyoleg.gov. A vote the feed does not print stays missing.
 
 import wyData from "../../db/wy-legislature-votes.json" with { type: "json" };
-import { stateChamberLabel, DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE } from "./state-votes-read.js";
+import { stateChamberLabel, topicBillKey, topicsFor, ISSUE_PARAM, DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE } from "./state-votes-read.js";
 import type { StateVoteItem, StateVotesPage } from "./state-votes-read.js";
 
 export type WyRoll = { b: string; v: number; c: "H" | "S"; d: string; m: string | null; r: string | null; t: number[] };
-export type WyData = { bills: Record<string, string | null>; rolls: WyRoll[]; votes: Record<string, { c: "H" | "S"; s: string }> };
+/** bills: short catch title; billTitles: the official long title ("AN ACT relating to …"), both word for word from the feed. */
+export type WyData = { bills: Record<string, string | null>; billTitles?: Record<string, string>; rolls: WyRoll[]; votes: Record<string, { c: "H" | "S"; s: string }> };
 
 export const WY_SOURCE_NAME = "Wyoming Legislature roll call";
 export const WY_SOURCE = "Wyoming Legislature roll calls (wyoleg.gov)";
@@ -44,8 +50,16 @@ export const wyBillUrl = (bk: string) => {
   return `https://wyoleg.gov/Legislation/${encodeURIComponent(year)}/${encodeURIComponent(bill)}`;
 };
 
-/** One member's page of Wyoming floor roll calls, or null when none are on file for them. */
-export function wyStateVotesPageFrom(data: WyData, politicianId: string, opts: { page: number; pageSize: number }): StateVotesPage | null {
+/**
+ * One member's page of Wyoming floor roll calls, or null when none are on file for them.
+ *
+ * TOPICS (display only, same as the Open States read). Each row's bill is looked
+ * up in db/state-bill-topics.json by topicBillKey("2026/HB0116" → "wy-2026-hb116").
+ * Topic counts are taken over the member's WHOLE list, and the optional
+ * `issue` filter is applied to that list, both BEFORE it is paged, so a topic
+ * drawer pages through its own votes and the chips count every vote.
+ */
+export function wyStateVotesPageFrom(data: WyData, politicianId: string, opts: { page: number; pageSize: number; issue?: string | null }): StateVotesPage | null {
   const mine = data?.votes?.[politicianId];
   if (!mine || (mine.c !== "H" && mine.c !== "S") || typeof mine.s !== "string") return null;
   // s[k] is this member's vote on the k-th roll call of their chamber, in file order.
@@ -61,13 +75,19 @@ export function wyStateVotesPageFrom(data: WyData, politicianId: string, opts: {
     const ra = data.rolls[a.i], rb = data.rolls[b.i];
     return rb.d.localeCompare(ra.d) || (rb.v - ra.v) || (b.i - a.i);
   });
+  const topicCounts: Record<string, number> = {};
+  for (const { i } of cells) for (const t of topicsFor(topicBillKey(data.rolls[i].b))) topicCounts[t] = (topicCounts[t] || 0) + 1;
+  const issue = opts.issue && ISSUE_PARAM.test(opts.issue) ? opts.issue : null;
+  const kept = issue ? cells.filter(({ i }) => topicsFor(topicBillKey(data.rolls[i].b)).includes(issue)) : cells;
   const page = Math.max(1, opts.page | 0), pageSize = Math.max(1, Math.min(MAX_PAGE_SIZE, (opts.pageSize | 0) || DEFAULT_PAGE_SIZE));
   const start = (page - 1) * pageSize;
-  const items: StateVoteItem[] = cells.slice(start, start + pageSize).map(({ i, code }) => {
+  const items: StateVoteItem[] = kept.slice(start, start + pageSize).map(({ i, code }) => {
     const r = data.rolls[i];
     const b = wyBill(r.b);
     const t = Array.isArray(r.t) ? r.t : [];
     const result = r.r || null;
+    const billKey = topicBillKey(r.b);
+    const long = data.billTitles?.[r.b];
     return {
       key: `WY-${b.year}-${r.v}-${r.c}`,
       state: "WY",
@@ -76,6 +96,7 @@ export function wyStateVotesPageFrom(data: WyData, politicianId: string, opts: {
       chamberLabel: stateChamberLabel("WY", r.c === "S" ? "senate" : "house"),
       bill: b.label || null,
       title: data.bills[r.b] || null,
+      longTitle: typeof long === "string" && long.trim() ? long.trim() : null,
       motion: `${WY_SOURCE_NAME}${r.m ? " · " + r.m : ""}`,
       date: r.d,
       vote: code === "Y" ? "yes" : code === "N" ? "no" : "other",
@@ -85,22 +106,27 @@ export function wyStateVotesPageFrom(data: WyData, politicianId: string, opts: {
       tally: t.length >= 2 ? { yes: t[0] || 0, no: t[1] || 0, other: (t[2] || 0) + (t[3] || 0) + (t[4] || 0) } : null,
       sourceUrl: wyBillUrl(r.b),
       sourceName: WY_SOURCE_NAME,
+      billKey,
+      subjects: [],
+      topics: topicsFor(billKey),
     };
   });
   return {
     politicianId,
     kind: "state-legislature-votes",
-    total: cells.length,
+    total: kept.length,
     hiddenAsCurated: 0,
     capped: false,
     page,
     pageSize,
-    hasMore: start + pageSize < cells.length,
+    hasMore: start + pageSize < kept.length,
     states: [{ code: "WY", name: "Wyoming" }],
     source: WY_SOURCE,
+    issue,
+    topics: topicCounts,
     items,
   };
 }
 
-export const wyStateVotesPage = (politicianId: string, opts: { page: number; pageSize: number }) =>
+export const wyStateVotesPage = (politicianId: string, opts: { page: number; pageSize: number; issue?: string | null }) =>
   wyStateVotesPageFrom(wyData as unknown as WyData, politicianId, opts);

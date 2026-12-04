@@ -18,7 +18,7 @@
 //
 // TOPICS (display only). Each row carries the issue keys its BILL is filed under
 // in db/state-bill-topics.json — a static, generated, reviewed file (see
-// scripts/gen-state-bill-topics.mjs and netlify/lib/state-bill-topics.mjs: Open
+// scripts/gen-state-bill-topics.mjs and scripts/state-bill-topic-rules.mjs: Open
 // States subjects + bill-title rules, strong matches only; untagged is the
 // default). `topics` names the subject a vote was about, never a side, so the
 // issue drawer can list the vote under that topic as a state floor vote. The
@@ -26,17 +26,11 @@
 // key. Nothing here or downstream turns a topic into a score, a Locker item, a
 // conflict or an alignment.
 //
-// REBASE WITH #1393 (wy-legislature-votes.ts). That PR serves Wyoming rows from
-// the official LSO feed and returns this same page shape, but (as of its current
-// branch) it does not set billKey/topics, does not count topics, and does not
-// honour ?issue=. Its bill ids look like "2026/HB0116". After the two branches
-// meet, wyStateVotesPageFrom MUST, before it pages: set each row's billKey with
-// topicBillKey(roll.b) ("2026/HB0116" → "wy-2026-hb116"), set topics from
-// topicsFor(billKey), count topics over the full list, and if opts.issue is set
-// filter to that key, then slice. pageParams already returns `issue`, and
-// getMemberStateVotes already passes pageParams(url) into the WY reader, so the
-// filter starts working as soon as the WY reader reads opts.issue. Do not edit
-// the #1393 branch from here; this is the hook that branch should call.
+// WYOMING OFFICIAL FEED (#1393). The Wyoming roll-call reader returns this same page
+// shape. Its rows set billKey with topicBillKey(roll.b) ("2026/HB0116" →
+// "wy-2026-hb116"), take topics from topicsFor, count topics over the member's
+// whole list and apply ?issue= before paging, so its topic drawers and chips work
+// exactly like the Open States rows.
 //
 // WHERE EACH FIELD COMES FROM. Everything but two fields is a pdx_vote_actions
 // column: bill identifier (measure_number), motion (question), date
@@ -96,6 +90,8 @@ export type StateVoteItem = {
   billKey: string;
   subjects: string[];
   topics: string[];
+  /** The legislature's own long title ("AN ACT relating to …"), word for word; absent when the source has none. */
+  longTitle?: string | null;
 };
 export type StateVotesPage = {
   politicianId: string;
@@ -148,10 +144,9 @@ export function setTopicsForTest(t: Record<string, string[]> | null) { TOPICS = 
  * "wy-2026-hb116" so a topic filed under one still hits the other. Federal
  * "us-…" keys are empty and never tagged.
  *
- * When #1393 (wy-legislature-votes.ts) lands, each Wyoming row MUST set
- * `billKey: topicBillKey(roll.b)` and run the ?issue= filter + topic counts
- * over the full list BEFORE paging — see the rebase note at the top of this
- * file. This helper only looks keys up; it does not change scores.
+ * The Wyoming roll-call reader sets each row's billKey with this, so its rows
+ * and the Open States rows share one topic table. It only looks keys up; it
+ * does not change scores.
  */
 export function topicBillKey(billKey: unknown): string {
   const raw = str(billKey).toLowerCase().replace(/\s+/g, "");
