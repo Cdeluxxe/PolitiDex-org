@@ -31,7 +31,7 @@ const vote = R.normalize("vote", {
   source: { url: "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00269.htm", label: "U.S. Senate (LIS roll-call vote)" },
   issues: [{ issueKey: "iran_hostilities" }] }, "barrasso");
 const pv = R.plan(vote, measure), tv = pv.texts.join("\n");
-ok(/John Barrasso/.test(tv) && /U\.S\. Senator/.test(tv), "vote image names the person and office");
+ok(/John Barrasso/i.test(tv) && /U\.S\. Senat/i.test(tv), "vote image names the person and office");
 ok(/H\.Con\.Res\. 93/.test(tv) && /War Powers Resolution/.test(tv), "vote image prints the bill number and title");
 ok(/VOTED NAY/.test(tv), "vote image prints the vote cast");
 ok(/roll call 269/.test(tv) && /119th Congress, 2nd session/.test(tv) && /senate\.gov/.test(tv), "vote image prints the roll call citation in text");
@@ -46,7 +46,7 @@ const sv = R.normalize("state_vote", { stateName: "Wyoming", chamberLabel: "Wyom
   motion: "H 3rd Reading:Failed 30-31-1-0-0", date: "2026-03-05", voteWord: "No", vote: "no", resultLabel: "Failed", tally: { yes: 30, no: 31, other: 1 },
   sourceUrl: "https://lso.wyoleg.gov/Legislation/2026/SF0110" }, "harshman_wy");
 const ts = R.plan(sv, measure).texts.join("\n");
-ok(/Steve Harshman/.test(ts) && /SF 110/.test(ts) && /VOTED NO/.test(ts) && /Mar 5, 2026/.test(ts), "state vote image: person, bill, vote, date");
+ok(/Steve Harshman/i.test(ts) && /SF 110/.test(ts) && /VOTED NO/.test(ts) && /Mar 5, 2026/.test(ts), "state vote image: person, bill, vote, date");
 ok(/Wyoming Legislature floor vote/.test(ts) && /wyoleg\.gov/.test(ts) && /Open States/.test(ts), "state vote image cites the legislature and source in text");
 ok(/Failed 30–31/.test(ts) && /not a vote in Congress/.test(ts), "state vote image prints the result and says it is a state vote");
 
@@ -64,6 +64,16 @@ ok(news.texts.includes("QUOTED IN NEWS"), "quoted-in-news label is drawn");
 const long = R.plan(R.normalize("stance", { text: "word ".repeat(600), source: { label: "S", url: "https://a.com" } }, "barrasso"), measure);
 ok(long.ops.filter((o) => o.op === "text").every((o) => o.y < 1350), "long text stays on the canvas");
 ok(/…$/.test(long.texts.find((t) => /word/.test(t) && /…$/.test(t)) || ""), "overlong text is clipped with an ellipsis");
+
+// restyle: real logo asset, no repeated result in the Question, topic chip
+ok(pv.ops.some((o) => o.op === "logo"), "image carries the real logo asset (not a text stand-in)");
+ok(/assets\/politidex-wordmark\.png/.test(read("share-record-image.js")), "logo is the site's own wordmark file");
+ok(!/Failed 30-31|:Failed/.test(R.normalize("state_vote", { motion: "H 3rd Reading:Failed 30-31-1-0-0", date: "2026-03-05", resultLabel: "Failed", tally: { yes: 30, no: 31, other: 1 } }, "harshman_wy").question), "state vote Question does not repeat the result");
+ok(R.normalize("state_vote", { motion: "H 3rd Reading:Failed 30-31-1-0-0" }, "x").question === "H 3rd Reading", "state vote Question keeps only the motion");
+ok(pv.texts.some((t) => /HOSTILITIES|IRAN/i.test(t)) === (vote.topics.length > 0), "vote topic chip is drawn when the vote has a topic tag");
+ok(vote.topics.length === 1 && vote.topics[0].key === "iran_hostilities", "vote topic tag is read from the record's issue mapping");
+ok(R.plan(st, measure).texts.some((t) => /WHIPPING H\.R\.1/.test(t)), "stance topic chip is drawn");
+ok(/PDXIssueColors/.test(read("share-record-image.js")) && !/#4ade80|#f87171/i.test(read("share-record-image.js")), "topic chips read PDXIssueColors; no green/red vote colours in the renderer");
 
 // button + lazy loading
 const links = read("share-links.js");

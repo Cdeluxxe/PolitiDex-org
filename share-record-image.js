@@ -34,13 +34,30 @@
   'use strict';
   if (typeof window === 'undefined' || window.PDXShareRecordImage) return;
 
-  var W = 1080, H = 1350, PAD = 72;
+  var W = 1080, H = 1350, PAD = 64;
   var SITE = 'politidex.fyi';
-  var BG_TOP = '#0b1424', BG_BOT = '#101f3a';
-  var INK = '#f1f5fb', INK2 = '#c3d4ec', INK3 = '#8ea4c6';
-  var GOLD = '#f5c842';
+  // Every value below is the site's own, read from its CSS (see the PR notes):
+  //   page ground #0a0f1e ............ app.css body
+  //   portrait frame / hero ........... app.css .profile-hero-photo (gradient 30,53,96 → 10,15,30, 1px white .12, radius .9rem)
+  //   eyebrow #7596c0, office #b9cae3 . app.css .profile-eyebrow / .profile-office
+  //   card fill / border .............. spotlight-overlay.css .pdxis-ev-card (white .035 / .08)
+  //   neutral tag / pill .............. voting-record.js .vr-pos-neutral, .vr-tag; app.css .stance-ev-type
+  //   stance pill colours ............. spotlight-overlay.css .pdxis-stance-supported / -opposed / -mixed
+  //   topic chips ..................... issue-colors.js (PDXIssueColors: color / soft / ink per core family)
+  //   fonts ........................... Bebas Neue (name, bill), Barlow Condensed (labels), Barlow (body)
+  //   brand red #E20B13 + gold #f5c842  assets/politidex-wordmark.png, app.css gold accents
+  var BG = '#0a0f1e';
+  var INK = '#ffffff', INK2 = '#cbd9ec', INK3 = '#8ea4c6', EYEBROW = '#7596c0', OFFICE = '#b9cae3', META_K = '#7d90ae';
+  var GOLD = '#f5c842', BRAND_RED = '#E20B13';
   var SLATE = '#94a3b8';
-  var PANEL = 'rgba(255,255,255,0.05)', PANEL_LINE = 'rgba(159,180,212,0.22)';
+  var CARD = 'rgba(255,255,255,0.035)', CARD_LINE = 'rgba(255,255,255,0.08)';
+  var NEUTRAL_BG = 'rgba(159,180,212,0.14)', NEUTRAL_LINE = 'rgba(159,180,212,0.30)', NEUTRAL_INK = '#dbe6f5';
+  var STANCE_PILL = {
+    SUPPORTS: { c: '#4fd6b3', bg: 'rgba(45,212,164,0.13)', line: 'rgba(45,212,164,0.42)' },
+    OPPOSES:  { c: '#ff9d84', bg: 'rgba(248,113,90,0.13)', line: 'rgba(248,113,90,0.42)' },
+    MIXED:    { c: '#f3cb5c', bg: 'rgba(245,193,66,0.13)', line: 'rgba(245,193,66,0.42)' }
+  };
+  var DISPLAY = '"Bebas Neue", "Barlow Condensed", "Arial Narrow", sans-serif';
   var COND = '"Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif';
   var SANS = 'Barlow, Inter, "Helvetica Neue", Arial, sans-serif';
   var EV_LABEL = { vote: 'VOTE', own_words: 'OWN WORDS', quoted_in_news: 'QUOTED IN NEWS' };
@@ -87,15 +104,16 @@
     try { p = (window.PROFILES && window.PROFILES[pid]) || (window.CMP_DATA && window.CMP_DATA[pid]) || null; } catch (e) {}
     return p || {};
   }
+  var PARTY = { R: 'Republican', D: 'Democratic', I: 'Independent', L: 'Libertarian', G: 'Green' };
   function personFor(rec) {
     var p = profileOf(rec.pid);
     var name = clean(rec.name || p.name || p.fullName || p.displayName || '');
     var office = clean(rec.office || p.office || p.title || '');
-    var bits = [];
-    if (p.party && /^[A-Z]$/.test(String(p.party))) bits.push(p.party);
-    if (p.state && office.indexOf(String(p.state)) < 0) bits.push(String(p.state));
-    var sub = office + (bits.length ? (office ? ' · ' : '') + bits.join('-') : '');
-    return { name: name || 'Unknown official', office: sub };
+    var place = [];
+    if (p.state && office.indexOf(String(p.state)) < 0) place.push(clean(p.state));
+    if (p.district && office.indexOf(String(p.district)) < 0) place.push(clean(p.district));
+    var party = p.party ? (PARTY[String(p.party)] || (String(p.party).length > 1 ? clean(p.party) : '')) : '';
+    return { name: name || 'Unknown official', office: office, place: place.join(' · '), party: party };
   }
 
   // ── what: one record, normalized from whichever surface it came from ───────
@@ -125,6 +143,8 @@
       vote: VR_WORD[pos] || clean(pos).toUpperCase() || 'VOTE',
       question: clean(it.action), result: clean(it.result), date: date,
       issueKey: issueKey,
+      topics: issueKey ? [{ key: issueKey, label: issueLabelOf(issueKey) }] : [],
+      tags: ['Recorded vote'].concat(chamber ? [chamber] : []),
       note: it.isProcedural ? 'Procedural vote — check the question to see what a Yea did.' : '',
       citation: cite.join(' · '), sourceUrl: str(src.url)
     };
@@ -144,12 +164,19 @@
     cite.push(host || 'openstates.org');
     cite.push('via Open States');
     var w = str(it.voteWord || it.vote).trim();
+    // The motion text carries the outcome and the tally after a colon ("H 3rd Reading:Failed
+    // 30-31-1-0-0"); both are printed on the Result line, so the Question keeps only the motion.
+    var motion = clean(it.motion).replace(/\s*:\s*(passed|failed|adopted|rejected|pass|fail|do pass|do not pass|concur|not concur)\b.*$/i, '')
+      .replace(/\s*:?\s*\d+(?:-\d+){2,}\s*$/, '').trim();
+    var tk = str(it.issueKey);
     return {
       kind: 'state_vote', pid: str(pid || it.pid), evType: 'vote',
       eyebrow: 'State legislature vote' + (it.chamberLabel ? ' · ' + clean(it.chamberLabel) : ''),
       ident: clean(it.bill), title: clean(it.title),
       vote: w ? w.toUpperCase() : 'VOTE',
-      question: clean(it.motion), result: res, date: date, issueKey: '',
+      question: motion, result: res, date: date, issueKey: tk,
+      topics: tk ? [{ key: tk, label: issueLabelOf(tk) }] : [],
+      tags: ['State legislature vote'].concat(it.chamberLabel ? [clean(it.chamberLabel)] : []),
       note: 'A state vote, not a vote in Congress.',
       citation: cite.join(' · '), sourceUrl: str(it.sourceUrl)
     };
@@ -177,6 +204,8 @@
     return {
       kind: 'stance', pid: str(pid || s.pid), evType: t,
       eyebrow: 'Stated position' + (clean(s.topic) ? ' · ' + clean(s.topic) : ''),
+      topics: (clean(s.topic) || s.issueKey) ? [{ key: str(s.issueKey), label: clean(s.topic) || issueLabelOf(s.issueKey) }] : [],
+      tags: ['Stated position'],
       stance: STANCE_WORD[str(s.issueStance || s.pos).toLowerCase()] || '',
       text: clean(s.text), evidence: clean(s.evidence), date: date,
       issueKey: str(s.issueKey),
@@ -193,15 +222,24 @@
     return null;
   }
 
+  function issueLabelOf(key) {
+    try {
+      var m = window.ISSUE_MAP && window.ISSUE_MAP[key];
+      if (m && m.label) return clean(m.label).replace(/[\u200d\ufe0f\u2600-\u27bf]|[\ud83c-\ud83e][\udc00-\udfff]/g, '').replace(/\s+/g, ' ').trim();
+    } catch (e) {}
+    return str(key).replace(/_/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+  }
+  // The family colour token for a topic key, straight from PDXIssueColors (the table every
+  // chip on the site reads). An unmapped key gets the same neutral slate the site paints.
   function familyColor(issueKey) {
     try {
       var C = window.PDXIssueColors;
       if (issueKey && C && typeof C.getIssueColor === 'function') {
         var t = C.getIssueColor(issueKey);
-        if (t && t.mapped && t.color) return { color: t.color, label: t.label || '' };
+        if (t && t.mapped && t.color) return { color: t.color, soft: t.soft, ink: t.ink, label: t.label || '', mapped: true };
       }
     } catch (e) {}
-    return { color: SLATE, label: '' };
+    return { color: SLATE, soft: 'rgba(148,163,184,0.12)', ink: '#cbd5e1', label: '', mapped: false };
   }
 
   // ── text layout (pure given a measure function, so the test can run it) ────
@@ -236,112 +274,143 @@
 
   // Builds the full draw list for one record. Every string on the image comes
   // through here, which is what lets the test read the image's words without a
-  // browser. Returns { ops, texts, family }.
-  function plan(rec, measure, opts) {
-    opts = opts || {};
+  // browser. Returns { ops, texts, family, person }.
+  function plan(rec, measure) {
     var who = personFor(rec);
     var fam = familyColor(rec.issueKey);
     var ops = [], texts = [];
-    var innerW = W - PAD * 2;
-    function text(t, x, y, font, color, align) {
+    function mls(ls) { return function (t, f) { return measure(t, f) + (ls || 0) * String(t).length; }; }
+    function text(t, x, y, font, color, align, ls) {
       if (!t) return;
-      ops.push({ op: 'text', t: t, x: x, y: y, font: font, color: color, align: align || 'left' });
+      ops.push({ op: 'text', t: t, x: x, y: y, font: font, color: color, align: align || 'left', ls: ls || 0 });
       texts.push(t);
     }
-    function lines(t, x, y, font, color, lh, maxW, maxLines) {
-      var r = wrap(measure, t, font, maxW, maxLines);
-      r.lines.forEach(function (ln, i) { text(ln, x, y + i * lh, font, color); });
+    function lines(t, x, y, font, color, lh, maxW, maxLines, ls) {
+      var r = wrap(mls(ls), t, font, maxW, maxLines);
+      r.lines.forEach(function (ln, i) { text(ln, x, y + i * lh, font, color, 'left', ls); });
       return y + r.lines.length * lh;
     }
+    // A flow of pills (tags and topic chips) that wraps inside maxW. Returns the next y.
+    function chips(list, x, y, maxW) {
+      var cx = x, cy = y, H1 = 52, gap = 14;
+      list.forEach(function (c) {
+        var f = '700 26px ' + COND, ls = 1.4, label = String(c.label).toUpperCase();
+        var w = measure(label, f) + ls * label.length + 44 + (c.dot ? 26 : 0);
+        w = Math.min(w, maxW);
+        if (cx > x && cx + w > x + maxW) { cx = x; cy += H1 + gap; }
+        ops.push({ op: 'pill', x: cx, y: cy, w: w, h: H1, fill: c.bg, line: c.line, lw: c.lw || 2 });
+        if (c.dot) ops.push({ op: 'dot', x: cx + 26, y: cy + H1 / 2, r: 7, fill: c.color });
+        text(label, cx + 22 + (c.dot ? 26 : 0), cy + 35, f, c.ink, 'left', ls);
+        cx += w + gap;
+      });
+      return cy + H1;
+    }
+    var NEUTRAL = { bg: 'rgba(159,180,212,0.10)', line: 'rgba(159,180,212,0.22)', ink: '#8aa0c4', lw: 2 };
 
-    // Header: brand + evidence-type label.
-    text('POLITIDEX', PAD, 112, '700 46px ' + COND, GOLD);
+    // ground: the site's page colour with the profile-hero wash at the top
+    ops.push({ op: 'ground' });
+
+    // Brand row: the PDX mark the site puts in every letterhead's corner, the wordmark, the evidence label.
+    // The real logo asset (assets/politidex-wordmark.png, 720x393: scales + PoliDex + tagline).
+    ops.push({ op: 'logo', x: PAD - 8, y: 26, h: 128 });
+    texts.push('POLITIDEX');   // the wordmark reads PoliDex; kept so the image's words can be checked
     var ev = rec.evType ? EV_LABEL[rec.evType] : '';
     if (ev) {
-      var evFont = '700 30px ' + COND;
-      var evW = measure(ev, evFont) + 44;
-      ops.push({ op: 'pill', x: W - PAD - evW, y: 72, w: evW, h: 54, fill: 'rgba(159,180,212,0.12)', line: 'rgba(159,180,212,0.35)' });
-      text(ev, W - PAD - evW / 2, 110, evFont, INK2, 'center');
+      var evFont = '700 26px ' + COND, evLs = 2.2;
+      var evW = measure(ev, evFont) + evLs * ev.length + 44;
+      ops.push({ op: 'pill', x: W - PAD - evW, y: 64, w: evW, h: 52, fill: NEUTRAL.bg, line: NEUTRAL.line, lw: 2 });
+      text(ev, W - PAD - evW + 22, 99, evFont, NEUTRAL.ink, 'left', evLs);
     }
 
-    // Person.
-    var AV = 150, avX = PAD, avY = 150;
-    ops.push({ op: 'avatar', x: avX, y: avY, size: AV, initials: initialsOf(who.name), ring: fam.color });
-    var nx = avX + AV + 36, nw = W - PAD - nx;
-    var ny = lines(who.name, nx, avY + 62, '700 64px ' + COND, INK, 66, nw, 2);
-    lines(who.office, nx, ny + 4, '500 32px ' + SANS, INK3, 40, nw, 2);
+    // Hero: portrait frame + eyebrow (office), Bebas name, place, party — the letterhead's own arrangement.
+    var PW = 240, PH = 288, hy = 178;
+    ops.push({ op: 'photo', x: PAD, y: hy, w: PW, h: PH, initials: initialsOf(who.name) });
+    var nx = PAD + PW + 40, nw = W - PAD - nx;
+    var ey = hy + 34;
+    ey = lines(who.office.toUpperCase(), nx, ey, '700 27px ' + COND, EYEBROW, 34, nw, 2, 4.6);
+    var nameLines = wrap(measure, who.name.toUpperCase(), '400 100px ' + DISPLAY, nw - 8, 2).lines;
+    var nfont = '400 ' + (nameLines.length > 1 ? 88 : 100) + 'px ' + DISPLAY;
+    var nlh = nameLines.length > 1 ? 88 : 100;
+    var ny = ey + 12 + (nameLines.length > 1 ? 66 : 76);
+    nameLines = wrap(mls(3), who.name.toUpperCase(), nfont, nw - 8, 2).lines;
+    nameLines.forEach(function (ln, i) { text(ln, nx, ny + i * nlh, nfont, INK, 'left', 3); });
+    ny += (nameLines.length - 1) * nlh + 18;
+    if (who.place) ny = lines(who.place, nx, ny + 30, '600 34px ' + COND, OFFICE, 40, nw, 1, 1);
+    if (who.party) {
+      ops.push({ op: 'dot', x: nx + 7, y: ny + 22, r: 7, fill: '#6f88ac' });
+      text(who.party.toUpperCase(), nx + 26, ny + 29, '600 25px ' + COND, '#6f88ac', 'left', 2.6);
+    }
 
-    var y = avY + AV + 48;
-    // Family-colour rule + eyebrow.
-    ops.push({ op: 'rect', x: PAD, y: y, w: 120, h: 8, fill: fam.color });
-    y += 52;
-    y = lines(String(rec.eyebrow || '').toUpperCase(), PAD, y, '700 34px ' + COND, fam.color === SLATE ? INK2 : fam.color, 40, innerW, 2);
-    y += 18;
-
-    // Space reserved at the bottom for the source block and the footer.
-    var FOOT_TOP = H - 280;
+    // The record card.
+    var FOOT = H - 96, SRC_TOP = H - 236;
+    var cardY = hy + PH + 40, cardX = PAD, cardW = W - PAD * 2, ix = cardX + 40, iw = cardW - 80;
+    var cardOp = { op: 'card', x: cardX, y: cardY, w: cardW, h: 0, accent: fam.color };
+    ops.push(cardOp);
+    var y = cardY + 36;
+    var tagRow = (rec.tags || []).map(function (t) { return { label: t, bg: NEUTRAL.bg, line: NEUTRAL.line, ink: NEUTRAL.ink }; });
+    (rec.topics || []).forEach(function (t) {
+      var tc = familyColor(t.key);
+      tagRow.push({ label: t.label, bg: tc.soft, line: tc.color, ink: tc.ink, color: tc.color, dot: true });
+    });
+    y = chips(tagRow, ix, y, iw) + 22;
+    var limit = SRC_TOP - 30;
 
     if (rec.kind === 'vote' || rec.kind === 'state_vote') {
-      if (rec.ident) { y = lines(rec.ident, PAD, y + 52, '700 72px ' + COND, INK, 76, innerW, 1); y += 2; }
-      var titleFont = '600 40px ' + SANS;
-      y = lines(rec.title || '(No title on file)', PAD, y + 30, titleFont, INK, 50, innerW, 4);
-      y += 18;
-      // The vote, neutral: slate panel, white word. No green, no red.
-      var vFont = '700 64px ' + COND;
-      var lead = 'VOTED ';
-      var voteLine = (/^(DID NOT VOTE|PRESENT|NOT VOTING|ABSENT|EXCUSED)/.test(rec.vote) ? '' : lead) + rec.vote;
-      var vW = Math.min(innerW, measure(voteLine, vFont) + 64);
-      ops.push({ op: 'pill', x: PAD, y: y, w: vW, h: 96, fill: PANEL, line: PANEL_LINE, r: 18 });
-      text(voteLine, PAD + 32, y + 70, vFont, INK);
-      if (rec.date) text(rec.date, W - PAD, y + 64, '600 36px ' + SANS, INK2, 'right');
-      y += 96 + 40;
-      var meta = [];
-      if (rec.question) meta.push('Question: ' + rec.question);
-      if (rec.result) meta.push('Result: ' + rec.result);
-      meta.forEach(function (m) {
-        if (y + 44 > FOOT_TOP - 8) return;
-        y = lines(m, PAD, y + 4, '500 32px ' + SANS, INK2, 42, innerW, 2) + 8;
+      if (rec.ident) { text(rec.ident, ix, y + 62, '400 84px ' + DISPLAY, INK, 'left', 2); }
+      if (rec.date) text(rec.date, ix + iw, y + 58, '600 32px ' + COND, INK3, 'right', 1);
+      y += 62 + 16;
+      y = lines(rec.title || '(No title on file)', ix, y + 38, '600 38px ' + SANS, '#e8eefc', 48, iw, 4) - 30;
+      // The vote cast: the site's neutral pill, never green or red.
+      var voteLine = (/^(DID NOT VOTE|PRESENT|NOT VOTING|ABSENT|EXCUSED)/.test(rec.vote) ? '' : 'VOTED ') + rec.vote;
+      var vf = '700 52px ' + COND;
+      var vw = Math.min(iw, measure(voteLine, vf) + 1.6 * voteLine.length + 64);
+      y += 30;
+      ops.push({ op: 'pill', x: ix, y: y, w: vw, h: 80, fill: NEUTRAL_BG, line: NEUTRAL_LINE, lw: 2, r: 20 });
+      text(voteLine, ix + 32, y + 56, vf, NEUTRAL_INK, 'left', 1.6);
+      y += 80 + 12;
+      [['Question', rec.question], ['Result', rec.result]].forEach(function (m) {
+        if (!m[1] || y + 44 > limit) return;
+        text(m[0].toUpperCase(), ix, y + 32, '700 22px ' + COND, META_K, 'left', 2.4);
+        y = lines(m[1], ix + 150, y + 32, '500 30px ' + SANS, INK2, 38, iw - 150, 2) - 8;
       });
-      if (rec.note && y + 40 <= FOOT_TOP - 8) lines(rec.note, PAD, y + 8, 'italic 500 28px ' + SANS, INK3, 36, innerW, 1);
+      if (rec.note && y + 40 <= limit) y = lines(rec.note, ix, y + 30, 'italic 500 27px ' + SANS, INK3, 34, iw, 1) + 4;
     } else {
       if (rec.stance) {
-        var sFont = '700 40px ' + COND;
-        var sW = measure(rec.stance, sFont) + 48;
-        ops.push({ op: 'pill', x: PAD, y: y + 8, w: sW, h: 64, fill: PANEL, line: PANEL_LINE, r: 32 });
-        text(rec.stance, PAD + sW / 2, y + 54, sFont, INK, 'center');
-        y += 64 + 30;
+        var sp = STANCE_PILL[rec.stance];
+        var sf = '800 34px ' + SANS, sw = measure(rec.stance, sf) + 40 + 40;
+        ops.push({ op: 'pill', x: ix, y: y, w: sw, h: 72, fill: sp.bg, line: sp.line, lw: 3, r: 18 });
+        ops.push({ op: 'dot', x: ix + 30, y: y + 36, r: 9, fill: sp.c });
+        text(rec.stance, ix + 56, y + 49, sf, sp.c);
+        if (rec.date) text(rec.date, ix + iw, y + 48, '600 32px ' + COND, INK3, 'right', 1);
+        y += 72 + 30;
       }
-      // Quote mark + text. Sized down until it fits the space above the source.
-      var room = FOOT_TOP - 30 - y - (rec.evidence ? 110 : 0);
-      var sizes = [50, 44, 40, 36, 32];
-      var chosen = null;
+      var evLines = rec.evidence ? wrap(measure, rec.evidence, '500 29px ' + SANS, iw - 150).lines.slice(0, 2).length : 0;
+      var room = limit - y - (evLines ? 30 + evLines * 38 + 16 : 0);
+      var sizes = [46, 42, 38, 34, 30], chosen = null;
       for (var si = 0; si < sizes.length; si++) {
-        var f = '500 ' + sizes[si] + 'px ' + SANS, lh = Math.round(sizes[si] * 1.32);
+        var f = '500 ' + sizes[si] + 'px ' + SANS, lh = Math.round(sizes[si] * 1.34);
         var maxL = Math.max(1, Math.floor(room / lh));
-        var r = wrap(measure, rec.text, f, innerW - 40, maxL);
         chosen = { f: f, lh: lh, maxL: maxL };
-        if (!r.clipped) break;
+        if (!wrap(measure, rec.text, f, iw).clipped && wrap(measure, rec.text, f, iw).lines.length <= maxL) break;
       }
-      ops.push({ op: 'rect', x: PAD, y: y + 10, w: 6, h: 0, fill: fam.color, grow: true });
-      var startY = y;
-      y = lines(rec.text || '', PAD + 34, y + chosen.lh - 6, chosen.f, INK, chosen.lh, innerW - 40, chosen.maxL);
-      // grow the bar to the text block height
-      for (var oi = ops.length - 1; oi >= 0; oi--) { if (ops[oi].grow) { ops[oi].h = y - startY - 4; delete ops[oi].grow; break; } }
-      if (rec.evidence && y + 60 < FOOT_TOP - 20) {
-        y = lines('Record: ' + rec.evidence, PAD, y + 50, '500 30px ' + SANS, INK2, 40, innerW, 2);
+      y = lines(rec.text || '', ix, y + chosen.lh - 8, chosen.f, '#e8eefc', chosen.lh, iw, chosen.maxL) - chosen.lh + 26;
+      if (evLines) {
+        y += 8;
+        text('RECORD', ix, y + 30, '700 22px ' + COND, '#4e72a0', 'left', 2.4);
+        y = lines(rec.evidence, ix + 150, y + 30, '500 29px ' + SANS, '#9fb4d4', 38, iw - 150, 2) - 8;
       }
     }
+    cardOp.h = Math.min(SRC_TOP - 24 - cardY, y + 30 - cardY);
 
-    // Source block.
-    var sy = FOOT_TOP;
-    ops.push({ op: 'rect', x: PAD, y: sy, w: innerW, h: 2, fill: PANEL_LINE });
-    text('SOURCE', PAD, sy + 50, '700 28px ' + COND, INK3);
-    lines(rec.citation, PAD, sy + 90, '500 30px ' + SANS, INK, 38, innerW, 3);
+    // Source, written out so the image verifies itself without a link.
+    text('SOURCE', PAD, SRC_TOP + 22, '700 24px ' + COND, META_K, 'left', 3);
+    lines(rec.citation, PAD, SRC_TOP + 66, '500 30px ' + SANS, INK2, 38, W - PAD * 2, 3);
 
-    // Footer: brand + typeable address. The address is the link that survives.
-    ops.push({ op: 'rect', x: 0, y: H - 100, w: W, h: 100, fill: 'rgba(0,0,0,0.28)' });
-    text(slugUrl(rec.pid), PAD, H - 36, '700 40px ' + SANS, INK);
-    text('Check the record yourself', W - PAD, H - 38, '500 28px ' + SANS, INK3, 'right');
+    // Footer: the address that survives a stripped link.
+    ops.push({ op: 'rect', x: 0, y: FOOT, w: W, h: 1.5, fill: 'rgba(255,255,255,0.08)' });
+    ops.push({ op: 'rect', x: 0, y: FOOT + 1.5, w: W, h: H - FOOT, fill: 'rgba(0,0,0,0.25)' });
+    text(slugUrl(rec.pid), PAD, H - 34, '700 44px ' + COND, GOLD, 'left', 1.2);
+    text('Check the record yourself', W - PAD, H - 36, '600 24px ' + COND, META_K, 'right', 2.6);
     return { ops: ops, texts: texts, family: fam, person: who };
   }
 
@@ -389,8 +458,8 @@
     try {
       if (!document.fonts || !document.fonts.load) return Promise.resolve();
       return Promise.race([
-        Promise.all([document.fonts.load('700 46px "Barlow Condensed"'), document.fonts.load('500 32px Barlow'), document.fonts.load('700 32px Barlow'), document.fonts.load('600 32px Barlow')]),
-        new Promise(function (r) { setTimeout(r, 1200); })
+        Promise.all([document.fonts.load('400 66px "Bebas Neue"'), document.fonts.load('700 46px "Barlow Condensed"'), document.fonts.load('600 32px "Barlow Condensed"'), document.fonts.load('800 32px Barlow'), document.fonts.load('500 32px Barlow'), document.fonts.load('700 32px Barlow'), document.fonts.load('600 32px Barlow')]),
+        new Promise(function (r) { setTimeout(r, 1500); })
       ]).then(function () {}, function () {});
     } catch (e) { return Promise.resolve(); }
   }
@@ -403,37 +472,80 @@
     ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
     ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
   }
-  function paint(canvas, p, img) {
+  // Text with letter-spacing, drawn per character so it does not depend on ctx.letterSpacing
+  // (older Safari lacks it).
+  function spacedWidth(ctx, t, ls) {
+    var w = 0;
+    for (var i = 0; i < t.length; i++) w += ctx.measureText(t[i]).width + ls;
+    return w - ls;
+  }
+  function drawText(ctx, o) {
+    ctx.font = o.font; ctx.fillStyle = o.color;
+    if (!o.ls) { ctx.textAlign = o.align; ctx.fillText(o.t, o.x, o.y); return; }
+    ctx.textAlign = 'left';
+    var x = o.x, w = spacedWidth(ctx, o.t, o.ls);
+    if (o.align === 'right') x = o.x - w; else if (o.align === 'center') x = o.x - w / 2;
+    for (var i = 0; i < o.t.length; i++) { ctx.fillText(o.t[i], x, o.y); x += ctx.measureText(o.t[i]).width + o.ls; }
+  }
+  function coverDraw(ctx, img, x, y, w, h) {
+    var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    var s = Math.max(w / iw, h / ih), dw = iw * s, dh = ih * s;
+    ctx.drawImage(img, x + (w - dw) / 2, y, dw, dh);   // top-centre, like object-position on the profile
+  }
+  function paint(canvas, p, imgs) {
+    imgs = imgs || {};
     var ctx = canvas.getContext('2d');
-    var g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, BG_TOP); g.addColorStop(1, BG_BOT);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     ctx.textBaseline = 'alphabetic';
     p.ops.forEach(function (o) {
-      if (o.op === 'rect') { ctx.fillStyle = o.fill; ctx.fillRect(o.x, o.y, o.w, o.h); }
+      if (o.op === 'ground') {
+        ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+        var g = ctx.createLinearGradient(0, 0, 0, 640);
+        g.addColorStop(0, 'rgba(30,53,96,0.42)'); g.addColorStop(1, 'rgba(30,53,96,0)');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, 640);
+      } else if (o.op === 'rect') { ctx.fillStyle = o.fill; ctx.fillRect(o.x, o.y, o.w, o.h); }
       else if (o.op === 'pill') {
         roundRect(ctx, o.x, o.y, o.w, o.h, o.r != null ? o.r : o.h / 2);
         ctx.fillStyle = o.fill; ctx.fill();
-        if (o.line) { ctx.strokeStyle = o.line; ctx.lineWidth = 2; ctx.stroke(); }
-      } else if (o.op === 'text') {
-        ctx.font = o.font; ctx.fillStyle = o.color; ctx.textAlign = o.align;
-        ctx.fillText(o.t, o.x, o.y);
-      } else if (o.op === 'avatar') {
-        var r = o.size / 2, cx = o.x + r, cy = o.y + r;
-        ctx.save();
-        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.closePath();
-        ctx.fillStyle = '#1b2d4f'; ctx.fill(); ctx.clip();
-        if (img) {
-          var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
-          var s = Math.max(o.size / iw, o.size / ih);
-          ctx.drawImage(img, cx - iw * s / 2, cy - ih * s / 2.6, iw * s, ih * s);
-        } else {
-          ctx.font = '700 64px ' + COND; ctx.fillStyle = INK2; ctx.textAlign = 'center';
-          ctx.fillText(o.initials, cx, cy + 22);
-        }
+        if (o.line) { ctx.strokeStyle = o.line; ctx.lineWidth = o.lw || 2; ctx.stroke(); }
+      } else if (o.op === 'dot') {
+        ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fillStyle = o.fill; ctx.fill();
+      } else if (o.op === 'card') {
+        roundRect(ctx, o.x, o.y, o.w, o.h, 26);
+        ctx.fillStyle = CARD; ctx.fill();
+        ctx.strokeStyle = CARD_LINE; ctx.lineWidth = 2; ctx.stroke();
+        // the topic family's spine, as on the site's topic chips and stance cards
+        ctx.save(); roundRect(ctx, o.x, o.y, o.w, o.h, 26); ctx.clip();
+        ctx.fillStyle = o.accent; ctx.fillRect(o.x, o.y, 8, o.h);
         ctx.restore();
-        ctx.beginPath(); ctx.arc(cx, cy, r + 3, 0, Math.PI * 2);
-        ctx.strokeStyle = o.ring || SLATE; ctx.lineWidth = 6; ctx.stroke();
+      } else if (o.op === 'text') { drawText(ctx, o); }
+      else if (o.op === 'brand') {
+        ctx.font = o.font; ctx.textAlign = 'left';
+        var ls = 3, x = o.x, i;
+        var word = [['POLITI', INK], ['DEX', BRAND_RED]];
+        word.forEach(function (part) {
+          ctx.fillStyle = part[1];
+          for (i = 0; i < part[0].length; i++) { ctx.fillText(part[0][i], x, o.y); x += ctx.measureText(part[0][i]).width + ls; }
+        });
+      } else if (o.op === 'logo') {
+        if (imgs.logo) ctx.drawImage(imgs.logo, o.x, o.y, o.h * 720 / 393, o.h);
+        else { ctx.font = '400 66px ' + DISPLAY; ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.fillText('POLITI', o.x, o.y + 70); ctx.fillStyle = BRAND_RED; ctx.fillText('DEX', o.x + ctx.measureText('POLITI').width + 4, o.y + 70); }
+      } else if (o.op === 'mark') {
+        ctx.save(); roundRect(ctx, o.x, o.y, o.size, o.size, 16); ctx.clip();
+        if (imgs.mark) ctx.drawImage(imgs.mark, o.x, o.y, o.size, o.size);
+        else { ctx.fillStyle = '#000'; ctx.fillRect(o.x, o.y, o.size, o.size); ctx.font = '400 40px ' + DISPLAY; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('PDX', o.x + o.size / 2, o.y + o.size / 2 + 14); }
+        ctx.restore();
+      } else if (o.op === 'photo') {
+        ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 14;
+        roundRect(ctx, o.x, o.y, o.w, o.h, 29);
+        var pg = ctx.createLinearGradient(o.x, o.y, o.x + o.w, o.y + o.h);   // 150deg of the hero frame
+        pg.addColorStop(0, 'rgba(30,53,96,0.9)'); pg.addColorStop(1, 'rgba(10,15,30,0.95)');
+        ctx.fillStyle = pg; ctx.fill(); ctx.restore();
+        ctx.save(); roundRect(ctx, o.x, o.y, o.w, o.h, 29); ctx.clip();
+        if (imgs.photo) coverDraw(ctx, imgs.photo, o.x, o.y, o.w, o.h);
+        else { ctx.font = '400 110px ' + DISPLAY; ctx.fillStyle = '#9fb4d4'; ctx.textAlign = 'center'; ctx.fillText(o.initials, o.x + o.w / 2, o.y + o.h / 2 + 38); }
+        ctx.restore();
+        roundRect(ctx, o.x, o.y, o.w, o.h, 29);
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 2; ctx.stroke();
       }
     });
     ctx.textAlign = 'left';
@@ -444,10 +556,10 @@
     canvas.width = W; canvas.height = H;
     var ctx = canvas.getContext('2d');
     if (!ctx) return Promise.reject(new Error('no canvas'));
-    return Promise.all([fontsReady(), loadImage(avatarSrc(rec.pid))]).then(function (r) {
+    return Promise.all([fontsReady(), loadImage(avatarSrc(rec.pid)), loadImage('/assets/politidex-wordmark.png')]).then(function (r) {
       var measure = function (t, f) { ctx.font = f; return ctx.measureText(t).width; };
       var p = plan(rec, measure);
-      paint(canvas, p, r[1]);
+      paint(canvas, p, { photo: r[1], logo: r[2] });
       return canvas;
     });
   }
