@@ -1,0 +1,1509 @@
+{
+ "_note": "Sites an official state legislature member page links as the member's own web page (page-ownership.mjs official_bio_site). Generated OFFLINE by scripts/gen-official-bio-sites.mjs from the official member pages in db/raw-ingest-openstates-member-pages-2026-12.json; public pages only. Hosts linked by more than one member are dropped (shared caucus / party sites). The cron and the build never fetch for it; re-run the script to refresh.",
+ "version": "official-bio-sites-2026-12-v1",
+ "fetched_on": "2026-12-04",
+ "summary": {
+  "bio_pages_read": 3091,
+  "bio_pages_failed": 542,
+  "politicians_with_site": 135,
+  "sites": 135,
+  "shared_hosts_dropped": 8
+ },
+ "shared_hosts_dropped": [
+  "bluehousegroup.com",
+  "coloradohouserepublicans.com",
+  "mainesenate.org",
+  "mehousegop.org",
+  "mesenategop.com",
+  "pahouse.com",
+  "palegis.us",
+  "riredistricting.com"
+ ],
+ "politicians": {
+  "aguiar_curry_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/04",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a04.asmdc.org",
+     "url": "https://a04.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "ahrens_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/26",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a26.asmdc.org",
+     "url": "https://a26.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "alanis_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/22",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "ad22.asmrc.org",
+     "url": "https://ad22.asmrc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "armanini_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1903",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repmikearmanini.com",
+     "url": "http://www.RepMikeArmanini.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "avila_farias_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/15",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a15.asmdc.org",
+     "url": "https://a15.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "bains_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/35",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a35.asmdc.org",
+     "url": "https://a35.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "banta_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1937",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repbanta.com",
+     "url": "http://www.RepBanta.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "barton_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1968",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repbarton.com",
+     "url": "http://www.RepBarton.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "benninghoff_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=215",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "kerrybenninghoff.com",
+     "url": "http://www.kerrybenninghoff.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "berman_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/23",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a23.asmdc.org",
+     "url": "https://a23.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "bernstine_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1742",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repbernstine.com",
+     "url": "http://www.repbernstine.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "blanca_rubio_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/48",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a48.asmdc.org",
+     "url": "https://a48.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "boehnke_wa": {
+   "bio": "https://leg.wa.gov/legislators/member/matt-boehnke",
+   "state": "WA",
+   "sites": [
+    {
+     "host": "mattboehnke.src.wastateleg.org",
+     "url": "http://MattBoehnke.src.wastateleg.org/",
+     "label": "Visit Senator Boehnke's website"
+    }
+   ]
+  },
+  "bonner_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1877",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repbonner.com",
+     "url": "http://www.RepBonner.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "borowicz_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1838",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repstephanie.com",
+     "url": "http://RepStephanie.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "brooks_co": {
+   "bio": "https://leg.colorado.gov/legislators/max-brooks",
+   "state": "CO",
+   "sites": [
+    {
+     "host": "maxbrooksforcolorado.com",
+     "url": "https://www.maxbrooksforcolorado.com/",
+     "label": "https://www.maxbrooksforcolorado.com/"
+    }
+   ]
+  },
+  "brooks_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1087",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "senatorbrooks.com",
+     "url": "http://www.senatorbrooks.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "bryan_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/55",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a55.asmdc.org",
+     "url": "https://a55.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "caloza_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/52",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a52.asmdc.org",
+     "url": "https://a52.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "carrie_buck": {
+   "bio": "https://www.leg.state.nv.us/App/Legislator/A/Senate/Current/5",
+   "state": "NV",
+   "sites": [
+    {
+     "host": "votecarriebuck.com",
+     "url": "https://www.votecarriebuck.com/",
+     "label": "Website for Senator Carrie Ann Buck"
+    }
+   ]
+  },
+  "carrillo_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/39",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a39.asmdc.org",
+     "url": "https://a39.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "castillo_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/58",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "ad58.asmrc.org",
+     "url": "https://ad58.asmrc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "celeste_rodriguez_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/43",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a43.asmdc.org",
+     "url": "https://a43.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "chen_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/59",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "ad59.asmrc.org",
+     "url": "https://ad59.asmrc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "clifford_co": {
+   "bio": "https://leg.colorado.gov/legislators/chad-clifford",
+   "state": "CO",
+   "sites": [
+    {
+     "host": "chadforcolorado.com",
+     "url": "https://www.chadforcolorado.com/",
+     "label": "https://www.chadforcolorado.com/"
+    }
+   ]
+  },
+  "comitta_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/senate_bio.cfm?id=1790",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "pasenatorcomitta.com",
+     "url": "https://www.pasenatorcomitta.com/",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "cooper_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1951",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repjillcooper.com",
+     "url": "http://www.RepJillCooper.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "davanzo_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1875",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repdavanzo.com",
+     "url": "http://RepDavanzo.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "demaio_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/75",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "ad75.asmrc.org",
+     "url": "https://ad75.asmrc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "diamond_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1686",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repdiamond.com",
+     "url": "http://www.RepDiamond.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "dorsie_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1947",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repjoed.com",
+     "url": "http://www.RepJoeD.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "doug_mastriano": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1869",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "senatormastriano.com",
+     "url": "https://senatormastriano.com/",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "dozier_wa": {
+   "bio": "https://leg.wa.gov/legislators/member/perry-dozier",
+   "state": "WA",
+   "sites": [
+    {
+     "host": "perrydozier.src.wastateleg.org",
+     "url": "http://PerryDozier.src.wastateleg.org/",
+     "label": "Visit Senator Dozier's website"
+    }
+   ]
+  },
+  "elhawary_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/57",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a57.asmdc.org",
+     "url": "https://a57.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "ellis_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/32",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "ad32.asmrc.org",
+     "url": "https://ad32.asmrc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "fee_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1625",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repfee.com",
+     "url": "http://repfee.com/",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "fink_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1956",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repwendyfink.com",
+     "url": "http://www.RepWendyFink.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "flick_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1954",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repflick.com",
+     "url": "http://www.RepFlick.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "flood_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1910",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repannflood.com",
+     "url": "http://www.RepAnnFlood.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "fong_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/49",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a49.asmdc.org",
+     "url": "https://a49.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "fortunato_wa": {
+   "bio": "https://leg.wa.gov/legislators/member/phil-fortunato",
+   "state": "WA",
+   "sites": [
+    {
+     "host": "philfortunato.src.wastateleg.org",
+     "url": "http://PhilFortunato.src.wastateleg.org/",
+     "label": "Visit Senator Fortunato's website"
+    }
+   ]
+  },
+  "fritz_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1752",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repfritz.com",
+     "url": "http://www.repfritz.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "gildon_wa": {
+   "bio": "https://leg.wa.gov/legislators/member/chris-gildon",
+   "state": "WA",
+   "sites": [
+    {
+     "host": "chrisgildon.src.wastateleg.org",
+     "url": "http://ChrisGildon.src.wastateleg.org/",
+     "label": "Visit Senator Gildon's website"
+    }
+   ]
+  },
+  "gillen_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1209",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repgillen.com",
+     "url": "http://www.repgillen.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "gipson_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/65",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a65.asmdc.org",
+     "url": "https://a65.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "gleim_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1864",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repgleim.com",
+     "url": "http://RepGleim.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "goehner_wa": {
+   "bio": "https://leg.wa.gov/legislators/member/keith-goehner",
+   "state": "WA",
+   "sites": [
+    {
+     "host": "keithgoehner.src.wastateleg.org",
+     "url": "http://KeithGoehner.src.wastateleg.org/",
+     "label": "Visit Senator Goehner's website"
+    }
+   ]
+  },
+  "greiner_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1632",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repgreiner.com",
+     "url": "http://repgreiner.com/",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "hadwick_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/01",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "ad01.asmrc.org",
+     "url": "https://ad01.asmrc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "hamm_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1904",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repjoehamm.com",
+     "url": "http://www.RepJoeHamm.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "harabedian_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/41",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a41.asmdc.org",
+     "url": "https://a41.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "harris_wa": {
+   "bio": "https://leg.wa.gov/legislators/member/paul-harris",
+   "state": "WA",
+   "sites": [
+    {
+     "host": "paulharris.src.wastateleg.org",
+     "url": "http://PaulHarris.src.wastateleg.org/",
+     "label": "Visit Senator Harris's website"
+    }
+   ]
+  },
+  "hart_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/37",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a37.asmdc.org",
+     "url": "https://a37.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "heffley_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1211",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repheffley.com",
+     "url": "http://www.repheffley.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "hemmingsen_jaeger_mn": {
+   "bio": "https://www.house.mn.gov/members/profile/15620",
+   "state": "MN",
+   "sites": [
+    {
+     "host": "senate.mn",
+     "url": "https://www.senate.mn/members/member_bio.html?leg_id=15620",
+     "label": "Official Senate Web Page"
+    }
+   ]
+  },
+  "holy_wa": {
+   "bio": "https://leg.wa.gov/legislators/member/jeff-holy",
+   "state": "WA",
+   "sites": [
+    {
+     "host": "jeffholy.src.wastateleg.org",
+     "url": "http://JeffHoly.src.wastateleg.org/",
+     "label": "Visit Senator Holy's website"
+    }
+   ]
+  },
+  "hutchinson_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1629",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "senatorscotthutchinson.com",
+     "url": "http://www.senatorscotthutchinson.com/",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "irvin_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1691",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repirvin.com",
+     "url": "http://RepIrvin.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "jackson_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/60",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a60.asmdc.org",
+     "url": "https://a60.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "james_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1634",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repjames.com",
+     "url": "http://repjames.com/",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "jeff_gonzalez_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/36",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "ad36.asmrc.org",
+     "url": "https://ad36.asmrc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "joe_pittman": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1870",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "protect-us.mimecast.com",
+     "url": "https://protect-us.mimecast.com/s/1LE2CwpvzMSLXZjUqr53a?domain=senatorpittman.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "john_braun": {
+   "bio": "https://leg.wa.gov/legislators/member/john-braun",
+   "state": "WA",
+   "sites": [
+    {
+     "host": "johnbraun.src.wastateleg.org",
+     "url": "http://JohnBraun.src.wastateleg.org/",
+     "label": "Visit Senator Braun's website"
+    }
+   ]
+  },
+  "johnson_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/63",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "ad63.asmrc.org",
+     "url": "https://ad63.asmrc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "kail_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1823",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repkail.com",
+     "url": "http://RepKail.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "kauffman_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1022",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repkauffman.com",
+     "url": "http://www.repkauffman.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "kephart_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1952",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repkephart.com",
+     "url": "http://www.RepKephart.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "kerwin_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1907",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repjoekerwin.com",
+     "url": "http://www.RepJoeKerwin.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "king_wa": {
+   "bio": "https://leg.wa.gov/legislators/member/curtis-king",
+   "state": "WA",
+   "sites": [
+    {
+     "host": "curtisking.src.wastateleg.org",
+     "url": "http://CurtisKing.src.wastateleg.org/",
+     "label": "Visit Senator King's website"
+    }
+   ]
+  },
+  "klunk_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1694",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repklunk.com",
+     "url": "http://RepKlunk.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "krell_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/06",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a06.asmdc.org",
+     "url": "https://a06.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "krupa_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1949",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repgrimmkrupa.com",
+     "url": "http://www.RepGrimmKrupa.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "kutz_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1955",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repkutz.com",
+     "url": "http://www.RepKutz.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "kuzma_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1946",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repkuzma.com",
+     "url": "http://www.RepKuzma.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "leadbeter_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1962",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repleadbeter.com",
+     "url": "http://www.RepLeadbeter.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "lindstedt_co": {
+   "bio": "https://leg.colorado.gov/legislators/william-lindstedt",
+   "state": "CO",
+   "sites": [
+    {
+     "host": "williamforcolorado.com",
+     "url": "https://www.williamforcolorado.com/",
+     "label": "https://www.williamforcolorado.com/"
+    }
+   ]
+  },
+  "macewen_wa": {
+   "bio": "https://leg.wa.gov/legislators/member/drew-macewen",
+   "state": "WA",
+   "sites": [
+    {
+     "host": "drewmacewen.src.wastateleg.org",
+     "url": "http://DrewMacEwen.src.wastateleg.org/",
+     "label": "Visit Senator MacEwen's website"
+    }
+   ]
+  },
+  "mako_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1758",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repmako.com",
+     "url": "http://www.repmako.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "marcell_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1979",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repmarcell.com",
+     "url": "http://www.RepMarcell.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "mark_gonzalez_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/54",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a54.asmdc.org",
+     "url": "https://a54.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "marla_brown_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1938",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repmarlabrown.com",
+     "url": "http://www.RepMarlaBrown.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "martin_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1763",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "senatorscottmartinpa.com",
+     "url": "http://www.senatorscottmartinpa.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "mentzer_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1642",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repmentzer.com",
+     "url": "http://repmentzer.com/",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "metzgar_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1174",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repmetzgar.com",
+     "url": "http://www.repmetzgar.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "michelle_rodriguez_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/53",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a53.asmdc.org",
+     "url": "https://a53.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "mihalek_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1830",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repmihalek.com",
+     "url": "http://RepMihalek.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "mike_jones_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1842",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repmikejones.com",
+     "url": "http://RepMikeJones.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "moul_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1101",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repmoul.com",
+     "url": "http://www.repmoul.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "mustello_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1868",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repmustello.com",
+     "url": "http://www.repmustello.com/",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "muzzall_wa": {
+   "bio": "https://leg.wa.gov/legislators/member/ron-muzzall",
+   "state": "WA",
+   "sites": [
+    {
+     "host": "ronmuzzall.src.wastateleg.org",
+     "url": "http://RonMuzzall.src.wastateleg.org/",
+     "label": "Visit Senator Muzzall's website"
+    }
+   ]
+  },
+  "oneal_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1797",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "reponeal.com",
+     "url": "http://www.reponeal.com/",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "ortitay_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1701",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "reportitay.com",
+     "url": "http://RepOrtitay.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "papan_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/21",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a21.asmdc.org",
+     "url": "https://a21.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "parker_tx": {
+   "bio": "https://senate.texas.gov/member.php?d=12",
+   "state": "TX",
+   "sites": [
+    {
+     "host": "hhloans.com",
+     "url": "http://www.hhloans.com/index.cfm?ObjectID=8FB593C7-EE1E-7872-00A8808886543AEE",
+     "label": "Texas Armed Services Scholarship Program (TASSP) THECB Website"
+    }
+   ]
+  },
+  "patel_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/76",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a76.asmdc.org",
+     "url": "https://a76.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "phillips_hill_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1801",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "senatorkristin.com",
+     "url": "http://www.senatorkristin.com/",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "pickett_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=97",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "reppickett.com",
+     "url": "http://www.reppickett.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "rader_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1703",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "reprader.com",
+     "url": "http://RepRader.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "ramos_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/45",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a45.asmdc.org",
+     "url": "https://a45.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "ransom_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/13",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a13.asmdc.org",
+     "url": "https://a13.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "rapp_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1028",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "reprapp.com",
+     "url": "http://www.reprapp.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "rigby_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1836",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repjimrigby.com",
+     "url": "http://RepJimRigby.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "roae_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1083",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "reproae.com",
+     "url": "http://www.reproae.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "rogers_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/02",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a02.asmdc.org",
+     "url": "https://a02.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "rogich_nv": {
+   "bio": "https://www.leg.state.nv.us/App/Legislator/A/Senate/Current/11",
+   "state": "NV",
+   "sites": [
+    {
+     "host": "lorirogichforsenate.com",
+     "url": "https://www.lorirogichforsenate.com/",
+     "label": "Website for Senator Lori Rogich"
+    }
+   ]
+  },
+  "ryncavage_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1967",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repryncavage.com",
+     "url": "http://www.RepRyncavage.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "schiavo_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/40",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a40.asmdc.org",
+     "url": "https://a40.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "schlegel_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1958",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repschlegel.com",
+     "url": "http://www.RepSchlegel.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "schoesler_wa": {
+   "bio": "https://leg.wa.gov/legislators/member/mark-schoesler",
+   "state": "WA",
+   "sites": [
+    {
+     "host": "markschoesler.src.wastateleg.org",
+     "url": "http://MarkSchoesler.src.wastateleg.org/",
+     "label": "Visit Senator Schoesler's website"
+    }
+   ]
+  },
+  "schultz_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/44",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a44.asmdc.org",
+     "url": "https://a44.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "sharp_collins_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/79",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a79.asmdc.org",
+     "url": "https://a79.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "short_wa": {
+   "bio": "https://leg.wa.gov/legislators/member/shelly-short",
+   "state": "WA",
+   "sites": [
+    {
+     "host": "shellyshort.src.wastateleg.org",
+     "url": "http://ShellyShort.src.wastateleg.org/",
+     "label": "Visit Senator Short's website"
+    }
+   ]
+  },
+  "smith_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1902",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repsmith.com",
+     "url": "http://www.RepSmith.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "solache_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/62",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a62.asmdc.org",
+     "url": "https://a62.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "staats_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1707",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repstaats.net",
+     "url": "http://RepStaats.net",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "stambaugh_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1905",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repperrystambaugh.com",
+     "url": "http://www.RepPerryStambaugh.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "stefani_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/19",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a19.asmdc.org",
+     "url": "https://a19.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "stefano_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1697",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "senatorstefano.com",
+     "url": "http://www.senatorstefano.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "stehr_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1961",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repstehr.com",
+     "url": "http://www.RepStehr.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "struzzi_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1835",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repstruzzi.com",
+     "url": "http://RepStruzzi.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "tangipa_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/08",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "ad08.asmrc.org",
+     "url": "https://ad08.asmrc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "torres_wa": {
+   "bio": "https://leg.wa.gov/legislators/member/nikki-torres",
+   "state": "WA",
+   "sites": [
+    {
+     "host": "nikkitorres.src.wastateleg.org",
+     "url": "http://NikkiTorres.src.wastateleg.org/",
+     "label": "Visit Senator Torres's website"
+    }
+   ]
+  },
+  "twardzik_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1906",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "reptimtwardzik.com",
+     "url": "http://www.RepTimTwardzik.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "vogel_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1189",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "senatoreldervogel.com",
+     "url": "http://senatoreldervogel.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "wagoner_wa": {
+   "bio": "https://leg.wa.gov/legislators/member/keith-wagoner",
+   "state": "WA",
+   "sites": [
+    {
+     "host": "keithwagoner.src.wastateleg.org",
+     "url": "http://KeithWagoner.src.wastateleg.org/",
+     "label": "Visit Senator Wagoner's website"
+    }
+   ]
+  },
+  "ward_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/78",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a78.asmdc.org",
+     "url": "https://a78.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "warner_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1708",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repwarner.com",
+     "url": "http://RepWarner.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "warnick_wa": {
+   "bio": "https://leg.wa.gov/legislators/member/judy-warnick",
+   "state": "WA",
+   "sites": [
+    {
+     "host": "judywarnick.src.wastateleg.org",
+     "url": "http://JudyWarnick.src.wastateleg.org/",
+     "label": "Visit Senator Warnick's website"
+    }
+   ]
+  },
+  "watro_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1964",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repwatro.com",
+     "url": "http://www.RepWatro.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "wentling_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1709",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repwentling.com",
+     "url": "http://RepWentling.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "white_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1732",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repwhite.com",
+     "url": "http://www.repwhite.com/",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "wilson_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/11",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a11.asmdc.org",
+     "url": "https://a11.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "yaw_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/Senate_bio.cfm?id=1186",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "senatorgeneyaw.com",
+     "url": "http://senatorgeneyaw.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  },
+  "zbur_ca": {
+   "bio": "https://www.assembly.ca.gov/assemblymembers/51",
+   "state": "CA",
+   "sites": [
+    {
+     "host": "a51.asmdc.org",
+     "url": "https://a51.asmdc.org/",
+     "label": "Website"
+    }
+   ]
+  },
+  "zimmerman_pa": {
+   "bio": "https://www.legis.state.pa.us/cfdocs/legis/home/member_information/House_bio.cfm?id=1711",
+   "state": "PA",
+   "sites": [
+    {
+     "host": "repzimmerman.com",
+     "url": "http://RepZimmerman.com",
+     "label": "Webpage - opens in a new tab"
+    }
+   ]
+  }
+ }
+}

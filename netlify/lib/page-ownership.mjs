@@ -56,6 +56,13 @@
 //                  on a specific vote or sponsored / introduced bill.
 //   discovery_match  a campaign-pages URL the discovery job already matched
 //                  to them as their own site.
+//   official_bio_site  a site their official state legislature member page
+//                  links as their own web page (db/official-bio-sites.json,
+//                  built offline by scripts/gen-official-bio-sites.mjs). The
+//                  legislature published the link, so the site is theirs even
+//                  when its address does not name them (repstephanie.com).
+//                  Only pages on that host; the boilerplate, third-party and
+//                  quote rules for what a page SAYS are unchanged.
 //
 // REJECTED (own: false) — never scored into, stored in or served from the Locker
 //   clerk          clerk.house.gov (disclosure menus, not anyone's statement).
@@ -77,6 +84,7 @@
 // Pure apart from the read-only data imports below. Nothing here writes.
 
 import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
+import BIO_SITES from "../../db/official-bio-sites.json" with { type: "json" };
 import OFFICIAL_CITED from "../../db/raw-ingest-official-cited-2026-11.json" with { type: "json" };
 import DIRECT_CITED from "../../db/raw-ingest-direct-cited-2026-11.json" with { type: "json" };
 // The campaign-pages file (the discovery job's matches, folded in at build time)
@@ -369,6 +377,39 @@ export function discoveryMatch({ sourceId, politicianId, urls = [] } = {}, { dis
   }
   return null;
 }
+// ── Official bio link (official_bio_site) ───────────────────────────────────
+// db/official-bio-sites.json: per politician, the sites their official state
+// legislature member page links as their web page. A page on one of those hosts
+// (or a subdomain of it) is their own page. Hosts linked by several members were
+// dropped by the generator, so a caucus or party site is never matched.
+const BIO_INDEXES = new WeakMap();
+function bioIndex(doc) {
+  if (!doc || typeof doc !== "object") return new Map();
+  let idx = BIO_INDEXES.get(doc);
+  if (idx) return idx;
+  idx = new Map();
+  for (const [pid, p] of Object.entries(doc.politicians || {})) {
+    const sites = (Array.isArray(p?.sites) ? p.sites : []).filter((x) => x && x.host).map((x) => ({ host: String(x.host).toLowerCase(), url: x.url, bio: p.bio }));
+    if (sites.length) idx.set(pid, sites);
+  }
+  BIO_INDEXES.set(doc, idx);
+  return idx;
+}
+const bioHostOf = (u) => { try { return new URL(String(u || "")).hostname.toLowerCase().replace(/^www\d?\./, ""); } catch { return ""; } };
+/** The bio-linked site ({ host, url, bio }) that `link` (or one of `urls`) is on, for this politician; null otherwise. */
+export function bioSiteMatch({ link, politicianId, urls = [] } = {}, { bioSites = BIO_SITES } = {}) {
+  if (!politicianId) return null;
+  const sites = bioIndex(bioSites).get(String(politicianId));
+  if (!sites) return null;
+  for (const u of [link, ...urls]) {
+    const h = bioHostOf(u);
+    if (!h) continue;
+    const hit = sites.find((x) => h === x.host || h.endsWith(`.${x.host}`));
+    if (hit) return hit;
+  }
+  return null;
+}
+
 /** Citation label for a discovery-matched page: a personal site is named as one. */
 export const discoveryAttribution = (m) => (/\bpersonal\b/i.test(`${m?.source_type || ""} ${m?.kind || ""}`) ? "Source: personal site" : "Source: campaign page");
 
@@ -390,6 +431,13 @@ export function pageOwnership(args = {}, opts = {}) {
   if (args.sourceId) {
     const m = discoveryMatch({ sourceId: args.sourceId, politicianId: args.politicianId, urls: [args.link, ...(args.urls || [])] }, opts);
     if (m) return { own: true, kind: "discovery_match", reason: `discovery matched ${m.url} to them as their own site (${m.source_type})`, discovery: m };
+  }
+  // A site their official legislature bio links as their web page is theirs.
+  // Only where the rules found it "not their site" — a tier-3 reference page,
+  // the Clerk and the like stay refused.
+  if (base.kind === "foreign_site" && !tierThreeReason(args.link, args.sourceType)) {
+    const b = bioSiteMatch({ link: args.link, politicianId: args.politicianId, urls: args.urls }, opts);
+    if (b) return { own: true, kind: "official_bio_site", reason: `their official legislature bio (${b.bio}) links ${b.host} as their web page`, bio: b };
   }
   // Not their page: evidence only when it is correctly attributed to them.
   return attributedEvidence(base, args, opts);
