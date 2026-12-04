@@ -3,6 +3,9 @@
 // ZERO_EVIDENCE_PER_RUN of a run's politician slots for politicians who have a
 // plannable source but no Locker evidence, keeps the caps, falls back to the
 // normal order, rotates (no starvation) and can be switched off.
+// These tests cover the planner lanes that existed before the focus list (db/priority-people.json),
+// so they run with the focus lane off; scripts/test-priority-people.mjs covers the lane itself.
+process.env.PDX_RAW_INGEST_NO_FOCUS_LIST = "1";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import path from "node:path";
 import { spawnSync } from "node:child_process";

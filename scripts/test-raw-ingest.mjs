@@ -5,6 +5,9 @@
 // a raw record with URL, timestamp and source type, that failures are logged
 // and write nothing, that no scoring/stance fields are ever written, and that
 // the ground-truth benchmark file is byte-for-byte unchanged.
+// These tests cover the planner as it was before the focus list (db/priority-people.json), so they
+// run with the focus lane off; scripts/test-priority-people.mjs covers the lane itself.
+process.env.PDX_RAW_INGEST_NO_FOCUS_LIST = '1';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';

@@ -661,6 +661,7 @@ export async function run(deps: {
     const skip = plan.skipped.length ? ` · not chased (filled): ${plan.skipped.map((x: any) => `${x.politician_id}|${x.topic}`).join(", ")}` : "";
     console.log(`raw-ingest: run plan — cycle ${plan.cycle} · planner: ${maxPoliticians} politician cap · ${plan.politicians.length} politician(s): ${who.join(", ")} · ${plan.sources.length} page(s) + ${plan.patterns.length} official pattern(s) (source cap ${max}) · ${plan.remaining_in_cycle.length} left this cycle${skip}`);
     if (plan.zero_evidence?.picked?.length) log(`raw-ingest: zero-evidence lane — ${plan.zero_evidence.planned.length} of ${plan.politicians.length} politician(s) this run had a source but no Locker evidence: ${plan.zero_evidence.planned.join(", ")}`);
+    if (plan.focus?.plannable) log(`raw-ingest: focus lane — ${plan.focus.planned.length} of ${plan.politicians.length} politician(s) this run are on the fixed focus list (${plan.focus.plannable} of ${plan.focus.list} plannable, ${plan.focus.remaining_in_lap} left this lap): ${plan.focus.planned.join(", ") || "none"}`);
     if (plan.priority?.pids?.length) log(`raw-ingest: priority newsrooms — ${plan.priority.pids.length} member(s) with no evidence yet · this run: ${plan.priority.planned.length ? plan.priority.planned.join(", ") : "none"} · ${plan.priority.remaining_in_lap.length} left this lap`);
     // Hosts that failed at host level earlier this cycle: their pages, patterns
     // and frontier pages are left out before any slot is spent on them.
