@@ -60,15 +60,17 @@ for (const [label, markup] of [["index.html", idxIcon], ["person.html", perIcon]
   has(markup, "/assets/politidex-wordmark-360.png", `${label}: uses the site wordmark`);
   has(markup, 'alt="PolitiDex"', `${label}: names PolitiDex in alt text`);
   has(markup, "aria-label=\"PolitiDex home\"", `${label}: accessible name is PolitiDex home`);
-  has(markup, "height:2.75rem", `${label}: inline height keeps the bar from overflowing before CSS loads`);
-  has(markup, "max-width:7.25rem", `${label}: inline max-width keeps a 470px bar from overflowing`);
+  has(markup, "width:3.5rem", `${label}: inline width is the compact 56px wordmark`);
+  has(markup, "max-width:3.5rem", `${label}: inline max-width keeps a 470px bar from overflowing`);
   lacks(markup, "🏛", `${label}: boxed Capitol emoji is gone from #modal-icon`);
   lacks(markup, "bg-crimson", `${label}: crimson tile is gone from #modal-icon`);
 }
 
 has(css, "#modal-icon.pdx-modal-brand", "person-file.css styles the wordmark slot");
-has(css, "height: 2.75rem", "person-file.css matches the inline wordmark height");
-has(css, "max-width: 7.25rem", "person-file.css matches the inline max-width");
+has(css, "width: 3.5rem", "person-file.css matches the inline 56px wordmark width");
+has(css, "max-width: 3.5rem", "person-file.css matches the inline max-width");
+has(css, "#modal-office-small", "person-file.css lets the office wrap instead of ellipsizing");
+has(css, "flex: 1 1 0", "person-file.css lets the kicker address shrink so the board stays on the first line");
 
 lacks(pfJs, "modal-icon", "profiles-full.js no longer writes #modal-icon (would wipe the wordmark)");
 lacks(judgeJs, "modal-icon", "judge-file.js no longer writes #modal-icon (would wipe the wordmark)");

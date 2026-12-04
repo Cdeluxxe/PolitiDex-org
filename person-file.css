@@ -54,6 +54,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  flex: 1 1 0;
   min-width: 0;
   transition: color 0.15s ease;
 }
@@ -211,11 +212,17 @@
 
 /* ── Site wordmark in the person-file top bar ───────────────────────────────
    Replaces the boxed Capitol-building emoji so the PolitiDex name is always
-   at the top of a profile, including on a 470px phone. The <img> also carries
-   these sizes inline, because this sheet is loaded late (media=print, then
-   swapped to all) and a 360×197 flash would overflow the bar. Keep the two
-   in step. The crimson tile and the politician's office emoji must not return:
-   profiles-full.js and judge-file.js no longer write into #modal-icon.
+   at the top of a profile. Sized as a compact 56px-wide wordmark (~35px tall,
+   close to the old 36px tile) so a 470px bar can still hold the kicker, the
+   name and the full office. The <img> also carries these sizes inline, because
+   this sheet is loaded late (media=print, then swapped to all) and a 360×197
+   flash would overflow the bar. Keep the two in step.
+
+   The identity row uses a tighter gap (gap-2) than the old 36px tile needed.
+   #modal-office-small is allowed to wrap rather than ellipsize, so a long
+   office is not cut off. The crimson tile and the politician's office emoji
+   must not return: profiles-full.js and judge-file.js no longer write into
+   #modal-icon.
    ────────────────────────────────────────────────────────────────────────── */
 #modal-icon.pdx-modal-brand {
   flex-shrink: 0;
@@ -235,13 +242,31 @@
 }
 #modal-icon.pdx-modal-brand img {
   display: block;
-  height: 2.75rem;
-  width: auto;
-  max-width: 7.25rem;
+  height: auto;
+  width: 3.5rem;
+  max-width: 3.5rem;
   object-fit: contain;
 }
-/* On the tightest phones, give the name a little more room. 2.25rem still
-   leaves the wordmark's "PolitiDex" lettering legible. */
-@media (max-width: 379px) {
-  #modal-icon.pdx-modal-brand img { height: 2.25rem; max-width: 6rem; }
+
+/* Tighter gap between the wordmark and the name than the old 36px tile needed,
+   and a slightly tighter margin before the action buttons, so a 470px bar can
+   still hold the full /p/ address and the board link on one kicker line. */
+#modal-top-bar > .flex.items-center {
+  gap: 0.375rem;
+}
+#modal-top-bar > .flex.items-center + .flex {
+  margin-left: 0.5rem;
+}
+
+/* A long office ("U.S. Senate Majority Whip · Wyoming") wraps instead of
+   ending in an ellipsis. It stays on one line at 470px with the compact 56px
+   wordmark; wrapping is the fallback on tighter phones. */
+#modal-office-small {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+@media (max-width: 390px) {
+  .pf-kick-addr { min-width: 5rem; }
 }

@@ -7590,8 +7590,8 @@ window.PDXLazy = (function () {
     <div id="modal-panel" class="relative w-full h-full sm:h-auto sm:max-h-[92vh] sm:max-w-2xl md:max-w-3xl bg-navy-800 sm:rounded-2xl lg:rounded-3xl border-0 sm:border border-white/10 overflow-hidden flex flex-col" style="box-shadow:0 32px 80px rgba(0,0,0,0.75),0 0 0 1px rgba(255,255,255,0.05);">
       <!-- Sticky modal header with close -->
       <div id="modal-top-bar" class="flex-shrink-0 flex items-center justify-between px-5 py-4 border-b border-white/8 bg-navy-900/80" style="backdrop-filter:blur(8px);">
-        <div class="flex items-center gap-3 min-w-0">
-          <a href="/" id="modal-icon" class="pdx-modal-brand" aria-label="PolitiDex home" title="PolitiDex — Bound by Truth" style="flex-shrink:0;display:block;line-height:0;background:transparent;border:0;border-radius:0;width:auto;height:auto;padding:0;text-decoration:none;"><img src="/assets/politidex-wordmark-360.png" alt="PolitiDex" width="360" height="197" decoding="async" style="display:block;height:2.75rem;width:auto;max-width:7.25rem" /></a>
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="/" id="modal-icon" class="pdx-modal-brand" aria-label="PolitiDex home" title="PolitiDex — Bound by Truth" style="flex-shrink:0;display:block;line-height:0;background:transparent;border:0;border-radius:0;width:auto;height:auto;padding:0;text-decoration:none;"><img src="/assets/politidex-wordmark-360.png" alt="PolitiDex" width="360" height="197" decoding="async" style="display:block;height:auto;width:3.5rem;max-width:3.5rem" /></a>
           <div class="min-w-0">
             <!-- PERSON FILE KICKER — filled by person-file.js. This is the
                  "you are in this person's file" anchor: it names the surface and,
@@ -7604,10 +7604,10 @@ window.PDXLazy = (function () {
                  outrank it. -->
             <div id="modal-file-kicker"></div>
             <div id="modal-name-small" class="font-display text-lg tracking-wider leading-none text-white truncate"></div>
-            <div id="modal-office-small" class="font-condensed text-xs tracking-widest uppercase text-steel-400 mt-0.5 truncate"></div>
+            <div id="modal-office-small" class="font-condensed text-xs tracking-widest uppercase text-steel-400 mt-0.5"></div>
           </div>
         </div>
-        <div class="flex items-center gap-2 flex-shrink-0 ml-3">
+        <div class="flex items-center gap-2 flex-shrink-0 ml-2">
           <button id="modal-share-btn" onclick="if(window._pdxCurrentProfileId)window.pdxSharePolitician(window._pdxCurrentProfileId,event)" class="pdx-modal-share-btn" aria-label="Share this profile" title="Share">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
           </button>
