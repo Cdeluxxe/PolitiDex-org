@@ -680,6 +680,11 @@ if (FOCUS_SOURCES_APPLIED) {
     if (!row) { FOCUS_SOURCES_MISSING.push(fs.politician_id); continue; }
     row.sources ||= [];
     if ([...row.sources, row.official].some((x) => x && normUrl(x.url) === normUrl(fs.url))) continue;
+    if (fs.source_class === "youtube") { // an official channel feed: the social class, as SOCIAL_SOURCES rows are
+      row.sources.push({ politician_id: row.politician_id, topic: fs.topic, source_type: fs.source_type,
+        source_class: "youtube", source_id: "youtube-channel", url: fs.url, channel_id: fs.channel_id });
+      continue;
+    }
     const n = row.sources.filter((x) => String(x.source_id || "").startsWith("focus-list-")).length + 1;
     row.sources.push({ politician_id: row.politician_id, topic: fs.topic, source_type: fs.source_type,
       source_class: "curated_page", source_id: `focus-list-${n}`, source_tier: 1, url: fs.url });

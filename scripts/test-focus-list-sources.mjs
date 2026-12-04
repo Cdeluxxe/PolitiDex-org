@@ -18,12 +18,13 @@ console.log = _log;
 const FS = types.FOCUS_LIST_SOURCES, SKIP = new Set(types.FOCUS_LIST_SOURCES_SKIPPED);
 const focus = new Set(core.FOCUS_LIST);
 const SCORED = new Set(score.SCORED_TOPICS);
-const BAD_HOST = /(^|\.)(facebook|x|twitter|instagram|tiktok|youtube|wikipedia|ballotpedia|nytimes|cnn|foxnews|politico|apnews|reuters)\.(com|org)$/;
+const BAD_HOST = /(^|\.)(facebook|x|twitter|instagram|tiktok|wikipedia|ballotpedia|nytimes|cnn|foxnews|politico|apnews|reuters)\.(com|org)$/;
 
 console.log("── 1. rows");
-ok(FS.length >= 20, `at least 20 rows (${FS.length})`);
+ok(FS.length >= 40, `at least 40 rows (${FS.length})`);
+for (const pid of ["abdul_el_sayed", "pia_dandiya", "david_jolly", "bruce_blakeman", "hegseth", "rfkjr", "gretchen_whitmer", "kelly_ayotte", "phil_scott", "jared_polis"]) ok(FS.some((s) => s.politician_id === pid), `${pid}: now has a source`);
 ok(new Set(FS.map((s) => s.url)).size === FS.length, "no URL listed twice");
-ok(new Set(FS.map((s) => s.politician_id)).size === FS.length, "one page per member");
+ok(FS.filter((s) => s.source_class === "youtube").every((s) => /^UC[\w-]{22}$/.test(s.channel_id) && s.url.endsWith(s.channel_id)), "every channel row has a channel id and its feed url");
 ok(/^\d{4}-\d{2}-\d{2}$/.test(types.FOCUS_LIST_SOURCES_CHECKED), "check date recorded");
 for (const s of FS) {
   const h = new URL(s.url).hostname;
@@ -31,7 +32,8 @@ for (const s of FS) {
   ok(focus.has(s.politician_id), `${s.politician_id}: on the focus list`);
   ok(typeof s.found_on === "string" && s.found_on.length > 0, `${s.url}: found_on recorded`);
   ok(!BAD_HOST.test(h), `${s.url}: not a news or social host`);
-  ok(locker.isCampaignOrOfficial(s.source_type, s.url), `${s.url}: counts as a campaign or official page`);
+  if (s.source_class !== "youtube") ok(locker.isCampaignOrOfficial(s.source_type, s.url), `${s.url}: counts as a campaign or official page`);
+  if (s.box_blocked) ok(s.source_class !== "youtube", `${s.url}: box_blocked marks a page`);
   ok(SCORED.has(s.topic), `${s.url}: ${s.topic} is a scored key`);
   if (/house\.gov$/.test(h)) ok(s.found_on === "https://www.house.gov/representatives", `${s.url}: copied from the House directory`);
 }
@@ -51,6 +53,7 @@ for (const s of FS) {
   const r = byId.get(s.politician_id);
   const hits = (r.sources || []).filter((x) => x.url === s.url);
   ok(hits.length === 1, `${s.url}: once in ${s.politician_id}'s row`);
+  if (s.source_class === "youtube") ok(hits[0]?.source_class === "youtube" && hits[0]?.channel_id === s.channel_id, `${s.url}: merged as a youtube channel`);
   if (hits[0]?.source_id?.startsWith("focus-list-")) ok(hits[0].source_tier === 1, `${s.url}: tier 1`);
   const ids = (r.sources || []).map((x) => x.source_id).filter(Boolean);
   ok(new Set(ids).size === ids.length, `${s.politician_id}: source ids unique`);

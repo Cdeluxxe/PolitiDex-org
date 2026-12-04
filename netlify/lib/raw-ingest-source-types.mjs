@@ -455,14 +455,61 @@ export const FOCUS_LIST_SOURCES = [
     url: "https://www.electjdford.com/platform", found_on: "https://www.electjdford.com/" },
   { politician_id: "paige_cognetti", topic: "cost_living", source_type: "campaign homepage",
     url: "https://paigeforpa.com/", found_on: "web search for her campaign site (the page names her and PA-08)" },
+  // The 11 left out at first (Colt, 2026-12-04: "get these other 11 on the record").
+  // `box_blocked`: the page answered 403 / a bot check to a plain curl from the
+  // build box. Listed anyway: the crawler runs from Netlify with its own honest
+  // user agent; if it is blocked there too, the pull logs a failure and moves on.
+  // Nothing tries to get around a block. Dead URLs (404, no connection) are not listed.
+  // YouTube channels: the person's own channel per Wikidata (P2397); the feed
+  // names the person as author. Hearing transcripts: the official GPO text.
+  { politician_id: "abdul_el_sayed", topic: "cost_living", source_type: "campaign homepage",
+    url: "https://abdulforsenate.com/", found_on: "wikidata:Q25752879", box_blocked: true },
+  { politician_id: "abdul_el_sayed", topic: "cost_living", source_type: "official YouTube channel (campaign)", source_class: "youtube", channel_id: "UC0Arr9_NIOkWt-hyuhQpx1Q",
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC0Arr9_NIOkWt-hyuhQpx1Q", found_on: "wikidata:Q25752879 P2397" },
+  { politician_id: "pia_dandiya", topic: "cost_living", source_type: "campaign homepage",
+    url: "https://piaforcongress.com/", found_on: "wikidata:Q136163054", box_blocked: true },
+  { politician_id: "david_jolly", topic: "cost_living", source_type: "campaign homepage",
+    url: "https://davidjolly.com/", found_on: "wikidata:Q15963996", box_blocked: true },
+  { politician_id: "david_jolly", topic: "cost_living", source_type: "official YouTube channel (personal; last upload 2016)", source_class: "youtube", channel_id: "UCmZt80RWeJF6F-cBw7zjP0g",
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCmZt80RWeJF6F-cBw7zjP0g", found_on: "wikidata:Q15963996 P2397" },
+  { politician_id: "bruce_blakeman", topic: "cost_living", source_type: "official county executive page",
+    url: "https://www.nassaucountyny.gov/481/County-Executive", found_on: "https://www.nassaucountyny.gov/2106/Elected-Officials" },
+  { politician_id: "hegseth", topic: "cost_living", source_type: "official congressional hearing transcript (H.A.S.C. No. 119-33, his testimony as Secretary)",
+    url: "https://www.govinfo.gov/content/pkg/CHRG-119hhrg64330/html/CHRG-119hhrg64330.htm", found_on: "govinfo.gov CHRG-119hhrg64330" },
+  { politician_id: "hegseth", topic: "cost_living", source_type: "official YouTube channel (personal; last upload 2024)", source_class: "youtube", channel_id: "UCVkLq-zBx0ZVsR9pLkQM9iQ",
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCVkLq-zBx0ZVsR9pLkQM9iQ", found_on: "wikidata:Q7172014 P2397" },
+  { politician_id: "rfkjr", topic: "cost_living", source_type: "official HHS leadership page",
+    url: "https://www.hhs.gov/about/leadership/robert-f-kennedy-jr.html", found_on: "politician-stances.js", box_blocked: true },
+  { politician_id: "rfkjr", topic: "cost_living", source_type: "official congressional hearing transcript (S. Hrg. 119-21, his confirmation hearing)",
+    url: "https://www.govinfo.gov/content/pkg/CHRG-119shrg59490/html/CHRG-119shrg59490.htm", found_on: "govinfo.gov CHRG-119shrg59490" },
+  { politician_id: "rfkjr", topic: "cost_living", source_type: "official YouTube channel (personal; last upload 2024)", source_class: "youtube", channel_id: "UC4ewc5vQcMpLticvqPDcSQw",
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC4ewc5vQcMpLticvqPDcSQw", found_on: "wikidata:Q1352872 P2397" },
+  { politician_id: "gretchen_whitmer", topic: "cost_living", source_type: "official governor newsroom",
+    url: "https://www.michigan.gov/whitmer/news", found_on: "politician-stances.js", box_blocked: true },
+  { politician_id: "gretchen_whitmer", topic: "cost_living", source_type: "campaign homepage",
+    url: "https://gretchenwhitmer.com/", found_on: "wikidata:Q5607720" },
+  { politician_id: "gretchen_whitmer", topic: "cost_living", source_type: "official YouTube channel (own)", source_class: "youtube", channel_id: "UCuQqWLxbEiy5kg3DX20I6Vw",
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCuQqWLxbEiy5kg3DX20I6Vw", found_on: "wikidata:Q5607720 P2397" },
+  { politician_id: "kelly_ayotte", topic: "cost_living", source_type: "official governor press releases",
+    url: "https://www.governor.nh.gov/news-and-media/press-releases", found_on: "politician-stances.js", box_blocked: true },
+  { politician_id: "kelly_ayotte", topic: "cost_living", source_type: "campaign homepage",
+    url: "https://kellyfornh.com/", found_on: "wikidata:Q22354" },
+  { politician_id: "phil_scott", topic: "cost_living", source_type: "official governor press releases",
+    url: "https://governor.vermont.gov/press-releases", found_on: "politician-stances.js", box_blocked: true },
+  { politician_id: "phil_scott", topic: "cost_living", source_type: "campaign homepage",
+    url: "https://www.philscott.org/", found_on: "wikidata:Q7185808" },
+  { politician_id: "jared_polis", topic: "cost_living", source_type: "campaign homepage",
+    url: "https://polisforcolorado.com/", found_on: "wikidata:Q935734" },
+  { politician_id: "jared_polis", topic: "cost_living", source_type: "official YouTube channel (Governor Jared Polis)", source_class: "youtube", channel_id: "UCy9OxTXxC5bYP4hVXqZrlCQ",
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCy9OxTXxC5bYP4hVXqZrlCQ", found_on: "wikidata:Q935734 P2397" },
 ];
 
-// Left out (no page to add yet; see the PR):
-//   abdul_el_sayed — abdulforsenate.com answers 403 (Cloudflare check).
-//   pia_dandiya — piaforcongress.com answers 202 with a bot-check page.
-//   david_jolly, bruce_blakeman — campaign sites answer 403/500 or do not connect.
-//   john_sununu — sununusenator.com answers 404 (domain not connected).
-//   hegseth, rfkjr — defense.gov / war.gov and hhs.gov answer 403.
-//   gretchen_whitmer, kelly_ayotte, phil_scott — their governor sites answer 403.
-//   jared_polis — governor.colorado.gov does not connect.
-export const FOCUS_LIST_SOURCES_SKIPPED = ["abdul_el_sayed", "pia_dandiya", "david_jolly", "bruce_blakeman", "john_sununu", "hegseth", "rfkjr", "gretchen_whitmer", "kelly_ayotte", "phil_scott", "jared_polis"];
+// Still uncovered:
+//   john_sununu — his campaign site (sununusenator.com) answers 404, Wikidata lists no
+//   official site or YouTube channel, and no other first-party page was found.
+//   X accounts are not used: the pipeline has no X source (no anonymous access to posts).
+// Also not listed: governor.colorado.gov (no connection from the box) and Blakeman's
+//   campaign site (no connection); hegseth's defense.gov / war.gov pages (403, and no
+//   exact page URL could be confirmed); the SASC confirmation transcript is a PDF,
+//   which the crawler does not read.
+export const FOCUS_LIST_SOURCES_SKIPPED = ["john_sununu"];
