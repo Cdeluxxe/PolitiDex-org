@@ -8,25 +8,29 @@
 // extends, exempts, and similar verbs acting on a provision. Findings
 // ("States that NEPA is…"), topic definitions, scope sentences, chip text and
 // issue labels are never used. If a provision's plain is topic-ish, its title is
-// tried, then the next provision for that issue. A topic with no concrete
-// sentence gets NO line — never a topic summary, and never a guess.
+// tried, then the next provision for that issue. Every distinct concrete line
+// for a topic is kept (identical ones are dropped); the page shows them as
+// bullets under one row. A topic with no concrete sentence gets NO line —
+// never a topic summary, and never a guess.
 //
-// A long line is cut on a word boundary with an ellipsis, at about 150
-// characters, and bracketed section numbers ("(1302)", "(Sec. 2107)") are
-// stripped so they do not clutter it. The mapped row's rationale is a FALLBACK
-// only when no concrete plain or title is on file, and only when it does not
-// judge ("cut against", "undermine", "helps", "hurts") and is itself a concrete
+// Lines are kept in full — the page clamps a closed preview to two lines and
+// expands on a tap, rather than cutting the sentence with an ellipsis.
+// Bracketed section numbers ("(1302)", "(Sec. 2107)") are stripped so they do
+// not clutter it. The mapped row's rationale is a FALLBACK only when no
+// concrete plain or title is on file, and only when it does not judge
+// ("cut against", "undermine", "helps", "hurts") and is itself a concrete
 // change, not a definition.
 //
 // bill-detail.js (the in-page panel) carries the same rules as plain JS;
 // scripts/test-bill-history-rolls.mjs runs both over every ledger provision
 // and fails on any difference, and asserts that no line equals or substantially
-// overlaps the issue's DEFS, scope or chip text.
+// overlaps the issue's DEFS, scope or chip text. uniqueTopicItems collapses
+// split mapping rows so a topic is listed once.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const TOPIC_LINE_MAX = 150;
 
-const ABBREV_TAIL = /(?:^|[\s(\[])(?:[A-Za-z]|Sec|Secs|No|Nos|Art|Res|Amdt|Amdts|Div|Doc|Ch|Pt|Cl|Stat|Pub|Cong|Rep|Reps|Sen|Sens|Fed|Reg|Regs|Cir|Ed|Dept|Govt|Comm|Subpt|vol|pp|al|etc|approx|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|Mr|Mrs|Ms|Dr|St)$/;
+const ABBREV_TAIL = /(?:^|[\s(\[]|\.)(?:[A-Za-z]|Sec|Secs|No|Nos|Art|Res|Amdt|Amdts|Div|Doc|Ch|Pt|Cl|Stat|Pub|Cong|Rep|Reps|Sen|Sens|Fed|Reg|Regs|Cir|Ed|Dept|Govt|Comm|Subpt|vol|pp|al|etc|approx|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|Mr|Mrs|Ms|Dr|St)$/;
 
 export function splitSentences(s: string): string[] {
   const out: string[] = [];
@@ -59,17 +63,17 @@ const TOPICISH_OPEN = /^(?:who\b|whether\b|what (?:a|the)\b|how (?:long|much)\b|
 // A concrete change the bill makes. Matched at the start of the sentence,
 // after an optional "The bill" / "Sec. 2107" lead-in, so "States that NEPA sets
 // a procedure" (whose first verb is "States") is not treated as a "sets".
-const LEAD_IN = /^(?:the bill |this (?:act|measure|section) |sec(?:tion)?\.?\s*[\d.]+\s+)/i;
-const ACTION_VERB = /^(?:shorten(?:s|ed)?|require(?:s|d)?|bars?|barred|fund(?:s|ed)?|repeal(?:s|ed)?|sets?|set|extend(?:s|ed)?|exempt(?:s|ed)?|lets?|let|create(?:s|d)?|authorize(?:s|d)?|authorise(?:s|d)?|limit(?:s|ed)?|cuts?|cut|replace(?:s|d)?|treat(?:s|ed)?|redefine(?:s|d)?|narrow(?:s|ed)?|direct(?:s|ed)?|prohibit(?:s|ed)?|amend(?:s|ed)?|adds?|added|remove(?:s|d)?|waive(?:s|d)?|assign(?:s|ed)?|grant(?:s|ed)?|appropriate(?:s|d)?|establish(?:es|ed)?|impose(?:s|d)?|caps?|capped|raise(?:s|d)?|lower(?:s|ed)?|increase(?:s|d)?|reduce(?:s|d)?|transfer(?:s|ed)?|terminate(?:s|d)?|sunsets?|strike(?:s|d)?|insert(?:s|ed)?|revise(?:s|d)?|expand(?:s|ed)?|widen(?:s|ed)?|tighten(?:s|ed)?|accelerate(?:s|d)?|delay(?:s|ed)?|block(?:s|ed)?|bans?|banned|forbid(?:s|den)?|allow(?:s|ed)?|makes?|made|keep(?:s)?|kept|drop(?:s|ped)?|open(?:s|ed)?|close(?:s|d)?|move(?:s|d)?|build(?:s|ed)?|ends?|ended|stop(?:s|ped)?|rename(?:s|d)?|consolidate(?:s|d)?|merge(?:s|d)?|shift(?:s|ed)?|gives?|gave|takes?|took|withhold(?:s)?|withheld|den(?:y|ies|ied)|enable(?:s|d)?|eased|loosened|eliminated|phased|reauthorized|funded|created)\b/i;
+const LEAD_IN = /^(?:the bill |this (?:act|measure|section) |sec(?:tion)?\.?\s*[\d.]+\s+|in the substitute,?\s+)/i;
+const ACTION_VERB = /^(?:shorten(?:s|ed)?|require(?:s|d)?|bars?|barred|fund(?:s|ed)?|repeal(?:s|ed)?|sets?|set|extend(?:s|ed)?|exempt(?:s|ed)?|lets?|let|create(?:s|d)?|authorize(?:s|d)?|authorise(?:s|d)?|limit(?:s|ed)?|cuts?|cut|replace(?:s|d)?|treat(?:s|ed)?|redefine(?:s|d)?|narrow(?:s|ed)?|direct(?:s|ed)?|prohibit(?:s|ed)?|amend(?:s|ed)?|adds?|added|remove(?:s|d)?|waive(?:s|d)?|assign(?:s|ed)?|grant(?:s|ed)?|appropriate(?:s|d)?|establish(?:es|ed)?|impose(?:s|d)?|caps?|capped|raise(?:s|d)?|lower(?:s|ed)?|increase(?:s|d)?|reduce(?:s|d)?|transfer(?:s|ed)?|terminate(?:s|d)?|sunsets?|strike(?:s|d)?|insert(?:s|ed)?|revise(?:s|d)?|expand(?:s|ed)?|widen(?:s|ed)?|tighten(?:s|ed)?|accelerate(?:s|d)?|delay(?:s|ed)?|block(?:s|ed)?|bans?|banned|forbid(?:s|den)?|allow(?:s|ed)?|makes?|made|keep(?:s)?|kept|drop(?:s|ped)?|open(?:s|ed)?|close(?:s|d)?|move(?:s|d)?|build(?:s|ed)?|ends?|ended|stop(?:s|ped)?|rename(?:s|d)?|consolidate(?:s|d)?|merge(?:s|d)?|shift(?:s|ed)?|gives?|gave|takes?|took|withhold(?:s)?|withheld|den(?:y|ies|ied)|enable(?:s|d)?|eased|loosened|eliminated|phased|reauthorized|funded|created|has|have|had|changes?|changed|excludes?|excluded)\b/i;
 
 export function isJudging(raw: unknown): boolean {
   return JUDGING.test(String(raw == null ? "" : raw));
 }
 
-export function tidyLine(raw: unknown, max = TOPIC_LINE_MAX): string {
+export function tidyLine(raw: unknown, max = 0): string {
   let t = String(raw == null ? "" : raw).replace(/\s+/g, " ").replace(XREF_PAREN, "").replace(SECTION_PAREN, "").replace(/\s+/g, " ").replace(/\s+([.,;:])/g, "$1").trim();
   if (!t) return "";
-  if (t.length <= max) return t;
+  if (!max || t.length <= max) return t;
   const cut = t.slice(0, max).replace(/\s+\S*$/, "").replace(/[\s,;:(\-–—]+$/, "");
   return cut ? cut + "…" : "";
 }
@@ -108,7 +112,9 @@ export function isConcreteChange(raw: unknown): boolean {
   if (!t) return false;
   const lead = t.replace(LEAD_IN, "").replace(/^(?:permanently|temporarily|also|then)\s+/i, "");
   if (TOPICISH_OPEN.test(lead)) return false;
-  return ACTION_VERB.test(lead);
+  if (ACTION_VERB.test(lead)) return true;
+  const may = lead.replace(/^.+?\b(?:may not|shall not|must not)\s+/i, "");
+  return may !== lead && ACTION_VERB.test(may);
 }
 
 export function isTopicish(raw: unknown, forbidden: unknown[] = []): boolean {
@@ -137,15 +143,25 @@ function accept(raw: unknown, opts: { allowJudging: boolean; forbidden: unknown[
 
 export type TopicLineOpts = { titles?: unknown[]; forbidden?: unknown[]; max?: number };
 
-// THE LINE FOR A TOPIC. `plains` is the ledger's provisions[].plain for that
-// issue, in ledger order (or {plain, title} items). The first concrete change
-// wins; a topic-ish plain falls through to that provision's title, then the
-// next provision. `rationale` is used only when nothing concrete is on file.
-export function topicLineFrom(plains: unknown, rationale?: unknown, maxOrOpts?: number | TopicLineOpts): string {
+// EVERY DISTINCT CONCRETE LINE FOR A TOPIC, in ledger order. Identical lines
+// (after normalizing) are dropped. A topic-ish plain falls through to that
+// provision's title, then the next provision. `rationale` is used only when
+// nothing concrete is on file.
+export function topicLinesFrom(plains: unknown, rationale?: unknown, maxOrOpts?: number | TopicLineOpts): string[] {
   const opts: TopicLineOpts = typeof maxOrOpts === "number" ? { max: maxOrOpts } : (maxOrOpts || {});
   const forbidden = opts.forbidden || [];
+  const max = opts.max || 0;
   const list = Array.isArray(plains) ? plains : plains == null || plains === "" ? [] : [plains];
   const titles = Array.isArray(opts.titles) ? opts.titles : [];
+  const out: string[] = [];
+  const seen = new Set<string>();
+  const push = (line: string) => {
+    const t = max ? tidyLine(line, max) : line;
+    const f = fold(t);
+    if (!t || !f || seen.has(f)) return;
+    seen.add(f);
+    out.push(t);
+  };
   for (let i = 0; i < list.length; i++) {
     const x = list[i];
     const plain = x && typeof x === "object" ? String((x as { plain?: string; p?: string }).plain || (x as { p?: string }).p || "") : x;
@@ -153,11 +169,34 @@ export function topicLineFrom(plains: unknown, rationale?: unknown, maxOrOpts?: 
       ? String((x as { title?: string; t?: string; label?: string }).title || (x as { t?: string }).t || (x as { label?: string }).label || "")
       : (titles[i] == null ? "" : titles[i]);
     const fromPlain = accept(plain, { allowJudging: true, forbidden });
-    if (fromPlain) return fromPlain;
+    if (fromPlain) { push(fromPlain); continue; }
     const fromTitle = accept(title, { allowJudging: true, forbidden });
-    if (fromTitle) return fromTitle;
+    if (fromTitle) push(fromTitle);
   }
-  return accept(rationale, { allowJudging: false, forbidden });
+  if (!out.length) {
+    const fb = accept(rationale, { allowJudging: false, forbidden });
+    if (fb) push(fb);
+  }
+  return out;
+}
+
+// The first concrete line, for callers that only need one.
+export function topicLineFrom(plains: unknown, rationale?: unknown, maxOrOpts?: number | TopicLineOpts): string {
+  return topicLinesFrom(plains, rationale, maxOrOpts)[0] || "";
+}
+
+// Split mapping rows share an issue key; the topic list shows one row per key,
+// keeping the first item in the already-ordered list.
+export function uniqueTopicItems<T extends { issueKey?: string; key?: string }>(list: T[] | null | undefined): T[] {
+  const seen = new Set<string>();
+  const out: T[] = [];
+  for (const it of list || []) {
+    const k = String((it && (it.issueKey || it.key)) || "");
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
+    out.push(it);
+  }
+  return out;
 }
 
 export function topicLine(raw: unknown, max = TOPIC_LINE_MAX): string {

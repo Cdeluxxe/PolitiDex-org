@@ -45,7 +45,7 @@ import {
 } from "../lib/share-target.ts";
 import { installBillPagesReader } from "../lib/bill-pages-reader.ts";
 import { compactVisibleFrom, groupHistory } from "../lib/bill-history-milestones.ts";
-import { topicLineFrom } from "../lib/bill-topic-line.ts";
+import { topicLinesFrom, uniqueTopicItems } from "../lib/bill-topic-line.ts";
 
 // /b/ addresses the snapshot does not hold are also looked up among the bill
 // pages the scheduled bill job generates (Blobs "bill-pages").
@@ -771,16 +771,26 @@ function billProvisionsBlock(d: BillDoc): string {
   );
 }
 
-// ONE PLAIN LINE UNDER A TOPIC: what this bill does on it, taken word for word
-// from the ledger's provisions[].plain (bill-topic-line.ts). The rationale is a
-// fallback only, and only when it does not judge. One line per topic, even when
-// the mapping is split. A topic with no usable sentence gets nothing. Display only.
+// WHAT THIS BILL DOES ON A TOPIC: the ledger's distinct concrete provision
+// plains (bill-topic-line.ts), one row per unique topic. Several different
+// lines become bullets in that row; identical ones are dropped. A long line
+// is kept in full and expands on a tap. The rationale is a fallback only, and
+// only when it does not judge. A topic with no usable sentence gets nothing.
+// Display only.
 function billTopicLines(d: BillDoc, key: string): string {
   if (!d.ledger || !key) return "";
   const plains = d.ledger.plains[key] || [];
   const rationale = (d.ledger.rows.find((r) => r.key === key && r.rationale) || { rationale: "" }).rationale;
-  const t = topicLineFrom(plains, rationale);
-  return t ? `<span class="pdx-bill-iss-s" data-pdx-bill-topic-line>${text(t)}</span>` : "";
+  const lines = topicLinesFrom(plains, rationale);
+  if (!lines.length) return "";
+  const body = lines.length === 1
+    ? `<p>${text(lines[0])}</p>`
+    : `<ul>${lines.map((t) => `<li>${text(t)}</li>`).join("")}</ul>`;
+  return (
+    `<details class="pdx-bill-iss-s" data-pdx-bill-topic-line data-pdx-bill-topic-for="${attr(key)}">` +
+    `<summary><span class="pdx-bill-iss-body">${body}</span>` +
+    `<span class="pdx-bill-iss-more"></span></summary></details>`
+  );
 }
 
 function billDocBlock(d: BillDoc, forPath: string): string {
@@ -791,7 +801,7 @@ function billDocBlock(d: BillDoc, forPath: string): string {
   const issues = d.issues.length
     ? `<section class="pdx-bill-issues" data-pdx-bill-issues>` +
       `<h2>Every topic this act touches</h2><ul>` +
-      d.issues.map((x) =>
+      uniqueTopicItems(d.issues).map((x) =>
         `<li data-pdx-bill-issue><span class="pdx-bill-iss-i">${text(x.issue)}</span>` +
         (x.line ? ` <span class="pdx-bill-iss-l">${text(x.line)}</span>` : "") +
         billTopicLines(d, x.key) +

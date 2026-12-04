@@ -488,7 +488,7 @@ section("5 · twin boot — no scrubber is a quieter page, never a leaking one")
     .replace(/<div class="bd-omni-why">[^<]*<\/div>/g, "")
     .replace(/<p class="bd-lh-gap">[^<]*<\/p>/g, "")
     // The one line under a topic is taken from the same scrubbed sentence, so it goes too.
-    .replace(/<div class="bd-lh-topic">(.*?)<p class="bd-lh-sum" data-bd-topic-line>[^<]*<\/p><\/div>/g, "$1")
+    .replace(/<div class="bd-lh-topic">(.*?)<(?:p|details) class="bd-lh-sum"[^>]*>[\s\S]*?<\/(?:p|details)><\/div>/g, "$1")
     .replace(/<div class="bd-lh-chips" data-bd-sum>/g, '<div class="bd-lh-chips">');
   eq(strip(COLD), strip(HTML), "the two boots differ somewhere other than the scope sentences");
   // And it says so: with nothing publishable on any row, the letterhead declares
