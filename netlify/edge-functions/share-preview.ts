@@ -44,6 +44,7 @@ import {
   type BillDoc,
 } from "../lib/share-target.ts";
 import { installBillPagesReader } from "../lib/bill-pages-reader.ts";
+import { groupHistory } from "../lib/bill-history-milestones.ts";
 
 // /b/ addresses the snapshot does not hold are also looked up among the bill
 // pages the scheduled bill job generates (Blobs "bill-pages").
@@ -593,18 +594,39 @@ function billSponsorBlock(d: BillDoc): string {
   return `<section class="pdx-bill-sponsors" data-pdx-bill-sponsors><h2>Sponsors</h2>${rows.join("")}</section>`;
 }
 
+// THE HISTORY SHOWS THE MILESTONES. Introduced, referred, reported, passed a
+// chamber, amendment adopted, sent to the executive, signed or vetoed, became law:
+// those rows print up front. Every other action in the record rides, in the
+// record's order, under the milestone before it, folded in a <details> ("N more
+// actions"), and one "Show full timeline" button (bill.html's script) opens all of
+// them at once. Without JavaScript the per-milestone folds still open. Every row
+// is the same <li data-pdx-bill-step> as before and none is dropped or re-worded
+// (bill-history-milestones.ts); this is display only.
+function billStepLi(x: { date: string; stage: string; text: string }): string {
+  return `<li data-pdx-bill-step>` +
+    (isoOk(x.date) ? `<time datetime="${attr(x.date)}">${text(dayText(x.date))}</time> ` : "") +
+    `<b>${text(x.stage)}</b>` +
+    (x.text ? ` <span class="pdx-bill-step-x">${text(x.text)}</span>` : "") +
+    `</li>`;
+}
 function billHistoryBlock(d: BillDoc): string {
   if (!d.history.length) return "";
   const host = d.recordUrl ? new URL(d.recordUrl).hostname.replace(/^www\./, "") : "";
-  return `<section class="pdx-bill-history" data-pdx-bill-history><h2>History · from the official record</h2><ol>` +
-    d.history.map((x) =>
-      `<li data-pdx-bill-step>` +
-      (isoOk(x.date) ? `<time datetime="${attr(x.date)}">${text(dayText(x.date))}</time> ` : "") +
-      `<b>${text(x.stage)}</b>` +
-      (x.text ? ` <span class="pdx-bill-step-x">${text(x.text)}</span>` : "") +
-      `</li>`
-    ).join("") +
-    `</ol>` +
+  const groups = groupHistory(d.history);
+  const folded = groups.reduce((n, g) => n + g.rest.length, 0);
+  const list = groups.map((g) => {
+    const li = billStepLi(g.head);
+    if (!g.rest.length) return li;
+    const more = g.rest.length === 1 ? "1 more action" : `${g.rest.length} more actions`;
+    // The fold is its own <li> right after the milestone's, so the milestone's row
+    // keeps the exact markup the record tests read, and the folded rows keep it too.
+    return li +
+      `<li class="pdx-bill-hx-li"><details class="pdx-bill-hx" data-pdx-bill-hx><summary>${more}</summary>` +
+      `<ol class="pdx-bill-hx-list">${g.rest.map(billStepLi).join("")}</ol></details></li>`;
+  }).join("");
+  return `<section class="pdx-bill-history" data-pdx-bill-history><h2>History · from the official record</h2>` +
+    `<ol class="pdx-bill-hx-main">${list}</ol>` +
+    (folded ? `<button type="button" class="pdx-bill-hx-all" data-pdx-bill-hx-all aria-expanded="false" hidden>Show full timeline (${d.history.length} actions)</button>` : "") +
     (d.recordUrl ? `<p class="pdx-bill-src">Record: <a href="${attr(d.recordUrl)}" rel="noopener" target="_blank" data-pdx-bill-record>${text(host)}</a></p>` : "") +
     // The bill text: a link to Congress.gov's text page, labelled with the newest
     // version the record lists. Only where the snapshot stores one. Never the words.
@@ -625,10 +647,25 @@ const DIRECTION_WORD: Record<string, string> = {
   yea_supports: "A yea vote supports this issue",
   yea_opposes: "A yea vote opposes this issue",
 };
+// The short name a file is known by, as the page's headline: the first stored
+// short name that reads as an acronym (BAAJA), else the first one stored. A file
+// with none (every hand-built or generated page) has no headline and the number
+// leads. Split out so the header and the "Short names" line agree on which is which.
+function headlineName(d: BillDoc): string {
+  const names = (d.ledger && d.ledger.shortNames) || [];
+  return names.find((n) => /^[A-Z][A-Z0-9&.-]{1,11}$/.test(n)) || names[0] || "";
+}
+function billHeadlineName(d: BillDoc): string {
+  const n = headlineName(d);
+  return n ? `<p class="pdx-bill-short" data-pdx-bill-short>${text(n)}</p>` : "";
+}
 function billShortNames(d: BillDoc): string {
   const names = (d.ledger && d.ledger.shortNames) || [];
   if (!names.length) return "";
-  return `<p class="pdx-bill-aka" data-pdx-bill-aka><span class="pdx-bill-k">Short names</span> ${names.map(text).join(" · ")}</p>`;
+  const lead = headlineName(d);
+  const rest = names.filter((n) => n !== lead);
+  if (!rest.length) return "";
+  return `<p class="pdx-bill-aka" data-pdx-bill-aka><span class="pdx-bill-k">Also called</span> ${rest.map(text).join(" · ")}</p>`;
 }
 
 // Official CRS blurb under the title, when we hold one. The wording is CRS's,
@@ -719,7 +756,10 @@ function billProvisionsBlock(d: BillDoc): string {
 }
 
 function billDocBlock(d: BillDoc, forPath: string): string {
-  const kicker = ["Bill file", d.sittingText].filter(Boolean).map(text).join(" · ");
+  // The docket line: bill file · the sitting · the chamber it started in.
+  const chamber = d.origin && d.origin.chamber === "house" ? (/GS$/i.test(d.sitting) ? "Utah House" : "House")
+    : d.origin && d.origin.chamber === "senate" ? (/GS$/i.test(d.sitting) ? "Utah Senate" : "Senate") : "";
+  const kicker = ["Bill file", d.sittingText, chamber].filter(Boolean).map(text).join(" · ");
   const issues = d.issues.length
     ? `<section class="pdx-bill-issues" data-pdx-bill-issues>` +
       `<h2>Every topic this act touches</h2><ul>` +
@@ -734,12 +774,21 @@ function billDocBlock(d: BillDoc, forPath: string): string {
     `<main id="pdx-bill-doc" class="pdx-bill-doc" data-pdx-bill-doc data-pdx-bill-held="${attr(d.held)}"` +
     ` data-sitting="${attr(d.sitting)}" data-number="${attr(d.number)}"` +
     ` data-pdx-bill-for="${attr(forPath)}">` +
-    // STATUS FIRST: the first thing on the document, above the number.
+    // THE BILL FILE'S HEADER. One framed card, like the cover of a file: status
+    // first (still the first thing on the document, above the number), the docket
+    // line, the short name (BAAJA) as the headline where the file has one, the
+    // number big beneath it, and the full official title in a document serif.
+    // Same words as before, laid out so the page leads with what the bill is.
+    // The status pill is the document's first element (the tests and the crawler
+    // read it first); the card below tucks up under it like the tab of a file.
     billStatusLine(d) +
+    `<header class="pdx-bill-head" data-pdx-bill-head>` +
     `<p class="pdx-bill-kicker">${kicker}</p>` +
+    billHeadlineName(d) +
     `<h1 class="pdx-bill-num">${text(d.number)}</h1>` +
     (d.title ? `<p class="pdx-bill-title">${text(d.title)}</p>` : "") +
     billShortNames(d) +
+    `</header>` +
     billCrsBlock(d) +
     billOriginLine(d) +
     billSponsorBlock(d) +

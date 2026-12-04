@@ -133,8 +133,47 @@
       background: url('/assets/pdx-mark-192.png') center / cover no-repeat;
       box-shadow: 0 0 0 1px rgba(255,255,255,0.12);
     }
-    .pdx-bill-num { margin: 0 0 0.6rem; font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.15; color: #eef4ff; }
-    .pdx-bill-title { margin: 0 0 0.7rem; font-size: 1.02rem; line-height: 1.6; color: #c9d8f2; }
+    /* THE BILL FILE'S HEADER. A framed card like the cover of a file: a thin
+       double rule in the brand gold, a paper-dark ground, the docket line, then
+       the short name (when the file has one) as the headline, the number big, and
+       the full official title in a document serif. Nothing here carries a party
+       colour or a verdict; the status pill keeps the existing green/amber/red. */
+    .pdx-bill-head {
+      position: relative; margin: 0 0 1.25rem; padding: 1rem 1rem 1.05rem; min-width: 0;
+      border: 4px double rgba(245, 200, 66, 0.5); border-radius: 6px;
+      background: linear-gradient(180deg, #131c34 0%, #0d1427 100%);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    /* The status pill is the first element in the document; here it sits on the
+       card's top rule like the tab of a file folder. */
+    .pdx-bill-doc > .pdx-bill-status {
+      position: relative; z-index: 1; margin: 0 0 -1.15rem 1.1rem; padding: 0.4rem 0.9rem; font-size: 1rem;
+      max-width: calc(100% - 2.2rem); background-color: #0b1224;
+    }
+    .pdx-bill-doc > .pdx-bill-status + .pdx-bill-head { padding-top: 1.6rem; }
+    .pdx-bill-head .pdx-bill-kicker {
+      margin: 0 0 0.35rem; padding-bottom: 0.55rem; font-size: 0.8rem; flex-wrap: wrap;
+      border-bottom: 1px solid rgba(245, 200, 66, 0.28);
+    }
+    .pdx-bill-doc .pdx-bill-short {
+      margin: 0.25rem 0 0; font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif; font-weight: 400;
+      font-size: clamp(3.4rem, 19vw, 5.4rem); line-height: 0.95; letter-spacing: 0.04em;
+      color: #f5c842; overflow-wrap: anywhere;
+    }
+    .pdx-bill-num {
+      margin: 0 0 0.55rem; font-family: 'Barlow Condensed', 'Barlow', sans-serif; font-weight: 700;
+      font-size: clamp(2.1rem, 10.5vw, 3rem); line-height: 1.05; letter-spacing: 0.04em; color: #eef4ff;
+      overflow-wrap: anywhere;
+    }
+    .pdx-bill-short + .pdx-bill-num { font-size: clamp(1.7rem, 8.5vw, 2.4rem); color: #c9d8f2; margin-top: 0.1rem; }
+    .pdx-bill-doc .pdx-bill-title {
+      margin: 0 0 0.7rem; font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+      font-size: clamp(1.05rem, 4.3vw, 1.35rem); font-weight: 600; line-height: 1.35; color: #f3ecd8;
+      overflow-wrap: anywhere;
+    }
+    .pdx-bill-head .pdx-bill-title { padding-top: 0.6rem; border-top: 1px solid rgba(245, 200, 66, 0.28); }
+    .pdx-bill-head .pdx-bill-aka { margin: 0; font-size: 0.9rem; }
+    .pdx-bill-head > :last-child { margin-bottom: 0; }
     /* Official CRS summary under the title, on a People's Mandate bill. */
     .pdx-bill-crs { margin: 0 0 1rem; padding: 0.7rem 0.8rem; border-radius: 10px;
       border: 1px solid rgba(159, 180, 212, 0.16); background: rgba(127, 180, 255, 0.05); }
@@ -278,6 +317,28 @@
     }
     .pdx-bill-step-x { display: block; color: #9fb4d4; font-size: 0.88rem; }
     .pdx-bill-src { font-size: 0.85rem; }
+    /* History: the main milestones up front; the actions in between fold under the
+       milestone before them ("N more actions"), and "Show full timeline" opens all
+       of them. The nested list drops the outer rail so the fold reads as a child. */
+    .pdx-bill-hx-li { margin: -0.3rem 0 0.6rem !important; }
+    .pdx-bill-hx > summary {
+      cursor: pointer; display: inline-flex; align-items: center; min-height: 32px; padding: 0.1rem 0.6rem;
+      border-radius: 999px; border: 1px solid rgba(159, 180, 212, 0.25); background: rgba(127, 180, 255, 0.05);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.72rem;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #9fdbff; list-style: none;
+    }
+    .pdx-bill-hx > summary::-webkit-details-marker { display: none; }
+    .pdx-bill-hx > summary::before { content: "+"; margin-right: 0.4rem; font-size: 0.9rem; }
+    .pdx-bill-hx[open] > summary::before { content: "\2212"; }
+    .pdx-bill-hx > summary:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
+    .pdx-bill-history ol.pdx-bill-hx-list { margin: 0.5rem 0 0; padding: 0; border-left: 0; }
+    .pdx-bill-hx-list li { margin: 0 0 0.5rem; padding: 0 0 0 0.7rem; border-left: 2px solid rgba(159, 180, 212, 0.14); color: #b9c9e4; font-size: 0.9rem; }
+    .pdx-bill-hx-all {
+      margin: 0.2rem 0 0.5rem; min-height: 2.5rem; padding: 0.3rem 0.95rem; border-radius: 999px; cursor: pointer;
+      border: 1px solid rgba(245, 200, 66, 0.4); background: rgba(245, 200, 66, 0.08); color: #fde68a; font: inherit; font-size: 0.85rem;
+    }
+    .pdx-bill-hx-all[hidden] { display: none; }
+    .pdx-bill-hx-all:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
 
     /* "What this bill does": plain-language points, each with the source
        wording it came from one tap away. Generated pages only. */
@@ -432,14 +493,36 @@
           if (!me || !me.number) return; // could not ask: the pending text stays true
           var sit = String(me.congress || me.session || sitting || '');
           var sitWords = /^\d+$/.test(sit) ? sit + 'th Congress' : sit;
-          paint('<p class="pdx-bill-kicker">Bill file' + (sitWords ? ' · ' + esc(sitWords) : '') + '</p>' +
+          paint('<header class="pdx-bill-head" data-pdx-bill-head><p class="pdx-bill-kicker">Bill file' + (sitWords ? ' · ' + esc(sitWords) : '') + '</p>' +
             '<h1 class="pdx-bill-num">' + esc(me.number) + '</h1>' +
-            (me.title ? '<p class="pdx-bill-title">' + esc(me.title) + '</p>' : '') +
+            (me.title ? '<p class="pdx-bill-title">' + esc(me.title) + '</p>' : '') + '</header>' +
             '<p class="pdx-bill-panel"><button type="button" data-pdx-bill-panel>Roll calls, members and the bundle</button></p>',
             { 'data-pdx-bill-held': 'live', 'data-sitting': sit, 'data-number': String(me.number) });
         })
         .catch(function () { /* the pending text is still the honest answer */ });
     }
+
+    // "SHOW FULL TIMELINE". The history prints its main milestones and folds the
+    // actions between them under each one (<details>, which work without
+    // JavaScript). This button, shown only when JavaScript is here to run it,
+    // opens or closes every fold at once.
+    function histToggleBoot() {
+      var all = document.querySelectorAll('[data-pdx-bill-hx-all]');
+      for (var i = 0; i < all.length; i++) all[i].hidden = false;
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-pdx-bill-hx-all]') : null;
+      if (!b) return;
+      var sec = b.closest('[data-pdx-bill-history]');
+      if (!sec) return;
+      var open = b.getAttribute('aria-expanded') !== 'true';
+      var folds = sec.querySelectorAll('[data-pdx-bill-hx]');
+      for (var i = 0; i < folds.length; i++) { if (open) folds[i].setAttribute('open', ''); else folds[i].removeAttribute('open'); }
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.textContent = open ? 'Show milestones only' : 'Show full timeline (' + sec.querySelectorAll('[data-pdx-bill-step]').length + ' actions)';
+    });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', histToggleBoot);
+    else histToggleBoot();
 
     // THE DOCUMENT'S ONE CONTROL. The panel does not open on load here (see
     // onOwnDocument in bill-detail.js); this is the only way it opens over the

@@ -12919,7 +12919,19 @@
 //   CRS summaries on mandate bills (now on main); if another branch lands
 //   first, take the next free number.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v646';
+// v647 - THE BILL FILE HEADER AND A COMPACT HISTORY. The precached /bill.html
+//   (and the edge-written seam it carries) gains a framed bill-file header: the
+//   short name (BAAJA) as the headline where a file has one, the bill number
+//   larger, the official title in a document serif, and a docket line with the
+//   chamber. The "History · from the official record" list now prints the main
+//   milestones (introduced, referred, reported, passed, amendment adopted, sent
+//   to the executive, signed or vetoed, became law) and folds the actions in
+//   between under each one, with a "Show full timeline" button. Display only:
+//   every action still prints in the record's order and its own words; no score,
+//   mapping, locker or promotion change. If another branch lands first, take the
+//   next free number.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v647';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
