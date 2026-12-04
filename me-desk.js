@@ -1076,6 +1076,20 @@
     '</div>';
   }
 
+  // The issue name is a real <button>: tapping it opens that issue (what it is,
+  // the bills that moved it). Same label span inside, so the text is unchanged.
+  function issueBtn(k) {
+    return '<button type="button" class="me-pchip-btn" data-me-issue="' + esc(k) + '"' +
+      ' aria-label="Open the issue: ' + esc(issueLabel(k)) + '">' +
+      '<span class="me-pchip-l">' + esc(issueLabel(k)) + '</span></button>';
+  }
+  function openIssueFor(k) {
+    try { var IP = window.PDXIssuePage; if (IP && IP.has && IP.has(k) && IP.open(k)) return true; } catch (e) {}
+    try { var IV = window.PDXIssueView; if (IV && IV.open) { IV.open(k); return true; } } catch (e2) {}
+    try { location.href = '/i/' + encodeURIComponent(k); return true; } catch (e3) {}
+    return false;
+  }
+
   // A chip is now a CARD: the issue, the side this reader chose, and — where the
   // setter can write the key — the row to change it. A key it cannot write (one
   // the alignment signature carries that ISSUE_MAP does not name) stays a plain
@@ -1086,7 +1100,7 @@
     return '<li class="me-pchip me-pcard' + (_flash === k ? ' is-flash' : '') + '"' +
       ' data-side="' + esc(pos) + '"' + icAttr(k) + '>' +
       '<span class="me-pcard-top">' +
-        '<span class="me-pchip-l">' + esc(issueLabel(k)) + '</span>' +
+        issueBtn(k) +
         (side ? '<span class="me-pchip-s">' + esc(side) + '</span>' : '') +
       '</span>' +
       (can ? flipRow(k, pos, null, 'Change your position on ' + issueLabel(k)) : '') +
@@ -1122,7 +1136,7 @@
   }
   function suggCard(k) {
     return '<li class="me-pcard me-pcard--sugg"' + icAttr(k) + '>' +
-      '<span class="me-pcard-top"><span class="me-pchip-l">' + esc(issueLabel(k)) + '</span>' +
+      '<span class="me-pcard-top">' + issueBtn(k) +
         '<span class="me-pchip-s">Where do you stand?</span></span>' +
       flipRow(k, '', ['support', 'oppose', 'unsure'], 'Set your position on ' + issueLabel(k)) +
     '</li>';
@@ -2104,6 +2118,8 @@
         if (t.closest('[data-me-signin]')) { ev.preventDefault(); signIn(); return; }
         if (t.closest('[data-me-signout]')) { ev.preventDefault(); signOut(); return; }
         if (t.closest('[data-me-loc]')) { ev.preventDefault(); finderTrip(); return; }
+        var ib = t.closest('[data-me-issue]');
+        if (ib) { ev.preventDefault(); openIssueFor(ib.getAttribute('data-me-issue') || ''); return; }
         var pb = t.closest('[data-me-pos]');
         if (pb) { ev.preventDefault(); answerCard(pb); return; }
         var tab = t.closest('[data-me-tab]');

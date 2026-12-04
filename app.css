@@ -20563,3 +20563,6 @@ button, [role="button"], a, .btn, summary, label[for] { touch-action: manipulati
 @media (max-width:480px){
   #pdx-home-destinations .pdxdest-subs a{font-size:0.72rem;}
 }
+
+/* Issue chips: no long-press selection / search overlay on a phone. */
+button[data-issue], a[data-issue], [data-issue].chip, .issue-chip { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }

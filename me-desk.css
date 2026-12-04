@@ -1285,3 +1285,18 @@ dl.me-dists.me-dchips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6
 .me-pcard[data-side="oppose"] .me-pchip-s::before { content: '\1F44E'; }
 .me-pcard[data-side="mixed"] .me-pchip-s::before { content: '\2696\FE0F'; }
 .me-pcard[data-side="unsure"] .me-pchip-s::before { content: '\2754'; }
+
+/* Issue name buttons (me-desk.js issueBtn): tappable, and no long-press text
+   selection / Google search overlay on a phone. */
+.me-pchip-btn { appearance: none; background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; min-height: 0 !important; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.me-pchip-btn .me-pchip-l { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; text-decoration-color: rgba(203,213,225,0.45); }
+.me-pchip-btn:focus-visible { outline: 2px solid #f5c842; outline-offset: 2px; border-radius: 4px; }
+.me-pchip, .me-pcard, .me-flipb, .el-qc, .el-topic { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* Your Ballot rows on a phone: photo + names on one line, the action button on its
+   own full-width row beneath, so the button sits in the same place on every row
+   instead of floating at the end of a variable-width gap. */
+@media (max-width: 520px) {
+  .me-sec--ballot .me-seat { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.5rem 0.7rem; }
+  .me-sec--ballot .me-seat > .me-work { grid-column: 1 / -1; margin: 0; width: 100%; box-sizing: border-box; justify-content: center; text-align: center; }
+}
