@@ -332,6 +332,11 @@
        drops its card grid in favour of stacked issue sections, each with its own
        grid, so the issue labels + stance reads structure the file. */
     .el-grid.el-results-grouped{display:block;}
+    /* Show more under the paged flat grid (evidence-locker.js, EL_PAGE). */
+    .el-more-wrap{display:flex;justify-content:center;margin:1.1rem 0 0.4rem;}
+    .el-more{cursor:pointer;min-height:44px;padding:0.65rem 1.4rem;border-radius:999px;border:1px solid rgba(158,200,255,0.4);background:rgba(96,165,250,0.1);color:#cfe2ff;font:700 0.78rem/1 'Barlow Condensed',sans-serif;letter-spacing:0.1em;text-transform:uppercase;}
+    .el-more:hover,.el-more:focus-visible{background:rgba(96,165,250,0.2);border-color:rgba(158,200,255,0.7);color:#fff;}
+    .el-more[hidden]{display:none;}
     .el-polgrp{margin:0 0 1.5rem;}
     .el-polgrp:last-child{margin-bottom:0;}
     .el-polgrp-head{display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin:0 0 0.7rem;padding:0 0 0.45rem;
@@ -475,10 +480,10 @@
       <div class="text-center mb-8 animate-on-scroll">
         <div class="inline-flex items-center gap-2 bg-blue-900/40 border border-blue-500/30 rounded-full px-4 py-1.5 mb-3">
           <span class="el-eyebrow-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false" style="width:1.05rem;height:1.05rem;"><rect x="2" y="7" width="20" height="13" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.2 7 L9.5 4.6 L14.5 4.6 L15.8 7 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13.6" r="4.7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.6 13.6 C10 11.9 14 11.9 15.4 13.6 C14 15.3 10 15.3 8.6 13.6 Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><circle cx="12" cy="13.6" r="1.55" fill="currentColor"/><circle cx="18.4" cy="9.6" r="0.95" fill="currentColor"/></svg></span>
-          <span class="font-condensed text-xs tracking-widest uppercase text-blue-300">The Digital Library · Utah &amp; Federal · 2026</span>
+          <span class="font-condensed text-xs tracking-widest uppercase text-blue-300">The Public Record · Utah &amp; Federal · 2026</span>
         </div>
         <h2 class="section-title font-display text-4xl sm:text-5xl md:text-6xl tracking-wider mb-3">EVIDENCE <span class="text-crimson-400">LOCKER</span></h2>
-        <div class="el-lib-sub"><span class="el-lib-sub-ico" aria-hidden="true">📚</span> PolitiDex&rsquo;s <strong>Digital Library</strong> of the public record</div>
+        <div class="el-lib-sub"><span class="el-lib-sub-ico" aria-hidden="true">📚</span> PolitiDex&rsquo;s <strong>receipts</strong> from the public record</div>
         <p class="text-steel-300 font-body max-w-2xl mx-auto leading-relaxed">
           <strong class="text-white">The receipts, in one place.</strong> Every recorded floor &amp; committee video, X post, Facebook post and bill record PolitiDex has gathered — Utah&rsquo;s sitting legislators first, now expanding to federal officials and 2026 candidates — browse the whole library, filter by issue, member or evidence type, and go straight to the source.
         </p>
@@ -722,7 +727,7 @@
         </div>
       </div>
 
-      <div id="el-status" class="el-status"><span class="el-spin"></span>Opening the Digital Library…</div>
+      <div id="el-status" class="el-status"><span class="el-spin"></span>Opening the Evidence Locker…</div>
       <div id="el-empty" class="el-empty" style="display:none;">
         <div class="el-empty-ico" aria-hidden="true">📚</div>
         <div class="el-empty-title">No evidence yet for this filter</div>
@@ -764,6 +769,8 @@
         <div class="elsh-grid" id="el-spotlight-hits-grid"></div>
       </div>
       <div id="el-results" class="el-grid"></div>
+      <!-- Show more under the paged flat grid; evidence-locker.js shows and labels it. -->
+      <div class="el-more-wrap"><button type="button" id="el-more" class="el-more" hidden></button></div>
       </div><!-- /#el-view-all -->
 
       <!-- ───── View: By Politician (footprint-first lens) ───── -->
@@ -818,7 +825,7 @@
             <span class="el-search-icon" aria-hidden="true">🔍</span>
             <input type="search" id="el-issue-q" placeholder="Search issues — water, taxes, housing, schools…" autocomplete="off" aria-label="Search issue gateways">
           </div>
-          <div id="el-issue-status" class="el-issue-status"><span class="el-spin"></span>Opening the Digital Library…</div>
+          <div id="el-issue-status" class="el-issue-status"><span class="el-spin"></span>Opening the Evidence Locker…</div>
           <div id="el-issue-empty" class="el-issue-empty" style="display:none;">
             <div class="el-issue-empty-ico" aria-hidden="true">🎯</div>
             <div class="el-issue-empty-title">No issues match that search</div>

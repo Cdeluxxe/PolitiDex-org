@@ -2322,6 +2322,29 @@
       wrap.classList.add('is-on');
     }
 
+    // ── Paging the flat grid ─────────────────────────────────────────────────
+    // The unfiltered locker is 600+ cards; painting every one made /evidence a
+    // 290,000px scroll on a phone. The flat grid now shows EL_PAGE cards and a
+    // "Show more" button under them. Any change to the filters, search or sort
+    // starts over at the first page; a re-render with the same view (a streamed
+    // shard merging in, a save toggling) keeps however many the reader opened.
+    // Display only: which items match, and their order, are unchanged — this
+    // only decides how many of the already-sorted list are painted.
+    var EL_PAGE = 24;
+    var _elShowN = EL_PAGE;
+    var _elViewSig = '';
+    function _viewSig() {
+      try { return JSON.stringify(_state); } catch (e) { return String(Math.random()); }
+    }
+    function _moreBtn() {
+      var b = document.getElementById('el-more');   // in the workspace markup, under #el-results
+      if (b && !b._elWired) {
+        b._elWired = true;
+        b.addEventListener('click', function () { _elShowN += EL_PAGE; _render(); });
+      }
+      return b;
+    }
+
     function _render() {
       var results = document.getElementById('el-results');
       var empty = document.getElementById('el-empty');
@@ -2333,6 +2356,10 @@
       // the flag is off (including after a state reset, which sets relevant:false).
       _relevantSet = _state.relevant ? _getRelevantPids() : null;
       var shown = _sortItems(_items.filter(_matches));
+      var sig = _viewSig();
+      if (sig !== _elViewSig) { _elViewSig = sig; _elShowN = EL_PAGE; }
+      var more = _moreBtn();
+      var painted = shown.length;
       // Single-politician focus: render that politician's evidence file — a
       // contextual header over receipts grouped by issue. Only when the view is
       // narrowed to exactly one politician; the unfiltered / multi-issue library
@@ -2354,12 +2381,21 @@
       } else {
         if (polCtx) { polCtx.style.display = 'none'; polCtx.innerHTML = ''; }
         results.classList.remove('el-results-grouped');
-        results.innerHTML = shown.map(_cardHtml).join('');
+        painted = Math.min(shown.length, _elShowN);
+        results.innerHTML = shown.slice(0, painted).map(_cardHtml).join('');
+      }
+      if (more) {
+        var left = shown.length - painted;
+        more.hidden = left <= 0;
+        more.textContent = left > 0 ? 'Show more (' + Math.min(EL_PAGE, left) + ' of ' + left + ' left)' : '';
       }
       if (empty) empty.style.display = shown.length ? 'none' : 'block';
       if (count) {
-        count.innerHTML = '<strong>' + shown.length + '</strong> of ' + _items.length +
-          ' evidence item' + (_items.length === 1 ? '' : 's') + ' shown';
+        count.innerHTML = painted < shown.length
+          ? 'Showing <strong>' + painted + '</strong> of <strong>' + shown.length + '</strong> matching · ' +
+            _items.length + ' evidence item' + (_items.length === 1 ? '' : 's') + ' on file'
+          : '<strong>' + shown.length + '</strong> of ' + _items.length +
+            ' evidence item' + (_items.length === 1 ? '' : 's') + ' shown';
       }
       // Per-reform filter banner — visible and removable, so a visitor who jumped
       // here from a People's Mandate reform card can see why the library is
@@ -2940,7 +2976,7 @@
         status.style.display = '';
         status.className = 'el-status';
         status.innerHTML = '<span class="el-loading-mark">' + _EL_EYE_SVG + '</span>' +
-          '<span class="el-spin"></span>Building the Digital Library — evidence from ' + ids.length + ' Utah legislators…';
+          '<span class="el-spin"></span>Building the Evidence Locker — evidence from ' + ids.length + ' Utah legislators…';
       }
       // Show shimmer placeholders in the grid while the per-member docs stream in,
       // so the section reads as "filling up" rather than empty-then-popped.

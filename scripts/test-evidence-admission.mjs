@@ -324,6 +324,13 @@ async function bootEvidence(opts = {}) {
   }
   const drain = await win.__h.run();
   const g = (id) => win.document.getElementById(id);
+  // The flat grid is paged (24 at a time, evidence-locker.js EL_PAGE). Press
+  // Show more until it hides, so "is it in the grid" means the whole list.
+  for (let i = 0; i < 200; i++) {
+    const more = g("el-more");
+    if (!more || more.hidden || !(more.__l && more.__l.click)) break;
+    more.__l.click.forEach((fn) => { try { fn({ type: "click" }); } catch (e) { win.__h.log.errors.push("more: " + (e && e.message || e)); } });
+  }
   const results = String((g("el-results") || {}).innerHTML || "");
   return {
     win, ctx, errs, ran, missing, rec, drain, g,
