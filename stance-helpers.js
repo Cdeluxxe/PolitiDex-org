@@ -291,6 +291,48 @@
       cards: function (id, p) { return (_pipelineFor(id, p) || []).slice(); },
       has: function (id, key, p) { return (_pipelineFor(id, p) || []).some(function (c) { return c.issueKey === key; }); }
     };
+    // Evidence-type pill (display only). Prefers the type the API already
+    // classified; otherwise derives it from the card's source label/URL with
+    // the same conservative rules as netlify/lib/evidence-type.mjs. No type
+    // → no pill, never a guess.
+    var _EV_TYPE_LABELS = { vote: 'Vote', own_words: 'Own words', quoted_in_news: 'Quoted in news' };
+    var _EV_VOTE = /\b(?:roll[- ]?calls?|recorded votes?|vote records?|voting records?)\b|\bclerk(?: of the house)?\b/i;
+    var _EV_OWN = /\b(?:campaign page|campaign site|personal site|official (?:senate|house|government) page|(?:official|campaign) youtube channel|(?:house|senate) .+ committee video|committee video|floor (?:speech|remarks|statement|debate)|congressional record|hearing(?:s| transcript)?|(?:press|news) release|own (?:words|site|channel|social|page)|(?:official|campaign|own) (?:x |twitter |facebook |instagram )?account|x_post|social post)\b/i;
+    var _EV_NEWS = /\bnews articles?|\bnews reports?|\bnews stor(?:y|ies)\b|\bpress coverage\b/i;
+    function _evHostPath(url) {
+      try {
+        var u = new URL(String(url || ''));
+        return { host: u.hostname.toLowerCase().replace(/^www\./, ''), path: u.pathname.toLowerCase() };
+      } catch (e) { return { host: '', path: '' }; }
+    }
+    function _evBlob(s) {
+      var label = String((s && s.source && s.source.label) || s && s.sourceLabel || '').replace(/^Source:\s*/i, '').trim();
+      var typ = String((s && s.sourceType) || '');
+      return (label + ' ' + typ).trim();
+    }
+    function _evIsVote(s) {
+      if (_EV_VOTE.test(_evBlob(s))) return true;
+      var hp = _evHostPath((s && s.source && s.source.url) || (s && s.sourceUrl) || '');
+      if (hp.host === 'clerk.house.gov') return true;
+      if (/(^|\.)congress\.gov$/.test(hp.host) && /\/(roll-call-vote|house-vote|senate-vote|votes)\b/.test(hp.path)) return true;
+      if (/(^|\.)senate\.gov$/.test(hp.host) && /roll_?call|\/legislative\/lis\/roll/.test(hp.path)) return true;
+      return false;
+    }
+    window._pdxEvidenceType = function (s) {
+      if (!s) return null;
+      var given = s.evidenceType;
+      if (given === 'vote' || given === 'own_words' || given === 'quoted_in_news') return given;
+      if (_evIsVote(s)) return 'vote';
+      if (_EV_OWN.test(_evBlob(s))) return 'own_words';
+      if (_EV_NEWS.test(_evBlob(s))) return 'quoted_in_news';
+      return null;
+    };
+    window._pdxEvidenceTypePill = function (s) {
+      var t = window._pdxEvidenceType(s);
+      var label = t ? _EV_TYPE_LABELS[t] : '';
+      if (!label) return '';
+      return '<span class="stance-ev-type stance-ev-type-' + t + '">' + label + '</span>';
+    };
     window._resolveStanceList = function (id, p) { _armPipeline(); return _resolveStanceListMerged(id, p); };
 
     // COLLAPSE RULE — first directional card wins.

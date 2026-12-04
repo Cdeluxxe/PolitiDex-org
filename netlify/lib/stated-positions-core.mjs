@@ -62,6 +62,7 @@ import { toSpotlightEntry, reviewFor, regradeStatedPosition, collapseRestatedIte
 import { readLockerDocs, mapLimit, LOCKER_READ_CONCURRENCY } from "./locker-read.mjs";
 import { itemOwnership, isCspanSource } from "./page-ownership.mjs";
 import { SITE_POLICY } from "./evidence-statement.mjs";
+import { evidenceTypeOf } from "./evidence-type.mjs";
 import { LOCKED_GROUND_TRUTH_INDEX, contradictsLockedLabel, lockedLabelFor } from "./locked-ground-truth.mjs";
 
 export const PROMOTE_WEAK_N = 3;
@@ -401,6 +402,7 @@ export async function syncPolitician(pid, entries, { db, now = () => new Date(),
 export function toCard(row, labels = {}) {
   const key = row.issueKey;
   const text = String(row.text || "").trim();
+  const evidenceType = evidenceTypeOf({ sourceLabel: row.sourceLabel, sourceUrl: row.sourceUrl });
   return {
     topic: labels[key] || String(key).replace(/_/g, " "),
     icon: "",
@@ -412,6 +414,9 @@ export function toCard(row, labels = {}) {
     // phase9-v2: a page headline is labelled as one ("Headline"), not "They said".
     ...(row.textKind === "headline" ? { textKind: "headline", saidLabel: "Headline" } : {}),
     source: { label: row.sourceLabel || "Source", url: row.sourceUrl },
+    // Display-only: Vote / Own words / Quoted in news. Omitted when unsure.
+    // Does not affect scoring, locker acceptance or promotion.
+    ...(evidenceType ? { evidenceType } : {}),
     provenance: PROVENANCE,
     pipeline: {
       strength: row.strength,
