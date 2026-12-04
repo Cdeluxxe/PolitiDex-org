@@ -231,7 +231,7 @@ export const EXTRA_SOURCES = [
 // Feeds the member's OWN site advertises (`found_on`: the page whose
 // <link rel="alternate"> or footer link names it). Each answered 200 with items
 // when checked from a plain host on 2026-12-04 (raw-ingest-social.mjs reads
-// them; one record per item, linked to the item's own page). They stand in for
+// them (Britt's /feed/ answered 200 but held no items, so it is left out); one record per item, linked to the item's own page). They stand in for
 // pages that answer the crawler with 403 or time out. Their health key is
 // separate from the HTML pages' (raw-ingest-hosts.mjs healthKey), so a blocked
 // page does not cool the feed. Merged into ROSTER by raw-ingest-core.mjs.
@@ -252,8 +252,6 @@ export const OFFICIAL_FEEDS = [
     url: "https://dancoxforgovernor.com/feed/", found_on: "https://dancoxforgovernor.com/" },
   { politician_id: "jared_huffman", topic: "lands_keep_public", source_type: "official House news feed",
     url: "https://huffman.house.gov/rss/feeds/", found_on: "https://huffman.house.gov/media-center/press-releases" },
-  { politician_id: "britt", topic: "cost_living", source_type: "official Senate news feed",
-    url: "https://www.britt.senate.gov/feed/", found_on: "https://www.britt.senate.gov/media/press-releases/" },
 ].map((s) => ({ ...s, source_class: "official_feed", source_id: "official-feed" }));
 
 // ── Own-site newsroom indexes (priority newsrooms, 2026-11-27) ──

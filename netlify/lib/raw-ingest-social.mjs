@@ -83,7 +83,7 @@ export function parseFeedItems(xml) {
 export function feedItemRecord(src, it, fetchedAt) {
   const want = feedHost(src.url);
   let link;
-  try { const u = new URL(it.link); if (u.protocol === "http:") u.protocol = "https:"; link = u.toString(); } catch { return null; }
+  try { const u = new URL(it.link); if (u.protocol === "http:") u.protocol = "https:"; for (const k of [...u.searchParams.keys()]) if (/^utm_/i.test(k)) u.searchParams.delete(k); link = u.toString(); } catch { return null; }
   if (feedHost(link) !== want) return null;
   const body = `<article><h1>${String(it.title).replace(/</g, "&lt;")}</h1>\n${it.html}</article>`;
   return {
