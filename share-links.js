@@ -665,6 +665,25 @@
       ' aria-label="Share this record as an image" title="Share this record as an image">' +
       '<span aria-hidden="true">⤴</span> Share image</button>';
   }
+  function findLinkedVote(R, stance, pid) {
+    var VR = window.PDXVotingRecord, have = [];
+    try { have = (VR && VR.memberRecords && VR.memberRecords(pid)) || []; } catch (e) {}
+    var hit = R.findLinkedVote(stance, have);
+    if (hit) return Promise.resolve(hit);
+    if (!window.fetch || !pid) return Promise.resolve(null);
+    var all = have.slice();
+    function page(n) {
+      return fetch('/api/voting-record/member/' + encodeURIComponent(pid) + '?pageSize=100&page=' + n, { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.items) return null;
+          all = all.concat(d.items);
+          var h = R.findLinkedVote(stance, all);
+          return h || (d.hasMore && n < 6 ? page(n + 1) : null);
+        });
+    }
+    return page(1);
+  }
   function onRecordImageTap(ev) {
     var t = ev.target;
     var b = t && t.closest ? t.closest('[data-pdx-shr]') : null;
@@ -678,9 +697,18 @@
     var pid = req.p || String(window._pdxCurrentProfileId || '');
     b.setAttribute('aria-busy', 'true');
     loadRecordImage().then(function (R) {
+      if (req.k !== 'stance') return { R: R, extra: req.x };
+      // A stance card also shows the vote that backs it, when its own source names one. The
+      // match is exact (chamber + roll number + congress/year from the stance's source); no
+      // match means no vote block. Looks in what the page already loaded, then asks the
+      // same read-only voting-record API the profile uses.
+      return findLinkedVote(R, req.d, pid).then(function (v) {
+        return { R: R, extra: Object.assign({}, req.x || {}, v ? { vote: v } : {}) };
+      }, function () { return { R: R, extra: req.x }; });
+    }).then(function (ctx) {
       b.removeAttribute('aria-busy');
-      var rec = R.normalize(req.k, req.d, pid, req.x);
-      return R.share(rec, b);
+      var rec = ctx.R.normalize(req.k, req.d, pid, ctx.extra);
+      return ctx.R.share(rec, b);
     }).catch(function () {
       b.removeAttribute('aria-busy');
       notice('pdx-shr-fail', 'Share image', 'Could not load the image maker. Check your connection and try again.');

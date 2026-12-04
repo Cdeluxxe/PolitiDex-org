@@ -85,6 +85,9 @@
     if (m) return MONTHS[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1];
     var t = new Date(s);
     if (isNaN(t.getTime())) return '';
+    // A timestamp at exactly 00:00:00Z is a date the source gave without a time (the roll-call
+    // list stores some that way); read it as that calendar day, not the evening before.
+    if (/T00:00:00(\.000)?Z$/.test(s)) return MONTHS[t.getUTCMonth()] + ' ' + t.getUTCDate() + ', ' + t.getUTCFullYear();
     return MONTHS[t.getMonth()] + ' ' + t.getDate() + ', ' + t.getFullYear();
   }
   function hostOf(u) {
@@ -162,7 +165,7 @@
     if (it.bill) cite.push(clean(it.bill));
     if (date) cite.push(date);
     cite.push(host || 'openstates.org');
-    cite.push('via Open States');
+    if (!it.longTitle && !it.billTitle) cite.push('via Open States');
     var w = str(it.voteWord || it.vote).trim();
     // The motion text carries the outcome and the tally after a colon ("H 3rd Reading:Failed
     // 30-31-1-0-0"); both are printed on the Result line, so the Question keeps only the motion.
@@ -173,6 +176,8 @@
       kind: 'state_vote', pid: str(pid || it.pid), evType: 'vote',
       eyebrow: 'State legislature vote' + (it.chamberLabel ? ' · ' + clean(it.chamberLabel) : ''),
       ident: clean(it.bill), title: clean(it.title),
+      // The official long title ("AN ACT relating to ...") when the vote row carries it. Official text only.
+      longTitle: clean(it.longTitle || it.billTitle || ''),
       vote: w ? w.toUpperCase() : 'VOTE',
       question: motion, result: res, date: date, issueKey: tk,
       topics: tk ? [{ key: tk, label: issueLabelOf(tk) }] : [],
@@ -189,28 +194,87 @@
     var g = s && s.evidenceType;
     return (g === 'vote' || g === 'own_words' || g === 'quoted_in_news') ? g : null;
   }
+  // Plain headline subject for a stance: the linked bill when the data links one ("H.R. 1,
+  // One Big Beautiful Bill Act"), else the stance's own topic label. Never invented.
+  function stripIdent(t) { return clean(t).replace(/^[A-Za-z.\s]*\d+\s*[—–-]\s*/, ''); }
+  function billSubject(v) {
+    var title = stripIdent(v.title).replace(/\s*\([^)]*\)\s*$/, '').trim();
+    var id = clean(v.ident || v.number);
+    if (id && title) return id + ', ' + title;
+    return id || title;
+  }
+  function citeOf(src) {
+    src = src || {};
+    var label = clean(src.label).replace(/^Source:\s*/i, '');
+    var host = hostOf(src.url || src.link);
+    var d = dayText(src.date || '');
+    var out = [];
+    if (label) out.push(label);
+    if (d && label.indexOf(d) < 0 && !/\d{4}-\d{2}-\d{2}/.test(label)) out.push(d);
+    if (host && label.toLowerCase().indexOf(host) < 0) out.push(host);
+    return out.join(' · ');
+  }
+  // Find the roll call a stance's own source or evidence line names. Exact match only: a
+  // Senate LIS url (vote_<congress>_<session>_<roll>), a House clerk url, or "<Chamber> Roll
+  // Call Vote N" with a year in the evidence line. Zero or several matches = no linked vote.
+  function findLinkedVote(s, items) {
+    if (!s || !items || !items.length) return null;
+    var url = str(s.source && s.source.url), ev = str(s.evidence) + ' ' + str(s.detail);
+    var want = null, m;
+    if ((m = /vote_(\d+)_(\d)_0*(\d+)\.htm/i.exec(url))) want = { chamber: 'senate', congress: +m[1], session: +m[2], roll: +m[3] };
+    else if ((m = /clerk\.house\.gov\/evs\/(\d{4})\/roll0*(\d+)\.xml/i.exec(url))) want = { chamber: 'house', year: +m[1], roll: +m[2] };
+    else if ((m = /\b(Senate|House)\s+Roll\s*Call(?:\s+Vote)?\s+#?(\d+)/i.exec(ev))) {
+      var y = /\b(20\d\d)\b/.exec(ev);
+      if (y) want = { chamber: m[1].toLowerCase(), year: +y[1], roll: +m[2] };
+    }
+    if (!want) return null;
+    var hits = items.filter(function (it) {
+      if (!it || it.kind !== 'vote' || !/^(yea|nay|present|not_voting)$/.test(str(it.position))) return false;
+      if (str(it.chamber).toLowerCase() !== want.chamber || +it.rollNumber !== want.roll) return false;
+      if (want.congress) return +it.congress === want.congress && +it.session === want.session;
+      var d = new Date(it.date);
+      return !isNaN(d.getTime()) && d.getUTCFullYear() === want.year;
+    });
+    return hits.length === 1 ? hits[0] : null;
+  }
   function fromStance(s, pid, extra) {
     s = s || {};
     extra = extra || {};
     var src = s.source || {};
-    var label = clean(src.label).replace(/^Source:\s*/i, '');
-    var host = hostOf(src.url);
-    var date = dayText(s.date || s.statedOn || s.publishedAt || (s.pipeline && (s.pipeline.date || s.pipeline.publishedAt)) || '');
-    var cite = [];
-    if (label) cite.push(label);
-    if (date) cite.push(date);
-    if (host && label.toLowerCase().indexOf(host) < 0) cite.push(host);
+    var srcs = Array.isArray(s.sources) ? s.sources : [];
+    var date = dayText(s.date || s.statedOn || s.publishedAt || (s.pipeline && (s.pipeline.date || s.pipeline.publishedAt)) ||
+      (srcs[0] && srcs[0].date) || '');
     var t = evTypeOf(s);
+    var linked = extra.vote ? fromVrItem(extra.vote, pid) : null;
+    var key = str(s.issueKey);
+    var topicLabel = key ? issueLabelOf(key) : clean(s.topic);
+    // Further evidence lines, each with its own outlet and date, from the stance's own sources list.
+    var more = [];
+    srcs.forEach(function (x) {
+      if (!x || more.length >= 2) return;
+      var link = str(x.link || x.url);
+      if (link && link === str(src.url) && !x.excerpt) return;
+      var ex = clean(x.excerpt);
+      if (!ex) return;
+      more.push({ text: ex, cite: citeOf({ label: x.label, date: x.date, url: link }) });
+    });
+    var cites = [];
+    var main = citeOf(Object.assign({}, src, { date: srcs[0] && str(srcs[0].link) === str(src.url) ? srcs[0].date : '' }));
+    if (main) cites.push('Stated position: ' + main);
+    if (linked) cites.push('Vote: ' + linked.citation);
     return {
       kind: 'stance', pid: str(pid || s.pid), evType: t,
       eyebrow: 'Stated position' + (clean(s.topic) ? ' · ' + clean(s.topic) : ''),
-      topics: (clean(s.topic) || s.issueKey) ? [{ key: str(s.issueKey), label: clean(s.topic) || issueLabelOf(s.issueKey) }] : [],
-      tags: ['Stated position'],
+      topics: topicLabel ? [{ key: key, label: topicLabel }] : [],
+      tags: [],
       stance: STANCE_WORD[str(s.issueStance || s.pos).toLowerCase()] || '',
-      text: clean(s.text), evidence: clean(s.evidence), date: date,
-      issueKey: str(s.issueKey),
+      headline: linked ? billSubject(linked) : clean(s.topic),
+      text: clean(s.text), evidence: clean(s.evidence), moreEvidence: more, date: date,
+      voteRec: linked,
+      issueKey: key,
       name: extra.name || '', office: extra.office || '',
-      citation: cite.join(' · ') || 'Source on the PolitiDex profile',
+      citation: cites.length ? cites[0] : 'Source on the PolitiDex profile',
+      citations: cites.length ? cites : ['Source on the PolitiDex profile'],
       sourceUrl: str(src.url)
     };
   }
@@ -275,7 +339,10 @@
   // Builds the full draw list for one record. Every string on the image comes
   // through here, which is what lets the test read the image's words without a
   // browser. Returns { ops, texts, family, person }.
-  function plan(rec, measure) {
+  // One layout pass at a given canvas height. `overflow` is true when something had to be
+  // trimmed, which is the cue (see plan) to try a taller canvas.
+  function planAt(rec, measure, Hh) {
+    var overflow = false;
     var who = personFor(rec);
     var fam = familyColor(rec.issueKey);
     var ops = [], texts = [];
@@ -287,6 +354,7 @@
     }
     function lines(t, x, y, font, color, lh, maxW, maxLines, ls) {
       var r = wrap(mls(ls), t, font, maxW, maxLines);
+      if (r.clipped) overflow = true;
       r.lines.forEach(function (ln, i) { text(ln, x, y + i * lh, font, color, 'left', ls); });
       return y + r.lines.length * lh;
     }
@@ -314,7 +382,8 @@
     // The real logo asset (assets/politidex-wordmark.png, 720x393: scales + PoliDex + tagline).
     ops.push({ op: 'logo', x: PAD - 8, y: 26, h: 128 });
     texts.push('POLITIDEX');   // the wordmark reads PoliDex; kept so the image's words can be checked
-    var ev = rec.evType ? EV_LABEL[rec.evType] : '';
+    // A stance card's corner badge says what the picture is; its evidence type is named in the Evidence block.
+    var ev = rec.kind === 'stance' ? 'STANCE' : (rec.evType ? EV_LABEL[rec.evType] : '');
     if (ev) {
       var evFont = '700 26px ' + COND, evLs = 2.2;
       var evW = measure(ev, evFont) + evLs * ev.length + 44;
@@ -342,7 +411,11 @@
     }
 
     // The record card.
-    var FOOT = H - 96, SRC_TOP = H - 236;
+    var cites = (rec.citations && rec.citations.length) ? rec.citations : [rec.citation];
+    var citeLines = [];
+    cites.forEach(function (c) { var r = wrap(measure, c, '500 30px ' + SANS, W - PAD * 2, 2); if (r.clipped) overflow = true; r.lines.forEach(function (l) { citeLines.push(l); }); });
+    citeLines = citeLines.slice(0, 5);
+    var FOOT = Hh - 96, SRC_TOP = FOOT - 70 - citeLines.length * 38 - 6;
     var cardY = hy + PH + 40, cardX = PAD, cardW = W - PAD * 2, ix = cardX + 40, iw = cardW - 80;
     var cardOp = { op: 'card', x: cardX, y: cardY, w: cardW, h: 0, accent: fam.color };
     ops.push(cardOp);
@@ -352,7 +425,7 @@
       var tc = familyColor(t.key);
       tagRow.push({ label: t.label, bg: tc.soft, line: tc.color, ink: tc.ink, color: tc.color, dot: true });
     });
-    y = chips(tagRow, ix, y, iw) + 22;
+    if (tagRow.length) y = chips(tagRow, ix, y, iw) + 22;
     var limit = SRC_TOP - 30;
 
     if (rec.kind === 'vote' || rec.kind === 'state_vote') {
@@ -360,6 +433,11 @@
       if (rec.date) text(rec.date, ix + iw, y + 58, '600 32px ' + COND, INK3, 'right', 1);
       y += 62 + 16;
       y = lines(rec.title || '(No title on file)', ix, y + 38, '600 38px ' + SANS, '#e8eefc', 48, iw, 4) - 30;
+      if (rec.longTitle) {
+        y += 14;
+        text('OFFICIAL TITLE', ix, y + 26, '700 22px ' + COND, META_K, 'left', 2.4);
+        y = lines(rec.longTitle, ix, y + 62, '500 28px ' + SANS, INK2, 36, iw, 9) - 20;
+      }
       // The vote cast: the site's neutral pill, never green or red.
       var voteLine = (/^(DID NOT VOTE|PRESENT|NOT VOTING|ABSENT|EXCUSED)/.test(rec.vote) ? '' : 'VOTED ') + rec.vote;
       var vf = '700 52px ' + COND;
@@ -369,49 +447,115 @@
       text(voteLine, ix + 32, y + 56, vf, NEUTRAL_INK, 'left', 1.6);
       y += 80 + 12;
       [['Question', rec.question], ['Result', rec.result]].forEach(function (m) {
-        if (!m[1] || y + 44 > limit) return;
+        if (!m[1]) return;
+        if (y + 44 > limit) { overflow = true; return; }
         text(m[0].toUpperCase(), ix, y + 32, '700 22px ' + COND, META_K, 'left', 2.4);
         y = lines(m[1], ix + 150, y + 32, '500 30px ' + SANS, INK2, 38, iw - 150, 2) - 8;
       });
-      if (rec.note && y + 40 <= limit) y = lines(rec.note, ix, y + 30, 'italic 500 27px ' + SANS, INK3, 34, iw, 1) + 4;
+      if (rec.note) { if (y + 40 <= limit) y = lines(rec.note, ix, y + 30, 'italic 500 27px ' + SANS, INK3, 34, iw, 1) + 4; else overflow = true; }
     } else {
-      if (rec.stance) {
-        var sp = STANCE_PILL[rec.stance];
-        var sf = '800 34px ' + SANS, sw = measure(rec.stance, sf) + 40 + 40;
-        ops.push({ op: 'pill', x: ix, y: y, w: sw, h: 72, fill: sp.bg, line: sp.line, lw: 3, r: 18 });
-        ops.push({ op: 'dot', x: ix + 30, y: y + 36, r: 9, fill: sp.c });
-        text(rec.stance, ix + 56, y + 49, sf, sp.c);
-        if (rec.date) text(rec.date, ix + iw, y + 48, '600 32px ' + COND, INK3, 'right', 1);
-        y += 72 + 30;
+      // 1. The direction first and biggest, then a plain headline built from the data.
+      var sp = rec.stance ? STANCE_PILL[rec.stance] : null, hx = ix, hw = iw;
+      if (sp) {
+        var sf = '800 36px ' + SANS, sw = measure(rec.stance, sf) + 40 + 44;
+        ops.push({ op: 'pill', x: ix, y: y, w: sw, h: 76, fill: sp.bg, line: sp.line, lw: 3, r: 18 });
+        ops.push({ op: 'dot', x: ix + 32, y: y + 38, r: 9, fill: sp.c });
+        text(rec.stance, ix + 58, y + 51, sf, sp.c);
+        hx = ix + sw + 24; hw = iw - sw - 24;
       }
-      var evLines = rec.evidence ? wrap(measure, rec.evidence, '500 29px ' + SANS, iw - 150).lines.slice(0, 2).length : 0;
-      var room = limit - y - (evLines ? 30 + evLines * 38 + 16 : 0);
+      var hl = rec.headline ? wrap(measure, rec.headline, '700 38px ' + SANS, hw, 2) : { lines: [], clipped: false };
+      if (hl.clipped) overflow = true;
+      var hlh = 44, hstart = hl.lines.length > 1 ? y + 36 : y + 50;
+      hl.lines.forEach(function (ln, i) { text(ln, hx, hstart + i * hlh, '700 38px ' + SANS, INK, 'left'); });
+      y += Math.max(76, hl.lines.length * hlh + 14) + 30;
+      // Reserve the evidence and vote blocks first; the claim gets what is left.
+      var evItems = [];
+      if (rec.evidence) evItems.push({ text: rec.evidence, cite: '' });
+      (rec.moreEvidence || []).forEach(function (m) { evItems.push(m); });
+      var evH = 0;
+      if (evItems.length || rec.evType) {
+        evH = 56;
+        evItems.forEach(function (it) {
+          evH += Math.min(3, wrap(measure, it.text, '500 29px ' + SANS, iw).lines.length) * 38 + (it.cite ? 34 : 0) + 12;
+        });
+      }
+      var vr = rec.voteRec, vrH = 0, vrTitle = null;
+      if (vr) {
+        vrTitle = wrap(measure, stripIdent(vr.title), '500 28px ' + SANS, iw - 56, 2);
+        vrH = 8 + 190 + vrTitle.lines.length * 36 + 8;
+      }
+      var room = limit - y - 56 - evH - vrH;
       var sizes = [46, 42, 38, 34, 30], chosen = null;
       for (var si = 0; si < sizes.length; si++) {
         var f = '500 ' + sizes[si] + 'px ' + SANS, lh = Math.round(sizes[si] * 1.34);
-        var maxL = Math.max(1, Math.floor(room / lh));
+        var maxL = Math.max(2, Math.floor(room / lh));
         chosen = { f: f, lh: lh, maxL: maxL };
-        if (!wrap(measure, rec.text, f, iw).clipped && wrap(measure, rec.text, f, iw).lines.length <= maxL) break;
+        if (wrap(measure, rec.text, f, iw).lines.length <= maxL) break;
       }
-      y = lines(rec.text || '', ix, y + chosen.lh - 8, chosen.f, '#e8eefc', chosen.lh, iw, chosen.maxL) - chosen.lh + 26;
-      if (evLines) {
-        y += 8;
-        text('RECORD', ix, y + 30, '700 22px ' + COND, '#4e72a0', 'left', 2.4);
-        y = lines(rec.evidence, ix + 150, y + 30, '500 29px ' + SANS, '#9fb4d4', 38, iw - 150, 2) - 8;
+      if (chosen.f.indexOf('34px') > 0 || chosen.f.indexOf('30px') > 0) overflow = true;   // prefer a taller card to small type
+      // 2. Their words.
+      text('THEIR WORDS', ix, y + 22, '700 22px ' + COND, META_K, 'left', 2.6);
+      y = lines(rec.text || '', ix, y + 22 + chosen.lh + 4, chosen.f, '#e8eefc', chosen.lh, iw, chosen.maxL) - chosen.lh + 30;
+      // 3. The evidence behind it, with its type label and where it came from.
+      if (evItems.length || rec.evType) {
+        ops.push({ op: 'rect', x: ix, y: y, w: iw, h: 1.5, fill: 'rgba(255,255,255,0.08)' });
+        y += 36;
+        text('EVIDENCE', ix, y + 4, '700 22px ' + COND, META_K, 'left', 2.6);
+        if (rec.evType) {
+          var tl = EV_LABEL[rec.evType], tf = '700 22px ' + COND, tw = measure(tl, tf) + 2 * tl.length + 32;
+          ops.push({ op: 'pill', x: ix + 170, y: y - 22, w: tw, h: 38, fill: NEUTRAL.bg, line: NEUTRAL.line, lw: 2 });
+          text(tl, ix + 170 + 16, y + 4, tf, NEUTRAL.ink, 'left', 2);
+        }
+        y += 14;
+        evItems.forEach(function (it) {
+          y = lines(it.text, ix, y + 38, '500 29px ' + SANS, '#b9cae3', 38, iw, 3) - 38 + 46;
+          if (it.cite) { text(it.cite, ix, y - 8, '600 24px ' + COND, INK3, 'left', 0.6); y += 26; }
+        });
+        y += 6;
+      }
+      // 4. The vote that backs it, when the stance data links one: neutral, no green or red.
+      if (vr) {
+        var vy = y + 8, vh = vrH - 8;
+        ops.push({ op: 'pill', x: ix, y: vy, w: iw, h: vh, fill: 'rgba(255,255,255,0.04)', line: 'rgba(255,255,255,0.10)', lw: 2, r: 18 });
+        text('VOTE RECORD', ix + 28, vy + 44, '700 22px ' + COND, META_K, 'left', 2.6);
+        text(vr.ident, ix + 28, vy + 106, '400 62px ' + DISPLAY, INK, 'left', 2);
+        var vl = (/^(DID NOT VOTE|PRESENT)/.test(vr.vote) ? '' : 'VOTED ') + vr.vote, vf2 = '700 36px ' + COND;
+        var vw2 = measure(vl, vf2) + 1.4 * vl.length + 44;
+        ops.push({ op: 'pill', x: ix + iw - 28 - vw2, y: vy + 62, w: vw2, h: 56, fill: NEUTRAL_BG, line: NEUTRAL_LINE, lw: 2, r: 14 });
+        text(vl, ix + iw - 28 - vw2 + 22, vy + 100, vf2, NEUTRAL_INK, 'left', 1.4);
+        var ty = vy + 150;
+        vrTitle.lines.forEach(function (ln, i) { text(ln, ix + 28, ty + i * 36, '500 28px ' + SANS, INK2); });
+        if (vrTitle.clipped) overflow = true;
+        var qline = [vr.question, vr.result, vr.date].filter(Boolean).join(' · ');
+        text(qline, ix + 28, ty + vrTitle.lines.length * 36 + 14, '600 25px ' + COND, INK3, 'left', 0.6);
+        y = vy + vh;
       }
     }
+    if (y + 30 > SRC_TOP - 24) overflow = true;
     cardOp.h = Math.min(SRC_TOP - 24 - cardY, y + 30 - cardY);
 
     // Source, written out so the image verifies itself without a link.
     text('SOURCE', PAD, SRC_TOP + 22, '700 24px ' + COND, META_K, 'left', 3);
-    lines(rec.citation, PAD, SRC_TOP + 66, '500 30px ' + SANS, INK2, 38, W - PAD * 2, 3);
+    citeLines.forEach(function (l, i) { text(l, PAD, SRC_TOP + 66 + i * 38, '500 30px ' + SANS, INK2); });
 
     // Footer: the address that survives a stripped link.
     ops.push({ op: 'rect', x: 0, y: FOOT, w: W, h: 1.5, fill: 'rgba(255,255,255,0.08)' });
-    ops.push({ op: 'rect', x: 0, y: FOOT + 1.5, w: W, h: H - FOOT, fill: 'rgba(0,0,0,0.25)' });
-    text(slugUrl(rec.pid), PAD, H - 34, '700 44px ' + COND, GOLD, 'left', 1.2);
-    text('Check the record yourself', W - PAD, H - 36, '600 24px ' + COND, META_K, 'right', 2.6);
-    return { ops: ops, texts: texts, family: fam, person: who };
+    ops.push({ op: 'rect', x: 0, y: FOOT + 1.5, w: W, h: Hh - FOOT, fill: 'rgba(0,0,0,0.25)' });
+    text(slugUrl(rec.pid), PAD, Hh - 34, '700 44px ' + COND, GOLD, 'left', 1.2);
+    text('Check the record yourself', W - PAD, Hh - 36, '600 24px ' + COND, META_K, 'right', 2.6);
+    return { ops: ops, texts: texts, family: fam, person: who, H: Hh, overflow: overflow };
+  }
+
+  // 1080x1350 when the record fits; taller, in 30px steps up to 1920, only when it would otherwise
+  // be trimmed. At the tallest size anything still too long is cut with an ellipsis, never overflowed.
+  var MAX_H = 1920, MIN_H = 1350, STEP = 30;
+  function plan(rec, measure) {
+    var p;
+    for (var h = MIN_H; h <= MAX_H; h += STEP) {
+      p = planAt(rec, measure, h);
+      if (!p.overflow) return p;
+    }
+    return p;
   }
 
   function initialsOf(name) {
@@ -498,7 +642,7 @@
     ctx.textBaseline = 'alphabetic';
     p.ops.forEach(function (o) {
       if (o.op === 'ground') {
-        ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = BG; ctx.fillRect(0, 0, W, canvas.height);
         var g = ctx.createLinearGradient(0, 0, 0, 640);
         g.addColorStop(0, 'rgba(30,53,96,0.42)'); g.addColorStop(1, 'rgba(30,53,96,0)');
         ctx.fillStyle = g; ctx.fillRect(0, 0, W, 640);
@@ -559,6 +703,7 @@
     return Promise.all([fontsReady(), loadImage(avatarSrc(rec.pid)), loadImage('/assets/politidex-wordmark.png')]).then(function (r) {
       var measure = function (t, f) { ctx.font = f; return ctx.measureText(t).width; };
       var p = plan(rec, measure);
+      canvas.height = p.H;   // resets the context; every draw sets its own font
       paint(canvas, p, { photo: r[1], logo: r[2] });
       return canvas;
     });
@@ -659,7 +804,8 @@
   }
 
   window.PDXShareRecordImage = {
-    W: W, H: H,
+    W: W, H: H, MAX_H: MAX_H,
+    findLinkedVote: findLinkedVote,
     normalize: normalize,
     fromVrItem: fromVrItem,
     fromStateVote: fromStateVote,

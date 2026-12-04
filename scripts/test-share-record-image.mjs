@@ -62,7 +62,7 @@ ok(news.texts.includes("QUOTED IN NEWS"), "quoted-in-news label is drawn");
 
 // long text is clipped, never overflows the footer
 const long = R.plan(R.normalize("stance", { text: "word ".repeat(600), source: { label: "S", url: "https://a.com" } }, "barrasso"), measure);
-ok(long.ops.filter((o) => o.op === "text").every((o) => o.y < 1350), "long text stays on the canvas");
+ok(long.H <= R.MAX_H && long.ops.filter((o) => o.op === "text").every((o) => o.y < long.H), "long text stays on the (taller) canvas");
 ok(/…$/.test(long.texts.find((t) => /word/.test(t) && /…$/.test(t)) || ""), "overlong text is clipped with an ellipsis");
 
 // restyle: real logo asset, no repeated result in the Question, topic chip
@@ -72,7 +72,30 @@ ok(!/Failed 30-31|:Failed/.test(R.normalize("state_vote", { motion: "H 3rd Readi
 ok(R.normalize("state_vote", { motion: "H 3rd Reading:Failed 30-31-1-0-0" }, "x").question === "H 3rd Reading", "state vote Question keeps only the motion");
 ok(pv.texts.some((t) => /HOSTILITIES|IRAN/i.test(t)) === (vote.topics.length > 0), "vote topic chip is drawn when the vote has a topic tag");
 ok(vote.topics.length === 1 && vote.topics[0].key === "iran_hostilities", "vote topic tag is read from the record's issue mapping");
-ok(R.plan(st, measure).texts.some((t) => /WHIPPING H\.R\.1/.test(t)), "stance topic chip is drawn");
+const stp = R.plan(st, measure);
+ok(stp.texts.includes("STANCE") && stp.texts.indexOf("STANCE") < stp.texts.indexOf("VOTE"), "stance corner badge says STANCE (the evidence type is named in the Evidence block)");
+ok(stp.texts.some((t) => /income|tax/i.test(t)) && stp.ops.some((o) => o.op === "dot"), "stance card keeps a small family-colour topic chip from the issue map");
+
+// v3: whole picture in one card
+const stItems = [{ kind: "vote", chamber: "senate", rollNumber: 372, congress: 119, session: 1, position: "yea", number: "H.R. 1", title: "H.R. 1 — One Big Beautiful Bill Act (reconciliation, title II of H. Con. Res. 14)", action: "On Passage of the Bill", result: "passed", date: "2025-07-01T00:00:00.000Z", source: { url: "https://www.senate.gov/x" } },
+  { kind: "vote", chamber: "senate", rollNumber: 354, congress: 119, session: 1, position: "nay", number: "H.R. 1" }];
+const stData = { topic: "Whipping H.R.1", issueKey: "lower_taxes", issueStance: "support", text: "As Majority Whip, counted and secured votes for the One Big Beautiful Bill Act.",
+  evidence: "Recorded a Yea vote on H.R. 1, Senate Roll Call Vote 372, July 1, 2025.", source: { label: "U.S. Senate", url: "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00372.htm" }, evidenceType: "vote" };
+const lv = R.findLinkedVote(stData, stItems);
+ok(lv && lv.rollNumber === 372, "linked vote found by exact chamber + roll + congress/session from the stance source");
+ok(R.findLinkedVote({ source: { url: "https://a.com" }, evidence: "nothing" }, stItems) === null, "no linked vote when the stance data names none");
+ok(R.findLinkedVote({ source: { url: "https://www.senate.gov/x/vote_119_1_00999.htm" } }, stItems) === null, "no linked vote when the roll is not in the record");
+const full = R.plan(R.normalize("stance", stData, "barrasso", { vote: lv }), measure);
+const ft = full.texts.join("\n");
+ok(!full.texts.some((t) => /WHIPPING/i.test(t)), "with a linked vote the opaque curated topic is not printed");
+ok(full.texts.some((t) => /^SUPPORTS$/.test(t)) && full.texts.some((t) => /^H\.R\. 1, One Big Beautiful Bill Act$/.test(t)), "headline is direction + bill, built from the data");
+ok(full.texts.includes("THEIR WORDS") && full.texts.includes("EVIDENCE") && full.texts.includes("VOTE RECORD") && full.texts.includes("VOTED YEA"), "card shows words, evidence and the backing vote");
+ok(/Jul 1, 2025/.test(ft) && /Vote: U\.S\. Senate roll call 372/.test(ft), "the vote's date and citation are written out (midnight-UTC date reads as Jul 1)");
+ok(full.H <= R.MAX_H && full.H >= 1350, "canvas grows only as far as needed");
+ok(!/#4ade80|#f87171|#22c55e|#ef4444/i.test(JSON.stringify(full.ops)), "no green/red on the vote block");
+const sd = R.plan(R.normalize("state_vote", { bill: "SF 110", title: "Residential property tax revisions.", longTitle: "AN ACT relating to taxation and revenue; providing for administration of the property tax.", motion: "H 3rd Reading", voteWord: "No", date: "2026-03-05", sourceUrl: "https://lso.wyoleg.gov/x", stateName: "Wyoming" }, "harshman_wy"), measure);
+ok(sd.texts.includes("OFFICIAL TITLE") && sd.texts.some((t) => /^AN ACT relating to taxation/.test(t)), "state vote shows the official long title when the row carries it");
+ok(!R.plan(R.normalize("state_vote", { bill: "SF 110", title: "Residential property tax revisions.", voteWord: "No", date: "2026-03-05" }, "harshman_wy"), measure).texts.includes("OFFICIAL TITLE"), "no long-title block when the row has none (nothing invented)");
 ok(/PDXIssueColors/.test(read("share-record-image.js")) && !/#4ade80|#f87171/i.test(read("share-record-image.js")), "topic chips read PDXIssueColors; no green/red vote colours in the renderer");
 
 // button + lazy loading
