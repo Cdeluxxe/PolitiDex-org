@@ -52,7 +52,7 @@ Validated by `scripts/define-core-national-issues-jun2026.mjs` and
 | 4 | **Government Spending, Debt & Waste** | `lower_taxes`, `gov_waste`, `gov_balance`, `national_debt`, `audit_spending`, `gov_regulation`, `cut_spending`, `gov_services` ★ |
 | 5 | **Abortion / Reproductive Rights** | `pro_life`, `repro_balance`, `pro_choice` |
 | 6 | **Gun Rights & Gun Control** | `gun_rights`, `gun_balance`, `gun_safety` |
-| 7 | **Climate, Energy & Land** | `climate_action`, `enviro_energy`, `enviro_balance`, `lands_energy`, `lands_preserve` ★, `lands_keep_public` ★, `lands_balance` ★, `lands_local` ★, `property_rights` ★, `datacenter_growth`, `datacenter_water`, `datacenter_power`, `disaster_resilience`, `water`, `water_storage`, `energy_production`, `permitting_reform` |
+| 7 | **Climate, Energy & Land** | `climate_action`, `enviro_energy`, `enviro_balance`, `lands_energy`, `lands_preserve` ★, `lands_keep_public` ★, `lands_balance` ★, `lands_local` ★, `property_rights` ★, `datacenter_growth`, `datacenter_water`, `datacenter_power`, `disaster_resilience`, `water`, `great_salt_lake`, `water_storage`, `energy_production`, `permitting_reform` |
 | 8 | **Crime & Public Safety** | `back_police`, `justice_balance`, `justice_reform`, `cannabis_reform`, `tough_on_crime` |
 | 9 | **Election Integrity** | `election_integrity`, `election_security`, `democracy_balance`, `voting_access`, `voter_id` |
 | 10 | **Checks, Balances & Government Reform** | `checks_balances`, `war_powers`, `judicial_check`, `power_of_purse`, `congress_oversight`, `states_federal_power`, `state_standing`, `guard_authority`, `civil_service_control`, `scotus_reform` ★, `term_limits` ★, `stock_trading_ban` ★, `gov_transparency` ★, `campaign_finance` ★, `reform_balance` ★ |

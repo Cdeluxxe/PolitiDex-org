@@ -4,7 +4,7 @@
  * WHAT THIS IS AND WHY IT EXISTS SEPARATELY FROM alignment-tool.js
  * ────────────────────────────────────────────────────────────────────────────
  * This file is a VERBATIM copy of the vocabulary region at the top of
- * alignment-tool.js — lines 110 through 1422 of that file, byte for byte, with
+ * alignment-tool.js — lines 110 through 1429 of that file, byte for byte, with
  * nothing added inside and nothing taken out. It is the issue register plus the
  * core-issue parent table plus the three category tables, and it publishes
  * exactly the same globals that region publishes there:
@@ -602,7 +602,14 @@
       // it removed a conservation requirement or its funding. A conservation outreach or
       // messaging bill sits at the narrow-link floor; the direction is not in question,
       // the size of the measure is.
-      water:              { label: '💧 Water Conservation', chip: 'Conserve water and protect rivers and the Great Salt Lake from drying up', cat: 'enviro', stanceKeys: [], keywords: ['water','water right','water policy','drought','great salt lake','lake powell','bear river','conservation','colorado river'] },
+      water:              { label: '💧 Water Conservation', chip: 'Conserve water and protect rivers and lakes', cat: 'enviro', stanceKeys: [], keywords: ['water','water right','water policy','drought','great salt lake','lake powell','bear river','conservation','colorado river'] },
+      // SCOPE (great_salt_lake): the Great Salt Lake itself — lake level, water
+      // delivered to the lake, dust from the exposed lakebed, and wildlife that
+      // depends on it. A more specific key under Water Conservation, in the same
+      // Climate, Energy & Land family. Existing stance cards and evidence stay on
+      // `water` until they are re-filed; `great salt lake` remains in water's
+      // keywords so current routing is unchanged.
+      great_salt_lake:    { label: '🏞️ Great Salt Lake', chip: 'Keep the Great Salt Lake from drying up — water for the lake, dust and wildlife protection', cat: 'enviro', stanceKeys: [], keywords: ['great salt lake','gsl'] },
       water_storage:      { label: '🚰 Water Storage & Infrastructure', chip: 'Build reservoirs, pipelines and recycling to secure future water supply', cat: 'enviro', stanceKeys: [], keywords: ['water','water storage','reservoir','dam','pipeline','infrastructure','water supply','recycling','water reuse','aquifer','lake powell pipeline','drought','colorado river'] },
       enviro_balance:     { label: '⚖️ Practical Stewardship', chip: 'Protect clean air and water while keeping responsible jobs in farming and energy', cat: 'enviro', stanceKeys: [], keywords: ['conservation','environment','stewardship','clean air','clean water','recreation','balance','wildlife','land','responsible'] },
       // SCOPE (climate_action): programmes, subsidies and rules that cut emissions —
@@ -1348,7 +1355,7 @@
         keys: ['gun_rights','gun_balance','gun_safety'] },
       { key: 'climate_energy', label: '🌱 Climate, Energy & Land',
         blurb: 'Climate action, clean and domestic energy, water, disaster resilience, who owns and may use the public estate, and what a government may do to a parcel its owner holds.',
-        keys: ['climate_action','enviro_energy','enviro_balance','lands_energy','lands_preserve','lands_keep_public','lands_balance','lands_local','property_rights','datacenter_growth','datacenter_water','datacenter_power','disaster_resilience','water','water_storage','energy_production','permitting_reform','tribal_consultation','mine_cleanup'] },
+        keys: ['climate_action','enviro_energy','enviro_balance','lands_energy','lands_preserve','lands_keep_public','lands_balance','lands_local','property_rights','datacenter_growth','datacenter_water','datacenter_power','disaster_resilience','water','great_salt_lake','water_storage','energy_production','permitting_reform','tribal_consultation','mine_cleanup'] },
       { key: 'crime_safety', label: '👮 Crime & Public Safety',
         blurb: 'Policing, violent crime, sentencing and justice reform, and public safety.',
         keys: ['back_police','justice_balance','justice_reform','cannabis_reform','tough_on_crime'] },

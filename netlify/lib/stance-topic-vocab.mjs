@@ -4,7 +4,7 @@
 // The scorer (stance-score-core.mjs) keeps its hand-calibrated rules for
 // cost_living (the Talarico ground truth) and healthcare_costs. Every OTHER key
 // in the issue register (ISSUE_MAP in alignment-tool.js → db/issue-keys.json,
-// the same 136 keys the related-issues map relates) gets its rules from the
+// the same 142 keys the related-issues map relates) gets its rules from the
 // compact spec below. The rule engine is unchanged: R1–R6 and WEIGHTS apply to
 // every topic alike; a topic only supplies what counts as a mention, an
 // explicit statement and an implication.
@@ -543,12 +543,20 @@ export const ISSUE_TOPIC_VOCAB = {
     terms: String.raw`public transit|transit|rail|buses|light rail|high-speed rail|commut\w+`,
     up: [String.raw`(?:public |mass )?transit`, String.raw`(?:high-speed |light |passenger )?rail`, String.raw`(?:bus|transit) (?:service|systems|routes)`, String.raw`amtrak`],
     downCon: [String.raw`(?:high-speed |light )?rail (?:projects?|funding)`, String.raw`transit (?:funding|projects?)`] },
-  water: { label: "Water Conservation", pos: "Conserve water and protect rivers and the Great Salt Lake from drying up",
+  water: { label: "Water Conservation", pos: "Conserve water and protect rivers and lakes",
     terms: String.raw`water conservation|great salt lake|rivers?|colorado river|drought|aquifers?`,
     up: [String.raw`(?:the )?great salt lake`, String.raw`(?:our )?(?:rivers|watersheds|aquifers|water supply)`, String.raw`water conservation`, String.raw`(?:the )?colorado river`],
     pro: [String.raw`\bconserv\w{0,3}\b${GAP}\bwater\b`],
     problems: [String.raw`(?:water )?waste`, String.raw`(?:the )?drying (?:of )?(?:the )?(?:great salt )?lake`],
     outcome: String.raw`(?:great salt )?lake (?:is )?(?:drying up|shrinking|disappearing)|record low (?:water|lake) levels` },
+  // Great Salt Lake is a more specific key under Water Conservation. Water keeps
+  // its "great salt lake" terms so existing routing and scores are unchanged.
+  // Cards already filed under water are not moved.
+  great_salt_lake: { label: "Great Salt Lake", pos: "Keep the Great Salt Lake from drying up — water for the lake, dust and wildlife protection",
+    terms: String.raw`great salt lake|gsl (?:dust|wetlands?|inflows?)|exposed (?:lakebed|lake bed)|farmington bay`,
+    up: [String.raw`(?:the )?great salt lake`, String.raw`(?:lake|gsl) (?:inflows?|levels?)`, String.raw`(?:the )?(?:exposed )?lakebed`],
+    problems: [String.raw`(?:the )?drying (?:of )?(?:the )?great salt lake`, String.raw`(?:great salt lake|gsl) dust`, String.raw`exposed (?:lakebed|lake bed)`],
+    outcome: String.raw`(?:the )?great salt lake (?:is )?(?:drying up|shrinking|disappearing)|record low (?:great salt )?lake levels` },
   water_storage: { label: "Water Storage & Infrastructure", pos: "Build reservoirs, pipelines and recycling to secure future water supply",
     terms: String.raw`reservoirs?|water (?:storage|supply|infrastructure|projects?)|pipelines?|desalination|water recycling`,
     up: [String.raw`(?:new )?reservoirs?`, String.raw`water (?:storage|supply|infrastructure|projects?|pipelines?)`, String.raw`desalination`, String.raw`water (?:recycling|reuse)`],
