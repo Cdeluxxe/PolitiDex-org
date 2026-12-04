@@ -77,8 +77,17 @@ await t("corrections: dead or moved URLs are replaced or dropped, and the replac
   assert.ok(pages("britt").includes("https://www.britt.senate.gov/media/press-releases/") && !pages("britt").some((u) => /britt\.senate\.gov\/news/.test(u)));
   assert.ok(!pages("brian_mast").some((u) => /mast\.house\.gov\/media\/press-releases/.test(u)));
   assert.ok(pages("angie_craig").includes("https://democrats-agriculture.house.gov/") && !pages("angie_craig").some((u) => /agriculture-democrats/.test(u)));
-  assert.ok(pages("hemmer_tn").every((u) => !/calebhemmer\.com/.test(u)) && pages("hemmer_tn").some((u) => /capitol\.tn\.gov/.test(u)));
-  assert.ok(pages("wiklund_mn").every((u) => !/wiklundforsenate/.test(u)) && pages("wiklund_mn").some((u) => /mnsenate\.gov/.test(u)));
+  const page = (pid) => { const r = core.ROSTER.find((x) => x.politician_id === pid); return [...r.sources, ...(r.official ? [r.official] : [])]; };
+  const hemmer = page("hemmer_tn").find((s) => /capitol\.tn\.gov/.test(s.url));
+  assert.ok(pages("hemmer_tn").every((u) => !/calebhemmer\.com/.test(u)) && hemmer);
+  assert.equal(hemmer.resolved_by, "openstates");
+  assert.equal(hemmer.source_class, "state_legislature");
+  const wiklund = page("wiklund_mn").find((s) => /mnsenate\.gov/.test(s.url));
+  assert.ok(pages("wiklund_mn").every((u) => !/wiklundforsenate/.test(u)) && wiklund);
+  assert.equal(wiklund.resolved_by, "openstates");
+  assert.equal(wiklund.source_class, "state_legislature");
+  // Angie Craig is a curated (not full-roster) row: only the host moved.
+  assert.ok(page("angie_craig").every((s) => s.source_class === "curated_page" && !s.resolved_by));
   for (const r of core.ROSTER) for (const s of [...r.sources, ...(r.official ? [r.official] : [])]) for (const c of corr.URL_CORRECTIONS) if (c.politician_id === r.politician_id) assert.notEqual(fresh.normUrl(s.url), fresh.normUrl(c.from), `${c.from} gone from ${r.politician_id}`);
   const keys = core.ROSTER.flatMap((r) => [...r.sources].map((s) => `${r.politician_id}|${core.rawKey(s, "t")}`));
   assert.equal(new Set(keys).size, keys.length, "raw record keys stay unique");
