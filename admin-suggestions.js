@@ -13,6 +13,10 @@
        Failing sources are grouped one row per host (latest error, page count,
        reason type, "host skipped" echoes folded in); New URLs and Scores group
        by politician; "Show every raw entry" turns the grouping off.
+       New keys is a ranked list: one row per SUGGESTED key (the scorer's log-only
+       "no good key" check, see ISSUE_KEYS.md), most pages first, with the people
+       involved, 3 example links, the suggested family and parent, and a "Draft key"
+       checklist. It is a prompt for the curator, never a stance or a score.
        A "New key" entry is marked SHIPPED when the issue register (ISSUE_MAP,
        issue-map.js, fetched here only when there is a key entry to check)
        already carries it.
@@ -60,6 +64,58 @@
     return e ? String(e.label).replace(/^[^A-Za-z0-9]+/, '') : '';
   }
 
+
+  // ── new keys: ranked by how often a topic with no key shows up ─────────────
+  var ISSUE_KEYS_DOC = 'https://github.com/Cdeluxxe/PolitiDex-org/blob/main/ISSUE_KEYS.md';
+  var RECUR_PEOPLE = 3; // the recurrence rule of thumb in ISSUE_KEYS.md: 3+ people
+  var FAMILY = {
+    economy_cost_of_living: 'Economy, Cost of Living & Infrastructure', immigration_border: 'Immigration & Border Security',
+    healthcare: 'Healthcare Costs & Access', spending_debt_waste: 'Government Spending, Debt & Waste',
+    abortion_repro: 'Abortion / Reproductive Rights', guns: 'Gun Rights & Gun Control', climate_energy: 'Climate, Energy & Land',
+    crime_safety: 'Crime & Public Safety', election_integrity: 'Election Integrity', checks_and_balances: 'Checks, Balances & Government Reform',
+    education_parental: 'Education & Parental Rights', civil_rights_culture: 'Civil Rights, Culture & DEI', foreign_policy_defense: 'Foreign Policy & National Security'
+  };
+  function familyName(id) { return id ? (FAMILY[id] || String(id).replace(/_/g, ' ')) : ''; }
+  /** A key entry's page count (older entries carry none). */
+  function keyCount(e) { return Math.max(0, +((e && e.details) || {}).count || 0); }
+  /** New keys view: most pages first, then most people, then newest. Does not change the input. */
+  function sortKeys(entries) {
+    return (entries || []).map(function (e, i) { return { e: e, i: i }; }).sort(function (a, b) {
+      var da = a.e.details || {}, db = b.e.details || {};
+      return keyCount(b.e) - keyCount(a.e) || (+db.people_count || 0) - (+da.people_count || 0) || a.i - b.i;
+    }).map(function (x) { return x.e; });
+  }
+  /** The "Draft key" checklist for one suggested key. Plain words; the full rules are in ISSUE_KEYS.md. */
+  function draftKey(d, register) {
+    var recurs = (+d.people_count || 0) >= RECUR_PEOPLE;
+    var fam = familyName(d.family);
+    var steps = [
+      '<b>Does it keep coming up?</b> ' + esc(keyCount({ details: d })) + ' page' + (keyCount({ details: d }) === 1 ? '' : 's') + ' from ' + esc(+d.people_count || 0) + ' politician' + ((+d.people_count || 0) === 1 ? '' : 's') + '. The rule of thumb is 3 or more people, with a clear direction (support or oppose) and an edge that does not blur into a nearby key.',
+      '<b>Parent or new key?</b> ' + (d.parent ? 'It looks like a narrower version of <b>' + esc(d.parent) + '</b>. If it points the same way, add it as a child of that key (<code>parent:</code>) instead of a new top-level key.' : 'No clear parent was found' + (d.nearest_key ? '; the closest key is <b>' + esc(d.nearest_key) + '</b>' : '') + '. Check the nearest keys before adding a new top-level one.'),
+      '<b>Family:</b> ' + (fam ? esc(fam) + ' (' + (d.family_basis === 'nearest_key' ? 'from the closest key' : 'from the page topic, a weaker guess') + ')' : 'none suggested') + '. A key sits under exactly one of the 13 families.',
+      '<b>Add it:</b> both topic lists (<code>alignment-tool.js</code> and <code>issue-map.js</code>), regenerate the key lists, add its word list, set the family and color, and run the key tests.',
+      '<b>Backfill:</b> re-tag already-mapped bills that fit the new key (the catch-up job only tags bills with no topic). Old Evidence Locker items only re-read it after a scorer rules-version bump, which needs the owner’s OK.'
+    ];
+    return '<details class="sg-more" data-draft-key="' + esc(d.key) + '"><summary>Draft key' + (recurs ? '' : ' (not yet recurring)') + '</summary><ul class="sg-sublist">' +
+      steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') +
+      '<li><a href="' + esc(ISSUE_KEYS_DOC) + '" target="_blank" rel="noopener noreferrer">ISSUE_KEYS.md: when a key is justified</a></li></ul></details>';
+  }
+  /** One suggested-key row (an entry that carries a page count). */
+  function renderSuggestedKey(d, register) {
+    var s = shipped(register, d.key);
+    var badge = s === 'yes' ? '<span class="sg-badge" data-shipped="yes">Shipped</span>'
+      : s === 'no' ? '<span class="sg-badge" data-shipped="no">Not in register</span>' : '';
+    var n = keyCount({ details: d }), p = +d.people_count || 0;
+    var recur = p >= RECUR_PEOPLE ? '<span class="sg-badge" data-recurs="yes">Recurring</span>' : '';
+    var fam = familyName(d.family);
+    var line = '<div class="sg-line"><b>' + esc(d.key) + '</b>' + badge + recur + '</div>' +
+      '<div class="sg-sub"><b>' + n + '</b> page' + (n === 1 ? '' : 's') + ' · <b>' + p + '</b> politician' + (p === 1 ? '' : 's') + (d.first_ts ? ' · since ' + when(d.first_ts) : '') + '</div>' +
+      '<div class="sg-sub">Suggested family: ' + (fam ? '<b>' + esc(fam) + '</b>' : 'none') + ' · parent: ' + (d.parent ? '<b>' + esc(d.parent) + '</b>' : 'none') + (d.nearest_key && d.nearest_key !== d.parent ? ' · closest key: ' + esc(d.nearest_key) : '') + '</div>' +
+      (d.sample ? '<div class="sg-sub">e.g. “' + esc(d.sample) + '”</div>' : '');
+    var people = (d.people || []).length ? '<details class="sg-more"><summary>People (' + (+d.people_count || d.people.length) + ')</summary><div class="sg-sub">' + (d.people || []).map(esc).join(', ') + '</div></details>' : '';
+    var urls = (d.urls || []).length ? '<details class="sg-more"><summary>Example pages (' + d.urls.length + ')</summary><ul class="sg-sublist">' + d.urls.map(function (u) { return '<li>' + link(u) + '</li>'; }).join('') + '</ul></details>' : '';
+    return line + people + urls + draftKey(d, register);
+  }
 
   // ── failing sources, grouped by host ───────────────────────────────────────
   var REASON = {
@@ -189,10 +245,10 @@
   /** The plain-words note for an empty New keys view. */
   function emptyKeysNote(entries, updatedAt, register) {
     var n = (entries || []).length, oldest = n ? entries[n - 1].ts : null, size = register ? Object.keys(register).length : 0;
-    return 'No new keys proposed. A key only lands here when the scorer scores a topic the related-issues map does not name, and that map already names ' +
-      (size ? 'all ' + size + ' keys' : 'every key') + ' in the issue register, so this stays empty until the scorer meets a topic outside it. None on record' +
-      (updatedAt ? ' · last run ' + new Date(updatedAt).toLocaleString() : '') +
-      (n ? ' · this log holds ' + n + ' entr' + (n === 1 ? 'y' : 'ies') + ', oldest ' + when(oldest) : '') + '.';
+    return 'No new keys proposed yet. This list fills when the scorer reads a page where a politician takes a position on something no issue key covers ' +
+      '(the log-only “no good key” check). Each row is one suggested key with how many pages and politicians it came from. Nothing found yet' +
+      (size ? '; the register has ' + size + ' keys' : '') + (updatedAt ? ' · last run ' + new Date(updatedAt).toLocaleString() : '') +
+      (n ? ' · this log holds ' + n + ' entr' + (n === 1 ? 'y' : 'ies') + ', oldest ' + when(oldest) : '') + '. When a key is justified: ' + ISSUE_KEYS_DOC + '.';
   }
 
   /** One entry → its <li> markup. `register` is optional (the shipped mark for key entries). */
@@ -207,6 +263,8 @@
       body = '<div class="sg-line"><b>' + esc(d.politician_id) + '</b> · ' + esc(d.topic) + ' · <span class="sg-pos-' + pos + '">' + esc(d.position) + '</span> ' + esc(d.confidence) + '</div>' +
         (d.page_topic ? '<div class="sg-sub">from a ' + esc(d.page_topic) + ' page' + (d.previous_position ? ' · was ' + esc(d.previous_position) : '') + '</div>' : '') +
         '<div>' + link(d.url) + '</div>';
+    } else if (e.type === 'key' && keyCount(e)) {
+      body = renderSuggestedKey(d, register);
     } else if (e.type === 'key') {
       var s = shipped(register, d.key);
       var badge = s === 'yes' ? '<span class="sg-badge" data-shipped="yes">Shipped</span>'
@@ -280,7 +338,8 @@
     API: API, COVERAGE_API: COVERAGE_API, REGISTER_SRC: REGISTER_SRC,
     renderEntry: renderEntry, renderCoverage: renderCoverage, counts: counts, filterEntries: filterEntries,
     shipped: shipped, metaLine: metaLine, state: state,
-    buildRows: buildRows, renderRow: renderRow, failInfo: failInfo, hostOf: hostOf, emptyKeysNote: emptyKeysNote
+    buildRows: buildRows, renderRow: renderRow, failInfo: failInfo, hostOf: hostOf, emptyKeysNote: emptyKeysNote,
+    sortKeys: sortKeys, draftKey: draftKey, familyName: familyName, ISSUE_KEYS_DOC: ISSUE_KEYS_DOC
   };
   if (root) root.PDXAdminSuggestions = api;
 
@@ -317,6 +376,7 @@
   }
   function render() {
     var list = filterEntries(state.entries, state.filter);
+    if (state.filter === 'key' && !state.raw) list = sortKeys(list);
     var reg = register();
     var ul = $('sg-list'), note = $('sg-note');
     if (ul) ul.innerHTML = buildRows(list, state.raw).map(function (r) { return renderRow(r, reg); }).join('');

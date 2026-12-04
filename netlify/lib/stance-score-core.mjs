@@ -269,6 +269,7 @@
 // R4 corroboration bonus of 0.15 reproduces it. These numbers live in WEIGHTS
 // so a later tweak is one edit, and the comparison log prints the exact delta.
 
+import { detectUnplaced } from "./unplaced-topic.mjs";
 import { buildTopicRules, buildDirectionalTopicRules, ISSUE_TOPIC_VOCAB, ISSUE_TOPIC_LABELS, DIRECTIONAL_TOPIC_VOCAB, DIRECTIONAL_ISSUE_KEYS } from "./stance-topic-vocab.mjs";
 import { PERSON_SURNAMES, PLACE_SURNAMES, PLACE_SURNAME_FULL_NAMES } from "./stance-person-names.mjs";
 // Roster names and host kinds (R18c). page-ownership imports this module too;
@@ -2695,6 +2696,30 @@ export function logCandidateStance(raw, { log = console.log } = {}) {
 }
 
 /**
+ * LOG-ONLY "no good key" signal (unplaced-topic.mjs). One "stance-score: unplaced
+ * {…}" line per topic the page takes a position on that no key's mention words
+ * cover, with a suggested key name, family and parent. It reads the page and
+ * writes one log line: nothing it finds reaches a score, a candidate, the Locker
+ * or any store, and it can never throw into the caller.
+ */
+let UNPLACED_MENTION_RES = null;
+export function logUnplaced(raw, { log = console.log } = {}) {
+  try {
+    UNPLACED_MENTION_RES ||= Object.values(TOPIC_RULES).map((r) => r?.mention).filter((re) => re instanceof RegExp);
+    const found = detectUnplaced(raw, {
+      sentences: extractSentences(raw?.body), mentionRes: UNPLACED_MENTION_RES, vocab: ISSUE_TOPIC_VOCAB,
+      keys: Object.keys(TOPIC_RULES),
+    });
+    for (const u of found) {
+      log(`stance-score: unplaced ${JSON.stringify({ politician_id: raw?.politician_id, url: raw?.final_url || raw?.url, ...(raw?.source_id ? { source_id: raw.source_id } : {}), page_topic: raw?.topic, ...u })}`);
+    }
+    return found;
+  } catch (e) {
+    return [];
+  }
+}
+
+/**
  * Multi-topic hook for the ingest cron. Logs the page's own topic exactly as
  * logCandidateStance does, then one pair of "stance-score: cross-topic …" lines
  * per other topic the page produced a directional candidate on. Never writes,
@@ -2715,6 +2740,7 @@ export function logCandidateStances(raw, { log = console.log, topics } = {}) {
     log(`stance-score: cross-topic candidate ${JSON.stringify({ politician_id: c.politician_id, topic: c.topic, page_topic: raw.topic, ...(raw.source_id ? { source_id: raw.source_id } : {}), url: src.link, position: c.position, confidence: c.confidence, confidence_reason: c.confidence_reason, rules_version: c.rules_version, vocab_version: c.vocab_version })}`);
     log(`stance-score: cross-topic ${raw.politician_id}|${c.topic}${raw.source_id ? "|" + raw.source_id : ""} (from ${raw.topic} page) — ${c.position === "no clear position" ? "NO CLEAR POSITION" : `${c.position.toUpperCase()} ${c.confidence}`} — ${src.note}`);
   }
+  logUnplaced(raw, { log });
   const topicsHit = [...new Set(extra.map((c) => c.topic))];
   if (own || extra.length) log(`stance-score: ${id} scored against ${SCORED_TOPICS.length} topics — page topic ${raw?.topic}${topicsHit.length ? `; also ${topicsHit.join(", ")}` : "; no other topic"}`);
   return [...(own ? [own] : []), ...extra];
