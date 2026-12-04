@@ -209,10 +209,24 @@
       display: block; margin-bottom: 0.15rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
       font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #9fb4d4;
     }
-    /* One plain line under a topic: what this bill does on it, from its mapped-provision text. */
+    /* What this bill does on a topic. Closed preview is two lines; tap to expand. */
     .pdx-bill-iss-s { display: block; margin-top: 0.1rem; font-size: 0.9rem; line-height: 1.45; color: #c9d8f2; }
     .pdx-bill-iss-s + .pdx-bill-iss-s { margin-top: 0.3rem; }
     .pdx-bill-iss-s b { font-weight: 600; color: #9fb4d4; }
+    .pdx-bill-iss-s > summary { list-style: none; display: block; cursor: default; }
+    .pdx-bill-iss-s > summary::-webkit-details-marker,
+    .pdx-bill-iss-s > summary::marker { display: none; content: ""; }
+    .pdx-bill-iss-s:not([open]) .pdx-bill-iss-body {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+    }
+    .pdx-bill-iss-body, .pdx-bill-iss-body p, .pdx-bill-iss-body ul { margin: 0; padding: 0; }
+    .pdx-bill-iss-body ul { list-style: disc; padding-left: 1.15rem; }
+    .pdx-bill-iss-body li { margin: 0 0 0.25rem; }
+    .pdx-bill-iss-more { display: none; margin-top: 0.2rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: #9fdbff; }
+    .pdx-bill-iss-more::before { content: "Show full"; }
+    .pdx-bill-iss-s[open] .pdx-bill-iss-more::before { content: "Show less"; }
+    .pdx-bill-iss-s[data-expandable] > summary { cursor: pointer; }
+    .pdx-bill-iss-s[data-expandable] .pdx-bill-iss-more { display: inline-block; min-height: 1.5rem; }
     /* "Also touches": the issues this bill is stored on, each a link to its issue page. */
     .pdx-bill-also { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0 0 1rem; }
     .pdx-bill-also-k {
@@ -552,8 +566,37 @@
       window.PDXBillDetail.open(n, seam.getAttribute('data-sitting') || '', { arrival: true });
     });
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-    else boot();
+    function markTopicExpandable() {
+      var els = document.querySelectorAll('details.pdx-bill-iss-s, details.bd-lh-sum');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        var body = el.querySelector('.pdx-bill-iss-body, .bd-lh-sum-body');
+        if (!body) continue;
+        var was = el.open;
+        el.open = false;
+        var overflow = body.scrollHeight > body.clientHeight
+          || body.querySelectorAll('li').length > 2
+          || ((body.textContent || '').replace(/\s+/g, ' ').trim().length > 160);
+        if (overflow) el.setAttribute('data-expandable', '');
+        else el.removeAttribute('data-expandable');
+        el.open = was;
+      }
+    }
+    document.addEventListener('click', function (e) {
+      var d = e.target && e.target.closest && e.target.closest('details.pdx-bill-iss-s, details.bd-lh-sum');
+      if (!d || d.hasAttribute('data-expandable')) return;
+      if (e.target.closest && e.target.closest('summary')) e.preventDefault();
+    }, true);
+    var mark = function () {
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(function () { requestAnimationFrame(markTopicExpandable); });
+      else markTopicExpandable();
+    };
+    window.addEventListener('resize', mark);
+
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(mark);
+    setTimeout(mark, 400);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { boot(); mark(); });
+    else { boot(); mark(); }
   })();
   </script>
 

@@ -1328,6 +1328,11 @@
   // the /b/ page's control does. The toggle event does not bubble, so: capture.
   if (typeof document !== 'undefined' && document.addEventListener && !window.__pdxBdTlToggle) {
     window.__pdxBdTlToggle = true;
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest && e.target.closest('details.bd-lh-sum, details.pdx-bill-iss-s');
+      if (!t || t.hasAttribute('data-expandable')) return;
+      if (e.target.closest && e.target.closest('summary')) e.preventDefault();
+    }, true);
     document.addEventListener('toggle', function (e) {
       var d = e.target;
       if (!d || !d.hasAttribute || !d.hasAttribute('data-bd-tl-all')) return;
@@ -1828,7 +1833,7 @@
   // and rationale and fails on any difference.
   // <topic-line>
   var TOPIC_LINE_MAX = 150;
-  var TL_ABBREV_TAIL = /(?:^|[\s(\[])(?:[A-Za-z]|Sec|Secs|No|Nos|Art|Res|Amdt|Amdts|Div|Doc|Ch|Pt|Cl|Stat|Pub|Cong|Rep|Reps|Sen|Sens|Fed|Reg|Regs|Cir|Ed|Dept|Govt|Comm|Subpt|vol|pp|al|etc|approx|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|Mr|Mrs|Ms|Dr|St)$/;
+  var TL_ABBREV_TAIL = /(?:^|[\s(\[]|\.)(?:[A-Za-z]|Sec|Secs|No|Nos|Art|Res|Amdt|Amdts|Div|Doc|Ch|Pt|Cl|Stat|Pub|Cong|Rep|Reps|Sen|Sens|Fed|Reg|Regs|Cir|Ed|Dept|Govt|Comm|Subpt|vol|pp|al|etc|approx|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|Mr|Mrs|Ms|Dr|St)$/;
   function topicSentences(txt) {
     var out = [], start = 0;
     txt = String(txt || '');
@@ -1851,13 +1856,13 @@
   var TOPIC_SECTION_PAREN = /\s*\(\s*(?:secs?\.?\s*)?\d{2,5}(?:\s*[-–—]\s*\d{2,5})?(?:\s*(?:,|;|\/|and|or|&)\s*(?:secs?\.?\s*)?\d{2,5}(?:\s*[-–—]\s*\d{2,5})?)*(?:,?\s*(?:and\s+)?(?:secs?\.?\s*)?\d{2,5})*(?:,?\s*(?:in the substitute|substitute only))?\.?\s*\)/gi;
   var TOPIC_JUDGING = /\b(?:cut against|cuts against|cutting against|undermine[sd]?|undermining|helps|helping|hurts?|hurting|harms?|harming|weakens?|weakening|threatens?|threatening|rolls back|runs against|runs with)\b/i;
   var TOPICISH_OPEN = /^(?:who\b|whether\b|what (?:a|the)\b|how (?:long|much)\b|a middle-ground\b|making lower\b|preparing for\b|public investment in\b|government-to-government\b|keep public lands\b|(?:states|declares|finds|provides|clarifies|confirms|reaffirms) that\b)/i;
-  var TOPIC_LEAD_IN = /^(?:the bill |this (?:act|measure|section) |sec(?:tion)?\.?\s*[\d.]+\s+)/i;
-  var ACTION_VERB = /^(?:shorten(?:s|ed)?|require(?:s|d)?|bars?|barred|fund(?:s|ed)?|repeal(?:s|ed)?|sets?|set|extend(?:s|ed)?|exempt(?:s|ed)?|lets?|let|create(?:s|d)?|authorize(?:s|d)?|authorise(?:s|d)?|limit(?:s|ed)?|cuts?|cut|replace(?:s|d)?|treat(?:s|ed)?|redefine(?:s|d)?|narrow(?:s|ed)?|direct(?:s|ed)?|prohibit(?:s|ed)?|amend(?:s|ed)?|adds?|added|remove(?:s|d)?|waive(?:s|d)?|assign(?:s|ed)?|grant(?:s|ed)?|appropriate(?:s|d)?|establish(?:es|ed)?|impose(?:s|d)?|caps?|capped|raise(?:s|d)?|lower(?:s|ed)?|increase(?:s|d)?|reduce(?:s|d)?|transfer(?:s|ed)?|terminate(?:s|d)?|sunsets?|strike(?:s|d)?|insert(?:s|ed)?|revise(?:s|d)?|expand(?:s|ed)?|widen(?:s|ed)?|tighten(?:s|ed)?|accelerate(?:s|d)?|delay(?:s|ed)?|block(?:s|ed)?|bans?|banned|forbid(?:s|den)?|allow(?:s|ed)?|makes?|made|keep(?:s)?|kept|drop(?:s|ped)?|open(?:s|ed)?|close(?:s|d)?|move(?:s|d)?|build(?:s|ed)?|ends?|ended|stop(?:s|ped)?|rename(?:s|d)?|consolidate(?:s|d)?|merge(?:s|d)?|shift(?:s|ed)?|gives?|gave|takes?|took|withhold(?:s)?|withheld|den(?:y|ies|ied)|enable(?:s|d)?|eased|loosened|eliminated|phased|reauthorized|funded|created)\b/i;
+  var TOPIC_LEAD_IN = /^(?:the bill |this (?:act|measure|section) |sec(?:tion)?\.?\s*[\d.]+\s+|in the substitute,?\s+)/i;
+  var ACTION_VERB = /^(?:shorten(?:s|ed)?|require(?:s|d)?|bars?|barred|fund(?:s|ed)?|repeal(?:s|ed)?|sets?|set|extend(?:s|ed)?|exempt(?:s|ed)?|lets?|let|create(?:s|d)?|authorize(?:s|d)?|authorise(?:s|d)?|limit(?:s|ed)?|cuts?|cut|replace(?:s|d)?|treat(?:s|ed)?|redefine(?:s|d)?|narrow(?:s|ed)?|direct(?:s|ed)?|prohibit(?:s|ed)?|amend(?:s|ed)?|adds?|added|remove(?:s|d)?|waive(?:s|d)?|assign(?:s|ed)?|grant(?:s|ed)?|appropriate(?:s|d)?|establish(?:es|ed)?|impose(?:s|d)?|caps?|capped|raise(?:s|d)?|lower(?:s|ed)?|increase(?:s|d)?|reduce(?:s|d)?|transfer(?:s|ed)?|terminate(?:s|d)?|sunsets?|strike(?:s|d)?|insert(?:s|ed)?|revise(?:s|d)?|expand(?:s|ed)?|widen(?:s|ed)?|tighten(?:s|ed)?|accelerate(?:s|d)?|delay(?:s|ed)?|block(?:s|ed)?|bans?|banned|forbid(?:s|den)?|allow(?:s|ed)?|makes?|made|keep(?:s)?|kept|drop(?:s|ped)?|open(?:s|ed)?|close(?:s|d)?|move(?:s|d)?|build(?:s|ed)?|ends?|ended|stop(?:s|ped)?|rename(?:s|d)?|consolidate(?:s|d)?|merge(?:s|d)?|shift(?:s|ed)?|gives?|gave|takes?|took|withhold(?:s)?|withheld|den(?:y|ies|ied)|enable(?:s|d)?|eased|loosened|eliminated|phased|reauthorized|funded|created|has|have|had|changes?|changed|excludes?|excluded)\b/i;
   function tidyTopicLine(raw, max) {
-    max = max == null ? TOPIC_LINE_MAX : max;
+    max = max == null ? 0 : max;
     var t = String(raw == null ? '' : raw).replace(/\s+/g, ' ').replace(TOPIC_XREF, '').replace(TOPIC_SECTION_PAREN, '').replace(/\s+/g, ' ').replace(/\s+([.,;:])/g, '$1').trim();
     if (!t) return '';
-    if (t.length <= max) return t;
+    if (!max || t.length <= max) return t;
     var cut = t.slice(0, max).replace(/\s+\S*$/, '').replace(/[\s,;:(\-–—]+$/, '');
     return cut ? cut + '…' : '';
   }
@@ -1886,7 +1891,9 @@
     if (!t) return false;
     var lead = t.replace(TOPIC_LEAD_IN, '').replace(/^(?:permanently|temporarily|also|then)\s+/i, '');
     if (TOPICISH_OPEN.test(lead)) return false;
-    return ACTION_VERB.test(lead);
+    if (ACTION_VERB.test(lead)) return true;
+    var may = lead.replace(/^.+?\b(?:may not|shall not|must not)\s+/i, '');
+    return may !== lead && ACTION_VERB.test(may);
   }
   function isTopicish(raw, forbidden) {
     var t = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim();
@@ -1915,21 +1922,47 @@
   function topicLine(raw) {
     return acceptTopicLine(raw, true, []) || tidyTopicLine(raw);
   }
-  function topicLineFrom(plains, rationale, maxOrOpts) {
+  function topicLinesFrom(plains, rationale, maxOrOpts) {
     var opts = (typeof maxOrOpts === 'number') ? { max: maxOrOpts } : (maxOrOpts || {});
     var forbidden = opts.forbidden || [];
+    var max = opts.max || 0;
     var list = Array.isArray(plains) ? plains : (plains == null || plains === '' ? [] : [plains]);
     var titles = Array.isArray(opts.titles) ? opts.titles : [];
+    var out = [], seen = {};
+    var push = function (line) {
+      var t = max ? tidyTopicLine(line, max) : line;
+      var f = foldTopic(t);
+      if (!t || !f || seen[f]) return;
+      seen[f] = 1;
+      out.push(t);
+    };
     for (var i = 0; i < list.length; i++) {
       var x = list[i];
       var plain = (x && typeof x === 'object') ? String(x.plain || x.p || '') : x;
       var title = (x && typeof x === 'object') ? String(x.title || x.t || x.label || '') : (titles[i] == null ? '' : titles[i]);
       var fromPlain = acceptTopicLine(plain, true, forbidden);
-      if (fromPlain) return fromPlain;
+      if (fromPlain) { push(fromPlain); continue; }
       var fromTitle = acceptTopicLine(title, true, forbidden);
-      if (fromTitle) return fromTitle;
+      if (fromTitle) push(fromTitle);
     }
-    return acceptTopicLine(rationale, false, forbidden);
+    if (!out.length) {
+      var fb = acceptTopicLine(rationale, false, forbidden);
+      if (fb) push(fb);
+    }
+    return out;
+  }
+  function topicLineFrom(plains, rationale, maxOrOpts) {
+    return topicLinesFrom(plains, rationale, maxOrOpts)[0] || '';
+  }
+  function uniqueTopicItems(list) {
+    var seen = {}, out = [];
+    (list || []).forEach(function (it) {
+      var k = String((it && (it.issueKey || it.key)) || '');
+      if (!k || seen[k]) return;
+      seen[k] = 1;
+      out.push(it);
+    });
+    return out;
   }
   // </topic-line>
   var _officialPlains = null;
@@ -1956,18 +1989,49 @@
     if (lab) out.push(lab);
     return out;
   }
-  function topicLineFor(it, provisions) {
+  function topicLinesFor(it, provisions) {
     var plains = topicPlainsFor(it.issueKey).slice();
     var titles = [];
     if (!plains.length && provisions && provisions.length) {
       provisions.forEach(function (p) {
-        if (p && p.issueKey === it.issueKey) {
+        if (p && (p.issueKey === it.issueKey || (p.issueKeys && p.issueKeys.indexOf(it.issueKey) !== -1))) {
           if (p.plain) plains.push({ plain: p.plain, title: p.label || p.title || '' });
           else if (p.label || p.title) titles.push(p.label || p.title);
         }
       });
     }
-    return topicLineFrom(plains, scopeSentence(it), { titles: titles, forbidden: issueCopyFor(it.issueKey) });
+    return topicLinesFrom(plains, scopeSentence(it), { titles: titles, forbidden: issueCopyFor(it.issueKey) });
+  }
+  function topicSumHtml(key, lines) {
+    if (!lines || !lines.length) return '';
+    var body = lines.length === 1
+      ? '<p>' + esc(lines[0]) + '</p>'
+      : '<ul>' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
+    return '<details class="bd-lh-sum" data-bd-topic-line data-bd-topic-for="' + escAttr(key) + '">' +
+      '<summary><span class="bd-lh-sum-body">' + body + '</span>' +
+      '<span class="bd-lh-sum-more"></span></summary></details>';
+  }
+  function markTopicExpandable(root) {
+    if (typeof document === 'undefined' || typeof document.querySelectorAll !== 'function') return;
+    var run = function () {
+      var scope = (root && root.querySelectorAll) ? root : document;
+      var els = scope.querySelectorAll('details.bd-lh-sum, details.pdx-bill-iss-s');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        var body = el.querySelector('.bd-lh-sum-body, .pdx-bill-iss-body');
+        if (!body) continue;
+        var was = el.open;
+        el.open = false;
+        var overflow = body.scrollHeight > body.clientHeight
+          || body.querySelectorAll('li').length > 2
+          || ((body.textContent || '').replace(/\s+/g, ' ').trim().length > 160);
+        if (overflow) el.setAttribute('data-expandable', '');
+        else el.removeAttribute('data-expandable');
+        el.open = was;
+      }
+    };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(function () { requestAnimationFrame(run); });
+    else run();
   }
   function fillTopicLines() {
     if (typeof document === 'undefined' || typeof document.querySelectorAll !== 'function') return;
@@ -1976,19 +2040,25 @@
     var any = false;
     for (var i = 0; i < slots.length; i++) {
       var key = slots[i].getAttribute('data-bd-topic-for');
-      var l = topicLineFrom(topicPlainsFor(key), '', { forbidden: issueCopyFor(key) });
+      var lines = topicLinesFrom(topicPlainsFor(key), '', { forbidden: issueCopyFor(key) });
       var wrap = slots[i].closest ? slots[i].closest('.bd-lh-topic') : slots[i].parentNode;
-      if (l) {
-        slots[i].textContent = l; any = true;
+      var html = topicSumHtml(key, lines);
+      if (html) {
+        any = true;
         if (wrap && wrap.setAttribute) wrap.setAttribute('data-has-line', '');
+        if (slots[i].outerHTML != null) slots[i].outerHTML = html;
+      } else {
+        if (wrap && wrap.removeAttribute) wrap.removeAttribute('data-has-line');
+        slots[i].innerHTML = '';
       }
     }
     var chips = document.querySelector('#pdx-bd-scroll .bd-lh-chips');
     if (chips) { if (any) chips.setAttribute('data-bd-sum', ''); else chips.removeAttribute('data-bd-sum'); }
+    markTopicExpandable(document.querySelector('#pdx-bd-scroll'));
   }
 
   function letterheadTopics(issues, provisions) {
-    var ordered = bigPictureOrder(issues || []);
+    var ordered = uniqueTopicItems(bigPictureOrder(issues || []));
     if (!ordered.length) {
       return '<p class="bd-lh-gap">No topics are mapped to this measure yet, so a vote on it is not counted on any issue.</p>';
     }
@@ -2011,10 +2081,10 @@
           (lane ? '<span class="bd-lh-chip-lane" data-pdx-axis="' + a + '" title="' + escAttr(axisTip(a)) + '">' + esc(lane) + '</span>' : '') +
         '</button>' + scopeControlHtml(it.issueKey) +
       '</span>';
-      var line = topicLineFor(it, provisions);
-      if (line) anyLine = true;
-      return '<div class="bd-lh-topic"' + (line ? ' data-has-line' : '') + '>' + chip +
-        '<p class="bd-lh-sum" data-bd-topic-line data-bd-topic-for="' + escAttr(it.issueKey) + '">' + (line ? esc(line) : '') + '</p></div>';
+      var lines = topicLinesFor(it, provisions);
+      if (lines.length) anyLine = true;
+      return '<div class="bd-lh-topic"' + (lines.length ? ' data-has-line' : '') + '>' + chip +
+        topicSumHtml(it.issueKey, lines) + '</div>';
     }).join('');
     // Counted on the SCRUBBED sentence, not the raw field. A rationale that is
     // nothing but curator notes leaves the row below with nothing to print, and a
@@ -2468,6 +2538,9 @@
     ov.hidden = false;
     document.documentElement.classList.add('bd-lock');
     if (scroll && typeof scroll.querySelector === 'function' && scroll.querySelector('[data-bd-official-seam]')) fillOfficial();
+    markTopicExpandable(scroll);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { markTopicExpandable(scroll); });
+    setTimeout(function () { markTopicExpandable(scroll); }, 400);
   }
   function close(opts) {
     var ov = document.getElementById('pdx-bd-overlay');
@@ -2734,9 +2807,20 @@
       // One plain line under a topic: the chips stack, each with what the bill does on it.
       '.bd-lh-chips[data-bd-sum]{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:.55rem;}' +
       '.bd-lh-topic{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.2rem;}' +
-      '.bd-lh-topic[data-has-line],.bd-lh-chips[data-bd-sum] .bd-lh-topic:has(.bd-lh-sum:not(:empty)){flex:1 1 100%;display:flex;}' +
-      '.bd-lh-sum{margin:0;padding:0 .15rem;font:500 .8rem/1.4 "Barlow",sans-serif;color:#c9d8f2;}' +
+      '.bd-lh-topic[data-has-line],.bd-lh-chips[data-bd-sum] .bd-lh-topic:has(.bd-lh-sum){flex:1 1 100%;display:flex;}' +
+      '.bd-lh-sum{margin:0;padding:0 .15rem;font:500 .8rem/1.4 "Barlow",sans-serif;color:#c9d8f2;width:100%;}' +
       '.bd-lh-sum:empty{display:none;}' +
+      '.bd-lh-sum>summary{list-style:none;display:block;cursor:default;}' +
+      '.bd-lh-sum>summary::-webkit-details-marker,.bd-lh-sum>summary::marker{display:none;content:"";}' +
+      '.bd-lh-sum:not([open]) .bd-lh-sum-body{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}' +
+      '.bd-lh-sum-body,.bd-lh-sum-body p,.bd-lh-sum-body ul{margin:0;padding:0;}' +
+      '.bd-lh-sum-body ul{list-style:disc;padding-left:1.1rem;}' +
+      '.bd-lh-sum-body li{margin:0 0 .2rem;}' +
+      '.bd-lh-sum-more{display:none;margin-top:.15rem;font:700 .72rem/1.3 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#9fdbff;}' +
+      '.bd-lh-sum-more::before{content:"Show full";}' +
+      '.bd-lh-sum[open] .bd-lh-sum-more::before{content:"Show less";}' +
+      '.bd-lh-sum[data-expandable]>summary{cursor:pointer;}' +
+      '.bd-lh-sum[data-expandable] .bd-lh-sum-more{display:inline-block;min-height:1.4rem;}' +
       '.bd-lh-chip{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.08rem;cursor:pointer;text-align:left;background:rgba(96,165,250,.1);border:1px solid rgba(126,180,255,.32);border-radius:.5rem;padding:.3rem .55rem;}' +
       '.bd-lh-chip:hover{background:rgba(96,165,250,.2);border-color:#9ec8ff;}' +
       '.bd-lh-chip-l{font:700 .8rem/1.15 "Barlow Condensed",sans-serif;color:#e6eefc;}' +
