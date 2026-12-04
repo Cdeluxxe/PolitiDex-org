@@ -1,6 +1,6 @@
 import { REQUESTED_POLITICIANS } from "./raw-ingest-expansion.mjs";
 import { describeFetchError, pullProbeFirst } from "./raw-ingest-hosts.mjs";
-import { EXTRA_SOURCES, NEW_STATE_LEGISLATORS, SOURCE_CLASSES, NEW_SOCIAL_ROSTER, SOCIAL_SOURCES, OWN_SITE_NEWSROOMS, NEWLY_ELECTED_SOURCES, OFFICIAL_FEEDS } from "./raw-ingest-source-types.mjs";
+import { EXTRA_SOURCES, NEW_STATE_LEGISLATORS, SOURCE_CLASSES, NEW_SOCIAL_ROSTER, SOCIAL_SOURCES, OWN_SITE_NEWSROOMS, NEWLY_ELECTED_SOURCES, OFFICIAL_FEEDS, FOCUS_LIST_SOURCES } from "./raw-ingest-source-types.mjs";
 import { pullYouTube, pullYouTubeVideo, pullOfficialFeed, isSocial, SOCIAL_CLASSES } from "./raw-ingest-social.mjs";
 import { pullSpeechTranscript } from "./raw-ingest-video.mjs";
 import { preferWordGaps } from "./raw-ingest-word-gap.mjs";
@@ -664,6 +664,30 @@ if (NEWLY_ELECTED_APPLIED) {
     // Same class as the pool's curated pages: a page cited for curated keys.
     row.sources.push({ politician_id: row.politician_id, topic: ne.topic, source_type: ne.source_type,
       source_class: "curated_page", source_id: `newly-elected-${n}`, source_tier: 1, newly_elected_batch: ne.newly_elected_batch, url: ne.url });
+  }
+}
+
+// Focus list pages (FOCUS_LIST_SOURCES, raw-ingest-source-types.mjs): one official
+// office or campaign page for each focus-list member who had none, so the planner
+// can reach them. Same shape as the newly-elected pages (tier 1, own source_id);
+// a URL the row already has is skipped. PDX_RAW_INGEST_NO_FOCUS_SOURCES=1 leaves
+// them out.
+export const FOCUS_SOURCES_APPLIED = POOL_EXPANSION_APPLIED && !(typeof process !== "undefined" && process.env?.PDX_RAW_INGEST_NO_FOCUS_SOURCES);
+export const FOCUS_SOURCES_MISSING = [];
+if (FOCUS_SOURCES_APPLIED) {
+  for (const fs of FOCUS_LIST_SOURCES) {
+    const row = ROSTER.find((r) => r.politician_id === fs.politician_id);
+    if (!row) { FOCUS_SOURCES_MISSING.push(fs.politician_id); continue; }
+    row.sources ||= [];
+    if ([...row.sources, row.official].some((x) => x && normUrl(x.url) === normUrl(fs.url))) continue;
+    if (fs.source_class === "youtube") { // an official channel feed: the social class, as SOCIAL_SOURCES rows are
+      row.sources.push({ politician_id: row.politician_id, topic: fs.topic, source_type: fs.source_type,
+        source_class: "youtube", source_id: "youtube-channel", url: fs.url, channel_id: fs.channel_id });
+      continue;
+    }
+    const n = row.sources.filter((x) => String(x.source_id || "").startsWith("focus-list-")).length + 1;
+    row.sources.push({ politician_id: row.politician_id, topic: fs.topic, source_type: fs.source_type,
+      source_class: "curated_page", source_id: `focus-list-${n}`, source_tier: 1, url: fs.url });
   }
 }
 

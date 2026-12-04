@@ -811,7 +811,26 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "pending": 0,
   "icon": "🦅",
   "issues": []
+ },// Mike Rogers (Michigan): the former House Intelligence chair and 2026 Republican U.S. Senate nominee in
+// Michigan. His stances and rotation row already use `mike_rogers`; this is the missing identity row (same
+// shape as the rows above). Terms from congress-legislators (Bioguide R000572), read 2026-12-04. Not
+// mike_rogers_al (Alabama's 3rd), a different person.
+ "mike_rogers": {
+  "name": "Mike Rogers",
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/R000572.jpg",
+  "office": "Former U.S. Representative",
+  "state": "Michigan",
+  "party": "R",
+  "termStart": "2001-01",
+  "termEnd": "2015-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
  },
+
 // National — state Attorneys General (AG wave 3, July 2026)
  "russell_coleman": {
   "name": "Russell Coleman",

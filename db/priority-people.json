@@ -9,13 +9,14 @@
  },
  "source": "English Wikipedia pageviews, agent=user, all-access (https://pageviews.wmcloud.org)",
  "counts": {
-  "A": 200,
+  "A": 221,
   "B": 100,
   "senators": 100,
   "houseLeadership": 26,
   "houseFill": 74,
   "skipped": 18,
-  "groupBBelowCutoff": 225
+  "groupBBelowCutoff": 225,
+  "houseRankingMembers": 21
  },
  "groups": {
   "A": {
@@ -902,6 +903,195 @@
      "office": "House Education & Workforce Chair",
      "state": "Michigan",
      "why": "house_leadership"
+    },
+    {
+     "pid": "angie_craig",
+     "name": "Angie Craig",
+     "office": "House Agriculture Committee Ranking Member",
+     "state": "Minnesota",
+     "why": "house_ranking_member",
+     "committee": "Agriculture",
+     "source": "https://clerk.house.gov/committees/AG00"
+    },
+    {
+     "pid": "delauro",
+     "name": "Rosa DeLauro",
+     "office": "House Appropriations Committee Ranking Member",
+     "state": "Connecticut",
+     "why": "house_ranking_member",
+     "committee": "Appropriations",
+     "source": "https://clerk.house.gov/committees/AP00"
+    },
+    {
+     "pid": "adam_smith",
+     "name": "Adam Smith",
+     "office": "House Armed Services Committee Ranking Member",
+     "state": "Washington",
+     "why": "house_ranking_member",
+     "committee": "Armed Services",
+     "source": "https://clerk.house.gov/committees/AS00"
+    },
+    {
+     "pid": "maxine_waters",
+     "name": "Maxine Waters",
+     "office": "House Financial Services Committee Ranking Member",
+     "state": "California",
+     "why": "house_ranking_member",
+     "committee": "Financial Services",
+     "source": "https://clerk.house.gov/committees/BA00"
+    },
+    {
+     "pid": "brendan_boyle",
+     "name": "Brendan Boyle",
+     "office": "House Budget Committee Ranking Member",
+     "state": "Pennsylvania",
+     "why": "house_ranking_member",
+     "committee": "Budget",
+     "source": "https://clerk.house.gov/committees/BU00"
+    },
+    {
+     "pid": "bobby_scott",
+     "name": "Bobby Scott",
+     "office": "House Education and Workforce Committee Ranking Member",
+     "state": "Virginia",
+     "why": "house_ranking_member",
+     "committee": "Education and Workforce",
+     "source": "https://clerk.house.gov/committees/ED00"
+    },
+    {
+     "pid": "meeks",
+     "name": "Gregory Meeks",
+     "office": "House Foreign Affairs Committee Ranking Member",
+     "state": "New York",
+     "why": "house_ranking_member",
+     "committee": "Foreign Affairs",
+     "source": "https://clerk.house.gov/committees/FA00"
+    },
+    {
+     "pid": "robert_garcia",
+     "name": "Robert Garcia",
+     "office": "House Oversight and Government Reform Committee Ranking Member",
+     "state": "California",
+     "why": "house_ranking_member",
+     "committee": "Oversight and Government Reform",
+     "source": "https://clerk.house.gov/committees/GO00"
+    },
+    {
+     "pid": "joseph_morelle",
+     "name": "Joseph D. Morelle",
+     "office": "House House Administration Committee Ranking Member",
+     "state": "New York",
+     "why": "house_ranking_member",
+     "committee": "House Administration",
+     "source": "https://clerk.house.gov/committees/HA00"
+    },
+    {
+     "pid": "bennie_thompson",
+     "name": "Bennie Thompson",
+     "office": "House Homeland Security Committee Ranking Member",
+     "state": "Mississippi",
+     "why": "house_ranking_member",
+     "committee": "Homeland Security",
+     "source": "https://clerk.house.gov/committees/HM00"
+    },
+    {
+     "pid": "pallone",
+     "name": "Frank Pallone",
+     "office": "House Energy and Commerce Committee Ranking Member",
+     "state": "New Jersey",
+     "why": "house_ranking_member",
+     "committee": "Energy and Commerce",
+     "source": "https://clerk.house.gov/committees/IF00"
+    },
+    {
+     "pid": "jared_huffman",
+     "name": "Jared Huffman",
+     "office": "House Natural Resources Committee Ranking Member",
+     "state": "California",
+     "why": "house_ranking_member",
+     "committee": "Natural Resources",
+     "source": "https://clerk.house.gov/committees/II00"
+    },
+    {
+     "pid": "raskin",
+     "name": "Jamie Raskin",
+     "office": "House Judiciary Committee Ranking Member",
+     "state": "Maryland",
+     "why": "house_ranking_member",
+     "committee": "Judiciary",
+     "source": "https://clerk.house.gov/committees/JU00"
+    },
+    {
+     "pid": "rick_larsen",
+     "name": "Rick Larsen",
+     "office": "House Transportation and Infrastructure Committee Ranking Member",
+     "state": "Washington",
+     "why": "house_ranking_member",
+     "committee": "Transportation and Infrastructure",
+     "source": "https://clerk.house.gov/committees/PW00"
+    },
+    {
+     "pid": "jim_mcgovern",
+     "name": "Jim McGovern",
+     "office": "House Rules Committee Ranking Member",
+     "state": "Massachusetts",
+     "why": "house_ranking_member",
+     "committee": "Rules",
+     "source": "https://clerk.house.gov/committees/RU00"
+    },
+    {
+     "pid": "nydia_velazquez",
+     "name": "Nydia M. Velázquez",
+     "office": "House Small Business Committee Ranking Member",
+     "state": "New York",
+     "why": "house_ranking_member",
+     "committee": "Small Business",
+     "source": "https://clerk.house.gov/committees/SM00"
+    },
+    {
+     "pid": "zoe_lofgren",
+     "name": "Zoe Lofgren",
+     "office": "House Science, Space, and Technology Committee Ranking Member",
+     "state": "California",
+     "why": "house_ranking_member",
+     "committee": "Science, Space, and Technology",
+     "source": "https://clerk.house.gov/committees/SY00"
+    },
+    {
+     "pid": "takano",
+     "name": "Mark Takano",
+     "office": "House Veterans' Affairs Committee Ranking Member",
+     "state": "California",
+     "why": "house_ranking_member",
+     "committee": "Veterans' Affairs",
+     "source": "https://clerk.house.gov/committees/VR00"
+    },
+    {
+     "pid": "neal",
+     "name": "Richard Neal",
+     "office": "House Ways and Means Committee Ranking Member",
+     "state": "Massachusetts",
+     "why": "house_ranking_member",
+     "committee": "Ways and Means",
+     "source": "https://clerk.house.gov/committees/WM00"
+    },
+    {
+     "pid": "jim_himes",
+     "name": "Jim Himes",
+     "office": "House Intelligence (Permanent Select) Committee Ranking Member",
+     "state": "Connecticut",
+     "why": "house_ranking_member",
+     "committee": "Intelligence (Permanent Select)",
+     "source": "https://clerk.house.gov/committees/IG00"
+    },
+    {
+     "pid": "mark_desaulnier",
+     "name": "Mark DeSaulnier",
+     "office": "House Ethics Committee Ranking Member",
+     "state": "California",
+     "why": "house_ranking_member",
+     "committee": "Ethics",
+     "source": "https://clerk.house.gov/committees/SO00"
     },
     {
      "pid": "chris_pappas",
@@ -2394,5 +2584,9 @@
    "name": "Donald Trump",
    "reason": "office \"45th & 47th President\" is not a current role"
   }
- ]
+ ],
+ "rankingMembersAdded": {
+  "date": "2026-12-04",
+  "note": "Ranking members (top minority-party member) of the 20 standing House committees plus the Permanent Select Committee on Intelligence, read from each committee's Office of the Clerk page (minority list, rank 1). Pinned at Colt's request; Group A grew to fit them, nothing was dropped."
+ }
 }
