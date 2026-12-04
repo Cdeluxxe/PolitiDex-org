@@ -88,7 +88,12 @@
   var PAGE = 18;                       // grid items per page
   var LEG_PAGE = 12;                   // Legislation mode: lazy-load in smaller batches
   var RECEIPT_CAP = 60;                // top receipts folded into the archive
-  var _state = { q: '', type: 'all', issue: '', shown: PAGE };
+  // On the /library document the bills come first: Legislation is the room a
+  // reader lands in. ?mode=library (or any archive filter in the address, or the
+  // Explore tab) still opens the archive. Elsewhere (a page that embeds the
+  // library without being /library) the archive stays the default.
+  var _state = { q: '', type: 'all', issue: '', shown: PAGE,
+    mode: (function () { try { return window.__PDX_LIBRARY_DOC ? 'legislation' : 'library'; } catch (e) { return 'library'; } })() };
   var _index = null;                   // built archive items
   var _openMap = {};                   // id → open() handler
   var _built = false;
@@ -616,6 +621,47 @@
       '' +
       // Category-colored spine so the grid is scannable by topic at a glance; the
       // omnibus/megabill tiers override this below with their gold accent.
+      // Bills by topic: the picker, and the grouped cards. Same washes as the /i/
+      // page's "All bills that touch this topic": green Supports, red Opposes, amber
+      // Mixed; a bill with no curated reading is a plain card.
+      '.dlib-topicpick{display:flex;flex-direction:column;align-items:stretch;gap:.4rem;width:100%;}' +
+      '.dlib-topicpick label{font:700 .74rem/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgb(197,226,255);}' +
+      '.dlib-topicpick select{width:100%;min-width:0;background:rgba(10,15,30,.7);color:rgb(230,238,252);border:1px solid rgba(159,180,212,.3);border-radius:.55rem;padding:.5rem .6rem;font:500 .9rem/1.2 "Barlow",sans-serif;}' +
+      '.dlib-topicview{margin:0 0 .9rem;padding:.65rem .8rem .65rem;border:1px solid rgba(159,180,212,.18);border-radius:.85rem;background:rgba(8,14,28,.45);}' +
+      '.dlib-topicview[hidden]{display:none;}' +
+      '.dlib-topicview.is-picked .dlib-topicpick{margin-bottom:.75rem;padding-bottom:.7rem;border-bottom:1px solid rgba(159,180,212,.14);}' +
+      '.dlib-thead{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem;}' +
+      '.dlib-thead h3{margin:0;font:700 1.15rem/1.25 "Barlow",sans-serif;color:rgb(232,242,255);}' +
+      '.dlib-thead h3 a{color:inherit;text-decoration:none;}' +
+      '.dlib-thead h3 a:hover,.dlib-thead h3 a:focus-visible{text-decoration:underline;}' +
+      '.dlib-tclear{flex-shrink:0;cursor:pointer;font:700 .62rem/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgb(203,217,236);background:rgba(159,180,212,.08);border:1px solid rgba(159,180,212,.25);border-radius:999px;padding:.4rem .65rem;}' +
+      '.dlib-tdef{margin:.35rem 0 0;color:rgb(190,205,228);font-size:.88rem;line-height:1.4;}' +
+      '.dlib-tissue{display:inline-block;margin:.4rem 0 .2rem;color:rgb(159,219,255);font-size:.84rem;font-weight:600;text-decoration:none;}' +
+      '.dlib-tissue:hover,.dlib-tissue:focus-visible{text-decoration:underline;}' +
+      '.dlib-tgroup{margin:.7rem 0 .3rem;}' +
+      '.dlib-tgroup[data-topic-group="supports"],.dlib-tgroup[data-topic-group="opposes"],.dlib-tgroup[data-topic-group="mixed"]{padding:.45rem .6rem .35rem .65rem;border-left:3px solid;border-radius:0 6px 6px 0;}' +
+      '.dlib-tgroup[data-topic-group="supports"]{border-left-color:rgba(74,222,128,.85);background:rgba(74,222,128,.08);}' +
+      '.dlib-tgroup[data-topic-group="opposes"]{border-left-color:rgba(248,113,113,.85);background:rgba(248,113,113,.08);}' +
+      '.dlib-tgroup[data-topic-group="mixed"]{border-left-color:rgba(245,200,66,.85);background:rgba(245,200,66,.07);}' +
+      '.dlib-tgroup h4{margin:0 0 .1rem;font:600 .95rem/1.3 "Barlow",sans-serif;color:rgb(220,232,250);}' +
+      '.dlib-tgroup[data-topic-group="supports"] h4{color:rgb(134,239,172);}' +
+      '.dlib-tgroup[data-topic-group="opposes"] h4{color:rgb(252,165,165);}' +
+      '.dlib-tgroup[data-topic-group="mixed"] h4{color:rgb(253,230,138);}' +
+      '.dlib-tgroup-n{margin-left:.35rem;color:rgb(159,180,212);font-weight:400;font-size:.85em;}' +
+      '.dlib-tnote{margin:0 0 .35rem;color:rgb(159,180,212);font-size:.8rem;line-height:1.35;}' +
+      '.dlib-tgroup ul{margin:0;padding:0;list-style:none;}' +
+      '.dlib-tbill{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;margin:0 0 .45rem;padding:.5rem .7rem .55rem;border-radius:10px;border:1px solid rgba(159,180,212,.16);background:rgba(127,180,255,.04);min-width:0;}' +
+      '.dlib-tbill.is-supports{border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.12);}' +
+      '.dlib-tbill.is-opposes{border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.12);}' +
+      '.dlib-tbill.is-mixed{border-color:rgba(245,200,66,.4);background:rgba(245,200,66,.1);}' +
+      '.dlib-tbill a{color:rgb(220,232,250);text-decoration:none;font-size:.9rem;line-height:1.35;overflow-wrap:anywhere;}' +
+      '.dlib-tbill a:hover,.dlib-tbill a:focus-visible{color:rgb(159,219,255);text-decoration:underline;}' +
+      '.dlib-tmeta{color:rgb(159,180,212);font-size:.74rem;}' +
+      '.dlib-tdir{display:inline-flex;align-items:center;padding:.05rem .5rem;border-radius:999px;white-space:nowrap;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(148,163,184,.35);}' +
+      '.dlib-tdir.is-supports{color:rgb(187,247,208);border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.18);}' +
+      '.dlib-tdir.is-opposes{color:rgb(254,202,202);border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.18);}' +
+      '.dlib-tdir.is-mixed{color:rgb(253,230,138);border-color:rgba(245,200,66,.5);background:rgba(245,200,66,.16);}' +
+      '.dlib-tmore summary{cursor:pointer;color:rgb(159,219,255);font-size:.84rem;margin:.1rem 0 .4rem;}' +
       '.dlib-billcard{border-left-width:4px;border-left-color:var(--cat,rgba(74,222,128,.7));}' +
       // Inline expander + the detail it reveals (summary, breakdown, open link).
       '.dlib-bill-expand{align-self:flex-start;display:inline-flex;align-items:center;gap:.3rem;cursor:pointer;margin-top:.15rem;' +
@@ -888,6 +934,7 @@
     return true;
   }
   function loadBills() {
+    loadTopics();
     var bills = G('PDXBills');
     // Stay on the skeleton (applyBills treats null as "still loading") rather than
     // publishing an empty array, which used to paint "No legislation matches"
@@ -926,6 +973,208 @@
     } else {
       applyBills();
     }
+  }
+
+  // ── Bills by topic ──────────────────────────────────────────────────────────
+  // Pick one topic from the issue register (ISSUE_MAP, the same vocabulary the
+  // /i/ pages use) and see every bill page that touches it, split by the Voting
+  // Record's curated reading of a Yea on that bill for that topic — the r[6]
+  // field of bill-search-index.js, the same reading the /i/ page's "All bills
+  // that touch this topic" tints its cards with. Supports / Opposes / Mixed, and
+  // a plain, untinted "Not yet rated" group for bills with no curated reading.
+  // Display only: nothing here sets, infers or changes a direction, a score or a
+  // mapping. The facet bar and the bill list below keep working as before.
+  var _topicKey = '';
+  var _topicRows = null;               // window.PDX_BILL_SEARCH once loaded
+  var _scriptOnce = {};
+  function loadScriptOnce(src, ready) {
+    if (_scriptOnce[src]) return _scriptOnce[src];
+    _scriptOnce[src] = new Promise(function (resolve) {
+      try { if (ready()) { resolve(true); return; } } catch (e) {}
+      try {
+        var el = document.createElement('script');
+        el.src = src; el.async = true;
+        el.onload = function () { resolve(true); };
+        el.onerror = function () { resolve(false); };
+        (document.head || document.documentElement).appendChild(el);
+      } catch (e2) { resolve(false); }
+    });
+    return _scriptOnce[src];
+  }
+  function ensureBillSearch() {
+    if (_topicRows) return Promise.resolve(_topicRows);
+    return loadScriptOnce('/bill-search-index.js', function () { return Array.isArray(window.PDX_BILL_SEARCH); })
+      .then(function () {
+        var rows = G('PDX_BILL_SEARCH');
+        _topicRows = Array.isArray(rows) ? rows : [];
+        return _topicRows;
+      });
+  }
+  function topicName(k) {
+    var m = G('ISSUE_MAP');
+    if (m && m[k] && m[k].label) return String(m[k].label);
+    return issueLabel(k);
+  }
+  // The one-sentence definition the /i/ page shows, when issue-scope.js has it.
+  function topicDef(k) {
+    try {
+      var sc = G('PDXIssueScope');
+      var r = sc && typeof sc.read === 'function' ? sc.read(k) : null;
+      if (r && (r.def || r.inn)) return String(r.def || r.inn);
+      if (sc && sc.DEFS && sc.DEFS[k]) return String(sc.DEFS[k]);
+    } catch (e) {}
+    return '';
+  }
+  // Topics on offer: register keys that at least one bill page touches.
+  function topicChoices() {
+    if (!_topicRows) return [];
+    var reg = G('ISSUE_MAP'), n = {};
+    _topicRows.forEach(function (r) {
+      if (!r || !r[1] || !Array.isArray(r[5])) return;
+      r[5].forEach(function (k) { if (k && (!reg || reg[k])) n[k] = (n[k] || 0) + 1; });
+    });
+    return Object.keys(n).map(function (k) { return { k: k, n: n[k], label: topicName(k) }; })
+      .sort(function (a, b) {
+        return a.label.replace(/^[^A-Za-z0-9]+/, '').localeCompare(b.label.replace(/^[^A-Za-z0-9]+/, ''));
+      });
+  }
+  function topicPickHtml() {
+    var list = topicChoices();
+    var opts = '<option value="">' + (_topicRows ? 'Choose a topic…' : 'Loading topics…') + '</option>' +
+      list.map(function (t) {
+        return '<option value="' + escAttr(t.k) + '"' + (t.k === _topicKey ? ' selected' : '') + '>' +
+          esc(t.label) + ' (' + t.n + ')</option>';
+      }).join('');
+    return '<div class="dlib-topicpick">' +
+      '<label for="dlib-topic-pick">Bills by topic</label>' +
+      '<select id="dlib-topic-pick" data-topic-pick' + (_topicRows ? '' : ' disabled') + '>' + opts + '</select>' +
+      '</div>';
+  }
+  var TOPIC_DIR = {
+    s: { id: 'supports', word: 'Supports', title: 'Supports this topic', note: 'A Yea on these advances it.' },
+    o: { id: 'opposes', word: 'Opposes', title: 'Opposes this topic', note: 'A Yea on these works against it.' },
+    m: { id: 'mixed', word: 'Mixed', title: 'Mixed', note: 'A Yea on these advances it in part and works against it in part.' }
+  };
+  var TOPIC_GROUP_ORDER = ['s', 'o', 'm', ''];
+  var TOPIC_FOLD = 12;
+  function topicBills(k) {
+    var out = [];
+    (_topicRows || []).forEach(function (r) {
+      if (!r || !r[1] || !Array.isArray(r[5]) || r[5].indexOf(k) < 0) return;
+      var d = (r[6] && typeof r[6] === 'object') ? r[6][k] : '';
+      out.push({ sitting: String(r[0] || ''), number: String(r[1] || ''), title: String(r[2] || ''),
+        status: String(r[3] || ''), chamber: String(r[4] || ''),
+        dir: (d === 's' || d === 'o' || d === 'm') ? d : '' });
+    });
+    out.sort(function (a, b) {
+      return String(b.sitting).localeCompare(String(a.sitting)) || String(a.number).localeCompare(String(b.number));
+    });
+    return out;
+  }
+  function topicBillHref(h) {
+    var e = encodeURIComponent;
+    return h.sitting ? '/b/' + e(h.sitting) + '/' + e(h.number) : '/b/' + e(h.number);
+  }
+  function topicCardHtml(h) {
+    var d = TOPIC_DIR[h.dir];
+    var sit = /^\d+$/.test(h.sitting) ? h.sitting + 'th Congress' : h.sitting;
+    var meta = [sit, billChamberLabel(h.chamber), billStatusLabel(h.status)]
+      .filter(Boolean).join(' · ');
+    return '<li class="dlib-tbill' + (d ? ' is-' + d.id : '') + '"' + (d ? ' data-dir="' + d.id + '"' : '') + '>' +
+      (d ? '<span class="dlib-tdir is-' + d.id + '">' + esc(d.word) + '</span>' : '') +
+      '<a href="' + escAttr(topicBillHref(h)) + '"><b>' + esc(h.number) + '</b>' + (h.title ? ' — ' + esc(h.title) : '') + '</a>' +
+      (meta ? '<span class="dlib-tmeta">' + esc(meta) + '</span>' : '') +
+    '</li>';
+  }
+  function topicGroupHtml(dir, items) {
+    var d = TOPIC_DIR[dir];
+    var id = d ? d.id : 'unrated';
+    var title = d ? d.title : 'Not yet rated';
+    var note = d ? d.note : 'No curated reading of a Yea yet.';
+    var lis = items.slice(0, TOPIC_FOLD).map(topicCardHtml).join('');
+    var rest = items.slice(TOPIC_FOLD);
+    if (rest.length) {
+      lis += '<li class="dlib-tmore"><details><summary>Show all ' + items.length + '</summary><ul>' +
+        rest.map(topicCardHtml).join('') + '</ul></details></li>';
+    }
+    return '<div class="dlib-tgroup" data-topic-group="' + id + '">' +
+      '<h4>' + esc(title) + ' <span class="dlib-tgroup-n">' + items.length + '</span></h4>' +
+      '<p class="dlib-tnote">' + esc(note) + '</p><ul>' + lis + '</ul></div>';
+  }
+  function ensureTopicHost() {
+    var host = document.getElementById('dlib-topic-view');
+    if (host) return host;
+    var facets = document.getElementById('dlib-bill-facets');
+    if (!facets || !facets.parentNode) return null;
+    host = document.createElement('section');
+    host.id = 'dlib-topic-view';
+    host.className = 'dlib-topicview';
+    host.setAttribute('aria-live', 'polite');
+    host.hidden = true;
+    facets.parentNode.insertBefore(host, facets);
+    return host;
+  }
+  function renderTopicView() {
+    var host = ensureTopicHost();
+    if (!host) return;
+    if (_state.mode !== 'legislation') { host.hidden = true; return; }
+    host.hidden = false;
+    host.classList.toggle('is-picked', !!(_topicKey && _topicRows));
+    if (!_topicKey || !_topicRows) { host.innerHTML = topicPickHtml(); wireTopicHost(host); return; }
+    var k = _topicKey, list = topicBills(k);
+    var def = topicDef(k);
+    var groups = '';
+    var rated = list.filter(function (h) { return h.dir; }).length;
+    if (!list.length) {
+      groups = '<p class="dlib-tnote">No bill pages on file for this topic yet.</p>';
+    } else if (!rated) {
+      groups = topicGroupHtml('', list);
+    } else {
+      groups = TOPIC_GROUP_ORDER.map(function (dir) {
+        var items = list.filter(function (h) { return h.dir === dir; });
+        return items.length ? topicGroupHtml(dir, items) : '';
+      }).join('');
+    }
+    host.innerHTML = topicPickHtml() +
+      '<div class="dlib-thead">' +
+        '<h3><a href="/i/' + encodeURIComponent(k) + '">' + esc(topicName(k)) + '</a>' +
+          ' <span class="dlib-tgroup-n">' + list.length + (list.length === 1 ? ' bill' : ' bills') + '</span></h3>' +
+        '<button type="button" class="dlib-tclear" data-topic-clear aria-label="Clear topic">✕ Clear</button>' +
+      '</div>' +
+      (def ? '<p class="dlib-tdef">' + esc(def) + '</p>' : '') +
+      '<a class="dlib-tissue" href="/i/' + encodeURIComponent(k) + '">Open the issue page →</a>' +
+      groups;
+    wireTopicHost(host);
+  }
+  function wireTopicHost(host) {
+    if (host._dlibWired) return;
+    host._dlibWired = true;
+    host.addEventListener('click', function (e) {
+      var c = e.target.closest ? e.target.closest('[data-topic-clear]') : null;
+      if (c) pickTopic('');
+    });
+    host.addEventListener('change', function (e) {
+      var tp = e.target.closest ? e.target.closest('[data-topic-pick]') : null;
+      if (tp) pickTopic(tp.value || '');
+    });
+  }
+  function pickTopic(k) {
+    _topicKey = String(k || '');
+    var sel = document.getElementById('dlib-topic-pick');
+    if (sel && sel.value !== _topicKey) sel.value = _topicKey;
+    renderTopicView();
+    if (_topicKey) {
+      // The definition lives in issue-scope.js, which /library does not load up
+      // front. Fetch it once on the first pick and repaint; a miss leaves no line.
+      loadScriptOnce('/issue-scope.js', function () { return !!G('PDXIssueScope'); })
+        .then(function () { if (_topicKey) renderTopicView(); });
+    }
+  }
+  function loadTopics() {
+    if (_topicRows) return;
+    ensureBillSearch().then(function () {
+      if (_state.mode === 'legislation') { renderBillFacets(); }
+    });
   }
 
   function billIsFollowed(b) {
@@ -1166,6 +1415,7 @@
     // container so they keep working across every innerHTML rebuild. (Re-binding a
     // listener to each freshly-rendered chip is what left topic clicks doing nothing;
     // delegation on the stable parent never misses a click.)
+    renderTopicView();
     if (!wrap._dlibFacetWired) {
       wrap._dlibFacetWired = true;
       wrap.addEventListener('click', function (e) {
@@ -1326,7 +1576,7 @@
   function renderModes() {
     var wrap = document.getElementById('dlib-modes');
     if (!wrap) return;
-    var modes = [{ k: 'library', label: '📚 Explore' }, { k: 'legislation', label: '🏛️ Legislation' }];
+    var modes = [{ k: 'legislation', label: '🏛️ Legislation' }, { k: 'library', label: '📚 Explore' }];
     wrap.innerHTML = modes.map(function (m) {
       return '<button type="button" role="tab" class="dlib-mode' + (_state.mode === m.k ? ' is-active' : '') +
         '" data-mode="' + m.k + '" aria-selected="' + (_state.mode === m.k) + '">' + m.label + '</button>';
@@ -1350,6 +1600,8 @@
     if (host) host.classList.toggle('dlib-mode-legislation', mode === 'legislation');
     var facets = document.getElementById('dlib-bill-facets');
     if (facets) facets.hidden = (mode !== 'legislation');
+    var tv = document.getElementById('dlib-topic-view');
+    if (tv) tv.hidden = (mode !== 'legislation');
     renderModes();
     var browseHead = document.getElementById('dlib-head-browse');
     if (browseHead) {
@@ -1403,7 +1655,9 @@
     // applyBrowse() overwrote their bill list with the archive grid a beat after
     // they asked for it, which is why "Legislation / Bills" looked like it landed
     // on the same room as "Digital Library".
-    if (_state.mode === 'legislation') loadBills();
+    // setMode, not loadBills alone, so the Legislation chrome (tab, facet bar,
+    // heading) is in place when Legislation is the default on /library.
+    if (_state.mode === 'legislation') setMode('legislation');
     else applyBrowse();
     _built = true;
     return true;
