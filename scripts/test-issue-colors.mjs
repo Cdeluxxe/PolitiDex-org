@@ -309,7 +309,7 @@ const SOFT = {
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const { IC } = load();
-  const junk = ['', null, undefined, 0, {}, [], 'not_a_real_issue', 'great_salt_lake'];
+  const junk = ['', null, undefined, 0, {}, [], 'not_a_real_issue', 'no_such_issue_key'];
   junk.forEach((k) => {
     const t = IC.getIssueColor(k);
     eq(t.color, '#94A3B8', `unmapped key ${JSON.stringify(k)} must fall back to slate`);

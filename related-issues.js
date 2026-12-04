@@ -185,7 +185,7 @@
 
   // Issue key → related issue keys. Order here is print order.
   var MAP = {
-    lands_preserve: ['lands_keep_public', 'energy_production', 'gov_regulation', 'lands_local', 'lands_balance', 'lands_energy', 'property_rights', 'permitting_reform', 'water', 'water_storage', 'datacenter_water', 'disaster_resilience', 'climate_action', 'tribal_consultation', 'mine_cleanup'],
+    lands_preserve: ['lands_keep_public', 'energy_production', 'gov_regulation', 'lands_local', 'lands_balance', 'lands_energy', 'property_rights', 'permitting_reform', 'water', 'water_storage', 'great_salt_lake', 'datacenter_water', 'disaster_resilience', 'climate_action', 'tribal_consultation', 'mine_cleanup'],
     lands_keep_public: ['lands_preserve', 'energy_production', 'gov_regulation', 'lands_local', 'lands_balance', 'lands_energy', 'property_rights', 'permitting_reform', 'water', 'water_storage', 'datacenter_water', 'housing_build', 'mine_cleanup'],
     lands_local: ['lands_preserve', 'lands_keep_public', 'lands_balance', 'lands_energy', 'property_rights', 'disaster_resilience', 'climate_action', 'states_federal_power', 'state_standing', 'guard_authority', 'housing_build', 'tribal_consultation'],
     lands_balance: ['lands_preserve', 'lands_keep_public', 'lands_local', 'lands_energy', 'property_rights', 'disaster_resilience', 'climate_action'],
@@ -194,9 +194,10 @@
     energy_production: ['lands_preserve', 'lands_keep_public', 'lands_energy', 'permitting_reform', 'gov_regulation', 'enviro_energy', 'climate_action', 'enviro_balance', 'datacenter_power', 'cost_living', 'econ_growth'],
     permitting_reform: ['lands_preserve', 'lands_keep_public', 'lands_energy', 'energy_production', 'gov_regulation', 'enviro_energy', 'climate_action', 'enviro_balance', 'datacenter_power', 'econ_growth', 'infrastructure', 'broadband', 'transit', 'water_storage', 'housing_build', 'tribal_consultation'],
     gov_regulation: ['lands_preserve', 'lands_keep_public', 'lands_energy', 'energy_production', 'permitting_reform', 'climate_action', 'enviro_balance', 'econ_growth', 'econ_smallbiz', 'econ_balance', 'econ_workers', 'econ_corp_account', 'lower_taxes', 'civil_service_control', 'gov_waste', 'housing_build', 'public_health_vs_chemical_liability'],
-    water: ['water_storage', 'datacenter_water', 'lands_preserve', 'lands_keep_public', 'datacenter_growth', 'datacenter_power', 'tech_innovation', 'rural_ag', 'health_rural', 'broadband', 'mine_cleanup'],
-    water_storage: ['water', 'datacenter_water', 'lands_preserve', 'lands_keep_public', 'rural_ag', 'health_rural', 'broadband', 'infrastructure', 'transit', 'permitting_reform'],
-    datacenter_water: ['water', 'water_storage', 'lands_preserve', 'lands_keep_public', 'datacenter_growth', 'datacenter_power', 'tech_innovation'],
+    water: ['water_storage', 'great_salt_lake', 'datacenter_water', 'lands_preserve', 'lands_keep_public', 'datacenter_growth', 'datacenter_power', 'tech_innovation', 'rural_ag', 'health_rural', 'broadband', 'mine_cleanup'],
+    water_storage: ['water', 'great_salt_lake', 'datacenter_water', 'lands_preserve', 'lands_keep_public', 'rural_ag', 'health_rural', 'broadband', 'infrastructure', 'transit', 'permitting_reform'],
+    datacenter_water: ['water', 'water_storage', 'great_salt_lake', 'lands_preserve', 'lands_keep_public', 'datacenter_growth', 'datacenter_power', 'tech_innovation'],
+    great_salt_lake: ['water', 'water_storage', 'datacenter_water', 'lands_preserve'],
     disaster_resilience: ['lands_preserve', 'lands_balance', 'lands_local', 'climate_action'],
     climate_action: ['disaster_resilience', 'lands_preserve', 'lands_balance', 'lands_local', 'energy_production', 'enviro_energy', 'lands_energy', 'enviro_balance', 'datacenter_power', 'permitting_reform', 'gov_regulation', 'econ_growth', 'cost_living'],
     enviro_energy: ['energy_production', 'climate_action', 'lands_energy', 'enviro_balance', 'datacenter_power', 'permitting_reform', 'cost_living'],
@@ -609,7 +610,7 @@
     { id: 'family_work', label: 'Family & Work', icon: '🧸', keys: ['child_care', 'paid_leave', 'family_support', 'safety_net_work_requirements'] },
     { id: 'housing_infra', label: 'Housing & Infrastructure', icon: '🏠', keys: ['housing', 'housing_build', 'housing_support', 'housing_first_time', 'homeless', 'infrastructure', 'transit', 'broadband'] },
     { id: 'energy', label: 'Energy', icon: '⚡', keys: ['energy_production', 'enviro_energy', 'enviro_balance', 'climate_action', 'datacenter_power', 'permitting_reform'] },
-    { id: 'lands_water', label: 'Public Lands & Water', icon: '🏔', keys: ['lands_preserve', 'lands_keep_public', 'lands_local', 'lands_balance', 'lands_energy', 'property_rights', 'water', 'water_storage', 'datacenter_water', 'disaster_resilience', 'tribal_consultation', 'mine_cleanup'] },
+    { id: 'lands_water', label: 'Public Lands & Water', icon: '🏔', keys: ['lands_preserve', 'lands_keep_public', 'lands_local', 'lands_balance', 'lands_energy', 'property_rights', 'water', 'great_salt_lake', 'water_storage', 'datacenter_water', 'disaster_resilience', 'tribal_consultation', 'mine_cleanup'] },
     { id: 'tech', label: 'Technology & Privacy', icon: '🚀', keys: ['tech_innovation', 'tech_balance', 'datacenter_growth', 'privacy_rights'] },
     { id: 'immigration', label: 'Immigration & Border', icon: '🛡', keys: ['border_security', 'deportations', 'immig_fentanyl', 'immig_balance', 'immig_legal', 'immigration_reform', 'birthright_citizenship'] },
     { id: 'health', label: 'Healthcare', icon: '🏥', keys: ['healthcare', 'healthcare_market', 'healthcare_costs', 'health_balance', 'health_drug_prices', 'health_rural', 'medical_freedom', 'health_mental', 'social_security', 'tobacco_nicotine', 'public_health_vs_chemical_liability'] },

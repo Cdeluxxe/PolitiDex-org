@@ -524,10 +524,10 @@ for (const [a, b] of COPIES) {
 // THIS document the register is not a dependency, it is the subject.
 {
   const at = read("alignment-tool.js").split("\n");
-  const region = at.slice(109, 1413).join("\n");     // lines 110–1413
+  const region = at.slice(109, 1420).join("\n");     // lines 110–1420
   const im = read("issue-map.js");
   ok(im.includes(region),
-    "copy: issue-map.js is NOT byte-identical to alignment-tool.js lines 110–1413 — the issue register has forked");
+    "copy: issue-map.js is NOT byte-identical to alignment-tool.js lines 110–1420 — the issue register has forked");
   for (const g of ["ISSUE_MAP", "CORE_NATIONAL_ISSUES", "coreIssueForKey"]) {
     ok(new RegExp(`window\\.${g}\\s*=`).test(im), `copy: issue-map.js publishes window.${g}`);
   }

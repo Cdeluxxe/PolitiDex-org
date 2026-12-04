@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 141,
+  "count": 142,
   "keys": [
     "america_first",
     "america_first_fp",
@@ -52,6 +52,7 @@
     "gov_services",
     "gov_transparency",
     "gov_waste",
+    "great_salt_lake",
     "guard_authority",
     "gun_balance",
     "gun_rights",
@@ -841,6 +842,10 @@
       "spending cut",
       "improper payments",
       "duplicate programs"
+    ],
+    "great_salt_lake": [
+      "great salt lake",
+      "gsl"
     ],
     "guard_authority": [
       "national guard",
