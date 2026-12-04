@@ -235,6 +235,12 @@ section("5. render");
     ok(!/not_a_key/.test(chips), "a key without a label prints no chip");
     ok(chips.indexOf('"water"') < chips.indexOf('"permitting_reform"'), "most votes first");
     eq(S.drawerHtml("harshman_wy", "<bad>"), "", "a malformed key asks nothing");
+    // The drawer padding rule must close, or Chrome nests every later rule
+    // (including .pdx-sv-ot) under [data-sv-drawer] and the section view
+    // falls back to the browser's default details/summary size.
+    const cssSrc = read("voting-record.js");
+    const pad = cssSrc.match(/\.pdx-sv\.pdx-sv-dr\[data-sv-drawer\]\{[^'"]*\}/);
+    ok(pad && /padding:\.6rem \.65rem;\}/.test(pad[0]) && !pad[0].includes(".pdx-sv-ot"), "Official title CSS is not nested under the drawer padding rule");
     const LT = "AN ACT relating to water; specifying that destruction of water is not beneficial use; and <b>providing</b> for an effective date.";
     const row = S.rowHtml({ ...it, longTitle: LT });
     ok(/<details class="pdx-sv-ot"><summary>Official title<\/summary><p class="pdx-sv-ot-t">AN ACT relating to water; specifying/.test(row) && !/<details[^>]*\sopen/.test(row), "a row with a long title folds it under a collapsed 'Official title' line");
