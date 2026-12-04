@@ -4660,6 +4660,7 @@ window.PDXLazy = (function () {
          was typed on, and silently wrong everywhere else — it let the drawer run
          60-110px off the bottom of the screen. */
       #mobileMenu{ max-height: calc(100dvh - var(--pdx-chrome)); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scroll-behavior: smooth; }
+      @media (max-width: 1023.98px){ #mobileMenu.hidden.mnav-leaving{ display:flex !important; } }
       #mobileMenu::-webkit-scrollbar{ width: 8px; }
       #mobileMenu::-webkit-scrollbar-thumb{ background: rgba(148,163,184,0.28); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
     </style>
@@ -4697,25 +4698,34 @@ window.PDXLazy = (function () {
         <span class="pdx-saved-count" style="display:none;min-width:1.1rem;height:1.1rem;padding:0 0.32rem;border-radius:9999px;background:#f5c842;color:#0a0f1e;font-size:0.66rem;line-height:1.1rem;text-align:center;font-weight:800;"></span>
       </a>
       <a href="#whats-changed" onclick="event.preventDefault();document.getElementById('mobileMenu').classList.add('hidden');window._pdxOpenWhatsChanged&&window._pdxOpenWhatsChanged()" class="mnav-changed">🔔 What Changed<span id="wc-bell-badge-m" class="wc-badge" style="position:static;display:none;margin-left:6px;box-shadow:none;"></span></a>
-      <!-- ── PRIMARY · the same hierarchy the bar shows ────────────────────
-           One primary group of exactly three destinations — front step, Door 1,
-           Door 2, in that order — laid as three tiles side by side so a phone
-           reader can see the two-door shape at a glance. The heading is
-           "Start Here" (not "Start Here · Two Doors") because the group is
-           three tiles, not two. No destination was removed and no new one was
-           added; the rows were regrouped, relabelled and tiled. Each row closes
-           the menu behind it. The eye lives in the bar this menu drops out of,
-           so closing the menu and focusing it puts the cursor exactly where
-           the label promised. -->
+      <!-- ── PRIMARY · Pick Your Path — two equal lanes ──────────────────
+           Two ways in, side by side and the same width. YOUR VOTE is the
+           personal lane: who holds your seats and what is on your ballot are
+           one direction, so they sit together. THE RECORD is the ledger lane,
+           split three ways onto existing pages: the bills (the Legislation
+           library), the politicians (the eye, which searches the archive by
+           name) and the receipts (the Evidence Locker). No route was added;
+           every tile is an address the menu already linked. Each row closes
+           the menu behind it — or, for a link that leaves the page, keeps it
+           painted until the next page arrives (see the mobile-menu polish
+           script), so the page underneath does not flash for a frame. -->
       <div class="mnav-section mnav-section--start">
-      <div class="mnav-group-label">Start Here</div>
-      <div class="mnav-doors">
-        <a href="/reps" title="Your seats &amp; races — who holds power over you, and who else is running for each seat" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}" class="mnav-tile mnav-tile--door">🏛️ Who Represents Me</a>
-        <a href="#say-vs-do" title="Find the Record — search the archive by name, bill number or issue, or paste a claim and the Eye finds the voting record behind it" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxOpenEye){event.preventDefault();window.pdxOpenEye();}" class="mnav-tile mnav-tile--door">👁️ Find the Record</a>
-        <a href="/ballot" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">⭐ Your Ballot</a>
+      <div class="mnav-group-label">Pick Your Path</div>
+      <div class="mnav-lanes">
+        <div class="mnav-lane mnav-lane--vote" role="group" aria-label="Your vote">
+          <div class="mnav-lane-head">Your Vote</div>
+          <a href="/reps" title="Your seats &amp; races — who holds power over you, and who else is running for each seat" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}" class="mnav-tile mnav-tile--door">🏛️ Who Represents Me</a>
+          <a href="/ballot" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">⭐ Your Ballot</a>
+        </div>
+        <div class="mnav-lane mnav-lane--record" role="group" aria-label="The record">
+          <div class="mnav-lane-head">The Record</div>
+          <a href="/library?mode=legislation" title="Bills &amp; measures — the Legislation library" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">📜 Bills</a>
+          <a href="#say-vs-do" title="Find the Record — search the archive by name, bill number or issue, or paste a claim and the Eye finds the voting record behind it" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxOpenEye){event.preventDefault();window.pdxOpenEye();}" class="mnav-tile mnav-tile--door">👁️ Politicians</a>
+          <a href="/evidence" title="Evidence Locker — every receipt in one place" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">📂 Evidence</a>
+        </div>
       </div>
       </div>
-      <!-- ── SUNLIGHT GOVERNANCE · featured, immediately after Start Here.
+      <!-- ── SUNLIGHT GOVERNANCE · featured, immediately after Pick Your Path.
            Moved out of the Money group so the idea stands on its own. The
            subtitle is the sunlight.html og:description, not a new claim. -->
       <div class="mnav-section mnav-section--sunlight">
@@ -5241,6 +5251,26 @@ window.PDXLazy = (function () {
     }, true);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Esc') closeMenu(); });
     window.addEventListener('hashchange', closeMenu);
+    // No flash on the way out. Every row's own handler hides the drawer on tap,
+    // which for a link that LEAVES the page painted the page underneath for a
+    // frame or two before the next document arrived. After those handlers have
+    // run (bubble phase, so a row that took over the tap with preventDefault —
+    // the eye, Who Represents Me — still closes as before), a real cross-page
+    // link keeps the drawer painted until the browser swaps documents. Restored
+    // from the back/forward cache, or if the navigation never happens, it closes.
+    var leaveTimer = 0;
+    function stopLeaving() { clearTimeout(leaveTimer); menu.classList.remove('mnav-leaving'); }
+    menu.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || !menu.contains(a) || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+      if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search)) return;
+      menu.classList.add('mnav-leaving');
+      clearTimeout(leaveTimer); leaveTimer = setTimeout(stopLeaving, 4000);
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { stopLeaving(); closeMenu(); } });
+    window.addEventListener('pagehide', function () { clearTimeout(leaveTimer); });
   })();
   </script>
 

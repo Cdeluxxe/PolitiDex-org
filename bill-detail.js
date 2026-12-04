@@ -638,6 +638,83 @@
     '</div>';
   }
 
+  // One roll call's block: question, result, tally, the names behind a closed door,
+  // and the clerk's link. Printed by the roll-call section, or inside the history
+  // timeline on the day it happened (timelineSection); the markup is the same.
+  function rollBlockHtml(rc, issues) {
+    var t = rc.totals || {};
+    var tally = ['yea', 'nay', 'present', 'notVoting'].map(function (k) {
+      if (t[k] == null) return '';
+      var lb = k === 'notVoting' ? 'Not voting' : k.charAt(0).toUpperCase() + k.slice(1);
+      return '<span class="bd-tally bd-tally-' + k + '">' + lb + ' ' + t[k] + '</span>';
+    }).filter(Boolean).join('');
+    var head = '<div class="bd-rc-head">' +
+      '<span class="bd-rc-q">' + esc(rc.question || 'Vote') + '</span>' +
+      '<span class="bd-rc-meta">' + [chamberLabel(rc.chamber), fmtDate(rc.voteDate), rc.result ? statusLabelResult(rc.result) : ''].filter(Boolean).join(' · ') + '</span>' +
+      '</div>' + (tally ? '<div class="bd-tallies">' + tally + '</div>' : '');
+
+    var votes = (rc.votes || []).slice();
+    var rows = '';
+    if (votes.length) {
+      // Viewer's own reps first, then Yea, Nay, Present; alpha within each.
+      var rank = { yea: 1, nay: 2, present: 3, not_voting: 4 };
+      votes.sort(function (a, b) {
+        var la = isLocal(a.politicianId), lb = isLocal(b.politicianId);
+        if (la !== lb) return la ? -1 : 1;
+        var ra = rank[a.position] || 5, rb = rank[b.position] || 5;
+        if (ra !== rb) return ra - rb;
+        return nameFor(a.politicianId).localeCompare(nameFor(b.politicianId));
+      });
+      var heavy = votes.length > 60; // keep the DOM light on very large roll calls
+      rows = votes.map(function (v) {
+        var pos = v.position;
+        var pcls = pos === 'yea' ? 'bd-pos-yea' : pos === 'nay' ? 'bd-pos-nay' : 'bd-pos-neutral';
+        var plabel = pos === 'yea' ? 'Yea' : pos === 'nay' ? 'Nay' : pos === 'present' ? 'Present' : pos === 'not_voting' ? 'Not voting' : pos;
+        var relTag = isLocal(v.politicianId) ? '<span class="bd-rel">Your rep</span>' : '';
+        var svd = heavy ? null : memberOnAct(v.politicianId, pos, issues);
+        var nameBtn = '<button type="button" class="bd-vote-name" data-pid="' + escAttr(v.politicianId) + '">' + esc(nameFor(v.politicianId)) + '</button>';
+        if (svd) {
+          return '<details class="bd-vote-row bd-vote-exp' + (svd.hasContradiction ? ' bd-vote-contra' : '') + '"' + posKey(pos) + '>' +
+            '<summary class="bd-vote-sum">' + nameBtn + relTag +
+              '<span class="bd-pos ' + pcls + '">' + plabel + '</span>' +
+              '<span class="bd-svd-mini">' + svd.summary + '</span>' +
+            '</summary>' +
+            '<div class="bd-svd-body">' + svd.rows + '</div>' +
+          '</details>';
+        }
+        return '<div class="bd-vote-row"' + posKey(pos) + '>' + nameBtn + relTag + '<span class="bd-pos ' + pcls + '">' + plabel + '</span></div>';
+      }).join('');
+      if (heavy) rows = '<p class="bd-note">The per-member topic breakdown is available on smaller roll calls; the full topic list for this act is above, and a profile carries the same breakdown per member.</p>' + rows;
+    } else {
+      rows = '<p class="bd-empty">Individual member votes for this roll call are not in the record yet.</p>';
+    }
+    var src = rc.source && rc.source.url
+      ? '<a class="bd-src" href="' + escAttr(rc.source.url) + '" target="_blank" rel="noopener">🔗 ' + esc(rc.source.label || 'Official roll call') + '</a>' : '';
+    // THE TALLY IS THE FACE; THE NAMES ARE BEHIND A DOOR. On a full House roll
+    // call the list below is 430 rows, and printed open it buried the tallies,
+    // the topic ledger and everything else on this face under a wall of names.
+    // Closed, the reader meets the numbers first and opens the names when the
+    // names are what they came for — which is exactly what the letterhead's
+    // "See who voted" strip has always promised.
+    //   The rows are STILL IN THE DOM, all of them, unsummarised and untruncated.
+    // A closed <details> is not a filter and not a cap: find-in-page reaches them
+    // once open, the browser paints none of them until then, and no count on this
+    // page is computed from what happens to be visible.
+    var list = votes.length
+      ? '<details class="bd-rolldrop">' +
+          '<summary class="bd-roll-sum">' +
+            '<span class="bd-roll-sum-t">👥 See who voted</span>' +
+            '<span class="bd-roll-sum-n">' + esc(rollPromise(votes)) + '</span>' +
+          '</summary>' +
+          '<div class="bd-rollbody">' + rollFilter(votes) +
+            '<div class="bd-votes" data-bd-roll-view="all">' + rows + '</div>' +
+          '</div>' +
+        '</details>'
+      : '<div class="bd-votes">' + rows + '</div>';
+    return '<div class="bd-rc"' + (rc.id != null ? ' data-bd-rc="' + escAttr(String(rc.id)) + '"' : '') + '>' +
+      head + list + src + '</div>';
+  }
+
   function rollcallsSection(m, issues, rollcalls) {
     if (!rollcalls || !rollcalls.length) {
       // AN EXECUTIVE ACT IS NOT A MEASURE WITH A MISSING TALLY. Same position on the
@@ -655,79 +732,7 @@
       }
       return '<section class="bd-sec" data-bd-anchor="rolls"><h3 class="bd-h">🗳️ Roll-call votes</h3><p class="bd-empty">No recorded roll-call votes for this measure yet.</p></section>';
     }
-    var blocks = rollcalls.map(function (rc) {
-      var t = rc.totals || {};
-      var tally = ['yea', 'nay', 'present', 'notVoting'].map(function (k) {
-        if (t[k] == null) return '';
-        var lb = k === 'notVoting' ? 'Not voting' : k.charAt(0).toUpperCase() + k.slice(1);
-        return '<span class="bd-tally bd-tally-' + k + '">' + lb + ' ' + t[k] + '</span>';
-      }).filter(Boolean).join('');
-      var head = '<div class="bd-rc-head">' +
-        '<span class="bd-rc-q">' + esc(rc.question || 'Vote') + '</span>' +
-        '<span class="bd-rc-meta">' + [chamberLabel(rc.chamber), fmtDate(rc.voteDate), rc.result ? statusLabelResult(rc.result) : ''].filter(Boolean).join(' · ') + '</span>' +
-        '</div>' + (tally ? '<div class="bd-tallies">' + tally + '</div>' : '');
-
-      var votes = (rc.votes || []).slice();
-      var rows = '';
-      if (votes.length) {
-        // Viewer's own reps first, then Yea, Nay, Present; alpha within each.
-        var rank = { yea: 1, nay: 2, present: 3, not_voting: 4 };
-        votes.sort(function (a, b) {
-          var la = isLocal(a.politicianId), lb = isLocal(b.politicianId);
-          if (la !== lb) return la ? -1 : 1;
-          var ra = rank[a.position] || 5, rb = rank[b.position] || 5;
-          if (ra !== rb) return ra - rb;
-          return nameFor(a.politicianId).localeCompare(nameFor(b.politicianId));
-        });
-        var heavy = votes.length > 60; // keep the DOM light on very large roll calls
-        rows = votes.map(function (v) {
-          var pos = v.position;
-          var pcls = pos === 'yea' ? 'bd-pos-yea' : pos === 'nay' ? 'bd-pos-nay' : 'bd-pos-neutral';
-          var plabel = pos === 'yea' ? 'Yea' : pos === 'nay' ? 'Nay' : pos === 'present' ? 'Present' : pos === 'not_voting' ? 'Not voting' : pos;
-          var relTag = isLocal(v.politicianId) ? '<span class="bd-rel">Your rep</span>' : '';
-          var svd = heavy ? null : memberOnAct(v.politicianId, pos, issues);
-          var nameBtn = '<button type="button" class="bd-vote-name" data-pid="' + escAttr(v.politicianId) + '">' + esc(nameFor(v.politicianId)) + '</button>';
-          if (svd) {
-            return '<details class="bd-vote-row bd-vote-exp' + (svd.hasContradiction ? ' bd-vote-contra' : '') + '"' + posKey(pos) + '>' +
-              '<summary class="bd-vote-sum">' + nameBtn + relTag +
-                '<span class="bd-pos ' + pcls + '">' + plabel + '</span>' +
-                '<span class="bd-svd-mini">' + svd.summary + '</span>' +
-              '</summary>' +
-              '<div class="bd-svd-body">' + svd.rows + '</div>' +
-            '</details>';
-          }
-          return '<div class="bd-vote-row"' + posKey(pos) + '>' + nameBtn + relTag + '<span class="bd-pos ' + pcls + '">' + plabel + '</span></div>';
-        }).join('');
-        if (heavy) rows = '<p class="bd-note">The per-member topic breakdown is available on smaller roll calls; the full topic list for this act is above, and a profile carries the same breakdown per member.</p>' + rows;
-      } else {
-        rows = '<p class="bd-empty">Individual member votes for this roll call are not in the record yet.</p>';
-      }
-      var src = rc.source && rc.source.url
-        ? '<a class="bd-src" href="' + escAttr(rc.source.url) + '" target="_blank" rel="noopener">🔗 ' + esc(rc.source.label || 'Official roll call') + '</a>' : '';
-      // THE TALLY IS THE FACE; THE NAMES ARE BEHIND A DOOR. On a full House roll
-      // call the list below is 430 rows, and printed open it buried the tallies,
-      // the topic ledger and everything else on this face under a wall of names.
-      // Closed, the reader meets the numbers first and opens the names when the
-      // names are what they came for — which is exactly what the letterhead's
-      // "See who voted" strip has always promised.
-      //   The rows are STILL IN THE DOM, all of them, unsummarised and untruncated.
-      // A closed <details> is not a filter and not a cap: find-in-page reaches them
-      // once open, the browser paints none of them until then, and no count on this
-      // page is computed from what happens to be visible.
-      var list = votes.length
-        ? '<details class="bd-rolldrop">' +
-            '<summary class="bd-roll-sum">' +
-              '<span class="bd-roll-sum-t">👥 See who voted</span>' +
-              '<span class="bd-roll-sum-n">' + esc(rollPromise(votes)) + '</span>' +
-            '</summary>' +
-            '<div class="bd-rollbody">' + rollFilter(votes) +
-              '<div class="bd-votes" data-bd-roll-view="all">' + rows + '</div>' +
-            '</div>' +
-          '</details>'
-        : '<div class="bd-votes">' + rows + '</div>';
-      return '<div class="bd-rc"' + (rc.id != null ? ' data-bd-rc="' + escAttr(String(rc.id)) + '"' : '') + '>' +
-        head + list + src + '</div>';
-    }).join('');
+    var blocks = rollcalls.map(function (rc) { return rollBlockHtml(rc, issues); }).join('');
     return '<section class="bd-sec" data-bd-anchor="rolls"><h3 class="bd-h">🗳️ Roll-call votes</h3>' + blocks + '</section>';
   }
   function statusLabelResult(r) { return String(r || '').replace(/_/g, ' ').replace(/\b\w/, function (c) { return c.toUpperCase(); }); }
@@ -750,7 +755,7 @@
         ? fetch(OFFICIAL_SRC, { headers: { accept: 'application/json' } })
             .then(function (r) { return r.ok ? r.json() : null; })
         : Promise.resolve(null))
-        .then(function (d) { _officialDocs = (d && d.docs) || {}; _officialEffects = (d && d.effects) || {}; _officialSame = (d && d.same) || null; fillEffects(); return _officialDocs; })
+        .then(function (d) { _officialDocs = (d && d.docs) || {}; _officialEffects = (d && d.effects) || {}; _officialSame = (d && d.same) || null; _officialPlains = (d && d.plains) || {}; fillEffects(); fillTopicLines(); return _officialDocs; })
         .catch(function () { _official = null; return null; });
     }
     return _official;
@@ -894,6 +899,7 @@
     var put = function (docs) {
       if (_current !== cur || !docs) return;
       fillEffects();
+      fillTopicLines();
       if (typeof document.querySelector !== 'function') return;
       var seam = document.querySelector('#pdx-bd-scroll [data-bd-official-seam]');
       if (!seam || seam.childNodes.length) return;
@@ -1107,11 +1113,167 @@
     veto_overridden: 'Veto overridden', failed: 'Failed', other: 'Action'
   };
 
+  // ── THE HISTORY: THE RECORD'S ACTIONS AND THE ROLL CALLS, ONE TIMELINE ──────
   // The real legislative timeline from vr_measure_actions when present; otherwise a
-  // lightweight timeline synthesized from introduction + roll calls + status (so a
-  // bill with no actions rows still reads sensibly). Phase 3 replaces the old
-  // always-synthesized version with the sourced table.
-  function timelineSection(m, rollcalls, actions) {
+  // lightweight timeline synthesized from introduction + status (so a bill with no
+  // actions rows still reads sensibly). Roll calls are rows of THIS timeline, on the
+  // day they happened (the same rule the /b/ page runs: mergeHistory, copied from
+  // bill-roll-calls.js and pinned byte for byte by scripts/test-bill-history-rolls.mjs):
+  //   · a roll call an action names ("record vote 267") sits under that action;
+  //   · a passage or final vote (or an amendment agreed to) is a milestone;
+  //   · every other roll call folds under the milestone before it, with the
+  //     in-between actions.
+  // The default shows the three most recent milestones; the rest, and every fold,
+  // is behind "Show full timeline". Display only: no row is dropped or re-worded
+  // and no vote data is touched. The roll call's block is the one the roll-call
+  // section prints (rollBlockHtml), so the "See who voted" door, the tally and the
+  // clerk's link are all still there.
+  // <merge-history> — this block is copied byte for byte into bill-detail.js (the panel's
+  // timeline runs the same rule); scripts/test-bill-history-rolls.mjs fails on any drift.
+  // ── THE TIMELINE MERGE (pure) ───────────────────────────────────────────────
+  // A group is a milestone row (head) plus the in-between rows folded under it.
+  // Items are { date: 'YYYY-MM-DD', stage, text, ref } for the record's own rows and
+  // { isRoll: true, date, roll } for a roll call that is a row of its own. A record
+  // row that names a roll call carries it in .votes. `ref` is whatever the caller
+  // needs to find the row again (the DOM node); this function never reads it.
+  var COMPACT_MILESTONES = 3;
+  var NOT_A_PASSAGE = /\bcloture\b|\bmotions? (?:to|for) (?:proceed|waive|table|recommit|reconsider|commit|adjourn|instruct|discharge)\b|\bon the motion\b|\bon (?:ordering )?the previous question\b|\bquorum\b/i;
+  var PASSAGE = /\bon passage\b|\bfinal passage\b|\band pass\b|\bpass the (?:bill|measure|resolution)\b|\bon the (?:bill|joint resolution|concurrent resolution|resolution)\b|\bon agreeing to the (?:conference report|resolution|joint resolution|concurrent resolution)\b|\bconference report\b|\bveto\b|\bon the nomination\b|\bconcur\b/i;
+  // A passage or final vote, or an amendment adopted, is a milestone. A cloture
+  // vote, a motion to proceed or any procedural vote is not.
+  function isMilestoneRoll(r) {
+    if (!r || r.procedural === true) return false;
+    var q = String(r.question || ''), res = String(r.result || '');
+    if (/\band pass\b/i.test(q)) return true;                       // "motion to suspend the rules and pass"
+    if (NOT_A_PASSAGE.test(q)) return false;
+    if (/\bamendment\b/i.test(q) && /\b(?:agreed to|adopted)\b/i.test(res)) return true;
+    return PASSAGE.test(q);
+  }
+  var NAMES_ROLL = /\b(?:record vote|roll(?:\s*call)?(?:\s*(?:no|number|#)\.?)?)\s*(\d+)/gi;
+  function rollNumbersIn(text) {
+    var out = [], m;
+    NAMES_ROLL.lastIndex = 0;
+    while ((m = NAMES_ROLL.exec(String(text || '')))) out.push(String(parseInt(m[1], 10)));
+    return out;
+  }
+  var PASS_STAGE = /\b(?:passed|failed)\b/i;
+  function chamberOfStage(stage) {
+    var m = /\b(house|senate)\b/i.exec(String(stage || ''));
+    return m ? m[1].toLowerCase() : '';
+  }
+  function dayOf(d) { return String(d || '').slice(0, 10); }
+  // Whole days between two YYYY-MM-DD dates (0 when either is missing, so a row
+  // with no date is never ruled out by distance alone).
+  function daysApart(a, b) {
+    var x = Date.parse(dayOf(a) + 'T00:00:00Z'), y = Date.parse(dayOf(b) + 'T00:00:00Z');
+    return (x === x && y === y) ? Math.abs(x - y) / 86400000 : 0;
+  }
+  // Insert `item` into list `rest` by date, after every row of the same or an
+  // earlier day (a stable position: record order is kept, a roll call follows the
+  // rows of its own day).
+  function insertByDate(rest, item) {
+    var i = rest.length;
+    while (i > 0 && dayOf(rest[i - 1].date) > dayOf(item.date)) i--;
+    rest.splice(i, 0, item);
+  }
+  // groups: [{ head, rest }] in record order. rolls: [{date, chamber, roll, …}].
+  // Returns a NEW array of groups; the input rows are the same objects (a row that
+  // gains a roll call gets .votes).
+  function mergeHistory(groups, rolls) {
+    var out = groups.map(function (g) { return { head: g.head, rest: g.rest.slice() }; });
+    var sorted = (rolls || []).slice().sort(function (a, b) {
+      return dayOf(a.date) < dayOf(b.date) ? -1 : dayOf(a.date) > dayOf(b.date) ? 1 : (parseInt(a.roll, 10) || 0) - (parseInt(b.roll, 10) || 0);
+    });
+    function allRows() {
+      var rows = [];
+      out.forEach(function (g) { rows.push(g.head); g.rest.forEach(function (r) { rows.push(r); }); });
+      return rows;
+    }
+    function attach(row, r) { (row.votes = row.votes || []).push(r); }
+    sorted.forEach(function (r) {
+      var day = dayOf(r.date), num = String(parseInt(r.roll, 10));
+      // 1 · the history's own row names this roll call.
+      var named = allRows().filter(function (row) {
+        if (row.isRoll) return false;
+        var ch = chamberOfStage(row.stage);
+        if (ch && r.chamber && ch !== r.chamber) return false;
+        if (daysApart(row.date, day) > 3) return false;
+        return rollNumbersIn(row.text).indexOf(num) !== -1 || rollNumbersIn(row.stage).indexOf(num) !== -1;
+      })[0];
+      if (named) { attach(named, r); return; }
+      var milestone = isMilestoneRoll(r);
+      // 2 · a passage vote on the day of a "Passed …" / "Failed …" row IS that row.
+      if (milestone) {
+        var same = out.map(function (g) { return g.head; }).filter(function (h) {
+          var ch = chamberOfStage(h.stage);
+          return !h.isRoll && dayOf(h.date) === day && PASS_STAGE.test(String(h.stage || '')) && (!ch || !r.chamber || ch === r.chamber);
+        })[0];
+        if (same) { attach(same, r); return; }
+      }
+      // 3 · the group this day belongs to: the last milestone on or before it.
+      var gi = -1;
+      out.forEach(function (g, i) { if (dayOf(g.head.date) <= day) gi = i; });
+      var item = { isRoll: true, date: day, roll: r };
+      if (milestone) {
+        var at = gi + 1, ng = { head: item, rest: [] };
+        if (gi >= 0) {
+          var keep = [], move = [];
+          out[gi].rest.forEach(function (x) { (dayOf(x.date) > day ? move : keep).push(x); });
+          out[gi].rest = keep; ng.rest = move;
+        }
+        out.splice(at, 0, ng);
+      } else if (gi >= 0) {
+        insertByDate(out[gi].rest, item);
+      } else if (out.length) {
+        insertByDate(out[0].rest, item);
+      } else {
+        out.push({ head: item, rest: [] });
+      }
+    });
+    return out;
+  }
+  function compactFrom(n) { return n > COMPACT_MILESTONES ? n - COMPACT_MILESTONES : 0; }
+  // </merge-history>
+
+  // A milestone among the record's own actions: a stage the record names (introduced,
+  // referred, reported, passed, signed, …), or an action whose own words say so. A
+  // vehicle prefix ("H.R. 2347 (floor vehicle) — ") is not part of what was done.
+  var TL_MILESTONE_STAGE = {
+    introduced: 1, referred_committee: 1, reported_committee: 1, passed_house: 1, passed_senate: 1,
+    resolving_differences: 1, to_president: 1, enacted: 1, vetoed: 1, veto_overridden: 1, failed: 1
+  };
+  var TL_MILESTONE_TEXT = /^\s*(?:introduced\b|referred to\b|read twice and referred\b|reported\b|ordered to be reported\b|passed\b|failed\b|became (?:public )?law\b|signed by\b|vetoed\b|presented to\b|veto overridden\b|on motion to suspend the rules and pass\b|on passage\b|amendment\b[^.]*\bagreed to\b)/i;
+  function actionIsMilestone(a) {
+    if (TL_MILESTONE_STAGE[a.stage]) return true;
+    var t = String(a.text || '').replace(/^[^\u2014]{0,60}\u2014\s*/, '');
+    return TL_MILESTONE_TEXT.test(t);
+  }
+  function tlRollOf(rc) {
+    return {
+      date: dayOf(rc.voteDate), chamber: String(rc.chamber || '').toLowerCase(), roll: rc.rollNumber,
+      question: rc.question, result: rc.result, procedural: rc.actionType === 'procedural', rc: rc
+    };
+  }
+  function tlRowHtml(it, issues) {
+    var rolls = (it.votes || []).map(function (r) { return rollBlockHtml(r.rc, issues); }).join('');
+    if (it.isRoll) {
+      return '<li class="bd-tl-item bd-tl-roll"><span class="bd-tl-dot" aria-hidden="true"></span>' +
+        '<div class="bd-tl-body"><span class="bd-tl-date">' + esc(fmtDate(it.roll.rc.voteDate)) + '</span>' +
+        rollBlockHtml(it.roll.rc, issues) + '</div></li>';
+    }
+    var e = it.ref;
+    return '<li class="bd-tl-item" data-bd-tl-step><span class="bd-tl-dot" aria-hidden="true"></span>' +
+      '<div class="bd-tl-body"><span class="bd-tl-date">' + (e.date ? esc(fmtDate(e.date)) : '') + '</span>' +
+      '<span class="bd-tl-label">' + (e.url ? '<a href="' + escAttr(e.url) + '" target="_blank" rel="noopener">' + esc(e.label) + '</a>' : esc(e.label)) + '</span>' +
+      (e.sub ? '<span class="bd-tl-sub">' + esc(e.sub) + '</span>' : '') + rolls + '</div></li>';
+  }
+  function tlLabel(steps, votes) {
+    return 'Show full timeline (' + steps + ' action' + (steps === 1 ? '' : 's') +
+      (votes ? ' \u00b7 ' + votes + ' roll call' + (votes === 1 ? '' : 's') : '') + ')';
+  }
+  // `out.embedded` is set when the roll calls are rows of this timeline, so the caller
+  // leaves the separate roll-call section out (this section answers to its anchor).
+  function timelineSection(m, rollcalls, actions, issues, out) {
     var events = [];
     if (actions && actions.length) {
       events = actions.map(function (a) {
@@ -1119,32 +1281,70 @@
           date: a.actionDate,
           label: (STAGE_LABEL[a.stage] || a.stage) + (a.chamber && a.stage !== 'introduced' && a.stage.indexOf('passed_') !== 0 ? '' : ''),
           sub: a.text || '',
-          url: a.source && a.source.url
+          url: a.source && a.source.url,
+          stage: a.stage, text: a.text || '', chamber: a.chamber
         };
       });
     } else {
-      if (m.introducedAt) events.push({ date: m.introducedAt, label: 'Introduced', sub: chamberLabel(m.chamber) });
-      (rollcalls || []).forEach(function (rc) {
-        events.push({
-          date: rc.voteDate,
-          label: (chamberLabel(rc.chamber) ? chamberLabel(rc.chamber) + ' — ' : '') + (rc.question || 'Vote'),
-          sub: [rc.result ? statusLabelResult(rc.result) : '', rc.totals && rc.totals.yea != null ? (rc.totals.yea + '–' + (rc.totals.nay != null ? rc.totals.nay : '?')) : ''].filter(Boolean).join(' · '),
-          url: rc.source && rc.source.url
-        });
-      });
+      if (m.introducedAt) events.push({ date: m.introducedAt, label: 'Introduced', sub: chamberLabel(m.chamber), stage: 'introduced', text: '' });
       if (m.status && ['enacted', 'vetoed', 'failed'].indexOf(m.status) !== -1) {
-        events.push({ date: null, label: statusLabel(m.status), sub: 'Final status' });
+        events.push({ date: null, label: statusLabel(m.status), sub: 'Final status', stage: m.status, text: '' });
       }
       events.sort(function (a, b) { return (a.date ? new Date(a.date).getTime() : Infinity) - (b.date ? new Date(b.date).getTime() : Infinity); });
     }
-    if (events.length < 2) return '';
-    var items = events.map(function (e) {
-      return '<li class="bd-tl-item"><span class="bd-tl-dot" aria-hidden="true"></span>' +
-        '<div class="bd-tl-body"><span class="bd-tl-date">' + (e.date ? esc(fmtDate(e.date)) : '') + '</span>' +
-        '<span class="bd-tl-label">' + (e.url ? '<a href="' + escAttr(e.url) + '" target="_blank" rel="noopener">' + esc(e.label) + '</a>' : esc(e.label)) + '</span>' +
-        (e.sub ? '<span class="bd-tl-sub">' + esc(e.sub) + '</span>' : '') + '</div></li>';
-    }).join('');
-    return '<section class="bd-sec"><h3 class="bd-h">🕒 How it moved</h3><ul class="bd-tl">' + items + '</ul></section>';
+    var rcs = (rollcalls || []).filter(function (rc) { return rc && rc.voteDate; });
+    // Every roll call must be placeable on a day; if any is undated the votes stay in
+    // their own section and this is only the record's actions.
+    var embed = rcs.length > 0 && rcs.length === (rollcalls || []).length;
+    if (events.length + (embed ? rcs.length : 0) < 2) return '';
+    var items = events.map(function (e) { return { date: e.date ? dayOf(e.date) : '9999-12-31', stage: e.label, text: e.text, ref: e }; });
+    var base = [];
+    items.forEach(function (it, i) {
+      if (i === 0 || actionIsMilestone(it.ref) || !base.length) base.push({ head: it, rest: [] });
+      else base[base.length - 1].rest.push(it);
+    });
+    var groups = embed ? mergeHistory(base, rcs.map(tlRollOf)) : base;
+    var from = compactFrom(groups.length);
+    var folded = 0;
+    groups.forEach(function (g) { folded += g.rest.length; });
+    var more = from > 0 || folded > 0;
+    function groupHtml(g) {
+      var h = tlRowHtml(g.head, issues);
+      if (!g.rest.length) return h;
+      return h + '<li class="bd-tl-foldli"><details class="bd-tl-fold" data-bd-tl-fold><summary>' +
+        g.rest.length + ' more action' + (g.rest.length === 1 ? '' : 's') + '</summary>' +
+        '<ul class="bd-tl-foldlist">' + g.rest.map(function (r) { return tlRowHtml(r, issues); }).join('') + '</ul></details></li>';
+    }
+    var early = groups.slice(0, from).map(groupHtml).join('');
+    var main = groups.slice(from).map(groupHtml).join('');
+    if (out && embed) out.embedded = true;
+    return '<section class="bd-sec" data-bd-tl' + (embed ? ' data-bd-anchor="rolls"' : '') + '><h3 class="bd-h">\ud83d\udd52 How it moved</h3>' +
+      (early ? '<ul class="bd-tl" data-bd-tl-early>' + early + '</ul>' : '') +
+      '<ul class="bd-tl">' + main + '</ul>' +
+      (more ? '<details class="bd-tl-all" data-bd-tl-all><summary>' + esc(tlLabel(events.length, embed ? rcs.length : 0)) + '</summary></details>' : '') +
+      '</section>';
+  }
+  // "Show full timeline" opens every fold under it and retitles itself, the same way
+  // the /b/ page's control does. The toggle event does not bubble, so: capture.
+  if (typeof document !== 'undefined' && document.addEventListener && !window.__pdxBdTlToggle) {
+    window.__pdxBdTlToggle = true;
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest && e.target.closest('details.bd-lh-sum, details.pdx-bill-iss-s');
+      if (!t || t.hasAttribute('data-expandable')) return;
+      if (e.target.closest && e.target.closest('summary')) e.preventDefault();
+    }, true);
+    document.addEventListener('toggle', function (e) {
+      var d = e.target;
+      if (!d || !d.hasAttribute || !d.hasAttribute('data-bd-tl-all')) return;
+      var sec = d.closest ? d.closest('[data-bd-tl]') : null;
+      if (!sec) return;
+      var open = !!d.open;
+      var folds = sec.querySelectorAll('[data-bd-tl-fold]');
+      for (var i = 0; i < folds.length; i++) { if (open) folds[i].setAttribute('open', ''); else folds[i].removeAttribute('open'); }
+      var sum = d.querySelector('summary');
+      if (sum) sum.textContent = open ? 'Show milestones only'
+        : tlLabel(sec.querySelectorAll('[data-bd-tl-step]').length, sec.querySelectorAll('[data-bd-rc]').length);
+    }, true);
   }
 
   // Named omnibus provisions (vr_measure_provisions) — one level finer than the
@@ -1310,6 +1510,17 @@
       var scope = null;
       if (rcid && t.querySelector) scope = t.querySelector('[data-bd-rc="' + rcid + '"]');
       var target = scope || t;
+      // A roll call inside the history may sit in a closed fold, or in the earlier part
+      // of a timeline that shows three milestones: open what it is inside first.
+      if (scope) {
+        var n = scope.parentNode;
+        while (n && n !== t && n !== host) {
+          if (n.tagName === 'DETAILS') n.setAttribute('open', '');
+          n = n.parentNode;
+        }
+        var all = t.querySelector ? t.querySelector('[data-bd-tl-all]') : null;
+        if (all && scope.closest && scope.closest('[data-bd-tl-early],[data-bd-tl-fold]')) all.setAttribute('open', '');
+      }
       if (target.scrollIntoView) target.scrollIntoView({ block: 'start', behavior: 'smooth' });
       var h = target.querySelector ? (target.querySelector('.bd-rc-q') || target.querySelector('.bd-h')) : null;
       if (!h && t.querySelector) h = t.querySelector('.bd-h');
@@ -1610,8 +1821,244 @@
     return '<dl class="bd-ident">' + out + '</dl>';
   }
 
-  function letterheadTopics(issues) {
-    var ordered = bigPictureOrder(issues || []);
+  // ── ONE PLAIN LINE UNDER EACH TOPIC ─────────────────────────────────────────
+  // Under each topic in the "N topics mapped" list: what this bill does on it, as
+  // one line. Taken word for word from the ledger's provisions[].plain (shipped
+  // on bill-official.json as `plains`, keyed by issue), in the ledger's order.
+  // The mapped row's rationale is a fallback only, and only when it does not
+  // judge ("cut against", "undermine", "helps", "hurts"). A topic with no usable
+  // sentence gets NO line. Nothing is composed, scored, mapped or ranked.
+  // netlify/lib/bill-topic-line.ts runs the same rules for the /b/ page;
+  // scripts/test-bill-history-rolls.mjs runs both over every ledger provision
+  // and rationale and fails on any difference.
+  // <topic-line>
+  var TOPIC_LINE_MAX = 150;
+  var TL_ABBREV_TAIL = /(?:^|[\s(\[]|\.)(?:[A-Za-z]|Sec|Secs|No|Nos|Art|Res|Amdt|Amdts|Div|Doc|Ch|Pt|Cl|Stat|Pub|Cong|Rep|Reps|Sen|Sens|Fed|Reg|Regs|Cir|Ed|Dept|Govt|Comm|Subpt|vol|pp|al|etc|approx|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|Mr|Mrs|Ms|Dr|St)$/;
+  function topicSentences(txt) {
+    var out = [], start = 0;
+    txt = String(txt || '');
+    for (var i = 0; i < txt.length; i++) {
+      var c = txt.charAt(i);
+      if (c !== '.' && c !== '!' && c !== '?') continue;
+      var j = i;
+      while (j + 1 < txt.length && '"\')]”’'.indexOf(txt.charAt(j + 1)) !== -1) j++;
+      if (!/^\s+[A-Z(“"`]/.test(txt.slice(j + 1))) continue;
+      if (c === '.' && TL_ABBREV_TAIL.test(txt.slice(start, i))) continue;
+      out.push(txt.slice(start, j + 1));
+      start = j + 1;
+    }
+    if (start < txt.length) out.push(txt.slice(start));
+    return out.map(function (t) { return t.trim(); }).filter(Boolean);
+  }
+  var TOPIC_SKIP_START = /^\s*(?:chip|scope|precedent|split row|contested|read as|note|secondary|primary|internal|advanced\s*=|supporters|the key'?s)\b/i;
+  var TOPIC_SKIP_ANY = /\bsee claims?\b|\byea_\w+|\b[a-z]{3,}_[a-z][a-z_]*\b|\b(?:this|the|that) (?:row|key|chip|axis)\b|\brows? (?:above|below)\b|\bscope\b|\bweight/i;
+  var TOPIC_XREF = /\s*\((?:see|cf\.?)\s[^)]*\)/gi;
+  var TOPIC_SECTION_PAREN = /\s*\(\s*(?:secs?\.?\s*)?\d{2,5}(?:\s*[-–—]\s*\d{2,5})?(?:\s*(?:,|;|\/|and|or|&)\s*(?:secs?\.?\s*)?\d{2,5}(?:\s*[-–—]\s*\d{2,5})?)*(?:,?\s*(?:and\s+)?(?:secs?\.?\s*)?\d{2,5})*(?:,?\s*(?:in the substitute|substitute only))?\.?\s*\)/gi;
+  var TOPIC_JUDGING = /\b(?:cut against|cuts against|cutting against|undermine[sd]?|undermining|helps|helping|hurts?|hurting|harms?|harming|weakens?|weakening|threatens?|threatening|rolls back|runs against|runs with)\b/i;
+  var TOPICISH_OPEN = /^(?:who\b|whether\b|what (?:a|the)\b|how (?:long|much)\b|a middle-ground\b|making lower\b|preparing for\b|public investment in\b|government-to-government\b|keep public lands\b|(?:states|declares|finds|provides|clarifies|confirms|reaffirms) that\b)/i;
+  var TOPIC_LEAD_IN = /^(?:the bill |this (?:act|measure|section) |sec(?:tion)?\.?\s*[\d.]+\s+|in the substitute,?\s+)/i;
+  var ACTION_VERB = /^(?:shorten(?:s|ed)?|require(?:s|d)?|bars?|barred|fund(?:s|ed)?|repeal(?:s|ed)?|sets?|set|extend(?:s|ed)?|exempt(?:s|ed)?|lets?|let|create(?:s|d)?|authorize(?:s|d)?|authorise(?:s|d)?|limit(?:s|ed)?|cuts?|cut|replace(?:s|d)?|treat(?:s|ed)?|redefine(?:s|d)?|narrow(?:s|ed)?|direct(?:s|ed)?|prohibit(?:s|ed)?|amend(?:s|ed)?|adds?|added|remove(?:s|d)?|waive(?:s|d)?|assign(?:s|ed)?|grant(?:s|ed)?|appropriate(?:s|d)?|establish(?:es|ed)?|impose(?:s|d)?|caps?|capped|raise(?:s|d)?|lower(?:s|ed)?|increase(?:s|d)?|reduce(?:s|d)?|transfer(?:s|ed)?|terminate(?:s|d)?|sunsets?|strike(?:s|d)?|insert(?:s|ed)?|revise(?:s|d)?|expand(?:s|ed)?|widen(?:s|ed)?|tighten(?:s|ed)?|accelerate(?:s|d)?|delay(?:s|ed)?|block(?:s|ed)?|bans?|banned|forbid(?:s|den)?|allow(?:s|ed)?|makes?|made|keep(?:s)?|kept|drop(?:s|ped)?|open(?:s|ed)?|close(?:s|d)?|move(?:s|d)?|build(?:s|ed)?|ends?|ended|stop(?:s|ped)?|rename(?:s|d)?|consolidate(?:s|d)?|merge(?:s|d)?|shift(?:s|ed)?|gives?|gave|takes?|took|withhold(?:s)?|withheld|den(?:y|ies|ied)|enable(?:s|d)?|eased|loosened|eliminated|phased|reauthorized|funded|created|has|have|had|changes?|changed|excludes?|excluded)\b/i;
+  function tidyTopicLine(raw, max) {
+    max = max == null ? 0 : max;
+    var t = String(raw == null ? '' : raw).replace(/\s+/g, ' ').replace(TOPIC_XREF, '').replace(TOPIC_SECTION_PAREN, '').replace(/\s+/g, ' ').replace(/\s+([.,;:])/g, '$1').trim();
+    if (!t) return '';
+    if (!max || t.length <= max) return t;
+    var cut = t.slice(0, max).replace(/\s+\S*$/, '').replace(/[\s,;:(\-–—]+$/, '');
+    return cut ? cut + '…' : '';
+  }
+  function foldTopic(s) {
+    return String(s || '').toLowerCase().replace(/[\u2018\u2019\u201c\u201d]/g, "'").replace(/[^a-z0-9\s]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function topicWords(s) { return foldTopic(s).split(' ').filter(function (w) { return w.length >= 4; }); }
+  function overlapsIssueCopy(line, copy) {
+    var a = foldTopic(String(line == null ? '' : line)), b = foldTopic(String(copy == null ? '' : copy));
+    if (!a || !b) return false;
+    if (a === b) return true;
+    if (a.length >= 40 && b.length >= 40 && (a.indexOf(b) !== -1 || b.indexOf(a) !== -1)) return true;
+    var wa = topicWords(a), wb = topicWords(b);
+    if (wa.length < 5 || wb.length < 5) return false;
+    var sb = {}, i, inter = 0;
+    for (i = 0; i < wb.length; i++) sb[wb[i]] = 1;
+    for (i = 0; i < wa.length; i++) if (sb[wa[i]]) inter++;
+    var union = {};
+    for (i = 0; i < wa.length; i++) union[wa[i]] = 1;
+    for (i = 0; i < wb.length; i++) union[wb[i]] = 1;
+    var u = 0; for (var k in union) if (union.hasOwnProperty(k)) u++;
+    return u > 0 && inter / Math.min(wa.length, wb.length) >= 0.7 && inter / u >= 0.5;
+  }
+  function isConcreteChange(raw) {
+    var t = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim();
+    if (!t) return false;
+    var lead = t.replace(TOPIC_LEAD_IN, '').replace(/^(?:permanently|temporarily|also|then)\s+/i, '');
+    if (TOPICISH_OPEN.test(lead)) return false;
+    if (ACTION_VERB.test(lead)) return true;
+    var may = lead.replace(/^.+?\b(?:may not|shall not|must not)\s+/i, '');
+    return may !== lead && ACTION_VERB.test(may);
+  }
+  function isTopicish(raw, forbidden) {
+    var t = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim();
+    if (!t) return true;
+    if (TOPIC_SKIP_START.test(t) || TOPIC_SKIP_ANY.test(t)) return true;
+    if (TOPICISH_OPEN.test(t.replace(TOPIC_LEAD_IN, ''))) return true;
+    var list = forbidden || [];
+    for (var i = 0; i < list.length; i++) if (overlapsIssueCopy(t, list[i])) return true;
+    return false;
+  }
+  function usableTopicSentence(raw, allowJudging) {
+    var t = String(raw == null ? '' : raw).replace(/\s+/g, ' ').replace(TOPIC_XREF, '').trim();
+    if (!t) return '';
+    var sentence = topicSentences(t).filter(function (x) {
+      return !TOPIC_SKIP_START.test(x) && !TOPIC_SKIP_ANY.test(x) && (allowJudging || !TOPIC_JUDGING.test(x));
+    })[0];
+    if (!sentence) return '';
+    return tidyTopicLine(sentence);
+  }
+  function acceptTopicLine(raw, allowJudging, forbidden) {
+    var line = usableTopicSentence(raw, allowJudging);
+    if (!line) return '';
+    if (!isConcreteChange(line) || isTopicish(line, forbidden || [])) return '';
+    return line;
+  }
+  function topicLine(raw) {
+    return acceptTopicLine(raw, true, []) || tidyTopicLine(raw);
+  }
+  function topicLinesFrom(plains, rationale, maxOrOpts) {
+    var opts = (typeof maxOrOpts === 'number') ? { max: maxOrOpts } : (maxOrOpts || {});
+    var forbidden = opts.forbidden || [];
+    var max = opts.max || 0;
+    var list = Array.isArray(plains) ? plains : (plains == null || plains === '' ? [] : [plains]);
+    var titles = Array.isArray(opts.titles) ? opts.titles : [];
+    var out = [], seen = {};
+    var push = function (line) {
+      var t = max ? tidyTopicLine(line, max) : line;
+      var f = foldTopic(t);
+      if (!t || !f || seen[f]) return;
+      seen[f] = 1;
+      out.push(t);
+    };
+    for (var i = 0; i < list.length; i++) {
+      var x = list[i];
+      var plain = (x && typeof x === 'object') ? String(x.plain || x.p || '') : x;
+      var title = (x && typeof x === 'object') ? String(x.title || x.t || x.label || '') : (titles[i] == null ? '' : titles[i]);
+      var fromPlain = acceptTopicLine(plain, true, forbidden);
+      if (fromPlain) { push(fromPlain); continue; }
+      var fromTitle = acceptTopicLine(title, true, forbidden);
+      if (fromTitle) push(fromTitle);
+    }
+    if (!out.length) {
+      var fb = acceptTopicLine(rationale, false, forbidden);
+      if (fb) push(fb);
+    }
+    return out;
+  }
+  function topicLineFrom(plains, rationale, maxOrOpts) {
+    return topicLinesFrom(plains, rationale, maxOrOpts)[0] || '';
+  }
+  function uniqueTopicItems(list) {
+    var seen = {}, out = [];
+    (list || []).forEach(function (it) {
+      var k = String((it && (it.issueKey || it.key)) || '');
+      if (!k || seen[k]) return;
+      seen[k] = 1;
+      out.push(it);
+    });
+    return out;
+  }
+  // </topic-line>
+  var _officialPlains = null;
+  function topicPlainsFor(issueKey) {
+    var map = _officialPlains && _officialPlains[billKeyOf(_current)];
+    return (map && map[issueKey]) || [];
+  }
+  function issueCopyFor(key) {
+    var out = [];
+    try {
+      var S = window.PDXIssueScope;
+      var r = (S && typeof S.read === 'function') ? S.read(key) : null;
+      if (r) {
+        if (r.def) out.push(r.def);
+        if (r.inn) out.push(r.inn);
+        if (r.chip) out.push(r.chip);
+        if (r.label) out.push(r.label);
+      } else if (S) {
+        if (S.DEFS && S.DEFS[key]) out.push(S.DEFS[key]);
+        if (S.SCOPE && S.SCOPE[key] && S.SCOPE[key].inn) out.push(S.SCOPE[key].inn);
+      }
+    } catch (e) {}
+    var lab = issueLabel(key);
+    if (lab) out.push(lab);
+    return out;
+  }
+  function topicLinesFor(it, provisions) {
+    var plains = topicPlainsFor(it.issueKey).slice();
+    var titles = [];
+    if (!plains.length && provisions && provisions.length) {
+      provisions.forEach(function (p) {
+        if (p && (p.issueKey === it.issueKey || (p.issueKeys && p.issueKeys.indexOf(it.issueKey) !== -1))) {
+          if (p.plain) plains.push({ plain: p.plain, title: p.label || p.title || '' });
+          else if (p.label || p.title) titles.push(p.label || p.title);
+        }
+      });
+    }
+    return topicLinesFrom(plains, scopeSentence(it), { titles: titles, forbidden: issueCopyFor(it.issueKey) });
+  }
+  function topicSumHtml(key, lines) {
+    if (!lines || !lines.length) return '';
+    var body = lines.length === 1
+      ? '<p>' + esc(lines[0]) + '</p>'
+      : '<ul>' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
+    return '<details class="bd-lh-sum" data-bd-topic-line data-bd-topic-for="' + escAttr(key) + '">' +
+      '<summary><span class="bd-lh-sum-body">' + body + '</span>' +
+      '<span class="bd-lh-sum-more"></span></summary></details>';
+  }
+  function markTopicExpandable(root) {
+    if (typeof document === 'undefined' || typeof document.querySelectorAll !== 'function') return;
+    var run = function () {
+      var scope = (root && root.querySelectorAll) ? root : document;
+      var els = scope.querySelectorAll('details.bd-lh-sum, details.pdx-bill-iss-s');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        var body = el.querySelector('.bd-lh-sum-body, .pdx-bill-iss-body');
+        if (!body) continue;
+        var was = el.open;
+        el.open = false;
+        var overflow = body.scrollHeight > body.clientHeight
+          || body.querySelectorAll('li').length > 2
+          || ((body.textContent || '').replace(/\s+/g, ' ').trim().length > 160);
+        if (overflow) el.setAttribute('data-expandable', '');
+        else el.removeAttribute('data-expandable');
+        el.open = was;
+      }
+    };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(function () { requestAnimationFrame(run); });
+    else run();
+  }
+  function fillTopicLines() {
+    if (typeof document === 'undefined' || typeof document.querySelectorAll !== 'function') return;
+    if (!billKeyOf(_current) || !_officialPlains) return;
+    var slots = document.querySelectorAll('#pdx-bd-scroll [data-bd-topic-for]');
+    var any = false;
+    for (var i = 0; i < slots.length; i++) {
+      var key = slots[i].getAttribute('data-bd-topic-for');
+      var lines = topicLinesFrom(topicPlainsFor(key), '', { forbidden: issueCopyFor(key) });
+      var wrap = slots[i].closest ? slots[i].closest('.bd-lh-topic') : slots[i].parentNode;
+      var html = topicSumHtml(key, lines);
+      if (html) {
+        any = true;
+        if (wrap && wrap.setAttribute) wrap.setAttribute('data-has-line', '');
+        if (slots[i].outerHTML != null) slots[i].outerHTML = html;
+      } else {
+        if (wrap && wrap.removeAttribute) wrap.removeAttribute('data-has-line');
+        slots[i].innerHTML = '';
+      }
+    }
+    var chips = document.querySelector('#pdx-bd-scroll .bd-lh-chips');
+    if (chips) { if (any) chips.setAttribute('data-bd-sum', ''); else chips.removeAttribute('data-bd-sum'); }
+    markTopicExpandable(document.querySelector('#pdx-bd-scroll'));
+  }
+
+  function letterheadTopics(issues, provisions) {
+    var ordered = uniqueTopicItems(bigPictureOrder(issues || []));
     if (!ordered.length) {
       return '<p class="bd-lh-gap">No topics are mapped to this measure yet, so a vote on it is not counted on any issue.</p>';
     }
@@ -1621,11 +2068,12 @@
     var off = ax ? ordered.length - on : 0;
     var tally = ordered.length + ' topic' + (ordered.length !== 1 ? 's' : '') + ' mapped' +
       (ax ? ' · ' + on + ' on-axis · ' + off + ' off-axis' : '');
+    var anyLine = false;
     var chips = ordered.map(function (it) {
       var a = ax ? ax.axisOf(it.issueKey) : '';
       var lane = a === 'on' ? 'on-axis' : a === 'off' ? 'off-axis' : '';
       // The chip is the door; the ⓘ is its sibling, never its child.
-      return '<span class="bd-lh-chipw">' +
+      var chip = '<span class="bd-lh-chipw">' +
         '<button type="button" class="bd-lh-chip" data-issue="' + escAttr(it.issueKey) + '"' +
           issueTint(it.issueKey) +
           ' title="' + escAttr('Open the ' + issueLabel(it.issueKey) + ' face') + '">' +
@@ -1633,6 +2081,10 @@
           (lane ? '<span class="bd-lh-chip-lane" data-pdx-axis="' + a + '" title="' + escAttr(axisTip(a)) + '">' + esc(lane) + '</span>' : '') +
         '</button>' + scopeControlHtml(it.issueKey) +
       '</span>';
+      var lines = topicLinesFor(it, provisions);
+      if (lines.length) anyLine = true;
+      return '<div class="bd-lh-topic"' + (lines.length ? ' data-has-line' : '') + '>' + chip +
+        topicSumHtml(it.issueKey, lines) + '</div>';
     }).join('');
     // Counted on the SCRUBBED sentence, not the raw field. A rationale that is
     // nothing but curator notes leaves the row below with nothing to print, and a
@@ -1647,7 +2099,7 @@
         (unreasoned === 1 ? 'it' : 'them') + '. The vote still counts in full.</p>'
       : '';
     return '<p class="bd-lh-tally">' + esc(tally) + '</p>' +
-      '<div class="bd-lh-chips">' + chips + '</div>' + gap;
+      '<div class="bd-lh-chips"' + (anyLine ? ' data-bd-sum' : '') + '>' + chips + '</div>' + gap;
   }
 
   // ── THE ROLL IS A CHIP HERE AND A ROLL CALL DOWN THERE ──────────────────────
@@ -1762,7 +2214,7 @@
     // move was a shorter panel and not a differently-filled one.
     return '<section class="bd-sec bd-lh" aria-label="Bill profile">' +
       '<p class="bd-lh-teach">' + esc(letterheadTeach(m, issues, rcs)) + '</p>' +
-      letterheadTopics(issues) +
+      letterheadTopics(issues, data && data.provisions) +
       // No roll calls, no chip rail. The teaching line above has already said
       // there is no recorded vote, and the roll-call section below says it again in
       // the place a reader goes looking for votes — an empty rail here would be a
@@ -1863,6 +2315,11 @@
     // built here as well. Both are identity, both are now rows of the identity
     // block below the title, and printing them twice is what made the header read
     // as a page clearing its throat.
+    // The roll calls ride inside the history timeline when it can place every one of
+    // them on a day; the separate roll-call section is then left out.
+    var tlState = {};
+    var tlHtml = timelineSection(m, data.rollcalls, data.actions, issues, tlState);
+    var tlEmbedded = !!tlState.embedded;
     var following = false;
     try { following = !!(G('PDXBills') && G('PDXBills').isFollowed && G('PDXBills').isFollowed(_current)); } catch (e) {}
     var actionsBar =
@@ -1884,11 +2341,11 @@
       omnibusSection(m, issues) +
       provisionsSection(m, data.provisions) +
       impactLedgerSection(data) +
-      rollcallsSection(m, issues, data.rollcalls) +
+      (tlEmbedded ? tlHtml : rollcallsSection(m, issues, data.rollcalls)) +
       sponsorsSection(m, data.positions) +
       execActionsSection(m, data.positions) +
       memberActionsSection(m, data.positions) +
-      timelineSection(m, data.rollcalls, data.actions) +
+      (tlEmbedded ? '' : tlHtml) +
       relatedSection(m, issues);
   }
 
@@ -2081,6 +2538,9 @@
     ov.hidden = false;
     document.documentElement.classList.add('bd-lock');
     if (scroll && typeof scroll.querySelector === 'function' && scroll.querySelector('[data-bd-official-seam]')) fillOfficial();
+    markTopicExpandable(scroll);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { markTopicExpandable(scroll); });
+    setTimeout(function () { markTopicExpandable(scroll); }, 400);
   }
   function close(opts) {
     var ov = document.getElementById('pdx-bd-overlay');
@@ -2344,6 +2804,23 @@
       '.bd-lh-tally{font:700 .68rem/1.4 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#bcd0f0;margin:0 0 .45rem;}' +
       '.bd-lh-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem;}' +
       '.bd-lh-chipw{display:inline-flex;align-items:center;gap:.18rem;}' +
+      // One plain line under a topic: the chips stack, each with what the bill does on it.
+      '.bd-lh-chips[data-bd-sum]{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:.55rem;}' +
+      '.bd-lh-topic{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.2rem;}' +
+      '.bd-lh-topic[data-has-line],.bd-lh-chips[data-bd-sum] .bd-lh-topic:has(.bd-lh-sum){flex:1 1 100%;display:flex;}' +
+      '.bd-lh-sum{margin:0;padding:0 .15rem;font:500 .8rem/1.4 "Barlow",sans-serif;color:#c9d8f2;width:100%;}' +
+      '.bd-lh-sum:empty{display:none;}' +
+      '.bd-lh-sum>summary{list-style:none;display:block;cursor:default;}' +
+      '.bd-lh-sum>summary::-webkit-details-marker,.bd-lh-sum>summary::marker{display:none;content:"";}' +
+      '.bd-lh-sum:not([open]) .bd-lh-sum-body{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}' +
+      '.bd-lh-sum-body,.bd-lh-sum-body p,.bd-lh-sum-body ul{margin:0;padding:0;}' +
+      '.bd-lh-sum-body ul{list-style:disc;padding-left:1.1rem;}' +
+      '.bd-lh-sum-body li{margin:0 0 .2rem;}' +
+      '.bd-lh-sum-more{display:none;margin-top:.15rem;font:700 .72rem/1.3 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#9fdbff;}' +
+      '.bd-lh-sum-more::before{content:"Show full";}' +
+      '.bd-lh-sum[open] .bd-lh-sum-more::before{content:"Show less";}' +
+      '.bd-lh-sum[data-expandable]>summary{cursor:pointer;}' +
+      '.bd-lh-sum[data-expandable] .bd-lh-sum-more{display:inline-block;min-height:1.4rem;}' +
       '.bd-lh-chip{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.08rem;cursor:pointer;text-align:left;background:rgba(96,165,250,.1);border:1px solid rgba(126,180,255,.32);border-radius:.5rem;padding:.3rem .55rem;}' +
       '.bd-lh-chip:hover{background:rgba(96,165,250,.2);border-color:#9ec8ff;}' +
       '.bd-lh-chip-l{font:700 .8rem/1.15 "Barlow Condensed",sans-serif;color:#e6eefc;}' +
@@ -2522,6 +2999,18 @@
       '.bd-tl-label{font:600 .86rem/1.3 "Barlow",sans-serif;color:#e6eefc;}' +
       '.bd-tl-label a{color:#9ec8ff;text-decoration:none;}.bd-tl-label a:hover{text-decoration:underline;}' +
       '.bd-tl-sub{font:500 .72rem/1.3 "Barlow Condensed",sans-serif;letter-spacing:.03em;color:#8aa0c4;}' +
+      // The history shows the three latest milestones; the rest is behind one control.
+      '.bd-tl-body{flex:1 1 auto;min-width:0;}' +
+      '.bd-tl-body .bd-rc{margin:.35rem 0 0;}' +
+      '.bd-tl-roll .bd-tl-dot{background:#9fdbd0;}' +
+      '.bd-tl-foldli{list-style:none;margin-left:.3rem;padding:0 0 .6rem .8rem;border-left:2px solid rgba(159,180,212,.18);}' +
+      '.bd-tl-fold>summary{cursor:pointer;min-height:32px;display:flex;align-items:center;font:700 .72rem/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#9ec8ff;}' +
+      '.bd-tl-foldlist{list-style:none;margin:.3rem 0 0;padding:0;}' +
+      '.bd-tl-foldlist .bd-tl-item{margin-left:0;}' +
+      '.bd-sec[data-bd-tl]:not(:has(> [data-bd-tl-all][open])) [data-bd-tl-early]{display:none;}' +
+      '.bd-tl-all{margin:.2rem 0 0;}' +
+      '.bd-tl-all>summary{cursor:pointer;display:inline-flex;align-items:center;min-height:40px;padding:0 .9rem;border-radius:999px;border:1px solid rgba(245,200,66,.4);background:rgba(245,200,66,.08);color:#f6d873;font:700 .74rem/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;list-style:none;}' +
+      '.bd-tl-all>summary::-webkit-details-marker{display:none;}' +
       '@media (max-width:640px){.bd-panel{width:100vw;max-height:100vh;margin:0;border-radius:0;}.bd-scroll{padding:1.1rem 1rem 2rem;}' +
         '.bd-actions{gap:.4rem;}.bd-actions .bd-btn{flex:1 1 auto;text-align:center;}' +
         '.bd-rc{padding:.6rem .6rem;}.bd-rc-head{flex-direction:column;align-items:flex-start;gap:.15rem;}' +

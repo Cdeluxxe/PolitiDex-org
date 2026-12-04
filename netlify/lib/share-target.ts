@@ -118,6 +118,8 @@ type LedgerRec = {
   cn?: string; eq?: string; a?: string[]; f?: string;
   // True when the Voting Record also holds the measure (gen-bill-docs.mjs).
   vr?: boolean;
+  // provisions[].plain from the ledger, keyed by issue, in ledger order.
+  pv?: Record<string, string[]>;
 };
 const BILL_DOCS: Record<string, BillDocRec> =
   (billDocsFile as unknown as { docs: Record<string, BillDocRec> }).docs || {};
@@ -174,6 +176,9 @@ export type BillDoc = {
     // The Voting Record holds this measure too, so the bill panel has a live
     // record to open. False on a file published from its ledger alone.
     inRecord: boolean;
+    // The ledger's provisions[].plain, keyed by issue, in the ledger's order.
+    // The one-line topic summary is taken from these first (bill-topic-line.ts).
+    plains: Record<string, string[]>;
   } | null;
   // Official CRS summary, when db/crs-bill-summaries.json holds one for this
   // bill. The blurb is the official wording, HTML stripped, not rewritten.
@@ -254,7 +259,20 @@ function ledgerOf(ld: LedgerRec | undefined): BillDoc["ledger"] {
     equality: str(ld.eq),
     shortNames: (Array.isArray(ld.a) ? ld.a : []).filter((y) => typeof y === "string" && y),
     inRecord: ld.vr === true,
+    plains: plainsOf(ld.pv),
   };
+}
+// Ledger provision plains, keyed by issue. Only real keys and non-empty strings;
+// the ledger's order is kept. Display only.
+function plainsOf(pv: LedgerRec["pv"]): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  if (!pv || typeof pv !== "object") return out;
+  for (const k of Object.keys(pv)) {
+    if (!/^[A-Za-z0-9_]+$/.test(k) || !Array.isArray(pv[k])) continue;
+    const lines = pv[k].filter((x) => typeof x === "string" && x.trim());
+    if (lines.length) out[k] = lines;
+  }
+  return out;
 }
 
 function billDocOf(r: BillDocRec): BillDoc {
