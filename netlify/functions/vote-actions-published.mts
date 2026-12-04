@@ -9,11 +9,14 @@
 import type { Config } from "@netlify/functions";
 import { publishDeps } from "../lib/vote-actions-db.js";
 import { publishedForPolitician } from "../lib/vote-actions-publish.js";
+import { limitPublicRead } from "../lib/rate-limit.js";
 
 const json = (status: number, body: unknown, cache = "no-store") =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": cache } });
 
 export default async (req: Request): Promise<Response> => {
+  const limited = await limitPublicRead(req);
+  if (limited) return limited;
   const pid = String(new URL(req.url).searchParams.get("pid") || "").trim();
   if (!/^[A-Za-z0-9_.-]{1,120}$/.test(pid)) return json(400, { error: "pid required" });
   try {

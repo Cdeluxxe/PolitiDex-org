@@ -23,6 +23,7 @@
 //     send inline; only prefs + the seen-watermark require a real account.
 
 import type { Config } from "@netlify/functions";
+import { limitPublicRead } from "../lib/rate-limit.js";
 import { and, eq } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { pdxNotificationPrefs } from "../../db/schema.js";
@@ -300,7 +301,13 @@ export default async (req: Request): Promise<Response> => {
     }
 
     if (path === "" || path === "/") {
-      if (method === "POST") return await digest(user?.uid || null, user?.email || null, req);
+      if (method === "POST") {
+        // Public digest builds only. Prefs, the seen watermark and one-click
+        // unsubscribe stay on their own auth, and are not metered here.
+        const limited = await limitPublicRead(req);
+        if (limited) return limited;
+        return await digest(user?.uid || null, user?.email || null, req);
+      }
       return json({ error: "Method not allowed" }, 405);
     }
 

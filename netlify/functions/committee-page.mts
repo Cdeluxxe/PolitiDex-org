@@ -18,6 +18,16 @@ const html = (status: number, body: string, cache: string) =>
   new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": cache } });
 
 export default async (req: Request): Promise<Response> => {
+  // The limiter is fail-open and loaded here so a counter outage (or a test
+  // that only imports this file) never takes a committee page down. The page
+  // body is still built only from the committed files below.
+  try {
+    const { limitPublicRead } = await import("../lib/rate-limit.js");
+    const limited = await limitPublicRead(req);
+    if (limited) return limited;
+  } catch (e: any) {
+    console.log(`committee-page: rate limit unavailable — ${e?.message || e}`);
+  }
   const url = new URL(req.url);
   // Reached by rewrite: the function's own path carries the same code.
   const path = url.pathname.replace(/^\/api\/committee-page/, "/committee");

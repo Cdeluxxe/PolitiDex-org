@@ -105,6 +105,7 @@ import {
   mappingVersion,
   MAPPING_VERSION_UNKNOWN,
 } from "../lib/vr-pack.js";
+import { limitPublicRead } from "../lib/rate-limit.js";
 
 const ISSUE_KEYS = new Set<string>((issueKeyData as { keys: string[] }).keys);
 
@@ -2205,6 +2206,8 @@ export default async (req: Request): Promise<Response> => {
   if (method !== "GET") return json({ error: "Method not allowed" }, 405);
 
   try {
+    const limited = await limitPublicRead(req);
+    if (limited) return limited;
     // Both pack forms land here: the unversioned URL the client asks for, which
     // is answered with a redirect, and the versioned URL that redirect points at.
     // A third path segment that is not version-shaped is a 404 rather than a

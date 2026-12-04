@@ -39,6 +39,7 @@ import { cardsBody, keysBody, unbackedRows, rowAtRisk, rowId } from "../lib/stat
 import { ISSUE_TOPIC_LABELS } from "../lib/stance-topic-vocab.mjs";
 import { loadReviewFlags, reviewFor, LOCKER_STORE_NAME } from "../lib/evidence-locker-core.mjs";
 import reviewFile from "../../db/evidence-locker-review.json" with { type: "json" };
+import { limitPublicRead } from "../lib/rate-limit.js";
 
 // The at-risk rows' verdict, kept for a few minutes on a warm instance (the
 // response itself is cached 5 minutes at the edge). Keyed by what it was computed
@@ -59,6 +60,8 @@ async function unbackedFor(rows: any[], flags: any): Promise<Set<string>> {
 export default async (req: Request): Promise<Response> => {
   if (req.method !== "GET") return new Response("Method not allowed", { status: 405 });
   try {
+    const limited = await limitPublicRead(req);
+    if (limited) return limited;
     const rows = await db.select().from(pdxStatedPositions).where(eq(pdxStatedPositions.status, "active"));
     const flags = loadReviewFlags(reviewFile);
     const hiddenKey = (k: string) => reviewFor({}, k, flags)?.status === "hidden";

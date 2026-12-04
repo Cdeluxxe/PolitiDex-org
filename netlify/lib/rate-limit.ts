@@ -52,6 +52,8 @@ import { pdxRateLimits } from "../../db/schema.js";
 // plain .mjs module with no database in it, so the suite can import and exercise
 // the real arithmetic rather than a re-typed copy of it.
 import { bucketKey, evaluate, windowStartSeconds } from "./rate-limit-core.mjs";
+import { enforcePublicReadLimits, htmlTooManyRequests } from "./public-read-limits.mjs";
+import { requireAdmin } from "./admin-auth.mjs";
 
 // One limit: N requests per window, for one class of actor.
 export type Limit = { max: number; windowSeconds: number };
@@ -159,10 +161,23 @@ export async function checkLimits(
 
 // The 429 a tripped limit returns. One message for both actor classes: it says
 // what to do (wait) and nothing about which limit was hit or how high it is.
-export function tooManyRequests(retryAfter: number): Response {
+export function tooManyRequests(
+  retryAfter: number,
+  opts?: { error?: string; html?: boolean }
+): Response {
+  const error = opts?.error || "Too many requests. Give it a moment and try again.";
+  if (opts?.html) {
+    return new Response(htmlTooManyRequests(retryAfter, error), {
+      status: 429,
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "retry-after": String(retryAfter),
+      },
+    });
+  }
   return new Response(
     JSON.stringify({
-      error: "Too many requests. Give it a moment and try again.",
+      error,
       retryAfter,
     }),
     {
@@ -173,4 +188,30 @@ export function tooManyRequests(retryAfter: number): Response {
       },
     }
   );
+}
+
+// Per-IP ceiling on the public read APIs (voting record, stance cards, the
+// Locker GET, digest builds, and the other wired surfaces). Reuses checkLimits
+// and fails open. Admin and scheduled/internal invokes are skipped. See
+// public-read-limits.mjs for the ceilings and the exemptions.
+export async function limitPublicRead(req: Request): Promise<Response | null> {
+  try {
+    return await enforcePublicReadLimits(req, {
+      checkLimits,
+      clientIp,
+      tooManyRequests,
+      isAdmin: async (r: Request) => {
+        try {
+          return (await requireAdmin(r)).ok === true;
+        } catch {
+          return false;
+        }
+      },
+    });
+  } catch {
+    // FAIL OPEN. Same choice as checkLimits: a limiter outage must not take
+    // a person file or a bill page down with it.
+    console.warn("rate-limit: public-read limiter unavailable, allowing");
+    return null;
+  }
 }
