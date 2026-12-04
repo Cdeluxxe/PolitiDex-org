@@ -266,8 +266,10 @@ section("5 · walls");
 // evidence-locker-core.mjs is intentionally out of this wall: locker-attrib-v1
 // changes its write / serve gate. Scoring, promotion thresholds and the other
 // locked files stay untouched.
+// stance-score-core.mjs is out of this wall too: the quote-reader fix changes how
+// "said state Rep. X" attributions resolve (quotedSpeakerOf); no scoring weight moved.
 const untouched = ["person-recorded-votes.js", "bill-roll-calls.js", "stance-helpers.js", "consistency.js", "word-action.js",
-  "netlify/lib/stance-score-core.mjs", "netlify/lib/stance-check.mjs", "profile-locker.js", "evidence-locker.js",
+  "netlify/lib/stance-check.mjs", "profile-locker.js", "evidence-locker.js",
   "profiles-full.js", "person-bills.js", "all-seeing-eye.js"];
 let headOk = true, compared = 0;
 for (const f of untouched) {

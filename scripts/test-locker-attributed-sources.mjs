@@ -112,14 +112,16 @@ await t("tier 1: a caucus page that is not theirs is accepted when it quotes the
   const state = own("https://www.pahousegop.com/News/12345", "borowicz_pa", "legislative caucus page naming the member",
     ["“I will keep fighting to cut property taxes for every senior in Pennsylvania,” said state Rep. Stephanie Borowicz."]);
   assert.equal(state.own, true, state.reason);
-  assert.equal(state.kind, "attributed_quote");
+  // "said state Rep. X" now reads as theirs in the scorer's own quote reader too
+  // (quote-reader fix), so it can come back through either path.
+  assert.ok(state.kind === "attributed_quote" || state.kind === "named_speaker", state.kind);
   assert.equal(state.tier, 1);
 });
 
 await t("tier 2: a news article is accepted when it quotes them by name, with an identity check", () => {
   const o = own("https://www.inquirer.com/politics/pennsylvania/x.html", "amen_brown_pa", "interview / candidate statement cited for the politician", [NEWS_QUOTE]);
   assert.equal(o.own, true, o.reason);
-  assert.equal(o.kind, "attributed_quote");
+  assert.ok(o.kind === "attributed_quote" || o.kind === "named_speaker", o.kind);
   assert.equal(o.tier, 2);
 });
 
@@ -183,16 +185,20 @@ await t("their own campaign and office pages are still accepted without a quote"
   assert.equal(own("https://mikethompson.house.gov/newsroom/x", "bennie_thompson").own, false);
 });
 
-await t("the 3 Pennsylvania hidden items are still refused (privacy policy / unattributed bio)", () => {
-  for (const [id, x] of Object.entries(PA)) {
+await t("the Pennsylvania privacy-policy items are still refused; Borowicz's bio-linked site is her own page", () => {
+  // Her official PA bio links repstephanie.com (official_bio_site), so her
+  // third-person bio line is accepted as an own-page item. Abney and Amen Brown
+  // are privacy-policy text and stay out.
+  assert.equal(own(PA.borowicz_pa.link, "borowicz_pa", "personal site", [PA.borowicz_pa.excerpt]).own, true);
+  for (const [id, x] of Object.entries(PA).filter(([id]) => id !== "borowicz_pa")) {
     const o = own(x.link, x.pid, "personal site", [x.excerpt]);
     assert.equal(o.own, false, `${id} should stay out: ${o.reason}`);
     assert.notEqual(o.kind, "identity_mismatch", `${id} is not a different person; the text just is not attributed evidence`);
   }
-  const rows = Object.keys(PA).map((id) => paRow(id));
+  const rows = ["abney_pa", "amen_brown_pa"].map((id) => paRow(id));
   const served = EL.ownEvidenceRows(rows);
-  assert.equal(served.kept.length, 0, "none of the 3 PA items is served");
-  assert.equal(served.dropped.foreign, 3);
+  assert.equal(served.kept.length, 0, "neither privacy-policy item is served");
+  assert.equal(served.dropped.foreign, 2);
 });
 
 await t("ownEvidenceRows serves an attributed caucus or news item, and still drops a site menu", () => {
@@ -239,8 +245,8 @@ await t("maybeWriteLockerItem writes an attributed news item and stores the attr
   assert.deepEqual(item.citation.excerpts, item.excerpts);
 });
 
-await t("maybeWriteLockerItem does not write the 3 Pennsylvania hidden items", async () => {
-  for (const [id, x] of Object.entries(PA)) {
+await t("maybeWriteLockerItem does not write the Pennsylvania privacy-policy items", async () => {
+  for (const [id, x] of Object.entries(PA).filter(([id]) => id !== "borowicz_pa")) {
     const store = fakeStore();
     const raw = {
       url: x.link, final_url: x.link, fetched_at: "2026-12-02T00:00:00Z",

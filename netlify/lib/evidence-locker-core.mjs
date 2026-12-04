@@ -81,7 +81,7 @@ import { createHash } from "node:crypto";
 import { ISSUE_TOPIC_LABELS } from "./stance-topic-vocab.mjs";
 import { statedSourceRuleFor, r8Label, namesBillOrOutcome, quotedSpeakerOf, KIND_LABELS, WEIGHTS as SCORE_WEIGHTS } from "./stance-score-core.mjs";
 import { readLockerDocs } from "./locker-read.mjs";
-import { pageOwnership, isCspanSource, itemOwnership, discoveryMatch, discoveryAttribution, attributedLine, ATTRIBUTION_ONLY_KINDS } from "./page-ownership.mjs";
+import { pageOwnership, isCspanSource, itemOwnership, discoveryMatch, discoveryAttribution, attributedLine, bioSiteMatch, ATTRIBUTION_ONLY_KINDS } from "./page-ownership.mjs";
 import { lockedLabelFor } from "./locked-ground-truth.mjs";
 import { statementDateFor, statementDateLine, ownWordsCheck, SITE_POLICY } from "./evidence-statement.mjs";
 
@@ -315,6 +315,8 @@ export function isOwnPage(candidate, raw) {
   // Campaign-pages lane only: a page the discovery job matched to them as
   // their own site (campaign or personal) is their own page.
   if (discoveryMatchFor(candidate, raw)) return true;
+  // A site their official legislature bio links as their web page.
+  if (bioSiteMatch({ link, politicianId: candidate?.politician_id ?? raw?.politician_id, urls: [raw?.url, src.link].filter(Boolean) })) return true;
   return isCampaignOrOfficial(raw?.source_type ?? src.type, link);
 }
 
