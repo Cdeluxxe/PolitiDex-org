@@ -19,6 +19,23 @@
    a member with no PolitiDex file (a delegate, a member the roster does not
    carry) is counted there and not named, and the section says how many.
 
+   IN THE HISTORY, NOT BESIDE IT. When the page has its history (the compact
+   timeline the edge writes), each roll call is placed INSIDE it, on the day it
+   happened, styled as the same roll-call rows this section prints (question,
+   result, tally, "How members voted"), and this separate section is not drawn.
+   mergeHistory() below is the whole rule, and it is pure (no DOM), so a test can
+   run it:
+     · a roll call the history's own row names ("record vote 267", "Roll no. 12")
+       sits right under that row;
+     · a passage or final vote (or an amendment agreed to) is a MILESTONE: if the
+       history already has a "Passed the Senate" / "Failed on the House floor" row
+       that day it sits under that row, otherwise it is a milestone of its own;
+       it can be one of the three the compact default shows;
+     · every other roll call (cloture, motions to proceed, procedural votes) folds
+       under the milestone before it, with the in-between actions.
+   No row is dropped, re-worded or re-ordered and no roll call's data is changed.
+   A page with no history keeps the section below, as before.
+
    THE BILL KEY. Congress + the citation's letters + its number, the shared key
    the job stores ("us-119-hr-5000"), read the same way as the drawer's
    _xlBillKey in consistency.js. A state sitting (2025GS) has no such key.
@@ -113,6 +130,228 @@
       '<ol>' + rolls.map(rollHtml).join('') + '</ol>';
   }
 
+  // <merge-history> — this block is copied byte for byte into bill-detail.js (the panel's
+  // timeline runs the same rule); scripts/test-bill-history-rolls.mjs fails on any drift.
+  // ── THE TIMELINE MERGE (pure) ───────────────────────────────────────────────
+  // A group is a milestone row (head) plus the in-between rows folded under it.
+  // Items are { date: 'YYYY-MM-DD', stage, text, ref } for the record's own rows and
+  // { isRoll: true, date, roll } for a roll call that is a row of its own. A record
+  // row that names a roll call carries it in .votes. `ref` is whatever the caller
+  // needs to find the row again (the DOM node); this function never reads it.
+  var COMPACT_MILESTONES = 3;
+  var NOT_A_PASSAGE = /\bcloture\b|\bmotions? (?:to|for) (?:proceed|waive|table|recommit|reconsider|commit|adjourn|instruct|discharge)\b|\bon the motion\b|\bon (?:ordering )?the previous question\b|\bquorum\b/i;
+  var PASSAGE = /\bon passage\b|\bfinal passage\b|\band pass\b|\bpass the (?:bill|measure|resolution)\b|\bon the (?:bill|joint resolution|concurrent resolution|resolution)\b|\bon agreeing to the (?:conference report|resolution|joint resolution|concurrent resolution)\b|\bconference report\b|\bveto\b|\bon the nomination\b|\bconcur\b/i;
+  // A passage or final vote, or an amendment adopted, is a milestone. A cloture
+  // vote, a motion to proceed or any procedural vote is not.
+  function isMilestoneRoll(r) {
+    if (!r || r.procedural === true) return false;
+    var q = String(r.question || ''), res = String(r.result || '');
+    if (/\band pass\b/i.test(q)) return true;                       // "motion to suspend the rules and pass"
+    if (NOT_A_PASSAGE.test(q)) return false;
+    if (/\bamendment\b/i.test(q) && /\b(?:agreed to|adopted)\b/i.test(res)) return true;
+    return PASSAGE.test(q);
+  }
+  var NAMES_ROLL = /\b(?:record vote|roll(?:\s*call)?(?:\s*(?:no|number|#)\.?)?)\s*(\d+)/gi;
+  function rollNumbersIn(text) {
+    var out = [], m;
+    NAMES_ROLL.lastIndex = 0;
+    while ((m = NAMES_ROLL.exec(String(text || '')))) out.push(String(parseInt(m[1], 10)));
+    return out;
+  }
+  var PASS_STAGE = /\b(?:passed|failed)\b/i;
+  function chamberOfStage(stage) {
+    var m = /\b(house|senate)\b/i.exec(String(stage || ''));
+    return m ? m[1].toLowerCase() : '';
+  }
+  function dayOf(d) { return String(d || '').slice(0, 10); }
+  // Whole days between two YYYY-MM-DD dates (0 when either is missing, so a row
+  // with no date is never ruled out by distance alone).
+  function daysApart(a, b) {
+    var x = Date.parse(dayOf(a) + 'T00:00:00Z'), y = Date.parse(dayOf(b) + 'T00:00:00Z');
+    return (x === x && y === y) ? Math.abs(x - y) / 86400000 : 0;
+  }
+  // Insert `item` into list `rest` by date, after every row of the same or an
+  // earlier day (a stable position: record order is kept, a roll call follows the
+  // rows of its own day).
+  function insertByDate(rest, item) {
+    var i = rest.length;
+    while (i > 0 && dayOf(rest[i - 1].date) > dayOf(item.date)) i--;
+    rest.splice(i, 0, item);
+  }
+  // groups: [{ head, rest }] in record order. rolls: [{date, chamber, roll, …}].
+  // Returns a NEW array of groups; the input rows are the same objects (a row that
+  // gains a roll call gets .votes).
+  function mergeHistory(groups, rolls) {
+    var out = groups.map(function (g) { return { head: g.head, rest: g.rest.slice() }; });
+    var sorted = (rolls || []).slice().sort(function (a, b) {
+      return dayOf(a.date) < dayOf(b.date) ? -1 : dayOf(a.date) > dayOf(b.date) ? 1 : (parseInt(a.roll, 10) || 0) - (parseInt(b.roll, 10) || 0);
+    });
+    function allRows() {
+      var rows = [];
+      out.forEach(function (g) { rows.push(g.head); g.rest.forEach(function (r) { rows.push(r); }); });
+      return rows;
+    }
+    function attach(row, r) { (row.votes = row.votes || []).push(r); }
+    sorted.forEach(function (r) {
+      var day = dayOf(r.date), num = String(parseInt(r.roll, 10));
+      // 1 · the history's own row names this roll call.
+      var named = allRows().filter(function (row) {
+        if (row.isRoll) return false;
+        var ch = chamberOfStage(row.stage);
+        if (ch && r.chamber && ch !== r.chamber) return false;
+        if (daysApart(row.date, day) > 3) return false;
+        return rollNumbersIn(row.text).indexOf(num) !== -1 || rollNumbersIn(row.stage).indexOf(num) !== -1;
+      })[0];
+      if (named) { attach(named, r); return; }
+      var milestone = isMilestoneRoll(r);
+      // 2 · a passage vote on the day of a "Passed …" / "Failed …" row IS that row.
+      if (milestone) {
+        var same = out.map(function (g) { return g.head; }).filter(function (h) {
+          var ch = chamberOfStage(h.stage);
+          return !h.isRoll && dayOf(h.date) === day && PASS_STAGE.test(String(h.stage || '')) && (!ch || !r.chamber || ch === r.chamber);
+        })[0];
+        if (same) { attach(same, r); return; }
+      }
+      // 3 · the group this day belongs to: the last milestone on or before it.
+      var gi = -1;
+      out.forEach(function (g, i) { if (dayOf(g.head.date) <= day) gi = i; });
+      var item = { isRoll: true, date: day, roll: r };
+      if (milestone) {
+        var at = gi + 1, ng = { head: item, rest: [] };
+        if (gi >= 0) {
+          var keep = [], move = [];
+          out[gi].rest.forEach(function (x) { (dayOf(x.date) > day ? move : keep).push(x); });
+          out[gi].rest = keep; ng.rest = move;
+        }
+        out.splice(at, 0, ng);
+      } else if (gi >= 0) {
+        insertByDate(out[gi].rest, item);
+      } else if (out.length) {
+        insertByDate(out[0].rest, item);
+      } else {
+        out.push({ head: item, rest: [] });
+      }
+    });
+    return out;
+  }
+  function compactFrom(n) { return n > COMPACT_MILESTONES ? n - COMPACT_MILESTONES : 0; }
+  // </merge-history>
+
+  // ── THE TIMELINE MERGE (DOM) ────────────────────────────────────────────────
+  // Reads the history the edge wrote (an early list, a main list, per-milestone
+  // folds), runs mergeHistory over it and writes the same shapes back: the last
+  // three milestones in the main list, earlier ones in the early list, in-between
+  // rows in their folds, and the "Show full timeline" <details> when anything is
+  // off the compact default. Every <li data-pdx-bill-step> is MOVED, never copied.
+  function stepItem(li) {
+    var t = li.querySelector('time');
+    var b = li.querySelector('b');
+    var x = li.querySelector('.pdx-bill-step-x');
+    return { date: dayOf(t && t.getAttribute('datetime')), stage: b ? b.textContent : '', text: x ? x.textContent : '', ref: li };
+  }
+  function readGroups(sec) {
+    var groups = [];
+    var lists = sec.querySelectorAll('ol.pdx-bill-hx-main');
+    for (var i = 0; i < lists.length; i++) {
+      var kids = lists[i].children;
+      for (var j = 0; j < kids.length; j++) {
+        var li = kids[j];
+        if (li.hasAttribute('data-pdx-bill-step')) groups.push({ head: stepItem(li), rest: [] });
+        else if (groups.length) {
+          var rows = li.querySelectorAll('ol.pdx-bill-hx-list > li');
+          for (var k = 0; k < rows.length; k++) groups[groups.length - 1].rest.push(stepItem(rows[k]));
+        }
+      }
+    }
+    return groups;
+  }
+  function rollLi(r, nested) {
+    var tmp = document.createElement('ul');
+    tmp.innerHTML = rollHtml(r);
+    return tmp.firstChild;
+  }
+  function itemNode(it) {
+    var li;
+    if (it.isRoll) {
+      li = rollLi(it.roll);
+      li.classList.add('pdx-bill-hx-roll');
+      return li;
+    }
+    li = it.ref;
+    if (it.votes && it.votes.length && !li.querySelector('.pdx-bill-rolls-in')) {
+      var ul = document.createElement('ul');
+      ul.className = 'pdx-bill-rolls-in';
+      it.votes.forEach(function (r) { ul.appendChild(rollLi(r)); });
+      li.appendChild(ul);
+    }
+    return li;
+  }
+  function plural(n, one, many) { return n === 1 ? '1 ' + one : n + ' ' + many; }
+  function fullLabel(sec) {
+    var steps = sec.querySelectorAll('[data-pdx-bill-step]').length;
+    var votes = sec.querySelectorAll('[data-pdx-bill-roll]').length;
+    return 'Show full timeline (' + steps + ' actions' + (votes ? ' · ' + plural(votes, 'roll call', 'roll calls') : '') + ')';
+  }
+  function mergeInto(sec, rolls) {
+    if (!sec || sec.hasAttribute('data-pdx-bill-rolls-in')) return !!sec;
+    var base = readGroups(sec);
+    if (!base.length) return false;
+    var groups = mergeHistory(base, rolls);
+    var from = compactFrom(groups.length);
+    var olds = sec.querySelectorAll('ol.pdx-bill-hx-main');
+    var h2 = sec.querySelector('h2');
+    var full = sec.querySelector('[data-pdx-bill-hx-full]');
+    var wasOpen = !!(full && full.open);
+    function groupNodes(g) {
+      var nodes = [itemNode(g.head)];
+      if (g.rest.length) {
+        var li = document.createElement('li');
+        li.className = 'pdx-bill-hx-li';
+        var d = document.createElement('details');
+        d.className = 'pdx-bill-hx';
+        d.setAttribute('data-pdx-bill-hx', '');
+        if (wasOpen) d.setAttribute('open', '');
+        var sm = document.createElement('summary');
+        sm.textContent = plural(g.rest.length, 'more action', 'more actions');
+        var ol = document.createElement('ol');
+        ol.className = 'pdx-bill-hx-list';
+        g.rest.forEach(function (it) { ol.appendChild(itemNode(it)); });
+        d.appendChild(sm); d.appendChild(ol); li.appendChild(d);
+        nodes.push(li);
+      }
+      return nodes;
+    }
+    var early = null, main = document.createElement('ol');
+    main.className = 'pdx-bill-hx-main';
+    if (from > 0) {
+      early = document.createElement('ol');
+      early.className = 'pdx-bill-hx-main';
+      early.setAttribute('data-pdx-bill-hx-early', '');
+    }
+    groups.forEach(function (g, i) {
+      groupNodes(g).forEach(function (n) { (i < from ? early : main).appendChild(n); });
+    });
+    for (var i = 0; i < olds.length; i++) if (olds[i].parentNode) olds[i].parentNode.removeChild(olds[i]);
+    var ref = h2 ? h2.nextSibling : sec.firstChild;
+    if (early) sec.insertBefore(early, ref || null);
+    sec.insertBefore(main, ref || null);
+    var more = from > 0 || groups.some(function (g) { return g.rest.length > 0; });
+    if (more && !full) {
+      full = document.createElement('details');
+      full.className = 'pdx-bill-hx-all';
+      full.setAttribute('data-pdx-bill-hx-full', '');
+      full.setAttribute('data-pdx-bill-hx-all', '');
+      full.appendChild(document.createElement('summary'));
+      sec.insertBefore(full, main.nextSibling);
+    }
+    if (full) {
+      var sum = full.querySelector('summary');
+      if (sum) sum.textContent = wasOpen ? 'Show milestones only' : fullLabel(sec);
+    }
+    sec.setAttribute('data-pdx-bill-rolls-in', String((rolls || []).length));
+    return true;
+  }
+
   var STYLE_ID = 'pdx-bill-rolls-style';
   function style() {
     if (document.getElementById(STYLE_ID)) return;
@@ -133,7 +372,15 @@
       '.pdx-bill-rolls-g h3 span{color:#9fb4d4;margin-left:0.25rem;}' +
       '.pdx-bill-rolls-g ul{margin:0;padding:0;list-style:none;columns:2 12rem;column-gap:1rem;}' +
       '.pdx-bill-rolls-g li{font-size:0.86rem;break-inside:avoid;}' +
-      '.pdx-bill-rolls a{color:#9fdbff;}' +
+      '.pdx-bill-rolls a,.pdx-bill-history .pdx-bill-rolls-r a{color:#9fdbff;}' +
+      // The same rows inside the history timeline: a card under (or in place of) the
+      // record's row, with the member lists reset (the history's own <li> rules would
+      // otherwise indent them).
+      '.pdx-bill-history ul.pdx-bill-rolls-in{margin:0.45rem 0 0.2rem;padding:0;list-style:none;border:0;}' +
+      '.pdx-bill-history li.pdx-bill-rolls-r{margin:0.4rem 0 0.6rem;padding:0.55rem 0.75rem;border:1px solid rgba(159,180,212,0.16);border-left:1px solid rgba(159,180,212,0.16);border-radius:10px;font-size:0.95rem;color:#dbe6f7;}' +
+      '.pdx-bill-history li.pdx-bill-hx-roll{margin:0 0 0.6rem;}' +
+      '.pdx-bill-history .pdx-bill-rolls-g ul{margin:0;padding:0;list-style:none;border:0;}' +
+      '.pdx-bill-history .pdx-bill-rolls-g li{margin:0;padding:0;border:0;font-size:0.86rem;color:#dbe6f7;}' +
       '.pdx-bill-rolls-pm{color:#7596c0;font-size:0.78rem;}' +
       '.pdx-bill-rolls-u{font-size:0.84rem;margin:0.4rem 0 0;}' +
       '.pdx-bill-rolls-src{display:block;font-size:0.84rem;margin-top:0.3rem;}';
@@ -147,6 +394,13 @@
     if (cur) cur.parentNode.removeChild(cur);
     if (doc.hasAttribute('data-pdx-bill-empty')) return;
     style();
+    // The history is the home of the roll calls: merged into it, no section of
+    // their own. Only a page with no history (or one the merge cannot read) keeps
+    // the section.
+    try {
+      var hist = doc.querySelector('[data-pdx-bill-history]');
+      if (hist && mergeInto(hist, (data && data.rolls) || [])) return;
+    } catch (e) { /* fall through to the section */ }
     var sec = document.createElement('section');
     sec.id = ID;
     sec.className = 'pdx-bill-rolls';
@@ -169,14 +423,17 @@
           new MutationObserver(function () {
             var doc = document.getElementById('pdx-bill-doc');
             var sec = document.getElementById(ID);
-            if (doc && (!sec || doc.nextSibling !== sec)) place(d);
+            var hist = doc && doc.querySelector('[data-pdx-bill-history]');
+            if (!doc) return;
+            if (hist) { if (!hist.hasAttribute('data-pdx-bill-rolls-in')) place(d); }
+            else if (!sec || doc.nextSibling !== sec) place(d);
           }).observe(document.body, { childList: true });
         }
       })
       .catch(function () { /* no section: the page is as it was */ });
   }
 
-  window.PDXBillRollCalls = { billKey: billKey, keyFromPath: keyFromPath, html: html, rollPage: rollPage };
+  window.PDXBillRollCalls = { billKey: billKey, keyFromPath: keyFromPath, html: html, rollPage: rollPage, mergeHistory: mergeHistory, isMilestoneRoll: isMilestoneRoll, compactFrom: compactFrom };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
