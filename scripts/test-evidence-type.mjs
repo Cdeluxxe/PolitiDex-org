@@ -142,10 +142,11 @@ t("app.css has the muted pill", () => {
   assert.ok(/\.stance-ev-type\s*\{/.test(css));
   assert.ok(/\.stance-ev-src\s*\{/.test(css));
 });
-t("sw.js is on v644 and logs the bump", () => {
+t("sw.js logs the v644 bump and is on v644 or later", () => {
   const sw = read("sw.js");
-  assert.ok(/const CACHE_VERSION = 'v644'/.test(sw));
   assert.ok(sw.includes("// v644 -"));
+  const ver = /const CACHE_VERSION = 'v(\d+)'/.exec(sw);
+  assert.ok(ver && Number(ver[1]) >= 644, `CACHE_VERSION is ${ver && ver[0]}`);
 });
 
 console.log("5 · the client helper matches the server on the same cases");
