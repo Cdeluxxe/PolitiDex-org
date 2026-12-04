@@ -97,7 +97,7 @@ async function serve(edge, path) {
   return res ? await res.text() : BILL_HTML;
 }
 const pathOf = (d) => `/b/${encodeURIComponent(d.s)}/${encodeURIComponent(d.n)}`;
-const itemsOf = (seam) => [...seam.matchAll(/<li data-pdx-bill-issue>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+const itemsOf = (seam) => [...seam.matchAll(/<li data-pdx-bill-issue[^>]*>([\s\S]*?)<\/li>/g)].map((m) => m[1].replace(/<span class="pdx-bill-acts"[\s\S]*?<\/span>/, ""));
 
 // What a document's issue list must be, from the stores themselves rather than
 // from db/bill-docs.json — so a generator that drifted is caught here too.
@@ -248,7 +248,7 @@ section("5 · the snapshot is the stores, corrections honoured");
 section("6 · mutations are caught");
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  const LABEL_SPAN = "`<li data-pdx-bill-issue><span class=\"pdx-bill-iss-i\">${text(x.issue)}</span>` +";
+  const LABEL_SPAN = "`<li data-pdx-bill-issue${idAttr}><span class=\"pdx-bill-iss-i\">${text(x.issue)}</span>` +";
   const LINE_SPAN = "(x.line ? ` <span class=\"pdx-bill-iss-l\">${text(x.line)}</span>` : \"\") +";
   must(EDGE_SRC.includes(LABEL_SPAN) && EDGE_SRC.includes(LINE_SPAN), "share-preview.ts renders the issue entry in the shape the mutations rewrite");
   const muts = [

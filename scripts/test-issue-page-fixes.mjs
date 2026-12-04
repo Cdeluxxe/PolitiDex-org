@@ -137,7 +137,7 @@ function dirOf(rows, number) {
 }
 function cardOf(html, sitting, number) {
   const href = `/b/${encodeURIComponent(sitting)}/${encodeURIComponent(number)}`.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const re = new RegExp(`<li class="pdxif-bill[^"]*"[^>]*>[\\s\\S]*?href="${href}"[\\s\\S]*?</li>`);
+  const re = new RegExp(`<li class="pdxif-bill[^"]*"[^>]*>[\\s\\S]*?href="${href}(?:#[^"]*)?"[\\s\\S]*?</li>`);
   return (html.match(re) || [""])[0];
 }
 
@@ -156,7 +156,7 @@ function cardOf(html, sitting, number) {
   ok(/data-pdx-bill-dir="supports"/.test(li5653) && /class="pdxif-bill is-supports"/.test(li5653),
     "S. 5653's card is tinted Supports");
   // The pill is the first thing on the card, above the title link.
-  ok(/data-pdx-dir="supports"[\s\S]*?<a href="\/b\/119\/S\.%205653">/.test(li5653),
+  ok(/data-pdx-dir="supports"[\s\S]*?<a href="\/b\/119\/S\.%205653(?:#[^"]*)?">/.test(li5653),
     "the Supports pill sits above the title on S. 5653");
   ok(!/data-pdx-dir=/.test(li507) && !/data-pdx-bill-dir=/.test(li507) && /class="pdxif-bill"/.test(li507),
     "H.B. 507, with no direction, has no pill and no tint");
@@ -169,7 +169,7 @@ function cardOf(html, sitting, number) {
   ok(rows.some((r) => r.number === "S. 5653" && r.dir === "s"),
     "S. 5653's ledger direction on enviro_balance is in the search index");
   const li5653 = cardOf(html, "119", "S. 5653");
-  ok(/data-pdx-dir="supports"[\s\S]*?<a href="\/b\/119\/S\.%205653">/.test(li5653),
+  ok(/data-pdx-dir="supports"[\s\S]*?<a href="\/b\/119\/S\.%205653(?:#[^"]*)?">/.test(li5653),
     "enviro_balance still shows the mapping pill above the title, even though it is a *_balance key");
   const unknown = rows.filter((r) => !r.dir);
   ok(unknown.length >= 1, "enviro_balance has at least one bill with no direction");

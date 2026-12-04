@@ -751,8 +751,14 @@
       var pill = dl ? '<span class="pdxif-dir is-' + dl.id + '" data-pdx-dir="' + dl.id + '" title="' + esc(dl.tip) + '">' + esc(dl.word) + '</span>' : '';
       var cls = 'pdxif-bill' + (dl ? ' is-' + dl.id : '');
       var attr = dl ? ' data-pdx-bill-dir="' + dl.id + '"' : '';
+      // THE TAP KEEPS GOING TO THE BILL'S PAGE (unchanged). Under the link, "how":
+      // what the bill does on this topic, filled in from existing data once it loads
+      // (fillBillHow); empty means nothing printed. (The /b/ page also lands on a
+      // topic row from /b/…#pdx-topic-<key>, should a link want it.)
+      var href = billDocHref(h);
+      var how = '<span class="pdxif-how" data-pdx-bill-how="' + esc(h.sitting + '|' + h.number) + '"></span>';
       return '<li class="' + cls + '"' + attr + '>' + pill +
-        '<a href="' + esc(billDocHref(h)) + '">' + label + '</a></li>';
+        '<a href="' + esc(href) + '">' + label + '</a>' + how + '</li>';
     }
     function folded(items) {
       var lis = items.slice(0, TOPIC_SHOW).map(item).join('');
@@ -795,6 +801,118 @@
       }
     } catch (e) {}
   }
+  // ── WHAT EACH BILL DOES ON THIS TOPIC ────────────────────────────────────
+  // Under every bill in "Supports / Opposes this topic", one plain line saying HOW
+  // the bill touches this key, so the direction pill has its reason beside it. The
+  // line is existing data only, never composed here:
+  //   1. the ledger's own provision plains for this bill and key
+  //      (bill-official.json `plains`), passed through the same rules the bill page
+  //      and the panel use (bill-topic-lines.js is a checked copy of them), so a
+  //      finding or a topic definition is never printed as "what the bill does";
+  //   2. failing that, the one effect line the bill page prints under this topic
+  //      (bill-official.json `effects`).
+  // A bill with neither prints nothing extra. Both files load on demand and a
+  // failed load leaves the list exactly as it was.
+  var _howOfficial = null, _howLib = null;
+  function loadHowOfficial(cb) {
+    if (!_howOfficial) {
+      _howOfficial = (typeof fetch === 'function'
+        ? fetch('/bill-official.json', { headers: { accept: 'application/json' } })
+            .then(function (r) { return r.ok ? r.json() : null; })
+        : Promise.resolve(null)).catch(function () { return null; });
+    }
+    _howOfficial.then(function (d) { try { cb(d); } catch (e) {} });
+  }
+  function loadHowLib(cb) {
+    try { if (window.PDXBillTopicLines) { cb(window.PDXBillTopicLines); return; } } catch (e) {}
+    if (!_howLib) {
+      _howLib = new Promise(function (resolve) {
+        try {
+          var sc = document.createElement('script');
+          sc.src = '/bill-topic-lines.js';
+          sc.onload = function () { resolve(window.PDXBillTopicLines || null); };
+          sc.onerror = function () { resolve(null); };
+          (document.head || document.documentElement).appendChild(sc);
+        } catch (e) { resolve(null); }
+      });
+    }
+    _howLib.then(function (L) { try { cb(L); } catch (e) {} });
+  }
+  // The issue's own definition and scope copy, so a line that only restates the
+  // topic is dropped (the same list the panel passes as `forbidden`).
+  function issueCopy(key) {
+    var out = [];
+    try {
+      var S = window.PDXIssueScope;
+      var r = (S && fn(S.read)) ? S.read(key) : null;
+      if (r) {
+        if (r.def) out.push(r.def);
+        if (r.inn) out.push(r.inn);
+        if (r.chip) out.push(r.chip);
+        if (r.label) out.push(r.label);
+      } else if (S) {
+        if (S.DEFS && S.DEFS[key]) out.push(S.DEFS[key]);
+        if (S.SCOPE && S.SCOPE[key] && S.SCOPE[key].inn) out.push(S.SCOPE[key].inn);
+      }
+    } catch (e) {}
+    var lab = labelOf(key);
+    if (lab) out.push(lab);
+    return out;
+  }
+  function howLinesFor(official, L, bill, key) {
+    var lines = [];
+    var plains = official && official.plains && official.plains[bill] && official.plains[bill][key];
+    if (L && fn(L.from) && plains && plains.length) {
+      try { lines = L.from(plains, '', { forbidden: issueCopy(key) }) || []; } catch (e) { lines = []; }
+    }
+    if (!lines.length) {
+      var fx = official && official.effects && official.effects[bill] && official.effects[bill][key];
+      if (typeof fx === 'string' && fx.trim()) lines = [fx.trim()];
+    }
+    return lines;
+  }
+  function howHtml(lines) {
+    var body = lines.length === 1
+      ? '<p>' + esc(lines[0]) + '</p>'
+      : '<ul>' + lines.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+    return '<span class="pdxif-how-t" data-pdx-how-text>' + body + '</span>' +
+      '<button type="button" class="pdxif-how-more" hidden aria-expanded="false">Show full</button>';
+  }
+  function fillBillHow(host, key) {
+    var slots;
+    try { slots = host.querySelectorAll('[data-pdx-bill-how]'); } catch (e) { return; }
+    if (!slots || !slots.length) return;
+    loadHowOfficial(function (official) {
+      if (!official) return;
+      loadHowLib(function (L) {
+        if (_key && String(key) !== _key) return;
+        for (var i = 0; i < slots.length; i++) {
+          var slot = slots[i];
+          var lines = howLinesFor(official, L, slot.getAttribute('data-pdx-bill-how'), key);
+          if (!lines.length) continue;
+          try { slot.innerHTML = howHtml(lines); } catch (e) { continue; }
+          try { slot.setAttribute('data-pdx-how-has', ''); } catch (e) {}
+          // Clamped to three lines; "Show full" only when the text is actually cut.
+          // If the file is not laid out yet it cannot be measured, so it opens in full.
+          var t = slot.querySelector('[data-pdx-how-text]');
+          var btn = slot.querySelector('.pdxif-how-more');
+          if (!t || !btn) continue;
+          if (t.clientHeight > 0 && t.scrollHeight > t.clientHeight + 1) {
+            btn.hidden = false;
+            btn.addEventListener('click', function (ev) {
+              var b = ev.currentTarget, w = b.parentNode;
+              var open = w.getAttribute('data-open') !== '1';
+              w.setAttribute('data-open', open ? '1' : '0');
+              b.setAttribute('aria-expanded', open ? 'true' : 'false');
+              b.textContent = open ? 'Show less' : 'Show full';
+            });
+          } else if (t.clientHeight === 0) {
+            slot.setAttribute('data-open', '1');
+          }
+        }
+      });
+    });
+  }
   function paintTopicBills(key) {
     var host = el(ID_TOPIC_BILLS);
     if (!host) return;
@@ -805,6 +923,7 @@
       if (_key && k !== _key) return;
       try { host.innerHTML = topicBillsHtml(k, rows); } catch (e) { return; }
       try { host.hidden = false; } catch (e2) {}
+      fillBillHow(host, k);
       scrollTopicBills();
     });
   }
