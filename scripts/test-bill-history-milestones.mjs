@@ -6,11 +6,15 @@
 //      reported, passed, amendment adopted, sent to the executive, signed/vetoed,
 //      became law, the ways a measure ends) up front and folds every other action
 //      under the milestone before it. The first row is always a milestone. No row
-//      is lost, re-ordered or duplicated.
+//      is lost, re-ordered or duplicated. compactVisibleFrom() leaves the last
+//      three groups visible and hides the rest when there are more than three.
 //   2. THE PAGE. For every bill document in the archive the edge prints the same
 //      <li data-pdx-bill-step> rows, row for row and in order, as the record holds;
-//      the folds carry exactly the in-between rows; "Show full timeline" appears
-//      iff something is folded; the status is still the first element.
+//      the compact default shows the last three milestone heads (or all of them,
+//      if there are three or fewer); earlier milestones live in the early list
+//      and the in-between rows live in folds; "Show full timeline" appears iff
+//      anything is off that default, as a <details> so it works without JS; the
+//      status is still the first element.
 //   3. THE HEADER. S. 5653 leads with BAAJA (short name), then the number in the
 //      <h1>, then the title; a bill with no short name has no headline.
 //   4. DISPLAY ONLY. No scoring, locker or direction word in the new code.
@@ -37,7 +41,7 @@ const esb = (src, out) => execFileSync(join(ROOT, "node_modules/.bin/esbuild"),
   [src, "--bundle", "--platform=node", "--format=esm", `--outfile=${out}`, "--log-level=error"], { stdio: ["ignore", "ignore", "inherit"] });
 esb(join(ROOT, "netlify/lib/bill-history-milestones.ts"), join(outDir, "hx.mjs"));
 esb(join(ROOT, "netlify/edge-functions/share-preview.ts"), join(outDir, "sp.mjs"));
-const { groupHistory, isMilestone } = await import(join(outDir, "hx.mjs"));
+const { compactVisibleFrom, DEFAULT_VISIBLE_MILESTONES, groupHistory, isMilestone } = await import(join(outDir, "hx.mjs"));
 const EDGE = (await import(join(outDir, "sp.mjs"))).default;
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -72,10 +76,16 @@ ok(!isMilestone(row("S.Amdt. 6883 — Floor action", "Cloture on amendment SA 68
   eq(g[2].rest.length, 0, "'Became law' has nothing folded");
   eq(JSON.stringify(g.flatMap((x) => [x.head, ...x.rest])), JSON.stringify(rows), "no row lost, re-ordered or duplicated");
   eq(groupHistory([]).length, 0, "an empty history has no groups");
+  eq(DEFAULT_VISIBLE_MILESTONES, 3, "the compact default is three milestones");
+  eq(compactVisibleFrom(0), 0, "no groups, nothing to hide");
+  eq(compactVisibleFrom(1), 0, "one group stays visible");
+  eq(compactVisibleFrom(3), 0, "three groups stay visible");
+  eq(compactVisibleFrom(4), 1, "the first of four groups is earlier");
+  eq(compactVisibleFrom(6), 3, "the first three of six groups are earlier");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("2 · every bill page prints every action, row for row, milestones up front");
+section("2 · every bill page prints every action; the compact default shows three milestones");
 // ═════════════════════════════════════════════════════════════════════════════
 const DOCS = JSON.parse(R("db/bill-docs.json")).docs;
 const BILL_HTML = R("bill.html");
@@ -101,24 +111,45 @@ for (const [k, d] of Object.entries(DOCS)) {
   const steps = [...hist.matchAll(STEP)];
   ok(steps.length === d.h.length && steps.every((m, i) => m[1] === d.h[i].d && unesc(m[2]) === d.h[i].a && unesc(m[3] || "") === d.h[i].x),
     `${k}: the page's history is not the document's, row for row (${steps.length} vs ${d.h.length})`);
-  // Top-level rows are the milestones; the rows inside a fold are not.
-  const topOnly = hist.replace(/<details class="pdx-bill-hx"[\s\S]*?<\/details>/g, "");
-  const tops = [...topOnly.matchAll(STEP)];
+  const rows = d.h.map((x) => ({ date: x.d, stage: x.a, text: x.x }));
+  const groups = groupHistory(rows);
+  const from = compactVisibleFrom(groups.length);
+  // Strip folds first so the early <ol> has no nested </ol> to trip a match.
+  const noFolds = hist.replace(/<details class="pdx-bill-hx"[\s\S]*?<\/details>/g, "");
+  const early = (noFolds.match(/<ol class="pdx-bill-hx-main" data-pdx-bill-hx-early>[\s\S]*?<\/ol>/) || [""])[0];
+  const shown = [...noFolds.replace(/<ol class="pdx-bill-hx-main" data-pdx-bill-hx-early>[\s\S]*?<\/ol>/, "").matchAll(STEP)];
+  const earlierHeads = [...early.matchAll(STEP)];
   const inFolds = [...hist.matchAll(/<details class="pdx-bill-hx"[\s\S]*?<\/details>/g)].flatMap((m) => [...m[0].matchAll(STEP)]);
-  eq(tops.length + inFolds.length, d.h.length, `${k}: milestones plus folded rows are every row`);
-  ok(tops.length >= 1, `${k}: at least one milestone shows`);
-  ok(tops.every((m, i) => i === 0 || isMilestone({ date: m[1], stage: unesc(m[2]), text: unesc(m[3] || "") })), `${k}: a non-milestone row is showing up front`);
+  eq(shown.length + earlierHeads.length + inFolds.length, d.h.length, `${k}: default, earlier and folded rows are every row`);
+  eq(shown.length, Math.min(DEFAULT_VISIBLE_MILESTONES, groups.length), `${k}: default shows ${shown.length} milestones, not the last ${Math.min(DEFAULT_VISIBLE_MILESTONES, groups.length)}`);
+  eq(earlierHeads.length, from, `${k}: earlier list should hold ${from} milestone(s)`);
+  ok(shown.length >= 1, `${k}: at least one milestone shows`);
+  ok(shown.every((m, i) => {
+    const g = groups[from + i];
+    return g && m[1] === g.head.date && unesc(m[2]) === g.head.stage && unesc(m[3] || "") === g.head.text;
+  }), `${k}: default heads are not the last milestones in record order`);
+  ok(earlierHeads.every((m, i) => {
+    const g = groups[i];
+    return g && m[1] === g.head.date && unesc(m[2]) === g.head.stage && unesc(m[3] || "") === g.head.text;
+  }), `${k}: earlier heads are not the leading milestones in record order`);
+  ok(shown.every((m, i) => (from + i) === 0 || isMilestone({ date: m[1], stage: unesc(m[2]), text: unesc(m[3] || "") })), `${k}: a non-milestone row is showing up front`);
   ok(inFolds.every((m) => !isMilestone({ date: m[1], stage: unesc(m[2]), text: unesc(m[3] || "") })), `${k}: a milestone is hidden in a fold`);
-  const hasBtn = hist.includes("data-pdx-bill-hx-all");
-  eq(hasBtn, inFolds.length > 0, `${k}: "Show full timeline" appears iff something is folded`);
-  if (inFolds.length) { withFold++; folded += inFolds.length; ok(/<button type="button" class="pdx-bill-hx-all"[^>]* hidden>/.test(hist), `${k}: the button is hidden until JavaScript shows it`); }
+  const needsToggle = from > 0 || inFolds.length > 0;
+  const hasToggle = hist.includes("data-pdx-bill-hx-full");
+  eq(hasToggle, needsToggle, `${k}: "Show full timeline" appears iff something is off the compact default`);
+  if (needsToggle) {
+    ok(/<details class="pdx-bill-hx-all" data-pdx-bill-hx-full data-pdx-bill-hx-all>/.test(hist), `${k}: the toggle is a <details> so it works without JavaScript`);
+    ok(hist.includes(`Show full timeline (${d.h.length} actions)`), `${k}: the summary names the full action count`);
+    withFold++;
+    folded += inFolds.length;
+  }
   const inner = html.replace(/^<main[^>]*>/, "");
   ok(inner.startsWith('<p class="pdx-bill-status"'), `${k}: the status is still the first element`);
   ok(inner.includes('<header class="pdx-bill-head" data-pdx-bill-head>') && /<h1 class="pdx-bill-num">[^<]*<\/h1>/.test(inner), `${k}: the header frames the number`);
 }
-console.log(`      ${pages} bill pages checked; ${withFold} fold something (${folded} in-between rows folded)`);
+console.log(`      ${pages} bill pages checked; ${withFold} hide something behind the full timeline (${folded} in-between rows folded)`);
 ok(pages >= 500, `the archive's pages were checked (${pages})`);
-ok(withFold > 0, "some page folds something");
+ok(withFold > 0, "some page hides something behind the full timeline");
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("3 · S. 5653 (BAAJA)");
@@ -137,6 +168,12 @@ section("3 · S. 5653 (BAAJA)");
   const g = groupHistory(DOCS["119|S. 5653"].h.map((x) => ({ date: x.d, stage: x.a, text: x.x })));
   eq(g.map((x) => x.head.stage).join(" | "), "H.R. 2347 — Introduced | H.R. 2347 — Reported from committee | H.R. 2347 — Passed the House | Introduced | Referred to committee | S.Amdt. 6883 — Floor action", "S. 5653's milestones");
   eq(g.map((x) => x.rest.length).join(","), "0,0,0,0,5,1", "…and what folds under each");
+  eq(compactVisibleFrom(g.length), 3, "S. 5653 has three earlier milestones");
+  const baajaHist = (html.match(/<section class="pdx-bill-history"[\s\S]*?<\/section>/) || [""])[0];
+  const baajaNoFolds = baajaHist.replace(/<details class="pdx-bill-hx"[\s\S]*?<\/details>/g, "");
+  const baajaShown = [...baajaNoFolds.replace(/<ol class="pdx-bill-hx-main" data-pdx-bill-hx-early>[\s\S]*?<\/ol>/, "").matchAll(STEP)];
+  eq(baajaShown.map((m) => unesc(m[2])).join(" | "), "Introduced | Referred to committee | S.Amdt. 6883 — Floor action", "S. 5653's compact default is the last three milestones");
+  ok(baajaHist.includes("data-pdx-bill-hx-early") && baajaHist.includes("data-pdx-bill-hx-full"), "S. 5653 keeps the earlier House steps behind the full timeline");
   const other = Object.entries(pageOf).filter(([k]) => k !== "119|S. 5653" && !DOCS[k].ld);
   ok(other.every(([, h]) => !h.includes("data-pdx-bill-short")), "a bill with no short name has no headline");
   ok(other.every(([, h]) => !h.includes("data-pdx-bill-aka")), "…and no Also called line");
@@ -152,7 +189,8 @@ section("4 · the template: styles, the toggle, nothing relative");
 // ═════════════════════════════════════════════════════════════════════════════
 for (const sel of [".pdx-bill-head", ".pdx-bill-short", ".pdx-bill-hx > summary", ".pdx-bill-hx-all"]) ok(BILL_HTML.includes(sel), `bill.html styles ${sel}`);
 ok(/border: 4px double/.test(BILL_HTML), "the header has the double rule");
-ok(/data-pdx-bill-hx-all/.test(BILL_HTML) && /setAttribute\('open', ''\)/.test(BILL_HTML), "bill.html's script opens every fold");
+ok(/data-pdx-bill-hx-full/.test(BILL_HTML) && /addEventListener\('toggle'/.test(BILL_HTML) && /setAttribute\('open', ''\)/.test(BILL_HTML), "bill.html's script opens every fold when the timeline details toggles");
+ok(BILL_HTML.includes(":not(:has(> [data-pdx-bill-hx-full][open]))"), "the compact CSS hides earlier rows and folds until the details opens");
 ok(/\.pdx-bill-kicker::before \{[^}]*pdx-mark-192\.png/.test(BILL_HTML), "the PolitiDex mark is still on the kicker");
 for (const f of ["netlify/lib/bill-history-milestones.ts"]) {
   const src = R(f).replace(/\/\/.*$/gm, "");
@@ -161,7 +199,7 @@ for (const f of ["netlify/lib/bill-history-milestones.ts"]) {
 {
   const sw = R("sw.js");
   const ver = /const CACHE_VERSION = 'v(\d+)'/.exec(sw);
-  ok(sw.includes("// v647 -") && ver && Number(ver[1]) >= 647, "sw.js logs the v647 bump and is on v647 or later");
+  ok(sw.includes("// v649 -") && ver && Number(ver[1]) >= 649, "sw.js logs the v649 bump and is on v649 or later");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -178,6 +216,8 @@ section("5 · mutations are caught");
   const hidden = [{ head: rows[0], rest: [rows[1], rows[2]] }, { head: rows[3], rest: [] }];
   ok(hidden[0].rest.some((r) => isMilestone(r)), "mutation 'Passed the Senate hidden in a fold' is caught");
   ok(!isMilestone(row("Offered on the Senate floor")), "mutation 'everything is a milestone' is caught");
+  ok(compactVisibleFrom(6) === 3 && compactVisibleFrom(3) === 0, "baseline hides earlier milestones past three");
+  ok(compactVisibleFrom(6) !== 0, "mutation 'show every milestone by default' is caught");
 }
 
 globalThis.fetch = realFetch;
@@ -186,4 +226,4 @@ if (failures.length) {
   for (const f of failures.slice(0, 40)) console.error("   · " + f);
   process.exit(1);
 }
-console.log(`\n✓ bill history milestones: the header leads with the short name and every page folds its in-between actions — ${passed} checks passed`);
+console.log(`\n✓ bill history milestones: the header leads with the short name and the compact default shows three milestones — ${passed} checks passed`);

@@ -317,9 +317,12 @@
     }
     .pdx-bill-step-x { display: block; color: #9fb4d4; font-size: 0.88rem; }
     .pdx-bill-src { font-size: 0.85rem; }
-    /* History: the main milestones up front; the actions in between fold under the
-       milestone before them ("N more actions"), and "Show full timeline" opens all
-       of them. The nested list drops the outer rail so the fold reads as a child. */
+    /* History: the three most recent milestones up front. Earlier milestones and
+       the actions in between sit behind "Show full timeline" (a <details>, so it
+       works without JavaScript too). Opening it reveals the rest in record order;
+       the script also opens every per-milestone fold. :has() on the section, not
+       a previous-sibling trick, because the toggle sits below the lists. The
+       nested list drops the outer rail so the fold reads as a child. */
     .pdx-bill-hx-li { margin: -0.3rem 0 0.6rem !important; }
     .pdx-bill-hx > summary {
       cursor: pointer; display: inline-flex; align-items: center; min-height: 32px; padding: 0.1rem 0.6rem;
@@ -333,12 +336,20 @@
     .pdx-bill-hx > summary:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
     .pdx-bill-history ol.pdx-bill-hx-list { margin: 0.5rem 0 0; padding: 0; border-left: 0; }
     .pdx-bill-hx-list li { margin: 0 0 0.5rem; padding: 0 0 0 0.7rem; border-left: 2px solid rgba(159, 180, 212, 0.14); color: #b9c9e4; font-size: 0.9rem; }
-    .pdx-bill-hx-all {
-      margin: 0.2rem 0 0.5rem; min-height: 2.5rem; padding: 0.3rem 0.95rem; border-radius: 999px; cursor: pointer;
+    /* Compact default: hide earlier milestones and every "N more actions" fold
+       until the full-timeline <details> is open. The child combinator keeps an
+       open per-milestone fold from revealing the rest. */
+    .pdx-bill-history:not(:has(> [data-pdx-bill-hx-full][open])) [data-pdx-bill-hx-early],
+    .pdx-bill-history:not(:has(> [data-pdx-bill-hx-full][open])) .pdx-bill-hx-li { display: none; }
+    .pdx-bill-history [data-pdx-bill-hx-early] + ol.pdx-bill-hx-main { margin-top: 0; }
+    .pdx-bill-hx-all { margin: 0.2rem 0 0.5rem; }
+    .pdx-bill-hx-all > summary {
+      display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.3rem 0.95rem; border-radius: 999px; cursor: pointer;
       border: 1px solid rgba(245, 200, 66, 0.4); background: rgba(245, 200, 66, 0.08); color: #fde68a; font: inherit; font-size: 0.85rem;
+      list-style: none;
     }
-    .pdx-bill-hx-all[hidden] { display: none; }
-    .pdx-bill-hx-all:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
+    .pdx-bill-hx-all > summary::-webkit-details-marker { display: none; }
+    .pdx-bill-hx-all > summary:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
 
     /* "What this bill does": plain-language points, each with the source
        wording it came from one tap away. Generated pages only. */
@@ -502,27 +513,23 @@
         .catch(function () { /* the pending text is still the honest answer */ });
     }
 
-    // "SHOW FULL TIMELINE". The history prints its main milestones and folds the
-    // actions between them under each one (<details>, which work without
-    // JavaScript). This button, shown only when JavaScript is here to run it,
-    // opens or closes every fold at once.
-    function histToggleBoot() {
-      var all = document.querySelectorAll('[data-pdx-bill-hx-all]');
-      for (var i = 0; i < all.length; i++) all[i].hidden = false;
-    }
-    document.addEventListener('click', function (e) {
-      var b = e.target && e.target.closest ? e.target.closest('[data-pdx-bill-hx-all]') : null;
-      if (!b) return;
-      var sec = b.closest('[data-pdx-bill-history]');
+    // "SHOW FULL TIMELINE". The compact default shows the three most recent
+    // milestones. The control is a <details> (so it works without JavaScript);
+    // CSS reveals the earlier events and the in-between folds when it is open.
+    // This script, when it can run, also opens or closes every per-milestone
+    // fold at once, and retitles the summary. The toggle event does not bubble,
+    // so the listener is on capture.
+    document.addEventListener('toggle', function (e) {
+      var d = e.target;
+      if (!d || !d.hasAttribute || !d.hasAttribute('data-pdx-bill-hx-full')) return;
+      var sec = d.closest ? d.closest('[data-pdx-bill-history]') : null;
       if (!sec) return;
-      var open = b.getAttribute('aria-expanded') !== 'true';
+      var open = !!d.open;
       var folds = sec.querySelectorAll('[data-pdx-bill-hx]');
       for (var i = 0; i < folds.length; i++) { if (open) folds[i].setAttribute('open', ''); else folds[i].removeAttribute('open'); }
-      b.setAttribute('aria-expanded', open ? 'true' : 'false');
-      b.textContent = open ? 'Show milestones only' : 'Show full timeline (' + sec.querySelectorAll('[data-pdx-bill-step]').length + ' actions)';
-    });
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', histToggleBoot);
-    else histToggleBoot();
+      var sum = d.querySelector('summary');
+      if (sum) sum.textContent = open ? 'Show milestones only' : 'Show full timeline (' + sec.querySelectorAll('[data-pdx-bill-step]').length + ' actions)';
+    }, true);
 
     // THE DOCUMENT'S ONE CONTROL. The panel does not open on load here (see
     // onOwnDocument in bill-detail.js); this is the only way it opens over the

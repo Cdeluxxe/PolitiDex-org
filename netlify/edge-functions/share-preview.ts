@@ -44,7 +44,7 @@ import {
   type BillDoc,
 } from "../lib/share-target.ts";
 import { installBillPagesReader } from "../lib/bill-pages-reader.ts";
-import { groupHistory } from "../lib/bill-history-milestones.ts";
+import { compactVisibleFrom, groupHistory } from "../lib/bill-history-milestones.ts";
 
 // /b/ addresses the snapshot does not hold are also looked up among the bill
 // pages the scheduled bill job generates (Blobs "bill-pages").
@@ -594,14 +594,17 @@ function billSponsorBlock(d: BillDoc): string {
   return `<section class="pdx-bill-sponsors" data-pdx-bill-sponsors><h2>Sponsors</h2>${rows.join("")}</section>`;
 }
 
-// THE HISTORY SHOWS THE MILESTONES. Introduced, referred, reported, passed a
-// chamber, amendment adopted, sent to the executive, signed or vetoed, became law:
-// those rows print up front. Every other action in the record rides, in the
-// record's order, under the milestone before it, folded in a <details> ("N more
-// actions"), and one "Show full timeline" button (bill.html's script) opens all of
-// them at once. Without JavaScript the per-milestone folds still open. Every row
-// is the same <li data-pdx-bill-step> as before and none is dropped or re-worded
-// (bill-history-milestones.ts); this is display only.
+// THE HISTORY SHOWS THE THREE MOST RECENT MILESTONES. Introduced, referred,
+// reported, passed a chamber, amendment adopted, sent to the executive, signed
+// or vetoed, became law: those are the milestones. The compact default prints
+// the last three (or all of them, if there are three or fewer) in the record's
+// order. Earlier milestones, and every in-between action, sit behind one
+// "Show full timeline" <details> (styled in bill.html). Opening it reveals
+// the rest, still in record order; bill.html's script also opens every
+// per-milestone fold so the wording of every action is on the page. Without
+// JavaScript the same <details> still opens, and the per-milestone folds
+// work too. Every row is the same <li data-pdx-bill-step> as before and none
+// is dropped or re-worded (bill-history-milestones.ts); this is display only.
 function billStepLi(x: { date: string; stage: string; text: string }): string {
   return `<li data-pdx-bill-step>` +
     (isoOk(x.date) ? `<time datetime="${attr(x.date)}">${text(dayText(x.date))}</time> ` : "") +
@@ -609,24 +612,36 @@ function billStepLi(x: { date: string; stage: string; text: string }): string {
     (x.text ? ` <span class="pdx-bill-step-x">${text(x.text)}</span>` : "") +
     `</li>`;
 }
+function groupLis(g: { head: { date: string; stage: string; text: string }; rest: { date: string; stage: string; text: string }[] }): string {
+  const li = billStepLi(g.head);
+  if (!g.rest.length) return li;
+  const more = g.rest.length === 1 ? "1 more action" : `${g.rest.length} more actions`;
+  // The fold is its own <li> right after the milestone's, so the milestone's row
+  // keeps the exact markup the record tests read, and the folded rows keep it too.
+  return li +
+    `<li class="pdx-bill-hx-li"><details class="pdx-bill-hx" data-pdx-bill-hx><summary>${more}</summary>` +
+    `<ol class="pdx-bill-hx-list">${g.rest.map(billStepLi).join("")}</ol></details></li>`;
+}
 function billHistoryBlock(d: BillDoc): string {
   if (!d.history.length) return "";
   const host = d.recordUrl ? new URL(d.recordUrl).hostname.replace(/^www\./, "") : "";
   const groups = groupHistory(d.history);
+  const from = compactVisibleFrom(groups.length);
+  const earlier = groups.slice(0, from);
+  const visible = groups.slice(from);
   const folded = groups.reduce((n, g) => n + g.rest.length, 0);
-  const list = groups.map((g) => {
-    const li = billStepLi(g.head);
-    if (!g.rest.length) return li;
-    const more = g.rest.length === 1 ? "1 more action" : `${g.rest.length} more actions`;
-    // The fold is its own <li> right after the milestone's, so the milestone's row
-    // keeps the exact markup the record tests read, and the folded rows keep it too.
-    return li +
-      `<li class="pdx-bill-hx-li"><details class="pdx-bill-hx" data-pdx-bill-hx><summary>${more}</summary>` +
-      `<ol class="pdx-bill-hx-list">${g.rest.map(billStepLi).join("")}</ol></details></li>`;
-  }).join("");
+  // The toggle appears when anything is off the compact default: earlier
+  // milestones, or any in-between fold (including under the last three).
+  const more = earlier.length > 0 || folded > 0;
+  // Two lists so the compact default can hide the earlier one with CSS, while
+  // every step stays a bare <li data-pdx-bill-step> in record order.
+  const earlyOl = earlier.length
+    ? `<ol class="pdx-bill-hx-main" data-pdx-bill-hx-early>${earlier.map(groupLis).join("")}</ol>`
+    : "";
   return `<section class="pdx-bill-history" data-pdx-bill-history><h2>History · from the official record</h2>` +
-    `<ol class="pdx-bill-hx-main">${list}</ol>` +
-    (folded ? `<button type="button" class="pdx-bill-hx-all" data-pdx-bill-hx-all aria-expanded="false" hidden>Show full timeline (${d.history.length} actions)</button>` : "") +
+    earlyOl +
+    `<ol class="pdx-bill-hx-main">${visible.map(groupLis).join("")}</ol>` +
+    (more ? `<details class="pdx-bill-hx-all" data-pdx-bill-hx-full data-pdx-bill-hx-all><summary>Show full timeline (${d.history.length} actions)</summary></details>` : "") +
     (d.recordUrl ? `<p class="pdx-bill-src">Record: <a href="${attr(d.recordUrl)}" rel="noopener" target="_blank" data-pdx-bill-record>${text(host)}</a></p>` : "") +
     // The bill text: a link to Congress.gov's text page, labelled with the newest
     // version the record lists. Only where the snapshot stores one. Never the words.
