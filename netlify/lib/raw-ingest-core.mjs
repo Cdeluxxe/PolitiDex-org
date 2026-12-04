@@ -99,7 +99,7 @@ export async function pullOne(src, { fetch, store, now = () => new Date(), onRec
   const fetchedAt = now().toISOString();
   try {
     const res = await fetch(src.url, {
-      headers: { "user-agent": "PolitiDex raw-ingest (+https://politidex.fyi)", accept: "text/html,*/*" },
+      headers: { "user-agent": "PolitiDex raw-ingest (+https://politidex.fyi/crawler)", accept: "text/html,*/*" },
       redirect: "follow",
       signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     });
@@ -227,7 +227,7 @@ export async function discoverSources(sources, { fetch, log = console.log, patte
     if (known.has(normUrl(p.url))) return { p, ok: false, why: "already in pull list" };
     try {
       const res = await fetch(p.url, {
-        headers: { "user-agent": "PolitiDex raw-ingest (+https://politidex.fyi)", accept: "text/html,*/*" },
+        headers: { "user-agent": "PolitiDex raw-ingest (+https://politidex.fyi/crawler)", accept: "text/html,*/*" },
         redirect: "follow",
         signal: AbortSignal.timeout(DISCOVERY_TIMEOUT_MS),
       });

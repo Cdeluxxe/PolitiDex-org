@@ -66,7 +66,7 @@ import { sameName } from "../netlify/lib/raw-ingest-resolve.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const R = (f) => readFileSync(join(ROOT, f), "utf8");
 export const OUT = "db/official-roster-candidate.json";
-const UA = "PolitiDex roster check (+https://politidex.fyi)";
+const UA = "PolitiDex roster check (+https://politidex.fyi/crawler)";
 
 export const FEDERAL_SOURCE = "https://unitedstates.github.io/congress-legislators/legislators-current.json";
 // A seated Congress has 100 senators and 435 representatives (plus delegates).

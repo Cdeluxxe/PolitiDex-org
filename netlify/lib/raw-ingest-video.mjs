@@ -85,7 +85,7 @@ export const VIDEO_SPEECH_CLASSES = {
   facebook_video: "video post on the member's own Facebook page (not available: no Facebook access configured)",
 };
 
-const UA = "PolitiDex raw-ingest (+https://politidex.fyi)";
+const UA = "PolitiDex raw-ingest (+https://politidex.fyi/crawler)";
 const VS_PREFIX = "fresh-vs-";
 
 // Dormant allow-list for this path alone. [] (or null) → every planned

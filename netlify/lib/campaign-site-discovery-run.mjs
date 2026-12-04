@@ -46,7 +46,7 @@ import * as M from "./fec-money-summary.mjs";
 import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
 import OWN_CAMPAIGN_HOSTS from "../../db/own-campaign-hosts.json" with { type: "json" };
 
-export const UA = "PolitiDex raw-ingest discovery (+https://politidex.fyi)";
+export const UA = "PolitiDex raw-ingest discovery (+https://politidex.fyi/crawler)";
 export const TAVILY_STOP_STATUSES = [401, 403, 429, 432, 433];
 export const SEARCH_CACHE_STORE = "discovery-search-cache";
 export const DEFAULT_CACHE_DIR = path.join(os.tmpdir(), "pdx-raw-ingest-discovery-cache");

@@ -27,7 +27,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(root, "db/legislature-listings-2026-11.json");
-const UA = "PolitiDex raw-ingest (+https://politidex.fyi)";
+const UA = "PolitiDex raw-ingest (+https://politidex.fyi/crawler)";
 
 const decode = (s) => String(s || "").replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, " ")
   .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/\s+/g, " ").trim();

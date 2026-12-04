@@ -59,7 +59,7 @@ export function groundTruthPeople() {
 
 async function fetchOnce(url) {
   try {
-    const res = await fetch(url, { headers: { "user-agent": "PolitiDex stance generator (+https://politidex.fyi)", accept: "text/html,*/*" }, redirect: "follow", signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+    const res = await fetch(url, { headers: { "user-agent": "PolitiDex stance generator (+https://politidex.fyi/crawler)", accept: "text/html,*/*" }, redirect: "follow", signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     const body = (await res.text()).slice(0, MAX_BODY_CHARS);
     if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
     if (!/<|\w/.test(body)) return { ok: false, error: "empty body" };

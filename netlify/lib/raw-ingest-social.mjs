@@ -48,7 +48,7 @@ export const VIDEO_META_TIMEOUT_MS = 6_000;   // oEmbed lookup for one cited vid
 export const SOCIAL_EXCERPT_MAX = 280;        // same ceiling as a Locker excerpt
 export const SOCIAL_WEIGHT = "mention";       // unscored: the lowest weight
 
-const UA = "PolitiDex raw-ingest (+https://politidex.fyi)";
+const UA = "PolitiDex raw-ingest (+https://politidex.fyi/crawler)";
 
 export const youtubeFeedUrl = (channelId) => `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
 export const youtubeWatchUrl = (videoId) => `https://www.youtube.com/watch?v=${videoId}`;

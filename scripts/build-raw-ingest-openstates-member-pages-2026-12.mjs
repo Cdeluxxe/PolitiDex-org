@@ -213,7 +213,7 @@ async function loadRecords(dir) {
     const file = dir ? path.join(dir, `${st}.csv`) : null;
     if (file && existsSync(file)) text = readFileSync(file, "utf8");
     else {
-      const res = await fetch(`${CSV_BASE}${st}.csv`, { headers: { "user-agent": "PolitiDex raw-ingest builder (+https://politidex.fyi)" } });
+      const res = await fetch(`${CSV_BASE}${st}.csv`, { headers: { "user-agent": "PolitiDex raw-ingest builder (+https://politidex.fyi/crawler)" } });
       if (!res.ok) throw new Error(`${st}.csv: HTTP ${res.status}`);
       text = await res.text();
       if (dir) { mkdirSync(dir, { recursive: true }); writeFileSync(file, text); }

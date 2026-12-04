@@ -48,7 +48,7 @@ export function pageContextFetcher() {
   const pages = new Map();
   const get = (url) => {
     if (!pages.has(url)) {
-      pages.set(url, fetch(url, { headers: { "user-agent": "PolitiDex stance generator (+https://politidex.fyi)", accept: "text/html,*/*" }, redirect: "follow", signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
+      pages.set(url, fetch(url, { headers: { "user-agent": "PolitiDex stance generator (+https://politidex.fyi/crawler)", accept: "text/html,*/*" }, redirect: "follow", signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
         .then(async (r) => (r.ok ? extractSentences((await r.text()).slice(0, MAX_BODY_CHARS)) : null))
         .catch(() => null));
     }
