@@ -13,7 +13,7 @@
 //   3. itemOwnership judges against the deploy-time discovery file only, so the
 //      cron's run-time discovery list can no longer promote what the Locker serves
 //      as not_own_page
-//   4. promotion: the three PA Locker items yield no promotion
+//   4. promotion: the two PA privacy-policy Locker items yield no promotion
 //   5. serve: cardsBody hides a row with no evidence or no accepted evidence; the
 //      three PA cards come down; legit own-site, attributed, reviewed cards stay;
 //      a Blobs read error fails open
@@ -43,7 +43,8 @@ const OWN = "I will cut property taxes for every senior in Pennsylvania because 
 const PA = {
   abney_pa: { link: "https://www.pahouse.com/abney/", excerpt: PRIVACY, topic: "gov_transparency", label: "Source: personal site" },
   amen_brown_pa: { link: "https://www.pahouse.com/Brown/", excerpt: PRIVACY, topic: "gov_transparency", label: "Source: personal site" },
-  borowicz_pa: { link: "https://www.repstephanie.com/", excerpt: BIO, topic: "cost_living", label: "Source: personal site" },
+  // borowicz_pa is not here: her official PA bio links repstephanie.com, so her site is
+  // her own page and the bio line is accepted (test-official-bio-sites.mjs).
 };
 const doc = (pid, x, extra = {}) => ({
   politician_id: pid, topic: x.topic, position: "support", confidence: 0.8, strength: "strong",
@@ -96,17 +97,17 @@ await t("an attributed quote on a news page is accepted, an unattributed bio is 
   const quote = "“We need more police on the street,” said state Rep. Amen Brown, a Philadelphia Democrat.";
   const news = EL.lockerItemAccepted(doc("amen_brown_pa", { link: "https://www.inquirer.com/politics/x.html", excerpt: quote, topic: "public_safety" }, { source_type: "news article" }));
   assert.equal(news.ok, true, news.reason);
-  assert.equal(EL.lockerItemAccepted(doc("borowicz_pa", PA.borowicz_pa)).ok, false);
+  assert.equal(EL.lockerItemAccepted(doc("borowicz_pa", { link: "https://www.repstephanie.com/", excerpt: BIO, topic: "cost_living" })).ok, true, "her bio-linked site is her own page");
 });
 
-await t("ownEvidenceRows drops the three PA items and keeps a real one from the same politician", () => {
+await t("ownEvidenceRows drops the two PA privacy-policy items and keeps a real one from the same politician", () => {
   const rows = Object.entries(PA).map(([pid, x]) => ({ key: `${pid}/${x.topic}/1.json`, review: null, doc: doc(pid, x) }));
   const site = { link: "https://janedoeforcongress.com/issues", topic: "cost_living" };
   rows.push({ key: "jane_doe/cost_living/1.json", review: null, doc: doc("jane_doe", { ...site, excerpt: OWN }, { source_type: "campaign page" }) });
   rows.push({ key: "jane_doe/cost_living/2.json", review: null, doc: doc("jane_doe", { ...site, excerpt: PRIVACY }, { source_type: "campaign page" }) });
   const o = EL.ownEvidenceRows(rows);
   assert.deepEqual(o.kept.map((r) => r.key), ["jane_doe/cost_living/1.json"]);
-  assert.equal(o.dropped.foreign, 4);
+  assert.equal(o.dropped.foreign, 3);
 });
 
 await t("itemOwnership ignores the cron's run-time discovery list", () => {
@@ -117,7 +118,7 @@ await t("itemOwnership ignores the cron's run-time discovery list", () => {
   finally { PO.setRuntimeDiscovered(null); }
 });
 
-await t("promotion: the three PA Locker items promote nothing", () => {
+await t("promotion: the two PA privacy-policy Locker items promote nothing", () => {
   for (const [pid, x] of Object.entries(PA)) {
     const kept = EL.ownEvidenceRows([{ key: `${pid}/${x.topic}/1.json`, review: null, doc: doc(pid, x) }]).kept;
     assert.equal(kept.length, 0, pid);
@@ -125,12 +126,12 @@ await t("promotion: the three PA Locker items promote nothing", () => {
   }
 });
 
-await t("rowAtRisk: the PA cards are at risk; a campaign page the fields can vouch for is not", () => {
+await t("rowAtRisk: the PA privacy-policy cards are at risk; a campaign page the fields can vouch for is not", () => {
   for (const pid of Object.keys(PA)) assert.equal(SP.rowAtRisk(row(pid, PA[pid].topic)), true, pid);
   assert.equal(SP.rowAtRisk(row("jane_doe", "cost_living", { sourceUrl: "https://janedoeforcongress.com/issues", sourceLabel: "Source: campaign page" })), false);
 });
 
-await t("serve: the three PA cards come down; legit cards stay", async () => {
+await t("serve: the two PA privacy-policy cards come down; legit cards stay", async () => {
   const docs = {};
   const rows = [];
   for (const [pid, x] of Object.entries(PA)) { docs[`${pid}/${x.topic}/1.json`] = doc(pid, x); rows.push(row(pid, x.topic)); }
@@ -140,7 +141,7 @@ await t("serve: the three PA cards come down; legit cards stay", async () => {
   docs["amen_brown_pa/public_safety/1.json"] = doc("amen_brown_pa", { link: "https://www.inquirer.com/politics/x.html", excerpt: q, topic: "public_safety" }, { source_type: "news article" });
   rows.push(row("amen_brown_pa", "public_safety", { text: q, sourceUrl: "https://www.inquirer.com/politics/x.html", sourceLabel: "Source: news article" }));
   const unbacked = await SP.unbackedRows(rows, { readDoc: readerFor(docs) });
-  assert.deepEqual([...unbacked].sort(), ["abney_pa|gov_transparency", "amen_brown_pa|gov_transparency", "borowicz_pa|cost_living"]);
+  assert.deepEqual([...unbacked].sort(), ["abney_pa|gov_transparency", "amen_brown_pa|gov_transparency"]);
   const body = SP.cardsBody(rows, {}, { unbacked });
   assert.deepEqual(Object.keys(body.cards).sort(), ["amen_brown_pa", "jane_doe"]);
   assert.deepEqual(body.cards.amen_brown_pa.map((c) => c.issueKey), ["public_safety"]);
