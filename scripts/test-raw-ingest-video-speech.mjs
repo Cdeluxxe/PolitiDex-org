@@ -177,7 +177,7 @@ await t('with the allow-list off, a run plans and processes video/speech for mor
   assert.ok(lines.some((l) => l.includes(`discovery: QUEUE ${TEST_PID}|`) && l.includes(VID_TEST)), 'test member channel video queued');
   const pulledBy = new Set(report.video_speech.pulled.map((p) => p.politician_id ?? report.included.sources.find((s) => s.url === p.url)?.politician_id));
   assert.ok(pulledBy.size >= 2, `video/speech pulled for ${[...pulledBy].join(', ')}`);
-  assert.ok(lines.some((l) => /SKIP aoc YouTube C-SPAN search .*YOUTUBE_API_KEY/.test(l)), 'C-SPAN search without a key is logged and skipped for everyone');
+  assert.ok(!lines.some((l) => /YouTube C-SPAN search/.test(l)), 'C-SPAN is not searched');
   assert.ok(lines.some((l) => /SKIP aoc Facebook video posts — not available/.test(l)));
 });
 
@@ -187,7 +187,7 @@ await t('discovery queues Massie video and speech URLs into the frontier (House 
   assert.ok(lines.some((l) => l.includes(`discovery: QUEUE massie|`) && l.includes(CREC_URL)), 'the floor speech was queued');
   assert.ok(lines.some((l) => l.includes('discovery: QUEUE massie|') && l.includes(VID_FLOOR)), 'the member-channel video was queued');
   assert.ok(!lines.some((l) => l.includes(CREC_SENATE)), 'Senate pages are left out for a House member');
-  assert.ok(lines.some((l) => /SKIP massie YouTube C-SPAN search .*YOUTUBE_API_KEY/.test(l)), 'C-SPAN search without a key is logged and skipped');
+  assert.ok(!lines.some((l) => /YouTube C-SPAN search/.test(l)), 'C-SPAN is not searched');
   assert.ok(lines.some((l) => /SKIP massie Facebook video posts — not available/.test(l)), 'Facebook is logged as unavailable');
   for (const e of vsEntries) assert.ok(!/api_key|key=/.test(e.url), 'no key in a stored URL');
   for (const e of vsEntries) assert.equal(e.speaker_surname, undefined, 'Massie frontier entries keep their earlier shape');
@@ -319,22 +319,28 @@ await t('at the default limit, at most 2 video/speech sources per politician joi
   }
 });
 
-await t('a derived C-SPAN search keeps only clips whose title names the politician', async () => {
+await t('C-SPAN is not searched or queued, even when a YouTube key is set', async () => {
   const fr = { frontier: {}, seen: {} };
+  const searched = [];
   const ytFetch = async (url) => {
     const u = String(url);
-    if (u.startsWith('https://www.googleapis.com/youtube/v3/search')) return json({ items: [
-      { id: { videoId: 'CsPaNaOc001' }, snippet: { title: 'Rep. Ocasio-Cortez Questions Witnesses at Oversight Hearing', publishedAt: '2026-11-17T00:00:00Z' } },
-      { id: { videoId: 'CsPaNoTh002' }, snippet: { title: 'House Session on Appropriations', publishedAt: '2026-11-16T00:00:00Z' } },
-    ] });
+    if (u.startsWith('https://www.googleapis.com/youtube/v3/search')) {
+      searched.push(u);
+      return json({ items: [
+        { id: { videoId: 'CsPaNaOc001' }, snippet: { title: 'Rep. Ocasio-Cortez Questions Witnesses at Oversight Hearing', publishedAt: '2026-11-17T00:00:00Z' } },
+        { id: { videoId: 'CsPaNoTh002' }, snippet: { title: 'House Session on Appropriations', publishedAt: '2026-11-16T00:00:00Z' } },
+      ] });
+    }
     return json({ results: [] });
   };
   const configs = vs.buildVideoSpeechConfigs([AOC_ROW]);
+  assert.deepEqual(configs.aoc.search_channels, [], 'derived configs have no C-SPAN search channel');
+  assert.deepEqual(vs.VIDEO_SPEECH_SOURCES.massie.search_channels, [], 'the hand-written Massie entry has no C-SPAN search channel');
   const d = await vs.discoverVideoSpeech({ politicians: ['aoc'], configs, fresh: fr, fetch: ytFetch, state: { last: {} }, govinfoKey: '', youtubeKey: 'yk', mergeFrontier: fresh.mergeFrontier, log: () => {} });
   const urls = (fr.frontier.aoc || []).map((e) => e.url);
   assert.deepEqual(d.checked, ['aoc']);
-  assert.ok(urls.some((u) => u.includes('CsPaNaOc001')), 'the clip naming her is queued');
-  assert.ok(!urls.some((u) => u.includes('CsPaNoTh002')), 'a clip not naming her is not');
+  assert.equal(searched.length, 0, 'the C-SPAN YouTube search endpoint is not called');
+  assert.ok(!urls.some((u) => /CsPaNaOc001|CsPaNoTh002|c-span/i.test(u)), 'no C-SPAN clip is queued');
 });
 
 await t('the background transcriber scores a queued Massie video with the same scorer + Locker writer', async () => {

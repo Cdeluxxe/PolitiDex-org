@@ -70,7 +70,7 @@ const GID = "G1xkgCCvPvY";
 const QUOTE = "That is why I will sign the discharge petition right now to release the Epstein files.";
 const GSRC = {
   politician_id: "adelita_grijalva", topic: "epstein_files_transparency", source_class: "youtube_video", source_tier: 2,
-  source_type: "official House proceedings video (C-SPAN) — video post", source_id: "fresh-vs-0123456789ab", url: `https://www.youtube.com/watch?v=${GID}`,
+  source_type: "official YouTube video (own channel) — video post", source_id: "fresh-vs-0123456789ab", url: `https://www.youtube.com/watch?v=${GID}`,
 };
 const gRecord = (doc = GRIJALVA) => vt.buildVideoRecord({ src: GSRC, videoId: GID, title: "Adelita Grijalva sworn in", doc, fetchedAt: "2026-11-21T00:00:00.000Z" });
 
@@ -232,19 +232,24 @@ await t("the C-SPAN source type is named for the member's chamber", async () => 
   assert.equal(video.chamberForRow({ politician_id: "x", official: { url: "https://www.kelly.senate.gov/" } }, null), "senate");
 });
 
-await t("discovery types a senator's C-SPAN clip as Senate proceedings", async () => {
+await t("discovery does not queue a C-SPAN clip, even when a leftover C-SPAN search channel is still in the config", async () => {
   const cfg = { name: "Mark Kelly", surname: "Kelly", chamber: "senate", default_topic: "cost_living", youtube_channels: [], govinfo: { collections: [] }, facebook_pages: [],
     search_channels: [{ channel_id: "UCb--64Gl51jIEVE-GLDAVTg", label: "C-SPAN", query: "Mark Kelly", title_must: /\bkelly\b/i }] };
-  const fetch = async () => new Response(JSON.stringify({ items: [{ id: { videoId: "7qnY4S-VCvA" }, snippet: { title: "Sen. Mark Kelly at a hearing", publishedAt: "2026-11-20T00:00:00Z" } }] }), { status: 200 });
+  const searched = [];
+  const fetch = async (url) => {
+    if (String(url).includes("/youtube/v3/search")) searched.push(String(url));
+    return new Response(JSON.stringify({ items: [{ id: { videoId: "7qnY4S-VCvA" }, snippet: { title: "Sen. Mark Kelly at a hearing", publishedAt: "2026-11-20T00:00:00Z" } }] }), { status: 200 });
+  };
   const fresh = { frontier: {}, seen: {} };
   const merge = (st, list) => { for (const e of list) (st.frontier[e.politician_id] ||= []).push(e); return list.length; };
   const d = await video.discoverVideoSpeech({ politicians: ["mark_kelly"], configs: { mark_kelly: cfg }, fresh, fetch, state: { last: {} }, youtubeKey: "k", govinfoKey: "", mergeFrontier: merge, log: () => {} });
-  assert.equal(d.entries.length, 1);
-  assert.equal(d.entries[0].source_type, "official Senate proceedings video (C-SPAN) — hearing");
-  // A frontier entry queued before the fix is relabelled when it is picked.
-  fresh.frontier.mark_kelly[0].source_type = "official House proceedings video (C-SPAN) — hearing";
+  assert.equal(searched.length, 0, "the C-SPAN YouTube search is not called");
+  assert.equal(d.entries.length, 0);
+  assert.deepEqual(fresh.frontier, {});
+  // A leftover C-SPAN frontier entry is not added to the pull list.
+  fresh.frontier.mark_kelly = [{ source_id: "fresh-vs-kellynoleg", source_class: "youtube_video", politician_id: "mark_kelly", topic: "cost_living", url: "https://www.youtube.com/watch?v=7qnY4S-VCvA", source_type: "official Senate proceedings video (C-SPAN) — hearing" }];
   const a = video.addVideoSpeechSources([], fresh, { configs: { mark_kelly: cfg }, politicians: ["mark_kelly"], max: 10, perPolitician: 6, log: () => {} });
-  assert.equal(a.sources[0].source_type, "official Senate proceedings video (C-SPAN) — hearing");
+  assert.equal(a.sources.length, 0);
 });
 
 await t("link repair relabels a senator's stored C-SPAN item in place (key unchanged)", async () => {
@@ -295,10 +300,10 @@ await t("non-video items are served exactly as before (no media, same facts)", a
 // ── 4. Queue order ──────────────────────────────────────────────────────────
 console.log(" 4 · transcript queue order");
 const entry = (over) => ({ video_id: "x", queued_at: "2026-11-20T00:00:00Z", title: "", src: { politician_id: "p", source_type: "official YouTube video (own channel) — video post", source_class: "youtube_video" }, ...over });
-await t("a C-SPAN hearing is transcribed before a campaign livestream that sorts first by video id", async () => {
+await t("a committee hearing is transcribed before a campaign livestream that sorts first by video id", async () => {
   const ts = memStore();
   const campaign = { politician_id: "camp_pol", topic: "cost_living", source_type: "campaign YouTube channel (the politician's own)", source_class: "youtube", source_id: "discovered-camp", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCaaaaaaaaaaaaaaaaaaaaaa" };
-  const hearing = { politician_id: "hear_pol", topic: "cost_living", source_type: "official House proceedings video (C-SPAN) — hearing", source_class: "youtube_video", source_id: "fresh-vs-aaaaaaaaaaaa", speech_kind: "hearing", url: "https://www.youtube.com/watch?v=zzzzzzzzzzz" };
+  const hearing = { politician_id: "hear_pol", topic: "cost_living", source_type: "official House committee video (House Oversight Committee) — hearing", source_class: "youtube_video", source_id: "fresh-vs-aaaaaaaaaaaa", speech_kind: "hearing", url: "https://www.youtube.com/watch?v=zzzzzzzzzzz" };
   await vt.enqueueTranscript(ts, campaign, { videoId: "-aaaaaaaaaa", title: "LIVE: Election night livestream", published: "2026-11-26" });
   await vt.enqueueTranscript(ts, hearing, { videoId: "zzzzzzzzzzz", title: "Rep. Doe questions witnesses at Oversight hearing", published: "2026-11-01" });
   const order = [];

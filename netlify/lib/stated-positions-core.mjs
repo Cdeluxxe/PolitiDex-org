@@ -60,7 +60,7 @@
 
 import { toSpotlightEntry, reviewFor, regradeStatedPosition, collapseRestatedItems, ownEvidenceRows, lockerItemAccepted } from "./evidence-locker-core.mjs";
 import { readLockerDocs, mapLimit, LOCKER_READ_CONCURRENCY } from "./locker-read.mjs";
-import { itemOwnership } from "./page-ownership.mjs";
+import { itemOwnership, isCspanSource } from "./page-ownership.mjs";
 import { SITE_POLICY } from "./evidence-statement.mjs";
 import { LOCKED_GROUND_TRUTH_INDEX, contradictsLockedLabel, lockedLabelFor } from "./locked-ground-truth.mjs";
 
@@ -448,6 +448,7 @@ const typeOfLabel = (l) => String(l || "").replace(/^Source:\s*/i, "").trim();
  * row's evidence on each cold start would be ~10k+ blob reads for nothing.
  */
 export function rowAtRisk(row) {
+  if (isCspanSource({ sourceLabel: row?.sourceLabel, sourceUrl: row?.sourceUrl })) return true;
   if (SITE_POLICY.test(String(row?.text || ""))) return true;
   const o = itemOwnership({ politician_id: row?.politicianId, link: row?.sourceUrl, source_type: typeOfLabel(row?.sourceLabel), excerpt: row?.text });
   return !o.own;
@@ -499,6 +500,8 @@ export function cardsBody(rows, labels = {}, { hiddenKey = () => false, groundTr
   for (const r of rows || []) {
     if (!r || r.status !== "active" || r.provenance !== PROVENANCE || !isUrl(r.sourceUrl)) continue;
     if (r.stance !== "support" && r.stance !== "oppose" && r.stance !== "mixed") continue;
+    // C-SPAN is not a source: a card whose source is a C-SPAN clip is not served (no blob read needed).
+    if (isCspanSource({ sourceLabel: r.sourceLabel, sourceUrl: r.sourceUrl })) continue;
     const locked = lockedLabelFor(groundTruth, r.politicianId, r.issueKey);
     if (locked && locked.position !== r.stance) continue;
     // A promotion whose every piece of evidence has since been hidden is not served.
