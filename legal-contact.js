@@ -3,7 +3,7 @@
 // politidex.fyi mailbox. The pages also paint the address in the HTML so it
 // still works with JavaScript off; scripts/test-legal-pages.mjs fails if they
 // drift from this value.
-window.PDX_LEGAL_EMAIL = "clreber@gmail.com";
+window.PDX_LEGAL_EMAIL = "hello@politidex.fyi";
 
 (function (email) {
   function paint() {
