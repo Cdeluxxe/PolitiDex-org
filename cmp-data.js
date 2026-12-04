@@ -647,6 +647,15 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "icon": "🏛",
   "issues": []
  },
+ // Secretary of State-elect (Wyoming general election Nov 3, 2026; certified Nov 10). Takes office
+ // Jan 4, 2027. Held as an unseated row (candidate: true) so no seat lookup names him early.
+ "robert_short": {
+  "name": "Robert Short", "office": "Secretary of State-elect",
+  "state": "Wyoming",
+  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
 // National — state Attorneys General (AG wave 3, July 2026)
  "russell_coleman": {
   "name": "Russell Coleman",
@@ -66812,15 +66821,6 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // Governor · Republican
  "eric_barlow": {
   "name": "Eric Barlow", "office": "Governor-elect",
-  "state": "Wyoming",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
- },
- // Secretary of State-elect (Wyoming general election Nov 3, 2026; certified Nov 10). Takes office
- // Jan 4, 2027. Held as an unseated row (candidate: true) so no seat lookup names him early.
- "robert_short": {
-  "name": "Robert Short", "office": "Secretary of State-elect",
   "state": "Wyoming",
   "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",

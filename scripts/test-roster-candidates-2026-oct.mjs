@@ -68,8 +68,13 @@ const BANNER = "// ── Current candidates outside Utah, 2026 general election
 // suite holds every other row to this record.
 // The Mississippi, Vermont, Michigan and Tennessee pass seated seven more the
 // same way (test-ms-vt-mi-tn-deepen.mjs holds them).
+// Wyoming's Land Board pass (December 2026): Chuck Gray is the Secretary of State and won the U.S. House
+// seat, so his row names the office he holds; Eric Barlow won the governorship and is "Governor-elect".
+// Both are held to db/roster-wy-land-board-2026-12.json instead of to the October candidate rows.
+const WYLB = JSON.parse(R("db/roster-wy-land-board-2026-12.json"));
 const SEATED = new Set(["db/roster-state-legislators-me-co-mn-nv-2026-oct.json", "db/roster-state-legislators-ms-vt-mi-tn-2026-oct.json"]
-  .flatMap((f) => JSON.parse(R(f)).seatedFromCandidacy.map((r) => r.pid)));
+  .flatMap((f) => JSON.parse(R(f)).seatedFromCandidacy.map((r) => r.pid))
+  .concat(WYLB.seatedFromCandidacy.map((r) => r.pid), WYLB.electFromCandidacy.map((r) => r.pid)));
 const NEW = REC.rows.map((r) => r.pid);
 const NEWSET = new Set(NEW);
 const SRC = R("cmp-data.js");

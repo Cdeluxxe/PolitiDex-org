@@ -4330,7 +4330,9 @@ export const DECLARED_CANDIDACIES = {
     .concat(JSON.parse(_readFileSync(new URL("../db/roster-state-legislators-ms-vt-mi-tn-2026-oct.json", import.meta.url), "utf8")).seatedFromCandidacy.map((r) => r.pid))
     // …and the election-day wave's sitting members running for a different
     // office in Alabama, Arizona, Kansas, New Hampshire, Ohio and Pennsylvania.
-    .concat(JSON.parse(_readFileSync(new URL("../db/roster-cross-office-candidacies-2026-nov.json", import.meta.url), "utf8")).rows.map((r) => r.pid)),
+    .concat(JSON.parse(_readFileSync(new URL("../db/roster-cross-office-candidacies-2026-nov.json", import.meta.url), "utf8")).rows.map((r) => r.pid))
+    // …and Wyoming's Land Board pass: Chuck Gray holds Secretary of State, his House race moved here as 'won'.
+    .concat(JSON.parse(_readFileSync(new URL("../db/roster-wy-land-board-2026-12.json", import.meta.url), "utf8")).seatedFromCandidacy.map((r) => r.pid)),
   electionDay: JSON.parse(_readFileSync(new URL("../db/roster-cross-office-candidacies-2026-nov.json", import.meta.url), "utf8")).rows.map((r) => r.pid),
 };
 const CANDIDACY_KEY = /^ "([a-z0-9_]+)": \{ "office"/gm;
