@@ -44,6 +44,7 @@ import { liveFile } from "../lib/congress-sync-live.mjs";
 import { fecRecordFor } from "../lib/fec-engine-db.js";
 import { ptrRecordFor } from "../lib/ptr-db.js";
 import { ldaRecordFor } from "../lib/lda-db.js";
+import { limitPublicRead } from "../lib/rate-limit.js";
 
 const storeFor = (name: string) => getStore(name);
 const committeesNow = liveFile("db/person-committees.json", committeesFile, { storeFor });
@@ -53,6 +54,8 @@ const json = (status: number, body: unknown, cache = "public, max-age=300") =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": cache } });
 
 export default async (req: Request): Promise<Response> => {
+  const limited = await limitPublicRead(req);
+  if (limited) return limited;
   const url = new URL(req.url);
   if (url.pathname === "/api/bill-cosponsors") {
     const key = String(url.searchParams.get("bill") || "").trim();

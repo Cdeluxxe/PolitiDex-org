@@ -27,12 +27,15 @@ import congressChanges from "../../db/congress-changes.json" with { type: "json"
 import { publishDeps } from "../lib/vote-actions-db.js";
 import { recentPublishedRolls } from "../lib/vote-actions-publish.js";
 import { voteItems, positionItems, seatItems, committeeItems, cosponsorItems, statusItems, feedBody, changesPageHtml } from "../lib/coverage-pages.js";
+import { limitPublicRead } from "../lib/rate-limit.js";
 
 const LIMIT = 30;
 const names: Record<string, string> = {};
 for (const [pid, v] of Object.entries((shareIndex as any).people || {})) if ((v as any)?.n) names[pid] = (v as any).n;
 
 export default async (req: Request): Promise<Response> => {
+  const limited = await limitPublicRead(req);
+  if (limited) return limited;
   const url = new URL(req.url);
   const errors: string[] = [];
   let votes: any[] = [];

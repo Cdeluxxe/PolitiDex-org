@@ -124,6 +124,13 @@ export default async (req: Request): Promise<Response> => {
   if (req.method === "POST") return flag(req);
   if (req.method !== "GET") return new Response("Method not allowed", { status: 405 });
   try {
+    const { limitPublicRead } = await import("../lib/rate-limit.js");
+    const limited = await limitPublicRead(req);
+    if (limited) return limited;
+  } catch (e: any) {
+    console.log(`evidence-locker-items: rate limit unavailable — ${e?.message || e}`);
+  }
+  try {
     const pids = pidsFromUrl(req.url);
     const body = await listLockerEntries(getStore(LOCKER_STORE_NAME), reviewFile, { pids: pids.length ? pids : null });
     return Response.json(body, { headers: { "cache-control": "public, max-age=300" } });

@@ -10,11 +10,14 @@
 import type { Config } from "@netlify/functions";
 import { publishDeps } from "../lib/vote-actions-db.js";
 import { publishedForBill } from "../lib/vote-actions-publish.js";
+import { limitPublicRead } from "../lib/rate-limit.js";
 
 const json = (status: number, body: unknown, cache = "no-store") =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": cache } });
 
 export default async (req: Request): Promise<Response> => {
+  const limited = await limitPublicRead(req);
+  if (limited) return limited;
   const key = String(new URL(req.url).searchParams.get("key") || "").trim();
   if (!/^us-[0-9]{1,3}-[a-z]{1,8}-[0-9]{1,6}(?:-[0-9]{1,4})?$/.test(key)) return json(400, { error: "bill key required" });
   try {
