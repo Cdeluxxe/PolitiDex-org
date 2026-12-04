@@ -1424,6 +1424,91 @@
     return (s && s.length <= IDENT_SUMMARY_MAX) ? s : '';
   }
 
+  // Official CRS summaries for People's Mandate bills, when the archive's own
+  // summary field is empty. This is not a rewrite of the title: it is the CRS
+  // text already published on Congress.gov, HTML stripped, trimmed only for
+  // display (a short blurb, with "Read more" for the rest). A bill with no CRS
+  // summary keeps the locked gap line.
+  var _crsFile = null;
+  var _crsLoading = null;
+  function crsBag() {
+    if (_crsFile && _crsFile.bills) return _crsFile.bills;
+    var w = G('PDX_CRS_SUMMARIES');
+    if (w && w.bills) return w.bills;
+    if (w && typeof w === 'object') return w;
+    return null;
+  }
+  function crsKeyOf(m) {
+    var sit = '';
+    if (m) {
+      if (m.congress != null && String(m.congress).trim() !== '') sit = String(m.congress).trim();
+      else if (m.sitting != null) sit = String(m.sitting).trim();
+    }
+    var num = String((m && m.number) || '').replace(/\s+/g, ' ').trim();
+    if (!/^\d{2,3}$/.test(sit) || !num) return '';
+    return sit + '|' + num;
+  }
+  function crsRecord(m) {
+    var bag = crsBag();
+    var k = crsKeyOf(m);
+    return (bag && k && bag[k]) || null;
+  }
+  function crsDay(iso) {
+    var x = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+    if (!x) return '';
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return months[+x[2] - 1] + ' ' + (+x[3]) + ', ' + x[1];
+  }
+  function crsSourceLabel(rec) {
+    var bits = ['CRS summary'];
+    if (rec && rec.actionDesc) bits.push(String(rec.actionDesc));
+    var d = rec ? crsDay(rec.actionDate) : '';
+    if (d) bits.push(d);
+    return bits.join(' \u00b7 ');
+  }
+  function crsCite(rec) {
+    var label = crsSourceLabel(rec);
+    var href = rec && rec.url;
+    return href
+      ? '<a class="bd-ident-text" href="' + escAttr(href) + '" target="_blank" rel="noopener">' + esc(label) + ' \u2197</a>'
+      : esc(label);
+  }
+  function crsBodyHtml(rec) {
+    var blurb = String((rec && rec.blurb) || '').trim();
+    if (!blurb) return '';
+    var more = String((rec && rec.more) || '').trim();
+    return '<span class="bd-ident-sum">' + esc(blurb) + '</span>' +
+      (more ? '<details class="bd-crs-more"><summary>Read more</summary><p class="bd-crs-more-body">' + esc(more) + '</p></details>' : '') +
+      '<span class="bd-ident-cite">Read from ' + crsCite(rec) + '</span>';
+  }
+  function crsIdentRow(rec) {
+    return '<div class="bd-ident-fact bd-ident-sumfact" data-bd-crs-row><dt class="bd-ident-k">Summary</dt>' +
+      '<dd class="bd-ident-v">' + crsBodyHtml(rec) + '</dd></div>';
+  }
+  function loadCrs() {
+    if (crsBag()) return Promise.resolve(crsBag());
+    if (_crsLoading) return _crsLoading;
+    if (typeof fetch !== 'function') return Promise.resolve(null);
+    _crsLoading = fetch('/crs-bill-summaries.json').then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (j) {
+      if (j && j.bills) _crsFile = j;
+      _crsLoading = null;
+      return crsBag();
+    }).catch(function () { _crsLoading = null; return null; });
+    return _crsLoading;
+  }
+  function fillCrsSlots() {
+    var rec = crsRecord(_current);
+    if (!rec || !rec.blurb) return;
+    var root = document.getElementById('pdx-bd-overlay') || document;
+    if (!root.querySelector) return;
+    var slot = root.querySelector('[data-bd-crs-slot]');
+    if (slot) slot.outerHTML = crsIdentRow(rec);
+    var lite = root.querySelector('[data-bd-crs-lite-slot]');
+    if (lite) lite.outerHTML = '<div class="bd-summary" data-bd-crs-row>' + crsBodyHtml(rec) + '</div>';
+  }
+
   // ── IDENTITY SITS WITH THE TITLE ────────────────────────────────────────────
   // Which act is this? Number, official title, chamber and sitting, the dates we
   // hold, and the document the mapping was read from. Those five facts answer one
@@ -1506,7 +1591,12 @@
           : '') +
         '</dd></div>';
     } else if (!descriptionOf(m)) {
-      out += '<div class="bd-ident-fact"><dt class="bd-ident-k">Summary</dt>' +
+      // Prefer the official CRS blurb when the archive field is empty. This is
+      // still not generated from the title. A bill CRS has not written up keeps
+      // the gap line (and may be filled in once /crs-bill-summaries.json loads).
+      var crs = crsRecord(m);
+      if (crs && crs.blurb) out += crsIdentRow(crs);
+      else out += '<div class="bd-ident-fact" data-bd-crs-slot><dt class="bd-ident-k">Summary</dt>' +
         '<dd class="bd-ident-v"><span class="bd-ident-gap">No plain-language summary on file yet</span></dd></div>';
     }
     return '<dl class="bd-ident">' + out + '</dl>';
@@ -2044,10 +2134,9 @@
           // One rule for what counts as a description, on both paths: a field that
           // is only the measure's name again is read as none here too.
           ? '<p class="bd-summary">' + esc(descriptionOf(card)) + '</p>'
-          // Same gap, same wording, printed against the same link — the fallback is
-          // not a lesser ledger, and a reader who lands here should be told the
-          // description is missing rather than left to read the title as one.
-          : '<p class="bd-summary bd-summary-gap">No plain-language summary on file yet</p>') +
+          : ((crsRecord(card) && crsRecord(card).blurb)
+            ? '<div class="bd-summary" data-bd-crs-row>' + crsBodyHtml(crsRecord(card)) + '</div>'
+            : '<p class="bd-summary bd-summary-gap" data-bd-crs-lite-slot>No plain-language summary on file yet</p>')) +
         src +
       '</div>' +
       OFFICIAL_SEAM +
@@ -2069,6 +2158,7 @@
     if (!card) return false;
     _current = liteCurrent(card);
     show(liteBodyHtml(card));
+    loadCrs().then(fillCrsSlots);
     syncPath();
     return true;
   }
@@ -2079,6 +2169,7 @@
   function open(ref, sitting, opts) {
     _nav = opts || null;
     loadOfficial(); // on its way while the measure loads
+    loadCrs().then(fillCrsSlots);
     var bills = G('PDXBills');
     var inlineCard = (bills && bills.listSync) ? findByNumber(bills.listSync().items, ref) : null;
     if (!bills || typeof bills.get !== 'function') { // no client module → best-effort
@@ -2091,7 +2182,7 @@
       var card = inlineCard || findByNumber((bills.listSync ? bills.listSync().items : []), ref);
       if (id == null) { if (!showLite(card) && !openDocument(ref, sitting)) renderError(card); return; }
       bills.get(id).then(function (data) {
-        if (data && data.measure) { show(bodyHtml(data)); syncPath(); }
+        if (data && data.measure) { show(bodyHtml(data)); fillCrsSlots(); syncPath(); }
         else if (!showLite(card)) renderError(null);
       }).catch(function () { if (!showLite(card)) renderError(card); });
     }).catch(function () { if (!showLite(inlineCard)) renderError(inlineCard); });
@@ -2225,6 +2316,10 @@
       '.bd-ident-gap{color:#9fb4d4;font-style:italic;}' +
       '.bd-ident-sum{display:block;font:500 .84rem/1.5 "Barlow",sans-serif;color:#dce6f7;white-space:pre-line;}' +
       '.bd-ident-cite{display:block;margin-top:.2rem;font:600 .66rem/1.4 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#8aa0c4;}' +
+      '.bd-crs-more{margin-top:.2rem;}' +
+      '.bd-crs-more>summary{cursor:pointer;display:inline-flex;align-items:center;min-height:32px;padding:.1rem 0;font:700 .66rem/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7fb4ff;}' +
+      '.bd-crs-more>summary:focus-visible{outline:2px solid #9fdbff;outline-offset:2px;}' +
+      '.bd-crs-more-body{margin:.2rem 0 0;font:500 .84rem/1.5 "Barlow",sans-serif;color:#dce6f7;}' +
       // The executive-act explainer. Reads as a process note, not an error state:
       // the lead sentence in full ink, the two qualifiers quieter beneath it.
       '.bd-execact-say{font:600 .95rem/1.6 "Barlow",sans-serif;color:#e6edf8;margin:0 0 .5rem;}' +
@@ -2505,7 +2600,7 @@
   // — measureIdent.session, else the congress) and this owns the card one, because
   // the two shapes spell the same fact differently and a caller guessing which is
   // which is how a door ends up addressing the wrong session.
-  window.PDXBillDetail = { open: open, close: close, sittingOf: sittingKeyOfCard };
+  window.PDXBillDetail = { open: open, close: close, sittingOf: sittingKeyOfCard, crsRecord: crsRecord, crsBodyHtml: crsBodyHtml, loadCrs: loadCrs };
 
   // ── Deep-link routing ───────────────────────────────────────────────────────
   // The bill's address is /b/<sitting>/<number>. On that document the path does

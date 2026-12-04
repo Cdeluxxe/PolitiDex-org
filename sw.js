@@ -12898,6 +12898,17 @@
 //   promotion are unchanged. If another branch lands first, take the next
 //   free number.
 //   MIGRATION COST: none.
+// v645 - CRS SUMMARIES ON MANDATE BILLS. The precached /mandate-lane.js and
+//   /mandate-lane.css, and the precached /bill.html, gain an official
+//   Congressional Research Service blurb under a People's Mandate bill's title
+//   (with "Read more" for the rest of the CRS text). The wording is CRS's, HTML
+//   stripped, not rewritten; a bill with no CRS summary keeps its title only.
+//   Data is db/crs-bill-summaries.json / /crs-bill-summaries.json (not
+//   precached), folded into mandate-bills.json and db/bill-docs.json. The
+//   bill-detail panel (runtime) uses the same file when the archive summary is
+//   empty. Display only: no score, mapping, locker or promotion change.
+//   If another branch lands first, take the next free number.
+//   MIGRATION COST: none.
 // v646 - SEARCH ACRONYMS, AND A SMALL WHAT'S CHANGED NOTICE. The precached
 //   '/' (index.html) and /all-seeing-eye.js: a live bills list no longer
 //   erases a bill page's acronym (so "baaja" finds S. 5653), the search
@@ -12905,8 +12916,8 @@
 //   only a compact "N new updates" notice — never when the reader is caught
 //   up, and never stacked over the start menu. Tapping the notice opens the
 //   existing full digest. v644 is evidence-type labels (now on main); v645 is
-//   CRS summaries on mandate bills; if another branch lands first, take the
-//   next free number.
+//   CRS summaries on mandate bills (now on main); if another branch lands
+//   first, take the next free number.
 //   MIGRATION COST: none.
 const CACHE_VERSION = 'v646';
 const SHELL_PREFIX = 'politidex-shell-';

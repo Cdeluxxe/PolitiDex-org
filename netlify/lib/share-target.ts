@@ -108,6 +108,8 @@ type BillDocRec = {
   tx?: { v?: string; d?: string };
   // An omnibus bill broken into its divisions (or titles): each with the issues its own headings name.
   dv?: { d?: string; h?: string; m?: { i?: string; k?: string }[] }[];
+  // Official CRS summary when one is on file (gen-bill-docs.mjs, mandate bills).
+  crs?: { b: string; x?: string; d?: string; a?: string };
   // A bill file published from its ground-truth ledger (db/bill-standard/).
   ld?: LedgerRec;
 };
@@ -173,6 +175,10 @@ export type BillDoc = {
     // record to open. False on a file published from its ledger alone.
     inRecord: boolean;
   } | null;
+  // Official CRS summary, when db/crs-bill-summaries.json holds one for this
+  // bill. The blurb is the official wording, HTML stripped, not rewritten.
+  // Null when we have none — the page then keeps printing the title only.
+  crs: { blurb: string; more?: string; label: string; url: string } | null;
   // "WHAT THIS BILL DOES" — only on a GENERATED page (Blobs "bill-provisions",
   // netlify/lib/bill-provisions-core.ts): the bill's main provisions in plain
   // language, each beside the exact source wording it was rewritten from, and
@@ -182,6 +188,21 @@ export type BillDoc = {
 };
 
 const PID_RE = /^[a-z0-9_]{1,80}$/;
+
+const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function crsOf(r: BillDocRec): BillDoc["crs"] {
+  const b = r.crs && typeof r.crs.b === "string" ? r.crs.b.trim() : "";
+  if (!b) return null;
+  const bits = ["CRS summary"];
+  if (r.crs && r.crs.d) bits.push(String(r.crs.d));
+  const iso = r.crs && r.crs.a ? String(r.crs.a) : "";
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (m) bits.push(`${MONTHS_SHORT[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}`);
+  const more = r.crs && typeof r.crs.x === "string" && r.crs.x.trim() ? r.crs.x.trim() : "";
+  const url = typeof r.rs === "string" && /^https:\/\/www\.congress\.gov\//.test(r.rs) ? r.rs : "";
+  return { blurb: b, ...(more ? { more } : {}), label: bits.join(" · "), url };
+}
+
 function textOf(r: BillDocRec): BillDoc["text"] {
   const rs = typeof r.rs === "string" && /^https:\/\/www\.congress\.gov\/bill\/\d+th-congress\/[a-z-]+\/\d+$/.test(r.rs) ? r.rs : "";
   const v = r.tx && typeof r.tx.v === "string" ? r.tx.v.trim() : "";
@@ -258,6 +279,7 @@ function billDocOf(r: BillDocRec): BillDoc {
     text: textOf(r),
     packed: packedOf(r),
     ledger: ledgerOf(r.ld),
+    crs: crsOf(r),
     provisions: null,
     held: "doc",
   };
@@ -1173,6 +1195,7 @@ export async function resolveTarget(
         history: [],
         recordUrl: "",
         ledger: null,
+        crs: null,
         provisions: null,
         held: "live",
       };
