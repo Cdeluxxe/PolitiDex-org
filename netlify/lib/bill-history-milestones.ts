@@ -5,7 +5,9 @@
 // DISPLAY ONLY. This reads the stage label and action text the official record
 // already carries and decides what is shown up front; it never adds, drops,
 // re-words or re-orders a row (every action still prints, in the record's
-// order, in the page, and the full timeline is one tap away).
+// order, in the page, and the full timeline is one tap away). The compact
+// default shows the three most recent milestones; earlier milestones and the
+// in-between actions sit behind "Show full timeline".
 //
 // A MILESTONE is a step a reader would put in a one-line summary of the bill's
 // life: introduced, referred to / reported from / stopped in committee, passed a
@@ -58,4 +60,15 @@ export function groupHistory(rows: HistoryRow[]): MilestoneGroup[] {
     else groups[groups.length - 1].rest.push(row);
   });
   return groups;
+}
+
+// How many milestone heads the bill file shows before "Show full timeline".
+// A bill with this many or fewer shows all of them.
+export const DEFAULT_VISIBLE_MILESTONES = 3;
+
+// Index of the first group whose head stays visible in the compact default
+// (the last `keep` groups, in record order). Earlier groups go behind the
+// full-timeline control, along with every in-between fold.
+export function compactVisibleFrom(groupCount: number, keep = DEFAULT_VISIBLE_MILESTONES): number {
+  return Math.max(0, groupCount - keep);
 }

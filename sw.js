@@ -12944,7 +12944,16 @@
 //   S. 5653. Display only: no score, mapping, locker or promotion change. If
 //   another branch lands first, take the next free number.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v648';
+// v649 - BILL HISTORY SHOWS THREE MILESTONES. The precached /bill.html (and the
+//   edge-written seam it carries) tightens the "History · from the official
+//   record" list: the compact default now shows the three most recent
+//   milestones, in the record's order. Earlier milestones and the in-between
+//   actions sit behind "Show full timeline". Display only: every action still
+//   prints in the record's order and its own words when the timeline is open;
+//   no score, mapping, locker or promotion change. v648 is issue-page fixes
+//   (now on main); if another branch lands first, take the next free number.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v649';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
