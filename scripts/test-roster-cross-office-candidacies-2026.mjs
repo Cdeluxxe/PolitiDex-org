@@ -65,6 +65,8 @@ const LEG_CROSS = new Set(JSON.parse(R("db/roster-candidates-legislative-ne-sd-i
   // …and the Mississippi, Vermont, Michigan and Tennessee pass's (test-ms-vt-mi-tn-deepen.mjs).
   .concat(JSON.parse(R("db/roster-candidates-legislative-mi-tn-vt-2026-oct.json")).crossSeat.map((r) => r.pid))
   .concat(JSON.parse(R("db/roster-state-legislators-ms-vt-mi-tn-2026-oct.json")).seatedFromCandidacy.map((r) => r.pid))
+  // …and Wyoming's Land Board pass (db/roster-wy-land-board-2026-12.json): Gray holds Secretary of State.
+  .concat(JSON.parse(R("db/roster-wy-land-board-2026-12.json")).seatedFromCandidacy.map((r) => r.pid))
   // …and the election-day wave's six states (test-roster-cross-office-candidacies-2026-nov.mjs).
   .concat(JSON.parse(R("db/roster-cross-office-candidacies-2026-nov.json")).rows.map((r) => r.pid)));
 const RO = W0.CMP_DATA;
