@@ -85,32 +85,48 @@ ok(!M.isMilestoneRoll({ question: "On Passage of the Bill", procedural: true }),
 // ── topic lines ────────────────────────────────────────────────────────────
 const out = mkdtempSync(join(tmpdir(), "btl-"));
 execFileSync(join(ROOT, "node_modules/.bin/esbuild"), [join(ROOT, "netlify/lib/bill-topic-line.ts"), "--bundle", "--platform=node", "--format=esm", `--outfile=${out}/t.mjs`, "--log-level=error"]);
-const { topicLine } = await import(`${out}/t.mjs`);
-const a = BD.indexOf("  var TOPIC_LINE_MAX"), b = BD.indexOf("  function topicLineFor");
-const jctx = vm.createContext({}); vm.runInContext(BD.slice(a, b) + "\nthis.topicLine = topicLine;", jctx);
-const jsLine = jctx.topicLine;
-eq(topicLine("Chip: \"Prepare for wildfires.\" Sec. 1601 (substitute only) makes prescribed fire an exceptional event. It is one section."), "Sec. 1601 (substitute only) makes prescribed fire an exceptional event.", "skips the Chip label, keeps the operative sentence whole across 'Sec.'");
-eq(topicLine("Scope files endangered-species measures here. Operative changes cut against protection: shorter ESA consultation (1302) and new authority to grant offshore rights-of-way (2251). Read as yea_opposes."), "Operative changes cut against protection: shorter ESA consultation (1302) and new authority to grant offshore rights-of-way (2251).", "Protect Public Lands: what the bill does");
-eq(topicLine("Scope: only a definition. Split row: the other row. Contested: see claim x."), "", "no usable sentence → no line");
-eq(topicLine(""), "", "empty → no line");
-ok(topicLine("Sec. 2215 " + "lets a claimant locate mill sites ".repeat(10)).endsWith("…"), "a long sentence is cut on a word with an ellipsis");
-ok(topicLine("Sec. 2215 " + "lets a claimant locate mill sites ".repeat(10)).length <= 151, "the line is one short line");
-let n = 0, differ = 0, banned = 0;
+const { topicLineFrom, topicLine, tidyLine, isJudging } = await import(`${out}/t.mjs`);
+const a = BD.indexOf("  // <topic-line>"), b = BD.indexOf("  // </topic-line>");
+ok(a > 0 && b > a, "bill-detail.js carries the topic-line block");
+const jctx = vm.createContext({});
+vm.runInContext(BD.slice(a, b) + "\nthis.topicLineFrom = topicLineFrom;", jctx);
+const jsFrom = jctx.topicLineFrom;
+const PLAIN_LANDS = "Shortens Endangered Species Act section 7 consultations from 90 to 60 days, and the outer limit from 150 to 100 days.";
+eq(topicLineFrom([PLAIN_LANDS], "Operative changes cut against protection: shorter ESA consultation (1302)."), PLAIN_LANDS, "S. 5653 Protect Public Lands uses the ledger's plain, not the judging rationale");
+eq(jsFrom([PLAIN_LANDS], "Operative changes cut against protection: shorter ESA consultation (1302)."), PLAIN_LANDS, "the panel agrees on Protect Public Lands");
+eq(topicLineFrom([], "Operative changes cut against protection: shorter ESA consultation (1302)."), "", "a judging rationale is not a fallback");
+eq(topicLineFrom([], "Sec. 2107 keeps data-center grid costs off other customers' rates."), "Sec. 2107 keeps data-center grid costs off other customers' rates.", "a non-judging rationale is a fallback when no plain is on file");
+eq(topicLineFrom(["Shortens ESA consultations (1302) and grants rights-of-way (2251)."]), "Shortens ESA consultations and grants rights-of-way.", "bracketed section numbers are stripped");
+eq(topicLineFrom(["Chip: ignored.", "Requires Interior to act on State wildlife action plans within 180 days."]), "Requires Interior to act on State wildlife action plans within 180 days.", "an unusable first plain falls through to the next");
+eq(topicLineFrom(["", ""]), "", "no usable plain and no rationale → no line");
+ok(topicLineFrom(["Sec. 2215 " + "lets a claimant locate mill sites ".repeat(10)]).endsWith("…"), "a long sentence is cut on a word with an ellipsis");
+ok(topicLineFrom(["Sec. 2215 " + "lets a claimant locate mill sites ".repeat(10)]).length <= 151, "the line is one short line");
+ok(isJudging("Operative changes cut against protection."), "isJudging catches 'cut against'");
+ok(!isJudging(PLAIN_LANDS), "the Protect Public Lands plain does not judge");
+
+let n = 0, differ = 0, banned = 0, judgingFallback = 0;
 const dir = join(ROOT, "db/bill-standard");
 for (const f of readdirSync(dir).filter((x) => x.endsWith(".json"))) {
   let j; try { j = JSON.parse(readFileSync(join(dir, f), "utf8")); } catch { continue; }
-  const rows = j.issues || [];
-  for (const r of Array.isArray(rows) ? rows : []) {
-    const raw = r && (r.rationale || r.w); if (!raw) continue;
+  const by = {};
+  for (const p of j.provisions || []) {
+    const plain = String((p && p.plain) || "").trim();
+    if (!plain) continue;
+    for (const k of p.issueKeys || []) (by[k] = by[k] || []).push(plain);
+  }
+  for (const r of j.issues || []) {
+    if (!r || !r.issueKey) continue;
     n++;
-    const t = topicLine(raw);
-    if (t !== jsLine(raw)) differ++;
+    const t = topicLineFrom(by[r.issueKey] || [], r.rationale);
+    if (t !== jsFrom(by[r.issueKey] || [], r.rationale)) differ++;
     if (/utah-first|\bequity\b/i.test(t)) banned++;
+    if (!((by[r.issueKey] || []).some((p) => p)) && t && isJudging(r.rationale)) judgingFallback++;
   }
 }
-console.log(`   ${n} ledger rationales compared`);
-eq(differ, 0, "the TS and JS topic-line rules agree on every ledger rationale");
+console.log(`   ${n} ledger issue rows compared`);
+eq(differ, 0, "the TS and JS topic-line rules agree on every ledger provision and rationale");
 eq(banned, 0, "no banned wording in any topic line");
+eq(judgingFallback, 0, "no judging rationale leaked through as a fallback");
 
 // ── display only ───────────────────────────────────────────────────────────
 for (const f of ["netlify/lib/bill-topic-line.ts"]) ok(!/score|promot|locker|weight\(/i.test(R(f).replace(/\/\/.*$/gm, "").replace(/\bSKIP_ANY\b[^;]*;/g, "")), `${f} has no scoring/locker/promotion code`);

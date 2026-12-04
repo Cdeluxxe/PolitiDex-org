@@ -45,7 +45,7 @@ import {
 } from "../lib/share-target.ts";
 import { installBillPagesReader } from "../lib/bill-pages-reader.ts";
 import { compactVisibleFrom, groupHistory } from "../lib/bill-history-milestones.ts";
-import { topicLine } from "../lib/bill-topic-line.ts";
+import { topicLineFrom } from "../lib/bill-topic-line.ts";
 
 // /b/ addresses the snapshot does not hold are also looked up among the bill
 // pages the scheduled bill job generates (Blobs "bill-pages").
@@ -772,18 +772,15 @@ function billProvisionsBlock(d: BillDoc): string {
 }
 
 // ONE PLAIN LINE UNDER A TOPIC: what this bill does on it, taken word for word
-// from the mapped-provision row's own rationale (bill-topic-line.ts). A topic with
-// two mapped rows (a split row) gets one line per row, each led by the way a yea
-// cuts on that row. A topic with no usable sentence gets nothing. Display only.
+// from the ledger's provisions[].plain (bill-topic-line.ts). The rationale is a
+// fallback only, and only when it does not judge. One line per topic, even when
+// the mapping is split. A topic with no usable sentence gets nothing. Display only.
 function billTopicLines(d: BillDoc, key: string): string {
   if (!d.ledger || !key) return "";
-  const rows = d.ledger.rows.filter((r) => r.key === key);
-  const lines = rows.map((r) => ({ t: topicLine(r.rationale), dir: r.direction })).filter((x) => x.t);
-  if (!lines.length) return "";
-  const lead = (dir: string) => (dir === "yea_opposes" ? "A yea cuts against it: " : "A yea advances it: ");
-  return lines.map((x) =>
-    `<span class="pdx-bill-iss-s" data-pdx-bill-topic-line>${lines.length > 1 ? `<b>${text(lead(x.dir))}</b>` : ""}${text(x.t)}</span>`
-  ).join("");
+  const plains = d.ledger.plains[key] || [];
+  const rationale = (d.ledger.rows.find((r) => r.key === key && r.rationale) || { rationale: "" }).rationale;
+  const t = topicLineFrom(plains, rationale);
+  return t ? `<span class="pdx-bill-iss-s" data-pdx-bill-topic-line>${text(t)}</span>` : "";
 }
 
 function billDocBlock(d: BillDoc, forPath: string): string {

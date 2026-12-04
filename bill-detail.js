@@ -755,7 +755,7 @@
         ? fetch(OFFICIAL_SRC, { headers: { accept: 'application/json' } })
             .then(function (r) { return r.ok ? r.json() : null; })
         : Promise.resolve(null))
-        .then(function (d) { _officialDocs = (d && d.docs) || {}; _officialEffects = (d && d.effects) || {}; _officialSame = (d && d.same) || null; fillEffects(); return _officialDocs; })
+        .then(function (d) { _officialDocs = (d && d.docs) || {}; _officialEffects = (d && d.effects) || {}; _officialSame = (d && d.same) || null; _officialPlains = (d && d.plains) || {}; fillEffects(); fillTopicLines(); return _officialDocs; })
         .catch(function () { _official = null; return null; });
     }
     return _official;
@@ -899,6 +899,7 @@
     var put = function (docs) {
       if (_current !== cur || !docs) return;
       fillEffects();
+      fillTopicLines();
       if (typeof document.querySelector !== 'function') return;
       var seam = document.querySelector('#pdx-bd-scroll [data-bd-official-seam]');
       if (!seam || seam.childNodes.length) return;
@@ -1808,16 +1809,16 @@
   }
 
   // ── ONE PLAIN LINE UNDER EACH TOPIC ─────────────────────────────────────────
-  // Under each topic in the "N topics mapped" list: what this bill does on it, as one
-  // line. It is the first sentence of the mapped row's own rationale (already cleaned
-  // by scopeSentence) that says what the BILL does — word for word, cut on a word
-  // boundary with an ellipsis when long. Sentences about the topic's definition or
-  // the curators' filing system ("Scope: …", "Chip: …", "Split row: …") are passed
-  // over. When the row has none, the provision the measure lists for that topic (its
-  // description, else its title) stands in; with neither, the topic has NO line.
-  // Nothing is composed, scored, mapped or ranked. netlify/lib/bill-topic-line.ts
-  // runs the same rules for the /b/ page; scripts/test-bill-history-rolls.mjs runs
-  // both over every ledger rationale and fails on any difference.
+  // Under each topic in the "N topics mapped" list: what this bill does on it, as
+  // one line. Taken word for word from the ledger's provisions[].plain (shipped
+  // on bill-official.json as `plains`, keyed by issue), in the ledger's order.
+  // The mapped row's rationale is a fallback only, and only when it does not
+  // judge ("cut against", "undermine", "helps", "hurts"). A topic with no usable
+  // sentence gets NO line. Nothing is composed, scored, mapped or ranked.
+  // netlify/lib/bill-topic-line.ts runs the same rules for the /b/ page;
+  // scripts/test-bill-history-rolls.mjs runs both over every ledger provision
+  // and rationale and fails on any difference.
+  // <topic-line>
   var TOPIC_LINE_MAX = 150;
   var TL_ABBREV_TAIL = /(?:^|[\s(\[])(?:[A-Za-z]|Sec|Secs|No|Nos|Art|Res|Amdt|Amdts|Div|Doc|Ch|Pt|Cl|Stat|Pub|Cong|Rep|Reps|Sen|Sens|Fed|Reg|Regs|Cir|Ed|Dept|Govt|Comm|Subpt|vol|pp|al|etc|approx|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|Mr|Mrs|Ms|Dr|St)$/;
   function topicSentences(txt) {
@@ -1827,8 +1828,8 @@
       var c = txt.charAt(i);
       if (c !== '.' && c !== '!' && c !== '?') continue;
       var j = i;
-      while (j + 1 < txt.length && '"\')]\u201d\u2019'.indexOf(txt.charAt(j + 1)) !== -1) j++;
-      if (!/^\s+[A-Z(\u201c"`]/.test(txt.slice(j + 1))) continue;
+      while (j + 1 < txt.length && '"\')]”’'.indexOf(txt.charAt(j + 1)) !== -1) j++;
+      if (!/^\s+[A-Z(“"`]/.test(txt.slice(j + 1))) continue;
       if (c === '.' && TL_ABBREV_TAIL.test(txt.slice(start, i))) continue;
       out.push(txt.slice(start, j + 1));
       start = j + 1;
@@ -1839,22 +1840,67 @@
   var TOPIC_SKIP_START = /^\s*(?:chip|scope|precedent|split row|contested|read as|note|secondary|primary|internal|advanced\s*=|supporters|the key'?s)\b/i;
   var TOPIC_SKIP_ANY = /\bsee claims?\b|\byea_\w+|\b[a-z]{3,}_[a-z][a-z_]*\b|\b(?:this|the|that) (?:row|key|chip|axis)\b|\brows? (?:above|below)\b|\bscope\b|\bweight/i;
   var TOPIC_XREF = /\s*\((?:see|cf\.?)\s[^)]*\)/gi;
-  function topicLine(raw) {
+  var TOPIC_SECTION_PAREN = /\s*\(\s*(?:secs?\.?\s*)?\d{2,5}(?:\s*[-–—]\s*\d{2,5})?(?:\s*(?:,|;|\/|and|or|&)\s*(?:secs?\.?\s*)?\d{2,5}(?:\s*[-–—]\s*\d{2,5})?)*(?:,?\s*(?:and\s+)?(?:secs?\.?\s*)?\d{2,5})*(?:,?\s*(?:in the substitute|substitute only))?\.?\s*\)/gi;
+  var TOPIC_JUDGING = /\b(?:cut against|cuts against|cutting against|undermine[sd]?|undermining|helps|helping|hurts?|hurting|harms?|harming|weakens?|weakening|threatens?|threatening|rolls back|runs against|runs with)\b/i;
+  function tidyTopicLine(raw, max) {
+    max = max == null ? TOPIC_LINE_MAX : max;
+    var t = String(raw == null ? '' : raw).replace(/\s+/g, ' ').replace(TOPIC_XREF, '').replace(TOPIC_SECTION_PAREN, '').replace(/\s+/g, ' ').replace(/\s+([.,;:])/g, '$1').trim();
+    if (!t) return '';
+    if (t.length <= max) return t;
+    var cut = t.slice(0, max).replace(/\s+\S*$/, '').replace(/[\s,;:(\-–—]+$/, '');
+    return cut ? cut + '…' : '';
+  }
+  function usableTopicSentence(raw, allowJudging) {
     var t = String(raw == null ? '' : raw).replace(/\s+/g, ' ').replace(TOPIC_XREF, '').trim();
     if (!t) return '';
-    var sentence = topicSentences(t).filter(function (x) { return !TOPIC_SKIP_START.test(x) && !TOPIC_SKIP_ANY.test(x); })[0];
+    var sentence = topicSentences(t).filter(function (x) {
+      return !TOPIC_SKIP_START.test(x) && !TOPIC_SKIP_ANY.test(x) && (allowJudging || !TOPIC_JUDGING.test(x));
+    })[0];
     if (!sentence) return '';
-    if (sentence.length <= TOPIC_LINE_MAX) return sentence;
-    var cut = sentence.slice(0, TOPIC_LINE_MAX).replace(/\s+\S*$/, '').replace(/[\s,;:(\-\u2013\u2014]+$/, '');
-    return cut ? cut + '\u2026' : '';
+    return tidyTopicLine(sentence);
+  }
+  function topicLine(raw) {
+    return usableTopicSentence(raw, true) || tidyTopicLine(raw);
+  }
+  function topicLineFrom(plains, rationale, max) {
+    var list = Array.isArray(plains) ? plains : (plains == null || plains === '' ? [] : [plains]);
+    for (var i = 0; i < list.length; i++) {
+      var line = usableTopicSentence(list[i], true);
+      if (line) return line;
+    }
+    return usableTopicSentence(rationale, false);
+  }
+  // </topic-line>
+  var _officialPlains = null;
+  function topicPlainsFor(issueKey) {
+    var map = _officialPlains && _officialPlains[billKeyOf(_current)];
+    return (map && map[issueKey]) || [];
   }
   function topicLineFor(it, provisions) {
-    var l = topicLine(scopeSentence(it));
-    if (l) return l;
-    var ps = (provisions || []).filter(function (p) { return p && p.issueKey === it.issueKey; });
-    for (var i = 0; i < ps.length; i++) { l = topicLine(ps[i].description); if (l) return l; }
-    for (var k = 0; k < ps.length; k++) { var lab = String(ps[k].label || '').replace(/\s+/g, ' ').trim(); if (lab) return lab.length > TOPIC_LINE_MAX ? lab.slice(0, TOPIC_LINE_MAX).replace(/\s+\S*$/, '') + '\u2026' : lab; }
-    return '';
+    var plains = topicPlainsFor(it.issueKey).slice();
+    if (!plains.length && provisions && provisions.length) {
+      provisions.forEach(function (p) {
+        if (p && p.issueKey === it.issueKey && p.plain) plains.push(p.plain);
+      });
+    }
+    return topicLineFrom(plains, scopeSentence(it));
+  }
+  function fillTopicLines() {
+    if (typeof document === 'undefined' || typeof document.querySelectorAll !== 'function') return;
+    if (!billKeyOf(_current) || !_officialPlains) return;
+    var slots = document.querySelectorAll('#pdx-bd-scroll [data-bd-topic-for]');
+    var any = false;
+    for (var i = 0; i < slots.length; i++) {
+      var key = slots[i].getAttribute('data-bd-topic-for');
+      var l = topicLineFrom(topicPlainsFor(key), '');
+      var wrap = slots[i].closest ? slots[i].closest('.bd-lh-topic') : slots[i].parentNode;
+      if (l) {
+        slots[i].textContent = l; any = true;
+        if (wrap && wrap.setAttribute) wrap.setAttribute('data-has-line', '');
+      }
+    }
+    var chips = document.querySelector('#pdx-bd-scroll .bd-lh-chips');
+    if (chips) { if (any) chips.setAttribute('data-bd-sum', ''); else chips.removeAttribute('data-bd-sum'); }
   }
 
   function letterheadTopics(issues, provisions) {
@@ -1882,9 +1928,9 @@
         '</button>' + scopeControlHtml(it.issueKey) +
       '</span>';
       var line = topicLineFor(it, provisions);
-      if (!line) return chip;
-      anyLine = true;
-      return '<div class="bd-lh-topic">' + chip + '<p class="bd-lh-sum" data-bd-topic-line>' + esc(line) + '</p></div>';
+      if (line) anyLine = true;
+      return '<div class="bd-lh-topic"' + (line ? ' data-has-line' : '') + '>' + chip +
+        '<p class="bd-lh-sum" data-bd-topic-line data-bd-topic-for="' + escAttr(it.issueKey) + '">' + (line ? esc(line) : '') + '</p></div>';
     }).join('');
     // Counted on the SCRUBBED sentence, not the raw field. A rationale that is
     // nothing but curator notes leaves the row below with nothing to print, and a
@@ -2598,8 +2644,10 @@
       '.bd-lh-chipw{display:inline-flex;align-items:center;gap:.18rem;}' +
       // One plain line under a topic: the chips stack, each with what the bill does on it.
       '.bd-lh-chips[data-bd-sum]{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:.55rem;}' +
-      '.bd-lh-topic{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;}' +
+      '.bd-lh-topic{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.2rem;}' +
+      '.bd-lh-topic[data-has-line],.bd-lh-chips[data-bd-sum] .bd-lh-topic:has(.bd-lh-sum:not(:empty)){flex:1 1 100%;display:flex;}' +
       '.bd-lh-sum{margin:0;padding:0 .15rem;font:500 .8rem/1.4 "Barlow",sans-serif;color:#c9d8f2;}' +
+      '.bd-lh-sum:empty{display:none;}' +
       '.bd-lh-chip{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.08rem;cursor:pointer;text-align:left;background:rgba(96,165,250,.1);border:1px solid rgba(126,180,255,.32);border-radius:.5rem;padding:.3rem .55rem;}' +
       '.bd-lh-chip:hover{background:rgba(96,165,250,.2);border-color:#9ec8ff;}' +
       '.bd-lh-chip-l{font:700 .8rem/1.15 "Barlow Condensed",sans-serif;color:#e6eefc;}' +
