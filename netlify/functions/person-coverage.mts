@@ -28,7 +28,15 @@
 // pulls published (congress-sync-live.mjs) when it is at least as new as the
 // committed file, else from the committed file.
 // A section the data does not cover is null, and the person file draws nothing
-// for it. A database failure leaves attendance null and serves the rest.
+// for it.
+//
+// GET /api/person-coverage?pid=<roster id>&fields=money — the MONEY SLICE only:
+// { pid, fields: "money", funding, fec, trades, lobbying }, each with its own
+// asOf, exactly as the full read serves them. It skips the committees,
+// co-sponsorship and attendance reads (the published-roll-call query is the
+// slow part, and co-sponsorships are 20–140 KB per member), so the money chips
+// and the /money grid pay ~2–6 KB instead of 50–160 KB. Same cache headers.
+// Any other `fields` value is ignored and the full read is served. A database failure leaves attendance null and serves the rest.
 //
 // GET /api/bill-cosponsors?bill=<sitting>|<number> — PUBLIC. The roster members
 // Congress.gov lists as co-sponsors of one bill, for the bill page.
@@ -64,6 +72,7 @@ export default async (req: Request): Promise<Response> => {
   }
   const pid = String(url.searchParams.get("pid") || "").trim();
   if (!/^[a-z0-9_]{1,80}$/.test(pid)) return json(400, { error: "pid required" }, "no-store");
+  if (url.searchParams.get("fields") === "money") return json(200, await moneyFor(pid));
   let attendance: any = null;
   try {
     const a = attendanceFrom(await publishedForPolitician(pid, publishDeps));
@@ -100,6 +109,20 @@ export default async (req: Request): Promise<Response> => {
     attendance,
   });
 };
+
+// The four money sections, read in parallel. Each failure is logged and leaves
+// that section null, the same rule the full read applies.
+async function moneyFor(pid: string) {
+  const safe = async (label: string, f: () => Promise<any>) => {
+    try { return await f(); } catch (e: any) { console.log(`person-coverage: ${label} record unavailable (${e?.message || e})`); return null; }
+  };
+  const [fec, trades, lobbying] = await Promise.all([
+    safe("fec", () => fecRecordFor(pid)),
+    safe("trades", () => ptrRecordFor(pid)),
+    safe("lobbying", () => ldaRecordFor(pid)),
+  ]);
+  return { pid, fields: "money", funding: fundingFor(pid, fundingFile), fec, trades, lobbying };
+}
 
 export const config: Config = {
   path: ["/api/person-coverage", "/api/bill-cosponsors"],

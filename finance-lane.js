@@ -1817,7 +1817,10 @@
   var W = typeof window !== 'undefined' ? window : this;
   if (W.PDXMoneyGlance) return;
 
-  var SRC = '/api/person-coverage?pid=';
+  // The money slice only (?fields=money): fec, funding, trades, lobbying. The
+  // full read also carries co-sponsorships and attendance (50–160 KB, 2–8 s);
+  // nothing this lane draws reads them. person-coverage.js keeps the full read.
+  var SRC = '/api/person-coverage?fields=money&pid=';
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   var COPY = {
@@ -2476,7 +2479,7 @@
   }
 
   // ── Data ───────────────────────────────────────────────────────────────────
-  // One request per person, shared with person-coverage.js.
+  // One request per person (the money slice; person-coverage.js makes its own full read).
   var _req = {};
   var _got = {};   // pid → fec record | null | 'error', once the read settles
   var _fund = {};  // pid → the response's `funding` (hand file), once settled

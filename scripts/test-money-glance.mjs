@@ -558,7 +558,8 @@ ok(/querySelector\('\.pdxsp-stage-money \.pdx-money-full'\)/.test(PCJ), "Committ
 ok(!/FTM_FUNDING|FTM_FEC_SUMMARY|_FTM_BY_ID/.test(GLANCE_SRC.replace(/\/\*[\s\S]*?\*\//g, "")), "the glance reaches the hand file only through accessors, never the raw tables");
 const SW = R("sw.js");
 ok(Number((/const CACHE_VERSION = 'v(\d+)';/.exec(SW) || [, 0])[1]) >= 617 && !SW.includes("money-glance"), "the shell moved; the precache list is unchanged");
-for (const doc of ["person.html", "index.html"]) ok(R(doc).includes('<script defer src="/finance-lane.js"></script>'), `${doc} loads the money lane that carries the glance`);
+ok(R("person.html").includes('<script defer src="/finance-lane.js"></script>'), "person.html loads the money lane that carries the glance");
+ok(R("index.html").includes('<script type="text/plain" data-pdx-lazy="money" src="/finance-lane.js"></script>'), "index.html lists the money lane for its lazy loader");
 ok(GLANCE_SRC.length > 5000 && GLANCE_SRC.startsWith("/*"), "the glance block is found inside finance-lane.js");
 
 console.log(`\n${fail ? "FAIL" : "OK"} — ${pass} passed, ${fail} failed`);
