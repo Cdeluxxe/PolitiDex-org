@@ -2298,8 +2298,13 @@
       '.pdx-sv-topics-h{font-size:.68rem;color:#8ea4c6;margin-right:.15rem;}',
       '.pdx-sv-topic{font-size:.7rem;font-weight:700;line-height:1.2;padding:.28rem .55rem;min-height:1.9rem;border-radius:999px;border:1px solid rgba(159,180,212,.3);background:rgba(159,180,212,.08);color:#cbd9ec;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left;}',
       '.pdx-sv-topic[data-ic="on"]{background:var(--pdx-ic-wash);border-color:color-mix(in srgb,var(--pdx-ic) 52%,transparent);color:var(--pdx-ic-ink);}',
+      '.pdx-sv-topics-more{display:contents;}',
+      '.pdx-sv-topics-more>summary{list-style:none;font-size:.7rem;font-weight:700;color:#9fdbff;cursor:pointer;padding:.28rem .5rem;min-height:1.9rem;display:inline-flex;align-items:center;border-radius:999px;border:1px dashed rgba(159,180,212,.35);}',
+      '.pdx-sv-topics-more>summary::-webkit-details-marker{display:none;}',
+      '.pdx-sv-topics-more[open]>summary{display:none;}',
       '.pdx-sv-topic:focus-visible{outline:2px solid #f5c842;outline-offset:2px;}',
-      '.pdx-sv-dr{margin:.6rem 0 .9rem;padding:.6rem .65rem;border:1px solid rgba(159,180,212,.22);border-radius:.6rem;background:rgba(255,255,255,.02);}',
+      'section.pdx-sv.pdx-sv-dr[data-sv-drawer]{margin:.6rem 0 .9rem;padding:.6rem .65rem;',
+      '.pdx-sv-dr{border:1px solid rgba(159,180,212,.22);border-radius:.6rem;background:rgba(255,255,255,.02);}',
       '.pdx-sv-dr[data-ic="on"]{border-color:color-mix(in srgb,var(--pdx-ic) 45%,transparent);border-left:3px solid var(--pdx-ic);}',
       '.pdx-sv-dr[data-ic="on"] .pdx-sv-dr-h{color:var(--pdx-ic-ink);}',
       '.pdx-sv-dr-h{font-size:.82rem;font-weight:800;color:#dbe6f5;margin:0 0 .15rem;}',
@@ -2398,6 +2403,7 @@
     } catch (e) {}
     return '';
   }
+  var SV_TOPICS_FIRST = 6;
   /** One chip per tagged topic, most votes first. Only keys with a label print. */
   function svTopicsHtml(s) {
     var t = s && s.topics, keys = [];
@@ -2405,12 +2411,18 @@
     for (var k in t) if (Object.prototype.hasOwnProperty.call(t, k) && t[k] > 0 && svIssueLabel(k)) keys.push(k);
     if (!keys.length) return '';
     keys.sort(function (a, b) { return (t[b] - t[a]) || (a < b ? -1 : 1); });
-    return '<div class="pdx-sv-topics" data-sv-topics="1"><span class="pdx-sv-topics-h">By topic:</span>' +
-      keys.map(function (k) {
+    var chip = function (k) {
         return '<button type="button" class="pdx-sv-topic" data-sv-topic="' + escAttr(k) + '"' + svIssueSkin(k) +
           ' title="' + escAttr('Open the ' + svIssueLabel(k) + ' drawer — state floor votes on bills about this topic') + '">' +
           esc(svIssueLabel(k)) + ' · ' + t[k] + '</button>';
-      }).join('') + '</div>';
+    };
+    // Six chips on the closed face; the rest one tap away, so a long list never
+    // pushes the votes themselves off a phone screen.
+    var first = keys.slice(0, SV_TOPICS_FIRST), rest = keys.slice(SV_TOPICS_FIRST);
+    return '<div class="pdx-sv-topics" data-sv-topics="1"><span class="pdx-sv-topics-h">By topic:</span>' +
+      first.map(chip).join('') +
+      (rest.length ? '<details class="pdx-sv-topics-more"><summary>+' + rest.length + ' more topic' + (rest.length === 1 ? '' : 's') + '</summary>' +
+        rest.map(chip).join('') + '</details>' : '') + '</div>';
   }
 
   // ── In the issue drawer ─────────────────────────────────────────────────────
