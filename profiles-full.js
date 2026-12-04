@@ -5718,22 +5718,19 @@
                  percentage and the chip has to have somewhere to arrive. The host
                  is worth zero pixels until it holds something. -->
             ${(window.PDXWordAction && typeof window.PDXWordAction.compactBadgeMount === 'function') ? window.PDXWordAction.compactBadgeMount(id, p) : ''}
-            <!-- 💰 THE MONEY CHIP — ONE, AND ONLY ONE. It used to be three pills
-                 in a run (itemized receipts from the hand-carried FTM tables, the
-                 in-office disclosure document, and the AIPAC relationship) plus an
-                 AIPAC Tracker line under the row. Each of those questions now has
-                 its own line in "Money at a glance" at the top of the Money stage,
-                 so the letterhead keeps one door: the FEC raised total from the
-                 scheduled OpenFEC engine's record when one is on hand, or the
-                 words "No campaign money file on hand" when it is not. It renders
-                 on every profile — an absent chip would read as "clean", and an
-                 empty one says "unchecked". No ring, no ramp, no rank, no score.
-                 See PDXMoneyGlance in finance-lane.js. -->
+            <!-- 💰 THE MONEY CHIPS. The letterhead keeps two doors in this row:
+                 the FEC raised total (PDXMoneyGlance) and, when AIPAC Tracker
+                 itself has a finding for this person, a matching chip that quotes
+                 that outside tracker's figure or "Has not accepted funds". The
+                 chip is hidden when the tracker has no page or figure — never a
+                 guessed amount. It opens the person's AIPAC Tracker page, and
+                 the accessible name says the figure is theirs, not ours. The
+                 AIPAC relationship pill and the in-office disclosure pill stay
+                 in "Money at a glance"; they are not remounted here. -->
             ${(window.PDXMoneyGlance && typeof window.PDXMoneyGlance.chipMount === 'function') ? window.PDXMoneyGlance.chipMount(id) : ''}
+            ${(window.PDXAipac && typeof window.PDXAipac.trackerChipMount === 'function') ? window.PDXAipac.trackerChipMount(id) : ''}
             ${p.party ? `<span class="profile-party">${p.party}</span>` : ''}
           </div>
-          <!-- The AIPAC Tracker line that sat here is the Trackers line of
-               "Money at a glance" now (PDXMoneyGlance, finance-lane.js), labelled third-party. -->
         </div>
         <!-- The primary read, mounted inside the letterhead. On wide screens it is
              the right-hand column beside the identity block; on a phone the hero

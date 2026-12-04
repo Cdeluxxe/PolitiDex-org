@@ -254,11 +254,14 @@ console.log(`   two chips: ${SEED_IDS.length} filings · ${Object.keys(ROSTER).l
   lacks(PFF, M1, "the receipts pill is not mounted on the letterhead");
   lacks(PFF, M2, "…nor the disclosures pill");
   has(PFF, MG, "the one FEC money chip is");
+  const AT = "PDXAipac.trackerChipMount(id)";
+  has(PFF, AT, "the AIPAC Tracker chip is mounted when the tracker has a finding");
   const order = [
     ['<h2 class="profile-name">', "the person's name"],
     ["_recChipsMount()", "the formal-record chips"],
     ["PDXWordAction.compactBadgeMount", "the ⚖️ chip"],
     [MG, "the 💰 FEC chip"],
+    [AT, "the AIPAC Tracker chip"],
     ['<span class="profile-party">', "the party pill"],
   ];
   let last = -1, lastWhat = "the top of the letterhead";

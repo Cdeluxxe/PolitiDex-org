@@ -263,12 +263,14 @@ console.log(`   johnson file: ${PID} · ${Object.keys(ROSTER).length} rostered �
   const mounts = HERO.match(/PDXFinanceLane\.\w+ChipMount\(|PDXMoneyGlance\.chipMount\(/g) || [];
   eq(mounts.length, 1, "the letterhead mounts one money chip and no second");
   const r1 = HERO.indexOf("PDXMoneyGlance.chipMount(id)");
+  const at = HERO.indexOf("PDXAipac.trackerChipMount(id)");
   const rc = HERO.indexOf("_recChipsMount()");
   const wa = HERO.indexOf("PDXWordAction.compactBadgeMount");
   const party = HERO.indexOf("${p.party ?");
   ok(rc > 0 && wa > rc, "the record chips and the ⚖️ chip come first");
-  ok(r1 > wa, "…then the one money chip");
-  ok(party > r1, "…and the party pill last");
+  ok(r1 > wa, "…then the FEC money chip");
+  ok(at > r1, "…then the AIPAC Tracker chip");
+  ok(party > at, "…and the party pill last");
 
   const pill1 = W.PDXFinanceLane.letterheadChipMount(PID);
   const pill2 = W.PDXFinanceLane.wealthLetterheadChipMount(PID, P);
