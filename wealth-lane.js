@@ -173,9 +173,9 @@
 
   function buildWealthCard(p, rank) {
     const s = getStatusInfo(p.pctChange, currentTab);
-    const sign = p.pctChange >= 0 ? '+' : '';
-    const dollarSign = p.dollarChange >= 0 ? '+' : '';
-    const arrow = p.dollarChange >= 0 ? '▲' : '▼';
+    const sign = p.pctChange > 0 ? '+' : '';
+    const dollarSign = p.dollarChange > 0 ? '+' : '';
+    const arrow = p.dollarChange > 0 ? '▲' : p.dollarChange < 0 ? '▼' : '';
     const d = deltaTone(p.dollarChange);
     const dCls = p.dollarChange > 0 ? 'pdx-delta-gain' : p.dollarChange < 0 ? 'pdx-delta-loss' : '';
     const icon = currentTab === 'integrity'
@@ -196,8 +196,10 @@
             <div class="font-display text-xl sm:text-2xl tracking-wider text-white leading-tight">${p.name}</div>
             <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.68rem;letter-spacing:0.09em;text-transform:uppercase;color:#7596c0;margin-top:0.15rem;">${p.office}</div>
           </div>
-          <div style="text-align:right;flex-shrink:0;">
-            <div style="font-family:'Bebas Neue',sans-serif;font-size:2.2rem;line-height:1;color:${s.color};">${sign}${Math.abs(p.pctChange).toFixed(0)}%</div>
+          <div class="pdx-wl-hero-delta" style="text-align:right;flex-shrink:0;" aria-label="${p.pctChange > 0 ? 'Up' : p.pctChange < 0 ? 'Down' : 'Unchanged'} ${Math.abs(p.pctChange).toFixed(0)} percent">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:2.2rem;line-height:1;color:${d.color};display:flex;align-items:center;justify-content:flex-end;gap:0.12em;">
+              ${arrow ? `<span style="font-size:1.45rem;line-height:1;" aria-hidden="true">${arrow}</span>` : ''}<span>${sign}${Math.abs(p.pctChange).toFixed(0)}%</span>
+            </div>
             <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:#7596c0;">Change</div>
           </div>
         </div>
@@ -209,13 +211,15 @@
       <div class="px-4 py-3 sm:px-5 sm:py-4">
         <!-- The four figures as chips. Before / Current are neutral. $ and % Change use the
              shared gain-green / loss-red convention (PDXMoneyDelta) plus an arrow, so direction
-             never rests on colour alone. The stripe, status badge and big % still use the
-             accountability palette, where red means concern. -->
+             never rests on colour alone. The big % in the header uses the same ink and a
+             readable ▲/▼ (none when flat) as the primary signal, instead of the
+             green / yellow / red concern colours. The stripe, status badge and trend
+             sparkline still use the accountability palette, where red means concern. -->
         <div role="list" aria-label="Net worth before office, now, and the change" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
           ${wlChip('Before Office', fmt$(p.before, p.unit), '#c9d8ee', 'rgba(159,180,212,0.12)', 'rgba(159,180,212,0.32)')}
           ${wlChip('Current Net Worth', fmt$(p.current, p.unit), '#ffffff', 'rgba(96,165,250,0.16)', 'rgba(96,165,250,0.45)')}
-          ${wlChip('$ Change', arrow + ' ' + dollarSign + fmt$(Math.abs(p.dollarChange), p.unit), d.color, d.bg, d.border, dCls)}
-          ${wlChip('% Change', arrow + ' ' + sign + Math.abs(p.pctChange).toFixed(1) + '%', d.color, d.bg, d.border, dCls)}
+          ${wlChip('$ Change', (arrow ? arrow + ' ' : '') + dollarSign + fmt$(Math.abs(p.dollarChange), p.unit), d.color, d.bg, d.border, dCls)}
+          ${wlChip('% Change', (arrow ? arrow + ' ' : '') + sign + Math.abs(p.pctChange).toFixed(1) + '%', d.color, d.bg, d.border, dCls)}
         </div>
         <!-- Sparkline -->
         <div style="background:rgba(10,15,30,0.5);border:1px solid rgba(255,255,255,0.06);border-radius:0.625rem;padding:0.5rem 0.75rem;margin-bottom:0.75rem;display:flex;align-items:center;justify-content:space-between;">

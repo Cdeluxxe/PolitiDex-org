@@ -49,6 +49,14 @@ ok(/wlChip\('\$ Change'[^\n]*d\.color/.test(wl) && /wlChip\('% Change'[^\n]*d\.c
   '$ Change and % Change chips use the direction tone, not the accountability palette');
 ok(/getStatusInfo/.test(wl) && /s\.stripe/.test(wl) && /s\.label/.test(wl),
   'accountability stripe and badge still use getStatusInfo (red = concern)');
+ok(/class="pdx-wl-hero-delta"/.test(wl) && /pdx-wl-hero-delta[\s\S]*?color:\$\{d\.color\}/.test(wl),
+  'the top-right big % uses the gain/loss tone, not the green/yellow/red concern palette');
+ok(/dollarChange > 0 \? '▲'/.test(wl) && /dollarChange < 0 \? '▼'/.test(wl) && wl.includes('${arrow ?'),
+  'an up arrow sits next to a gain, a down arrow next to a loss, and flat gets no arrow');
+ok(!/2\.2rem;line-height:1;color:\$\{s\.color\}/.test(wl),
+  'the hero % no longer inherits the concern colour');
+ok(/buildSparklineSVG\(p\.sparkHistory, s\.color\)/.test(wl),
+  'the trend sparkline still uses the accountability colour');
 const appCss = read('app.css');
 ok(/--pdx-delta-gain:\s*#3ee08a/.test(appCss) && /--pdx-delta-loss:\s*#ff8080/.test(appCss),
   'app.css declares the shared delta tokens');
