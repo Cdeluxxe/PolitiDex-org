@@ -131,13 +131,14 @@ const F = ctx.PDXIssueFile;
 ok(F && typeof F._topicBills === "function" && typeof F._topicRows === "function",
   "PDXIssueFile publishes the topic-bills helpers");
 
-function pills(html) {
-  return [...String(html).matchAll(/data-pdx-dir="(supports|opposes|mixed)"[^>]*>([^<]*)</g)]
-    .map((m) => m[1] + ":" + m[2]);
-}
 function dirOf(rows, number) {
   const r = (rows || []).find((x) => x.number === number);
   return r ? r.dir : undefined;
+}
+function cardOf(html, sitting, number) {
+  const href = `/b/${encodeURIComponent(sitting)}/${encodeURIComponent(number)}`.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(`<li class="pdxif-bill[^"]*"[^>]*>[\\s\\S]*?href="${href}"[\\s\\S]*?</li>`);
+  return (html.match(re) || [""])[0];
 }
 
 {
@@ -149,11 +150,16 @@ function dirOf(rows, number) {
   ok(/data-pdx-dir="supports"[^>]*>Supports<\/span>/.test(html),
     "datacenter_power prints a Supports pill on the bill that has one");
   ok(html.includes("S. 5653") && html.includes("H.B. 507"), "both bills are still linked");
-  // The pill is beside S. 5653, not H.B. 507.
-  const li5653 = (html.match(/<li><a href="\/b\/119\/S\.%205653">[\s\S]*?<\/li>/) || [""])[0];
-  const li507 = (html.match(/<li><a href="\/b\/2026GS\/H\.B\.%20507">[\s\S]*?<\/li>/) || [""])[0];
-  ok(/data-pdx-dir="supports"/.test(li5653), "the Supports pill is on S. 5653");
-  ok(!/data-pdx-dir=/.test(li507), "H.B. 507, with no direction, has no pill");
+  const li5653 = cardOf(html, "119", "S. 5653");
+  const li507 = cardOf(html, "2026GS", "H.B. 507");
+  ok(!!li5653 && !!li507, "both bills render as pdxif-bill cards");
+  ok(/data-pdx-bill-dir="supports"/.test(li5653) && /class="pdxif-bill is-supports"/.test(li5653),
+    "S. 5653's card is tinted Supports");
+  // The pill is the first thing on the card, above the title link.
+  ok(/data-pdx-dir="supports"[\s\S]*?<a href="\/b\/119\/S\.%205653">/.test(li5653),
+    "the Supports pill sits above the title on S. 5653");
+  ok(!/data-pdx-dir=/.test(li507) && !/data-pdx-bill-dir=/.test(li507) && /class="pdxif-bill"/.test(li507),
+    "H.B. 507, with no direction, has no pill and no tint");
   ok(html.includes('title="A yea vote supports this issue"'), "the pill's tip is the mapping's own wording");
 }
 
@@ -162,15 +168,16 @@ function dirOf(rows, number) {
   const rows = F._topicRows("enviro_balance", ctx.PDX_BILL_SEARCH);
   ok(rows.some((r) => r.number === "S. 5653" && r.dir === "s"),
     "S. 5653's ledger direction on enviro_balance is in the search index");
-  ok(/S\.%205653[\s\S]*?data-pdx-dir="supports"[^>]*>Supports/.test(html),
-    "enviro_balance still shows the mapping pill, even though it is a *_balance key");
+  const li5653 = cardOf(html, "119", "S. 5653");
+  ok(/data-pdx-dir="supports"[\s\S]*?<a href="\/b\/119\/S\.%205653">/.test(li5653),
+    "enviro_balance still shows the mapping pill above the title, even though it is a *_balance key");
   const unknown = rows.filter((r) => !r.dir);
   ok(unknown.length >= 1, "enviro_balance has at least one bill with no direction");
-  // A bill with no direction must not pick up a neighbouring pill: check each <li>.
   for (const r of unknown) {
-    const re = new RegExp(`<li><a href="/b/${r.sitting.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/${encodeURIComponent(r.number).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}">[\\s\\S]*?</li>`);
-    const li = (html.match(re) || [""])[0];
-    ok(!/data-pdx-dir=/.test(li), `${r.number} on enviro_balance has no direction and must have no pill`);
+    const li = cardOf(html, r.sitting, r.number);
+    ok(!!li, `${r.number} on enviro_balance still renders as a card`);
+    ok(!/data-pdx-dir=/.test(li) && !/data-pdx-bill-dir=/.test(li) && !/is-supports|is-opposes|is-mixed/.test(li),
+      `${r.number} on enviro_balance has no direction and must have no pill or tint`);
   }
 }
 
@@ -186,6 +193,8 @@ function dirOf(rows, number) {
 
 ok(/\.pdxif-dir/.test(R("issue-file.css")) && /\.pdxif-dir\.is-supports/.test(R("issue-file.css")),
   "issue-file.css styles the Supports / Opposes pills");
+ok(/\.pdxif-bill\.is-supports/.test(R("issue-file.css")) && /\.pdxif-bill\.is-opposes/.test(R("issue-file.css")) && /\.pdxif-bill\.is-mixed/.test(R("issue-file.css")),
+  "issue-file.css tints Supports green, Opposes red and Mixed amber");
 ok(!/\b(lockerDecision|stanceScore|promoteToLive)\b/.test(R("issue-file.js")),
   "issue-file.js still does not touch locker or scoring logic");
 

@@ -720,11 +720,32 @@
   .pdxif-kick-addr, .pdxif-x, .pdxif-core, .pdxif-jump { transition: none; }
 }
 
-/* Direction pill beside a bill in "All bills that touch this topic". */
+/* Each bill in "All bills that touch this topic" is a card. The direction pill
+   sits at the top, above the title. A Supports card gets a light green wash, an
+   Opposes card a light red wash, a Mixed card a light amber wash. A bill with no
+   direction is a plain card, no tint. Text stays readable on the dark ground. */
+.pdxif-topics > ul > li.pdxif-bill,
+.pdxif-topics .pdxif-topics-more ul > li.pdxif-bill {
+  margin: 0 0 0.45rem; padding: 0.5rem 0.7rem 0.55rem;
+  border-radius: 10px; border: 1px solid rgba(159, 180, 212, 0.16);
+  background: rgba(127, 180, 255, 0.04); min-width: 0;
+}
+.pdxif-bill.is-supports {
+  border-color: rgba(74, 222, 128, 0.4); background: rgba(74, 222, 128, 0.12);
+}
+.pdxif-bill.is-opposes {
+  border-color: rgba(248, 113, 113, 0.4); background: rgba(248, 113, 113, 0.12);
+}
+.pdxif-bill.is-mixed {
+  border-color: rgba(245, 200, 66, 0.4); background: rgba(245, 200, 66, 0.1);
+}
+.pdxif-topics .pdxif-bill a { padding: 0.15rem 0 0; }
 .pdxif-dir {
-  display: inline-block; margin-left: 0.4rem; padding: 0 0.5rem; border-radius: 999px; white-space: nowrap;
-  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 0.1em;
+  display: inline-flex; align-items: center; margin: 0 0 0.2rem; padding: 0.05rem 0.5rem;
+  border-radius: 999px; white-space: nowrap; max-width: 100%;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
   border: 1px solid rgba(148, 163, 184, 0.35); color: #cbd5e1; background: rgba(148, 163, 184, 0.1);
 }
-.pdxif-dir.is-supports { color: #86efac; border-color: rgba(74, 222, 128, 0.4); background: rgba(74, 222, 128, 0.1); }
-.pdxif-dir.is-opposes { color: #fca5a5; border-color: rgba(248, 113, 113, 0.4); background: rgba(248, 113, 113, 0.1); }
+.pdxif-dir.is-supports { color: #bbf7d0; border-color: rgba(74, 222, 128, 0.5); background: rgba(74, 222, 128, 0.18); }
+.pdxif-dir.is-opposes { color: #fecaca; border-color: rgba(248, 113, 113, 0.5); background: rgba(248, 113, 113, 0.18); }
+.pdxif-dir.is-mixed { color: #fde68a; border-color: rgba(245, 200, 66, 0.5); background: rgba(245, 200, 66, 0.16); }

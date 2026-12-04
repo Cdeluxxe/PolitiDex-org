@@ -745,8 +745,14 @@
     function item(h) {
       var label = esc(h.number) + (h.title ? ' — ' + esc(h.title) : '');
       var dl = dirLabel(h.dir);
-      var pill = dl ? ' <span class="pdxif-dir is-' + dl.id + '" data-pdx-dir="' + dl.id + '" title="' + esc(dl.tip) + '">' + esc(dl.word) + '</span>' : '';
-      return '<li><a href="' + esc(billDocHref(h)) + '">' + label + '</a>' + pill + '</li>';
+      // Pill first, then the title, so the direction is the first thing on the card.
+      // The card itself is tinted from the same reading; a bill with no direction
+      // gets neither a pill nor a tint.
+      var pill = dl ? '<span class="pdxif-dir is-' + dl.id + '" data-pdx-dir="' + dl.id + '" title="' + esc(dl.tip) + '">' + esc(dl.word) + '</span>' : '';
+      var cls = 'pdxif-bill' + (dl ? ' is-' + dl.id : '');
+      var attr = dl ? ' data-pdx-bill-dir="' + dl.id + '"' : '';
+      return '<li class="' + cls + '"' + attr + '>' + pill +
+        '<a href="' + esc(billDocHref(h)) + '">' + label + '</a></li>';
     }
     function folded(items) {
       var lis = items.slice(0, TOPIC_SHOW).map(item).join('');
