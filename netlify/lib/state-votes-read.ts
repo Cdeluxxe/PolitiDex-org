@@ -12,9 +12,19 @@
 // reach a federal bill, roll-call or person page, and a Congress vote can never
 // print under "State legislature votes".
 //
-// WHAT IT NEVER DOES. No issue mapping, no stance, no score, no Locker item, no
-// promotion, no publish gate, no pdx_action_bills row. It shapes rows for
-// display and nothing else reads its output.
+// WHAT IT NEVER DOES. No stance, no score, no Locker item, no promotion, no
+// publish gate, no pdx_action_bills row, no direction (for / against). It shapes
+// rows for display and nothing else reads its output.
+//
+// TOPICS (display only). Each row carries the issue keys its BILL is filed under
+// in db/state-bill-topics.json — a static, generated, reviewed file (see
+// scripts/gen-state-bill-topics.mjs and netlify/lib/state-bill-topics.mjs: Open
+// States subjects + bill-title rules, strong matches only; untagged is the
+// default). `topics` names the subject a vote was about, never a side, so the
+// issue drawer can list the vote under that topic as a state floor vote. The
+// optional `issue` filter (?view=state-votes&issue=<key>) narrows the rows to one
+// key. Nothing here or downstream turns a topic into a score, a Locker item, a
+// conflict or an alignment.
 //
 // WHERE EACH FIELD COMES FROM. Everything but two fields is a pdx_vote_actions
 // column: bill identifier (measure_number), motion (question), date
@@ -33,7 +43,9 @@
 // chamber, same bill, vote date within a day) is left out here, so one vote is
 // never shown twice; the response says how many were left out.
 //
-// Pure: no database, no Blobs. state-votes-db.ts wires the reads.
+// Pure: no database, no Blobs. state-votes-db.ts wires the reads. Its one import
+// is the static topic file.
+import stateBillTopicsFile from "../../db/state-bill-topics.json" with { type: "json" };
 
 export type StateVoteRow = {
   id: number;
@@ -51,7 +63,7 @@ export type StateVoteRow = {
   rawRef: string | null;
 };
 export type CuratedRoll = { chamber: string; number: string | null; voteDate: string | Date };
-export type RawInfo = { title: string | null; tally: { yes: number; no: number; other: number } | null };
+export type RawInfo = { title: string | null; subjects?: string[]; tally: { yes: number; no: number; other: number } | null };
 export type StateVoteItem = {
   key: string;
   state: string;
@@ -69,6 +81,9 @@ export type StateVoteItem = {
   tally: { yes: number; no: number; other: number } | null;
   sourceUrl: string;
   sourceName: string;
+  billKey: string;
+  subjects: string[];
+  topics: string[];
 };
 export type StateVotesPage = {
   politicianId: string;
@@ -81,6 +96,8 @@ export type StateVotesPage = {
   hasMore: boolean;
   states: { code: string; name: string }[];
   source: string;
+  issue: string | null;
+  topics: Record<string, number>;
   items: StateVoteItem[];
 };
 
@@ -105,6 +122,20 @@ const LOWER_NAME: Record<string, string> = {
 };
 
 const str = (v: unknown) => String(v ?? "").trim();
+
+// ── Topics: bill key → issue keys, from the generated file ───────────────────
+export const ISSUE_PARAM = /^[a-z][a-z0-9_]{1,47}$/;
+type TopicFile = { bills?: Record<string, string[]> };
+let TOPICS: Record<string, string[]> = ((stateBillTopicsFile as TopicFile)?.bills) || {};
+/** Test hook: swap the topic table. */
+export function setTopicsForTest(t: Record<string, string[]> | null) { TOPICS = t || ((stateBillTopicsFile as TopicFile)?.bills) || {}; }
+/** The issue keys a state bill is filed under ([] when untagged). Never a 'us-' bill. */
+export function topicsFor(billKey: unknown): string[] {
+  const k = str(billKey).toLowerCase();
+  if (!k || k.startsWith("us-")) return [];
+  const t = TOPICS[k];
+  return Array.isArray(t) ? t.filter((x) => typeof x === "string" && ISSUE_PARAM.test(x)) : [];
+}
 
 /** True for a state row; 'us' (Congress) and anything not a two-letter code are not. */
 export function isStateJurisdiction(j: unknown): boolean {
@@ -197,8 +228,9 @@ export function isCuratedDuplicate(row: StateVoteRow, idx: Map<string, number[]>
 /** Title + tally from a raw Open States payload saved by the lane. */
 export function rawInfoFrom(payload: any): RawInfo {
   const title = str(payload?.bill?.title) || null;
+  const subjects = Array.isArray(payload?.bill?.subject) ? payload.bill.subject.map(str).filter(Boolean).slice(0, 20) : [];
   const counts = Array.isArray(payload?.vote?.counts) ? payload.vote.counts : [];
-  if (!counts.length) return { title, tally: null };
+  if (!counts.length) return { title, subjects, tally: null };
   let yes = 0, no = 0, other = 0;
   for (const c of counts) {
     const n = Number(c?.value);
@@ -208,15 +240,17 @@ export function rawInfoFrom(payload: any): RawInfo {
     else if (o === "no" || o === "nay") no += n;
     else other += n;
   }
-  return { title, tally: yes + no + other > 0 ? { yes, no, other } : null };
+  return { title, subjects, tally: yes + no + other > 0 ? { yes, no, other } : null };
 }
 
-export function pageParams(url: URL | { searchParams: URLSearchParams }): { page: number; pageSize: number } {
+export function pageParams(url: URL | { searchParams: URLSearchParams }): { page: number; pageSize: number; issue: string | null } {
   const p = parseInt(url.searchParams.get("page") || "1", 10);
   const s = parseInt(url.searchParams.get("pageSize") || String(DEFAULT_PAGE_SIZE), 10);
+  const iss = str(url.searchParams.get("issue")).toLowerCase();
   return {
     page: Number.isFinite(p) && p >= 1 ? Math.min(p, 1000) : 1,
     pageSize: Number.isFinite(s) && s >= 1 ? Math.min(s, MAX_PAGE_SIZE) : DEFAULT_PAGE_SIZE,
+    issue: ISSUE_PARAM.test(iss) ? iss : null,
   };
 }
 
@@ -229,7 +263,7 @@ export type ReadDeps = {
   loadRaw(rawRef: string): Promise<any | null>;
 };
 
-export async function readStateVotes(deps: ReadDeps, politicianId: string, opts: { page: number; pageSize: number }): Promise<StateVotesPage> {
+export async function readStateVotes(deps: ReadDeps, politicianId: string, opts: { page: number; pageSize: number; issue?: string | null }): Promise<StateVotesPage> {
   const page = Math.max(1, opts.page | 0), pageSize = Math.max(1, Math.min(MAX_PAGE_SIZE, opts.pageSize | 0));
   const fetched = await deps.loadRows(politicianId, ROW_CAP);
   // Defence in depth: the SQL already says jurisdiction <> 'us'.
@@ -238,7 +272,13 @@ export async function readStateVotes(deps: ReadDeps, politicianId: string, opts:
   let curated: CuratedRoll[] = [];
   try { curated = await deps.loadCurated(politicianId); } catch { curated = []; }
   const idx = curatedIndex(curated);
-  const kept = stateRows.filter((r) => !isCuratedDuplicate(r, idx));
+  const all = stateRows.filter((r) => !isCuratedDuplicate(r, idx));
+  // Topic counts over every kept row (static lookup, no reads), then the
+  // optional one-topic filter.
+  const topicCounts: Record<string, number> = {};
+  for (const r of all) for (const k of topicsFor(r.billKey)) topicCounts[k] = (topicCounts[k] || 0) + 1;
+  const issue = opts.issue && ISSUE_PARAM.test(opts.issue) ? opts.issue : null;
+  const kept = issue ? all.filter((r) => topicsFor(r.billKey).includes(issue)) : all;
   const start = (page - 1) * pageSize;
   const slice = kept.slice(start, start + pageSize);
 
@@ -272,20 +312,25 @@ export async function readStateVotes(deps: ReadDeps, politicianId: string, opts:
       tally: info?.tally ?? null,
       sourceUrl: /^https?:\/\//.test(str(r.sourceUrl)) ? str(r.sourceUrl) : "https://openstates.org/",
       sourceName: `Open States / ${stateName(st)} Legislature`,
+      billKey: str(r.billKey),
+      subjects: info?.subjects ?? [],
+      topics: topicsFor(r.billKey),
     };
   });
-  const codes = [...new Set(kept.map((r) => str(r.jurisdiction).toUpperCase()))];
+  const codes = [...new Set((kept.length ? kept : all).map((r) => str(r.jurisdiction).toUpperCase()))];
   return {
     politicianId,
     kind: "state-legislature-votes",
     total: kept.length,
-    hiddenAsCurated: stateRows.length - kept.length,
+    hiddenAsCurated: stateRows.length - all.length,
     capped: (fetched || []).length >= ROW_CAP,
     page,
     pageSize,
     hasMore: start + pageSize < kept.length,
     states: codes.map((c) => ({ code: c, name: stateName(c) })),
     source: codes.length === 1 ? `Open States / ${stateName(codes[0])} Legislature` : "Open States / state legislatures",
+    issue,
+    topics: topicCounts,
     items,
   };
 }
