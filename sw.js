@@ -12944,6 +12944,12 @@
 //   S. 5653. Display only: no score, mapping, locker or promotion change. If
 //   another branch lands first, take the next free number.
 //   MIGRATION COST: none.
+// v651 - ROLL CALLS IN THE HISTORY, ONE LINE PER TOPIC. bill.html, bill-roll-calls.js
+//   and bill-detail.js (precached shell assets) now put each roll call inside the
+//   history timeline on the day it happened (the panel gets the same three-milestone
+//   default and "Show full timeline"), and the edge writes one plain line under each
+//   topic a bill touches, taken from its mapped-provision text. Display only: no vote
+//   data, scoring, mapping or locker change. v650 is the other worker's PR.
 // v649 - BILL HISTORY SHOWS THREE MILESTONES. The precached /bill.html (and the
 //   edge-written seam it carries) tightens the "History · from the official
 //   record" list: the compact default now shows the three most recent
@@ -12964,6 +12970,16 @@
 //   promotion change. v649 is the three-milestone history (now on main); if
 //   another branch lands first, take the next free number.
 //   MIGRATION COST: none.
+// v652 - ISSUE PAGE HIERARCHY. The precached /issue-file.css (and the
+//   /issue-file.js that paints the chrome) makes the topic name the headline
+//   of /i/<key>, puts the one-line definition then the position statement
+//   at the top, and leads the phone scroll with the tinted bill cards and
+//   the roll-call record. The family crumb in the chrome no longer repeats
+//   the title, and the ledger's duplicate crumb is hidden on the file only.
+//   Display only: no score, mapping, locker, route or promotion change.
+//   v650 and v651 are reserved for in-flight bill-page branches; if another
+//   branch lands first, take the next free number.
+//   MIGRATION COST: none.
 // v653 - LIBRARY LEGISLATION LIST. bills.js loads /bills-index.js itself when
 //   pdx-lazy-data.js is not on the page (the library document omits that
 //   loader on purpose), so a failed or late /api/voting-record/measures
@@ -12974,6 +12990,15 @@
 //   it look selected next to All. Display only: no score, mapping, locker or
 //   promotion change. v651 and v652 are reserved for in-flight bill/issue
 //   branches; if another branch lands first, take the next free number.
+//   MIGRATION COST: none.
+// v654 - PICK YOUR PATH: TWO EQUAL LANES AT THE TOP OF THE PHONE MENU. The
+//   index.html drawer's first group is renamed from "Start Here" to "Pick Your
+//   Path" and laid as two lanes: Your Vote (Who Represents Me, Your Ballot) and
+//   The Record (Bills, Politicians, Evidence), all on existing routes. A menu
+//   link that leaves the page keeps the drawer painted until the next page
+//   arrives, so the page underneath no longer flashes for a frame. Display only.
+//   v651-v653 are open PRs (#1366-#1368); if another lands first, take the next
+//   free number.
 //   MIGRATION COST: none.
 // v655 - THE LIBRARY OPENS ON THE BILLS, AND A TOPIC SORTS THEM BY DIRECTION.
 //   The precached-at-runtime /digital-library.js: on /library the Legislation
