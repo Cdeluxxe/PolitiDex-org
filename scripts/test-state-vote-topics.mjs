@@ -1,0 +1,177 @@
+#!/usr/bin/env node
+// ─────────────────────────────────────────────────────────────────────────────
+// test-state-vote-topics.mjs — state floor votes by topic: display only
+// ─────────────────────────────────────────────────────────────────────────────
+// Pins:
+//   1. THE RULES (scripts/state-bill-topic-rules.mjs): every key is a child of
+//      one of the 13 core families; the never-tag list wins; subjects never tag
+//      alone; an omnibus title stays untagged; known Wyoming titles land right.
+//   2. THE FILE (db/state-bill-topics.json): generated shape, core keys only,
+//      no federal ('us-') bill.
+//   3. THE READ (netlify/lib/state-votes-read.ts): topics per row, topic counts,
+//      the ?issue= filter, a federal key never tagged.
+//   4. NEVER A SCORE: with a state-votes block present in the issue drawer,
+//      issueRows, drawerTally and every other score / Locker / conflict reader
+//      give byte-identical answers; the block appears in the drawer only as its
+//      own labelled section; no scoring, Locker, conflict or alignment file reads
+//      the topic file or the state endpoint.
+//   5. RENDER: drawer rows say "<State> Legislature floor vote" and "not scored";
+//      topic chips use the shared family-colour skin.
+//   node scripts/test-state-vote-topics.mjs   (no database, no network)
+import { readFileSync, mkdtempSync, rmSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { tmpdir } from "node:os";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import vm from "node:vm";
+import * as esbuild from "esbuild";
+import { makeSandbox } from "./gen-hero-showcase.mjs";
+import { buildCorpus } from "./vr-record-corpus.mjs";
+import * as RULES from "./state-bill-topic-rules.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const read = (p) => readFileSync(join(ROOT, p), "utf8");
+let passed = 0, failed = 0;
+const ok = (c, m) => { if (c) { passed++; console.log(`  ✓ ${m}`); } else { failed++; console.log(`  ✗ ${m}`); } };
+const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), JSON.stringify(a) === JSON.stringify(b) ? m : `${m} — expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`);
+const section = (s) => console.log(`\n${s}`);
+const CORE = RULES.coreKeysFrom(read("alignment-tool.js"));
+
+section("1. rules");
+{
+  ok(CORE.size > 100, `read ${CORE.size} core child keys from CORE_NATIONAL_ISSUES`);
+  const bad = [...RULES.ruleKeys()].filter((k) => !CORE.has(k));
+  eq(bad, [], "every rule key sits under one of the 13 core families");
+  ok(RULES.assertRulesValid(read("alignment-tool.js")) === true, "assertRulesValid passes");
+  let threw = false; try { RULES.assertRulesValid("var CORE_NATIONAL_ISSUES = [ { keys: ['water'] } ];"); } catch { threw = true; }
+  ok(threw, "a rule key outside the core families fails the generator");
+  const tag = (title, subjects) => RULES.tagStateBill({ title, subjects }).keys;
+  eq(tag("Omnibus water bill-construction."), ["water_storage"], "omnibus water bill → water storage");
+  eq(tag("State engineer-surface and ground water study."), ["water"], "ground water study → water");
+  eq(tag("Fast Track Permits Act."), ["permitting_reform"], "Fast Track Permits Act → permits");
+  eq(tag("Residential property tax revisions."), ["prop_tax"], "property tax → property tax relief");
+  eq(tag("Wyoming energy transmission study."), ["enviro_energy"], "transmission study → energy");
+  eq(tag("Economic development-rodeo museum."), [], "no strong phrase → untagged");
+  eq(tag("Sex offenders-residence near child care facilities."), [], "an exclusion keeps a sex-offender bill out of child care");
+  eq(tag("Suspending Rules 24(c), 35 of the Uniform Rules, so that HB 1 relating to water rights may be taken up"), [], "never-tag list wins over a topic phrase");
+  eq(tag("A resolution honoring the state water engineer"), [], "honorary resolutions are never tagged");
+  eq(tag("Relating to the university institute", ["Water", "Elections"]), [], "subjects alone never tag");
+  ok(RULES.tagStateBill({ title: "Water rights adjudication", subjects: ["Water"] }).why.water.includes("subject:water"), "a subject confirms a title match");
+  eq(tag("Relating to water rights; property tax; firearms concealed carry; medicaid; school choice vouchers"), [], "a title matching more than MAX_KEYS topics stays untagged");
+}
+
+section("2. the generated file");
+{
+  const f = JSON.parse(read("db/state-bill-topics.json"));
+  ok(f.version === "state-bill-topics-v1" && f.bills && typeof f.bills === "object", "file shape");
+  ok(f.rules_version === RULES.RULES_VERSION, `file was generated with the current rules (${f.rules_version})`);
+  const entries = Object.entries(f.bills);
+  ok(entries.length > 0, `${entries.length} bills tagged`);
+  ok(entries.every(([k]) => /^[a-z]{2}-[a-z0-9_]+-[a-z0-9]+$/.test(k) && !k.startsWith("us-")), "every entry is a state bill key, never a federal one");
+  ok(entries.every(([, v]) => Array.isArray(v) && v.length >= 1 && v.length <= RULES.MAX_KEYS && v.every((x) => CORE.has(x))), "every key in the file is a core-family child");
+}
+
+section("3. read path");
+{
+  const dir = mkdtempSync(join(tmpdir(), "svt-"));
+  const out = join(dir, "r.mjs");
+  await esbuild.build({ entryPoints: [join(ROOT, "netlify/lib/state-votes-read.ts")], bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "silent" });
+  const R = await import(pathToFileURL(out).href);
+  rmSync(dir, { recursive: true, force: true });
+  R.setTopicsForTest({ "wy-2026-hb2": ["permitting_reform"], "wy-2026-sf70": ["water_storage"], "us-119-hr1": ["water"] });
+  let n = 0;
+  const row = (o) => ({ id: ++n, jurisdiction: "wy", chamber: "house", voteDate: `2026-03-0${n}T12:00:00Z`, billKey: "wy-2026-hb2", measureNumber: "HB 2",
+    vote: "yes", voteRaw: "Aye", question: "3rd reading", result: "pass", sourceUrl: "https://wyoleg.gov/x", sourceLabel: "x", rawRef: null, ...o });
+  const rows = [row(), row({ billKey: "wy-2026-sf70", measureNumber: "SF 70" }), row({ billKey: "wy-2026-sf1", measureNumber: "SF 1" })];
+  const deps = { loadRows: async () => rows.slice(), loadCurated: async () => [], loadRaw: async () => null };
+  const all = await R.readStateVotes(deps, "x_wy", { page: 1, pageSize: 10 });
+  eq(Object.entries(all.topics).sort(), [["permitting_reform", 1], ["water_storage", 1]], "topic counts over every kept row");
+  eq(all.items.map((i) => [i.bill, i.topics]).sort(), [["HB 2", ["permitting_reform"]], ["SF 1", []], ["SF 70", ["water_storage"]]], "rows carry their topics");
+  const one = await R.readStateVotes(deps, "x_wy", { page: 1, pageSize: 10, issue: "water_storage" });
+  ok(one.issue === "water_storage" && one.total === 1 && one.items.length === 1 && one.items[0].bill === "SF 70", "?issue= narrows to the bills under that key");
+  eq(R.topicsFor("us-119-hr1"), [], "a federal bill key is never tagged, even if the table names it");
+  ok(all.items.every((i) => !("score" in i) && !("direction" in i) && !("side" in i)), "rows carry no score, direction or side");
+  R.setTopicsForTest(null);
+}
+
+section("4. never a score, Locker item or conflict");
+{
+  const FILES = ["cmp-data.js", "politician-stances-core.js", "politician-stances-ext.js", "state-senate-stances.js", "stance-helpers.js", "alignment-tool.js",
+    "acct-spotlight-data.js", "say-vs-do.js", "exec-action-data.js", "exec-record.js", "exec-record-ui.js", "consistency.js", "voting-record.js",
+    "word-action.js", "profile-spine.js", "profiles-full.js"];
+  const corpus = buildCorpus(ROOT);
+  const BLOCK = '<section class="pdx-sv pdx-sv-dr" data-pdxgap-sec="state-votes" data-sv-drawer="KEY">STATEBLOCK</section>';
+  function boot(withBlock) {
+    const win = makeSandbox();
+    const ctx = vm.createContext(win);
+    win.PROFILES = win.CMP_DATA;
+    for (const f of FILES) { try { vm.runInContext(read(f), ctx, { filename: f }); } catch (e) { win.__err = `${f}: ${e.message}`; } }
+    win.PROFILES = win.CMP_DATA;
+    for (const [pid, recs] of corpus.byMember) { try { win.PDXVotingRecord.noteMember(pid, recs); } catch { /* */ } }
+    if (withBlock) win.PDXStateVotes = { ...(win.PDXStateVotes || {}), drawerHtml: (pid, key) => BLOCK.replace("KEY", key) };
+    else win.PDXStateVotes = { ...(win.PDXStateVotes || {}), drawerHtml: () => "" };
+    return win;
+  }
+  const A = boot(false), B = boot(true);
+  ok(!A.__err && !B.__err, `boot ${A.__err || B.__err || "ok"}`);
+  const CA = A.PDXConsistency, CB = B.PDXConsistency;
+  const pids = Object.keys(A.CMP_DATA).filter((p) => { try { return (CA.issueRows(p) || []).length; } catch { return false; } }).slice(0, 40);
+  pids.push("harshman_wy");
+  let same = 0, diff = [], shown = 0;
+  for (const pid of pids) {
+    let rowsA = "", rowsB = "";
+    try { rowsA = JSON.stringify(CA.issueRows(pid)); rowsB = JSON.stringify(CB.issueRows(pid)); } catch (e) { rowsA = rowsB = "threw"; }
+    if (rowsA !== rowsB) diff.push(`${pid} issueRows`);
+    const keys = ["water", "permitting_reform", ...(JSON.parse(rowsA === "threw" ? "[]" : rowsA) || []).slice(0, 4).map((r) => r.key)];
+    for (const key of keys) {
+      for (const fn of ["drawerTally", "officialIssue", "saydoIssue", "issueRow"]) {
+        if (typeof CA[fn] !== "function") continue;
+        let a, b;
+        try { a = JSON.stringify(CA[fn](pid, key)); } catch { a = "threw"; }
+        try { b = JSON.stringify(CB[fn](pid, key)); } catch { b = "threw"; }
+        if (a === b) same++; else diff.push(`${pid} × ${key} ${fn}`);
+      }
+      let h = ""; try { h = CB.gapViewHtml(pid, key) || ""; } catch { h = ""; }
+      if (h.includes("STATEBLOCK")) {
+        shown++;
+      }
+    }
+  }
+  eq(diff.slice(0, 10), [], `issue rows, drawer tallies, lane scores and row models are identical with state votes present (${same} reads compared)`);
+  ok(shown > 0, `the state block appears in the drawer (${shown} drawers)`);
+  // Source-level: nothing that scores, files evidence, finds conflicts or aligns reads the topic data.
+  const readers = ["word-action.js", "say-vs-do.js", "alignment-tool.js", "related-issues.js", "profile-locker.js", "my-stances.js",
+    "netlify/lib/vote-actions-core.ts", "netlify/lib/vote-actions-publish.ts", "netlify/lib/vote-actions-db.ts", "netlify/lib/vr-derive.ts"];
+  for (const f of readers) ok(!/state-bill-topics|PDXStateVotes|view=state-votes/.test(read(f)), `${f} never reads state vote topics`);
+  const cs = read("consistency.js");
+  const hook = cs.slice(cs.indexOf("function _gapStateVotesHtml"), cs.indexOf("function _gapViewHtml"));
+  ok(!/_dosTally|officialIssue|saydoIssue|_wvaActs|_gapConflictsHtml|score|locker/i.test(hook.replace(/\/\/.*$/gm, "")), "the drawer hook touches no tally, score, Locker or conflict reader");
+  for (const fn of ["function _dosTally", "function _wvaActs", "function issueRows", "function _gapConflictsHtml"]) {
+    const i = cs.indexOf(fn);
+    const body = i >= 0 ? cs.slice(i, cs.indexOf("\n  }\n", i)) : "";
+    ok(i >= 0 && !/_gapStateVotesHtml|PDXStateVotes/.test(body), `${fn.replace("function ", "")} does not read state votes`);
+  }
+}
+
+section("5. render");
+{
+  const win = makeSandbox();
+  const ctx = vm.createContext(win);
+  for (const f of ["issue-map.js", "alignment-tool.js", "issue-colors.js", "voting-record.js"]) { try { vm.runInContext(read(f), ctx, { filename: f }); } catch (e) { console.log("    load", f, e.message); } }
+  const S = win.PDXStateVotes;
+  ok(S && typeof S.drawerBlock === "function" && typeof S.topicsHtml === "function", "PDXStateVotes exposes drawerBlock and topicsHtml");
+  if (S) {
+    const it = { key: "WY-1", state: "WY", stateName: "Wyoming", vote: "no", voteWord: "No", bill: "HB 2", title: "Fast Track Permits Act.", date: "2026-02-20", chamberLabel: "Wyoming House", sourceUrl: "https://wyoleg.gov/x", sourceName: "Open States / Wyoming Legislature", topics: ["permitting_reform"] };
+    const blk = S.drawerBlock({ issue: "permitting_reform", total: 1, items: [it], states: [{ code: "WY", name: "Wyoming" }], source: "Open States / Wyoming Legislature" });
+    ok(/Wyoming Legislature floor votes · 1/.test(blk) && /Wyoming Legislature floor vote</.test(blk), "the drawer block and each row say Wyoming Legislature floor vote");
+    ok(/not votes in Congress/.test(blk) && /not scored, not in Direction Match, the Evidence Locker or any conflict line/.test(blk), "the block says it is not scored");
+    ok(/data-ic="on"/.test(blk), "the drawer block wears the issue's family colours");
+    const chips = S.topicsHtml({ topics: { water: 3, permitting_reform: 1, not_a_key: 9 } });
+    ok(/data-sv-topic="water"[^>]*data-ic="on" style="--pdx-ic:/.test(chips) && /data-sv-topic="permitting_reform"/.test(chips), "topic chips use the shared family-colour skin");
+    ok(!/not_a_key/.test(chips), "a key without a label prints no chip");
+    ok(chips.indexOf('"water"') < chips.indexOf('"permitting_reform"'), "most votes first");
+    eq(S.drawerHtml("harshman_wy", "<bad>"), "", "a malformed key asks nothing");
+  }
+}
+
+console.log(`\n${failed ? "✗" : "✓"} state vote topics: ${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);
