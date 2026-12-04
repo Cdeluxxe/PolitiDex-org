@@ -835,7 +835,7 @@ section("6 · the measure list is in the first screen on a phone");
     return { fs: fs * REM, lh, mt: mt * REM, mb: mb * REM };
   };
   const TY = {
-    chip: T(IFCSS, ".pdxif-chip", 0.72, 1.25, 0, 0.4),
+    chip: T(IFCSS, ".pdxif-chip", 0.82, 1.3, 0.45, 0),
     scope: T(IFCSS, ".pdxif-scope", 0.85, 1.5, 0, 0),
     inv: T(IFCSS, ".pdxif-inv", 0.76, 1.5, 0.6, 0),
     busy: T(IFCSS, ".pdxif-busy", 0.76, 1.5, 0.6, 0),
@@ -884,7 +884,7 @@ section("6 · the measure list is in the first screen on a phone");
     const body = narrow ? pad3(narrowCss, "  .pdxif-body") : pad3(IFCSS, ".pdxif-body");
     const titleFs = narrow
       ? Number((/\.pdxif-title \{ font-size: ([\d.]+)rem/.exec(narrowCss) || [, 0])[1]) * REM
-      : 1.12 * REM;
+      : 1.7 * REM;
     const kickFs = narrow
       ? Number((/\.pdxif-kick \{ font-size: ([\d.]+)rem/.exec(narrowCss) || [, 0])[1]) * REM
       : 0.58 * REM;
@@ -894,9 +894,9 @@ section("6 · the measure list is in the first screen on a phone");
   // The identity card's own box, restated on .pdxif-hid by the phone block.
   must(/\.pdxif-hid,\s*\n\s*\.pdxif-htail \{\s*\n\s*padding: 0\.75rem 0\.8rem 0\.7rem;/.test(phone),
     "the phone block no longer gives the letterhead's halves the card's padding");
-  must(/\.pdxif-hid \{ margin: 0\.9rem 0 0; \}/.test(phone),
+  must(/\.pdxif-hid \{ margin: 0\.45rem 0 0; \}/.test(phone),
     "the phone block no longer gives the identity half the letterhead's top margin");
-  const HID_BOX = 0.9 * REM + (0.75 + 0.7) * REM + 2;  // margin + padding + 2 borders
+  const HID_BOX = 0.45 * REM + (0.75 + 0.7) * REM + 2;  // margin + padding + 2 borders
   const HID_PAD_X = 0.8 * REM + 1 + 4;                 // padding + border + the family rail
   const MEAS_MT = (() => {
     const m = /#pdx-issue-file-ledger > \.d1-led-meas \{[^}]*margin-top:\s*([\d.]+)rem/.exec(phone);
@@ -1081,7 +1081,7 @@ section("7 · desktop is one renderer still");
   // are a re-nesting, not a re-ordering.
   const head = headOf(w1);
   let last = -1;
-  for (const cls of ["pdxif-hid", "pdxif-chip", "pdxif-scope", "pdxif-htail", "pdxif-jumps"]) {
+  for (const cls of ["pdxif-hid", "pdxif-scope", "pdxif-chip", "pdxif-htail", "pdxif-jumps"]) {
     const at = head.indexOf(`class="${cls}`);
     ok(at > last, `the letterhead prints ${cls} out of order`);
     last = at;

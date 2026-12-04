@@ -36,14 +36,67 @@
     return parts.join('&');
   }
 
-  // Ensure the inline light index (bills-index.js) is loaded, via the shared lazy
-  // loader when available, so the tab can paint instantly before the live fetch.
+  // Ensure the inline light index (bills-index.js) is loaded, so the tab can
+  // paint instantly before the live fetch, and so a failed live fetch still
+  // has bills to show. The library page deliberately does not ship
+  // pdx-lazy-data.js (that loader also pulls two large homepage datasets),
+  // so when the shared loader is absent we fetch /bills-index.js ourselves
+  // rather than resolving to []. An empty fallback is what left Legislation
+  // showing "No legislation matches those filters" with 0 counts.
+  var _indexPromise = null;
+  function loadIndexScript() {
+    return new Promise(function (resolve) {
+      try {
+        if (!document || !document.createElement) { resolve([]); return; }
+        var s = document.createElement('script');
+        s.src = '/bills-index.js';
+        s.onload = function () { resolve(Array.isArray(window.PDX_BILLS_INDEX) ? window.PDX_BILLS_INDEX : []); };
+        s.onerror = function () { resolve([]); };
+        (document.head || document.documentElement).appendChild(s);
+      } catch (e) { resolve([]); }
+    });
+  }
   function ensureIndex() {
     if (Array.isArray(window.PDX_BILLS_INDEX)) return Promise.resolve(window.PDX_BILLS_INDEX);
     if (window.PDXLazyData && typeof window.PDXLazyData.ensure === 'function') {
       return window.PDXLazyData.ensure('bills').then(function () { return window.PDX_BILLS_INDEX || []; });
     }
-    return Promise.resolve([]);
+    if (_indexPromise) return _indexPromise;
+    _indexPromise = loadIndexScript();
+    return _indexPromise;
+  }
+
+  // Every page of the live list, in order. The browse route caps pageSize at 100,
+  // so a single list() call cannot be the catalog — chip counts taken off one
+  // page are short (Enacted 24 of 330). onPage, when given, is called after each
+  // page so the tab can paint the first page and then grow the counts.
+  function listAll(filters, onPage) {
+    var pageSize = 100;
+    function getPage(p) {
+      return list(Object.assign({}, filters || {}, { page: p, pageSize: pageSize }));
+    }
+    return getPage(1).then(function (first) {
+      if (!first || !Array.isArray(first.items)) return listSync();
+      if (typeof onPage === 'function') { try { onPage(first.items.slice(), first); } catch (e) {} }
+      var pages = first.totalPages || 1;
+      if (!first.hasMore || pages <= 1) return first;
+      var acc = first.items.slice();
+      var p = 2;
+      function next() {
+        if (p > pages) return { items: acc, total: first.total || acc.length, page: 1, pageSize: acc.length, totalPages: 1, hasMore: false };
+        return getPage(p++).then(function (d) {
+          // A failed live page falls back to the inline index (listSync sets
+          // _inline). Do not append that seed onto a catalog we already have.
+          if (!d || d._inline || !Array.isArray(d.items)) {
+            return { items: acc, total: first.total || acc.length, page: 1, pageSize: acc.length, totalPages: 1, hasMore: false };
+          }
+          acc = acc.concat(d.items);
+          if (typeof onPage === 'function') { try { onPage(acc.slice(), d); } catch (e2) {} }
+          return next();
+        });
+      }
+      return next();
+    });
   }
 
   function listSync() {
@@ -193,6 +246,7 @@
   window.PDXBills = {
     listSync: listSync,
     list: list,
+    listAll: listAll,
     get: get,
     open: open,
     ensureIndex: ensureIndex,

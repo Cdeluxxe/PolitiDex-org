@@ -127,8 +127,8 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.9rem;
-  padding: 1rem 1.1rem 0.85rem;
+  gap: 0.7rem;
+  padding: 0.7rem 1rem 0.55rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(6, 10, 20, 0.82);
   backdrop-filter: blur(8px);
@@ -204,38 +204,45 @@
   text-underline-offset: 0.15em;
 }
 
-/* The issue's own name — the letterhead of this file. */
+/* The issue's own name — the point of this page. A nowrap flex so the ⓘ
+   keeps a column on the right and never drops onto a line of its own
+   (which is what left a hole beside it when the name filled the row). */
 .pdxif-title {
   display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 0;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 0.1rem;
+  margin: 0.12rem 0 0;
   font-family: 'Oswald', 'Barlow Condensed', sans-serif;
-  font-size: 1.12rem;
+  font-size: 1.7rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
+  letter-spacing: 0.01em;
+  line-height: 1.08;
   color: rgb(255, 255, 255);
+}
+.pdxif-title .pdxis-key {
+  flex: none;
+  align-self: flex-end;
+  margin: -0.35rem -0.2rem -0.15rem 0;
 }
 /* The letterhead in the family's ink. Ink rather than the raw colour because
    this is the largest text on the bar and issue-colors.js lightens each hue
    until it clears the text-contrast floor on this navy — the raw --pdx-ic is for
    rules and fills. */
 .pdxif-bar[data-ic] .pdxif-title { color: var(--pdx-ic-ink); }
-.pdxif-name { min-width: 0; }
+.pdxif-name { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
 
-/* Core → child. The CORE half is a door and the child half is not, which is the
-   only shape that is true here: the child IS this file, so there is nowhere for
-   it to go, and the core is a family, which has no file of its own — tapping it
-   closes this panel and opens the desk on that shelf. The ledger below prints
-   its own crumb too; that one is the body's and this module does not touch it. */
+/* The family door, above the title. The CORE half is the visible crumb —
+   tapping it closes this panel and opens the desk on that shelf. The child
+   half stays in the markup (it is this file, and tests read it) but is not
+   shown, because the title one line below already is that name. */
 .pdxif-crumb {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
   gap: 0.3rem;
-  margin: 0.28rem 0 0;
+  position: relative;
+  margin: 0.05rem 0 0;
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 0.68rem;
   font-weight: 600;
@@ -246,6 +253,18 @@
 /* A button, dressed as the caption it replaced — no chrome of its own, the
    crumb's own type inherited whole, and the underline only on the hover and the
    focus, so the line reads as a breadcrumb rather than as a pair of buttons. */
+.pdxif-arrow,
+.pdxif-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 .pdxif-core {
   appearance: none;
   -webkit-appearance: none;
@@ -335,20 +354,21 @@
    been: no extra block, no extra margin, nothing to collapse differently. */
 .pdxif-hid,
 .pdxif-htail { display: contents; }
-/* The register's one-line statement of the key. */
+/* The register's one-line statement of the key — what's at stake, after the
+   definition. A step larger than it was, so it reads as the position, not as
+   a kicker above a paragraph. */
 .pdxif-chip {
-  margin: 0 0 0.4rem;
+  margin: 0.45rem 0 0;
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  line-height: 1.25;
+  line-height: 1.3;
   color: rgb(203, 213, 225);
 }
 .pdxif-head[data-ic] .pdxif-chip { color: var(--pdx-ic-ink); }
-/* The argued boundary, verbatim. Reading size, because it is the sentence the
-   rest of the page is filed against. */
+/* The one-line definition, first in the letterhead, directly under the title. */
 .pdxif-scope {
   margin: 0;
   font-size: 0.85rem;
@@ -563,6 +583,11 @@
 /* The desk's own census block leads with a top margin that assumed a pane head
    above it. Under the letterhead it needs less, not more. */
 #pdx-issue-file-ledger > .d1-scope { margin-top: 0.55rem; }
+/* The chrome already carries the family door. The ledger's crumb is the same
+   line again, further down the page. Hidden here only — the desk keeps it. */
+#pdx-issue-file-ledger .d1-led-crumb { display: none; }
+/* The chrome already names the issue and its family. */
+#pdx-issue-file-ledger > .d1-scope { display: none; }
 
 /* All bills that touch this topic — a sibling of the ledger, never inside it.
    Compact at phone width; the count is how many bill pages carry this key. */
@@ -613,11 +638,11 @@
 .pdxif-topics-more ul { margin: 0.15rem 0 0; }
 
 @media (max-width: 420px) {
-  .pdxif-top { padding: 0.85rem 0.9rem 0.7rem; }
+  .pdxif-top { padding: 0.6rem 0.85rem 0.45rem; }
   .pdxif-body { padding: 0.35rem 0.9rem 1.4rem; }
   .pdxif-head { padding: 0.75rem 0.8rem 0.7rem; }
   .pdxif-jump { flex: 1 1 8rem; }
-  .pdxif-title { font-size: 1rem; }
+  .pdxif-title { font-size: 1.55rem; }
   .pdxif-kick { font-size: 0.54rem; gap: 0.3rem; }
 }
 
@@ -636,13 +661,12 @@
    piece of this page is still on this page, in the same markup, at the same
    size, saying the same thing. Four items in the scroller —
 
-     1  .pdxif-hid            who this file is: the chip, the scope sentence, the
-                              counts, the clip note that qualifies them
-     2  #pdx-issue-file-ledger  the record, whose own first child is reordered
-                              below so the measures lead it
-     3  #pdx-issue-bills      every bill page tagged with this key, from the
-                              bill-search index — including bills the formal
-                              measure list does not yet carry
+     1  .pdxif-hid            who this file is: the definition, the position
+                              statement, the counts, the clip note
+     2  #pdx-issue-bills      every bill page tagged with this key, with its
+                              Supports / Opposes tint — how the issue is affected
+     3  #pdx-issue-file-ledger  the roll-call record, whose own first child is
+                              reordered below so the measures lead it
      4  .pdxif-htail          how the issue was tested, the desk and share
                               jumps, the district room
 
@@ -675,8 +699,8 @@
   #pdx-issue-file-ledger,
   .pdxif-htail { flex: 0 0 auto; min-width: 0; }
   .pdxif-hid { order: 1; }
-  #pdx-issue-file-ledger { order: 2; }
-  #pdx-issue-bills { flex: 0 0 auto; min-width: 0; order: 3; }
+  #pdx-issue-bills { flex: 0 0 auto; min-width: 0; order: 2; }
+  #pdx-issue-file-ledger { order: 3; }
   .pdxif-htail { order: 4; }
   /* The letterhead's card, on each half. */
   .pdxif-hid,
@@ -687,7 +711,7 @@
     border-radius: 0.85rem;
     background: rgba(255, 255, 255, 0.035);
   }
-  .pdxif-hid { margin: 0.9rem 0 0; }
+  .pdxif-hid { margin: 0.45rem 0 0; }
   .pdxif-htail { margin: 1.1rem 0 0; }
   .pdxif-head[data-ic] > .pdxif-hid,
   .pdxif-head[data-ic] > .pdxif-htail {

@@ -12970,6 +12970,27 @@
 //   promotion change. v649 is the three-milestone history (now on main); if
 //   another branch lands first, take the next free number.
 //   MIGRATION COST: none.
+// v652 - ISSUE PAGE HIERARCHY. The precached /issue-file.css (and the
+//   /issue-file.js that paints the chrome) makes the topic name the headline
+//   of /i/<key>, puts the one-line definition then the position statement
+//   at the top, and leads the phone scroll with the tinted bill cards and
+//   the roll-call record. The family crumb in the chrome no longer repeats
+//   the title, and the ledger's duplicate crumb is hidden on the file only.
+//   Display only: no score, mapping, locker, route or promotion change.
+//   v650 and v651 are reserved for in-flight bill-page branches; if another
+//   branch lands first, take the next free number.
+//   MIGRATION COST: none.
+// v653 - LIBRARY LEGISLATION LIST. bills.js loads /bills-index.js itself when
+//   pdx-lazy-data.js is not on the page (the library document omits that
+//   loader on purpose), so a failed or late /api/voting-record/measures
+//   fetch no longer leaves the Legislation tab with 0 counts and "No
+//   legislation matches those filters". The live list is now paged through
+//   to the full catalog so chip counts are of every measure, not the first
+//   100. The Enacted chip no longer carries a permanent checkmark that made
+//   it look selected next to All. Display only: no score, mapping, locker or
+//   promotion change. v651 and v652 are reserved for in-flight bill/issue
+//   branches; if another branch lands first, take the next free number.
+//   MIGRATION COST: none.
 // v654 - PICK YOUR PATH: TWO EQUAL LANES AT THE TOP OF THE PHONE MENU. The
 //   index.html drawer's first group is renamed from "Start Here" to "Pick Your
 //   Path" and laid as two lanes: Your Vote (Who Represents Me, Your Ballot) and
