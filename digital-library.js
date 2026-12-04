@@ -1603,6 +1603,11 @@
     var tv = document.getElementById('dlib-topic-view');
     if (tv) tv.hidden = (mode !== 'legislation');
     renderModes();
+    // The shared search box says what it searches in each mode.
+    var sbox = document.getElementById('dlib-search');
+    if (sbox) sbox.setAttribute('placeholder', mode === 'legislation'
+      ? 'Search bills — a number, title or topic…'
+      : 'Search the archive — a politician, issue, bill, or keyword…');
     var browseHead = document.getElementById('dlib-head-browse');
     if (browseHead) {
       var h3 = browseHead.querySelector('h3'), sp = browseHead.querySelector('span');

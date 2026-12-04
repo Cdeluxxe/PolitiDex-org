@@ -257,10 +257,11 @@ for (const e of base.D.DEMOTE) {
 for (const [host, sel] of [['id="pulse-bar"', "a.pulse-chip"], ['id="hot-topics"', "a.ht-topic-btn"], ['id="voter-academy"', ".va-foot a"]]) {
   ok(!HTML.includes(host), `${sel}'s host (${host}) is back on the homepage — its demotion selector must match again`);
 }
-const LIBRARY = R("library.html");
+// The Voter Academy moved from library.html to its own document, academy.html.
+const LIBRARY = R("academy.html");
 const vaFoot = (LIBRARY.match(/<div class="va-foot"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/) || [""])[0];
 ok(vaFoot && !vaFoot.includes('href="#my-politicians"') && /href="\/ballot"[^>]*>[^<]*Work Your Ballot/.test(vaFoot),
-   "the Voter Academy's closing CTA on library.html no longer reaches the desk at /ballot");
+   "the Voter Academy's closing CTA on academy.html no longer reaches the desk at /ballot");
 // It is an explicit list, not a sweep: a sweep would eventually catch a
 // legitimate "back to my team" link and quietly redirect it.
 ok(!/querySelectorAll\(['"]a\[href/.test(SPINE_CODE),

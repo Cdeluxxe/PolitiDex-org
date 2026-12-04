@@ -101,34 +101,28 @@ const anchorsFor = (href) => ANCHORS.filter((a) => a.includes(`href="${href}"`))
     "    pdxOpenSurface before scrolling, and this section must check that again");
 }
 {
-  // Legislation / Bills: the same real address in both menus, carrying the mode
-  // that opens the bill list rather than a call into a section this page no
-  // longer holds.
-  const leg = ANCHORS.filter((a) => /Bills (?:&|&amp;) measures/.test(a));
+  // Bills & Legislation: the same real address in both menus. Since the
+  // Library became the bills room (Legislation is its default tab on /library),
+  // the entry is a bare /library, and there is ONE library entry per menu: the
+  // old "Digital Library" twin pointed at the same document under another name.
+  const leg = ANCHORS.filter((a) => /title="The Library — bills and measures by topic/.test(a));
   eq(leg.length, 2,
-    "the page does not carry exactly two Legislation / Bills entries (desktop nav + hamburger). A\n" +
+    "the page does not carry exactly two Bills & Legislation entries (desktop nav + hamburger). A\n" +
     "    missing one is a destination a phone cannot reach; an extra one is a fourth place to keep in sync");
   for (const a of leg) {
-    ok(a.includes('href="/library?mode=legislation"'),
-      "a Legislation / Bills entry does not point at /library?mode=legislation. The bill catalog is a\n" +
-      "    mode of the library document, and the mode has to travel in the address or the reader lands\n" +
-      "    on the archive and has to find the tab:\n    " + a.slice(0, 160));
+    ok(a.includes('href="/library"'),
+      "a Bills & Legislation entry does not point at /library, the bills room:\n    " + a.slice(0, 160));
     ok(!a.includes("pdxOpenBills()") && !a.includes("PDXDigitalLibrary"),
-      "a Legislation / Bills entry still calls into the in-page library. There is no library on this\n" +
+      "a Bills entry still calls into the in-page library. There is no library on this\n" +
       "    page to call — a handler that retries an absent module is a link that appears to work and\n" +
       "    does nothing:\n    " + a.slice(0, 160));
   }
-  // Digital Library keeps its own entrance, and it is NOT the bills one.
+  ok((INDEX.match(/Bills &amp; Legislation<\/(?:span|a)>/g) || []).length >= 2,
+    "the two menu entries are not labelled Bills & Legislation");
+  // No second menu entry for the same document under the archive's old name.
   const LIB_TITLE = 'title="The central searchable archive of everything PolitiDex tracks"';
-  const lib = ANCHORS.filter((a) => a.includes(LIB_TITLE));
-  eq(lib.length, 2,
-    "the Digital Library's own menu entries are gone. The archive and the bill catalog are two rooms\n" +
-    "    behind one anchor, and the library must still open the library");
-  for (const a of lib) {
-    ok(a.includes('href="/library"') && !a.includes("legislation"),
-      "a Digital Library entry does not point at a bare /library, which is how the archive door\n" +
-      "    started opening the bill catalog:\n    " + a.slice(0, 160));
-  }
+  eq(ANCHORS.filter((a) => a.includes(LIB_TITLE)).length, 0,
+    "a \"Digital Library\" menu entry is back beside Bills & Legislation — two names for one /library");
   // The warehouse itself is gone, and so is the module that paints it.
   ok(!/<section id="digital-library"/.test(INDEX),
     "the Digital Library section is still mounted in index.html. It is the document at /library now,\n" +

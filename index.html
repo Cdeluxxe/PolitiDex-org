@@ -2200,11 +2200,11 @@ window.PDXLazy = (function () {
       'judicial-lane': '/courts',
       'my-saved': '/me',
       'dig-deeper': '/money#dig-deeper',
-      'voter-academy': '/library#voter-academy',
-      'va-track-foundations': '/library#va-track-foundations',
-      'va-track-documents': '/library#va-track-documents',
-      'va-track-money': '/library#va-track-money',
-      'va-track-rights': '/library#va-track-rights',
+      'voter-academy': '/academy#voter-academy',
+      'va-track-foundations': '/academy#va-track-foundations',
+      'va-track-documents': '/academy#va-track-documents',
+      'va-track-money': '/academy#va-track-money',
+      'va-track-rights': '/academy#va-track-rights',
       'our-mission': '/about#our-mission',
       'support-politidex': '/about#support-politidex',
       'methodology': '/about#methodology',
@@ -4075,8 +4075,7 @@ window.PDXLazy = (function () {
                    single row that leads there. "Browse Issues" below is a different
                    surface (#issue-front-door, on this page) and keeps its own row. -->
               <a href="/stances" role="menuitem" class="pdx-navmenu__item" title="Browse by issue: who stands where, the receipts, and every Issue Spotlight"><span class="pdx-navmenu__ico" aria-hidden="true">🎯</span><span class="pdx-navmenu__lb">Issues &amp; Stances</span></a>
-              <a href="/library" role="menuitem" class="pdx-navmenu__item pdx-navmenu__item--primary" title="The central searchable archive of everything PolitiDex tracks"><span class="pdx-navmenu__ico" aria-hidden="true">📚</span><span class="pdx-navmenu__lb">Digital Library</span></a>
-              <a href="/library?mode=legislation" role="menuitem" class="pdx-navmenu__item" title="Bills & measures — the Legislation library"><span class="pdx-navmenu__ico" aria-hidden="true">🏛️</span><span class="pdx-navmenu__lb">Legislation / Bills</span></a>
+              <a href="/library" role="menuitem" class="pdx-navmenu__item pdx-navmenu__item--primary" title="The Library — bills and measures by topic, plus the Explore archive"><span class="pdx-navmenu__ico" aria-hidden="true">📜</span><span class="pdx-navmenu__lb">Bills &amp; Legislation</span></a>
               <a href="#hr1-showcase" onclick="if(window.pdxOpenSurface)window.pdxOpenSurface('hr1-showcase');" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🏛️</span><span class="pdx-navmenu__lb">H.R.1 / Omnibus Showcase</span></a>
               <div class="pdx-navmenu__sep"></div>
               <a href="#issue-front-door" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🧭</span><span class="pdx-navmenu__lb">Browse Issues</span></a>
@@ -4111,7 +4110,7 @@ window.PDXLazy = (function () {
               <div class="pdx-navmenu__hd">Community</div>
               <a href="/voice" role="menuitem" class="pdx-navmenu__item pdx-navmenu__item--primary" data-pdx-talk-door="1" title="Talk — District Voice, USA Voice, the Open Forum, Evidence Leads and Proposals in one place"><span class="pdx-navmenu__ico" aria-hidden="true">💬</span><span class="pdx-navmenu__lb">Talk</span></a>
               <a href="/voice?room=leads" role="menuitem" class="pdx-navmenu__item" data-pdx-talk-lead="1"><span class="pdx-navmenu__ico" aria-hidden="true">🔎</span><span class="pdx-navmenu__lb">Submit evidence lead</span></a>
-              <a href="/library#voter-academy" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🎓</span><span class="pdx-navmenu__lb">Education</span></a>
+              <a href="/academy" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🎓</span><span class="pdx-navmenu__lb">Voter Academy</span></a>
               <a href="/evidence#submit" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">✍️</span><span class="pdx-navmenu__lb">Submit a Receipt</span></a>
               <a href="/about#support-politidex" data-pdx-support role="menuitem" class="pdx-navmenu__item pdx-navmenu__item--donate" title="Support PolitiDex — help keep the receipts free"><span class="pdx-navmenu__ico" aria-hidden="true">💛</span><span class="pdx-navmenu__lb">Donate</span></a>
             </div>
@@ -4767,7 +4766,7 @@ window.PDXLazy = (function () {
       <div class="mnav-grid">
         <a href="/stances" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--hot">🔥 Hot Topics / Spotlights</a>
         <a href="/stances" title="Browse by issue: who stands where, the receipts, and every Issue Spotlight" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🎯 Issues &amp; Stances</a>
-        <a href="/library?mode=legislation" title="Bills &amp; measures — the Legislation library" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📜 Legislation / Bills</a>
+        <a href="/library" title="The Library — bills and measures by topic" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📜 Bills &amp; Legislation</a>
         <a href="#hr1-showcase" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxOpenSurface)window.pdxOpenSurface('hr1-showcase');" class="mnav-tile">📑 H.R.1 / Omnibus Showcase</a>
         <a href="#issue-front-door" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🗺️ Browse Issues</a>
       </div>
@@ -4789,15 +4788,14 @@ window.PDXLazy = (function () {
            live ledger at /money; the academy still opens from the card. -->
       <div class="mnav-section mnav-section--learn">
       <div class="mnav-group-label">Learn</div>
-      <a href="/library#voter-academy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-lead flex border-b border-white/5 transition-colors">
+      <a href="/academy" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-lead flex border-b border-white/5 transition-colors">
         <span class="mnav-lead-title">🎓 Voter Academy</span>
         <span class="mnav-lead-sub">Guided lessons on how power, money &amp; your vote really work — jump into any track:</span>
       </a>
       <div class="mnav-grid">
-        <a href="/library#va-track-foundations" title="Foundations — how power is built" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🧱 Foundations</a>
-        <a href="/library#va-track-documents" title="Decode the documents" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📄 Decode the Documents</a>
-        <a href="/library#va-track-rights" title="Know your rights" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🛡️ Know Your Rights</a>
-        <a href="/library" title="The central searchable archive of everything PolitiDex tracks" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📚 Digital Library</a>
+        <a href="/academy#va-track-foundations" title="Foundations — how power is built" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🧱 Foundations</a>
+        <a href="/academy#va-track-documents" title="Decode the documents" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📄 Decode the Documents</a>
+        <a href="/academy#va-track-rights" title="Know your rights" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🛡️ Know Your Rights</a>
       </div>
       </div>
       <!-- ── COMMUNITY · one door: Talk (/voice), plus a lead link ──────── -->
@@ -5612,7 +5610,7 @@ window.PDXLazy = (function () {
         <a class="pdxdest" href="/evidence" style="--pdxdest-c:#9ec8ff;"><span class="pdxdest-ico" aria-hidden="true">📂</span><span class="pdxdest-lb">Evidence Locker</span><span class="pdxdest-sub">Every receipt in one place</span></a>
         <a class="pdxdest" href="/mandate" style="--pdxdest-c:#c084fc;"><span class="pdxdest-ico" aria-hidden="true">✊</span><span class="pdxdest-lb">Mandate</span><span class="pdxdest-sub">Reforms the public put forward, and the support behind each one</span></a>
         <a class="pdxdest" href="/money" style="--pdxdest-c:#c9992f;"><span class="pdxdest-ico" aria-hidden="true">💰</span><span class="pdxdest-lb">Follow the Money</span><span class="pdxdest-sub">Who funds them</span></a>
-        <a class="pdxdest" href="/library" style="--pdxdest-c:#5eead4;"><span class="pdxdest-ico" aria-hidden="true">📚</span><span class="pdxdest-lb">Digital Library</span><span class="pdxdest-sub">The central searchable archive of everything PolitiDex tracks</span></a>
+        <a class="pdxdest" href="/library" style="--pdxdest-c:#5eead4;"><span class="pdxdest-ico" aria-hidden="true">📜</span><span class="pdxdest-lb">The Library</span><span class="pdxdest-sub">Bills and measures, sorted by topic</span></a>
         <div class="pdxdest pdxdest--talk" data-pdx-talk-door="1" style="--pdxdest-c:#fca5a5;"><a class="pdxdest-main" href="/voice"><span class="pdxdest-ico" aria-hidden="true">💬</span><span class="pdxdest-lb">Talk</span><span class="pdxdest-sub">Every room in one place: district, USA, forum, leads</span></a><span class="pdxdest-subs"><a href="/voice">My District</a><a href="/voice?room=usa">USA Voice</a></span></div>
         <a class="pdxdest" href="/me" style="--pdxdest-c:#e6c96a;"><span class="pdxdest-ico" aria-hidden="true">🗂️</span><span class="pdxdest-lb">PersonalDex</span><span class="pdxdest-sub">The receipts, issues and politicians you have saved</span></a>
       </div>
