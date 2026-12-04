@@ -609,6 +609,44 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Consumer Protection"
   ]
  },
+// Wyoming State Land Board members (Dec 2026): Governor Gordon, Secretary of State Gray, and these three.
+ "megan_degenfelder": {
+  "name": "Megan Degenfelder",
+  "photo": "https://edu.wyoming.gov/wp-content/uploads/2024/08/CircleHeadshot_MDegenFelder.png",
+  "office": "Superintendent of Public Instruction",
+  "state": "Wyoming",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ "kristi_racines": {
+  "name": "Kristi Racines",
+  "office": "State Auditor",
+  "state": "Wyoming",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ "curt_meier": {
+  "name": "Curt Meier",
+  "office": "State Treasurer",
+  "state": "Wyoming",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
 // National — state Attorneys General (AG wave 3, July 2026)
  "russell_coleman": {
   "name": "Russell Coleman",
@@ -55118,7 +55156,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  "harshman_wy": {
   "name": "Steve Harshman", "office": "Wyoming State Representative",
-  "state": "Wyoming", "district": "District 37", "candidate": false,
+  "state": "Wyoming", "district": "District 37", "party": "R", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -66773,7 +66811,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // Governor · Republican
  "eric_barlow": {
-  "name": "Eric Barlow", "office": "Governor Candidate",
+  "name": "Eric Barlow", "office": "Governor-elect",
+  "state": "Wyoming",
+  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ // Secretary of State-elect (Wyoming general election Nov 3, 2026; certified Nov 10). Takes office
+ // Jan 4, 2027. Held as an unseated row (candidate: true) so no seat lookup names him early.
+ "robert_short": {
+  "name": "Robert Short", "office": "Secretary of State-elect",
   "state": "Wyoming",
   "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -66797,9 +66844,9 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // WY-AL · Republican
  "chuck_gray": {
-  "name": "Chuck Gray", "office": "U.S. House Candidate (WY-AL)",
-  "state": "Wyoming", "district": "1",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Chuck Gray", "office": "Secretary of State",
+  "state": "Wyoming",
+  "party": "R", "partyFiled": "Republican", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -66819,6 +66866,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    is the record). ballot-breakdown.js's pdxCandidaciesFor() puts them in that
    race's field as a candidate; pdxSeatHolders() never names them for it. */
 window.CMP_CANDIDACIES = {
+ // WY-AL · Republican. Secretary of State; won the U.S. House seat Nov 3, 2026 (certified), takes it Jan 2027.
+ "chuck_gray": { "office": "U.S. House Candidate (WY-AL)", "state": "Wyoming", "district": "1", "partyFiled": "Republican", "candidacyStatus": "won", "nextElection": "2026-11-03" },
  // AK Governor · Registered Republican
  "treg_taylor": { "office": "Governor Candidate", "state": "Alaska", "partyFiled": "Registered Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // CA-1 · Democratic

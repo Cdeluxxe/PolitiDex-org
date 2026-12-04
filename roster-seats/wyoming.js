@@ -40,7 +40,7 @@
     "guggenmos_wy": {"name":"Joel Guggenmos","office":"Wyoming State Representative","state":"Wyoming","district":"District 55"},
     "haroldson_wy": {"name":"Jeremy Haroldson","office":"Wyoming State Representative","state":"Wyoming","district":"District 4"},
     "harriet_hageman": {"name":"Harriet M. Hageman","office":"U.S. Representative","state":"Wyoming · WY-AL","party":"R"},
-    "harshman_wy": {"name":"Steve Harshman","office":"Wyoming State Representative","state":"Wyoming","district":"District 37"},
+    "harshman_wy": {"name":"Steve Harshman","office":"Wyoming State Representative","state":"Wyoming","district":"District 37","party":"R"},
     "heiner_wy": {"name":"Scott Heiner","office":"Wyoming State Representative","state":"Wyoming","district":"District 18"},
     "hicks_wy": {"name":"Larry Hicks","office":"Wyoming State Senator","state":"Wyoming","district":"District 11"},
     "hoeft_wy": {"name":"Paul Hoeft","office":"Wyoming State Representative","state":"Wyoming","district":"District 25"},
