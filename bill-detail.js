@@ -1850,6 +1850,9 @@
   var TOPIC_XREF = /\s*\((?:see|cf\.?)\s[^)]*\)/gi;
   var TOPIC_SECTION_PAREN = /\s*\(\s*(?:secs?\.?\s*)?\d{2,5}(?:\s*[-–—]\s*\d{2,5})?(?:\s*(?:,|;|\/|and|or|&)\s*(?:secs?\.?\s*)?\d{2,5}(?:\s*[-–—]\s*\d{2,5})?)*(?:,?\s*(?:and\s+)?(?:secs?\.?\s*)?\d{2,5})*(?:,?\s*(?:in the substitute|substitute only))?\.?\s*\)/gi;
   var TOPIC_JUDGING = /\b(?:cut against|cuts against|cutting against|undermine[sd]?|undermining|helps|helping|hurts?|hurting|harms?|harming|weakens?|weakening|threatens?|threatening|rolls back|runs against|runs with)\b/i;
+  var TOPICISH_OPEN = /^(?:who\b|whether\b|what (?:a|the)\b|how (?:long|much)\b|a middle-ground\b|making lower\b|preparing for\b|public investment in\b|government-to-government\b|keep public lands\b|(?:states|declares|finds|provides|clarifies|confirms|reaffirms) that\b)/i;
+  var TOPIC_LEAD_IN = /^(?:the bill |this (?:act|measure|section) |sec(?:tion)?\.?\s*[\d.]+\s+)/i;
+  var ACTION_VERB = /^(?:shorten(?:s|ed)?|require(?:s|d)?|bars?|barred|fund(?:s|ed)?|repeal(?:s|ed)?|sets?|set|extend(?:s|ed)?|exempt(?:s|ed)?|lets?|let|create(?:s|d)?|authorize(?:s|d)?|authorise(?:s|d)?|limit(?:s|ed)?|cuts?|cut|replace(?:s|d)?|treat(?:s|ed)?|redefine(?:s|d)?|narrow(?:s|ed)?|direct(?:s|ed)?|prohibit(?:s|ed)?|amend(?:s|ed)?|adds?|added|remove(?:s|d)?|waive(?:s|d)?|assign(?:s|ed)?|grant(?:s|ed)?|appropriate(?:s|d)?|establish(?:es|ed)?|impose(?:s|d)?|caps?|capped|raise(?:s|d)?|lower(?:s|ed)?|increase(?:s|d)?|reduce(?:s|d)?|transfer(?:s|ed)?|terminate(?:s|d)?|sunsets?|strike(?:s|d)?|insert(?:s|ed)?|revise(?:s|d)?|expand(?:s|ed)?|widen(?:s|ed)?|tighten(?:s|ed)?|accelerate(?:s|d)?|delay(?:s|ed)?|block(?:s|ed)?|bans?|banned|forbid(?:s|den)?|allow(?:s|ed)?|makes?|made|keep(?:s)?|kept|drop(?:s|ped)?|open(?:s|ed)?|close(?:s|d)?|move(?:s|d)?|build(?:s|ed)?|ends?|ended|stop(?:s|ped)?|rename(?:s|d)?|consolidate(?:s|d)?|merge(?:s|d)?|shift(?:s|ed)?|gives?|gave|takes?|took|withhold(?:s)?|withheld|den(?:y|ies|ied)|enable(?:s|d)?|eased|loosened|eliminated|phased|reauthorized|funded|created)\b/i;
   function tidyTopicLine(raw, max) {
     max = max == null ? TOPIC_LINE_MAX : max;
     var t = String(raw == null ? '' : raw).replace(/\s+/g, ' ').replace(TOPIC_XREF, '').replace(TOPIC_SECTION_PAREN, '').replace(/\s+/g, ' ').replace(/\s+([.,;:])/g, '$1').trim();
@@ -1857,6 +1860,42 @@
     if (t.length <= max) return t;
     var cut = t.slice(0, max).replace(/\s+\S*$/, '').replace(/[\s,;:(\-–—]+$/, '');
     return cut ? cut + '…' : '';
+  }
+  function foldTopic(s) {
+    return String(s || '').toLowerCase().replace(/[\u2018\u2019\u201c\u201d]/g, "'").replace(/[^a-z0-9\s]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function topicWords(s) { return foldTopic(s).split(' ').filter(function (w) { return w.length >= 4; }); }
+  function overlapsIssueCopy(line, copy) {
+    var a = foldTopic(String(line == null ? '' : line)), b = foldTopic(String(copy == null ? '' : copy));
+    if (!a || !b) return false;
+    if (a === b) return true;
+    if (a.length >= 40 && b.length >= 40 && (a.indexOf(b) !== -1 || b.indexOf(a) !== -1)) return true;
+    var wa = topicWords(a), wb = topicWords(b);
+    if (wa.length < 5 || wb.length < 5) return false;
+    var sb = {}, i, inter = 0;
+    for (i = 0; i < wb.length; i++) sb[wb[i]] = 1;
+    for (i = 0; i < wa.length; i++) if (sb[wa[i]]) inter++;
+    var union = {};
+    for (i = 0; i < wa.length; i++) union[wa[i]] = 1;
+    for (i = 0; i < wb.length; i++) union[wb[i]] = 1;
+    var u = 0; for (var k in union) if (union.hasOwnProperty(k)) u++;
+    return u > 0 && inter / Math.min(wa.length, wb.length) >= 0.7 && inter / u >= 0.5;
+  }
+  function isConcreteChange(raw) {
+    var t = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim();
+    if (!t) return false;
+    var lead = t.replace(TOPIC_LEAD_IN, '').replace(/^(?:permanently|temporarily|also|then)\s+/i, '');
+    if (TOPICISH_OPEN.test(lead)) return false;
+    return ACTION_VERB.test(lead);
+  }
+  function isTopicish(raw, forbidden) {
+    var t = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim();
+    if (!t) return true;
+    if (TOPIC_SKIP_START.test(t) || TOPIC_SKIP_ANY.test(t)) return true;
+    if (TOPICISH_OPEN.test(t.replace(TOPIC_LEAD_IN, ''))) return true;
+    var list = forbidden || [];
+    for (var i = 0; i < list.length; i++) if (overlapsIssueCopy(t, list[i])) return true;
+    return false;
   }
   function usableTopicSentence(raw, allowJudging) {
     var t = String(raw == null ? '' : raw).replace(/\s+/g, ' ').replace(TOPIC_XREF, '').trim();
@@ -1867,16 +1906,30 @@
     if (!sentence) return '';
     return tidyTopicLine(sentence);
   }
-  function topicLine(raw) {
-    return usableTopicSentence(raw, true) || tidyTopicLine(raw);
+  function acceptTopicLine(raw, allowJudging, forbidden) {
+    var line = usableTopicSentence(raw, allowJudging);
+    if (!line) return '';
+    if (!isConcreteChange(line) || isTopicish(line, forbidden || [])) return '';
+    return line;
   }
-  function topicLineFrom(plains, rationale, max) {
+  function topicLine(raw) {
+    return acceptTopicLine(raw, true, []) || tidyTopicLine(raw);
+  }
+  function topicLineFrom(plains, rationale, maxOrOpts) {
+    var opts = (typeof maxOrOpts === 'number') ? { max: maxOrOpts } : (maxOrOpts || {});
+    var forbidden = opts.forbidden || [];
     var list = Array.isArray(plains) ? plains : (plains == null || plains === '' ? [] : [plains]);
+    var titles = Array.isArray(opts.titles) ? opts.titles : [];
     for (var i = 0; i < list.length; i++) {
-      var line = usableTopicSentence(list[i], true);
-      if (line) return line;
+      var x = list[i];
+      var plain = (x && typeof x === 'object') ? String(x.plain || x.p || '') : x;
+      var title = (x && typeof x === 'object') ? String(x.title || x.t || x.label || '') : (titles[i] == null ? '' : titles[i]);
+      var fromPlain = acceptTopicLine(plain, true, forbidden);
+      if (fromPlain) return fromPlain;
+      var fromTitle = acceptTopicLine(title, true, forbidden);
+      if (fromTitle) return fromTitle;
     }
-    return usableTopicSentence(rationale, false);
+    return acceptTopicLine(rationale, false, forbidden);
   }
   // </topic-line>
   var _officialPlains = null;
@@ -1884,14 +1937,37 @@
     var map = _officialPlains && _officialPlains[billKeyOf(_current)];
     return (map && map[issueKey]) || [];
   }
+  function issueCopyFor(key) {
+    var out = [];
+    try {
+      var S = window.PDXIssueScope;
+      var r = (S && typeof S.read === 'function') ? S.read(key) : null;
+      if (r) {
+        if (r.def) out.push(r.def);
+        if (r.inn) out.push(r.inn);
+        if (r.chip) out.push(r.chip);
+        if (r.label) out.push(r.label);
+      } else if (S) {
+        if (S.DEFS && S.DEFS[key]) out.push(S.DEFS[key]);
+        if (S.SCOPE && S.SCOPE[key] && S.SCOPE[key].inn) out.push(S.SCOPE[key].inn);
+      }
+    } catch (e) {}
+    var lab = issueLabel(key);
+    if (lab) out.push(lab);
+    return out;
+  }
   function topicLineFor(it, provisions) {
     var plains = topicPlainsFor(it.issueKey).slice();
+    var titles = [];
     if (!plains.length && provisions && provisions.length) {
       provisions.forEach(function (p) {
-        if (p && p.issueKey === it.issueKey && p.plain) plains.push(p.plain);
+        if (p && p.issueKey === it.issueKey) {
+          if (p.plain) plains.push({ plain: p.plain, title: p.label || p.title || '' });
+          else if (p.label || p.title) titles.push(p.label || p.title);
+        }
       });
     }
-    return topicLineFrom(plains, scopeSentence(it));
+    return topicLineFrom(plains, scopeSentence(it), { titles: titles, forbidden: issueCopyFor(it.issueKey) });
   }
   function fillTopicLines() {
     if (typeof document === 'undefined' || typeof document.querySelectorAll !== 'function') return;
@@ -1900,7 +1976,7 @@
     var any = false;
     for (var i = 0; i < slots.length; i++) {
       var key = slots[i].getAttribute('data-bd-topic-for');
-      var l = topicLineFrom(topicPlainsFor(key), '');
+      var l = topicLineFrom(topicPlainsFor(key), '', { forbidden: issueCopyFor(key) });
       var wrap = slots[i].closest ? slots[i].closest('.bd-lh-topic') : slots[i].parentNode;
       if (l) {
         slots[i].textContent = l; any = true;

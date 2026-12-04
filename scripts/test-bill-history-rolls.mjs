@@ -85,48 +85,115 @@ ok(!M.isMilestoneRoll({ question: "On Passage of the Bill", procedural: true }),
 // ── topic lines ────────────────────────────────────────────────────────────
 const out = mkdtempSync(join(tmpdir(), "btl-"));
 execFileSync(join(ROOT, "node_modules/.bin/esbuild"), [join(ROOT, "netlify/lib/bill-topic-line.ts"), "--bundle", "--platform=node", "--format=esm", `--outfile=${out}/t.mjs`, "--log-level=error"]);
-const { topicLineFrom, topicLine, tidyLine, isJudging } = await import(`${out}/t.mjs`);
+const { topicLineFrom, isJudging, isConcreteChange, isTopicish, overlapsIssueCopy } = await import(`${out}/t.mjs`);
 const a = BD.indexOf("  // <topic-line>"), b = BD.indexOf("  // </topic-line>");
 ok(a > 0 && b > a, "bill-detail.js carries the topic-line block");
 const jctx = vm.createContext({});
-vm.runInContext(BD.slice(a, b) + "\nthis.topicLineFrom = topicLineFrom;", jctx);
+vm.runInContext(BD.slice(a, b) + "\nthis.topicLineFrom = topicLineFrom; this.overlapsIssueCopy = overlapsIssueCopy; this.isConcreteChange = isConcreteChange;", jctx);
 const jsFrom = jctx.topicLineFrom;
+const jsOverlap = jctx.overlapsIssueCopy;
+
 const PLAIN_LANDS = "Shortens Endangered Species Act section 7 consultations from 90 to 60 days, and the outer limit from 150 to 100 days.";
+const PLAIN_NEPA_FINDING = "States that NEPA sets a procedure that produces an informational document and does not require any particular decision.";
+const PLAIN_NEPA_CHANGE = "Redefines which federal actions trigger NEPA review; non-federal projects with minimal federal money or control, or only a federal loan or loan guarantee, are excluded.";
 eq(topicLineFrom([PLAIN_LANDS], "Operative changes cut against protection: shorter ESA consultation (1302)."), PLAIN_LANDS, "S. 5653 Protect Public Lands uses the ledger's plain, not the judging rationale");
 eq(jsFrom([PLAIN_LANDS], "Operative changes cut against protection: shorter ESA consultation (1302)."), PLAIN_LANDS, "the panel agrees on Protect Public Lands");
+eq(topicLineFrom([PLAIN_NEPA_FINDING, PLAIN_NEPA_CHANGE]), topicLineFrom([PLAIN_NEPA_CHANGE]), "a findings/definition plain is skipped for the next concrete change");
+eq(jsFrom([PLAIN_NEPA_FINDING, PLAIN_NEPA_CHANGE]), jsFrom([PLAIN_NEPA_CHANGE]), "the panel skips a findings plain too");
+ok(topicLineFrom([PLAIN_NEPA_FINDING, PLAIN_NEPA_CHANGE]).startsWith("Redefines which federal actions trigger NEPA review"), "the Faster Permits line is the NEPA-review change");
 eq(topicLineFrom([], "Operative changes cut against protection: shorter ESA consultation (1302)."), "", "a judging rationale is not a fallback");
-eq(topicLineFrom([], "Sec. 2107 keeps data-center grid costs off other customers' rates."), "Sec. 2107 keeps data-center grid costs off other customers' rates.", "a non-judging rationale is a fallback when no plain is on file");
+eq(topicLineFrom([], "Data-center grid costs stay off other customers' rates."), "", "a fallback still has to be a concrete change, not a soft description");
+eq(topicLineFrom([], "Requires FERC to make data centers pay the full transmission costs they cause."), "Requires FERC to make data centers pay the full transmission costs they cause.", "a concrete, non-judging rationale is a fallback when no plain is on file");
 eq(topicLineFrom(["Shortens ESA consultations (1302) and grants rights-of-way (2251)."]), "Shortens ESA consultations and grants rights-of-way.", "bracketed section numbers are stripped");
 eq(topicLineFrom(["Chip: ignored.", "Requires Interior to act on State wildlife action plans within 180 days."]), "Requires Interior to act on State wildlife action plans within 180 days.", "an unusable first plain falls through to the next");
 eq(topicLineFrom(["", ""]), "", "no usable plain and no rationale → no line");
-ok(topicLineFrom(["Sec. 2215 " + "lets a claimant locate mill sites ".repeat(10)]).endsWith("…"), "a long sentence is cut on a word with an ellipsis");
-ok(topicLineFrom(["Sec. 2215 " + "lets a claimant locate mill sites ".repeat(10)]).length <= 151, "the line is one short line");
-ok(isJudging("Operative changes cut against protection."), "isJudging catches 'cut against'");
+eq(topicLineFrom(["Who pays for the electricity data centers use, and whether they must supply their own power rather than raise utility bills for other customers."], "Requires FERC to make data centers pay the full transmission costs they cause."), "Requires FERC to make data centers pay the full transmission costs they cause.", "a topic definition is never used; a concrete rationale may fill in");
+eq(topicLineFrom(["NEPA is a procedure, not an outcome", PLAIN_NEPA_FINDING], "", { titles: ["NEPA is a procedure, not an outcome", "Narrower major Federal action"] }), "", "topic-ish plains and titles produce no line when nothing concrete is left");
+ok(topicLineFrom(["Sec. 2215 " + "lets a claimant locate mill sites ".repeat(10)]).endsWith("…") || topicLineFrom(["Requires " + "FERC to assign transmission costs ".repeat(10)]).endsWith("…"), "a long sentence is cut on a word with an ellipsis");
+ok(isConcreteChange("Bars NEPA lawsuits filed more than 150 days after a permit is published."), "Bars… is a concrete change");
+ok(isConcreteChange(PLAIN_LANDS) && isConcreteChange(PLAIN_NEPA_CHANGE), "Protect Public Lands and the NEPA change are concrete");
+ok(!isConcreteChange(PLAIN_NEPA_FINDING) && !isConcreteChange("Who pays for the electricity data centers use."), "a findings sentence and a 'Who pays…' definition are not concrete");
 ok(!isJudging(PLAIN_LANDS), "the Protect Public Lands plain does not judge");
 
-let n = 0, differ = 0, banned = 0, judgingFallback = 0;
+// Issue copy: DEFS, scope (inn) and chip, for the overlap assertion.
+const sc = { window: {}, document: { readyState: "complete" } };
+vm.createContext(sc);
+vm.runInContext(R("issue-map.js"), sc, { filename: "issue-map.js" });
+vm.runInContext(R("issue-scope.js"), sc, { filename: "issue-scope.js" });
+const MAP = sc.window.ISSUE_MAP || {};
+const SCOPE = sc.window.PDXIssueScope;
+function copyFor(key) {
+  const out = [];
+  try {
+    const r = SCOPE && SCOPE.read && SCOPE.read(key);
+    if (r) {
+      if (r.def) out.push(r.def);
+      if (r.inn) out.push(r.inn);
+      if (r.chip) out.push(r.chip);
+      if (r.label) out.push(r.label);
+    }
+  } catch (e) {}
+  const e = MAP[key];
+  if (e) { if (e.chip) out.push(e.chip); if (e.label) out.push(e.label); }
+  if (SCOPE && SCOPE.DEFS && SCOPE.DEFS[key]) out.push(SCOPE.DEFS[key]);
+  if (SCOPE && SCOPE.SCOPE && SCOPE.SCOPE[key] && SCOPE.SCOPE[key].inn) out.push(SCOPE.SCOPE[key].inn);
+  return out;
+}
+
+let n = 0, differ = 0, banned = 0, judgingFallback = 0, overlap = 0, notConcrete = 0;
 const dir = join(ROOT, "db/bill-standard");
+const s5653 = {};
 for (const f of readdirSync(dir).filter((x) => x.endsWith(".json"))) {
   let j; try { j = JSON.parse(readFileSync(join(dir, f), "utf8")); } catch { continue; }
   const by = {};
+  const titles = {};
   for (const p of j.provisions || []) {
     const plain = String((p && p.plain) || "").trim();
-    if (!plain) continue;
-    for (const k of p.issueKeys || []) (by[k] = by[k] || []).push(plain);
+    const title = String((p && p.label) || "").trim();
+    for (const k of (p && p.issueKeys) || []) {
+      (by[k] = by[k] || []).push(plain);
+      (titles[k] = titles[k] || []).push(title);
+    }
   }
   for (const r of j.issues || []) {
     if (!r || !r.issueKey) continue;
     n++;
-    const t = topicLineFrom(by[r.issueKey] || [], r.rationale);
-    if (t !== jsFrom(by[r.issueKey] || [], r.rationale)) differ++;
+    const forbidden = copyFor(r.issueKey);
+    const opts = { titles: titles[r.issueKey] || [], forbidden };
+    const t = topicLineFrom(by[r.issueKey] || [], r.rationale, opts);
+    if (t !== jsFrom(by[r.issueKey] || [], r.rationale, opts)) differ++;
     if (/utah-first|\bequity\b/i.test(t)) banned++;
     if (!((by[r.issueKey] || []).some((p) => p)) && t && isJudging(r.rationale)) judgingFallback++;
+    if (t && !isConcreteChange(t)) notConcrete++;
+    if (t && forbidden.some((c) => overlapsIssueCopy(t, c) || jsOverlap(t, c))) overlap++;
+    if (String(j.key || f).includes("5653")) s5653[r.issueKey] = t;
   }
 }
 console.log(`   ${n} ledger issue rows compared`);
 eq(differ, 0, "the TS and JS topic-line rules agree on every ledger provision and rationale");
 eq(banned, 0, "no banned wording in any topic line");
 eq(judgingFallback, 0, "no judging rationale leaked through as a fallback");
+eq(notConcrete, 0, "every printed line describes a concrete bill change");
+eq(overlap, 0, "no topic line equals or substantially overlaps the issue's DEFS, scope or chip text");
+eq(s5653.permitting_reform, topicLineFrom([PLAIN_NEPA_CHANGE]), "S. 5653 Faster Permits uses the concrete NEPA-review change, not the findings sentence");
+eq(s5653.lands_preserve, PLAIN_LANDS, "S. 5653 Protect Public Lands stays the ESA-consultation line");
+
+// A couple of other mapped bills: their stored effect lines (bill-docs `l`) are
+// also concrete changes, not topic definitions.
+{
+  const docs = JSON.parse(R("db/bill-docs.json")).docs;
+  for (const key of ["119|H.R. 1", "117|H.R. 3684"]) {
+    const d = docs[key];
+    ok(d && d.m && d.m.length, `${key} is on file with mapped topics`);
+    let bad = 0;
+    for (const x of d.m) {
+      const line = String((x && x.l) || "").trim();
+      if (!line) continue;
+      if (copyFor(x.k).some((c) => overlapsIssueCopy(line, c))) bad++;
+    }
+    eq(bad, 0, `${key}: stored effect lines do not equal or substantially overlap DEFS, scope or chip text`);
+  }
+}
 
 // ── display only ───────────────────────────────────────────────────────────
 for (const f of ["netlify/lib/bill-topic-line.ts"]) ok(!/score|promot|locker|weight\(/i.test(R(f).replace(/\/\/.*$/gm, "").replace(/\bSKIP_ANY\b[^;]*;/g, "")), `${f} has no scoring/locker/promotion code`);

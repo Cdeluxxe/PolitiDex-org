@@ -1,29 +1,31 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // bill-topic-line.ts — ONE PLAIN LINE UNDER EACH TOPIC A BILL IS MAPPED TO.
 //
-// DISPLAY ONLY. The line is what the bill does on that topic, taken word for
-// word from the ledger's provisions[].plain (db/bill-standard/), keyed by
-// issue, in the ledger's own order. The first usable plain is the line; nothing
-// is composed or joined across provisions. A long line is cut on a word
-// boundary with an ellipsis, at about 150 characters, and bracketed section
-// numbers ("(1302)", "(Sec. 2107)") are stripped so they do not clutter it.
+// DISPLAY ONLY. The line is what THIS BILL does on that topic, taken word for
+// word from a ledger provision's plain text (db/bill-standard/ provisions[].plain,
+// keyed by issue, in the ledger's order). Only a sentence that describes a
+// concrete change is used — shortens, requires, bars, funds, repeals, sets,
+// extends, exempts, and similar verbs acting on a provision. Findings
+// ("States that NEPA is…"), topic definitions, scope sentences, chip text and
+// issue labels are never used. If a provision's plain is topic-ish, its title is
+// tried, then the next provision for that issue. A topic with no concrete
+// sentence gets NO line — never a topic summary, and never a guess.
 //
-// The mapped row's rationale is a FALLBACK only: used when no plain is on file,
-// and only when the sentence does not judge ("cut against", "undermine",
-// "helps", "hurts", and similar). Sentences about the topic's definition or the
-// curators' filing system are also passed over. A topic with no usable sentence
-// gets NO line — the page never fills the gap with a guess. Nothing is scored,
-// mapped or ranked here.
+// A long line is cut on a word boundary with an ellipsis, at about 150
+// characters, and bracketed section numbers ("(1302)", "(Sec. 2107)") are
+// stripped so they do not clutter it. The mapped row's rationale is a FALLBACK
+// only when no concrete plain or title is on file, and only when it does not
+// judge ("cut against", "undermine", "helps", "hurts") and is itself a concrete
+// change, not a definition.
 //
-// bill-detail.js (the in-page panel) carries the same rules as plain JS, because
-// the panel cannot import this file; scripts/test-bill-history-rolls.mjs runs both
-// over every ledger provision and rationale in the archive and fails on any
-// difference.
+// bill-detail.js (the in-page panel) carries the same rules as plain JS;
+// scripts/test-bill-history-rolls.mjs runs both over every ledger provision
+// and fails on any difference, and asserts that no line equals or substantially
+// overlaps the issue's DEFS, scope or chip text.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const TOPIC_LINE_MAX = 150;
 
-// A stop that ends nothing: "Sec. 2107", "H.R. 2347", "42 U.S.C. 4333", "Div. A".
 const ABBREV_TAIL = /(?:^|[\s(\[])(?:[A-Za-z]|Sec|Secs|No|Nos|Art|Res|Amdt|Amdts|Div|Doc|Ch|Pt|Cl|Stat|Pub|Cong|Rep|Reps|Sen|Sens|Fed|Reg|Regs|Cir|Ed|Dept|Govt|Comm|Subpt|vol|pp|al|etc|approx|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|Mr|Mrs|Ms|Dr|St)$/;
 
 export function splitSentences(s: string): string[] {
@@ -44,19 +46,21 @@ export function splitSentences(s: string): string[] {
   return out.map((t) => t.trim()).filter(Boolean);
 }
 
-// A sentence that opens with a label the curators use to talk about the topic or
-// to each other, or that carries the filing system's own vocabulary.
 const SKIP_START = /^\s*(?:chip|scope|precedent|split row|contested|read as|note|secondary|primary|internal|advanced\s*=|supporters|the key'?s)\b/i;
 const SKIP_ANY = /\bsee claims?\b|\byea_\w+|\b[a-z]{3,}_[a-z][a-z_]*\b|\b(?:this|the|that) (?:row|key|chip|axis)\b|\brows? (?:above|below)\b|\bscope\b|\bweight/i;
 const XREF_PAREN = /\s*\((?:see|cf\.?)\s[^)]*\)/gi;
-// Bracketed section numbers that clutter a one-line summary: (1302), (Sec. 2107),
-// (1106, 1205, and 1134 in the substitute). Left alone: (FY2027-2031),
-// (including Tribal cultural burning).
 const SECTION_PAREN = /\s*\(\s*(?:secs?\.?\s*)?\d{2,5}(?:\s*[-–—]\s*\d{2,5})?(?:\s*(?:,|;|\/|and|or|&)\s*(?:secs?\.?\s*)?\d{2,5}(?:\s*[-–—]\s*\d{2,5})?)*(?:,?\s*(?:and\s+)?(?:secs?\.?\s*)?\d{2,5})*(?:,?\s*(?:in the substitute|substitute only))?\.?\s*\)/gi;
-// Evaluative wording: a rationale that judges is not a fallback. Plains are the
-// ledger's own "what the bill does" text and are not filtered on this list
-// (they do not use these phrases).
 const JUDGING = /\b(?:cut against|cuts against|cutting against|undermine[sd]?|undermining|helps|helping|hurts?|hurting|harms?|harming|weakens?|weakening|threatens?|threatening|rolls back|runs against|runs with)\b/i;
+
+// Findings and definitional openers: these describe a topic or restate existing
+// law, not a change the bill makes.
+const TOPICISH_OPEN = /^(?:who\b|whether\b|what (?:a|the)\b|how (?:long|much)\b|a middle-ground\b|making lower\b|preparing for\b|public investment in\b|government-to-government\b|keep public lands\b|(?:states|declares|finds|provides|clarifies|confirms|reaffirms) that\b)/i;
+
+// A concrete change the bill makes. Matched at the start of the sentence,
+// after an optional "The bill" / "Sec. 2107" lead-in, so "States that NEPA sets
+// a procedure" (whose first verb is "States") is not treated as a "sets".
+const LEAD_IN = /^(?:the bill |this (?:act|measure|section) |sec(?:tion)?\.?\s*[\d.]+\s+)/i;
+const ACTION_VERB = /^(?:shorten(?:s|ed)?|require(?:s|d)?|bars?|barred|fund(?:s|ed)?|repeal(?:s|ed)?|sets?|set|extend(?:s|ed)?|exempt(?:s|ed)?|lets?|let|create(?:s|d)?|authorize(?:s|d)?|authorise(?:s|d)?|limit(?:s|ed)?|cuts?|cut|replace(?:s|d)?|treat(?:s|ed)?|redefine(?:s|d)?|narrow(?:s|ed)?|direct(?:s|ed)?|prohibit(?:s|ed)?|amend(?:s|ed)?|adds?|added|remove(?:s|d)?|waive(?:s|d)?|assign(?:s|ed)?|grant(?:s|ed)?|appropriate(?:s|d)?|establish(?:es|ed)?|impose(?:s|d)?|caps?|capped|raise(?:s|d)?|lower(?:s|ed)?|increase(?:s|d)?|reduce(?:s|d)?|transfer(?:s|ed)?|terminate(?:s|d)?|sunsets?|strike(?:s|d)?|insert(?:s|ed)?|revise(?:s|d)?|expand(?:s|ed)?|widen(?:s|ed)?|tighten(?:s|ed)?|accelerate(?:s|d)?|delay(?:s|ed)?|block(?:s|ed)?|bans?|banned|forbid(?:s|den)?|allow(?:s|ed)?|makes?|made|keep(?:s)?|kept|drop(?:s|ped)?|open(?:s|ed)?|close(?:s|d)?|move(?:s|d)?|build(?:s|ed)?|ends?|ended|stop(?:s|ped)?|rename(?:s|d)?|consolidate(?:s|d)?|merge(?:s|d)?|shift(?:s|ed)?|gives?|gave|takes?|took|withhold(?:s)?|withheld|den(?:y|ies|ied)|enable(?:s|d)?|eased|loosened|eliminated|phased|reauthorized|funded|created)\b/i;
 
 export function isJudging(raw: unknown): boolean {
   return JUDGING.test(String(raw == null ? "" : raw));
@@ -70,6 +74,52 @@ export function tidyLine(raw: unknown, max = TOPIC_LINE_MAX): string {
   return cut ? cut + "…" : "";
 }
 
+function fold(s: string): string {
+  return String(s || "")
+    .toLowerCase()
+    .replace(/[\u2018\u2019\u201c\u201d]/g, "'")
+    .replace(/[^a-z0-9\s]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function words(s: string): string[] {
+  return fold(s).split(" ").filter((w) => w.length >= 4);
+}
+
+// True when `line` is the same idea as a definition, scope note or chip: equal
+// after normalizing, one contains the other (when the shorter is long enough
+// to be a real phrase), or most of their significant words are shared.
+export function overlapsIssueCopy(line: unknown, copy: unknown): boolean {
+  const a = fold(String(line == null ? "" : line));
+  const b = fold(String(copy == null ? "" : copy));
+  if (!a || !b) return false;
+  if (a === b) return true;
+  if (a.length >= 40 && b.length >= 40 && (a.includes(b) || b.includes(a))) return true;
+  const wa = words(a), wb = words(b);
+  if (wa.length < 5 || wb.length < 5) return false;
+  const sb = new Set(wb);
+  const inter = wa.filter((w) => sb.has(w)).length;
+  const union = new Set(wa.concat(wb)).size;
+  return union > 0 && inter / Math.min(wa.length, wb.length) >= 0.7 && inter / union >= 0.5;
+}
+
+export function isConcreteChange(raw: unknown): boolean {
+  const t = String(raw == null ? "" : raw).replace(/\s+/g, " ").trim();
+  if (!t) return false;
+  const lead = t.replace(LEAD_IN, "").replace(/^(?:permanently|temporarily|also|then)\s+/i, "");
+  if (TOPICISH_OPEN.test(lead)) return false;
+  return ACTION_VERB.test(lead);
+}
+
+export function isTopicish(raw: unknown, forbidden: unknown[] = []): boolean {
+  const t = String(raw == null ? "" : raw).replace(/\s+/g, " ").trim();
+  if (!t) return true;
+  if (SKIP_START.test(t) || SKIP_ANY.test(t)) return true;
+  if (TOPICISH_OPEN.test(t.replace(LEAD_IN, ""))) return true;
+  for (const f of forbidden) if (overlapsIssueCopy(t, f)) return true;
+  return false;
+}
+
 function usableSentence(raw: unknown, opts: { allowJudging: boolean }): string {
   const t = String(raw == null ? "" : raw).replace(/\s+/g, " ").replace(XREF_PAREN, "").trim();
   if (!t) return "";
@@ -78,20 +128,38 @@ function usableSentence(raw: unknown, opts: { allowJudging: boolean }): string {
   return tidyLine(sentence);
 }
 
-// A single string's first usable sentence, tidied. Prefer topicLineFrom when
-// plains and a rationale are both on hand.
-export function topicLine(raw: unknown, max = TOPIC_LINE_MAX): string {
-  return usableSentence(raw, { allowJudging: true }) || tidyLine(raw, max);
+function accept(raw: unknown, opts: { allowJudging: boolean; forbidden: unknown[] }): string {
+  const line = usableSentence(raw, { allowJudging: opts.allowJudging });
+  if (!line) return "";
+  if (!isConcreteChange(line) || isTopicish(line, opts.forbidden)) return "";
+  return line;
 }
 
+export type TopicLineOpts = { titles?: unknown[]; forbidden?: unknown[]; max?: number };
+
 // THE LINE FOR A TOPIC. `plains` is the ledger's provisions[].plain for that
-// issue, in ledger order. The first that tidies to a line wins. `rationale` is
-// used only when every plain is empty, and only when it does not judge.
-export function topicLineFrom(plains: unknown, rationale?: unknown, max = TOPIC_LINE_MAX): string {
+// issue, in ledger order (or {plain, title} items). The first concrete change
+// wins; a topic-ish plain falls through to that provision's title, then the
+// next provision. `rationale` is used only when nothing concrete is on file.
+export function topicLineFrom(plains: unknown, rationale?: unknown, maxOrOpts?: number | TopicLineOpts): string {
+  const opts: TopicLineOpts = typeof maxOrOpts === "number" ? { max: maxOrOpts } : (maxOrOpts || {});
+  const forbidden = opts.forbidden || [];
   const list = Array.isArray(plains) ? plains : plains == null || plains === "" ? [] : [plains];
-  for (const p of list) {
-    const line = usableSentence(p, { allowJudging: true });
-    if (line) return line;
+  const titles = Array.isArray(opts.titles) ? opts.titles : [];
+  for (let i = 0; i < list.length; i++) {
+    const x = list[i];
+    const plain = x && typeof x === "object" ? String((x as { plain?: string; p?: string }).plain || (x as { p?: string }).p || "") : x;
+    const title = x && typeof x === "object"
+      ? String((x as { title?: string; t?: string; label?: string }).title || (x as { t?: string }).t || (x as { label?: string }).label || "")
+      : (titles[i] == null ? "" : titles[i]);
+    const fromPlain = accept(plain, { allowJudging: true, forbidden });
+    if (fromPlain) return fromPlain;
+    const fromTitle = accept(title, { allowJudging: true, forbidden });
+    if (fromTitle) return fromTitle;
   }
-  return usableSentence(rationale, { allowJudging: false });
+  return accept(rationale, { allowJudging: false, forbidden });
+}
+
+export function topicLine(raw: unknown, max = TOPIC_LINE_MAX): string {
+  return accept(raw, { allowJudging: true, forbidden: [] }) || tidyLine(raw, max);
 }
