@@ -37,6 +37,7 @@ export const SOURCE_CLASSES = {
   statewide_official: "governor or statewide official site — press release or issue page",
   campaign_issues: "campaign Issues / Priorities sub-page",
   // Pool v2 (db/raw-ingest-pool-expansion-2026-11.json) — evidence tier 2.
+  official_feed: "the member's own press-release RSS / Atom feed, used where their HTML pages refuse the crawler (one record per item)",
   official_gov: "other official government host that is the politician's own office, committee or member page (tier 2)",
 };
 
@@ -225,6 +226,33 @@ export const EXTRA_SOURCES = [
   ...CAMPAIGN_ISSUES.map((s) => ({ ...s, source_class: "campaign_issues" })),
   ...CONGRESS_GOV.map((s) => ({ ...s, source_class: "congress_gov" })),
 ];
+
+// ── Official press-release feeds (source_class "official_feed") ─────────────
+// Feeds the member's OWN site advertises (`found_on`: the page whose
+// <link rel="alternate"> or footer link names it). Each answered 200 with items
+// when checked from a plain host on 2026-12-04 (raw-ingest-social.mjs reads
+// them (Britt's /feed/ answered 200 but held no items, so it is left out); one record per item, linked to the item's own page). They stand in for
+// pages that answer the crawler with 403 or time out. Their health key is
+// separate from the HTML pages' (raw-ingest-hosts.mjs healthKey), so a blocked
+// page does not cool the feed. Merged into ROSTER by raw-ingest-core.mjs.
+export const OFFICIAL_FEEDS = [
+  { politician_id: "ashley_moody", topic: "cost_living", source_type: "official Senate press release feed",
+    url: "https://www.moody.senate.gov/press-releases/feed/", found_on: "https://www.moody.senate.gov/press-releases/" },
+  { politician_id: "garbarino", topic: "lower_taxes", source_type: "official House press release feed",
+    url: "https://garbarino.house.gov/rss.xml", found_on: "https://garbarino.house.gov/media/press-releases" },
+  { politician_id: "hudson", topic: "energy_production", source_type: "official House press release feed",
+    url: "https://hudson.house.gov/rss.xml", found_on: "https://hudson.house.gov/media/press-releases" },
+  { politician_id: "runestad_mi", topic: "cost_living", source_type: "official state legislature press release feed",
+    url: "https://www.senatorjimrunestad.com/feed/", found_on: "https://www.senatorjimrunestad.com/press-releases/" },
+  { politician_id: "murray", topic: "cost_living", source_type: "official Senate press release feed",
+    url: "https://www.murray.senate.gov/category/press-releases/feed/", found_on: "https://www.murray.senate.gov/category/press-releases/" },
+  { politician_id: "brian_mast", topic: "america_first_fp", source_type: "official House news feed",
+    url: "https://mast.house.gov/feed/", found_on: "https://mast.house.gov/" },
+  { politician_id: "dan_cox", topic: "cost_living", source_type: "campaign news feed",
+    url: "https://dancoxforgovernor.com/feed/", found_on: "https://dancoxforgovernor.com/" },
+  { politician_id: "jared_huffman", topic: "lands_keep_public", source_type: "official House news feed",
+    url: "https://huffman.house.gov/rss/feeds/", found_on: "https://huffman.house.gov/media-center/press-releases" },
+].map((s) => ({ ...s, source_class: "official_feed", source_id: "official-feed" }));
 
 // ── Own-site newsroom indexes (priority newsrooms, 2026-11-27) ──
 // Each member's OWN senate.gov / house.gov press-release or news index (never

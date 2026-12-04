@@ -207,9 +207,9 @@ await t("existing tier-1 and tier-2 rows and their pages are unchanged; rows tha
       assert.deepEqual(JSON.parse(JSON.stringify(r)), JSON.parse(JSON.stringify(b)), `${b.politician_id}: row unchanged`);
       continue;
     }
-    // A page-less tier-3 row gains only resolved pages.
+    // A page-less tier-3 row gains only resolved pages (and its official press-release feed, raw-ingest-source-types.mjs OFFICIAL_FEEDS).
     if (r.sources.length) changed++;
-    assert.ok(r.sources.every((s) => s.resolved_by), `${b.politician_id}: only resolved pages added`);
+    assert.ok(r.sources.every((s) => s.resolved_by || s.source_class === "official_feed"), `${b.politician_id}: only resolved pages added`);
     assert.equal(r.official, b.official);
   }
   assert.equal(changed, core.RESOLUTION.resolved.length);

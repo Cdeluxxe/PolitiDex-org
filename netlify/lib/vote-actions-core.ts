@@ -100,7 +100,7 @@ export const NO_MEASURE_BACKOFF_HOURS = [1, 3, 6, 12, 24, 48, 72] as const;
 const CONGRESS_API = "https://api.congress.gov/v3";
 const SENATE_LIS = "https://www.senate.gov/legislative/LIS";
 export const LEGISLATORS_URL = "https://unitedstates.github.io/congress-legislators/legislators-current.json";
-const UA = "PolitiDex vote-actions/1 (+https://politidex.fyi)";
+const UA = "PolitiDex vote-actions/1 (+https://politidex.fyi/crawler)";
 
 // The tag allow-list: the issue-key register the related-issues map relates.
 // Both lists are generated from the same register and must agree.

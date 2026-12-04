@@ -332,7 +332,7 @@ export const rawKeyFor = (st: string, uuid: string, fetchedAt: string) => `opens
 class RateLimited extends Error { daily: boolean; constructor(msg: string, daily: boolean) { super(msg); this.daily = daily; } }
 
 async function getJson(deps: RunDeps, url: string): Promise<any> {
-  const res = await deps.fetch(url, { headers: { "X-API-KEY": String(deps.apiKey), accept: "application/json", "user-agent": "PolitiDex state-votes (+https://politidex.fyi)" }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) } as any);
+  const res = await deps.fetch(url, { headers: { "X-API-KEY": String(deps.apiKey), accept: "application/json", "user-agent": "PolitiDex state-votes (+https://politidex.fyi/crawler)" }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) } as any);
   if (res.status === 429) {
     const body = await res.text().catch(() => "");
     throw new RateLimited(`Open States rate limit (HTTP 429) ${body.slice(0, 120)}`, /day|daily/i.test(body));

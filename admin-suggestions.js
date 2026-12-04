@@ -27,7 +27,7 @@
   var TYPE_LABEL = { url: 'New URL', score: 'Cross-topic score', key: 'New issue key', fail: 'Keeps failing' };
   var TYPES = ['url', 'score', 'key', 'fail'];
   var LIST_CAP = 100; // rows drawn per coverage list; the API has the full list
-  var state = { entries: [], raw: false, filter: '', register: null, registerAsked: false, total: 0, max: 0, updated: null, loaded: false };
+  var state = { entries: [], cooldowns: {}, raw: false, filter: '', register: null, registerAsked: false, total: 0, max: 0, updated: null, loaded: false };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -113,9 +113,15 @@
   function reasonBadges(classes) {
     return classes.map(function (c) { return '<span class="sg-badge" data-reason="' + esc(c) + '">' + esc(reasonLabel(c)) + '</span>'; }).join('');
   }
+  /** "cooling down until Dec 7" chip for a host the crawler is resting (from the API's host_cooldowns). */
+  function coolChip(host) {
+    var c = state.cooldowns && state.cooldowns[String(host || '').replace(/^www\./i, '').toLowerCase()];
+    if (!c) return '';
+    return '<span class="sg-badge" data-cooldown="1" title="Strike ' + esc(c.strikes) + '. The crawler skips this host until then, then tries once more.">cooling down until ' + when(c.until) + '</span>';
+  }
   function renderFailGroup(g) {
     var d = g.latest ? (g.latest.e.details || {}) : {};
-    var line = '<div class="sg-line"><b>' + esc(g.host || 'unknown host') + '</b>' + reasonBadges(g.classes) + '</div>';
+    var line = '<div class="sg-line"><b>' + esc(g.host || 'unknown host') + '</b>' + reasonBadges(g.classes) + coolChip(g.host) + '</div>';
     var sub = '<div class="sg-sub">' + g.pages + ' page' + (g.pages === 1 ? '' : 's') + ' failing' +
       (g.maxRun ? ' · up to <b>' + g.maxRun + '</b> failed pulls in a row' : '') + (g.since ? ' · since ' + when(g.since) : '') + '</div>';
     var last = '<div class="sg-sub">Latest: ' + esc(d.last_error || '') + '</div>';
@@ -355,6 +361,8 @@
     }).then(function (data) {
       if (!data) return;
       state.entries = Array.isArray(data.entries) ? data.entries : [];
+      state.cooldowns = {};
+      (Array.isArray(data.host_cooldowns) ? data.host_cooldowns : []).forEach(function (c) { if (c && c.host && c.host.indexOf('~feed') < 0) state.cooldowns[c.host] = c; });
       state.loaded = true;
       state.updated = data.updated_at || null;
       var meta = $('sg-meta');

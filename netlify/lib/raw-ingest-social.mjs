@@ -34,6 +34,7 @@ import { cleanReadableText } from "./evidence-locker-core.mjs";
 import { fetchOEmbed } from "./youtube-oembed.mjs";
 import { readTranscript, hasOwnSpeech, enqueueTranscript, buildVideoRecord, videoRecordKey } from "./video-transcripts.mjs";
 import { isCspanSource } from "./page-ownership.mjs";
+import { describeFetchError } from "./raw-ingest-hosts.mjs";
 
 export const SOCIAL_CLASSES = {
   youtube: "official YouTube channel — recent videos (transcript, else description)",
@@ -48,7 +49,81 @@ export const VIDEO_META_TIMEOUT_MS = 6_000;   // oEmbed lookup for one cited vid
 export const SOCIAL_EXCERPT_MAX = 280;        // same ceiling as a Locker excerpt
 export const SOCIAL_WEIGHT = "mention";       // unscored: the lowest weight
 
-const UA = "PolitiDex raw-ingest (+https://politidex.fyi)";
+const UA = "PolitiDex raw-ingest (+https://politidex.fyi/crawler)";
+
+// ── Official press-release feeds (source_class "official_feed") ─────────────
+// A member's own RSS / Atom press-release feed, used where their HTML pages
+// refuse the crawler. One configured feed = one source slot. Per new item
+// (not already stored under its key) ONE page-shaped raw record is written:
+// `url` = the item's own link on the member's official host (so a Locker item
+// cites the real release, not the feed), `body` = the item's title and text as
+// the feed publishes them (HTML), `feed_url` = the feed. The record then goes
+// through the same onRecord hook as a page. Items off the feed's host are
+// dropped. Feeds are never harvested for links (raw-ingest-fresh.mjs).
+export const FEED_MAX_ITEMS = 3;
+export const FEED_TIMEOUT_MS = 8_000;
+const feedHost = (u) => { try { return new URL(u).hostname.replace(/^www\./, "").toLowerCase(); } catch { return ""; } };
+const shortHash = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); };
+
+/** Parse an RSS 2.0 or Atom feed → [{ title, link, published, html }], in feed order. */
+export function parseFeedItems(xml) {
+  const out = [];
+  for (const m of String(xml || "").matchAll(/<(item|entry)(?:\s[^>]*)?>([\s\S]*?)<\/\1>/g)) {
+    const e = m[2];
+    const title = tag(e, "title");
+    const link = tag(e, "link") || (/<link\b[^>]*\bhref="([^"]+)"/.exec(e) || [])[1] || "";
+    const published = tag(e, "pubDate") || tag(e, "published") || tag(e, "updated") || "";
+    const html = tag(e, "content:encoded") || tag(e, "content") || tag(e, "description") || tag(e, "summary") || "";
+    if (link) out.push({ title, link: decode(link).trim(), published, html });
+  }
+  return out;
+}
+
+/** The record for one feed item, or null when its link is not on the feed's own host. */
+export function feedItemRecord(src, it, fetchedAt) {
+  const want = feedHost(src.url);
+  let link;
+  try { const u = new URL(it.link); if (u.protocol === "http:") u.protocol = "https:"; for (const k of [...u.searchParams.keys()]) if (/^utm_/i.test(k)) u.searchParams.delete(k); link = u.toString(); } catch { return null; }
+  if (feedHost(link) !== want) return null;
+  const body = `<article><h1>${String(it.title).replace(/</g, "&lt;")}</h1>\n${it.html}</article>`;
+  return {
+    url: link, final_url: link, fetched_at: fetchedAt, source_type: src.source_type, politician_id: src.politician_id, topic: src.topic,
+    source_id: src.source_id, ...(src.source_tier ? { source_tier: src.source_tier } : {}),
+    http_status: 200, content_type: "text/html (from the member's feed)", feed_url: src.url, ...(it.published ? { published: it.published } : {}),
+    body_chars: body.length, body,
+  };
+}
+
+/** Pull one official feed. Never throws; same result shape as pullOne. */
+export async function pullOfficialFeed(src, { fetch, store, now = () => new Date(), onRecord, log = console.log, storeName = "raw-ingest" }) {
+  const fetchedAt = now().toISOString();
+  const stats = { items: 0, stored: 0, seen: 0 };
+  try {
+    const res = await fetch(src.url, { headers: { "user-agent": UA, accept: "application/rss+xml,application/atom+xml,application/xml,text/xml,*/*" }, redirect: "follow", signal: AbortSignal.timeout(FEED_TIMEOUT_MS) });
+    const xml = await res.text();
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const items = parseFeedItems(xml).map((it) => feedItemRecord(src, it, fetchedAt)).filter(Boolean).slice(0, FEED_MAX_ITEMS);
+    if (!items.length) throw new Error("empty body");
+    stats.items = items.length;
+    const keys = [];
+    for (const record of items) {
+      const key = [src.politician_id, src.topic, src.source_id, shortHash(record.url)].filter(Boolean).join("/") + ".json";
+      if (await storedRecord(store, key)) { stats.seen++; continue; }
+      await store.setJSON(key, record);
+      stats.stored++; keys.push(key);
+      log(`raw-ingest: OK ${record.url} (feed ${src.url}) → ${storeName}/${key} (${record.body_chars} chars)`);
+      if (onRecord) {
+        try { await onRecord(Object.freeze({ ...record, key })); }
+        catch (e) { log(`raw-ingest: hook error for ${key} — ${e?.message || e}`); }
+      }
+    }
+    return { ok: true, key: keys[0] ?? null, url: src.url, fetched_at: fetchedAt, feed: stats };
+  } catch (e) {
+    const { cls, error } = describeFetchError(e);
+    log(`raw-ingest: FAIL ${src.url} at ${fetchedAt} — ${error}`);
+    return { ok: false, url: src.url, fetched_at: fetchedAt, error, error_class: cls, feed: stats };
+  }
+}
 
 export const youtubeFeedUrl = (channelId) => `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
 export const youtubeWatchUrl = (videoId) => `https://www.youtube.com/watch?v=${videoId}`;

@@ -1,7 +1,7 @@
 import { REQUESTED_POLITICIANS } from "./raw-ingest-expansion.mjs";
 import { describeFetchError, pullProbeFirst } from "./raw-ingest-hosts.mjs";
-import { EXTRA_SOURCES, NEW_STATE_LEGISLATORS, SOURCE_CLASSES, NEW_SOCIAL_ROSTER, SOCIAL_SOURCES, OWN_SITE_NEWSROOMS, NEWLY_ELECTED_SOURCES } from "./raw-ingest-source-types.mjs";
-import { pullYouTube, pullYouTubeVideo, isSocial, SOCIAL_CLASSES } from "./raw-ingest-social.mjs";
+import { EXTRA_SOURCES, NEW_STATE_LEGISLATORS, SOURCE_CLASSES, NEW_SOCIAL_ROSTER, SOCIAL_SOURCES, OWN_SITE_NEWSROOMS, NEWLY_ELECTED_SOURCES, OFFICIAL_FEEDS } from "./raw-ingest-source-types.mjs";
+import { pullYouTube, pullYouTubeVideo, pullOfficialFeed, isSocial, SOCIAL_CLASSES } from "./raw-ingest-social.mjs";
 import { pullSpeechTranscript } from "./raw-ingest-video.mjs";
 import { preferWordGaps } from "./raw-ingest-word-gap.mjs";
 import POOL_EXPANSION from "../../db/raw-ingest-pool-expansion-2026-11.json" with { type: "json" };
@@ -15,8 +15,9 @@ import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
 import MEMBER_MAP from "../../db/vr-member-map.json" with { type: "json" };
 import { RETIRED_SOURCES } from "./raw-ingest-retired.mjs";
 import { resolveRoster } from "./raw-ingest-resolve.mjs";
+import { applyCorrections } from "./raw-ingest-corrections.mjs";
 
-export { EXTRA_SOURCES, SOURCE_CLASSES, SOCIAL_SOURCES, SOCIAL_CLASSES, OWN_SITE_NEWSROOMS, isSocial };
+export { OFFICIAL_FEEDS, EXTRA_SOURCES, SOURCE_CLASSES, SOCIAL_SOURCES, SOCIAL_CLASSES, OWN_SITE_NEWSROOMS, isSocial };
 
 // ─────────────────────────────────────────────────────────────────────────────
 // raw-ingest-core.mjs — Phase 3 ingestion pipeline, RAW STORE ONLY
@@ -92,6 +93,7 @@ export async function pullOne(src, { fetch, store, now = () => new Date(), onRec
   if (src.source_class === "youtube") return pullYouTube(src, { fetch, store, now, onRecord, log: log ?? console.log, storeName: RAW_STORE_NAME, transcriptStore });
   // A cited video from the politician's own channel (tier 2): with a cached
   // transcript, one page-shaped raw record that IS scored like any page.
+  if (src.source_class === "official_feed") return pullOfficialFeed(src, { fetch, store, now, onRecord, log: log ?? console.log, storeName: RAW_STORE_NAME });
   if (src.source_class === "youtube_video") return pullYouTubeVideo(src, { fetch, store, now, onRecord, log: log ?? console.log, storeName: RAW_STORE_NAME, transcriptStore });
   // A floor speech / hearing transcript (raw-ingest-video.mjs): only the
   // member's own speaking turns become the record body, then the same hook.
@@ -99,7 +101,7 @@ export async function pullOne(src, { fetch, store, now = () => new Date(), onRec
   const fetchedAt = now().toISOString();
   try {
     const res = await fetch(src.url, {
-      headers: { "user-agent": "PolitiDex raw-ingest (+https://politidex.fyi)", accept: "text/html,*/*" },
+      headers: { "user-agent": "PolitiDex raw-ingest (+https://politidex.fyi/crawler)", accept: "text/html,*/*" },
       redirect: "follow",
       signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     });
@@ -227,7 +229,7 @@ export async function discoverSources(sources, { fetch, log = console.log, patte
     if (known.has(normUrl(p.url))) return { p, ok: false, why: "already in pull list" };
     try {
       const res = await fetch(p.url, {
-        headers: { "user-agent": "PolitiDex raw-ingest (+https://politidex.fyi)", accept: "text/html,*/*" },
+        headers: { "user-agent": "PolitiDex raw-ingest (+https://politidex.fyi/crawler)", accept: "text/html,*/*" },
         redirect: "follow",
         signal: AbortSignal.timeout(DISCOVERY_TIMEOUT_MS),
       });
@@ -719,6 +721,21 @@ export const RESOLUTION = URL_RESOLUTION_APPLIED
     ...(OPENSTATES_APPLIED ? { openstates: OPENSTATES_MEMBER_PAGES } : {}),
   })
   : null;
+
+// Known-bad URLs fixed or dropped (raw-ingest-corrections.mjs), then the
+// official press-release feeds (OFFICIAL_FEEDS): both after URL resolution, so
+// a tier-3 row that only has a feed is not mistaken for one that has pages.
+export const URL_CORRECTIONS_APPLIED = applyCorrections(ROSTER, normUrl);
+export const OFFICIAL_FEEDS_MISSING = [];
+for (const f of OFFICIAL_FEEDS) {
+  const row = ROSTER.find((r) => r.politician_id === f.politician_id);
+  if (!row) { OFFICIAL_FEEDS_MISSING.push(f.politician_id); continue; }
+  const { found_on, ...page } = f;
+  // A tier-3 row from the full roster takes its feed only once URL resolution has given it a page, so a row that resolution leaves page-less stays page-less.
+  if (row.full_roster && !(row.sources || []).some((s) => s.resolved_by)) continue;
+  if ([...(row.sources || []), row.official].some((s) => s && normUrl(s.url) === normUrl(page.url))) continue;
+  (row.sources ||= []).push(page);
+}
 
 // The 13 politicians the rotation covered before the roster-priority pass.
 export const PREVIOUS_ROSTER = [

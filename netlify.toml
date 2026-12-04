@@ -38137,6 +38137,19 @@
   to = "/privacy.html"
   status = 200
 
+# /crawler — what the PolitiDex crawler is, what it reads, how often, and how to
+# ask us to stop. Every PolitiDex crawler user-agent links here
+# ("PolitiDex raw-ingest (+https://politidex.fyi/crawler)").
+[[redirects]]
+  from = "/crawler"
+  to = "/crawler.html"
+  status = 200
+
+[[redirects]]
+  from = "/crawler/"
+  to = "/crawler.html"
+  status = 200
+
 # /reps and /tracker — WHO REPRESENTS ME AND THE PROMISE TRACKER, the last two
 # tools the front page held closed in its own document because their scripts
 # ran only there. Each is its own document now, with its own scripts: reps.html

@@ -111,7 +111,7 @@ export function sharedHosts(roster = []) {
 /** May links be harvested from this page? */
 export function isHarvestable(src, shared = new Set()) {
   if (!src?.url || !src.politician_id) return false;
-  if (src.source_class === "youtube" || src.source_class === "congress_gov" || src.source_class === "state_legislature") return false;
+  if (src.source_class === "youtube" || src.source_class === "congress_gov" || src.source_class === "state_legislature" || src.source_class === "official_feed") return false;
   if (src.official_kind === "state_legislature") return false;
   if (NO_HARVEST_TYPE.test(String(src.source_type || ""))) return false;
   const h = hostOf(src.final_url || src.url);

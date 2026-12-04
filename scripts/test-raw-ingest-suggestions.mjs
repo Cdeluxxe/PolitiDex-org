@@ -534,5 +534,22 @@ await t('the page is folded into /admin: no standalone page, a 301 to /admin#sug
   assert.match(readFileSync(path.join(root, 'netlify/functions/raw-ingest-coverage.mts'), 'utf8'), /path: "\/api\/admin\/raw-ingest-coverage"/);
 });
 
+await t('host cooldowns: the API lists only the hosts cooling down now, and a missing host-health doc just means no chips', async () => {
+  const hh = { cycle: 1, hosts: {}, cooldowns: { 'a.gov': { until: new Date(Date.now() + 86400000).toISOString(), strikes: 2, cls: 'http_403', last_error: 'HTTP 403' }, 'old.gov': { until: '2020-01-01T00:00:00Z', strikes: 1 } } };
+  const get = (rot) => api.handle(new Request('https://politidex.fyi/api/admin/raw-ingest-suggestions', { headers: { authorization: `Bearer ${token()}` } }), { store: SHARED, auth: authOpts, rotationStore: rot }).then((r) => r.json());
+  const ok = await get({ get: async () => hh });
+  assert.deepEqual(ok.host_cooldowns.map((c) => c.host), ['a.gov']);
+  assert.equal(ok.host_cooldowns[0].strikes, 2);
+  assert.deepEqual((await get({ get: async () => { throw new Error('blob down'); } })).host_cooldowns, []);
+  assert.deepEqual((await get({ get: async () => null })).host_cooldowns, []);
+});
+
+await t('host cooldowns: a Failing host row shows a "cooling down until" chip, only for hosts the API named', () => {
+  const S = global.window?.PDXAdminSuggestions || null;
+  const src = readFileSync(path.join(root, 'admin-suggestions.js'), 'utf8');
+  assert.match(src, /cooling down until/); assert.match(src, /data-cooldown/);
+  assert.match(readFileSync(path.join(root, 'admin.html'), 'utf8'), /sg-badge\[data-cooldown\]/);
+});
+
 if (failures) { console.error(`${failures} failing`); process.exit(1); }
 console.log(`✓ raw-ingest suggestions: ${passed} checks pass`);

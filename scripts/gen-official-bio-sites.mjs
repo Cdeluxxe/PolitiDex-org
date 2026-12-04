@@ -40,7 +40,7 @@ const arg = (n, d) => { const i = process.argv.indexOf(n); return i > -1 ? proce
 const LIMIT = Number(arg("--limit", 0)) || 0;
 const CACHE = arg("--cache", "");
 const CACHED_ONLY = process.argv.includes("--cached-only");
-const UA = "Mozilla/5.0 (compatible; PolitiDexBot/1.0; +https://politidex.fyi)";
+const UA = "Mozilla/5.0 (compatible; PolitiDexBot/1.0; +https://politidex.fyi/crawler)";
 
 const SOCIAL = /(^|\.)(facebook|fb|twitter|x|instagram|youtube|youtu|linkedin|tiktok|flickr|threads|bsky|truthsocial|mastodon|vimeo|pinterest|snapchat|medium|substack|wikipedia|ballotpedia|votesmart|opensecrets|followthemoney|govtrack|legiscan|openstates|google|apple|microsoft|goo|bit|t)\.(com|net|org|me|app|gl|ly|co|social)$/i;
 // Link wrappers / shorteners: the live site is the host they redirect to, not these.

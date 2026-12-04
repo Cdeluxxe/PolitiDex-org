@@ -26,6 +26,19 @@
 //    not fail at host level, so a dead host costs one fetch, not six. A host
 //    that fails at host level on any page is skipped for the rest of the run.
 //
+// 4. COOLDOWN (across cycles). A host that keeps failing at host level is not
+//    hit every run: after COOLDOWN_403_STREAK consecutive runs ending in 403/429,
+//    or COOLDOWN_ANY_STREAK consecutive runs failing at host level for any
+//    reason (and no success between), it cools down for COOLDOWN_BASE_DAYS,
+//    doubling each time it fails again after coming back, up to
+//    COOLDOWN_MAX_DAYS. The first try after a cooldown is a probation: one more
+//    host-level failure starts the next, longer cooldown at once. Any success
+//    clears the host. The state lives in the same host-health doc (`cooldowns`)
+//    and, unlike `hosts`, survives the cycle change. A run-side outage and
+//    page-level failures (404, empty body) never count. A feed URL on a host
+//    has its own key (healthKey), so an HTML page being blocked does not skip
+//    that host's feed.
+//
 // Pure apart from the injected store.
 
 export const HOST_HEALTH_KEY = "host-health.json";
@@ -33,10 +46,22 @@ export const HOST_HEALTH_VERSION = "host-health-v1";
 export const HOST_SKIP_FAILS = 2;
 export const OUTAGE_MIN_FAILS = 4;
 export const OUTAGE_MIN_HOSTS = 3;
+export const COOLDOWN_403_STREAK = 3;
+export const COOLDOWN_ANY_STREAK = 4;
+export const COOLDOWN_BASE_DAYS = 3;
+export const COOLDOWN_MAX_DAYS = 30;
 export const HOST_LEVEL = new Set(["dns", "timeout", "refused", "reset", "tls", "network", "http_403", "http_429", "http_5xx"]);
 const NETWORK_LEVEL = new Set(["dns", "timeout", "refused", "reset", "tls", "network", "local_fd"]);
 
 export const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, "").toLowerCase(); } catch { return ""; } };
+
+const FEED_PATH = /(?:\/feed\/?|\/rss(?:\/|\.xml)?(?:feeds\/?)?|\.rss|rss\.xml|\/feeds\/videos\.xml)$/i;
+/** Health key of a URL: its host, plus "~feed" for a feed URL (blocked pages do not cool the feed). */
+export const healthKey = (u) => {
+  const h = hostOf(u);
+  if (!h) return "";
+  try { return FEED_PATH.test(new URL(u).pathname) ? `${h}~feed` : h; } catch { return h; }
+};
 
 /** { cls, detail } for a fetch / pull error (an Error, or a message string). */
 export function classifyFetchError(e) {
@@ -78,8 +103,9 @@ export function describeFetchError(e) {
 export function normaliseHostHealth(doc, cycle) {
   let d = doc;
   if (typeof d === "string") { try { d = JSON.parse(d); } catch { d = null; } }
-  if (!d || typeof d !== "object" || d.cycle !== cycle || typeof d.hosts !== "object") return { cycle, hosts: {} };
-  return { cycle, hosts: { ...d.hosts } };
+  const cooldowns = d && typeof d === "object" && d.cooldowns && typeof d.cooldowns === "object" ? { ...d.cooldowns } : {};
+  if (!d || typeof d !== "object" || d.cycle !== cycle || typeof d.hosts !== "object") return { cycle, hosts: {}, cooldowns };
+  return { cycle, hosts: { ...d.hosts }, cooldowns };
 }
 
 export async function readHostHealth(store, cycle, log = console.log) {
@@ -94,11 +120,28 @@ export async function saveHostHealth(store, health, { now = new Date(), log = co
   catch (e) { log(`raw-ingest: host health not saved — ${e?.message || e}`); return false; }
 }
 
-/** Hosts skipped for the rest of this cycle → Map(host → { fails, cls, last_error }). */
-export function skippedHosts(health) {
+/** Hosts cooling down now → Map(key → { until, strikes, cls, last_error }). */
+export function coolingHosts(health, now = new Date()) {
+  const t = new Date(now).getTime();
+  const out = new Map();
+  for (const [h, c] of Object.entries(health?.cooldowns || {})) if (c?.until && new Date(c.until).getTime() > t) out.set(h, c);
+  return out;
+}
+
+/** Hosts skipped for the rest of this cycle, or cooling down → Map(key → { fails, cls, last_error, cooling?, until? }). */
+export function skippedHosts(health, now = new Date()) {
   const out = new Map();
   for (const [h, x] of Object.entries(health?.hosts || {})) if ((x.fails || 0) >= HOST_SKIP_FAILS && !(x.ok > 0)) out.set(h, x);
+  for (const [h, c] of coolingHosts(health, now)) out.set(h, { fails: 0, cls: c.cls, last_error: c.last_error, cooling: true, until: c.until, strikes: c.strikes });
   return out;
+}
+
+/** Cooldowns for the admin Failing tab: [{ host, until, strikes, cls, last_error, active }], longest first. */
+export function cooldownSummary(health, now = new Date()) {
+  const t = new Date(now).getTime();
+  return Object.entries(health?.cooldowns || {}).filter(([, c]) => c?.until)
+    .map(([host, c]) => ({ host, until: c.until, strikes: c.strikes || 0, cls: c.cls || null, last_error: c.last_error || null, active: new Date(c.until).getTime() > t }))
+    .sort((a, b) => String(b.until).localeCompare(String(a.until)));
 }
 
 /**
@@ -108,7 +151,7 @@ export function skippedHosts(health) {
 export function filterSkippedHosts(sources, skip, { protect = new Set(), norm = (u) => u } = {}) {
   const kept = [], dropped = [];
   for (const s of sources || []) {
-    if (skip.has(hostOf(s.url)) && !protect.has(norm(s.url))) dropped.push(s); else kept.push(s);
+    if (skip.has(healthKey(s.url)) && !protect.has(norm(s.url))) dropped.push(s); else kept.push(s);
   }
   return { kept, dropped };
 }
@@ -124,18 +167,41 @@ export function isRunOutage(results) {
 /** Fold one run's results into the cycle's host health. Returns { outage, newlySkipped }. */
 export function recordHostResults(health, results, { at = new Date().toISOString() } = {}) {
   const outage = isRunOutage(results);
-  const before = new Set(skippedHosts(health).keys());
+  const now = new Date(at);
+  const before = new Set(skippedHosts(health, now).keys());
+  health.cooldowns ||= {};
+  const run = new Map(); // key → { ok, fail } this run
   for (const r of results || []) {
     if (r.host_skipped || r.youtube) continue;
-    const h = hostOf(r.url);
+    const h = healthKey(r.url);
     if (!h) continue;
     const x = (health.hosts[h] ||= { fails: 0, ok: 0 });
-    if (r.ok) { x.ok = (x.ok || 0) + 1; continue; }
+    const a = run.get(h) || run.set(h, { ok: false, fail: null }).get(h);
+    if (r.ok) { x.ok = (x.ok || 0) + 1; a.ok = true; continue; }
     if (outage || !HOST_LEVEL.has(r.error_class)) continue;
     x.fails = (x.fails || 0) + 1; x.cls = r.error_class; x.last_error = r.error; x.last_failed_at = at;
+    a.fail ||= { cls: r.error_class, error: r.error };
   }
-  const newlySkipped = [...skippedHosts(health).keys()].filter((h) => !before.has(h));
-  return { outage, newlySkipped };
+  // Cooldowns: one count per host per run.
+  const newlyCooled = [];
+  for (const [h, a] of run) {
+    if (a.ok) { delete health.cooldowns[h]; continue; }
+    if (!a.fail) continue;
+    const c = (health.cooldowns[h] ||= { streak: 0, streak_403: 0, strikes: 0 });
+    c.streak = (c.streak || 0) + 1;
+    c.streak_403 = a.fail.cls === "http_403" || a.fail.cls === "http_429" ? (c.streak_403 || 0) + 1 : 0;
+    c.cls = a.fail.cls; c.last_error = a.fail.error; c.last_failed_at = at;
+    const trigger = (c.strikes || 0) > 0 || c.streak_403 >= COOLDOWN_403_STREAK || c.streak >= COOLDOWN_ANY_STREAK;
+    if (!trigger) continue;
+    c.strikes = (c.strikes || 0) + 1;
+    const days = Math.min(COOLDOWN_MAX_DAYS, COOLDOWN_BASE_DAYS * 2 ** (c.strikes - 1));
+    c.days = days;
+    c.until = new Date(now.getTime() + days * 86400000).toISOString();
+    c.streak = 0; c.streak_403 = 0;
+    newlyCooled.push(h);
+  }
+  const newlySkipped = [...skippedHosts(health, now).keys()].filter((h) => !before.has(h));
+  return { outage, newlySkipped, newlyCooled };
 }
 
 // RUN-LEVEL HOST SKIP. Inside one run, a host that fails at host level
@@ -165,7 +231,7 @@ export async function pullProbeFirst(sources, pull, { log = console.log, shouldS
   const groups = new Map();
   sources.forEach((s, i) => {
     // YouTube sources (channel feeds, cited own-channel videos) never probe each other.
-    const key = /^youtube/.test(s.source_class || "") ? `#yt${i}` : (hostOf(s.url) || `#${i}`);
+    const key = /^youtube/.test(s.source_class || "") ? `#yt${i}` : (healthKey(s.url) || `#${i}`);
     (groups.get(key) || groups.set(key, []).get(key)).push(i);
   });
   const skip = (host, i) => {

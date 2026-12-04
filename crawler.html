@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<!-- ═══════════════════════════════════════════════════════════════════════
+     crawler.html — ABOUT THE POLITIDEX CRAWLER (/crawler)
+     ───────────────────────────────────────────────────────────────────────
+     The page every PolitiDex crawler user-agent links to:
+       "PolitiDex raw-ingest (+https://politidex.fyi/crawler)".
+     A webmaster who sees that name in their logs lands here and finds what we
+     read, how often, and how to ask us to stop. Describes only what the code
+     does today (netlify/lib/raw-ingest-*.mjs). Same chrome as privacy.html.
+     ═══════════════════════════════════════════════════════════════════════ -->
+  <title>About the PolitiDex crawler &middot; PolitiDex</title>
+  <link rel="canonical" href="https://politidex.fyi/crawler" />
+  <meta name="description" content="What the PolitiDex crawler reads, how often, how it behaves, and how to ask us to stop or to allow it." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PolitiDex" />
+  <meta property="og:title" content="About the PolitiDex crawler · PolitiDex" />
+  <meta property="og:url" content="https://politidex.fyi/crawler" />
+  <meta property="og:image" content="https://politidex.fyi/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#0a0f1e" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" onload="this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/css/tailwind.css" />
+  <link rel="stylesheet" href="/shell-chrome.css" />
+  <link rel="stylesheet" href="/room-sections.css" />
+  <style>
+    :root { --pdx-chrome: 3.25rem; color-scheme: dark; }
+    @supports (padding-top: env(safe-area-inset-top)) {
+      :root { --pdx-chrome: calc(3.25rem + env(safe-area-inset-top, 0px)); }
+    }
+    html { scroll-padding-top: calc(var(--pdx-chrome) + 0.75rem); }
+    body { margin: 0; background: #0a0f1e; color: #e2e8f0; font-family: 'Barlow', system-ui, sans-serif; }
+    .pdx-legal p, .pdx-legal li { color: #cbd5e1; line-height: 1.65; }
+    .pdx-legal a { color: #f2d38a; text-decoration: underline; text-underline-offset: 2px; }
+    .pdx-legal a:hover { color: #fff7d6; }
+    .pdx-legal h2 { font-family: 'Barlow Condensed', system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #f2d38a; font-size: 1.05rem; font-weight: 700; margin: 2rem 0 0.7rem; }
+    .pdx-legal ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+    .pdx-legal li { margin: 0 0 0.45rem; }
+    .pdx-legal code { font-size: 0.9em; color: #f2d38a; background: rgba(255,255,255,0.06); border-radius: 4px; padding: 0.1em 0.35em; word-break: break-word; }
+    .pdx-legal-foot { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 2.5rem; padding-top: 1.25rem; }
+  </style>
+  <script defer src="/legal-contact.js"></script>
+</head>
+<body>
+  <header class="pdx-sh-bar">
+    <a class="pdx-sh-wordmark" href="/" title="PolitiDex — the front page">POLITI<span>DEX</span></a>
+    <nav class="pdx-sh-links" aria-label="PolitiDex">
+      <a class="pdx-sh-link" href="/reps"><span class="pdx-sh-full">🏛️ Who Represents Me</span><span class="pdx-sh-short">Reps</span></a>
+      <a class="pdx-sh-link" href="/#say-vs-do"><span class="pdx-sh-full">👁️ Find the Record</span><span class="pdx-sh-short">Record</span></a>
+      <a class="pdx-sh-link" href="/ballot"><span class="pdx-sh-full">⭐ Your Ballot</span><span class="pdx-sh-short">Ballot</span></a>
+      <a class="pdx-sh-link" href="/mandate"><span class="pdx-sh-full">✊ Mandate</span><span class="pdx-sh-short">Mandate</span></a>
+      <a class="pdx-sh-link" href="/voice"><span class="pdx-sh-full">📣 District Voice</span><span class="pdx-sh-short">Voice</span></a>
+      <a class="pdx-sh-link" href="/money"><span class="pdx-sh-full">💰 Follow the Money</span><span class="pdx-sh-short">Money</span></a>
+      <a class="pdx-sh-link" href="/"><span class="pdx-sh-full">&larr; Home</span><span class="pdx-sh-short">&larr; Home</span></a>
+    </nav>
+  </header>
+
+  <main id="crawler-room">
+  <section class="section-py py-16 md:py-24 px-4 max-w-3xl mx-auto">
+    <div class="text-center mb-10">
+      <div class="inline-flex items-center gap-2 bg-navy-700/60 border border-steel-300/20 rounded-full px-4 py-1.5 mb-3">
+        <span class="w-2 h-2 rounded-full bg-steel-300 opacity-70"></span>
+        <span class="font-condensed text-xs tracking-widest uppercase text-steel-300">Transparency</span>
+      </div>
+      <h1 class="section-title font-display text-5xl md:text-6xl tracking-wider mb-3">THE CRAWLER</h1>
+      <p class="text-steel-300 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">If you run a public official or campaign website and saw &ldquo;PolitiDex&rdquo; in your server logs, this page explains who we are and what we do.</p>
+      <p class="text-steel-500 text-xs font-condensed tracking-widest uppercase mt-3">Last updated December 4, 2026</p>
+    </div>
+
+    <div class="pdx-legal bg-navy-800/70 border border-white/8 rounded-2xl p-5 sm:p-7">
+      <p>PolitiDex is a nonpartisan civic record: what public officials and candidates say, set beside how they vote. To keep that record current, a small automated reader fetches public web pages and attaches each one, with its address and the time we read it, as a source. It identifies itself honestly. Its name is <code>PolitiDex raw-ingest (+https://politidex.fyi/crawler)</code>, and the other PolitiDex readers (the stance generator, the state-votes reader, the roster check) use the same <code>PolitiDex &hellip; (+https://politidex.fyi/crawler)</code> form. We do not pose as a browser or as another company&rsquo;s crawler.</p>
+
+      <h2>What it reads</h2>
+      <ul>
+        <li>Public pages that an official or campaign publishes about its own positions: press-release and news pages, issue and priority pages, and campaign home pages.</li>
+        <li>Public feeds those sites publish themselves, such as RSS press-release feeds and YouTube channel feeds.</li>
+        <li>Official government records, such as Congress.gov, GovInfo (the Congressional Record) and state legislature member pages.</li>
+      </ul>
+      <p>It does not log in anywhere, fill in forms, read private or paywalled pages, or collect information about visitors to your site. The text it keeps is used to cite what an official said; every record links back to the page it came from.</p>
+
+      <h2>How often</h2>
+      <p>The reader works from a fixed, curated list of pages, not by following links across a whole site. It runs every few minutes, and in each run it reads at most a few dozen pages in total, spread across many different sites. A given site is usually read once in a while, not continuously, and never more than three pages on the same site at a time.</p>
+      <p>If a site stops answering or refuses us, we back off. After three refusals (HTTP 403) in a row, or a few failures of any other kind in a row, we stop requesting that site for a few days. If it still fails when we try again, the wait doubles, up to 30 days. A site that answers again goes back into the normal rotation.</p>
+
+      <h2>robots.txt</h2>
+      <p>To be direct about it: the reader does not currently read or apply a site&rsquo;s <code>robots.txt</code> file. We rely on the narrow, fixed page list and the back-off rules above instead. If you do not want a page or your whole site read, please tell us (see below), and we will remove it from the list. We will not require you to edit <code>robots.txt</code> for that.</p>
+
+      <h2>Ask us to stop, or to allow us</h2>
+      <p>Email <a href="mailto:clreber@gmail.com" data-pdx-legal-email>clreber@gmail.com</a> with the site address and, if you can, the lines from your logs. We will take the site off the reader&rsquo;s list. If your site blocks us and you would rather it did not, tell us the user-agent above and we will tell you what we need from your side. We will not try to get around a block.</p>
+
+      <h2>Corrections</h2>
+      <p>If something we attached to your name or your office is wrong or out of date, use the same address. See also our <a href="/privacy">Privacy</a> and <a href="/terms">Terms of Use</a> pages.</p>
+    </div>
+
+    <div class="pdx-legal-foot">
+      <p class="text-xs text-steel-400 font-condensed tracking-wider">© PolitiDex LLC 2026 · All Rights Reserved · Trademark Pending</p>
+      <p class="text-xs text-steel-500 mt-2"><a href="/terms">Terms of Use</a> · <a href="/privacy">Privacy</a> · <a href="/about">About</a> · <a href="/">Home</a></p>
+    </div>
+  </section>
+  </main>
+</body>
+</html>
