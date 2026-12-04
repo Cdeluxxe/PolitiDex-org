@@ -153,7 +153,11 @@ for (const f of touched) {
 const crsBlock = R("netlify/edge-functions/share-preview.ts");
 const onlyNew = crsBlock.slice(crsBlock.indexOf("function billCrsBlock"), crsBlock.indexOf("function billLedgerBlock"));
 ok(onlyNew.includes("function billCrsBlock") && !/\b(yea_supports|lockerDecision|stanceScore|promoteToLive)\b/.test(onlyNew), "wording: billCrsBlock touches scoring or locker logic");
-ok(/const CACHE_VERSION = 'v645'/.test(R("sw.js")), "sw: CACHE_VERSION is not v645 (v644 is reserved for evidence-type labels)");
+{
+  const sw = R("sw.js");
+  const ver = /const CACHE_VERSION = 'v(\d+)'/.exec(sw);
+  ok(sw.includes("// v645 -") && ver && Number(ver[1]) >= 645, "sw: CACHE_VERSION logs the v645 bump and is v645 or later");
+}
 
 if (failures.length) {
   console.error(`✗ crs summaries: ${passed} checks passed, ${failures.length} failed`);
