@@ -731,6 +731,8 @@ for (const f of OFFICIAL_FEEDS) {
   const row = ROSTER.find((r) => r.politician_id === f.politician_id);
   if (!row) { OFFICIAL_FEEDS_MISSING.push(f.politician_id); continue; }
   const { found_on, ...page } = f;
+  // A tier-3 row from the full roster takes its feed only once URL resolution has given it a page, so a row that resolution leaves page-less stays page-less.
+  if (row.full_roster && !(row.sources || []).some((s) => s.resolved_by)) continue;
   if ([...(row.sources || []), row.official].some((s) => s && normUrl(s.url) === normUrl(page.url))) continue;
   (row.sources ||= []).push(page);
 }

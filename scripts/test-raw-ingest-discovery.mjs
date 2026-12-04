@@ -214,7 +214,7 @@ await t("every previously resolved row is unchanged", () => {
     if (!ids.has(b.politician_id)) { assert.deepEqual(plain(r), plain(b), `${b.politician_id} unchanged`); continue; }
     assert.equal(pagesOf(b).length, 0, `${b.politician_id} had no pages`);
     assert.equal(r.tier, b.tier);
-    assert.ok(r.sources.every((s) => s.resolved_by === "discovered") && r.sources.length <= R.MAX_RESOLVED_PAGES);
+    assert.ok(r.sources.filter((s) => s.source_class !== "official_feed").every((s) => s.resolved_by === "discovered") && r.sources.filter((s) => s.source_class !== "official_feed").length <= R.MAX_RESOLVED_PAGES);
   }
   for (const k of ["MAX_SOURCES_PER_RUN", "MAX_POLITICIANS_PER_RUN", "MAX_SOURCES_PER_POLITICIAN", "BASELINE_STRONG", "BASELINE_WEAK", "POOL_VERSION"]) assert.equal(core[k], before[k]);
   assert.ok(core.planRun({}, { counts: {} }).politicians.every((p) => rowOf(core.ROSTER, p).tier === 1), "tier order unchanged");
