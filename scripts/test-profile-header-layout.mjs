@@ -117,7 +117,11 @@ section("1 · the PolitiDex mark");
   const bill = R("bill.html");
   ok(/\.pdx-bill-kicker::before \{[^}]*pdx-mark-192\.png/.test(bill), "the bill page draws the mark beside its kicker");
   const cons = R("consistency.js");
-  ok(/'\.pdxgap-id::after\{content:"";[^']*pdx-mark-192\.png/.test(cons), "the issue drawer's identity row draws the mark");
+  ok(/function _gapBrandHtml\(/.test(cons) && /politidex-wordmark-360\.png/.test(cons),
+    "the issue drawer opens with the PolitiDex wordmark, the same asset as #modal-icon");
+  ok(/pdxgap-brand/.test(cons), "the issue drawer styles the wordmark slot");
+  ok(!/'\.pdxgap-id::after\{[^']*pdx-mark-192\.png/.test(cons),
+    "the identity row no longer draws the compact mark on the right");
 }
 
 section("2 · Funding + Activity beside the photo, Word vs Action on the next line");

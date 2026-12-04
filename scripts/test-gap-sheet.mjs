@@ -178,13 +178,18 @@ ok(html.indexOf('class="pdxgap-title') < html.indexOf('class="pdxgap-id"'),
 has(html, 'class="pdxgap-title">Lower Taxes<', "identity: the issue is the sheet's title");
 
 // Fail-closed on the photo slot: an emoji is not a URL.
+const faceOf = (h) => {
+  const i = h.indexOf('class="pdxgap-face');
+  const j = h.indexOf("</span>", i);
+  return i >= 0 ? h.slice(i, j >= 0 ? j + 7 : undefined) : "";
+};
 const emojiHtml = C.gapViewHtml(EMOJI, ISSUE);
-hasnt(emojiHtml, "<img", "photo: an emoji in the photo slot is refused, not rendered as an image");
+hasnt(faceOf(emojiHtml), "<img", "photo: an emoji in the photo slot is refused, not rendered as an image");
 has(emojiHtml, "pdxgap-face-ph", "photo: and the medallion takes its place");
 has(emojiHtml, 'data-fb="DR"', "photo: initials come from the name");
 // No photo at all → medallion, and only the facts the roster actually holds.
 const noFace = C.gapViewHtml(NOFACE, ISSUE);
-hasnt(noFace, "<img", "photo: no headshot on file → no <img> at all");
+hasnt(faceOf(noFace), "<img", "photo: no headshot on file → no <img> at all");
 has(noFace, 'data-fb="LP"', "photo: initials again");
 has(noFace, "#a78bfa", "photo: independent gets the independent colour");
 hasnt(noFace, "pdxgap-who-sub\"><span>", "identity: a member with no office/state prints no office line");
