@@ -13021,7 +13021,23 @@
 //   on profiles that have a tracker figure. Display only: no score, mapping,
 //   locker or promotion change.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v656';
+// v657 - BATCH PICKUP FOR THE NO-BUMP MERGES. Bill pages (#1420, #1419): one
+//   header card, a flat topic list, and new keys wired into bills. Topic share
+//   (#1422): a Short card or Full list, with a date on each bill row.
+//   Uncurated bills stay in search but are hidden from topic lists and share
+//   cards (#1425). The home record card fills the rail when early names have
+//   no record (#1423). Catch-up (#1424, #1428): Hern, Tedford, Wahab, and
+//   Darline Graham in their seats; Armstrong, Lindsey Graham, and Gomez marked
+//   Former; CA-34 vacant. H.R. 2317 page (#1427), with Amodei as sponsor and
+//   Rosen as the senator who moved to pass, and no score effect. Wyoming:
+//   Barlow's Senate votes and Laura Taliaferro (#1421). Focus-list official
+//   pages for House members and candidates with no stances (#1429). Also
+//   ships earlier no-bump work since v656, including the boot mark (#1415),
+//   share-as-image (#1390, #1418), counting each bill once per issue (#1414),
+//   and the roster snapshot (#1417). This bump does not change scoring,
+//   mapping, locker, or promotion rules.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v657';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
