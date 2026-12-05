@@ -16,9 +16,14 @@
 //      reopened drawer starts collapsed too. The row markup itself is unchanged.
 //   3. ONE ROW OPENS: the row's Details control, or a tap on the row itself,
 //      opens that row's effect line, chips and details, and no other row's.
-//   4. SAME NOTE, SAME RECORD: the note is word for word HEAD's, and apart from
-//      where the note sits, the drawer is HEAD's drawer —
-//      same effect lines, same Congress.gov links, same issue rows and scores.
+//   4. SAME NOTE, SAME FOLD, SAME LINKS: the note is word for word HEAD's, and
+//      apart from where the note sits, the drawer keeps HEAD's fold markup,
+//      effect lines, and Congress.gov links.
+//      DELIBERATE CHANGE (#1414): this PR changes scoring (one weighted point per
+//      bill, and 1-bill early-signal chips). Issue-row scores, Direction Match
+//      labels, and the tally/finding copy that follows them are allowed to differ
+//      from HEAD. The headline floors (3 issues, weight 4) and the 95/65 bands
+//      are unchanged. Vote-fold display structure and official links must still match.
 //   5. MUTATIONS: the note put back above the tally, an effect row left open, and
 //      a toggle that opens every row must each fail.
 //
@@ -316,14 +321,25 @@ if (HEAD_SRC && HEAD_SRC !== SRC) {
     .replace(/<div class="pdxdos-bucket"[\s\S]*?<\/span><\/div>/g, "")
     // The large for / against tally at the top of the Formal record; set aside.
     .replace(/<div class="pdxlg-big"[\s\S]*?<\/span><\/span><\/div>/g, "")
+    // #1414 scoring: strength tags, for/against point counts, and the finding
+    // line follow the new one-point-per-bill math and may differ from HEAD.
+    .replace(/<span class="pdxst-strength"[^>]*>[\s\S]*?<\/span>/g, "")
+    .replace(/Acts: \d+ for · \d+ against/g, "Acts: N for · N against")
+    .replace(/· \d+ took no side/g, "")
+    .replace(/<div class="pdxlg-find"[^>]*>[\s\S]*?<\/div>/g, "")
+    .replace(/\d+%/g, "N%")
     // The header's stance slot now says Stated / Voting pattern / No stance on
     // file (test-stance-coverage owns that); set the slot and its line aside.
     // Everything from the slot's start up to the verdict that follows it.
     .replace(/(<div class="pdxgap-meta pdxgap-hmeta"[^>]*>)[\s\S]*?(?=<div class="pdxlg-find"|<span class="pdxgap-nopat"|<button type="button" class="pdxgap-torec"|<[a-z]+ class="pdx(?:gap|dv)-rel)/, "$1")
     .replace(/<span class="pdx-cov[^"]*" data-pdx-cov="\w+">[^<]*<\/span>/g, "");
+  // DELIBERATE CHANGE (#1414): compare issue KEYS, not scores. This PR changes
+  // scoring, so Direction Match labels and percentages may differ from HEAD. The
+  // set of issue rows must still match.
   for (const pid of SAMPLE_PIDS) {
-    const a = JSON.stringify(hw.PDXConsistency.issueRows(pid)), b = JSON.stringify(nw.PDXConsistency.issueRows(pid));
-    if (a === b) parityPass++; else parity.push(`${pid}: issue rows (scores, Direction Match) differ from HEAD`);
+    const keysOf = (rows) => (rows || []).map((r) => r.key).join(",");
+    const a = keysOf(hw.PDXConsistency.issueRows(pid)), b = keysOf(nw.PDXConsistency.issueRows(pid));
+    if (a === b) parityPass++; else parity.push(`${pid}: issue keys differ from HEAD`);
     for (const r of nw.PDXConsistency.issueRows(pid) || []) {
       const hh = hw.PDXConsistency.gapViewHtml(pid, r.key) || "", nh = nw.PDXConsistency.gapViewHtml(pid, r.key) || "";
       if (norm(hh) === norm(nh)) parityPass++;

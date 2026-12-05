@@ -131,12 +131,13 @@ section("3. THE EXCLUSION LIST — 'passage' rows that are not a disposition");
 section("4. THRESHOLDS — a bill is 1 toward the floors; bands and Mixed rule unchanged");
 {
   // One bill, 6 votes, 5 backing and 1 against (Schiff / Alsobrooks S. 1582 shape): ~83–90% in the Mixed band, but it is ONE judged bill,
-  // and one item cannot be Mixed (needs 2) → "not enough record" (no_position). Kept deliberately.
+  // is shown as Mixed with an Early signal tag (the 95/65 bands still apply; it is not hidden as not-enough-record).
   const sixVotes = [vote(30, "yea", "pass"), vote(30, "yea", "cloture"), vote(30, "yea", "cloture"), vote(30, "yea", "proc"), vote(30, "yea", "proc"), vote(30, "nay", "cloture")];
   const r1 = S("support", sixVotes);
   eq(r1.judgedBills, 1, "six votes, one bill");
   near(r1.consistent, 0.5 + 0.5 * 4 / 5, "passage 0.5 + 4 of 5 others (0.4) = 0.9");
-  eq(r1.netVerdict, "no_position", "one judged bill in the Mixed band is not enough record — the existing 2-item rule, counted in bills");
+  eq(r1.netVerdict, "mixed", "one judged bill in the Mixed band is still Mixed (95/65 bands unchanged) — shown as an early signal, not hidden");
+  eq(r1.strengthTag, "Early signal", "…and it carries the Early signal tag");
   // Two bills at the same split: Mixed is allowed (65% ≤ 75% < 95%)
   const r2 = S("support", [vote(31, "yea", "pass"), vote(32, "nay", "pass")]);
   eq(r2.netVerdict, "contradicts", "1 of 2 bills = 50% → contradicts (band < 65)");
@@ -221,6 +222,65 @@ section("7. COPY FOLLOWS THE COUNTABLE — bills, not votes, once votes are fold
   // An unfolded record keeps the vote wording
   const plain = [vote(101, "yea", "pass"), vote(102, "yea", "pass"), vote(103, "yea", "pass"), vote(104, "nay", "pass")];
   ok(/recorded votes/.test(win._recordDirectionIndex(KEY, plain, { memberRecordCount: FLOOR + 50 }).summary || ""), "one-vote bills keep 'votes' wording");
+}
+
+section("8. DIRECTION CHIPS START AT 1 BILL, WITH AN HONEST STRENGTH TAG");
+{
+  const idx = (recs) => win._recordDirectionIndex(KEY, recs, { memberRecordCount: FLOOR + 50 });
+  // One passage vote: a signal, not "not enough yet"
+  const one = idx([vote(200, "yea", "pass")]);
+  eq(one.token, "record_uniform_thin", "1 bill is a thin signal, not a refusal");
+  eq(one.lead, "advances", "the direction comes from the weighted point");
+  eq(one.strengthTag, "Early signal", "1 bill is tagged Early signal");
+  eq(one.judged, 1, "judged is 1 bill");
+  // 2–3 bills, all one way
+  const two = idx([vote(201, "yea", "pass"), vote(202, "yea", "pass")]);
+  eq(two.strengthTag, "Light record", "2 bills are tagged Light record");
+  eq(two.lead, "advances", "2 one-way bills still have a direction");
+  const three = idx([vote(203, "yea", "pass"), vote(204, "yea", "pass"), vote(205, "nay", "pass")]);
+  // 2 of 3 = 67% < 75% dominance → split
+  eq(three.token === "record_split" || three.token === "record_split_deep", true, "2–1 in 3 bills is a split: " + three.token);
+  eq(three.strengthTag, "Light record", "3 bills are tagged Light record");
+  eq(three.lead, null, "a split has no lead");
+  // 4+ bills, one way: full pattern, no tag
+  const four = idx([vote(206, "yea", "pass"), vote(207, "yea", "pass"), vote(208, "yea", "pass"), vote(209, "yea", "pass")]);
+  eq(four.token, "record_direction", "4 one-way bills are a full pattern");
+  eq(four.strengthTag, "", "4+ bills carry no strength tag");
+  eq(four.lead, "advances", "4 bills still take their direction from the weighted points");
+  // 50/50 on one bill is settled by passage (already in §6); confirm the tag is Early signal
+  const tie = idx([vote(210, "yea", "pass")].concat(Array.from({ length: 17 }, () => vote(210, "nay", "proc"))));
+  eq(tie.lead, "advances", "an exact 50/50 bill is still called by its passage vote");
+  eq(tie.strengthTag, "Early signal", "…and that one bill is an early signal");
+  // One co-sponsorship is still too light to lean
+  const cos = { kind: "position", measureId: 211, position: "cosponsor", supports: true, actionType: "cosponsor", number: "H.R. 211", date: "2025-01-01T00:00:00.000Z", issues: [{ issueKey: KEY, weight: 100, supportMeaning: "yea_supports" }] };
+  const iCos = idx([cos]);
+  eq(iCos.token, "record_thin", "a single co-sponsorship is still not a lean (not a vote)");
+}
+
+section("9. DRAWER TALLY MATCHES THE CHIP (one point per bill)");
+{
+  ok(typeof win._pdxBillPointAdvances === "function", "_pdxBillPointAdvances is published for the drawer");
+  const hr1 = [];
+  for (let i = 0; i < 17; i++) hr1.push(vote(220, "yea", "proc", { inv: true, mean: "yea_opposes" }));
+  hr1.push(vote(220, "nay", "pass", { mean: "yea_opposes" }));
+  const recs = hr1.concat([vote(221, "yea", "pass"), vote(222, "yea", "pass"), vote(223, "nay", "pass")]);
+  const rows = recs.map((it) => ({ item: it, eff: win._voteEffectiveSupport(it, (it.issues[0] || {}).supportMeaning) }));
+  // Group the way the drawer does
+  const groups = new Map();
+  recs.forEach((it, i) => {
+    const gk = win._pdxBillFoldKey(it) || ("s|" + i);
+    if (!groups.has(gk)) groups.set(gk, []);
+    groups.get(gk).push({ item: it, eff: win._voteEffectiveSupport(it, (it.issues[0] || {}).supportMeaning) });
+  });
+  let adv = 0, opp = 0;
+  for (const bunch of groups.values()) {
+    const side = win._pdxBillPointAdvances(bunch);
+    if (side === true) adv++; else if (side === false) opp++;
+  }
+  const i9 = win._recordDirectionIndex(KEY, recs, { memberRecordCount: FLOOR + 50 });
+  eq(adv, i9.advances, "drawer advances equal the chip's advances");
+  eq(opp, i9.opposes, "drawer opposes equal the chip's opposes");
+  eq(adv + opp, 4, "18 roll calls on 4 bills → 4 points");
 }
 
 if (failures.length) { console.error(`\n✗ ${failures.length} failed (${passed} passed)`); failures.forEach((f) => console.error("  - " + f)); process.exit(1); }

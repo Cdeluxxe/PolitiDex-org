@@ -183,8 +183,10 @@ section("1 · the fixture is the real shape, and it is the shape this pass is ab
   eq(CS.rowResult(deep).held, HELD_DEEP, "…over a record that is genuinely on file");
   eq(dirOf(PID, DEEP, deep.label).token, "record_direction",
     "…and the index characterises that record");
-  eq(dirOf(PID, THIN3, thin.label).token, "record_thin",
-    "the thin row is one the index looked at and declined on depth");
+  // DELIBERATE CHANGE (#1414): a 3-vote mixed row is a Light-record split, not a
+  // silent thin refusal. The index now states that it ran both ways.
+  eq(dirOf(PID, THIN3, thin.label).token, "record_split",
+    "the 3-vote mixed row is a light-record split, not a hidden thin refusal");
   eq(dirOf(PID, THIN3, thin.label).suppressed, null,
     "…on depth, not because of the issue vocabulary");
   eq(dirOf(PID, BALANCE, bal.label).suppressed, "balance_key",
@@ -401,18 +403,15 @@ section("5 · a row with a stated position keeps it — scored, or stated-and-un
 section("6 · where the index declined: which declines are about their record");
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  // A record too short to characterise IS a fact about their record, so the row
-  // says so in the index's own words — a reader can now tell "we read it and it
-  // is too thin" apart from "we have not read it".
+  // DELIBERATE CHANGE (#1414): a 3-vote record that ran both ways is now a
+  // Light-record split, stated as "ran both ways", not hidden as a thin refusal.
   const thin = rowOf(THIN3), tres = CS.rowResult(thin);
   const tlabel = A._PDX_RD_TOKENS.record_thin.label;
-  has(tres.why, HELD_THIN + " votes on file", "the thin row still states its inventory");
-  has(tres.why, tlabel.charAt(0).toLowerCase() + tlabel.slice(1),
-    "…and says the index read it and could not characterise it");
+  has(tres.why, HELD_THIN + " votes on file", "the 3-vote mixed row still states its inventory");
+  has(tres.why, "ran both ways", "…and says the record ran both ways");
   has(tres.why, "no stated position from them yet", "…and still says why it is unscored");
-  lacks(tres.why, "advanced it", "…without manufacturing a direction");
-  lacks(tres.why, "cut against it", "…in either direction");
-  lacks(tres.why, "ran both ways", "…or a split it never established");
+  lacks(tres.why, tlabel.charAt(0).toLowerCase() + tlabel.slice(1),
+    "…and no longer hides it as a thin refusal");
   ok(!/%/.test(tres.why), "…and no percentage");
 
   // A decline about the ISSUE is our gap, not theirs. "Too thin to characterise"
