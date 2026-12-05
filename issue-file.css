@@ -596,6 +596,8 @@
   margin: 0 0 0.4rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
   font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(117, 150, 192);
 }
+.pdxif-topics-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin: 0 0 0.4rem; }
+.pdxif-topics-head h2 { margin: 0; }
 .pdxif-topics-n { margin-left: 0.4rem; color: rgb(159, 180, 212); font-weight: 400; letter-spacing: 0.04em; }
 .pdxif-topics ul { margin: 0; padding: 0; list-style: none; }
 .pdxif-topics li { margin: 0; padding: 0; }

@@ -1,0 +1,195 @@
+#!/usr/bin/env node
+// ─────────────────────────────────────────────────────────────────────────────
+// test-topic-share-card.mjs — the TOPIC share card: a topic, every bill on file that touches it,
+// split Supports / Opposes / Neutral, one plain line and one dated action per bill
+// ─────────────────────────────────────────────────────────────────────────────
+//   1. Data: topicShareData() returns the same bills, in the same groups, as the /i/<key> list.
+//   2. Every plain line on a card is the ledger/effect line bill-official.json holds for that bill and
+//      topic, never composed; a bill with none shows its title alone.
+//   3. Every date on a card is the latest action date in bill-official.json (else the introduced
+//      date) for that bill, labelled with the record's own words. A bill with no date shows none.
+//   4. The short card never grows past 2400px and says how many bills it left out; a full list keeps
+//      every bill, within the canvas limit.
+//   5. Neutral: no score, grade, verdict or percentage; the footer address is the only address.
+//   6. The button is on /i/<key> only when the topic has bills, and offers Short card / Full list.
+//
+//   node scripts/test-topic-share-card.mjs
+// ─────────────────────────────────────────────────────────────────────────────
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const R = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
+let passed = 0;
+const failures = [];
+const ok = (c, m) => { if (c) passed++; else failures.push(m); };
+const eq = (a, b, m) => ok(a === b, `${m} (got ${JSON.stringify(a)}, want ${JSON.stringify(b)})`);
+
+const OFFICIAL = JSON.parse(R("bill-official.json"));
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const dayOf = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso); return `${MONTHS[+m[2] - 1]} ${+m[3]}, ${m[1]}`; };
+
+// ── the page's side: bill index + data function from the real files ────────
+const win = { PDX_BILL_SEARCH: null };
+const sandbox = {
+  window: win,
+  document: { getElementById() { return null; }, createElement() { return { style: {}, setAttribute() {}, addEventListener() {}, appendChild() {}, innerHTML: "" }; }, addEventListener() {}, body: { appendChild() {}, insertBefore() {} } },
+  location: { hash: "", pathname: "/i/climate_action" },
+  fetch: async (u) => ({ ok: /bill-official\.json/.test(u), json: async () => OFFICIAL }),
+};
+sandbox.globalThis = sandbox;
+vm.createContext(sandbox);
+vm.runInContext(R("bill-search-index.js"), sandbox);
+vm.runInContext(R("bill-topic-lines.js"), sandbox);
+vm.runInContext(R("issue-file.js"), sandbox);
+const F = win.PDXIssueFile, L = win.PDXBillTopicLines, ROWS = win.PDX_BILL_SEARCH;
+ok(typeof F.topicShareData === "function" && Array.isArray(ROWS) && ROWS.length > 500 && L, "fixture: the data function, the bill index and the line rules loaded");
+const data = (key) => new Promise((res) => F.topicShareData(key, res));
+
+// ── the card's side: the real renderer ──────────────────────────────────────
+const rwin = { location: { origin: "https://politidex.fyi" }, document: { readyState: "complete", addEventListener() {}, getElementById() { return null; }, createElement() { return { style: {}, setAttribute() {}, appendChild() {} }; }, head: { appendChild() {} } } };
+rwin.window = rwin;
+const rctx = vm.createContext(rwin);
+vm.runInContext(R("issue-map.js"), rctx);
+vm.runInContext(R("issue-colors.js"), rctx);
+vm.runInContext(R("share-record-image.js"), rctx);
+const SR = rwin.PDXShareRecordImage;
+ok(SR && typeof SR.pickTopic === "function" && typeof SR.fromTopic === "function", "fixture: the renderer exposes the topic card and its picker");
+const measure = (t, f) => t.length * (parseInt(/(\d+)px/.exec(f)[1], 10) * 0.45);
+const cardOf = (d, mode) => { const rec = SR.normalize("topic", Object.assign({}, d, { mode }), "", {}); return { rec, plan: SR.plan(rec, measure) }; };
+
+const keys = [...new Set(ROWS.flatMap((r) => r[5]))].sort();
+let datesChecked = 0, sweptRows = 0, lineRows = 0, noLine = [], noDate = [], widest = 0, shortMax = 0, fullMax = 0, trimmedFull = 0;
+
+// ── 1-5 · every topic that has bills ────────────────────────────────────────
+for (const key of keys) {
+  const d = await data(key);
+  const list = F._topicRows(key, ROWS);
+  eq(d.rows.length, list.length, `${key}: the card holds every bill the list holds`);
+  const want = { s: 0, o: 0, n: 0 };
+  list.forEach((h) => { want[h.dir === "s" ? "s" : h.dir === "o" ? "o" : "n"]++; });
+  const got = { s: 0, o: 0, n: 0 };
+  d.rows.forEach((h) => { got[h.dir === "s" ? "s" : h.dir === "o" ? "o" : "n"]++; });
+  ok(want.s === got.s && want.o === got.o && want.n === got.n, `${key}: Supports/Opposes/Neutral counts match the list`);
+  for (const r of d.rows) {
+    sweptRows++;
+    const id = `${r.sitting}|${r.number}`;
+    // lines: from the ledger plains or the effect line, never composed
+    const plains = OFFICIAL.plains?.[id]?.[key], fx = OFFICIAL.effects?.[id]?.[key];
+    if (r.lines.length) {
+      lineRows++;
+      const srcText = [].concat(plains || [], fx || []).map((x) => (typeof x === "object" ? x.plain || x.p || x.title || "" : x)).join(" ");
+      const strip = (t) => String(t).toLowerCase().replace(/\s*\([^)]*\)/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+      ok(strip(srcText).includes(strip(r.lines[0])), `${id} on ${key}: the line is in bill-official.json`);
+    } else noLine.push(`${key} ${id}`);
+    ok(!(r.lines.length && !(plains || fx)), `${id} on ${key}: no line without a source`);
+    // date: latest action, else introduced
+    const doc = OFFICIAL.docs[id], h = doc && doc.h || [];
+    if (r.action) {
+      const last = h[h.length - 1];
+      const wantAct = last ? { label: last[1], date: last[0] } : { label: "Introduced", date: doc.o[1] };
+      ok(r.action.label === wantAct.label && r.action.date === wantAct.date, `${id}: the date is the record's latest action (${JSON.stringify(r.action)} vs ${JSON.stringify(wantAct)})`);
+    } else noDate.push(`${key} ${id}`);
+  }
+  for (const mode of ["short", "full"]) {
+    const { rec, plan } = cardOf(d, mode), text = plan.texts.join("\n");
+    // every date printed is exactly the one in the data; a bill with none prints none
+    plan.shownRows.forEach((r) => {
+      const src = d.rows.find((x) => x.number === r.number && x.sitting === r.sitting);
+      if (src && src.action) { ok(r.when === `${src.action.label} · ${dayOf(src.action.date)}` && plan.texts.includes(r.when), `${key} ${mode}: ${r.number} prints its source date`); datesChecked++; }
+      else { ok(r.when === "" , `${key} ${mode}: ${r.number} has no date on file and prints none`); }
+    });
+    eq(plan.texts.filter((t) => / · [A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(t)).length, plan.shownRows.filter((r) => r.when).length, `${key} ${mode}: one date per dated bill shown`);
+    // sizes
+    if (mode === "short") { ok(plan.H <= 2400, `${key} short: ${plan.H}px is within the 2400px cap`); shortMax = Math.max(shortMax, plan.H); }
+    else { ok(plan.H <= 7200, `${key} full: ${plan.H}px is within the canvas limit`); fullMax = Math.max(fullMax, plan.H); if (plan.hidden) trimmedFull++; }
+    if (plan.hidden) ok(/\+\d+ more bills? \(/.test(text), `${key} ${mode}: says how many bills it left out`);
+    else eq(plan.shown, rec.rows.length, `${key} ${mode}: shows every bill when nothing is left out`);
+    if (mode === "full" && !plan.hidden) eq(plan.shown, rec.rows.length, `${key} full: every bill is on the card`);
+    // neutral, and one address
+    const addrs = (text.match(/politidex\.fyi\/[\w/_-]+/gi) || []);
+    ok(addrs.every((a) => a === `politidex.fyi/i/${key}`), `${key} ${mode}: the only address is politidex.fyi/i/${key}`);
+    ok(!/https?:|www\./i.test(text), `${key} ${mode}: no link on the card`);
+    // no bill listed twice, none in two groups
+    const seen = new Set(); rec.rows.forEach((r) => { const k = r.sitting + "|" + r.number; ok(!seen.has(k), `${key}: ${k} once`); seen.add(k); });
+  }
+}
+ok(sweptRows > 900, `fixture: swept ${sweptRows} bill rows across ${keys.length} topics`);
+ok(datesChecked > 1000, `fixture: ${datesChecked} printed dates checked against the record`);
+ok(lineRows > 300, `fixture: ${lineRows} rows have a plain line`);
+
+// ── a topic with no bills: no card, no button ──────────────────────────────
+{
+  const d = await data("lands_keep_public");
+  eq(d.rows.length, 0, "lands_keep_public: has no bills on file (so it has no card to share)");
+  win.PDXShareLinks = { topicCardButtonHtml: (k) => `<button data-pdx-tcard="${k}"></button>` };
+  const empty = F._topicBills("lands_keep_public", ROWS);
+  ok(!/data-pdx-tcard/.test(empty), "a topic with 0 bills prints no Share button");
+  const full = F._topicBills("climate_action", ROWS);
+  ok(/data-pdx-tcard="climate_action"/.test(full) && /pdxif-topics-head/.test(full), "a topic with bills prints the Share button beside its heading");
+  ok(full.indexOf("data-pdx-tcard") < full.indexOf("pdxif-topics-group"), "the button comes before the lists");
+  win.PDXShareLinks = undefined;
+  ok(!/data-pdx-tcard/.test(F._topicBills("climate_action", ROWS)), "without the share module no button prints and the list is unchanged");
+}
+
+// ── dates: a bill with none on file shows none; one with only an introduction shows that ──
+{
+  const base = { sitting: "119", number: "H.R. 7", title: "A test bill", dir: "s", lines: ["Funded a thing."] };
+  const withNone = SR.fromTopic({ key: "climate_action", rows: [Object.assign({}, base, { action: null })], mode: "full" });
+  eq(withNone.rows[0].when, "", "no date on file: nothing is printed");
+  const bad = SR.fromTopic({ key: "climate_action", rows: [Object.assign({}, base, { action: { label: "Passed the House", date: "not a date" } })], mode: "full" });
+  eq(bad.rows[0].when, "", "an unreadable date is never printed");
+  const intro = SR.fromTopic({ key: "climate_action", rows: [Object.assign({}, base, { action: { label: "Introduced", date: "2025-01-09" } })], mode: "full" });
+  eq(intro.rows[0].when, "Introduced · Jan 9, 2025", "an introduced-only bill reads 'Introduced · Jan 9, 2025'");
+  const none = Object.keys(OFFICIAL.docs).filter((id) => !(OFFICIAL.docs[id].h || []).length && !(OFFICIAL.docs[id].o || [])[1]);
+  console.log(`   bills with no date on file anywhere: ${none.length}${none.length ? " — " + none.slice(0, 8).join(", ") : ""}`);
+}
+
+// ── neutral: the card's own words carry no score, grade, verdict or percentage ──
+{
+  const rows = ["s", "o", ""].map((dir, i) => ({ sitting: "119", number: "H.R. " + (i + 1), title: "A test bill", dir, lines: ["Funded a thing."], action: { label: "Passed the House", date: "2025-03-04" } }));
+  const { plan } = cardOf({ key: "climate_action", rows }, "short");
+  const t = plan.texts.join("\n");
+  ok(!/\bscore\b|\bgrade\b|\bverdict\b|\d\s?%|\bgood\b|\bbad\b|\bwin\b|\bloss\b|\bbest\b|\bworst\b/i.test(t), "the card's own words carry no score, grade, verdict or percentage");
+  ok(/Passed the House · Mar 4, 2025/.test(t), "a date reads 'Passed the House · Mar 4, 2025'");
+}
+
+// ── ordering and the short card's choice ────────────────────────────────────
+{
+  const d = await data("climate_action");
+  const { rec, plan } = cardOf(d, "short");
+  const fed = (r) => /^\d+$/.test(r.sitting);
+  const order = rec.rows.map((r) => (fed(r) ? 1 : 0));
+  ok(order.every((v, i) => i === 0 || order[i - 1] >= v), "federal bills come before Utah sessions");
+  const fedRows = rec.rows.filter(fed).map((r) => +r.sitting);
+  ok(fedRows.every((v, i) => i === 0 || fedRows[i - 1] >= v), "newest Congress first");
+  ok(plan.shown < rec.rows.length && plan.hidden === rec.rows.length - plan.shown, "the short card leaves bills out and counts them");
+  const t = plan.texts.join("\n");
+  const sup = plan.ops.filter((o) => o.op === "panel" && o.accent === "#4fd6b3").length, opp = plan.ops.filter((o) => o.op === "panel" && o.accent === "#ff9d84").length;
+  ok(sup === 1 && opp === 1, "Supports is teal and Opposes is coral, the colours the page already uses");
+  ok(/TOPIC/.test(t) && /SUPPORTS/.test(t) && /OPPOSES/.test(t) && /SOURCE/.test(t) && /politidex\.fyi\/i\/climate_action/.test(t), "the card names the topic, both sides, its source and its page");
+  // a short card keeps both sides on it
+  ok(plan.texts.includes("SUPPORTS") && plan.texts.includes("OPPOSES"), "a capped card keeps both sides");
+  eq(SR.fileName(rec), "politidex-topic-climate-action-card.png", "short file name");
+  eq(SR.fileName(cardOf(d, "full").rec), "politidex-topic-climate-action-full-card.png", "full file name");
+}
+
+// ── wiring ──────────────────────────────────────────────────────────────────
+{
+  const SL = R("share-links.js"), IF = R("issue-file.js"), SRI = R("share-record-image.js");
+  ok(/function topicCardButtonHtml/.test(SL) && /API\.topicCardButtonHtml = topicCardButtonHtml/.test(SL) && /R\.pickTopic/.test(SL), "share-links.js owns the topic button and opens the picker");
+  ok(/data-pdx-tcard/.test(SL) && /addEventListener\('click', onTopicCardTap, true\)/.test(SL), "the topic button is taken in the capture phase like the bill button");
+  ok(/Short card/.test(SRI) && /Full list/.test(SRI) && /pickTopic: pickTopic/.test(SRI), "the picker offers Short card and Full list");
+  ok(/topicCardButtonHtml/.test(IF), "the /i/ list prints the button through share-links.js");
+  const html = (f) => R(f);
+  for (const f of fs.readdirSync(ROOT).filter((x) => x.endsWith(".html"))) ok(!/share-record-image\.js/.test(html(f)), `${f}: the renderer is still loaded on demand only`);
+}
+
+if (failures.length) {
+  console.error(`\n✗ topic share card: ${failures.length} of ${passed + failures.length} checks failed`);
+  failures.slice(0, 60).forEach((f) => console.error("  - " + f));
+  process.exit(1);
+}
+console.log(`✓ topic share card: ${passed} checks passed — ${datesChecked} printed dates match the record; ${sweptRows} bill rows over ${keys.length} topics; short cards ≤ ${shortMax}px, full lists ≤ ${fullMax}px`);

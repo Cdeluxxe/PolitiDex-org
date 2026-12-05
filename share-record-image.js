@@ -1434,9 +1434,7 @@
   // Under each bill, the ONE plain line the page prints for that bill and topic, or nothing.
   //   payload: { key, rows:[{ sitting, number, title, status, dir:'s'|'o'|'m'|'', lines:[] }], mode:'short'|'full' }
   // No score, no verdict, no one featured. The side colours are the ones the /i/ page already tints with.
-  var TOPIC_SHORT_ROWS = 8, TOPIC_MAX_H = 4200, TOPIC_SHORT_MAX_H = 2400;
-  var TOPIC_STATUS = { introduced: 'Introduced', pending: 'Pending', passed_house: 'Passed House', passed_senate: 'Passed Senate',
-    passed_both: 'Passed both chambers', enacted: 'Enacted', adopted: 'Adopted', confirmed: 'Confirmed', failed: 'Failed', vetoed: 'Vetoed' };
+  var TOPIC_SHORT_ROWS = 8, TOPIC_MAX_H = 7200, TOPIC_SHORT_MAX_H = 2400;
   var TOPIC_SIDES = [
     { id: 'supports', dirs: { s: 1 }, label: 'SUPPORTS', rgb: '45,212,164', c: STANCE_PILL.SUPPORTS.c, icon: 'ballot' },
     { id: 'opposes', dirs: { o: 1 }, label: 'OPPOSES', rgb: '248,113,90', c: STANCE_PILL.OPPOSES.c, icon: 'ballot' },
@@ -1454,9 +1452,9 @@
   // bills that have a plain line and then the newer ones. Shown rows keep the page's order.
   function topicPick(rows, mode, cap) {
     var groups = [[], [], []];
-    cap = cap || TOPIC_SHORT_ROWS;
+    cap = cap || (mode === 'short' ? TOPIC_SHORT_ROWS : rows.length);
     rows.forEach(function (r) { groups[topicSideOf(r.dir)].push(r); });
-    if (mode !== 'short' || rows.length <= cap) return { groups: groups, hidden: [0, 0, 0], shown: rows.length };
+    if (rows.length <= cap) return { groups: groups, hidden: [0, 0, 0], shown: rows.length };
     var rank = groups.map(function (g) { return g.slice().sort(function (a, b) { return (b.line ? 1 : 0) - (a.line ? 1 : 0); }); });
     var take = [0, 0, 0], n = 0, order = [0, 1, 2], progressed = true;
     while (n < cap && progressed) {
@@ -1475,8 +1473,9 @@
     t = t || {};
     var key = str(t.key), m = (window.ISSUE_MAP && window.ISSUE_MAP[key]) || {};
     var rows = (Array.isArray(t.rows) ? t.rows : []).filter(function (r) { return r && clean(r.number); }).map(function (r) {
+      var a = r.action && clean(r.action.label) && dayText(r.action.date) ? r.action : null;
       return { sitting: str(r.sitting), number: clean(r.number), title: clean(r.title), status: str(r.status), dir: str(r.dir),
-        line: clean((r.lines && r.lines[0]) || '') };
+        line: clean((r.lines && r.lines[0]) || ''), when: a ? clean(a.label) + ' · ' + dayText(a.date) : '' };
     });
     // Congress first (newest sitting first), then Utah sessions, so a capped card leads with the federal record.
     rows.sort(function (a, b) {
@@ -1581,12 +1580,15 @@
           if (ri) { ops.push({ op: 'rect', x: ix, y: yy - 6, w: iw, h: 1.5, fill: 'rgba(255,255,255,0.09)' }); yy += 8; }
           var base = yy + 40, idF = '400 44px ' + DISPLAY, idW = measure(r.number, idF) + 2 * r.number.length;
           text(r.number, ix, base, idF, INK, 'left', 2);
-          var st = TOPIC_STATUS[r.status] || '', stF = '700 22px ' + COND, stW = st ? measure(st.toUpperCase(), stF) + 1.8 * st.length : 0;
           var tag = sittingTag(r.sitting).toUpperCase(), tagF2 = '700 22px ' + COND, tagW2 = measure(tag, tagF2) + 1.8 * tag.length;
-          var room = iw - idW - 20 - (stW ? stW + 16 : 0);
-          if (tag && tagW2 <= room) text(tag, ix + idW + 20, base - 4, tagF2, INK3, 'left', 1.8);
-          if (st) text(st.toUpperCase(), ix + iw, base - 4, stF, INK3, 'right', 1.8);
+          if (tag && tagW2 <= iw - idW - 20) text(tag, ix + idW + 20, base - 4, tagF2, INK3, 'left', 1.8);
           yy = base + 8;
+          // The bill's latest recorded action and its date, as the bill page prints them; none on file, none shown.
+          if (r.when) {
+            var wl = wrap(mls(0.6), r.when, '700 24px ' + COND, iw, 1);
+            text(wl.lines[0] || '', ix, yy + 20, '700 24px ' + COND, '#b9cae3', 'left', 0.6);
+            yy += 28;
+          }
           if (r.line) {
             var tt = wrap(measure, r.title, '500 24px ' + SANS, iw, 1); text(tt.lines[0] || '', ix, yy + 26, '500 24px ' + SANS, INK3); yy += 30 + 12;
             yy = lines(r.line, ix, yy + 24, '600 28px ' + SANS, '#e8eefc', 36, iw, 4) + 8;
@@ -1629,14 +1631,17 @@
     ops.push({ op: 'rect', x: 0, y: footY + 1.5, w: W, h: (Hh > footY ? Hh - footY : FOOT_H), fill: 'rgba(0,0,0,0.25)' });
     text(rec.footLabel, PAD, footY + 56, '700 44px ' + COND, GOLD, 'left', 1.2);
     text('Check the record yourself', W - PAD, footY + 54, '600 24px ' + COND, META_K, 'right', 2.6);
-    return { ops: ops, texts: texts, family: fam, person: null, H: Hh, overflow: overflow, neededH: neededH, shown: pick.shown, hidden: hiddenN };
+    return { ops: ops, texts: texts, family: fam, person: null, H: Hh, overflow: overflow, neededH: neededH, shown: pick.shown, hidden: hiddenN,
+      shownRows: pick.groups.reduce(function (a, g) { return a.concat(g); }, []) };
   }
   function planTopic(rec, measure) {
     var CAP = rec.mode === 'full' ? TOPIC_MAX_H : TOPIC_SHORT_MAX_H;
     var p = planTopicAt(rec, measure, CAP, CAP);
     // A short card drops its last bills (counted in "+N more") until it fits one phone screen.
-    if (rec.mode !== 'full' && p.overflow) {
-      for (var cap = Math.min(TOPIC_SHORT_ROWS, rec.rows.length) - 1; cap >= 2 && p.overflow; cap--) {
+    // A full list keeps every bill up to 7200px (a canvas phones can still draw); a topic with more bills
+    // than that drops the last ones the same way, and says how many at the bottom.
+    if (p.overflow) {
+      for (var cap = Math.min(rec.mode === 'full' ? rec.rows.length : TOPIC_SHORT_ROWS, rec.rows.length) - 1; cap >= 2 && p.overflow; cap--) {
         rec = Object.assign({}, rec, { cap: cap });
         p = planTopicAt(rec, measure, CAP, CAP);
       }
@@ -2164,6 +2169,47 @@
     }, function () { if (el.parentNode) pickerMsg(el, 'Could not get this bill right now. Try again in a moment.', ref); return el; });
   }
 
+  // ── the topic picker: "Short card" or "Full list" ───────────────────────────────────────────
+  // pickTopic(key, btn): reads the same bills and lines the /i/ page lists (PDXIssueFile.topicShareData).
+  // A topic with up to four bills has one card, so it is shared straight away; with none there is no card.
+  function topicRecord(data, mode) { return normalize('topic', Object.assign({}, data, { mode: mode })); }
+  function pickTopic(key, btn) {
+    var el = pickerShell('Share this topic as an image');
+    pickerMsg(el, 'Getting the bills…');
+    var F = window.PDXIssueFile;
+    if (!F || typeof F.topicShareData !== 'function') { pickerMsg(el, 'Could not get this topic right now. Try again in a moment.'); return Promise.resolve(el); }
+    return new Promise(function (res) { F.topicShareData(key, res); }).then(function (data) {
+      if (!el.parentNode) return null;
+      if (!data) { pickerMsg(el, 'Could not get this topic right now. Try again in a moment.'); return el; }
+      var n = (data.rows || []).length;
+      if (!n) { pickerMsg(el, 'No bills are on file for this topic yet, so there is no picture card.'); return el; }
+      if (n <= 4) { closePicker(); return share(topicRecord(data, 'full'), btn).then(function () { return 'direct'; }); }
+      var choices = [
+        { id: 'short', label: 'Short card', note: 'Top bills, then “+N more”' },
+        { id: 'full', label: 'Full list', note: 'All ' + n + ' bills, taller image' }
+      ];
+      var body = el.querySelector('[data-bc="body"]');
+      body.innerHTML = '<p style="margin:.2rem 0 .7rem;color:#9fb4d4;font-size:13px;">Pick a card. Both split the bills into Supports and Opposes.</p><div data-bc="list" style="display:flex;flex-direction:column;gap:8px;"></div>';
+      var list = body.querySelector('[data-bc="list"]');
+      choices.forEach(function (c, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('data-bc-choice', c.id);
+        b.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:8px 14px;border-radius:12px;text-align:left;cursor:pointer;color:#eef3fc;font:700 15px/1.2 Inter,Arial,sans-serif;' +
+          (i === 0 ? 'border:1px solid #f5c842;background:rgba(245,200,66,.12);' : 'border:1px solid rgba(159,180,212,.3);background:rgba(159,180,212,.08);');
+        var a = document.createElement('span'); a.textContent = c.label;
+        var nn = document.createElement('span'); nn.textContent = c.note; nn.style.cssText = 'font:600 12px/1 Inter,Arial,sans-serif;color:#9fb4d4;white-space:nowrap;';
+        b.appendChild(a); b.appendChild(nn);
+        b.addEventListener('click', function () {
+          if (b.getAttribute('aria-busy') === 'true') return;
+          nn.textContent = 'Making image…';
+          share(topicRecord(data, c.id), b).then(function (o) { nn.textContent = c.note; if (o === 'shared' || o === 'sheet') closePicker(); });
+        });
+        list.appendChild(b);
+      });
+      return el;
+    }, function () { if (el.parentNode) pickerMsg(el, 'Could not get this topic right now. Try again in a moment.'); return el; });
+  }
+
   window.PDXShareRecordImage = {
     W: W, H: H, MAX_H: MAX_H, LENS_MAX_H: LENS_MAX_H,
     findLinkedVote: findLinkedVote,
@@ -2175,6 +2221,8 @@
     billRecord: billRecord,
     payloadFor: payloadFor,
     pickBill: pickBill,
+    pickTopic: pickTopic,
+    topicRecord: topicRecord,
     sheetClearance: sheetClearance,
     normalize: normalize,
     fromVrItem: fromVrItem,

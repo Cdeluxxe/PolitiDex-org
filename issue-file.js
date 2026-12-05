@@ -771,6 +771,10 @@
     }
     var h2 = '<h2>' + esc(head) + ' <span class="pdxif-topics-n">' + n +
       (n === 1 ? ' bill' : ' bills') + '</span></h2>';
+    // Share the topic and its bills as a picture (share-links.js owns the button; nothing prints without it).
+    var shareBtn = '';
+    try { var SL = window.PDXShareLinks; if (SL && fn(SL.topicCardButtonHtml)) shareBtn = SL.topicCardButtonHtml(key) || ''; } catch (e) { shareBtn = ''; }
+    if (shareBtn) h2 = '<div class="pdxif-topics-head">' + h2 + shareBtn + '</div>';
     // Split whenever any bill has a curated Supports or Opposes reading — including
     // on a no-pole or *_balance key. That reading is a fact about the bill, not a
     // stance-engine side. Mixed and unrated bills sit under Neutral.
@@ -937,7 +941,18 @@
             var lines = [];
             try { lines = howLinesFor(official, L, id, k) || []; } catch (e) { lines = []; }
             var m = meta[id] || {};
-            return { sitting: h.sitting, number: h.number, title: h.title, status: m.status || '', chamber: m.chamber || '', dir: h.dir, lines: lines };
+            // The bill's latest recorded action and its date (bill-official.json `docs`, the same
+            // timeline the bill page prints), else the day it was introduced. Never composed; none on
+            // file means no date.
+            var action = null;
+            try {
+              var dd = official && official.docs && official.docs[id];
+              var hh = dd && Array.isArray(dd.h) ? dd.h : [];
+              var last = hh.length ? hh[hh.length - 1] : null;
+              if (last && /^\d{4}-\d{2}-\d{2}$/.test(String(last[0] || '')) && String(last[1] || '').trim()) action = { label: String(last[1]).trim(), date: String(last[0]) };
+              else if (dd && Array.isArray(dd.o) && /^\d{4}-\d{2}-\d{2}$/.test(String(dd.o[1] || ''))) action = { label: 'Introduced', date: String(dd.o[1]) };
+            } catch (e) { action = null; }
+            return { sitting: h.sitting, number: h.number, title: h.title, status: m.status || '', chamber: m.chamber || '', dir: h.dir, lines: lines, action: action };
           });
           cb({ key: k, rows: out });
         });
