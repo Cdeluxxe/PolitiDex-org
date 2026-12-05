@@ -341,10 +341,13 @@
     // The sitting is a congress for a federal measure and a session code for a state
     // one; a bill number without its sitting is not an identity, but it is still an
     // openable address, so a missing sitting drops the segment rather than the link.
-    bill: function (sitting, number) {
+    // An optional third argument names a themed lens of a big bill's share image (?lens=<id>).
+    // It is a query on the same /b/ document, not a new route; the page ignores it.
+    bill: function (sitting, number, lens) {
       if (!number) return origin() + '/';
       var sit = String(sitting == null ? '' : sitting).trim();
-      return origin() + '/b/' + (sit ? encodeURIComponent(sit) + '/' : '') + encodeURIComponent(String(number));
+      var q = lens != null && String(lens).trim() ? '?lens=' + encodeURIComponent(String(lens).trim()) : '';
+      return origin() + '/b/' + (sit ? encodeURIComponent(sit) + '/' : '') + encodeURIComponent(String(number)) + q;
     },
     receipt: function (pid, issueKey) {
       if (!pid) return origin() + '/';
@@ -613,6 +616,173 @@
     notice: notice,
     resolve: resolve
   };
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // SHARE ONE RECORD AS AN IMAGE  ·  the button, and the lazy loader behind it
+  // ──────────────────────────────────────────────────────────────────────────
+  // Links get stripped from social posts, so a post about one vote or one quote
+  // needs the record itself in the picture. A row that can be shared prints
+  // recordImageButtonHtml(kind, data, pid, extra): a small "Share image" chip
+  // carrying the row's own fields as JSON. Nothing else happens until it is
+  // tapped. The first tap loads /share-record-image.js (the canvas renderer —
+  // no document references it, so no page pays for it up front), which draws a
+  // 1080×1350 PNG and opens the share sheet through API.native above.
+  //   kind: 'vote' (a roll call, /api/voting-record item), 'state_vote' (a state
+  //   legislature floor vote), 'stance' (a stated position card).
+  // The click is taken in the CAPTURE phase so a row that is itself a button
+  // (a stance card opens the Evidence Locker; a drawer row toggles) does not
+  // also fire.
+  var SRI_SRC = '/share-record-image.js';
+  var _sriLoad = null;
+  function loadRecordImage() {
+    if (window.PDXShareRecordImage) return Promise.resolve(window.PDXShareRecordImage);
+    if (_sriLoad) return _sriLoad;
+    _sriLoad = new Promise(function (ok, no) {
+      var s = document.createElement('script');
+      s.src = SRI_SRC; s.async = true;
+      s.onload = function () { window.PDXShareRecordImage ? ok(window.PDXShareRecordImage) : no(new Error('renderer missing')); };
+      s.onerror = function () { _sriLoad = null; no(new Error('renderer failed to load')); };
+      (document.head || document.documentElement).appendChild(s);
+    });
+    return _sriLoad;
+  }
+  function recordImageStyles() {
+    if (document.getElementById('pdx-shr-styles')) return;
+    var st = document.createElement('style');
+    st.id = 'pdx-shr-styles';
+    st.textContent =
+      '.pdx-shr-btn{display:inline-flex;align-items:center;gap:.3rem;min-height:32px;padding:.2rem .6rem;' +
+      'border-radius:999px;border:1px solid rgba(159,180,212,.3);background:rgba(159,180,212,.08);color:#c3d4ec;' +
+      'font:700 .7rem/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;white-space:nowrap;}' +
+      '.pdx-shr-btn:hover{color:#fff;background:rgba(159,180,212,.16);}' +
+      '.pdx-shr-btn:focus-visible{outline:2px solid #f5c842;outline-offset:2px;}' +
+      '.pdx-shr-btn[aria-busy="true"]{opacity:.6;cursor:progress;}';
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function recordImageButtonHtml(kind, data, pid, extra) {
+    if (!kind || !data) return '';
+    var payload;
+    try { payload = JSON.stringify({ k: kind, d: data, p: pid || '', x: extra || null }); } catch (e) { return ''; }
+    try { recordImageStyles(); } catch (e) {}
+    return '<button type="button" class="pdx-shr-btn" data-pdx-shr="' + esc(payload).replace(/"/g, '&quot;').replace(/'/g, '&#39;') + '"' +
+      ' aria-label="Share this record as an image" title="Share this record as an image">' +
+      '<span aria-hidden="true">⤴</span> Share image</button>';
+  }
+  // Every roll call and position on the member's record, for the stance card's linked vote and
+  // its list of other votes on the same topic. Read-only: what the page already loaded, else the
+  // same voting-record API the profile reads, page by page. A failed page keeps what loaded.
+  function memberItems(pid) {
+    var VR = window.PDXVotingRecord, have = [];
+    try { have = (VR && VR.memberRecords && VR.memberRecords(pid)) || []; } catch (e) {}
+    if (!window.fetch || !pid) return Promise.resolve(have);
+    var all = [];
+    function page(n) {
+      return fetch('/api/voting-record/member/' + encodeURIComponent(pid) + '?pageSize=100&page=' + n, { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.items) return all;
+          all = all.concat(d.items);
+          return d.hasMore && n < 12 ? page(n + 1) : all;
+        });
+    }
+    return page(1).then(function (list) { return list.length > have.length ? list : have; }, function () { return have; });
+  }
+  function onRecordImageTap(ev) {
+    var t = ev.target;
+    var b = t && t.closest ? t.closest('[data-pdx-shr]') : null;
+    if (!b) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    if (b.getAttribute('aria-busy') === 'true') return;
+    var req;
+    try { req = JSON.parse(b.getAttribute('data-pdx-shr')); } catch (e) { req = null; }
+    if (!req) return;
+    var pid = req.p || String(window._pdxCurrentProfileId || '');
+    b.setAttribute('aria-busy', 'true');
+    loadRecordImage().then(function (R) {
+      if (req.k !== 'stance') return { R: R, extra: req.x };
+      // A stance card also shows the vote that backs it, when its own source names one. The
+      // match is exact (chamber + roll number + congress/year from the stance's source); no
+      // match means no vote block. Looks in what the page already loaded, then asks the
+      // same read-only voting-record API the profile uses.
+      // The same record also gives the other votes on the stance's topic key (listed when there is
+      // more than one bill); no record or a single bill means no extra block.
+      return memberItems(pid).then(function (items) {
+        var v = R.findLinkedVote(req.d, items), t = R.topicVotes(req.d, items);
+        return { R: R, extra: Object.assign({}, req.x || {}, v ? { vote: v } : {}, t ? { topic: t } : {}) };
+      }, function () { return { R: R, extra: req.x }; });
+    }).then(function (ctx) {
+      b.removeAttribute('aria-busy');
+      var rec = ctx.R.normalize(req.k, req.d, pid, ctx.extra);
+      return ctx.R.share(rec, b);
+    }).catch(function () {
+      b.removeAttribute('aria-busy');
+      notice('pdx-shr-fail', 'Share image', 'Could not load the image maker. Check your connection and try again.');
+    });
+  }
+  // ── SHARE A BILL AS AN IMAGE: the overview card, plus one card per lens ───────────────────
+  // billCardButtonHtml({ sitting, number, title }) is the chip a bill row prints. Tapped, it lazy-loads
+  // the renderer and opens a small picker: "Whole bill" + each lens of the bill (themed cards that show
+  // only that group of topics). A bill with no lenses shares its one card straight away; a bill with no
+  // sourced "what's in it" has no card, and the picker offers the link. The picture's footer is the
+  // bill's existing page, and a lens card's link adds ?lens=<id> to that same address (bill()).
+  function openBillCardPicker(ref, detail, btn) {
+    if (!ref || !ref.number) return Promise.resolve(null);
+    return loadRecordImage().then(function (R) { return R.pickBill(ref, detail || null, btn || null); }).catch(function () {
+      notice('pdx-shr-fail', 'Share image', 'Could not load the image maker. Check your connection and try again.');
+      return null;
+    });
+  }
+  function billCardButtonHtml(ref) {
+    if (!ref || !String(ref.number || '').trim()) return '';
+    var payload;
+    try { payload = JSON.stringify({ sitting: String(ref.sitting == null ? '' : ref.sitting), number: String(ref.number), title: String(ref.title || ''), id: ref.id == null ? null : ref.id }); } catch (e) { return ''; }
+    try { recordImageStyles(); } catch (e) {}
+    return '<button type="button" class="pdx-shr-btn pdx-bcard-btn" data-pdx-bcard="' + esc(payload).replace(/"/g, '&quot;').replace(/'/g, '&#39;') + '"' +
+      ' aria-label="Share ' + esc(String(ref.number)) + ' as an image" title="Share this bill as an image"><span aria-hidden="true">⤴</span> ' + esc(String(ref.label || 'Share image')) + '</button>';
+  }
+  function onBillCardTap(ev) {
+    var t = ev.target;
+    var b = t && t.closest ? t.closest('[data-pdx-bcard]') : null;
+    if (!b) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    var ref;
+    try { ref = JSON.parse(b.getAttribute('data-pdx-bcard')); } catch (e) { ref = null; }
+    if (ref) openBillCardPicker(ref, null, null);
+  }
+  try { document.addEventListener('click', onBillCardTap, true); } catch (e) {}
+  try { document.addEventListener('click', onRecordImageTap, true); } catch (e) {}
+  // The /b/ document: one "Share image" chip under the panel button (the edge writes the body, so the
+  // chip is added here). Skipped when the page has no bill, so nothing prints for an empty address.
+  function addBillPageShare() {
+    try {
+      if (!window.__PDX_BILL_DOC) return;
+      var seam = document.getElementById('pdx-bill-doc');
+      if (!seam || seam.hasAttribute('data-pdx-bill-empty') || document.querySelector('.pdx-bill-share')) return;
+      var n = seam.getAttribute('data-number');
+      if (!n) return;
+      var sit = seam.getAttribute('data-sitting') || '';
+      if (!sit) { var m = /^\/b\/([A-Za-z0-9]{1,12})\//.exec(location.pathname || ''); sit = m ? m[1] : ''; }
+      var tt = document.querySelector('.pdx-bill-title');
+      var h = billCardButtonHtml({ sitting: sit, number: n, title: tt ? tt.textContent : '' });
+      if (!h) return;
+      var p = document.createElement('p');
+      p.className = 'pdx-bill-share';
+      p.style.cssText = 'margin:.6rem 0 0;';
+      p.innerHTML = h;
+      var a = document.querySelector('.pdx-bill-panel');
+      if (a && a.parentNode) a.parentNode.insertBefore(p, a.nextSibling); else seam.appendChild(p);
+    } catch (e) {}
+  }
+  try {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addBillPageShare); else addBillPageShare();
+    setTimeout(addBillPageShare, 600);
+  } catch (e) {}
+  API.billCardButtonHtml = billCardButtonHtml;
+  API.openBillCardPicker = openBillCardPicker;
+  API.recordImageButtonHtml = recordImageButtonHtml;
+  API.loadRecordImage = loadRecordImage;
 
   window.PDXShareLinks = API;
 

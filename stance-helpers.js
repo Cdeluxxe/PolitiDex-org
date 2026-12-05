@@ -426,6 +426,129 @@
     // substantive passage vote in the aggregate verdict.
     var _RECORD_PROCEDURAL_FACTOR = 0.25;
 
+    // ── ONE WEIGHTED POINT PER BILL PER ISSUE ─────────────────────────────────
+    // A bill can take dozens of roll calls on its way through the Senate — Ossoff's
+    // H.R. 1 file is 17 procedural votes (motions to commit, to waive, to proceed)
+    // and one passage vote — and each one used to count as its own act on every issue
+    // the bill touches. One long bill therefore outweighed a dozen ordinary ones.
+    // Now a bill is ONE point on each issue it maps to (a bill still counts on EVERY
+    // issue it touches; it just counts once on each):
+    //   · BILL      = congress + parent measure. A vote on an amendment folds into the
+    //                 bill it amends (parentMeasureId), so "bill and its amendments"
+    //                 is one bill. A record with no measureId (a non-vote act, or a
+    //                 vote the feed could not tie to a measure) stays its own point.
+    //   · WEIGHTS   = the bill's final passage / disposition vote carries 50% of the
+    //                 point; every other vote on the bill splits the other 50%. With no
+    //                 disposition vote on the issue, all votes split the point evenly.
+    //                 Several disposition votes (passage + concur in the House
+    //                 amendment) share the 50%.
+    //   · NO SHARE  = a vote with no direction (Present, Not Voting) carries no share.
+    //                 Direction is the site's own read — _voteEffectiveSupport — so the
+    //                 recommit inversion and each mapping's supportMeaning still apply.
+    //   · THRESHOLDS = a bill counts as 1 toward every "judged" count and floor. The
+    //                 point's SPLIT (say 90% backs it / 10% contradicts) only feeds the
+    //                 percentage. The 95/65 bands and the issue floors are unchanged.
+    var _DISPOSITION_TYPES = { passage: 1, concurrence: 1 };
+    // THE FEED FILES SOME FLOOR ROLL CALLS UNDER actionType 'passage' THAT ARE NOT
+    // THE BILL'S DISPOSITION: 325 rows at the time of writing — chair rulings ("On the
+    // Decision of the Chair"), points of order, and conference closings ("On Closing
+    // Portions of the Conference"). Without this list a ruling of the chair would take
+    // the 50% that belongs to the vote that actually passed or killed the bill. They
+    // still count as ordinary (non-disposition) votes on the bill. The other phrases
+    // are belt and braces for the same kind of mislabel.
+    var _NOT_DISPOSITION_RE =
+      /decision of the chair|point of order|closing portions|motion to table|reconsider|motion to waive|motion to proceed/i;
+    function _isDispositionVote(item) {
+      return !!item && item.kind === 'vote' && !!_DISPOSITION_TYPES[item.actionType] &&
+        !item.isProcedural && !item.isAmendment &&
+        !_NOT_DISPOSITION_RE.test(String(item.action || ''));
+    }
+    // 'v|<congress>|<parent measure or measure>' for a roll call tied to a measure;
+    // null for anything that must stand alone.
+    function _billFoldKey(item) {
+      if (!item || item.kind !== 'vote' || !item.measureId) return null;
+      return 'v|' + item.congress + '|' + (item.parentMeasureId || item.measureId);
+    }
+    // Shares of ONE bill's point on ONE issue. `rows` = [{ item, eff }] for every vote
+    // on the bill mapped to the issue; returns an array of the same length (0 for a vote
+    // with no direction). The directional shares sum to exactly 1.
+    function _billShares(rows) {
+      var dirs = [], D = 0, i;
+      for (i = 0; i < rows.length; i++) if (rows[i].eff !== null && typeof rows[i].eff !== 'undefined') {
+        dirs.push(i);
+        if (_isDispositionVote(rows[i].item)) D++;
+      }
+      var out = rows.map(function () { return 0; });
+      if (!dirs.length) return out;
+      var O = dirs.length - D;
+      dirs.forEach(function (k) {
+        if (D && O) out[k] = (_isDispositionVote(rows[k].item) ? 0.5 / D : 0.5 / O);
+        else out[k] = 1 / dirs.length;
+      });
+      return out;
+    }
+    // For _issueRecordSummary: Map(record item → { g: bill key, p: share of the bill's
+    // point, f: score-weight factor, first: true on the first row of each bill }).
+    function _billPoints(issueKey, records) {
+      var groups = {}, order = [], out = new Map();
+      records.forEach(function (item, idx) {
+        var m = _findIssueMapping(item, issueKey);
+        if (!m) return;
+        var gk = _billFoldKey(item) || ('s|' + idx);
+        if (!groups[gk]) { groups[gk] = []; order.push(gk); }
+        groups[gk].push({ item: item, eff: _voteEffectiveSupport(item, m.supportMeaning) });
+      });
+      order.forEach(function (gk) {
+        var rows = groups[gk], sh = _billShares(rows);
+        // Today's procedural discount (a quarter weight) is kept on the SCORE WEIGHT
+        // only where a bill's whole point rests on procedural votes. It feeds the
+        // evidence units, never the percentage or a count.
+        var dirRows = rows.filter(function (r) { return r.eff !== null && typeof r.eff !== 'undefined'; });
+        var allProc = dirRows.length > 0 && dirRows.every(function (r) { return r.item && r.item.isProcedural; });
+        rows.forEach(function (r, i) {
+          out.set(r.item, { g: gk, p: sh[i], f: allProc ? _RECORD_PROCEDURAL_FACTOR : 1, first: i === 0 });
+        });
+      });
+      return out;
+    }
+
+    // Which side a bill's one weighted point leans on (true = advances the issue).
+    // Same arithmetic as the scorer and the direction index: passage 50% / rest 50%,
+    // even average when there is no disposition vote, and an exact 50/50 settled by
+    // the vote that decided the bill. Null when the bill has no directional vote.
+    // Exported so the drawer tally (consistency.js) can count the same bills the chip does.
+    function _billPointAdvances(rows) {
+      var sh = _billShares(rows), share = 0, settler = null, k, any = false;
+      for (k = 0; k < rows.length; k++) {
+        if (rows[k].eff === null || typeof rows[k].eff === 'undefined') continue;
+        any = true;
+        if (rows[k].eff) share += sh[k];
+        var d = _isDispositionVote(rows[k].item), dt = String((rows[k].item && rows[k].item.date) || '');
+        if (!settler || (d && !settler.d) || (d === settler.d && dt >= settler.dt)) {
+          settler = { d: d, dt: dt, eff: rows[k].eff };
+        }
+      }
+      if (!any) return null;
+      if (share > 0.5 + 1e-9) return true;
+      if (share < 0.5 - 1e-9) return false;
+      return !!(settler && settler.eff);
+    }
+    window._pdxBillFoldKey = _billFoldKey;
+    window._pdxIsDispositionVote = _isDispositionVote;
+    window._pdxBillShares = _billShares;
+    window._pdxBillPointAdvances = _billPointAdvances;
+
+    // Honest depth on a reading that now starts at one bill. 4+ bills carry no tag
+    // because that is already enough record to call a pattern without a caveat.
+    function _rdStrengthTag(n) {
+      if (typeof n !== 'number' || !isFinite(n) || n < 1) return '';
+      if (n <= 1) return 'Early signal';
+      if (n <= 3) return 'Light record';
+      return '';
+    }
+    window._pdxRecordStrengthTag = _rdStrengthTag;
+
+
     var _RECORD_SUMMARY_LABEL = {
       consistent:  'Backs it up',
       contradicts: 'Says one thing, votes another',
@@ -635,24 +758,35 @@
       var consistentScore = 0, contradictScore = 0, total = 0;
       var topContradiction = null, topConsistent = null, topContraW = -1, topConsW = -1;
 
+      // ONE POINT PER BILL (see the block over _DISPOSITION_TYPES). `pts` gives each record
+      // its share of its bill's point; `judgedBills` counts bills, not votes, toward the
+      // Mixed gate's headcount and the thin-record floor.
+      var pts = _billPoints(issueKey, records);
+      var judgedBills = 0, billJudged = {}, bills = 0;
       records.forEach(function (item) {
         var mapping = _findIssueMapping(item, issueKey);
         if (!mapping) return; // record doesn't touch this issue
+        var pt = pts.get(item);
+        // `total` stays the number of mapped records ON FILE (votes), because the
+        // "N votes on file" copy across the site reads it and that sentence is still true.
+        // `bills` below is the folded count the scoring runs on.
         total++;
+        if (pt && pt.first) bills++;
         var eff = _voteEffectiveSupport(item, mapping.supportMeaning);
         var verdict = _stanceVoteVerdict(stance, eff);
         // Every mapping is one unit; the curated `weight` is not read (see
         // EVERY CURATED MAPPING IS EQUAL). Only the vote's kind discounts it.
         var w = _MAPPING_UNIT;
-        if (item && item.isProcedural) w *= _RECORD_PROCEDURAL_FACTOR;
+        var share = pt ? pt.p : 1;
+        w = w * share * (pt ? pt.f : 1);
         if (verdict === 'consistent') {
-          counts.consistent++; consistentScore += w;
+          counts.consistent += share; consistentScore += w; if (pt && !billJudged[pt.g]) { billJudged[pt.g] = 1; judgedBills++; }
           if (w > topConsW) { topConsW = w; topConsistent = item; }
         } else if (verdict === 'contradicts') {
-          counts.contradicts++; contradictScore += w;
+          counts.contradicts += share; contradictScore += w; if (pt && !billJudged[pt.g]) { billJudged[pt.g] = 1; judgedBills++; }
           if (w > topContraW) { topContraW = w; topContradiction = item; }
         } else if (verdict === 'mixed') {
-          counts.mixed++;
+          counts.mixed += share;
         } else if (verdict === 'no_position') {
           counts.noPosition++;
         }
@@ -669,15 +803,31 @@
       else if (total === 0) netVerdict = 'no_record';
       else if (stance === 'mixed') netVerdict = 'no_position';
       else netVerdict = _pdxMixedGate(consistentScore, contradictScore,
-        counts.consistent + counts.contradicts);
+        judgedBills);
       // The verdict follows the percentage every surface prints for this issue —
       // the count share, consistent ÷ (consistent + contradicts) — on the match
       // cutoffs, so the summary, the row and the card cannot name different buckets.
+      // Shares are fractions of a bill; round the float dust so a judged count is whole bills.
+      counts.consistent = Math.round(counts.consistent * 1e6) / 1e6;
+      counts.contradicts = Math.round(counts.contradicts * 1e6) / 1e6;
+      counts.mixed = Math.round(counts.mixed * 1e6) / 1e6;
       var _judged = counts.consistent + counts.contradicts;
-      if (_judged > 0 && (netVerdict === 'consistent' || netVerdict === 'mixed' || netVerdict === 'contradicts')) {
+      if (_judged > 0 && (netVerdict === 'consistent' || netVerdict === 'mixed' || netVerdict === 'contradicts' || netVerdict === 'no_position')) {
         var _cb = _pdxMatchBand(100 * counts.consistent / _judged);
-        if (_cb === 'mixed' && _judged < _MIXED_MIN_ITEMS) _cb = 'no_position';
-        if (_cb) netVerdict = _cb;
+        // A single judged bill in the Mixed band is still a reading (Colt: "1 vote is
+        // still a signal, just not a big tell"). The 95/65 bands are unchanged. The
+        // shared Mixed gate (_pdxMixedGate, used by other lanes) still needs 2 items
+        // to mint Mixed; only this issue-record summary shows the 1-bill mixed read,
+        // tagged as an early signal rather than hidden as "not enough record".
+        if (_cb === 'mixed' && judgedBills < _MIXED_MIN_ITEMS && stance && stance !== 'mixed') {
+          /* keep _cb = 'mixed' */
+        } else if (_cb === 'mixed' && judgedBills < _MIXED_MIN_ITEMS) {
+          _cb = 'no_position';
+        }
+        if (_cb && (netVerdict !== 'no_stance' && netVerdict !== 'no_record') &&
+            !(netVerdict === 'no_position' && (!stance || stance === 'mixed'))) {
+          netVerdict = _cb;
+        }
       }
 
       return {
@@ -685,6 +835,11 @@
         stance: stance || null,
         hasStance: !!stance,
         total: total,
+        bills: bills,
+        judgedBills: judgedBills,
+        // 1 bill = "Early signal", 2–3 = "Light record", 4+ = none. Display only; the
+        // 95/65 bands and the profile headline floors do not read this.
+        strengthTag: (judgedBills >= 1) ? _rdStrengthTag(judgedBills) : '',
         consistent: counts.consistent,
         contradicts: counts.contradicts,
         mixed: counts.mixed,
@@ -1054,7 +1209,7 @@
     // 3/4 cuts the population by 64% and is the trade this index is worth
     // making: the thin rows still print their counts, they just don't get
     // characterised.
-    var _RD_MIN_JUDGED = 4;      // …before the record may be characterised at all
+    var _RD_MIN_JUDGED = 4;      // …before the record is a full, untagged pattern ("Strongly")
     var _RD_DOMINANCE = 0.75;    // …of the weight, before one side is "the record"
     var _RD_THIN_MIN = 2;        // …items before even a uniform run is worth stating
 
@@ -1261,6 +1416,8 @@
         // a share, and nothing downstream may turn one into a percentage.
         mix: { floor: 0, committee_vote: 0, sponsor: 0, plaintiff: 0, amicus: 0, cosponsor: 0 },
         actStrength: 0, floorStrength: 0, floorActs: 0, nonFloorActs: 0,
+        // roll calls folded into a bill's single act (see ONE ACT PER BILL); disclosure only
+        folded: 0,
         floorLed: true, superseded: 0, unclassified: 0, mixNote: '',
         // `suppressed` IS A GATE. `reason` IS COPY. They were one field, and one
         // field could not carry both jobs: the branches that refuse a row without
@@ -1271,7 +1428,9 @@
         // point of splitting it — setting it can never turn a readable row into a
         // suppressed one. Callers that gate still gate on `suppressed`; callers
         // that write a sentence read `reason` and fall back to `suppressed`.
-        suppressed: null, reason: null, clause: '', summary: '', label: ''
+        suppressed: null, reason: null, clause: '', summary: '', label: '',
+        // 1 bill = "Early signal", 2–3 = "Light record", 4+ = none
+        strengthTag: ''
       };
 
       var suppressed = _rdSuppressedKey(issueKey);
@@ -1313,6 +1472,7 @@
       // chip reasons from and the numbers a reader can tally off the ledger are the
       // same numbers.
       var usedNonFloor = {};
+      var foldedBills = {}, foldOrder = [];
       admits.forEach(function (rec) {
         var b = rec.mk ? byMeasure[rec.mk] : null;
         if (b && !rec.cls.floor) {
@@ -1322,6 +1482,17 @@
           usedNonFloor[rec.mk] = 1;
         }
         var item = rec.item, mapping = rec.mapping, eff = rec.eff, cls = rec.cls;
+        // ONE ACT PER BILL, SAME FOLD AS THE SCORER (see the block over
+        // _DISPOSITION_TYPES). Floor roll calls on one bill (congress + parent measure)
+        // are held here and counted ONCE after this loop, so "13 of 18 cut against it"
+        // and the Word-vs-Action percentage are read from the same bills. Anything that
+        // is not a floor vote tied to a measure is counted act by act, as before.
+        var bk = cls.floor ? _billFoldKey(item) : null;
+        if (bk) {
+          if (!foldedBills[bk]) { foldedBills[bk] = []; foldOrder.push(bk); }
+          foldedBills[bk].push(rec);
+          return;
+        }
         // THE CURATOR-WEIGHT SUMS ARE A DISCLOSURE, NOT A DECISION. They are still
         // computed — a surface that wants to say "the curation calls this a narrow
         // link" can, and the exec index publishes the same two fields — but no gate
@@ -1348,6 +1519,38 @@
         if (eff) { out.advances++; out.advanceScore += w; }
         else { out.opposes++; out.opposeScore += w; }
       });
+      // ── …AND THE FOLDED BILLS, ONE ACT EACH ──────────────────────────────────
+      // A bill's point leans the way its weighted shares lean: passage / disposition
+      // vote 50%, every other vote on the bill splitting the other 50% (evenly when
+      // there is no disposition vote). The index reports whole acts, so a bill counts
+      // on the side that holds more than half of its point. An exact 50/50 is decided by
+      // the vote that settled the bill — the disposition vote, else the latest vote.
+      // `folded` is the number of roll calls absorbed into those bills (a disclosure
+      // only; nothing below reads it).
+      foldOrder.forEach(function (bk) {
+        var recs = foldedBills[bk], sh = _billShares(recs.map(function (r) { return { item: r.item, eff: r.eff }; }));
+        var share = 0, settler = null, k;
+        for (k = 0; k < recs.length; k++) {
+          if (recs[k].eff) share += sh[k];
+          // the vote that settled the bill: latest disposition vote, else latest vote
+          var d = _isDispositionVote(recs[k].item), dt = String(recs[k].item.date || '');
+          if (!settler || (d && !settler.d) || (d === settler.d && dt >= settler.dt)) settler = { d: d, dt: dt, eff: recs[k].eff };
+        }
+        var advSide = share > 0.5 + 1e-9 ? true : share < 0.5 - 1e-9 ? false : !!settler.eff;
+        var lead = recs[0], k2;
+        for (k2 = 0; k2 < recs.length; k2++) if (_isDispositionVote(recs[k2].item)) { lead = recs[k2]; break; }
+        var allProc = recs.every(function (r) { return r.item && r.item.isProcedural; });
+        var bw = _MAPPING_UNIT * (allProc ? _RECORD_PROCEDURAL_FACTOR : 1);
+        out.folded += recs.length - 1;
+        out.judged++;
+        out.mix[lead.cls.key] = (out.mix[lead.cls.key] || 0) + 1;
+        out.actStrength += lead.cls.w;
+        out.floorActs++; out.floorStrength += lead.cls.w;
+        if (allProc) out.procedural++;
+        if (_pdxMeasureAxis(lead.item && lead.item.issues).onAxis(lead.mapping.issueKey)) out.onAxis++;
+        if (advSide) { out.advances++; out.advanceScore += bw; }
+        else { out.opposes++; out.opposeScore += bw; }
+      });
       // Floor-led is a fact about depth, computed once, read by the tier layer to
       // cap its loudest word. A record with no admitted acts is floor-led by
       // vacuity — there is no weaker act holding it up — which keeps every
@@ -1371,6 +1574,9 @@
       // knows nothing of act classes and is votes by construction, is untouched.
       if (out.nonFloorActs > 0) {
         noun = { one: 'formal act', many: 'formal acts' };
+      } else if (out.folded > 0) {
+        // Votes were folded into bills, so `judged` counts bills; "35 votes" would be false.
+        noun = { one: 'bill', many: 'bills' };
       }
 
       // ── The gates, outermost first ─────────────────────────────────────────
@@ -1425,101 +1631,45 @@
       // strength floor together, and it is a SIZE test — it decides whether this
       // record is enough record to characterise, never which way it went. A
       // vote-only row is unaffected in every case: four floor votes are 4.00.
+      // `_RD_MIN_JUDGED` (4) is now the FULL-PATTERN floor — enough record to call
+      // a direction without a caveat, and to use "Strongly". One bill is already a
+      // signal (Colt: "1 vote is still a signal, just not a big tell"), so a
+      // dominant or uniform record of 1–3 bills is read as a thin signal with a
+      // strength tag, not hidden as "not enough yet".
       var deepEnough = out.judged >= _RD_MIN_JUDGED &&
         out.actStrength >= _RD_MIN_STRENGTH;
-      // A run that falls short of the characterisation floor may still be stated as
-      // a run — but not out of nothing. Two co-sponsorships (0.60) are the smallest
-      // thing worth saying "both advanced it" about; one is a signature.
-      var thinEnough = out.judged >= _RD_THIN_MIN &&
-        out.actStrength >= _RD_THIN_MIN_STRENGTH;
+      var canSignal = out.judged >= 1 &&
+        (out.floorActs > 0 || _rdLeanAllowed(out) || out.judged >= 2);
 
-      if (deepEnough) {
-        if (!dominant) {
-          // A RECORD THAT RAN BOTH WAYS, and how much of it may be said. There
-          // is no direction here and none is manufactured — `lead` stays null
-          // through every branch below, so nothing downstream can read a winner
-          // off this row. What changes with depth is only whether the two counts
-          // are printed or withheld: deep enough and both sides material, the
-          // row states them; short of that it says the record ran both ways and
-          // stops, exactly as it did before.
-          var smallSide = Math.min(out.advances, out.opposes);
-          out.token = (out.judged >= _RD_SPLIT_MIN_JUDGED &&
-                       smallSide >= _RD_SPLIT_MIN_SIDE)
-            ? 'record_split_deep' : 'record_split';
-        } else {
-          // ── DEEP, ONE-SIDED, AND THE VEHICLES ARE NOT CONSULTED HERE ──────
-          // A primary gate used to sit on this branch: deep and dominant but with
-          // no PRIMARY mapping returned stop('record_thin', 'no_primary'), so a
-          // dozen one-way votes reached by provision printed the same word one
-          // vote prints. That is a discount on official votes, and it is gone.
-          // One instrument means one official Yea or Nay; every issue mapped to
-          // that instrument gets that vote at full strength, and how the act
-          // arrived is disclosed beside the reading by _rdPackageNote and the 🚂
-          // vehicle line rather than subtracted from it.
-          //   WHAT STILL DECIDES THIS BRANCH is what decides it for anybody:
-          // _RD_MIN_JUDGED and _RD_MIN_STRENGTH above, dominance here, the
-          // member coverage floor before either. A package-borne pile that is
-          // short, weak or genuinely two-sided fails those the same way a
-          // primary one does, and fails them on its arithmetic.
-          out.token = 'record_direction';
-          out.lead = (out.advances >= out.opposes) ? 'advances' : 'opposes';
+      if (!dominant) {
+        // A record that ran both ways. No lead is invented. One signature still
+        // cannot lean; everything else is a split, tagged by how many bills it rests on.
+        if (out.judged === 1 && !canSignal) {
+          return stop('record_thin', null, 'single_weak_act');
         }
-      } else if (thinEnough && uniform) {
-        // A run, not a tendency. Two or three votes that all went the same way is
-        // a fact worth stating and is stated as a fact — never as a lean, which
-        // is a claim about a sample this size cannot carry.
-        //   AND THE PRIMARY WALL WAS NEVER ON THIS BRANCH, which used to make it
-        // the odd one out: two or three incidental mappings that all went one way
-        // read as a thin run here while the deep branch above and the display lane
-        // both refused the same shape at _RD_MIN_PRIMARY. That was flagged as an
-        // unreconciled question about what an omnibus brush is worth. It is
-        // reconciled now, and in this branch's favour — the walls came off the
-        // other two, so every lane treats a mapped act as an act on the issue it
-        // is mapped to and asks only how many, how heavy and which way.
+        var smallSide = Math.min(out.advances, out.opposes);
+        out.token = (out.judged >= _RD_SPLIT_MIN_JUDGED &&
+                     smallSide >= _RD_SPLIT_MIN_SIDE)
+          ? 'record_split_deep' : 'record_split';
+      } else if (deepEnough) {
+        out.token = 'record_direction';
+        out.lead = (out.advances >= out.opposes) ? 'advances' : 'opposes';
+      } else if (canSignal) {
+        // 1–3 bills, or enough bills that are mostly light acts: a signal, not a
+        // big tell. The thin token keeps "Strongly" off these rows.
         out.token = 'record_uniform_thin';
-        out.lead = out.advances ? 'advances' : 'opposes';
+        out.lead = (out.advances >= out.opposes) ? 'advances' : 'opposes';
       } else {
-        // ── THE LAST REFUSAL, AND IT NAMES ITSELF NOW ────────────────────────
-        // Everything that reaches here is judged, poled, above the coverage floor
-        // and still not characterisable. There are exactly three ways to be here
-        // and they are three different sentences, not one:
-        //   · one judged item — a beginning, and the thin read may still word it,
-        //   · two or three that ran both ways — too few for the margin to mean
-        //     anything, which is the one that genuinely has no side.
-        // `suppressed` stays null on both on purpose: they are refusals to
-        // CHARACTERISE, not gates, and the thin read above them is allowed to
-        // speak. Only `reason` is set, and only a sentence reads it.
-        //   THERE WAS A THIRD WAY, AND IT WAS THE ODD ONE OUT. "The mapping is
-        // incidental" came first in this ladder and, alone among the three, set
-        // `suppressed` — so a row whose real problem was that it held one item, or
-        // that its two items disagreed, was told instead that its bills were about
-        // something else, and the thin read that would have stated its side was
-        // gated off. Both halves of that are gone: how an act arrived is a label on
-        // the bill, not a reason to withhold a reading, and the row now names the
-        // thing that is actually true of it.
-        var why = (out.judged === 1) ? 'single_item' : 'mixed_thin';
-        // …and two further ways to be here, both new with the act weights, because
-        // "one item" and "ran both ways" are the wrong sentences for them:
-        //   · ONE act, and too light a one to lean on. It is still one item, but
-        //     what stops the thin read from wording it is the act, not the count —
-        //     a single co-sponsorship, where a single recorded vote would have
-        //     been read. The row says which, or a reader is told we hold one thing
-        //     when what we hold is one signature.
-        //   · Several acts, all pointing the same way, and not enough strength
-        //     between them to state even a run. At the shipped weights that takes
-        //     more than two of the lightest act, so this is a guard rather than a
-        //     live population — but "mixed_thin" is FALSE of a uniform row and
-        //     would be printed as a fact about their record.
-        // Neither is a tier and neither is a gate; only a sentence reads them.
-        if (out.judged === 1 && !_rdLeanAllowed(out)) why = 'single_weak_act';
-        else if (uniform && out.judged >= _RD_THIN_MIN && !thinEnough) why = 'weak_acts';
-        // …and where every judged act on the row was procedural, that is the more
-        // specific true thing to say about why it will not resolve.
-        if (out.procedural >= out.judged) why = 'procedural_only';
+        var why = (out.judged === 1) ? 'single_weak_act' : 'weak_acts';
         return stop('record_thin', null, why);
       }
+      out.strengthTag = _rdStrengthTag(out.judged);
+
       out.characterised = !!_RD_TOKENS[out.token].characterised;
       out.counted = !!_RD_TOKENS[out.token].counted;
+      // A single bill is a signal on the chip (Early signal), not a characterised
+      // pattern and not a card. Two or three bills can already be a stated run.
+      if (out.judged <= 1) { out.characterised = false; out.counted = false; }
       out.label = _RD_TOKENS[out.token].label;
 
       // ── The sentence ───────────────────────────────────────────────────────
@@ -1793,6 +1943,8 @@
       // an index from an older caller has no nonFloorActs field and so is untouched.
       if (idx && idx.nonFloorActs > 0) {
         noun = { one: 'formal act', many: 'formal acts' };
+      } else if (idx && idx.folded > 0) {
+        noun = { one: 'bill', many: 'bills' };   // judged counts bills once votes are folded
       }
       if (tier === 'thin') {
         return idx.judged + ' ' + _rdPlural(idx.judged, noun.one, noun.many) + ' ' +
@@ -1905,6 +2057,7 @@
         // no side, however the two numbers compare.
         sideCounts: _rdSidePhrase(idx),
         judged: idx.judged, advances: idx.advances, opposes: idx.opposes,
+        strengthTag: (idx && idx.strengthTag) || _rdStrengthTag(idx && idx.judged) || '',
         // THE LEFTOVER, CARRIED BESIDE THE TALLY AND NEVER INSIDE IT. `sideCounts`
         // above is the two integers and stays the two integers on every surface
         // that prints it; this is the count of acts on file that took no side, and
@@ -2114,6 +2267,7 @@
         // identical arithmetic under a stable name.
         sideCounts: _rdSidePhrase(idx),
         judged: judged, advances: adv, opposes: opp,
+        strengthTag: (idx && idx.strengthTag) || _rdStrengthTag(judged) || '',
         // The leftover, in the same two fields the pattern tier publishes it in, so
         // a surface reading one of the two reads does not have to know which.
         noSide: idx.noSide || 0,
@@ -2817,9 +2971,16 @@
       if (!rec) return null;
       var judged = (rec.consistent || 0) + (rec.contradicts || 0);
       if (!judged) return null; // no % is displayed → nothing to annotate
-      var n = (opts && opts.noun) || _COMP_NOUN;
+      // ONE POINT PER BILL: `judged` is now bills, so the unjudged count is bills on file
+      // that carried no direction. `total` (raw votes) stays the denominator of the omnibus
+      // clause, which counts votes. A record that folded votes names bills, not votes.
+      var folded = typeof rec.bills === 'number' && rec.bills < (rec.total || 0);
+      var n = (opts && opts.noun) || (folded
+        ? { one: 'bill', many: 'bills', multiOne: 'a multi-issue bill', multiMany: 'multi-issue bills' }
+        : _COMP_NOUN);
       var total = Math.max(rec.total || 0, judged);
-      var unjudged = Math.max(0, total - judged);
+      var billsOnFile = (typeof rec.bills === 'number') ? rec.bills : (rec.total || 0);
+      var unjudged = Math.max(0, Math.max(billsOnFile, judged) - judged);
       var omnibus = stats ? (stats.omnibus || 0) : 0;
       var single = stats ? (stats.single || 0) : 0;
       var maxCount = stats ? (stats.maxCount || 0) : 0;

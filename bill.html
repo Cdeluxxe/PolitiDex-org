@@ -279,6 +279,9 @@
     .pdx-bill-also-fam > summary:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
     .pdx-bill-also-fam-n { margin-left: auto; font-weight: 400; letter-spacing: 0.04em; color: var(--pdx-ic-ink, #9fb4d4); opacity: 0.85; }
     .pdx-bill-also-keys { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0 0.65rem 0.5rem; }
+    .pdx-bill-also-flat { padding: 0; flex: 1 1 100%; margin-top: 0.15rem; }
+    .pdx-bill-also > .pdx-bill-also-k { flex: 1 1 100%; }
+    .pdx-bill-also-flat .pdx-bill-tag { min-height: 36px; }
     .pdx-bill-issues-fam { margin: 0 0 0.85rem; min-width: 0; }
     .pdx-bill-issues-fam > h3, .pdx-bill-topics-fam > h3 {
       margin: 0 0 0.4rem; padding: 0.15rem 0 0.15rem 0.65rem;
@@ -897,29 +900,15 @@
           line.setAttribute('data-pdx-fam-painted', '1');
           continue;
         }
+        // The top line is a plain, flat list of every topic: chips in family colour
+        // order, each tinted with its family, no folds. A tap scrolls to the topic's card.
         var label = line.querySelector('.pdx-bill-also-k');
-        var wrap = document.createElement('div');
-        wrap.className = 'pdx-bill-also-fams';
-        var many = keys.length > 6;
+        var wrap = document.createElement('span');
+        wrap.className = 'pdx-bill-also-keys pdx-bill-also-flat';
         groups.forEach(function (g) {
-          var det = document.createElement('details');
-          det.className = 'pdx-bill-also-fam';
-          if (g.core) det.setAttribute('data-pdx-also-fam', g.core);
-          if (!many) det.setAttribute('open', '');
-          skinFam(det, g.core);
-          var sum = document.createElement('summary');
-          sum.textContent = g.label || 'Other';
-          var n = document.createElement('span');
-          n.className = 'pdx-bill-also-fam-n';
-          n.textContent = String(g.keys.length);
-          sum.appendChild(n);
-          det.appendChild(sum);
-          var box = document.createElement('span');
-          box.className = 'pdx-bill-also-keys';
-          g.keys.forEach(function (k) { if (byKey[k]) box.appendChild(byKey[k]); });
-          det.appendChild(box);
-          wrap.appendChild(det);
+          g.keys.forEach(function (k) { if (byKey[k]) wrap.appendChild(byKey[k]); });
         });
+        chips.forEach(function (c) { if (c.parentNode !== wrap) wrap.appendChild(c); });
         line.setAttribute('data-pdx-fam-painted', '1');
         while (line.firstChild) line.removeChild(line.firstChild);
         if (label) line.appendChild(label);

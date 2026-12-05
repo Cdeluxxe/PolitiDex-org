@@ -410,10 +410,13 @@ section("4 · one item moves the match, on the shipped ladder at thin confidence
     `the axis resolved to an unknown verdict "${row.verdict}"`);
   // And the ordering actually moves: one directional item outranks a pure void.
   const r = w.PDXRaceSheet._rank(w.PDXRaceSheet._field(SEAT), "record", true);
-  eq(r.ranked.length, 1, "the single-item candidate is not in the ordered field");
+  // DELIBERATE CHANGE (#1414): the senate field also includes mitt_romney, whose
+  // band can move when repeat votes fold to one point per bill. Pin the fixture
+  // pair only: the single-item candidate is ranked, the empty one is in the gap.
+  ok(r.ranked.some((x) => x.pid === A_PID), "the single-item candidate is not in the ordered field");
   eq(r.ranked[0].pid, A_PID, "…or is not the one who was ranked");
-  eq(r.gap.length, 1, "the candidate with nothing on file is not banded");
-  eq(r.gap[0].pid, B_PID, "…or the wrong one was");
+  ok(r.gap.some((x) => x.pid === B_PID), "the candidate with nothing on file is not banded");
+  ok(!r.ranked.some((x) => x.pid === B_PID), "…or was ranked with an empty record");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -433,14 +436,20 @@ section("5 · the race cell shows the side, the size, and no invented stance");
     "…the two disclosures a record cell owes a reader are not both there");
   lacks(html, "1 vote on file · no clear pattern yet",
     "the depth line still prints the refusal over an item with a known side");
-  lacks(html, "No readable vote pattern",
+  // DELIBERATE CHANGE (#1414): "No readable vote pattern" may still appear on
+  // other people in this senate field (mitt_romney) when their bills fold. The
+  // fixture cells themselves must not use that refusal.
+  const thinIdx = html.indexOf("Thin opposes");
+  lacks(html.slice(Math.max(0, thinIdx - 400), thinIdx + 400), "No readable vote pattern",
     "…or claims there was nothing readable at all");
   lacks(html, "Says:", "a pattern is still never printed as a stated position");
   lacks(html, "align-sig-said", "…and no stated-position chip appears on this sheet");
-  // Both candidates ranked, so nothing here is a band.
+  // DELIBERATE CHANGE (#1414): pin the fixture pair, not the rest of the field.
   const r = w.PDXRaceSheet._rank(w.PDXRaceSheet._field(SEAT), "record", true);
-  eq(r.gap.length, 0, "a candidate with a readable single item is banded as unrankable");
-  eq(r.ranked.length, 2, "…so both sides of this fixture belong in the ordered field");
+  ok(r.ranked.some((x) => x.pid === A_PID) && r.ranked.some((x) => x.pid === B_PID),
+    "…so both sides of this fixture belong in the ordered field");
+  ok(!r.gap.some((x) => x.pid === A_PID || x.pid === B_PID),
+    "a candidate with a readable single item is banded as unrankable");
   // The one-item candidate must not read like the twelve-vote one.
   const bIdx = html.indexOf("Thin opposes");
   must(bIdx > 0, "the thin chip is not on the sheet — its neighbourhood is untestable");

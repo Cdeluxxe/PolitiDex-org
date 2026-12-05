@@ -369,7 +369,7 @@ const ITEM_131 = { id: 131, number: "H.J.Res. 131", title: "Coastal plain disapp
   const { w, html } = rowFor(IP_SRC, ITEM_131, "lands_preserve");
   ok(/^<li class="pdxip-row"[^>]*><a class="pdxip-open" href="/.test(html), "the issue-page row is an anchor");
   has(html, `href="${ACCEPT}"`, "the row's href is the bill's document");
-  no(html, "<button", "the row is still a button");
+  no(html.replace(/<span class="pdxip-share">[\s\S]*?<\/button><\/span>/, ""), "<button", "the row is still a button (the separate Share image chip beside it is not the row)");
   no(html, "#bill/", "the row writes #bill/");
   const drawer = String(w.PDXShareLinks.bill("119", "H.J.Res. 131")).replace(ORIGIN, "");
   eq(drawer, ACCEPT, "the drawer's builder writes the same href");

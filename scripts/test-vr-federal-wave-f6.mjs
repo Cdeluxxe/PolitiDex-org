@@ -740,7 +740,9 @@ function boot(get, label) {
   // ISSUE_MAP itself, every scope note and the whole alignment engine are still pinned —
   // and section 5 above asserts the shape of the block against HEAD's on five terms, one
   // of which is that no key the table names is a key ISSUE_MAP does not already publish.
-  const WAIVED = ["consistency.js", "cmp-data.js", "stance-helpers.js", "word-action.js", "alignment-tool.js"];
+  // #1390 (share-image): the bill share picker and the state-vote longTitle on the
+  // vote-row chip. Display only — no score, mapping, floor or roll-call row moved.
+  const WAIVED = ["consistency.js", "cmp-data.js", "stance-helpers.js", "word-action.js", "alignment-tool.js", "voting-record.js"];
   // The seam arguments below want a substring assertion; these suites carry ok/eq only.
   const has = (s, n, m) => ok(String(s).includes(n), `${m} — missing ${JSON.stringify(n)}`);
   // The public hostname is normalised out of both trees first: this wall is about a

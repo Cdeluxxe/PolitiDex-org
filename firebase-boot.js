@@ -450,6 +450,14 @@
   //    is kept for the other failures it was written for (a blocked or
   //    unauthorised REST call) and is skipped for these.
   //  · Open the page with ?nocache=1 to skip the cache for one view.
+  //  · BEFORE any of that, the page asks /api/roster-index for the DAILY SNAPSHOT
+  //    of this same lightweight index (netlify/functions/roster-snapshot-cron.mts
+  //    reads Firestore once a day, on the server, and keeps the answer as one
+  //    file). A good snapshot costs zero Firestore reads and is HTTP-cached. The
+  //    order is: snapshot, then the browser's saved copy while it is fresh, then
+  //    Firestore itself. A missing, empty, malformed or more-than-3-days-old
+  //    snapshot (for example before FIREBASE_SERVICE_ACCOUNT is set in Netlify)
+  //    is simply skipped, so the page behaves exactly as it did without it.
   //
   // IndexedDB can be missing (private windows, blocked storage). Every call here
   // is wrapped so that case behaves exactly like a cache miss.
@@ -483,11 +491,11 @@
       });
     }).catch(function () { return null; });
   }
-  function _pdxCachePut(docs, n) {
+  function _pdxCachePut(docs, n, t) {
     _pdxIdb().then(function (idb) {
       try {
         var tx = idb.transaction(_PDX_IDB_STORE, 'readwrite');
-        tx.objectStore(_PDX_IDB_STORE).put({ t: Date.now(), n: n, docs: docs }, _PDX_IDB_KEY);
+        tx.objectStore(_PDX_IDB_STORE).put({ t: typeof t === 'number' ? t : Date.now(), n: n, docs: docs }, _PDX_IDB_KEY);
         tx.oncomplete = tx.onerror = tx.onabort = function () { try { idb.close(); } catch (e) {} };
       } catch (e) { try { idb.close(); } catch (e2) {} }
     }).catch(function () {});
@@ -527,9 +535,53 @@
 
   // Fetch the lightweight index (paginated). Populates PROFILES with lite stubs
   // (flagged __lite) and flips _firestoreLoaded as soon as it's all in.
+  // The daily snapshot (see READ BUDGET above). Resolves to { docs, n, t } or
+  // null; never rejects and never waits longer than _PDX_SNAPSHOT_WAIT_MS.
+  var _PDX_SNAPSHOT_URL = '/api/roster-index';
+  var _PDX_SNAPSHOT_MAX_AGE_MS = 72 * 3600 * 1000;
+  var _PDX_SNAPSHOT_WAIT_MS = 6000;
+  function _pdxFetchSnapshot() {
+    return new Promise(function (resolve) {
+      var done = false;
+      function fin(v) { if (!done) { done = true; resolve(v || null); } }
+      try {
+        if (typeof fetch !== 'function') { fin(null); return; }
+        setTimeout(function () { fin(null); }, _PDX_SNAPSHOT_WAIT_MS);
+        fetch(_PDX_SNAPSHOT_URL, _pdxNoCacheAsked() ? { cache: 'reload' } : {}).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        }).then(function (s) {
+          var t = s && Date.parse(s.asOf);
+          var n = s && s.docs && typeof s.docs === 'object' ? Object.keys(s.docs).length : 0;
+          if (!s || s.v !== 1 || !n || s.count !== n || !isFinite(t)) throw new Error('not a usable snapshot');
+          if (Date.now() - t > _PDX_SNAPSHOT_MAX_AGE_MS || t > Date.now() + 86400000) throw new Error('snapshot is out of date');
+          fin({ docs: s.docs, n: n, t: t });
+        }).catch(function (e) {
+          console.log('ℹ️ Roster snapshot not used (' + (e && e.message) + ').');
+          fin(null);
+        });
+      } catch (e) { fin(null); }
+    });
+  }
+
   function _pdxLoadDirectoryIndex() {
     window._pdxRosterState = 'loading';
     _pdxRenderRosterStatus();
+    _pdxFetchSnapshot().then(function (snap) {
+      if (!snap) { _pdxLoadIndexFromCacheOrServer(); return; }
+      var ids = {}, c = 0;
+      // A pristine copy for the saved cache, before PROFILES adds its flags.
+      var raw = JSON.parse(JSON.stringify(snap.docs));
+      Object.keys(snap.docs).forEach(function (id) { ids[id] = 1; _pdxApplyLite(id, snap.docs[id]); c++; });
+      window._pdxIndexIds = ids;
+      // Keep it in this browser too, stamped with the snapshot's own time, so a
+      // later outage still has a saved copy to fall back on.
+      _pdxCachePut(raw, c, snap.t);
+      _pdxIndexDone(c, 'daily snapshot from ' + Math.round((Date.now() - snap.t) / 3600000) + ' h ago, 0 reads');
+    });
+  }
+
+  function _pdxLoadIndexFromCacheOrServer() {
     var cachedP = _pdxNoCacheAsked() ? Promise.resolve(null) : _pdxCacheGet();
     cachedP.then(function (cached) {
       if (cached && (Date.now() - cached.t) < _PDX_INDEX_TTL_MS && cached.t <= Date.now() + 60000) {

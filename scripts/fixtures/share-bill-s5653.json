@@ -1,0 +1,333 @@
+{
+  "congress": 119,
+  "number": "S. 5653",
+  "title": "Bipartisan American Affordability and Jobs Act of 2026",
+  "acronym": "BAAJA",
+  "issueKey": "permitting_reform",
+  "topic": "S. 5653: Permitting Reform",
+  "outcomesLabel": "WHERE IT STANDS",
+  "rows": [
+    {
+      "key": "permitting_reform",
+      "number": "2 YEARS",
+      "text": "Reviews: an environmental impact statement must be published within 2 years, and an environmental assessment within 1 year.",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 1106)"
+      ],
+      "lens": "permits"
+    },
+    {
+      "key": "judicial_check",
+      "number": "150 DAYS",
+      "text": "Lawsuits: a challenge to a permit must be filed within 150 days. If a court finds a problem, it generally sends the permit back instead of voiding it.",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 1110)"
+      ],
+      "lens": "permits"
+    },
+    {
+      "key": "datacenter_power",
+      "number": "FULL COST",
+      "text": "Data centers: owners and operators must pay the full transmission costs they cause, not other customers.",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 2107)"
+      ],
+      "lens": "grid"
+    },
+    {
+      "key": "energy_production",
+      "number": "UNDER 50%",
+      "text": "Drilling: no federal drilling permit is required for a well on non-federal land when the federal government owns under half the minerals in the unit.",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 2211)"
+      ],
+      "lens": "energy"
+    },
+    {
+      "key": "lands_preserve",
+      "number": "60 DAYS",
+      "text": "Endangered species: section 7 consultations shrink from 90 days to 60 days, and the outer limit from 150 days to 100 days.",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 1302)"
+      ],
+      "lens": "lands"
+    },
+    {
+      "key": "infrastructure",
+      "number": "45 DAYS",
+      "text": "Power lines: after at least 45 days of comment, FERC is required to issue construction permits for interstate transmission lines it finds in the national interest.",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 2101)"
+      ],
+      "lens": "grid"
+    },
+    {
+      "key": "mine_cleanup",
+      "number": "5 ACRES",
+      "text": "Mining: claimants may locate as many mill sites as needed, up to 5 acres each, for waste rock and tailings on public land. A new fund, paid by mill-site fees and hardrock lease receipts, pays only for abandoned mine cleanup.",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 2215)"
+      ],
+      "lens": "energy"
+    },
+    {
+      "key": "enviro_balance",
+      "number": "$200M A YEAR",
+      "text": "Historic Preservation Fund: authorizes $200 million a year for 2027 through 2036, including grants for Tribal Historic Preservation Officers.",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 2302)"
+      ],
+      "lens": "lands"
+    },
+    {
+      "key": "permitting_reform",
+      "number": "$20M A YEAR",
+      "text": "Permitting fund: authorizes $20 million a year for 2027 through 2033 to help agencies process permits.",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 1133)"
+      ],
+      "lens": "permits"
+    },
+    {
+      "key": "permitting_reform",
+      "number": "10 YEARS",
+      "text": "Water permits: the maximum term of a Clean Water Act discharge permit goes from 5 years to 10 years.",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 1203)"
+      ],
+      "lens": "permits"
+    },
+    {
+      "key": "lands_energy",
+      "number": "EVERY YEAR",
+      "text": "Geothermal: requires annual lease sales and sets permit deadlines.",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 2223)"
+      ],
+      "lens": "energy"
+    },
+    {
+      "key": "energy_production",
+      "text": "Hydropower: license conditions must be reasonably related to a project's effects, and micro hydrokinetic projects up to 5 MW get a licensing path.",
+      "lens": "energy",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Secs. 2231-2234)"
+      ],
+      "number": "UP TO 5 MW"
+    },
+    {
+      "key": "energy_production",
+      "text": "Batteries and generators: after 18 months, grid operators must let groups of dispatchable behind-the-meter resources take part in wholesale markets.",
+      "lens": "grid",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 2108)"
+      ],
+      "number": "18 MONTHS"
+    },
+    {
+      "key": "gov_transparency",
+      "text": "Grid data: grid operators must give access to interconnection study data, and the federal Energy Information Administration adds data-center load to its utility survey.",
+      "lens": "grid",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Secs. 2111, 2114)"
+      ]
+    },
+    {
+      "key": "energy_production",
+      "text": "Nuclear licensing (Senate substitute): the NRC may issue reactor licenses without a hearing when no one asks for one, and uranium enrichment plants may be built before licensing.",
+      "lens": "energy",
+      "src": [
+        "https://www.congress.gov/119/crec/2026/11/10/172/169/modified/CREC-2026-11-10-pt1-PgS5471-2.htm (Secs. 1501-1504)"
+      ]
+    },
+    {
+      "key": "gov_transparency",
+      "text": "Nuclear safety (Senate substitute): the Department of Energy must post any change to a safety directive or standard for covered nuclear facilities within 72 hours.",
+      "lens": "energy",
+      "src": [
+        "https://www.congress.gov/119/crec/2026/11/10/172/169/modified/CREC-2026-11-10-pt1-PgS5471-2.htm (Sec. 2261)"
+      ],
+      "number": "72 HOURS"
+    },
+    {
+      "key": "permitting_reform",
+      "text": "FAST-41 projects (Senate substitute): the deadline to sue over a covered project drops from 2 years to 150 days.",
+      "lens": "permits",
+      "src": [
+        "https://www.congress.gov/119/crec/2026/11/10/172/169/modified/CREC-2026-11-10-pt1-PgS5471-2.htm (Sec. 1134)"
+      ],
+      "number": "2 YRS TO 150 DAYS"
+    },
+    {
+      "key": "permitting_reform",
+      "text": "Issued permits: agencies may not revoke, suspend or change a permit in effect on or after Sept. 16, 2026, except for court orders, violations, fraud, urgent new harms, or the holder's request.",
+      "lens": "permits",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 1401)"
+      ],
+      "number": "SEP 16, 2026"
+    },
+    {
+      "key": "gov_transparency",
+      "text": "Permit tracker: sets up a public Environmental Review and Permitting Tracker showing where project reviews stand.",
+      "lens": "permits",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 1132)"
+      ]
+    },
+    {
+      "key": "permitting_reform",
+      "text": "What needs review: non-federal projects with minimal federal money or control, or only a federal loan or loan guarantee, are excluded from environmental review.",
+      "lens": "permits",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 1102)"
+      ]
+    },
+    {
+      "key": "enviro_balance",
+      "text": "Brownfields cleanup (Senate substitute): raises EPA grant caps, waives local matches for small or disadvantaged communities, and authorizes $200 million a year for 2027 through 2031.",
+      "lens": "lands",
+      "src": [
+        "https://www.congress.gov/119/crec/2026/11/10/172/169/modified/CREC-2026-11-10-pt1-PgS5471-2.htm (Sec. 1602)"
+      ],
+      "number": "$200M A YEAR"
+    },
+    {
+      "key": "lands_preserve",
+      "text": "Species and coasts: $150 million a year for 2027 through 2031 for Endangered Species Act consultation and State programs, and $50 million a year for 2028 through 2032 for coastal State grants.",
+      "lens": "lands",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Secs. 1307-1308)"
+      ],
+      "number": "$150M A YEAR"
+    },
+    {
+      "key": "states_federal_power",
+      "text": "Water quality: a State or Tribe reviewing a Clean Water Act section 401 certification is limited to water-quality requirements, and denials or conditions need clear and convincing evidence.",
+      "lens": "lands",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 1202)"
+      ]
+    },
+    {
+      "key": "tribal_consultation",
+      "text": "Historic reviews: \"adverse effect\" is narrowed so visual, atmospheric or audible effects generally do not count, and Interior can suspend State and Tribal preservation programs that miss review timelines.",
+      "lens": "lands",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 2301)"
+      ]
+    },
+    {
+      "key": "disaster_resilience",
+      "text": "Wildfire (Senate substitute): prescribed fires, including Tribal cultural burning, count as \"exceptional events\" that EPA may exclude from air-quality compliance data.",
+      "lens": "lands",
+      "src": [
+        "https://www.congress.gov/119/crec/2026/11/10/172/169/modified/CREC-2026-11-10-pt1-PgS5471-2.htm (Sec. 1601)"
+      ]
+    }
+  ],
+  "lanes": [
+    {
+      "label": "Permit-revocation limits",
+      "start": 2026,
+      "lens": "permits"
+    },
+    {
+      "label": "Permitting fund $20M/yr",
+      "start": 2027,
+      "end": 2033,
+      "lens": "permits"
+    },
+    {
+      "label": "ESA programs $150M/yr",
+      "start": 2027,
+      "end": 2031,
+      "lens": "lands"
+    },
+    {
+      "label": "Preservation Fund $200M/yr",
+      "start": 2027,
+      "end": 2036,
+      "lens": "lands"
+    }
+  ],
+  "sources": [
+    {
+      "label": "What's in it: S. 5653 as introduced",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm"
+    },
+    {
+      "label": "S.Amdt. 6883, Congressional Record S5471\u2013S5520, Nov 10, 2026",
+      "url": "https://www.congress.gov/119/crec/2026/11/10/172/169/modified/CREC-2026-11-10-pt1-PgS5471-2.htm"
+    }
+  ],
+  "outcomes": [
+    {
+      "label": "S. 5653",
+      "text": "Introduced and referred to Energy and Natural Resources. Still in committee as of Nov 19, 2026.",
+      "date": "2026-09-30",
+      "cite": "Congress.gov all-actions, S. 5653 \u00b7 119th Congress \u00b7 congress.gov"
+    },
+    {
+      "label": "S.Amdt. 6883",
+      "text": "Agreed to 69\u201327. This substitute is the BAAJA text on H.R. 2347.",
+      "date": "2026-11-18",
+      "cite": "U.S. Senate roll call 267 \u00b7 119th Congress, 2nd session \u00b7 senate.gov"
+    },
+    {
+      "label": "H.R. 2347",
+      "text": "Cloture invoked 65\u201331. The record shows no Senate passage vote as of Nov 19, 2026.",
+      "date": "2026-11-18",
+      "cite": "U.S. Senate roll call 268 \u00b7 119th Congress, 2nd session \u00b7 senate.gov"
+    }
+  ],
+  "sponsors": {
+    "sponsor": {
+      "name": "Sen. Shelley Moore Capito",
+      "party": "R",
+      "state": "WV"
+    },
+    "cosponsors": [
+      {
+        "name": "Sen. Mike Lee",
+        "party": "R",
+        "state": "UT"
+      },
+      {
+        "name": "Sen. Sheldon Whitehouse",
+        "party": "D",
+        "state": "RI"
+      },
+      {
+        "name": "Sen. Martin Heinrich",
+        "party": "D",
+        "state": "NM"
+      }
+    ],
+    "cosponsorCount": 3,
+    "parties": "1 R, 2 D",
+    "source": {
+      "label": "govinfo BILLSTATUS-119s5653.xml",
+      "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s5653.xml",
+      "date": "2026-12-03"
+    }
+  },
+  "lenses": [
+    {
+      "id": "grid",
+      "label": "Grid, transmission & data centers lens"
+    },
+    {
+      "id": "energy",
+      "label": "Energy production lens"
+    },
+    {
+      "id": "permits",
+      "label": "Permits & courts lens"
+    },
+    {
+      "id": "lands",
+      "label": "Public lands, water & preservation lens"
+    }
+  ]
+}

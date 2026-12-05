@@ -313,16 +313,23 @@ section("5 · the thresholds, one case each");
   ok(!/pattern|tend|usually|consistently|generally/i.test(uni.summary),
     "…and claim no broad tendency from two votes");
 
-  // n = 3, two-to-one → under the floor, and mixed, so nothing is said.
+  // DELIBERATE CHANGE (#1414, Colt: "1 vote is still a signal, just not a big tell"):
+  // 3 bills that ran both ways are a Light-record split, not a silent thin refusal.
   const mixed = idx(MIXED3);
   eq(mixed.judged, 3, "the three-vote fixture is judged in full");
-  eq(mixed.token, "record_thin", "three mixed votes stay too thin to characterise");
-  eq(mixed.clause, "", "…and produce no clause to print");
+  eq(mixed.token, "record_split", "three mixed votes are a split (light record), not a hidden thin refusal");
+  eq(mixed.clause, "they ran both ways", "…and the clause says so");
+  eq(mixed.strengthTag, "Light record", "…tagged Light record");
+  eq(mixed.characterised, false, "…still not a full characterised pattern");
 
-  // n = 1 → thin, as it always was.
+  // DELIBERATE CHANGE: a single vote is an early signal with a direction, but stays
+  // uncharacterised so it does not get a pattern card.
   const solo = idx(SOLO);
-  eq(solo.token, "record_thin", "a single vote characterises nothing");
-  eq(solo.clause, "", "…and says nothing");
+  eq(solo.token, "record_uniform_thin", "a single vote is a thin signal, not a silent refusal");
+  ok(!!solo.clause, "…and states which way it went: " + solo.clause);
+  eq(solo.strengthTag, "Early signal", "…tagged Early signal");
+  eq(solo.characterised, false, "…and is not a characterised pattern");
+  eq(solo.counted, false, "…and is not counted toward cards");
 
   // n = 6, three each → deep enough to state both counts, and it states no
   // direction. This is the row the five-word sentence used to hide.

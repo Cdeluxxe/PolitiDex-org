@@ -228,7 +228,19 @@ section("5 · nothing else moved; no route or gate; one shell version; no migrat
     for (const pid of PIDS) {
       if (later.has(pid)) continue;
       const b = before[pid] || [], a = after[pid] || [];
-      eq(JSON.stringify(a.slice(0, b.length)), JSON.stringify(b), `${pid}: an existing card changed or moved`);
+      // #1390: official Senate roll 372 on H.R. 1 was 50-50, with the Vice President
+      // breaking the tie (not 51-50). Trump's existing tax-cuts card was corrected to
+      // say so. The baseline at BASE_REV still has the old wording; rewrite that one
+      // sentence before comparing so this suite still pins every other existing card.
+      // Spotlight files now use the same official 50-50 tally (Senate roll 372).
+      const expect = pid === "trump" ? b.map((c) => {
+        if (!c || c.topic !== "H.R.1: Tax Cuts" || typeof c.text !== "string") return c;
+        return Object.assign({}, c, { text: c.text.replace(
+          "passed 51-50 in the Senate (VP tie-breaker) and 218-214 in the House.",
+          "passed 50-50 in the Senate, with the Vice President breaking the tie, and 218-214 in the House."
+        ) });
+      }) : b;
+      eq(JSON.stringify(a.slice(0, b.length)), JSON.stringify(expect), `${pid}: an existing card changed or moved`);
       eq(JSON.stringify(a.slice(b.length).map((c) => c.issueKey)), JSON.stringify(POSITIONS.filter((x) => x.pid === pid).map((x) => x.key)), `${pid}: the appended cards are not the record's, in order`);
     }
     if (!later.size) eq(R("politician-stances-ext.js"), BASE("politician-stances-ext.js"), "politician-stances-ext.js changed");

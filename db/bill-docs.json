@@ -14117,99 +14117,79 @@
     "f": "db/bill-standard/119-s-5653.json",
     "pv": {
      "permitting_reform": [
-      "States that NEPA sets a procedure that produces an informational document and does not require any particular decision.",
-      "Redefines which federal actions trigger NEPA review; non-federal projects with minimal federal money or control, or only a federal loan or loan guarantee, are excluded.",
-      "Lets an agency skip a NEPA document when a State or Tribal environmental review, or another federal law, serves a similar function.",
-      "Requires an environmental impact statement within 2 years and an environmental assessment within 1 year, then sets deadlines for agencies to decide on the permits that follow.",
-      "Bars NEPA lawsuits filed more than 150 days after a permit is published, and limits a court that finds a violation to sending it back to the agency, generally without voiding it.",
-      "Replaces NEPA section 209 with an \"ENEPA technologies\" program at the Council on Environmental Quality, building shared permitting data systems; authorizes $5 million a year.",
-      "Authorizes $20 million a year for fiscal years 2027-2033 for a fund that helps agencies process permits.",
-      "Cuts the deadline to sue over a FAST-41 covered project from 2 years to 150 days.",
-      "Limits a State (or a Tribe treated as a State) reviewing a Clean Water Act section 401 certification to water-quality requirements, and to denials or conditions backed by clear and convincing evidence.",
-      "Extends the maximum term of a Clean Water Act discharge (NPDES) permit from 5 years to 10 years.",
-      "Lets EPA block a disposal site under section 404(c) only between a complete application and the permit being issued.",
-      "Sets a 150-day deadline to sue over certain Clean Water Act permit approvals.",
-      "Shortens Endangered Species Act section 7 consultations from 90 to 60 days, and the outer limit from 150 to 100 days.",
-      "Creates a program letting the Interior Secretary assign Endangered Species Act consultation duties to a State agency.",
-      "Requires challenges to a biological opinion to be filed in the D.C. Circuit within 150 days of its publication.",
-      "Bars agencies from revoking, suspending or altering a permit in effect on or after September 16, 2026, except for court orders, violations, fraud, urgent new harms, or the holder's request.",
-      "Lets an applicant sue if a type of energy project (onshore or offshore wind, solar, storage, coal, and others) shows a pattern of deliberate federal permit delay.",
-      "Lets an applicant go to federal district court when an agency misses a permit deadline for a project that needs no EIS or EA.",
-      "Lets the NRC issue reactor licenses without a hearing when no one asks for one, allows building uranium enrichment plants before licensing, and applies the new review deadlines to certain nuclear facilities.",
-      "Requires FERC, after notice and at least 45 days of comment, to issue construction permits for interstate transmission lines it finds in the national interest.",
-      "Bars lawsuits over a federal energy-project authorization filed more than 150 days after it is made public.",
-      "Sets deadlines (30 days to check completeness) for Interior and Agriculture to act on right-of-way applications for renewable projects on federal land.",
-      "Requires annual geothermal lease sales, sets permit deadlines, drops federal permits on mostly non-federal geothermal estates, and removes NEPA review for certain lease activities.",
-      "Redefines \"adverse effect\" so visual, atmospheric or audible effects generally do not count, sets review timelines, and lets Interior suspend State and Tribal preservation programs that miss them."
+      "Requires an environmental impact statement within 2 years and an environmental assessment within 1 year, then sets deadlines for the permit decisions that follow.",
+      "Narrows which federal actions need NEPA review, leaving out projects with little federal money or control, or only a federal loan or loan guarantee.",
+      "Bars NEPA lawsuits filed more than 150 days after a permit is published.",
+      "Shortens Endangered Species Act reviews with other agencies (section 7 consultations) from 90 to 60 days, with an outer limit of 100 days instead of 150.",
+      "Limits a State's review of a Clean Water Act permit certification to water-quality rules, and requires clear and convincing evidence to deny it or add conditions."
      ],
      "judicial_check": [
-      "Bars NEPA lawsuits filed more than 150 days after a permit is published, and limits a court that finds a violation to sending it back to the agency, generally without voiding it."
+      "Bars lawsuits filed more than 150 days after a permit is published, and lets a court that finds a mistake send the permit back to the agency but, in most cases, not cancel it."
      ],
      "gov_transparency": [
-      "Replaces NEPA section 209 with an \"ENEPA technologies\" program at the Council on Environmental Quality, building shared permitting data systems; authorizes $5 million a year.",
-      "Sets up an Environmental Review and Permitting Tracker showing where project reviews stand.",
-      "Requires access to grid interconnection study data and has EIA add data-center load to its utility survey (Form 861).",
-      "Requires DOE to post within 72 hours any change to a safety directive or standard for covered DOE nuclear facilities."
+      "Sets up a public Environmental Review and Permitting Tracker that shows where project reviews stand.",
+      "Requires access to grid interconnection study data and has the Energy Information Administration add data-center power use to its utility survey (Form 861).",
+      "Requires DOE to post, within 72 hours, any change to a safety directive or standard for covered DOE nuclear facilities (Senate substitute).",
+      "Replaces NEPA section 209 with an \"ENEPA technologies\" program at the Council on Environmental Quality to build shared permitting data systems, with $5 million a year."
      ],
      "states_federal_power": [
-      "Limits a State (or a Tribe treated as a State) reviewing a Clean Water Act section 401 certification to water-quality requirements, and to denials or conditions backed by clear and convincing evidence.",
-      "Requires FERC, after notice and at least 45 days of comment, to issue construction permits for interstate transmission lines it finds in the national interest."
+      "Limits a State's review of a Clean Water Act permit certification to water-quality rules, and requires clear and convincing evidence to deny it or add conditions.",
+      "Requires FERC, after notice and at least 45 days of comment, to issue construction permits for power lines between States that it finds are in the national interest."
      ],
      "lands_preserve": [
-      "Shortens Endangered Species Act section 7 consultations from 90 to 60 days, and the outer limit from 150 to 100 days.",
+      "Shortens Endangered Species Act reviews with other agencies (section 7 consultations) from 90 to 60 days, with an outer limit of 100 days instead of 150.",
+      "Keeps the offshore leasing ban for national parks, refuges, marine sanctuaries and monuments, but lets Interior, after consulting Commerce, grant rights-of-way inside them.",
       "Requires the Secretary to use State-collected data in species listing decisions when it meets the best-available-science standard.",
-      "Authorizes $150 million a year (FY2027-2031) for ESA consultation and State programs, and $50 million a year (FY2028-2032) for a coastal State grant fund.",
-      "Requires Interior to act on State wildlife action plans within 180 days.",
-      "Keeps the offshore leasing bar for national parks, refuges, marine sanctuaries and monuments, but lets Interior, after consulting Commerce, grant rights-of-way within them."
+      "Requires Interior to act on State wildlife action plans within 180 days (Senate substitute).",
+      "Authorizes $150 million a year (FY2027-2031) for endangered species reviews and State programs, and $50 million a year (FY2028-2032) for a coastal State grant fund."
      ],
      "enviro_balance": [
-      "Authorizes $150 million a year (FY2027-2031) for ESA consultation and State programs, and $50 million a year (FY2028-2032) for a coastal State grant fund.",
-      "Raises EPA brownfield cleanup grant caps, waives local matches for small or disadvantaged communities, and authorizes $200 million a year for fiscal years 2027-2031.",
-      "Authorizes $200 million a year (FY2027-2036) for the Historic Preservation Fund, available without further appropriation, and creates grants for Tribal Historic Preservation Officers."
+      "Raises EPA brownfield cleanup grant caps, waives local matches for small or disadvantaged communities, and authorizes $200 million a year for fiscal years 2027-2031 (Senate substitute).",
+      "Authorizes $150 million a year (FY2027-2031) for endangered species reviews and State programs, and $50 million a year (FY2028-2032) for a coastal State grant fund.",
+      "Authorizes $200 million a year (FY2027-2036) for the Historic Preservation Fund, and creates grants for Tribal Historic Preservation Officers."
      ],
      "energy_production": [
-      "Bars agencies from revoking, suspending or altering a permit in effect on or after September 16, 2026, except for court orders, violations, fraud, urgent new harms, or the holder's request.",
-      "Lets an applicant sue if a type of energy project (onshore or offshore wind, solar, storage, coal, and others) shows a pattern of deliberate federal permit delay.",
-      "Lets the NRC issue reactor licenses without a hearing when no one asks for one, allows building uranium enrichment plants before licensing, and applies the new review deadlines to certain nuclear facilities.",
-      "Requires grid operators to let aggregations of dispatchable behind-the-meter resources (batteries, fuel cells, generators) take part in wholesale markets after 18 months.",
-      "Interior may not require a federal drilling permit for wells on non-federal land where the federal government owns under half the minerals in the unit, subject to State and Tribal rules.",
-      "Requires annual geothermal lease sales, sets permit deadlines, drops federal permits on mostly non-federal geothermal estates, and removes NEPA review for certain lease activities.",
-      "Limits license conditions to those \"reasonably related to the effects of the project,\" eases approvals for small alterations, and creates a licensing path for micro hydrokinetic projects up to 5 MW."
+      "Lets an applicant sue if a kind of energy project, such as wind, solar, storage or coal, faces a pattern of deliberate federal permit delay.",
+      "Lets the NRC issue reactor licenses without a hearing when no one asks for one, allows building uranium enrichment plants before licensing, and applies the new review deadlines to certain nuclear facilities (Senate substitute).",
+      "Requires grid operators to let groups of batteries, fuel cells and generators that sit behind a customer's meter sell into wholesale power markets after 18 months.",
+      "Limits hydropower license conditions to those reasonably related to a project's effects, eases approval of small changes, and creates a license path for micro hydrokinetic projects up to 5 MW.",
+      "Bars Interior from requiring a federal drilling permit for wells on non-federal land where the federal government owns under half the minerals in the unit, with State and Tribal rules still applying.",
+      "Bars agencies from revoking, suspending or changing a permit that is in effect on or after September 16, 2026, except for court orders, violations, fraud, urgent new harms, or the holder's own request."
      ],
      "disaster_resilience": [
-      "Treats prescribed fires, including Tribal cultural burning, as \"exceptional events\" that EPA may exclude from air-quality compliance data."
+      "Treats prescribed fires, including Tribal cultural burning, as \"exceptional events\" that EPA may leave out of air-quality compliance data (Senate substitute)."
      ],
      "infrastructure": [
-      "Requires FERC, after notice and at least 45 days of comment, to issue construction permits for interstate transmission lines it finds in the national interest.",
-      "Creates a categorical exclusion for reconductoring in existing rights-of-way, requires DOE transmission studies and regional planning rules, bans federal right-of-first-refusal, and promotes advanced transmission technologies."
+      "Requires FERC, after notice and at least 45 days of comment, to issue construction permits for power lines between States that it finds are in the national interest.",
+      "Creates a categorical exclusion from environmental review for upgrading existing power lines with new wire (reconductoring) in existing rights-of-way, requires DOE grid studies and regional planning rules, bans federal right-of-first-refusal rules, and promotes advanced grid technology."
      ],
      "property_rights": [
-      "Requires FERC, after notice and at least 45 days of comment, to issue construction permits for interstate transmission lines it finds in the national interest.",
-      "Has condemnation actions brought by FERC transmission permit holders follow the federal rule for condemning property (Rule 71.1) instead of the practice of the State's courts. The substitute also strikes \"or a State\" from sec. 216(e)(1), so State-owned land is no longer excluded from that condemnation authority.",
-      "Interior may not require a federal drilling permit for wells on non-federal land where the federal government owns under half the minerals in the unit, subject to State and Tribal rules."
+      "Requires FERC, after notice and at least 45 days of comment, to issue construction permits for power lines between States that it finds are in the national interest.",
+      "Has condemnation cases brought by holders of those FERC permits follow the federal rule for taking property (Rule 71.1) instead of State court practice, and no longer leaves State-owned land out of that power (Senate substitute).",
+      "Bars Interior from requiring a federal drilling permit for wells on non-federal land where the federal government owns under half the minerals in the unit, with State and Tribal rules still applying."
      ],
      "datacenter_power": [
-      "Requires FERC to make data centers pay the full transmission costs they cause, and bars utilities from recovering a data center's incremental costs from other customers.",
-      "In the substitute, no retail incremental cost of serving a data center may be charged to any other customer."
+      "Requires FERC to make data centers pay the full cost of the power lines they need, and bars utilities from passing those costs on to other customers.",
+      "Bars charging any other customer for the extra retail cost of serving a data center (Senate substitute)."
      ],
      "cost_living": [
-      "Requires FERC to make data centers pay the full transmission costs they cause, and bars utilities from recovering a data center's incremental costs from other customers.",
-      "In the substitute, no retail incremental cost of serving a data center may be charged to any other customer."
+      "Requires FERC to make data centers pay the full cost of the power lines they need, and bars utilities from passing those costs on to other customers.",
+      "Bars charging any other customer for the extra retail cost of serving a data center (Senate substitute)."
      ],
      "tribal_consultation": [
-      "Lets a Tribe grant rights-of-way over its own land without Interior approval once Interior approves the Tribe's rules, and exempts that approval from NEPA, NHPA and ESA review.",
+      "Lets a Tribe grant rights-of-way over its own land without Interior approval once Interior approves the Tribe's rules, and exempts that approval from NEPA, historic-preservation and endangered-species review.",
+      "Adds a legal definition of \"property of traditional religious or cultural importance\" to the National Register eligibility section.",
       "Redefines \"adverse effect\" so visual, atmospheric or audible effects generally do not count, sets review timelines, and lets Interior suspend State and Tribal preservation programs that miss them.",
-      "Adds a statutory definition of \"property of traditional religious or cultural importance\" to the National Register eligibility section.",
-      "Authorizes $200 million a year (FY2027-2036) for the Historic Preservation Fund, available without further appropriation, and creates grants for Tribal Historic Preservation Officers."
+      "Authorizes $200 million a year (FY2027-2036) for the Historic Preservation Fund, and creates grants for Tribal Historic Preservation Officers."
      ],
      "lands_energy": [
-      "Sets deadlines (30 days to check completeness) for Interior and Agriculture to act on right-of-way applications for renewable projects on federal land.",
-      "Lets a mining claimant locate as many mill sites (up to 5 acres each) on public land as reasonably needed for waste rock, tailings and other operations.",
-      "Requires annual geothermal lease sales, sets permit deadlines, drops federal permits on mostly non-federal geothermal estates, and removes NEPA review for certain lease activities."
+      "Sets deadlines for Interior and Agriculture to act on right-of-way requests for renewable energy projects on federal land, starting with 30 days to check that a request is complete.",
+      "Lets a mining claimant claim as many mill sites (land for waste rock and other mining work) as are reasonably needed, up to 5 acres each, on public land.",
+      "Requires geothermal lease sales every year, sets permit deadlines, drops federal permits on mostly non-federal geothermal land, and removes NEPA review for some lease steps."
      ],
      "mine_cleanup": [
-      "Lets a mining claimant locate as many mill sites (up to 5 acres each) on public land as reasonably needed for waste rock, tailings and other operations.",
-      "Creates a Treasury account, the Abandoned Hardrock Mine Fund, filled by claim maintenance fees on the new mill sites and by receipts from hardrock mineral leases on acquired lands. Interior may spend it without further appropriation, only on the abandoned hardrock mine reclamation program in Infrastructure Investment and Jobs Act sec. 40704, with up to 5 percent for administration."
+      "Lets a mining claimant claim as many mill sites as are reasonably needed for waste rock and tailings, up to 5 acres each, on public land.",
+      "Creates the Abandoned Hardrock Mine Fund, filled by fees on the new mill sites and by hardrock lease money on acquired lands, and limits its use to cleaning up abandoned hardrock mines."
      ]
     },
     "vr": true
