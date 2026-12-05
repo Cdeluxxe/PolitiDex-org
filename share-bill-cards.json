@@ -235,7 +235,7 @@
      "src": [
       "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 2107)"
      ],
-     "lens": "energy"
+     "lens": "grid"
     },
     {
      "key": "energy_production",
@@ -262,7 +262,7 @@
      "src": [
       "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 2101)"
      ],
-     "lens": "energy"
+     "lens": "grid"
     },
     {
      "key": "mine_cleanup",
@@ -271,7 +271,7 @@
      "src": [
       "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 2215)"
      ],
-     "lens": "lands"
+     "lens": "energy"
     },
     {
      "key": "enviro_balance",
@@ -321,7 +321,7 @@
     {
      "key": "energy_production",
      "text": "Batteries and generators: after 18 months, grid operators must let groups of dispatchable behind-the-meter resources take part in wholesale markets.",
-     "lens": "energy",
+     "lens": "grid",
      "src": [
       "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Sec. 2108)"
      ],
@@ -330,7 +330,7 @@
     {
      "key": "gov_transparency",
      "text": "Grid data: grid operators must give access to interconnection study data, and the federal Energy Information Administration adds data-center load to its utility survey.",
-     "lens": "energy",
+     "lens": "grid",
      "src": [
       "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm (Secs. 2111, 2114)"
      ]
@@ -517,8 +517,12 @@
    },
    "lenses": [
     {
+     "id": "grid",
+     "label": "Grid, transmission & data centers lens"
+    },
+    {
      "id": "energy",
-     "label": "Energy & data centers lens"
+     "label": "Energy production lens"
     },
     {
      "id": "permits",
