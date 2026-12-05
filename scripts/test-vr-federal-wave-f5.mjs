@@ -520,6 +520,9 @@ function boot(get, label) {
     // a second taxonomy. F5's stake is the published boundary, and the boundary is checked
     // below on the five terms the hash stood in for, not excused by this line.
     "alignment-tool.js": "CORE_NATIONAL_ISSUES gained a parent for the 24 published keys that had none",
+    // #1390 (share-image): the bill share picker and the state-vote longTitle on the
+    // vote-row chip. Display only — no score, mapping, floor or roll-call row moved.
+    "voting-record.js": "#1390 added a Share bill chip and longTitle on the state-vote share payload",
   };
   const F5_REFUSED = ["H.R. 1069", "H.R. 973", "H.R. 8800", "H.Amdt. 245"];
   // The public hostname is normalised out of both trees first: this wall is about a

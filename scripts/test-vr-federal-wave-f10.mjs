@@ -480,7 +480,9 @@ const C = decide._counts || {};
   // and above that was the guarantee that F10 shipped no renderer change at all; a
   // pass that adds itself to the list below has to say so in writing, here, which is
   // the same price and the same paper trail.
-  const MAY_RENDER = ["consistency.js", "word-action.js", "alignment-tool.js"];
+  // #1390 (share-image): the bill share picker and the state-vote longTitle on the
+  // vote-row chip, which is a renderer change in this file (display only).
+  const MAY_RENDER = ["consistency.js", "word-action.js", "alignment-tool.js", "voting-record.js"];
   // AND ONE FILE THAT IS NOT A RENDERER, SO IT IS CARVED RATHER THAN NAMED. The
   // Utah executive lane (v165) put two act classes in stance-helpers.js's act
   // table — gov_signed and gov_vetoed, 0.70 each — because a governor casts no
