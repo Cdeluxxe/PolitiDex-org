@@ -1,0 +1,76 @@
+# Mandate bill suggestions — weekly look for newly filed or newly moving federal
+# bills that match a People's Mandate reform card.
+#
+# Runs scripts/suggest-mandate-bills.mjs, which reads GovInfo BILLSTATUS bulk data
+# (the Congress.gov bill records: public, no API key, no secret) and writes ONE
+# file, db/mandate-bill-suggestions.json. If that file changed it opens (or
+# updates) ONE pull request on a fixed branch.
+#
+# SUGGESTIONS ONLY. Merging this PR does not put any bill on /mandate: it only
+# saves the reading list. A bill reaches a card when a person approves it
+# (`node scripts/suggest-mandate-bills.mjs --approve <id>`, which moves it into
+# db/mandate-bills-source.json in its own reviewed PR). No production data store is
+# read or written, and the job never merges anything.
+name: Mandate bill suggestions
+
+on:
+  schedule:
+    # Mondays 11:23 UTC (off the hour, after the Monday trending job).
+    - cron: "23 11 * * 1"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Look back this many days for bills filed or moved (default 21)"
+        required: false
+        default: "21"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: mandate-bill-suggestions
+  cancel-in-progress: false
+
+jobs:
+  suggest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BRANCH: automation/mandate-bill-suggestions
+      DAYS: ${{ github.event.inputs.days || '21' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Look for new and moving bills
+        run: |
+          node scripts/suggest-mandate-bills.mjs --days "$DAYS"
+          node scripts/suggest-mandate-bills.mjs --check
+          node scripts/test-mandate-bill-suggestions.mjs
+      - name: Commit and open / update the pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- db/mandate-bill-suggestions.json; then echo "No change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add db/mandate-bill-suggestions.json
+          git commit -m "Suggest bills for the People's Mandate cards (weekly look)"
+          git push --force origin "$BRANCH"
+          {
+            echo "Weekly look for newly filed or newly moving federal bills that match a People's Mandate card (GovInfo BILLSTATUS, public, no key). **Suggestions only: merging this saves the list; it does not put any bill on /mandate.**"
+            echo
+            node scripts/suggest-mandate-bills.mjs --md
+          } > "$RUNNER_TEMP/pr-body.md"
+          if gh pr view "$BRANCH" --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$BRANCH" --title "Mandate bill suggestions" --body-file "$RUNNER_TEMP/pr-body.md"
+          else
+            gh pr create --base main --head "$BRANCH" \
+              --title "Mandate bill suggestions" \
+              --body-file "$RUNNER_TEMP/pr-body.md"
+          fi
