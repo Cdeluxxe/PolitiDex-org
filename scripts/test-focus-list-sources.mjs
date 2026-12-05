@@ -46,8 +46,20 @@ for (const pid of HOUSE_GAP) {
   ok(rows.length >= 2, `${pid}: a second own-site page (press releases, issues, news or feed)`);
   ok(rows.every((s) => new URL(s.url).hostname === new URL(rows[0].url).hostname), `${pid}: every page is on one host`);
 }
-ok(FS.filter((s) => s.source_class === "official_feed").map((s) => s.politician_id).sort().join() === "jared_moskowitz,max_miller", "feed rows: only the two script-built House sites");
+ok(FS.filter((s) => s.source_class === "official_feed").map((s) => s.politician_id).sort().join() === "ashley_hinson,hal_rogers,jared_moskowitz,jefferson_van_drew,jennifer_kiggans,max_miller,scott_desjarlais,vivek_ramaswamy,xavier_becerra", "feed rows: the House and campaign feeds that publish item text");
 for (const pid of ["vivek_ramaswamy", "keisha_bottoms", "xavier_becerra", "darializa_chevalier", "amish_shah", "hannah_pingree"]) ok(FS.filter((s) => s.politician_id === pid).length >= 2, `${pid}: campaign home page plus an issues page`);
+
+console.log("── 1c. Focus-list people still empty after the 2026-12-04 house.gov pass");
+ok(FS.some((s) => s.politician_id === "ashley_hinson" && /\/issues$/.test(new URL(s.url).pathname) && s.source_class !== "official_feed"), "ashley_hinson: issues index (first-person policy blurbs)");
+ok(FS.filter((s) => s.politician_id === "yassamin_ansari" && /\/issues\//.test(new URL(s.url).pathname)).length >= 4, "yassamin_ansari: own issue pages (affordability, climate, housing, immigration)");
+ok(["border-immigration-enforcement", "health-care", "veterans-issues"].every((slug) => FS.some((s) => s.politician_id === "scott_desjarlais" && new URL(s.url).pathname === "/" + slug)), "scott_desjarlais: issue pages that do not use /issues/<slug> (so harvest missed them)");
+ok(FS.filter((s) => s.politician_id === "jefferson_van_drew" && /IssueID=/.test(s.url)).length >= 6, "jefferson_van_drew: own issue pages linked from the home page");
+ok(FS.some((s) => s.politician_id === "hal_rogers" && new URL(s.url).pathname === "/issues"), "hal_rogers: issues index");
+ok(FS.some((s) => s.politician_id === "jennifer_kiggans" && s.source_class === "official_feed"), "jennifer_kiggans: WordPress news feed");
+ok(FS.some((s) => s.politician_id === "vivek_ramaswamy" && s.source_class === "official_feed"), "vivek_ramaswamy: campaign news feed");
+ok(FS.some((s) => s.politician_id === "xavier_becerra" && s.source_class === "official_feed"), "xavier_becerra: campaign news feed");
+ok(FS.some((s) => s.politician_id === "victoria_broderick" && new URL(s.url).pathname === "/issues"), "victoria_broderick: /issues (the platform page is a JS shell)");
+ok(FS.some((s) => s.politician_id === "david_jolly" && s.box_blocked), "david_jolly: still marked box_blocked");
 
 console.log("── 2. skipped");
 for (const pid of SKIP) { ok(focus.has(pid), `${pid}: skipped member is on the focus list`); ok(!FS.some((s) => s.politician_id === pid), `${pid}: not in the rows`); }
