@@ -583,7 +583,34 @@
     ev_mandates: "Whether to keep rules and tax credits that push a growing share of new cars and trucks to be electric.",
     death_penalty: "Whether to keep and use the death penalty, and for which crimes.",
     police_reform: "Whether to set national rules on police use of force and misconduct, such as limits on chokeholds and changes to qualified immunity.",
-    trans_athletes: "Whether transgender students and athletes may play on sports teams that match their gender identity."
+    trans_athletes: "Whether transgender students and athletes may play on sports teams that match their gender identity.",
+    // More keys pass, batch 2 (Dec 2026): 26 more keys.
+    child_tax_credit: "Whether to keep and expand the federal child tax credit, including for families with low earnings.",
+    snap_benefits: "Whether to protect SNAP (food stamp) funding and who is eligible for it.",
+    postal_service: "Whether to keep the U.S. Postal Service public and funded, or to privatize it or cut its service.",
+    antitrust_big_tech: "Whether to use antitrust law to break up or restrain the largest technology companies.",
+    chips_manufacturing: "Whether to keep public grants and tax credits that bring chip plants and other advanced factories to the U.S.",
+    retirement_savings: "Whether to expand access to 401(k)s and other retirement savings plans and the tax breaks that go with them.",
+    insulin_costs: "Whether to cap what patients pay out of pocket for insulin.",
+    opioid_crisis: "Whether to fund treatment, overdose-reversal drugs and prevention to fight the opioid crisis.",
+    food_safety: "Whether to limit artificial dyes, additives and ultra-processed ingredients in food.",
+    mifepristone: "Whether the abortion pill mifepristone should stay available, including by telehealth and mail.",
+    contraception_access: "Whether to protect access to birth control, including over-the-counter sales and insurance coverage.",
+    federal_workforce_cuts: "Whether to shrink the federal workforce through layoffs, buyouts and hiring freezes.",
+    usaid_foreign_aid: "Whether to close or cut back USAID and reduce U.S. foreign aid.",
+    congress_pay: "Whether to freeze or limit pay for members of Congress, including docking pay when the budget is late.",
+    scotus_ethics: "Whether Supreme Court justices should follow a binding ethics code with gift, disclosure and recusal rules.",
+    dc_statehood: "Whether Washington, D.C. should become a state with full representation in Congress.",
+    puerto_rico_status: "Whether Puerto Rico should be admitted as a state if its voters choose that.",
+    ranked_choice_voting: "Whether states and cities should be allowed to use ranked-choice voting.",
+    foreign_election_interference: "Whether to block foreign money, hacking and influence campaigns aimed at U.S. elections.",
+    cartel_strikes: "Whether the U.S. military should be used against drug cartels, including strikes at sea or on foreign soil.",
+    cybersecurity: "Whether to strengthen cyber defenses for federal systems and critical infrastructure, including attack-reporting rules.",
+    north_korea_policy: "Whether to keep sanctions and military deterrence in place against North Korea’s nuclear program.",
+    military_draft: "Whether the United States should keep draft registration through the Selective Service System.",
+    same_sex_marriage: "Whether same-sex couples should keep the legal right to marry and have their marriages recognized.",
+    english_official_language: "Whether English should be the official language of the United States.",
+    flag_burning: "Whether burning the U.S. flag should be made illegal."
   };
 
   // The keys the pattern engine refuses a direction on, read from the engine itself
