@@ -79,11 +79,11 @@ eq(I.profileSurname("Bob Smith Jr."), "smith", "a suffix is not a surname");
 // A member the Legislature lists under one surname but prints under another (Pearson / Taliaferro, one legID).
 const sRoster25 = [{ firstName: "Laura", lastName: "Taliaferro", voteName: "Pearson", district: "S14", legID: 2138 }];
 const sRoster26 = [{ firstName: "Laura", lastName: "Taliaferro", voteName: "Taliaferro", district: "S14", legID: 2138 }];
-const sPool = [{ pid: "pearson_wy", name: "Laura Pearson", district: 14 }];
+const sPool = [{ pid: "pearson_wy", name: "Laura Taliaferro", district: 14 }];
 const names = new Map([[2138, new Set(["taliaferro", "pearson"])]]);
 eq(I.matchPrinted({ surname: "Pearson", printed: "Pearson" }, sRoster25, sPool, names).pid, "pearson_wy", "2025: printed 'Pearson' = the member the Legislature's list prints as Pearson (voteName)");
 eq(I.matchPrinted({ surname: "Taliaferro", printed: "Taliaferro" }, sRoster26, sPool, names).pid, "pearson_wy", "2026: printed 'Taliaferro', same legID, same district → same profile");
-eq(I.matchPrinted({ surname: "Taliaferro", printed: "Taliaferro" }, sRoster26, sPool).pid, null, "without the Legislature's own legID names for that member, the profile's other surname is refused");
+eq(I.matchPrinted({ surname: "Taliaferro", printed: "Taliaferro" }, sRoster26, sPool).pid, "pearson_wy", "printed 'Taliaferro' matches the official profile name even without the extra legID set");
 eq(I.matchPrinted({ surname: "Pearson", printed: "Pearson" }, sRoster26, sPool, names).pid, "pearson_wy", "2026 votes still print 'Pearson': found through the same legID's other listed name");
 eq(I.matchPrinted({ surname: "Pearson", printed: "Pearson" }, sRoster26, sPool).pid, null, "…but never without that legID evidence");
 eq(I.matchPrinted({ surname: "Larson", initial: "JT", printed: "Larson, JT" }, [{ firstName: "J.T.", lastName: "Larson", voteName: "Larson", district: "H17", legID: 2096 }], [{ pid: "jt_larson_wy", name: "J.T. Larson", district: 17 }]).pid, "jt_larson_wy", "initials 'JT' fit first name 'J.T.'");
@@ -139,6 +139,10 @@ const allowed = new Set([
   "scripts/wy-legislature-votes-ingest.mjs", "scripts/test-wy-legislature-votes.mjs", "db/wy-legislature-votes.json",
   // Topic tagging (display only): reads the bill and long titles to file each bill under a topic.
   "scripts/gen-state-bill-topics.mjs", "scripts/test-state-vote-topics.mjs",
+  // Focus-list test: uses the file only to skip people who already have Wyoming floor votes.
+  "scripts/test-priority-people.mjs",
+  // Held-seat / Taliaferro rename assertions, not a scoring path.
+  "scripts/test-wy-barlow-held-seat.mjs",
 ]);
 const hits = [];
 const walk = (d) => {
@@ -165,10 +169,11 @@ section("5. db/wy-legislature-votes.json");
 const F = JSON.parse(read("db/wy-legislature-votes.json"));
 const src = read("cmp-data.js"); const w = {}; w.window = w; new Function("window", src)(w);
 const D = w.CMP_DATA;
-const legs = Object.keys(D).filter((p) => /^wyoming$/i.test(D[p].state || "") && /^Wyoming State (Representative|Senator)$/.test(D[p].office || ""));
+const seatOffice = (p) => String((D[p] && (D[p].heldOffice || D[p].office)) || "");
+const legs = Object.keys(D).filter((p) => /^wyoming$/i.test(D[p].state || "") && /^Wyoming State (Representative|Senator)$/.test(seatOffice(p)));
 const bad = Object.keys(F.votes).filter((p) => !legs.includes(p));
 eq(bad, [], "every pid with votes is a seated Wyoming legislator in cmp-data.js");
-const wrongCh = Object.entries(F.votes).filter(([p, v]) => (v.c === "S") !== /Senator/.test(D[p].office));
+const wrongCh = Object.entries(F.votes).filter(([p, v]) => (v.c === "S") !== /Senator/.test(seatOffice(p)));
 eq(wrongCh.map(([p]) => p), [], "each member's votes are in their own chamber");
 const per = F.rolls.map(() => ({ Y: 0, N: 0, E: 0, A: 0, C: 0 }));
 for (const v of Object.values(F.votes)) {
@@ -183,6 +188,14 @@ ok(F.stats.rollCallsSkippedChamberMismatch >= 0, "mislabeled-chamber roll calls 
 ok(F.rolls.every((r) => /^20(25|26)\/(HB|SF|HJ|SJ)\d{4}$/.test(r.b) && /^\d{4}-\d{2}-\d{2}$/.test(r.d) && (r.c === "H" || r.c === "S")), "rolls are 2025/2026 floor votes with a bill, a date and a chamber");
 ok(!/"(score|stance|issue|issueKey|direction|locker|weight)"\s*:/i.test(read("db/wy-legislature-votes.json")), "the file carries no score, stance, issue, direction or Locker field");
 ok(Array.isArray(F.unmatched) && typeof F.stats.memberVotesUnmatched === "number", `unmatched names are listed (${F.unmatched.length} printed names, ${F.stats.memberVotesUnmatched} votes)`);
+
+eq(D.eric_barlow && D.eric_barlow.office, "Governor-elect", "Eric Barlow's display office stays Governor-elect");
+eq(D.eric_barlow && D.eric_barlow.heldOffice, "Wyoming State Senator", "…and heldOffice names the Senate seat he holds until Jan 4, 2027");
+ok(!!F.votes.eric_barlow, "his 2025 and 2026 floor votes are attached to eric_barlow");
+ok(F.votes.eric_barlow && F.votes.eric_barlow.c === "S", "those votes are in the Senate file");
+ok(!F.unmatched.some((u) => /Barlow/i.test(u.printed) || /Barlow/i.test(u.member || "")), "Barlow is no longer an unmatched printed name");
+eq(D.pearson_wy && D.pearson_wy.name, "Laura Taliaferro", "pearson_wy display name is the Legislature's Laura Taliaferro");
+eq(D.pearson_wy && D.pearson_wy.office, "Wyoming State Senator", "pearson_wy pid and seat are unchanged");
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

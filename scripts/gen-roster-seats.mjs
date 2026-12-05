@@ -73,8 +73,15 @@ export function buildFiles() {
   const byState = {};
   for (const st of STATES) byState[st.toLowerCase()] = {};
   for (const pid of Object.keys(C).sort()) {
-    const rec = C[pid];
-    if (!rec || rec.candidate === true) continue;
+    const raw = C[pid];
+    if (!raw) continue;
+    // A display office like "Governor-elect" is not the seat they hold today.
+    // heldOffice (and heldDistrict, else district) is that seat; candidate stays
+    // true on the display row so the elect office is not itself seated.
+    const rec = raw.heldOffice
+      ? { ...raw, office: raw.heldOffice, district: raw.heldDistrict || raw.district, candidate: false }
+      : raw;
+    if (rec.candidate === true) continue;
     const office = String(rec.office == null ? "" : rec.office);
     const utahLeg = /^(UT|Utah)\b/.test(String(rec.state || "")) && !/^U\.S\.|governor/i.test(office);
     const bucket = utahLeg ? byState.utah : (stateOf(rec.state) === "utah" ? null : byState[stateOf(rec.state)]);

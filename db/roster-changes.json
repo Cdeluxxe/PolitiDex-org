@@ -3,6 +3,35 @@
  "changes": [
   {
    "date": "2026-12-04",
+   "pid": "eric_barlow",
+   "state": "wyoming",
+   "stateName": "Wyoming",
+   "change": "added",
+   "name": "Eric Barlow",
+   "office": "Wyoming State Senator",
+   "seat": "Wyoming"
+  },
+  {
+   "date": "2026-12-04",
+   "pid": "pearson_wy",
+   "state": "wyoming",
+   "stateName": "Wyoming",
+   "change": "updated",
+   "name": "Laura Taliaferro",
+   "office": "Wyoming State Senator",
+   "seat": "Wyoming",
+   "fields": [
+    "name"
+   ],
+   "before": {
+    "name": "Laura Pearson"
+   },
+   "after": {
+    "name": "Laura Taliaferro"
+   }
+  },
+  {
+   "date": "2026-12-04",
    "pid": "harshman_wy",
    "state": "wyoming",
    "stateName": "Wyoming",
