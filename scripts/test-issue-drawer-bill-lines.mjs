@@ -27,9 +27,9 @@ ok(/\.pdxif-how:empty\s*\{\s*display: none/.test(CSS) && /min-height: 44px/.test
 // 3 · /b/ document and panel
 const EDGE = R("netlify/edge-functions/share-preview.ts"), BH = R("bill.html");
 ok(/id="pdx-topic-\$\{attr\(k\)\}" data-pdx-bill-issue-key/.test(EDGE), "each /b/ topic row is an anchor target carrying its key");
-ok(/Open drawer/.test(EDGE) && /Issue page/.test(EDGE) && /data-pdx-open-drawer/.test(EDGE), "each /b/ row has Open drawer and Issue page");
+ok(/Quick look/.test(EDGE) && /Open the issue page/.test(EDGE) && /data-pdx-open-drawer/.test(EDGE), "each /b/ row has Quick look and Open the issue page");
 ok(/\[data-pdx-bill-issue-key\]/.test(BH) && /IC\.skin/.test(BH), "bill.html tints rows through PDXIssueColors.skin, as the chips");
-ok(/p\[data-pdx-bill-also\] a\[data-pdx-bill-tag\]/.test(BH) && /pdx-flash/.test(BH), "chips scroll to their row and flash it");
+ok(/\[data-pdx-bill-also\] a\[data-pdx-bill-tag\]/.test(BH) && /pdx-flash/.test(BH), "chips scroll to their row and flash it");
 ok(/\.pdx-bill-act \{[^}]*min-height: 44px/.test(BH), "/b/ row buttons are 44px");
 ok(/id="bd-topic-/.test(BD) && /icAttr\(sk\)/.test(BD.slice(BD.indexOf("bd-topic-") - 200, BD.indexOf("bd-topic-") + 200)), "panel rows carry the family skin");
 ok(/bd-omni-row\[data-ic="on"\]/.test(BD) && /bd-omni-act\{[^}]*min-height:44px/.test(BD), "panel row colour and 44px buttons");

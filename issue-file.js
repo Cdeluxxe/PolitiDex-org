@@ -724,9 +724,9 @@
     return Object.prototype.hasOwnProperty.call(DIR_WORDS, d) ? DIR_WORDS[d] : null;
   }
   var TOPIC_GROUPS = [
-    { id: 'supports', dir: 's', title: 'Supports this topic', note: 'A Yea on these advances it.' },
-    { id: 'opposes', dir: 'o', title: 'Opposes this topic', note: 'A Yea on these works against it.' },
-    { id: 'unrated', dir: '', title: 'Not yet rated', note: 'No curated reading of a Yea yet.' }
+    { id: 'supports', dirs: { s: 1 }, title: 'Supports', note: 'A Yea on these advances this topic.' },
+    { id: 'opposes', dirs: { o: 1 }, title: 'Opposes', note: 'A Yea on these works against this topic.' },
+    { id: 'neutral', dirs: { '': 1, m: 1 }, title: 'Neutral', note: 'A Yea on these does not clearly support or oppose this topic, or no reading is on file yet.' }
   ];
   function topicBillsHtml(key, rows) {
     var list = billSearchRowsFor(key, rows);
@@ -771,12 +771,15 @@
     }
     var h2 = '<h2>' + esc(head) + ' <span class="pdxif-topics-n">' + n +
       (n === 1 ? ' bill' : ' bills') + '</span></h2>';
-    var rated = list.filter(function (h) { return h.dir; }).length;
-    if (!topicHasPole(key) || !rated) {
+    // Split whenever any bill has a curated Supports or Opposes reading — including
+    // on a no-pole or *_balance key. That reading is a fact about the bill, not a
+    // stance-engine side. Mixed and unrated bills sit under Neutral.
+    var rated = list.filter(function (h) { return h.dir === 's' || h.dir === 'o'; }).length;
+    if (!rated) {
       return '<section class="pdxif-topics" data-pdx-issue-bills>' + h2 + folded(list) + '</section>';
     }
     var groups = TOPIC_GROUPS.map(function (g) {
-      var items = list.filter(function (h) { return h.dir === g.dir; });
+      var items = list.filter(function (h) { return Object.prototype.hasOwnProperty.call(g.dirs, h.dir); });
       if (!items.length) return '';
       return '<div class="pdxif-topics-group" data-pdx-topic-group="' + g.id + '">' +
         '<h3>' + esc(g.title) + ' <span class="pdxif-topics-n">' + items.length + '</span></h3>' +
@@ -802,7 +805,7 @@
     } catch (e) {}
   }
   // ── WHAT EACH BILL DOES ON THIS TOPIC ────────────────────────────────────
-  // Under every bill in "Supports / Opposes this topic", one plain line saying HOW
+  // Under every bill in "Supports / Opposes / Neutral", one plain line saying HOW
   // the bill touches this key, so the direction pill has its reason beside it. The
   // line is existing data only, never composed here:
   //   1. the ledger's own provision plains for this bill and key

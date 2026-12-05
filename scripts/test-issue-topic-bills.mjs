@@ -92,7 +92,19 @@ for (const key of ["veterans", "voting_access", "lands_preserve", "strong_defens
     ok(html.includes(`href="${href}"`), `${key}: ${h.sitting}|${h.number} links to ${href}`);
     ok(html.includes(h.number.replace(/&/g, "&amp;")), `${key}: names ${h.number}`);
   }
-  if (want.length > 12) {
+  // Fold is per Supports / Opposes / Neutral section (or the whole list if ungrouped).
+  const sects = [...html.matchAll(/data-pdx-topic-group="(\w+)"[\s\S]*?<span class="pdxif-topics-n">(\d+)<\/span>/g)];
+  if (sects.length) {
+    let anyFold = false;
+    for (const [, id, nStr] of sects) {
+      const n = Number(nStr);
+      if (n > 12) {
+        anyFold = true;
+        ok(html.includes(`Show all ${n} bills`), `${key}: ${id} folds after 12 with a show-all`);
+      }
+    }
+    if (!anyFold) ok(!/<details>/.test(html), `${key}: no section is long enough to fold`);
+  } else if (want.length > 12) {
     ok(/<details>/.test(html) && html.includes(`Show all ${want.length} bills`),
       `${key}: a long list folds after 12 with a show-all`);
   } else {

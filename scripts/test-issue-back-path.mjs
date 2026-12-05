@@ -433,6 +433,57 @@ section("4 · the bar, run against a stubbed arrival");
     const a = arrive({ search: `?pid=${PID}`, anchor: false });
     eq(a.B.target(), P_HREF, "bar: the answer is published even when the anchor is not in the document");
   }
+  // FROM A BILL FILE, no pid. The X and "← Bill file" go back to that bill.
+  // No new query or route: the referrer and history are enough.
+  {
+    const BILL = "/b/119/S.%205653";
+    const a = arrive({ referrer: `${ORIGIN}${BILL}` });
+    must(a.B, "the block published no PDXIssueBack from a bill referrer");
+    eq(a.B.href, "", "bar: a bill arrival does not invent a person href");
+    eq(a.B.fromPerson, false, "bar: a bill referrer is not a person-file way back");
+    eq(a.B.fromBill, true, "bar: a same-origin /b/… referrer is recognised");
+    eq(a.B.billHref, BILL, "bar: the bill href is the referrer's path");
+    eq(a.B.target(), BILL, "bar: the X target from a bill is that bill");
+    eq(a.el.hidden, false, "bar: the back anchor is un-hidden for a bill");
+    eq(a.el.textContent, "← Bill file", "bar: the back anchor is labelled ← Bill file");
+    eq(a.el.attrs.href, BILL, "bar: the back anchor points at the bill");
+    a.B.leave();
+    eq(JSON.stringify(a.nav), JSON.stringify([["back"]]),
+      "bar: leave() prefers history.back() when the referrer is a bill file");
+  }
+  {
+    const BILL = "/b/119/S.%205653";
+    const a = arrive({ referrer: `${ORIGIN}${BILL}?x=1#pdx-topic-k`, histLen: 1 });
+    eq(a.B.fromBill, true, "bar: a bill referrer with query and hash still matches");
+    eq(a.B.billHref, BILL, "bar: query and hash are stripped from the bill href");
+    a.B.leave();
+    eq(JSON.stringify(a.nav), JSON.stringify([["assign", BILL]]),
+      "bar: with no history entry behind it, leave() navigates to the bill explicitly");
+  }
+  for (const [label, ref] of [
+    ["an off-origin bill referrer", "https://evil.example/b/119/S.%205653"],
+    ["a bare /b/ referrer", `${ORIGIN}/b/`],
+    ["no referrer", ""],
+  ]) {
+    const a = arrive({ referrer: ref });
+    eq(a.B.fromBill, false, `bar: ${label} is not a bill way back`);
+    eq(a.B.target(), "/", `bar: the X target with ${label} stays /`);
+    if (a.el) eq(a.el.hidden, true, `bar: the back anchor stays hidden with ${label}`);
+    a.B.leave();
+    eq(JSON.stringify(a.nav), JSON.stringify([["assign", "/"]]),
+      `bar: with ${label}, leave() goes to the homepage`);
+  }
+  // A person query still wins the painted label, even if the referrer is a bill.
+  {
+    const a = arrive({ search: `?pid=${PID}`, referrer: `${ORIGIN}/b/119/S.%205653` });
+    eq(a.B.fromBill, false, "bar: a pid in the query is not treated as a bill return");
+    eq(a.B.target(), P_HREF, "bar: a pid in the query still targets the person file");
+    eq(a.el.attrs.href, P_HREF, "bar: the painted href stays the person file when a pid is present");
+    a.B.leave();
+    eq(JSON.stringify(a.nav), JSON.stringify([["assign", P_HREF]]),
+      "bar: with a pid and a bill referrer, leave() goes to the person file");
+  }
+
   // The block reads the query by hand, on purpose, and must not have grown a
   // dependency that would cost the page its boot on an old engine.
   no(BLOCK, "URLSearchParams", "bar: the block still parses the query by hand rather than through URLSearchParams");

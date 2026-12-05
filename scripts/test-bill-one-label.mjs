@@ -184,10 +184,11 @@ section(`3 · a key with no ISSUE_MAP row (${NOT_A_KEY}) is unchanged`);
 // ═════════════════════════════════════════════════════════════════════════════
 section("4 · the document's seam is byte-identical for H.J.Res. 131");
 // ═════════════════════════════════════════════════════════════════════════════
-// Pinned from the seam the edge wrote before the panel was given ISSUE_MAP. A
+// Pinned from the seam the edge wrote. The Quick look / Open the issue page
+// labels (this pass) change the topic-row doors, so the pin moves with them. A
 // regenerated db/bill-docs.json that legitimately changes this bill's document
-// moves this pin on purpose, in the same change.
-const SEAM_SHA256 = "925d1d0a10a16ad4582b73063ea853d2a6df113a42333ac275ab61f9aeb62341";
+// also moves this pin on purpose, in the same change.
+const SEAM_SHA256 = "62aff23a034ed882ceff7b73482a271e2dc2da53eeb3f3b3743293957cfeab7e";
 // The "Also touches" line (v363) is the one addition: with it taken out the seam
 // is the pinned copy, and the line itself is the seam's four issues, each a link
 // to its own issue page.

@@ -1,17 +1,19 @@
 #!/usr/bin/env node
 // ─────────────────────────────────────────────────────────────────────────────
-// test-topic-bill-sides.mjs — "Supports this topic / Opposes this topic / Not yet
-// rated" on a topic's bill list, from the Voting Record's curated direction only
+// test-topic-bill-sides.mjs — "Supports / Opposes / Neutral" on a topic's bill
+// list, from the Voting Record's curated direction only
 // ─────────────────────────────────────────────────────────────────────────────
 //   1. A direction ("s" / "o") exists on a bill-docs issue entry ONLY where the
 //      migrations' vr_measure_issues.support_meaning is yea_supports / yea_opposes,
 //      and never on a key the stance engine gives no side (_RD_NO_POLE, *_balance).
 //      Mandate bills, tagger output and "What's packed in" parts carry none.
-//   2. /i/<key> for a pole topic with rated bills: Supports, Opposes, Not yet rated,
-//      in that order, each bill in the group its stored direction says, counts that
-//      add up to the whole list. Empty groups are not printed.
-//   3. A _RD_NO_POLE key and every *_balance key keep ONE ungrouped list.
-//      With the no-side table not loaded the list stays whole, rather than guess.
+//   2. /i/<key> with rated bills: Supports, Opposes, Neutral, in that order,
+//      each bill in the group its stored direction says, counts that add up to
+//      the whole list. Empty groups are not printed. Mixed and unrated sit under
+//      Neutral. This includes no-pole and *_balance keys: the reading is a fact
+//      about the bill, not a stance-engine side.
+//   3. A topic with no curated Supports or Opposes reading keeps ONE ungrouped
+//      list. The no-side table is not required to group rated bills.
 //   4. A bill page row for a pole topic prints "Supports N · Opposes M" counted
 //      from the same data; a no-side topic prints no split; the row is otherwise
 //      the row it was.
@@ -102,17 +104,17 @@ for (const key of ["strong_defense", "israel_support", "voting_access"]) {
   const html = F._topicBills(key, ROWS);
   ok(/data-pdx-topic-grouped/.test(html), `${key}: a pole topic with rated bills is grouped`);
   const order = [...html.matchAll(/data-pdx-topic-group="(\w+)"/g)].map((m) => m[1]);
-  eq(order.join(","), ["supports", "opposes", w[""].length ? "unrated" : null].filter(Boolean).join(","), `${key}: Supports, Opposes, then Not yet rated (only if any)`);
+  eq(order.join(","), ["supports", "opposes", w[""].length ? "neutral" : null].filter(Boolean).join(","), `${key}: Supports, Opposes, then Neutral (only if any)`);
   const g = groupsOf(html);
   eq(g.supports.keys.slice().sort().join("\n"), w.s.slice().sort().join("\n"), `${key}: Supports holds the bills a Yea supports`);
   eq(g.opposes.keys.slice().sort().join("\n"), w.o.slice().sort().join("\n"), `${key}: Opposes holds the bills a Yea opposes`);
-  ok(/Supports this topic/.test(html) && /Opposes this topic/.test(html), `${key}: plain group headings`);
-  ok(/A Yea on these advances it\./.test(html) && /A Yea on these works against it\./.test(html), `${key}: each group says what a Yea means`);
+  ok(/<h3>Supports /.test(html) && /<h3>Opposes /.test(html), `${key}: plain group headings`);
+  ok(/A Yea on these advances this topic\./.test(html) && /A Yea on these works against this topic\./.test(html), `${key}: each group says what a Yea means`);
   // the groups add up to the whole list
   const total = w.s.length + w.o.length + w[""].length;
   ok(new RegExp(`<span class="pdxif-topics-n">${total} bills</span></h2>`).test(html), `${key}: the heading still counts every bill (${total})`);
   eq(w.s.length + w.o.length + w[""].length, F._topicRows(key, ROWS).length, `${key}: the groups cover the list`);
-  for (const [id, label, n] of [["supports", "Supports this topic", w.s.length], ["opposes", "Opposes this topic", w.o.length]]) {
+  for (const [id, label, n] of [["supports", "Supports", w.s.length], ["opposes", "Opposes", w.o.length]]) {
     ok(new RegExp(`<h3>${label} <span class="pdxif-topics-n">${n}</span></h3>`).test(html), `${key}: ${label} counts ${n}`);
     if (n > 12) ok(new RegExp(`Show all ${n} bills`).test(g[id].html), `${key}: a long ${id} group folds after 12`);
   }
@@ -129,30 +131,35 @@ for (const key of ["strong_defense", "israel_support", "voting_access"]) {
     ok(groupsOf(F._topicBills(o, ROWS)).opposes.keys.includes(keyOf(both)), `${keyOf(both)} is under Opposes on ${o}`);
   }
 }
-// No-side topics keep one list, however many bills.
+// No-side topics still group when the search index carries a curated reading
+// (the reading is about the bill). With nothing rated they stay one list.
 const balanceKeys = [...new Set(Object.values(DOCS).flatMap((d) => (d.m || []).map((x) => x.k)).filter((k) => /_balance$/.test(k)))];
 ok(balanceKeys.length >= 3, "fixture: *_balance keys have bill pages");
 for (const key of [...Object.keys(NO_POLE), ...balanceKeys]) {
-  const w = want(key);
-  const n = w.s.length + w.o.length + w[""].length;
+  const rows = F._topicRows(key, ROWS);
+  const n = rows.length;
   if (!n) continue;
   const html = F._topicBills(key, ROWS);
-  ok(!/pdxif-topics-group|data-pdx-topic-grouped|Supports this topic|Opposes this topic|Not yet rated/.test(html), `${key}: one ungrouped list`);
+  const rated = rows.filter((r) => r.dir === "s" || r.dir === "o");
+  if (rated.length) {
+    ok(/data-pdx-topic-grouped/.test(html) && (/<h3>Supports /.test(html) || /<h3>Opposes /.test(html)), `${key}: rated bills are grouped even on a no-pole or balance key`);
+  } else {
+    ok(!/pdxif-topics-group|data-pdx-topic-grouped/.test(html), `${key}: one ungrouped list when nothing is rated`);
+  }
   eq((html.match(/<a href="\/b\//g) || []).length, n, `${key}: every bill is listed once`);
-  eq(w.s.length + w.o.length, 0, `${key}: no stored direction`);
 }
 ok(F._topicHasPole("strong_defense") && !F._topicHasPole("states_federal_power") && !F._topicHasPole("gov_balance") && !F._topicHasPole(""), "topicHasPole follows the engine's rule");
-// the engine's table not loaded: stay whole
+// the engine's table is not required to group rated bills
 {
   const sb2 = { ...sandbox, window: { PDX_BILL_SEARCH: ROWS } }; sb2.globalThis = sb2;
   vm.createContext(sb2); vm.runInContext(R("issue-file.js"), sb2);
   const html = sb2.window.PDXIssueFile._topicBills("strong_defense", ROWS);
-  ok(!/pdxif-topics-group/.test(html), "without the no-side table the list stays whole");
+  ok(/pdxif-topics-group/.test(html), "without the no-side table, rated bills are still grouped");
 }
-// a row served after the snapshot (six fields) is Not yet rated
+// a row served after the snapshot (six fields) is Neutral
 {
   const html = F._topicBills("strong_defense", ROWS.concat([["119", "H.R. 99999", "A bill the job just wrote", "", "House", ["strong_defense"]]]));
-  ok(groupsOf(html).unrated && groupsOf(html).unrated.keys.includes("119|H.R. 99999"), "a bill served after the snapshot is Not yet rated, never guessed");
+  ok(groupsOf(html).neutral && groupsOf(html).neutral.keys.includes("119|H.R. 99999"), "a bill served after the snapshot is Neutral, never guessed");
 }
 // a pole topic with no curated direction at all stays one list
 {
@@ -202,8 +209,10 @@ ok(/data-pdx-topic-group="supports"[\s\S]{0,400}#86efac/.test(IFCSS) && /border-
   "the Supports group is green, with a left accent");
 ok(/data-pdx-topic-group="opposes"[\s\S]{0,400}#fca5a5/.test(IFCSS) && (IFCSS.match(/border-left: 3px solid/g) || []).length >= 1,
   "the Opposes group is red, at the same accent weight");
-ok(!/data-pdx-topic-group="unrated"[\s\S]{0,200}#(?:86efac|fca5a5|4ade80|f87171)/.test(IFCSS),
-  "Not yet rated stays neutral");
+ok(/data-pdx-topic-group="neutral"[\s\S]{0,400}#cbd5e1/.test(IFCSS),
+  "the Neutral group is slate");
+ok(!/data-pdx-topic-group="neutral"[\s\S]{0,200}#(?:86efac|fca5a5|4ade80|f87171)/.test(IFCSS),
+  "Neutral is not green or red");
 const BILLCSS = R("bill.html");
 ok(/\.pdx-bill-topics-sup[^}]*#86efac/.test(BILLCSS) && /\.pdx-bill-topics-opp[^}]*#fca5a5/.test(BILLCSS),
   "the bill-page split colours Supports green and Opposes red");
