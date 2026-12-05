@@ -132,11 +132,17 @@ eq(W.wyStateVotesPageFrom(data, "nobody_wy", { page: 1, pageSize: 10 }), null, "
 section("4. isolation: never scores, Direction Match, the Locker, conflicts or alignment");
 const lib = read("netlify/lib/wy-legislature-votes.ts");
 const imports = [...lib.matchAll(/^import\s.*?from\s+"([^"]+)"/gm)].map((x) => x[1]);
-eq(imports.sort(), ["../../db/wy-legislature-votes.json", "./state-votes-read.js", "./state-votes-read.js"].sort(), "the read imports only its data file and the state-votes shape helpers");
+// db/vr-wyoming-bills.json: the reviewed bill mapping for the separate State
+// record (Wyoming pilot), pinned in scripts/test-wy-state-record.mjs.
+eq(imports.sort(), ["../../db/vr-wyoming-bills.json", "../../db/wy-legislature-votes.json", "./state-votes-read.js", "./state-votes-read.js"].sort(), "the read imports only its data files and the state-votes shape helpers");
 ok(!/\b(db|getStore|insert|update)\s*\(/.test(lib.replace(/\/\/.*$/gm, "")), "the read writes nothing and opens no database or Blobs store");
 const allowed = new Set([
   "netlify/lib/wy-legislature-votes.ts", "netlify/functions/voting-record.mts",
   "scripts/wy-legislature-votes-ingest.mjs", "scripts/test-wy-legislature-votes.mjs", "db/wy-legislature-votes.json",
+  // State record (Wyoming pilot): the reviewed mapping names the feed it is applied to, and its test.
+  "db/vr-wyoming-bills.json", "scripts/test-wy-state-record.mjs",
+  // The profile draws the separate State record from ?view=state-votes (this module's output).
+  "voting-record.js",
   // Topic tagging (display only): reads the bill and long titles to file each bill under a topic.
   "scripts/gen-state-bill-topics.mjs", "scripts/test-state-vote-topics.mjs",
   // Focus-list test: uses the file only to skip people who already have Wyoming floor votes.

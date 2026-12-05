@@ -1,0 +1,710 @@
+{
+  "_comment": "WYOMING LEGISLATURE: the curator's bill selection for the 2025 general and 2026 budget sessions, and the issue mapping for each. Read by netlify/lib/wy-legislature-votes.ts (wyStateRecordFrom) to build the separate 'State record (Wyoming Legislature)' on a Wyoming legislator's profile. It is never read by the federal Word vs Action headline, the Evidence Locker, ground truth, publish or promotion. Every bill below was picked by hand from the Legislature's own record: its official long title (the 'AN ACT relating to ...' text) and its bill digest on wyoleg.gov. Each mapping names the provision it reads. A topic tag alone (db/state-bill-topics.json) never decides a direction. Bills are here because they had a recorded, contested floor vote AND their provisions point one way on an issue key the app already has. Bills whose provisions run both ways, or that no key covers squarely, are listed in _refused with the reason, the way db/vr-utah-bills.json does.",
+  "session": "2025 General Session and 2026 Budget Session",
+  "jurisdiction": "WY",
+  "sourceHome": "https://wyoleg.gov/",
+  "basis": "Official long title (billTitle) from the Wyoming Legislative Service Office feed, checked against the bill digest PDF on wyoleg.gov (digestUrl). Outcome lines come from the digest.",
+  "_weights": "0-100, same scale as db/vr-utah-bills.json. Weight is how squarely the bill is ABOUT the issue. It is not a score. Like every curated mapping, the scorer counts each mapping as one unit (stance-helpers.js EVERY CURATED MAPPING IS EQUAL); weight is kept for review.",
+  "_admission": "Applied in code (wyStateRecordFrom), not here: (1) recorded floor roll calls only, from db/wy-legislature-votes.json — no voice votes or unanimous consent, which leave no per-member record; (2) ONE counting vote per bill per chamber: that chamber's last '3rd Reading' roll call (amendments, Committee of the Whole, concurrence and veto overrides stay on the record as history and do not count); (3) a chamber's vote is skipped when the losing side is under 10% of yes+no (Utah's near-unanimity rule); (4) only a member's own Yes or No counts — Excused, Absent and Conflict carry no share; (5) names come only from the official file's one-member-one-profile match; unmatched names are never guessed.",
+  "bills": [
+    {
+      "bill": "2025/HB0042",
+      "year": 2025,
+      "title": "Regulation of surgical abortions",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0042",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0042.pdf",
+      "outcome": "Signed into law (Chapter 46).",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "weight": 85,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill requires surgical abortion facilities to be licensed, adds criminal penalties for violations and sets civil liability for damages from abortions. Each provision adds a legal limit on providing abortions, so a yes is a vote for more abortion restrictions."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HB0064",
+      "year": 2025,
+      "title": "Chemical abortions-ultrasound requirement",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0064",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0064.pdf",
+      "outcome": "Became law after the Legislature overrode the governor's veto (Chapter 126).",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "weight": 85,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill requires an ultrasound before a chemical (pill) abortion, with verification rules and penalties. It adds a step and a penalty before an abortion can happen, so a yes is a vote for more abortion restrictions."
+        }
+      ]
+    },
+    {
+      "bill": "2026/HB0126",
+      "year": 2026,
+      "title": "Human heartbeat act",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2026/HB0126",
+      "digestUrl": "https://wyoleg.gov/2026/Digest/HB0126.pdf",
+      "outcome": "Signed into law (Chapter 81).",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "weight": 95,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The Human Heartbeat Act prohibits procedures that end a pregnancy once a heartbeat is detectable, with listed exceptions and penalties. Banning most abortions after that point is the bill's whole subject, so a yes is a vote for abortion restrictions."
+        }
+      ]
+    },
+    {
+      "bill": "2026/HB0117",
+      "year": 2026,
+      "title": "Stop harm-empower women with informed notices",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2026/HB0117",
+      "digestUrl": "https://wyoleg.gov/2026/Digest/HB0117.pdf",
+      "outcome": "Passed the House; the Senate did not take it up.",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "weight": 75,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill requires informed-consent notices before an abortion, allows civil actions and sets remedies. It adds a required step and a way to sue before an abortion, so a yes is a vote for more abortion restrictions."
+        }
+      ]
+    },
+    {
+      "bill": "2026/HB0003",
+      "year": 2026,
+      "title": "Wyoming pregnancy centers-autonomy and rights",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2026/HB0003",
+      "digestUrl": "https://wyoleg.gov/2026/Digest/HB0003.pdf",
+      "outcome": "Signed into law (Chapter 62).",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "weight": 60,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill bars the state and local governments from adopting laws, rules or policies that target pregnancy centers for oversight because the centers oppose abortion. It protects groups that counsel against abortion, so a yes is a vote on the pro-life side. Weighted lower because it does not itself limit abortion."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HB0172",
+      "year": 2025,
+      "title": "Repeal gun free zones and preemption amendments",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0172",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0172.pdf",
+      "outcome": "Became law without the governor's signature (Chapter 61).",
+      "issues": [
+        {
+          "issueKey": "gun_rights",
+          "weight": 90,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill repeals Wyoming's gun-free zones, allows concealed carry in places that banned it, makes it an offense to bar entry to someone lawfully carrying, and says only the Legislature may regulate firearms. Every provision widens where people may carry, so a yes is a vote to expand gun rights."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HB0133",
+      "year": 2025,
+      "title": "Sanctuary cities, counties and state-prohibition",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0133",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0133.pdf",
+      "outcome": "Signed into law (Chapter 155).",
+      "issues": [
+        {
+          "issueKey": "border_security",
+          "weight": 85,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill bans immigration sanctuary policies by cities, towns, counties and the state, bans sanctuary designations and creates a new felony. Requiring local cooperation on immigration enforcement is its subject, so a yes is a vote for stronger enforcement."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HB0116",
+      "year": 2025,
+      "title": "Driver's licenses-unauthorized alien restrictions",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0116",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0116.pdf",
+      "outcome": "Became law without the governor's signature (Chapter 83).",
+      "issues": [
+        {
+          "issueKey": "border_security",
+          "weight": 70,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill makes driver's licenses and driving cards issued by other states to people in the country without legal status invalid in Wyoming, with a penalty. It narrows what people without legal status may do, so a yes is a vote for stricter immigration enforcement."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HB0206",
+      "year": 2025,
+      "title": "Elections-acceptable identification revisions-2",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0206",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0206.pdf",
+      "outcome": "Passed the House; the Senate did not take it up.",
+      "issues": [
+        {
+          "issueKey": "voter_id",
+          "weight": 85,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill requires voter ID to include a photo and removes Medicaid and Medicare cards from the accepted list. A stricter photo ID rule is the whole bill, so a yes is a vote for tighter voter ID."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HB0160",
+      "year": 2025,
+      "title": "Voter identification-revisions",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0160",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0160.pdf",
+      "outcome": "Passed the House; died in a Senate committee.",
+      "issues": [
+        {
+          "issueKey": "voter_id",
+          "weight": 75,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill removes school ID cards from the IDs accepted to vote in person. Fewer accepted IDs is a stricter voter ID rule, so a yes is a vote for tighter voter ID."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HB0157",
+      "year": 2025,
+      "title": "Proof of voter citizenship",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0157",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0157.pdf",
+      "outcome": "Passed the House; the Senate did not take it up.",
+      "issues": [
+        {
+          "issueKey": "election_security",
+          "weight": 85,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill requires proof of U.S. citizenship to register to vote and defines what counts as proof. Checking eligibility before registration is what this key names, so a yes is a vote for that safeguard."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HB0131",
+      "year": 2025,
+      "title": "Ballot drop boxes-prohibition",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0131",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0131.pdf",
+      "outcome": "Passed the House; the Senate did not take it up.",
+      "issues": [
+        {
+          "issueKey": "election_security",
+          "weight": 70,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill bans ballot drop boxes, as specified. Supporters call drop boxes a chain-of-custody risk, so a yes is a vote for tighter rules on how ballots are delivered."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HB0238",
+      "year": 2025,
+      "title": "Ballot harvesting prohibition",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0238",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0238.pdf",
+      "outcome": "Passed the House; the Senate did not take it up.",
+      "issues": [
+        {
+          "issueKey": "election_security",
+          "weight": 75,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill bars a person from delivering other voters' ballots to the county clerk, with exceptions and a penalty, and says such ballots are not counted as specified. Limiting who may handle ballots is its subject, so a yes is a vote for tighter ballot-handling rules."
+        }
+      ]
+    },
+    {
+      "bill": "2025/SF0103",
+      "year": 2025,
+      "title": "Terminating and defunding diversity, equity and inclusion",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/SF0103",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/SF0103.pdf",
+      "outcome": "Passed both chambers; vetoed by the governor.",
+      "issues": [
+        {
+          "issueKey": "end_dei",
+          "weight": 90,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill generally prohibits diversity, equity and inclusion efforts and mandates by state agencies and public colleges, and ties spending of appropriated funds to that. Ending DEI programs is the bill's subject, so a yes is a vote to end them."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HB0147",
+      "year": 2025,
+      "title": "Prohibition of institutional discrimination",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0147",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0147.pdf",
+      "outcome": "Signed into law (Chapter 110).",
+      "issues": [
+        {
+          "issueKey": "end_dei",
+          "weight": 90,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill prohibits government entities from running any diversity, equity or inclusion program, activity or policy and bans required attendance at certain trainings. Ending DEI programs is the bill's subject, so a yes is a vote to end them."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HB0032",
+      "year": 2025,
+      "title": "What is a Woman Act",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0032",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0032.pdf",
+      "outcome": "Became law without the governor's signature (Chapter 146).",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "weight": 75,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "The bill defines biological sex for state law, lets the law separate accommodations for males and females and requires records to list sex at birth. It removes gender identity as a basis in state law, so a yes is a vote against expanding transgender recognition. Same reading PolitiDex uses for Utah's H.B. 257 (2024)."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HB0072",
+      "year": 2025,
+      "title": "Protecting privacy in public spaces act",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0072",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0072.pdf",
+      "outcome": "Signed into law (Chapter 94).",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "weight": 80,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "The bill sets rules for using sex-designated restrooms, showers, sleeping quarters and locker rooms in public facilities, with complaints and lawsuits. Limiting transgender people's access to these spaces is the operative subject, so a yes is a vote to restrict it. Same reading PolitiDex uses for Utah's H.B. 257 (2024)."
+        }
+      ]
+    },
+    {
+      "bill": "2025/SF0062",
+      "year": 2025,
+      "title": "Sex-designated facilities and public schools",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/SF0062",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/SF0062.pdf",
+      "outcome": "Signed into law (Chapter 101).",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "weight": 80,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "The bill requires public school students to use restrooms, changing rooms and sleeping quarters that match their sex at birth, with reasonable accommodations. Limiting transgender students' access to these spaces is the operative subject, so a yes is a vote to restrict it."
+        }
+      ]
+    },
+    {
+      "bill": "2025/SF0044",
+      "year": 2025,
+      "title": "Fairness in sports-intercollegiate athletics",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/SF0044",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/SF0044.pdf",
+      "outcome": "Signed into law (Chapter 144).",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "weight": 75,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "The bill requires University of Wyoming and community college athletes to compete based on biological sex. It bars transgender athletes from teams that match their gender identity, so a yes is a vote to restrict that participation."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HB0199",
+      "year": 2025,
+      "title": "Steamboat Legacy Scholarship Act",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0199",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0199.pdf",
+      "outcome": "Signed into law (Chapter 107).",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "weight": 90,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill renames and rewrites the education savings account program as the Steamboat Legacy Scholarship, raises the maximum award and changes who is eligible. Public money that families can spend on private schooling is what this key names, and the bill grows it, so a yes is a vote for school choice."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HB0094",
+      "year": 2025,
+      "title": "Charter school authorizations-amendments",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0094",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0094.pdf",
+      "outcome": "Became law after the Legislature overrode the governor's veto (Chapter 127).",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "weight": 80,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill removes the cap on how many charter schools the state charter authorizing board may approve. More room for charter schools is more school choice, so a yes is a vote for it."
+        }
+      ]
+    },
+    {
+      "bill": "2025/SF0069",
+      "year": 2025,
+      "title": "Homeowner property tax exemption",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/SF0069",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/SF0069.pdf",
+      "outcome": "Signed into law (Chapter 106).",
+      "issues": [
+        {
+          "issueKey": "prop_tax",
+          "weight": 90,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill creates a homeowner property tax exemption. Lowering homeowners' property tax is the bill's subject, so a yes is a vote for property tax relief."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HB0169",
+      "year": 2025,
+      "title": "Homeowner tax exemption-2025 and 2026",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0169",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0169.pdf",
+      "outcome": "Passed the House; died in a Senate committee.",
+      "issues": [
+        {
+          "issueKey": "prop_tax",
+          "weight": 85,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill creates a homeowner property tax exemption for 2025 and 2026, with a sunset date and appropriations. Lowering homeowners' property tax is the bill's subject, so a yes is a vote for property tax relief."
+        }
+      ]
+    },
+    {
+      "bill": "2025/SF0048",
+      "year": 2025,
+      "title": "Business property exemption",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/SF0048",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/SF0048.pdf",
+      "outcome": "Signed into law (Chapter 28).",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "weight": 70,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill creates a business property tax exemption, as specified. It lowers a tax businesses pay, so a yes is a vote to cut business taxes."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HB0224",
+      "year": 2025,
+      "title": "Prohibiting foreign adversary property ownership",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0224",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0224.pdf",
+      "outcome": "Passed the House; the Senate did not take it up.",
+      "issues": [
+        {
+          "issueKey": "foreign_farmland_ownership",
+          "weight": 85,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill restricts ownership of land and other interests in Wyoming by foreign adversaries, with enforcement and a civil penalty. Limiting adversary-linked land ownership is what this key names, so a yes is a vote for those limits."
+        }
+      ]
+    },
+    {
+      "bill": "2025/SF0181",
+      "year": 2025,
+      "title": "Eminent domain-energy collection systems-2",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/SF0181",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/SF0181.pdf",
+      "outcome": "Signed into law (Chapter 72).",
+      "issues": [
+        {
+          "issueKey": "property_rights",
+          "weight": 80,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill limits the use of eminent domain (taking private land) for energy collector systems, sets compensation standards and requires notice. Narrowing when land can be taken from owners is a property-rights protection, so a yes is a vote for it."
+        }
+      ]
+    },
+    {
+      "bill": "2026/HB0076",
+      "year": 2026,
+      "title": "Exception for annexation with landowner objections-repeal",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2026/HB0076",
+      "digestUrl": "https://wyoleg.gov/2026/Digest/HB0076.pdf",
+      "outcome": "Passed the House; died in a Senate committee.",
+      "issues": [
+        {
+          "issueKey": "property_rights",
+          "weight": 70,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill repeals a provision that stops landowners from objecting to an annexation when part of the area borders the city or town. It gives landowners back a way to object to having their land annexed, so a yes is a vote for landowners' say over their property."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HB0202",
+      "year": 2025,
+      "title": "Fast Track Permits Act",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0202",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0202.pdf",
+      "outcome": "Passed the House; died in a Senate committee.",
+      "issues": [
+        {
+          "issueKey": "permitting_reform",
+          "weight": 85,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The Fast Track Permits Act requires local governments to meet deadlines when reviewing land use requests that fit the property's zoning, with notice rules and penalties. Faster permit reviews is what this key names, so a yes is a vote for it."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HB0200",
+      "year": 2025,
+      "title": "Parent rights-amendments",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0200",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0200.pdf",
+      "outcome": "Passed the House; died in a Senate committee.",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "weight": 80,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill sets procedures for schools to notify parents about information on their children, requires parent permission before DEI instruction and bars schools from requiring staff and students to use pronouns that do not match a student's biological sex. Each provision adds parental notice or consent in schools, so a yes is a vote for parental rights in schools."
+        }
+      ]
+    },
+    {
+      "bill": "2026/HB0010",
+      "year": 2026,
+      "title": "Sexually explicit materials in libraries-requirements",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2026/HB0010",
+      "digestUrl": "https://wyoleg.gov/2026/Digest/HB0010.pdf",
+      "outcome": "Passed the House; the Senate did not take it up.",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "weight": 60,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill sets requirements for county and school libraries on minors' access to sexually explicit materials, with a cause of action and penalties. It gives parents and the law more control over what minors can check out, so a yes is a vote on the parental-rights side. Weighted lower because it also covers public libraries, not only schools."
+        }
+      ]
+    },
+    {
+      "bill": "2026/HB0178",
+      "year": 2026,
+      "title": "Public unions-transparency and dues withdrawal limitations",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2026/HB0178",
+      "digestUrl": "https://wyoleg.gov/2026/Digest/HB0178.pdf",
+      "outcome": "Passed both chambers; vetoed by the governor. A veto override vote is on file and is not counted (one counting vote per bill per chamber).",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "weight": 80,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "The bill bars public employers from automatically deducting union dues and assessments from paychecks, with penalties. It makes it harder for public-sector unions to collect dues, so a yes is a vote against union bargaining power."
+        }
+      ]
+    },
+    {
+      "bill": "2025/SF0107",
+      "year": 2025,
+      "title": "Noncompete agreements prohibited",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/SF0107",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/SF0107.pdf",
+      "outcome": "Signed into law (Chapter 170).",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "weight": 65,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill makes contract clauses that bar workers from going to a competitor (non-competes) void, with exceptions and special rules for doctors. It lets workers change jobs more freely, so a yes is a vote for that worker protection."
+        }
+      ]
+    },
+    {
+      "bill": "2025/HB0096",
+      "year": 2025,
+      "title": "Prohibiting mask, vaccine and testing discrimination",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0096",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/HB0096.pdf",
+      "outcome": "Passed the House; died in a Senate committee.",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "weight": 85,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill bans discrimination based on a person's vaccination, mask or medical testing status, and lets people sue. Personal choice over vaccines and mandates is what this key names, so a yes is a vote for it."
+        }
+      ]
+    },
+    {
+      "bill": "2025/SF0160",
+      "year": 2025,
+      "title": "Treatment courts-amendments-2",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/SF0160",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/SF0160.pdf",
+      "outcome": "Signed into law (Chapter 160).",
+      "issues": [
+        {
+          "issueKey": "health_mental",
+          "weight": 70,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill expands court-supervised treatment programs to include mental health treatment and lets them accept people from anywhere in the state. It widens access to mental health and addiction treatment through the courts, so a yes is a vote for that."
+        }
+      ]
+    },
+    {
+      "bill": "2025/SF0030",
+      "year": 2025,
+      "title": "Wyoming's investment in veteran's mental health",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/SF0030",
+      "digestUrl": "https://wyoleg.gov/2025/Digest/SF0030.pdf",
+      "outcome": "Passed the Senate; died in a House committee.",
+      "issues": [
+        {
+          "issueKey": "health_mental",
+          "weight": 75,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The bill creates a loan repayment program for veterans who provide mental health services to other veterans in Wyoming, with an appropriation. It pays to add mental health providers, so a yes is a vote for mental health services."
+        }
+      ]
+    }
+  ],
+  "_refused": [
+    {
+      "bill": "2025/SF0196",
+      "title": "Second Amendment Protection Act amendments",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/SF0196",
+      "why": "Second Amendment Protection Act amendments. It strengthens penalties for enforcing certain federal gun rules AND creates new exceptions to the same Act. The official title alone does not say which way the bill moves gun rights on balance, so it is not scored."
+    },
+    {
+      "bill": "2026/HB0130",
+      "title": "Second amendment protection act amendments",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2026/HB0130",
+      "why": "Second Amendment Protection Act amendments. Same mix as 2025 SF 196: new exceptions and new penalties in one bill. No single direction from the official text summary."
+    },
+    {
+      "bill": "2026/SF0101",
+      "title": "Second amendment protection act amendments-3",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2026/SF0101",
+      "why": "Second Amendment Protection Act amendments-3. Same mix: exceptions to the Act plus civil and criminal penalties. No single direction from the official text summary."
+    },
+    {
+      "bill": "2025/SF0077",
+      "title": "Compelled speech is not free speech",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/SF0077",
+      "why": "Compelled speech is not free speech. It bars governments from requiring preferred pronouns. Read as free speech it is a yes for speech; read as LGBTQ+ protections it is a no. The direction depends on which framing you pick, so it is not scored."
+    },
+    {
+      "bill": "2025/HB0264",
+      "title": "Central bank digital currencies-prohibitions",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0264",
+      "why": "Central bank digital currencies-prohibitions. The crypto_cbdc key names a subject (crypto rules and a digital dollar), not a side, so a yes has no direction to score."
+    },
+    {
+      "bill": "2026/SF0021",
+      "title": "Wyoming stable token-amendments",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2026/SF0021",
+      "why": "Wyoming stable token-amendments. Same problem: the crypto_cbdc key names a subject, not a side."
+    },
+    {
+      "bill": "2025/HB0164",
+      "title": "Medical prescriptions-off-label purposes",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0164",
+      "why": "Medical prescriptions-off-label purposes. The medical_freedom key is about vaccines and government mandates; off-label prescribing is not squarely that, and no other key fits."
+    },
+    {
+      "bill": "2025/HB0222",
+      "title": "Medical Ethics Defense Act-2",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0222",
+      "why": "Medical Ethics Defense Act-2. It widens providers' and payers' right to refuse care on conscience grounds. That is more freedom for providers and less access for some patients, two directions in one bill."
+    },
+    {
+      "bill": "2025/HB0273",
+      "title": "Wyoming pregnancy centers-autonomy and rights",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0273",
+      "why": "Wyoming pregnancy centers-autonomy and rights (2025). An earlier version of 2026 HB 3 with the same operative ban on targeting pregnancy centers. Only the 2026 bill is counted so one position is not counted twice."
+    },
+    {
+      "bill": "2025/HB0232",
+      "title": "Elections-hand counting for recounts",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0232",
+      "why": "Elections-hand counting for recounts. Some see hand counts as a safeguard and others as less accurate than machines. The election_security direction is disputed, so it is not scored."
+    },
+    {
+      "bill": "2026/HB0052",
+      "title": "Elections-hand counting for recounts",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2026/HB0052",
+      "why": "Elections-hand counting for recounts (2026). Same reason as 2025 HB 232."
+    },
+    {
+      "bill": "2025/SF0058",
+      "title": "Elimination of sales tax on firearms",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/SF0058",
+      "why": "Elimination of sales tax on firearms. A tax break on guns and ammunition is tax policy, not a change to the right to own or carry, and no key covers it squarely."
+    },
+    {
+      "bill": "2025/HB0118",
+      "title": "Limitations on net land gains for the federal government",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0118",
+      "why": "Limitations on net land gains for the federal government. It blocks land deals that grow federal holdings. For the keep-public-lands key that reads both ways (it keeps state land from becoming federal, and limits federal public land), so it is not scored."
+    },
+    {
+      "bill": "2025/HB0289",
+      "title": "Certificate of need repeal-3",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0289",
+      "why": "Certificate of need repeal-3. A state health-facility rule. The only deregulation key (gov_regulation) is about federal red tape, so there is no key that fits."
+    },
+    {
+      "bill": "2025/HB0001",
+      "title": "General government appropriations-2",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2025/HB0001",
+      "why": "General government appropriations (2025 supplemental budget). An omnibus budget touches many topics in both directions. No single direction."
+    },
+    {
+      "bill": "2026/HB0001",
+      "title": "General government appropriations-2",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2026/HB0001",
+      "why": "General government appropriations (2026 House budget). Omnibus; no single direction."
+    },
+    {
+      "bill": "2026/SF0001",
+      "title": "General government appropriations",
+      "sourceUrl": "https://wyoleg.gov/Legislation/2026/SF0001",
+      "why": "General government appropriations (2026 Senate budget). Omnibus; no single direction."
+    }
+  ]
+}
