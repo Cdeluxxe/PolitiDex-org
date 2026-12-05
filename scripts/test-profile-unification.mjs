@@ -1274,7 +1274,10 @@ section("15 · one verdict engine, and a narrow Mixed");
   must(ladder.length > 60, "could not isolate the netVerdict ladder");
   ok(/_pdxMixedGate\(/.test(ladder),
     "the per-issue verdict ladder no longer routes through the shared Mixed gate");
-  ok(/counts\.consistent \+ counts\.contradicts/.test(ladder),
+  // DELIBERATE CHANGE (one weighted point per bill per issue): the headcount handed to the gate is now
+  // `judgedBills` (bills with a directional point), not `counts.consistent + counts.contradicts` (votes). It is
+  // still a COUNT of judged items — the property this assertion exists to protect.
+  ok(/judgedBills/.test(ladder),
     "the per-issue verdict ladder weighs the two directions without counting them, so one both-ways\n" +
     "    record can mint Mixed again");
   ok(!/counts\.mixed\s*>\s*0\s*\?\s*'mixed'/.test(ladder),

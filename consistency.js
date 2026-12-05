@@ -3245,6 +3245,8 @@
       // them rather than wearing the finding's type size.
       '.pdxst-lead-open .pdxst-lead-v{font-weight:700;font-size:0.74rem;}' +
       '.pdxst-lead-n{font-size:0.68rem;font-weight:700;color:#9fb4d4;}' +
+      '.pdxst-strength{font-size:0.66rem;font-weight:700;letter-spacing:0.02em;color:#9fb4d4;white-space:nowrap;}' +
+      '.pdxst-lead .pdxst-strength{font-size:0.62rem;font-weight:700;color:#8fa6c6;}' +
       '.pdxst-lead .pdxst-lbl-go{margin-left:auto;color:#7f97b8;font-weight:800;}' +
       '.pdxst-r-demoted{opacity:0.82;margin-top:0.14rem;}' +
       '.pdxst-r-demoted .pdxst-pct,.pdxst-r-demoted .pdxst-pct-na{font-size:0.8rem;}' +
@@ -5977,10 +5979,16 @@
         ? { c: pub.supporting || 0, x: pub.contradicting || 0 }
         : _rowDirection(ov);
       if ((dir.c + dir.x) < 2) {
-        if (dir.c > dir.x) { tok = 'consistent'; }
-        else if (dir.x > dir.c) { tok = 'contradicts'; }
-        else { tok = 'limited'; score = null; }
-        v = VERDICTS[tok];
+        // A single judged bill in the Mixed band is an early signal, not a hidden
+        // "not enough record" and not an upgrade to Backed up / Contradicted. The
+        // 95/65 bands stay in charge (Colt: 1 vote is a signal, just not a big tell).
+        // Public-record 1-item Mixed still collapses — that lane is unchanged.
+        if (basis === 'public_record' || (dir.c + dir.x) <= 0) {
+          if (dir.c > dir.x) { tok = 'consistent'; }
+          else if (dir.x > dir.c) { tok = 'contradicts'; }
+          else { tok = 'limited'; score = null; }
+          v = VERDICTS[tok];
+        }
       }
     }
 
@@ -6040,7 +6048,9 @@
       // ── VERDICT ── one per issue, and `basis` names which record produced it, so a
       // surface can say "tested by the formal record" or "tested by the public record"
       // instead of leaving a reader to guess which engine spoke.
-      verdict: { token: tok, label: v.label, cls: v.cls, ico: v.ico, color: v.color, score: score, basis: basis },
+      verdict: { token: tok, label: v.label, cls: v.cls, ico: v.ico, color: v.color, score: score, basis: basis,
+        strengthTag: (ov.record && ov.record.strengthTag) || '',
+        judgedBills: (ov.record && ov.record.judgedBills) || 0 },
       // ── the public record, as an input ──
       public: pub,
       // Counter-evidence the deciding lane set aside, or null. Never folded into the
@@ -7326,7 +7336,7 @@
                 items: 0, judged: 0, docs: 0, single: false, noun: noun, onRecord: false,
                 tier: 'none', weight: 'flat', tone: 'muted', color: '',
                 directional: false, early: false, partial: false, display: false,
-                earlyNote: '', pct: null, scored: false, metric: '', token: '',
+                earlyNote: '', strengthTag: '', pct: null, scored: false, metric: '', token: '',
                 // The plain-language read, from the shared vocabulary. Null until a
                 // tier is resolved — a slot with nothing on file indicates nothing,
                 // and 'No clear pattern yet' printed over an empty file would be a
@@ -7353,6 +7363,7 @@
       out.counts = t.counts || ''; out.directional = !!t.directional;
       out.display = !!t.display; out.partial = !!t.partial;
       out.early = !!t.early; out.note = _stRecNote(r, t);
+        out.strengthTag = t.strengthTag || '';
       out.says = t.says || null;
       // THE ARRIVAL, UNDER ITS OWN NAME. Carried across so a surface that wants to
       // place the package line itself — a caption, a footnote, a tooltip — does not
@@ -7884,7 +7895,8 @@
     if (r && r.tested && typeof v.score === 'number') {
       return { state: 'tested', pct: v.score, metric: metric, label: word, ico: v.ico,
                color: v.color, cls: v.cls, why: '', bucket: bucket,
-               shape: 'tested', held: _stHeld(r), invite: null };
+               shape: 'tested', held: _stHeld(r), invite: null,
+               strengthTag: v.strengthTag || '', judgedBills: v.judgedBills || 0 };
     }
     if (tok === 'limited') {
       // WHY it is thin, not just that it is — and WHOSE side of the ledger the gap
@@ -8132,6 +8144,15 @@
       characterising: !!(says && says.characterising)
     };
   }
+  // "Early signal" / "Light record" — a small tag on a reading that rests on
+  // 1–3 bills. 4+ bills carry no tag. Display only; no score reads this.
+  function _stStrengthHtml(tag, judged) {
+    if (!tag) return '';
+    var n = (typeof judged === 'number' && judged >= 1)
+      ? (' · ' + judged + ' ' + (judged === 1 ? 'bill' : 'bills')) : '';
+    return '<span class="pdxst-rsep" aria-hidden="true">·</span>' +
+      '<span class="pdxst-strength">' + esc(tag) + esc(n) + '</span>';
+  }
   function _stLeadHtml(r, res, slot) {
     slot = slot || _stLeadSlot(r, res);
     if (!slot) return '';
@@ -8151,12 +8172,14 @@
     // pairing is. Depth stays on the surfaces that already own it and the door
     // still opens the enumeration; this line stays the direction and its split.
     var shown = _countLabel(r && r.pid, r && r.key, d.counts);
-    var say = frame + ': ' + slot.word + (shown ? ' — ' + shown : '') + '. ' +
+    var say = frame + ': ' + slot.word + (shown ? ' — ' + shown : '') +
+      ((d && d.strengthTag) ? ' (' + d.strengthTag + ')' : '') + '. ' +
       (d.note || '');
     var body =
       '<span class="pdxst-lead-lb" aria-hidden="true">🏛 ' + esc(frame) + '</span>' +
       '<span class="pdxst-lead-v" style="color:' + tone.c + '">' + esc(slot.word) + '</span>' +
-      (shown ? '<span class="pdxst-lead-n">' + esc(shown) + '</span>' : '');
+      (shown ? '<span class="pdxst-lead-n">' + esc(shown) + '</span>' : '') +
+      _stStrengthHtml(d && d.strengthTag, slot.judged || (d && d.judged));
     // THE DOOR IS THE LINE. A signal a reader cannot check is a claim, so the whole
     // lead opens this issue's dossier on the Official Record enumeration — the same
     // (pid, issue) pair, the same origin hand-back, the same accessible name the
@@ -8326,6 +8349,7 @@
         // three dotted words on one line.
         '<span class="pdxst-vd" style="color:' + res.color + '">' + esc(res.ico) + ' ' +
           (res.label === 'Not scored yet' ? LT('notscored', res.label) : esc(res.label)) + '</span>' +
+        _stStrengthHtml(res.strengthTag, res.judgedBills) +
         inlineSplit +
         // THE ONE PERCENTAGE ON THIS SURFACE THAT IS NOT DIRECTION MATCH SAYS SO.
         // A public-record row prints a figure under its own metric name, and a name
@@ -17747,9 +17771,8 @@
       var k = _dosActKind(d), dir = _dosActDir(d);
       t.rows.push({ d: d, i: i, kind: k, dir: dir, vote: _dosActVote(d), why: _dosWhySentence(d) });
       t.acts++;
-      if (dir === 'advances') t.advances++;
-      else if (dir === 'opposes') t.opposes++;
-      else t.noSide++;
+      // Direction counts are filled after the loop, one point per bill, so they
+      // match the chip (_recordDirectionIndex). Inventory (`acts`) stays every row.
       if (k.group === 'change') t.amend++;
       var id = String(d.ident || '').trim(), lk = id.toLowerCase();
       if (id && !seen[lk]) { seen[lk] = 1; t.bills++; if (!t.ident) t.ident = id; }
@@ -17761,6 +17784,42 @@
       if (_dosIsExecRow(d)) { t.bill = false; t.exec++; }
     }
     t.same = t.bills === 1 && t.acts > 1;
+    // ONE WEIGHTED POINT PER BILL, same fold as the scorer and the direction chip.
+    // Floor votes on one bill (congress + parent measure) become one advance/oppose.
+    // Executive acts and records with no measure stay one-per-row. #1413 already
+    // folds the table display; this makes the drawer counts agree with the chip.
+    if (typeof window._pdxBillPointAdvances === 'function' &&
+        typeof window._pdxBillFoldKey === 'function') {
+      var groups = Object.create(null), order = [];
+      for (var ri = 0; ri < t.rows.length; ri++) {
+        var row = t.rows[ri], item = row.d && row.d.item;
+        var gk = (item && window._pdxBillFoldKey(item)) || ('s|' + ri);
+        if (!groups[gk]) { groups[gk] = []; order.push(gk); }
+        groups[gk].push(row);
+      }
+      t.advances = 0; t.opposes = 0; t.noSide = 0;
+      for (var gi = 0; gi < order.length; gi++) {
+        var bunch = groups[order[gi]], shareRows = [];
+        for (var bi = 0; bi < bunch.length; bi++) {
+          var bd = bunch[bi].dir;
+          shareRows.push({ item: bunch[bi].d && bunch[bi].d.item,
+                           eff: bd === 'advances' ? true : bd === 'opposes' ? false : null });
+        }
+        var side = window._pdxBillPointAdvances(shareRows);
+        if (side === true) t.advances++;
+        else if (side === false) t.opposes++;
+        else t.noSide++;
+      }
+      t.points = order.length; // folded bills (and standalone acts), not raw roll calls
+    } else {
+      for (var fi = 0; fi < t.rows.length; fi++) {
+        var fd = t.rows[fi].dir;
+        if (fd === 'advances') t.advances++;
+        else if (fd === 'opposes') t.opposes++;
+        else t.noSide++;
+      }
+      t.points = t.acts;
+    }
     return t;
   }
 
