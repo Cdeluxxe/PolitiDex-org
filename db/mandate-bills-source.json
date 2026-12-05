@@ -1030,6 +1030,30 @@
     }
    ],
    "none": "No bill found that covers all three: the President, the Vice President and Supreme Court justices. These bills cover the President and Vice President."
+  },
+  "agenda-sunlight": {
+   "title": "Require Public Ledgers for Systems You Can't Opt Out Of",
+   "bills": [
+    {
+     "cit": "S. 872",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Adds spending under other transaction agreements to the federal spending site, USAspending.gov. It covers federal spending only, not utilities or banks."
+    },
+    {
+     "cit": "H.R. 7974",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would cut the time to post a federal award on USAspending.gov from 30 days to 3 days. It covers federal awards only."
+    },
+    {
+     "cit": "H.R. 8947",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would set up a public, searchable database of approved electric and gas rate changes. It shows the rate change, not the utility's full costs, profits or contracts."
+    }
+   ],
+   "none": "No bill found that requires full public ledgers (money in, money out, contracts and owners) from utilities, public contractors and banks together. These bills cover parts of it."
   }
  }
 }
