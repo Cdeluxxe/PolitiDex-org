@@ -90,7 +90,7 @@ const SCORE = /\d\s?%|\bscore\b|\bgrade\b|\bverdict\b|\bdirection\b|Direction Ma
   const block = (/<section class="pdx-bill-topics" data-pdx-bill-topics>[\s\S]*?<\/section>/.exec(body) || [""])[0];
   ok(!!block, "H.J.Res. 131 prints the All bills that touch this topic list");
   ok(!/<details>/.test(block), "a four-issue bill's list is not folded");
-  ok(/All bills that touch this topic/.test(block), "the list uses Colt's heading");
+  ok(/Other bills on each topic/.test(block) && !/All bills that touch this topic/.test(block), "the list no longer wears the backwards heading");
 
   const keys = (doc.m || []).map((x) => x.k);
   const rows = [...block.matchAll(/<li data-pdx-bill-topic="([A-Za-z0-9_]+)">[\s\S]*?<\/li>/g)];

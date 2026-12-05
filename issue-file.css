@@ -800,3 +800,24 @@
 .pdxif-dir.is-supports { color: #bbf7d0; border-color: rgba(74, 222, 128, 0.5); background: rgba(74, 222, 128, 0.18); }
 .pdxif-dir.is-opposes { color: #fecaca; border-color: rgba(248, 113, 113, 0.5); background: rgba(248, 113, 113, 0.18); }
 .pdxif-dir.is-mixed { color: #fde68a; border-color: rgba(245, 200, 66, 0.5); background: rgba(245, 200, 66, 0.16); }
+
+/* THE SHEET WEARS ONE COLOUR: THE TOPIC'S FAMILY. The bill list used to paint a
+   green Supports box and a red Opposes box under an orange family header, which
+   read as two different pages. With the family skin on the section (data-ic, from
+   PDXIssueColors.skin), the group boxes and bill cards take the family's rail and
+   wash and the group titles its readable ink. The direction itself stays in words
+   (the group title) and in each bill's small Supports / Opposes pill, which keeps
+   its green / red. A key with no family has no data-ic and keeps the colours above. */
+.pdxif-topics[data-ic] .pdxif-topics-group[data-pdx-topic-group] {
+  border-left-color: var(--pdx-ic); background: var(--pdx-ic-wash);
+}
+.pdxif-topics[data-ic] .pdxif-topics-group[data-pdx-topic-group] h3,
+.pdxif-topics[data-ic] .pdxif-topics-group[data-pdx-topic-group] h3 .pdxif-topics-n { color: var(--pdx-ic-ink); }
+.pdxif-topics[data-ic] .pdxif-topics-group .pdxif-topics-note { color: rgb(201, 216, 242); }
+.pdxif-topics[data-ic] .pdxif-bill,
+.pdxif-topics[data-ic] .pdxif-bill.is-supports,
+.pdxif-topics[data-ic] .pdxif-bill.is-opposes,
+.pdxif-topics[data-ic] .pdxif-bill.is-mixed {
+  border-color: var(--pdx-ic-soft); background: rgba(10, 15, 30, 0.45);
+}
+.pdxif-topics[data-ic] > h2 { color: var(--pdx-ic-ink); }

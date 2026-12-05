@@ -40,13 +40,13 @@ section("1 · Quick look and Open the issue page");
   const EDGE = R("netlify/edge-functions/share-preview.ts");
   const BD = R("bill-detail.js");
   has(EDGE, ">Quick look</a>", "the bill page row still has a Quick look door");
-  has(EDGE, ">Open the issue page</a>", "the bill page row still has an Open the issue page door");
+  no(EDGE, ">Open the issue page</a>", "the bill page row has one door only (Quick look)");
   has(EDGE, "data-pdx-open-drawer", "Quick look still opens the in-page drawer");
-  has(EDGE, "data-pdx-issue-page", "Open the issue page still carries the issue address");
+  no(EDGE, "data-pdx-issue-page", "the second door is gone from the bill page");
   no(EDGE, ">Open drawer<", "the confusing Open drawer label is gone from the bill page");
   no(EDGE, ">Issue page</a>", "the bare Issue page label is gone from the bill page");
   has(BD, ">Quick look</button>", "the bill panel uses the same Quick look label");
-  has(BD, ">Open the issue page</a>", "the bill panel uses the same Open the issue page label");
+  no(BD, ">Open the issue page</a>", "the bill panel has one door only (Quick look)");
   no(BD, ">Open drawer<", "the panel no longer says Open drawer");
   no(BD, ">Issue page</a>", "the panel no longer says Issue page");
 }
