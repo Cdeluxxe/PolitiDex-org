@@ -305,17 +305,21 @@
       }
     },
     {
-      "pid": "bennie_thompson",
-      "name": "Bennie Thompson",
-      "office": "U.S. Representative · Mississippi · MS-02",
+      "pid": "van_hollen",
+      "name": "Chris Van Hollen",
+      "office": "U.S. Senator · Maryland",
       "party": {
         "label": "D",
         "color": "#60a5fa"
       },
       "_coverage": {
-        "scorable": 13,
-        "word": 27,
-        "actionIssues": 2
+        "scorable": 6,
+        "word": 8,
+        "actionIssues": 0
+      },
+      "_attention": {
+        "rank": 25,
+        "views": 935375
       }
     },
     {
