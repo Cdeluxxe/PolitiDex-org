@@ -67,7 +67,7 @@
     consistent:  { solid: '#4ade80', ink: '#6ee7a0', fill: 'rgba(74,222,128,0.16)',  line: 'rgba(74,222,128,0.34)' },
     contradicts: { solid: '#f87171', ink: '#fca5a5', fill: 'rgba(248,113,113,0.18)', line: 'rgba(248,113,113,0.36)' }
   };
-  var PANEL = { x: PAD, w: W - PAD * 2, padT: 18, padB: 16 }, PANEL_GAP = 12, BILL_ROWS_MAX = 8;
+  var PANEL = { x: PAD, w: W - PAD * 2, padT: 18, padB: 16 }, PANEL_GAP = 12, BILL_ROWS_MAX = 8, LENS_ROWS_MAX = 9;
   function rgbOf(c) {
     var m = /^#([0-9a-f]{6})$/i.exec(String(c || ''));
     if (m) return parseInt(m[1].slice(0, 2), 16) + ',' + parseInt(m[1].slice(2, 4), 16) + ',' + parseInt(m[1].slice(4, 6), 16);
@@ -600,6 +600,31 @@
     }
     return { sponsor: sponsor, cosponsors: list, count: count, noneConfirmed: none, parties: parties, cite: cite };
   }
+  // ── Lenses: one big bill, several themed cards ───────────────────────────────────────────
+  // A big bill has too many topics for one card. The payload may carry
+  //   lenses: [{ id, label }]   and each row (and time-limited lane) a `lens` id,
+  // grouping the same sourced rows by what people are looking for. A card is drawn for one lens
+  // by passing `lens` (the id, or its 1-based number) in the payload; with no `lens` the overview
+  // card is drawn exactly as before. Nothing is added: a lens only filters the payload's rows.
+  function lensesOf(b) {
+    var raw = b && Array.isArray(b.lenses) ? b.lenses : [];
+    var rows = b && Array.isArray(b.rows) ? b.rows : [];
+    var out = [];
+    raw.forEach(function (l) {
+      if (!l || !clean(l.id) || !clean(l.label)) return;
+      var n = rows.filter(function (r) { return r && str(r.lens) === str(l.id) && clean(r.text); }).length;
+      if (n) out.push({ id: str(l.id), label: clean(l.label), rows: n });
+    });
+    if (out.length < 2) return [];
+    return out.map(function (l, i) { return { id: l.id, label: l.label, rows: l.rows, index: i + 1, total: out.length }; });
+  }
+  function pickLens(b) {
+    var all = lensesOf(b);
+    if (!all.length || b.lens == null || b.lens === '') return null;
+    var want = str(b.lens), hit = null;
+    all.forEach(function (l) { if (l.id === want || String(l.index) === want) hit = l; });
+    return hit;
+  }
   // A bill on its own, with no person: the bill-first share card. Everything printed comes
   // from the payload (the same official `whatItDoes` the stance carries, the bill's own
   // identity, and the roll calls it passed on); nothing is invented here.
@@ -607,7 +632,12 @@
   //     outcomes:[{ label, text, date, cite }], sources:[{ label, url }] }
   function fromBill(b) {
     b = b || {};
+    var lens = pickLens(b);
     var key = str(b.issueKey);
+    if (lens) {
+      var firstRow = (b.rows || []).filter(function (r) { return r && str(r.lens) === lens.id && str(r.key); })[0];
+      if (firstRow) key = str(firstRow.key);
+    }
     var topicLabel = clean(b.topic) || (key ? issueLabelOf(key) : '');
     var familyLabel = key ? issueLabelOf(key) : '';
     var ident = clean(b.number || b.ident);
@@ -635,12 +665,14 @@
     var rows = [];
     (Array.isArray(b.rows) ? b.rows : []).forEach(function (r) {
       if (!r || !clean(r.text)) return;
+      if (lens && str(r.lens) !== lens.id) return;
       rows.push({ key: str(r.key), label: clean(r.label) || (r.key ? issueLabelOf(str(r.key)) : ''), text: clean(r.text), number: clean(r.number), cite: clean(r.cite) });
     });
     // Time-limited parts, one bar each: { label, span, start, end } (no end = no end date).
     var lanes = [];
     (Array.isArray(b.lanes) ? b.lanes : []).forEach(function (q) {
       if (!q || !yearOf(q.start)) return;
+      if (lens && str(q.lens) !== lens.id) return;
       var hasEnd = q.end != null && q.end !== '';
       lanes.push({ label: clean(q.label), span: clean(q.span), text: '', start: yearOf(q.start), end: hasEnd ? yearOf(q.end) : null, open: !hasEnd });
     });
@@ -653,10 +685,11 @@
       issueKey: key, whatItDoes: wid, outcomes: outcomes,
       outcomesLabel: clean(b.outcomesLabel) || 'HOW IT PASSED',
       sponsors: sponsors, rows: rows, lanes: lanes, tags: [],
+      lens: lens ? { id: lens.id, label: lens.label, index: lens.index, total: lens.total, prefix: clean(b.acronym) || ident } : null,
       citation: cites.length ? cites[0] : 'Source on the PolitiDex bill page',
       citations: cites.length ? cites : ['Source on the PolitiDex bill page'],
       // The bill's own page, the address share-links.js (PDXShareLinks.bill) builds: /b/<congress>/<number>.
-      footUrl: SITE + '/b/' + (b.congress ? encodeURIComponent(str(b.congress)) + '/' : '') + encodeURIComponent(ident),
+      footUrl: SITE + '/b/' + (b.congress ? encodeURIComponent(str(b.congress)) + '/' : '') + encodeURIComponent(ident) + (lens ? '?lens=' + encodeURIComponent(lens.id) : ''),
       // What the footer prints: the same address, read as a person would say it (a space, not %20).
       // Only the space-separated form resolves (/b/119/hr1 is a 404), so the label is that form, decoded.
       footLabel: SITE + '/b/' + (b.congress ? str(b.congress) + '/' : '') + ident,
@@ -1096,29 +1129,46 @@
       // Bill-first, person-neutral, many topics at once: one panel per topic, each tinted in its
       // topic family's colour, then a compact timeline and how it passed. No stance, no score,
       // no one featured, no verdict colours.
-      var bRows = (rec.rows || []).slice(0, rec.rowCap || BILL_ROWS_MAX);
+      var bRows = (rec.rows || []).slice(0, rec.rowCap || (rec.lens ? LENS_ROWS_MAX : BILL_ROWS_MAX));
       var bMore = (rec.rows || []).length - bRows.length;
       y = cardY;
+      if (rec.lens) {
+        // The lens banner: which themed card this is ("BAAJA · Energy & data centers lens") and where
+        // it sits in the set ("Lens 2 of 3"), in the lens's own family colour.
+        var lc = familyColor(rec.issueKey), L = rec.lens;
+        y = panel(y, { rgb: rgbOf(lc.color), accent: lc.color, ink: lc.ink, padT: 12, padB: 12, gap: 14 }, function (yy) {
+          var mark = 'LENS ' + L.index + ' OF ' + L.total, mf = '700 24px ' + COND, mw = measure(mark, mf) + 2.2 * mark.length + 34;
+          ops.push({ op: 'pill', x: ix + iw - mw, y: yy, w: mw, h: 38, fill: NEUTRAL.bg, line: NEUTRAL.line, lw: 2 });
+          text(mark, ix + iw - mw + 17, yy + 27, mf, NEUTRAL.ink, 'left', 2.2);
+          var lab = (L.prefix + ' · ' + L.label).toUpperCase();
+          var ll = wrap(mls(1.6), lab, '700 30px ' + COND, iw - mw - 18, 2);
+          if (ll.clipped) overflow = true;
+          ll.lines.forEach(function (ln, k) { text(ln, ix, yy + 29 + k * 34, '700 30px ' + COND, lc.ink, 'left', 1.6); });
+          return yy + Math.max(38, ll.lines.length * 34 + 4);
+        });
+      }
       if (bRows.length) {
         ops.push({ op: 'icon', name: 'list', x: PAD + 2, y: y + 2, s: 30, color: '#9fb4d4' });
         text("WHAT'S IN IT", PAD + 44, y + 26, '700 26px ' + COND, '#b9cae3', 'left', 3);
-        text('main topics in the law', W - PAD, y + 26, '600 24px ' + COND, INK3, 'right', 0.6);
+        text(rec.lens ? 'topics in this lens' : 'main topics in the law', W - PAD, y + 26, '600 24px ' + COND, INK3, 'right', 0.6);
         y += 42;
         bRows.forEach(function (r) {
           var tc = familyColor(r.key), rgb = rgbOf(tc.color);
-          y = panel(y, { rgb: rgb, accent: tc.color, padT: 10, padB: 9, gap: 7 }, function (yy) {
+          // A lens card carries many rows, so its rows are a little tighter (same type, less air).
+          var lensRow = !!rec.lens, rLH = lensRow ? 28 : 30, rPill = lensRow ? 30 : 34, rF = lensRow ? '500 24px ' : '500 25px ';
+          y = panel(y, { rgb: rgb, accent: tc.color, padT: lensRow ? 7 : 10, padB: lensRow ? 6 : 9, gap: lensRow ? 5 : 7 }, function (yy) {
             var lab = r.label ? String(r.label) : (tc.label || '');
             var f = '700 22px ' + COND, ls = 1.3, lw = measure(lab.toUpperCase(), f) + ls * lab.length + 40 + 22;
             var keyW = r.number ? measure(r.number, '400 48px ' + DISPLAY) + 2 * r.number.length : 0;
             lw = Math.min(lw, iw - keyW - 20);
-            ops.push({ op: 'pill', x: ix, y: yy, w: lw, h: 34, fill: tc.soft, line: tc.color, lw: 2 });
-            ops.push({ op: 'dot', x: ix + 20, y: yy + 17, r: 6, fill: tc.color });
-            text(lab.toUpperCase(), ix + 36, yy + 24, f, tc.ink, 'left', ls);
-            if (r.number) text(r.number, ix + iw, yy + 31, '400 46px ' + DISPLAY, INK, 'right', 2);
-            var tl = wrap(measure, r.text, '500 25px ' + SANS, iw, 3);
+            ops.push({ op: 'pill', x: ix, y: yy, w: lw, h: rPill, fill: tc.soft, line: tc.color, lw: 2 });
+            ops.push({ op: 'dot', x: ix + 20, y: yy + rPill / 2, r: 6, fill: tc.color });
+            text(lab.toUpperCase(), ix + 36, yy + rPill / 2 + 7, f, tc.ink, 'left', ls);
+            if (r.number) text(r.number, ix + iw, yy + rPill - 3, '400 46px ' + DISPLAY, INK, 'right', 2);
+            var tl = wrap(measure, r.text, rF + SANS, iw, 3);
             if (tl.clipped) overflow = true;
-            tl.lines.forEach(function (ln, k) { text(ln, ix, yy + 34 + 25 + k * 30, '500 25px ' + SANS, '#e2ebf8'); });
-            return yy + 34 + 7 + tl.lines.length * 30;
+            tl.lines.forEach(function (ln, k) { text(ln, ix, yy + rPill + 25 + k * rLH, rF + SANS, '#e2ebf8'); });
+            return yy + rPill + 7 + tl.lines.length * rLH;
           });
         });
         if (bMore > 0) {
@@ -1135,6 +1185,17 @@
       if (rec.outcomes && rec.outcomes.length) {
         y = panel(y, { rgb: '245,200,66', accent: GOLD, ink: '#f7d97a', icon: 'gavel', label: rec.outcomesLabel || 'HOW IT PASSED' }, function (yy) {
           rec.outcomes.forEach(function (o, i) {
+            if (rec.lens) {
+              // Compact on a lens card: label and date share a line, a smaller sentence under it.
+              if (i) yy += 2;
+              if (o.label) text(o.label.toUpperCase(), ix, yy + 22, '700 22px ' + COND, INK2, 'left', 2.2);
+              if (o.date) text(o.date, ix + iw, yy + 22, '600 24px ' + COND, INK3, 'right', 0.8);
+              var cl = wrap(measure, o.text, '600 25px ' + SANS, iw, 2);
+              if (cl.clipped) overflow = true;
+              cl.lines.forEach(function (ln, k) { text(ln, ix, yy + 22 + 32 + k * 30, '600 25px ' + SANS, '#e8eefc'); });
+              yy += 22 + 18 + cl.lines.length * 30 + 4;
+              return;
+            }
             if (i) yy += 4;
             if (o.label) text(o.label.toUpperCase(), ix, yy + 24, '700 24px ' + COND, INK2, 'left', 2.4);
             if (o.date) text(o.date, ix + iw, yy + 24, '600 26px ' + COND, INK3, 'right', 0.8);
@@ -1332,19 +1393,23 @@
   // 1080x1350 when the record fits; taller, in 30px steps up to 1920, only when it would otherwise
   // be trimmed. At the tallest size anything still too long is cut with an ellipsis, never overflowed.
   var MAX_H = 2400, MIN_H = 1350, STEP = 30;
+  // A lens card holds up to nine rows of one theme, so it may grow to 3000. It is still only as tall
+  // as its content, and the other cards keep their 2400 cap.
+  var LENS_MAX_H = 3000;
   function plan(rec, measure) {
     // Lay out against the tallest canvas (so shrinking does not re-wrap), then
     // cut the canvas to the stacked height of card + SOURCE + footer.
-    var p = planAt(rec, measure, MAX_H, MAX_H);
+    var CAP = rec.lens ? LENS_MAX_H : MAX_H;
+    var p = planAt(rec, measure, CAP, CAP);
     // A bill card with many topics drops its last rows (counted in "+K more") before it would overflow.
     if (rec.kind === 'bill' && rec.rows && p.overflow) {
-      for (var cap = Math.min(BILL_ROWS_MAX, rec.rows.length) - 1; cap >= 4 && p.overflow; cap--) {
+      for (var cap = Math.min(rec.lens ? LENS_ROWS_MAX : BILL_ROWS_MAX, rec.rows.length) - 1; cap >= 4 && p.overflow; cap--) {
         rec = Object.assign({}, rec, { rowCap: cap });
-        p = planAt(rec, measure, MAX_H, MAX_H);
+        p = planAt(rec, measure, CAP, CAP);
       }
     }
-    var h = Math.min(MAX_H, Math.max(MIN_H, Math.ceil((p.neededH || p.H) / STEP) * STEP));
-    if (h !== MAX_H) p = planAt(rec, measure, h, MAX_H);
+    var h = Math.min(CAP, Math.max(MIN_H, Math.ceil((p.neededH || p.H) / STEP) * STEP));
+    if (h !== CAP) p = planAt(rec, measure, h, CAP);
     return p;
   }
 
@@ -1585,11 +1650,12 @@
     });
   }
   function fileName(rec) {
-    var base = rec.kind === 'bill' ? ['bill', rec.ident, 'card'].filter(Boolean).join('-')
+    var base = rec.kind === 'bill' ? ['bill', rec.ident, rec.lens ? 'lens-' + rec.lens.id : '', 'card'].filter(Boolean).join('-')
       : [rec.pid, rec.ident || rec.kind, rec.date].filter(Boolean).join('-');
     return 'politidex-' + base.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80) + '.png';
   }
   function caption(rec) {
+    if (rec.kind === 'bill' && rec.lens) return rec.ident + (rec.title ? ' — ' + rec.title : '') + ' · ' + rec.lens.label + ' (lens ' + rec.lens.index + ' of ' + rec.lens.total + '). Source: ' + rec.citation + '. ' + rec.footUrl;
     if (rec.kind === 'bill') return rec.ident + (rec.title ? ' — ' + rec.title : '') + ': what it does and how it passed. Source: ' + rec.citation + '. ' + rec.footUrl;
     var who = personFor(rec).name;
     if (rec.kind === 'stance') return who + ' — stated position' + (rec.eyebrow ? ' (' + rec.eyebrow.replace(/^Stated position · /, '') + ')' : '') + '. Source: ' + rec.citation + '. ' + slugUrl(rec.pid);
@@ -1674,9 +1740,10 @@
   }
 
   window.PDXShareRecordImage = {
-    W: W, H: H, MAX_H: MAX_H,
+    W: W, H: H, MAX_H: MAX_H, LENS_MAX_H: LENS_MAX_H,
     findLinkedVote: findLinkedVote,
     topicVotes: topicVotes,
+    lensesOf: lensesOf,
     normalize: normalize,
     fromVrItem: fromVrItem,
     fromStateVote: fromStateVote,

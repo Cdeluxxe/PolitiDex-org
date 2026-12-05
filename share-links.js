@@ -341,10 +341,13 @@
     // The sitting is a congress for a federal measure and a session code for a state
     // one; a bill number without its sitting is not an identity, but it is still an
     // openable address, so a missing sitting drops the segment rather than the link.
-    bill: function (sitting, number) {
+    // An optional third argument names a themed lens of a big bill's share image (?lens=<id>).
+    // It is a query on the same /b/ document, not a new route; the page ignores it.
+    bill: function (sitting, number, lens) {
       if (!number) return origin() + '/';
       var sit = String(sitting == null ? '' : sitting).trim();
-      return origin() + '/b/' + (sit ? encodeURIComponent(sit) + '/' : '') + encodeURIComponent(String(number));
+      var q = lens != null && String(lens).trim() ? '?lens=' + encodeURIComponent(String(lens).trim()) : '';
+      return origin() + '/b/' + (sit ? encodeURIComponent(sit) + '/' : '') + encodeURIComponent(String(number)) + q;
     },
     receipt: function (pid, issueKey) {
       if (!pid) return origin() + '/';

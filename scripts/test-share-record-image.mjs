@@ -36,10 +36,17 @@ win.ISSUE_MAP = {
   infrastructure: { label: "Rebuild Roads & Bridges" },
   mine_cleanup: { label: "Mine Cleanup & Mining Waste" },
   enviro_balance: { label: "Practical Stewardship" },
-  lands_energy: { label: "Energy & Resource Development" }
+  lands_energy: { label: "Energy & Resource Development" },
+  gov_transparency: { label: "Open Government" },
+  tribal_consultation: { label: "Tribal Consultation" },
+  states_federal_power: { label: "State Choice Over Federal Rules" },
+  disaster_resilience: { label: "Prepare for Disasters" },
+  family_support: { label: "Support Working Families" },
+  rural_ag: { label: "Rural & Farm Communities" },
+  edu_college_cost: { label: "Lower College Costs" }
 };
 const FAM = { tax_middle_class: "#F5A623", safety_net_work_requirements: "#4DA3FF", national_debt: "#EF5350", border_security: "#26B07F", strong_defense: "#3D7BFF", climate_action: "#3FBF5F",
-  permitting_reform: "#26B07F", judicial_check: "#7C5CBF", datacenter_power: "#F5A623", energy_production: "#26B07F", lands_preserve: "#3FBF5F", infrastructure: "#3D7BFF", mine_cleanup: "#8B7355", enviro_balance: "#3FBF5F", lands_energy: "#26B07F" };
+  permitting_reform: "#26B07F", judicial_check: "#7C5CBF", datacenter_power: "#F5A623", energy_production: "#26B07F", lands_preserve: "#3FBF5F", infrastructure: "#3D7BFF", mine_cleanup: "#8B7355", enviro_balance: "#3FBF5F", lands_energy: "#26B07F", gov_transparency: "#7C5CBF", tribal_consultation: "#8B7355", states_federal_power: "#3D7BFF", disaster_resilience: "#EF5350", family_support: "#F5A623", rural_ag: "#3FBF5F", edu_college_cost: "#4DA3FF" };
 win.PDXIssueColors = {
   getIssueColor(k) {
     if (k === "lower_taxes") return { mapped: true, color: "#FF6B4A", soft: "rgba(255, 107, 74, 0.14)", ink: "#FF6B4A", label: "Spending, Debt & Waste" };
@@ -360,7 +367,7 @@ ok(!pv.ops.some((o) => o.op === "panel" || o.op === "glow" || o.op === "icon") &
 const baajaData = JSON.parse(readFileSync(join(ROOT, "scripts/fixtures/share-bill-s5653.json"), "utf8"));
 const baajaRec = R.normalize("bill", baajaData);
 ok(baajaRec && baajaRec.kind === "bill" && baajaRec.pid === "" && baajaRec.ident === "S. 5653", "BAAJA: a bill record with no person attached");
-ok(baajaRec.rows.length === 11 && baajaRec.rows.every((r) => r.text && r.number), "BAAJA rows: 11 sourced topics, each with a plain line and a key number");
+ok(baajaRec.rows.length === 25 && baajaRec.rows.every((r) => r.text) && baajaRec.rows.slice(0, 11).every((r) => r.number), "BAAJA rows: 25 sourced topics (the first 11 unchanged, in order), each with a plain line");
 ok(baajaData.rows.every((r) => r.src && r.src.length >= 1 && r.src.every((u) => /^https:\/\/(www\.govinfo\.gov|www\.congress\.gov)\//.test(u))), "every BAAJA row names an official source URL (govinfo or congress.gov)");
 ok(baajaRec.outcomesLabel === "WHERE IT STANDS", "BAAJA: the status panel is labeled WHERE IT STANDS (the bill has not passed)");
 const baajaPlan = R.plan(baajaRec, measure);
@@ -388,6 +395,40 @@ cardContains(baajaPlan, "BAAJA bill card");
 noTextCollisions(baajaPlan, "BAAJA bill card");
 ok(R.fileName(baajaRec) === "politidex-bill-s-5653-card.png", "BAAJA card: its own file name");
 ok(R.caption(baajaRec).includes("S. 5653") && /politidex\.fyi\/b\/119\/S\.\s*5653/.test(R.caption(baajaRec).replace(/%20/g, " ")), "BAAJA card: the caption names the bill and its page");
+
+// v14: lens cards. A big bill is drawn once per lens: same header and sponsors, only that lens's rows
+const LENS_SPEC = { "S. 5653": [["energy", 9], ["permits", 8], ["lands", 8]], "H.R. 1": [["taxes", 3], ["health", 3], ["border", 2], ["energy-debt", 3]] };
+const hr1DataL = JSON.parse(readFileSync(join(ROOT, "scripts/fixtures/share-bill-hr1.json"), "utf8"));
+ok(R.lensesOf(baajaData).length === 3 && R.lensesOf(hr1DataL).length === 4 && R.lensesOf({ rows: [{ text: "x", lens: "a" }], lenses: [{ id: "a", label: "A" }] }).length === 0, "lensesOf: BAAJA has 3 lenses, H.R. 1 has 4, a bill with fewer than two lenses has none");
+ok(R.normalize("bill", baajaData).lens === null && R.normalize("bill", baajaData).rows.length === 25 && R.fileName(R.normalize("bill", baajaData)) === "politidex-bill-s-5653-card.png", "no lens param: the overview card is unchanged (all rows, same file name)");
+[[baajaData, "S. 5653"], [hr1DataL, "H.R. 1"]].forEach(([data, ident]) => {
+  const all = R.lensesOf(data);
+  const seen = [];
+  LENS_SPEC[ident].forEach(([id, n], i) => {
+    const rec = R.normalize("bill", Object.assign({}, data, { lens: id }));
+    const pl = R.plan(rec, measure);
+    const T = pl.texts.join(" ");
+    const lab = all[i].label.toUpperCase();
+    ok(rec.lens && rec.lens.id === id && rec.lens.index === i + 1 && rec.lens.total === all.length && rec.rows.length === n && rec.rows.every((r) => data.rows.some((d) => d.text === r.text && d.lens === id)), ident + " lens " + id + ": exactly its " + n + " sourced rows");
+    ok(R.normalize("bill", Object.assign({}, data, { lens: String(i + 1) })).lens.id === id, ident + " lens " + id + ": selectable by number " + (i + 1));
+    ok(pl.texts.some((t) => t.includes(lab.split(" ")[0])) && T.includes("LENS " + (i + 1) + " OF " + all.length), ident + " lens " + id + ": banner label and 'LENS " + (i + 1) + " OF " + all.length + "'");
+    ok(pl.texts.includes("topics in this lens") && pl.texts.includes("WHAT'S IN IT") && !pl.texts.some((t) => /^\+\d+ more topics?/.test(t)), ident + " lens " + id + ": all of its rows are shown, none cut to '+K more'");
+    ok(T.includes(data.sponsors.sponsor.name) && pl.texts.includes("SPONSOR"), ident + " lens " + id + ": same header, sponsor under the title");
+    ok(pl.texts.includes(data.outcomesLabel || "HOW IT PASSED") && rec.outcomes.length === data.outcomes.length, ident + " lens " + id + ": the status panel is kept (" + (data.outcomesLabel || "HOW IT PASSED") + ")");
+    const laneN = data.lanes.filter((q) => q.lens === id).length;
+    ok(rec.lanes.length === laneN && (laneN === 0) === !pl.texts.includes("TIMELINE: WHAT ENDS AND WHEN"), ident + " lens " + id + ": only this lens's " + laneN + " timeline lane(s)");
+    ok(!pl.overflow && pl.H <= R.LENS_MAX_H && pl.H >= 1350, ident + " lens " + id + ": fits under the cap, nothing trimmed (H=" + pl.H + ")");
+    ok(!/#4ade80|#f87171|#22c55e|#ef4444|#16a34a|#dc2626|#6ee7a0|#fca5a5/i.test(JSON.stringify(pl.ops)) && !/SUPPORTS|OPPOSES|STANCE|THEIR WORDS/.test(T), ident + " lens " + id + ": no verdict colours, no stance");
+    cardContains(pl, ident + " lens " + id);
+    noTextCollisions(pl, ident + " lens " + id);
+    ok(R.fileName(rec) === "politidex-bill-" + ident.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-lens-" + id + "-card.png", ident + " lens " + id + ": its own file name");
+    ok(R.caption(rec).includes(all[i].label) && R.caption(rec).includes("?lens=" + id) && rec.footLabel && !/lens/.test(rec.footLabel), ident + " lens " + id + ": the caption names the lens and links ?lens=" + id + "; the footer label stays clean");
+    seen.push(...rec.rows.map((r) => r.text));
+  });
+  ok(seen.length === data.rows.length && new Set(seen).size === data.rows.length, ident + ": the lenses together cover every row exactly once");
+});
+ok(baajaData.rows.slice(11).every((r) => r.src.length >= 1 && /BILLS-119s5653is|CREC-2026-11-10/.test(r.src[0])) && baajaData.rows.slice(11).filter((r) => /Senate substitute/.test(r.text)).every((r) => /CREC-2026-11-10/.test(r.src[0])), "the 14 added BAAJA rows cite the ledger's source; substitute-only rows are labeled and cite the Congressional Record");
+ok(/lens: string/.test("lens: string") && /lens != null && String\(lens\)\.trim\(\) \? '\?lens=' \+ encodeURIComponent/.test(read("share-links.js")) && !/\/b\/[^'"]*lens/.test(read("netlify.toml")), "API.bill takes an optional lens (?lens=<id>) on the same /b/ address; no new route");
 
 // button + lazy loading
 const links = read("share-links.js");

@@ -14,7 +14,8 @@
         "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.4.pdf (Sec. 70101, 70102)",
         "https://www.congress.gov/crs_external_products/RL/PDF/RL34498/RL34498.35.pdf",
         "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
-      ]
+      ],
+      "lens": "taxes"
     },
     {
       "key": "tax_middle_class",
@@ -23,7 +24,8 @@
       "src": [
         "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.4.pdf (Sec. 70103, 70201, 70202, 70203)",
         "https://www.irs.gov/newsroom/new-and-enhanced-deductions-for-individuals"
-      ]
+      ],
+      "lens": "taxes"
     },
     {
       "key": "safety_net_work_requirements",
@@ -32,7 +34,8 @@
       "src": [
         "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Sec. 71119)",
         "https://www.congress.gov/crs_external_products/R/PDF/R48755/R48755.3.pdf"
-      ]
+      ],
+      "lens": "health"
     },
     {
       "key": "safety_net_work_requirements",
@@ -41,7 +44,8 @@
       "src": [
         "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Sec. 10102, 10105)",
         "https://www.congress.gov/crs_external_products/R/PDF/R48755/R48755.3.pdf"
-      ]
+      ],
+      "lens": "health"
     },
     {
       "key": "national_debt",
@@ -50,7 +54,8 @@
       "src": [
         "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Sec. 72001)",
         "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.4.pdf"
-      ]
+      ],
+      "lens": "energy-debt"
     },
     {
       "key": "border_security",
@@ -59,7 +64,8 @@
       "src": [
         "https://www.congress.gov/crs-product/R48874 (DHS total)",
         "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Sec. 90001, 90003)"
-      ]
+      ],
+      "lens": "border"
     },
     {
       "key": "strong_defense",
@@ -68,7 +74,8 @@
       "src": [
         "https://www.congress.gov/crs_external_products/IN/PDF/IN12580/IN12580.3.pdf",
         "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Title II)"
-      ]
+      ],
+      "lens": "border"
     },
     {
       "key": "climate_action",
@@ -76,7 +83,8 @@
       "text": "Clean energy: ends the $7,500 electric-vehicle credit after Sept. 30, 2025. Wind and solar plants must start building by July 4, 2026 or run by 2027.",
       "src": [
         "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.4.pdf (Sec. 70502, 70512, 70513)"
-      ]
+      ],
+      "lens": "energy-debt"
     },
     {
       "key": "family_support",
@@ -84,7 +92,8 @@
       "text": "Child tax credit: the maximum credit becomes $2,200 per child, adjusted for inflation.",
       "src": [
         "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.4.pdf (Sec. 70104)"
-      ]
+      ],
+      "lens": "taxes"
     },
     {
       "key": "rural_ag",
@@ -92,7 +101,8 @@
       "text": "Rural health: appropriates $10 billion a year for 2026 through 2030 for state rural health programs.",
       "src": [
         "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Sec. 71401)"
-      ]
+      ],
+      "lens": "health"
     },
     {
       "key": "edu_college_cost",
@@ -100,28 +110,33 @@
       "text": "Student loans: from July 1, 2026, graduate students can borrow up to $20,500 a year and professional students up to $50,000 a year.",
       "src": [
         "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Sec. 81001)"
-      ]
+      ],
+      "lens": "energy-debt"
     }
   ],
   "lanes": [
     {
       "label": "Tax rates and standard deduction",
-      "start": 2025
+      "start": 2025,
+      "lens": "taxes"
     },
     {
       "label": "Tips, overtime, car-loan and 65+ deductions",
       "start": 2025,
-      "end": 2028
+      "end": 2028,
+      "lens": "taxes"
     },
     {
       "label": "Wind and solar credits: build by Jul 2026 or run by 2027",
       "start": 2025,
-      "end": 2027
+      "end": 2027,
+      "lens": "energy-debt"
     },
     {
       "label": "Defense and border money must be used",
       "start": 2025,
-      "end": 2029
+      "end": 2029,
+      "lens": "border"
     }
   ],
   "sources": [
@@ -163,5 +178,23 @@
       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1.xml",
       "date": "2026-05-08"
     }
-  }
+  },
+  "lenses": [
+    {
+      "id": "taxes",
+      "label": "Taxes lens"
+    },
+    {
+      "id": "health",
+      "label": "Health & safety net lens"
+    },
+    {
+      "id": "border",
+      "label": "Border & defense lens"
+    },
+    {
+      "id": "energy-debt",
+      "label": "Energy, debt & school costs lens"
+    }
+  ]
 }
