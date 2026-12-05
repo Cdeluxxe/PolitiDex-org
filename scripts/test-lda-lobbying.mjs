@@ -29,6 +29,7 @@ import vm from "node:vm";
 import {
   runLda, buildRecord, compactFiling, namesMember, nameQueries, queueOrder, servedLobbying, isLobbyingRecord,
   dedupeReports, cycleOf, pageUrl, summaryLine, API, SEARCH,
+  namesSignature, nextWorkAt, shouldSkipDue, REFRESH_MS,
 } from "../netlify/lib/lda-core.mjs";
 import { makeSandbox } from "./gen-hero-showcase.mjs";
 
@@ -185,6 +186,22 @@ eq(queueOrder(["a", "b", "c", "d"], [
 ], NOW), ["c", "d", "b"], "queue: a crawl in progress, then never read, then due for refresh; fresh records wait");
 ok(pageUrl("Jim Jordan", "2025-01-01", 2).startsWith(API + "?lobbyist_covered_position=Jim+Jordan"), "page URL");
 
+// ── 3b. due cursor (Blobs-first idle skip) ────────────────────────────────
+section("3b. due cursor");
+eq(nextWorkAt(["c", "d"], [{ pid: "c", scanning: true }], NOW), NOW, "a crawl in progress is due now");
+eq(nextWorkAt(["d"], [], NOW), NOW, "never read is due now");
+eq(nextWorkAt(["a"], [{ pid: "a", asOf: new Date(NOW - 3600e3) }], NOW), NOW - 3600e3 + REFRESH_MS, "a fresh record is due at asOf + 20 hours");
+eq(nextWorkAt(["b"], [{ pid: "b", asOf: new Date(NOW - 21 * 3600e3) }], NOW), NOW, "past the refresh window is due now");
+eq(nextWorkAt(["j"], [{ pid: "j", lastStatus: "error", lastAttemptAt: new Date(NOW - 60e3), asOf: new Date(NOW - 3600e3) }], NOW), NOW - 60e3 + 30 * 60e3, "a failed person retries in 30 minutes");
+const sig = namesSignature({ z: 1, a: 1 });
+eq(namesSignature({ a: 1, z: 1 }), sig, "the names signature is stable across key order");
+ok(sig !== namesSignature({ a: 1, z: 1, n: 1 }), "adding a name changes the signature");
+ok(shouldSkipDue({ nextDueAt: new Date(NOW + 3600e3).toISOString(), namesSig: sig }, { namesSig: sig, nowMs: NOW }), "a future cursor with the same names is skipped");
+ok(!shouldSkipDue({ nextDueAt: new Date(NOW).toISOString(), namesSig: sig }, { namesSig: sig, nowMs: NOW }), "a cursor due now is not skipped");
+ok(!shouldSkipDue({ nextDueAt: new Date(NOW + 3600e3).toISOString(), namesSig: sig }, { namesSig: "other", nowMs: NOW }), "a changed names file is not skipped");
+ok(!shouldSkipDue(null, { namesSig: sig, nowMs: NOW }), "a missing cursor is not skipped");
+ok(!shouldSkipDue({ nextDueAt: "nope", namesSig: sig }, { namesSig: sig, nowMs: NOW }), "a bad cursor is not skipped");
+
 // ── 4. glance ───────────────────────────────────────────────────────────────
 section("4. the Lobbying line");
 const LANE = R("finance-lane.js");
@@ -231,8 +248,11 @@ ok(G.NEVER_FEEDS.includes("directionMatch") && G.scored === false, "the glance s
 // ── 5. wiring ───────────────────────────────────────────────────────────────
 section("5. wiring");
 const CRON = R("netlify/functions/lda-lobbying-cron.mts");
-ok(/schedule:\s*"\* \* \* \* \*"/.test(CRON) && !/\bpath\s*:/.test(CRON), "the job is scheduled and has no route");
+ok(/schedule:\s*"\*\/15 \* \* \* \*"/.test(CRON) && !/\bpath\s*:/.test(CRON), "the job is scheduled every 15 minutes and has no route");
 ok(/LDA_LOBBYING_DISABLED/.test(CRON) && /LDA_API_KEY/.test(CRON), "an off switch and an optional key");
+ok(!/import \{ ldaRepo \}/.test(CRON) && /import\("\.\.\/lib\/lda-db\.js"\)/.test(CRON), "the database is imported only when work is due");
+ok(/shouldSkipDue/.test(CRON) && /LDA_DUE_KEY/.test(CRON), "a Blobs due cursor is checked before opening the database");
+ok(/switchedEnv/.test(CRON) && /LDA_LOBBYING_DISABLED === "1"/.test(CRON), "the /admin pause and env switch still short-circuit first");
 const PC = R("netlify/functions/person-coverage.mts");
 ok(/path: \["\/api\/person-coverage", "\/api\/bill-cosponsors"\]/.test(PC) && /ldaRecordFor\(pid\)/.test(PC) && /\n\s+lobbying,\n/.test(PC), "person-coverage serves `lobbying` on its existing routes");
 const DBTS = R("netlify/lib/lda-db.ts");

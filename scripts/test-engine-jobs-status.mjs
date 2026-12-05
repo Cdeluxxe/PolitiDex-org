@@ -84,7 +84,7 @@ await t('trades: stale / failed / mostly failing → yellow or red; per-person l
 await t('lobbying: "nothing due" runs are normal; a dead job is still caught', () => {
   const idle = part(jobs(), 'lda');
   assert.equal(idle.tone, 'green'); assert.match(idle.status, /nothing due \(normal\)/);
-  assert.equal(part(jobs({ lda: { hb: hb({ counts: { attempted: 0 }, last_finished: ago(30) }), db: db({ last_attempt_at: ago(600) }) } }), 'lda').tone, 'yellow'); // every minute: 30 min silent
+  assert.equal(part(jobs({ lda: { hb: hb({ counts: { attempted: 0 }, last_finished: ago(31) }), db: db({ last_attempt_at: ago(600) }) } }), 'lda').tone, 'yellow'); // 15-min schedule: yellow after 30 min
   assert.equal(part(jobs({ lda: { hb: hb({ counts: { attempted: 0 }, last_finished: ago(300) }), db: db() } }), 'lda').tone, 'red');
   assert.equal(part(jobs({ lda: { hb: null, db: db({ last_attempt_at: ago(600) }) } }), 'lda').tone, 'green'); // db-only: daily refresh, 10 h is fine
   assert.equal(part(jobs({ lda: { hb: null, db: db({ last_attempt_at: ago(60 * 50) }) } }), 'lda').tone, 'yellow');

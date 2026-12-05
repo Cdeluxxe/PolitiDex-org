@@ -261,6 +261,53 @@ export function queueOrder(pids, state, nowMs) {
   return rows.map((r) => r[2]);
 }
 
+const ERROR_RETRY_MS = 30 * 60 * 1000;
+
+/** A short fingerprint of the names file, so a new member is not skipped. */
+export function namesSignature(names) {
+  const keys = Object.keys(names || {}).sort();
+  let h = 2166136261;
+  const s = keys.join(",");
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return `${keys.length}:${(h >>> 0).toString(16)}`;
+}
+
+/**
+ * When work is next due, using the same rules as queueOrder. Returns nowMs if
+ * anyone is already due (a crawl in progress, never read, or past REFRESH_MS).
+ * A failed attempt is due at lastAttemptAt + 30 minutes.
+ */
+export function nextWorkAt(pids, state, nowMs) {
+  const st = new Map((state || []).map((s) => [s.pid, s]));
+  const t = (d) => (d ? new Date(d).getTime() : 0);
+  let soonest = Infinity;
+  for (const pid of pids) {
+    const s = st.get(pid) || {};
+    if (s.lastStatus === "error" && nowMs - t(s.lastAttemptAt) < ERROR_RETRY_MS) {
+      const retryAt = t(s.lastAttemptAt) + ERROR_RETRY_MS;
+      if (retryAt < soonest) soonest = retryAt;
+      continue;
+    }
+    if (s.scanning || !s.asOf) return nowMs;
+    const refreshAt = t(s.asOf) + REFRESH_MS;
+    if (refreshAt <= nowMs) return nowMs;
+    if (refreshAt < soonest) soonest = refreshAt;
+  }
+  return Number.isFinite(soonest) ? soonest : nowMs;
+}
+
+/** Blobs key (rotation store) for the due cursor. Read before opening the database. */
+export const LDA_DUE_KEY = "lda-lobbying-due.json";
+
+/** True only when a stored cursor says nothing is due and the names set is unchanged. */
+export function shouldSkipDue(cursor, { namesSig, nowMs } = {}) {
+  if (!cursor || typeof cursor !== "object") return false;
+  if (cursor.namesSig !== namesSig) return false;
+  const due = Date.parse(cursor.nextDueAt);
+  if (!Number.isFinite(due)) return false;
+  return due > nowMs;
+}
+
 const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
 export function pageUrl(name, since, page) {
   const q = new URLSearchParams({ lobbyist_covered_position: name, filing_dt_posted_after: since, ordering: "dt_posted", page_size: String(PAGE_SIZE), page: String(page) });
