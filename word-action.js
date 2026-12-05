@@ -5490,9 +5490,10 @@
   }
   function shapeTallyHtml(x) {
     var none = shapeNoSideHtml(x);
-    var inv = shapeInventory(x);
-    if (inv) return '<span class="pdxwa-shape-n">· ' + esc(inv) + '</span>' + none;
-    if (x.counts) return none;
+    // The RECORD chip already prints the inventory phrase (or counts) via
+    // _stPatternHtml. Repeating it here doubled "18 votes on 2 bills" under
+    // the chip. Same short-circuit as when x.counts is already on the chip.
+    if (shapeInventory(x) || x.counts) return none;
     var t = x.sideCounts || '';
     if (t) return '<span class="pdxwa-shape-n">· ' + esc(t) + '</span>' + none;
     return '<span class="pdxwa-shape-n pdxwa-shape-n-off">· no count on file yet</span>' + none;
