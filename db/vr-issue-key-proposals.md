@@ -434,3 +434,12 @@ eight are standalone. No key was refused.
 - **Direction note:** usaid_foreign_aid supports closing or cutting aid, matching america_first_fp's direction.
 - **Re-tagged bills:** none in this PR; vote rows are held back for the same reason as batch 1.
 - **Not done here:** a `RULES_VERSION` bump.
+
+
+## Batch 3 (26 keys, straight to main)
+
+- **Under a parent:** no_tax_on_tips (tax_middle_class), estate_tax (wealth_inequality_tax_fairness), corporate_tax_rate (wealth_inequality_tax_fairness), right_to_repair (econ_corp_account), noncompete_agreements (econ_workers), gig_worker_rights (econ_workers), medical_debt (healthcare_costs), border_wall (border_security), sanctuary_cities (border_security), e_verify (border_security), bail_reform (justice_reform), civil_asset_forfeiture (justice_reform), private_prisons (justice_reform), lobbying_revolving_door (gov_transparency), pardon_power (checks_balances), school_library_books (edu_parental), foreign_farmland_ownership (china_policy).
+- **Standalone:** irs_funding, ai_jobs_automation, long_term_care, pandemic_preparedness, institutional_homebuyers, ai_deepfakes_elections, government_shutdowns, school_safety, net_neutrality. Each is separate because a member can hold either side without that saying anything about a nearby key (for example, IRS funding is not a tax-rate vote, and backing light AI rules does not settle AI job protections).
+- **Direction note:** sanctuary_cities and school_library_books point the same way as their parents (end sanctuary policies; more parent and school-board say). The support side is the enforcement or parent-say side.
+- **Re-tagged bills:** none in this PR; vote rows are held back for the same reason as batches 1 and 2.
+- **Not done here:** a `RULES_VERSION` bump.
