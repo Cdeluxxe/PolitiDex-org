@@ -2355,11 +2355,18 @@
       '.pdx-sv-ot[open]>summary::before{transform:rotate(90deg);}',
       '.pdx-sv-ot>summary:focus-visible{outline:2px solid #f5c842;outline-offset:2px;border-radius:.25rem;}',
       '.pdx-sv-ot-t{margin:.15rem 0 0;padding:.1rem 0 .1rem .6rem;border-left:2px solid rgba(159,180,212,.3);font-family:inherit;font-size:.74rem;font-weight:400;line-height:1.45;color:#b8c9e2;overflow-wrap:anywhere;}',
-      '.pdx-sr{border:1px solid rgba(245,200,66,.35);border-radius:.6rem;background:rgba(245,200,66,.04);padding:.6rem .65rem;margin:0 0 .8rem;}',
+      '.pdx-sr{border:1px solid rgba(245,200,66,.28);border-radius:.5rem;background:rgba(245,200,66,.03);padding:.45rem .55rem;margin:.7rem 0 0;}',
       '.pdx-sr-h{font-size:.86rem;font-weight:800;color:#f5d77a;margin:0 0 .1rem;}',
+      '.pdx-sr-line{font-size:.78rem;color:#cbd9ec;line-height:1.4;margin:0;}',
+      '.pdx-sr-line[data-sr-thin]{color:#b8c9e2;}',
+      '.pdx-sr-info{display:inline;margin-left:.25rem;}',
+      '.pdx-sr-info>summary{list-style:none;display:inline;font-size:.7rem;font-weight:700;color:#9fdbff;cursor:pointer;border-bottom:1px dotted rgba(159,180,212,.5);}',
+      '.pdx-sr-info>summary::-webkit-details-marker{display:none;}',
+      '.pdx-sr-info>summary:focus-visible{outline:2px solid #f5c842;outline-offset:2px;}',
+      '.pdx-sr-info>p{font-size:.7rem;color:#8ea4c6;line-height:1.4;margin:.3rem 0 0;}',
       '.pdx-sr-score{font-size:.8rem;color:#cbd9ec;margin:.15rem 0 .4rem;}',
       '.pdx-sr-score b{font-size:1.35rem;color:#fff;font-weight:800;margin-right:.15rem;}',
-      '.pdx-sr-thin{font-size:.76rem;color:#cbd9ec;line-height:1.45;margin:.2rem 0 .45rem;padding:.4rem .5rem;border:1px dashed rgba(159,180,212,.35);border-radius:.4rem;}',
+      '.pdx-sr-thin{font-size:.76rem;color:#cbd9ec;line-height:1.4;margin:0;}',
       '.pdx-sr-topics{list-style:none;margin:0 0 .4rem;padding:0;display:grid;gap:.2rem;font-size:.74rem;color:#b8c9e2;line-height:1.4;}',
       '.pdx-sr-topics b{color:#dbe6f5;}',
       '.pdx-sr-tok.is-consistent{color:#6ee7a0;}.pdx-sr-tok.is-contradicts{color:#fca5a5;}.pdx-sr-tok.is-mixed{color:#fcd34d;}',
@@ -2417,8 +2424,8 @@
     // Wyoming pilot: a row on a bill's counting roll call says it counts toward
     // the separate State record; any other row on a page that carries that flag
     // says it is not scored. Rows from other sources carry no flag and print as before.
-    if (it.counted === true) kind += '<span class="pdx-sv-kind is-counted" data-sv-counted="1">State vote · counts toward state record</span>';
-    else if (it.counted === false || (opts && opts.srPage)) kind += '<span class="pdx-sv-kind">State vote · not scored</span>';
+    if (it.counted === true) kind += '<span class="pdx-sv-kind is-counted" data-sv-counted="1">Counts toward state record</span>';
+    else if (it.counted === false || (opts && opts.srPage)) kind += '<span class="pdx-sv-kind">Not scored</span>';
     meta.push(shareBtn('state_vote', {
       stateName: it.stateName, chamberLabel: it.chamberLabel, bill: it.bill, title: it.title, longTitle: it.longTitle, motion: it.motion,
       date: it.date, voteWord: it.voteWord, vote: it.vote, resultLabel: it.resultLabel, tally: it.tally,
@@ -2552,7 +2559,7 @@
     return '<div class="pdx-sv pdx-sv-dr" data-pdxgap-sec="state-votes" data-sv-drawer="' + escAttr(d.issue || '') + '"' + svIssueSkin(d.issue) + ' aria-label="' + escAttr(where + ' floor votes') + '">' +
       '<div class="pdx-sv-dr-h">🏛️ ' + esc(where) + ' floor votes · ' + d.total + '</div>' +
       '<p class="pdx-sv-sub">State votes, not votes in Congress, on bills filed under this topic. ' +
-        (anyCounted ? 'Rows marked "counts toward state record" are part of the separate State record (' + esc(where) + ') on the profile. Every other row is shown for the record only: '
+        (anyCounted ? 'Rows marked "Counts toward state record" are in the State record below the vote list. Every other row is shown for the record only: '
                     : 'Shown for the record only: ') +
         'not scored, not in Direction Match, the Evidence Locker or any conflict line.</p>' +
       '<ul class="pdx-sv-list">' + d.items.map(function (it) { return svRowHtml(it, { kind: true }); }).join('') + '</ul>' + more +
@@ -2700,33 +2707,30 @@
         '<span aria-hidden="true">·</span>' + links + '</div>' +
     '</li>';
   }
-  /** The labelled State record block. '' when the person has no counting state votes. */
+  /** One short sentence behind a "What's this?" toggle. */
+  function srInfoHtml() {
+    return '<details class="pdx-sr-info"><summary>What\'s this?</summary>' +
+      '<p>This score uses only Wyoming floor votes. It does not change the Direction Match number.</p></details>';
+  }
+  /** The labelled State record block, drawn under the vote list. '' when the person has no counting state votes. */
   function srBlockHtml(r, rec) {
     if (!rec || !Array.isArray(rec.votes) || !rec.votes.length || !r) return '';
     var where = (r.stateName || 'Wyoming') + ' Legislature';
     var n = r.tested.length, html = '';
     html += '<div class="pdx-sr" data-sr-state="' + escAttr(r.state) + '" aria-label="' + escAttr('State record (' + where + ')') + '">';
-    html += '<div class="pdx-sr-h">⚖️ State record (' + esc(where) + ')</div>';
-    html += '<p class="pdx-sv-sub">What they say, checked against their own ' + esc(where) +
-      ' floor votes on bills reviewed for a clear direction. This is a separate score. It does not change the Direction Match number, which uses votes in Congress.</p>';
     if (r.publishable && r.pct !== null) {
-      html += '<div class="pdx-sr-score" data-sr-pct="' + r.pct + '"><b>' + r.pct + '%</b> match <span>· ' + n + ' topic' + (n === 1 ? '' : 's') + ' tested' +
-        (r.token && SR_TOKEN_WORD[r.token] ? ' · ' + esc(SR_TOKEN_WORD[r.token]) : '') + '</span></div>';
-    } else {
-      html += '<p class="pdx-sr-thin" data-sr-thin="1">Not enough tested topics yet: ' + n + ' of ' + r.minItems +
-        ' needed. A score shows once at least ' + r.minItems + ' topics they have spoken on also have counted state votes.</p>';
-    }
-    if (n) {
+      html += '<p class="pdx-sr-line pdx-sr-score" data-sr-pct="' + r.pct + '">State record: <b>' + r.pct + '%</b> match · ' + n + ' topic' + (n === 1 ? '' : 's') +
+        (r.token && SR_TOKEN_WORD[r.token] ? ' · ' + esc(SR_TOKEN_WORD[r.token]) : '') + ' ' + srInfoHtml() + '</p>';
       html += '<ul class="pdx-sr-topics">' + r.tested.map(function (t) {
         return '<li><b>' + esc(t.label) + '</b> · ' + esc(SR_STANCE_WORD[t.stance] || '') + ' · <span class="pdx-sr-tok is-' + escAttr(t.token) + '">' +
           esc(SR_TOKEN_WORD[t.token] || t.token) + '</span> · ' + t.votes.length + ' state vote' + (t.votes.length === 1 ? '' : 's') + '</li>';
       }).join('') + '</ul>';
+    } else {
+      html += '<p class="pdx-sr-line pdx-sr-thin" data-sr-thin="1">State record: not enough stated positions yet to score. ' + srInfoHtml() + '</p>';
     }
     var cv = rec.votes.length;
-    html += '<details class="pdx-sr-votes"><summary>' + cv + ' counted state vote' + (cv === 1 ? '' : 's') + '</summary>' +
+    html += '<details class="pdx-sr-votes"><summary>' + cv + ' counted vote' + (cv === 1 ? '' : 's') + '</summary>' +
       '<ul class="pdx-sv-list">' + rec.votes.map(srVoteHtml).join('') + '</ul></details>';
-    html += '<p class="pdx-sv-note">How it counts: one vote per bill in each chamber, the final 3rd Reading roll call. Voice votes, unanimous consent, ' +
-      'lopsided votes (losing side under 10%), Excused and Absent never count. Bills are picked by hand from the official text on wyoleg.gov; every other vote below is shown for the record only.</p>';
     html += '</div>';
     return html;
   }
@@ -2741,7 +2745,7 @@
         sr = srBlockHtml(srRead(_sv.id, prof, _sv.stateRecord), _sv.stateRecord);
       } catch (e) { sr = ''; }
     }
-    el.innerHTML = svHeadHtml(_sv) + sr + '<div class="pdx-sv-body">' + svBodyHtml(_sv) + '</div>';
+    el.innerHTML = svHeadHtml(_sv) + '<div class="pdx-sv-body">' + svBodyHtml(_sv) + '</div>' + sr;
     el.style.display = '';
   }
 
