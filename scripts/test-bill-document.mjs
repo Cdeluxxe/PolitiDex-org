@@ -110,7 +110,12 @@ for (const t of [
   /<meta\s+property="og:url"\s+content="/, /<meta\s+property="og:image"\s+content="/,
   /<meta\s+name="twitter:title"\s+content="/, /<meta\s+name="twitter:image"\s+content="/,
 ]) ok(t.test(BILL_HTML), `bill.html carries the head tag the edge rewrites: ${t}`);
-ok(BILL_HTML.length < INDEX_HTML.length / 20, "bill.html is a template, not a copy of the homepage");
+// /20 was tight to the byte once the shared boot-splash block (the same
+// inline mark on index, person, issue and bill) landed on both sides of
+// the ratio. bill.html is still ~17× smaller than the homepage; /16 keeps
+// a real "this is a template, not a copy" fence without punishing a shared
+// early-body snippet.
+ok(BILL_HTML.length < INDEX_HTML.length / 16, "bill.html is a template, not a copy of the homepage");
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("2 · the edge writes the bill into the body");
