@@ -23,13 +23,6 @@
    "label": "Profile + federal voting record",
    "people": [
     {
-     "pid": "alan_armstrong",
-     "name": "Alan Armstrong",
-     "office": "U.S. Senator",
-     "state": "Oklahoma",
-     "why": "senate"
-    },
-    {
      "pid": "alsobrooks",
      "name": "Angela Alsobrooks",
      "office": "U.S. Senator",
@@ -214,7 +207,7 @@
     {
      "pid": "darline_graham",
      "name": "Darline Graham",
-     "office": "U.S. Senate Candidate",
+     "office": "U.S. Senator",
      "state": "South Carolina",
      "why": "senate"
     },
@@ -377,6 +370,13 @@
      "name": "Kevin Cramer",
      "office": "U.S. Senator",
      "state": "North Dakota",
+     "why": "senate"
+    },
+    {
+     "pid": "kevin_hern",
+     "name": "Kevin Hern",
+     "office": "U.S. Senator",
+     "state": "Oklahoma",
      "why": "senate"
     },
     {
@@ -2588,6 +2588,6 @@
  },
  "rosterUpdates": {
   "date": "2026-12-04",
-  "note": "Jimmy Gomez resigned as U.S. Representative for CA-34 on Dec. 3, 2026 (Clerk vacancies list and Members/G000585; Congressional Record, Dec. 3, 2026, H6521). Dropped from Group A; the seat is vacant and no successor is seated. His profile, score, stances and votes stay on file as Former U.S. Representative."
+  "note": "Jimmy Gomez resigned as U.S. Representative for CA-34 on Dec. 3, 2026 (Clerk vacancies list and Members/G000585; Congressional Record, Dec. 3, 2026, H6521). Dropped from Group A; the seat is vacant and no successor is seated. His profile, score, stances and votes stay on file as Former U.S. Representative. Also: Kevin Hern is Oklahoma's sitting senator and replaces Alan Armstrong (now a former senator); Darline Graham is South Carolina's sitting senator, no longer a candidate. Same 100 senators as db/vr-member-map.json."
  }
 }

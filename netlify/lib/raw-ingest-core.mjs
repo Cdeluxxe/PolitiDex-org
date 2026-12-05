@@ -685,6 +685,11 @@ if (FOCUS_SOURCES_APPLIED) {
         source_class: "youtube", source_id: "youtube-channel", url: fs.url, channel_id: fs.channel_id });
       continue;
     }
+    if (fs.source_class === "official_feed") { // the member's own RSS feed, read the way OFFICIAL_FEEDS rows are
+      row.sources.push({ politician_id: row.politician_id, topic: fs.topic, source_type: fs.source_type,
+        source_class: "official_feed", source_id: "official-feed", url: fs.url });
+      continue;
+    }
     const n = row.sources.filter((x) => String(x.source_id || "").startsWith("focus-list-")).length + 1;
     row.sources.push({ politician_id: row.politician_id, topic: fs.topic, source_type: fs.source_type,
       source_class: "curated_page", source_id: `focus-list-${n}`, source_tier: 1, url: fs.url });
