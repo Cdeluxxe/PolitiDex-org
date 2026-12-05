@@ -1461,7 +1461,7 @@
       progressed = false;
       for (var i = 0; i < order.length && n < cap; i++) {
         var side = order[i];
-        if (side === 2 && (take[0] + take[1]) < cap - 2 && (groups[0].length + groups[1].length) > take[0] + take[1]) continue;  // Neutral last
+        if (side === 2 && (groups[0].length + groups[1].length) > take[0] + take[1]) continue;  // Neutral only after every Supports/Opposes bill has a place
         if (take[side] < rank[side].length) { take[side]++; n++; progressed = true; }
       }
       if (!progressed && n < cap && take[2] < rank[2].length) { take[2]++; n++; progressed = true; }
@@ -1591,9 +1591,13 @@
           }
           if (r.line) {
             var tt = wrap(measure, r.title, '500 24px ' + SANS, iw, 1); text(tt.lines[0] || '', ix, yy + 26, '500 24px ' + SANS, INK3); yy += 30 + 12;
-            yy = lines(r.line, ix, yy + 24, '600 28px ' + SANS, '#e8eefc', 36, iw, 4) + 8;
+            var hl = wrap(measure, r.line, '600 28px ' + SANS, iw, 8);   // the line is printed whole; 8 lines is far past the longest on file
+            hl.lines.forEach(function (ln, k) { text(ln, ix, yy + 24 + k * 36, '600 28px ' + SANS, '#e8eefc'); });
+            yy += 24 + hl.lines.length * 36 + 6;
           } else {
-            yy = lines(r.title, ix, yy + 28, '600 27px ' + SANS, INK2, 34, iw, 2) + 6;
+            var nt = wrap(measure, r.title, '600 27px ' + SANS, iw, 2);   // a long title ends in an ellipsis; that is not a reason to drop bills
+            nt.lines.forEach(function (ln, k) { text(ln, ix, yy + 28 + k * 34, '600 27px ' + SANS, INK2); });
+            yy += 28 + nt.lines.length * 34 + 6;
           }
         });
         return yy;
@@ -1637,14 +1641,17 @@
   function planTopic(rec, measure) {
     var CAP = rec.mode === 'full' ? TOPIC_MAX_H : TOPIC_SHORT_MAX_H;
     var p = planTopicAt(rec, measure, CAP, CAP);
-    // A short card drops its last bills (counted in "+N more") until it fits one phone screen.
-    // A full list keeps every bill up to 7200px (a canvas phones can still draw); a topic with more bills
-    // than that drops the last ones the same way, and says how many at the bottom.
+    // A card that does not fit drops its last bills (counted in "+N more"): a short card until it fits one
+    // phone screen, a full list only past the canvas limit. A live topic can hold hundreds of bills, so the
+    // most bills that fit is found by halving, not one at a time.
     if (p.overflow) {
-      for (var cap = Math.min(rec.mode === 'full' ? rec.rows.length : TOPIC_SHORT_ROWS, rec.rows.length) - 1; cap >= 2 && p.overflow; cap--) {
-        rec = Object.assign({}, rec, { cap: cap });
-        p = planTopicAt(rec, measure, CAP, CAP);
+      var lo = 2, hi = Math.min(rec.mode === 'full' ? rec.rows.length : TOPIC_SHORT_ROWS, rec.rows.length) - 1, best = null;
+      while (lo <= hi) {
+        var mid = (lo + hi) >> 1, tryRec = Object.assign({}, rec, { cap: mid }), tp = planTopicAt(tryRec, measure, CAP, CAP);
+        if (!tp.overflow) { best = { rec: tryRec, p: tp }; lo = mid + 1; } else hi = mid - 1;
       }
+      if (best) { rec = best.rec; p = best.p; }
+      else { rec = Object.assign({}, rec, { cap: 2 }); p = planTopicAt(rec, measure, CAP, CAP); }
     }
     var h = Math.min(CAP, Math.max(MIN_H, Math.ceil((p.neededH || p.H) / STEP) * STEP));
     if (h !== CAP) p = planTopicAt(rec, measure, h, CAP);

@@ -102,6 +102,8 @@ for (const key of keys) {
       else { ok(r.when === "" , `${key} ${mode}: ${r.number} has no date on file and prints none`); }
     });
     eq(plan.texts.filter((t) => / · [A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(t)).length, plan.shownRows.filter((r) => r.when).length, `${key} ${mode}: one date per dated bill shown`);
+    // a plain line is printed whole (never clipped), taken from the record
+    plan.shownRows.forEach((r) => { if (r.line) { const flat = plan.texts.join(" ").replace(/\s+/g, " "); ok(flat.includes(r.line.slice(-30)), `${key} ${mode}: ${r.number}'s line is printed whole`); } });
     // sizes
     if (mode === "short") { ok(plan.H <= 2400, `${key} short: ${plan.H}px is within the 2400px cap`); shortMax = Math.max(shortMax, plan.H); }
     else { ok(plan.H <= 7200, `${key} full: ${plan.H}px is within the canvas limit`); fullMax = Math.max(fullMax, plan.H); if (plan.hidden) trimmedFull++; }
@@ -119,6 +121,25 @@ for (const key of keys) {
 ok(sweptRows > 900, `fixture: swept ${sweptRows} bill rows across ${keys.length} topics`);
 ok(datesChecked > 1000, `fixture: ${datesChecked} printed dates checked against the record`);
 ok(lineRows > 300, `fixture: ${lineRows} rows have a plain line`);
+
+// ── a live-sized topic: the served index holds hundreds of bills a topic, most Neutral, with no line or date ──
+{
+  const rows = [];
+  for (let i = 0; i < 4; i++) rows.push({ sitting: "119", number: "H.R. " + (100 + i), title: "Supporting bill " + i, dir: "s", lines: ["Funded a program for clean energy projects in rural towns."], action: { label: "Became law", date: "2025-07-04" } });
+  for (let i = 0; i < 11; i++) rows.push({ sitting: "119", number: "S. " + (200 + i), title: "Opposing bill " + i, dir: "o", lines: ["Repealed a tax credit."], action: { label: "Passed the House", date: "2025-03-04" } });
+  for (let i = 0; i < 159; i++) rows.push({ sitting: i % 2 ? "118" : "119", number: "H.R. " + (3000 + i), title: "A long official title for a neutral bill number " + i + " that runs on for a while", dir: "", lines: [], action: null });
+  for (const mode of ["short", "full"]) {
+    const { rec, plan } = cardOf({ key: "climate_action", rows }, mode), t = plan.texts.join("\n");
+    ok(plan.H <= (mode === "short" ? 2400 : 7200), `live-sized ${mode}: ${plan.H}px is within the cap`);
+    const sh = plan.shownRows;
+    if (mode === "full") ok(sh.filter((r) => r.dir === "s").length === 4 && sh.filter((r) => r.dir === "o").length === 11, "live-sized full: every Supports and Opposes bill is on the card");
+    else ok(sh.some((r) => r.dir === "s") && sh.some((r) => r.dir === "o") && !sh.some((r) => r.dir === ""), "live-sized short: both sides are on the card, ahead of the Neutral pile");
+    ok(sh.length + plan.hidden === 174 && plan.hidden > 0 && /\+\d+ more bills/.test(t), `live-sized ${mode}: the rest are counted ("+${plan.hidden} more")`);
+    ok(!sh.some((r) => r.dir === "" && r.when), `live-sized ${mode}: a bill with no date on file prints none`);
+    ok(/174 BILLS ON FILE/.test(t) && /4 SUPPORT/.test(t) && /11 OPPOSE/.test(t) && /159 NEUTRAL/.test(t), `live-sized ${mode}: the counts cover the whole list`);
+    if (mode === "full") ok(sh.length > 20, "live-sized full: lists as many as fit");
+  }
+}
 
 // ── a topic with no bills: no card, no button ──────────────────────────────
 {
