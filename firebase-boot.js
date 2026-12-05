@@ -427,44 +427,173 @@
     }
   }
 
+  // ══════════════════════════════════════════════════════════════════════════
+  // READ BUDGET — the roster index is cached in this browser, and a quota or
+  // outage answer never turns into a second, bigger read.
+  // ──────────────────────────────────────────────────────────────────────────
+  // Firestore bills one read per document returned, and the field mask above
+  // only shrinks the bytes, not the bill. This index used to be re-read in full
+  // on every page view of every page that loads this file, with nothing kept
+  // between views, and when that read failed the code fell back to reading the
+  // whole collection again through the SDK. So a quota answer (HTTP 429) was
+  // met with a bigger read, and each page view cost the roster size twice.
+  //
+  // Now:
+  //  · A successful index is kept in IndexedDB for _PDX_INDEX_TTL_MS. A page view
+  //    inside that window reads zero documents. The cache only ever holds what
+  //    Firestore answered; it is never edited, merged or seeded from bundled
+  //    data, and it is dropped on its own once it ages out.
+  //  · When the live read fails with a quota or server answer (429 / 5xx) or
+  //    dies half way through the pages, the last good cache is used if there is
+  //    one (marked stale in the console), and the existing "Couldn’t load the
+  //    roster · Retry" line shows if there is not. The full-collection fallback
+  //    is kept for the other failures it was written for (a blocked or
+  //    unauthorised REST call) and is skipped for these.
+  //  · Open the page with ?nocache=1 to skip the cache for one view.
+  //
+  // IndexedDB can be missing (private windows, blocked storage). Every call here
+  // is wrapped so that case behaves exactly like a cache miss.
+  // ══════════════════════════════════════════════════════════════════════════
+  var _PDX_INDEX_TTL_MS = 30 * 60 * 1000;
+  var _PDX_IDB_NAME = 'pdx-roster-cache', _PDX_IDB_STORE = 'kv', _PDX_IDB_KEY = 'politicians-lite-v1';
+  function _pdxIdb() {
+    return new Promise(function (resolve, reject) {
+      try {
+        if (typeof indexedDB === 'undefined' || !indexedDB) { reject(new Error('no indexedDB')); return; }
+        var rq = indexedDB.open(_PDX_IDB_NAME, 1);
+        rq.onupgradeneeded = function () { try { rq.result.createObjectStore(_PDX_IDB_STORE); } catch (e) {} };
+        rq.onsuccess = function () { resolve(rq.result); };
+        rq.onerror = function () { reject(rq.error || new Error('idb open failed')); };
+        rq.onblocked = function () { reject(new Error('idb blocked')); };
+      } catch (e) { reject(e); }
+    });
+  }
+  function _pdxCacheGet() {
+    return _pdxIdb().then(function (idb) {
+      return new Promise(function (resolve) {
+        try {
+          var rq = idb.transaction(_PDX_IDB_STORE, 'readonly').objectStore(_PDX_IDB_STORE).get(_PDX_IDB_KEY);
+          rq.onsuccess = function () {
+            var v = rq.result;
+            resolve(v && v.docs && typeof v.t === 'number' && v.n > 0 ? v : null);
+            try { idb.close(); } catch (e) {}
+          };
+          rq.onerror = function () { resolve(null); try { idb.close(); } catch (e) {} };
+        } catch (e) { resolve(null); }
+      });
+    }).catch(function () { return null; });
+  }
+  function _pdxCachePut(docs, n) {
+    _pdxIdb().then(function (idb) {
+      try {
+        var tx = idb.transaction(_PDX_IDB_STORE, 'readwrite');
+        tx.objectStore(_PDX_IDB_STORE).put({ t: Date.now(), n: n, docs: docs }, _PDX_IDB_KEY);
+        tx.oncomplete = tx.onerror = tx.onabort = function () { try { idb.close(); } catch (e) {} };
+      } catch (e) { try { idb.close(); } catch (e2) {} }
+    }).catch(function () {});
+  }
+  function _pdxNoCacheAsked() {
+    try { return /[?&]nocache=1(&|$)/.test(location.search); } catch (e) { return false; }
+  }
+
+  // Ids the index says exist. A document the index did not list does not exist,
+  // so asking for it one by one would be a billed read that can only answer
+  // "not found". _pdxEnsureFullProfile consults this (only once a complete index
+  // has loaded) before it spends a read.
+  window._pdxIndexIds = window._pdxIndexIds || null;
+
+  // Put one lite record into PROFILES. A full document that already landed (a
+  // person file opened while this index was still paging) is never replaced by
+  // its lite stub: that file has painted off the full record and must stay on it.
+  function _pdxApplyLite(id, obj) {
+    if (window._pdxFullIds.has(id) && PROFILES[id]) return;
+    obj.__lite = true;
+    PROFILES[id] = _pdxFixPhoto(id, obj);
+  }
+  function _pdxIndexDone(count, how) {
+    console.log('📥 Loaded lightweight politician index (' + how + '). Count:', count);
+    window._pdxRosterState = 'done';
+    _pdxRenderRosterStatus();
+    _firestoreLoaded = true;
+    _pdxReleaseDeferred();
+  }
+  // The error a REST page throws, carrying its HTTP status.
+  function _pdxHttpErr(status) { var e = new Error('HTTP ' + status); e.status = status; return e; }
+  // Quota or server trouble: reading more, or reading it all again, cannot help.
+  function _pdxIsQuotaOrOutage(err) {
+    var st = err && err.status;
+    return st === 429 || (typeof st === 'number' && st >= 500) || !!(err && err.midPages);
+  }
+
   // Fetch the lightweight index (paginated). Populates PROFILES with lite stubs
   // (flagged __lite) and flips _firestoreLoaded as soon as it's all in.
   function _pdxLoadDirectoryIndex() {
     window._pdxRosterState = 'loading';
     _pdxRenderRosterStatus();
-    _pdxAuthToken().then(function (tok) {
+    var cachedP = _pdxNoCacheAsked() ? Promise.resolve(null) : _pdxCacheGet();
+    cachedP.then(function (cached) {
+      if (cached && (Date.now() - cached.t) < _PDX_INDEX_TTL_MS && cached.t <= Date.now() + 60000) {
+        var ids = {}, c = 0;
+        Object.keys(cached.docs).forEach(function (id) { ids[id] = 1; _pdxApplyLite(id, cached.docs[id]); c++; });
+        window._pdxIndexIds = ids;
+        _pdxIndexDone(c, 'cached ' + Math.round((Date.now() - cached.t) / 60000) + ' min ago, 0 reads');
+        return;
+      }
+      return _pdxLoadIndexFromServer(cached);
+    });
+  }
+
+  function _pdxLoadIndexFromServer(stale) {
+    return _pdxAuthToken().then(function (tok) {
       var headers = tok ? { Authorization: 'Bearer ' + tok } : {};
-      var count = 0;
+      var count = 0, pages = 0, raw = {};
       function page(token) {
         return fetch(_pdxIndexUrl(token), { headers: headers }).then(function (r) {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
+          if (!r.ok) throw _pdxHttpErr(r.status);
           return r.json();
         }).then(function (data) {
+          pages++;
           (data.documents || []).forEach(function (doc) {
             var id = doc.name.split('/').pop();
-            // A full document that already landed (a person file opened while
-            // this index was still paging) is never replaced by its lite stub:
-            // that file has painted off the full record and must stay on it.
-            if (window._pdxFullIds.has(id) && PROFILES[id]) { count++; return; }
             var fields = doc.fields || {};
             var obj = {};
             for (var k in fields) obj[k] = _pdxRestVal(fields[k]);
-            obj.__lite = true;
-            PROFILES[id] = _pdxFixPhoto(id, obj);
+            // Keep a pristine copy for the cache before PROFILES adds its flags.
+            raw[id] = JSON.parse(JSON.stringify(obj));
+            _pdxApplyLite(id, obj);
             count++;
           });
-          if (data.nextPageToken) return page(data.nextPageToken);
+          if (data.nextPageToken) return page(data.nextPageToken).catch(function (e) {
+            // Some pages were already read and billed. Do not start over.
+            if (e && typeof e === 'object') e.midPages = true;
+            throw e;
+          });
         });
       }
       return page(null).then(function () {
         if (count === 0) throw new Error('empty index');
-        console.log('📥 Loaded lightweight politician index. Count:', count);
-        window._pdxRosterState = 'done';
-        _pdxRenderRosterStatus();
-        _firestoreLoaded = true;
-        _pdxReleaseDeferred();
+        var ids = {}; Object.keys(raw).forEach(function (id) { ids[id] = 1; });
+        window._pdxIndexIds = ids;
+        _pdxCachePut(raw, count);
+        _pdxIndexDone(count, 'live, ' + pages + ' page' + (pages === 1 ? '' : 's'));
       });
     }).catch(function (err) {
+      if (_pdxIsQuotaOrOutage(err)) {
+        window._pdxQuotaHit = true;
+        if (stale && stale.docs) {
+          var ids = {}, c = 0;
+          Object.keys(stale.docs).forEach(function (id) { ids[id] = 1; _pdxApplyLite(id, stale.docs[id]); c++; });
+          window._pdxIndexIds = ids;
+          console.warn('⚠️ Roster read failed (' + (err && err.message) + '); using the saved copy from ' +
+            Math.round((Date.now() - stale.t) / 60000) + ' min ago. No fallback read.');
+          _pdxIndexDone(c, 'stale');
+          return;
+        }
+        console.warn('⚠️ Roster read failed (' + (err && err.message) + '); not retrying with a full read.');
+        window._pdxRosterState = 'error'; _pdxRenderRosterStatus();
+        _firestoreLoaded = true; _pdxReleaseDeferred();
+        return;
+      }
       console.warn('⚠️ Lightweight index unavailable, falling back to full load:', err && err.message);
       _pdxLoadFullCollection();
     });
@@ -507,6 +636,20 @@
     if (window._pdxFullPending[id]) return window._pdxFullPending[id];
     if (typeof db === 'undefined' || !db.collection) {
       window._pdxFullIds.add(id);
+      return Promise.resolve(PROFILES[id] || null);
+    }
+    // READ BUDGET (see the note above _pdxLoadDirectoryIndex). Two cases where a
+    // billed read cannot change the answer, so none is made:
+    //  · a quota or outage answer was already seen on this page: reading one more
+    //    document would fail the same way, so hand back the lite stub as a failed
+    //    fetch does, and leave the id open for a later try;
+    //  · a complete index loaded and does not list this id: the document does not
+    //    exist, which is exactly what the read below would conclude, so take the
+    //    same "not found" exit without asking.
+    if (window._pdxQuotaHit) return Promise.resolve(PROFILES[id] || null);
+    if (window._pdxIndexIds && !window._pdxIndexIds[id]) {
+      window._pdxFullIds.add(id);
+      if (typeof window.PDXDataChanged === 'function') window.PDXDataChanged();
       return Promise.resolve(PROFILES[id] || null);
     }
     var pr = db.collection('politicians').doc(id).get().then(function (doc) {
@@ -573,6 +716,7 @@
       return PROFILES[id] || null;
     }).catch(function (e) {
       delete window._pdxFullPending[id];
+      if (e && e.code === 'resource-exhausted') window._pdxQuotaHit = true;
       console.warn('Lazy profile load failed for', id, e && e.message);
       return PROFILES[id] || null; // fall back to the lite stub
     });
