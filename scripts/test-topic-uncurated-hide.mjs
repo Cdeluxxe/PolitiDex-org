@@ -49,10 +49,10 @@ sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
 vm.runInContext(R("bill-search-index.js"), sandbox);
 const COMMITTED = win.PDX_BILL_SEARCH.slice();
-ok(Array.isArray(COMMITTED) && COMMITTED.length === 614, "fixture: the committed search index has 614 bill pages");
+ok(Array.isArray(COMMITTED) && COMMITTED.length === 615, "fixture: the committed search index has 615 bill pages");
 win.PDX_BILL_SEARCH = COMMITTED.concat(EXTRA);
 const SERVED = win.PDX_BILL_SEARCH;
-eq(SERVED.length, 616, "fixture: the served-style index is the snapshot plus two uncurated rows");
+eq(SERVED.length, 617, "fixture: the served-style index is the snapshot (with H.R. 2317) plus two uncurated rows");
 ok(SERVED.some((r) => r[1] === "H.Amdt. 1080"), "fixture: the hidden amendment is still in the served index, so search can find it");
 vm.runInContext(R("issue-file.js"), sandbox);
 const F = win.PDXIssueFile;
@@ -84,19 +84,22 @@ function has(rows, number) { return rows.some((r) => r.number === number); }
   ok(has(kept, "S. 154"), "S. 154 (Colorado River Basin, no curated side) stays because it has an official page");
   ok(has(kept, "H.R. 302"), "H.R. 302 (Water Rights Protection Act, no side on this topic) stays");
   ok(has(kept, "H.R. 5371"), "H.R. 5371 (a curated mandate page, no side on this topic) stays");
-  eq(kept.length, 7, "lands_preserve keeps its 7 official pages (4 Opposes, 3 Neutral)");
+  eq(kept.length, 8, "lands_preserve keeps its 8 official pages (4 Opposes, 4 Neutral, one of them H.R. 2317)");
   eq(kept.filter((h) => h.dir === "o").length, 4, "lands_preserve: 4 Opposes stay");
-  eq(kept.filter((h) => !h.dir).length, 3, "lands_preserve: the 3 official Neutral pages stay");
+  eq(kept.filter((h) => !h.dir).length, 4, "lands_preserve: the 4 official Neutral pages stay");
 }
 
 // ── a topic whose only served rows are uncurated goes empty ─────────────────
 {
-  const raw = F._topicRows("lands_keep_public", SERVED);
+  // H.R. 2317 (official page, no side) is on lands_keep_public in the live data and stays listed; this
+  // fixture is the topic as it was before it, so the uncurated extras alone are what is tested.
+  const FIX = SERVED.filter((r) => r[1] !== "H.R. 2317");
+  const raw = F._topicRows("lands_keep_public", FIX);
   ok(raw.length === 2 && has(raw, "H.Amdt. 1080") && has(raw, "H.R. 615"),
     "lands_keep_public is tagged only on the uncurated extras in this fixture");
   const kept = F._topicBillsOnFile(raw, OFFICIAL);
   eq(kept.length, 0, "lands_keep_public keeps no uncurated row");
-  const html = F._topicBills("lands_keep_public", SERVED, OFFICIAL);
+  const html = F._topicBills("lands_keep_public", FIX, OFFICIAL);
   ok(/No bill pages on file for this topic yet/.test(html), "an emptied topic prints the empty message");
   ok(!/H\.Amdt\. 1080|H\.R\. 615/.test(html), "the emptied list does not name the hidden bills");
   win.PDXShareLinks = { topicCardButtonHtml: (k) => `<button data-pdx-tcard="${k}"></button>` };
@@ -145,16 +148,19 @@ function has(rows, number) { return rows.some((r) => r.number === number); }
   eq(climate.rows.filter((r) => r.dir === "s").length, 4, "the climate card keeps 4 Supports");
   eq(climate.rows.filter((r) => r.dir === "o").length, 11, "the climate card keeps 11 Opposes");
   const lands = await data("lands_keep_public");
-  eq(lands.rows.length, 0, "topicShareData leaves lands_keep_public empty");
+  eq(lands.rows.length, 1, "topicShareData lists only H.R. 2317 (an official page, no side) on lands_keep_public");
+  ok(lands.rows.length === 1 && lands.rows[0].number === "H.R. 2317" && !lands.rows[0].dir, "H.R. 2317 is on the lands_keep_public card as Neutral");
+  const empty = await data("death_penalty");
+  eq(empty.rows.length, 0, "topicShareData leaves a topic with no official page empty");
   const preserve = await data("lands_preserve");
-  eq(preserve.rows.length, 7, "topicShareData keeps all 7 official lands_preserve pages");
+  eq(preserve.rows.length, 8, "topicShareData keeps all 8 official lands_preserve pages (the 7 plus H.R. 2317)");
   ok(preserve.rows.some((r) => r.number === "S. 154" && !r.dir), "S. 154 stays on the lands_preserve card as Neutral");
 }
 
 // ── the search index itself is not rewritten ────────────────────────────────
 {
   eq(win.PDX_BILL_SEARCH, SERVED, "the filter does not replace the search index");
-  eq(win.PDX_BILL_SEARCH.length, 616, "the served index still holds the uncurated rows");
+  eq(win.PDX_BILL_SEARCH.length, 617, "the served index still holds the uncurated rows");
   ok(win.PDX_BILL_SEARCH.some((r) => r[1] === "H.Amdt. 1080" && r[5].indexOf("climate_action") >= 0),
     "search can still find H.Amdt. 1080 under climate_action");
 }

@@ -144,6 +144,8 @@ export async function recordFromXml(congress, cit, xml) {
 export const mandateKeys = (src) => {
   const out = new Set();
   for (const m of Object.values(src.mandates)) for (const b of m.bills) out.add(`${b.congress}|${b.cit}`);
+  // Bills on no card ("standalone"): same record, topics written by hand in the source.
+  for (const b of src.standalone || []) out.add(`${b.congress}|${b.cit}`);
   return [...out].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 };
 
@@ -158,18 +160,31 @@ async function main() {
   const cacheDir = ci === -1 ? "" : argv[ci + 1];
   if (cacheDir) fs.mkdirSync(cacheDir, { recursive: true });
   const src = JSON.parse(fs.readFileSync(SRC, "utf8"));
-  const records = {};
+  // --only "<congress>|<number>": fetch just that bill and merge it into the file as it stands.
+  const oi = argv.indexOf("--only");
+  const only = oi === -1 ? "" : argv[oi + 1];
+  const standalone = new Map((src.standalone || []).map((b) => [`${b.congress}|${b.cit}`, b]));
+  const prior = only && fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")) : null;
+  const records = prior ? { ...prior.records } : {};
   const held = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, "db", "bill-record.json"), "utf8")).records || {}));
-  for (const key of mandateKeys(src)) {
+  for (const key of mandateKeys(src).filter((k) => !only || k === only)) {
     const [congress, ...rest] = key.split("|");
     const cit = rest.join("|");
     const xml = await fetchXml(congress, cit, cacheDir);
     // A bill the Voting Record holds (db/bill-record.json) has its issues from the migrations; none is read here.
+    if (standalone.has(key)) {
+      // Hand topics, no tagger and no direction: { k, l } as written in the source, plus the newest text version.
+      const t = readBillText(xml).text;
+      const m = standalone.get(key).topics.map((x) => ({ k: x.k, l: x.l }));
+      records[key] = { ...(await recordFromXml(congress, cit, xml)), m, ...(t ? { tx: t } : {}) };
+      process.stdout.write(".");
+      continue;
+    }
     const { _read, ...more } = held.has(key) ? {} : await issuesAndText(xml, key, await fetchTextXml(readBillText(xml).textXmlUrl, cacheDir));
     records[key] = { ...(await recordFromXml(congress, cit, xml)), ...more };
     process.stdout.write(".");
   }
-  const fetchedOn = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const fetchedOn = prior ? prior.fetchedOn : new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   fs.writeFileSync(OUT, render(records, fetchedOn));
   console.log(`\nwrote db/mandate-bill-record.json (${Object.keys(records).length} bills, as of ${fetchedOn})`);
 }

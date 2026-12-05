@@ -3,6 +3,43 @@
  "shortTitles": {
   "H.R. 8469": "Military Construction, Veterans Affairs, and Related Agencies Appropriations Act, 2027"
  },
+ "standalone": [
+  {
+   "cit": "H.R. 2317",
+   "congress": 119,
+   "note": "On no People's Mandate card. A bill page built from the official record (GovInfo BILLSTATUS) and read against the Senate-passed text (engrossed amendment, EAS, Dec. 3, 2026). The topics below are the ones its sections touch, one plain line each; each line was checked against the section it names. No side is set here.",
+   "topics": [
+    {
+     "k": "lands_keep_public",
+     "l": "Hands some federal land to Nevada, counties and cities, and orders sales of other parcels to qualified bidders."
+    },
+    {
+     "k": "lands_local",
+     "l": "Lets governors request talks on land plans and sets up a four-governor commission to suggest faster land swaps and sales."
+    },
+    {
+     "k": "lands_preserve",
+     "l": "Designates wilderness areas, including 12,392 acres at Burbank Canyons, and establishes five National Conservation Areas."
+    },
+    {
+     "k": "lands_balance",
+     "l": "Designates wilderness, keeps existing grazing allowed there, and frees leftover study land, such as about 48,600 acres in Pershing County."
+    },
+    {
+     "k": "tribal_consultation",
+     "l": "Takes federal land into trust for Nevada tribes, such as 11,373 acres for the Pyramid Lake Paiute Tribe, and keeps treaty rights intact."
+    },
+    {
+     "k": "housing",
+     "l": "Has the Interior Secretary review about 33 acres in Truckee Meadows and offer it to governments below market value for affordable housing."
+    },
+    {
+     "k": "water_storage",
+     "l": "Lets a Utah water district and St. George buy about 1,691.4 acres of federal land at fair market value for water reuse projects."
+    }
+   ]
+  }
+ ],
  "mandates": {
   "agenda-termlimits": {
    "title": "Term Limits for Congress",

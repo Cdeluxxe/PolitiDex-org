@@ -139,6 +139,7 @@ window.PDX_BILL_SEARCH = [
   ["119","H.R. 1968","Full-Year Continuing Appropriations and Extensions Act, 2025","enacted","house",["cut_spending","gov_services","strong_defense","health_rural","immig_fentanyl","border_security","national_debt"],{"cut_spending":"s","gov_services":"s","strong_defense":"s","health_rural":"s","immig_fentanyl":"s","border_security":"s","national_debt":"o"}],
   ["119","H.R. 1979","Legislative Line Item Veto Act of 2025","pending","house",[]],
   ["119","H.R. 2056","To require the District of Columbia to comply with federal immigration laws.","passed_house","house",["sanctuary_cities","deportations","border_security"],{"sanctuary_cities":"s","deportations":"s","border_security":"s"}],
+  ["119","H.R. 2317","Northern Nevada Economic Development and Conservation Act of 2026","passed_both","house",["lands_balance","housing","lands_keep_public","lands_local","lands_preserve","tribal_consultation","water_storage"]],
   ["119","H.R. 2352","Abolish Super PACs Act","pending","house",["campaign_finance"]],
   ["119","H.R. 2478","Financial Exploitation Prevention Act of 2025","passed_both","house",[]],
   ["119","H.R. 2483","SUPPORT for Patients and Communities Reauthorization Act","enacted","house",["healthcare","family_support","health_mental","opioid_crisis","immig_fentanyl"],{"healthcare":"s","family_support":"s","health_mental":"s","opioid_crisis":"s","immig_fentanyl":"s"}],

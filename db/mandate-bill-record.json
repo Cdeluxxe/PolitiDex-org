@@ -4494,6 +4494,86 @@
     "d": "2025-03-10"
    }
   },
+  "119|H.R. 2317": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2317",
+   "ch": "house",
+   "in": "2025-03-25",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "A000369",
+     "n": "Rep. Amodei, Mark E. [R-NV-2]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-03-25",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-09-10",
+     "s": "reported",
+     "c": "house",
+     "x": "Reported (Amended) by the Committee on Natural Resources. H. Rept. 119-811, Part I."
+    },
+    {
+     "d": "2026-09-14",
+     "s": "passed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote."
+    },
+    {
+     "d": "2026-12-02",
+     "s": "reported",
+     "c": "senate",
+     "x": "Committee on Energy and Natural Resources. Reported by Senator Lee with an amendment in the nature of a substitute. Without written report."
+    },
+    {
+     "d": "2026-12-03",
+     "s": "passed",
+     "c": "senate",
+     "x": "Passed Senate with an amendment by Unanimous Consent."
+    }
+   ],
+   "t": "Northern Nevada Economic Development and Conservation Act of 2026",
+   "m": [
+    {
+     "k": "lands_keep_public",
+     "l": "Hands some federal land to Nevada, counties and cities, and orders sales of other parcels to qualified bidders."
+    },
+    {
+     "k": "lands_local",
+     "l": "Lets governors request talks on land plans and sets up a four-governor commission to suggest faster land swaps and sales."
+    },
+    {
+     "k": "lands_preserve",
+     "l": "Designates wilderness areas, including 12,392 acres at Burbank Canyons, and establishes five National Conservation Areas."
+    },
+    {
+     "k": "lands_balance",
+     "l": "Designates wilderness, keeps existing grazing allowed there, and frees leftover study land, such as about 48,600 acres in Pershing County."
+    },
+    {
+     "k": "tribal_consultation",
+     "l": "Takes federal land into trust for Nevada tribes, such as 11,373 acres for the Pyramid Lake Paiute Tribe, and keeps treaty rights intact."
+    },
+    {
+     "k": "housing",
+     "l": "Has the Interior Secretary review about 33 acres in Truckee Meadows and offer it to governments below market value for affordable housing."
+    },
+    {
+     "k": "water_storage",
+     "l": "Lets a Utah water district and St. George buy about 1,691.4 acres of federal land at fair market value for water reuse projects."
+    }
+   ],
+   "tx": {
+    "v": "Engrossed Amendment Senate",
+    "d": "2026-12-03"
+   }
+  },
   "119|H.R. 2352": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/2352",
    "ch": "house",
