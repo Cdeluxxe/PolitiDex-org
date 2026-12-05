@@ -172,6 +172,8 @@ export function tooManyRequests(
       headers: {
         "content-type": "text/html; charset=utf-8",
         "retry-after": String(retryAfter),
+        "cache-control": "no-store",
+        "netlify-cdn-cache-control": "no-store",
       },
     });
   }
@@ -185,6 +187,8 @@ export function tooManyRequests(
       headers: {
         "content-type": "application/json",
         "retry-after": String(retryAfter),
+        "cache-control": "no-store",
+        "netlify-cdn-cache-control": "no-store",
       },
     }
   );

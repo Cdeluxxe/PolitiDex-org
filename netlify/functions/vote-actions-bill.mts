@@ -11,9 +11,10 @@ import type { Config } from "@netlify/functions";
 import { publishDeps } from "../lib/vote-actions-db.js";
 import { publishedForBill } from "../lib/vote-actions-publish.js";
 import { limitPublicRead } from "../lib/rate-limit.js";
+import { publicCdnHeaders } from "../lib/public-cdn-cache.mjs";
 
 const json = (status: number, body: unknown, cache = "no-store") =>
-  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": cache } });
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", ...publicCdnHeaders({ status, body, cacheControl: cache, varyQuery: true }) } });
 
 export default async (req: Request): Promise<Response> => {
   const limited = await limitPublicRead(req);

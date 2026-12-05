@@ -40,6 +40,7 @@ import { ISSUE_TOPIC_LABELS } from "../lib/stance-topic-vocab.mjs";
 import { loadReviewFlags, reviewFor, LOCKER_STORE_NAME } from "../lib/evidence-locker-core.mjs";
 import reviewFile from "../../db/evidence-locker-review.json" with { type: "json" };
 import { limitPublicRead } from "../lib/rate-limit.js";
+import { publicCdnHeaders } from "../lib/public-cdn-cache.mjs";
 
 // The at-risk rows' verdict, kept for a few minutes on a warm instance (the
 // response itself is cached 5 minutes at the edge). Keyed by what it was computed
@@ -72,11 +73,11 @@ export default async (req: Request): Promise<Response> => {
     // ?view=keys — the same served set as issue keys only, for the edge (the
     // sitemap's floor merge and the person share preview / crawl block).
     const out = new URL(req.url).searchParams.get("view") === "keys" ? keysBody(body) : body;
-    return Response.json(out, { headers: { "cache-control": "public, max-age=300" } });
+    return Response.json(out, { headers: publicCdnHeaders({ status: 200, body: out, cacheControl: "public, max-age=300", varyQuery: true }) });
   } catch (e: any) {
     console.log(`stated-positions: ERROR ${e?.message || e}`);
     const empty = new URL(req.url).searchParams.get("view") === "keys" ? { keys: {}, count: 0 } : { cards: {}, count: 0 };
-    return Response.json({ ...empty, error: "unavailable" }, { status: 503, headers: { "cache-control": "no-store" } });
+    return Response.json({ ...empty, error: "unavailable" }, { status: 503, headers: publicCdnHeaders({ status: 503, body: { error: "unavailable" }, cacheControl: "no-store" }) });
   }
 };
 

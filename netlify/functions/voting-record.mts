@@ -107,6 +107,7 @@ import {
   MAPPING_VERSION_UNKNOWN,
 } from "../lib/vr-pack.js";
 import { limitPublicRead } from "../lib/rate-limit.js";
+import { publicCdnHeaders } from "../lib/public-cdn-cache.mjs";
 
 const ISSUE_KEYS = new Set<string>((issueKeyData as { keys: string[] }).keys);
 
@@ -224,7 +225,8 @@ function json(body: unknown, status = 200): Response {
       "content-type": "application/json",
       // Public record: fine to cache briefly at the edge/browser. Kept short so
       // corrections propagate quickly; the client also caches in-memory + SW.
-      "cache-control": "public, max-age=60",
+      // CDN cache is added only for 200/304; 5xx and usage_exceeded are no-store.
+      ...publicCdnHeaders({ status, body, cacheControl: "public, max-age=60", varyQuery: true }),
     },
   });
 }
@@ -709,14 +711,14 @@ async function getMember(politicianId: string, url: URL, req: Request): Promise<
   if ((req.headers.get("if-none-match") || "") === etag) {
     return new Response(null, {
       status: 304,
-      headers: { etag, "cache-control": cache, "x-pdx-mapping-version": mv },
+      headers: { etag, ...publicCdnHeaders({ status: 304, cacheControl: cache, varyQuery: true }), "x-pdx-mapping-version": mv },
     });
   }
   return new Response(body, {
     status: 200,
     headers: {
       "content-type": "application/json",
-      "cache-control": cache,
+      ...publicCdnHeaders({ status: 200, body, cacheControl: cache, varyQuery: true }),
       etag,
       "x-pdx-mapping-version": mv,
     },
@@ -731,7 +733,7 @@ async function getMemberStateVotes(politicianId: string, url: URL): Promise<Resp
   const body = wyStateVotesPage(politicianId, pageParams(url)) ?? await readStateVotes(stateVotesDeps, politicianId, pageParams(url));
   return new Response(JSON.stringify(body), {
     status: 200,
-    headers: { "content-type": "application/json", "cache-control": "public, max-age=120, stale-while-revalidate=600" },
+    headers: { "content-type": "application/json", ...publicCdnHeaders({ status: 200, body, cacheControl: "public, max-age=120, stale-while-revalidate=600", varyQuery: true }) },
   });
 }
 
@@ -922,6 +924,7 @@ async function getMemberPack(
         // in this path that must always be re-asked, because it is the thing that
         // knows the answer changed.
         "cache-control": "no-store",
+        ...publicCdnHeaders({ status: 302, cacheControl: "no-store" }),
         "x-pdx-mapping-version": mv,
       },
     });
@@ -953,7 +956,7 @@ async function getMemberPack(
   if ((req.headers.get("if-none-match") || "") === etag) {
     return new Response(null, {
       status: 304,
-      headers: { etag, "cache-control": packCacheControl, "x-pdx-mapping-version": mv },
+      headers: { etag, ...publicCdnHeaders({ status: 304, cacheControl: packCacheControl }), "x-pdx-mapping-version": mv },
     });
   }
   return new Response(JSON.stringify(pack), {
@@ -964,7 +967,7 @@ async function getMemberPack(
       // it names cannot change under it. It is still not `immutable`, because the
       // roll calls behind it can — that is what PACK_TTL_MS is for, and 300s of
       // shared caching is what it was before. The sentinel URL gets no-store.
-      "cache-control": packCacheControl,
+      ...publicCdnHeaders({ status: 200, body: pack, cacheControl: packCacheControl }),
       etag,
       "x-pdx-mapping-version": mv,
     },
