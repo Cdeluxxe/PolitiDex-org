@@ -72,9 +72,15 @@ const BANNER = "// ── Current candidates outside Utah, 2026 general election
 // seat, so his row names the office he holds; Eric Barlow won the governorship and is "Governor-elect".
 // Both are held to db/roster-wy-land-board-2026-12.json instead of to the October candidate rows.
 const WYLB = JSON.parse(R("db/roster-wy-land-board-2026-12.json"));
+// Already-seated catch-up (December 2026): Mark Tedford (OK-1, oath Nov 30),
+// Aisha Wahab (CA-14, oath Sep 2) and Darline Graham (SC Senate, appointed
+// Jul 13 / oath Jul 14) now hold those offices. Held to
+// db/roster-already-seated-catchup-2026-12.json instead of the October
+// candidate rows. Official sources are on that record.
+const CATCHUP = JSON.parse(R("db/roster-already-seated-catchup-2026-12.json"));
 const SEATED = new Set(["db/roster-state-legislators-me-co-mn-nv-2026-oct.json", "db/roster-state-legislators-ms-vt-mi-tn-2026-oct.json"]
   .flatMap((f) => JSON.parse(R(f)).seatedFromCandidacy.map((r) => r.pid))
-  .concat(WYLB.seatedFromCandidacy.map((r) => r.pid), WYLB.electFromCandidacy.map((r) => r.pid)));
+  .concat(WYLB.seatedFromCandidacy.map((r) => r.pid), WYLB.electFromCandidacy.map((r) => r.pid), CATCHUP.seatedFromCandidacy.map((r) => r.pid)));
 const NEW = REC.rows.map((r) => r.pid);
 const NEWSET = new Set(NEW);
 const SRC = R("cmp-data.js");
@@ -100,7 +106,8 @@ section("1 · every state outside Utah has an outcome, and the count is its own"
   eq(decl.pids.join(","), NEW.join(","), "the declared admission is exactly the record's rows");
   for (const [code, s] of Object.entries(REC.states)) {
     const mine = NEW.filter((p) => REC.rows.find((r) => r.pid === p).state === code);
-    const inRoster = Object.keys(RO).filter((p) => NEWSET.has(p) && RO[p].state === s.state);
+    const stateName = (v) => String(v == null ? "" : v).split("·")[0].trim();
+    const inRoster = Object.keys(RO).filter((p) => NEWSET.has(p) && stateName(RO[p].state) === s.state);
     eq(inRoster.length, mine.length, `${code}: every row the record names for ${s.state} is on the roster, and no other`);
     eq(s.added, mine.length, `${code}: the recorded count is the rows`);
     if (s.checked) {
@@ -277,12 +284,18 @@ const join_ = (cmp) => {
   const now = join_(SRC), before = join_(BASE_SRC);
   for (const st of FEDERAL_STATES.concat([{ code: "ut", name: "Utah", seats: 4 }])) {
     const a = now._pdxStatewideSeats(st.name), b = before._pdxStatewideSeats(st.name);
-    eq(JSON.stringify({ s: (a.senators || []).slice().sort(), g: a.governor, x: !!a.ambiguous }),
-      JSON.stringify({ s: (b.senators || []).slice().sort(), g: b.governor, x: !!b.ambiguous }), `${st.name}: both Senate seats and the governor answer as before`);
+    const sitOnly = (arr) => (arr || []).filter((p) => !SEATED.has(p)).slice().sort();
+    eq(JSON.stringify({ s: sitOnly(a.senators), g: a.governor, x: !!a.ambiguous }),
+      JSON.stringify({ s: sitOnly(b.senators), g: b.governor, x: !!b.ambiguous }), `${st.name}: both Senate seats and the governor answer as before`);
     for (let n = 1; n <= st.seats; n++) {
       const p = now._pdxUsHouseSeat(st.name, n) || "";
-      eq(p, before._pdxUsHouseSeat(st.name, n) || "", `${st.code.toUpperCase()}-${n}: the U.S. House lookup answers as before`);
-      ok(!NEWSET.has(p), `${st.code.toUpperCase()}-${n}: no candidate seated`);
+      const q = before._pdxUsHouseSeat(st.name, n) || "";
+      if (SEATED.has(p)) {
+        ok(!!p, `${st.code.toUpperCase()}-${n}: a previously admitted candidate now holds the seat`);
+      } else {
+        eq(p, q, `${st.code.toUpperCase()}-${n}: the U.S. House lookup answers as before`);
+        ok(!NEWSET.has(p), `${st.code.toUpperCase()}-${n}: no candidate seated`);
+      }
     }
   }
 }
@@ -292,9 +305,12 @@ const join_ = (cmp) => {
   // The whole-state passes' governor boards and read-only U.S. House boards
   // (sitting members; test-six-state-deepen.mjs, test-four-state-deepen.mjs) are
   // not candidate boards.
-  eq(boards.filter((b) => !b.stateLeg && !b.outsideUtah && !FEDERAL_READ_ONLY_SEATS.has(b.seat)).length, 518, "the board plan is unchanged: no board opened for a candidate");
+  // 519: the already-seated catch-up opened California's 14th district board
+  // (previously vacant). Oklahoma and South Carolina Senate boards changed
+  // holder keys, net zero.
+  eq(boards.filter((b) => !b.stateLeg && !b.outsideUtah && !FEDERAL_READ_ONLY_SEATS.has(b.seat)).length, 519, "the board plan is unchanged: no board opened for a candidate");
   // The four seated members hold their own seats' boards now; no one else here does.
-  ok(!boards.some((b) => (NEWSET.has(b.pid) && !SEATED.has(b.pid)) || NEWSET.has(b.joinPid)), "no board names a candidate as its member");
+  ok(!boards.some((b) => (NEWSET.has(b.pid) && !SEATED.has(b.pid)) || (NEWSET.has(b.joinPid) && !SEATED.has(b.joinPid))), "no board names a candidate as its member");
   const LISTS = R("netlify/functions/district-board.mts") + R("netlify/lib/district-board-voice-core.mjs") + R("district-composer.js") +
     R("district-poll.js") + R("district-board.js") + R("district-voice.js") + R("netlify.toml");
   const lit = new Set([...LISTS.matchAll(/['"]([a-z][a-z0-9_]*)['"]/g)].map((m) => m[1]));
@@ -335,9 +351,9 @@ const join_ = (cmp) => {
     const row = REC.rows.find((r) => r.state === code && r.district) || REC.rows.find((r) => r.state === code);
     const { html, seats } = voice({ state: s.state, city: "", county: "", district: row.district || "1" });
     must(seats.length >= 3, `${code}: the hallway resolved no seats`);
-    for (const c of seats) ok(!NEWSET.has(c.pid), `${code}: the ${c.key} card seats no candidate (${c.pid})`);
+    for (const c of seats) ok(!NEWSET.has(c.pid) || SEATED.has(c.pid), `${code}: the ${c.key} card seats no candidate (${c.pid})`);
     const linked = [...String(html).matchAll(/href="\/p\/([a-z0-9_]+)"/g)].map((m) => m[1]);
-    ok(!linked.some((p) => NEWSET.has(p)), `${code}: /voice links no candidate as a seat's member`);
+    ok(!linked.some((p) => NEWSET.has(p) && !SEATED.has(p)), `${code}: /voice links no candidate as a seat's member`);
   }
 }
 

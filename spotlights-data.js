@@ -1776,7 +1776,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             { id: 'dan_crenshaw', name: 'Dan Crenshaw', office: 'U.S. Representative · Texas', icon: '🎖', topic: 'Oil, Gas & Nuclear', stance: 'supported' },
             // High-profile senators & influential members — federal wave 19 (July 2026)
             { id: 'ted_budd', name: 'Ted Budd', office: 'U.S. Senator · North Carolina', icon: '🔫', topic: 'Oil, Gas & Nuclear', stance: 'supported' },
-            { id: 'kevin_hern', name: 'Kevin Hern', office: 'U.S. Representative · Oklahoma', icon: '🧾', topic: 'Oil & Gas', stance: 'supported' },
+            { id: 'kevin_hern', name: 'Kevin Hern', office: 'U.S. Senator · Oklahoma', icon: '🧾', topic: 'Oil & Gas', stance: 'supported' },
             // Federal admin leaders & top governors — federal wave 20 (July 2026)
             { id: 'kelly_loeffler', name: 'Kelly Loeffler', office: 'SBA Administrator', icon: '🏢', topic: 'Expand Production', stance: 'supported' },
             { id: 'greg_abbott', name: 'Greg Abbott', office: 'Governor · Texas', icon: '🤠', topic: 'Oil & Gas', stance: 'supported' },
@@ -3131,7 +3131,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             { id: 'josh_gottheimer', name: 'Josh Gottheimer', office: 'U.S. Representative · New Jersey', icon: '🤝', topic: 'Bipartisan Deals', stance: 'mixed' },
             { id: 'marie_gluesenkamp_perez', name: 'Marie Gluesenkamp Perez', office: 'U.S. Representative · Washington', icon: '🔧', topic: 'Fiscal Responsibility', stance: 'mixed' },
             // High-profile senators & influential members — federal wave 19 (July 2026)
-            { id: 'kevin_hern', name: 'Kevin Hern', office: 'U.S. Representative · Oklahoma', icon: '🧾', topic: 'RSC Budget & Cuts', stance: 'supported' },
+            { id: 'kevin_hern', name: 'Kevin Hern', office: 'U.S. Senator · Oklahoma', icon: '🧾', topic: 'RSC Budget & Cuts', stance: 'supported' },
             { id: 'greg_landsman', name: 'Greg Landsman', office: 'U.S. Representative · Ohio', icon: '🤝', topic: 'Bipartisan Deals', stance: 'mixed' },
             // Federal admin leaders & top governors — federal wave 20 (July 2026)
             { id: 'kelly_loeffler', name: 'Kelly Loeffler', office: 'SBA Administrator', icon: '🏢', topic: 'Spending Restraint', stance: 'supported' },

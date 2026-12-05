@@ -1,0 +1,36 @@
+{
+  "_note": "October 2026 candidate rows who have already legally taken office and are no longer candidate rows in cmp-data.js. Official sources only. Kevin Hern's Senate seating is a move of his existing House/Senate-candidate files, not one of these October identity rows, so he is not listed here.",
+  "asOf": "2026-12-04",
+  "seatedFromCandidacy": [
+    {
+      "pid": "mark_tedford",
+      "name": "Mark Tedford",
+      "holds": "U.S. Representative",
+      "office": "U.S. House Candidate (OK-1)",
+      "district": "1",
+      "state": "OK",
+      "oath": "2026-11-30",
+      "source": "https://clerk.house.gov/Members/T000493"
+    },
+    {
+      "pid": "aisha_wahab",
+      "name": "Aisha Wahab",
+      "holds": "U.S. Representative",
+      "office": "U.S. House Candidate (CA-14)",
+      "district": "14",
+      "state": "CA",
+      "oath": "2026-09-02",
+      "source": "https://clerk.house.gov/Members/W000832"
+    },
+    {
+      "pid": "darline_graham",
+      "name": "Darline Graham",
+      "holds": "U.S. Senator",
+      "office": "U.S. Senate Candidate",
+      "state": "SC",
+      "termBegan": "2026-07-13",
+      "oath": "2026-07-14",
+      "source": "https://www.senate.gov/states/SC/senators.htm"
+    }
+  ]
+}
