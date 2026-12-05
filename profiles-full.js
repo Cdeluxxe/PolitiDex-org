@@ -3768,7 +3768,7 @@
         var trN = TR.count(id) || 0;
         if (trN > 0) {
           out.topics = { value: trN + ' issue' + (trN === 1 ? '' : 's'), color: '#8fe0a8',
-            pending: false, note: 'every issue we track for them, grouped by topic' };
+            pending: false, note: 'every issue we track for them, grouped by topic: stated positions plus issues with only a voting record' };
         }
       }
     } catch (e) {}
@@ -3792,7 +3792,7 @@
       } catch (e3) { stN = -1; }
     }
     if (stN >= 0 && (stN || sig)) {
-      out.positions = { value: stN + ' Stated', color: '#c4b5fd', pending: false,
+      out.positions = { value: stN + ' Stated', stated: stN > 0, color: '#c4b5fd', pending: false,
         note: 'stated position' + (stN === 1 ? '' : 's') + ' on file, curated and pipeline-sourced' };
     } else if (sig) {
       out.positions = { value: sig + ' Issue' + (sig === 1 ? '' : 's'), color: '#c4b5fd',
@@ -5194,7 +5194,7 @@
     // then what they stand for, then the record that tests it. The push order here
     // IS the rail order.
     if (_navChips.positions) {
-      _navItems.push({ target: 'pdxsec-positions', icon: '🎯', label: 'Positions',
+      _navItems.push({ target: (_navChips.positions.stated ? 'pdxsec-stated' : 'pdxsec-positions'), icon: '🎯', label: 'Positions',
         live: 'positions', value: _navChips.positions.value, color: _navChips.positions.color,
         note: _navChips.positions.note, pending: _navChips.positions.pending });
     }

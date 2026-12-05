@@ -196,6 +196,10 @@ function harness(opts = {}) {
         ? !!opts.settled(pid)
         : opts.settled !== false),
     },
+    // The roll-call store's memberRecords(): null until a member's payload is filed
+    // (an EMPTY answer is never filed), an array once it has rows. Absent unless a
+    // case passes opts.memberRecords(pid).
+    PDXVotingRecord: opts.memberRecords ? { memberRecords: (pid) => opts.memberRecords(pid) } : undefined,
     // The laziness guardrail: loaded() is fair game, ensure()/whenReady() are not.
     PDXLazyData: {
       loaded: () => !!opts.dataLoaded,
@@ -806,50 +810,65 @@ for (const c of seed) {
   const order = seed.slice(0, 7).map((c) => c.pid);
   const NEVER = order.includes("james_talarico") ? "james_talarico" : order[2];
   const NEXT = order[order.indexOf(NEVER) + 1];
-  const run = () => {
-    const arrived = new Set();
-    const h = harness({
-      seed, dataLoaded: true,
-      answer: (pid) => (pid === NEVER ? (arrived.has(pid) ? thinRead({ pid }) : warmingRead({ pid }))
-        : arrived.has(pid) ? pubRead({ pid }) : warmingRead({ pid })),
-    });
-    const pos = () => { const m = /(\d+) of (\d+)/.exec(h.html); return m ? [+m[1], +m[2]] : null; };
-    return { h, arrived, pos };
-  };
-  for (const target of [NEXT, NEVER]) {
-    const { h, arrived, pos } = run();
-    // Walk to the person the reader chose, in strict sequence from the start card.
-    for (let n = 0; n < 8 && h.pidOf() !== target; n++) h.click(".pdx-hs-next");
-    eq(h.pidOf(), target, `deck: reader reached ${target}`);
-    const p0 = pos();
-    // Every other record lands, one at a time, then the grace sweep runs.
-    const land = order.filter((pid) => pid !== NEVER);
-    for (const pid of land) {
-      arrived.add(pid); h.warmEvent(pid);
-      eq(h.pidOf(), target, `deck: ${target} stays up when ${pid}'s record lands`);
-      eq(pos() && pos()[1], p0[1], `deck: the "of N" count does not change when ${pid}'s record lands`);
-      ok(/pdx-hs-dot/.test(h.html), `deck: the dots stay when ${pid}'s record lands`);
-    }
-    arrived.add(NEVER); h.warmEvent(NEVER);
-    h.runTimers(3000);
-    const survivors = order.filter((pid) => pid !== NEVER);
-    const seq = (from, k) => survivors[(survivors.indexOf(from) + k) % survivors.length];
-    if (target === NEVER) {
-      // Their card is the one leaving: land on the NEXT card in the deck, not the first.
-      eq(h.pidOf(), NEXT, "deck: when the card on screen is ruled out the reader lands on the next card");
-    } else {
-      eq(h.pidOf(), target, "deck: ruling out someone else leaves the reader where they are");
-    }
-    ok(/pdx-hs-dot/.test(h.html), "deck: the dots survive the rule-out");
-    // Strict sequence from here, no skips, no reverts, one full lap.
-    let cur = h.pidOf();
-    for (let k = 0; k < survivors.length; k++) {
-      h.click(".pdx-hs-next");
-      eq(h.pidOf(), seq(cur, 1), `deck: Next from ${cur} goes to the next card in order`);
-      cur = h.pidOf();
-    }
-    ok(!survivors.includes(NEVER) && h.pidOf() !== NEVER, "deck: the person without a publishable read stays out");
+  const arrived = new Set();
+  const h = harness({
+    seed, dataLoaded: true,
+    answer: (pid) => (pid === NEVER ? (arrived.has(pid) ? thinRead({ pid }) : warmingRead({ pid }))
+      : arrived.has(pid) ? pubRead({ pid }) : warmingRead({ pid })),
+  });
+  const start = h.pidOf();
+  // WHILE THE DECK IS STILL SETTLING NOTHING CLAIMS A SIZE. "1 of 6" that later
+  // reads "1 of 3" is a count that was never true (Colt's phone video), so the
+  // count, arrows and dots wait until every card asked about has answered.
+  ok(!/pdx-hs-pos/.test(h.html) && !/pdx-hs-dot/.test(h.html) && !/pdx-hs-next/.test(h.html),
+    "deck: no 'X of N', dots or arrows while cards are still being checked");
+  const land = order.filter((pid) => pid !== NEVER);
+  for (const pid of land) {
+    arrived.add(pid); h.warmEvent(pid);
+    ok(!/pdx-hs-pos/.test(h.html), `deck: still no count after ${pid}'s record lands while others are unanswered`);
   }
+  arrived.add(NEVER); h.warmEvent(NEVER);
+  h.runTimers(21000);   // past the 20s final sweep: nothing is left unanswered
+  const survivors = order.filter((pid) => pid !== NEVER);
+  const pos = () => { const m = /pdx-hs-pos">(\d+) of (\d+)/.exec(h.html); return m ? [+m[1], +m[2]] : null; };
+  const dots = () => (h.html.match(/class="pdx-hs-dot[ "]/g) || []).length;
+  ok(pos() !== null, "deck: once every card has answered the count prints");
+  eq(dots(), pos() && pos()[1], "deck: the 'X of N' count equals the number of dots on screen");
+  ok(!!pos() && pos()[1] >= 2, "deck: the settled deck has more than one card");
+  const seq = (from, k) => survivors[(survivors.indexOf(from) + k) % survivors.length];
+  let cur = h.pidOf();
+  ok(cur !== NEVER && survivors.includes(cur), "deck: the person without a publishable read is not on screen");
+  // Strict sequence, no skips, one full lap.
+  for (let k = 0; k < survivors.length; k++) {
+    h.click(".pdx-hs-next");
+    eq(h.pidOf(), seq(cur, 1), `deck: Next from ${cur} goes to the next card in order`);
+    cur = h.pidOf();
+  }
+  ok(h.pidOf() !== NEVER, "deck: the person without a publishable read stays out");
+  void start; void NEXT;
+}
+{
+  // A MEMBER WHOSE RECORD CAME BACK EMPTY IS RULED OUT AT ONCE, NOT AT THE FINAL SWEEP.
+  // Candidates have no votes: the request ends, memberRecords() stays null, and
+  // brief() keeps saying `warming` for stated positions it cannot test. That used
+  // to hold the first card on "Loading the record…" for the whole 20s (Abdul
+  // El-Sayed, Colt's phone video). The first grace sweep must now drop them.
+  const NONE = seed[0].pid;
+  const h = harness({
+    seed, dataLoaded: true,
+    memberRecords: (pid) => (pid === NONE ? null : [{}]),
+    answer: (pid) => (pid === NONE ? warmingRead({ pid }) : pubRead({ pid })),
+  });
+  h.runTimers(3000);   // the 2.5s grace sweep only — not the 12s or 20s ones
+  ok(h.pidOf() !== NONE && !!h.pidOf(), "empty record: a member whose record came back empty leaves the deck at the first sweep");
+  // A member still being fetched is NOT ruled out: recordSettled is false.
+  const h2 = harness({
+    seed, dataLoaded: true, settled: (pid) => pid !== NONE,
+    memberRecords: () => null,
+    answer: (pid) => (pid === NONE ? warmingRead({ pid }) : pubRead({ pid })),
+  });
+  h2.runTimers(3000);
+  ok(h2.pidOf() === NONE || h2.pidOf() === "", "empty record: a member whose request is still outstanding is not ruled out");
 }
 {
   // The reduced-motion media query is honoured in CSS too, not just in JS.
@@ -931,6 +950,8 @@ for (const c of seed) {
   // roll calls. Nothing new is fetched, parsed or derived on the critical path —
   // the strip rides the read() the visible card was already paying for.
   //
+  // BUDGET NOTE · raised to 17 KB (from 16.5) for the deck-settled gate and the
+  // empty-record rule-out (~0.4 KB gz).
   // BUDGET NOTE · raised to 15 KB / 16.5 KB when the card's name became a real
   // <a href="/p/<canonicalPid>">. The code for that is ten lines — an anchor
   // builder that delegates to PDXPersonLink and a browser-nav guard at the top of
@@ -964,7 +985,7 @@ for (const c of seed) {
   // BUDGET NOTE · combined raised to 19 KB when the seed started carrying the
   // public "most talked about" ranking (a rank and a 90-day view count on each
   // invited card, plus a source label). The renderer itself stayed inside 16.5 KB.
-  ok(rendGz < 16.5 * 1024, `payload: renderer is ${rendGz} B gzipped (budget 16.5 KB)`);
+  ok(rendGz < 17 * 1024, `payload: renderer is ${rendGz} B gzipped (budget 17 KB)`);
   ok(dataGz + rendGz < 19 * 1024,
     `payload: ${dataGz + rendGz} B gzipped on the parser-blocking critical path (budget 19 KB)`);
   console.log(`  critical path: ${dataGz} B + ${rendGz} B = ${dataGz + rendGz} B gzipped`);
@@ -1087,12 +1108,14 @@ for (const c of seed) {
   const h = harness({ seed, noEngine: true });
   eq(h.host.getAttribute("aria-live"), null,
     "a11y: the first paint does not arm the live region, so page load is silent");
-  h.click(".pdx-hs-next");
+  // The arrows wait for a settled deck, so a repaint comes from the data event.
+  h.dataEvent();
   eq(h.host.getAttribute("aria-live"), "polite",
     "a11y: the band becomes a polite live region once it has painted at least once");
   eq(h.host.ops.slice(0, 3).join(" → "), "html → html → attr:aria-live",
     "a11y: the region is armed after the paint it belongs to, never before");
-  ok(/pdx-hs-pos/.test(h.html),
+  const hs = harness({ seed, dataLoaded: true, answer: () => pubRead() });
+  ok(/pdx-hs-pos/.test(hs.html),
     "a11y: the position counter sits inside the announced region, so \"2 of 6\" is spoken with the card");
 }
 

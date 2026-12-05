@@ -222,6 +222,8 @@
     // verdict — the one primary score, and the only integrity section. Anchor
     // emitted by word-action.js.
     'pdxsec-wordaction': 'verdict',
+    // The stated-positions list (word-action.js), which the 🎯 Positions pill opens.
+    'pdxsec-stated': 'verdict',
     // explore — 🌳 All Issues by Topic, the browse gateway, now mounted ABOVE the
     // score rather than under it. Anchor emitted by stance-tree.js.
     // `pdxsec-glance` is its LEGACY ALIAS and lives in this stage for that reason:

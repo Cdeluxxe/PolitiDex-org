@@ -7,7 +7,7 @@
 //   stated  — a curated or pipeline stance (statedStance);
 //             chip "Stated: …",          line "Stated stance on file"
 //   pattern — the record baseline, with no stated stance;
-//             chip "Voting pattern: …",  line "No stated stance · voting pattern used"
+//             chip "Voting record: …",  line "No stated stance · voting record only"
 //   none    — no chip,                   line "No stance on file"
 // Checked on the drawer header, the Key Issue Stances rows and every Word vs
 // Action index row (all five buckets, including Not enough on file and Record
@@ -51,10 +51,10 @@ for (const [pid, recs] of corpus.byMember) {
 const CS = win.PDXConsistency, WA = win.PDXWordAction;
 const LINE = {
   stated: "Stated stance on file",
-  pattern: "No stated stance · voting pattern used",
+  pattern: "No stated stance · voting record only",
   none: "No stance on file",
 };
-const LEAD = { stated: "Stated:", pattern: "Voting pattern:" };
+const LEAD = { stated: "Stated:", pattern: "Voting record:" };
 const SIDES = /^(Supports|Opposes|Mixed)$/;
 const SCORED = ["contradicts", "mixed", "consistent"];
 const text = (h) => String(h || "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
@@ -80,7 +80,7 @@ for (const pid of SAMPLE) {
       ok(!!s, `${tag}: "stated" with no stated stance in the store`);
       ok(c.chip === `Stated: ${c.sideLabel}` && SIDES.test(c.sideLabel), `${tag}: stated chip reads ${c.chip}`);
     } else if (c.kind === "pattern") {
-      ok(c.chip === `Voting pattern: ${c.sideLabel}` && SIDES.test(c.sideLabel), `${tag}: pattern chip reads ${c.chip}`);
+      ok(c.chip === `Voting record: ${c.sideLabel}` && SIDES.test(c.sideLabel), `${tag}: pattern chip reads ${c.chip}`);
       ok(!s, `${tag}: a stated (curated or pipeline) stance is labelled a voting pattern`);
       const bl = win._polBaselineStance(pid, r.key, win.CMP_DATA[pid]);
       ok(bl && bl.basis === "record" && bl.stance === c.side, `${tag}: pattern side is not the record baseline's`);
@@ -101,7 +101,7 @@ for (const pid of SAMPLE) {
         ok(t.includes(c.chip), `${tag}: drawer header lacks "${c.chip}"`);
         ok(!/Stated:/.test(t), `${tag}: drawer header says "Stated:" on a voting pattern`);
       }
-      if (c.kind === "none") ok(!/Stated:|Voting pattern:/.test(t), `${tag}: drawer header prints a position with none on file`);
+      if (c.kind === "none") ok(!/Stated:|Voting record:/.test(t), `${tag}: drawer header prints a position with none on file`);
     }
     // Word vs Action index row, in whatever bucket it is filed.
     if (filed[r.key]) {

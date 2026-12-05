@@ -2177,6 +2177,9 @@
       // Evidence: one block per source, summary then link.
       '.pdxgap-ev-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.4rem;}' +
       '.pdxgap-ev-item{margin:0;padding:0.5rem 0.6rem;border:1px solid rgba(255,255,255,0.1);border-left:3px solid rgba(127,180,255,0.55);border-radius:0.5rem;background:rgba(10,15,30,0.4);}' +
+      '.pdxgap-ev-note{margin:0 0 0.4rem;font-size:0.74rem;line-height:1.4;color:#f3d9a0;}' +
+      '.pdxgap-ev-date,.pdxgap-qp-date{font-size:0.7rem;color:#9fb4d4;white-space:nowrap;}' +
+      '.pdxgap-qp-none{margin:0.1rem 0 0.4rem;font-size:0.78rem;line-height:1.4;color:#f3d9a0;}' +
       '.pdxgap-ev-sum{margin:0 0 0.3rem;font-size:0.8rem;line-height:1.45;color:#dbe5f5;}' +
       '.pdxgap-ev-src{font-size:0.72rem;font-weight:600;color:#7fb4ff;text-decoration:none;word-break:break-word;}' +
       '.pdxgap-ev-src:hover,.pdxgap-ev-src:focus-visible{text-decoration:underline;}' +
@@ -2517,7 +2520,8 @@
       '.pdx-cov{display:inline-block;font-size:0.66rem;line-height:1.35;padding:0.05rem 0.4rem;border-radius:999px;' +
         'border:1px solid rgba(159,180,212,0.35);color:#b9c8e0;white-space:nowrap;}' +
       '.pdx-cov-stated{color:#cfe0f8;border-color:rgba(207,224,248,0.45);}' +
-      '.pdx-cov-pattern{border-style:dashed;}' +
+      '.pdx-cov-pattern{border-style:dashed;color:#f3d9a0;border-color:rgba(243,217,160,0.55);}' +
+      '.pdxgap-cov{font-size:0.74rem;white-space:normal;}' +
       '.pdx-cov-none{color:#8fa2c0;border-style:dotted;}' +
       '.pdxst-cov{margin-top:0.2rem;}' +
       '.pdxlg-big{display:flex;gap:0.5rem;margin:0.35rem 0 0.25rem;}' +
@@ -5758,13 +5762,14 @@
   //   'pattern' — no stated position; the voting record stands in for one. This
   //               is the record baseline (baselineFor) the alignment tool and
   //               Where this conflicts already fall back to. Chip: "Voting
-  //               pattern: Supports" — never worded as "Stated", and never in
+  //               record: Supports", line "No stated stance · voting record
+  //               only" — never worded as "Stated", and never in
   //               Word vs Action (baselines are kept out of the stated map).
   //   'none'    — neither. "No stance on file".
   // Display only: nothing here feeds a verdict, a count or a score.
   var COVERAGE = {
     stated:  { kind: 'stated',  lead: 'Stated:',         label: 'Stated stance on file' },
-    pattern: { kind: 'pattern', lead: 'Voting pattern:', label: 'No stated stance · voting pattern used' },
+    pattern: { kind: 'pattern', lead: 'Voting record:', label: 'No stated stance · voting record only' },
     none:    { kind: 'none',    lead: '',                label: 'No stance on file' }
   };
   function stanceCoverage(pid, issueKey) {
@@ -21002,7 +21007,7 @@
   function _gapEvidence(pid, issueKey, s) {
     var out = [], seen = {};
     if (!s || !pid || !issueKey) return out;
-    var add = function (url, label, summary, from, video, date) {
+    var add = function (url, label, summary, from, video, date, said) {
       if (!_gapHttp(url)) return;
       var u = String(url);
       if (seen[u]) return;
@@ -21010,6 +21015,7 @@
       var x = { url: u, label: String(label || '').trim() || 'Source', summary: _gapClip(summary), from: from };
       if (video && _gapHttp(video.url)) x.video = video;
       if (date) x.date = String(date).trim();
+      if (said) x.said = String(said).trim();
       out.push(x);
     };
     // 1 · the stance card's own sources (curated stances only).
@@ -21075,9 +21081,61 @@
         try { if (L2 && typeof L2.strengthOf === 'function' && it.pipeline && L2.strengthOf(it) === 'mention') return; } catch (e3) {}
         if (pl.strength === 'mention') return;
       }
-      add(it.source.url, it.source.label, pl.excerpt || it.facts || it.headline, 'locker', _gapVideoOf(it), it.date || pl.date || '');
+      add(it.source.url, it.source.label, pl.excerpt || it.facts || it.headline, 'locker', _gapVideoOf(it), it.date || pl.date || '', pl.stated_date || '');
     });
     return out;
+  }
+  // WHEN, IN PLAIN WORDS. A Locker item's `date` is the day it was CAPTURED, not
+  // the day it was said; the date said rides along as pipeline.stated_date. Say
+  // which one is printed, and print nothing rather than guess.
+  function _gapDateText(x) {
+    var fmt = function (v) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || ''));
+      if (!m) return '';
+      var mo = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m[2] - 1];
+      return mo ? mo + ' ' + (+m[3]) + ', ' + m[1] : '';
+    };
+    var d = x && x.said ? fmt(x.said) : '';
+    if (d) return 'Said ' + d;
+    return x && x.date ? (x.from === 'locker' ? 'Captured ' : '') + x.date : '';
+  }
+  // NO STATED STANCE, BUT THE LOCKER HOLDS SOMETHING ON THIS EXACT ISSUE. Read-only,
+  // the same published items _gapEvidence reads (hidden ones and votes left out),
+  // listed by their own links. A mention is shown as a mention: the section says
+  // they do not state a position, and nothing here makes one into a stance.
+  function _gapTopicEvidence(pid, issueKey) {
+    var out = [], seen = {};
+    if (!pid || !issueKey) return out;
+    var items = [];
+    try {
+      var L = window.PDXProfileLocker;
+      if (L && typeof L.forIssue === 'function') items = items.concat(L.forIssue(pid, issueKey) || []);
+      var SD = window.SPOTLIGHT_DATA || {};
+      _gapLkrIds(pid).forEach(function (id) {
+        (Array.isArray(SD[id]) ? SD[id] : []).forEach(function (it) { if (it && it.issueKey === issueKey) items.push(it); });
+        (Array.isArray(_gapLkr[id]) ? _gapLkr[id] : []).forEach(function (it) { if (it && it.issueKey === issueKey) items.push(it); });
+      });
+    } catch (e) {}
+    items.forEach(function (it) {
+      if (!it || !it.source || !_gapHttp(it.source.url) || seen[it.source.url]) return;
+      if (_gapIsVoteItem(it)) return;
+      var pl = it.pipeline || {};
+      var rv = (it.review && it.review.status) || (pl.review && pl.review.status) || '';
+      if (rv === 'hidden') return;
+      seen[it.source.url] = 1;
+      var x = { url: String(it.source.url), label: String(it.source.label || '').trim() || 'Source',
+        summary: _gapClip(pl.excerpt || it.facts || it.headline), from: 'locker', topic: true,
+        mention: !(pl.position === 'support' || pl.position === 'oppose') };
+      var v = _gapVideoOf(it);
+      if (v && _gapHttp(v.url)) x.video = v;
+      if (it.date || pl.date) x.date = String(it.date || pl.date).trim();
+      if (pl.stated_date) x.said = String(pl.stated_date).trim();
+      out.push(x);
+    });
+    return out;
+  }
+  function _gapEvidenceFor(pid, issueKey, s) {
+    return s ? _gapEvidence(pid, issueKey, s) : _gapTopicEvidence(pid, issueKey);
   }
   // One evidence item for a stated-position card: the first item the issue
   // drawer would list, with a shorter clip, a cleaned source label and a date
@@ -21105,10 +21163,12 @@
     };
   }
   function _gapEvidenceHtml(pid, issueKey, s) {
-    var ev = _gapEvidence(pid, issueKey, s);
+    var ev = _gapEvidenceFor(pid, issueKey, s);
     if (!ev.length) return '';
     return '<section class="pdxgap-ev" data-pdxgap-sec="evidence" data-pdxgap-ev-n="' + ev.length + '">' +
       '<div class="pdxgap-sec-h">Evidence</div>' +
+      (s ? '' : '<p class="pdxgap-ev-note">No stated position found yet. These are official statements on this topic' +
+        (ev.every(function (x) { return x.mention; }) ? ' that do not take a clear position.' : '.') + '</p>') +
       '<ul class="pdxgap-ev-list">' +
         ev.map(function (x) {
           return '<li class="pdxgap-ev-item" data-pdxgap-ev="' + escAttr(x.from) + '"' +
@@ -21119,7 +21179,8 @@
                 '<a class="pdxgap-ev-src pdxgap-ev-vid" href="' + escAttr(x.video.url) + '" target="_blank" rel="noopener noreferrer">▶ ' +
                   esc(x.video.label) + ' ↗</a>'
               : '<a class="pdxgap-ev-src" href="' + escAttr(x.url) + '" target="_blank" rel="noopener noreferrer">' +
-                  esc(x.label) + ' ↗</a>') + '</li>';
+                  esc(x.label) + ' ↗</a>') +
+            (_gapDateText(x) ? ' <span class="pdxgap-ev-date">· ' + esc(_gapDateText(x)) + '</span>' : '') + '</li>';
         }).join('') +
       '</ul>' +
     '</section>';
@@ -21152,24 +21213,27 @@
   }
   function _gapQuickProofHtml(pid, issueKey, st, t) {
     var ev = [];
-    try { ev = st ? (_gapEvidence(pid, issueKey, st) || []) : []; } catch (e) { ev = []; }
+    try { ev = _gapEvidenceFor(pid, issueKey, st) || []; } catch (e) { ev = []; }
     // Votes are the formal record's: the table under this block lists them, and
     // Quick proof carries only a door down to it — never a vote line of its own.
     var acts = (t && t.acts) || 0;
     if (!ev.length && !acts) return '';
-    // Every non-vote item the Evidence section lists, in the same order.
+    // Every non-vote item the Evidence section lists, in the same order. With no
+    // stated stance the group is the official statements ON THIS TOPIC, said so;
+    // with none at all, one plain line says the votes are all there is.
     var evHtml = ev.length
       ? '<div class="pdxgap-qp-g" data-pdxgap-qp-g="evidence">' +
-          '<div class="pdxgap-qp-gh">Evidence</div>' +
+          '<div class="pdxgap-qp-gh">' + (st ? 'Evidence' : 'On this topic · no stated position found yet') + '</div>' +
           '<ul class="pdxgap-qp-list">' + ev.map(function (x) {
             return '<li class="pdxgap-qp-ev" data-pdxgap-qp-ev="' + escAttr(x.from) + '"' +
                 (x.video ? ' data-pdxgap-qp-ev-video="1"' : '') + '>' +
               (x.summary ? '<span class="pdxgap-qp-sn">' + esc(_gapQpClip(x.summary)) + '</span> ' : '') +
               '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
-                (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a></li>';
+                (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a>' +
+              (_gapDateText(x) ? ' <span class="pdxgap-qp-date">· ' + esc(_gapDateText(x)) + '</span>' : '') + '</li>';
           }).join('') + '</ul>' +
         '</div>'
-      : '';
+      : (st ? '' : '<p class="pdxgap-qp-none" data-pdxgap-qp-none="1">No stated position found yet · voting record only</p>');
     var more = [];
     if (acts) {
       more.push('<button type="button" class="pdxgap-qp-more" data-pdxgap-qp-to="record">' +
