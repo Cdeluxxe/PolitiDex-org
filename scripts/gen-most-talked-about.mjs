@@ -79,10 +79,10 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
 
 // ── small helpers ────────────────────────────────────────────────────────────
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, "");
 
-async function getJson(url, init = {}, tries = 8) {
+export async function getJson(url, init = {}, tries = 8) {
   let last;
   for (let i = 0; i < tries; i++) {
     try {
@@ -100,7 +100,7 @@ async function getJson(url, init = {}, tries = 8) {
   throw last;
 }
 
-async function pool(items, n, fn) {
+export async function pool(items, n, fn) {
   const out = new Array(items.length);
   let i = 0;
   await Promise.all(Array.from({ length: n }, async () => {
@@ -310,7 +310,7 @@ export function loadRanking(root = ROOT) {
 }
 
 // ── roster loading (reuses the homepage generator's sandbox) ─────────────────
-async function loadRoster() {
+export async function loadRoster() {
   const G = await import("./gen-hero-showcase.mjs");
   const win = G.makeSandbox();
   const vm = await import("node:vm");
@@ -328,7 +328,7 @@ async function loadRoster() {
   return people;
 }
 
-const readJson = (rel) => JSON.parse(readFileSync(join(ROOT, rel), "utf8"));
+export const readJson = (rel) => JSON.parse(readFileSync(join(ROOT, rel), "utf8"));
 
 // ── --resolve: propose titles for profiles that have no bioguide ─────────────
 const NATIONAL_OFFICE = /president|governor|secretary|attorney general|senate candidate|house candidate|mayor|speaker|leader|chair|director|administrator|justice|whip|senator|representative candidate|candidate/i;

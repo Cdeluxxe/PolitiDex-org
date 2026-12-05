@@ -874,7 +874,8 @@ export const zeroEvidenceFirstFromEnv = (env) => !(env && env.PDX_RAW_INGEST_NO_
 export function focusListPids(doc = PRIORITY_PEOPLE) {
   const out = [];
   const seen = new Set();
-  for (const g of ["A", "B"]) {
+  // Group T (trending, written by scripts/gen-trending-coverage.mjs --queue) is read first; absent or empty, nothing changes.
+  for (const g of ["T", "A", "B"]) {
     for (const p of doc?.groups?.[g]?.people || []) {
       const id = typeof p === "string" ? p : p?.pid;
       if (typeof id === "string" && id && !seen.has(id)) { seen.add(id); out.push(id); }

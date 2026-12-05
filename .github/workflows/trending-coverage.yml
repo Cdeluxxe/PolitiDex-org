@@ -1,0 +1,72 @@
+# Trending-story coverage — twice-weekly refresh of who is named in the news
+# and whether they have a PolitiDex profile with sourced stances.
+#
+# Runs scripts/gen-trending-coverage.mjs --queue (public Wikimedia data: the
+# Current events portal and each day's most-viewed articles; read only; no
+# secrets, no production data-store writes). That rewrites
+# db/trending-coverage.json and, when thin people have crawlable pages,
+# groups.T of db/priority-people.json (the raw-ingest focus lane reads T first).
+# If anything changed it opens (or updates) ONE pull request on a fixed branch.
+# Nothing reaches the site until that PR is merged. The PR body is the report
+# table (report only: missing profiles are never auto-added; stale offices need
+# an official-source check).
+name: Trending coverage
+
+on:
+  schedule:
+    # Mondays and Thursdays 10:41 UTC (off the hour; 18 minutes after the
+    # Monday most-talked-about job, so the two do not hit Wikimedia together).
+    - cron: "41 10 * * 1,4"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: trending-coverage
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BRANCH: automation/trending-coverage
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refresh the coverage report and the trending focus group
+        run: |
+          node scripts/gen-trending-coverage.mjs --queue
+          node scripts/test-trending-coverage.mjs
+          node scripts/test-priority-people.mjs
+      - name: Commit and open / update the pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- db/trending-coverage.json db/priority-people.json; then echo "No change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add db/trending-coverage.json db/priority-people.json
+          git commit -m "Refresh trending-story coverage (Wikipedia current events and pageviews)"
+          git push --force origin "$BRANCH"
+          # The PR body: what the refresh is, then the report table (report only;
+          # nothing is added automatically).
+          {
+            echo "Twice-weekly refresh of db/trending-coverage.json (English Wikipedia Current events portal and each day's most-viewed articles) and groups.T of db/priority-people.json (thin or no-stance people the crawler can read, queued first). Read-only public data; merging deploys the report and the queue. Report only: missing profiles are a hand-made PR, and a stale office is checked against an official source first."
+            echo
+            node scripts/gen-trending-coverage.mjs --md
+          } > "$RUNNER_TEMP/pr-body.md"
+          if gh pr view "$BRANCH" --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$BRANCH" --title "Refresh trending-story coverage" --body-file "$RUNNER_TEMP/pr-body.md"
+          else
+            gh pr create --base main --head "$BRANCH" \
+              --title "Refresh trending-story coverage" \
+              --body-file "$RUNNER_TEMP/pr-body.md"
+          fi
