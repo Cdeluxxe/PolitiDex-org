@@ -94,6 +94,22 @@ export type StateVoteItem = {
   topics: string[];
   /** The legislature's own long title ("AN ACT relating to …"), word for word; absent when the source has none. */
   longTitle?: string | null;
+  /** Wyoming pilot: true when this roll call is the bill's counting vote in db/vr-wyoming-bills.json and the member voted Yes or No. */
+  counted?: boolean;
+  /** The issue keys that counting vote is mapped to (only with counted). */
+  countsToward?: string[];
+};
+export type StateRecordIssue = { issueKey: string; weight: number; isPrimary: boolean; supportMeaning: "yea_supports" | "yea_opposes"; rationale: string };
+export type StateRecordVote = {
+  key: string; billRef: string; bill: string; title: string | null; chamber: string; chamberLabel: string; motion: string; date: string;
+  position: "yea" | "nay"; voteWord: "Yes" | "No"; result: string | null; tally: { yes: number; no: number; other: number } | null;
+  sourceUrl: string; digestUrl: string | null; outcome: string | null; issues: StateRecordIssue[];
+};
+/** A member's counting votes for the separate State record (Wyoming pilot). Scored in the browser, never stored. */
+export type StateRecord = {
+  kind: "state-record"; state: string; stateName: string; label: string; source: string; mappingFile: string;
+  rules: { countingMotion: string; lopsidedBelow: number; mappedBills: number };
+  votes: StateRecordVote[];
 };
 export type StateVotesPage = {
   politicianId: string;
@@ -113,6 +129,8 @@ export type StateVotesPage = {
   through?: string | null;
   /** Calendar day the file was last ingested, when a row carries ingestedAt (YYYY-MM-DD). */
   asOf?: string | null;
+  /** Wyoming pilot: the member's counting votes for the separate State record (page 1, unfiltered only). */
+  stateRecord?: StateRecord;
 };
 
 export const DEFAULT_PAGE_SIZE = 10;

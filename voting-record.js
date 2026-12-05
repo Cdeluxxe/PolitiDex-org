@@ -2355,6 +2355,22 @@
       '.pdx-sv-ot[open]>summary::before{transform:rotate(90deg);}',
       '.pdx-sv-ot>summary:focus-visible{outline:2px solid #f5c842;outline-offset:2px;border-radius:.25rem;}',
       '.pdx-sv-ot-t{margin:.15rem 0 0;padding:.1rem 0 .1rem .6rem;border-left:2px solid rgba(159,180,212,.3);font-family:inherit;font-size:.74rem;font-weight:400;line-height:1.45;color:#b8c9e2;overflow-wrap:anywhere;}',
+      '.pdx-sr{border:1px solid rgba(245,200,66,.35);border-radius:.6rem;background:rgba(245,200,66,.04);padding:.6rem .65rem;margin:0 0 .8rem;}',
+      '.pdx-sr-h{font-size:.86rem;font-weight:800;color:#f5d77a;margin:0 0 .1rem;}',
+      '.pdx-sr-score{font-size:.8rem;color:#cbd9ec;margin:.15rem 0 .4rem;}',
+      '.pdx-sr-score b{font-size:1.35rem;color:#fff;font-weight:800;margin-right:.15rem;}',
+      '.pdx-sr-thin{font-size:.76rem;color:#cbd9ec;line-height:1.45;margin:.2rem 0 .45rem;padding:.4rem .5rem;border:1px dashed rgba(159,180,212,.35);border-radius:.4rem;}',
+      '.pdx-sr-topics{list-style:none;margin:0 0 .4rem;padding:0;display:grid;gap:.2rem;font-size:.74rem;color:#b8c9e2;line-height:1.4;}',
+      '.pdx-sr-topics b{color:#dbe6f5;}',
+      '.pdx-sr-tok.is-consistent{color:#6ee7a0;}.pdx-sr-tok.is-contradicts{color:#fca5a5;}.pdx-sr-tok.is-mixed{color:#fcd34d;}',
+      '.pdx-sr-votes>summary{list-style:none;font-size:.74rem;font-weight:700;color:#9fdbff;cursor:pointer;min-height:2rem;display:flex;align-items:center;}',
+      '.pdx-sr-votes>summary::-webkit-details-marker{display:none;}',
+      '.pdx-sr-votes>summary::before{content:"\\25B8";margin-right:.35rem;color:#8ea4c6;}',
+      '.pdx-sr-votes[open]>summary::before{content:"\\25BE";}',
+      '.pdx-sr-votes>summary:focus-visible{outline:2px solid #f5c842;outline-offset:2px;}',
+      '.pdx-sr-map{font-size:.72rem;color:#b8c9e2;line-height:1.4;margin:.25rem 0 0;overflow-wrap:anywhere;}',
+      '.pdx-sr-map b{color:#dbe6f5;}',
+      '.pdx-sv-kind.is-counted{color:#f5d77a;border-color:rgba(245,200,66,.5);border-style:solid;}',
       '.pdx-sv-kind{font-size:.62rem;font-weight:700;letter-spacing:.03em;color:#9fb4d4;border:1px dashed rgba(159,180,212,.4);border-radius:.25rem;padding:.08rem .35rem;white-space:nowrap;}'
     ].join('');
     var st = document.createElement('style');
@@ -2398,6 +2414,11 @@
     meta.push('<a class="pdx-sv-link" href="' + escAttr(svSafeUrl(it.sourceUrl)) + '" target="_blank" rel="noopener noreferrer"' +
       ' title="' + escAttr('Official record · ' + (it.sourceName || 'Open States')) + '">Official source ↗</a>');
     var kind = opts && opts.kind ? '<span class="pdx-sv-kind">' + esc(svKindLabel(it)) + '</span>' : '';
+    // Wyoming pilot: a row on a bill's counting roll call says it counts toward
+    // the separate State record; any other row on a page that carries that flag
+    // says it is not scored. Rows from other sources carry no flag and print as before.
+    if (it.counted === true) kind += '<span class="pdx-sv-kind is-counted" data-sv-counted="1">State vote · counts toward state record</span>';
+    else if (it.counted === false || (opts && opts.srPage)) kind += '<span class="pdx-sv-kind">State vote · not scored</span>';
     meta.push(shareBtn('state_vote', {
       stateName: it.stateName, chamberLabel: it.chamberLabel, bill: it.bill, title: it.title, longTitle: it.longTitle, motion: it.motion,
       date: it.date, voteWord: it.voteWord, vote: it.vote, resultLabel: it.resultLabel, tally: it.tally,
@@ -2417,7 +2438,7 @@
   /** The block body for a state of { items, shown, total, hiddenAsCurated, source, states, done }. */
   function svBodyHtml(s) {
     var shown = s.items.slice(0, s.shown);
-    var html = '<ul class="pdx-sv-list">' + shown.map(function (it) { return svRowHtml(it); }).join('') + '</ul>';
+    var html = '<ul class="pdx-sv-list">' + shown.map(function (it) { return svRowHtml(it, s.stateRecord ? { srPage: true } : null); }).join('') + '</ul>';
     var more = s.shown < s.items.length || s.hasMore;
     if (more) {
       var left = Math.max(0, s.total - s.shown);
@@ -2525,11 +2546,14 @@
     if (!d || !d.items || !d.items.length) return '';
     var stName = d.states && d.states.length === 1 ? d.states[0].name : '';
     var where = stName ? stName + ' Legislature' : 'State legislature';
+    var anyCounted = d.items.some(function (it) { return it && it.counted === true; });
     var more = d.total > d.items.length
       ? '<p class="pdx-sv-note">' + (d.total - d.items.length) + ' more in State legislature votes on the profile.</p>' : '';
     return '<div class="pdx-sv pdx-sv-dr" data-pdxgap-sec="state-votes" data-sv-drawer="' + escAttr(d.issue || '') + '"' + svIssueSkin(d.issue) + ' aria-label="' + escAttr(where + ' floor votes') + '">' +
       '<div class="pdx-sv-dr-h">🏛️ ' + esc(where) + ' floor votes · ' + d.total + '</div>' +
-      '<p class="pdx-sv-sub">State votes, not votes in Congress, on bills filed under this topic. Shown for the record only: ' +
+      '<p class="pdx-sv-sub">State votes, not votes in Congress, on bills filed under this topic. ' +
+        (anyCounted ? 'Rows marked "counts toward state record" are part of the separate State record (' + esc(where) + ') on the profile. Every other row is shown for the record only: '
+                    : 'Shown for the record only: ') +
         'not scored, not in Direction Match, the Evidence Locker or any conflict line.</p>' +
       '<ul class="pdx-sv-list">' + d.items.map(function (it) { return svRowHtml(it, { kind: true }); }).join('') + '</ul>' + more +
       '<p class="pdx-sv-src">Source: <b>' + esc(d.source || 'Open States') + '</b>' + svStampHtml(d) + '</p>' +
@@ -2566,10 +2590,158 @@
     return false;
   }
 
+  // ── State record (Wyoming pilot) ────────────────────────────────────────────
+  // A SEPARATE score for a Wyoming legislator: their stated positions (the same
+  // word ledger the federal read uses, PDXWordAction.wordLedger) tested against
+  // their own Wyoming floor votes on the bills in db/vr-wyoming-bills.json. The
+  // server picks the counting votes (netlify/lib/wy-legislature-votes.ts
+  // wyStateRecordFrom: one per bill per chamber, the final 3rd Reading, never a
+  // lopsided one, only the member's own Yes or No) and sends them as
+  // `stateRecord` on page 1 of ?view=state-votes.
+  //
+  // SAME RULES AS FEDERAL. Each topic is judged by the record engine itself
+  // (window._issueRecordSummary: one point per bill, passage votes carry the
+  // point, the shared Mixed gate), scored count share on the shared 95 / 65
+  // bands (window._pdxMatchBand), weighted tier × evidence, and published only
+  // past the same floors (PDXWordAction.MIN_TESTED_ITEMS = 3 topics,
+  // MIN_TESTED_WEIGHT = 4). Under the floors it says so and prints no number.
+  //
+  // KEPT APART. Nothing here is added to _records, the issue map, the federal
+  // Direction Match headline, the Evidence Locker, ground truth, publish or
+  // promotion. It is read and drawn inside this section only.
+  var SR_MIN_ITEMS = 3, SR_MIN_WEIGHT = 4, SR_EVIDENCE_CAP = 3;
+  function srItems(rec) {
+    var out = [];
+    (rec && Array.isArray(rec.votes) ? rec.votes : []).forEach(function (v) {
+      if (!v || (v.position !== 'yea' && v.position !== 'nay') || !Array.isArray(v.issues) || !v.issues.length) return;
+      out.push({
+        kind: 'vote', position: v.position, actionType: 'passage', action: v.motion || '3rd Reading',
+        measureId: v.billRef, congress: 'wy-state', chamber: v.chamber, date: v.date,
+        issues: v.issues, _sr: v
+      });
+    });
+    return out;
+  }
+  // Same evidence units as word-action.js evidenceOf: mapped weight ÷ 100, never
+  // more than the judged bills, 1 to 3.
+  function srEvidence(sm) {
+    var n = sm ? (sm.consistent || 0) + (sm.contradicts || 0) : 0;
+    if (!n) return 1;
+    var w = (+sm.consistentScore || 0) + (+sm.contradictScore || 0);
+    var capped = w > 0 ? Math.min(n, Math.max(1, Math.round(w / 100))) : n;
+    return Math.max(1, Math.min(capped, SR_EVIDENCE_CAP));
+  }
+  /**
+   * The State record read for one person. Pure: word ledger + counting votes in,
+   * { tested, untested, counts, weight, publishable, pct, token, votes } out.
+   */
+  function srRead(pid, p, rec) {
+    var WA = window.PDXWordAction, summ = window._issueRecordSummary;
+    var minItems = (WA && WA.MIN_TESTED_ITEMS) || SR_MIN_ITEMS, minWeight = (WA && WA.MIN_TESTED_WEIGHT) || SR_MIN_WEIGHT;
+    var items = srItems(rec);
+    var res = { state: (rec && rec.state) || 'WY', stateName: (rec && rec.stateName) || 'Wyoming', tested: [], untested: [],
+      counts: { consistent: 0, contradicts: 0, mixed: 0 }, weight: 0, publishable: false, pct: null, token: null,
+      votes: items.length, minItems: minItems, minWeight: minWeight };
+    if (!WA || typeof WA.wordLedger !== 'function' || typeof summ !== 'function') return res;
+    var ledger = [];
+    try { ledger = WA.wordLedger(pid, p) || []; } catch (e) { ledger = []; }
+    ledger.forEach(function (it) {
+      // Spoken word only: a documented position (or one stated as a pledge).
+      // Tracked pledges resolve from their own ledger and Locker matches from
+      // their federal acts, so neither is re-tested here.
+      if (!it || it.scored === false || !it.issueKey || (it.kind !== 'position' && it.kind !== 'pledge-stated')) return;
+      var stance = it.stance === 'support' || it.stance === 'oppose' || it.stance === 'mixed' ? it.stance : null;
+      var sm = null;
+      try { sm = summ(it.issueKey, stance, items); } catch (e) { sm = null; }
+      var jd = sm ? (sm.consistent || 0) + (sm.contradicts || 0) : 0;
+      if (!sm || !jd || (sm.netVerdict !== 'consistent' && sm.netVerdict !== 'contradicts' && sm.netVerdict !== 'mixed')) {
+        res.untested.push({ issueKey: it.issueKey, stance: stance, label: it.label || svIssueLabel(it.issueKey) });
+        return;
+      }
+      var score = Math.round(100 * (sm.consistent || 0) / jd);
+      var token = (typeof window._pdxMatchBand === 'function' && window._pdxMatchBand(score)) || sm.netVerdict;
+      var ev = srEvidence(sm), w = (it.weight || 1) * ev;
+      var used = items.filter(function (r) { return r.issues.some(function (m) { return m && m.issueKey === it.issueKey; }); })
+        .map(function (r) { return r._sr; });
+      res.tested.push({ issueKey: it.issueKey, label: it.label || svIssueLabel(it.issueKey), stance: stance, tier: it.tier,
+        score: score, token: token, evidence: ev, weight: w, judgedBills: sm.judgedBills || jd, votes: used });
+      res.weight += w;
+      if (res.counts[token] === undefined) res.counts[token] = 0;
+      res.counts[token]++;
+    });
+    var n = res.tested.length;
+    res.publishable = n >= minItems && res.weight >= minWeight;
+    if (res.publishable) {
+      res.pct = typeof WA.directionPct === 'function' ? WA.directionPct(res.counts, n)
+        : Math.round(100 * ((res.counts.consistent || 0) + (res.counts.mixed || 0) / 2) / n);
+      res.token = (typeof window._pdxMatchBand === 'function' && window._pdxMatchBand(res.pct)) || null;
+    }
+    return res;
+  }
+
+  var SR_TOKEN_WORD = { consistent: 'Votes match words', mixed: 'Mixed', contradicts: 'Votes go against words' };
+  var SR_STANCE_WORD = { support: 'Says they support', oppose: 'Says they oppose', mixed: 'Mixed stance' };
+  function srVoteHtml(v) {
+    var yes = v.position === 'yea';
+    var issues = (v.issues || []).map(function (m) {
+      var lab = svIssueLabel(m.issueKey) || m.issueKey;
+      return '<p class="pdx-sr-map"><b>' + esc(lab) + ':</b> a Yes ' + (m.supportMeaning === 'yea_opposes' ? 'opposes' : 'supports') + ' this. ' + esc(m.rationale || '') + '</p>';
+    }).join('');
+    var links = '<a class="pdx-sv-link" href="' + escAttr(svSafeUrl(v.sourceUrl)) + '" target="_blank" rel="noopener noreferrer">Official source ↗</a>' +
+      (v.digestUrl ? ' <span aria-hidden="true">·</span> <a class="pdx-sv-link" href="' + escAttr(svSafeUrl(v.digestUrl)) + '" target="_blank" rel="noopener noreferrer">Bill digest ↗</a>' : '');
+    return '<li class="pdx-sv-row" data-vote="' + (yes ? 'yes' : 'no') + '" data-sr-key="' + escAttr(v.key || '') + '">' +
+      '<div class="pdx-sv-top"><span class="pdx-sv-chip is-' + (yes ? 'yes' : 'no') + '">' + (yes ? 'Yes' : 'No') + '</span>' +
+        '<span class="pdx-sv-bill">' + esc(v.bill || '') + '</span><span class="pdx-sv-kind">State vote</span>' +
+        (v.date ? '<span class="pdx-sv-date">' + esc(svDate(v.date)) + '</span>' : '') + '</div>' +
+      (v.title ? '<div class="pdx-sv-title">' + esc(v.title) + '</div>' : '') +
+      issues +
+      '<div class="pdx-sv-meta"><span>' + esc((v.chamberLabel || '') + ' · ' + (v.motion || '3rd Reading')) + '</span>' +
+        (v.tally ? '<span aria-hidden="true">·</span><span>' + esc((v.result ? v.result + ' ' : '') + v.tally.yes + '–' + v.tally.no) + '</span>' : '') +
+        '<span aria-hidden="true">·</span>' + links + '</div>' +
+    '</li>';
+  }
+  /** The labelled State record block. '' when the person has no counting state votes. */
+  function srBlockHtml(r, rec) {
+    if (!rec || !Array.isArray(rec.votes) || !rec.votes.length || !r) return '';
+    var where = (r.stateName || 'Wyoming') + ' Legislature';
+    var n = r.tested.length, html = '';
+    html += '<div class="pdx-sr" data-sr-state="' + escAttr(r.state) + '" aria-label="' + escAttr('State record (' + where + ')') + '">';
+    html += '<div class="pdx-sr-h">⚖️ State record (' + esc(where) + ')</div>';
+    html += '<p class="pdx-sv-sub">What they say, checked against their own ' + esc(where) +
+      ' floor votes on bills reviewed for a clear direction. This is a separate score. It does not change the Direction Match number, which uses votes in Congress.</p>';
+    if (r.publishable && r.pct !== null) {
+      html += '<div class="pdx-sr-score" data-sr-pct="' + r.pct + '"><b>' + r.pct + '%</b> match <span>· ' + n + ' topic' + (n === 1 ? '' : 's') + ' tested' +
+        (r.token && SR_TOKEN_WORD[r.token] ? ' · ' + esc(SR_TOKEN_WORD[r.token]) : '') + '</span></div>';
+    } else {
+      html += '<p class="pdx-sr-thin" data-sr-thin="1">Not enough tested topics yet: ' + n + ' of ' + r.minItems +
+        ' needed. A score shows once at least ' + r.minItems + ' topics they have spoken on also have counted state votes.</p>';
+    }
+    if (n) {
+      html += '<ul class="pdx-sr-topics">' + r.tested.map(function (t) {
+        return '<li><b>' + esc(t.label) + '</b> · ' + esc(SR_STANCE_WORD[t.stance] || '') + ' · <span class="pdx-sr-tok is-' + escAttr(t.token) + '">' +
+          esc(SR_TOKEN_WORD[t.token] || t.token) + '</span> · ' + t.votes.length + ' state vote' + (t.votes.length === 1 ? '' : 's') + '</li>';
+      }).join('') + '</ul>';
+    }
+    var cv = rec.votes.length;
+    html += '<details class="pdx-sr-votes"><summary>' + cv + ' counted state vote' + (cv === 1 ? '' : 's') + '</summary>' +
+      '<ul class="pdx-sv-list">' + rec.votes.map(srVoteHtml).join('') + '</ul></details>';
+    html += '<p class="pdx-sv-note">How it counts: one vote per bill in each chamber, the final 3rd Reading roll call. Voice votes, unanimous consent, ' +
+      'lopsided votes (losing side under 10%), Excused and Absent never count. Bills are picked by hand from the official text on wyoleg.gov; every other vote below is shown for the record only.</p>';
+    html += '</div>';
+    return html;
+  }
+
   function svPaint() {
     var el = document.getElementById('pdx-state-votes');
     if (!el || !_sv) return;
-    el.innerHTML = svHeadHtml(_sv) + '<div class="pdx-sv-body">' + svBodyHtml(_sv) + '</div>';
+    var sr = '';
+    if (_sv.stateRecord) {
+      try {
+        var prof = (window.PROFILES && window.PROFILES[_sv.id]) || (window.CMP_DATA && window.CMP_DATA[_sv.id]) || null;
+        sr = srBlockHtml(srRead(_sv.id, prof, _sv.stateRecord), _sv.stateRecord);
+      } catch (e) { sr = ''; }
+    }
+    el.innerHTML = svHeadHtml(_sv) + sr + '<div class="pdx-sv-body">' + svBodyHtml(_sv) + '</div>';
     el.style.display = '';
   }
 
@@ -2607,6 +2779,7 @@
     if (data.asOf) _sv.asOf = data.asOf;
     if (data.through) _sv.through = data.through;
     if (data.topics && typeof data.topics === 'object') _sv.topics = data.topics;
+    if (data.stateRecord && Array.isArray(data.stateRecord.votes)) _sv.stateRecord = data.stateRecord;
   }
 
   function svMore(btn) {
@@ -2718,6 +2891,13 @@
     drawerBlock: svDrawerBlock,
     kindLabel: svKindLabel,
     STEP: SV_STEP
+  };
+  // The separate State record (Wyoming pilot). Read and drawn in this section only.
+  window.PDXStateRecord = {
+    read: srRead,
+    blockHtml: srBlockHtml,
+    voteHtml: srVoteHtml,
+    items: srItems
   };
 
   // ═══════════════════════════════════════════════════════════════════════════
