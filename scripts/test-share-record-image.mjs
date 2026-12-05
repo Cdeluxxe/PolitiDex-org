@@ -96,7 +96,7 @@ const widParts = [
 ];
 const stData = { topic: "H.R. 1: Extending the 2017 Tax Law", issueKey: "lower_taxes", issueStance: "support", text: "As Majority Whip, counted and secured votes for the One Big Beautiful Bill Act.",
   evidence: "Recorded a Yea vote on H.R. 1, Senate Roll Call Vote 372, July 1, 2025.", source: { label: "U.S. Senate", url: "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00372.htm" }, evidenceType: "vote",
-  whatItDoes: { text: "Keeps the 2017 tax law's rates in place (12% instead of 15% on a middle slice of income, and 37% instead of 39.6% at the top) and the higher standard deduction. A married couple can take $31,500 off their taxable income before tax is figured (IRS, 2025). Through 2028, new deductions cover qualified tip income, overtime pay, some car-loan interest, and people age 65 or older.",
+  whatItDoes: { line: "extends the 2017 tax law and adds temporary deductions through 2028.", text: "Keeps the 2017 tax law's rates in place (12% instead of 15% on a middle slice of income, and 37% instead of 39.6% at the top) and the higher standard deduction. A married couple can take $31,500 off their taxable income before tax is figured (IRS, 2025). Through 2028, new deductions cover qualified tip income, overtime pay, some car-loan interest, and people age 65 or older.",
     parts: widParts,
     source: { label: "Congressional Research Service, Tax Provisions in P.L. 119-21 (R48611)", url: "https://www.congress.gov/crs-product/R48611", date: "2025-07-29", cite: "Congressional Research Service, R48611, Jul 29, 2025" } } };
 const lv = R.findLinkedVote(stData, stItems);
@@ -108,25 +108,33 @@ const ft = full.texts.join("\n");
 ok(!full.texts.some((t) => /WHIPPING/i.test(t)), "the opaque curated topic is not printed");
 ok(!full.texts.some((t) => /H\.R\. 1:\s*Extending the 2017 Tax Law/i.test(t)), "the bill ident is not glued onto the specific topic as one label");
 ok(full.texts.some((t) => /Cut Income & Business Taxes/i.test(t)), "broad issue-map label is the family-colour topic chip");
-ok(full.texts.some((t) => /^Extending the 2017 Tax Law$/.test(t)), "specific sub-topic sits under the family chip, with the bill prefix stripped");
-ok(full.texts.some((t) => /^One topic in this bill$/.test(t)), "a short connector says this is one topic in the bill");
-ok(full.texts.some((t) => /^SUPPORTS$/.test(t)) && full.texts.some((t) => /^H\.R\. 1$/.test(t)) && full.texts.some((t) => /^One Big Beautiful Bill Act$/.test(t)), "the bill block is ident + title with the SUPPORTS badge");
+ok(!full.texts.some((t) => /^Extending the 2017 Tax Law$/.test(t)), "v10: with a plain bill line the specific topic is not repeated on the person card");
+ok(!full.texts.some((t) => /^One topic in this bill$/.test(t)), "v10: the old connector line is gone");
+ok(full.texts.some((t) => /^SUPPORTS$/.test(t)), "the person card carries the SUPPORTS badge");
+const idx = (re) => full.texts.findIndex((t) => re.test(t));
+ok(idx(/^JOHN BARRASSO$/) >= 0 && idx(/^JOHN BARRASSO$/) < idx(/^SUPPORTS$/) && idx(/^SUPPORTS$/) < idx(/^THEIR WORDS$/) && idx(/^THEIR WORDS$/) < idx(/^ON THE BILL$/) && idx(/^ON THE BILL$/) < idx(/^EVIDENCE$/) && idx(/^EVIDENCE$/) < idx(/^VOTE RECORD$/), "v10 order is person, side, their words, the bill in one line, evidence, vote record");
+const wordsOp = full.ops.find((o) => o.op === "text" && /^As Majority Whip/.test(o.t));
+ok(wordsOp && fontPx(wordsOp.font) >= 38, "their words are big (38px or more) near the top of the card");
+const billLineText = full.texts.filter((t) => /One Big Beautiful Bill Act|adds temporary deductions/.test(t) && !/^One Big Beautiful Bill Act$/.test(t)).join(" ");
+ok(/H\.R\. 1 · One Big Beautiful Bill Act: extends the 2017 tax law and adds temporary/.test(billLineText.replace(/\s+/g, " ")) || (full.texts.some((t) => /^H\.R\. 1 · One Big Beautiful Bill Act: extends the 2017 tax law and/.test(t)) && full.texts.some((t) => /^adds temporary deductions through 2028\.$/.test(t))), "the bill is cut to one plain line: H.R. 1 · title: extends the 2017 tax law and adds temporary deductions through 2028");
+ok(!full.texts.includes("WHAT IT DOES") && !full.texts.some((t) => /^PERMANENT\b/.test(t)) && !full.texts.some((t) => /^TEMPORARY\b/.test(t)) && !full.texts.some((t) => /12% instead of 15%|\$31,500/.test(t)), "v10: the Permanent/Temporary explainer block is not on the person card");
+ok(full.H < 2250, "v10: the person card is noticeably shorter than v9 (which filled the 2400 cap)");
 const famToken = win.PDXIssueColors.getIssueColor("lower_taxes");
 ok(famToken.mapped && famToken.color === "#FF6B4A", "lower_taxes resolves to the Spending/Debt family colour");
 ok(full.ops.some((o) => o.op === "pill" && String(o.line).toUpperCase() === "#FF6B4A"), "family topic chip stroke uses the family colour");
-ok(full.ops.some((o) => o.op === "text" && o.t === "Extending the 2017 Tax Law" && String(o.color).toUpperCase() === "#FF6B4A"), "specific sub-topic is drawn in the family colour, not gray");
+const noLine = R.plan(R.normalize("stance", Object.assign({}, stData, { whatItDoes: undefined }), "barrasso", { vote: lv }), measure);
+ok(noLine.ops.some((o) => o.op === "text" && o.t === "Extending the 2017 Tax Law" && String(o.color).toUpperCase() === "#FF6B4A"), "with no plain bill line, the specific sub-topic is drawn in the family colour, not gray");
 ok(full.texts.includes("THEIR WORDS") && full.texts.includes("EVIDENCE") && full.texts.includes("VOTE RECORD") && full.texts.includes("VOTED YEA"), "card shows words, evidence and the backing vote");
-ok(full.texts.includes("WHAT IT DOES") && full.texts.some((t) => /^PERMANENT\b/.test(t)) && full.texts.some((t) => /^TEMPORARY\b/.test(t)), "What it does is split into Permanent and Temporary rows from the stance data");
-ok(full.texts.includes("Permanent: no end date") && full.texts.includes("Temporary part ends 2028") && full.ops.filter((o) => o.op === "arrow").length === 1, "one shared timeline marks both end points: no end date and ends 2028");
+ok(full.texts.includes("Permanent: no end date") && full.texts.includes("Temporary part ends 2028") && full.ops.filter((o) => o.op === "arrow").length === 1, "the slim strip marks both end points: no end date and ends 2028");
+const legendY = full.ops.filter((o) => o.op === "text" && /^(Permanent: no end date|Temporary part ends 2028)$/.test(o.t)).map((o) => o.y);
+ok(legendY.length === 2 && legendY[0] === legendY[1], "the strip legend is one row (slim), not stacked detail lines");
 ok(full.texts.some((t) => /2017 tax law/.test(t)) && !full.texts.some((t) => /TCJA/i.test(t)), "the card spells out the 2017 tax law and does not print TCJA");
-ok(full.texts.some((t) => /no end date/.test(t)) && full.texts.some((t) => /2025 → 2028/.test(t)), "each row has a time label: no end date vs 2025–2028");
-ok(full.texts.some((t) => /tip income/.test(t)) && full.texts.some((t) => /overtime pay/.test(t)), "the temporary row names the tips, overtime, car-loan and over-65 deductions");
 ok(full.ops.some((o) => o.op === "arrow") && full.ops.filter((o) => o.op === "pill" && o.h === 18).length >= 2, "a time scale draws an open-ended permanent bar (arrow) and a track plus a temporary bar");
 const barFills = [...new Set(full.ops.filter((o) => o.op === "pill" && o.h === 18 && o.line).map((o) => o.fill))];
 ok(barFills.length >= 2, "permanent and temporary bars use two distinguishable neutral tones");
 ok(barFills.every((c) => !/#4ade80|#f87171|#22c55e|#ef4444|#16a34a|#dc2626/i.test(String(c))), "timeline tones are not green or red");
 ok(full.ops.some((o) => o.op === "text" && /700 26px/.test(o.font) && /^20\d\d$/.test(o.t)), "year tick labels are 26px on the time scale");
-ok(full.texts.some((t) => /Source: Congressional Research Service, R48611, Jul 29, 2025/.test(t)), "What it does names CRS R48611 and the July 29, 2025 date");
+ok(full.texts.some((t) => /Source: Congressional Research Service, R48611, Jul 29, 2025/.test(t)), "the bill line names CRS R48611 and the July 29, 2025 date");
 const plainWid = R.plan(R.normalize("stance", { topic: "Cut Income & Business Taxes", issueKey: "lower_taxes", issueStance: "support", text: "Supports lower taxes.",
   whatItDoes: { text: "Cuts income tax rates.", source: { cite: "Congressional Research Service, R48611, Jul 29, 2025" } } }, "barrasso"), measure);
 ok(plainWid.texts.includes("WHAT IT DOES") && plainWid.texts.some((t) => /Cuts income tax rates/.test(t)) && !plainWid.texts.some((t) => /^PERMANENT$/.test(t)), "with no parts, the card falls back to the plain What it does paragraph");
@@ -143,7 +151,7 @@ const emItems = [{ kind: "vote", chamber: "house", rollNumber: 190, congress: 11
 const emLv = R.findLinkedVote(emData, emItems);
 ok(emLv && emLv.rollNumber === 190, "House clerk /Votes/YYYYNNN links the exact roll");
 const em = R.plan(R.normalize("stance", emData, "emmer", { vote: emLv }), measure);
-ok(em.texts.some((t) => /Tom Emmer/i.test(t)) && em.texts.some((t) => /^H\.R\. 1$/.test(t)) && em.texts.some((t) => /Cut Income & Business Taxes/i.test(t)) && em.texts.some((t) => /^Extending the 2017 Tax Law$/.test(t)), "Emmer's card uses the same who / bill / topic / specific story");
+ok(em.texts.some((t) => /Tom Emmer/i.test(t)) && em.texts.some((t) => /^H\.R\. 1$/.test(t)) && em.texts.some((t) => /Cut Income & Business Taxes/i.test(t)) && em.texts.some((t) => /^SUPPORTS$/.test(t)) && em.texts.some((t) => /^H\.R\. 1 · One Big Beautiful Bill Act: extends/.test(t)), "Emmer's card uses the same person-first story: who / side / words / one bill line");
 ok(!em.texts.some((t) => /H\.R\. 1:\s*Extending/i.test(t)), "Emmer's card is not hard-coded and does not glue the bill onto the topic");
 const plain = R.plan(R.normalize("stance", { topic: "Cut Income & Business Taxes", issueKey: "lower_taxes", issueStance: "support", text: "Supports lower taxes." }, "barrasso"), measure);
 ok(plain.texts.some((t) => /Cut Income & Business Taxes/i.test(t)) && !plain.texts.some((t) => /^One topic in this bill$/.test(t)) && !plain.texts.some((t) => /^Extending the 2017 Tax Law$/.test(t)), "when the topic is just the family label, there is no invented specific part or bill connector");
@@ -192,6 +200,37 @@ function cardContains(p, msg) {
   });
   ok(leaks.length === 0, msg + " — card contains its content (leaks: " + leaks.map((o) => (o.t || o.op) + "@" + Math.round(o.y) + "/" + Math.round(bottom)).join(", ") + ")");
 }
+// v10: the bill-first, person-neutral card (kind "bill")
+const billData = { congress: 119, number: "H.R. 1", title: "One Big Beautiful Bill Act", publicLaw: "Public Law 119-21", issueKey: "lower_taxes", topic: "H.R. 1: Extending the 2017 Tax Law",
+  whatItDoes: stData.whatItDoes,
+  sources: [{ label: "Tax rates: CRS RL34498; deductions: IRS Tax Tip 2026-12", url: "https://www.irs.gov/newsroom/new-and-enhanced-deductions-for-individuals" }],
+  outcomes: [
+    { label: "Senate", text: "Passed 51–50. The Vice President cast the tie-breaking vote.", date: "2025-07-01", cite: "U.S. Senate roll call 372 · 119th Congress, 1st session · senate.gov" },
+    { label: "House", text: "Passed 218–214 on the final vote.", date: "2025-07-03", cite: "U.S. House roll call 190 · 119th Congress, 1st session · clerk.house.gov" }] };
+const billRec = R.normalize("bill", billData);
+ok(billRec && billRec.kind === "bill" && billRec.pid === "", "a bill record is normalized with no person attached");
+const bc = R.plan(billRec, measure);
+const bt = bc.texts.join("\n");
+ok(bc.texts.includes("BILL") && bc.texts.some((t) => /^H\.R\. 1$/.test(t)) && bc.texts.some((t) => /^One Big Beautiful Bill Act$/.test(t)), "bill card: the bill number and title are the hero, with a BILL badge");
+ok(!/Barrasso|Emmer|Unknown official|SUPPORTS|OPPOSES|THEIR WORDS|STANCE|EVIDENCE|VOTE RECORD/i.test(bt), "bill card: no politician, no side badge, no quote, no stance (person-neutral)");
+ok(!bc.ops.some((o) => o.op === "photo"), "bill card: no portrait frame");
+ok(bc.texts.some((t) => /Cut Income & Business Taxes/i.test(t)) && bc.ops.some((o) => o.op === "pill" && String(o.line).toUpperCase() === "#FF6B4A"), "bill card: the topic chip is in the family colour");
+ok(bc.texts.includes("WHAT IT DOES") && bc.texts.some((t) => /^PERMANENT\b/.test(t)) && bc.texts.some((t) => /^TEMPORARY\b/.test(t)), "bill card: the full What it does has both Permanent and Temporary rows");
+ok(bc.texts.some((t) => /12% instead of 15%/.test(t)) && bc.texts.some((t) => /\$31,500/.test(t)) && bc.texts.some((t) => /\$25,000/.test(t)) && bc.texts.some((t) => /\(IRS/.test(t)), "bill card: the plain-language lines carry the IRS-sourced examples");
+ok(bc.texts.includes("Permanent: no end date") && bc.texts.includes("Temporary part ends 2028") && bc.ops.filter((o) => o.op === "arrow").length === 1 && bc.texts.includes("2036+"), "bill card: the full 2025 to 2036+ timeline with both end points");
+ok(bc.texts.some((t) => /^Source: Congressional Research Service, R48611, Jul 29, 2025$/.test(t)), "bill card: the CRS R48611 source line");
+ok(bc.texts.includes("HOW IT PASSED") && bc.texts.some((t) => /Passed 51–50\. The Vice President cast the tie-breaking vote\./.test(t)) && bc.texts.some((t) => /Passed 218–214 on the final vote\./.test(t)) && bc.texts.includes("Jul 1, 2025") && bc.texts.includes("Jul 3, 2025"), "bill card: the Senate 51–50 (VP tie-break, Jul 1, 2025) and the House result are printed with dates");
+ok(/irs\.gov/.test(bt) && /senate\.gov/.test(bt) && /clerk\.house\.gov/.test(bt) && /congress\.gov/.test(bt), "bill card: every source is written out (CRS, IRS, Senate, House Clerk)");
+ok(bc.texts.includes("politidex.fyi/b/119/H.R.%201") && !bc.texts.some((t) => /politidex\.fyi\/p\//.test(t)), "bill card: the footer is the bill's own existing page /b/119/H.R. 1, not a person's page");
+ok(/PDX_BILL_PAGES/.test(read("bill-pages.js")) && /"119\/H\.R\. 1": 1/.test(read("bill-pages.js")), "the footer address is an existing bill page (no new route)");
+ok(!/#4ade80|#f87171|#22c55e|#ef4444|#16a34a|#dc2626/i.test(JSON.stringify(bc.ops)), "bill card: no green or red");
+ok(!bc.overflow && bc.H <= R.MAX_H && bc.H >= 1350, "bill card: fits its canvas with nothing trimmed");
+cardContains(bc, "bill card");
+noTextCollisions(bc, "bill card");
+ok(R.caption(billRec).includes("H.R. 1") && R.caption(billRec).includes("politidex.fyi/b/119/H.R.%201") && !/\bvoted\b/i.test(R.caption(billRec)), "bill card: the caption names the bill and its page, with no person");
+ok(R.fileName(billRec) === "politidex-bill-h-r-1-card.png", "bill card: its own file name");
+ok(R.normalize("bill", null) && R.plan(R.normalize("bill", {}), measure).texts.length > 0, "an empty bill payload still plans without throwing");
+
 cardContains(full, "stance card with a vote record");
 cardContains(em, "emmer stance card");
 cardContains(pv, "senate vote card");
@@ -206,6 +245,7 @@ ok(/PDXIssueColors/.test(read("share-record-image.js")) && !/#4ade80|#f87171/i.t
 const links = read("share-links.js");
 ok(/recordImageButtonHtml/.test(links) && /\/share-record-image\.js/.test(links), "share-links.js owns the button and lazy-loads the renderer");
 ok(/addEventListener\('click', onRecordImageTap, true\)/.test(links), "tap is taken in the capture phase");
+ok(/if \(req\.k !== 'stance'\) return \{ R: R, extra: req\.x \}/.test(links), "a bill payload goes straight to the renderer (only a stance looks up a linked vote)");
 // no document loads the renderer up front
 const docs = readdirSync(ROOT).filter((f) => f.endsWith(".html"));
 ok(docs.every((f) => !/share-record-image/.test(read(f))), "no HTML document references the renderer (lazy only)");

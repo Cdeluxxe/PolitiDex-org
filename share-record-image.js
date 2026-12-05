@@ -291,7 +291,8 @@
       var lab = clean(src.label), d = dayText(src.date || '');
       cite = [lab, d].filter(Boolean).join(', ');
     }
-    return { text: text, cite: cite, parts: parts };
+    // `line` is the one plain sentence the person-first stance card prints about the bill.
+    return { text: text, line: w ? clean(w.line) : '', cite: cite, host: hostOf(src.url), parts: parts };
   }
   function whatItDoesScale(parts) {
     var starts = [], ends = [], open = false, i;
@@ -368,10 +369,54 @@
     };
   }
 
+  // A bill on its own, with no person: the bill-first share card. Everything printed comes
+  // from the payload (the same official `whatItDoes` the stance carries, the bill's own
+  // identity, and the roll calls it passed on); nothing is invented here.
+  //   { congress, number, title, publicLaw, issueKey, topic, whatItDoes:{ parts, source },
+  //     outcomes:[{ label, text, date, cite }], sources:[{ label, url }] }
+  function fromBill(b) {
+    b = b || {};
+    var key = str(b.issueKey);
+    var topicLabel = clean(b.topic) || (key ? issueLabelOf(key) : '');
+    var familyLabel = key ? issueLabelOf(key) : '';
+    var ident = clean(b.number || b.ident);
+    var title = clean(b.title);
+    var wid = whatItDoesOf(b);
+    var cites = [];
+    if (wid && wid.cite) cites.push('What it does: ' + wid.cite + (wid.host ? ' · ' + wid.host : ''));
+    (Array.isArray(b.sources) ? b.sources : []).forEach(function (x) {
+      if (!x || !clean(x.label)) return;
+      var h = hostOf(x.url);
+      cites.push(clean(x.label) + (h ? ' · ' + h : ''));
+    });
+    var outcomes = [];
+    (Array.isArray(b.outcomes) ? b.outcomes : []).forEach(function (o) {
+      if (!o || !clean(o.text)) return;
+      var d = dayText(o.date);
+      outcomes.push({ label: clean(o.label), text: clean(o.text), date: d, cite: clean(o.cite) });
+      if (clean(o.cite)) cites.push(clean(o.cite));
+    });
+    var congress = b.congress ? ordinal(b.congress) + ' Congress' : '';
+    return {
+      kind: 'bill', pid: '', evType: '',
+      eyebrow: [congress, clean(b.publicLaw)].filter(Boolean).join(' · '),
+      ident: ident, title: title,
+      topics: familyLabel ? [{ key: key, label: familyLabel }] : (topicLabel ? [{ key: key, label: topicLabel }] : []),
+      specificTopic: specificTopicOf(topicLabel, familyLabel, ident),
+      issueKey: key, whatItDoes: wid, outcomes: outcomes, tags: [],
+      citation: cites.length ? cites[0] : 'Source on the PolitiDex bill page',
+      citations: cites.length ? cites : ['Source on the PolitiDex bill page'],
+      // The bill's own page, the address share-links.js (PDXShareLinks.bill) builds: /b/<congress>/<number>.
+      footUrl: SITE + '/b/' + (b.congress ? encodeURIComponent(str(b.congress)) + '/' : '') + encodeURIComponent(ident),
+      sourceUrl: ''
+    };
+  }
+
   function normalize(kind, data, pid, extra) {
     if (kind === 'vote') return fromVrItem(data, pid);
     if (kind === 'state_vote') return fromStateVote(data, pid);
     if (kind === 'stance') return fromStance(data, pid, extra);
+    if (kind === 'bill') return fromBill(data);
     return null;
   }
 
@@ -472,7 +517,7 @@
     ops.push({ op: 'logo', x: PAD - 8, y: 26, h: 128 });
     texts.push('POLITIDEX');   // the wordmark reads PoliDex; kept so the image's words can be checked
     // A stance card's corner badge says what the picture is; its evidence type is named in the Evidence block.
-    var ev = rec.kind === 'stance' ? 'STANCE' : (rec.evType ? EV_LABEL[rec.evType] : '');
+    var ev = rec.kind === 'stance' ? 'STANCE' : (rec.kind === 'bill' ? 'BILL' : (rec.evType ? EV_LABEL[rec.evType] : ''));
     if (ev) {
       var evFont = '700 26px ' + COND, evLs = 2.2;
       var evW = measure(ev, evFont) + evLs * ev.length + 44;
@@ -481,22 +526,36 @@
     }
 
     // Hero: portrait frame + eyebrow (office), Bebas name, place, party — the letterhead's own arrangement.
-    var PW = 240, PH = 288, hy = 178;
-    ops.push({ op: 'photo', x: PAD, y: hy, w: PW, h: PH, initials: initialsOf(who.name) });
-    var nx = PAD + PW + 40, nw = W - PAD - nx;
-    var ey = hy + 34;
-    ey = lines(who.office.toUpperCase(), nx, ey, '700 27px ' + COND, EYEBROW, 34, nw, 2, 4.6);
-    var nameLines = wrap(measure, who.name.toUpperCase(), '400 100px ' + DISPLAY, nw - 8, 2).lines;
-    var nfont = '400 ' + (nameLines.length > 1 ? 88 : 100) + 'px ' + DISPLAY;
-    var nlh = nameLines.length > 1 ? 88 : 100;
-    var ny = ey + 12 + (nameLines.length > 1 ? 66 : 76);
-    nameLines = wrap(mls(3), who.name.toUpperCase(), nfont, nw - 8, 2).lines;
-    nameLines.forEach(function (ln, i) { text(ln, nx, ny + i * nlh, nfont, INK, 'left', 3); });
-    ny += (nameLines.length - 1) * nlh + 18;
-    if (who.place) ny = lines(who.place, nx, ny + 30, '600 34px ' + COND, OFFICE, 40, nw, 1, 1);
-    if (who.party) {
-      ops.push({ op: 'dot', x: nx + 7, y: ny + 22, r: 7, fill: '#6f88ac' });
-      text(who.party.toUpperCase(), nx + 26, ny + 29, '600 25px ' + COND, '#6f88ac', 'left', 2.6);
+    // A bill card has no person: the bill number is the hero.
+    var PW = 240, PH = 288, hy = 178, heroBottom = hy + PH;
+    if (rec.kind === 'bill') {
+      var hx = PAD, hw = W - PAD * 2, hey = hy + 34;
+      if (rec.eyebrow) hey = lines(rec.eyebrow.toUpperCase(), hx, hey, '700 27px ' + COND, EYEBROW, 34, hw, 2, 4.6);
+      var idf = '400 150px ' + DISPLAY;
+      if (mls(3)(rec.ident, idf) > hw) idf = '400 100px ' + DISPLAY;
+      var idBase = hey + 12 + (idf.indexOf('150px') > 0 ? 112 : 76);
+      text(rec.ident, hx, idBase, idf, INK, 'left', 3);
+      var hy2 = idBase + 22;
+      if (rec.title) hy2 = lines(rec.title, hx, hy2 + 48, '700 56px ' + SANS, '#e8eefc', 64, hw, 2) - 64 + 16;
+      heroBottom = hy2;
+    } else {
+      ops.push({ op: 'photo', x: PAD, y: hy, w: PW, h: PH, initials: initialsOf(who.name) });
+      var nx = PAD + PW + 40, nw = W - PAD - nx;
+      var ey = hy + 34;
+      ey = lines(who.office.toUpperCase(), nx, ey, '700 27px ' + COND, EYEBROW, 34, nw, 2, 4.6);
+      var nameLines = wrap(measure, who.name.toUpperCase(), '400 100px ' + DISPLAY, nw - 8, 2).lines;
+      var nfont = '400 ' + (nameLines.length > 1 ? 88 : 100) + 'px ' + DISPLAY;
+      var nlh = nameLines.length > 1 ? 88 : 100;
+      var ny = ey + 12 + (nameLines.length > 1 ? 66 : 76);
+      nameLines = wrap(mls(3), who.name.toUpperCase(), nfont, nw - 8, 2).lines;
+      nameLines.forEach(function (ln, i) { text(ln, nx, ny + i * nlh, nfont, INK, 'left', 3); });
+      ny += (nameLines.length - 1) * nlh + 18;
+      if (who.place) ny = lines(who.place, nx, ny + 30, '600 34px ' + COND, OFFICE, 40, nw, 1, 1);
+      if (who.party) {
+        ops.push({ op: 'dot', x: nx + 7, y: ny + 22, r: 7, fill: '#6f88ac' });
+        text(who.party.toUpperCase(), nx + 26, ny + 29, '600 25px ' + COND, '#6f88ac', 'left', 2.6);
+      }
+
     }
 
     // The record card.
@@ -510,14 +569,14 @@
     var tall = limitFrom || Hh;
     var SRC_TOP = tall - FOOT_H - sourceBlock;
     var FOOT = Hh - FOOT_H;
-    var cardY = hy + PH + 32, cardX = PAD, cardW = W - PAD * 2, ix = cardX + 40, iw = cardW - 80;
+    var cardY = heroBottom + 32, cardX = PAD, cardW = W - PAD * 2, ix = cardX + 40, iw = cardW - 80;
     var cardOp = { op: 'card', x: cardX, y: cardY, w: cardW, h: 0, accent: fam.color };
     ops.push(cardOp);
     var y = cardY + 36;
     var tagRow = (rec.tags || []).map(function (t) { return { label: t, bg: NEUTRAL.bg, line: NEUTRAL.line, ink: NEUTRAL.ink }; });
     // Stance cards tell the topic later, in colour, under the bill. Vote cards
     // still lead with the family chip in this tag row.
-    if (rec.kind !== 'stance') {
+    if (rec.kind === 'vote' || rec.kind === 'state_vote') {
       (rec.topics || []).forEach(function (t) {
         var tc = familyColor(t.key);
         tagRow.push({ label: t.label, bg: tc.soft, line: tc.color, ink: tc.ink, color: tc.color, dot: true });
@@ -525,6 +584,129 @@
     }
     if (tagRow.length) y = chips(tagRow, ix, y, iw) + 22;
     var limit = SRC_TOP - CARD_GAP - 8;
+
+    // ── What it does: one shared timeline, then (full card only) a keyed line per part ──
+    var TONES = [
+      { fill: 'rgba(186, 204, 226, 0.85)', line: 'rgba(210, 222, 238, 0.95)', key: '#bacce2' },
+      { fill: 'rgba(96, 118, 148, 0.95)', line: 'rgba(150, 170, 196, 0.95)', key: '#607694' }
+    ];
+    // Draws (or, with paint=false, only measures) the year axis, the track and the end-point
+    // labels. Returns the y just below them. No descriptions: those are layWid's.
+    function layTimeline(parts, x, iw, y0, paint, slim) {
+      var y = y0;
+      // ONE shared timeline: a single year axis, every part drawn on the same
+      // track. Open parts run on with an arrow; parts that end get a stop cap
+      // and an end label. Two neutral slates, never green or red.
+      var scale = whatItDoesScale(parts);
+      var BAR_H = 18, LANE = 26;
+      if (scale) {
+        var arrowZone = scale.open ? Math.round(iw * 0.18) : 0;
+        var xAt = function (year) { return x + (year - scale.from) / (scale.to - scale.from) * (iw - arrowZone); };
+        if (paint) {
+          var yr;
+          // Ticks: the start, every end year, then even years, skipping any that would crowd a kept tick.
+          var ticks = [scale.from];
+          parts.forEach(function (q) { if (q.end && ticks.indexOf(q.end) < 0) ticks.push(q.end); });
+          for (yr = scale.from + 1; yr <= scale.to; yr++) {
+            if (yr % 2 || yr === scale.to && scale.open) continue;
+            if (ticks.every(function (t) { return Math.abs(t - yr) > 1; })) ticks.push(yr);
+          }
+          ticks.forEach(function (t) {
+            text(String(t), xAt(t), y + 26, '700 26px ' + COND, INK2, t === scale.from ? 'left' : 'center', 0.8);
+          });
+          if (scale.open) text(String(scale.to) + '+', x + iw, y + 26, '700 26px ' + COND, INK2, 'right', 0.8);
+        }
+        y += 40;
+        var timed = parts.filter(function (q) { return q.start; });
+        var trackH = timed.length * LANE + 8;
+        if (paint) ops.push({ op: 'pill', x: x, y: y, w: iw, h: trackH, fill: 'rgba(159,180,212,0.10)', r: 12 });
+        var ends = [];
+        timed.forEach(function (q, i) {
+          var tone = TONES[Math.min(i, 1)];
+          var by = y + 4 + i * LANE + (LANE - BAR_H) / 2;
+          var x0 = xAt(q.start), x1 = q.end ? xAt(q.end) : (x + iw - 18);
+          if (paint) {
+            ops.push({ op: 'pill', x: x0, y: by, w: Math.max(24, x1 - x0), h: BAR_H, fill: tone.fill, line: tone.line, lw: 2, r: BAR_H / 2 });
+            if (q.open) ops.push({ op: 'arrow', x: x1, y: by + BAR_H / 2, w: 16, h: BAR_H + 4, fill: tone.fill });
+            else ops.push({ op: 'rect', x: x1 - 3, y: y - 2, w: 6, h: trackH + 4, fill: '#c5d4e8' });
+          }
+          ends.push({ q: q, x: x1, tone: tone });
+        });
+        y += trackH + 8;
+        if (slim) {
+          // The slim strip: both end-point labels share one row, left to right, in track order.
+          var cx = x;
+          ends.forEach(function (e) {
+            var lab0 = e.q.open ? (e.q.label ? e.q.label + ': no end date' : 'No end date')
+              : ((e.q.label ? e.q.label + ' part ends ' : 'Ends ') + e.q.end);
+            lab0 = lab0.charAt(0).toUpperCase() + lab0.slice(1);
+            if (paint) {
+              ops.push({ op: 'dot', x: cx + 8, y: y + 15, r: 7, fill: e.tone.key });
+              text(lab0, cx + 24, y + 23, '700 24px ' + COND, INK2, 'left', 0.4);
+            }
+            cx += 24 + measure(lab0, '700 24px ' + COND) + 0.4 * lab0.length + 34;
+          });
+          if (cx - 34 > x + iw) overflow = true;
+          return y + 32 + 6;
+        }
+        // End-point labels under the track, one line each, at the mark.
+        ends.forEach(function (e) {
+          var lab = e.q.open ? (e.q.label ? e.q.label + ': no end date' : 'No end date')
+            : ((e.q.label ? e.q.label + ' part ends ' : 'Ends ') + e.q.end);
+          lab = lab.charAt(0).toUpperCase() + lab.slice(1);
+          if (paint) {
+            var lw = measure(lab, '700 24px ' + COND) + 0.4 * lab.length;
+            if (e.x - lw - 26 < x) {
+              // Too close to the left edge to end at the mark: start just after the dot instead.
+              var sx = Math.max(x, e.x - 26);
+              ops.push({ op: 'dot', x: sx + 8, y: y + 15, r: 7, fill: e.tone.key });
+              text(lab, sx + 24, y + 23, '700 24px ' + COND, INK2, 'left', 0.4);
+            } else {
+              var lx = Math.min(e.x, x + iw);
+              ops.push({ op: 'dot', x: lx - lw - 16, y: y + 15, r: 7, fill: e.tone.key });
+              text(lab, lx, y + 23, '700 24px ' + COND, INK2, 'right', 0.4);
+            }
+          }
+          y += 32;
+        });
+        y += 10;
+      }
+      return y;
+    }
+    function layWid(wid, x, iw, y0, paint) {
+      if (!wid || (!(wid.parts && wid.parts.length) && !wid.text)) return y0;
+      var y = y0;
+      if (paint) text('WHAT IT DOES', x, y + 22, '700 22px ' + COND, META_K, 'left', 2.6);
+      y += 44;
+      if (wid.parts && wid.parts.length) {
+        y = layTimeline(wid.parts, x, iw, y, paint);
+        // Short descriptions, keyed to the marks by the same tone.
+        wid.parts.forEach(function (q, i) {
+          var tone = TONES[Math.min(i, 1)];
+          if (paint) {
+            ops.push({ op: 'dot', x: x + 8, y: y + 15, r: 8, fill: tone.key });
+            text((q.label || '').toUpperCase() + (q.span ? '  ·  ' + q.span : ''), x + 26, y + 24, '700 24px ' + COND, INK2, 'left', 1.2);
+          }
+          y += 32;
+          var tl = wrap(measure, q.text, '500 26px ' + SANS, iw - 26, 3);
+          if (tl.clipped) overflow = true;
+          if (paint) tl.lines.forEach(function (ln, k) { text(ln, x + 26, y + 24 + k * 32, '500 26px ' + SANS, '#d5e2f4'); });
+          y += tl.lines.length * 32 + 16;
+        });
+      } else {
+        var widLines = wrap(measure, wid.text, '500 28px ' + SANS, iw, 5);
+        if (widLines.clipped) overflow = true;
+        if (paint) {
+          widLines.lines.forEach(function (ln, i) { text(ln, x, y + 28 + i * 36, '500 28px ' + SANS, '#d5e2f4'); });
+        }
+        y += widLines.lines.length * 36 + 8;
+      }
+      if (wid.cite) {
+        if (paint) text('Source: ' + wid.cite, x, y + 22, '600 24px ' + COND, INK3, 'left', 0.4);
+        y += 34;
+      }
+      return y + 8;
+    }
 
     if (rec.kind === 'vote' || rec.kind === 'state_vote') {
       if (rec.ident) { text(rec.ident, ix, y + 62, '400 84px ' + DISPLAY, INK, 'left', 2); }
@@ -551,159 +733,92 @@
         y = lines(m[1], ix + 150, y + 32, '500 30px ' + SANS, INK2, 38, iw - 150, 2) - 8;
       });
       if (rec.note) { if (y + 40 <= limit) y = lines(rec.note, ix, y + 30, 'italic 500 27px ' + SANS, INK3, 34, iw, 1) + 4; else overflow = true; }
+    } else if (rec.kind === 'bill') {
+      // Bill-first, person-neutral: the topic, what the bill does (timeline + plain lines),
+      // then how it passed. No stance, no score, no one featured.
+      var bInk = fam.mapped ? fam.color : INK2;
+      var bChips = (rec.topics || []).map(function (t) {
+        var tc = familyColor(t.key);
+        return { label: t.label, bg: tc.soft, line: tc.color, ink: tc.ink, color: tc.color, dot: true };
+      });
+      if (bChips.length) y = chips(bChips, ix, y, iw) + 14;
+      if (rec.specificTopic) y = lines(rec.specificTopic, ix, y + 32, '700 34px ' + SANS, bInk, 40, iw, 2) - 8;
+      y += 14;
+      if (rec.whatItDoes) y = layWid(rec.whatItDoes, ix, iw, y, true);
+      if (rec.outcomes && rec.outcomes.length) {
+        ops.push({ op: 'rect', x: ix, y: y, w: iw, h: 1.5, fill: 'rgba(255,255,255,0.08)' });
+        y += 36;
+        text('HOW IT PASSED', ix, y + 4, '700 22px ' + COND, META_K, 'left', 2.6);
+        y += 14;
+        rec.outcomes.forEach(function (o) {
+          if (o.label) text(o.label.toUpperCase(), ix, y + 38, '700 24px ' + COND, INK2, 'left', 2.4);
+          if (o.date) text(o.date, ix + iw, y + 38, '600 26px ' + COND, INK3, 'right', 0.8);
+          y = lines(o.text, ix, y + 38 + 44, '600 32px ' + SANS, '#e8eefc', 40, iw, 2) - 40 + 18;
+        });
+        y += 4;
+      }
     } else {
-      // Story order: the bill and their direction, then the topic in its family
-      // colour, then the specific part of that topic, then what it does, their
-      // words, the evidence, and the vote. Built from the stance's own fields,
-      // not hard-coded to any one person or bill.
+      // Person first: their side, the topic, their words, one plain line on the bill with a
+      // slim timeline, then the evidence and the vote. The explainer lives on the bill card.
       var sp = rec.stance ? STANCE_PILL[rec.stance] : null;
-      var sf, sw;
-      if (sp) {
-        sf = '800 36px ' + SANS;
-        sw = measure(rec.stance, sf) + 40 + 44;
-      }
-      if (rec.billIdent || rec.billTitle) {
-        var identH = rec.billIdent ? 78 : 0;
-        if (sp) {
-          var badgeY = rec.billIdent ? y + Math.max(0, (identH - 76) / 2) : y;
-          ops.push({ op: 'pill', x: ix + iw - sw, y: badgeY, w: sw, h: 76, fill: sp.bg, line: sp.line, lw: 3, r: 18 });
-          ops.push({ op: 'dot', x: ix + iw - sw + 32, y: badgeY + 38, r: 9, fill: sp.c });
-          text(rec.stance, ix + iw - sw + 58, badgeY + 51, sf, sp.c);
-        }
-        if (rec.billIdent) {
-          text(rec.billIdent, ix, y + 62, '400 84px ' + DISPLAY, INK, 'left', 2);
-          y += identH;
-        } else if (sp) {
-          y += 76;
-        }
-        if (rec.billTitle) {
-          y = lines(rec.billTitle, ix, y + 38, '600 36px ' + SANS, '#e8eefc', 44, iw, 3) - 26;
-        }
-        y += 12;
-      } else if (sp) {
-        ops.push({ op: 'pill', x: ix, y: y, w: sw, h: 76, fill: sp.bg, line: sp.line, lw: 3, r: 18 });
-        ops.push({ op: 'dot', x: ix + 32, y: y + 38, r: 9, fill: sp.c });
-        text(rec.stance, ix + 58, y + 51, sf, sp.c);
-        y += 76 + 18;
-      }
-      if (rec.connector) {
-        text(rec.connector, ix, y + 22, '600 24px ' + COND, META_K, 'left', 1.2);
-        y += 34;
-      }
+      var sf = '800 36px ' + SANS, sw = sp ? measure(rec.stance, sf) + 40 + 44 : 0;
       var topicChips = (rec.topics || []).map(function (t) {
         var tc = familyColor(t.key);
         return { label: t.label, bg: tc.soft, line: tc.color, ink: tc.ink, color: tc.color, dot: true };
       });
-      if (topicChips.length) y = chips(topicChips, ix, y, iw) + 14;
-      if (rec.specificTopic) {
-        var specInk = fam.mapped ? fam.color : INK2;
-        y = lines(rec.specificTopic, ix, y + 32, '700 34px ' + SANS, specInk, 40, iw, 2) - 8;
-        y += 10;
+      function chipW(c) { var l = String(c.label).toUpperCase(); return measure(l, '700 26px ' + COND) + 1.4 * l.length + 44 + 26; }
+      if (sp) {
+        ops.push({ op: 'pill', x: ix, y: y, w: sw, h: 76, fill: sp.bg, line: sp.line, lw: 3, r: 18 });
+        ops.push({ op: 'dot', x: ix + 32, y: y + 38, r: 9, fill: sp.c });
+        text(rec.stance, ix + 58, y + 51, sf, sp.c);
+        if (topicChips.length === 1 && sw + 18 + chipW(topicChips[0]) <= iw) {
+          chips(topicChips, ix + sw + 18, y + 12, iw - sw - 18);
+          y += 76 + 22;
+        } else {
+          y += 76 + 18;
+          if (topicChips.length) y = chips(topicChips, ix, y, iw) + 14;
+        }
+      } else if (topicChips.length) {
+        y = chips(topicChips, ix, y, iw) + 14;
       }
-      // Reserve the evidence and vote blocks first; the claim gets what is left.
+      // Reserve the bill line, the evidence and the vote blocks first; the words get what is left.
       var evItems = [];
       if (rec.evidence) evItems.push({ text: rec.evidence, cite: '' });
       (rec.moreEvidence || []).forEach(function (m) { evItems.push(m); });
-      var wid = rec.whatItDoes, widH = 0;
-      function layWid(x, y0, paint) {
-        if (!wid || (!(wid.parts && wid.parts.length) && !wid.text)) return y0;
-        var y = y0;
-        if (paint) text('WHAT IT DOES', x, y + 22, '700 22px ' + COND, META_K, 'left', 2.6);
-        y += 44;
-        if (wid.parts && wid.parts.length) {
-          // ONE shared timeline: a single year axis, every part drawn on the same
-          // track. Open parts run on with an arrow; parts that end get a stop cap
-          // and an end label. Two neutral slates, never green or red.
-          var scale = whatItDoesScale(wid.parts);
-          var TONES = [
-            { fill: 'rgba(186, 204, 226, 0.85)', line: 'rgba(210, 222, 238, 0.95)', key: '#bacce2' },
-            { fill: 'rgba(96, 118, 148, 0.95)', line: 'rgba(150, 170, 196, 0.95)', key: '#607694' }
-          ];
-          var BAR_H = 18, LANE = 26;
-          if (scale) {
-            var arrowZone = scale.open ? Math.round(iw * 0.18) : 0;
-            var xAt = function (year) { return x + (year - scale.from) / (scale.to - scale.from) * (iw - arrowZone); };
-            if (paint) {
-              var yr;
-              // Ticks: the start, every end year, then even years, skipping any that would crowd a kept tick.
-              var ticks = [scale.from];
-              wid.parts.forEach(function (q) { if (q.end && ticks.indexOf(q.end) < 0) ticks.push(q.end); });
-              for (yr = scale.from + 1; yr <= scale.to; yr++) {
-                if (yr % 2 || yr === scale.to && scale.open) continue;
-                if (ticks.every(function (t) { return Math.abs(t - yr) > 1; })) ticks.push(yr);
-              }
-              ticks.forEach(function (t) {
-                text(String(t), xAt(t), y + 26, '700 26px ' + COND, INK2, t === scale.from ? 'left' : 'center', 0.8);
-              });
-              if (scale.open) text(String(scale.to) + '+', x + iw, y + 26, '700 26px ' + COND, INK2, 'right', 0.8);
-            }
-            y += 40;
-            var timed = wid.parts.filter(function (q) { return q.start; });
-            var trackH = timed.length * LANE + 8;
-            if (paint) ops.push({ op: 'pill', x: x, y: y, w: iw, h: trackH, fill: 'rgba(159,180,212,0.10)', r: 12 });
-            var ends = [];
-            timed.forEach(function (q, i) {
-              var tone = TONES[Math.min(i, 1)];
-              var by = y + 4 + i * LANE + (LANE - BAR_H) / 2;
-              var x0 = xAt(q.start), x1 = q.end ? xAt(q.end) : (x + iw - 18);
-              if (paint) {
-                ops.push({ op: 'pill', x: x0, y: by, w: Math.max(24, x1 - x0), h: BAR_H, fill: tone.fill, line: tone.line, lw: 2, r: BAR_H / 2 });
-                if (q.open) ops.push({ op: 'arrow', x: x1, y: by + BAR_H / 2, w: 16, h: BAR_H + 4, fill: tone.fill });
-                else ops.push({ op: 'rect', x: x1 - 3, y: y - 2, w: 6, h: trackH + 4, fill: '#c5d4e8' });
-              }
-              ends.push({ q: q, x: x1, tone: tone });
-            });
-            y += trackH + 8;
-            // End-point labels under the track, one line each, at the mark.
-            ends.forEach(function (e) {
-              var lab = e.q.open ? (e.q.label ? e.q.label + ': no end date' : 'No end date')
-                : ((e.q.label ? e.q.label + ' part ends ' : 'Ends ') + e.q.end);
-              lab = lab.charAt(0).toUpperCase() + lab.slice(1);
-              if (paint) {
-                var lw = measure(lab, '700 24px ' + COND) + 0.4 * lab.length;
-                if (e.x - lw - 26 < x) {
-                  // Too close to the left edge to end at the mark: start just after the dot instead.
-                  var sx = Math.max(x, e.x - 26);
-                  ops.push({ op: 'dot', x: sx + 8, y: y + 15, r: 7, fill: e.tone.key });
-                  text(lab, sx + 24, y + 23, '700 24px ' + COND, INK2, 'left', 0.4);
-                } else {
-                  var lx = Math.min(e.x, x + iw);
-                  ops.push({ op: 'dot', x: lx - lw - 16, y: y + 15, r: 7, fill: e.tone.key });
-                  text(lab, lx, y + 23, '700 24px ' + COND, INK2, 'right', 0.4);
-                }
-              }
-              y += 32;
-            });
-            y += 10;
-          }
-          // Short descriptions, keyed to the marks by the same tone.
-          wid.parts.forEach(function (q, i) {
-            var tone = TONES[Math.min(i, 1)];
-            if (paint) {
-              ops.push({ op: 'dot', x: x + 8, y: y + 15, r: 8, fill: tone.key });
-              text((q.label || '').toUpperCase() + (q.span ? '  ·  ' + q.span : ''), x + 26, y + 24, '700 24px ' + COND, INK2, 'left', 1.2);
-            }
-            y += 32;
-            var tl = wrap(measure, q.text, '500 26px ' + SANS, iw - 26, 3);
-            if (tl.clipped) overflow = true;
-            if (paint) tl.lines.forEach(function (ln, k) { text(ln, x + 26, y + 24 + k * 32, '500 26px ' + SANS, '#d5e2f4'); });
-            y += tl.lines.length * 32 + 16;
-          });
-        } else {
-          var widLines = wrap(measure, wid.text, '500 28px ' + SANS, iw, 5);
-          if (widLines.clipped) overflow = true;
-          if (paint) {
-            widLines.lines.forEach(function (ln, i) { text(ln, x, y + 28 + i * 36, '500 28px ' + SANS, '#d5e2f4'); });
-          }
-          y += widLines.lines.length * 36 + 8;
+      var wid = rec.whatItDoes;
+      var strip = wid && wid.parts && wid.parts.length && whatItDoesScale(wid.parts) ? wid : null;
+      var billHead = [rec.billIdent, rec.billTitle].filter(Boolean).join(' · ');
+      var billLine = billHead ? billHead + (wid && wid.line ? ': ' + wid.line : '') : (wid && wid.line) || '';
+      function layBill(y0, paint) {
+        if (!billLine && !wid && !rec.specificTopic) return y0;
+        var by = y0 + 12;
+        if (paint) ops.push({ op: 'rect', x: ix, y: by, w: iw, h: 1.5, fill: 'rgba(255,255,255,0.08)' });
+        by += 36;
+        if (paint) text('ON THE BILL', ix, by + 4, '700 22px ' + COND, META_K, 'left', 2.6);
+        by += 14;
+        if (rec.specificTopic && !(wid && wid.line)) {
+          if (paint) lines(rec.specificTopic, ix, by + 32, '700 34px ' + SANS, fam.mapped ? fam.color : INK2, 40, iw, 2);
+          by += wrap(measure, rec.specificTopic, '700 34px ' + SANS, iw, 2).lines.length * 40 + 8;
         }
-        if (wid.cite) {
-          if (paint) text('Source: ' + wid.cite, x, y + 22, '600 24px ' + COND, INK3, 'left', 0.4);
-          y += 34;
+        if (billLine) {
+          var bl = wrap(measure, billLine, '600 30px ' + SANS, iw, 3);
+          if (bl.clipped) overflow = true;
+          if (paint) bl.lines.forEach(function (ln, k) { text(ln, ix, by + 38 + k * 40, '600 30px ' + SANS, INK2); });
+          by += bl.lines.length * 40 + 14;
         }
-        return y + 8;
+        if (strip) {
+          by = layTimeline(strip.parts, ix, iw, by + 6, paint, true);
+          if (strip.cite) {
+            if (paint) text('Source: ' + strip.cite, ix, by + 22, '600 24px ' + COND, INK3, 'left', 0.4);
+            by += 34;
+          }
+          by += 8;
+        } else if (wid && wid.text) {
+          by = layWid(wid, ix, iw, by + 6, paint);
+        }
+        return by;
       }
-      if (wid) widH = layWid(ix, 0, false);
+      var billH = layBill(0, false);
       var evH = 0;
       if (evItems.length || rec.evType) {
         evH = 56;
@@ -717,8 +832,8 @@
         vrTitle = wrap(measure, stripIdent(vr.title).replace(/\s*\([^)]*\)\s*$/, ''), '500 28px ' + SANS, iw - 56, 2);
         vrH = 8 + 190 + vrTitle.lines.length * 36 + 8;
       }
-      var room = limit - y - 100 - evH - vrH - widH;
-      var sizes = [46, 42, 38, 34, 30], chosen = null;
+      var room = limit - y - 100 - evH - vrH - billH;
+      var sizes = [52, 46, 42, 38, 34, 30], chosen = null;
       for (var si = 0; si < sizes.length; si++) {
         var f = '500 ' + sizes[si] + 'px ' + SANS, lh = Math.round(sizes[si] * 1.34);
         var maxL = Math.max(2, Math.floor(room / lh));
@@ -726,13 +841,11 @@
         if (wrap(measure, rec.text, f, iw).lines.length <= maxL) break;
       }
       if (chosen.f.indexOf('30px') > 0) overflow = true;   // last-resort type: the canvas is as tall as it can be
-      // 1b. What the bill does, from the official source stored on the stance — never invented here.
-      // Timed parts (when the stance carries them) are drawn as separate rows
-      // on a shared year scale; otherwise the plain paragraph is used.
-      if (wid) y = layWid(ix, y, true);
-      // 2. Their words.
+      // 1. Their words, big, right under their side.
       text('THEIR WORDS', ix, y + 22, '700 22px ' + COND, META_K, 'left', 2.6);
       y = lines(rec.text || '', ix, y + 22 + chosen.lh + 4, chosen.f, '#e8eefc', chosen.lh, iw, chosen.maxL) - chosen.lh + 30;
+      // 2. The bill, in one plain line (from the official source stored on the stance).
+      y = layBill(y, true);
       // 3. The evidence behind it, with its type label and where it came from.
       if (evItems.length || rec.evType) {
         ops.push({ op: 'rect', x: ix, y: y, w: iw, h: 1.5, fill: 'rgba(255,255,255,0.08)' });
@@ -786,7 +899,7 @@
     var footY = srcY + sourceBlock;
     ops.push({ op: 'rect', x: 0, y: footY, w: W, h: 1.5, fill: 'rgba(255,255,255,0.08)' });
     ops.push({ op: 'rect', x: 0, y: footY + 1.5, w: W, h: (Hh > footY ? Hh - footY : FOOT_H), fill: 'rgba(0,0,0,0.25)' });
-    text(slugUrl(rec.pid), PAD, footY + 56, '700 44px ' + COND, GOLD, 'left', 1.2);
+    text(rec.kind === 'bill' ? rec.footUrl : slugUrl(rec.pid), PAD, footY + 56, '700 44px ' + COND, GOLD, 'left', 1.2);
     text('Check the record yourself', W - PAD, footY + 54, '600 24px ' + COND, META_K, 'right', 2.6);
     return { ops: ops, texts: texts, family: fam, person: who, H: Hh, overflow: overflow, neededH: neededH };
   }
@@ -952,7 +1065,7 @@
     canvas.width = W; canvas.height = H;
     var ctx = canvas.getContext('2d');
     if (!ctx) return Promise.reject(new Error('no canvas'));
-    return Promise.all([fontsReady(), loadImage(avatarSrc(rec.pid)), loadImage('/assets/politidex-wordmark.png')]).then(function (r) {
+    return Promise.all([fontsReady(), rec.kind === 'bill' ? Promise.resolve(null) : loadImage(avatarSrc(rec.pid)), loadImage('/assets/politidex-wordmark.png')]).then(function (r) {
       var measure = function (t, f) { ctx.font = f; return ctx.measureText(t).width; };
       var p = plan(rec, measure);
       canvas.height = p.H;   // resets the context; every draw sets its own font
@@ -969,10 +1082,12 @@
     });
   }
   function fileName(rec) {
-    var base = [rec.pid, rec.ident || rec.kind, rec.date].filter(Boolean).join('-');
+    var base = rec.kind === 'bill' ? ['bill', rec.ident, 'card'].filter(Boolean).join('-')
+      : [rec.pid, rec.ident || rec.kind, rec.date].filter(Boolean).join('-');
     return 'politidex-' + base.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80) + '.png';
   }
   function caption(rec) {
+    if (rec.kind === 'bill') return rec.ident + (rec.title ? ' — ' + rec.title : '') + ': what it does and how it passed. Source: ' + rec.citation + '. ' + rec.footUrl;
     var who = personFor(rec).name;
     if (rec.kind === 'stance') return who + ' — stated position' + (rec.eyebrow ? ' (' + rec.eyebrow.replace(/^Stated position · /, '') + ')' : '') + '. Source: ' + rec.citation + '. ' + slugUrl(rec.pid);
     return who + ' voted ' + rec.vote + (rec.ident ? ' on ' + rec.ident : '') + (rec.date ? ', ' + rec.date : '') + '. Source: ' + rec.citation + '. ' + slugUrl(rec.pid);
@@ -1062,6 +1177,7 @@
     fromVrItem: fromVrItem,
     fromStateVote: fromStateVote,
     fromStance: fromStance,
+    fromBill: fromBill,
     plan: plan,
     render: render,
     toBlob: toBlob,
