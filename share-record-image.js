@@ -1506,26 +1506,39 @@
       return y + r.lines.length * lh;
     }
     var NEUTRAL = { bg: 'rgba(159,180,212,0.10)', line: 'rgba(159,180,212,0.22)', ink: '#8aa0c4' };
+    // The header wears the topic family's colours, the same PDXIssueColors tokens
+    // the /i/ page title, the issue drawer and every topic chip already use:
+    // ink for text (clears contrast on navy), color for the rail and the pill
+    // stroke, soft for the pill fill, and the glow as the background tint.
+    // SUPPORT / OPPOSE stay teal and coral, because those mean direction, not family.
+    var headInk = fam.mapped ? fam.ink : EYEBROW;
+    var headTitle = fam.mapped ? fam.ink : INK;
+    var headChip = fam.mapped ? fam.ink : '#dbe6f5';
+    var pillFill = fam.mapped ? fam.soft : NEUTRAL.bg;
+    var pillLine = fam.mapped ? fam.color : NEUTRAL.line;
+    var pillInk = fam.mapped ? fam.ink : NEUTRAL.ink;
     ops.push({ op: 'ground', rich: true });
     ops.push({ op: 'logo', x: PAD - 8, y: 26, h: 128 });
     texts.push('POLITIDEX');
     var tagF = '700 26px ' + COND, tagLs = 2.2, tagW = measure('TOPIC', tagF) + tagLs * 5 + 44;
-    ops.push({ op: 'pill', x: W - PAD - tagW, y: 64, w: tagW, h: 52, fill: NEUTRAL.bg, line: NEUTRAL.line, lw: 2 });
-    text('TOPIC', W - PAD - tagW + 22, 99, tagF, NEUTRAL.ink, 'left', tagLs);
+    ops.push({ op: 'pill', x: W - PAD - tagW, y: 64, w: tagW, h: 52, fill: pillFill, line: pillLine, lw: 2 });
+    text('TOPIC', W - PAD - tagW + 22, 99, tagF, pillInk, 'left', tagLs);
 
     var hx = PAD, hw = W - PAD * 2, hy = 178;
-    ops.push({ op: 'glow', x: PAD + 330, y: hy + 120, r: 560, rgb: rgbOf(fam.color), a: 0.30 });
-    ops.push({ op: 'glow', x: W - 80, y: hy + 40, r: 300, rgb: '96,165,250', a: 0.16 });
+    ops.push({ op: 'glow', x: PAD + 330, y: hy + 120, r: 560, rgb: rgbOf(fam.color), a: fam.mapped ? 0.42 : 0.30 });
+    ops.push({ op: 'glow', x: W - 80, y: hy + 40, r: 300, rgb: rgbOf(fam.color), a: fam.mapped ? 0.22 : 0.16 });
     var y = hy + 14;
-    y = lines(('Topic' + (fam.label ? ' · ' + fam.label : '')).toUpperCase(), hx, y, '700 27px ' + COND, EYEBROW, 34, hw, 2, 4.6);
+    y = lines(('Topic' + (fam.label ? ' · ' + fam.label : '')).toUpperCase(), hx, y, '700 27px ' + COND, headInk, 34, hw, 2, 4.6);
     var tf = '400 118px ' + DISPLAY;
     var tl = wrap(mls(3), rec.label.toUpperCase(), tf, hw, 2);
     if (tl.lines.length > 1) { tf = '400 92px ' + DISPLAY; tl = wrap(mls(3), rec.label.toUpperCase(), tf, hw, 2); }
     var tlh = tl.lines.length > 1 ? 92 : 118;
     var ty = y + 8 + (tl.lines.length > 1 ? 70 : 90);
-    tl.lines.forEach(function (ln, i) { text(ln, hx, ty + i * tlh, tf, INK, 'left', 3); });
+    tl.lines.forEach(function (ln, i) { text(ln, hx, ty + i * tlh, tf, headTitle, 'left', 3); });
     y = ty + (tl.lines.length - 1) * tlh + 22;
-    if (rec.chip) y = lines(rec.chip, hx, y + 30, '600 31px ' + SANS, '#dbe6f5', 41, hw, 3) + 6;
+    if (rec.chip) y = lines(rec.chip, hx, y + 30, '600 31px ' + SANS, headChip, 41, hw, 3) + 6;
+    // Family rail, the same spine the /i/ letterhead and the stance/vote cards paint.
+    if (fam.mapped) ops.push({ op: 'rect', x: hx - 18, y: hy + 8, w: 8, h: Math.max(48, y - (hy + 8)), fill: fam.color });
 
     var pick = topicPick(rec.rows, rec.mode, rec.cap);
     var allG = [[], [], []];
