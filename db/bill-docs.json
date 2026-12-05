@@ -10217,7 +10217,7 @@
    "c": "house",
    "t": "Military Construction, Veterans Affairs, and Related Agencies Appropriations Act, 2026",
    "st": "passed_both",
-   "sl": "Passed both chambers — not yet law",
+   "sl": "Passed the Senate with changes — back to the House",
    "o": {
     "c": "house",
     "d": "2025-06-12"
@@ -41286,6 +41286,110 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2025-03-10"
+   }
+  },
+  "119|H.R. 2317": {
+   "s": "119",
+   "n": "H.R. 2317",
+   "c": "house",
+   "t": "Northern Nevada Economic Development and Conservation Act of 2026",
+   "m": [
+    {
+     "i": "Balanced Land Use",
+     "k": "lands_balance",
+     "l": "Designates wilderness, keeps existing grazing allowed there, and frees leftover study land, such as about 48,600 acres in Pershing County."
+    },
+    {
+     "i": "Housing Affordability",
+     "k": "housing",
+     "l": "Has the Interior Secretary review about 33 acres in Truckee Meadows and offer it to governments below market value for affordable housing."
+    },
+    {
+     "i": "Keep Public Lands Public",
+     "k": "lands_keep_public",
+     "l": "Hands some federal land to Nevada, counties and cities, and orders sales of other parcels to qualified bidders."
+    },
+    {
+     "i": "Local Land Control",
+     "k": "lands_local",
+     "l": "Lets governors request talks on land plans and sets up a four-governor commission to suggest faster land swaps and sales."
+    },
+    {
+     "i": "Protect Public Lands",
+     "k": "lands_preserve",
+     "l": "Designates wilderness areas, including 12,392 acres at Burbank Canyons, and establishes five National Conservation Areas."
+    },
+    {
+     "i": "Tribal Consultation & Rights",
+     "k": "tribal_consultation",
+     "l": "Takes federal land into trust for Nevada tribes, such as 11,373 acres for the Pyramid Lake Paiute Tribe, and keeps treaty rights intact."
+    },
+    {
+     "i": "Water Storage & Infrastructure",
+     "k": "water_storage",
+     "l": "Lets a Utah water district and Saint George buy about 1,691.4 acres of federal land at fair market value for water reuse projects."
+    }
+   ],
+   "st": "passed_both",
+   "sl": "Passed the Senate with changes — back to the House",
+   "o": {
+    "c": "house",
+    "d": "2025-03-25"
+   },
+   "sp": {
+    "s": [
+     "mark_amodei"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-25",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-09-10",
+     "a": "Reported from House committee",
+     "x": "Reported (Amended) by the Committee on Natural Resources. H. Rept. 119-811, Part I."
+    },
+    {
+     "d": "2026-09-14",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote."
+    },
+    {
+     "d": "2026-12-02",
+     "a": "Reported from Senate committee",
+     "x": "Committee on Energy and Natural Resources. Reported by Senator Lee with an amendment in the nature of a substitute. Without written report."
+    },
+    {
+     "d": "2026-12-03",
+     "a": "Passed the Senate",
+     "x": "Passed Senate with an amendment by Unanimous Consent."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2317",
+   "ac": [
+    {
+     "p": "mark_amodei",
+     "r": "s",
+     "d": "2025-03-25",
+     "x": "Sponsor of this bill. Introduced in the House Mar. 25, 2025.",
+     "n": "Congress.gov",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/2317"
+    },
+    {
+     "p": "rosen",
+     "r": "m",
+     "d": "2026-12-03",
+     "x": "Asked the Senate, by unanimous consent, to take up the bill and agree to her substitute amendment (SA 7039). Dec. 3, 2026.",
+     "n": "Congressional Record, Senate, Dec. 3, 2026",
+     "u": "https://www.govinfo.gov/content/pkg/CREC-2026-12-03/pdf/CREC-2026-12-03-senate.pdf"
+    }
+   ],
+   "tx": {
+    "v": "Engrossed Amendment Senate",
+    "d": "2026-12-03"
    }
   },
   "119|H.R. 2352": {

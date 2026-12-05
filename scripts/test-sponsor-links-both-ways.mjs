@@ -85,6 +85,8 @@ function audit(docs, table, pb = PB) {
     for (const x of rows) {
       const k = `${pid}|${x.s}|${x.n}|${x.r}`;
       have.add(k);
+      // role "m" is a person's own act on the bill (H.R. 2317: moved a unanimous-consent request), not a sponsor link
+      if (x.r === "m") continue;
       if (!want.has(k)) bad.push(`${pid}: lists ${x.s}|${x.n} as ${x.r}, and that bill's page does not link them so`);
     }
     // The tally counts the rows the list prints.

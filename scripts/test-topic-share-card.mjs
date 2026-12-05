@@ -143,10 +143,10 @@ ok(lineRows > 300, `fixture: ${lineRows} rows have a plain line`);
 
 // ── a topic with no bills: no card, no button ──────────────────────────────
 {
-  const d = await data("lands_keep_public");
-  eq(d.rows.length, 0, "lands_keep_public: has no bills on file (so it has no card to share)");
+  const d = await data("death_penalty");
+  eq(d.rows.length, 0, "death_penalty: has no bills on file (so it has no card to share)");
   win.PDXShareLinks = { topicCardButtonHtml: (k) => `<button data-pdx-tcard="${k}"></button>` };
-  const empty = F._topicBills("lands_keep_public", ROWS);
+  const empty = F._topicBills("death_penalty", ROWS);
   ok(!/data-pdx-tcard/.test(empty), "a topic with 0 bills prints no Share button");
   const full = F._topicBills("climate_action", ROWS);
   ok(/data-pdx-tcard="climate_action"/.test(full) && /pdxif-topics-head/.test(full), "a topic with bills prints the Share button beside its heading");
