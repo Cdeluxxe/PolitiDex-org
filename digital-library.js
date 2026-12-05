@@ -986,6 +986,8 @@
   // mapping. The facet bar and the bill list below keep working as before.
   var _topicKey = '';
   var _topicRows = null;               // window.PDX_BILL_SEARCH once loaded
+  var _topicOfficial = undefined;      // bill-official.json once loaded; undefined = not yet, so do not filter
+  var _topicOfficialP = null;
   var _scriptOnce = {};
   function loadScriptOnce(src, ready) {
     if (_scriptOnce[src]) return _scriptOnce[src];
@@ -1010,6 +1012,41 @@
         return _topicRows;
       });
   }
+  // The official bill pages already on file. A topic list hides auto-tagged
+  // roll-call rows that have no curated side and no official page, and keeps
+  // them in this index so search can still find them. A failed load leaves the
+  // list unfiltered rather than guessing.
+  function ensureTopicOfficial() {
+    if (_topicOfficial !== undefined) return Promise.resolve(_topicOfficial);
+    if (_topicOfficialP) return _topicOfficialP;
+    _topicOfficialP = (typeof fetch === 'function'
+      ? fetch('/bill-official.json', { credentials: 'same-origin', headers: { accept: 'application/json' } })
+          .then(function (r) { return r.ok ? r.json() : null; })
+      : Promise.resolve(null))
+      .catch(function () { return null; })
+      .then(function (d) { _topicOfficial = d; return d; });
+    return _topicOfficialP;
+  }
+  function topicBillOnFile(h, official) {
+    if (!h) return false;
+    if (h.dir === 's' || h.dir === 'o' || h.dir === 'm') return true;
+    if (!official || typeof official !== 'object') return true;
+    var id = String(h.sitting || '') + '|' + String(h.number || '');
+    if (official.docs && official.docs[id]) return true;
+    var fx = official.effects && official.effects[id];
+    if (fx && typeof fx === 'object') {
+      for (var k in fx) if (Object.prototype.hasOwnProperty.call(fx, k) && String(fx[k] || '').trim()) return true;
+    }
+    var pl = official.plains && official.plains[id];
+    if (pl && typeof pl === 'object') {
+      for (var k2 in pl) {
+        if (!Object.prototype.hasOwnProperty.call(pl, k2)) continue;
+        var v = pl[k2];
+        if (Array.isArray(v) ? v.some(function (x) { return String(x || '').trim(); }) : String(v || '').trim()) return true;
+      }
+    }
+    return false;
+  }
   function topicName(k) {
     var m = G('ISSUE_MAP');
     if (m && m[k] && m[k].label) return String(m[k].label);
@@ -1029,9 +1066,18 @@
   function topicChoices() {
     if (!_topicRows) return [];
     var reg = G('ISSUE_MAP'), n = {};
+    var official = _topicOfficial;
     _topicRows.forEach(function (r) {
       if (!r || !r[1] || !Array.isArray(r[5])) return;
-      r[5].forEach(function (k) { if (k && (!reg || reg[k])) n[k] = (n[k] || 0) + 1; });
+      r[5].forEach(function (k) {
+        if (!k || (reg && !reg[k])) return;
+        if (official) {
+          var d = (r[6] && typeof r[6] === 'object') ? r[6][k] : '';
+          var h = { sitting: String(r[0] || ''), number: String(r[1] || ''), dir: (d === 's' || d === 'o' || d === 'm') ? d : '' };
+          if (!topicBillOnFile(h, official)) return;
+        }
+        n[k] = (n[k] || 0) + 1;
+      });
     });
     return Object.keys(n).map(function (k) { return { k: k, n: n[k], label: topicName(k) }; })
       .sort(function (a, b) {
@@ -1059,12 +1105,15 @@
   var TOPIC_FOLD = 12;
   function topicBills(k) {
     var out = [];
+    var official = _topicOfficial;
     (_topicRows || []).forEach(function (r) {
       if (!r || !r[1] || !Array.isArray(r[5]) || r[5].indexOf(k) < 0) return;
       var d = (r[6] && typeof r[6] === 'object') ? r[6][k] : '';
-      out.push({ sitting: String(r[0] || ''), number: String(r[1] || ''), title: String(r[2] || ''),
+      var h = { sitting: String(r[0] || ''), number: String(r[1] || ''), title: String(r[2] || ''),
         status: String(r[3] || ''), chamber: String(r[4] || ''),
-        dir: (d === 's' || d === 'o' || d === 'm') ? d : '' });
+        dir: (d === 's' || d === 'o' || d === 'm') ? d : '' };
+      if (official && !topicBillOnFile(h, official)) return;
+      out.push(h);
     });
     out.sort(function (a, b) {
       return String(b.sitting).localeCompare(String(a.sitting)) || String(a.number).localeCompare(String(b.number));
@@ -1171,9 +1220,9 @@
     }
   }
   function loadTopics() {
-    if (_topicRows) return;
-    ensureBillSearch().then(function () {
-      if (_state.mode === 'legislation') { renderBillFacets(); }
+    if (_topicRows && _topicOfficial !== undefined) return;
+    Promise.all([ensureBillSearch(), ensureTopicOfficial()]).then(function () {
+      if (_state.mode === 'legislation') { renderBillFacets(); renderTopicView(); }
     });
   }
 

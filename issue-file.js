@@ -696,6 +696,37 @@
     });
     return out;
   }
+  // A bill stays on a topic's list or share card when a Yea on it has a curated
+  // side for THAT topic (s / o / m), or when bill-official.json already holds a
+  // page for it (a docs entry, or an effect / plain line). Auto-tagged roll-call
+  // pages the scheduled bill job appends to the served search index have neither,
+  // so they stay off the topic list and the card until they are curated. They
+  // remain in the index and in search. If the official file has not loaded,
+  // nothing is hidden.
+  function topicBillOnFile(h, official) {
+    if (!h) return false;
+    if (h.dir === 's' || h.dir === 'o' || h.dir === 'm') return true;
+    if (!official || typeof official !== 'object') return true;
+    var id = String(h.sitting || '') + '|' + String(h.number || '');
+    if (official.docs && official.docs[id]) return true;
+    var fx = official.effects && official.effects[id];
+    if (fx && typeof fx === 'object') {
+      for (var k in fx) if (Object.prototype.hasOwnProperty.call(fx, k) && String(fx[k] || '').trim()) return true;
+    }
+    var pl = official.plains && official.plains[id];
+    if (pl && typeof pl === 'object') {
+      for (var k2 in pl) {
+        if (!Object.prototype.hasOwnProperty.call(pl, k2)) continue;
+        var v = pl[k2];
+        if (Array.isArray(v) ? v.some(function (x) { return String(x || '').trim(); }) : String(v || '').trim()) return true;
+      }
+    }
+    return false;
+  }
+  function topicBillsOnFile(list, official) {
+    if (!official || !Array.isArray(list)) return list;
+    return list.filter(function (h) { return topicBillOnFile(h, official); });
+  }
   function billDocHref(h) {
     var e = encodeURIComponent;
     return h.sitting ? '/b/' + e(h.sitting) + '/' + e(h.number) : '/b/' + e(h.number);
@@ -728,8 +759,8 @@
     { id: 'opposes', dirs: { o: 1 }, title: 'Opposes', note: 'A Yea on these works against this topic.' },
     { id: 'neutral', dirs: { '': 1, m: 1 }, title: 'Neutral', note: 'A Yea on these does not clearly support or oppose this topic, or no reading is on file yet.' }
   ];
-  function topicBillsHtml(key, rows) {
-    var list = billSearchRowsFor(key, rows);
+  function topicBillsHtml(key, rows, official) {
+    var list = topicBillsOnFile(billSearchRowsFor(key, rows), official);
     var n = list.length;
     var head = 'All bills that touch this topic';
     if (!n) {
@@ -935,6 +966,7 @@
       var meta = {};
       rows.forEach(function (r) { if (r && r[1]) meta[String(r[0] || '') + '|' + String(r[1])] = { status: String(r[3] || ''), chamber: String(r[4] || '') }; });
       loadHowOfficial(function (official) {
+        list = topicBillsOnFile(list, official);
         loadHowLib(function (L) {
           var out = list.map(function (h) {
             var id = h.sitting + '|' + h.number;
@@ -967,10 +999,13 @@
     if (!k) { try { host.innerHTML = ''; } catch (e2) {} return; }
     loadBillSearch(function (rows) {
       if (_key && k !== _key) return;
-      try { host.innerHTML = topicBillsHtml(k, rows); } catch (e) { return; }
-      try { host.hidden = false; } catch (e2) {}
-      fillBillHow(host, k);
-      scrollTopicBills();
+      loadHowOfficial(function (official) {
+        if (_key && k !== _key) return;
+        try { host.innerHTML = topicBillsHtml(k, rows, official); } catch (e) { return; }
+        try { host.hidden = false; } catch (e2) {}
+        fillBillHow(host, k);
+        scrollTopicBills();
+      });
     });
   }
 
@@ -1429,6 +1464,8 @@
     _ledger: ledger,
     _topicBills: topicBillsHtml,
     _topicRows: billSearchRowsFor,
+    _topicBillOnFile: topicBillOnFile,
+    _topicBillsOnFile: topicBillsOnFile,
     topicShareData: topicShareData,
     _topicHasPole: topicHasPole,
     _node: function () { return el(ID); }
