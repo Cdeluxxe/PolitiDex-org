@@ -125,6 +125,11 @@ if (MB) {
   ok(lt.includes("Closely affects") && lt.includes("P.L. 119-21") && lt.includes("Jul 4, 2025"), "render: label, law number or date missing");
   ok(!lt.includes("mbill-toggle"), "render: Show all drawn for a single bill");
   ok(MB.sectionHtml({ bills: [] }, "2026-12-02").includes("No bill in Congress yet"), "render: an empty card does not say so");
+  const age = OUT.mandates["agenda-agecap"];
+  ok(age && age.none && !(age.bills || []).length, "json: a no-bill card is missing its honest note");
+  const ageH = MB.sectionHtml(age, OUT.asOf);
+  ok(ageH.includes("mbill-none") && ageH.includes(age.none), "render: a card with no bills does not show its honest note");
+  ok(!ageH.includes("No bill in Congress yet"), "render: a card with a note still falls back to the generic line");
   const civ = MB.sectionHtml(OUT.mandates["agenda-civics"], OUT.asOf);
   ok(civ.includes("mbill-none"), "render: the honest no-bill note is not shown");
   // A closely-affecting law must not outrank a directly related bill that passed one chamber.

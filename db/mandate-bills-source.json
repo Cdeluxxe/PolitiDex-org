@@ -635,6 +635,401 @@
     }
    ],
    "none": "No bill found on enforcing all tribal treaties. These bills cover tribal water and land rights."
+  },
+  "agenda-minwage": {
+   "title": "Raise the Federal Minimum Wage",
+   "bills": [
+    {
+     "cit": "H.R. 2743",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would raise the federal minimum wage in steps over several years."
+    },
+    {
+     "cit": "S. 1332",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Senate version of the Raise the Wage Act. Would raise the federal minimum wage in steps."
+    }
+   ]
+  },
+  "agenda-bodycams": {
+   "title": "Require Police to Wear Body Cameras",
+   "bills": [
+    {
+     "cit": "H.R. 1188",
+     "congress": 119,
+     "relation": "affects",
+     "why": "A grant program to help police departments buy body cameras and store the video. It does not require every department to use them."
+    },
+    {
+     "cit": "H.R. 5070",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would require federal law enforcement officers to wear body cameras. It does not cover local police."
+    },
+    {
+     "cit": "H.R. 5361",
+     "congress": 119,
+     "relation": "affects",
+     "why": "A broader policing bill that includes rules on police body cameras and other steps."
+    }
+   ],
+   "none": "No bill found that would require every police department to use body cameras. These bills fund cameras, cover federal officers, or are part of a larger policing bill."
+  },
+  "agenda-drugprices": {
+   "title": "Cap U.S. Drug Prices at What Other Countries Pay",
+   "bills": [
+    {
+     "cit": "H.R. 3375",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would bar some U.S. drug prices from being higher than the average price in a group of similar countries."
+    },
+    {
+     "cit": "H.R. 3493",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would tie U.S. prescription drug prices to the prices paid in other countries."
+    },
+    {
+     "cit": "H.R. 3546",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would end a drug maker's exclusive rights to a drug if it charges more in the U.S. than the typical price in other wealthy countries."
+    }
+   ]
+  },
+  "agenda-deepfakelabel": {
+   "title": "Require Labels on AI Deepfakes",
+   "bills": [
+    {
+     "cit": "H.R. 9578",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would require content made by AI to carry a label, including in the file's hidden data."
+    },
+    {
+     "cit": "H.R. 6571",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would require federal officials to say when content they publish was made or changed by AI. Narrower than a label rule for everyone."
+    }
+   ]
+  },
+  "agenda-scotusethics": {
+   "title": "Same Ethics Rules for Supreme Court Justices",
+   "bills": [
+    {
+     "cit": "H.R. 3513",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would set ethics, recusal and transparency rules for Supreme Court justices."
+    },
+    {
+     "cit": "S. 5121",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would require a code of ethics for Supreme Court justices."
+    },
+    {
+     "cit": "H.R. 7692",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would set up offices inside the Supreme Court to look into ethics complaints about justices."
+    }
+   ]
+  },
+  "agenda-deportcriminals": {
+   "title": "Deport Immigrants Convicted of Crimes",
+   "bills": [],
+   "none": "No bill found that only does this. The idea shows up inside some larger immigration bills."
+  },
+  "agenda-energyworkers": {
+   "title": "Job Training for Energy Workers Who Lose Jobs",
+   "bills": [],
+   "none": "No bill found yet that would pay for job training for coal, oil and gas workers who lose their jobs."
+  },
+  "agenda-paperballots": {
+   "title": "Require Paper Backups of Electronic Votes",
+   "bills": [
+    {
+     "cit": "H.R. 7300",
+     "congress": 119,
+     "relation": "direct",
+     "why": "A larger elections bill. One section would require paper ballots in federal elections under the Help America Vote Act."
+    }
+   ]
+  },
+  "agenda-voterid": {
+   "title": "Require Photo ID to Vote",
+   "bills": [
+    {
+     "cit": "H.R. 11143",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would require voters to show ID before casting a ballot in a federal election."
+    }
+   ]
+  },
+  "agenda-proofcitizenship": {
+   "title": "Proof of Citizenship to Register to Vote",
+   "bills": [
+    {
+     "cit": "H.R. 22",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would require documents proving U.S. citizenship to register to vote in federal elections. Passed the House."
+    },
+    {
+     "cit": "S. 128",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Senate version of the SAVE Act. Would require proof of citizenship to register to vote."
+    },
+    {
+     "cit": "S. 3752",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would require proof of citizenship to register to vote, along with other election rules."
+    }
+   ]
+  },
+  "agenda-childcare": {
+   "title": "Help Families Pay for Childcare",
+   "bills": [
+    {
+     "cit": "H.R. 4418",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would help states lower childcare costs so families pay no more than 7% of their income, and less at lower incomes."
+    }
+   ]
+  },
+  "agenda-affordablebuilders": {
+   "title": "Tax Breaks for Building Affordable Homes",
+   "bills": [],
+   "none": "No bill found yet that matches this kind of tax incentive for affordable-home builders."
+  },
+  "agenda-dreamers": {
+   "title": "Path to Citizenship for People Brought Here as Children",
+   "bills": [
+    {
+     "cit": "H.R. 1589",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would let people brought to the U.S. as children earn permanent legal status and later citizenship."
+    }
+   ]
+  },
+  "agenda-everify": {
+   "title": "Check Work Status and Add Work Visas When Needed",
+   "bills": [
+    {
+     "cit": "H.R. 251",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would require employers to use E-Verify. It does not raise the number of work visas."
+    }
+   ],
+   "none": "No bill found that does both parts: E-Verify for all employers and more work visas when workers are needed."
+  },
+  "agenda-deepfakeads": {
+   "title": "Ban Deepfakes in Campaign Ads",
+   "bills": [
+    {
+     "cit": "H.R. 9578",
+     "congress": 119,
+     "relation": "affects",
+     "why": "A general bill to label AI-made content. It does not ban deepfakes in campaign ads."
+    }
+   ],
+   "none": "No bill found that bans deepfakes in campaign ads. This bill takes a different route: labels on AI-made content."
+  },
+  "agenda-foreignlobby": {
+   "title": "Lifetime Ban on Lobbying for Foreign Governments",
+   "bills": [
+    {
+     "cit": "H.R. 7852",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would ban former members of Congress and Senate-confirmed officials from ever lobbying for certain foreign countries of concern."
+    }
+   ],
+   "none": "No bill found that bans former senior officials from lobbying for any foreign government for life. This bill covers certain countries of concern."
+  },
+  "agenda-redistricting": {
+   "title": "Independent Commissions Draw Voting Maps",
+   "bills": [
+    {
+     "cit": "H.R. 5449",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would require states to use independent commissions to draw congressional districts."
+    },
+    {
+     "cit": "S. 2885",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Senate version of the Redistricting Reform Act. Would require independent redistricting commissions."
+    },
+    {
+     "cit": "H.R. 158",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would require independent, nonpartisan commissions to draw congressional districts."
+    }
+   ]
+  },
+  "agenda-birthcontrol": {
+   "title": "Free or Low-Cost Long-Term Birth Control",
+   "bills": [],
+   "none": "No bill found yet that matches this clinic funding plan for long-term birth control."
+  },
+  "agenda-earlyvoting": {
+   "title": "At Least Two Weeks of Early Voting",
+   "bills": [],
+   "none": "No bill found yet that would require at least two weeks of early in-person voting."
+  },
+  "agenda-medicare55": {
+   "title": "Let People 55 and Older Buy Into Medicare",
+   "bills": [
+    {
+     "cit": "S. 5700",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would let citizens and permanent residents ages 50 to 64 buy into Medicare. That starts younger than the age 55 in the poll."
+    },
+    {
+     "cit": "H.R. 7909",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would let people ages 50 to 64 buy into Medicare, along with other changes."
+    }
+   ]
+  },
+  "agenda-corporatehomes": {
+   "title": "Stop Big Corporations From Buying Up Homes",
+   "bills": [
+    {
+     "cit": "H.R. 6644",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Now law. Starting Jan. 7, 2027, firms that control 350 or more single-family homes cannot buy more, with some exceptions. It does not make them sell."
+    },
+    {
+     "cit": "H.R. 7221",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would bar certain large investment funds from buying single-family homes."
+    },
+    {
+     "cit": "H.R. 7138",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would end some tax deductions for large investors that own single-family homes."
+    },
+    {
+     "cit": "H.R. 9657",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would tax large owners that do not sell single-family homes above a set limit."
+    }
+   ]
+  },
+  "agenda-agecap": {
+   "title": "Set a Maximum Age for Congress",
+   "bills": [],
+   "none": "No bill or constitutional amendment found yet that would set a top age for members of Congress. This would likely take a constitutional amendment."
+  },
+  "agenda-socsec400k": {
+   "title": "Social Security Tax on Wages Over $400,000",
+   "bills": [
+    {
+     "cit": "H.R. 9519",
+     "congress": 119,
+     "relation": "direct",
+     "why": "A broad Social Security bill. One part would apply the Social Security tax to earnings over $400,000 a year."
+    }
+   ]
+  },
+  "agenda-preschool": {
+   "title": "Help States Offer Free Preschool",
+   "bills": [
+    {
+     "cit": "H.R. 4418",
+     "congress": 119,
+     "relation": "direct",
+     "why": "A childcare bill with a section that would help states offer free preschool for children ages 3 and 4."
+    }
+   ]
+  },
+  "agenda-payfordelay": {
+   "title": "Ban Deals That Delay Cheaper Generic Drugs",
+   "bills": [
+    {
+     "cit": "S. 1096",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would bar brand-name drug makers from paying generic makers to delay cheaper versions. On the Senate calendar."
+    }
+   ]
+  },
+  "agenda-asylumjudges": {
+   "title": "Hire More Asylum Judges to Clear the Backlog",
+   "bills": [],
+   "none": "No bill found yet that matches this plan to hire more asylum judges."
+  },
+  "agenda-paidleave": {
+   "title": "Paid Family and Medical Leave",
+   "bills": [
+    {
+     "cit": "H.R. 5390",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would set up a national program that pays workers during family or medical leave."
+    },
+    {
+     "cit": "H.R. 3089",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would help pay for state paid-leave programs. That is a different plan from the national program in the poll."
+    }
+   ]
+  },
+  "agenda-addiction": {
+   "title": "Expand Addiction Treatment",
+   "bills": [],
+   "none": "No bill found yet that matches this level of funding for addiction treatment."
+  },
+  "agenda-electionholiday": {
+   "title": "Make Election Day a Federal Holiday",
+   "bills": [
+    {
+     "cit": "H.R. 154",
+     "congress": 119,
+     "relation": "direct",
+     "why": "Would make Election Day a federal holiday."
+    }
+   ]
+  },
+  "agenda-execstocks": {
+   "title": "Ban Stock Trading by the President, VP and Justices",
+   "bills": [
+    {
+     "cit": "H.R. 7852",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would limit stock trading by members of Congress, the President and the Vice President. It does not cover Supreme Court justices."
+    },
+    {
+     "cit": "H.R. 6731",
+     "congress": 119,
+     "relation": "affects",
+     "why": "Would bar members of Congress, the President, the Vice President and their families from owning or trading stocks. It does not cover justices."
+    }
+   ],
+   "none": "No bill found that covers all three: the President, the Vice President and Supreme Court justices. These bills cover the President and Vice President."
   }
  }
 }
