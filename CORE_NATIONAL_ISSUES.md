@@ -46,19 +46,19 @@ Validated by `scripts/define-core-national-issues-jun2026.mjs` and
 
 | # | Core National Issue | Component `ISSUE_MAP` keys |
 |---|---|---|
-| 1 | **Economy, Cost of Living & Infrastructure** | `cost_living`, `tax_middle_class`, `prop_tax`, `econ_growth`, `econ_smallbiz`, `econ_trade`, `econ_balance`, `econ_workers`, `econ_corp_account`, `rural_ag`, `housing`, `housing_build`, `housing_support`, `housing_first_time`, `homeless`, `property_tax`, `tariffs_china`, `tariffs_growth`, `tariffs_prices`, `tariffs_authority`, `crypto_cbdc`, `sound_money` ★, `dev_district_finance` ★, `child_care` ★, `paid_leave` ★, `family_support` ★, `infrastructure` ★, `transit` ★, `broadband` ★, `tech_innovation` ★, `tech_balance` ★ |
-| 2 | **Immigration & Border Security** | `border_security`, `immig_legal`, `immig_balance`, `immigration_reform`, `immig_fentanyl`, `deportations` |
-| 3 | **Healthcare Costs & Access** | `healthcare_market`, `health_drug_prices`, `health_balance`, `healthcare`, `health_mental`, `health_rural`, `medical_freedom`, `social_security`, `healthcare_costs`, `tobacco_nicotine` ★ |
-| 4 | **Government Spending, Debt & Waste** | `lower_taxes`, `gov_waste`, `gov_balance`, `national_debt`, `audit_spending`, `gov_regulation`, `cut_spending`, `gov_services` ★ |
-| 5 | **Abortion / Reproductive Rights** | `pro_life`, `repro_balance`, `pro_choice` |
+| 1 | **Economy, Cost of Living & Infrastructure** | `cost_living`, `tax_middle_class`, `prop_tax`, `econ_growth`, `econ_smallbiz`, `econ_trade`, `econ_balance`, `econ_workers`, `econ_corp_account`, `rural_ag`, `housing`, `housing_build`, `housing_support`, `housing_first_time`, `homeless`, `property_tax`, `tariffs_china`, `tariffs_growth`, `tariffs_prices`, `tariffs_authority`, `crypto_cbdc`, `sound_money` ★, `dev_district_finance` ★, `child_care` ★, `paid_leave` ★, `family_support` ★, `infrastructure` ★, `transit` ★, `broadband` ★, `tech_innovation` ★, `tech_balance` ★, `minimum_wage` ★, `union_rights` ★, `ai_regulation` ★, `kids_online_safety` ★, `section_230` ★ |
+| 2 | **Immigration & Border Security** | `border_security`, `immig_legal`, `immig_balance`, `immigration_reform`, `immig_fentanyl`, `deportations`, `daca_dreamers` ★, `asylum_rules` ★, `h1b_visas` ★ |
+| 3 | **Healthcare Costs & Access** | `healthcare_market`, `health_drug_prices`, `health_balance`, `healthcare`, `health_mental`, `health_rural`, `medical_freedom`, `social_security`, `healthcare_costs`, `tobacco_nicotine` ★, `medicare` ★, `medicaid` ★, `aca_subsidies` ★ |
+| 4 | **Government Spending, Debt & Waste** | `lower_taxes`, `gov_waste`, `gov_balance`, `national_debt`, `audit_spending`, `gov_regulation`, `cut_spending`, `gov_services` ★, `debt_ceiling` ★ |
+| 5 | **Abortion / Reproductive Rights** | `pro_life`, `repro_balance`, `pro_choice`, `ivf_access` ★ |
 | 6 | **Gun Rights & Gun Control** | `gun_rights`, `gun_balance`, `gun_safety` |
-| 7 | **Climate, Energy & Land** | `climate_action`, `enviro_energy`, `enviro_balance`, `lands_energy`, `lands_preserve` ★, `lands_keep_public` ★, `lands_balance` ★, `lands_local` ★, `property_rights` ★, `datacenter_growth`, `datacenter_water`, `datacenter_power`, `disaster_resilience`, `water`, `great_salt_lake`, `water_storage`, `energy_production`, `permitting_reform` |
-| 8 | **Crime & Public Safety** | `back_police`, `justice_balance`, `justice_reform`, `cannabis_reform`, `tough_on_crime` |
-| 9 | **Election Integrity** | `election_integrity`, `election_security`, `democracy_balance`, `voting_access`, `voter_id` |
+| 7 | **Climate, Energy & Land** | `climate_action`, `enviro_energy`, `enviro_balance`, `lands_energy`, `lands_preserve` ★, `lands_keep_public` ★, `lands_balance` ★, `lands_local` ★, `property_rights` ★, `datacenter_growth`, `datacenter_water`, `datacenter_power`, `disaster_resilience`, `water`, `great_salt_lake`, `water_storage`, `energy_production`, `permitting_reform`, `nuclear_power` ★, `ev_mandates` ★ |
+| 8 | **Crime & Public Safety** | `back_police`, `justice_balance`, `justice_reform`, `cannabis_reform`, `tough_on_crime`, `death_penalty` ★, `police_reform` ★ |
+| 9 | **Election Integrity** | `election_integrity`, `election_security`, `democracy_balance`, `voting_access`, `voter_id`, `proof_of_citizenship` ★, `mail_voting` ★, `electoral_college` ★ |
 | 10 | **Checks, Balances & Government Reform** | `checks_balances`, `war_powers`, `judicial_check`, `power_of_purse`, `congress_oversight`, `states_federal_power`, `state_standing`, `guard_authority`, `civil_service_control`, `scotus_reform` ★, `term_limits` ★, `stock_trading_ban` ★, `gov_transparency` ★, `campaign_finance` ★, `reform_balance` ★ |
 | 11 | **Education & Parental Rights** | `school_choice`, `edu_balance`, `public_schools`, `edu_college_cost`, `edu_parental` |
-| 12 | **Civil Rights, Culture & DEI** | `religious_liberty`, `rights_balance`, `lgbtq_rights`, `free_speech`, `end_dei`, `privacy_rights` ★ |
-| 13 | **Foreign Policy & National Security** | `strong_defense`, `foreign_balance`, `restraint`, `america_first`, `america_first_fp`, `israel_support`, `veterans` |
+| 12 | **Civil Rights, Culture & DEI** | `religious_liberty`, `rights_balance`, `lgbtq_rights`, `free_speech`, `end_dei`, `privacy_rights` ★, `trans_athletes` ★ |
+| 13 | **Foreign Policy & National Security** | `strong_defense`, `foreign_balance`, `restraint`, `america_first`, `america_first_fp`, `israel_support`, `veterans`, `china_policy` ★, `taiwan_support` ★, `tiktok_ban` ★, `russia_sanctions` ★, `nato_commitment` ★ |
 
 Added July 2026: the institutional-power pair. These votes — war powers, the power
 of the purse, congressional oversight, nationwide injunctions, National Guard and

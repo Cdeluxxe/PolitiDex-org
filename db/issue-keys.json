@@ -1,9 +1,12 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 142,
+  "count": 168,
   "keys": [
+    "aca_subsidies",
+    "ai_regulation",
     "america_first",
     "america_first_fp",
+    "asylum_rules",
     "audit_spending",
     "back_police",
     "birthright_citizenship",
@@ -13,15 +16,19 @@
     "cannabis_reform",
     "checks_balances",
     "child_care",
+    "china_policy",
     "civil_service_control",
     "climate_action",
     "congress_oversight",
     "cost_living",
     "crypto_cbdc",
     "cut_spending",
+    "daca_dreamers",
     "datacenter_growth",
     "datacenter_power",
     "datacenter_water",
+    "death_penalty",
+    "debt_ceiling",
     "democracy_balance",
     "deportations",
     "dev_district_finance",
@@ -37,12 +44,14 @@
     "edu_parental",
     "election_integrity",
     "election_security",
+    "electoral_college",
     "end_dei",
     "end_fed",
     "energy_production",
     "enviro_balance",
     "enviro_energy",
     "epstein_files_transparency",
+    "ev_mandates",
     "family_support",
     "fed_independence",
     "foreign_balance",
@@ -57,6 +66,7 @@
     "gun_balance",
     "gun_rights",
     "gun_safety",
+    "h1b_visas",
     "health_balance",
     "health_drug_prices",
     "health_mental",
@@ -78,9 +88,11 @@
     "iran_policy",
     "israel_military_aid",
     "israel_support",
+    "ivf_access",
     "judicial_check",
     "justice_balance",
     "justice_reform",
+    "kids_online_safety",
     "lands_balance",
     "lands_energy",
     "lands_keep_public",
@@ -88,16 +100,24 @@
     "lands_preserve",
     "lgbtq_rights",
     "lower_taxes",
+    "mail_voting",
+    "medicaid",
     "medical_freedom",
+    "medicare",
     "mine_cleanup",
+    "minimum_wage",
     "national_debt",
+    "nato_commitment",
     "no_new_wars",
+    "nuclear_power",
     "paid_leave",
     "permitting_reform",
+    "police_reform",
     "power_of_purse",
     "privacy_rights",
     "pro_choice",
     "pro_life",
+    "proof_of_citizenship",
     "prop_tax",
     "property_rights",
     "property_tax",
@@ -110,9 +130,11 @@
     "restraint",
     "rights_balance",
     "rural_ag",
+    "russia_sanctions",
     "safety_net_work_requirements",
     "school_choice",
     "scotus_reform",
+    "section_230",
     "senate_filibuster",
     "social_security",
     "sound_money",
@@ -121,6 +143,7 @@
     "stock_trading_ban",
     "strong_defense",
     "student_debt_college_access",
+    "taiwan_support",
     "tariffs_authority",
     "tariffs_china",
     "tariffs_growth",
@@ -129,12 +152,15 @@
     "tech_balance",
     "tech_innovation",
     "term_limits",
+    "tiktok_ban",
     "tobacco_nicotine",
     "tough_on_crime",
+    "trans_athletes",
     "transit",
     "tribal_consultation",
     "ukraine_aid",
     "ukraine_policy",
+    "union_rights",
     "venezuela_policy",
     "veterans",
     "voter_id",
@@ -146,6 +172,23 @@
     "yemen_policy"
   ],
   "keywords": {
+    "aca_subsidies": [
+      "premium tax credit",
+      "premium tax credits",
+      "aca subsidies",
+      "obamacare subsidies",
+      "enhanced premium tax credits",
+      "marketplace subsidies"
+    ],
+    "ai_regulation": [
+      "ai regulation",
+      "artificial intelligence regulation",
+      "ai safety",
+      "ai guardrails",
+      "ai moratorium",
+      "deepfake",
+      "deepfakes"
+    ],
     "america_first": [
       "america first",
       "foreign aid",
@@ -173,6 +216,14 @@
       "usaid",
       "multilateral contributions",
       "conditions on aid"
+    ],
+    "asylum_rules": [
+      "asylum",
+      "asylum seekers",
+      "credible fear",
+      "remain in mexico",
+      "safe third country",
+      "asylum claims"
     ],
     "audit_spending": [
       "audit",
@@ -281,6 +332,16 @@
       "working parents",
       "family"
     ],
+    "china_policy": [
+      "china policy",
+      "chinese communist party",
+      "ccp",
+      "people's republic of china",
+      "beijing",
+      "export controls",
+      "outbound investment",
+      "chinese farmland"
+    ],
     "civil_service_control": [
       "civil service",
       "civil service protections",
@@ -376,6 +437,12 @@
       "overspending",
       "bloat"
     ],
+    "daca_dreamers": [
+      "daca",
+      "dreamers",
+      "deferred action for childhood arrivals",
+      "dream act"
+    ],
     "datacenter_growth": [
       "data center",
       "data centers",
@@ -438,6 +505,19 @@
       "air quality",
       "conservation",
       "stratos"
+    ],
+    "death_penalty": [
+      "death penalty",
+      "capital punishment",
+      "death row",
+      "death sentence"
+    ],
+    "debt_ceiling": [
+      "debt ceiling",
+      "debt limit",
+      "raise the debt ceiling",
+      "suspend the debt limit",
+      "fiscal responsibility act"
     ],
     "democracy_balance": [
       "voting",
@@ -653,6 +733,12 @@
       "voter fraud",
       "election crimes"
     ],
+    "electoral_college": [
+      "electoral college",
+      "national popular vote",
+      "national popular vote interstate compact",
+      "popular vote compact"
+    ],
     "end_dei": [
       "dei",
       "dei programs",
@@ -723,6 +809,16 @@
     ],
     "epstein_files_transparency": [
       "epstein files transparency act"
+    ],
+    "ev_mandates": [
+      "electric vehicle mandate",
+      "ev mandate",
+      "ev mandates",
+      "zero-emission vehicle",
+      "advanced clean cars",
+      "ev tax credit",
+      "clean vehicle credit",
+      "gas car ban"
     ],
     "family_support": [
       "child tax credit",
@@ -920,6 +1016,13 @@
       "gun violence",
       "gun reform",
       "boyfriend loophole"
+    ],
+    "h1b_visas": [
+      "h-1b",
+      "h1b",
+      "h-1b visa",
+      "h-1b visas",
+      "specialty occupation"
     ],
     "health_balance": [
       "healthcare",
@@ -1199,6 +1302,14 @@
       "abraham accords",
       "netanyahu"
     ],
+    "ivf_access": [
+      "ivf",
+      "in vitro fertilization",
+      "fertility treatment",
+      "fertility treatments",
+      "assisted reproductive technology",
+      "right to ivf"
+    ],
     "judicial_check": [
       "nationwide injunction",
       "universal injunction",
@@ -1240,6 +1351,15 @@
       "second chance",
       "clemency",
       "police reform"
+    ],
+    "kids_online_safety": [
+      "kids online safety",
+      "kids online safety act",
+      "kosa",
+      "coppa",
+      "children's online privacy",
+      "age verification",
+      "online safety for kids"
     ],
     "lands_balance": [
       "public land",
@@ -1340,6 +1460,23 @@
       "deregulation",
       "appropriation"
     ],
+    "mail_voting": [
+      "mail voting",
+      "vote by mail",
+      "mail-in ballot",
+      "mail-in ballots",
+      "mail ballots",
+      "absentee ballot",
+      "absentee voting",
+      "drop boxes"
+    ],
+    "medicaid": [
+      "medicaid",
+      "medicaid expansion",
+      "medicaid cuts",
+      "medicaid funding",
+      "children's health insurance program"
+    ],
     "medical_freedom": [
       "medical freedom",
       "vaccine mandate",
@@ -1353,6 +1490,13 @@
       "natural immunity",
       "bodily autonomy"
     ],
+    "medicare": [
+      "medicare",
+      "medicare benefits",
+      "medicare advantage",
+      "medicare trust fund",
+      "medicare eligibility age"
+    ],
     "mine_cleanup": [
       "abandoned mine",
       "abandoned mines",
@@ -1364,6 +1508,13 @@
       "tailings",
       "mill site",
       "good samaritan"
+    ],
+    "minimum_wage": [
+      "minimum wage",
+      "raise the wage",
+      "living wage",
+      "tipped minimum wage",
+      "raise the wage act"
     ],
     "national_debt": [
       "national debt",
@@ -1378,9 +1529,26 @@
       "spending",
       "fiscal"
     ],
+    "nato_commitment": [
+      "nato",
+      "north atlantic treaty organization",
+      "article 5",
+      "nato allies",
+      "withdraw from nato"
+    ],
     "no_new_wars": [
       "no new wars pledge",
       "start no new wars"
+    ],
+    "nuclear_power": [
+      "nuclear power",
+      "nuclear energy",
+      "nuclear reactor",
+      "nuclear reactors",
+      "small modular reactor",
+      "small modular reactors",
+      "advanced nuclear",
+      "nuclear plant"
     ],
     "paid_leave": [
       "paid leave",
@@ -1409,6 +1577,16 @@
       "ferc",
       "project delay",
       "litigation window"
+    ],
+    "police_reform": [
+      "police accountability",
+      "qualified immunity",
+      "chokehold",
+      "chokeholds",
+      "no-knock warrant",
+      "no-knock warrants",
+      "george floyd justice in policing act",
+      "police misconduct"
     ],
     "power_of_purse": [
       "power of the purse",
@@ -1463,6 +1641,13 @@
       "dobbs",
       "defund planned parenthood",
       "adoption"
+    ],
+    "proof_of_citizenship": [
+      "proof of citizenship",
+      "documentary proof of citizenship",
+      "save act",
+      "save america act",
+      "safeguard american voter eligibility"
     ],
     "prop_tax": [
       "property tax",
@@ -1608,6 +1793,14 @@
       "drought",
       "water right"
     ],
+    "russia_sanctions": [
+      "russia sanctions",
+      "sanctions on russia",
+      "russian oil",
+      "russian sovereign assets",
+      "repo act",
+      "secondary sanctions"
+    ],
     "safety_net_work_requirements": [
       "work requirements",
       "medicaid work requirements",
@@ -1639,6 +1832,12 @@
       "judiciary",
       "high court",
       "recusal"
+    ],
+    "section_230": [
+      "section 230",
+      "communications decency act",
+      "230 protections",
+      "liability shield"
     ],
     "senate_filibuster": [
       "filibuster",
@@ -1736,6 +1935,14 @@
       "student debt relief",
       "student loan forgiveness",
       "college access"
+    ],
+    "taiwan_support": [
+      "taiwan",
+      "taiwanese",
+      "taipei",
+      "taiwan relations act",
+      "arms sales to taiwan",
+      "taiwan strait"
     ],
     "tariffs_authority": [
       "tariff",
@@ -1848,6 +2055,13 @@
       "accountability",
       "revolving door"
     ],
+    "tiktok_ban": [
+      "tiktok ban",
+      "ban tiktok",
+      "bytedance",
+      "foreign adversary controlled applications",
+      "divest tiktok"
+    ],
     "tobacco_nicotine": [
       "tobacco",
       "nicotine",
@@ -1878,6 +2092,14 @@
       "sentencing",
       "safe streets",
       "retail theft"
+    ],
+    "trans_athletes": [
+      "transgender athletes",
+      "transgender athlete",
+      "trans athletes",
+      "women's sports",
+      "girls' sports",
+      "protection of women and girls in sports act"
     ],
     "transit": [
       "public transit",
@@ -1914,6 +2136,17 @@
       "aid to ukraine",
       "ukraine security assistance",
       "usai"
+    ],
+    "union_rights": [
+      "labor union",
+      "labor unions",
+      "union rights",
+      "collective bargaining",
+      "pro act",
+      "right-to-work",
+      "right to work",
+      "first contract",
+      "card check"
     ],
     "venezuela_policy": [
       "venezuela",
