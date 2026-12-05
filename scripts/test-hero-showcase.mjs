@@ -530,7 +530,11 @@ for (const c of seed) {
 {
   const h = harness({ seed, dataLoaded: true, answer: () => thinRead() });
   ok(h.host.hidden === false, "phase 3: the slot is visible while the read is still unknown");
-  h.runTimers(3000);
+  // One advance, so the grace sweep and the later 12s / 20s backstops all still
+  // run. Replacements behind the first eight are asked on the grace sweep and
+  // only finish on the later ones; calling runTimers(3000) first would drop those
+  // later timers from the harness.
+  h.runTimers(21000);
   eq(h.host.hidden, true, "phase 3: the slot hides itself when no profile has a publishable read");
   eq(h.html, "", "phase 3: and paints nothing at all — an empty proof slot is honest");
 }
@@ -870,6 +874,53 @@ for (const c of seed) {
   h2.runTimers(3000);
   ok(h2.pidOf() === NONE || h2.pidOf() === "", "empty record: a member whose request is still outstanding is not ruled out");
 }
+{
+  // REPLACEMENTS FILL THE DECK. After the invitation list started leading with
+  // most-talked-about people, the first eight often included candidates with no
+  // formal record (no votes on file). Those were ruled out, and the well-covered
+  // people behind them were never fetched, so the live homepage shrank to Donald
+  // Trump and one or two senators. The seed is already deeper than the rotation
+  // for this: when a warmed candidate is ruled out, the next unused pid is asked,
+  // up to WARM_MAX in flight and SHOW_MAX on the rail.
+  const deep = [];
+  for (let i = 0; i < 14; i++) {
+    deep.push({
+      pid: (i < 8 ? "empty_" : "kept_") + i,
+      name: (i < 8 ? "Empty " : "Kept ") + i,
+      office: "U.S. House · Test",
+      party: { label: i % 2 ? "R" : "D", color: "#94a3b8" },
+    });
+  }
+  const empty = new Set(deep.slice(0, 8).map((c) => c.pid));
+  const h = harness({
+    seed: deep, dataLoaded: true,
+    memberRecords: (pid) => (empty.has(pid) ? null : [{}]),
+    answer: (pid) => (empty.has(pid) ? warmingRead({ pid }) : pubRead({ pid, name: pid })),
+  });
+  // Empty records are ruled out as soon as they settle, so replacements are
+  // asked on that same pass rather than waiting for a later sweep.
+  ok(deep.slice(0, 8).every((c) => h.calls.warm.includes(c.pid)),
+    "backfill: the first eight (empty) are still asked");
+  const keptWarmed = h.calls.warm.filter((pid) => String(pid).startsWith("kept_"));
+  ok(keptWarmed.length >= 6, `backfill: empty early slots are replaced — warmed later pids: ${keptWarmed.join(",")}`);
+  ok(h.calls.warm.length <= 8 + 8, `backfill: total asks stay within two waves of WARM_MAX — got ${h.calls.warm.length}`);
+  h.runTimers(3000);
+  h.runTimers(21000);
+  const pos = /pdx-hs-pos">(\d+) of (\d+)/.exec(h.html);
+  ok(!!pos, "backfill: the settled deck prints a count");
+  eq(pos && +pos[2], 6, `backfill: the rail fills to six cards, not the two or three that survived the first eight — got ${pos && pos[2]}`);
+  ok(!/empty_/.test(h.html) && /kept_/.test(h.html),
+    "backfill: the people with no record stay off the rail, and the later publishable ones appear");
+  const start = h.pidOf();
+  ok(String(start).startsWith("kept_"), `backfill: the visible card is one of the replacements — got ${start}`);
+  const seen = new Set([start]);
+  for (let k = 0; k < 5; k++) {
+    h.click(".pdx-hs-next");
+    seen.add(h.pidOf());
+  }
+  eq(seen.size, 6, `backfill: Next walks six distinct replacement cards — got ${[...seen].join(",")}`);
+}
+
 {
   // The reduced-motion media query is honoured in CSS too, not just in JS.
   ok(/@media \(prefers-reduced-motion: reduce\)[\s\S]{0,200}#hero-showcase/.test(INDEX),

@@ -103,10 +103,43 @@
   var autoTimer = null;
   var paused = false;
 
-  // Every candidate not ruled out, in seed order. It used to narrow to "publishable
-  // only" when the first record landed, pulling the chosen card from under the reader.
+  // Every candidate we have asked about and not ruled out, in seed order. It used
+  // to narrow to "publishable only" when the first record landed, pulling the chosen
+  // card from under the reader.
+  function inWarm(c) { return warmSet.indexOf(c) !== -1; }
+  function countState(st) {
+    for (var n = 0, i = 0; i < warmSet.length; i++) if (warmSet[i].state === st) n++;
+    return n;
+  }
+  function hasUnasked() {
+    for (var i = 0; i < pool.length; i++) {
+      if (!inWarm(pool[i]) && pool[i].state === 'unknown') return true;
+    }
+    return false;
+  }
+  function askNext() {
+    var i, c, pc;
+    if (countState('publishable') >= SHOW_MAX) return;
+    while (warmSet.length - countState('ruled-out') < WARM_MAX) {
+      c = null;
+      for (i = 0; i < pool.length; i++) {
+        if (!inWarm(pool[i]) && pool[i].state === 'unknown') { c = pool[i]; break; }
+      }
+      if (!c) break;
+      warmSet.push(c);
+      if (started) {
+        try { pc = PC(); if (pc && typeof pc.warm === 'function') pc.warm(c.pid); } catch (e) {}
+      }
+    }
+  }
+  function retireUnasked(final) {
+    if (!final && countState('publishable') < SHOW_MAX && hasUnasked()) return;
+    pool.forEach(function (c) {
+      if (!inWarm(c) && c.state === 'unknown') c.state = 'ruled-out';
+    });
+  }
   function visible() {
-    return pool.filter(function (c) { return c.state !== 'ruled-out'; }).slice(0, SHOW_MAX);
+    return pool.filter(function (c) { return c.state !== 'ruled-out' && inWarm(c); }).slice(0, SHOW_MAX);
   }
 
   // Cached per pid, dropped whenever a record warms — the only thing that can
@@ -815,7 +848,7 @@
     for (var i = 0; i < warmSet.length; i++) {
       if (warmSet[i].state === 'unknown') return false;
     }
-    return true;
+    return countState('publishable') >= SHOW_MAX || !hasUnasked();
   }
 
   // Hold the reader's place: stay on their card, or if it leaves, go to the next one.
@@ -865,6 +898,7 @@
     if (c.state === 'publishable') { dropRead(c.pid); draw(); return; }
     dropRead(c.pid);
     holdPlace(function () { settle(c, false); });
+    askNext();
     draw();
     startAuto();
   }
@@ -880,11 +914,8 @@
 
     holdPlace(function () {
       warmSet.forEach(function (c) { settle(c, allowRuleOut, final); });
-      // Past the warm cap they were never fetched, so they can never publish. Ruling
-      // them out keeps visible() honest, and is safe even on the first pass.
-      pool.forEach(function (c) {
-        if (warmSet.indexOf(c) === -1 && c.state === 'unknown') c.state = 'ruled-out';
-      });
+      if (!final) askNext();
+      retireUnasked(final);
     });
 
     draw();
