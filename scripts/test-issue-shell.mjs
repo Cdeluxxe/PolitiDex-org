@@ -61,7 +61,7 @@
 //      its own DOM, so there is nothing here that can go stale against a module.
 //   8. THE SERVICE WORKER precaches /issue.html and falls back to it for /i/.
 //   9. THE EDGE ANCHORS share-preview.ts would rewrite are present in its exact
-//      tag shape — and /i/* is deliberately NOT on its route list.
+//      tag shape — and /i/* is now on its route list, with a key resolver.
 //  10. THE DOCUMENT STAYS SMALL, against a hard ceiling and against index.html.
 //  11. THE IN-APP DOORS land on this document rather than being swallowed.
 //
@@ -796,9 +796,10 @@ ok(/<body class="bg-navy-900 text-white font-body">/.test(html),
   ok(/const PERSON_NAV_RE = \/\^\\\/p\\\/\(\[A-Za-z0-9_\]\+\)\\\/\?\$\//.test(sw),
     "sw: PERSON_NAV_RE still keys a person document to its own /p/<pid> address");
   ok(/const PERSON_DOC_LIMIT = 4;/.test(sw), "sw: PERSON_DOC_LIMIT is unchanged at four slots");
-  // And an issue document is deliberately NOT keyed: no edge function rewrites
-  // /i/*, so every arrival is byte-identical and one precached document serves
-  // all of them. This also keeps /i/ out of the four person-document slots.
+  // And an issue document is deliberately NOT keyed: the service worker still
+  // serves one precached /issue.html for every /i/ arrival (the edge rewrite
+  // of the head happens on the network). This also keeps /i/ out of the four
+  // person-document slots.
   ok(!/ISSUE_NAV_RE\.exec/.test(sw),
     "sw: navDocKey does not key an issue document — /i/ arrivals are byte-identical, so one precached /issue.html serves all of them");
 }
@@ -821,21 +822,16 @@ ok(/<body class="bg-navy-900 text-white font-body">/.test(html),
   ok(/<\/head>/i.test(html), "edge: </head> exists for the __PDX_SHARE_TARGET__ boot injection");
   ok(/<body[^>]*>/i.test(html), "edge: <body …> exists ahead of everything the function could inject");
 
-  // AND /i/* IS DELIBERATELY NOT ON ITS ROUTE LIST. The function has no
-  // server-side resolver for an ISSUE_MAP key, so pointing it at /i/* would mean
-  // rewriting the tags with nothing to say — and emitting the generic site card
-  // on every issue file, which is worse than the honest untouched head above
-  // because a wrong card looks authoritative. The anchors are carried in the
-  // right shape so the day a resolver lands, the edge can be pointed here
-  // without touching the document. This assertion is the record of that choice:
-  // if someone adds the route, they have to come here and say why.
-  ok(!/path:\s*\[[^\]]*"\/i\/\*"/s.test(edge),
-    "edge: share-preview.ts does NOT route /i/* — there is no server-side key resolver, and a card with nothing to say is the generic site card this split refused");
+  // /i/* IS NOW ON THE ROUTE LIST, because a server-side key resolver landed
+  // (share-target.ts). The anchors above are what applyMeta fills. A key the
+  // index does not hold still fails open, so this document's generic head is
+  // the honest fallback rather than an invented card.
+  ok(/path:\s*\[[^\]]*"\/i\/\*"/s.test(edge),
+    "edge: share-preview.ts routes /i/* so a pasted topic link gets its own card");
   ok(/path:\s*\[[^\]]*"\/p\/\*"/s.test(edge), "edge: share-preview.ts still routes /p/* — the first split's card is untouched");
-  ok(/path:\s*\[[^\]]*"\/issue\/\*"/s.test(edge), "edge: share-preview.ts still routes /issue/*, which still resolves to index.html");
-  // netlify.toml has to say this out loud too, next to the rule.
-  ok(/share-preview\.ts IS NOT BEING EXTENDED TO \/i\/\*/.test(toml),
-    "edge: netlify.toml records beside the rule why the edge function was not extended to /i/*");
+  ok(/path:\s*\[[^\]]*"\/issue\/\*"/s.test(edge), "edge: share-preview.ts still routes /issue/*, which is the Spotlight, not the Issue File");
+  ok(/share-preview\.ts NOW STANDS IN FRONT OF \/i\/\*/.test(toml),
+    "edge: netlify.toml records beside the rule that the topic resolver is in front of /i/*");
 }
 
 // ── 11. The in-app doors ─────────────────────────────────────────────────────

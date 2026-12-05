@@ -2,8 +2,8 @@
 // share-og — the 1200×630 social card for any shared PolitiDex link
 // ─────────────────────────────────────────────────────────────────────────────
 // Sibling of stance-og.ts (which owns the ?views= "My Stances" card and is left
-// exactly as it was). This one renders the card for the other six surfaces:
-// profiles, Issue Spotlights, issue rankings, bills, receipts and roll calls.
+// exactly as it was). This one renders the card for the shared surfaces:
+// profiles, Issue Spotlights, issue rankings, bills, receipts, roll calls and topic files.
 //
 // It takes IDS, NOT TEXT. Every word on the card is looked up here from the same
 // resolver the meta rewriter uses, so /share-og cannot be handed a title and made
@@ -23,9 +23,13 @@
 // cache long after we could correct it. The reader does the arithmetic; we just
 // have to make sure both numbers are on the card.
 //
-// Served as SVG; share-preview.ts points og:image at it through the Netlify Image
-// CDN (?fm=png) so scrapers that insist on a raster still get one.
-import type { Config } from "@netlify/edge-functions";
+// Served as SVG by default, or as a 1200×630 PNG when ?fm=png (or ?format=png)
+// is set. Netlify's Image CDN does not rasterise SVG, and Facebook's scraper
+// will not display an SVG og:image, so share-preview.ts points og:image at this
+// same path with fm=png. The PNG path is a regular Netlify Function
+// (netlify/functions/share-og.mts) because an Edge Function's 50 ms CPU budget
+// is too small to paint the card. This file is the renderer; it is no longer
+// routed as an Edge Function.
 import { parseTarget, resolveTarget, prettyDate, type Resolved } from "../lib/share-target.ts";
 import { installBillPagesReader } from "../lib/bill-pages-reader.ts";
 
@@ -33,8 +37,19 @@ import { installBillPagesReader } from "../lib/bill-pages-reader.ts";
 // pages the scheduled bill job generates (Blobs "bill-pages").
 installBillPagesReader();
 
-function esc(s: string): string {
+function stripPictographs(s: string): string {
+  // The bundled card fonts have no emoji glyphs. Drop pictographs (and the
+  // VS-16 / ZWJ joiners that travel with them) so the SVG and the PNG paint
+  // the same letters. Punctuation such as · — & stays.
   return String(s == null ? "" : s)
+    .replace(/\p{Extended_Pictographic}/gu, "")
+    .replace(/[\uFE0F\u200D\u20E3]/g, "")
+    .replace(/ {2,}/g, " ")
+    .trim();
+}
+
+function esc(s: string): string {
+  return stripPictographs(s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
@@ -88,10 +103,13 @@ function card(r: Resolved): string {
   const subLines = r.subtitle ? wrap(r.subtitle, 34, 1040, 2) : [];
 
   let y = 250;
+  // Topic cards wear the family's colour on the title, the same way the /i/
+  // letterhead does. Other surfaces keep the white headline.
+  const titleFill = r.kind === "topic" ? r.accent : "#eef4ff";
   const titleSvg = titleLines
     .map((ln, i) => {
       const ty = y + i * (titleSize + 10);
-      return `<text x="80" y="${ty}" font-family="'Bebas Neue','Arial Narrow',sans-serif" font-size="${titleSize}" fill="#eef4ff">${esc(ln)}</text>`;
+      return `<text x="80" y="${ty}" font-family="'Bebas Neue','Arial Narrow',sans-serif" font-size="${titleSize}" fill="${esc(titleFill)}">${esc(ln)}</text>`;
     })
     .join("");
   y += (titleLines.length - 1) * (titleSize + 10) + 60;
@@ -285,6 +303,10 @@ function targetUrlFor(url: URL): URL | null {
       if (!g("congress") || !g("chamber") || !g("roll")) return null;
       out.pathname = `/vote/${encodeURIComponent(g("congress"))}/${encodeURIComponent(g("chamber"))}/${encodeURIComponent(g("roll"))}`;
       return out;
+    case "topic":
+      if (!g("key")) return null;
+      out.pathname = "/i/" + encodeURIComponent(g("key"));
+      return out;
     default:
       return null;
   }
@@ -299,27 +321,52 @@ function svgResponse(svg: string, maxAge: number): Response {
   });
 }
 
-export default async (req: Request): Promise<Response> => {
+function pngResponse(png: Uint8Array, maxAge: number): Response {
+  return new Response(png, {
+    headers: {
+      "content-type": "image/png",
+      "cache-control": `public, max-age=${maxAge}, s-maxage=604800`,
+    },
+  });
+}
+
+function wantsPng(url: URL): boolean {
+  const fm = (url.searchParams.get("fm") || url.searchParams.get("format") || "").toLowerCase();
+  return fm === "png";
+}
+
+async function respond(svg: string, maxAge: number, asPng: boolean): Promise<Response> {
+  if (!asPng) return svgResponse(svg, maxAge);
+  try {
+    const { svgToPng } = await import("../lib/og-raster/png.ts");
+    return pngResponse(await svgToPng(svg), maxAge);
+  } catch {
+    // Fail open: a broken raster still returns the SVG card, never a 500 that a
+    // scraper would cache. Facebook will not display the SVG, but a 500 is worse.
+    return svgResponse(svg, maxAge);
+  }
+}
+
+export default async function handleShareOg(req: Request): Promise<Response> {
   // Fail open, always: a broken card must never be a broken response, because a
   // scraper that gets a 500 here caches the failure, not the retry.
   try {
     const url = new URL(req.url);
+    const asPng = wantsPng(url);
     const targetUrl = targetUrlFor(url);
-    if (!targetUrl) return svgResponse(genericCard(), 3600);
+    if (!targetUrl) return respond(genericCard(), 3600, asPng);
 
     const target = parseTarget(targetUrl);
-    if (!target) return svgResponse(genericCard(), 3600);
+    if (!target) return respond(genericCard(), 3600, asPng);
 
     const resolved = await resolveTarget(target, url.origin);
     if (!resolved || "notFound" in resolved) {
       // Cache the generic fallback briefly — the underlying record may simply be
       // slow to resolve, and we do not want that frozen at the edge for a week.
-      return svgResponse(genericCard(), 300);
+      return respond(genericCard(), 300, asPng);
     }
-    return svgResponse(resolved.comparison ? comparisonCard(resolved) : card(resolved), 86400);
+    return respond(resolved.comparison ? comparisonCard(resolved) : card(resolved), 86400, asPng);
   } catch {
-    return svgResponse(genericCard(), 300);
+    return respond(genericCard(), 300, wantsPng(new URL(req.url)));
   }
 };
-
-export const config: Config = { path: "/share-og" };

@@ -56,6 +56,7 @@ import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import vm from "node:vm";
 import * as esbuild from "esbuild";
+import { publicCdnHeaders } from "../netlify/lib/public-cdn-cache.mjs";
 import { makeSandbox } from "./gen-hero-showcase.mjs";
 import { buildCorpus } from "./vr-record-corpus.mjs";
 
@@ -340,6 +341,7 @@ const getMemberPack = makeGetMemberPack({
   getCachedPack: PACK.getCachedPack,
   writeMemberPack: PACK.writeMemberPack,
   MAPPING_VERSION_UNKNOWN: PACK.MAPPING_VERSION_UNKNOWN,
+  publicCdnHeaders,
 });
 
 // One request, through the real handler. `version` is what the client's redirect

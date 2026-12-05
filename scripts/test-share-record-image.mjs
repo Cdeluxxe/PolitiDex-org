@@ -496,5 +496,55 @@ ok(/_dosShareBtn\(d, pid\)/.test(read("consistency.js")), "issue drawer vote row
 ok(/recordImageButtonHtml\('stance'/.test(readFileSync(join(ROOT, "profiles-full.js"), "latin1")), "stance cards carry the button");
 ok(/'U\.S\. Senate'|CHAMBER/.test(read("share-record-image.js")) && !/navigator\.share\(/.test(read("share-record-image.js")), "sharing goes through PDXShareLinks.native");
 
+
+// v16: toBlob and native share must finish. A hang left "Making image…" on the picker forever
+// on Android, where the Web Share API often reports it can take a file and then never settles.
+win.Blob = Blob; win.File = File; win.Uint8Array = Uint8Array; win.atob = atob;
+win.setTimeout = setTimeout; win.clearTimeout = clearTimeout; win.Promise = Promise;
+win.PDXShareImageTimeouts = { toBlob: 40, share: 40, watchdog: 200 };
+const PNG1 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+{
+  const t0 = Date.now();
+  const hung = await R.toBlob({ toBlob() {}, toDataURL() { return PNG1; } });
+  ok(hung && hung.size >= 64 && Date.now() - t0 < 1000, "toBlob: a hanging canvas falls back to toDataURL without waiting a second");
+  const fromNull = await R.toBlob({ toBlob(cb) { cb(null); }, toDataURL() { return PNG1; } });
+  ok(fromNull && fromNull.size >= 64, "toBlob: a null blob falls back to toDataURL");
+  const direct = await R.toBlob({ toBlob(cb) { cb(new Blob([new Uint8Array(80)], { type: "image/png" })); } });
+  ok(direct && direct.size >= 80, "toBlob: a successful callback is used as-is");
+}
+{
+  const prev = { document: win.document, navigator: win.navigator, URL: win.URL, innerHeight: win.innerHeight, getComputedStyle: win.getComputedStyle, L: win.PDXShareLinks };
+  const kids = [];
+  win.innerHeight = 900;
+  win.getComputedStyle = () => ({ position: "static", display: "block", visibility: "visible", opacity: "1" });
+  win.URL = { createObjectURL: () => "blob:test", revokeObjectURL() {} };
+  win.navigator = { canShare: () => false };
+  win.document = {
+    hidden: false, visibilityState: "visible",
+    body: { appendChild(el) { kids.push(el); return el; }, getElementsByTagName: () => [] },
+    getElementById: (id) => kids.find((e) => e.id === id) || null,
+    createElement() {
+      return { style: {}, attrs: {}, id: "", _html: "", setAttribute(k, v) { this.attrs[k] = v; if (k === "id") this.id = v; }, getAttribute(k) { return this.attrs[k]; }, addEventListener() {}, set innerHTML(v) { this._html = v; }, get innerHTML() { return this._html; } };
+    },
+    addEventListener() {}, removeEventListener() {}
+  };
+  const tiny = new Blob([new Uint8Array(80)], { type: "image/png" });
+  const taxRec = R.normalize("bill", Object.assign({}, hr1DataL, { lens: "taxes" }));
+  win.PDXShareLinks = { blobOk: (b) => !!(b && b.size >= 64), native: () => new Promise(() => {}), notice() {} };
+  const t0 = Date.now();
+  const hungShare = await R.offerBlob(tiny, taxRec);
+  ok(hungShare === "sheet" && Date.now() - t0 < 1000, "offerBlob: a hanging native share opens the fallback sheet quickly");
+  const sheet = kids.find((e) => e.id === "pdx-shr-sheet");
+  ok(sheet && /Long-press the image to save it/.test(sheet.innerHTML), "offerBlob: the timeout message tells the reader to long-press or save the image");
+  kids.length = 0;
+  win.PDXShareLinks.native = () => Promise.resolve({ outcome: "shared" });
+  const okShare = await R.offerBlob(tiny, taxRec);
+  ok(okShare === "shared" && !kids.some((e) => e.id === "pdx-shr-sheet"), "offerBlob: a successful native share does not open the fallback sheet");
+  win.document = prev.document; win.navigator = prev.navigator; win.URL = prev.URL;
+  win.innerHeight = prev.innerHeight; win.getComputedStyle = prev.getComputedStyle; win.PDXShareLinks = prev.L;
+}
+ok(typeof R.offerBlob === "function" && /timeoutMs\('toBlob'/.test(read("share-record-image.js")) && /timeoutMs\('share'/.test(read("share-record-image.js")) && /timeoutMs\('watchdog'/.test(read("share-record-image.js")), "toBlob, native share, and the share() watchdog all have timeouts");
+ok(/n\.textContent = c\.note/.test(read("share-record-image.js")) && /Making image/.test(read("share-record-image.js")), "the bill picker still resets the Making image label when share settles");
+
 if (failures.length) { console.error("✗ share record image:\n  " + failures.join("\n  ")); process.exit(1); }
 console.log(`✓ share record image: all ${passed} assertions passed`);
