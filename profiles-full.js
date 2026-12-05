@@ -984,6 +984,16 @@
       var ev = s.evidence ? '<div style="font-size:0.7rem;color:#7596c0;line-height:1.5;margin-top:0.4rem;"><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:700;font-size:0.55rem;letter-spacing:0.08em;text-transform:uppercase;color:#4e72a0;">Record:</span> ' + s.evidence + '</div>' : '';
       var src = s.source && s.source.url ? '<a href="' + s.source.url + '" target="_blank" rel="noopener" class="dd-source-chip" onclick="event.stopPropagation();">🔗 ' + s.source.label + '</a>' : '';
       var evTypePill = (typeof window._pdxEvidenceTypePill === 'function') ? window._pdxEvidenceTypePill(s) : '';
+      // "Share image": this stated position as a picture (share-links.js; renderer loads on tap).
+      var _shareBtn = (!derived && s.text && window.PDXShareLinks && typeof window.PDXShareLinks.recordImageButtonHtml === 'function')
+        ? window.PDXShareLinks.recordImageButtonHtml('stance', {
+            topic: s.topic, issueKey: s.issueKey, issueStance: s.issueStance || s.pos, text: s.text, evidence: s.evidence,
+            source: s.source ? { label: s.source.label, url: s.source.url } : null,
+            evidenceType: (typeof window._pdxEvidenceType === 'function' ? window._pdxEvidenceType(s) : null) || undefined,
+            date: s.date || undefined,
+            sources: Array.isArray(s.sources) ? s.sources.slice(0, 3).map(function (x) { return { label: x.label, date: x.date, link: x.link, excerpt: x.excerpt }; }) : undefined,
+            whatItDoes: (s.whatItDoes || s.whatItDoesParts) ? { text: s.whatItDoes && s.whatItDoes.text, line: s.whatItDoes && s.whatItDoes.line, parts: (s.whatItDoes && s.whatItDoes.parts) || s.whatItDoesParts, source: s.whatItDoes && s.whatItDoes.source ? { label: s.whatItDoes.source.label, url: s.whatItDoes.source.url, date: s.whatItDoes.source.date, cite: s.whatItDoes.source.cite } : undefined } : undefined
+          }, id, { name: p && p.name, office: p && p.office }) : '';
       // If the visitor selected the matching Alignment Tool position, tag the card
       // with their own view + a colored match indicator — the at-a-glance linkage.
       var youPill = '';
@@ -994,13 +1004,33 @@
         var youIM = (typeof _userIntensityMeta === 'function') ? _userIntensityMeta(intensity) : { label: _userStanceLabel(intensity), sub: _userStanceLabel(intensity) };
         youPill = '<span class="stance-you ' + vm.cls + '">' + vm.ico + ' ' + vm.full + ' · ' + (youIM.sub || ('You: ' + youIM.label)) + '</span>';
       }
+      var _famTok = (s.issueKey && window.PDXIssueColors && typeof window.PDXIssueColors.getIssueColor === 'function') ? window.PDXIssueColors.getIssueColor(s.issueKey) : null;
+      var _topicInk = (_famTok && _famTok.color) || 'white';
+      var _famName = '';
+      try {
+        var _im = window.ISSUE_MAP && s.issueKey && window.ISSUE_MAP[s.issueKey];
+        if (_im && _im.label) _famName = String(_im.label).replace(/[\u200d\ufe0f\u2600-\u27bf]|[\ud83c-\ud83e][\udc00-\udfff]/g, '').replace(/\s+/g, ' ').trim();
+      } catch (e) { _famName = ''; }
+      var _famHtml = (_famName && s.topic && _famName.toLowerCase() !== String(s.topic).toLowerCase())
+        ? '<span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:600;font-size:0.68rem;color:#8ea4c6;letter-spacing:0.04em;margin-left:0.45rem;">' + _famName + '</span>'
+        : '';
+      var _widHtml = '';
+      if (s.whatItDoes && s.whatItDoes.text) {
+        var _widSrc = s.whatItDoes.source || {};
+        var _widCite = _widSrc.cite || '';
+        _widHtml = '<div class="stance-what" style="margin-top:0.55rem;padding-top:0.45rem;border-top:1px solid rgba(255,255,255,0.08);">' +
+          '<div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:700;font-size:0.55rem;letter-spacing:0.12em;color:#7d90ae;text-transform:uppercase;">What it does</div>' +
+          '<p style="font-size:0.74rem;color:#b9cae3;line-height:1.55;margin:0.25rem 0 0;">' + s.whatItDoes.text + '</p>' +
+          (_widCite ? '<div style="font-size:0.68rem;color:#8ea4c6;margin-top:0.25rem;">Source: ' + _widCite + '</div>' : '') +
+          '</div>';
+      }
       return '<div class="stance-card ' + _sc + _evCls + '"' + _evAttrs + '>' +
         // Row leads with the canonical stance pill, then the topic — mirroring
         // Who Stands Where's "stance first" reading order.
         '<div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;flex-wrap:wrap;">' +
           _stancePill +
           '<span style="font-size:1rem;line-height:1;flex-shrink:0;">' + (s.icon || '🎯') + '</span>' +
-          '<span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:700;font-size:0.85rem;color:white;letter-spacing:0.01em;">' + s.topic + '</span>' +
+          '<span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:700;font-size:0.85rem;color:' + _topicInk + ';letter-spacing:0.01em;">' + s.topic + '</span>' + _famHtml +
           ((typeof window._pdxVideoEye === 'function' && typeof window._pdxIssueVideo === 'function')
             ? window._pdxVideoEye(window._pdxIssueVideo(id, p, s.issueKey), {}) : '') +
           // Top Priority — a quiet emphasis star, kept strictly separate from
@@ -1011,10 +1041,10 @@
         // prefixed with a quiet "Evidence" caption, exactly mirroring the
         // Stance › Evidence hierarchy from Who Stands Where.
         (_depthPill ? '<div class="pdxis-p-meta" style="margin:0.15rem 0 0.45rem;"><span class="pdxis-meta-k">Evidence</span>' + _depthPill + '</div>' : '') +
-        '<p style="font-size:0.78rem;color:#9fb4d4;line-height:1.6;margin:0;">' + s.text + '</p>' +
+        '<p style="font-size:0.78rem;color:#9fb4d4;line-height:1.6;margin:0;">' + s.text + '</p>' + _widHtml +
         det +
         ev +
-        ((src || evTypePill) ? '<div class="stance-ev-src">' + evTypePill + src + '</div>' : '') +
+        ((src || evTypePill || _shareBtn) ? '<div class="stance-ev-src">' + evTypePill + src + _shareBtn + '</div>' : '') +
         ((typeof window._pdxStanceEvidenceLink === 'function') ? window._pdxStanceEvidenceLink(id, p, s) : '') +
         // Connect the dots: link this stated position out to the topic's ranked
         // view, its sourced Issue Spotlight, and any citizen-backed reform tied
