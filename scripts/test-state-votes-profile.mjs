@@ -78,6 +78,13 @@ section("1. state read path");
   eq([pg.items[0].resultLabel, pg.items[2].resultLabel], ["Failed", "Passed"], "chamber result labels");
   eq(pg.items[2].chamberLabel, "Georgia House", "chamber named with the state");
   eq(pg.items[2].sourceName, "Open States / Georgia Legislature", "source named per row");
+  eq(pg.through, "2025-03-06", "through is the newest state vote day (federal row dropped)");
+  eq(pg.asOf, null, "no ingest stamp on the fixture rows → no asOf invented");
+  const stamped = await R.readStateVotes(depsFor([
+    row({ voteDate: "2025-03-04T12:00:00Z", ingestedAt: "2026-11-20T18:00:00Z" }),
+    row({ voteDate: "2025-03-06T12:00:00Z", ingestedAt: "2026-12-01T09:00:00Z", billKey: "ga-2025_26-hb2", measureNumber: "HB 2" }),
+  ]), "alice_ga", { page: 1, pageSize: 10 });
+  eq([stamped.through, stamped.asOf], ["2025-03-06", "2026-12-01"], "asOf is the latest ingested_at day; through is the newest vote day");
   eq(pg.source, "Open States / Georgia Legislature", "source named for the block");
   eq(pg.items[1].sourceUrl, "https://openstates.org/", "a non-http source URL is replaced, never emitted");
   eq(pg.items[2].sourceUrl, "https://www.legis.ga.gov/api/vote/1", "the stored official source URL is the link");
@@ -189,6 +196,10 @@ section("4. rendering");
     ok(!/data-sv-more/.test(bAll) && /2 votes are already in the curated state record/.test(bAll), "no Show more when all shown; Utah note when votes were left out");
     const h = S.headHtml({ total: 23, states: [{ code: "GA", name: "Georgia" }], source: "Open States / Georgia Legislature" });
     ok(/State legislature votes/.test(h) && /Georgia Legislature/.test(h) && /not votes in Congress/.test(h) && /Source: <b>Open States \/ Georgia Legislature<\/b>/.test(h), "header says state legislature, not Congress, and names the source");
+    const hDated = S.headHtml({ total: 23, states: [{ code: "GA", name: "Georgia" }], source: "Open States / Georgia Legislature", asOf: "2026-12-01", through: "2025-03-06" });
+    ok(/Updated Dec 1, 2026/.test(hDated) && /votes through Mar 6, 2025/.test(hDated), "header dates the pull and the newest vote from real stamps");
+    const hThrough = S.headHtml({ total: 3, states: [{ code: "GA", name: "Georgia" }], source: "Open States / Georgia Legislature", items: [{ date: "2025-03-06" }] });
+    ok(/Votes through Mar 6, 2025/.test(hThrough) && !/Updated/.test(hThrough), "with no ingest stamp, the header still names the newest vote day");
     ok(!/utah-first|equity/i.test(src.slice(src.indexOf("State legislature votes — display only"))), "no banned wording");
     eq(["Georgia State Representative", "New York State Assembly Member", "Virginia State House Delegate", "UT State Representative", "Nebraska State Senator"].map(S.isStateSeat), [true, true, true, true, true], "state legislature offices pass the gate");
     eq(["U.S. Senator", "U.S. Representative", "Governor of Utah", "Former Georgia State Representative", "Candidate for State Senate", "Mayor of Atlanta"].map(S.isStateSeat), [false, false, false, false, false, false], "federal and other offices do not");

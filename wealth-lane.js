@@ -232,8 +232,9 @@
           <div style="font-family:'Barlow',sans-serif;font-size:0.72rem;color:#9fb4d4;line-height:1.5;">${p.blurb}</div>
         </div>
         <!-- Source -->
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;">
           <a href="${p.source}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" style="font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;color:#7596c0;text-decoration:none;display:inline-flex;align-items:center;gap:0.3rem;transition:color 0.2s;" onmouseenter="this.style.color='${accentColor}'" onmouseleave="this.style.color='#7596c0'">📄 Source: OpenSecrets / FEC</a>
+          ${p.asOf ? '<span style="font-family:\'Barlow Condensed\',sans-serif;font-size:0.6rem;letter-spacing:0.04em;color:#9fb4d4;">' + formatAsOf(p.asOf) + '</span>' : ''}
         </div>
         <div style="display:flex;gap:0.5rem;align-items:stretch;">
           <button style="flex:1;min-width:0;background:${btnBg};color:white;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.6rem;border-radius:0.625rem;border:none;cursor:pointer;transition:all 0.2s;" onmouseenter="this.style.background='${btnHover}'" onmouseleave="this.style.background='${btnBg}'" onclick="showProfile('${p.id}', event)">View Full Profile →</button>
@@ -241,6 +242,20 @@
         </div>
       </div>
     </div>`;
+  }
+
+  // Calendar date only — never invent one. A row may carry asOf from the cited
+  // disclosure (YYYY-MM-DD or a short stamp already in plain words).
+  function formatAsOf(v) {
+    var s = String(v || '').trim();
+    if (!s) return '';
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+    if (m) {
+      var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      var mon = months[Number(m[2]) - 1];
+      return mon ? 'As of ' + mon + ' ' + Number(m[3]) + ', ' + m[1] : 'As of ' + s.slice(0, 10);
+    }
+    return 'As of ' + s;
   }
 
   function normalizeForDollarSort(p) {
@@ -269,14 +284,30 @@
 
     const count = document.getElementById('wl-count');
     if (count) count.textContent = sorted.length + ' politicians tracked';
-    // Honest provenance: these are hand-entered records and the file stores no as-of date for
-    // them, so say that rather than imply a freshness the data does not carry.
-    if (count && !document.getElementById('wl-asof')) {
-      const note = document.createElement('div');
+    // Honest provenance: only print an as-of date that a row actually stores.
+    // These ten hand-entered records currently cite no disclosure date, so say that
+    // rather than invent a freshness the data does not carry. When a row later
+    // carries asOf, its card and this line will show it.
+    const dated = WEALTH_DATA.filter(function (p) { return p && p.asOf; });
+    let note = document.getElementById('wl-asof');
+    if (count && !note) {
+      note = document.createElement('div');
       note.id = 'wl-asof';
       note.style.cssText = "font-family:'Barlow',sans-serif;font-size:0.72rem;line-height:1.5;color:#9fb4d4;margin-top:0.35rem;";
-      note.textContent = 'Hand-entered estimates from public disclosures and OpenSecrets-style sources. No as-of date is recorded for these figures, so use each card’s source link for the current number.';
       count.insertAdjacentElement('afterend', note);
+    }
+    if (note) {
+      if (!dated.length) {
+        note.textContent = 'Hand-entered estimates from public disclosures and OpenSecrets-style sources. No as-of date is recorded for these figures, so use each card’s source link for the current number.';
+      } else if (dated.length === WEALTH_DATA.length) {
+        const labels = dated.map(function (p) { return formatAsOf(p.asOf).replace(/^As of /, ''); }).filter(Boolean);
+        const uniq = labels.filter(function (v, i, a) { return a.indexOf(v) === i; });
+        note.textContent = uniq.length === 1
+          ? ('Hand-entered estimates from public disclosures and OpenSecrets-style sources. ' + formatAsOf(dated[0].asOf) + '.')
+          : 'Hand-entered estimates from public disclosures and OpenSecrets-style sources. Each card shows the date of the disclosure it cites.';
+      } else {
+        note.textContent = 'Hand-entered estimates from public disclosures and OpenSecrets-style sources. Cards with a cited disclosure date show it; the rest have no as-of date recorded, so use each card’s source link for the current number.';
+      }
     }
 
     // The five controls are painted, not queried: the tabs and the two sort

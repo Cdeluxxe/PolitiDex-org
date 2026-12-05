@@ -125,6 +125,8 @@ export function wyStateVotesPageFrom(data: WyData, politicianId: string, opts: {
     issue,
     topics: topicCounts,
     items,
+    through: kept.length ? data.rolls[kept[0].i].d : null,
+    asOf: null,
   };
 }
 

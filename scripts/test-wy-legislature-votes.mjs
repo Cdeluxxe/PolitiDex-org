@@ -122,6 +122,7 @@ eq(it.tally, { yes: 58, no: 3, other: 1 }, "tally: excused + absent + conflict c
 eq(it.sourceUrl, "https://wyoleg.gov/Legislation/2025/SF0110", "links the official bill page on wyoleg.gov");
 ok(it.sourceName === "Wyoming Legislature roll call" && /^Wyoming Legislature roll call · 3rd Reading$/.test(it.motion), "every row is labelled a Wyoming Legislature roll call");
 eq([p1.source, p1.states, p1.kind, p1.total, p1.hiddenAsCurated], ["Wyoming Legislature roll calls (wyoleg.gov)", [{ code: "WY", name: "Wyoming" }], "state-legislature-votes", 2, 0], "page header fields");
+eq([p1.through, p1.asOf], [p1.items[0].date, null], "through is the newest vote date; no ingest stamp is invented");
 eq(W.wyStateVotesPageFrom(data, "smith_wy", { page: 1, pageSize: 10 }).items.map((x) => [x.vote, x.voteWord]), [["other", "Excused"]], "excused prints as Excused (other bucket)");
 const pg = W.wyStateVotesPageFrom(data, "harshman_wy", { page: 2, pageSize: 1 });
 eq([pg.items.length, pg.items[0].key, pg.hasMore], [1, "WY-2025-1372-H", false], "paging");

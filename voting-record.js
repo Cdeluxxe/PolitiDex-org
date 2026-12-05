@@ -2391,6 +2391,28 @@
     return html;
   }
 
+  // Calendar day from YYYY-MM-DD or an ISO stamp, no time-zone shift.
+  function svDay(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || ''));
+    if (!m) return '';
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var mon = months[Number(m[2]) - 1];
+    return mon ? mon + ' ' + Number(m[3]) + ', ' + m[1] : '';
+  }
+  // Prefer the ingest stamp ("Updated …") when the API sent one; always name
+  // the newest vote day ("votes through …") from the file, falling back to the
+  // first (newest) row already on the page if the API has no `through`.
+  function svStampHtml(s) {
+    var updated = svDay(s && s.asOf);
+    var through = svDay(s && s.through);
+    if (!through && s && s.items && s.items[0]) through = svDay(s.items[0].date);
+    var bits = [];
+    if (updated) bits.push('Updated ' + updated);
+    if (through && through !== updated) bits.push((updated ? 'votes through ' : 'Votes through ') + through);
+    if (!bits.length) return '';
+    return ' · ' + bits.join(' · ');
+  }
+
   function svHeadHtml(s) {
     var stName = s.states && s.states.length === 1 ? s.states[0].name : '';
     return '<div class="modal-section-title">🏛️ State legislature votes' +
@@ -2398,7 +2420,7 @@
       '</div>' +
       '<p class="pdx-sv-sub">Recorded floor votes in the ' + esc(stName ? stName + ' Legislature' : 'state legislature') +
         ', newest first. These are state votes, not votes in Congress.</p>' +
-      '<p class="pdx-sv-src">Source: <b>' + esc(s.source || 'Open States') + '</b></p>' +
+      '<p class="pdx-sv-src">Source: <b>' + esc(s.source || 'Open States') + '</b>' + svStampHtml(s) + '</p>' +
       svTopicsHtml(s);
   }
 
@@ -2469,7 +2491,7 @@
       '<p class="pdx-sv-sub">State votes, not votes in Congress, on bills filed under this topic. Shown for the record only: ' +
         'not scored, not in Direction Match, the Evidence Locker or any conflict line.</p>' +
       '<ul class="pdx-sv-list">' + d.items.map(function (it) { return svRowHtml(it, { kind: true }); }).join('') + '</ul>' + more +
-      '<p class="pdx-sv-src">Source: <b>' + esc(d.source || 'Open States') + '</b></p>' +
+      '<p class="pdx-sv-src">Source: <b>' + esc(d.source || 'Open States') + '</b>' + svStampHtml(d) + '</p>' +
     '</div>';
   }
   function svDrawerHtml(pid, key, repaint) {
@@ -2541,6 +2563,8 @@
     _sv.capped = !!data.capped;
     _sv.source = data.source || _sv.source;
     _sv.states = data.states || _sv.states;
+    if (data.asOf) _sv.asOf = data.asOf;
+    if (data.through) _sv.through = data.through;
     if (data.topics && typeof data.topics === 'object') _sv.topics = data.topics;
   }
 
@@ -2607,7 +2631,7 @@
     el.setAttribute('data-sv-started', '1');
     svStopWatch();
     var token = ++_svToken;
-    _sv = { id: pid, items: [], shown: SV_STEP, page: 0, hasMore: false, total: 0, hiddenAsCurated: 0, capped: false, source: '', states: [], topics: {} };
+    _sv = { id: pid, items: [], shown: SV_STEP, page: 0, hasMore: false, total: 0, hiddenAsCurated: 0, capped: false, source: '', states: [], topics: {}, asOf: '', through: '' };
     svFetch(pid, 1).then(function (data) {
       if (token !== _svToken || !_sv) return;
       if (!data) {
