@@ -1,53 +1,167 @@
 {
-  "congress": 119, "number": "H.R. 1", "title": "One Big Beautiful Bill Act", "publicLaw": "Public Law 119-21",
-  "issueKey": "lower_taxes", "topic": "H.R. 1: Extending the 2017 Tax Law",
+  "congress": 119,
+  "number": "H.R. 1",
+  "title": "One Big Beautiful Bill Act",
+  "publicLaw": "Public Law 119-21",
+  "issueKey": "lower_taxes",
+  "topic": "H.R. 1: Extending the 2017 Tax Law",
   "rows": [
-    { "key": "lower_taxes", "number": "$31,500",
+    {
+      "key": "lower_taxes",
+      "number": "$31,500",
       "text": "Taxes: the 2017 tax law's seven income tax rates, topping out at 37%, become permanent. The 2025 standard deduction for married couples is $31,500.",
-      "src": ["https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.4.pdf (Sec. 70101, 70102)", "https://www.congress.gov/crs_external_products/RL/PDF/RL34498/RL34498.35.pdf", "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"] },
-    { "key": "tax_middle_class", "number": "THRU 2028",
+      "src": [
+        "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.4.pdf (Sec. 70101, 70102)",
+        "https://www.congress.gov/crs_external_products/RL/PDF/RL34498/RL34498.35.pdf",
+        "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+      ]
+    },
+    {
+      "key": "tax_middle_class",
+      "number": "THRU 2028",
       "text": "Temporary deductions through 2028: tips up to $25,000, overtime up to $12,500, car-loan interest up to $10,000, and $6,000 if you are 65 or older.",
-      "src": ["https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.4.pdf (Sec. 70103, 70201, 70202, 70203)", "https://www.irs.gov/newsroom/new-and-enhanced-deductions-for-individuals"] },
-    { "key": "safety_net_work_requirements", "number": "80 HRS/MO",
-      "text": "Medicaid: adults 19–64 in the ACA expansion group must show 80 hours a month of work, service or school. States start by Dec. 31, 2026.",
-      "src": ["https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Sec. 71119)", "https://www.congress.gov/crs_external_products/R/PDF/R48755/R48755.3.pdf"] },
-    { "key": "safety_net_work_requirements", "number": "0–15%",
-      "text": "SNAP: work rules now cover adults 18–64 with no child under 14. From fiscal 2028, states pay 0% to 15% of benefit costs, set by their error rate.",
-      "src": ["https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Sec. 10102, 10105)", "https://www.congress.gov/crs_external_products/R/PDF/R48755/R48755.3.pdf"] },
-    { "key": "national_debt", "number": "$5 TRILLION",
+      "src": [
+        "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.4.pdf (Sec. 70103, 70201, 70202, 70203)",
+        "https://www.irs.gov/newsroom/new-and-enhanced-deductions-for-individuals"
+      ]
+    },
+    {
+      "key": "safety_net_work_requirements",
+      "number": "80 HRS/MO",
+      "text": "Medicaid: adults 19\u201364 in the ACA expansion group must show 80 hours a month of work, service or school. States start by Dec. 31, 2026.",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Sec. 71119)",
+        "https://www.congress.gov/crs_external_products/R/PDF/R48755/R48755.3.pdf"
+      ]
+    },
+    {
+      "key": "safety_net_work_requirements",
+      "number": "0\u201315%",
+      "text": "SNAP: work rules now cover adults 18\u201364 with no child under 14. From fiscal 2028, states pay 0% to 15% of benefit costs, set by their error rate.",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Sec. 10102, 10105)",
+        "https://www.congress.gov/crs_external_products/R/PDF/R48755/R48755.3.pdf"
+      ]
+    },
+    {
+      "key": "national_debt",
+      "number": "$5 TRILLION",
       "text": "Debt limit: raises the limit on federal borrowing by $5 trillion.",
-      "src": ["https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Sec. 72001)", "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.4.pdf"] },
-    { "key": "border_security", "number": "$191.02B",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Sec. 72001)",
+        "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.4.pdf"
+      ]
+    },
+    {
+      "key": "border_security",
+      "number": "$191.02B",
       "text": "Homeland security: appropriates $191.02 billion for DHS, including $46.55 billion for the border wall and $45 billion for detention space.",
-      "src": ["https://www.congress.gov/crs-product/R48874 (DHS total)", "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Sec. 90001, 90003)"] },
-    { "key": "strong_defense", "number": "$156.2B",
+      "src": [
+        "https://www.congress.gov/crs-product/R48874 (DHS total)",
+        "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Sec. 90001, 90003)"
+      ]
+    },
+    {
+      "key": "strong_defense",
+      "number": "$156.2B",
       "text": "Defense: appropriates $156.2 billion for shipbuilding, air and missile defense, munitions and more. The money can be used through Sept. 30, 2029.",
-      "src": ["https://www.congress.gov/crs_external_products/IN/PDF/IN12580/IN12580.3.pdf", "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Title II)"] },
-    { "key": "climate_action", "number": "$7,500",
+      "src": [
+        "https://www.congress.gov/crs_external_products/IN/PDF/IN12580/IN12580.3.pdf",
+        "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Title II)"
+      ]
+    },
+    {
+      "key": "climate_action",
+      "number": "$7,500",
       "text": "Clean energy: ends the $7,500 electric-vehicle credit after Sept. 30, 2025. Wind and solar plants must start building by July 4, 2026 or run by 2027.",
-      "src": ["https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.4.pdf (Sec. 70502, 70512, 70513)"] },
-    { "key": "family_support", "number": "$2,200",
+      "src": [
+        "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.4.pdf (Sec. 70502, 70512, 70513)"
+      ]
+    },
+    {
+      "key": "family_support",
+      "number": "$2,200",
       "text": "Child tax credit: the maximum credit becomes $2,200 per child, adjusted for inflation.",
-      "src": ["https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.4.pdf (Sec. 70104)"] },
-    { "key": "rural_ag", "number": "$10B A YEAR",
+      "src": [
+        "https://www.congress.gov/crs_external_products/R/PDF/R48611/R48611.4.pdf (Sec. 70104)"
+      ]
+    },
+    {
+      "key": "rural_ag",
+      "number": "$10B A YEAR",
       "text": "Rural health: appropriates $10 billion a year for 2026 through 2030 for state rural health programs.",
-      "src": ["https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Sec. 71401)"] },
-    { "key": "edu_college_cost", "number": "$20,500",
+      "src": [
+        "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Sec. 71401)"
+      ]
+    },
+    {
+      "key": "edu_college_cost",
+      "number": "$20,500",
       "text": "Student loans: from July 1, 2026, graduate students can borrow up to $20,500 a year and professional students up to $50,000 a year.",
-      "src": ["https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Sec. 81001)"] }
+      "src": [
+        "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm (Sec. 81001)"
+      ]
+    }
   ],
   "lanes": [
-    { "label": "Tax rates and standard deduction", "start": 2025 },
-    { "label": "Tips, overtime, car-loan and 65+ deductions", "start": 2025, "end": 2028 },
-    { "label": "Wind and solar credits: build by Jul 2026 or run by 2027", "start": 2025, "end": 2027 },
-    { "label": "Defense and border money must be used", "start": 2025, "end": 2029 }
+    {
+      "label": "Tax rates and standard deduction",
+      "start": 2025
+    },
+    {
+      "label": "Tips, overtime, car-loan and 65+ deductions",
+      "start": 2025,
+      "end": 2028
+    },
+    {
+      "label": "Wind and solar credits: build by Jul 2026 or run by 2027",
+      "start": 2025,
+      "end": 2027
+    },
+    {
+      "label": "Defense and border money must be used",
+      "start": 2025,
+      "end": 2029
+    }
   ],
   "sources": [
-    { "label": "What's in it: Public Law 119-21 text", "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm" },
-    { "label": "CRS R48611, RL34498, R48755, R48874, IN12580", "url": "https://www.congress.gov/crs-product/R48611" }
+    {
+      "label": "What's in it: Public Law 119-21 text",
+      "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+    },
+    {
+      "label": "CRS R48611, RL34498, R48755, R48874, IN12580",
+      "url": "https://www.congress.gov/crs-product/R48611"
+    }
   ],
   "outcomes": [
-    { "label": "Senate", "text": "Passed 50–50. The Vice President voted Yea to break the tie.", "date": "2025-07-01", "cite": "U.S. Senate roll call 372 · 119th Congress, 1st session · senate.gov" },
-    { "label": "House", "text": "Passed 218–214 on the final vote.", "date": "2025-07-03", "cite": "U.S. House roll call 190 · 119th Congress, 1st session · clerk.house.gov" }
-  ]
+    {
+      "label": "Senate",
+      "text": "Passed 50\u201350. The Vice President voted Yea to break the tie.",
+      "date": "2025-07-01",
+      "cite": "U.S. Senate roll call 372 \u00b7 119th Congress, 1st session \u00b7 senate.gov"
+    },
+    {
+      "label": "House",
+      "text": "Passed 218\u2013214 on the final vote.",
+      "date": "2025-07-03",
+      "cite": "U.S. House roll call 190 \u00b7 119th Congress, 1st session \u00b7 clerk.house.gov"
+    }
+  ],
+  "sponsors": {
+    "sponsor": {
+      "name": "Rep. Jodey Arrington",
+      "party": "R",
+      "state": "TX",
+      "district": "19"
+    },
+    "cosponsors": [],
+    "cosponsorCount": 0,
+    "noneConfirmed": true,
+    "source": {
+      "label": "govinfo BILLSTATUS-119hr1.xml",
+      "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1.xml",
+      "date": "2026-05-08"
+    }
+  }
 }

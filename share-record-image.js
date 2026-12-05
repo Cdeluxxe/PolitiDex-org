@@ -208,6 +208,54 @@
     var g = s && s.evidenceType;
     return (g === 'vote' || g === 'own_words' || g === 'quoted_in_news') ? g : null;
   }
+  // A lead line is "their words" only when the stance carries an actual sourced quote
+  // from the person (a quote / pullQuote / ownWords field, or the whole text is a
+  // quotation). Otherwise the card prints a short, sourced "what they did" line from
+  // the official whatItDoes line and the recorded vote — never a whip-framing
+  // paraphrase, and never a made-up claim.
+  function quotedText(s) {
+    s = s || {};
+    var q = clean(s.quote || s.pullQuote || s.ownWords);
+    if (q) return q;
+    var t = clean(s.text);
+    if (!t) return '';
+    var m = /^[\u201c\u201d"'](.+)[\u201d\u201c"']$/.exec(t);
+    return m ? clean(m[1]) : '';
+  }
+  var TO_INF = { extends: 'extend', adds: 'add', makes: 'make', keeps: 'keep', cuts: 'cut', raises: 'raise', funds: 'fund', creates: 'create', expands: 'expand', reduces: 'reduce', limits: 'limit', repeals: 'repeal', sets: 'set', locks: 'lock', establishes: 'establish', provides: 'provide', increases: 'increase', lowers: 'lower', eliminates: 'eliminate', restores: 'restore', renews: 'renew', maintains: 'maintain', shortens: 'shorten', narrows: 'narrow', assigns: 'assign', bars: 'bar', requires: 'require' };
+  function infinitiveLine(line) {
+    var t = clean(line).replace(/\.+$/, '');
+    if (!t) return '';
+    return t.replace(/\b(extends|adds|makes|keeps|cuts|raises|funds|creates|expands|reduces|limits|repeals|sets|locks|establishes|provides|increases|lowers|eliminates|restores|renews|maintains|shortens|narrows|assigns|bars|requires)\b/gi, function (w) {
+      var k = w.toLowerCase();
+      return TO_INF[k] || w;
+    });
+  }
+  function positionLead(s, rec) {
+    var quoted = quotedText(s);
+    if (quoted) return { text: quoted, kind: 'words' };
+    var line = rec && rec.whatItDoes && rec.whatItDoes.line;
+    var vote = rec && rec.voteRec;
+    var yes = vote && /^yea$/i.test(vote.vote);
+    var no = vote && /^nay$/i.test(vote.vote);
+    var text = '';
+    if (vote && line) {
+      text = (yes ? 'Voted yes to ' : no ? 'Voted no to ' : 'Voted on a bill that ') + infinitiveLine(line) + '.';
+    } else if (line) {
+      var side = rec.stance === 'SUPPORTS' ? 'Backs a bill that ' : rec.stance === 'OPPOSES' ? 'Opposes a bill that ' : 'On a bill that ';
+      text = side + infinitiveLine(line) + '.';
+    } else if (vote) {
+      text = (yes ? 'Voted yes' : no ? 'Voted no' : 'Voted') + ' on ' + vote.ident + (vote.date ? ' on ' + vote.date : '') + '.';
+    } else {
+      text = clean(s && s.text);
+    }
+    return { text: text, kind: 'did' };
+  }
+  function restatesLinkedVote(text, vr) {
+    if (!vr || !text) return false;
+    var id = clean(vr.ident);
+    return !!(id && text.indexOf(id) >= 0 && /\b(vote|yea|nay|roll\s*call)\b/i.test(text));
+  }
   // Plain headline subject for a stance: the linked bill when the data links one ("H.R. 1,
   // One Big Beautiful Bill Act"), else the stance's own topic label. Never invented.
   function stripIdent(t) { return clean(t).replace(/^[A-Za-z.\s]*\d+\s*[—–-]\s*/, ''); }
@@ -414,15 +462,15 @@
     });
     return { key: key, votes: votes, procedural: procedural, rows: rows };
   }
-  // The block the stance card prints. More than one bill on the topic, or nothing is added.
-  // The bill already shown in the VOTE RECORD block is counted but not listed a second time.
+  // The block the stance card prints: every roll-call bill on the topic, including the
+  // one named in the stance (so H.R. 1 is in this list, not repeated in VOTE RECORD).
+  // One bill is enough — the list is the main evidence.
   var TOPIC_MAX = 6;
   function topicBlockOf(t, featuredIdent, pid) {
-    if (!t || !t.rows || t.rows.length < 2) return null;
+    if (!t || !t.rows || !t.rows.length) return null;
     var backs = t.rows.filter(function (r) { return r.verdict === 'consistent'; }).length;
     var cuts = t.rows.length - backs;
-    var shown = t.rows.filter(function (r) { return !featuredIdent || r.ident !== featuredIdent; });
-    if (!shown.length) return null;
+    var shown = t.rows.slice();
     shown.sort(function (a, b) {
       if (a.verdict !== b.verdict) return a.verdict === 'consistent' ? -1 : 1;
       return b.time - a.time;
@@ -439,7 +487,7 @@
     });
     return {
       backs: backs, cuts: cuts, bills: t.rows.length, votes: t.votes, procedural: t.procedural || 0,
-      featured: featuredIdent && shown.length < t.rows.length ? featuredIdent : '',
+      featured: '',
       rows: list, more: more, cites: cites, moreUrl: pid ? slugUrl(pid) : ''
     };
   }
@@ -477,7 +525,7 @@
     if (linked) cites.push('Vote: ' + linked.citation);
     var topic = topicBlockOf(extra.topic, billIdent, str(pid || s.pid));
     if (topic) topic.cites.forEach(function (c) { cites.push(c); });
-    return {
+    var rec0 = {
       kind: 'stance', pid: str(pid || s.pid), evType: t,
       eyebrow: 'Stated position' + (specificTopic ? ' · ' + specificTopic : (familyLabel ? ' · ' + familyLabel : (topicLabel ? ' · ' + topicLabel : ''))),
       // The broad issue-map label is the coloured topic chip. The specific part of
@@ -501,8 +549,57 @@
       citations: cites.length ? cites : ['Source on the PolitiDex profile'],
       sourceUrl: str(src.url)
     };
+    var lead = positionLead(s, rec0);
+    rec0.text = lead.text;
+    rec0.leadKind = lead.kind;
+    // The evidence line is dropped when it only restates the linked roll call —
+    // that vote already lives in VOTES ON THIS TOPIC or VOTE RECORD.
+    if (rec0.evidence && restatesLinkedVote(rec0.evidence, rec0.voteRec)) rec0.evidence = '';
+    return rec0;
   }
 
+  // Sponsors and co-sponsors from the official record (payload only; nothing is guessed).
+  // { sponsor:{ name, party, state, district }, cosponsors:[{ name, party, state }],
+  //   noneConfirmed: true only when the official record has zero co-sponsors,
+  //   parties: optional '1 R, 2 D' breakdown of the co-sponsors, source }.
+  function personLine(p) {
+    p = p || {};
+    var name = clean(p.name);
+    if (!name) return null;
+    var party = clean(p.party), st = clean(p.state), dist = clean(p.district);
+    var tag = [party, st].filter(Boolean).join('-');
+    if (party && st && dist) tag = party + '-' + st + '-' + dist;
+    return { name: name, party: party, state: st, district: dist, line: name + (tag ? ' (' + tag + ')' : '') };
+  }
+  function joinNames(lines) {
+    if (!lines.length) return '';
+    if (lines.length === 1) return lines[0];
+    if (lines.length === 2) return lines[0] + ' and ' + lines[1];
+    return lines.slice(0, -1).join(', ') + ' and ' + lines[lines.length - 1];
+  }
+  function sponsorsOf(b) {
+    var s = b && b.sponsors;
+    if (!s) return null;
+    var sponsor = personLine(s.sponsor);
+    var list = [];
+    (Array.isArray(s.cosponsors) ? s.cosponsors : []).forEach(function (p) {
+      var x = personLine(p);
+      if (x) list.push(x);
+    });
+    var count = (s.cosponsorCount != null && s.cosponsorCount !== '') ? +s.cosponsorCount : list.length;
+    if (isNaN(count)) count = list.length;
+    var none = !!s.noneConfirmed && count === 0 && list.length === 0;
+    if (!sponsor && !list.length && !none) return null;
+    var parties = clean(s.parties);
+    var cite = '';
+    if (s.source) {
+      var lab = clean(s.source.label || s.source.cite), d = dayText(s.source.date || '');
+      var host = hostOf(s.source.url);
+      cite = [lab, d].filter(Boolean).join(', ');
+      if (host && cite.toLowerCase().indexOf(host) < 0) cite += ' · ' + host;
+    }
+    return { sponsor: sponsor, cosponsors: list, count: count, noneConfirmed: none, parties: parties, cite: cite };
+  }
   // A bill on its own, with no person: the bill-first share card. Everything printed comes
   // from the payload (the same official `whatItDoes` the stance carries, the bill's own
   // identity, and the roll calls it passed on); nothing is invented here.
@@ -523,6 +620,8 @@
       var h = hostOf(x.url);
       cites.push(clean(x.label) + (h ? ' · ' + h : ''));
     });
+    var sponsors = sponsorsOf(b);
+    if (sponsors && sponsors.cite) cites.push('Sponsors: ' + sponsors.cite);
     var outcomes = [];
     (Array.isArray(b.outcomes) ? b.outcomes : []).forEach(function (o) {
       if (!o || !clean(o.text)) return;
@@ -547,11 +646,13 @@
     });
     return {
       kind: 'bill', pid: '', evType: '',
-      eyebrow: [congress, clean(b.publicLaw)].filter(Boolean).join(' · '),
+      eyebrow: [congress, clean(b.publicLaw) || clean(b.acronym)].filter(Boolean).join(' · '),
       ident: ident, title: title,
       topics: familyLabel ? [{ key: key, label: familyLabel }] : (topicLabel ? [{ key: key, label: topicLabel }] : []),
       specificTopic: specificTopicOf(topicLabel, familyLabel, ident),
-      issueKey: key, whatItDoes: wid, outcomes: outcomes, rows: rows, lanes: lanes, tags: [],
+      issueKey: key, whatItDoes: wid, outcomes: outcomes,
+      outcomesLabel: clean(b.outcomesLabel) || 'HOW IT PASSED',
+      sponsors: sponsors, rows: rows, lanes: lanes, tags: [],
       citation: cites.length ? cites[0] : 'Source on the PolitiDex bill page',
       citations: cites.length ? cites : ['Source on the PolitiDex bill page'],
       // The bill's own page, the address share-links.js (PDXShareLinks.bill) builds: /b/<congress>/<number>.
@@ -690,6 +791,40 @@
       text(rec.ident, hx, idBase, idf, INK, 'left', 3);
       var hy2 = idBase + 14;
       if (rec.title) hy2 = lines(rec.title, hx, hy2 + 42, '700 48px ' + SANS, '#e8eefc', 56, hw, 2) - 56 + 14;
+      // Sponsor and co-sponsors sit right under the title, from the official record only.
+      if (rec.sponsors) {
+        var sp = rec.sponsors, spY = hy2 + 16;
+        if (sp.sponsor && sp.sponsor.line) {
+          text('SPONSOR', hx, spY + 22, '700 22px ' + COND, META_K, 'left', 2.4);
+          var sLines = wrap(measure, sp.sponsor.line, '600 30px ' + SANS, hw - 170, 2);
+          sLines.lines.forEach(function (ln, k) { text(ln, hx + 170, spY + 24 + k * 34, '600 30px ' + SANS, '#e2ebf8'); });
+          spY += Math.max(36, sLines.lines.length * 34) + 6;
+        }
+        if (sp.noneConfirmed) {
+          text('No cosponsors', hx, spY + 24, '600 28px ' + SANS, INK2);
+          spY += 36;
+        } else if (sp.count > 0 || (sp.cosponsors && sp.cosponsors.length)) {
+          var names = (sp.cosponsors || []).map(function (c) { return c.line; });
+          var shownN = names.slice(), moreN = 0;
+          // Keep the first few names when the list is long; the count and a sourced
+          // party breakdown carry the rest. Nothing is invented to fill a gap.
+          if (names.length > 4 || (sp.count > names.length && names.length)) {
+            shownN = names.slice(0, 3);
+            moreN = Math.max(0, (sp.count || names.length) - shownN.length);
+          }
+          var cLab = 'COSPONSORS' + (sp.count ? ' · ' + sp.count : '');
+          text(cLab, hx, spY + 22, '700 22px ' + COND, META_K, 'left', 2.4);
+          var cText = joinNames(shownN);
+          if (moreN) cText += ' and ' + moreN + ' more';
+          if (sp.parties) cText += (cText ? ' · ' : '') + sp.parties;
+          if (!cText && sp.count) cText = String(sp.count) + ' cosponsor' + (sp.count === 1 ? '' : 's');
+          var cLines = wrap(measure, cText, '600 28px ' + SANS, hw - 8, 3);
+          if (cLines.clipped) overflow = true;
+          cLines.lines.forEach(function (ln, k) { text(ln, hx, spY + 22 + 32 + k * 34, '600 28px ' + SANS, '#e2ebf8'); });
+          spY += 22 + 32 + cLines.lines.length * 34;
+        }
+        hy2 = spY + 4;
+      }
       heroBottom = hy2;
     } else {
       if (rec.kind === 'stance') {
@@ -998,7 +1133,7 @@
         y = panel(y, { rgb: '129,140,248', accent: '#818cf8', ink: '#a5b4fc', icon: 'document', label: 'WHAT IT DOES' }, function (yy) { return layWid(rec.whatItDoes, ix, iw, yy - 20, true) - 24; });
       }
       if (rec.outcomes && rec.outcomes.length) {
-        y = panel(y, { rgb: '245,200,66', accent: GOLD, ink: '#f7d97a', icon: 'gavel', label: 'HOW IT PASSED' }, function (yy) {
+        y = panel(y, { rgb: '245,200,66', accent: GOLD, ink: '#f7d97a', icon: 'gavel', label: rec.outcomesLabel || 'HOW IT PASSED' }, function (yy) {
           rec.outcomes.forEach(function (o, i) {
             if (i) yy += 4;
             if (o.label) text(o.label.toUpperCase(), ix, yy + 24, '700 24px ' + COND, INK2, 'left', 2.4);
@@ -1013,9 +1148,10 @@
       }
       y -= PANEL_GAP;
     } else {
-      // Person first: their side, the topic, their words, one plain line on the bill with a
-      // slim timeline, the other votes on the topic, the evidence and the vote. The explainer
-      // lives on the bill card. Every section is its own tinted panel with its own icon.
+      // Person first: their side, the topic, a topic-focused lead (their words when the
+      // text is a sourced quote, otherwise what they did), the votes on the topic as the
+      // main evidence, then one plain line on the bill. The explainer lives on the bill
+      // card. Every section is its own tinted panel with its own icon.
       var sp = rec.stance ? STANCE_PILL[rec.stance] : null;
       var sf = '800 36px ' + SANS, sw = sp ? measure(rec.stance, sf) + 40 + 44 : 0;
       var topicChips = (rec.topics || []).map(function (t) {
@@ -1087,8 +1223,7 @@
           });
           ty0 += 46 + 8;
           var note = tv.votes + ' recorded votes on ' + tv.bills + ' bills' +
-            (tv.procedural ? ' (' + tv.procedural + ' procedural)' : '') + '.' +
-            (tv.featured ? ' ' + tv.featured + ' is in the vote record below.' : '');
+            (tv.procedural ? ' (' + tv.procedural + ' procedural)' : '') + '.';
           var nl = wrap(measure, note, '600 24px ' + COND, iw, 2);
           nl.lines.forEach(function (ln, k) { text(ln, ix, ty0 + 22 + k * 30, '600 24px ' + COND, INK3, 'left', 0.4); });
           ty0 += nl.lines.length * 30 + 10;
@@ -1116,8 +1251,9 @@
           return ty0 - 2;
         });
       }
+      var vrInTopic = !!(tv && vr && tv.rows.some(function (r) { return r.ident === vr.ident; }));
       function secEvidence(y0) {
-        if (!(evItems.length || rec.evType)) return y0;
+        if (!evItems.length) return y0;
         var badge = rec.evType ? EV_LABEL[rec.evType] : '';
         return panel(y0, { rgb: AMBER.rgb, accent: AMBER.accent, ink: AMBER.ink, icon: 'magnifier', label: 'EVIDENCE', badge: badge }, function (ey) {
           evItems.forEach(function (it) {
@@ -1132,7 +1268,7 @@
         });
       }
       function secVote(y0) {
-        if (!vr) return y0;
+        if (!vr || vrInTopic) return y0;
         return panel(y0, { rgb: CYAN.rgb, accent: CYAN.accent, ink: CYAN.ink, icon: 'gavel', label: 'VOTE RECORD' }, function (vy) {
           text(vr.ident, ix, vy + 52, '400 62px ' + DISPLAY, INK, 'left', 2);
           var vl = (/^(DID NOT VOTE|PRESENT)/.test(vr.vote) ? '' : 'VOTED ') + vr.vote, vf2 = '700 36px ' + COND;
@@ -1146,8 +1282,9 @@
           return qy + 12;
         });
       }
-      // Heights of the other panels first (a dry run), then their words get what is left.
-      var restH = dry(function () { var yy = 0; [secBill, secTopic, secEvidence, secVote].forEach(function (f) { yy = f(yy); }); return yy; });
+      // Heights of the other panels first (a dry run), then the lead gets what is left.
+      // Votes on the topic come first (the main evidence); the bill line follows.
+      var restH = dry(function () { var yy = 0; [secTopic, secBill, secEvidence, secVote].forEach(function (f) { yy = f(yy); }); return yy; });
       var room = limit - y - restH - (PANEL.padT + 44 + PANEL.padB + PANEL_GAP);
       var sizes = [52, 46, 42, 38, 34, 30], chosen = null;
       for (var si = 0; si < sizes.length; si++) {
@@ -1158,11 +1295,16 @@
       }
       if (chosen.f.indexOf('30px') > 0) overflow = true;   // last-resort type: the canvas is as tall as it can be
       var tc0 = fam.mapped ? { rgb: rgbOf(fam.color), accent: fam.color, ink: fam.ink } : { rgb: '148,163,184', accent: SLATE, ink: '#cbd5e1' };
-      y = panel(y, { rgb: tc0.rgb, accent: tc0.accent, ink: tc0.ink, icon: 'quote', label: 'THEIR WORDS' }, function (wy) {
-        var yb = wy + chosen.lh - 10;
-        return lines(rec.text || '', ix, yb, chosen.f, '#eef3fc', chosen.lh, iw, chosen.maxL) - chosen.lh + 14;
-      });
-      [secBill, secTopic, secEvidence, secVote].forEach(function (f) { y = f(y); });
+      var leadKind = rec.leadKind === 'words' ? 'words' : 'did';
+      var leadLabel = leadKind === 'words' ? 'THEIR WORDS' : 'WHAT THEY DID';
+      var leadIcon = leadKind === 'words' ? 'quote' : 'list';
+      if (rec.text) {
+        y = panel(y, { rgb: tc0.rgb, accent: tc0.accent, ink: tc0.ink, icon: leadIcon, label: leadLabel, badge: rec.evType ? EV_LABEL[rec.evType] : '' }, function (wy) {
+          var yb = wy + chosen.lh - 10;
+          return lines(rec.text || '', ix, yb, chosen.f, '#eef3fc', chosen.lh, iw, chosen.maxL) - chosen.lh + 14;
+        });
+      }
+      [secTopic, secBill, secEvidence, secVote].forEach(function (f) { y = f(y); });
       y -= PANEL_GAP;
     }
     // The card's height is its content. It is never cropped to make room for SOURCE;
