@@ -751,6 +751,33 @@
     try { ref = JSON.parse(b.getAttribute('data-pdx-bcard')); } catch (e) { ref = null; }
     if (ref) openBillCardPicker(ref, null, null);
   }
+  // ── SHARE A TOPIC AS AN IMAGE: every bill on file for a topic, by Supports / Opposes / Neutral ──
+  // topicCardButtonHtml(key) is the chip the /i/<key> bill list prints (only when the topic has bills).
+  // Tapped, it lazy-loads the renderer and opens a small picker: "Short card" (the top bills and "+N more")
+  // or "Full list" (every bill, a taller picture). The footer is the topic's existing page, /i/<key>.
+  function openTopicCardPicker(key, btn) {
+    if (!key) return Promise.resolve(null);
+    return loadRecordImage().then(function (R) { return R.pickTopic(String(key), btn || null); }).catch(function () {
+      notice('pdx-shr-fail', 'Share image', 'Could not load the image maker. Check your connection and try again.');
+      return null;
+    });
+  }
+  function topicCardButtonHtml(key) {
+    key = String(key || '');
+    if (!/^[a-z0-9_]{1,80}$/i.test(key)) return '';
+    try { recordImageStyles(); } catch (e) {}
+    return '<button type="button" class="pdx-shr-btn pdx-tcard-btn" data-pdx-tcard="' + esc(key) + '"' +
+      ' aria-label="Share this topic and its bills as an image" title="Share this topic and its bills as an image"><span aria-hidden="true">⤴</span> Share image</button>';
+  }
+  function onTopicCardTap(ev) {
+    var t = ev.target;
+    var b = t && t.closest ? t.closest('[data-pdx-tcard]') : null;
+    if (!b) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    openTopicCardPicker(b.getAttribute('data-pdx-tcard'), null);
+  }
+  try { document.addEventListener('click', onTopicCardTap, true); } catch (e) {}
   try { document.addEventListener('click', onBillCardTap, true); } catch (e) {}
   try { document.addEventListener('click', onRecordImageTap, true); } catch (e) {}
   // The /b/ document: one "Share image" chip under the panel button (the edge writes the body, so the
@@ -780,6 +807,8 @@
     setTimeout(addBillPageShare, 600);
   } catch (e) {}
   API.billCardButtonHtml = billCardButtonHtml;
+  API.topicCardButtonHtml = topicCardButtonHtml;
+  API.openTopicCardPicker = openTopicCardPicker;
   API.openBillCardPicker = openBillCardPicker;
   API.recordImageButtonHtml = recordImageButtonHtml;
   API.loadRecordImage = loadRecordImage;

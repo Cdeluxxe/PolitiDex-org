@@ -771,6 +771,10 @@
     }
     var h2 = '<h2>' + esc(head) + ' <span class="pdxif-topics-n">' + n +
       (n === 1 ? ' bill' : ' bills') + '</span></h2>';
+    // Share the topic and its bills as a picture (share-links.js owns the button; nothing prints without it).
+    var shareBtn = '';
+    try { var SL = window.PDXShareLinks; if (SL && fn(SL.topicCardButtonHtml)) shareBtn = SL.topicCardButtonHtml(key) || ''; } catch (e) { shareBtn = ''; }
+    if (shareBtn) h2 = '<div class="pdxif-topics-head">' + h2 + shareBtn + '</div>';
     // Split whenever any bill has a curated Supports or Opposes reading — including
     // on a no-pole or *_balance key. That reading is a fact about the bill, not a
     // stance-engine side. Mixed and unrated bills sit under Neutral.
@@ -913,6 +917,45 @@
             slot.setAttribute('data-open', '1');
           }
         }
+      });
+    });
+  }
+  // ── THE TOPIC SHARE CARD'S DATA ───────────────────────────────────────────
+  // topicShareData(key, cb): the same bills, in the same Supports / Opposes /
+  // Neutral groups, with the same one plain line under each, that the list above
+  // prints. Nothing is composed here: `lines` is howLinesFor()'s own answer
+  // (ledger provision plains, else the bill page's effect line), and an empty
+  // `lines` means no usable line exists, which the card shows as the bill alone.
+  // Read-only; display only. cb(null) if the bill index would not load.
+  function topicShareData(key, cb) {
+    var k = String(key || '');
+    loadBillSearch(function (rows) {
+      if (!Array.isArray(rows)) { cb(null); return; }
+      var list = billSearchRowsFor(k, rows);
+      var meta = {};
+      rows.forEach(function (r) { if (r && r[1]) meta[String(r[0] || '') + '|' + String(r[1])] = { status: String(r[3] || ''), chamber: String(r[4] || '') }; });
+      loadHowOfficial(function (official) {
+        loadHowLib(function (L) {
+          var out = list.map(function (h) {
+            var id = h.sitting + '|' + h.number;
+            var lines = [];
+            try { lines = howLinesFor(official, L, id, k) || []; } catch (e) { lines = []; }
+            var m = meta[id] || {};
+            // The bill's latest recorded action and its date (bill-official.json `docs`, the same
+            // timeline the bill page prints), else the day it was introduced. Never composed; none on
+            // file means no date.
+            var action = null;
+            try {
+              var dd = official && official.docs && official.docs[id];
+              var hh = dd && Array.isArray(dd.h) ? dd.h : [];
+              var last = hh.length ? hh[hh.length - 1] : null;
+              if (last && /^\d{4}-\d{2}-\d{2}$/.test(String(last[0] || '')) && String(last[1] || '').trim()) action = { label: String(last[1]).trim(), date: String(last[0]) };
+              else if (dd && Array.isArray(dd.o) && /^\d{4}-\d{2}-\d{2}$/.test(String(dd.o[1] || ''))) action = { label: 'Introduced', date: String(dd.o[1]) };
+            } catch (e) { action = null; }
+            return { sitting: h.sitting, number: h.number, title: h.title, status: m.status || '', chamber: m.chamber || '', dir: h.dir, lines: lines, action: action };
+          });
+          cb({ key: k, rows: out });
+        });
       });
     });
   }
@@ -1386,6 +1429,7 @@
     _ledger: ledger,
     _topicBills: topicBillsHtml,
     _topicRows: billSearchRowsFor,
+    topicShareData: topicShareData,
     _topicHasPole: topicHasPole,
     _node: function () { return el(ID); }
   };
