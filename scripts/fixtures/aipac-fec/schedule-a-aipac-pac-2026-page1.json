@@ -1,0 +1,2209 @@
+{
+"_note": "First page (100 rows, trimmed to the fields the parser reads) of a live OpenFEC call: /schedules/schedule_a/?contributor_id=C00797670&two_year_transaction_period=2026&line_number=F3-11C&sort=-contribution_receipt_amount, read 2026-12-04.",
+"results": [
+{
+"committee_id": "C00557652",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 34250.0,
+"contribution_receipt_date": "2025-03-31",
+"entity_type": "COM",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": null,
+"receipt_type_full": "EARMARKED CONTRIBUTIONS",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202506239762532181",
+"transaction_id": "IA7652",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00557652",
+"name": "NORMA TORRES FOR CONGRESS",
+"candidate_ids": [
+"H4CA35031"
+]
+}
+},
+{
+"committee_id": "C00815415",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 21561.0,
+"contribution_receipt_date": "2025-08-07",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": "X",
+"memo_text": "EARMARKED-CONDUIT DETAILS. CONDUIT CONTRIBUTION LIMIT NOT AFFECTED.",
+"receipt_type": null,
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202510099790737839",
+"transaction_id": "A-3266481CM",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00815415",
+"name": "LAWLER FOR CONGRESS, INC.",
+"candidate_ids": [
+"H2NY17162"
+]
+}
+},
+{
+"committee_id": "C00815415",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 21561.0,
+"contribution_receipt_date": "2025-08-07",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": "X",
+"memo_text": "EARMARKED-CONDUIT DETAILS. CONDUIT CONTRIBUTION LIMIT NOT AFFECTED.",
+"receipt_type": null,
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202510099790737818",
+"transaction_id": "A-3266478CM",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00815415",
+"name": "LAWLER FOR CONGRESS, INC.",
+"candidate_ids": [
+"H2NY17162"
+]
+}
+},
+{
+"committee_id": "C00557652",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 14100.0,
+"contribution_receipt_date": "2025-01-22",
+"entity_type": "COM",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": null,
+"receipt_type_full": "EARMARKED CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202506239762532171",
+"transaction_id": "IA7563",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00557652",
+"name": "NORMA TORRES FOR CONGRESS",
+"candidate_ids": [
+"H4CA35031"
+]
+}
+},
+{
+"committee_id": "C00557652",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 13500.0,
+"contribution_receipt_date": "2025-05-29",
+"entity_type": "COM",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": null,
+"receipt_type_full": "EARMARKED CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202507159763328090",
+"transaction_id": "IA7743",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00557652",
+"name": "NORMA TORRES FOR CONGRESS",
+"candidate_ids": [
+"H4CA35031"
+]
+}
+},
+{
+"committee_id": "C00557652",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 8001.0,
+"contribution_receipt_date": "2025-06-04",
+"entity_type": "COM",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": null,
+"receipt_type_full": "EARMARKED CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202507159763328093",
+"transaction_id": "IA7745",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00557652",
+"name": "NORMA TORRES FOR CONGRESS",
+"candidate_ids": [
+"H4CA35031"
+]
+}
+},
+{
+"committee_id": "C00557652",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 7900.0,
+"contribution_receipt_date": "2025-01-30",
+"entity_type": "COM",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": null,
+"receipt_type_full": "EARMARKED CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202506239762532178",
+"transaction_id": "IA7564",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00557652",
+"name": "NORMA TORRES FOR CONGRESS",
+"candidate_ids": [
+"H4CA35031"
+]
+}
+},
+{
+"committee_id": "C00499988",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 7000.0,
+"contribution_receipt_date": "2025-09-10",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": "X",
+"memo_text": "SEE ATTRIBUTION BELOW FOR ALL DONORS ABOVE ITEMIZATION THRESHOLD",
+"receipt_type": null,
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202510159791114997",
+"transaction_id": "SA11C.526576",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00499988",
+"name": "COTTON FOR SENATE, INC.",
+"candidate_ids": [
+"H2AR04083",
+"S4AR00103"
+]
+}
+},
+{
+"committee_id": "C00458828",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 6260.0,
+"contribution_receipt_date": "2025-02-19",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": "X",
+"memo_text": "SEE ATTRIBUTION BELOW FOR ALL DONORS ABOVE ITEMIZATION THRESHOLD",
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202504159755641896",
+"transaction_id": "SA11C.3909981",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00458828",
+"name": "TEAM GRAHAM, INC.",
+"candidate_ids": [
+"S0SC00149"
+]
+}
+},
+{
+"committee_id": "C00557652",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5551.0,
+"contribution_receipt_date": "2025-05-15",
+"entity_type": "COM",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": null,
+"receipt_type_full": "EARMARKED CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202507159763328087",
+"transaction_id": "IA7705",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00557652",
+"name": "NORMA TORRES FOR CONGRESS",
+"candidate_ids": [
+"H4CA35031"
+]
+}
+},
+{
+"committee_id": "C00657833",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2025-08-08",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202510159791096675",
+"transaction_id": "AA23A41EF693C4D91B6C",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00657833",
+"name": "GUY FOR CONGRESS",
+"candidate_ids": [
+"H8PA18199"
+]
+}
+},
+{
+"committee_id": "C00410761",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2025-09-07",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202510159790911526",
+"transaction_id": "15359503",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00410761",
+"name": "CASTOR FOR CONGRESS",
+"candidate_ids": [
+"H6FL11126"
+]
+}
+},
+{
+"committee_id": "C00632257",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2025-09-03",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202510159790948758",
+"transaction_id": "SA11C.657401",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00632257",
+"name": "MAST FOR CONGRESS",
+"candidate_ids": [
+"H6FL18097"
+]
+}
+},
+{
+"committee_id": "C00648253",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2025-08-11",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202510159791030754",
+"transaction_id": "5916129",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00648253",
+"name": "JOE NEGUSE FOR CONGRESS",
+"candidate_ids": [
+"H8CO02160"
+]
+}
+},
+{
+"committee_id": "C00502229",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2025-09-01",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202510159790811514",
+"transaction_id": "SA11C.41278",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00502229",
+"name": "WEBER FOR CONGRESS",
+"candidate_ids": [
+"H2TX14149"
+]
+}
+},
+{
+"committee_id": "C00257337",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2025-07-25",
+"entity_type": "COM",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202510159791109489",
+"transaction_id": "IA55851",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00257337",
+"name": "KEN CALVERT FOR CONGRESS COMMITTEE",
+"candidate_ids": [
+"H2CA37023"
+]
+}
+},
+{
+"committee_id": "C00391029",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2025-09-28",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202510159791514723",
+"transaction_id": "4812802",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00391029",
+"name": "JIM COSTA FOR CONGRESS",
+"candidate_ids": [
+"H4CA20082"
+]
+}
+},
+{
+"committee_id": "C00812974",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2025-09-22",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202510159790806116",
+"transaction_id": "A-5980",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00812974",
+"name": "JOSH BRECHEEN FOR CONGRESS",
+"candidate_ids": [
+"H2OK02315"
+]
+}
+},
+{
+"committee_id": "C00371203",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2025-09-16",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202510159791483024",
+"transaction_id": "0038519",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00371203",
+"name": "JOHN CARTER FOR CONGRESS",
+"candidate_ids": [
+"H2TX31044"
+]
+}
+},
+{
+"committee_id": "C00459099",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2025-07-29",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202510159791301777",
+"transaction_id": "10660378",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00459099",
+"name": "DELBENE FOR CONGRESS",
+"candidate_ids": [
+"H0WA08046"
+]
+}
+},
+{
+"committee_id": "C00721332",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2025-07-17",
+"entity_type": "COM",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202510159791042621",
+"transaction_id": "IA124792",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00721332",
+"name": "DARRELL ISSA FOR CONGRESS",
+"candidate_ids": [
+"H0CA48024"
+]
+}
+},
+{
+"committee_id": "C00499988",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2025-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202510159791115004",
+"transaction_id": "SA11C.530016",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00499988",
+"name": "COTTON FOR SENATE, INC.",
+"candidate_ids": [
+"H2AR04083",
+"S4AR00103"
+]
+}
+},
+{
+"committee_id": "C00499988",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2025-08-27",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": "X",
+"memo_text": "SEE ATTRIBUTION BELOW FOR ALL DONORS ABOVE ITEMIZATION THRESHOLD",
+"receipt_type": null,
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202510159791114995",
+"transaction_id": "SA11C.525367_B",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00499988",
+"name": "COTTON FOR SENATE, INC.",
+"candidate_ids": [
+"H2AR04083",
+"S4AR00103"
+]
+}
+},
+{
+"committee_id": "C00852137",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2025-09-22",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202510159791190041",
+"transaction_id": "A6B34CBC6EB634E6A9F7",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00852137",
+"name": "ROB FOR PA",
+"candidate_ids": [
+"H4PA08124"
+]
+}
+},
+{
+"committee_id": "C00416594",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-07-09",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "EARMARKED (NON-DIRECTED) THROUGH DEMOCRACY ENGINE, INC., PAC",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610189916183396",
+"transaction_id": "AB4BC5F08780F4E7A9F7",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00416594",
+"name": "JIM JORDAN FOR CONGRESS",
+"candidate_ids": [
+"H6OH04082"
+]
+}
+},
+{
+"committee_id": "C00714261",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-25",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909333132",
+"transaction_id": "SA11C.228872",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00714261",
+"name": "SALAZAR FOR CONGRESS",
+"candidate_ids": [
+"H8FL27185"
+]
+}
+},
+{
+"committee_id": "C00573980",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-02",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159914508650",
+"transaction_id": "SA11C.31582",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00573980",
+"name": "KELLY FOR CONGRESS",
+"candidate_ids": [
+"H6MS01131"
+]
+}
+},
+{
+"committee_id": "C00867747",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159914497753",
+"transaction_id": "6449041",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00867747",
+"name": "JOHNNY O FOR CONGRESS",
+"candidate_ids": [
+"H4MD02232"
+]
+}
+},
+{
+"committee_id": "C00952713",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909627592",
+"transaction_id": "SA11C.5013",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00952713",
+"name": "JOE STRADA FOR CONGRESS",
+"candidate_ids": [
+"H6FL11332"
+]
+}
+},
+{
+"committee_id": "C00395848",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610169916088316",
+"transaction_id": "A364221E8EB4B4527BEE",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00395848",
+"name": "CLEAVER FOR CONGRESS",
+"candidate_ids": [
+"H4MO05234"
+]
+}
+},
+{
+"committee_id": "C00850420",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-16",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909687550",
+"transaction_id": "8614144",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00850420",
+"name": "CISNEROS FOR CONGRESS",
+"candidate_ids": [
+"H8CA39174"
+]
+}
+},
+{
+"committee_id": "C00860213",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-04-22",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610169916113080",
+"transaction_id": "A3A90863E570F478F9A7",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00860213",
+"name": "DAVE TAYLOR FOR CONGRESS",
+"candidate_ids": [
+"H4OH02248"
+]
+}
+},
+{
+"committee_id": "C00867218",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-08",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909478893",
+"transaction_id": "AABE87C5F8E354CAAACA",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00867218",
+"name": "MESSMER FOR CONGRESS",
+"candidate_ids": [
+"H4IN08249"
+]
+}
+},
+{
+"committee_id": "C00498121",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-10",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909383560",
+"transaction_id": "SA11C.52461",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00498121",
+"name": "ROGER WILLIAMS FOR U S CONGRESS COMMITTEE",
+"candidate_ids": [
+"H2TX33040"
+]
+}
+},
+{
+"committee_id": "C00599464",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-02",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909538540",
+"transaction_id": "SA11C.33949",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00599464",
+"name": "SMUCKER FOR CONGRESS",
+"candidate_ids": [
+"H6PA16320"
+]
+}
+},
+{
+"committee_id": "C00632067",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-17",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909550118",
+"transaction_id": "A03952310F6C14E83AF9",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00632067",
+"name": "RON ESTES FOR CONGRESS",
+"candidate_ids": [
+"H8KS04112"
+]
+}
+},
+{
+"committee_id": "C00558320",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909646093",
+"transaction_id": "SA11C.44128",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00558320",
+"name": "DONALD NORCROSS FOR CONGRESS",
+"candidate_ids": [
+"H4NJ01084"
+]
+}
+},
+{
+"committee_id": "C00800649",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-08",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909471602",
+"transaction_id": "AE9C891B3816044C182F",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00800649",
+"name": "HOUCHIN FOR CONGRESS",
+"candidate_ids": [
+"H6IN09143"
+]
+}
+},
+{
+"committee_id": "C00776393",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-10",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909377766",
+"transaction_id": "SA11C.24673",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00776393",
+"name": "COMMITTEE TO ELECT MIKE EZELL",
+"candidate_ids": [
+"H2MS04258"
+]
+}
+},
+{
+"committee_id": "C00614214",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-17",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909538340",
+"transaction_id": "SA11C.98714",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00614214",
+"name": "BERGMANFORCONGRESS",
+"candidate_ids": [
+"H6MI01226"
+]
+}
+},
+{
+"committee_id": "C00614214",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-08-03",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909538340",
+"transaction_id": "SA11C.98112",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00614214",
+"name": "BERGMANFORCONGRESS",
+"candidate_ids": [
+"H6MI01226"
+]
+}
+},
+{
+"committee_id": "C00859892",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-08-27",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909530464",
+"transaction_id": "A983BB52E8DB2467B98C",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00859892",
+"name": "VINCE FONG FOR CONGRESS",
+"candidate_ids": [
+"H4CA20181"
+]
+}
+},
+{
+"committee_id": "C00730895",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-10",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909457379",
+"transaction_id": "SA11C.83375",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00730895",
+"name": "KAT FOR CONGRESS",
+"candidate_ids": [
+"H0FL03175"
+]
+}
+},
+{
+"committee_id": "C00575050",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-16",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909454773",
+"transaction_id": "A0FF648C0773F4A4ABD3",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00575050",
+"name": "LAHOOD FOR CONGRESS",
+"candidate_ids": [
+"H6IL18088"
+]
+}
+},
+{
+"committee_id": "C00116632",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-10",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909440438",
+"transaction_id": "A-43443",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00116632",
+"name": "HAL ROGERS FOR CONGRESS",
+"candidate_ids": [
+"H0KY05015"
+]
+}
+},
+{
+"committee_id": "C00379735",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-10",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909595257",
+"transaction_id": "SA11C-CN59626",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00379735",
+"name": "COLE FOR CONGRESS",
+"candidate_ids": [
+"H2OK04055"
+]
+}
+},
+{
+"committee_id": "C00313247",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-02",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909683095",
+"transaction_id": "AA6364489920542DB9A0",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00313247",
+"name": "ROBERT ADERHOLT FOR CONGRESS",
+"candidate_ids": [
+"H6AL04098"
+]
+}
+},
+{
+"committee_id": "C00371203",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-10",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909354699",
+"transaction_id": "0039019",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00371203",
+"name": "JOHN CARTER FOR CONGRESS",
+"candidate_ids": [
+"H2TX31044"
+]
+}
+},
+{
+"committee_id": "C00477240",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-10",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909333337",
+"transaction_id": "SA11C.58652",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00477240",
+"name": "MORGAN GRIFFITH FOR CONGRESS",
+"candidate_ids": [
+"H0VA09055"
+]
+}
+},
+{
+"committee_id": "C00938175",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-02",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909331980",
+"transaction_id": "AC5D162D4994242C1BBC",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00938175",
+"name": "FRIENDS OF JOHN COWAN",
+"candidate_ids": [
+"H0GA14048"
+]
+}
+},
+{
+"committee_id": "C00668491",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-02",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909477756",
+"transaction_id": "AB8B6ECE54DD04AF3BA4",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00668491",
+"name": "WILLIAM TIMMONS FOR CONGRESS",
+"candidate_ids": [
+"H8SC04250"
+]
+}
+},
+{
+"committee_id": "C00904151",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909308818",
+"transaction_id": "SA11C.6612",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00904151",
+"name": "JON BONCK FOR CONGRESS",
+"candidate_ids": [
+"H6TX02244"
+]
+}
+},
+{
+"committee_id": "C00908624",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-09",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909293430",
+"transaction_id": "AE62CD3044EE14637A6C",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00908624",
+"name": "FRIENDS OF JIM KINGSTON",
+"candidate_ids": [
+"H6GA01109"
+]
+}
+},
+{
+"committee_id": "C00786657",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909288215",
+"transaction_id": "A31C03DF9371442828B3",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00786657",
+"name": "FRY FOR CONGRESS",
+"candidate_ids": [
+"H2SC07280"
+]
+}
+},
+{
+"committee_id": "C00581074",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-08-13",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909535800",
+"transaction_id": "11841316",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00581074",
+"name": "DARREN SOTO FOR CONGRESS",
+"candidate_ids": [
+"H6FL09179"
+]
+}
+},
+{
+"committee_id": "C00662650",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909243286",
+"transaction_id": "A9BA764AB9A8247919BF",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00662650",
+"name": "BALDERSON FOR CONGRESS",
+"candidate_ids": [
+"H8OH12180"
+]
+}
+},
+{
+"committee_id": "C00510461",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2025-05-20",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202510149790794832",
+"transaction_id": "22592676",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00510461",
+"name": "PETE AGUILAR FOR CONGRESS",
+"candidate_ids": [
+"H2CA31125"
+]
+}
+},
+{
+"committee_id": "C00287912",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-02",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909229496",
+"transaction_id": "A0E69605F765C43B8A57",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00287912",
+"name": "LUCAS FOR CONGRESS",
+"candidate_ids": [
+"H4OK06056"
+]
+}
+},
+{
+"committee_id": "C00551374",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-10",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909435223",
+"transaction_id": "SA11C.26987",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00551374",
+"name": "GARY PALMER FOR CONGRESS",
+"candidate_ids": [
+"H4AL06098"
+]
+}
+},
+{
+"committee_id": "C00308742",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-16",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": "* EARMARKED CONTRIBUTION: SEE BELOW",
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159914616750",
+"transaction_id": "12233868",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00308742",
+"name": "SHERMAN FOR CONGRESS",
+"candidate_ids": [
+"H6CA24113"
+]
+}
+},
+{
+"committee_id": "C00802298",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-15",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909385636",
+"transaction_id": "AFCD626E85ACA420C9FA",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00802298",
+"name": "THE PAT HARRIGAN COMMITTEE",
+"candidate_ids": [
+"H2NC13243"
+]
+}
+},
+{
+"committee_id": "C00856005",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909377562",
+"transaction_id": "A26BE348D6DFD469E940",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00856005",
+"name": "FRIENDS OF TIM MOORE",
+"candidate_ids": [
+"H4NC14015"
+]
+}
+},
+{
+"committee_id": "C00501643",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-28",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909354354",
+"transaction_id": "A1EF8177DE8FD483881F",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00501643",
+"name": "DAVID ROUZER FOR CONGRESS",
+"candidate_ids": [
+"H2NC07096"
+]
+}
+},
+{
+"committee_id": "C00917112",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-02",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909333629",
+"transaction_id": "AD4D46B415EA44128A41",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00917112",
+"name": "ALEXANDRA DEL MORAL MEALER FOR CONGRESS",
+"candidate_ids": [
+"H6TX09140"
+]
+}
+},
+{
+"committee_id": "C00665752",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-02",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909215321",
+"transaction_id": "AA84BC46C0C3542B397C",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00665752",
+"name": "FRIENDS OF MICHAEL GUEST",
+"candidate_ids": [
+"H8MS03125"
+]
+}
+},
+{
+"committee_id": "C00919530",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": "DEBT RETIREMENT PRIMARY 2026; DEBT RETIREMENT",
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909401032",
+"transaction_id": "SA11C.14190",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00919530",
+"name": "JESSICA STEINMANN FOR CONGRESS",
+"candidate_ids": [
+"H6TX08209"
+]
+}
+},
+{
+"committee_id": "C00919530",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909401032",
+"transaction_id": "SA11C.14189",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00919530",
+"name": "JESSICA STEINMANN FOR CONGRESS",
+"candidate_ids": [
+"H6TX08209"
+]
+}
+},
+{
+"committee_id": "C00444620",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909209389",
+"transaction_id": "A-1264547",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00444620",
+"name": "FRIENDS OF GLENN THOMPSON",
+"candidate_ids": [
+"H8PA05071"
+]
+}
+},
+{
+"committee_id": "C00859041",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": "* EARMARKED CONTRIBUTION: SEE BELOW",
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909392334",
+"transaction_id": "14980088",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00859041",
+"name": "GEORGE LATIMER FOR CONGRESS",
+"candidate_ids": [
+"H4NY16087"
+]
+}
+},
+{
+"committee_id": "C00923383",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909206477",
+"transaction_id": "A4F6C78554EA34BEA806",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00923383",
+"name": "CHARLIE HATCHER FOR CONGRESS",
+"candidate_ids": [
+"H6TN05405"
+]
+}
+},
+{
+"committee_id": "C00661868",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-08-27",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "EARMARKED THROUGH DEMOCRACY ENGINE, INC., PAC",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159914519076",
+"transaction_id": "SA11C.178841116",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00661868",
+"name": "VAN DREW FOR CONGRESS",
+"candidate_ids": [
+"H8NJ02166"
+]
+}
+},
+{
+"committee_id": "C00815373",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-25",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909708251",
+"transaction_id": "SA11C.179684875",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00815373",
+"name": "LAUREL LEE FOR CONGRESS, INC.",
+"candidate_ids": [
+"H2FL15241"
+]
+}
+},
+{
+"committee_id": "C00815373",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-08-12",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909708250",
+"transaction_id": "SA11C.178246789",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00815373",
+"name": "LAUREL LEE FOR CONGRESS, INC.",
+"candidate_ids": [
+"H2FL15241"
+]
+}
+},
+{
+"committee_id": "C00931709",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909681471",
+"transaction_id": "A45578A8AF2514A08818",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00931709",
+"name": "CLAY FULLER FOR CONGRESS, INC.",
+"candidate_ids": [
+"H0GA14030"
+]
+}
+},
+{
+"committee_id": "C00675348",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-08-16",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909572117",
+"transaction_id": "SA11C.104558",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00675348",
+"name": "CINDY HYDE-SMITH FOR US SENATE",
+"candidate_ids": [
+"S8MS00261"
+]
+}
+},
+{
+"committee_id": "C00914168",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-02",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909521219",
+"transaction_id": "AD59C763357204F1A814",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00914168",
+"name": "GAINES FOR CONGRESS",
+"candidate_ids": [
+"H6GA10175"
+]
+}
+},
+{
+"committee_id": "C00853986",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-16",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "EARMARKED THROUGH DEMOCRACY ENGINE, INC., PAC",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909693667",
+"transaction_id": "SA11C.179383129",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00853986",
+"name": "ABE FOR ARIZONA",
+"candidate_ids": [
+"H4AZ08108"
+]
+}
+},
+{
+"committee_id": "C00917658",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": "DEBT RETIREMENT PRIMARY 2026",
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909138533",
+"transaction_id": "SA11C.11635",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00917658",
+"name": "MARK TEIXEIRA FOR CONGRESS",
+"candidate_ids": [
+"H6TX21301"
+]
+}
+},
+{
+"committee_id": "C00917658",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909138532",
+"transaction_id": "SA11C.11634",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00917658",
+"name": "MARK TEIXEIRA FOR CONGRESS",
+"candidate_ids": [
+"H6TX21301"
+]
+}
+},
+{
+"committee_id": "C00735985",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-25",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909109525",
+"transaction_id": "AFEAE86F09F614202A94",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00735985",
+"name": "CARLOS GIMENEZ FOR CONGRESS",
+"candidate_ids": [
+"H0FL26036"
+]
+}
+},
+{
+"committee_id": "C00735985",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-08-12",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909109525",
+"transaction_id": "AA36E7AF53C2B48F8B74",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00735985",
+"name": "CARLOS GIMENEZ FOR CONGRESS",
+"candidate_ids": [
+"H0FL26036"
+]
+}
+},
+{
+"committee_id": "C00499467",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-23",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909706216",
+"transaction_id": "29111272",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00499467",
+"name": "TITUS FOR CONGRESS",
+"candidate_ids": [
+"H8NV03036"
+]
+}
+},
+{
+"committee_id": "C00914408",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-10",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159914616022",
+"transaction_id": "A149164D82D264E56816",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00914408",
+"name": "CLIMER FOR CONGRESS",
+"candidate_ids": [
+"H6SC05202"
+]
+}
+},
+{
+"committee_id": "C00653220",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-02",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159914609578",
+"transaction_id": "A5DD6D2105CCD41B18B7",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00653220",
+"name": "CAROL FOR CONGRESS",
+"candidate_ids": [
+"H8WV03097"
+]
+}
+},
+{
+"committee_id": "C00742247",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-25",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159914565304",
+"transaction_id": "SA11C.179584733",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00742247",
+"name": "SCOTT FRANKLIN FOR CONGRESS",
+"candidate_ids": [
+"H0FL15104"
+]
+}
+},
+{
+"committee_id": "C00909689",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-25",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159914586797",
+"transaction_id": "SA11C.179549938",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00909689",
+"name": "MARTY JACKLEY FOR CONGRESS",
+"candidate_ids": [
+"H6SD01109"
+]
+}
+},
+{
+"committee_id": "C00908202",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159914688116",
+"transaction_id": "SA11C.46219",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00908202",
+"name": "MATT VAN EPPS FOR CONGRESS",
+"candidate_ids": [
+"H6TN07161"
+]
+}
+},
+{
+"committee_id": "C00908202",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-08-06",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159914688111",
+"transaction_id": "SA11C.43096",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00908202",
+"name": "MATT VAN EPPS FOR CONGRESS",
+"candidate_ids": [
+"H6TN07161"
+]
+}
+},
+{
+"committee_id": "C00588764",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-09",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159914683554",
+"transaction_id": "A3F8D44FA9E9B47C59F7",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00588764",
+"name": "COMER FOR CONGRESS",
+"candidate_ids": [
+"H6KY01110"
+]
+}
+},
+{
+"committee_id": "C00714865",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909074040",
+"transaction_id": "SA11C.155984",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00714865",
+"name": "BETH VAN DUYNE FOR CONGRESS",
+"candidate_ids": [
+"H0TX24209"
+]
+}
+},
+{
+"committee_id": "C00860064",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-07-14",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159914607288",
+"transaction_id": "SA11C.177568274",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00860064",
+"name": "MCDOWELL FOR CONGRESS",
+"candidate_ids": [
+"H4NC06177"
+]
+}
+},
+{
+"committee_id": "C00576173",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-17",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159914696367",
+"transaction_id": "SA11C.117784",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00576173",
+"name": "KANSANS FOR MARSHALL",
+"candidate_ids": [
+"H6KS01179",
+"S0KS00315"
+]
+}
+},
+{
+"committee_id": "C00854471",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909064409",
+"transaction_id": "12328842",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00854471",
+"name": "APRIL MCCLAIN DELANEY FOR CONGRESS",
+"candidate_ids": [
+"H4MD06340"
+]
+}
+},
+{
+"committee_id": "C00614826",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-10",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909057146",
+"transaction_id": "SA11C.10390",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00614826",
+"name": "KUSTOFF FOR CONGRESS",
+"candidate_ids": [
+"H2TN07103"
+]
+}
+},
+{
+"committee_id": "C00828947",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909381268",
+"transaction_id": "A3DC5593FE70F44AEB78",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00828947",
+"name": "MOORE FOR WEST VIRGINIA, INC.",
+"candidate_ids": [
+"H4WV02205"
+]
+}
+},
+{
+"committee_id": "C00672295",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159914858390",
+"transaction_id": "47311521",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00672295",
+"name": "FRIENDS OF LUCY MCBATH",
+"candidate_ids": [
+"H8GA06393"
+]
+}
+},
+{
+"committee_id": "C00551275",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": "CONTRIBUTION",
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159914691399",
+"transaction_id": "SA11C.67988",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00551275",
+"name": "FRENCH HILL FOR ARKANSAS",
+"candidate_ids": [
+"H4AR02141"
+]
+}
+},
+{
+"committee_id": "C00842765",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2025-09-14",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202510149790790673",
+"transaction_id": "AF60C341E2E614931B43",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00842765",
+"name": "CELESTE FOR CONGRESS",
+"candidate_ids": [
+"H4UT02296"
+]
+}
+},
+{
+"committee_id": "C00807628",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-10",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909056761",
+"transaction_id": "10830052",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00807628",
+"name": "JARED MOSKOWITZ FOR CONGRESS",
+"candidate_ids": [
+"H2FL22171"
+]
+}
+},
+{
+"committee_id": "C00840165",
+"contributor_id": "C00797670",
+"contribution_receipt_amount": 5000.0,
+"contribution_receipt_date": "2026-09-30",
+"entity_type": "PAC",
+"line_number": "11C",
+"memo_code": null,
+"memo_text": null,
+"receipt_type": "15K",
+"receipt_type_full": null,
+"pdf_url": "https://docquery.fec.gov/cgi-bin/fecimg/?202610159909027218",
+"transaction_id": "11134633",
+"two_year_transaction_period": 2026,
+"committee": {
+"committee_id": "C00840165",
+"name": "GILLEN FOR NY",
+"candidate_ids": [
+"H2NY04244"
+]
+}
+}
+]
+}

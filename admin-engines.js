@@ -200,7 +200,7 @@
     // Money (FEC, trades, lobbying) and Bill provisions: run status from the summary's
     // engine_jobs (FEC run log, per-person columns, run records written by the jobs).
     var ej = s && s.engine_jobs ? s.engine_jobs : null;
-    var PART_SWITCH = { fec: 'FEC_ENGINE_DISABLED', ptr: 'PTR_TRADES_DISABLED', lda: 'LDA_LOBBYING_DISABLED' };
+    var PART_SWITCH = { fec: 'FEC_ENGINE_DISABLED', ptr: 'PTR_TRADES_DISABLED', lda: 'LDA_LOBBYING_DISABLED', aipac: 'AIPAC_FEC_DISABLED' };
     var partLine = function (p) { return p.label + ': ' + p.status.replace(/\.$/, ''); };
     if (ej && ej.money && Array.isArray(ej.money.parts)) {
       var live = ej.money.parts.filter(function (p) { return !(sw[PART_SWITCH[p.key]] && sw[PART_SWITCH[p.key]].on === false); });
@@ -208,11 +208,11 @@
       var anyData = live.some(function (p) { return p.tone !== 'none'; });
       var needs = live.filter(function (p) { return p.tone === 'yellow' || p.tone === 'red'; });
       var mLast = live.map(function (p) { return p.last_run_at; }).filter(Boolean).sort().pop() || null;
-      if (!live.length) add('money', 'Money', { tone: 'off', status: 'All three jobs are switched off.', next: null, nextNote: 'FEC every 6 min · trades hourly · lobbying every minute' });
-      else if (!anyData) add('money', 'Money', { tone: 'none', status: 'No run recorded yet — trades and lobbying write their first record on their next run.', next: null, nextNote: 'FEC every 6 min · trades hourly · lobbying every minute', notes: live.map(partLine) });
-      else add('money', 'Money', { tone: mt, status: needs.length ? needs.map(partLine).join(' · ') : 'Running fine — FEC, trades and lobbying are all on schedule.', todo: needs.length ? 'Open Function logs in Netlify for the job named above; if it stays this way for an hour, tell PolitiDex Dev.' : '', last: mLast, next: null, nextNote: 'FEC every 6 min · trades hourly · lobbying every minute',
+      if (!live.length) add('money', 'Money', { tone: 'off', status: 'All the money jobs are switched off.', next: null, nextNote: 'FEC every 6 min · trades hourly · lobbying every minute · AIPAC filings daily' });
+      else if (!anyData) add('money', 'Money', { tone: 'none', status: 'No run recorded yet — trades and lobbying write their first record on their next run.', next: null, nextNote: 'FEC every 6 min · trades hourly · lobbying every minute · AIPAC filings daily', notes: live.map(partLine) });
+      else add('money', 'Money', { tone: mt, status: needs.length ? needs.map(partLine).join(' · ') : 'Running fine — FEC, trades, lobbying and AIPAC filings are all on schedule.', todo: needs.length ? 'Open Function logs in Netlify for the job named above; if it stays this way for an hour, tell PolitiDex Dev.' : '', last: mLast, next: null, nextNote: 'FEC every 6 min · trades hourly · lobbying every minute · AIPAC filings daily',
         notes: needs.length ? [] : live.filter(function (p) { return p.tone !== 'none'; }).map(function (p) { return p.label + ': ' + (p.last_good_at ? 'last good data ' + agoText(p.last_good_at, nowMs) : 'no good data yet'); }) });
-    } else add('money', 'Money', { tone: 'none', status: s ? 'Run status unavailable right now.' : 'Status unavailable.', next: null, nextNote: 'FEC every 6 min · trades hourly · lobbying every minute' });
+    } else add('money', 'Money', { tone: 'none', status: s ? 'Run status unavailable right now.' : 'Status unavailable.', next: null, nextNote: 'FEC every 6 min · trades hourly · lobbying every minute · AIPAC filings daily' });
     var bj = ej && ej.bills;
     if (bj && TONE[bj.tone] && bj.tone !== 'none') add('bills', 'Bill provisions', { tone: bj.tone, status: bj.status, todo: bj.tone === 'green' ? '' : bj.tone === 'red' ? 'It has not worked for a while. Tell PolitiDex Dev.' : 'Usually clears on the next run (every 30 min). If it stays, tell PolitiDex Dev.', last: bj.last_run_at, offText: 'no new provisions are written.' });
     else add('bills', 'Bill provisions', { tone: 'none', status: bj && bj.status ? bj.status : 'No run recorded yet.', offText: 'no new provisions are written.' });
