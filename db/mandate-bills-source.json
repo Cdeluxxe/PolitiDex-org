@@ -7,7 +7,7 @@
   {
    "cit": "H.R. 2317",
    "congress": 119,
-   "note": "On no People's Mandate card. A bill page built from the official record (GovInfo BILLSTATUS) and read against the Senate-passed text (engrossed amendment, EAS, Dec. 3, 2026). The topics below are the ones its sections touch, one plain line each; each line was checked against the section it names. No side is set here.",
+   "note": "On no People's Mandate card. A bill page built from the official record (GovInfo BILLSTATUS) and read against the Senate-passed text (engrossed amendment, EAS, Dec. 3, 2026). The topics below are the ones its sections touch, one plain line each; each line was checked against the section it names. No side is set here. `people` lines are facts from the record about a person's own act on the bill (sponsor; moved a unanimous-consent request); they say nothing about who supported or opposed it.",
    "topics": [
     {
      "k": "lands_keep_public",
@@ -35,7 +35,25 @@
     },
     {
      "k": "water_storage",
-     "l": "Lets a Utah water district and St. George buy about 1,691.4 acres of federal land at fair market value for water reuse projects."
+     "l": "Lets a Utah water district and Saint George buy about 1,691.4 acres of federal land at fair market value for water reuse projects."
+    }
+   ],
+   "people": [
+    {
+     "id": "mark_amodei",
+     "role": "s",
+     "date": "2025-03-25",
+     "text": "Sponsor of this bill. Introduced in the House Mar. 25, 2025.",
+     "source": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/house-bill/2317"
+    },
+    {
+     "id": "rosen",
+     "role": "m",
+     "date": "2026-12-03",
+     "text": "Asked the Senate, by unanimous consent, to take up the bill and agree to her substitute amendment (SA 7039). Dec. 3, 2026.",
+     "source": "Congressional Record, Senate, Dec. 3, 2026",
+     "url": "https://www.govinfo.gov/content/pkg/CREC-2026-12-03/pdf/CREC-2026-12-03-senate.pdf"
     }
    ]
   }

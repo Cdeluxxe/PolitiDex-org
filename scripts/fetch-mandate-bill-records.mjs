@@ -176,7 +176,9 @@ async function main() {
       // Hand topics, no tagger and no direction: { k, l } as written in the source, plus the newest text version.
       const t = readBillText(xml).text;
       const m = standalone.get(key).topics.map((x) => ({ k: x.k, l: x.l }));
-      records[key] = { ...(await recordFromXml(congress, cit, xml)), m, ...(t ? { tx: t } : {}) };
+      // `ac`: a person's own act on the bill, from the record (sponsor; moved a UC request), shown on their file. No score.
+      const ac = (standalone.get(key).people || []).map((x) => ({ p: x.id, r: x.role, d: x.date, x: x.text, n: x.source, u: x.url }));
+      records[key] = { ...(await recordFromXml(congress, cit, xml)), m, ...(ac.length ? { ac } : {}), ...(t ? { tx: t } : {}) };
       process.stdout.write(".");
       continue;
     }

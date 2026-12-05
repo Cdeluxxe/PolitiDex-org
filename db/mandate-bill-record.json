@@ -4566,7 +4566,25 @@
     },
     {
      "k": "water_storage",
-     "l": "Lets a Utah water district and St. George buy about 1,691.4 acres of federal land at fair market value for water reuse projects."
+     "l": "Lets a Utah water district and Saint George buy about 1,691.4 acres of federal land at fair market value for water reuse projects."
+    }
+   ],
+   "ac": [
+    {
+     "p": "mark_amodei",
+     "r": "s",
+     "d": "2025-03-25",
+     "x": "Sponsor of this bill. Introduced in the House Mar. 25, 2025.",
+     "n": "Congress.gov",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/2317"
+    },
+    {
+     "p": "rosen",
+     "r": "m",
+     "d": "2026-12-03",
+     "x": "Asked the Senate, by unanimous consent, to take up the bill and agree to her substitute amendment (SA 7039). Dec. 3, 2026.",
+     "n": "Congressional Record, Senate, Dec. 3, 2026",
+     "u": "https://www.govinfo.gov/content/pkg/CREC-2026-12-03/pdf/CREC-2026-12-03-senate.pdf"
     }
    ],
    "tx": {
