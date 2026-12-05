@@ -104,7 +104,8 @@ for (const st of STUBS) {
   ok(html.includes(`<link rel="canonical" href="https://politidex.fyi${st.href}" />`), `${st.file} canonical`);
   ok(new RegExp(`<h1[^>]*>${st.label}</h1>`).test(main), `${st.file} heading`);
   ok(main.includes('data-sunlight-tag="sunlight_governance"') && main.includes(`data-sunlight-tag="${st.key}"`), `${st.file} does not carry both tags`);
-  ok(/data-sg-stub/.test(main), `${st.file} is not marked as a stub`);
+  // Concrete now carries a first filled-in ledger (data-sg-ledger); Banking is still a stub.
+  ok(/data-sg-stub/.test(main) || (st.key === "sunlight_concrete" && /data-sg-ledger/.test(main) && /data-sg-notyet/.test(main)), `${st.file} is not marked as a stub or a ledger with a "not yet" note`);
 
   const goal = /<p class="sg-summary" id="sg-goal" data-sg-goal>([\s\S]*?)<\/p>/.exec(main);
   ok(goal && strip(goal[1]).split(/(?<=[.!?])\s+/).filter(Boolean).length === 1, `${st.file} goal is not one sentence`);

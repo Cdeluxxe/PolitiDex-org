@@ -1,0 +1,1963 @@
+{
+ "asOf": "2026-12-05",
+ "udot": [
+  {
+   "pin": 21663,
+   "number": "F-I15-7(392)298",
+   "name": "I-15; 7200 S to 5300 S",
+   "counties": [
+    "Salt Lake"
+   ],
+   "opened": "November 17, 2026",
+   "concept": "Rehabilitation High Volume",
+   "estimate": 11719979.95,
+   "structure": true,
+   "paving": true,
+   "uuid": "2eb51dff-606c-474e-bbd9-945187a002c7",
+   "bidders": [
+    {
+     "name": "WHITAKER CONSTRUCTION COMPANY INC.",
+     "bid": 8797645.6,
+     "pct": 75.07
+    },
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 9308632.85,
+     "pct": 79.43
+    },
+    {
+     "name": "ACME CONCRETE PAVING INC",
+     "bid": 9599363.04,
+     "pct": 81.91
+    },
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 9999999.99,
+     "pct": 85.32
+    },
+    {
+     "name": "GRANITE CONSTRUCTION COMPANY",
+     "bid": 11284410.69,
+     "pct": 96.28
+    }
+   ]
+  },
+  {
+   "pin": 20839,
+   "number": "F-I80-3(221)117",
+   "name": "I-80; Surplus Canal to I-15",
+   "counties": [
+    "Salt Lake"
+   ],
+   "opened": "November 10, 2026",
+   "concept": "Rehabilitation High Volume",
+   "estimate": 8295668.0,
+   "structure": false,
+   "paving": true,
+   "uuid": "8bc47ea5-e716-4a32-a1ad-4a590694446c",
+   "bidders": [
+    {
+     "name": "GRANITE CONSTRUCTION COMPANY",
+     "bid": 7075838.15,
+     "pct": 85.3
+    },
+    {
+     "name": "WHITAKER CONSTRUCTION COMPANY INC.",
+     "bid": 7301491.75,
+     "pct": 88.02
+    },
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 7425739.8,
+     "pct": 89.51
+    },
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 8074181.95,
+     "pct": 97.33
+    },
+    {
+     "name": "ACME CONCRETE PAVING INC",
+     "bid": 8378782.44,
+     "pct": 101.0
+    },
+    {
+     "name": "GERBER CONSTRUCTION, INC.",
+     "bid": 8713541.55,
+     "pct": 105.04
+    }
+   ]
+  },
+  {
+   "pin": 21297,
+   "number": "F-LC35(338)",
+   "name": "BFP: Taylorsville City Bridge Replacement 035218F",
+   "counties": [
+    "Salt Lake"
+   ],
+   "opened": "November 03, 2026",
+   "concept": "New Bridge/Bridge Replacement",
+   "estimate": 854456.46,
+   "structure": true,
+   "paving": true,
+   "uuid": "8a6580bc-1db4-4493-a802-86a3f55927ed",
+   "bidders": [
+    {
+     "name": "WHITAKER CONSTRUCTION COMPANY INC.",
+     "bid": 741075.2,
+     "pct": 86.73
+    },
+    {
+     "name": "NEWMAN CONSTRUCTION INC",
+     "bid": 751859.0,
+     "pct": 87.99
+    },
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 832879.05,
+     "pct": 97.47
+    },
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 900299.45,
+     "pct": 105.37
+    },
+    {
+     "name": "GERBER CONSTRUCTION, INC.",
+     "bid": 940311.0,
+     "pct": 110.05
+    },
+    {
+     "name": "MC CONTRACTORS INC",
+     "bid": 951326.18,
+     "pct": 111.34
+    },
+    {
+     "name": "COLDWATER GROUP, INC.",
+     "bid": 1003401.05,
+     "pct": 117.43
+    },
+    {
+     "name": "BECK CONSTRUCTION & EXCAVATION INC",
+     "bid": 1088681.0,
+     "pct": 127.41
+    },
+    {
+     "name": "J. LYNE ROBERTS & SONS INC.",
+     "bid": 1096303.8,
+     "pct": 128.3
+    },
+    {
+     "name": "VANCON, INC",
+     "bid": 1347000.0,
+     "pct": 157.64
+    }
+   ]
+  },
+  {
+   "pin": 20845,
+   "number": "F-I215(212)",
+   "name": "I-215; I-80 to 3300 S.",
+   "counties": [
+    "Salt Lake"
+   ],
+   "opened": "October 15, 2026",
+   "concept": "Preservation High Volume",
+   "estimate": 4290698.0,
+   "structure": true,
+   "paving": true,
+   "uuid": "1979fdfd-2c4a-4c29-a345-31b5267f6685",
+   "bidders": [
+    {
+     "name": "GENEVA ROCK PRODUCTS, INC.",
+     "bid": 3175767.0,
+     "pct": 74.02
+    },
+    {
+     "name": "KILGORE COMPANIES, LLC",
+     "bid": 3274287.5,
+     "pct": 76.31
+    },
+    {
+     "name": "STAKER & PARSON COS DBA STAKER PAVING &",
+     "bid": 3318344.0,
+     "pct": 77.34
+    },
+    {
+     "name": "GRANITE CONSTRUCTION COMPANY",
+     "bid": 3608508.0,
+     "pct": 84.1
+    }
+   ]
+  },
+  {
+   "pin": 20884,
+   "number": "F-0037(24)2",
+   "name": "SR-37; SR-108 to SR-97",
+   "counties": [
+    "Davis",
+    "Weber"
+   ],
+   "opened": "October 08, 2026",
+   "concept": "Preservation High Volume",
+   "estimate": 2886277.1,
+   "structure": false,
+   "paving": true,
+   "uuid": "6f25f505-b44c-4636-9c08-8ae9404238b9",
+   "bidders": [
+    {
+     "name": "STAKER & PARSON COS DBA JACK B. PARSON C",
+     "bid": 2499970.0,
+     "pct": 86.62
+    },
+    {
+     "name": "KILGORE COMPANIES, LLC",
+     "bid": 2756621.21,
+     "pct": 95.51
+    },
+    {
+     "name": "GRANITE CONSTRUCTION COMPANY",
+     "bid": 2901229.84,
+     "pct": 100.52
+    },
+    {
+     "name": "GENEVA ROCK PRODUCTS, INC.",
+     "bid": 2932103.59,
+     "pct": 101.59
+    },
+    {
+     "name": "B H, INC. DBA BHI",
+     "bid": 3352682.39,
+     "pct": 116.16
+    }
+   ]
+  },
+  {
+   "pin": 22502,
+   "number": "F-0039(59)4",
+   "name": "SR-39; I-15 to US-89",
+   "counties": [
+    "Weber"
+   ],
+   "opened": "October 06, 2026",
+   "concept": "Rehabilitation High Volume",
+   "estimate": 5824272.25,
+   "structure": false,
+   "paving": true,
+   "uuid": "2408ed45-b148-4c9f-af62-2af5d6434639",
+   "bidders": [
+    {
+     "name": "WHITAKER CONSTRUCTION COMPANY INC.",
+     "bid": 4185376.0,
+     "pct": 71.86
+    },
+    {
+     "name": "GRANITE CONSTRUCTION COMPANY",
+     "bid": 4214158.42,
+     "pct": 72.36
+    },
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 4330897.25,
+     "pct": 74.36
+    },
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 4645323.82,
+     "pct": 79.76
+    },
+    {
+     "name": "BECK CONSTRUCTION & EXCAVATION INC",
+     "bid": 5754514.0,
+     "pct": 98.8
+    },
+    {
+     "name": "ACME CONCRETE PAVING INC",
+     "bid": 5979680.3,
+     "pct": 102.67
+    }
+   ]
+  },
+  {
+   "pin": 21579,
+   "number": "F-R199(424)",
+   "name": "Various Locations, WWD Ramp Upgrades",
+   "counties": [
+    "Box Elder",
+    "Davis",
+    "Morgan",
+    "Weber"
+   ],
+   "opened": "September 29, 2026",
+   "concept": "Sign Modification & Replacement",
+   "estimate": 1814695.0,
+   "structure": true,
+   "paving": false,
+   "uuid": "2d336007-0020-4169-9011-67548adbeb57",
+   "bidders": [
+    {
+     "name": "PRIDE CONSTRUCTORS HEAVY DUTY LLC",
+     "bid": 1035424.0,
+     "pct": 57.06
+    },
+    {
+     "name": "ROADSAFE TRAFFIC SYSTEMS INC",
+     "bid": 1102427.5,
+     "pct": 60.75
+    },
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 1482328.5,
+     "pct": 81.68
+    },
+    {
+     "name": "CACHE VALLEY ELECTRIC COMPANY",
+     "bid": 1612320.15,
+     "pct": 88.85
+    }
+   ]
+  },
+  {
+   "pin": 22501,
+   "number": "F-0089(651)431",
+   "name": "US-89; 3000 South to SR-91",
+   "counties": [
+    "Box Elder"
+   ],
+   "opened": "September 29, 2026",
+   "concept": "Preservation High Volume",
+   "estimate": 2965662.0,
+   "structure": false,
+   "paving": true,
+   "uuid": "1e591f97-8c4d-44e0-a951-14079ad1014b",
+   "bidders": [
+    {
+     "name": "STAKER & PARSON COS DBA JACK B. PARSON C",
+     "bid": 1770809.0,
+     "pct": 59.71
+    },
+    {
+     "name": "GENEVA ROCK PRODUCTS, INC.",
+     "bid": 1886469.45,
+     "pct": 63.61
+    },
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 2254470.98,
+     "pct": 76.02
+    }
+   ]
+  },
+  {
+   "pin": 21942,
+   "number": "F-R199(403)",
+   "name": "Harrisville City Complex Roadway 1750 N",
+   "counties": [
+    "Weber"
+   ],
+   "opened": "September 15, 2026",
+   "concept": "New Capacity",
+   "estimate": 1485286.0,
+   "structure": false,
+   "paving": true,
+   "uuid": "3be02cca-bd10-4706-b060-e0751f39fe2d",
+   "bidders": [
+    {
+     "name": "STAKER & PARSON COS DBA JACK B. PARSON C",
+     "bid": 759303.25,
+     "pct": 51.12
+    },
+    {
+     "name": "LEON POULSEN CONSTRUCTION COMPANY, INC.",
+     "bid": 803104.5,
+     "pct": 54.07
+    },
+    {
+     "name": "SKYVIEW EXCAVATION AND GRADING, INC.",
+     "bid": 915574.0,
+     "pct": 61.64
+    },
+    {
+     "name": "LANDMARK EXCAVATING INC",
+     "bid": 933526.92,
+     "pct": 62.85
+    },
+    {
+     "name": "GENEVA ROCK PRODUCTS, INC.",
+     "bid": 943047.09,
+     "pct": 63.49
+    },
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 945085.45,
+     "pct": 63.63
+    },
+    {
+     "name": "GRANITE CONSTRUCTION COMPANY",
+     "bid": 1060027.0,
+     "pct": 71.37
+    },
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 1133158.25,
+     "pct": 76.29
+    },
+    {
+     "name": "CONDIE CONSTRUCTION CO., LLC",
+     "bid": 1188932.9,
+     "pct": 80.05
+    }
+   ]
+  },
+  {
+   "pin": 21897,
+   "number": "S-TR02(2)",
+   "name": "UTN: Jordan River Pkwy Trail Connection (1300 W)",
+   "counties": [
+    "Salt Lake"
+   ],
+   "opened": "July 09, 2026",
+   "concept": "Trail - New Facility",
+   "estimate": 378006.5,
+   "structure": false,
+   "paving": true,
+   "uuid": "0972c642-5c46-48d3-8b24-0efa1db5516a",
+   "bidders": [
+    {
+     "name": "LYNDON JONES CONSTRUCTION",
+     "bid": 333513.65,
+     "pct": 88.23
+    },
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 409217.8,
+     "pct": 108.26
+    },
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 439462.57,
+     "pct": 116.26
+    },
+    {
+     "name": "NEWMAN CONSTRUCTION INC",
+     "bid": 440000.0,
+     "pct": 116.4
+    },
+    {
+     "name": "GENEVA ROCK PRODUCTS, INC.",
+     "bid": 447475.0,
+     "pct": 118.38
+    },
+    {
+     "name": "B H, INC. DBA BHI",
+     "bid": 527995.59,
+     "pct": 139.68
+    }
+   ]
+  },
+  {
+   "pin": 23085,
+   "number": "F-R299(427)",
+   "name": "SR-201; 4 Structures Preservation",
+   "counties": [
+    "Salt Lake",
+    "Tooele"
+   ],
+   "opened": "July 09, 2026",
+   "concept": "Minor Rehabilitation - Structure",
+   "estimate": 706530.0,
+   "structure": true,
+   "paving": false,
+   "uuid": "982ef450-372d-45e8-abea-f0963ee024a7",
+   "bidders": [
+    {
+     "name": "COLDWATER GROUP, INC.",
+     "bid": 602516.5,
+     "pct": 85.28
+    },
+    {
+     "name": "GERBER CONSTRUCTION, INC.",
+     "bid": 603151.5,
+     "pct": 85.37
+    },
+    {
+     "name": "THE TRUESDELL CORPORATION",
+     "bid": 629629.0,
+     "pct": 89.12
+    },
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 639999.0,
+     "pct": 90.58
+    },
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 774690.0,
+     "pct": 109.65
+    }
+   ]
+  },
+  {
+   "pin": 21908,
+   "number": "S-TR02(4)",
+   "name": "UTN: 3900/4100 South Shared Use Path, Phase 1",
+   "counties": [
+    "Salt Lake"
+   ],
+   "opened": "June 18, 2026",
+   "concept": "Trail - New Facility",
+   "estimate": 4928420.2,
+   "structure": true,
+   "paving": true,
+   "uuid": "6788a5d6-83bb-400b-8348-9aa6a3ae934b",
+   "bidders": [
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 4097153.6,
+     "pct": 83.13
+    },
+    {
+     "name": "DRY CREEK STRUCTURES LLC",
+     "bid": 4360617.3,
+     "pct": 88.48
+    },
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 4384997.25,
+     "pct": 88.97
+    },
+    {
+     "name": "MC CONTRACTORS INC",
+     "bid": 4693865.95,
+     "pct": 95.24
+    },
+    {
+     "name": "LANDMARK EXCAVATING INC",
+     "bid": 4974231.5,
+     "pct": 100.93
+    },
+    {
+     "name": "GENEVA ROCK PRODUCTS, INC.",
+     "bid": 5083555.6,
+     "pct": 103.15
+    }
+   ]
+  },
+  {
+   "pin": 23115,
+   "number": "F-R199(431)",
+   "name": "US-89; I-15 to SR-273",
+   "counties": [
+    "Davis"
+   ],
+   "opened": "June 09, 2026",
+   "concept": "Rehabilitation High Volume",
+   "estimate": 3396047.85,
+   "structure": true,
+   "paving": true,
+   "uuid": "80f9b8e1-e32d-4bdb-8660-d6c3d5a00c3e",
+   "bidders": [
+    {
+     "name": "KILGORE COMPANIES, LLC",
+     "bid": 3053768.48,
+     "pct": 89.92
+    },
+    {
+     "name": "STAKER & PARSON COS DBA STAKER PAVING &",
+     "bid": 3096433.26,
+     "pct": 91.18
+    },
+    {
+     "name": "GENEVA ROCK PRODUCTS, INC.",
+     "bid": 3439660.5,
+     "pct": 101.28
+    },
+    {
+     "name": "GRANITE CONSTRUCTION COMPANY",
+     "bid": 3497441.64,
+     "pct": 102.99
+    }
+   ]
+  },
+  {
+   "pin": 22494,
+   "number": "F-I15-8(182)344",
+   "name": "I-15; 21st St to 2700 North",
+   "counties": [
+    "Weber"
+   ],
+   "opened": "May 28, 2026",
+   "concept": "Maintenace",
+   "estimate": 1141822.5,
+   "structure": true,
+   "paving": false,
+   "uuid": "5b146dfb-c0ad-417b-9a59-b69e926b55eb",
+   "bidders": [
+    {
+     "name": "GRANITE CONSTRUCTION COMPANY",
+     "bid": 1143250.9,
+     "pct": 100.13
+    }
+   ]
+  },
+  {
+   "pin": 22493,
+   "number": "F-I15-7(388)332",
+   "name": "I-15; SR-232 to SR-103",
+   "counties": [
+    "Davis"
+   ],
+   "opened": "May 14, 2026",
+   "concept": "Rehabilitation High Volume",
+   "estimate": 1953821.5,
+   "structure": false,
+   "paving": true,
+   "uuid": "c483d450-446a-4863-975a-466bef6a3c61",
+   "bidders": [
+    {
+     "name": "DRY CREEK STRUCTURES LLC",
+     "bid": 2144222.84,
+     "pct": 109.75
+    },
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 2238627.64,
+     "pct": 114.58
+    },
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 2417357.05,
+     "pct": 123.72
+    },
+    {
+     "name": "GRANITE CONSTRUCTION COMPANY",
+     "bid": 2581989.45,
+     "pct": 132.15
+    }
+   ]
+  },
+  {
+   "pin": 19624,
+   "number": "F-1388(1)4",
+   "name": "400 East - 100 South to Pages Lane",
+   "counties": [
+    "Davis"
+   ],
+   "opened": "May 12, 2026",
+   "concept": "Reconstruct no widening",
+   "estimate": 3114314.0,
+   "structure": false,
+   "paving": true,
+   "uuid": "c08b268f-d8d8-4156-ad85-6fcf8e79ddde",
+   "bidders": [
+    {
+     "name": "DRY CREEK STRUCTURES LLC",
+     "bid": 1611873.9,
+     "pct": 51.76
+    },
+    {
+     "name": "KILGORE COMPANIES, LLC",
+     "bid": 1670152.9,
+     "pct": 53.63
+    },
+    {
+     "name": "GENEVA ROCK PRODUCTS, INC.",
+     "bid": 1844874.95,
+     "pct": 59.24
+    },
+    {
+     "name": "STAKER & PARSON COS DBA STAKER PAVING &",
+     "bid": 1872193.19,
+     "pct": 60.12
+    },
+    {
+     "name": "CONDIE CONSTRUCTION CO., LLC",
+     "bid": 1954185.1,
+     "pct": 62.75
+    },
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 1994381.0,
+     "pct": 64.04
+    },
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 1997484.35,
+     "pct": 64.14
+    },
+    {
+     "name": "LANDMARK EXCAVATING INC",
+     "bid": 2027088.4,
+     "pct": 65.09
+    },
+    {
+     "name": "POST CONSTRUCTION COMPANY DBA: POST",
+     "bid": 2039780.8,
+     "pct": 65.5
+    },
+    {
+     "name": "B H, INC. DBA BHI",
+     "bid": 2130000.0,
+     "pct": 68.39
+    },
+    {
+     "name": "GRANITE CONSTRUCTION COMPANY",
+     "bid": 2152428.05,
+     "pct": 69.11
+    },
+    {
+     "name": "BECK CONSTRUCTION & EXCAVATION INC",
+     "bid": 3058176.0,
+     "pct": 98.2
+    }
+   ]
+  },
+  {
+   "pin": 15905,
+   "number": "F-3370(1)0",
+   "name": "3600 West; 2600 N to 1975 N,  Plain City",
+   "counties": [
+    "Weber"
+   ],
+   "opened": "May 05, 2026",
+   "concept": "Reconstruct & Widening",
+   "estimate": 4323081.0,
+   "structure": false,
+   "paving": true,
+   "uuid": "4a2a5d07-d396-4acc-abc7-82ecb002019c",
+   "bidders": [
+    {
+     "name": "STAKER & PARSON COS DBA JACK B. PARSON C",
+     "bid": 2679955.7,
+     "pct": 61.99
+    },
+    {
+     "name": "LANDMARK EXCAVATING INC",
+     "bid": 2999767.4,
+     "pct": 69.39
+    },
+    {
+     "name": "POST CONSTRUCTION COMPANY DBA: POST",
+     "bid": 3083770.75,
+     "pct": 71.33
+    },
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 3144314.15,
+     "pct": 72.73
+    },
+    {
+     "name": "GENEVA ROCK PRODUCTS, INC.",
+     "bid": 3312851.55,
+     "pct": 76.63
+    },
+    {
+     "name": "B H, INC. DBA BHI",
+     "bid": 3389739.8,
+     "pct": 78.41
+    },
+    {
+     "name": "DRY CREEK STRUCTURES LLC",
+     "bid": 3527371.0,
+     "pct": 81.59
+    },
+    {
+     "name": "LEON POULSEN CONSTRUCTION COMPANY, INC.",
+     "bid": 3633383.5,
+     "pct": 84.05
+    },
+    {
+     "name": "TWO RIVERS GC, LLC",
+     "bid": 3636922.5,
+     "pct": 84.13
+    },
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 4136006.5,
+     "pct": 95.67
+    },
+    {
+     "name": "GRANITE CONSTRUCTION COMPANY",
+     "bid": 4189156.0,
+     "pct": 96.9
+    }
+   ]
+  },
+  {
+   "pin": 22707,
+   "number": "F-I80-3(224)131",
+   "name": "I-80; MP 131-180 Culvert Rehab",
+   "counties": [
+    "Salt Lake",
+    "Summit"
+   ],
+   "opened": "May 05, 2026",
+   "concept": "Drainage",
+   "estimate": 1222040.0,
+   "structure": true,
+   "paving": true,
+   "uuid": "cdee06ed-5acf-422a-b1c2-aedcad878edf",
+   "bidders": [
+    {
+     "name": "WHITAKER CONSTRUCTION COMPANY INC.",
+     "bid": 889526.0,
+     "pct": 72.79
+    },
+    {
+     "name": "DENNIS LIERD CONSTRUCTION, INC",
+     "bid": 1105810.0,
+     "pct": 90.49
+    }
+   ]
+  },
+  {
+   "pin": 21292,
+   "number": "F-2049(1)1",
+   "name": "BFP: Draper/Sandy City Bridge Repl. 035057F",
+   "counties": [
+    "Salt Lake"
+   ],
+   "opened": "April 30, 2026",
+   "concept": "New Bridge/Bridge Replacement",
+   "estimate": 1684080.25,
+   "structure": true,
+   "paving": true,
+   "uuid": "c237779b-04a6-438d-8376-edec146180cd",
+   "bidders": [
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 1075711.58,
+     "pct": 63.88
+    },
+    {
+     "name": "MC CONTRACTORS INC",
+     "bid": 1111429.92,
+     "pct": 66.0
+    },
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 1191168.1,
+     "pct": 70.73
+    },
+    {
+     "name": "STACY AND WITBECK INC",
+     "bid": 1638906.0,
+     "pct": 97.32
+    }
+   ]
+  },
+  {
+   "pin": 21293,
+   "number": "F-2090(1)1",
+   "name": "BFP: Midvale City Bridge Replacement 035035F",
+   "counties": [
+    "Salt Lake"
+   ],
+   "opened": "April 30, 2026",
+   "concept": "New Bridge/Bridge Replacement",
+   "estimate": 1039102.0,
+   "structure": true,
+   "paving": true,
+   "uuid": "936758c3-4d57-4731-8148-1ae66051044e",
+   "bidders": [
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 635921.89,
+     "pct": 61.2
+    },
+    {
+     "name": "MC CONTRACTORS INC",
+     "bid": 891888.9,
+     "pct": 85.83
+    },
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 934298.1,
+     "pct": 89.91
+    },
+    {
+     "name": "STACY AND WITBECK INC",
+     "bid": 1270961.0,
+     "pct": 122.31
+    }
+   ]
+  },
+  {
+   "pin": 21296,
+   "number": "F-R299(495)",
+   "name": "BFP: Sandy City Bridge Replacements (4)",
+   "counties": [
+    "Salt Lake"
+   ],
+   "opened": "April 30, 2026",
+   "concept": "New Bridge/Bridge Replacement",
+   "estimate": 5191187.0,
+   "structure": true,
+   "paving": true,
+   "uuid": "357a5b88-56db-4c15-8c20-452ac778d6f0",
+   "bidders": [
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 3656180.3,
+     "pct": 70.43
+    },
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 3926702.05,
+     "pct": 75.64
+    },
+    {
+     "name": "MC CONTRACTORS INC",
+     "bid": 3987946.27,
+     "pct": 76.82
+    },
+    {
+     "name": "STACY AND WITBECK INC",
+     "bid": 5410841.0,
+     "pct": 104.23
+    }
+   ]
+  },
+  {
+   "pin": 22517,
+   "number": "F-0071(78)18",
+   "name": "SR-71; 1700 S to 400 S",
+   "counties": [
+    "Salt Lake"
+   ],
+   "opened": "April 21, 2026",
+   "concept": "Preservation High Volume",
+   "estimate": 3013335.0,
+   "structure": false,
+   "paving": true,
+   "uuid": "72b4ecb2-844e-4de1-add1-5e24cc17042f",
+   "bidders": [
+    {
+     "name": "GENEVA ROCK PRODUCTS, INC.",
+     "bid": 2774677.0,
+     "pct": 92.08
+    },
+    {
+     "name": "MC CONTRACTORS INC",
+     "bid": 3123676.75,
+     "pct": 103.66
+    }
+   ]
+  },
+  {
+   "pin": 22709,
+   "number": "F-I15-7(389)",
+   "name": "I-15 and I-80; Concrete Repair & Expansion Joints",
+   "counties": [
+    "Salt Lake"
+   ],
+   "opened": "April 14, 2026",
+   "concept": "Other - Structures Project",
+   "estimate": 1683500.2,
+   "structure": true,
+   "paving": false,
+   "uuid": "20b79d59-8854-498c-9cfb-a689586a6b48",
+   "bidders": [
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 1484151.5,
+     "pct": 88.16
+    },
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 1549981.55,
+     "pct": 92.07
+    },
+    {
+     "name": "DRY CREEK STRUCTURES LLC",
+     "bid": 2206363.0,
+     "pct": 131.06
+    },
+    {
+     "name": "GRANITE CONSTRUCTION COMPANY",
+     "bid": 2451487.35,
+     "pct": 145.62
+    }
+   ]
+  },
+  {
+   "pin": 22246,
+   "number": "F-0131(4)1",
+   "name": "SR-131; Harmon Day Drive to SR-140",
+   "counties": [
+    "Salt Lake"
+   ],
+   "opened": "March 24, 2026",
+   "concept": "Preservation High Volume",
+   "estimate": 1915213.6,
+   "structure": false,
+   "paving": true,
+   "uuid": "32fc364b-9aac-4394-935b-0a52f7368195",
+   "bidders": [
+    {
+     "name": "KILGORE COMPANIES, LLC",
+     "bid": 1388070.65,
+     "pct": 72.48
+    },
+    {
+     "name": "STAKER & PARSON COS DBA STAKER PAVING &",
+     "bid": 1458409.68,
+     "pct": 76.15
+    },
+    {
+     "name": "GENEVA ROCK PRODUCTS, INC.",
+     "bid": 1463973.7,
+     "pct": 76.44
+    },
+    {
+     "name": "GRANITE CONSTRUCTION COMPANY",
+     "bid": 1542107.01,
+     "pct": 80.52
+    },
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 1673040.0,
+     "pct": 87.36
+    },
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 1732520.8,
+     "pct": 90.46
+    },
+    {
+     "name": "B H, INC. DBA BHI",
+     "bid": 1808131.4,
+     "pct": 94.41
+    }
+   ]
+  },
+  {
+   "pin": 21582,
+   "number": "F-R299(512)",
+   "name": "I-15/215 & SR-154/186/201/85; WWD RAMP UPGRADES",
+   "counties": [
+    "Davis",
+    "Salt Lake",
+    "Utah"
+   ],
+   "opened": "February 12, 2026",
+   "concept": "Sign Modification & Replacement",
+   "estimate": 2451791.0,
+   "structure": false,
+   "paving": true,
+   "uuid": "2baab23d-9c8d-416b-9fe5-6c109731b754",
+   "bidders": [
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 1673932.5,
+     "pct": 68.27
+    },
+    {
+     "name": "ROADSAFE TRAFFIC SYSTEMS INC",
+     "bid": 1724170.0,
+     "pct": 70.32
+    },
+    {
+     "name": "R CHERRINGTON ENTERPRISES LLC",
+     "bid": 1779934.0,
+     "pct": 72.6
+    },
+    {
+     "name": "PRIDE CONSTRUCTORS HEAVY DUTY LLC",
+     "bid": 1854010.5,
+     "pct": 75.62
+    },
+    {
+     "name": "CACHE VALLEY ELECTRIC COMPANY",
+     "bid": 2086593.0,
+     "pct": 85.1
+    }
+   ]
+  },
+  {
+   "pin": 21583,
+   "number": "F-R299(513)",
+   "name": "I-80/84; WWD RAMP UPGRADES",
+   "counties": [
+    "Morgan",
+    "Salt Lake",
+    "Summit",
+    "Tooele"
+   ],
+   "opened": "February 05, 2026",
+   "concept": "Sign Modification & Replacement",
+   "estimate": 1286279.0,
+   "structure": false,
+   "paving": true,
+   "uuid": "310bcdba-cb01-418f-a6b0-29e1f7ef0d64",
+   "bidders": [
+    {
+     "name": "PRIDE CONSTRUCTORS HEAVY DUTY LLC",
+     "bid": 617113.5,
+     "pct": 47.98
+    },
+    {
+     "name": "ROADSAFE TRAFFIC SYSTEMS INC",
+     "bid": 792980.0,
+     "pct": 61.65
+    },
+    {
+     "name": "CACHE VALLEY ELECTRIC COMPANY",
+     "bid": 865199.0,
+     "pct": 67.26
+    },
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 887260.0,
+     "pct": 68.98
+    }
+   ]
+  },
+  {
+   "pin": 22727,
+   "number": "S-R199(419)",
+   "name": "SR-67 Widening",
+   "counties": [
+    "Davis",
+    "Salt Lake"
+   ],
+   "opened": "February 05, 2026",
+   "concept": "Widen Existing Facility",
+   "estimate": 58220560.38,
+   "structure": true,
+   "paving": true,
+   "uuid": "799d0fd3-0219-44cc-9cee-ae35c9088bbe",
+   "bidders": [
+    {
+     "name": "STAKER & PARSON COS DBA STAKER PAVING &",
+     "bid": 43839646.94,
+     "pct": 75.3
+    },
+    {
+     "name": "DRY CREEK STRUCTURES LLC",
+     "bid": 45979001.6,
+     "pct": 78.97
+    },
+    {
+     "name": "GENEVA ROCK PRODUCTS, INC.",
+     "bid": 49746375.62,
+     "pct": 85.44
+    },
+    {
+     "name": "WHITAKER CONSTRUCTION COMPANY INC.",
+     "bid": 49900179.7,
+     "pct": 85.71
+    },
+    {
+     "name": "GRANITE CONSTRUCTION COMPANY",
+     "bid": 50665598.82,
+     "pct": 87.02
+    }
+   ]
+  },
+  {
+   "pin": 21295,
+   "number": "F-2035(3)7",
+   "name": "BFP: Riverton City Bridge Replacement 035003D",
+   "counties": [
+    "Salt Lake"
+   ],
+   "opened": "January 15, 2026",
+   "concept": "New Bridge/Bridge Replacement",
+   "estimate": 1028706.0,
+   "structure": true,
+   "paving": true,
+   "uuid": "07bfe4cd-c0bd-4823-bbcb-920973f023bd",
+   "bidders": [
+    {
+     "name": "NEWMAN CONSTRUCTION INC",
+     "bid": 673576.1,
+     "pct": 65.48
+    },
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 716292.8,
+     "pct": 69.63
+    },
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 759768.05,
+     "pct": 73.86
+    },
+    {
+     "name": "PRIDE CONSTRUCTORS HEAVY DUTY LLC",
+     "bid": 802761.0,
+     "pct": 78.04
+    },
+    {
+     "name": "LYNDON JONES CONSTRUCTION",
+     "bid": 870924.26,
+     "pct": 84.66
+    },
+    {
+     "name": "BECK CONSTRUCTION & EXCAVATION INC",
+     "bid": 909798.0,
+     "pct": 88.44
+    },
+    {
+     "name": "NEXT CONSTRUCTION LLC",
+     "bid": 1204118.1,
+     "pct": 117.05
+    },
+    {
+     "name": "VANCON, INC",
+     "bid": 1647000.0,
+     "pct": 160.1
+    }
+   ]
+  },
+  {
+   "pin": 21660,
+   "number": "F-I15-7(386)294",
+   "name": "I-15; 10600 S to 9000 S",
+   "counties": [
+    "Salt Lake"
+   ],
+   "opened": "January 08, 2026",
+   "concept": "Rehabilitation High Volume",
+   "estimate": 8719383.98,
+   "structure": true,
+   "paving": true,
+   "uuid": "de616fa1-4efb-4163-8ba9-50604ce7de8e",
+   "bidders": [
+    {
+     "name": "DRY CREEK STRUCTURES LLC",
+     "bid": 7356875.15,
+     "pct": 84.37
+    },
+    {
+     "name": "GRANITE CONSTRUCTION COMPANY",
+     "bid": 7994717.75,
+     "pct": 91.69
+    },
+    {
+     "name": "ACME CONCRETE PAVING INC",
+     "bid": 8162864.95,
+     "pct": 93.62
+    },
+    {
+     "name": "A-CORE CONCRETE CUTTING INC.",
+     "bid": 8765986.0,
+     "pct": 100.53
+    }
+   ]
+  },
+  {
+   "pin": 21311,
+   "number": "F-LC57(53)",
+   "name": "BFP: Weber County Bridge Replacement (057038C)",
+   "counties": [
+    "Weber"
+   ],
+   "opened": "January 06, 2026",
+   "concept": "New Bridge/Bridge Replacement",
+   "estimate": 967830.5,
+   "structure": true,
+   "paving": false,
+   "uuid": "7f143575-7192-4c41-b2f8-e738d89f182c",
+   "bidders": [
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 736905.5,
+     "pct": 76.14
+    },
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 752778.45,
+     "pct": 77.78
+    },
+    {
+     "name": "TRAPP CONSTRUCTION LLC",
+     "bid": 854957.56,
+     "pct": 88.34
+    },
+    {
+     "name": "PRIDE CONSTRUCTORS HEAVY DUTY LLC",
+     "bid": 871826.0,
+     "pct": 90.08
+    },
+    {
+     "name": "COLDWATER GROUP, INC.",
+     "bid": 930866.1,
+     "pct": 96.18
+    },
+    {
+     "name": "SUNCORE CONSTRUCTION AND MATERIALS INC.",
+     "bid": 997765.44,
+     "pct": 103.09
+    },
+    {
+     "name": "PRONGHORN CONSTRUCTION INC",
+     "bid": 1194293.2,
+     "pct": 123.4
+    },
+    {
+     "name": "BECK CONSTRUCTION & EXCAVATION INC",
+     "bid": 1554963.5,
+     "pct": 160.66
+    }
+   ]
+  },
+  {
+   "pin": 20881,
+   "number": "F-I84-4(11)40",
+   "name": "I-84; SR-102 to I-15 and I-15; SR-240 to I-84",
+   "counties": [
+    "Box Elder"
+   ],
+   "opened": "December 16, 2025",
+   "concept": "Preservation High Volume",
+   "estimate": 8240212.33,
+   "structure": true,
+   "paving": false,
+   "uuid": "117e06bc-44cc-4c8b-8705-d6833d5aabba",
+   "bidders": [
+    {
+     "name": "GENEVA ROCK PRODUCTS, INC.",
+     "bid": 5752570.0,
+     "pct": 69.81
+    },
+    {
+     "name": "STAKER & PARSON COS DBA JACK B. PARSON C",
+     "bid": 6985185.0,
+     "pct": 84.77
+    }
+   ]
+  },
+  {
+   "pin": 19176,
+   "number": "S-I215(207)2",
+   "name": "Bridge Preservation on I-215 near Millcreek",
+   "counties": [
+    "Salt Lake"
+   ],
+   "opened": "December 11, 2025",
+   "concept": "Preservation - Structure",
+   "estimate": 3170813.75,
+   "structure": true,
+   "paving": true,
+   "uuid": "1b822799-72c1-42ae-b118-ee228f10604e",
+   "bidders": [
+    {
+     "name": "COLDWATER GROUP, INC.",
+     "bid": 1957368.95,
+     "pct": 61.73
+    },
+    {
+     "name": "DRY CREEK STRUCTURES LLC",
+     "bid": 2249721.1,
+     "pct": 70.95
+    },
+    {
+     "name": "STAPP CONSTRUCTION, INC",
+     "bid": 2704115.0,
+     "pct": 85.28
+    },
+    {
+     "name": "GRANITE CONSTRUCTION COMPANY",
+     "bid": 2818251.44,
+     "pct": 88.88
+    },
+    {
+     "name": "ACME CONSTRUCTION INC",
+     "bid": 2850555.04,
+     "pct": 89.9
+    }
+   ]
+  }
+ ],
+ "daq_sites": [
+  {
+   "DAQ_ID": 16016,
+   "SITE_COUNTY": "Box Elder",
+   "NAME": "Geneva Rock Products, Inc.- Corinne Aggregate Pit",
+   "OWN_OPERATOR_NAME": "Geneva Rock Products, Inc.",
+   "SITE_CITY": "Corinne",
+   "SITE_ADDRESS_1": "7.5 Miles West of Corinne off Highway 83",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 10021,
+   "SITE_COUNTY": "Box Elder",
+   "NAME": "Geneva Rock Products- Perry Sand & Gravel Pit",
+   "OWN_OPERATOR_NAME": "Geneva Rock Products, Inc.",
+   "SITE_CITY": "Perry",
+   "SITE_ADDRESS_1": "600 West 3000 South",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 12905,
+   "SITE_COUNTY": "Box Elder",
+   "NAME": "Granite Construction Company - Wells Aggregate Facility",
+   "OWN_OPERATOR_NAME": "Granite Construction Company",
+   "SITE_CITY": "Willard",
+   "SITE_ADDRESS_1": "750 North State Route 89",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 14355,
+   "SITE_COUNTY": "Box Elder",
+   "NAME": "Granite Construction Company- Promontory Aggregate Facility",
+   "OWN_OPERATOR_NAME": "Granite Construction Company",
+   "SITE_CITY": "Box Elder County",
+   "SITE_ADDRESS_1": "Approx. 4800 North 10000 West",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 13273,
+   "SITE_COUNTY": "Box Elder",
+   "NAME": "Kilgore Companies, LLC - Brigham Pit",
+   "OWN_OPERATOR_NAME": "Kilgore Companies, LLC",
+   "SITE_CITY": "Brigham City",
+   "SITE_ADDRESS_1": "1200 East 700 South",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 10019,
+   "SITE_COUNTY": "Box Elder",
+   "NAME": "Kilgore Companies, LLC - Tremonton RMC Plant",
+   "OWN_OPERATOR_NAME": "Kilgore Companies, LLC",
+   "SITE_CITY": "Tremonton",
+   "SITE_ADDRESS_1": "6780 W 10000 N",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 15525,
+   "SITE_COUNTY": "Box Elder",
+   "NAME": "Rupp's Trucking and Excavation Inc.- Collinston Aggregate Pit",
+   "OWN_OPERATOR_NAME": "Rupp's Trucking and Excavation Inc.",
+   "SITE_CITY": "Box Elder County",
+   "SITE_ADDRESS_1": "13230 North 3100 West",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 10011,
+   "SITE_COUNTY": "Box Elder",
+   "NAME": "Staker & Parson Companies- Brigham City North Aggregate Processing Plant",
+   "OWN_OPERATOR_NAME": "Staker Parson Companies - North",
+   "SITE_CITY": "Brigham City",
+   "SITE_ADDRESS_1": "33 South 900 East",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 10010,
+   "SITE_COUNTY": "Box Elder",
+   "NAME": "Staker & Parson Companies- Brigham City South Pit",
+   "OWN_OPERATOR_NAME": "Staker Parson Companies - North",
+   "SITE_CITY": "Brigham City",
+   "SITE_ADDRESS_1": "620 East 500 South",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 12242,
+   "SITE_COUNTY": "Box Elder",
+   "NAME": "Staker & Parson Companies- Rocky Point Pit",
+   "OWN_OPERATOR_NAME": "Staker Parson Companies - North",
+   "SITE_CITY": "Willard",
+   "SITE_ADDRESS_1": "9205 US-89",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 10042,
+   "SITE_COUNTY": "Box Elder",
+   "NAME": "Staker Parson Materials and Construction - McGuire Pit",
+   "OWN_OPERATOR_NAME": "Staker Parson Companies - North",
+   "SITE_CITY": "Willard",
+   "SITE_ADDRESS_1": "8211 South U.S. Highway 89",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 12437,
+   "SITE_COUNTY": "Box Elder",
+   "NAME": "Third Rock Sand & Gravel- Sand & Gravel Operation",
+   "OWN_OPERATOR_NAME": "Third Rock Sand & Gravel",
+   "SITE_CITY": "Honeyville",
+   "SITE_ADDRESS_1": "5690 N Highway 38",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 13283,
+   "SITE_COUNTY": "Box Elder",
+   "NAME": "Whitaker Construction Company, Inc. - Plymouth Aggregate Plant",
+   "OWN_OPERATOR_NAME": "Whitaker Construction Company, Inc.",
+   "SITE_CITY": "Plymouth",
+   "SITE_ADDRESS_1": "20965 Old Highway 13",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 14366,
+   "SITE_COUNTY": "Davis",
+   "NAME": "Amcor Masonry Products- Concrete Masonry Products Manufacturing Plant",
+   "OWN_OPERATOR_NAME": "Amcor Masonry Products",
+   "SITE_CITY": "North Salt Lake",
+   "SITE_ADDRESS_1": "333 South Redwood Road",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 10185,
+   "SITE_COUNTY": "Davis",
+   "NAME": "Geneva Rock Products- Layton Concrete Batch Plant",
+   "OWN_OPERATOR_NAME": "Geneva Rock Products, Inc.",
+   "SITE_CITY": "Layton",
+   "SITE_ADDRESS_1": "750 East 3000 North",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 10184,
+   "SITE_COUNTY": "Davis",
+   "NAME": "Geneva Rock Products- South Weber Pit",
+   "OWN_OPERATOR_NAME": "Geneva Rock Products, Inc.",
+   "SITE_CITY": "South Weber",
+   "SITE_ADDRESS_1": "2635 E South Weber Dr",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 10928,
+   "SITE_COUNTY": "Davis",
+   "NAME": "Staker & Parson Companies- South Weber Pit Operations",
+   "OWN_OPERATOR_NAME": "Staker Parson Companies - North",
+   "SITE_CITY": "South Weber",
+   "SITE_ADDRESS_1": "2585 East South Weber Drive",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 11768,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Geneva Rock Products - Bacchus Pit",
+   "OWN_OPERATOR_NAME": "Geneva Rock Products, Inc.",
+   "SITE_CITY": "West Valley City",
+   "SITE_ADDRESS_1": "6852 West 6200 South",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 10379,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Geneva Rock Products, Inc. - Valley Pit",
+   "OWN_OPERATOR_NAME": "Geneva Rock Products, Inc.",
+   "SITE_CITY": "Bluffdale",
+   "SITE_ADDRESS_1": "Point of the Mountain",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 12776,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Geneva Rock Products- Mount Jordan Operations",
+   "OWN_OPERATOR_NAME": "Geneva Rock Products, Inc.",
+   "SITE_CITY": "Bluffdale",
+   "SITE_ADDRESS_1": "15200 S. Pony Express Road",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 10386,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Geneva Rock Products- Murray Concrete Batch Plant",
+   "OWN_OPERATOR_NAME": "Geneva Rock Products, Inc.",
+   "SITE_CITY": "Murray",
+   "SITE_ADDRESS_1": "350 W 3900 S",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 10565,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Geneva Rock Products- Point of the Mountain (Hansen-Lehi) Facility",
+   "OWN_OPERATOR_NAME": "Geneva Rock Products, Inc.",
+   "SITE_CITY": "Draper",
+   "SITE_ADDRESS_1": "15547 South Minuteman Drive",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 10387,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Geneva Rock Products- Salt Lake Concrete Batch Plant",
+   "OWN_OPERATOR_NAME": "Geneva Rock Products, Inc.",
+   "SITE_CITY": "Salt Lake City",
+   "SITE_ADDRESS_1": "748 W 300 S",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 16120,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Granite Construction Company- I-80 South Quarry",
+   "OWN_OPERATOR_NAME": "Granite Construction Company",
+   "SITE_CITY": "Salt Lake County",
+   "SITE_ADDRESS_1": "Off Exit 132, Ranch Exit of Interstate I-80",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 11981,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Kilgore Companies, LLC - Bluffdale Pit",
+   "OWN_OPERATOR_NAME": "Kilgore Companies, LLC",
+   "SITE_CITY": "Bluffdale",
+   "SITE_ADDRESS_1": "14700 South 1075 West",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 13133,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Kilgore Companies, LLC - North Salt Lake RMC Plant",
+   "OWN_OPERATOR_NAME": "Kilgore Companies, LLC",
+   "SITE_CITY": "Salt Lake City",
+   "SITE_ADDRESS_1": "1110 W 2300 N",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 12058,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Kilgore Companies, LLC - Parleys Quarry",
+   "OWN_OPERATOR_NAME": "Kilgore Companies, LLC",
+   "SITE_CITY": "Salt Lake City",
+   "SITE_ADDRESS_1": "1.25 miles up Parley's Canyon",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 12433,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Kilgore Companies, LLC - West Jordan RMC Plant",
+   "OWN_OPERATOR_NAME": "Kilgore Companies, LLC",
+   "SITE_CITY": "West Jordan",
+   "SITE_ADDRESS_1": "5800 West 9580 South",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 10569,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Kilgore Companies, LLC - West Valley Pit",
+   "OWN_OPERATOR_NAME": "Kilgore Companies, LLC",
+   "SITE_CITY": "Kearns",
+   "SITE_ADDRESS_1": "6200 West 5400 South",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 10439,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Lakeview Rock Products- Aggregate and Hot Mix  Asphalt  Plant",
+   "OWN_OPERATOR_NAME": "Lakeview Rock Products",
+   "SITE_CITY": "Salt Lake County",
+   "SITE_ADDRESS_1": "2490 North Beck Street Frontage",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 11557,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Harper Contracting, Inc.- Pit #5",
+   "OWN_OPERATOR_NAME": "Rulon Harper Contracting, Inc.",
+   "SITE_CITY": "Kearns",
+   "SITE_ADDRESS_1": "7400 South 6400 West",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 11797,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Rulon Harper Construction, Inc.- Pit No. 6",
+   "OWN_OPERATOR_NAME": "Rulon Harper Contracting, Inc.",
+   "SITE_CITY": "Kearns",
+   "SITE_ADDRESS_1": "8201 West 5400 South",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 14245,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Staker & Parson Companies - Beef Hollow Pit",
+   "OWN_OPERATOR_NAME": "Staker & Parson Companies - South",
+   "SITE_CITY": "Bluffdale",
+   "SITE_ADDRESS_1": "16101 Porter Rockwell Blvd",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 12108,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Staker & Parson Companies - Reynolds Pit #1",
+   "OWN_OPERATOR_NAME": "Staker & Parson Companies - South",
+   "SITE_CITY": "West Jordan",
+   "SITE_ADDRESS_1": "8300 S Baccus Hwy",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 13099,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Staker & Parson Companies- Beck Street Aggregate, Asphalt, & Concrete Production",
+   "OWN_OPERATOR_NAME": "Staker & Parson Companies - South",
+   "SITE_CITY": "Salt Lake City",
+   "SITE_ADDRESS_1": "1730 Beck Street",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 12075,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Staker & Parson Companies- Cement Transfer Facility",
+   "OWN_OPERATOR_NAME": "Staker & Parson Companies - South",
+   "SITE_CITY": "West Jordan",
+   "SITE_ADDRESS_1": "5695 West Axel Park Road",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 12981,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Staker Parsons Companies - Reynolds Pit #2",
+   "OWN_OPERATOR_NAME": "Staker & Parson Companies - South",
+   "SITE_CITY": "West Valley City",
+   "SITE_ADDRESS_1": "5400 S 6850 W",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 15927,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "TM Crushing, LLC- Glenwood Gravel Pit",
+   "OWN_OPERATOR_NAME": "TM Crushing, LLC",
+   "SITE_CITY": "West Jordan",
+   "SITE_ADDRESS_1": "7148 South Bacchus Highway",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 10375,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "The Quikrete Companies- Quikrete - Utah, Dry-Mix Concrete Bagging Plant",
+   "OWN_OPERATOR_NAME": "The Quikrete Companies",
+   "SITE_CITY": "Salt Lake City",
+   "SITE_ADDRESS_1": "490 West 3300 South",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 15463,
+   "SITE_COUNTY": "Salt Lake",
+   "NAME": "Utah Sand and Gravel LLC- Beck Street Aggregate Pit",
+   "OWN_OPERATOR_NAME": "Utah Sand and Gravel LLC",
+   "SITE_CITY": "Salt Lake City",
+   "SITE_ADDRESS_1": "1264 North Beck Street",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 12670,
+   "SITE_COUNTY": "Weber",
+   "NAME": "Oldcastle Infrastructure, Inc - Concrete Pre-Cast Products & Pipe Manufacturing",
+   "OWN_OPERATOR_NAME": "Oldcastle Infrastructure, Inc.",
+   "SITE_CITY": "Ogden",
+   "SITE_ADDRESS_1": "801 West 12th Street",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 10944,
+   "SITE_COUNTY": "Weber",
+   "NAME": "Oldcastle Infrastructure, Inc. - Ogden Concrete Batch Plant",
+   "OWN_OPERATOR_NAME": "Oldcastle Infrastructure, Inc.",
+   "SITE_CITY": "Ogden",
+   "SITE_ADDRESS_1": "1625 Wall Avenue",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  },
+  {
+   "DAQ_ID": 11840,
+   "SITE_COUNTY": "Weber",
+   "NAME": "Staker & Parson Companies - Pleasant View Sand and Gravel Pit",
+   "OWN_OPERATOR_NAME": "Staker Parson Companies - North",
+   "SITE_CITY": "Pleasant View",
+   "SITE_ADDRESS_1": "1476 West 4300 North",
+   "PERMIT_ISSUED": "Approval Orders/NSR"
+  }
+ ],
+ "dogm_permits": [
+  {
+   "Permit": "M0030082",
+   "Status": "APP",
+   "Mine_Name": "CORINNE QUARRY",
+   "Mineral_Type": "ROCK",
+   "Company": "GENEVA ROCK PRODUCTS, INC",
+   "Mine_Status": "ACT",
+   "County": "BOX ELDER",
+   "app_acr": 144,
+   "approved": 1253512800000
+  },
+  {
+   "Permit": "M0030087",
+   "Status": "APP",
+   "Mine_Name": "PROMONTORY AGGREGATE FACILITY",
+   "Mineral_Type": "LIMESTONE, GRAVEL",
+   "Company": "GRANITE CONSTRUCTION CO",
+   "Mine_Status": "ACT",
+   "County": "BOX ELDER",
+   "app_acr": 42,
+   "approved": -2209136400000
+  },
+  {
+   "Permit": "S0030084",
+   "Status": "APP",
+   "Mine_Name": "BOTTLENECK PIT",
+   "Mineral_Type": "ROCK AND GRAVEL",
+   "Company": "NORTHSHORE ROCK PRODUCTS LLC",
+   "Mine_Status": "INA",
+   "County": "BOX ELDER",
+   "app_acr": 10,
+   "approved": -2209136400000
+  },
+  {
+   "Permit": "S0030088",
+   "Status": "APP",
+   "Mine_Name": "SALT CREEK QUARRY",
+   "Mineral_Type": "AGGREGATES",
+   "Company": "WHITAKER CONSTRUCTION CO INC",
+   "Mine_Status": "ACT",
+   "County": "BOX ELDER",
+   "app_acr": 10,
+   "approved": -2209136400000
+  },
+  {
+   "Permit": "M0110003",
+   "Status": "APP",
+   "Mine_Name": "UDOT BECK STREET QUARRY - LRP",
+   "Mineral_Type": "ROCK AGGREGATE",
+   "Company": "LAKEVIEW ROCK PRODUCTS, INC.",
+   "Mine_Status": "ACT",
+   "County": "DAVIS",
+   "app_acr": 43,
+   "approved": 1177653600000
+  },
+  {
+   "Permit": "M0110002",
+   "Status": "APP",
+   "Mine_Name": "THOMAS PIT - LRP",
+   "Mineral_Type": "ROCK AGGREGATE",
+   "Company": "LAKEVIEW ROCK PRODUCTS, INC.",
+   "Mine_Status": "ACT",
+   "County": "DAVIS",
+   "app_acr": 49,
+   "approved": 1166079600000
+  },
+  {
+   "Permit": "M0350026",
+   "Status": "APP",
+   "Mine_Name": "POINT OF MOUNTAIN (SO HANSEN)",
+   "Mineral_Type": "ROCK",
+   "Company": "GENEVA ROCK PRODUCTS, INC",
+   "Mine_Status": "ACT",
+   "County": "SALT LAKE",
+   "app_acr": 288,
+   "approved": -2209136400000
+  },
+  {
+   "Permit": "M0350012",
+   "Status": "APP",
+   "Mine_Name": "PARLEY'S CANYON ROCK QUARRY",
+   "Mineral_Type": "MILL(ON) - LIMESTONE, (ROCK AGGREGATE)",
+   "Company": "HARPER CONTRACTING, INC.",
+   "Mine_Status": "ACT",
+   "County": "SALT LAKE",
+   "app_acr": 56,
+   "approved": 827823600000
+  },
+  {
+   "Permit": "M0350046",
+   "Status": "APP",
+   "Mine_Name": "BONNEVILLE BORROW AREA",
+   "Mineral_Type": "AGGREGATE",
+   "Company": "KENNECOTT UTAH COPPER",
+   "Mine_Status": "ACT",
+   "County": "SALT LAKE",
+   "app_acr": 118,
+   "approved": -2209136400000
+  },
+  {
+   "Permit": "M0350020",
+   "Status": "APP",
+   "Mine_Name": "BECK STREET QUARRY - LRP",
+   "Mineral_Type": "ROCK",
+   "Company": "LAKEVIEW ROCK PRODUCTS, INC.",
+   "Mine_Status": "ACT",
+   "County": "SALT LAKE",
+   "app_acr": 94,
+   "approved": -2209136400000
+  },
+  {
+   "Permit": "S0350044",
+   "Status": "APP",
+   "Mine_Name": "HERRIMAN PIT",
+   "Mineral_Type": "SAND & GRAVEL",
+   "Company": "ROCKWELL MATERIALS, LLC",
+   "Mine_Status": "REC",
+   "County": "SALT LAKE",
+   "app_acr": 10,
+   "approved": -2209136400000
+  },
+  {
+   "Permit": "M0350019",
+   "Status": "APP",
+   "Mine_Name": "BECK STREET - SPC",
+   "Mineral_Type": "SAND, GRAVEL, ROCK AGGREGATE",
+   "Company": "STAKER & PARSON COMPANIES",
+   "Mine_Status": "ACT",
+   "County": "SALT LAKE",
+   "app_acr": 345,
+   "approved": 1168412400000
+  },
+  {
+   "Permit": "M0350042",
+   "Status": "APP",
+   "Mine_Name": "BEEF HOLLOW",
+   "Mineral_Type": "ROCK",
+   "Company": "STAKER & PARSON COMPANIES",
+   "Mine_Status": "ACT",
+   "County": "SALT LAKE",
+   "app_acr": 372,
+   "approved": -2209136400000
+  },
+  {
+   "Permit": "S0350031",
+   "Status": "APP",
+   "Mine_Name": "FALCON RIDGE QUARRY",
+   "Mineral_Type": "LIMESTONE",
+   "Company": "STAKER & PARSON COMPANIES",
+   "Mine_Status": "ACT",
+   "County": "SALT LAKE",
+   "app_acr": 5,
+   "approved": 1163574000000
+  },
+  {
+   "Permit": "S0350037",
+   "Status": "APP",
+   "Mine_Name": "CAMP WILLIAMS MINE",
+   "Mineral_Type": "ROCK & SAND",
+   "Company": "TM CRUSHING",
+   "Mine_Status": "INS",
+   "County": "SALT LAKE",
+   "app_acr": 5,
+   "approved": 1200985200000
+  },
+  {
+   "Permit": "S0350045",
+   "Status": "APP",
+   "Mine_Name": "NORTH SALT LAKE",
+   "Mineral_Type": "LIMESTONE",
+   "Company": "UTAH SAND AND GRAVEL",
+   "Mine_Status": "ACT",
+   "County": "SALT LAKE",
+   "app_acr": 5,
+   "approved": -2209136400000
+  },
+  {
+   "Permit": "M0570006",
+   "Status": "APP",
+   "Mine_Name": "TOWERS SAND & GRAVEL - LMO",
+   "Mineral_Type": "ROCK & SAND",
+   "Company": "C E BUTTERS REALTY & CONST.",
+   "Mine_Status": "ACT",
+   "County": "WEBER",
+   "app_acr": 90,
+   "approved": -2209136400000
+  },
+  {
+   "Permit": "S0570008",
+   "Status": "APP",
+   "Mine_Name": "WEST WEBER GRAVEL PIT",
+   "Mineral_Type": "ROCK FOR PITRUN, ROADBASE",
+   "Company": "GENEVA ROCK PRODUCTS, INC",
+   "Mine_Status": "ACT",
+   "County": "WEBER",
+   "app_acr": 10,
+   "approved": -2209136400000
+  }
+ ]
+}
