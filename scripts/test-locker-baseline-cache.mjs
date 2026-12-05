@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  cachedBaselineCounts, bumpBaselineCounts, lockerBaselineCounts, lockerKey,
+  cachedBaselineCounts, bumpBaselineCounts, lockerBaselineCounts, lockerKey, readBaselineCache,
   BASELINE_CACHE_KEY, BASELINE_CACHE_TTL_MS, BASELINE_REFRESH_CLAIM_MS,
 } from "../netlify/lib/evidence-locker-core.mjs";
 
@@ -113,6 +113,21 @@ await t("the scheduled entry point turns the cache on; direct run() calls do not
   assert.match(sched.slice(0, 3000), /baselineCache: true/);
   assert.match(src, /else if \(deps\.baselineCache\) \{\s*\/\/[^\n]*\n[^\n]*\n\s*const b = await cachedBaselineCounts\(deps\.lockerStore, deps\.rotationStore/);
   assert.match(src, /deps\.baselineCache \? bumpBaselineCounts\(counts, lockerWrites\)/, "no second whole-Locker read at the end of a cached run");
+});
+
+await t("readBaselineCache returns the doc and never writes or lists the Locker", async () => {
+  const ls = lockerStore(); const cs = cacheStore();
+  put(ls, "a", "t1", "strong");
+  await cachedBaselineCounts(ls, cs, { log: quiet, now: at("2026-11-21T10:00:00Z") });
+  const writesBefore = cs.writes.length;
+  const readsBefore = ls.reads;
+  const r = await readBaselineCache(cs);
+  assert.equal(r.source, "cache");
+  assert.deepEqual(r.counts["a|t1"], { strong: 1, weak: 0 });
+  assert.equal(r.computed_at, "2026-11-21T10:00:00.000Z");
+  assert.equal(cs.writes.length, writesBefore, "must not write");
+  assert.equal(ls.reads, readsBefore, "must not read the Locker");
+  assert.equal(await readBaselineCache({ get: async () => null }), null);
 });
 
 console.log(failed ? `✗ locker baseline cache: ${failed} failed, ${passed} passed` : `✓ locker baseline cache: ${passed} passed, 0 failed`);

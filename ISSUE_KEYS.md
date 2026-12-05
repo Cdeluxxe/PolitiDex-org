@@ -28,6 +28,10 @@ How far to trust a row:
 - It is a **suggestion for a person**. It is log-only: it is never a stance, never a
   score, and it is never written to the Evidence Locker or any live store.
 - The key name is just the topic's last few words. Rename it to something plain.
+- Person names, procedural vote words, leftover verbs, and fragments are not
+  listed. A sentence that already fits an existing key (for example elections,
+  education, or aviation) is mapped there or dropped instead of proposing a new
+  key. Already-logged junk rows are hidden in this view by the same filter.
 - The family says where it came from. "From the closest key" is a fair guess.
   "From the page topic" is weak: the page was filed under a topic and the new
   subject may belong somewhere else. Check it.

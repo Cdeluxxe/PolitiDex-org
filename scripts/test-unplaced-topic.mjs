@@ -117,6 +117,49 @@ await t('what it leaves alone: placed topics, one weak sentence, questions, thir
   assert.deepEqual(flagged('I support the Clean Air Act. We support the Safe Roads Bill.'), []);
 });
 
+
+await t('junk quote leftovers are rejected, and real policy topics still pass', () => {
+  const junk = [
+    { suggested_key: 'donald_trump', sample: 'I have voted for Donald Trump all three times' },
+    { suggested_key: 'discharging', sample: 'I voted against discharging S.' },
+    { suggested_key: 'better_uphold', sample: "That's why I introduced a bill to better uphold free and fair elections" },
+    { suggested_key: 'clean_version', sample: 'Today, with my colleague Curt Clawson from the state of Florida and others, we have introduced the clean version, with no riders, of the Senate plan' },
+    { suggested_key: 'piece_aviation_impacted', sample: 'I have also introduced several pieces of legislation to support aviation impacted communities' },
+    { suggested_key: 'sharice_david_ho_chunk', sample: 'This bill, which I introduced with Representative Sharice Davids of the Ho-Chunk Nation, will establish a commission' },
+    { suggested_key: 'strengthen_education_system', sample: 'I have introduced several pieces of legislation to strengthen our education system:' },
+  ];
+  for (const row of junk) {
+    assert.equal(U.isPlausibleNewKey(row), false, `should reject ${row.suggested_key}`);
+    assert.equal(U.shouldProposeNewKey(row), false, `should not propose ${row.suggested_key}`);
+  }
+  assert.equal(U.isPlausibleNewKey({ suggested_key: 'right_to_repair', sample: 'I support the right to repair so people can fix their own devices' }), true);
+  assert.equal(U.isPlausibleNewKey({ suggested_key: 'ai_jobs', sample: 'I support rules so AI and jobs stay in balance for workers' }), true);
+  assert.equal(U.isPlausibleNewKey({ suggested_key: 'daylight_saving', sample: 'I strongly oppose daylight saving time.' }), true);
+  assert.equal(U.isPlausibleNewKey({ suggested_key: 'monarch_butterfly', sample: 'I introduced legislation to protect the monarch butterfly.' }), true);
+  assert.equal(U.fitsExistingKey('better uphold free and fair elections'), 'election_integrity');
+  assert.equal(U.fitsExistingKey('strengthen our education system'), 'public_schools');
+  assert.equal(U.fitsExistingKey('support aviation impacted communities'), 'infrastructure');
+});
+
+await t('detectUnplaced does not log the junk quote leftovers as new keys', () => {
+  const pages = [
+    'I have voted for Donald Trump all three times in 2016, 2020, and 2024.',
+    'I voted against discharging S. 1234 on the floor last week.',
+    "That's why I introduced a bill to better uphold free and fair elections because every American should be able to vote.",
+    'Today we have introduced the clean version, with no riders, of the Senate plan for the border.',
+    'I have also introduced several pieces of legislation to support aviation impacted communities near the airport.',
+    'This bill, which I introduced with Representative Sharice Davids of the Ho-Chunk Nation, will establish a commission to formally investigate.',
+    'I have introduced several pieces of legislation to strengthen our education system in every district.',
+  ];
+  for (const body of pages) {
+    const f = flagged(body);
+    const keys = f.map((x) => x.suggested_key);
+    assert.ok(!keys.some((k) => /trump|discharging|uphold|clean_version|piece_aviation|sharice|strengthen_education/.test(k)), `flagged junk on: ${body}\n${JSON.stringify(keys)}`);
+  }
+  assert.equal(flagged('I introduced legislation to protect the monarch butterfly.')[0]?.suggested_key, 'monarch_butterfly');
+  assert.equal(flagged(FIRST_PERSON[1])[0]?.suggested_key, 'daylight_saving');
+});
+
 await t('at most 2 suggestions per page, most repeated first', () => {
   const body = 'I oppose daylight saving time. I oppose daylight saving time clocks. I support ranked-choice voting. We support ranked-choice voting reform. I back bat conservation. We oppose penny production. We oppose penny production costs. I oppose penny production.';
   const f = flagged(body);

@@ -91,7 +91,7 @@ export const ENGINES = [
   { key: "raw-ingest", label: "Raw ingest (evidence crawler)", schedule: "*/5 * * * *", what: "Pulls politicians' pages every 5 minutes, scores them and writes evidence to the Locker." },
   { key: "stances", label: "Stance scoring & publishing", schedule: null, what: "Turns Locker evidence into the stances shown on profiles." },
   { key: "locker", label: "Evidence Locker", schedule: "* * * * *", what: "Holds every piece of evidence; re-checked every minute." },
-  { key: "campaign", label: "Campaign pages lane", schedule: "*/5 * * * *", what: "Reads newly found campaign websites inside raw-ingest runs." },
+  { key: "campaign", label: "Official & campaign pages lane", schedule: "*/5 * * * *", what: "Reads official government pages and campaign sites already found in Discovery Blobs, inside each raw-ingest run." },
   { key: "discovery", label: "Campaign-site discovery", schedule: "0 */6 * * *", what: "Searches the web for politicians' campaign websites every 6 hours." },
   { key: "video", label: "Video & YouTube", schedule: "*/5 * * * *", what: "Finds floor-speech and channel videos and queues them for transcripts." },
   { key: "exec-fr", label: "Executive orders", schedule: "41 14 * * *", what: "Pulls new executive orders from the Federal Register once a day." },

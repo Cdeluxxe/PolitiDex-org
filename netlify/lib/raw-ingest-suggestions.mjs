@@ -48,6 +48,7 @@
 
 import { RELATED_ISSUE_KEYS } from "./related-issue-keys.mjs";
 import { foldCampaignPagesRuns } from "./campaign-pages-health.mjs";
+import { isPlausibleNewKey, fitsExistingKey } from "./unplaced-topic.mjs";
 
 export const SUGGESTIONS_STORE_NAME = "raw-ingest-suggestions";
 export const SUGGESTIONS_KEY = "suggestions.json";
@@ -314,3 +315,25 @@ export function recentEntries(doc, { limit = MAX_ENTRIES, type } = {}) {
   const list = type && SUGGESTION_TYPES.includes(type) ? d.entries.filter((e) => e.type === type) : d.entries;
   return list.slice().reverse().slice(0, Math.max(0, limit));
 }
+
+const SCORER_GAP_NOTE = "used by the scorer but not in the related-issues map";
+
+/** True when a stored "New keys" row is junk (person name, procedural leftover,
+ *  verb/filler-led fragment, or a sentence an existing key already covers).
+ *  Scorer-gap rows (a real key missing from the related-issues map) stay visible.
+ *  Display only: does not rewrite the log. */
+export function isJunkKeyEntry(entry, opts = {}) {
+  if (!entry || entry.type !== "key") return false;
+  const d = entry.details || {};
+  if (d.note === SCORER_GAP_NOTE) return false;
+  if (!isPlausibleNewKey({ suggested_key: d.key, key: d.key, sample: d.sample }, opts)) return true;
+  if (d.sample && fitsExistingKey(d.sample, opts.vocab)) return true;
+  return false;
+}
+
+/** recentEntries with junk New-key rows removed. Used by the admin API. */
+export function visibleEntries(doc, { limit = MAX_ENTRIES, type, surnames, peopleIds, vocab } = {}) {
+  const list = recentEntries(doc, { limit: MAX_ENTRIES, type });
+  return list.filter((e) => !isJunkKeyEntry(e, { surnames, peopleIds, vocab })).slice(0, Math.max(0, limit));
+}
+

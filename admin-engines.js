@@ -105,12 +105,12 @@
     else if (lkStale) add('locker', 'Evidence Locker', { tone: 'yellow', status: lkStale + '.', todo: /dropped/.test(lkStale) ? 'A drop is unusual. Tell PolitiDex Dev.' : 'Counts refresh with raw-ingest. If raw-ingest is green, this clears on its own.', last: lk.counted_at, numbers: lkNums, spark: lkSpark });
     else add('locker', 'Evidence Locker', { tone: 'green', status: 'Growing — ' + n(lk.total) + ' items for ' + n(lk.politicians) + ' politicians.', last: lk.counted_at, numbers: lkNums, spark: lkSpark });
 
-    // Campaign pages lane
+    // Official & campaign pages lane
     var cph = s && s.quality ? s.quality.campaign_pages_health : null, cpr = s && Array.isArray(s.campaign_pages_runs) ? s.campaign_pages_runs : [];
     var cpNums = cp ? [{ label: 'Pages read in 24 h', value: n(cp.pages_pulled_24h) }, { label: 'Locker items in 24 h', value: n(cp.locker_written_24h) }] : [];
     var cpSpark = { label: 'Pages read per run', values: cpr.slice().reverse().map(function (x) { return x.pages_pulled; }) };
-    if (cph && TONE[cph.tone]) add('campaign', 'Campaign pages', { tone: cph.tone, status: cph.tone === 'green' ? 'Running fine — ' + cph.label + '.' : (cph.reasons && cph.reasons[0]) || cph.label, todo: cph.tone === 'green' ? '' : 'This lane runs inside raw-ingest; fix raw-ingest first if it is not green.', last: cp && cp.last_run_at, numbers: cpNums, spark: cpSpark });
-    else add('campaign', 'Campaign pages', { tone: s ? 'yellow' : 'yellow', status: s ? 'No lane run recorded yet.' : 'Status unavailable.', todo: 'It runs inside raw-ingest; check that card.', numbers: cpNums });
+    if (cph && TONE[cph.tone]) add('campaign', 'Official & campaign pages', { tone: cph.tone, status: cph.tone === 'green' ? 'Running fine — ' + cph.label + '.' : (cph.reasons && cph.reasons[0]) || cph.label, todo: cph.tone === 'green' ? '' : 'This lane runs inside raw-ingest; fix raw-ingest first if it is not green.', last: cp && cp.last_run_at, numbers: cpNums, spark: cpSpark });
+    else add('campaign', 'Official & campaign pages', { tone: s ? 'yellow' : 'yellow', status: s ? 'No lane run recorded yet.' : 'Status unavailable.', todo: 'It runs inside raw-ingest; check that card.', numbers: cpNums });
 
     // Campaign-site discovery (Tavily)
     var bd = s && s.budgets ? s.budgets.discovery : null;

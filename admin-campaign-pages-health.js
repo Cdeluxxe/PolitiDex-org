@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   admin-campaign-pages-health.js — "Campaign pages lane · raw-ingest" card in
+   admin-campaign-pages-health.js — "Official & campaign pages lane · raw-ingest" card in
    the Engine Health block on /admin. Mounted only with the admin template
    (curator only). Reads /api/admin/campaign-pages-health with the curator's
    Firebase ID token. Display only: it never triggers a run, a discovery pass, a

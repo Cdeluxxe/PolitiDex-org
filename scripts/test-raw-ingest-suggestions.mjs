@@ -660,5 +660,33 @@ await t('admin: markup in a suggested key, sample, people, family or url is esca
   assert.ok(!li.includes('href="javascript:'), 'javascript: is not linked');
 });
 
+await t('junk New-key rows (person names, procedural leftovers, verb-led fragments) are hidden in the admin log, and real topics stay', () => {
+  const mk = (key, sample) => ({ ts: '2026-12-04T23:31:00Z', type: 'key', details: { key, note: sug.UNPLACED_NOTE, sample, count: 1, people: ['p'], people_count: 1, urls: ['https://x.gov/1'] } });
+  const junk = [
+    mk('donald_trump', 'I have voted for Donald Trump all three times'),
+    mk('discharging', 'I voted against discharging S.'),
+    mk('better_uphold', 'I introduced a bill to better uphold free and fair elections'),
+    mk('clean_version', 'we have introduced the clean version, with no riders, of the Senate plan'),
+    mk('piece_aviation_impacted', 'I have also introduced several pieces of legislation to support aviation impacted communities'),
+    mk('sharice_david_ho_chunk', 'This bill, which I introduced with Representative Sharice Davids of the Ho-Chunk Nation, will establish a commission'),
+    mk('strengthen_education_system', 'I have introduced several pieces of legislation to strengthen our education system'),
+  ];
+  const real = [
+    mk('daylight_saving', 'I strongly oppose daylight saving time.'),
+    mk('monarch_butterfly', 'I introduced legislation to protect the monarch butterfly.'),
+    mk('right_to_repair', 'I support the right to repair so people can fix their own devices'),
+    mk('ai_jobs', 'I support rules so AI and jobs stay in balance for workers'),
+  ];
+  const scorerGap = { ts: '2026-12-04T23:31:00Z', type: 'key', details: { key: 'some_real_key', note: 'used by the scorer but not in the related-issues map' } };
+  const url = { ts: '2026-12-04T23:31:00Z', type: 'url', details: { url: 'https://x.gov/n' } };
+  const doc = { entries: [...junk, ...real, scorerGap, url], seen: {}, fails: {}, updated_at: '2026-12-04T23:31:00Z' };
+  for (const e of junk) assert.equal(sug.isJunkKeyEntry(e), true, e.details.key);
+  for (const e of real) assert.equal(sug.isJunkKeyEntry(e), false, e.details.key);
+  assert.equal(sug.isJunkKeyEntry(scorerGap), false);
+  const vis = sug.visibleEntries(doc, { type: 'key' });
+  assert.deepEqual(vis.map((e) => e.details.key).sort(), ['ai_jobs', 'daylight_saving', 'monarch_butterfly', 'right_to_repair', 'some_real_key']);
+  assert.equal(sug.visibleEntries(doc).some((e) => e.type === 'url'), true, 'url rows are not filtered');
+});
+
 if (failures) { console.error(`${failures} failing`); process.exit(1); }
 console.log(`✓ raw-ingest suggestions: ${passed} checks pass`);

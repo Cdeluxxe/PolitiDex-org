@@ -8,10 +8,13 @@
 //   · topics with strong items for fewer than GAP_MIN_POLITICIANS politicians;
 //   · politicians with frontier pages waiting but no strong item on any topic.
 // Inputs are the Locker baseline counts ("pid|topic" → { strong, weak }, from
-// lockerBaselineCounts: hidden items excluded, older stated reads regraded as
-// for the baseline), the roster and the fresh-page frontier. Nothing here
-// scores, promotes or writes; the cron logs one line from it and the admin
-// endpoint (/api/admin/raw-ingest-coverage) returns the full lists.
+// the raw-ingest baseline cache the cron already keeps, or a test fixture;
+// hidden items excluded, older stated reads regraded as for the baseline),
+// the roster and the fresh-page frontier. Nothing here scores, promotes or
+// writes; the cron logs one line from it and the admin endpoint
+// (/api/admin/raw-ingest-coverage) returns the full lists from that cache.
+// The endpoint must not scan the Locker itself: that read takes ~40 s and
+// times out (HTTP 504) once the store is large.
 
 import { SCORED_TOPICS, NO_POLE_TOPICS, hasRulesFor } from "./stance-score-core.mjs";
 

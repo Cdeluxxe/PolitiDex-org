@@ -118,10 +118,10 @@
     var add = function (key, label, tone, reason) { engines.push({ key: key, label: label, tone: tone, reason: reason || '' }); };
     var age = function (iso) { var t = new Date(iso || '').getTime(); return isNaN(t) ? Infinity : nowMs - t; };
 
-    // Campaign-pages lane
+    // Official & campaign pages lane
     var cp = d.summary && d.summary.quality ? d.summary.quality.campaign_pages_health : null;
-    if (cp && TONE[cp.tone]) add('campaign', 'Campaign pages', cp.tone, cp.tone === 'green' ? cp.label : (cp.reasons && cp.reasons[0]) || cp.label);
-    else add('campaign', 'Campaign pages', d.summary ? 'red' : 'yellow', d.summary ? 'no lane run recorded' : 'status unavailable');
+    if (cp && TONE[cp.tone]) add('campaign', 'Official & campaign pages', cp.tone, cp.tone === 'green' ? cp.label : (cp.reasons && cp.reasons[0]) || cp.label);
+    else add('campaign', 'Official & campaign pages', d.summary ? 'red' : 'yellow', d.summary ? 'no lane run recorded' : 'status unavailable');
 
     // Voting-record ingest
     var h = d.vrHealth && d.vrHealth.health;
@@ -253,9 +253,9 @@
     var va = d.voteActions || null, c = d.crec || null;
     var rows = [];
 
-    // Campaign pages
+    // Official & campaign pages
     var rr = cp && cp.recent_runs;
-    rows.push({ key: 'campaign', label: 'Campaign pages', totals: [
+    rows.push({ key: 'campaign', label: 'Official & campaign pages', totals: [
       ['cp-pages', 'pages pulled', cp ? cp.pages_pulled_total : null],
       ['cp-scored', 'pages scored', cp ? cp.pages_scored_total : null],
       ['cp-locker', 'Locker items written', cp ? cp.locker_written_total : null],
@@ -386,12 +386,12 @@
       tile('No clear position', fl && fl.no_clear != null ? n(fl.no_clear) : '—', fl && fl.scored != null ? 'of ' + n(fl.scored) + ' scored in that pass' : '', 'stance-noclear')
     ]);
 
-    html += group('Campaign pages lane', cp ? [
+    html += group('Official & campaign pages lane', cp ? [
       tile('Discovered (Blobs)', cp.discovered_politicians == null ? (cp.list_source === 'deploy_file' ? 'fallback' : '—') : n(cp.discovered_politicians), 'politicians on the discovery list' + (cp.ledger_politicians != null ? ' · ' + n(cp.ledger_politicians) + ' with a pulled page' : ''), 'cp-discovered'),
       tile('Pages pulled 24 h', n(cp.pages_pulled_24h), 'stored as raw records', 'cp-pulled'),
       tile('Locker writes 24 h', n(cp.locker_written_24h), n(cp.pages_scored_24h) + ' page(s) scored', 'cp-locker'),
       tile('Last run', cp.last_run_at ? ago(cp.last_run_at, nowMs) : '—', cp.last_run_result ? esc(cp.last_run_result) : '', 'cp-last')
-    ] : [tile('Campaign pages', unavailable(), 'no lane status recorded', 'cp-discovered')]);
+    ] : [tile('Official & campaign pages', unavailable(), 'no lane status recorded', 'cp-discovered')]);
 
     var lr = va && va.lastRun;
     html += group('Voting record & bills', [
