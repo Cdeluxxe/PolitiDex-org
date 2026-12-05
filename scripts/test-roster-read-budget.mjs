@@ -45,8 +45,8 @@ const settle = async (n = 10) => { for (let i = 0; i < n; i++) await tick(); };
 const REST = (id, extra = {}) => ({ name: `projects/p/databases/(default)/documents/politicians/${id}`,
   fields: Object.assign({ name: { stringValue: id.toUpperCase() }, score: { integerValue: "7" } }, extra) });
 
-function harness({ pages, cacheEntry, search = "", docsInDb = {} }) {
-  const calls = { fetch: 0, docGet: 0, fullGet: 0, put: null };
+function harness({ pages, cacheEntry, search = "", docsInDb = {}, snapshot = 404 }) {
+  const calls = { snap: 0, fetch: 0, docGet: 0, fullGet: 0, put: null };
   const store = new Map();
   if (cacheEntry) store.set("politicians-lite-v1", cacheEntry);
   const idbReq = (fn) => { const r = {}; setTimeout(() => { r.result = fn(); r.onsuccess && r.onsuccess(); }, 0); return r; };
@@ -75,7 +75,15 @@ function harness({ pages, cacheEntry, search = "", docsInDb = {} }) {
   const ctx = {
     console: { log() {}, warn() {}, error() {} }, JSON, Math, Date, Promise, Set, Map, Object, Array, String, Number, RegExp, Error, TypeError,
     setTimeout, clearTimeout, encodeURIComponent, decodeURIComponent, indexedDB,
-    fetch: () => {
+    fetch: (url) => {
+      // The daily snapshot (/api/roster-index) is not a Firestore request: this
+      // file's cases run with none on offer (404), the snapshot path has its own
+      // file, scripts/test-roster-snapshot.mjs.
+      if (String(url).indexOf("/api/roster-index") !== -1) {
+        calls.snap++;
+        if (typeof snapshot === "number") return Promise.resolve({ ok: false, status: snapshot, json: async () => ({}) });
+        return Promise.resolve({ ok: true, status: 200, json: async () => snapshot });
+      }
       calls.fetch++;
       const p = pages[Math.min(pageIdx++, pages.length - 1)];
       if (p instanceof Error) return Promise.reject(p);
