@@ -327,6 +327,12 @@ ok(spot.eyebrow !== S.CHROME.record.eyebrow && spot.accent !== S.CHROME.record.a
 const eyebrows = Object.values(S.CHROME).map((c) => c.eyebrow);
 const accents = Object.values(S.CHROME).map((c) => c.accent);
 eq(new Set(eyebrows).size, eyebrows.length, "chrome: every surface has its own eyebrow");
+for (const [kind, c] of Object.entries(S.CHROME)) {
+  ok(!/\p{Extended_Pictographic}/u.test(c.eyebrow),
+    `chrome: ${kind} eyebrow has no pictograph the card fonts would draw as a box`);
+}
+ok(/function stripPictographs/.test(readFileSync(join(ROOT, "netlify/edge-functions/share-og.ts"), "utf8")),
+  "share-og: strips pictographs so the SVG and the PNG stay the same letters");
 eq(new Set(accents).size, accents.length, "chrome: every surface has its own accent");
 
 // ── 6. /vote/ — honest, or nothing ───────────────────────────────────────────

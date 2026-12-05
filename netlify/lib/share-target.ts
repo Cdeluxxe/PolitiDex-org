@@ -802,14 +802,19 @@ export function canonicalPath(t: Target): string {
 // Each surface gets a visibly different eyebrow and accent so two PolitiDex links
 // in the same feed never read as the same thing. The Spotlight row is the one that
 // matters most: it must not be mistakable for an Official Record verdict card.
+// Eyebrows are words only: the card is painted in Bebas Neue / Barlow /
+// Barlow Condensed, which have no emoji glyphs. A leading pictograph used
+// to show as a missing-glyph box on the PNG, while a browser could still
+// fall back to a system emoji font on the SVG — two different cards. The
+// words and the accent already tell the surfaces apart.
 const CHROME: Record<TargetKind, { eyebrow: string; accent: string }> = {
-  profile: { eyebrow: "🏛 POLITIDEX PROFILE", accent: "#60a5fa" },
-  spotlight: { eyebrow: "📍 ISSUE SPOTLIGHT", accent: "#34d399" },
-  rank: { eyebrow: "🎯 ISSUE RANKING", accent: "#f5c842" },
-  bill: { eyebrow: "📜 LEGISLATION", accent: "#a78bfa" },
-  receipt: { eyebrow: "🧾 SAY vs. DO", accent: "#fb923c" },
-  record: { eyebrow: "🏛 OFFICIAL RECORD", accent: "#f87171" },
-  vote: { eyebrow: "🗳 ROLL-CALL VOTE", accent: "#f59e0b" },
+  profile: { eyebrow: "POLITIDEX PROFILE", accent: "#60a5fa" },
+  spotlight: { eyebrow: "ISSUE SPOTLIGHT", accent: "#34d399" },
+  rank: { eyebrow: "ISSUE RANKING", accent: "#f5c842" },
+  bill: { eyebrow: "LEGISLATION", accent: "#a78bfa" },
+  receipt: { eyebrow: "SAY vs. DO", accent: "#fb923c" },
+  record: { eyebrow: "OFFICIAL RECORD", accent: "#f87171" },
+  vote: { eyebrow: "ROLL-CALL VOTE", accent: "#f59e0b" },
   topic: { eyebrow: "TOPIC", accent: "#94a3b8" },
 };
 

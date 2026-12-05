@@ -37,8 +37,19 @@ import { installBillPagesReader } from "../lib/bill-pages-reader.ts";
 // pages the scheduled bill job generates (Blobs "bill-pages").
 installBillPagesReader();
 
-function esc(s: string): string {
+function stripPictographs(s: string): string {
+  // The bundled card fonts have no emoji glyphs. Drop pictographs (and the
+  // VS-16 / ZWJ joiners that travel with them) so the SVG and the PNG paint
+  // the same letters. Punctuation such as · — & stays.
   return String(s == null ? "" : s)
+    .replace(/\p{Extended_Pictographic}/gu, "")
+    .replace(/[\uFE0F\u200D\u20E3]/g, "")
+    .replace(/ {2,}/g, " ")
+    .trim();
+}
+
+function esc(s: string): string {
+  return stripPictographs(s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
