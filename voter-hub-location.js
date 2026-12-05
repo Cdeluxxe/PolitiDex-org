@@ -3391,6 +3391,17 @@
     var k = t[ch][n - 1] || 0;
     return k > 1 ? Math.min(k, npos) : 0;
   }
+  // The seat a record holds today, when `office` is an -elect display title
+  // for a different office they have not taken yet. heldOffice is that seat;
+  // the display office is left alone so it is not itself seated.
+  function _pdxHeldSeatOffice(rec) {
+    if (!rec) return '';
+    return rec.heldOffice ? String(rec.heldOffice) : String(rec.office || '');
+  }
+  function _pdxHeldSeatDistrict(rec) {
+    if (!rec) return '';
+    return rec.heldDistrict || rec.district;
+  }
   function _pdxLegIndex(st) {
     var idx = { statesenate: {}, statehouse: {}, positions: { statesenate: {}, statehouse: {} } };
     var T = _pdxRosterTable();
@@ -3398,17 +3409,21 @@
     for (var pid in T) {
       if (!Object.prototype.hasOwnProperty.call(T, pid)) continue;
       var rec = T[pid];
-      if (!rec || rec.candidate === true || _pdxStateName(rec.state) !== st) continue;
-      var ch = _pdxStateChamberOfOffice(rec.office);
+      if (!rec || _pdxStateName(rec.state) !== st) continue;
+      // candidate:true stays off the seat walk unless heldOffice names the seat
+      // they hold today (a Governor-elect who is still a sitting state senator).
+      if (rec.candidate === true && !rec.heldOffice) continue;
+      var seatOffice = _pdxHeldSeatOffice(rec);
+      var ch = _pdxStateChamberOfOffice(seatOffice);
       if (!ch) continue;
       // A U.S. House committee title ("House Foreign Affairs Committee Chair")
       // classifies as a lower chamber by its words alone. Only an office that
       // says it is a STATE chamber may hold a legislative seat here.
-      if (!/\bstate\b|\bassembly/i.test(String(rec.office || ''))) continue;
+      if (!/\bstate\b|\bassembly/i.test(String(seatOffice || ''))) continue;
       // A named-district state matches the record's district NAME and nothing
       // else; a number on such a record would be a number the state never uses.
-      var key = (_PDX_LEG_NAMES[st] && _PDX_LEG_NAMES[st][ch]) ? _pdxLegKeyOfName(st, ch, rec.district)
-              : (_pdxLegDistrictOfRosterState(rec.state) || _pdxLegDistrictOfRosterDistrict(rec.district, ch));
+      var key = (_PDX_LEG_NAMES[st] && _PDX_LEG_NAMES[st][ch]) ? _pdxLegKeyOfName(st, ch, _pdxHeldSeatDistrict(rec))
+              : (_pdxLegDistrictOfRosterState(rec.state) || _pdxLegDistrictOfRosterDistrict(_pdxHeldSeatDistrict(rec), ch));
       if (!key) continue;
       if (!_pdxArchiveInOffice(rec)) continue;
       if (_pdxSlugShared(pid)) continue;
@@ -3601,13 +3616,15 @@
 
     var n = String(district == null ? '' : district).replace(/[^0-9]/g, '');
     if (!n || n === '0') return 'unknown';
-    var ch = _pdxStateChamberOfOffice(rec.office);
+    var ch = _pdxStateChamberOfOffice(_pdxHeldSeatOffice(rec));
     if (ch && ch !== chamber) return 'mismatch';
     // A MEMBER OF CONGRESS OR A GOVERNOR DOES NOT HOLD A LEGISLATIVE DISTRICT,
     // and their record says so legibly — so this is a mismatch rather than a
     // silence, by the same reading the congressional lane above applies in the
     // other direction. Their `state` string carries a congressional district or
     // no district at all, and either way it is not this card's.
+    // heldOffice is the seat they hold today, so a Governor-elect who is still
+    // a sitting state senator is classified by that seat, not the elect title.
     if (!ch && (_pdxIsUsRepOffice(rec.office) || _pdxIsUsSenatorOffice(rec.office) ||
                 _pdxIsGovernorProper(rec.office))) return 'mismatch';
     var d = _pdxLegDistrictOfRosterState(rec.state);
