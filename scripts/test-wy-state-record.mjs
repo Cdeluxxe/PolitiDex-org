@@ -324,22 +324,31 @@ section("4. client score uses the same math and floors; federal profiles do not 
   const srSrc = read("voting-record.js");
   const srBlk = srSrc.slice(srSrc.indexOf("State record (Wyoming pilot)"), srSrc.indexOf("window.PDXStateRecord ="));
   ok(srBlk.length > 200 && !/\bnoteMember\s*\(/.test(srBlk) && !/memberRecords\s*[.=\[]/.test(srBlk) && !/\b_records\s*[.=\[]/.test(srBlk), "the State record helper never writes the federal record cache");
+  const paint = srBlk.slice(srBlk.indexOf("function svPaint()"), srBlk.indexOf("el.style.display"));
+  ok(/svBodyHtml\(_sv\) \+ '<\/div>' \+ sr/.test(paint) && !/sr \+ '<div class="pdx-sv-body">/.test(paint), "the State record block is painted under the vote list");
 
-  // Block copy: floors, labels, official source.
+  // Block copy: floors, labels, official source. Tested topics still print
+  // under the overall-score floor, the way federal issue rows do.
   const htmlThin = SR.blockHtml(r2, rec2);
-  ok(/State record \(Wyoming Legislature\)/.test(htmlThin) && /Not enough tested topics yet/.test(htmlThin) && !/data-sr-pct/.test(htmlThin), "under the floors the block says so and prints no number");
+  ok(/State record: 2 topics tested, need 3 for an overall score\./.test(htmlThin) && /data-sr-thin/.test(htmlThin) && !/data-sr-pct/.test(htmlThin), "under the floors, with tested topics, the line names how many are tested and prints no overall percentage");
+  ok(/pdx-sr-topics/.test(htmlThin) && /Backed up/.test(htmlThin) && /Early signal/.test(htmlThin) && /based on 1 vote/.test(htmlThin), "each tested topic still shows its result, Early signal, and based-on vote count under the floor");
+  const htmlZero = SR.blockHtml(rNone, recOf([vote("HB0199", "yea", "school_choice")]));
+  ok(/State record: not enough stated positions yet to score\./.test(htmlZero) && !/pdx-sr-topics/.test(htmlZero) && !/data-sr-pct/.test(htmlZero), "with no tested topics the block is one short line and lists no topics");
+  const htmlOne = SR.blockHtml(Object.assign({}, r2, { tested: r2.tested.slice(0, 1) }), rec2);
+  ok(/State record: 1 topic tested, need 3 for an overall score\./.test(htmlOne) && /based on 1 vote/.test(htmlOne), "one tested topic uses the singular headline");
   const htmlGo = SR.blockHtml(r3, rec3);
-  ok(/data-sr-pct="100"/.test(htmlGo) && /3 topics tested/.test(htmlGo), "a publishable record prints the percentage");
+  ok(/data-sr-pct="100"/.test(htmlGo) && /State record: <b>100%<\/b> match · 3 topics/.test(htmlGo), "a publishable record prints a compact percentage line");
+  ok(/pdx-sr-topics/.test(htmlGo) && (htmlGo.match(/Backed up/g) || []).length >= 3 && /based on 1 vote/.test(htmlGo), "a publishable record still lists each topic's result");
   ok(/Official source/.test(htmlGo) && /wyoleg\.gov/.test(htmlGo), "counted votes name the official source");
-  ok(/state vote/i.test(htmlGo) && /separate score/.test(htmlGo) && /does not change the Direction Match number/.test(htmlGo), "the block says it is a separate state score");
+  ok(/What\'s this\?/.test(htmlGo) && /This score uses only Wyoming floor votes\. It does not change the Direction Match number\./.test(htmlGo), "a short What's this? toggle explains that this is a separate state score");
   ok(!/utah-first|equity/i.test(htmlGo), "no banned wording");
 
   // Row labels: counted vs not scored. Drawer copy keeps the isolation sentence
   // and still names the source.
   const countedRow = S.rowHtml({ key: "WY-1", vote: "yes", voteWord: "Yes", bill: "HB 172", title: "Repeal gun free zones", date: "2025-01-15", motion: "Wyoming Legislature roll call · 3rd Reading", chamberLabel: "Wyoming House", sourceUrl: "https://wyoleg.gov/Legislation/2025/HB0172", sourceName: "Wyoming Legislature roll call", counted: true, countsToward: ["gun_rights"] });
-  ok(/State vote · counts toward state record/.test(countedRow), "a counting row is labelled as a state vote that counts toward the state record");
+  ok(/>Counts toward state record</.test(countedRow) && !/State vote ·/.test(countedRow), "a counting row is labelled Counts toward state record");
   const other = S.rowHtml({ key: "WY-2", vote: "yes", voteWord: "Yes", bill: "HB 1", title: "Budget", date: "2025-01-15", motion: "Wyoming Legislature roll call · 3rd Reading", chamberLabel: "Wyoming House", sourceUrl: "https://wyoleg.gov/Legislation/2025/HB0001", sourceName: "Wyoming Legislature roll call" }, { srPage: true });
-  ok(/State vote · not scored/.test(other) && !/counts toward/.test(other), "any other Wyoming row on a state-record page is labelled not scored");
+  ok(/>Not scored</.test(other) && !/counts toward/.test(other), "any other Wyoming row on a state-record page is labelled Not scored");
   const ga = S.rowHtml({ key: "GA-1", vote: "yes", voteWord: "Yes", bill: "HB 1", title: "Teacher pay", date: "2025-03-04", motion: "Third Reading", chamberLabel: "Georgia House", sourceUrl: "https://www.legis.ga.gov/x", sourceName: "Open States / Georgia Legislature" });
   ok(!/counts toward|not scored/.test(ga), "an Open States / other-state row is unchanged");
   const drawer = S.drawerBlock({ issue: "gun_rights", total: 2, items: [
@@ -347,7 +356,7 @@ section("4. client score uses the same math and floors; federal profiles do not 
     { key: "WY-2", stateName: "Wyoming", vote: "no", voteWord: "No", bill: "HB 9", title: "Other", date: "2025-01-16", chamberLabel: "Wyoming House", sourceUrl: "https://wyoleg.gov/x", sourceName: "Wyoming Legislature roll calls (wyoleg.gov)" },
   ], states: [{ code: "WY", name: "Wyoming" }], source: "Wyoming Legislature roll calls (wyoleg.gov)" });
   ok(/not scored, not in Direction Match, the Evidence Locker or any conflict line/.test(drawer), "drawer copy still says display-only rows are not scored and not in Direction Match, the Locker or any conflict line");
-  ok(/counts toward state record/.test(drawer) && /Wyoming Legislature/.test(drawer) && /Source: <b>Wyoming Legislature roll calls \(wyoleg.gov\)<\/b>/.test(drawer), "drawer copy names which rows count and keeps the official source");
+  ok(/Counts toward state record/.test(drawer) && /Wyoming Legislature/.test(drawer) && /Source: <b>Wyoming Legislature roll calls \(wyoleg.gov\)<\/b>/.test(drawer), "drawer copy names which rows count and keeps the official source");
   const plainDrawer = S.drawerBlock({ issue: "permitting_reform", total: 1, items: [
     { key: "WY-1", stateName: "Wyoming", vote: "no", voteWord: "No", bill: "HB 2", title: "Fast Track", date: "2026-02-20", chamberLabel: "Wyoming House", sourceUrl: "https://wyoleg.gov/x", sourceName: "Open States / Wyoming Legislature" },
   ], states: [{ code: "WY", name: "Wyoming" }], source: "Open States / Wyoming Legislature" });
