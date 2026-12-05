@@ -8,7 +8,7 @@
   var T = window.PDX_SEAT_ROSTER = window.PDX_SEAT_ROSTER || {};
   var rows = {
     "clyburn": {"name":"Jim Clyburn","office":"U.S. Representative","state":"South Carolina","district":"SC-6","party":"D"},
-    "graham": {"name":"Lindsey Graham","office":"Senate Budget Committee Chair","state":"South Carolina","party":"R"},
+    "darline_graham": {"name":"Darline Graham","office":"U.S. Senator","state":"South Carolina","party":"R"},
     "henry_mcmaster": {"name":"Henry McMaster","office":"Governor","state":"South Carolina","party":"R"},
     "joe_wilson": {"name":"Joe Wilson","office":"U.S. Representative","state":"South Carolina · SC-02","party":"R"},
     "margie_bright_matthews": {"name":"Margie Bright Matthews","office":"South Carolina State Senator","state":"South Carolina","district":"SD 45","party":"D"},

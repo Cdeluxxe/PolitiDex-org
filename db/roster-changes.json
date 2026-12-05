@@ -3,6 +3,78 @@
  "changes": [
   {
    "date": "2026-12-04",
+   "pid": "aisha_wahab",
+   "state": "california",
+   "stateName": "California",
+   "change": "added",
+   "name": "Aisha Wahab",
+   "office": "U.S. Representative",
+   "seat": "California · CA-14"
+  },
+  {
+   "date": "2026-12-04",
+   "pid": "alan_armstrong",
+   "state": "oklahoma",
+   "stateName": "Oklahoma",
+   "change": "removed",
+   "name": "Alan Armstrong",
+   "office": "U.S. Senator",
+   "seat": "Oklahoma"
+  },
+  {
+   "date": "2026-12-04",
+   "pid": "kevin_hern",
+   "state": "oklahoma",
+   "stateName": "Oklahoma",
+   "change": "updated",
+   "name": "Kevin Hern",
+   "office": "U.S. Senator",
+   "seat": "Oklahoma",
+   "fields": [
+    "office",
+    "district"
+   ],
+   "before": {
+    "office": "U.S. Representative",
+    "district": "OK-1"
+   },
+   "after": {
+    "office": "U.S. Senator",
+    "district": null
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "pid": "mark_tedford",
+   "state": "oklahoma",
+   "stateName": "Oklahoma",
+   "change": "added",
+   "name": "Mark Tedford",
+   "office": "U.S. Representative",
+   "seat": "Oklahoma · OK-01"
+  },
+  {
+   "date": "2026-12-04",
+   "pid": "darline_graham",
+   "state": "south-carolina",
+   "stateName": "South Carolina",
+   "change": "added",
+   "name": "Darline Graham",
+   "office": "U.S. Senator",
+   "seat": "South Carolina"
+  },
+  {
+   "date": "2026-12-04",
+   "pid": "graham",
+   "state": "south-carolina",
+   "stateName": "South Carolina",
+   "change": "removed",
+   "name": "Lindsey Graham",
+   "office": "Senate Budget Committee Chair",
+   "seat": "South Carolina"
+  },
+  {
+   "date": "2026-12-04",
    "pid": "harshman_wy",
    "state": "wyoming",
    "stateName": "Wyoming",

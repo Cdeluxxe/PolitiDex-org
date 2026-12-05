@@ -3417,6 +3417,20 @@
   to = "/district-ca-cd-13.html"
   status = 200
 
+# California's 14th Congressional District — U.S. House join
+[[redirects]]
+  from = "/district/ca-cd-14"
+  to = "/district-ca-cd-14.html"
+  status = 200
+[[redirects]]
+  from = "/district/ca-cd-14/"
+  to = "/district-ca-cd-14.html"
+  status = 200
+[[redirects]]
+  from = "/district/ca-cd-14.html"
+  to = "/district-ca-cd-14.html"
+  status = 200
+
 # California's 15th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/ca-cd-15"
@@ -8891,18 +8905,18 @@
   to = "/district-ok-us-senate-lankford.html"
   status = 200
 
-# U.S. Senate - Alan Armstrong — alan_armstrong
+# U.S. Senate - Kevin Hern — kevin_hern
 [[redirects]]
-  from = "/district/ok-us-senate-alan_armstrong"
-  to = "/district-ok-us-senate-alan_armstrong.html"
+  from = "/district/ok-us-senate-kevin_hern"
+  to = "/district-ok-us-senate-kevin_hern.html"
   status = 200
 [[redirects]]
-  from = "/district/ok-us-senate-alan_armstrong/"
-  to = "/district-ok-us-senate-alan_armstrong.html"
+  from = "/district/ok-us-senate-kevin_hern/"
+  to = "/district-ok-us-senate-kevin_hern.html"
   status = 200
 [[redirects]]
-  from = "/district/ok-us-senate-alan_armstrong.html"
-  to = "/district-ok-us-senate-alan_armstrong.html"
+  from = "/district/ok-us-senate-kevin_hern.html"
+  to = "/district-ok-us-senate-kevin_hern.html"
   status = 200
 
 # Oregon's 1st Congressional District — U.S. House join
@@ -9521,20 +9535,6 @@
   to = "/district-sc-cd-7.html"
   status = 200
 
-# U.S. Senate - Lindsey Graham — graham
-[[redirects]]
-  from = "/district/sc-us-senate-graham"
-  to = "/district-sc-us-senate-graham.html"
-  status = 200
-[[redirects]]
-  from = "/district/sc-us-senate-graham/"
-  to = "/district-sc-us-senate-graham.html"
-  status = 200
-[[redirects]]
-  from = "/district/sc-us-senate-graham.html"
-  to = "/district-sc-us-senate-graham.html"
-  status = 200
-
 # U.S. Senate - Tim Scott — tim_scott
 [[redirects]]
   from = "/district/sc-us-senate-tim_scott"
@@ -9547,6 +9547,20 @@
 [[redirects]]
   from = "/district/sc-us-senate-tim_scott.html"
   to = "/district-sc-us-senate-tim_scott.html"
+  status = 200
+
+# U.S. Senate - Darline Graham — darline_graham
+[[redirects]]
+  from = "/district/sc-us-senate-darline_graham"
+  to = "/district-sc-us-senate-darline_graham.html"
+  status = 200
+[[redirects]]
+  from = "/district/sc-us-senate-darline_graham/"
+  to = "/district-sc-us-senate-darline_graham.html"
+  status = 200
+[[redirects]]
+  from = "/district/sc-us-senate-darline_graham.html"
+  to = "/district-sc-us-senate-darline_graham.html"
   status = 200
 
 # South Dakota's At-Large Congressional District — U.S. House join

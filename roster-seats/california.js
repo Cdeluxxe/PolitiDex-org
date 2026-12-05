@@ -12,6 +12,7 @@
     "aguiar_curry_ca": {"name":"Cecilia M. Aguiar-Curry","office":"California State Assembly Member","state":"California","district":"District 4"},
     "aguilar": {"name":"Pete Aguilar","office":"House Democratic Caucus Chair","state":"California","district":"CA-33","party":"D"},
     "ahrens_ca": {"name":"Patrick J. Ahrens","office":"California State Assembly Member","state":"California","district":"District 26"},
+    "aisha_wahab": {"name":"Aisha Wahab","office":"U.S. Representative","state":"California · CA-14","district":"CA-14","party":"D"},
     "alanis_ca": {"name":"Juan Alanis","office":"California State Assembly Member","state":"California","district":"District 22"},
     "allen_ca": {"name":"Benjamin Allen","office":"California State Senator","state":"California","district":"SD 24"},
     "alvarado_gil_ca": {"name":"Marie Alvarado-Gil","office":"California State Senator","state":"California","district":"SD 4"},
