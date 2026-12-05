@@ -23,9 +23,13 @@
 // cache long after we could correct it. The reader does the arithmetic; we just
 // have to make sure both numbers are on the card.
 //
-// Served as SVG; share-preview.ts points og:image at it through the Netlify Image
-// CDN (?fm=png) so scrapers that insist on a raster still get one.
-import type { Config } from "@netlify/edge-functions";
+// Served as SVG by default, or as a 1200×630 PNG when ?fm=png (or ?format=png)
+// is set. Netlify's Image CDN does not rasterise SVG, and Facebook's scraper
+// will not display an SVG og:image, so share-preview.ts points og:image at this
+// same path with fm=png. The PNG path is a regular Netlify Function
+// (netlify/functions/share-og.mts) because an Edge Function's 50 ms CPU budget
+// is too small to paint the card. This file is the renderer; it is no longer
+// routed as an Edge Function.
 import { parseTarget, resolveTarget, prettyDate, type Resolved } from "../lib/share-target.ts";
 import { installBillPagesReader } from "../lib/bill-pages-reader.ts";
 
@@ -306,27 +310,52 @@ function svgResponse(svg: string, maxAge: number): Response {
   });
 }
 
+function pngResponse(png: Uint8Array, maxAge: number): Response {
+  return new Response(png, {
+    headers: {
+      "content-type": "image/png",
+      "cache-control": `public, max-age=${maxAge}, s-maxage=604800`,
+    },
+  });
+}
+
+function wantsPng(url: URL): boolean {
+  const fm = (url.searchParams.get("fm") || url.searchParams.get("format") || "").toLowerCase();
+  return fm === "png";
+}
+
+async function respond(svg: string, maxAge: number, asPng: boolean): Promise<Response> {
+  if (!asPng) return svgResponse(svg, maxAge);
+  try {
+    const { svgToPng } = await import("../lib/og-raster/png.ts");
+    return pngResponse(await svgToPng(svg), maxAge);
+  } catch {
+    // Fail open: a broken raster still returns the SVG card, never a 500 that a
+    // scraper would cache. Facebook will not display the SVG, but a 500 is worse.
+    return svgResponse(svg, maxAge);
+  }
+}
+
 export default async (req: Request): Promise<Response> => {
   // Fail open, always: a broken card must never be a broken response, because a
   // scraper that gets a 500 here caches the failure, not the retry.
   try {
     const url = new URL(req.url);
+    const asPng = wantsPng(url);
     const targetUrl = targetUrlFor(url);
-    if (!targetUrl) return svgResponse(genericCard(), 3600);
+    if (!targetUrl) return respond(genericCard(), 3600, asPng);
 
     const target = parseTarget(targetUrl);
-    if (!target) return svgResponse(genericCard(), 3600);
+    if (!target) return respond(genericCard(), 3600, asPng);
 
     const resolved = await resolveTarget(target, url.origin);
     if (!resolved || "notFound" in resolved) {
       // Cache the generic fallback briefly — the underlying record may simply be
       // slow to resolve, and we do not want that frozen at the edge for a week.
-      return svgResponse(genericCard(), 300);
+      return respond(genericCard(), 300, asPng);
     }
-    return svgResponse(resolved.comparison ? comparisonCard(resolved) : card(resolved), 86400);
+    return respond(resolved.comparison ? comparisonCard(resolved) : card(resolved), 86400, asPng);
   } catch {
-    return svgResponse(genericCard(), 300);
+    return respond(genericCard(), 300, wantsPng(new URL(req.url)));
   }
 };
-
-export const config: Config = { path: "/share-og" };

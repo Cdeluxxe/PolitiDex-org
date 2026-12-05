@@ -497,6 +497,39 @@ const REAL_VOTE = [
 }
 globalThis.fetch = realFetch;
 
+// ── 7c. fm=png returns a real 1200×630 PNG, and the SVG path stays ──────────
+// Netlify's Image CDN will not rasterise SVG, so /share-og?fm=png has to return
+// image/png itself. The same renderer still answers SVG when fm is absent.
+{
+  function pngSize(buf) {
+    const b = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+    const u32 = (i) => (b[i] << 24) | (b[i + 1] << 16) | (b[i + 2] << 8) | b[i + 3];
+    return { w: u32(16), h: u32(20) };
+  }
+  const isPng = (buf) => {
+    const b = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+    return b.length > 24 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47;
+  };
+  const renderPng = async (query) =>
+    OG.default(new Request("https://politidex.fyi/share-og?" + query + "&fm=png"));
+
+  const topic = await renderPng("kind=topic&key=climate_action");
+  eq(topic.headers.get("content-type"), "image/png", "card: fm=png is served as image/png");
+  const topicBuf = new Uint8Array(await topic.arrayBuffer());
+  ok(isPng(topicBuf), "card: fm=png starts with a PNG signature, not an SVG");
+  const dim = pngSize(topicBuf);
+  eq(`${dim.w}x${dim.h}`, "1200x630", "card: fm=png is 1200×630");
+
+  const svg = await renderCard("kind=topic&key=climate_action");
+  ok(/^<svg /.test(svg.trim()), "card: the same request without fm is still SVG");
+
+  const pre = readFileSync(join(ROOT, "netlify/edge-functions/share-preview.ts"), "utf8");
+  ok(pre.includes('"/share-og?"'),
+    "share-preview: og:image points at /share-og?…&fm=png, not the Image CDN");
+  ok(!pre.includes("/.netlify/images?url="),
+    "share-preview: og:image no longer goes through /.netlify/images");
+}
+
 // ── 8. The meta rewriter fails open, and leaves ?views= alone ────────────────
 const PRE_SRC = readFileSync(join(ROOT, "netlify/edge-functions/share-preview.ts"), "utf8");
 ok(/searchParams\.has\(["'`]views["'`]\)\s*\)\s*return/.test(PRE_SRC),

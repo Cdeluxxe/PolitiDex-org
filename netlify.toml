@@ -38566,3 +38566,9 @@
 # (hand-verified filings and the FEC money block) to merge FEC money rows.
 [functions."discover-campaign-sites-run"]
   included_files = ["ftm-data.js"]
+
+# The share-og PNG rasteriser reads these at runtime (resvg wasm + the three
+# card fonts). They have to travel with the function; a Netlify Function has
+# no system fonts and no Image CDN SVG conversion.
+[functions."share-og"]
+  included_files = ["netlify/lib/og-raster/**"]

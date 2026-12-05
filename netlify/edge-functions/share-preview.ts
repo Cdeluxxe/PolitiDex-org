@@ -86,7 +86,7 @@ const BILL_DOC_PATH = /^\/b\/.+/;
 // job for readers; the canonical now agrees with the sitemap on all of them.
 //
 // SCOPE: canonical and og:url ONLY. og:image below stays on the REQUEST origin on
-// purpose — it points at this deploy's own /.netlify/images card, so a preview
+// purpose — it points at this deploy's own /share-og?…&fm=png card, so a preview
 // keeps rendering the preview's card rather than fetching production's. An image
 // URL is not an identity claim, so it is not a host that has to be pinned.
 const ORIGIN = "https://politidex.fyi";
@@ -125,15 +125,12 @@ function setCanonical(html: string, href: string): string {
   return html.replace(withHrefFirst, `$1${href}$2`);
 }
 
-// The rasterised card. Scrapers vary in SVG support, so the SVG goes through the
-// Netlify Image CDN as a PNG, exactly as the stance card already does.
+// The rasterised card. Netlify's Image CDN does not convert SVG to PNG, so
+// og:image points at /share-og with fm=png and that function returns a real
+// image/png (1200×630). The SVG remains available at the same path without fm.
 function ogImageUrl(origin: string, ogQuery: string): string {
-  return (
-    origin +
-    "/.netlify/images?url=" +
-    encodeURIComponent("/share-og?" + ogQuery) +
-    "&fm=png&w=1200&h=630&fit=cover"
-  );
+  const q = ogQuery ? ogQuery + (ogQuery.includes("fm=") ? "" : "&fm=png") : "fm=png";
+  return origin + "/share-og?" + q;
 }
 
 function applyMeta(html: string, r: Resolved, origin: string, canonical: string): string {
