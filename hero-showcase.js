@@ -472,7 +472,7 @@
   }
 
   function frame(c, inner, pos, count) {
-    var many = count > 1;
+    var many = count > 1 && deckSettled();
     return '' +
       '<div class="pdx-hs-rail">' +
         '<span class="pdx-hs-rail-l">' +
@@ -781,6 +781,11 @@
     var b = null;
     try { b = pc.brief(c.pid); } catch (e) { b = null; }
     if (b && b.publishable) { c.state = 'publishable'; return; }
+    // An empty answer is an answer: a candidate with no votes gets a request that
+    // ends with no rows, yet brief() keeps saying `warming`, which the rule below
+    // held on "Loading the record…" until the 20s sweep. Reversible: a later
+    // arrival re-runs settle().
+    if (b && recordSettled(c.pid) && recordHasNoRows(c.pid)) { c.state = 'ruled-out'; return; }
     if (!allowRuleOut) return;
     // Still fetching is not a verdict. Leave it unknown so a later event can
     // publish it, rather than burning a candidate on a slow request — but only
@@ -790,6 +795,27 @@
     // A late arrival can still promote it; warm events keep running settle().
     if (!final && b && b.coverage && b.coverage.warming) return;
     c.state = 'ruled-out';
+  }
+
+  // The lane has answered (callers check recordSettled) and no rows are in memory:
+  // memberRecords() is null for an empty answer, an array for anyone with votes.
+  function recordHasNoRows(pid) {
+    try {
+      var VR = window.PDXVotingRecord;
+      if (!VR || typeof VR.memberRecords !== 'function') return false;
+      var r = VR.memberRecords(pid);
+      return !r || (Array.isArray(r) && r.length === 0);
+    } catch (e) { return false; }
+  }
+
+  // Every card asked about has answered. Until then "1 of 6" is a guess (cards with
+  // no record leave), so the count, arrows and dots wait; the card paints at once.
+  function deckSettled() {
+    if (!started) return false;
+    for (var i = 0; i < warmSet.length; i++) {
+      if (warmSet[i].state === 'unknown') return false;
+    }
+    return true;
   }
 
   // Hold the reader's place: stay on their card, or if it leaves, go to the next one.

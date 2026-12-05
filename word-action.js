@@ -1799,7 +1799,7 @@
           n: pledgeN ? (pledgeN + ' itemized') : (agg.resolved + ' resolved') });
       }
       if (t.position && t.position.total) {
-        rows.push({ ico: TIERS.position.ico, name: 'Stated positions', target: 'pdxsec-positions', counted: true,
+        rows.push({ ico: TIERS.position.ico, name: 'Stated positions', target: 'pdxsec-stated', counted: true,
           role: 'Sourced positions — counted ' + TIERS.position.weight + '× when they said it independently',
           n: t.position.scorable + ' of ' + t.position.total + ' testable' });
       }
@@ -5105,7 +5105,7 @@
       : '<ul class="pdxwa-stated-list">' + rows.map(function (r) { return r.html; }).join('') + '</ul>';
     // The list-head field: hidden (syncInlineBars) while a brief above carries one.
     var find = findBarHtml(pid, 'list');
-    return '<div class="modal-section pdxwa-stated" data-pdxwa-stated-list="1" data-pdxwa-stated-pid="' + esc(pid) + '"' +
+    return '<div class="modal-section pdxwa-stated" id="pdxsec-stated" data-pdxwa-stated-list="1" data-pdxwa-stated-pid="' + esc(pid) + '"' +
       ' data-pdxwa-stated-n="' + rows.length + '">' +
       '<div class="pdxwa-stated-h">' + esc(STATED_HEAD) + '</div>' +
       pendingLineHtml(pid, rows) +
@@ -5500,6 +5500,19 @@
     return x.label + ' — formal record: ' + (x.patLabel || 'on file') +
       (sayN ? ' (' + sayN + ')' : '');
   }
+  // STATED OR VOTING RECORD ONLY, ON THE ROW. The RECORD chip above is the votes'
+  // direction ("Strongly supports · 18 advanced · 0 against"), and on a row where
+  // the person never said anything it read like a stated stance. consistency.js's
+  // stanceCoverage is the one owner of which it is, so this prints its words.
+  function shapeCovHtml(pid, key) {
+    try {
+      var CSc = window.PDXConsistency;
+      var cov = (CSc && typeof CSc.stanceCoverage === 'function') ? CSc.stanceCoverage(pid, key) : null;
+      if (!cov || (cov.kind !== 'stated' && cov.kind !== 'pattern')) return '';
+      return '<span class="pdxwa-shape-cov pdx-cov pdx-cov-' + esc(cov.kind) + '" data-pdx-cov="' + esc(cov.kind) + '">' +
+        esc(cov.label) + '</span>';
+    } catch (e) { return ''; }
+  }
   function shapeRowHtml(x, pid, mount) {
     var key = x.key || '';
     var owner = x.pid || pid || '';
@@ -5526,6 +5539,7 @@
             '<span class="pdxwa-shape-go" aria-hidden="true">›</span>' +
           '</button>' +
           '<span class="pdxwa-shape-bar">' + bar + '</span>' +
+          shapeCovHtml(owner, key) +
         '</span>'
       : name + bar;
     // ── THE ROW WEARS ITS ISSUE ─────────────────────────────────────────────
@@ -5735,6 +5749,31 @@
       return '<p class="pdxwa-shape-slice">' + esc(line) + '</p>';
     } catch (e) { return ''; }
   }
+  // WHAT EACH NUMBER COUNTS, in one plain note under the depth line. The profile
+  // prints 504 formal acts, 93 votes, 66 issues on record, 36 stated and a 77-issue
+  // topic tree, and they are different things: one vote counts once for every issue
+  // it touches, and the tree adds issues that have only a vote or only a statement.
+  // Every figure is re-printed from the module that owns it; nothing is computed.
+  function depthNoteHtml(pid) {
+    try {
+      var CS = window.PDXConsistency;
+      var pc = (CS && typeof CS.profileCounts === 'function') ? CS.profileCounts(pid) : null;
+      var mc = (typeof window._pdxRecordMappedCounts === 'function') ? window._pdxRecordMappedCounts(pid) : null;
+      var TR = window.PDXStanceTree;
+      var tree = (TR && typeof TR.count === 'function') ? (TR.count(pid) || 0) : 0;
+      if (!pc || !(pc.acts > 0)) return '';
+      var bits = [];
+      if (mc && mc.total > 0 && mc.total < pc.acts) {
+        bits.push('One vote counts once for each issue it touches, so ' + pc.acts +
+          ' is more than the ' + mc.total + ' separate votes.');
+      }
+      if (tree > 0 && pc.onRecord > 0 && pc.stated > 0) {
+        bits.push('The topic tree lists ' + tree + ' issues: ' + pc.onRecord +
+          ' with a formal record and ' + pc.stated + ' with a stated position.');
+      }
+      return bits.length ? '<p class="pdxwa-shape-depth-note">' + esc(bits.join(' ')) + '</p>' : '';
+    } catch (e) { return ''; }
+  }
   function shapeHeroHtml(pid, p) {
     try {
       var sh = shapeRead(pid);
@@ -5800,7 +5839,7 @@
           '<div class="pdxwa-shape-hd">' +
             '<span aria-hidden="true">🏛</span> The formal record — what it looks like' +
           '</div>' +
-          '<p class="pdxwa-shape-depth">' + depth + '</p>' +
+          '<p class="pdxwa-shape-depth">' + depth + '</p>' + depthNoteHtml(pid) +
           tops + splits + thin + sliceNoteHtml(pid, sh) +
           '<button type="button" class="pdxwa-shape-all"' + jumpAttr(SHAPE_JUMP) +
             ' aria-label="' + esc('Explore all ' + total + ' issues on the formal record, by topic') + '">' +
@@ -7689,7 +7728,7 @@
           ' · <b>' + dpb.acts + '</b> vote' + (dpb.acts === 1 ? '' : 's') + ' and formal action' +
             (dpb.acts === 1 ? '' : 's') + ' read' +
           ' · <b>' + sh.characterised + '</b> deep enough to characterise' +
-        '</p>';
+        '</p>' + depthNoteHtml(pid);
       return briefBodyHtml(pid, p, sh, { census: depth, total: total, cls: '' });
     } catch (e) { return ''; }
   }
