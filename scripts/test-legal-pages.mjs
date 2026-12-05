@@ -80,9 +80,21 @@ section("terms and privacy are public documents");
   ok(/research/.test(terms) && /civic/.test(terms), "terms do not allow research and civic use");
   ok(/attribution|credit/.test(terms) && /link/.test(terms), "terms do not require attribution and a link");
   ok(/scraping/.test(terms), "terms do not forbid bulk scraping");
-  ok(/resell/.test(terms), "terms do not forbid reselling");
-  ok(/train/.test(terms) && /AI|machine-learning|machine learning/i.test(R("terms.html")),
-    "terms do not forbid commercial AI training");
+  // The data and PolitiDex's own summaries are open under CC BY 4.0 (#data-license), so reselling
+  // and AI training of that licensed material are no longer forbidden. What stays closed is pinned here.
+  const lic = R("terms.html");
+  ok(/id="data-license"/.test(lic) && /CC BY 4\.0/.test(terms) && /creativecommons\.org\/licenses\/by\/4\.0/.test(lic),
+    "terms have no CC BY 4.0 data license section");
+  ok(/Suggested credit line/.test(terms), "terms give no suggested credit line");
+  ok(/code/i.test(terms) && /All rights are reserved/.test(terms), "terms do not reserve the site's code");
+  ok(/name and logo/.test(terms) && /endorses/.test(terms), "terms do not exclude the name and logo or the endorsement line");
+  ok(/private test set/.test(terms), "terms do not keep the held-out test set private");
+  ok(/belong to others/.test(terms), "terms do not exclude other people's text and images");
+  ok(/User accounts and private data/.test(terms), "terms do not exclude accounts and private data");
+  ok(!/Reselling or redistributing/.test(terms), "terms still ban reselling the licensed data");
+  const about = R("about.html");
+  ok(/id="how-we-score"/.test(about) && /\/terms#data-license/.test(about), "about has no How We Score section linking the data license");
+  ok(/href="\/terms#data-license"[^>]*>Data License</.test(R("index.html")), "footer has no Data License link");
   ok(/as your own/.test(terms), "terms do not forbid presenting the work as your own");
   ok(/public domain|public/.test(terms) && /analysis/.test(terms) && /scoring/.test(terms),
     "terms do not separate public records from PolitiDex's work");
