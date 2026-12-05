@@ -230,7 +230,7 @@ function profilePool() {
   const pools = { H: [], S: [] };
   for (const [pid, d] of Object.entries(w.CMP_DATA || {})) {
     if (!/^wyoming$/i.test(String(d.state || "").trim())) continue;
-    const o = String(d.office || "");
+    const o = String(d.heldOffice || d.office || "");
     const ch = /^Wyoming State Representative$/i.test(o) ? "H" : /^Wyoming State Senator$/i.test(o) ? "S" : null;
     if (!ch) continue;
     const dm = /(\d+)/.exec(String(d.district || ""));

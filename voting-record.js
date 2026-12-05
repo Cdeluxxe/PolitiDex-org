@@ -2292,6 +2292,13 @@
     if (!o || SV_FED_OR_OTHER.test(o)) return false;
     return SV_STATE_SEAT.test(o);
   }
+  // The seat used to decide whether the block belongs on the file: heldOffice
+  // when the display office is an -elect title (e.g. Governor-elect who still
+  // holds a state senate seat).
+  function svSeatOffice(p) {
+    if (!p) return '';
+    return String(p.heldOffice || p.office || p.title || '');
+  }
 
   function svInjectStyles() {
     if (document.getElementById('pdx-sv-styles')) return;
@@ -2511,7 +2518,7 @@
   function svProfileOffice(pid) {
     try {
       var p = (window.PROFILES && window.PROFILES[pid]) || (window.CMP_DATA && window.CMP_DATA[pid]) || null;
-      return p ? String(p.office || p.title || '') : '';
+      return p ? svSeatOffice(p) : '';
     } catch (e) { return ''; }
   }
   function svDrawerBlock(d) {
@@ -2626,7 +2633,7 @@
       var E = window.PDXExecRecord;
       if (E && typeof E.eligible === 'function' && E.eligible(id)) return '';
     } catch (e) {}
-    if (!svIsStateSeat(p && p.office)) return '';
+    if (!svIsStateSeat(svSeatOffice(p))) return '';
     svInjectStyles();
     window.__pdxStateVotesPending = { id: id };
     svWatch();

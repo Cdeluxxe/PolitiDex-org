@@ -55065,7 +55065,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "pearson_wy": {
-  "name": "Laura Pearson", "office": "Wyoming State Senator",
+  "name": "Laura Taliaferro", "office": "Wyoming State Senator",
   "state": "Wyoming", "district": "District 14", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
@@ -67072,9 +67072,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // Governor · Republican
+ // Sitting WY SD23 senator until Jan 4, 2027; office stays "Governor-elect" so
+ // the profile title and the Governor seat walk are unchanged. heldOffice is
+ // the seat he holds today (scripts/gen-roster-seats.mjs and _pdxLegIndex).
  "eric_barlow": {
   "name": "Eric Barlow", "office": "Governor-elect",
-  "state": "Wyoming",
+  "state": "Wyoming", "district": "District 23",
+  "heldOffice": "Wyoming State Senator",
   "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
