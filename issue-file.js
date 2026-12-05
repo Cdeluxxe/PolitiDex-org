@@ -733,7 +733,7 @@
     var n = list.length;
     var head = 'All bills that touch this topic';
     if (!n) {
-      return '<section class="pdxif-topics" data-pdx-issue-bills>' +
+      return '<section class="pdxif-topics" data-pdx-issue-bills' + skinAttr(key) + '>' +
         '<h2>' + esc(head) + '</h2>' +
         '<p class="pdxif-topics-empty">No bill pages on file for this topic yet.</p>' +
         '</section>';
@@ -776,7 +776,7 @@
     // stance-engine side. Mixed and unrated bills sit under Neutral.
     var rated = list.filter(function (h) { return h.dir === 's' || h.dir === 'o'; }).length;
     if (!rated) {
-      return '<section class="pdxif-topics" data-pdx-issue-bills>' + h2 + folded(list) + '</section>';
+      return '<section class="pdxif-topics" data-pdx-issue-bills' + skinAttr(key) + '>' + h2 + folded(list) + '</section>';
     }
     var groups = TOPIC_GROUPS.map(function (g) {
       var items = list.filter(function (h) { return Object.prototype.hasOwnProperty.call(g.dirs, h.dir); });
@@ -785,7 +785,7 @@
         '<h3>' + esc(g.title) + ' <span class="pdxif-topics-n">' + items.length + '</span></h3>' +
         '<p class="pdxif-topics-note">' + esc(g.note) + '</p>' + folded(items) + '</div>';
     }).join('');
-    return '<section class="pdxif-topics" data-pdx-issue-bills data-pdx-topic-grouped>' + h2 + groups + '</section>';
+    return '<section class="pdxif-topics" data-pdx-issue-bills data-pdx-topic-grouped' + skinAttr(key) + '>' + h2 + groups + '</section>';
   }
   function wantsTopicBills() {
     try { return (location.hash || '') === '#pdx-issue-bills'; } catch (e) { return false; }

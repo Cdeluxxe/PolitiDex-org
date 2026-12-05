@@ -549,12 +549,10 @@
         (why && why !== line
           ? '<details class="bd-omni-more" data-bd-more><summary class="bd-omni-more-sum">More</summary><div class="bd-omni-why">' + esc(why) + '</div></details>'
           : '') +
-        // Two doors per topic, with distinct labels. "Quick look" is the same
-        // delegate the issue name uses (data-issue → openIssue); "Open the issue
-        // page" is the issue's own address.
+        // ONE door per topic. "Quick look" is the same delegate the issue name uses
+        // (data-issue → openIssue). The issue page and the sheet are one surface.
         '<div class="bd-omni-acts">' +
           '<button type="button" class="bd-omni-act" data-issue="' + escAttr(it.issueKey) + '" aria-label="Quick look at ' + escAttr(issueLabel(it.issueKey)) + ' on this page">Quick look</button>' +
-          '<a class="bd-omni-act" href="/i/' + encodeURIComponent(it.issueKey) + '" aria-label="Open the issue page for ' + escAttr(issueLabel(it.issueKey)) + '">Open the issue page</a>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -913,6 +911,8 @@
       fillEffects();
       fillTopicLines();
       if (typeof document.querySelector !== 'function') return;
+      var shortEl = document.querySelector('#pdx-bd-scroll [data-bd-short]');
+      if (shortEl && docs[key] && docs[key].n) { shortEl.textContent = docs[key].n; shortEl.hidden = false; }
       var seam = document.querySelector('#pdx-bd-scroll [data-bd-official-seam]');
       if (!seam || seam.childNodes.length) return;
       var html = officialHtml(docs[key], String(cur.sitting || cur.congress || ''), cur.number);
@@ -2280,6 +2280,19 @@
     '</section>';
   }
 
+  // THE BILL FILE'S HEADER CARD, the same card the /b/ page leads with: a framed
+  // card with the docket line, the short name when the file has one (filled in once
+  // the official record loads), the number, the status and the official title.
+  function fileCard(number, status, omni, title, sitting, chamber) {
+    var kick = ['Bill file', sitting, chamber].filter(Boolean).map(esc).join(' \u00b7 ');
+    return '<div class="bd-card">' +
+        '<p class="bd-card-kick"><span class="bd-card-mark" aria-hidden="true"></span>' + kick + '</p>' +
+        '<p class="bd-card-short" data-bd-short hidden></p>' +
+        '<div class="bd-head-top"><span class="bd-num">' + esc(number || 'Measure') + '</span>' + status + omni + '</div>' +
+        '<h2 class="bd-title">' + esc(title || '') + '</h2>' +
+      '</div>';
+  }
+
   function glanceStrip(m, issues, data) {
     var chips = [];
     if (issues && issues.length >= 2) chips.push('<span class="bd-glance bd-glance-omni">📦 ' + issues.length + ' issues bundled</span>');
@@ -2343,8 +2356,7 @@
         '<button type="button" class="bd-btn bd-share-card" data-bd-share-card>🖼 Share image</button>' +
       '</div>';
     return '<div class="bd-head">' +
-        '<div class="bd-head-top"><span class="bd-num">' + esc(m.number || 'Measure') + '</span>' + status + omni + '</div>' +
-        '<h2 class="bd-title">' + esc(m.title || '') + '</h2>' +
+        fileCard(m.number, status, omni, m.title, sittingLabel(m), chamberLabel(m.chamber)) +
         identityFacts(m, data) +
         actionsBar +
       '</div>' +
@@ -2626,9 +2638,7 @@
           '<div class="bd-lite-chips">' + chips + '</div></section>'
       : '';
     return '<div class="bd-head">' +
-        '<div class="bd-head-top"><span class="bd-num">' + esc(card.number || 'Measure') + '</span>' + status + omni + '</div>' +
-        '<h2 class="bd-title">' + esc(card.title || card.shortTitle || '') + '</h2>' +
-        (meta ? '<div class="bd-meta">' + esc(meta) + '</div>' : '') +
+        fileCard(card.number, status, omni, card.title || card.shortTitle, card.congress ? (card.congress + 'th Congress') : '', chamberLabel(card.chamber)) +
         (descriptionOf(card)
           // One rule for what counts as a description, on both paths: a field that
           // is only the measure's name again is read as none here too.
@@ -2767,6 +2777,15 @@
       '.bd-s-introduced,.bd-s-pending{color:#cbd9ec;background:rgba(159,180,212,.1);border-color:rgba(159,180,212,.28);}' +
       '.bd-omnibadge{font:700 .62rem/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#f6d873;background:rgba(245,200,66,.12);border:1px solid rgba(245,200,66,.35);border-radius:999px;padding:.24rem .5rem;}' +
       '.bd-title{font:800 clamp(1.3rem,3.4vw,1.9rem)/1.12 "Bebas Neue","Barlow Condensed",sans-serif;letter-spacing:.02em;color:#fff;margin:.15rem 0 .35rem;}' +
+      // The header card: the /b/ page's framed file header, in the panel.
+      '.bd-card{position:relative;margin:.2rem 0 .9rem;padding:.85rem .9rem .9rem;border:4px double rgba(245,200,66,.5);border-radius:6px;background:linear-gradient(180deg,#131c34 0%,#0d1427 100%);box-shadow:0 10px 28px rgba(0,0,0,.35);min-width:0;}' +
+      '.bd-card-kick{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:0 2.4rem .45rem 0;padding-bottom:.5rem;border-bottom:1px solid rgba(245,200,66,.28);font:700 .72rem/1.3 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9fb4d4;}' +
+      '.bd-card-mark{flex:none;width:1.35rem;height:1.35rem;border-radius:.35rem;background:url(/assets/pdx-mark-192.png) center/cover no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,.12);}' +
+      '.bd-card-short{margin:.2rem 0 0;font:400 clamp(3rem,17vw,4.6rem)/.95 "Bebas Neue","Barlow Condensed",sans-serif;letter-spacing:.04em;color:#f5c842;overflow-wrap:anywhere;}' +
+      '.bd-card-short[hidden]{display:none;}' +
+      '.bd-card .bd-head-top{margin:.25rem 0 .55rem;align-items:center;}' +
+      '.bd-card .bd-num{font:700 clamp(1.7rem,8.5vw,2.4rem)/1.05 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:none;color:#c9d8f2;background:none;border:0;padding:0;border-radius:0;overflow-wrap:anywhere;}' +
+      '.bd-card .bd-title{margin:0;padding-top:.6rem;border-top:1px solid rgba(245,200,66,.28);font:600 clamp(1.05rem,4.3vw,1.35rem)/1.35 Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;letter-spacing:0;color:#f3ecd8;overflow-wrap:anywhere;}' +
       '.bd-meta{font:600 .72rem/1.2 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#8aa0c4;}' +
       '.bd-summary{font:500 .92rem/1.55 "Barlow",sans-serif;color:#b9c8e0;margin:.6rem 0 .5rem;}' +
       '.bd-src{display:inline-block;font:600 .78rem/1.3 "Barlow",sans-serif;color:#7fb4ff;text-decoration:none;}' +

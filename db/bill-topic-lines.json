@@ -1,0 +1,215 @@
+{
+ "_comment": "Display-only. The one line (or few) a bill page, the bill panel and the issue sheet print under each topic, for a ledger-published bill: plain-word rewordings of the ledger's own provision text (db/bill-standard/*.json provisions[].plain), each tied to the provision it came from by `ref`. Same facts and numbers as the ledger; nothing added. Read by scripts/gen-bill-docs.mjs in place of the automatic provision lines for the bills listed here. Checked by scripts/test-bill-topic-lines.mjs. No score, no direction, no ledger mapping is changed.",
+ "119|S. 5653": {
+  "judicial_check": [
+   {
+    "ref": "Div. A, Title I, Sec. 1110",
+    "line": "Bars lawsuits filed more than 150 days after a permit is published, and lets a court that finds a mistake send the permit back to the agency but, in most cases, not cancel it."
+   }
+  ],
+  "datacenter_power": [
+   {
+    "ref": "Div. B, Title I, Sec. 2107",
+    "line": "Requires FERC to make data centers pay the full cost of the power lines they need, and bars utilities from passing those costs on to other customers."
+   },
+   {
+    "ref": "Div. B, Title I, Sec. 2107 (FPA Sec. 229, substitute)",
+    "line": "Bars charging any other customer for the extra retail cost of serving a data center (Senate substitute)."
+   }
+  ],
+  "cost_living": [
+   {
+    "ref": "Div. B, Title I, Sec. 2107",
+    "line": "Requires FERC to make data centers pay the full cost of the power lines they need, and bars utilities from passing those costs on to other customers."
+   },
+   {
+    "ref": "Div. B, Title I, Sec. 2107 (FPA Sec. 229, substitute)",
+    "line": "Bars charging any other customer for the extra retail cost of serving a data center (Senate substitute)."
+   }
+  ],
+  "lands_energy": [
+   {
+    "ref": "Div. B, Title II, Sec. 2213",
+    "line": "Sets deadlines for Interior and Agriculture to act on right-of-way requests for renewable energy projects on federal land, starting with 30 days to check that a request is complete."
+   },
+   {
+    "ref": "Div. B, Title II, Sec. 2215",
+    "line": "Lets a mining claimant claim as many mill sites (land for waste rock and other mining work) as are reasonably needed, up to 5 acres each, on public land."
+   },
+   {
+    "ref": "Div. B, Title II, Subtitle C, Secs. 2221-2229",
+    "line": "Requires geothermal lease sales every year, sets permit deadlines, drops federal permits on mostly non-federal geothermal land, and removes NEPA review for some lease steps."
+   }
+  ],
+  "energy_production": [
+   {
+    "ref": "Div. A, Title IV, Sec. 1402",
+    "line": "Lets an applicant sue if a kind of energy project, such as wind, solar, storage or coal, faces a pattern of deliberate federal permit delay."
+   },
+   {
+    "ref": "Div. A, Title V, Secs. 1501-1504 (substitute only)",
+    "line": "Lets the NRC issue reactor licenses without a hearing when no one asks for one, allows building uranium enrichment plants before licensing, and applies the new review deadlines to certain nuclear facilities (Senate substitute)."
+   },
+   {
+    "ref": "Div. B, Title I, Sec. 2108",
+    "line": "Requires grid operators to let groups of batteries, fuel cells and generators that sit behind a customer's meter sell into wholesale power markets after 18 months."
+   },
+   {
+    "ref": "Div. B, Title II, Subtitle D, Secs. 2231-2234",
+    "line": "Limits hydropower license conditions to those reasonably related to a project's effects, eases approval of small changes, and creates a license path for micro hydrokinetic projects up to 5 MW."
+   },
+   {
+    "ref": "Div. B, Title II, Sec. 2211",
+    "line": "Bars Interior from requiring a federal drilling permit for wells on non-federal land where the federal government owns under half the minerals in the unit, with State and Tribal rules still applying."
+   },
+   {
+    "ref": "Div. A, Title IV, Sec. 1401",
+    "line": "Bars agencies from revoking, suspending or changing a permit that is in effect on or after September 16, 2026, except for court orders, violations, fraud, urgent new harms, or the holder's own request."
+   }
+  ],
+  "permitting_reform": [
+   {
+    "ref": "Div. A, Title I, Sec. 1106",
+    "line": "Requires an environmental impact statement within 2 years and an environmental assessment within 1 year, then sets deadlines for the permit decisions that follow."
+   },
+   {
+    "ref": "Div. A, Title I, Sec. 1102",
+    "line": "Narrows which federal actions need NEPA review, leaving out projects with little federal money or control, or only a federal loan or loan guarantee."
+   },
+   {
+    "ref": "Div. A, Title I, Sec. 1110",
+    "line": "Bars NEPA lawsuits filed more than 150 days after a permit is published."
+   },
+   {
+    "ref": "Div. A, Title III, Sec. 1302",
+    "line": "Shortens Endangered Species Act reviews with other agencies (section 7 consultations) from 90 to 60 days, with an outer limit of 100 days instead of 150."
+   },
+   {
+    "ref": "Div. A, Title II, Sec. 1202",
+    "line": "Limits a State's review of a Clean Water Act permit certification to water-quality rules, and requires clear and convincing evidence to deny it or add conditions."
+   }
+  ],
+  "mine_cleanup": [
+   {
+    "ref": "Div. B, Title II, Sec. 2215",
+    "line": "Lets a mining claimant claim as many mill sites as are reasonably needed for waste rock and tailings, up to 5 acres each, on public land."
+   },
+   {
+    "ref": "Div. B, Title II, Sec. 2215(d) (Abandoned Hardrock Mine Fund)",
+    "line": "Creates the Abandoned Hardrock Mine Fund, filled by fees on the new mill sites and by hardrock lease money on acquired lands, and limits its use to cleaning up abandoned hardrock mines."
+   }
+  ],
+  "enviro_balance": [
+   {
+    "ref": "Div. A, Title VI, Sec. 1602 (substitute only)",
+    "line": "Raises EPA brownfield cleanup grant caps, waives local matches for small or disadvantaged communities, and authorizes $200 million a year for fiscal years 2027-2031 (Senate substitute)."
+   },
+   {
+    "ref": "Div. A, Title III, Secs. 1307-1308",
+    "line": "Authorizes $150 million a year (FY2027-2031) for endangered species reviews and State programs, and $50 million a year (FY2028-2032) for a coastal State grant fund."
+   },
+   {
+    "ref": "Div. B, Title III, Sec. 2302",
+    "line": "Authorizes $200 million a year (FY2027-2036) for the Historic Preservation Fund, and creates grants for Tribal Historic Preservation Officers."
+   }
+  ],
+  "property_rights": [
+   {
+    "ref": "Div. B, Title I, Sec. 2101",
+    "line": "Requires FERC, after notice and at least 45 days of comment, to issue construction permits for power lines between States that it finds are in the national interest."
+   },
+   {
+    "ref": "Div. B, Title I, Sec. 2101(d) (FPA 216(e) rights-of-way)",
+    "line": "Has condemnation cases brought by holders of those FERC permits follow the federal rule for taking property (Rule 71.1) instead of State court practice, and no longer leaves State-owned land out of that power (Senate substitute)."
+   },
+   {
+    "ref": "Div. B, Title II, Sec. 2211",
+    "line": "Bars Interior from requiring a federal drilling permit for wells on non-federal land where the federal government owns under half the minerals in the unit, with State and Tribal rules still applying."
+   }
+  ],
+  "lands_preserve": [
+   {
+    "ref": "Div. A, Title III, Sec. 1302",
+    "line": "Shortens Endangered Species Act reviews with other agencies (section 7 consultations) from 90 to 60 days, with an outer limit of 100 days instead of 150."
+   },
+   {
+    "ref": "Div. B, Title II, Subtitle F, Sec. 2251",
+    "line": "Keeps the offshore leasing ban for national parks, refuges, marine sanctuaries and monuments, but lets Interior, after consulting Commerce, grant rights-of-way inside them."
+   },
+   {
+    "ref": "Div. A, Title III, Sec. 1306",
+    "line": "Requires the Secretary to use State-collected data in species listing decisions when it meets the best-available-science standard."
+   },
+   {
+    "ref": "Div. A, Title III, Sec. 1309 (substitute only)",
+    "line": "Requires Interior to act on State wildlife action plans within 180 days (Senate substitute)."
+   },
+   {
+    "ref": "Div. A, Title III, Secs. 1307-1308",
+    "line": "Authorizes $150 million a year (FY2027-2031) for endangered species reviews and State programs, and $50 million a year (FY2028-2032) for a coastal State grant fund."
+   }
+  ],
+  "infrastructure": [
+   {
+    "ref": "Div. B, Title I, Sec. 2101",
+    "line": "Requires FERC, after notice and at least 45 days of comment, to issue construction permits for power lines between States that it finds are in the national interest."
+   },
+   {
+    "ref": "Div. B, Title I, Secs. 2102-2106, 2109-2110",
+    "line": "Creates a categorical exclusion from environmental review for upgrading existing power lines with new wire (reconductoring) in existing rights-of-way, requires DOE grid studies and regional planning rules, bans federal right-of-first-refusal rules, and promotes advanced grid technology."
+   }
+  ],
+  "gov_transparency": [
+   {
+    "ref": "Div. A, Title I, Sec. 1132",
+    "line": "Sets up a public Environmental Review and Permitting Tracker that shows where project reviews stand."
+   },
+   {
+    "ref": "Div. B, Title I, Secs. 2111, 2114",
+    "line": "Requires access to grid interconnection study data and has the Energy Information Administration add data-center power use to its utility survey (Form 861)."
+   },
+   {
+    "ref": "Div. B, Title II, Sec. 2261 (substitute only)",
+    "line": "Requires DOE to post, within 72 hours, any change to a safety directive or standard for covered DOE nuclear facilities (Senate substitute)."
+   },
+   {
+    "ref": "Div. A, Title I, Sec. 1121",
+    "line": "Replaces NEPA section 209 with an \"ENEPA technologies\" program at the Council on Environmental Quality to build shared permitting data systems, with $5 million a year."
+   }
+  ],
+  "tribal_consultation": [
+   {
+    "ref": "Div. B, Title II, Sec. 2212",
+    "line": "Lets a Tribe grant rights-of-way over its own land without Interior approval once Interior approves the Tribe's rules, and exempts that approval from NEPA, historic-preservation and endangered-species review."
+   },
+   {
+    "ref": "Div. B, Title III, Sec. 2301 (Tribal property definition)",
+    "line": "Adds a legal definition of \"property of traditional religious or cultural importance\" to the National Register eligibility section."
+   },
+   {
+    "ref": "Div. B, Title III, Sec. 2301",
+    "line": "Redefines \"adverse effect\" so visual, atmospheric or audible effects generally do not count, sets review timelines, and lets Interior suspend State and Tribal preservation programs that miss them."
+   },
+   {
+    "ref": "Div. B, Title III, Sec. 2302",
+    "line": "Authorizes $200 million a year (FY2027-2036) for the Historic Preservation Fund, and creates grants for Tribal Historic Preservation Officers."
+   }
+  ],
+  "states_federal_power": [
+   {
+    "ref": "Div. A, Title II, Sec. 1202",
+    "line": "Limits a State's review of a Clean Water Act permit certification to water-quality rules, and requires clear and convincing evidence to deny it or add conditions."
+   },
+   {
+    "ref": "Div. B, Title I, Sec. 2101",
+    "line": "Requires FERC, after notice and at least 45 days of comment, to issue construction permits for power lines between States that it finds are in the national interest."
+   }
+  ],
+  "disaster_resilience": [
+   {
+    "ref": "Div. A, Title VI, Sec. 1601 (substitute only)",
+    "line": "Treats prescribed fires, including Tribal cultural burning, as \"exceptional events\" that EPA may leave out of air-quality compliance data (Senate substitute)."
+   }
+  ]
+ }
+}

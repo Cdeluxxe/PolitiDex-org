@@ -456,7 +456,7 @@ function billAlsoLine(d: BillDoc): string {
   const keyed = d.issues.filter((x) => x.key && /^[A-Za-z0-9_]+$/.test(x.key));
   if (!keyed.length) return "";
   return (
-    `<p class="pdx-bill-also" data-pdx-bill-also><span class="pdx-bill-also-k">Also touches:</span> ` +
+    `<p class="pdx-bill-also" data-pdx-bill-also><span class="pdx-bill-also-k">Every topic this bill touches:</span> ` +
     keyed.map((x) =>
       `<a class="pdx-bill-tag" href="/i/${attr(encodeURIComponent(x.key))}" data-pdx-bill-tag="${attr(x.key)}">${text(x.issue)}</a>`
     ).join(" ") +
@@ -512,8 +512,8 @@ function billTopicBillsBlock(d: BillDoc): string {
     return `<li data-pdx-bill-topic="${attr(r.key)}"><a class="pdx-bill-topics-all" href="${href}">${text(label)}</a>${split}${more}</li>`;
   }).join("");
   const head = rows.length === 1
-    ? "All bills that touch this topic"
-    : `All bills that touch this topic <span class="pdx-bill-topics-n">${rows.length} topics</span>`;
+    ? "Other bills on this topic"
+    : `Other bills on each topic <span class="pdx-bill-topics-n">${rows.length} topics</span>`;
   const inner = `<h2>${head}</h2><ul>${items}</ul>`;
   return rows.length > 6
     ? `<section class="pdx-bill-topics" data-pdx-bill-topics><details><summary><h2>${head}</h2></summary><ul>${items}</ul></details></section>`
@@ -800,7 +800,7 @@ function billDocBlock(d: BillDoc, forPath: string): string {
   const kicker = ["Bill file", d.sittingText, chamber].filter(Boolean).map(text).join(" · ");
   const issues = d.issues.length
     ? `<section class="pdx-bill-issues" data-pdx-bill-issues>` +
-      `<h2>Every topic this act touches</h2><ul>` +
+      `<h2>What the bill does on each topic</h2><ul>` +
       uniqueTopicItems(d.issues).map((x) => {
         // A row with an issue key is an anchor target (#pdx-topic-<key>, which the
         // "Also touches" chips scroll to), takes its core family's colour from
@@ -813,7 +813,6 @@ function billDocBlock(d: BillDoc, forPath: string): string {
         const acts = k
           ? `<span class="pdx-bill-acts" data-pdx-bill-acts>` +
             `<a class="pdx-bill-act" href="${href}" data-pdx-open-drawer="${attr(k)}" aria-label="${attr("Quick look at " + x.issue + " on this page")}">Quick look</a>` +
-            `<a class="pdx-bill-act" href="${href}" data-pdx-issue-page="${attr(k)}" aria-label="${attr("Open the issue page for " + x.issue)}">Open the issue page</a>` +
             `</span>`
           : "";
         return `<li data-pdx-bill-issue${idAttr}><span class="pdx-bill-iss-i">${text(x.issue)}</span>` +

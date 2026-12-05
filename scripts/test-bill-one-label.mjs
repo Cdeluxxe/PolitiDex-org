@@ -187,8 +187,9 @@ section("4 · the document's seam is byte-identical for H.J.Res. 131");
 // Pinned from the seam the edge wrote. The Quick look / Open the issue page
 // labels (this pass) change the topic-row doors, so the pin moves with them. A
 // regenerated db/bill-docs.json that legitimately changes this bill's document
-// also moves this pin on purpose, in the same change.
-const SEAM_SHA256 = "62aff23a034ed882ceff7b73482a271e2dc2da53eeb3f3b3743293957cfeab7e";
+// also moves this pin on purpose, in the same change. (v292: one Quick look door per
+// topic row, and the renamed topic headings.)
+const SEAM_SHA256 = "f990cf19d75130168d21c6c1b189d9f2bba345eb0e4c4d111a4b5f8d6a6d4c54";
 // The "Also touches" line (v363) is the one addition: with it taken out the seam
 // is the pinned copy, and the line itself is the seam's four issues, each a link
 // to its own issue page.

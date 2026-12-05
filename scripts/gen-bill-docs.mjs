@@ -429,6 +429,9 @@ export function ledgerDocs(root) {
     strict: true,
   };
   const labels = issueLabels(R("issue-map.js"));
+  const topicLines = fs.existsSync(path.join(root || ROOT, "db/bill-topic-lines.json"))
+    ? Object.fromEntries(Object.entries(JSON.parse(R("db/bill-topic-lines.json"))).filter(([k]) => k[0] !== "_"))
+    : {};
   const out = {};
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json")).sort()) {
     const L = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
@@ -450,6 +453,16 @@ export function ledgerDocs(root) {
       for (const k of p.issueKeys || []) {
         if (!/^[A-Za-z0-9_]+$/.test(k)) continue;
         (pv[k] = pv[k] || []).push(plain);
+      }
+    }
+    // Hand-picked, plain-word lines for a ledger bill (db/bill-topic-lines.json), each
+    // tied to a ledger provision by ref. When the file has this bill, its lines are the
+    // ones printed under each topic it lists, in its order. Display only.
+    const hand = (topicLines[`${sitting}|${number}`]) || null;
+    if (hand) {
+      for (const [k, list] of Object.entries(hand)) {
+        const lines = list.map((x) => String(x.line || "").replace(/\s+/g, " ").trim()).filter(Boolean);
+        if (lines.length && /^[A-Za-z0-9_]+$/.test(k)) pv[k] = lines;
       }
     }
     const m = [...new Map(rows.filter((x) => x.i).map((x) => [x.k, { i: x.i, k: x.k }])).values()]
@@ -554,6 +567,11 @@ export function billOfficial(docs, people) {
     if (d.su) e.su = d.su;
     if (d.h && d.h.length) e.h = d.h.filter((x) => x && x.a).map((x) => [x.d || "", x.a, x.x || ""]);
     if (d.rs) e.rs = d.rs;
+    // The short name a ledger-published file is known by (BAAJA): the first stored
+    // name that reads as an acronym, else the first one. The page's own headline rule.
+    const names = ((d.ld && d.ld.a) || []).filter((n) => typeof n === "string" && n);
+    const lead = names.find((n) => /^[A-Z][A-Z0-9&.-]{1,11}$/.test(n)) || names[0] || "";
+    if (lead) e.n = lead;
     out[key] = e;
   }
   return out;
