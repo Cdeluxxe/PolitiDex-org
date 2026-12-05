@@ -232,6 +232,41 @@
 .pdxif-bar[data-ic] .pdxif-title { color: var(--pdx-ic-ink); }
 .pdxif-name { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
 
+/* The jump from the letterhead down to the bills list on this same page.
+   A pasted /i/<key> link opens this file; the button is the way into the
+   bills themselves, which sit further down the scroller on a phone. Family
+   colour comes from the same --pdx-ic tokens as the title. */
+.pdxif-bills-jump {
+  display: inline-block;
+  margin: 0.45rem 0 0;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: rgb(232, 238, 251);
+  background: rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  max-width: 100%;
+}
+.pdxif-bar[data-ic] .pdxif-bills-jump {
+  color: var(--pdx-ic-ink);
+  border-color: var(--pdx-ic-soft, var(--pdx-ic));
+  background: var(--pdx-ic-wash, rgba(255, 255, 255, 0.06));
+}
+.pdxif-bills-jump:hover,
+.pdxif-bills-jump:focus-visible {
+  border-color: rgb(255, 255, 255);
+  outline: none;
+}
+.pdxif-bar[data-ic] .pdxif-bills-jump:hover,
+.pdxif-bar[data-ic] .pdxif-bills-jump:focus-visible {
+  border-color: var(--pdx-ic);
+}
+
 /* The family door, above the title. The CORE half is the visible crumb —
    tapping it closes this panel and opens the desk on that shelf. The child
    half stays in the markup (it is this file, and tests read it) but is not

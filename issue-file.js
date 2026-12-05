@@ -637,6 +637,9 @@
           '<span class="pdxif-name">' + esc(labelOf(key)) + '</span>' +
           scopeControl(key) +
         '</h2>' +
+        '<a class="pdxif-bills-jump" href="#pdx-issue-bills" ' +
+          'onclick="return window.PDXIssueFile.seeTopicBills()">' +
+          'See all bills on this topic</a>' +
       '</div>';
   }
 
@@ -1176,6 +1179,7 @@
       if (scroller && !wantsTopicBills()) scroller.scrollTop = 0;
     } catch (e) {}
     paintTopicBills(k);
+    hideTopicCrawl();
     return true;
   }
 
@@ -1365,6 +1369,28 @@
   // it mounts. It scrolls and it focuses; it does not open, close, filter or
   // re-render anything, and a missing anchor is a no-op rather than a jump to the
   // top of the page.
+  // The letterhead jump on /i/<key>: same bills list the hash already names,
+  // scrolled inside the file's own scroller (the window does not move).
+  // The edge may have written a first-byte topic header into issue.html for
+  // crawlers and readers with no script. Once this file is on screen, that
+  // header is a summary sitting under a full-bleed panel, so it is hidden
+  // (not removed) the same way the person file hides #pdx-crawl-person.
+  function hideTopicCrawl() {
+    try {
+      var node = document.getElementById('pdx-crawl-topic');
+      if (!node) return;
+      node.hidden = true;
+      try { node.style.display = 'none'; } catch (e2) {}
+    } catch (e) {}
+  }
+  function seeTopicBills() {
+    // Only the in-page hash, so the address module still owns the path.
+    try {
+      if ((location.hash || '') !== '#pdx-issue-bills') location.hash = 'pdx-issue-bills';
+    } catch (e) {}
+    scrollTopicBills();
+    return false;
+  }
   function seeMeasures(id) {
     var n = null;
     try { n = document.getElementById(String(id == null ? '' : id)); } catch (e) { n = null; }
@@ -1435,6 +1461,7 @@
     // on and the module's own name is already on the window.
     familyJump: familyJump,
     deskJump: deskJump,
+    seeTopicBills: seeTopicBills,
     seeMeasures: seeMeasures,
     share: share,
     isOpen: function () { return !!_open; },

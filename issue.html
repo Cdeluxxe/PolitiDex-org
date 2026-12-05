@@ -765,17 +765,11 @@
        attribute order included, and scripts/test-issue-shell.mjs pins each one
        against the regexes that edge function actually uses.
 
-       THE EDGE FUNCTION DOES NOT ROUTE /i/* AND IS NOT BEING EXTENDED TO IT.
-       share-preview.ts's path list is ["/", "/index.html", "/issue/*",
-       "/vote/*", "/p/*", "/b/*"] — /i/* is absent, and /issue/* stays on
-       index.html in this pass. Adding /i/* would mean the edge writing a card
-       for an issue key, and there is no server-side resolver for an ISSUE_MAP
-       key: the function would have nothing to say and would emit the generic
-       site card, which is the one outcome this pass was told not to produce. So
-       the anchors below are the pre-rewrite state, they are correct and
-       complete, and the day /i/* gets a real resolver the tags are already the
-       right shape for it to rewrite. .netlify/results.md records this as a
-       deliberate limit rather than an oversight.
+       share-preview.ts now routes /i/* as well as /issue/*. /i/<key> is the
+       Issue File; /issue/<slug> is a Spotlight writeup. The anchors below are
+       the pre-rewrite fallback (generic site tags) and the exact shape
+       applyMeta fills when the key resolver can name the topic. A key the
+       index does not hold is left as the generic tags, never an invented card.
 
        index.html's WebSite/Organization JSON-LD is deliberately NOT copied, for
        the reason person.html gives: it describes the front page, and an issue
