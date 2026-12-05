@@ -109,7 +109,12 @@ export function totalsFrom(row) {
   };
 }
 
-const counted = (r) => r && r.memo_code !== "X" && !/EARMARK|ERMK/i.test(String(r.memo_text || ""));
+// A row counts unless it is a memo row or an earmark: an earmark is an
+// individual's donation passed through a conduit, which is that person's money,
+// not the committee's. FEC marks one by its memo text OR by its receipt type
+// ("EARMARKED CONTRIBUTION(S)", "EARMARKED THROUGH ..."), and some rows carry
+// only the receipt type — the same rule netlify/lib/aipac-fec-core.mjs reads.
+const counted = (r) => r && r.memo_code !== "X" && !/EARMARK|ERMK/i.test(String(r.memo_text || "")) && !/EARMARK/i.test(String(r.receipt_type_full || ""));
 
 /**
  * Schedule A committee rows → the largest committee givers, summed per committee.
