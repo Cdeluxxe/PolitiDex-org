@@ -466,6 +466,19 @@ ok(/function billCardButtonHtml/.test(slinks) && /data-pdx-bcard/.test(slinks) &
 ok(/data-bd-share-card/.test(read("bill-detail.js")) && /openBillCardPicker/.test(read("bill-detail.js")) && /detailFor: detailFor/.test(read("bill-detail.js")), "bill drawer: Share image button opens the picker with the record it loaded");
 ok(/shareRowHtml\(r\)/.test(read("issue-page.js")) && /billShareBtn\(item\)/.test(read("voting-record.js")) && /longTitle: it\.longTitle/.test(read("voting-record.js")), "issue-page rows and vote rows carry the bill share chip; the state-vote payload carries longTitle");
 ok(!/lens/i.test(read("netlify.toml")) && !/\/b\/.*lens/.test(read("netlify.toml")), "no new route for lenses");
+ok(typeof R.sheetClearance === "function" && R.sheetClearance().z > 2147483000 && /safe-area-inset-bottom/.test(R.sheetClearance().pad), "share sheets sit above the offline banner (z > 2147483000) and pad for the iOS home indicator");
+{
+  const barStyle = { position: "fixed", display: "block", visibility: "visible", opacity: "1" };
+  const fakeEl = { id: "fake-login-bar", closest: () => null, getBoundingClientRect: () => ({ height: 56, width: 470, top: 844, bottom: 900 }) };
+  const prevDoc = win.document, prevH = win.innerHeight, prevCS = win.getComputedStyle;
+  win.innerHeight = 900;
+  win.document = { body: { getElementsByTagName: () => [fakeEl] } };
+  win.getComputedStyle = () => barStyle;
+  const c = R.sheetClearance();
+  ok(c.bar >= 56 && /72px \+ env\(safe-area-inset-bottom/.test(c.pad), "a fixed bottom bar (Collaborate / Log in) lifts the sheet by its height");
+  win.document = prevDoc; win.innerHeight = prevH; win.getComputedStyle = prevCS;
+}
+
 
 // button + lazy loading
 const links = read("share-links.js");

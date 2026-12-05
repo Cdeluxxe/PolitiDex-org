@@ -1703,6 +1703,30 @@
   // Used when the platform refused the share (no file sharing, or the tap's
   // activation expired while the image was drawn). A second tap on "Share
   // image" carries its own activation; "Save image" always works.
+  // Lift a share sheet above any fixed bottom chrome (the Collaborate / Log in bar,
+  // the Your Trail bar, the offline banner) and the iOS home indicator, so the last
+  // lens and the Save / Close buttons stay visible and tappable. Same idea as the
+  // profile share sheet, which adds env(safe-area-inset-bottom) to its padding.
+  // z-index sits above the offline banner's 2147483000.
+  var SHEET_Z = 2147483640;
+  function sheetClearance() {
+    var bar = 0;
+    try {
+      var vh = window.innerHeight || 0, nodes = document.body ? document.body.getElementsByTagName('*') : [];
+      for (var i = 0; i < nodes.length && i < 400; i++) {
+        var n = nodes[i];
+        if (!n || n.id === 'pdx-shr-sheet' || n.id === 'pdx-bcard-sheet' || (n.closest && n.closest('#pdx-shr-sheet, #pdx-bcard-sheet'))) continue;
+        var st = window.getComputedStyle(n);
+        if ((st.position !== 'fixed' && st.position !== 'sticky') || st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity) === 0) continue;
+        var r = n.getBoundingClientRect();
+        if (r.height < 24 || r.height > vh * 0.45 || r.width < 80) continue;
+        var fromBottom = vh - r.bottom;
+        if (fromBottom >= -2 && fromBottom < 24 && r.top > vh * 0.5) bar = Math.max(bar, Math.ceil(r.height - Math.max(0, fromBottom)));
+      }
+    } catch (e) {}
+    return { z: SHEET_Z, pad: '16px 16px calc(' + (16 + bar) + 'px + env(safe-area-inset-bottom, 0px))', bar: bar };
+  }
+
   function closeSheet() {
     var el = document.getElementById('pdx-shr-sheet');
     if (el && el.parentNode) el.parentNode.removeChild(el);
@@ -1720,7 +1744,8 @@
     var el = document.createElement('div');
     el.id = 'pdx-shr-sheet';
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Share this record as an image');
-    el.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(3,8,18,.82);display:flex;align-items:center;justify-content:center;padding:16px;';
+    var clear = sheetClearance();
+    el.style.cssText = 'position:fixed;inset:0;z-index:' + clear.z + ';background:rgba(3,8,18,.82);display:flex;align-items:center;justify-content:center;padding:' + clear.pad + ';box-sizing:border-box;';
     var canFiles = false;
     try { canFiles = !!(navigator.canShare && navigator.canShare({ files: [new File([blob], name, { type: 'image/png' })] })); } catch (e) {}
     el.innerHTML =
@@ -1858,8 +1883,9 @@
     var el = document.createElement('div');
     el.id = 'pdx-bcard-sheet';
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Share this bill as an image');
-    el.style.cssText = 'position:fixed;inset:0;z-index:2147482900;background:rgba(3,8,18,.78);display:flex;align-items:flex-end;justify-content:center;padding:0;';
-    el.innerHTML = '<div data-bc="panel" style="background:#0f1d36;border:1px solid rgba(159,180,212,.25);border-radius:16px 16px 0 0;max-width:460px;width:100%;max-height:86%;overflow:auto;padding:16px 14px calc(16px + env(safe-area-inset-bottom,0px));color:#dbe6f5;font:500 14px/1.4 Inter,Arial,sans-serif;">' +
+    var clear = sheetClearance();
+    el.style.cssText = 'position:fixed;inset:0;z-index:' + clear.z + ';background:rgba(3,8,18,.78);display:flex;align-items:flex-end;justify-content:center;padding:' + clear.pad + ';box-sizing:border-box;';
+    el.innerHTML = '<div data-bc="panel" style="background:#0f1d36;border:1px solid rgba(159,180,212,.25);border-radius:16px 16px 0 0;max-width:460px;width:100%;max-height:86%;overflow:auto;padding:16px 14px;color:#dbe6f5;font:500 14px/1.4 Inter,Arial,sans-serif;">' +
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;"><strong data-bc="title" style="font:700 15px/1.25 \'Barlow Condensed\',Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f5c842;"></strong>' +
       '<button type="button" data-bc="close" aria-label="Close" style="min-height:36px;min-width:36px;border-radius:10px;border:1px solid rgba(159,180,212,.25);background:transparent;color:#9fb4d4;font-size:18px;line-height:1;">×</button></div>' +
       '<div data-bc="body"></div></div>';
@@ -1927,6 +1953,7 @@
     billRecord: billRecord,
     payloadFor: payloadFor,
     pickBill: pickBill,
+    sheetClearance: sheetClearance,
     normalize: normalize,
     fromVrItem: fromVrItem,
     fromStateVote: fromStateVote,
