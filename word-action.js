@@ -5470,6 +5470,16 @@
   //   · IT IS NOT A SIDE. No lead, no tier, no direction word and no arithmetic
   //     over it — a surface that added it to either integer would be reporting an
   //     abstention as a vote, which is the exact defect this discloses.
+  function shapeInventory(x) {
+    try {
+      var C = window.PDXConsistency;
+      var pid = (x && (x.pid || x.owner)) || '';
+      var key = (x && x.key) || '';
+      if (C && typeof C.inventoryPhrase === 'function' && pid && key)
+        return C.inventoryPhrase(pid, key) || '';
+    } catch (e) {}
+    return '';
+  }
   function shapeNoSideHtml(x) {
     var n = (typeof x.noSide === 'number') ? x.noSide : 0;
     if (n <= 0) return '';
@@ -5480,6 +5490,8 @@
   }
   function shapeTallyHtml(x) {
     var none = shapeNoSideHtml(x);
+    var inv = shapeInventory(x);
+    if (inv) return '<span class="pdxwa-shape-n">· ' + esc(inv) + '</span>' + none;
     if (x.counts) return none;
     var t = x.sideCounts || '';
     if (t) return '<span class="pdxwa-shape-n">· ' + esc(t) + '</span>' + none;
@@ -5495,8 +5507,9 @@
   // vocabularies for one row. So the phrase moves here and both callers read it.
   function shapeRowSay(x) {
     if (!x) return '';
-    var sayN = (x.counts || x.sideCounts || '') +
-      (x.noSideCount ? ((x.counts || x.sideCounts) ? ' · ' : '') + x.noSideCount : '');
+    var inv = shapeInventory(x);
+    var sayN = (inv || x.counts || x.sideCounts || '') +
+      (x.noSideCount ? ((inv || x.counts || x.sideCounts) ? ' · ' : '') + x.noSideCount : '');
     return x.label + ' — formal record: ' + (x.patLabel || 'on file') +
       (sayN ? ' (' + sayN + ')' : '');
   }

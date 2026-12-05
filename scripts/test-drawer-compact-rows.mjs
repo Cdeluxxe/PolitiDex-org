@@ -273,7 +273,32 @@ if (HEAD_SRC && HEAD_SRC !== SRC) {
   // The two things this pass changes, undone, so the rest can be compared byte for byte.
   // The 🧾 Quick proof block under the Formal record head (v598) is new; set aside.
   const noQp = (s) => String(s || "").replace(/<section class="pdxgap-qp"[\s\S]*?<\/section><!--\/pdxgap-qp-->/g, "");
-  const norm = (s) => noQp(s)
+  const noFold = (s) => String(s || "")
+    .replace(/<tr class="pdxlg-fold-h"[\s\S]*?<\/tr>/g, "")
+    .replace(/\s*class="pdxlg-fold-sub"/g, "")
+    .replace(/<\/tbody>\s*<tbody[^>]*>/g, "")
+    .replace(/<tbody class="pdxlg-fold"[^>]*>/g, "<tbody>")
+    .replace(/<\/?tbody[^>]*>/g, "")
+    .replace(/ data-pdxlg-fold="[^"]*"/g, "")
+    .replace(/ data-pdxlg-fold-h="[^"]*"/g, "")
+    // Display-only inventory wording on record chips ("18 votes on 2 bills").
+    .replace(/<span class="pdxst-pat-n">[\s\S]*?<\/span>/g, "")
+    .replace(/<span class="pdxst-lead-n">[\s\S]*?<\/span>/g, "")
+    .replace(/<span class="pdxso-chip-n">[\s\S]*?<\/span>/g, "")
+    .replace(/<span class="pdxgap-read-t">[\s\S]*?<\/span>/g, "")
+    .replace(/ aria-label="[^"]*"/g, "")
+    .replace(/ title="[^"]*"/g, "");
+  const sortActs = (s) => String(s || "").replace(/<table class="pdxlg-t">([\s\S]*?)<\/table>/g, (_, inner) => {
+    const thead = (inner.match(/<thead>[\s\S]*?<\/thead>/) || [""])[0];
+    const rest = inner.replace(/<thead>[\s\S]*?<\/thead>/, "");
+    const rows = [];
+    const re = /<tr\b[^>]*data-pdxlg-row="(\d+)"[\s\S]*?(?=<tr\b[^>]*data-pdxlg-row="|$)/g;
+    let m;
+    while ((m = re.exec(rest))) rows.push({ i: Number(m[1]), html: m[0] });
+    rows.sort((a, b) => a.i - b.i);
+    return '<table class="pdxlg-t">' + thead + rows.map((r) => r.html).join("") + '</table>';
+  });
+  const norm = (s) => sortActs(noFold(noQp(s)))
     // Header polish: wordmark at the top left, and the register line under the
     // person is a topic chip (and a link when the family table is present).
     .replace(/<a\b[^>]*class="pdxgap-brand"[\s\S]*?<\/a>/g, "")
@@ -303,8 +328,8 @@ if (HEAD_SRC && HEAD_SRC !== SRC) {
       const hh = hw.PDXConsistency.gapViewHtml(pid, r.key) || "", nh = nw.PDXConsistency.gapViewHtml(pid, r.key) || "";
       if (norm(hh) === norm(nh)) parityPass++;
       else parity.push(`${pid} × ${r.key}: the drawer differs from HEAD beyond the note's place and the collapsed rows`);
-      const links = (s) => (s.match(/https?:\/\/(?:www\.)?congress\.gov[^"' <]*/g) || []).join("\n");
-      if (links(noQp(hh)) === links(noQp(nh))) parityPass++; else parity.push(`${pid} × ${r.key}: the Congress.gov links changed`);
+      const links = (s) => (s.match(/https?:\/\/(?:www\.)?congress\.gov[^"' <]*/g) || []).slice().sort().join("\n");
+      if (links(noFold(noQp(hh))) === links(noFold(noQp(nh)))) parityPass++; else parity.push(`${pid} × ${r.key}: the Congress.gov links changed`);
     }
   }
   if (!headNote) parity.push(`HEAD's ${PID} × ${KEY} drawer printed no no-side note — this suite has no subject`);
