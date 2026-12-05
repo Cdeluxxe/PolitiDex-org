@@ -2282,7 +2282,8 @@
 
   // THE BILL FILE'S HEADER CARD, the same card the /b/ page leads with: a framed
   // card with the docket line, the short name when the file has one (filled in once
-  // the official record loads), the number, the status and the official title.
+  // the official record loads), the number, the status and the official title. The
+  // sitting is left to the identity rows below (printed once, not twice).
   function fileCard(number, status, omni, title, sitting, chamber) {
     var kick = ['Bill file', sitting, chamber].filter(Boolean).map(esc).join(' \u00b7 ');
     return '<div class="bd-card">' +
@@ -2356,7 +2357,7 @@
         '<button type="button" class="bd-btn bd-share-card" data-bd-share-card>🖼 Share image</button>' +
       '</div>';
     return '<div class="bd-head">' +
-        fileCard(m.number, status, omni, m.title, sittingLabel(m), chamberLabel(m.chamber)) +
+        fileCard(m.number, status, omni, m.title, '', chamberLabel(m.chamber)) +
         identityFacts(m, data) +
         actionsBar +
       '</div>' +
@@ -2638,7 +2639,7 @@
           '<div class="bd-lite-chips">' + chips + '</div></section>'
       : '';
     return '<div class="bd-head">' +
-        fileCard(card.number, status, omni, card.title || card.shortTitle, card.congress ? (card.congress + 'th Congress') : '', chamberLabel(card.chamber)) +
+        fileCard(card.number, status, omni, card.title || card.shortTitle, '', chamberLabel(card.chamber)) +
         (descriptionOf(card)
           // One rule for what counts as a description, on both paths: a field that
           // is only the measure's name again is read as none here too.

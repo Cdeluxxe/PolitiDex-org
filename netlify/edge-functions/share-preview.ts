@@ -800,7 +800,7 @@ function billDocBlock(d: BillDoc, forPath: string): string {
   const kicker = ["Bill file", d.sittingText, chamber].filter(Boolean).map(text).join(" · ");
   const issues = d.issues.length
     ? `<section class="pdx-bill-issues" data-pdx-bill-issues>` +
-      `<h2>What the bill does on each topic</h2><ul>` +
+      `<h2>Every topic this act touches</h2><ul>` +
       uniqueTopicItems(d.issues).map((x) => {
         // A row with an issue key is an anchor target (#pdx-topic-<key>, which the
         // "Also touches" chips scroll to), takes its core family's colour from
