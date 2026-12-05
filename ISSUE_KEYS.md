@@ -107,10 +107,15 @@ Work down in order. Each step names the file and the test that catches a miss.
    key by itself. In the same PR, find the already-mapped bills that fit and map them, as
    `20261010000000_vr_vocab_wave_v1` did. Review each one's direction (`support_meaning`).
    Say in the PR which bills were re-tagged.
-9. **Decide about the Evidence Locker.** New crawls pick up the new key on their own. Old
-   Locker items are only re-read for it when `RULES_VERSION` in
-   `netlify/lib/stance-score-core.mjs` is bumped, which re-scores the whole Locker. A
-   bump is a scoring-rule change: **do it only with the owner's explicit OK.**
+9. **Decide about the Evidence Locker.** New crawls pick up the new key on their own: every
+   page the crawler fetches is scored across all topics, so a re-fetched page can add a Locker
+   item on the new key. A `RULES_VERSION` bump in `netlify/lib/stance-score-core.mjs` does
+   **not** do that. The re-score pass (`netlify/lib/locker-rescore.mjs`, `rescoreItem`) re-reads
+   each old item only under **its own topic** and drops every other topic's read, so it adds no
+   item on a new key. What a bump does do is rewrite every clear Locker item to the new version,
+   retire the ones whose page no longer reads, and recompute every touched politician's promoted
+   stances. That is a scoring-rule change: **do it only with the owner's explicit OK, and not as
+   a way to fill a new key.**
 10. **Log it.** Add the decision to `db/vr-issue-key-proposals.md`. The New keys row shows
     **Shipped** once the key is in the register.
 
@@ -122,7 +127,7 @@ a new `parent:` works right away.
 | Thing | New key shows up |
 | --- | --- |
 | Crawler reads of stance pages | On the next pass (about every 2.5 days for the full roster, faster for focus lists), once step 6 is done |
-| Old Evidence Locker items | Only after a `RULES_VERSION` bump (step 9) |
+| Old Evidence Locker items | When the crawler fetches the page again (a `RULES_VERSION` bump does not add new-key items; step 9) |
 | Bills already mapped | Only after a re-tag (step 8) |
 | Unmapped bills | Automatically, through the proposer and `vr-mapping-catchup` |
 | Parent borrowing | Immediately |
