@@ -221,7 +221,7 @@ ok(bc.texts.includes("Permanent: no end date") && bc.texts.includes("Temporary p
 ok(bc.texts.some((t) => /^Source: Congressional Research Service, R48611, Jul 29, 2025$/.test(t)), "bill card: the CRS R48611 source line");
 ok(bc.texts.includes("HOW IT PASSED") && bc.texts.some((t) => /Passed 51–50\. The Vice President cast the tie-breaking vote\./.test(t)) && bc.texts.some((t) => /Passed 218–214 on the final vote\./.test(t)) && bc.texts.includes("Jul 1, 2025") && bc.texts.includes("Jul 3, 2025"), "bill card: the Senate 51–50 (VP tie-break, Jul 1, 2025) and the House result are printed with dates");
 ok(/irs\.gov/.test(bt) && /senate\.gov/.test(bt) && /clerk\.house\.gov/.test(bt) && /congress\.gov/.test(bt), "bill card: every source is written out (CRS, IRS, Senate, House Clerk)");
-ok(bc.texts.includes("politidex.fyi/b/119/H.R.%201") && !bc.texts.some((t) => /politidex\.fyi\/p\//.test(t)), "bill card: the footer is the bill's own existing page /b/119/H.R. 1, not a person's page");
+ok(bc.texts.includes("politidex.fyi/b/119/H.R. 1") && !bc.texts.some((t) => /%20/.test(t)) && !bc.texts.some((t) => /politidex\.fyi\/p\//.test(t)), "bill card: the footer is the bill's own existing page /b/119/H.R. 1, not a person's page");
 ok(/PDX_BILL_PAGES/.test(read("bill-pages.js")) && /"119\/H\.R\. 1": 1/.test(read("bill-pages.js")), "the footer address is an existing bill page (no new route)");
 ok(!/#4ade80|#f87171|#22c55e|#ef4444|#16a34a|#dc2626/i.test(JSON.stringify(bc.ops)), "bill card: no green or red");
 ok(!bc.overflow && bc.H <= R.MAX_H && bc.H >= 1350, "bill card: fits its canvas with nothing trimmed");
@@ -230,6 +230,59 @@ noTextCollisions(bc, "bill card");
 ok(R.caption(billRec).includes("H.R. 1") && R.caption(billRec).includes("politidex.fyi/b/119/H.R.%201") && !/\bvoted\b/i.test(R.caption(billRec)), "bill card: the caption names the bill and its page, with no person");
 ok(R.fileName(billRec) === "politidex-bill-h-r-1-card.png", "bill card: its own file name");
 ok(R.normalize("bill", null) && R.plan(R.normalize("bill", {}), measure).texts.length > 0, "an empty bill payload still plans without throwing");
+
+
+// v11: the other votes on the stance's own topic key (stance card only)
+const mk = (n, title, pos, date, roll, ch, o) => Object.assign({ kind: "vote", chamber: ch || "senate", rollNumber: roll, congress: 119, session: 1, position: pos, number: n, title, date, isProcedural: false, advanceInverted: false,
+  source: { label: ch === "house" ? "U.S. House Clerk" : "U.S. Senate (LIS roll-call vote)", url: ch === "house" ? "https://clerk.house.gov/Votes/2025" + roll : "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00" + roll + ".htm" },
+  issues: [{ issueKey: "lower_taxes", supportMeaning: "yea_supports" }] }, o || {});
+const tItems = [
+  mk("H.R. 1", "H.R. 1 — One Big Beautiful Bill Act (reconciliation, title II of H. Con. Res. 14)", "yea", "2025-07-01T15:49:00.000Z", 372),
+  mk("H.R. 1", "H.R. 1 — One Big Beautiful Bill Act", "nay", "2025-07-01T15:00:00.000Z", 354, "senate", { isProcedural: true, advanceInverted: true }),
+  mk("H.R. 1", "H.R. 1 — One Big Beautiful Bill Act", "yea", "2025-06-28T15:00:00.000Z", 329, "senate", { isProcedural: true }),
+  mk("H.Con.Res. 14", "Establishing the congressional budget for the United States Government for fiscal year 2025", "yea", "2025-04-05T12:26:00.000Z", 191),
+  mk("H.R. 5376", "Inflation Reduction Act of 2022", "nay", "2022-08-07T19:04:00.000Z", 325, "senate", { congress: 117, session: 2, issues: [{ issueKey: "lower_taxes", supportMeaning: "yea_opposes" }] }),
+  mk("S. 1", "A bill that raises income taxes", "yea", "2024-03-01T12:00:00.000Z", 77, "senate", { issues: [{ issueKey: "lower_taxes", supportMeaning: "yea_opposes" }] }),
+  mk("S. 2", "Not on this topic", "yea", "2024-03-02T12:00:00.000Z", 78, "senate", { issues: [{ issueKey: "gun_rights", supportMeaning: "yea_supports" }] }),
+  mk("S. 3", "Present vote", "present", "2024-03-03T12:00:00.000Z", 79),
+  mk("S. 4", "Both ways on the key", "yea", "2024-03-04T12:00:00.000Z", 80, "senate", { issues: [{ issueKey: "lower_taxes", supportMeaning: "yea_supports" }, { issueKey: "lower_taxes", supportMeaning: "yea_opposes" }] }),
+  { kind: "position", number: "S. 9", title: "A cosponsorship", supports: true, date: "2025-01-01T00:00:00.000Z", issues: [{ issueKey: "lower_taxes", supportMeaning: "yea_supports" }] }
+];
+const tvA = R.topicVotes(stData, tItems);
+ok(tvA && tvA.votes === 6 && tvA.procedural === 2, "topic votes: counts the roll calls the stance engine would (exact issueKey, yea/nay only, no co-sponsorships, no both-ways records, no other topics)");
+ok(tvA && tvA.rows.length === 4, "topic votes: one row per bill and direction");
+const row = (id, v) => tvA.rows.find((r) => r.ident === id && r.verdict === v);
+ok(row("H.R. 1", "consistent") && row("H.R. 1", "consistent").votes === 3 && row("H.R. 1", "consistent").vote === "Yea", "H.R. 1: three votes, the inverted Nay on a motion to commit reads as backing, row shows the passage vote");
+ok(row("H.R. 5376", "consistent") && row("H.R. 5376", "consistent").vote === "Nay", "a Nay on a bill mapped yea_opposes backs a support stance (the profile's direction rule)");
+ok(row("S. 1", "contradicts") && row("S. 1", "contradicts").vote === "Yea", "a Yea on a bill mapped yea_opposes cuts against a support stance");
+ok(R.topicVotes(Object.assign({}, stData, { issueStance: "oppose" }), tItems).rows.find((r) => r.ident === "S. 1").verdict === "consistent", "an oppose stance reverses the direction");
+ok(R.topicVotes(Object.assign({}, stData, { issueStance: "mixed" }), tItems) === null && R.topicVotes(stData, []) === null && R.topicVotes({ issueStance: "support" }, tItems) === null, "mixed stance, no record or no issueKey: no list");
+const tcard = R.plan(R.normalize("stance", stData, "barrasso", { vote: lv, topic: tvA }), measure);
+const tct = tcard.texts.join("\n");
+ok(/VOTES ON THIS TOPIC/.test(tct) && tcard.texts.includes("Backs it up: 3  ·  Contradicts: 1"), "stance card: the votes block with the counts line (bills, profile wording)");
+ok(tcard.texts.includes("BACKS IT UP") && tcard.texts.includes("CONTRADICTS"), "stance card: backs-it-up group first, then contradicts");
+ok(tcard.texts.indexOf("BACKS IT UP") < tcard.texts.indexOf("CONTRADICTS") && tcard.texts.indexOf("H.Con.Res. 14") < tcard.texts.indexOf("S. 1"), "rows are grouped backs first");
+ok(tcard.texts.filter((t) => t === "H.R. 1").length === 1, "the featured H.R. 1 is in the vote record only, not listed twice");
+ok(tcard.texts.some((t) => /^YEA · Apr 5, 2025$|^YEA · Apr 4, 2025$/.test(t)) && tcard.texts.some((t) => /^NAY · Aug 7, 2022$/.test(t)), "each row carries Yea/Nay and the date");
+ok(/6\s+recorded\s+votes\s+on\s+4\s+bills\s+\(2\s+procedural\)\.\s+H\.R\.\s+1\s+is\s+in\s+the\s+vote\s+record\s+below\./.test(tct), "note says how many votes and bills, and where the featured one is");
+ok(tcard.texts.some((t) => /^Votes listed: U\.S\. Senate roll calls /.test(t)) && !tcard.texts.some((t) => /LIS roll-call/.test(t)), "the listed votes are sourced in the SOURCE block");
+ok(!/green|red/i.test(JSON.stringify(tcard.ops.filter((o) => o.op === "text").map((o) => o.fill || o.color))), "no verdict colours in the block");
+ok(tcard.H <= R.MAX_H && !tcard.overflow, "stance card with the list stays under the cap with no overflow");
+noTextCollisions(tcard, "stance card with the votes list");
+cardContains(tcard, "stance card with the votes list");
+// 6-row cap and the "+K more" line
+const bigItems = tItems.concat([1, 2, 3, 4, 5].map((i) => mk("H.R. " + (100 + i), "Extra bill " + i, "yea", "2023-0" + i + "-01T12:00:00.000Z", 200 + i)));
+const bigTv = R.normalize("stance", stData, "barrasso", { vote: lv, topic: R.topicVotes(stData, bigItems) }).topicVotes;
+ok(bigTv.rows.length === 6 && bigTv.more === 2, "at most 6 rows, the rest are counted");
+const bigPlan = R.plan(R.normalize("stance", stData, "barrasso", { vote: lv, topic: R.topicVotes(stData, bigItems) }), measure);
+ok(bigPlan.texts.includes("+2 more at politidex.fyi/p/barrasso") && bigPlan.H <= R.MAX_H && !bigPlan.overflow, "'+K more at politidex.fyi/p/<slug>' and still no overflow");
+noTextCollisions(bigPlan, "stance card with a full votes list");
+// one bill only: nothing extra
+const oneTv = R.topicVotes(stData, tItems.slice(0, 3));
+const oneCard = R.plan(R.normalize("stance", stData, "barrasso", { vote: lv, topic: oneTv }), measure);
+ok(oneTv.rows.length === 1 && !oneCard.texts.some((t) => /VOTES ON THIS TOPIC/.test(t)) && oneCard.H === full.H, "a single bill on the topic adds nothing to the card");
+ok(!bc.texts.some((t) => /VOTES ON THIS TOPIC/.test(t)), "the bill card has no votes list");
+ok(/memberItems\(pid\)/.test(read("share-links.js")) && /R\.topicVotes\(req\.d, items\)/.test(read("share-links.js")), "the stance tap loads the member's record and passes the topic list");
 
 cardContains(full, "stance card with a vote record");
 cardContains(em, "emmer stance card");

@@ -665,24 +665,24 @@
       ' aria-label="Share this record as an image" title="Share this record as an image">' +
       '<span aria-hidden="true">⤴</span> Share image</button>';
   }
-  function findLinkedVote(R, stance, pid) {
+  // Every roll call and position on the member's record, for the stance card's linked vote and
+  // its list of other votes on the same topic. Read-only: what the page already loaded, else the
+  // same voting-record API the profile reads, page by page. A failed page keeps what loaded.
+  function memberItems(pid) {
     var VR = window.PDXVotingRecord, have = [];
     try { have = (VR && VR.memberRecords && VR.memberRecords(pid)) || []; } catch (e) {}
-    var hit = R.findLinkedVote(stance, have);
-    if (hit) return Promise.resolve(hit);
-    if (!window.fetch || !pid) return Promise.resolve(null);
-    var all = have.slice();
+    if (!window.fetch || !pid) return Promise.resolve(have);
+    var all = [];
     function page(n) {
       return fetch('/api/voting-record/member/' + encodeURIComponent(pid) + '?pageSize=100&page=' + n, { credentials: 'same-origin' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
-          if (!d || !d.items) return null;
+          if (!d || !d.items) return all;
           all = all.concat(d.items);
-          var h = R.findLinkedVote(stance, all);
-          return h || (d.hasMore && n < 6 ? page(n + 1) : null);
+          return d.hasMore && n < 12 ? page(n + 1) : all;
         });
     }
-    return page(1);
+    return page(1).then(function (list) { return list.length > have.length ? list : have; }, function () { return have; });
   }
   function onRecordImageTap(ev) {
     var t = ev.target;
@@ -702,8 +702,11 @@
       // match is exact (chamber + roll number + congress/year from the stance's source); no
       // match means no vote block. Looks in what the page already loaded, then asks the
       // same read-only voting-record API the profile uses.
-      return findLinkedVote(R, req.d, pid).then(function (v) {
-        return { R: R, extra: Object.assign({}, req.x || {}, v ? { vote: v } : {}) };
+      // The same record also gives the other votes on the stance's topic key (listed when there is
+      // more than one bill); no record or a single bill means no extra block.
+      return memberItems(pid).then(function (items) {
+        var v = R.findLinkedVote(req.d, items), t = R.topicVotes(req.d, items);
+        return { R: R, extra: Object.assign({}, req.x || {}, v ? { vote: v } : {}, t ? { topic: t } : {}) };
       }, function () { return { R: R, extra: req.x }; });
     }).then(function (ctx) {
       b.removeAttribute('aria-busy');

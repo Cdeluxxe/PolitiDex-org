@@ -313,6 +313,118 @@
     if (to <= from) to = from + 3;
     return { from: from, to: to, open: open };
   }
+
+  // ── Every vote on a stance's own topic key ───────────────────────────────────────────────
+  // Read-only. The same primitives the stance engine uses (stance-helpers.js): the mapping is
+  // found by EXACT issueKey (a record that maps one key both ways has no direction on it), the
+  // direction comes from _voteEffectiveSupport (Yea/Nay x supportMeaning, with the procedural
+  // inversion) and the verdict from _stanceVoteVerdict. Those two are read off window when the
+  // profile page has them loaded; the copies below are line-for-line the same rules and only
+  // run where stance-helpers.js is absent (tests, a bare page). The #1397 parent-only fallback
+  // is not repeated here: it only applies to a key that names a parent and has no votes of its
+  // own, and this card lists only votes the exact key has. No scoring change, nothing written.
+  var BOTH_SIDES = 'both_sides';
+  function mappingFor(item, key) {
+    if (!item || !item.issues || !item.issues.length) return null;
+    var first = null, sup = false, opp = false;
+    for (var i = 0; i < item.issues.length; i++) {
+      var m = item.issues[i];
+      if (!m || m.issueKey !== key) continue;
+      if (!first) first = m;
+      if (m.supportMeaning === 'yea_opposes') opp = true; else sup = true;
+    }
+    if (!first) return null;
+    if (!(sup && opp)) return first;
+    var both = {};
+    for (var k in first) if (Object.prototype.hasOwnProperty.call(first, k)) both[k] = first[k];
+    both.supportMeaning = BOTH_SIDES;
+    return both;
+  }
+  function effectiveSupport(item, meaning) {
+    try { if (typeof window._voteEffectiveSupport === 'function') return window._voteEffectiveSupport(item, meaning); } catch (e) {}
+    var p = str(item.position), adv = p === 'yea' ? true : p === 'nay' ? false : null;
+    if (adv === null || meaning === BOTH_SIDES) return null;
+    if (item.advanceInverted) adv = !adv;
+    return meaning === 'yea_opposes' ? !adv : adv;
+  }
+  function stanceVerdict(stance, eff) {
+    try { if (typeof window._stanceVoteVerdict === 'function') return window._stanceVoteVerdict(stance, eff); } catch (e) {}
+    if (!stance) return 'no_stance';
+    if (eff === null || typeof eff === 'undefined') return 'no_position';
+    if (stance === 'mixed') return 'mixed';
+    if (stance === 'support') return eff ? 'consistent' : 'contradicts';
+    if (stance === 'oppose') return eff ? 'contradicts' : 'consistent';
+    return 'mixed';
+  }
+  // The profile page's own words for the two directions (profiles-full.js VMAP).
+  var TOPIC_WORD = { consistent: 'Backs it up', contradicts: 'Contradicts' };
+  // Roll-call votes only (a co-sponsorship is not a vote). One entry per bill and direction:
+  // a bill has many roll calls (motions, amendments, passage), so each is counted, and the row
+  // shows its latest recorded vote on the bill itself, falling back to the latest procedural one.
+  function topicVotes(s, items) {
+    s = s || {};
+    var key = str(s.issueKey), stance = str(s.issueStance || s.pos).toLowerCase();
+    if (!key || (stance !== 'support' && stance !== 'oppose') || !items || !items.length) return null;
+    var groups = {}, order = [], votes = 0, procedural = 0;
+    items.forEach(function (it) {
+      if (!it || it.kind !== 'vote' || !/^(yea|nay)$/.test(str(it.position))) return;
+      var m = mappingFor(it, key);
+      if (!m) return;
+      var v = stanceVerdict(stance, effectiveSupport(it, m.supportMeaning));
+      if (v !== 'consistent' && v !== 'contradicts') return;
+      votes++;
+      if (it.isProcedural) procedural++;
+      var gk = [it.congress, clean(it.number), v].join('|');
+      var g = groups[gk];
+      if (!g) { g = groups[gk] = { ident: clean(it.number), title: clean(it.title), congress: it.congress, verdict: v, n: 0, best: null }; order.push(gk); }
+      g.n++;
+      var rank = function (x) { return (x.isProcedural ? 0 : 1) * 1e15 + new Date(x.date).getTime(); };
+      if (!g.best || rank(it) > rank(g.best)) g.best = it;
+    });
+    if (!order.length) return null;
+    var rows = order.map(function (gk) {
+      var g = groups[gk], b = g.best, ch = str(b.chamber).toLowerCase().trim();
+      return {
+        ident: g.ident, congress: g.congress, verdict: g.verdict, votes: g.n,
+        title: stripIdent(g.title).replace(/\s*\([^)]*\)\s*$/, '').trim() || clean((b.measureIdent && b.measureIdent.officialTitle) || ''),
+        vote: str(b.position).toLowerCase() === 'yea' ? 'Yea' : 'Nay',
+        date: dayText(b.date), time: new Date(b.date).getTime() || 0,
+        chamber: CHAMBER[ch] || '', roll: b.rollNumber || '',
+        label: clean(b.source && b.source.label).replace(/\s*\([^)]*\)\s*/g, ' ').trim()
+      };
+    });
+    return { key: key, votes: votes, procedural: procedural, rows: rows };
+  }
+  // The block the stance card prints. More than one bill on the topic, or nothing is added.
+  // The bill already shown in the VOTE RECORD block is counted but not listed a second time.
+  var TOPIC_MAX = 6;
+  function topicBlockOf(t, featuredIdent, pid) {
+    if (!t || !t.rows || t.rows.length < 2) return null;
+    var backs = t.rows.filter(function (r) { return r.verdict === 'consistent'; }).length;
+    var cuts = t.rows.length - backs;
+    var shown = t.rows.filter(function (r) { return !featuredIdent || r.ident !== featuredIdent; });
+    if (!shown.length) return null;
+    shown.sort(function (a, b) {
+      if (a.verdict !== b.verdict) return a.verdict === 'consistent' ? -1 : 1;
+      return b.time - a.time;
+    });
+    var list = shown.slice(0, TOPIC_MAX), more = shown.length - list.length;
+    var groups = {};
+    list.forEach(function (r) {
+      var k = (r.label || r.chamber) + '|' + r.chamber;
+      (groups[k] = groups[k] || { label: r.label || r.chamber, rolls: [] }).rolls.push(r.roll);
+    });
+    var cites = Object.keys(groups).map(function (k) {
+      var g = groups[k], rolls = g.rolls.filter(Boolean);
+      return 'Votes listed: ' + g.label + (rolls.length ? ' roll call' + (rolls.length > 1 ? 's ' : ' ') + rolls.join(', ') : '');
+    });
+    return {
+      backs: backs, cuts: cuts, bills: t.rows.length, votes: t.votes, procedural: t.procedural || 0,
+      featured: featuredIdent && shown.length < t.rows.length ? featuredIdent : '',
+      rows: list, more: more, cites: cites, moreUrl: pid ? slugUrl(pid) : ''
+    };
+  }
+
   function fromStance(s, pid, extra) {
     s = s || {};
     extra = extra || {};
@@ -344,6 +456,8 @@
     var main = citeOf(Object.assign({}, src, { date: srcs[0] && str(srcs[0].link) === str(src.url) ? srcs[0].date : '' }));
     if (main) cites.push('Stated position: ' + main);
     if (linked) cites.push('Vote: ' + linked.citation);
+    var topic = topicBlockOf(extra.topic, billIdent, str(pid || s.pid));
+    if (topic) topic.cites.forEach(function (c) { cites.push(c); });
     return {
       kind: 'stance', pid: str(pid || s.pid), evType: t,
       eyebrow: 'Stated position' + (specificTopic ? ' · ' + specificTopic : (familyLabel ? ' · ' + familyLabel : (topicLabel ? ' · ' + topicLabel : ''))),
@@ -361,6 +475,7 @@
       text: clean(s.text), evidence: clean(s.evidence), moreEvidence: more, date: date,
       whatItDoes: wid,
       voteRec: linked,
+      topicVotes: topic,
       issueKey: key,
       name: extra.name || '', office: extra.office || '',
       citation: cites.length ? cites[0] : 'Source on the PolitiDex profile',
@@ -408,6 +523,9 @@
       citations: cites.length ? cites : ['Source on the PolitiDex bill page'],
       // The bill's own page, the address share-links.js (PDXShareLinks.bill) builds: /b/<congress>/<number>.
       footUrl: SITE + '/b/' + (b.congress ? encodeURIComponent(str(b.congress)) + '/' : '') + encodeURIComponent(ident),
+      // What the footer prints: the same address, read as a person would say it (a space, not %20).
+      // Only the space-separated form resolves (/b/119/hr1 is a 404), so the label is that form, decoded.
+      footLabel: SITE + '/b/' + (b.congress ? str(b.congress) + '/' : '') + ident,
       sourceUrl: ''
     };
   }
@@ -818,7 +936,53 @@
         }
         return by;
       }
-      var billH = layBill(0, false);
+      // The other votes on this topic (stance card only): a count line, then one line per bill,
+      // backs it up first. Neutral type and colour, the profile page's own words.
+      var tv = rec.topicVotes || null;
+      function layTopic(y0, paint) {
+        if (!tv) return y0;
+        var ty0 = y0 + 12;
+        if (paint) ops.push({ op: 'rect', x: ix, y: ty0, w: iw, h: 1.5, fill: 'rgba(255,255,255,0.08)' });
+        ty0 += 36;
+        if (paint) text('VOTES ON THIS TOPIC', ix, ty0 + 4, '700 22px ' + COND, META_K, 'left', 2.6);
+        ty0 += 14;
+        var cl = 'Backs it up: ' + tv.backs + '  ·  Contradicts: ' + tv.cuts;
+        if (paint) text(cl, ix, ty0 + 40, '700 34px ' + COND, INK, 'left', 0.6);
+        ty0 += 50;
+        var note = tv.votes + ' recorded votes on ' + tv.bills + ' bills' +
+          (tv.procedural ? ' (' + tv.procedural + ' procedural)' : '') + '.' +
+          (tv.featured ? ' ' + tv.featured + ' is in the vote record below.' : '');
+        var nl = wrap(measure, note, '600 24px ' + COND, iw, 2);
+        if (paint) nl.lines.forEach(function (ln, k) { text(ln, ix, ty0 + 24 + k * 30, '600 24px ' + COND, INK3, 'left', 0.4); });
+        ty0 += nl.lines.length * 30 + 12;
+        var identW = 0;
+        tv.rows.forEach(function (r) { identW = Math.max(identW, measure(r.ident, '700 30px ' + COND) + r.ident.length + 22); });
+        [['consistent', 'Backs it up'], ['contradicts', 'Contradicts']].forEach(function (g) {
+          var rs = tv.rows.filter(function (r) { return r.verdict === g[0]; });
+          if (!rs.length) return;
+          if (paint) text(g[1].toUpperCase(), ix, ty0 + 26, '700 22px ' + COND, INK2, 'left', 2.2);
+          ty0 += 38;
+          rs.forEach(function (r) {
+            var rf = '700 28px ' + COND, right = r.vote.toUpperCase() + ' · ' + r.date;
+            var rightW = measure(right, rf) + 0.6 * right.length;
+            var tw = iw - identW - rightW - 28;
+            if (paint) {
+              text(r.ident, ix, ty0 + 30, '700 30px ' + COND, INK, 'left', 1);
+              var tl = wrap(measure, r.title, '500 27px ' + SANS, tw, 1).lines[0] || '';
+              text(tl, ix + identW, ty0 + 30, '500 27px ' + SANS, INK2);
+              text(right, ix + iw, ty0 + 30, rf, INK2, 'right', 0.6);
+            }
+            ty0 += 44;
+          });
+          ty0 += 6;
+        });
+        if (tv.more > 0) {
+          if (paint) text('+' + tv.more + ' more at ' + tv.moreUrl, ix, ty0 + 26, '600 25px ' + COND, INK3, 'left', 0.6);
+          ty0 += 40;
+        }
+        return ty0 + 4;
+      }
+      var billH = layBill(0, false) + layTopic(0, false);
       var evH = 0;
       if (evItems.length || rec.evType) {
         evH = 56;
@@ -846,6 +1010,7 @@
       y = lines(rec.text || '', ix, y + 22 + chosen.lh + 4, chosen.f, '#e8eefc', chosen.lh, iw, chosen.maxL) - chosen.lh + 30;
       // 2. The bill, in one plain line (from the official source stored on the stance).
       y = layBill(y, true);
+      y = layTopic(y, true);
       // 3. The evidence behind it, with its type label and where it came from.
       if (evItems.length || rec.evType) {
         ops.push({ op: 'rect', x: ix, y: y, w: iw, h: 1.5, fill: 'rgba(255,255,255,0.08)' });
@@ -899,7 +1064,7 @@
     var footY = srcY + sourceBlock;
     ops.push({ op: 'rect', x: 0, y: footY, w: W, h: 1.5, fill: 'rgba(255,255,255,0.08)' });
     ops.push({ op: 'rect', x: 0, y: footY + 1.5, w: W, h: (Hh > footY ? Hh - footY : FOOT_H), fill: 'rgba(0,0,0,0.25)' });
-    text(rec.kind === 'bill' ? rec.footUrl : slugUrl(rec.pid), PAD, footY + 56, '700 44px ' + COND, GOLD, 'left', 1.2);
+    text(rec.kind === 'bill' ? (rec.footLabel || rec.footUrl) : slugUrl(rec.pid), PAD, footY + 56, '700 44px ' + COND, GOLD, 'left', 1.2);
     text('Check the record yourself', W - PAD, footY + 54, '600 24px ' + COND, META_K, 'right', 2.6);
     return { ops: ops, texts: texts, family: fam, person: who, H: Hh, overflow: overflow, neededH: neededH };
   }
@@ -1173,6 +1338,7 @@
   window.PDXShareRecordImage = {
     W: W, H: H, MAX_H: MAX_H,
     findLinkedVote: findLinkedVote,
+    topicVotes: topicVotes,
     normalize: normalize,
     fromVrItem: fromVrItem,
     fromStateVote: fromStateVote,
