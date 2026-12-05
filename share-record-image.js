@@ -60,6 +60,20 @@
   var DISPLAY = '"Bebas Neue", "Barlow Condensed", "Arial Narrow", sans-serif';
   var COND = '"Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif';
   var SANS = 'Barlow, Inter, "Helvetica Neue", Arial, sans-serif';
+  // The profile page's own colours for a vote that backs a stated position and one that does not
+  // (app.css .sag-verdict.sag-v-consistent / .sag-v-contradicts). Used only for those two on the
+  // stance card's votes block; the bill card and every other block stay neutral.
+  var VERDICT = {
+    consistent:  { solid: '#4ade80', ink: '#6ee7a0', fill: 'rgba(74,222,128,0.16)',  line: 'rgba(74,222,128,0.34)' },
+    contradicts: { solid: '#f87171', ink: '#fca5a5', fill: 'rgba(248,113,113,0.18)', line: 'rgba(248,113,113,0.36)' }
+  };
+  var PANEL = { x: PAD, w: W - PAD * 2, padT: 18, padB: 16 }, PANEL_GAP = 12, BILL_ROWS_MAX = 8;
+  function rgbOf(c) {
+    var m = /^#([0-9a-f]{6})$/i.exec(String(c || ''));
+    if (m) return parseInt(m[1].slice(0, 2), 16) + ',' + parseInt(m[1].slice(2, 4), 16) + ',' + parseInt(m[1].slice(4, 6), 16);
+    m = /(\d+)\D+(\d+)\D+(\d+)/.exec(String(c || ''));
+    return m ? m[1] + ',' + m[2] + ',' + m[3] : '148,163,184';
+  }
   var EV_LABEL = { vote: 'VOTE', own_words: 'OWN WORDS', quoted_in_news: 'QUOTED IN NEWS' };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -309,7 +323,7 @@
     }
     for (j = 0; j < ends.length; j++) if (ends[j] > to) to = ends[j];
     // An open-ended part runs well past the last end year, so an early stop reads as early.
-    if (open) to = Math.max(to + 8, from + 11);
+    if (open) to = Math.max(to + 2, Math.min(to + 8, from + 11));
     if (to <= from) to = from + 3;
     return { from: from, to: to, open: open };
   }
@@ -356,6 +370,11 @@
     if (stance === 'oppose') return eff ? 'contradicts' : 'consistent';
     return 'mixed';
   }
+  // Display only: a budget resolution's long official title becomes "FY2025 budget resolution".
+  function shortTitle(t) {
+    var m = /^Establishing the congressional budget for the United States Government for fiscal year (\d{4})/i.exec(clean(t));
+    return m ? 'FY' + m[1] + ' budget resolution' : clean(t);
+  }
   // The profile page's own words for the two directions (profiles-full.js VMAP).
   var TOPIC_WORD = { consistent: 'Backs it up', contradicts: 'Contradicts' };
   // Roll-call votes only (a co-sponsorship is not a vote). One entry per bill and direction:
@@ -386,7 +405,7 @@
       var g = groups[gk], b = g.best, ch = str(b.chamber).toLowerCase().trim();
       return {
         ident: g.ident, congress: g.congress, verdict: g.verdict, votes: g.n,
-        title: stripIdent(g.title).replace(/\s*\([^)]*\)\s*$/, '').trim() || clean((b.measureIdent && b.measureIdent.officialTitle) || ''),
+        title: shortTitle(stripIdent(g.title).replace(/\s*\([^)]*\)\s*$/, '').trim() || clean((b.measureIdent && b.measureIdent.officialTitle) || '')),
         vote: str(b.position).toLowerCase() === 'yea' ? 'Yea' : 'Nay',
         date: dayText(b.date), time: new Date(b.date).getTime() || 0,
         chamber: CHAMBER[ch] || '', roll: b.rollNumber || '',
@@ -512,13 +531,27 @@
       if (clean(o.cite)) cites.push(clean(o.cite));
     });
     var congress = b.congress ? ordinal(b.congress) + ' Congress' : '';
+    // Topic rows: one per major topic in the law, each with the topic key (its family colour), one
+    // plain line and, only where an official source states it, one key number. Nothing is derived here.
+    var rows = [];
+    (Array.isArray(b.rows) ? b.rows : []).forEach(function (r) {
+      if (!r || !clean(r.text)) return;
+      rows.push({ key: str(r.key), label: clean(r.label) || (r.key ? issueLabelOf(str(r.key)) : ''), text: clean(r.text), number: clean(r.number), cite: clean(r.cite) });
+    });
+    // Time-limited parts, one bar each: { label, span, start, end } (no end = no end date).
+    var lanes = [];
+    (Array.isArray(b.lanes) ? b.lanes : []).forEach(function (q) {
+      if (!q || !yearOf(q.start)) return;
+      var hasEnd = q.end != null && q.end !== '';
+      lanes.push({ label: clean(q.label), span: clean(q.span), text: '', start: yearOf(q.start), end: hasEnd ? yearOf(q.end) : null, open: !hasEnd });
+    });
     return {
       kind: 'bill', pid: '', evType: '',
       eyebrow: [congress, clean(b.publicLaw)].filter(Boolean).join(' · '),
       ident: ident, title: title,
       topics: familyLabel ? [{ key: key, label: familyLabel }] : (topicLabel ? [{ key: key, label: topicLabel }] : []),
       specificTopic: specificTopicOf(topicLabel, familyLabel, ident),
-      issueKey: key, whatItDoes: wid, outcomes: outcomes, tags: [],
+      issueKey: key, whatItDoes: wid, outcomes: outcomes, rows: rows, lanes: lanes, tags: [],
       citation: cites.length ? cites[0] : 'Source on the PolitiDex bill page',
       citations: cites.length ? cites : ['Source on the PolitiDex bill page'],
       // The bill's own page, the address share-links.js (PDXShareLinks.bill) builds: /b/<congress>/<number>.
@@ -647,16 +680,22 @@
     // A bill card has no person: the bill number is the hero.
     var PW = 240, PH = 288, hy = 178, heroBottom = hy + PH;
     if (rec.kind === 'bill') {
-      var hx = PAD, hw = W - PAD * 2, hey = hy + 34;
+      var hx = PAD, hw = W - PAD * 2, hey = hy + 14;
+      ops.push({ op: 'glow', x: PAD + 330, y: hy + 120, r: 560, rgb: rgbOf(fam.color), a: 0.30 });
+      ops.push({ op: 'glow', x: W - 80, y: hy + 40, r: 300, rgb: '96,165,250', a: 0.16 });
       if (rec.eyebrow) hey = lines(rec.eyebrow.toUpperCase(), hx, hey, '700 27px ' + COND, EYEBROW, 34, hw, 2, 4.6);
-      var idf = '400 150px ' + DISPLAY;
-      if (mls(3)(rec.ident, idf) > hw) idf = '400 100px ' + DISPLAY;
-      var idBase = hey + 12 + (idf.indexOf('150px') > 0 ? 112 : 76);
+      var idf = '400 128px ' + DISPLAY;
+      if (mls(3)(rec.ident, idf) > hw) idf = '400 90px ' + DISPLAY;
+      var idBase = hey + 8 + (idf.indexOf('128px') > 0 ? 96 : 68);
       text(rec.ident, hx, idBase, idf, INK, 'left', 3);
-      var hy2 = idBase + 22;
-      if (rec.title) hy2 = lines(rec.title, hx, hy2 + 48, '700 56px ' + SANS, '#e8eefc', 64, hw, 2) - 64 + 16;
+      var hy2 = idBase + 14;
+      if (rec.title) hy2 = lines(rec.title, hx, hy2 + 42, '700 48px ' + SANS, '#e8eefc', 56, hw, 2) - 56 + 14;
       heroBottom = hy2;
     } else {
+      if (rec.kind === 'stance') {
+        ops.push({ op: 'glow', x: PAD + PW / 2, y: hy + PH / 2, r: 470, rgb: rgbOf(fam.color), a: 0.34 });
+        ops.push({ op: 'glow', x: W - 120, y: hy + 60, r: 320, rgb: '96,165,250', a: 0.14 });
+      }
       ops.push({ op: 'photo', x: PAD, y: hy, w: PW, h: PH, initials: initialsOf(who.name) });
       var nx = PAD + PW + 40, nw = W - PAD - nx;
       var ey = hy + 34;
@@ -680,7 +719,7 @@
     var cites = (rec.citations && rec.citations.length) ? rec.citations : [rec.citation];
     var citeLines = [];
     cites.forEach(function (c) { var r = wrap(measure, c, '500 30px ' + SANS, W - PAD * 2, 2); if (r.clipped) overflow = true; r.lines.forEach(function (l) { citeLines.push(l); }); });
-    citeLines = citeLines.slice(0, 5);
+    citeLines = citeLines.slice(0, rec.kind === 'bill' ? 6 : 5);
     var FOOT_H = 90, SRC_HEAD = 54, CITE_LH = 38, CARD_PAD = 24, CARD_GAP = 20;
     var sourceBlock = SRC_HEAD + citeLines.length * CITE_LH + 10;
     // Room is always measured against the tallest canvas so a later shrink does not re-wrap.
@@ -689,7 +728,7 @@
     var FOOT = Hh - FOOT_H;
     var cardY = heroBottom + 32, cardX = PAD, cardW = W - PAD * 2, ix = cardX + 40, iw = cardW - 80;
     var cardOp = { op: 'card', x: cardX, y: cardY, w: cardW, h: 0, accent: fam.color };
-    ops.push(cardOp);
+    if (rec.kind !== 'stance' && rec.kind !== 'bill') ops.push(cardOp);
     var y = cardY + 36;
     var tagRow = (rec.tags || []).map(function (t) { return { label: t, bg: NEUTRAL.bg, line: NEUTRAL.line, ink: NEUTRAL.ink }; });
     // Stance cards tell the topic later, in colour, under the bill. Vote cards
@@ -702,6 +741,73 @@
     }
     if (tagRow.length) y = chips(tagRow, ix, y, iw) + 22;
     var limit = SRC_TOP - CARD_GAP - 8;
+
+    var panelKind = rec.kind === 'stance' || rec.kind === 'bill';
+    if (panelKind) { ix = PAD + 34; iw = W - PAD * 2 - 34 - 26; ops[0].rich = true; }
+    // Runs a layout without keeping what it drew (heights only).
+    function dry(fn) {
+      var o = ops.length, t = texts.length, ov = overflow, r = fn();
+      ops.length = o; texts.length = t; overflow = ov;
+      return r;
+    }
+    // One section's own panel: a tinted gradient, its colour as a left bar and top rule, rounded
+    // corners, an icon + label header. The panel is inserted under what it holds once the height is known.
+    function panel(y0, spec, body) {
+      var at = ops.length;
+      var padT = spec.padT != null ? spec.padT : PANEL.padT, padB = spec.padB != null ? spec.padB : PANEL.padB;
+      var gap = spec.gap != null ? spec.gap : PANEL_GAP;
+      var yy = y0 + padT;
+      if (spec.label) {
+        ops.push({ op: 'icon', name: spec.icon, x: ix, y: yy, s: 28, color: spec.ink });
+        text(spec.label, ix + 40, yy + 23, '700 24px ' + COND, spec.ink, 'left', 2.6);
+        if (spec.badge) {
+          var bf = '700 22px ' + COND, bw = measure(spec.badge, bf) + 2 * spec.badge.length + 32;
+          ops.push({ op: 'pill', x: ix + iw - bw, y: yy - 5, w: bw, h: 38, fill: NEUTRAL.bg, line: NEUTRAL.line, lw: 2 });
+          text(spec.badge, ix + iw - bw + 16, yy + 21, bf, NEUTRAL.ink, 'left', 2);
+        }
+        yy += 44;
+      }
+      yy = body(yy);
+      var h = yy + padB - y0;
+      ops.splice(at, 0, { op: 'panel', x: PANEL.x, y: y0, w: PANEL.w, h: h, rgb: spec.rgb, accent: spec.accent });
+      return y0 + h + gap;
+    }
+    // Compact timeline: one bar per time-limited part, labelled on the bar (or beside it when the
+    // bar is short), on one shared year axis. Neutral slate and blue tones only.
+    var LANE_TONES = ['#bacce2', '#8fb0d9', '#9aa6d6', '#7f9bc7'];
+    function layLanes(parts, x, w, y0) {
+      var scale = whatItDoesScale(parts);
+      if (!scale) return y0;
+      var LANE = 34, y = y0, n = parts.filter(function (q) { return q.start; }).length;
+      var arrowZone = scale.open ? Math.round(w * 0.08) : 0;
+      var xAt = function (year) { return x + (year - scale.from) / (scale.to - scale.from) * (w - arrowZone); };
+      var ticks = [scale.from], yr;
+      parts.forEach(function (q) { if (q.end && ticks.indexOf(q.end) < 0) ticks.push(q.end); });
+      for (yr = scale.from + 1; yr <= scale.to; yr++) {
+        if (yr % 2 || yr === scale.to && scale.open) continue;
+        if (ticks.every(function (t) { return Math.abs(t - yr) > 1; })) ticks.push(yr);
+      }
+      ticks.forEach(function (t) {
+        text(String(t), xAt(t), y + 22, '700 24px ' + COND, INK2, t === scale.from ? 'left' : 'center', 0.8);
+        ops.push({ op: 'rect', x: xAt(t) - 0.5, y: y + 32, w: 1.5, h: n * LANE + 2, fill: 'rgba(255,255,255,0.07)' });
+      });
+      if (scale.open) text(String(scale.to) + '+', x + w, y + 22, '700 24px ' + COND, INK2, 'right', 0.8);
+      y += 36;
+      parts.filter(function (q) { return q.start; }).forEach(function (q, i) {
+        var tone = LANE_TONES[i % LANE_TONES.length], by = y + i * LANE + 2;
+        var x0 = xAt(q.start), x1 = q.end ? xAt(q.end) : x + w - 16;
+        ops.push({ op: 'pill', x: x0, y: by, w: Math.max(24, x1 - x0), h: 28, fill: tone, r: 14 });
+        if (q.open) ops.push({ op: 'arrow', x: x1, y: by + 14, w: 14, h: 32, fill: tone });
+        else ops.push({ op: 'rect', x: x1 - 3, y: by - 3, w: 6, h: 34, fill: '#e6eefb' });
+        var lab = q.label + (q.span ? ' · ' + q.span : ''), lf = '700 21px ' + COND, lw = measure(lab, lf) + 0.5 * lab.length;
+        if (lw + 28 <= x1 - x0) text(lab, x0 + 14, by + 21, lf, '#0a0f1e', 'left', 0.5);
+        else {
+          if (x1 + 14 + lw > x + w) overflow = true;
+          text(lab, x1 + 14, by + 21, lf, INK2, 'left', 0.5);
+        }
+      });
+      return y + n * LANE + 2;
+    }
 
     // ── What it does: one shared timeline, then (full card only) a keyed line per part ──
     var TONES = [
@@ -852,32 +958,64 @@
       });
       if (rec.note) { if (y + 40 <= limit) y = lines(rec.note, ix, y + 30, 'italic 500 27px ' + SANS, INK3, 34, iw, 1) + 4; else overflow = true; }
     } else if (rec.kind === 'bill') {
-      // Bill-first, person-neutral: the topic, what the bill does (timeline + plain lines),
-      // then how it passed. No stance, no score, no one featured.
-      var bInk = fam.mapped ? fam.color : INK2;
-      var bChips = (rec.topics || []).map(function (t) {
-        var tc = familyColor(t.key);
-        return { label: t.label, bg: tc.soft, line: tc.color, ink: tc.ink, color: tc.color, dot: true };
-      });
-      if (bChips.length) y = chips(bChips, ix, y, iw) + 14;
-      if (rec.specificTopic) y = lines(rec.specificTopic, ix, y + 32, '700 34px ' + SANS, bInk, 40, iw, 2) - 8;
-      y += 14;
-      if (rec.whatItDoes) y = layWid(rec.whatItDoes, ix, iw, y, true);
-      if (rec.outcomes && rec.outcomes.length) {
-        ops.push({ op: 'rect', x: ix, y: y, w: iw, h: 1.5, fill: 'rgba(255,255,255,0.08)' });
-        y += 36;
-        text('HOW IT PASSED', ix, y + 4, '700 22px ' + COND, META_K, 'left', 2.6);
-        y += 14;
-        rec.outcomes.forEach(function (o) {
-          if (o.label) text(o.label.toUpperCase(), ix, y + 38, '700 24px ' + COND, INK2, 'left', 2.4);
-          if (o.date) text(o.date, ix + iw, y + 38, '600 26px ' + COND, INK3, 'right', 0.8);
-          y = lines(o.text, ix, y + 38 + 44, '600 32px ' + SANS, '#e8eefc', 40, iw, 2) - 40 + 18;
+      // Bill-first, person-neutral, many topics at once: one panel per topic, each tinted in its
+      // topic family's colour, then a compact timeline and how it passed. No stance, no score,
+      // no one featured, no verdict colours.
+      var bRows = (rec.rows || []).slice(0, rec.rowCap || BILL_ROWS_MAX);
+      var bMore = (rec.rows || []).length - bRows.length;
+      y = cardY;
+      if (bRows.length) {
+        ops.push({ op: 'icon', name: 'list', x: PAD + 2, y: y + 2, s: 30, color: '#9fb4d4' });
+        text("WHAT'S IN IT", PAD + 44, y + 26, '700 26px ' + COND, '#b9cae3', 'left', 3);
+        text('main topics in the law', W - PAD, y + 26, '600 24px ' + COND, INK3, 'right', 0.6);
+        y += 42;
+        bRows.forEach(function (r) {
+          var tc = familyColor(r.key), rgb = rgbOf(tc.color);
+          y = panel(y, { rgb: rgb, accent: tc.color, padT: 10, padB: 9, gap: 7 }, function (yy) {
+            var lab = r.label ? String(r.label) : (tc.label || '');
+            var f = '700 22px ' + COND, ls = 1.3, lw = measure(lab.toUpperCase(), f) + ls * lab.length + 40 + 22;
+            var keyW = r.number ? measure(r.number, '400 48px ' + DISPLAY) + 2 * r.number.length : 0;
+            lw = Math.min(lw, iw - keyW - 20);
+            ops.push({ op: 'pill', x: ix, y: yy, w: lw, h: 34, fill: tc.soft, line: tc.color, lw: 2 });
+            ops.push({ op: 'dot', x: ix + 20, y: yy + 17, r: 6, fill: tc.color });
+            text(lab.toUpperCase(), ix + 36, yy + 24, f, tc.ink, 'left', ls);
+            if (r.number) text(r.number, ix + iw, yy + 31, '400 46px ' + DISPLAY, INK, 'right', 2);
+            var tl = wrap(measure, r.text, '500 25px ' + SANS, iw, 3);
+            if (tl.clipped) overflow = true;
+            tl.lines.forEach(function (ln, k) { text(ln, ix, yy + 34 + 25 + k * 30, '500 25px ' + SANS, '#e2ebf8'); });
+            return yy + 34 + 7 + tl.lines.length * 30;
+          });
         });
-        y += 4;
+        if (bMore > 0) {
+          text('+' + bMore + ' more topic' + (bMore > 1 ? 's' : '') + ' at ' + (rec.footLabel || rec.footUrl), PAD + 4, y + 26, '600 25px ' + COND, INK3, 'left', 0.6);
+          y += 44;
+        }
+        y += 6;
       }
+      if (rec.lanes && rec.lanes.length) {
+        y = panel(y, { rgb: '129,140,248', accent: '#818cf8', ink: '#a5b4fc', icon: 'clock', label: 'TIMELINE: WHAT ENDS AND WHEN' }, function (yy) { return layLanes(rec.lanes, ix, iw, yy); });
+      } else if (rec.whatItDoes) {
+        y = panel(y, { rgb: '129,140,248', accent: '#818cf8', ink: '#a5b4fc', icon: 'document', label: 'WHAT IT DOES' }, function (yy) { return layWid(rec.whatItDoes, ix, iw, yy - 20, true) - 24; });
+      }
+      if (rec.outcomes && rec.outcomes.length) {
+        y = panel(y, { rgb: '245,200,66', accent: GOLD, ink: '#f7d97a', icon: 'gavel', label: 'HOW IT PASSED' }, function (yy) {
+          rec.outcomes.forEach(function (o, i) {
+            if (i) yy += 4;
+            if (o.label) text(o.label.toUpperCase(), ix, yy + 24, '700 24px ' + COND, INK2, 'left', 2.4);
+            if (o.date) text(o.date, ix + iw, yy + 24, '600 26px ' + COND, INK3, 'right', 0.8);
+            var ol = wrap(measure, o.text, '600 28px ' + SANS, iw, 2);
+            if (ol.clipped) overflow = true;
+            ol.lines.forEach(function (ln, k) { text(ln, ix, yy + 24 + 36 + k * 34, '600 28px ' + SANS, '#e8eefc'); });
+            yy += 24 + 12 + ol.lines.length * 34 + 8;
+          });
+          return yy - 4;
+        });
+      }
+      y -= PANEL_GAP;
     } else {
       // Person first: their side, the topic, their words, one plain line on the bill with a
-      // slim timeline, then the evidence and the vote. The explainer lives on the bill card.
+      // slim timeline, the other votes on the topic, the evidence and the vote. The explainer
+      // lives on the bill card. Every section is its own tinted panel with its own icon.
       var sp = rec.stance ? STANCE_PILL[rec.stance] : null;
       var sf = '800 36px ' + SANS, sw = sp ? measure(rec.stance, sf) + 40 + 44 : 0;
       var topicChips = (rec.topics || []).map(function (t) {
@@ -885,21 +1023,22 @@
         return { label: t.label, bg: tc.soft, line: tc.color, ink: tc.ink, color: tc.color, dot: true };
       });
       function chipW(c) { var l = String(c.label).toUpperCase(); return measure(l, '700 26px ' + COND) + 1.4 * l.length + 44 + 26; }
+      var hx = PAD, hw = W - PAD * 2;
+      y = cardY - 4;
       if (sp) {
-        ops.push({ op: 'pill', x: ix, y: y, w: sw, h: 76, fill: sp.bg, line: sp.line, lw: 3, r: 18 });
-        ops.push({ op: 'dot', x: ix + 32, y: y + 38, r: 9, fill: sp.c });
-        text(rec.stance, ix + 58, y + 51, sf, sp.c);
-        if (topicChips.length === 1 && sw + 18 + chipW(topicChips[0]) <= iw) {
-          chips(topicChips, ix + sw + 18, y + 12, iw - sw - 18);
-          y += 76 + 22;
-        } else {
+        ops.push({ op: 'pill', x: hx, y: y, w: sw, h: 76, fill: sp.bg, line: sp.line, lw: 3, r: 18 });
+        ops.push({ op: 'dot', x: hx + 32, y: y + 38, r: 9, fill: sp.c });
+        text(rec.stance, hx + 58, y + 51, sf, sp.c);
+        if (topicChips.length === 1 && sw + 18 + chipW(topicChips[0]) <= hw) {
+          chips(topicChips, hx + sw + 18, y + 12, hw - sw - 18);
           y += 76 + 18;
-          if (topicChips.length) y = chips(topicChips, ix, y, iw) + 14;
+        } else {
+          y += 76 + 14;
+          if (topicChips.length) y = chips(topicChips, hx, y, hw) + 12;
         }
       } else if (topicChips.length) {
-        y = chips(topicChips, ix, y, iw) + 14;
+        y = chips(topicChips, hx, y, hw) + 12;
       }
-      // Reserve the bill line, the evidence and the vote blocks first; the words get what is left.
       var evItems = [];
       if (rec.evidence) evItems.push({ text: rec.evidence, cite: '' });
       (rec.moreEvidence || []).forEach(function (m) { evItems.push(m); });
@@ -907,96 +1046,109 @@
       var strip = wid && wid.parts && wid.parts.length && whatItDoesScale(wid.parts) ? wid : null;
       var billHead = [rec.billIdent, rec.billTitle].filter(Boolean).join(' · ');
       var billLine = billHead ? billHead + (wid && wid.line ? ': ' + wid.line : '') : (wid && wid.line) || '';
-      function layBill(y0, paint) {
-        if (!billLine && !wid && !rec.specificTopic) return y0;
-        var by = y0 + 12;
-        if (paint) ops.push({ op: 'rect', x: ix, y: by, w: iw, h: 1.5, fill: 'rgba(255,255,255,0.08)' });
-        by += 36;
-        if (paint) text('ON THE BILL', ix, by + 4, '700 22px ' + COND, META_K, 'left', 2.6);
-        by += 14;
-        if (rec.specificTopic && !(wid && wid.line)) {
-          if (paint) lines(rec.specificTopic, ix, by + 32, '700 34px ' + SANS, fam.mapped ? fam.color : INK2, 40, iw, 2);
-          by += wrap(measure, rec.specificTopic, '700 34px ' + SANS, iw, 2).lines.length * 40 + 8;
-        }
-        if (billLine) {
-          var bl = wrap(measure, billLine, '600 30px ' + SANS, iw, 3);
-          if (bl.clipped) overflow = true;
-          if (paint) bl.lines.forEach(function (ln, k) { text(ln, ix, by + 38 + k * 40, '600 30px ' + SANS, INK2); });
-          by += bl.lines.length * 40 + 14;
-        }
-        if (strip) {
-          by = layTimeline(strip.parts, ix, iw, by + 6, paint, true);
-          if (strip.cite) {
-            if (paint) text('Source: ' + strip.cite, ix, by + 22, '600 24px ' + COND, INK3, 'left', 0.4);
-            by += 34;
-          }
-          by += 8;
-        } else if (wid && wid.text) {
-          by = layWid(wid, ix, iw, by + 6, paint);
-        }
-        return by;
-      }
-      // The other votes on this topic (stance card only): a count line, then one line per bill,
-      // backs it up first. Neutral type and colour, the profile page's own words.
+      var vr = rec.voteRec, vrTitle = null;
+      if (vr) vrTitle = wrap(measure, stripIdent(vr.title).replace(/\s*\([^)]*\)\s*$/, ''), '500 28px ' + SANS, iw - 220, 2);
       var tv = rec.topicVotes || null;
-      function layTopic(y0, paint) {
+      var BLUE = { rgb: '96,165,250', accent: '#60a5fa', ink: '#93c5fd' }, VIOLET = { rgb: '167,139,250', accent: '#a78bfa', ink: '#c4b5fd' },
+          AMBER = { rgb: '245,200,66', accent: GOLD, ink: '#f7d97a' }, CYAN = { rgb: '34,211,238', accent: '#22d3ee', ink: '#67e8f9' };
+      function secBill(y0) {
+        if (!billLine && !wid && !rec.specificTopic) return y0;
+        return panel(y0, { rgb: BLUE.rgb, accent: BLUE.accent, ink: BLUE.ink, icon: 'document', label: 'ON THE BILL' }, function (by) {
+          if (rec.specificTopic && !(wid && wid.line)) {
+            lines(rec.specificTopic, ix, by + 30, '700 34px ' + SANS, fam.mapped ? fam.color : INK2, 40, iw, 2);
+            by += wrap(measure, rec.specificTopic, '700 34px ' + SANS, iw, 2).lines.length * 40 + 8;
+          }
+          if (billLine) {
+            var bl = wrap(measure, billLine, '600 30px ' + SANS, iw, 3);
+            if (bl.clipped) overflow = true;
+            bl.lines.forEach(function (ln, k) { text(ln, ix, by + 30 + k * 40, '600 30px ' + SANS, '#e2ebf8'); });
+            by += bl.lines.length * 40 + 10;
+          }
+          if (strip) {
+            by = layTimeline(strip.parts, ix, iw, by + 4, true, true);
+            if (strip.cite) { text('Source: ' + strip.cite, ix, by + 20, '600 24px ' + COND, INK3, 'left', 0.4); by += 30; }
+          } else if (wid && wid.text) {
+            by = layWid(wid, ix, iw, by + 4, true);
+          }
+          return by;
+        });
+      }
+      function secTopic(y0) {
         if (!tv) return y0;
-        var ty0 = y0 + 12;
-        if (paint) ops.push({ op: 'rect', x: ix, y: ty0, w: iw, h: 1.5, fill: 'rgba(255,255,255,0.08)' });
-        ty0 += 36;
-        if (paint) text('VOTES ON THIS TOPIC', ix, ty0 + 4, '700 22px ' + COND, META_K, 'left', 2.6);
-        ty0 += 14;
-        var cl = 'Backs it up: ' + tv.backs + '  ·  Contradicts: ' + tv.cuts;
-        if (paint) text(cl, ix, ty0 + 40, '700 34px ' + COND, INK, 'left', 0.6);
-        ty0 += 50;
-        var note = tv.votes + ' recorded votes on ' + tv.bills + ' bills' +
-          (tv.procedural ? ' (' + tv.procedural + ' procedural)' : '') + '.' +
-          (tv.featured ? ' ' + tv.featured + ' is in the vote record below.' : '');
-        var nl = wrap(measure, note, '600 24px ' + COND, iw, 2);
-        if (paint) nl.lines.forEach(function (ln, k) { text(ln, ix, ty0 + 24 + k * 30, '600 24px ' + COND, INK3, 'left', 0.4); });
-        ty0 += nl.lines.length * 30 + 12;
-        var identW = 0;
-        tv.rows.forEach(function (r) { identW = Math.max(identW, measure(r.ident, '700 30px ' + COND) + r.ident.length + 22); });
-        [['consistent', 'Backs it up'], ['contradicts', 'Contradicts']].forEach(function (g) {
-          var rs = tv.rows.filter(function (r) { return r.verdict === g[0]; });
-          if (!rs.length) return;
-          if (paint) text(g[1].toUpperCase(), ix, ty0 + 26, '700 22px ' + COND, INK2, 'left', 2.2);
-          ty0 += 38;
-          rs.forEach(function (r) {
-            var rf = '700 28px ' + COND, right = r.vote.toUpperCase() + ' · ' + r.date;
-            var rightW = measure(right, rf) + 0.6 * right.length;
-            var tw = iw - identW - rightW - 28;
-            if (paint) {
-              text(r.ident, ix, ty0 + 30, '700 30px ' + COND, INK, 'left', 1);
-              var tl = wrap(measure, r.title, '500 27px ' + SANS, tw, 1).lines[0] || '';
-              text(tl, ix + identW, ty0 + 30, '500 27px ' + SANS, INK2);
-              text(right, ix + iw, ty0 + 30, rf, INK2, 'right', 0.6);
-            }
-            ty0 += 44;
+        return panel(y0, { rgb: VIOLET.rgb, accent: VIOLET.accent, ink: VIOLET.ink, icon: 'ballot', label: 'VOTES ON THIS TOPIC' }, function (ty0) {
+          // The profile page's own verdict colours (app.css .sag-verdict) on the two counts.
+          var px = ix;
+          [['consistent', 'Backs it up: ' + tv.backs], ['contradicts', 'Contradicts: ' + tv.cuts]].forEach(function (c) {
+            var V = VERDICT[c[0]], f = '700 30px ' + COND, w = measure(c[1], f) + 0.6 * c[1].length + 56;
+            ops.push({ op: 'pill', x: px, y: ty0, w: w, h: 46, fill: V.fill, line: V.line, lw: 2 });
+            ops.push({ op: 'dot', x: px + 24, y: ty0 + 23, r: 7, fill: V.solid });
+            text(c[1], px + 42, ty0 + 33, f, V.ink, 'left', 0.6);
+            px += w + 14;
           });
-          ty0 += 6;
+          ty0 += 46 + 8;
+          var note = tv.votes + ' recorded votes on ' + tv.bills + ' bills' +
+            (tv.procedural ? ' (' + tv.procedural + ' procedural)' : '') + '.' +
+            (tv.featured ? ' ' + tv.featured + ' is in the vote record below.' : '');
+          var nl = wrap(measure, note, '600 24px ' + COND, iw, 2);
+          nl.lines.forEach(function (ln, k) { text(ln, ix, ty0 + 22 + k * 30, '600 24px ' + COND, INK3, 'left', 0.4); });
+          ty0 += nl.lines.length * 30 + 10;
+          var identW = 0;
+          tv.rows.forEach(function (r) { identW = Math.max(identW, measure(r.ident, '700 30px ' + COND) + r.ident.length + 22); });
+          [['consistent', 'Backs it up'], ['contradicts', 'Contradicts']].forEach(function (g) {
+            var rs = tv.rows.filter(function (r) { return r.verdict === g[0]; });
+            if (!rs.length) return;
+            var V = VERDICT[g[0]];
+            text(g[1].toUpperCase(), ix, ty0 + 24, '700 22px ' + COND, V.ink, 'left', 2.4);
+            ty0 += 34;
+            rs.forEach(function (r) {
+              var rf = '700 28px ' + COND, right = r.vote.toUpperCase() + ' · ' + r.date;
+              var rightW = measure(right, rf) + 0.6 * right.length;
+              var tw = iw - 20 - identW - rightW - 24;
+              ops.push({ op: 'pill', x: ix, y: ty0 + 3, w: 6, h: 32, fill: V.solid, r: 3 });
+              text(r.ident, ix + 20, ty0 + 30, '700 30px ' + COND, INK, 'left', 1);
+              text(wrap(measure, r.title, '500 27px ' + SANS, tw, 1).lines[0] || '', ix + 20 + identW, ty0 + 30, '500 27px ' + SANS, INK2);
+              text(right, ix + iw, ty0 + 30, rf, V.ink, 'right', 0.6);
+              ty0 += 42;
+            });
+            ty0 += 6;
+          });
+          if (tv.more > 0) { text('+' + tv.more + ' more at ' + tv.moreUrl, ix, ty0 + 24, '600 25px ' + COND, INK3, 'left', 0.6); ty0 += 36; }
+          return ty0 - 2;
         });
-        if (tv.more > 0) {
-          if (paint) text('+' + tv.more + ' more at ' + tv.moreUrl, ix, ty0 + 26, '600 25px ' + COND, INK3, 'left', 0.6);
-          ty0 += 40;
-        }
-        return ty0 + 4;
       }
-      var billH = layBill(0, false) + layTopic(0, false);
-      var evH = 0;
-      if (evItems.length || rec.evType) {
-        evH = 56;
-        evItems.forEach(function (it) {
-          evH += Math.min(3, wrap(measure, it.text, '500 29px ' + SANS, iw).lines.length) * 38 + (it.cite ? 34 : 0) + 12;
+      function secEvidence(y0) {
+        if (!(evItems.length || rec.evType)) return y0;
+        var badge = rec.evType ? EV_LABEL[rec.evType] : '';
+        return panel(y0, { rgb: AMBER.rgb, accent: AMBER.accent, ink: AMBER.ink, icon: 'magnifier', label: 'EVIDENCE', badge: badge }, function (ey) {
+          evItems.forEach(function (it) {
+            var el = wrap(measure, it.text, '500 29px ' + SANS, iw, 3);
+            if (el.clipped) overflow = true;
+            el.lines.forEach(function (ln, k) { text(ln, ix, ey + 28 + k * 38, '500 29px ' + SANS, '#d3e0f3'); });
+            var lastB = ey + 28 + (el.lines.length - 1) * 38;
+            if (it.cite) { text(it.cite, ix, lastB + 34, '600 24px ' + COND, INK3, 'left', 0.6); ey = lastB + 34 + 14; }
+            else ey = lastB + 16;
+          });
+          return ey - 2;
         });
       }
-      var vr = rec.voteRec, vrH = 0, vrTitle = null;
-      if (vr) {
-        // Same short title as the bill block (no trailing parenthetical) so the mini-card stays tight.
-        vrTitle = wrap(measure, stripIdent(vr.title).replace(/\s*\([^)]*\)\s*$/, ''), '500 28px ' + SANS, iw - 56, 2);
-        vrH = 8 + 190 + vrTitle.lines.length * 36 + 8;
+      function secVote(y0) {
+        if (!vr) return y0;
+        return panel(y0, { rgb: CYAN.rgb, accent: CYAN.accent, ink: CYAN.ink, icon: 'gavel', label: 'VOTE RECORD' }, function (vy) {
+          text(vr.ident, ix, vy + 52, '400 62px ' + DISPLAY, INK, 'left', 2);
+          var vl = (/^(DID NOT VOTE|PRESENT)/.test(vr.vote) ? '' : 'VOTED ') + vr.vote, vf2 = '700 36px ' + COND;
+          var vw2 = measure(vl, vf2) + 1.4 * vl.length + 44;
+          ops.push({ op: 'pill', x: ix + iw - vw2, y: vy + 2, w: vw2, h: 56, fill: NEUTRAL_BG, line: NEUTRAL_LINE, lw: 2, r: 14 });
+          text(vl, ix + iw - vw2 + 22, vy + 40, vf2, NEUTRAL_INK, 'left', 1.4);
+          vrTitle.lines.forEach(function (ln, i) { text(ln, ix, vy + 96 + i * 36, '500 28px ' + SANS, INK2); });
+          if (vrTitle.clipped) overflow = true;
+          var qy = vy + 96 + vrTitle.lines.length * 36 + 4;
+          text([vr.question, vr.result, vr.date].filter(Boolean).join(' · '), ix, qy, '600 25px ' + COND, INK3, 'left', 0.6);
+          return qy + 12;
+        });
       }
-      var room = limit - y - 100 - evH - vrH - billH;
+      // Heights of the other panels first (a dry run), then their words get what is left.
+      var restH = dry(function () { var yy = 0; [secBill, secTopic, secEvidence, secVote].forEach(function (f) { yy = f(yy); }); return yy; });
+      var room = limit - y - restH - (PANEL.padT + 44 + PANEL.padB + PANEL_GAP);
       var sizes = [52, 46, 42, 38, 34, 30], chosen = null;
       for (var si = 0; si < sizes.length; si++) {
         var f = '500 ' + sizes[si] + 'px ' + SANS, lh = Math.round(sizes[si] * 1.34);
@@ -1005,53 +1157,19 @@
         if (wrap(measure, rec.text, f, iw).lines.length <= maxL) break;
       }
       if (chosen.f.indexOf('30px') > 0) overflow = true;   // last-resort type: the canvas is as tall as it can be
-      // 1. Their words, big, right under their side.
-      text('THEIR WORDS', ix, y + 22, '700 22px ' + COND, META_K, 'left', 2.6);
-      y = lines(rec.text || '', ix, y + 22 + chosen.lh + 4, chosen.f, '#e8eefc', chosen.lh, iw, chosen.maxL) - chosen.lh + 30;
-      // 2. The bill, in one plain line (from the official source stored on the stance).
-      y = layBill(y, true);
-      y = layTopic(y, true);
-      // 3. The evidence behind it, with its type label and where it came from.
-      if (evItems.length || rec.evType) {
-        ops.push({ op: 'rect', x: ix, y: y, w: iw, h: 1.5, fill: 'rgba(255,255,255,0.08)' });
-        y += 36;
-        text('EVIDENCE', ix, y + 4, '700 22px ' + COND, META_K, 'left', 2.6);
-        if (rec.evType) {
-          var tl = EV_LABEL[rec.evType], tf = '700 22px ' + COND, tw = measure(tl, tf) + 2 * tl.length + 32;
-          ops.push({ op: 'pill', x: ix + 170, y: y - 22, w: tw, h: 38, fill: NEUTRAL.bg, line: NEUTRAL.line, lw: 2 });
-          text(tl, ix + 170 + 16, y + 4, tf, NEUTRAL.ink, 'left', 2);
-        }
-        y += 14;
-        evItems.forEach(function (it) {
-          y = lines(it.text, ix, y + 38, '500 29px ' + SANS, '#b9cae3', 38, iw, 3) - 38 + 46;
-          if (it.cite) { text(it.cite, ix, y - 8, '600 24px ' + COND, INK3, 'left', 0.6); y += 26; }
-        });
-        y += 6;
-      }
-      // 4. The vote that backs it, when the stance data links one: neutral, no green or red.
-      if (vr) {
-        var vy = y + 8, ty = vy + 150;
-        var qy = ty + vrTitle.lines.length * 36 + 14;
-        var vh = Math.max(vrH - 8, qy + 28 - vy);
-        ops.push({ op: 'pill', x: ix, y: vy, w: iw, h: vh, fill: 'rgba(255,255,255,0.04)', line: 'rgba(255,255,255,0.10)', lw: 2, r: 18 });
-        text('VOTE RECORD', ix + 28, vy + 44, '700 22px ' + COND, META_K, 'left', 2.6);
-        text(vr.ident, ix + 28, vy + 106, '400 62px ' + DISPLAY, INK, 'left', 2);
-        var vl = (/^(DID NOT VOTE|PRESENT)/.test(vr.vote) ? '' : 'VOTED ') + vr.vote, vf2 = '700 36px ' + COND;
-        var vw2 = measure(vl, vf2) + 1.4 * vl.length + 44;
-        ops.push({ op: 'pill', x: ix + iw - 28 - vw2, y: vy + 62, w: vw2, h: 56, fill: NEUTRAL_BG, line: NEUTRAL_LINE, lw: 2, r: 14 });
-        text(vl, ix + iw - 28 - vw2 + 22, vy + 100, vf2, NEUTRAL_INK, 'left', 1.4);
-        vrTitle.lines.forEach(function (ln, i) { text(ln, ix + 28, ty + i * 36, '500 28px ' + SANS, INK2); });
-        if (vrTitle.clipped) overflow = true;
-        var qline = [vr.question, vr.result, vr.date].filter(Boolean).join(' · ');
-        text(qline, ix + 28, qy, '600 25px ' + COND, INK3, 'left', 0.6);
-        y = vy + vh;
-      }
+      var tc0 = fam.mapped ? { rgb: rgbOf(fam.color), accent: fam.color, ink: fam.ink } : { rgb: '148,163,184', accent: SLATE, ink: '#cbd5e1' };
+      y = panel(y, { rgb: tc0.rgb, accent: tc0.accent, ink: tc0.ink, icon: 'quote', label: 'THEIR WORDS' }, function (wy) {
+        var yb = wy + chosen.lh - 10;
+        return lines(rec.text || '', ix, yb, chosen.f, '#eef3fc', chosen.lh, iw, chosen.maxL) - chosen.lh + 14;
+      });
+      [secBill, secTopic, secEvidence, secVote].forEach(function (f) { y = f(y); });
+      y -= PANEL_GAP;
     }
     // The card's height is its content. It is never cropped to make room for SOURCE;
     // SOURCE sits below it, and the canvas grows (up to MAX_H) to hold both.
-    var cardBottom = y + CARD_PAD;
+    var cardBottom = y + (panelKind ? 0 : CARD_PAD);
     cardOp.h = cardBottom - cardY;
-    var srcY = cardBottom + CARD_GAP;
+    var srcY = cardBottom + CARD_GAP + (panelKind ? 8 : 0);
     var neededH = srcY + sourceBlock + FOOT_H;
     if (neededH > tall) overflow = true;
     if (neededH > Hh) overflow = true;
@@ -1076,6 +1194,13 @@
     // Lay out against the tallest canvas (so shrinking does not re-wrap), then
     // cut the canvas to the stacked height of card + SOURCE + footer.
     var p = planAt(rec, measure, MAX_H, MAX_H);
+    // A bill card with many topics drops its last rows (counted in "+K more") before it would overflow.
+    if (rec.kind === 'bill' && rec.rows && p.overflow) {
+      for (var cap = Math.min(BILL_ROWS_MAX, rec.rows.length) - 1; cap >= 4 && p.overflow; cap--) {
+        rec = Object.assign({}, rec, { rowCap: cap });
+        p = planAt(rec, measure, MAX_H, MAX_H);
+      }
+    }
     var h = Math.min(MAX_H, Math.max(MIN_H, Math.ceil((p.neededH || p.H) / STEP) * STEP));
     if (h !== MAX_H) p = planAt(rec, measure, h, MAX_H);
     return p;
@@ -1159,6 +1284,47 @@
     var s = Math.max(w / iw, h / ih), dw = iw * s, dh = ih * s;
     ctx.drawImage(img, x + (w - dw) / 2, y, dw, dh);   // top-centre, like object-position on the profile
   }
+  // Section icons, drawn as paths on a 24-unit grid (no images). Stroke style, one colour.
+  function drawIcon(ctx, o) {
+    var k = o.s / 24;
+    ctx.save();
+    ctx.translate(o.x, o.y); ctx.scale(k, k);
+    ctx.strokeStyle = o.color; ctx.fillStyle = o.color; ctx.lineWidth = 2.1; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    var n = o.name;
+    if (n === 'quote') {
+      [3.5, 13.5].forEach(function (dx) {
+        ctx.beginPath(); ctx.moveTo(dx + 1, 6); ctx.lineTo(dx + 6, 6); ctx.lineTo(dx + 6, 12.5);
+        ctx.quadraticCurveTo(dx + 6, 17, dx + 1.5, 18); ctx.lineTo(dx + 1.5, 16);
+        ctx.quadraticCurveTo(dx + 3.6, 15.2, dx + 3.8, 12.5); ctx.lineTo(dx + 1, 12.5); ctx.closePath(); ctx.fill();
+      });
+    } else if (n === 'document') {
+      ctx.beginPath(); ctx.moveTo(6, 2.5); ctx.lineTo(14, 2.5); ctx.lineTo(19, 7.5); ctx.lineTo(19, 21.5); ctx.lineTo(6, 21.5); ctx.closePath(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(14, 2.5); ctx.lineTo(14, 7.5); ctx.lineTo(19, 7.5); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(9, 12.5); ctx.lineTo(16, 12.5); ctx.moveTo(9, 16.5); ctx.lineTo(16, 16.5); ctx.stroke();
+    } else if (n === 'ballot') {
+      ctx.beginPath(); ctx.moveTo(3.5, 12.5); ctx.lineTo(3.5, 21); ctx.lineTo(20.5, 21); ctx.lineTo(20.5, 12.5); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(2.5, 12.5); ctx.lineTo(21.5, 12.5); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(7, 12.5); ctx.lineTo(7, 3.5); ctx.lineTo(17, 3.5); ctx.lineTo(17, 12.5); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(9.4, 7.8); ctx.lineTo(11.4, 9.8); ctx.lineTo(14.8, 6); ctx.stroke();
+    } else if (n === 'magnifier') {
+      ctx.beginPath(); ctx.arc(10, 10, 6.5, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(15, 15); ctx.lineTo(21, 21); ctx.stroke();
+    } else if (n === 'gavel') {
+      ctx.save(); ctx.translate(11, 8); ctx.rotate(-Math.PI / 4);
+      roundRect(ctx, -6, -3.5, 12, 7, 1.8); ctx.fill(); ctx.restore();
+      ctx.lineWidth = 2.8; ctx.beginPath(); ctx.moveTo(12.2, 12); ctx.lineTo(20, 19.8); ctx.stroke();
+      ctx.lineWidth = 2.1; ctx.beginPath(); ctx.moveTo(3, 22); ctx.lineTo(12, 22); ctx.stroke();
+    } else if (n === 'list') {
+      [6, 12, 18].forEach(function (yy) {
+        ctx.beginPath(); ctx.arc(4.5, yy, 1.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(9, yy); ctx.lineTo(21, yy); ctx.stroke();
+      });
+    } else if (n === 'clock') {
+      ctx.beginPath(); ctx.arc(12, 12, 9, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(12, 6.5); ctx.lineTo(12, 12); ctx.lineTo(16, 14.5); ctx.stroke();
+    }
+    ctx.restore();
+  }
   function paint(canvas, p, imgs) {
     imgs = imgs || {};
     var ctx = canvas.getContext('2d');
@@ -1169,7 +1335,37 @@
         var g = ctx.createLinearGradient(0, 0, 0, 640);
         g.addColorStop(0, 'rgba(30,53,96,0.42)'); g.addColorStop(1, 'rgba(30,53,96,0)');
         ctx.fillStyle = g; ctx.fillRect(0, 0, W, 640);
-      } else if (o.op === 'rect') { ctx.fillStyle = o.fill; ctx.fillRect(o.x, o.y, o.w, o.h); }
+        if (o.rich) {
+          // Depth for the stance and bill cards: a slow diagonal colour wash and a fine, fixed-seed grain.
+          var dg = ctx.createLinearGradient(0, 0, W, canvas.height);
+          dg.addColorStop(0, 'rgba(56,120,220,0.07)'); dg.addColorStop(0.5, 'rgba(0,0,0,0)'); dg.addColorStop(1, 'rgba(150,110,240,0.07)');
+          ctx.fillStyle = dg; ctx.fillRect(0, 0, W, canvas.height);
+          var seed = 20261204, k;
+          for (k = 0; k < 1800; k++) {
+            seed = (seed * 1664525 + 1013904223) % 4294967296;
+            var gx = seed % W; seed = (seed * 1664525 + 1013904223) % 4294967296;
+            var gy = seed % canvas.height; seed = (seed * 1664525 + 1013904223) % 4294967296;
+            ctx.fillStyle = 'rgba(255,255,255,' + (0.018 + (seed % 100) / 100 * 0.03).toFixed(3) + ')';
+            ctx.fillRect(gx, gy, 2, 2);
+          }
+        }
+      } else if (o.op === 'glow') {
+        var rg = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+        rg.addColorStop(0, 'rgba(' + o.rgb + ',' + o.a + ')'); rg.addColorStop(1, 'rgba(' + o.rgb + ',0)');
+        ctx.fillStyle = rg; ctx.fillRect(o.x - o.r, o.y - o.r, o.r * 2, o.r * 2);
+      } else if (o.op === 'panel') {
+        ctx.save(); roundRect(ctx, o.x, o.y, o.w, o.h, 22); ctx.clip();
+        ctx.fillStyle = 'rgba(8,12,24,0.55)'; ctx.fillRect(o.x, o.y, o.w, o.h);
+        var pg2 = ctx.createLinearGradient(o.x, o.y, o.x + o.w, o.y + o.h);
+        pg2.addColorStop(0, 'rgba(' + o.rgb + ',0.22)'); pg2.addColorStop(1, 'rgba(' + o.rgb + ',0.05)');
+        ctx.fillStyle = pg2; ctx.fillRect(o.x, o.y, o.w, o.h);
+        ctx.fillStyle = 'rgba(' + o.rgb + ',0.55)'; ctx.fillRect(o.x, o.y, o.w, 2);
+        ctx.fillStyle = o.accent; ctx.fillRect(o.x, o.y, 8, o.h);
+        ctx.restore();
+        roundRect(ctx, o.x, o.y, o.w, o.h, 22);
+        ctx.strokeStyle = 'rgba(' + o.rgb + ',0.30)'; ctx.lineWidth = 2; ctx.stroke();
+      } else if (o.op === 'icon') { drawIcon(ctx, o); }
+      else if (o.op === 'rect') { ctx.fillStyle = o.fill; ctx.fillRect(o.x, o.y, o.w, o.h); }
       else if (o.op === 'pill') {
         roundRect(ctx, o.x, o.y, o.w, o.h, o.r != null ? o.r : o.h / 2);
         ctx.fillStyle = o.fill; ctx.fill();

@@ -21,11 +21,19 @@ const win = { location: { origin: "https://politidex.fyi" }, PROFILES: {
 win.window = win;
 win.ISSUE_MAP = {
   lower_taxes: { label: "💰 Cut Income & Business Taxes" },
-  iran_hostilities: { label: "Congress Must Authorize Hostilities with Iran" }
+  iran_hostilities: { label: "Congress Must Authorize Hostilities with Iran" },
+  tax_middle_class: { label: "Middle-Class Tax Relief" },
+  safety_net_work_requirements: { label: "Medicaid & SNAP Work Requirements" },
+  national_debt: { label: "Tackle the National Debt" },
+  border_security: { label: "Strong Border & Enforcement" },
+  strong_defense: { label: "Peace Through Strength" },
+  climate_action: { label: "Climate Action & Clean Energy" }
 };
+const FAM = { tax_middle_class: "#F5A623", safety_net_work_requirements: "#4DA3FF", national_debt: "#EF5350", border_security: "#26B07F", strong_defense: "#3D7BFF", climate_action: "#3FBF5F" };
 win.PDXIssueColors = {
   getIssueColor(k) {
     if (k === "lower_taxes") return { mapped: true, color: "#FF6B4A", soft: "rgba(255, 107, 74, 0.14)", ink: "#FF6B4A", label: "Spending, Debt & Waste" };
+    if (FAM[k]) return { mapped: true, color: FAM[k], soft: "rgba(120, 120, 120, 0.14)", ink: FAM[k], label: "Family" };
     return { mapped: false, color: "#94A3B8", soft: "rgba(148, 163, 184, 0.12)", ink: "#94A3B8", label: "Other issue" };
   }
 };
@@ -116,7 +124,7 @@ ok(idx(/^JOHN BARRASSO$/) >= 0 && idx(/^JOHN BARRASSO$/) < idx(/^SUPPORTS$/) && 
 const wordsOp = full.ops.find((o) => o.op === "text" && /^As Majority Whip/.test(o.t));
 ok(wordsOp && fontPx(wordsOp.font) >= 38, "their words are big (38px or more) near the top of the card");
 const billLineText = full.texts.filter((t) => /One Big Beautiful Bill Act|adds temporary deductions/.test(t) && !/^One Big Beautiful Bill Act$/.test(t)).join(" ");
-ok(/H\.R\. 1 · One Big Beautiful Bill Act: extends the 2017 tax law and adds temporary/.test(billLineText.replace(/\s+/g, " ")) || (full.texts.some((t) => /^H\.R\. 1 · One Big Beautiful Bill Act: extends the 2017 tax law and/.test(t)) && full.texts.some((t) => /^adds temporary deductions through 2028\.$/.test(t))), "the bill is cut to one plain line: H.R. 1 · title: extends the 2017 tax law and adds temporary deductions through 2028");
+ok(/H\.R\. 1 · One Big Beautiful Bill Act: extends the 2017 tax law and adds temporary deductions through 2028\./.test(full.texts.filter((t) => /^H\.R\. 1 · One Big|^(adds )?temporary deductions through 2028\.$/.test(t)).join(" ")), "the bill is cut to one plain line: H.R. 1 · title: extends the 2017 tax law and adds temporary deductions through 2028");
 ok(!full.texts.includes("WHAT IT DOES") && !full.texts.some((t) => /^PERMANENT\b/.test(t)) && !full.texts.some((t) => /^TEMPORARY\b/.test(t)) && !full.texts.some((t) => /12% instead of 15%|\$31,500/.test(t)), "v10: the Permanent/Temporary explainer block is not on the person card");
 ok(full.H < 2250, "v10: the person card is noticeably shorter than v9 (which filled the 2400 cap)");
 const famToken = win.PDXIssueColors.getIssueColor("lower_taxes");
@@ -185,14 +193,27 @@ function noTextCollisions(p, msg) {
   ok(hits.length === 0, msg + " — no text line-box collisions" + (hits.length ? " (" + hits.slice(0, 6).join("; ") + ")" : ""));
 }
 function cardContains(p, msg) {
-
+  const panels = p.ops.filter((o) => o.op === "panel");
+  if (panels.length) {
+    // v12: stance and bill cards are a stack of panels. Each panel is inside the canvas, none overlaps
+    // another, and no line of text starts inside a panel and hangs below its bottom edge.
+    ok(panels.every((q) => q.y >= 0 && q.y + q.h <= p.H && q.x >= 0 && q.x + q.w <= 1080), msg + " — every panel is inside the canvas");
+    const sorted = panels.slice().sort((a, b) => a.y - b.y);
+    ok(sorted.every((q, k) => !k || q.y >= sorted[k - 1].y + sorted[k - 1].h + 4), msg + " — panels do not overlap and have a gap");
+    const bad = p.ops.filter((o) => {
+      if (o.op !== "text" && o.op !== "pill") return false;
+      const base = o.op === "pill" ? o.y + o.h : o.y;
+      return panels.some((q) => o.x >= q.x + 8 && o.x <= q.x + q.w && base > q.y + 4 && base <= q.y + q.h + 10 && (o.op === "pill" ? o.y + o.h : o.y + 8) > q.y + q.h + 1);
+    });
+    ok(bad.length === 0, msg + " — text stays inside its panel (leaks: " + bad.map((o) => (o.t || o.op) + "@" + Math.round(o.y)).join(", ") + ")");
+    return;
+  }
   const card = p.ops.find((o) => o.op === "card");
   ok(!!card && card.h > 0, msg + " — has a card");
   if (!card) return;
   const bottom = card.y + card.h;
   const leaks = p.ops.filter((o) => {
     if (o.op !== "text" && o.op !== "pill") return false;
-    // Interior of the card only (SOURCE and the footer sit at the page pad).
     if (o.x < card.x + 16 || o.x > card.x + card.w - 8) return false;
     if (o.y < card.y) return false;
     const yb = o.op === "pill" ? o.y + o.h : o.y + 8;
@@ -200,36 +221,47 @@ function cardContains(p, msg) {
   });
   ok(leaks.length === 0, msg + " — card contains its content (leaks: " + leaks.map((o) => (o.t || o.op) + "@" + Math.round(o.y) + "/" + Math.round(bottom)).join(", ") + ")");
 }
-// v10: the bill-first, person-neutral card (kind "bill")
-const billData = { congress: 119, number: "H.R. 1", title: "One Big Beautiful Bill Act", publicLaw: "Public Law 119-21", issueKey: "lower_taxes", topic: "H.R. 1: Extending the 2017 Tax Law",
-  whatItDoes: stData.whatItDoes,
-  sources: [{ label: "Tax rates: CRS RL34498; deductions: IRS Tax Tip 2026-12", url: "https://www.irs.gov/newsroom/new-and-enhanced-deductions-for-individuals" }],
-  outcomes: [
-    { label: "Senate", text: "Passed 51–50. The Vice President cast the tie-breaking vote.", date: "2025-07-01", cite: "U.S. Senate roll call 372 · 119th Congress, 1st session · senate.gov" },
-    { label: "House", text: "Passed 218–214 on the final vote.", date: "2025-07-03", cite: "U.S. House roll call 190 · 119th Congress, 1st session · clerk.house.gov" }] };
+// v12: the bill-first, person-neutral, multi-topic card (kind "bill")
+const billData = JSON.parse(readFileSync(join(ROOT, "scripts/fixtures/share-bill-hr1.json"), "utf8"));
 const billRec = R.normalize("bill", billData);
 ok(billRec && billRec.kind === "bill" && billRec.pid === "", "a bill record is normalized with no person attached");
+ok(billRec.rows.length === 11 && billRec.rows.every((r) => r.text && r.number), "bill rows: 11 sourced topics, each with a plain line and a key number");
+ok(billData.rows.every((r) => r.src && r.src.length >= 1 && r.src.every((u) => /^https:\/\/(www\.govinfo\.gov|www\.congress\.gov|www\.irs\.gov)\//.test(u))), "every bill row names an official source URL (govinfo, congress.gov/CRS, IRS)");
 const bc = R.plan(billRec, measure);
 const bt = bc.texts.join("\n");
 ok(bc.texts.includes("BILL") && bc.texts.some((t) => /^H\.R\. 1$/.test(t)) && bc.texts.some((t) => /^One Big Beautiful Bill Act$/.test(t)), "bill card: the bill number and title are the hero, with a BILL badge");
-ok(!/Barrasso|Emmer|Unknown official|SUPPORTS|OPPOSES|THEIR WORDS|STANCE|EVIDENCE|VOTE RECORD/i.test(bt), "bill card: no politician, no side badge, no quote, no stance (person-neutral)");
+ok(!/Barrasso|Emmer|Unknown official|SUPPORTS|OPPOSES|THEIR WORDS|STANCE|EVIDENCE|VOTE RECORD|Backs it up|Contradicts/i.test(bt), "bill card: no politician, no side badge, no quote, no stance (person-neutral)");
 ok(!bc.ops.some((o) => o.op === "photo"), "bill card: no portrait frame");
-ok(bc.texts.some((t) => /Cut Income & Business Taxes/i.test(t)) && bc.ops.some((o) => o.op === "pill" && String(o.line).toUpperCase() === "#FF6B4A"), "bill card: the topic chip is in the family colour");
-ok(bc.texts.includes("WHAT IT DOES") && bc.texts.some((t) => /^PERMANENT\b/.test(t)) && bc.texts.some((t) => /^TEMPORARY\b/.test(t)), "bill card: the full What it does has both Permanent and Temporary rows");
-ok(bc.texts.some((t) => /12% instead of 15%/.test(t)) && bc.texts.some((t) => /\$31,500/.test(t)) && bc.texts.some((t) => /\$25,000/.test(t)) && bc.texts.some((t) => /\(IRS/.test(t)), "bill card: the plain-language lines carry the IRS-sourced examples");
-ok(bc.texts.includes("Permanent: no end date") && bc.texts.includes("Temporary part ends 2028") && bc.ops.filter((o) => o.op === "arrow").length === 1 && bc.texts.includes("2036+"), "bill card: the full 2025 to 2036+ timeline with both end points");
-ok(bc.texts.some((t) => /^Source: Congressional Research Service, R48611, Jul 29, 2025$/.test(t)), "bill card: the CRS R48611 source line");
-ok(bc.texts.includes("HOW IT PASSED") && bc.texts.some((t) => /Passed 51–50\. The Vice President cast the tie-breaking vote\./.test(t)) && bc.texts.some((t) => /Passed 218–214 on the final vote\./.test(t)) && bc.texts.includes("Jul 1, 2025") && bc.texts.includes("Jul 3, 2025"), "bill card: the Senate 51–50 (VP tie-break, Jul 1, 2025) and the House result are printed with dates");
-ok(/irs\.gov/.test(bt) && /senate\.gov/.test(bt) && /clerk\.house\.gov/.test(bt) && /congress\.gov/.test(bt), "bill card: every source is written out (CRS, IRS, Senate, House Clerk)");
+ok(bc.texts.includes("WHAT'S IN IT") && bc.ops.filter((o) => o.op === "icon").length >= 3, "bill card: WHAT'S IN IT header and section icons");
+const billPanels = bc.ops.filter((o) => o.op === "panel");
+ok(billPanels.length >= 9, "bill card: each topic row, the timeline and HOW IT PASSED are their own panels (" + billPanels.length + ")");
+const shownRows = ["Taxes:", "Temporary deductions through 2028", "Medicaid:", "SNAP:", "Debt limit:", "Homeland security:", "Defense:", "Clean energy:"];
+ok(shownRows.every((s) => bt.includes(s)), "bill card: eight topic rows shown (taxes, deductions, Medicaid, SNAP, debt limit, homeland security, defense, clean energy)");
+ok(bc.texts.includes("$31,500") && bc.texts.includes("THRU 2028") && bc.texts.includes("80 HRS/MO") && bc.texts.includes("0–15%") && bc.texts.includes("$5 TRILLION") && bc.texts.includes("$191.02B") && bc.texts.includes("$156.2B") && bc.texts.includes("$7,500"), "bill card: each row's key number is printed");
+const chipLines = bc.ops.filter((o) => o.op === "pill").map((o) => String(o.line).toUpperCase());
+ok(chipLines.includes("#FF6B4A") && new Set(chipLines).size >= 5, "bill card: topic chips use several family colours (not one): " + [...new Set(chipLines)].join(","));
+const chipXs = new Set(bc.ops.filter((o) => o.op === "pill" && o.h === 34).map((o) => Math.round(o.x)));
+ok(chipXs.size === 1, "bill card: the chips are left-aligned on one x");
+ok(bc.texts.some((t) => /^\+3 more topics at politidex\.fyi\/b\/119\/H\.R\. 1$/.test(t)), "bill card: '+3 more topics at politidex.fyi/b/119/H.R. 1'");
+ok(bc.texts.includes("TIMELINE: WHAT ENDS AND WHEN") && bc.ops.filter((o) => o.op === "arrow").length === 1 && bc.texts.includes("2036+") && bc.texts.includes("Tax rates and standard deduction") && bc.texts.some((t) => /^Tips, overtime, car-loan/.test(t)) && bc.texts.some((t) => /^Wind and solar credits/.test(t)) && bc.texts.some((t) => /^Defense and border money/.test(t)), "bill card: a compact timeline, one bar per time-limited part plus the open tax bar");
+ok(bc.texts.includes("HOW IT PASSED") && bc.texts.some((t) => /Passed 50–50\. The Vice President voted Yea to break the tie\./.test(t)) && bc.texts.some((t) => /Passed 218–214 on the final vote\./.test(t)) && bc.texts.includes("Jul 1, 2025") && bc.texts.includes("Jul 3, 2025") && !/51–50/.test(bt), "bill card: Senate 50–50 with the VP's Yea (roll 372) and House 218–214 (roll 190), dated; no 51–50");
+ok(/govinfo\.gov/.test(bt) && /senate\.gov/.test(bt) && /clerk\.house\.gov/.test(bt) && /congress\.gov/.test(bt), "bill card: every source is written out (law text, CRS, Senate, House Clerk)");
 ok(bc.texts.includes("politidex.fyi/b/119/H.R. 1") && !bc.texts.some((t) => /%20/.test(t)) && !bc.texts.some((t) => /politidex\.fyi\/p\//.test(t)), "bill card: the footer is the bill's own existing page /b/119/H.R. 1, not a person's page");
 ok(/PDX_BILL_PAGES/.test(read("bill-pages.js")) && /"119\/H\.R\. 1": 1/.test(read("bill-pages.js")), "the footer address is an existing bill page (no new route)");
-ok(!/#4ade80|#f87171|#22c55e|#ef4444|#16a34a|#dc2626/i.test(JSON.stringify(bc.ops)), "bill card: no green or red");
-ok(!bc.overflow && bc.H <= R.MAX_H && bc.H >= 1350, "bill card: fits its canvas with nothing trimmed");
+ok(!/#4ade80|#f87171|#22c55e|#ef4444|#16a34a|#dc2626|#6ee7a0|#fca5a5/i.test(JSON.stringify(bc.ops)), "bill card: no verdict green or red anywhere in its ops");
+ok(!bc.overflow && bc.H <= R.MAX_H && bc.H >= 1350, "bill card: under the 2400 cap, nothing trimmed (H=" + bc.H + ")");
 cardContains(bc, "bill card");
 noTextCollisions(bc, "bill card");
+// narrow-text stress: a wider measure forces the row cap fallback, never an overflow
+const wideBc = R.plan(billRec, (t, font) => measure(t, font) * 1.12);
+ok(!wideBc.overflow && wideBc.H <= R.MAX_H, "bill card: a wider font still fits (the last rows fall into '+K more topics')");
+ok(wideBc.texts.some((t) => /^\+\d+ more topics? at politidex\.fyi\/b\/119\/H\.R\. 1$/.test(t)), "bill card: '+K more' counts the rows it dropped");
 ok(R.caption(billRec).includes("H.R. 1") && R.caption(billRec).includes("politidex.fyi/b/119/H.R.%201") && !/\bvoted\b/i.test(R.caption(billRec)), "bill card: the caption names the bill and its page, with no person");
 ok(R.fileName(billRec) === "politidex-bill-h-r-1-card.png", "bill card: its own file name");
 ok(R.normalize("bill", null) && R.plan(R.normalize("bill", {}), measure).texts.length > 0, "an empty bill payload still plans without throwing");
+// the legacy bill payload shape (whatItDoes, no rows) still plans
+const legacyBill = R.plan(R.normalize("bill", { congress: 119, number: "H.R. 1", title: "One Big Beautiful Bill Act", issueKey: "lower_taxes", whatItDoes: stData.whatItDoes, outcomes: billData.outcomes }), measure);
+ok(legacyBill.texts.includes("WHAT IT DOES") && !legacyBill.overflow, "a bill payload with no rows falls back to the What it does panel");
 
 
 // v11: the other votes on the stance's own topic key (stance card only)
@@ -259,14 +291,14 @@ ok(R.topicVotes(Object.assign({}, stData, { issueStance: "oppose" }), tItems).ro
 ok(R.topicVotes(Object.assign({}, stData, { issueStance: "mixed" }), tItems) === null && R.topicVotes(stData, []) === null && R.topicVotes({ issueStance: "support" }, tItems) === null, "mixed stance, no record or no issueKey: no list");
 const tcard = R.plan(R.normalize("stance", stData, "barrasso", { vote: lv, topic: tvA }), measure);
 const tct = tcard.texts.join("\n");
-ok(/VOTES ON THIS TOPIC/.test(tct) && tcard.texts.includes("Backs it up: 3  ·  Contradicts: 1"), "stance card: the votes block with the counts line (bills, profile wording)");
+ok(/VOTES ON THIS TOPIC/.test(tct) && tcard.texts.includes("Backs it up: 3") && tcard.texts.includes("Contradicts: 1"), "stance card: the votes block with the counts line (bills, profile wording)");
 ok(tcard.texts.includes("BACKS IT UP") && tcard.texts.includes("CONTRADICTS"), "stance card: backs-it-up group first, then contradicts");
 ok(tcard.texts.indexOf("BACKS IT UP") < tcard.texts.indexOf("CONTRADICTS") && tcard.texts.indexOf("H.Con.Res. 14") < tcard.texts.indexOf("S. 1"), "rows are grouped backs first");
 ok(tcard.texts.filter((t) => t === "H.R. 1").length === 1, "the featured H.R. 1 is in the vote record only, not listed twice");
 ok(tcard.texts.some((t) => /^YEA · Apr 5, 2025$|^YEA · Apr 4, 2025$/.test(t)) && tcard.texts.some((t) => /^NAY · Aug 7, 2022$/.test(t)), "each row carries Yea/Nay and the date");
 ok(/6\s+recorded\s+votes\s+on\s+4\s+bills\s+\(2\s+procedural\)\.\s+H\.R\.\s+1\s+is\s+in\s+the\s+vote\s+record\s+below\./.test(tct), "note says how many votes and bills, and where the featured one is");
 ok(tcard.texts.some((t) => /^Votes listed: U\.S\. Senate roll calls /.test(t)) && !tcard.texts.some((t) => /LIS roll-call/.test(t)), "the listed votes are sourced in the SOURCE block");
-ok(!/green|red/i.test(JSON.stringify(tcard.ops.filter((o) => o.op === "text").map((o) => o.fill || o.color))), "no verdict colours in the block");
+ok(tcard.ops.some((o) => o.op === "pill" && o.line === "rgba(74,222,128,0.34)") && tcard.ops.some((o) => o.op === "pill" && o.line === "rgba(248,113,113,0.36)"), "v12: Backs it up and Contradicts use the profile page verdict colours (green and red tokens)");
 ok(tcard.H <= R.MAX_H && !tcard.overflow, "stance card with the list stays under the cap with no overflow");
 noTextCollisions(tcard, "stance card with the votes list");
 cardContains(tcard, "stance card with the votes list");
@@ -292,7 +324,14 @@ noTextCollisions(full, "stance card with a vote record");
 noTextCollisions(em, "emmer stance card");
 noTextCollisions(pv, "senate vote card");
 noTextCollisions(sd, "state vote card");
-ok(/PDXIssueColors/.test(read("share-record-image.js")) && !/#4ade80|#f87171/i.test(read("share-record-image.js")), "topic chips read PDXIssueColors; no green/red vote colours in the renderer");
+const rsrc = read("share-record-image.js");
+ok(/PDXIssueColors/.test(rsrc) && /var VERDICT = /.test(rsrc) && (rsrc.match(/#4ade80|#f87171/gi) || []).length === 2, "topic chips read PDXIssueColors; the only green/red is the one VERDICT table (profile tokens)");
+ok(/--sag-c-consistent|#4ade80/i.test(read("app.css")) && /#f87171/i.test(read("app.css")), "the verdict colours match the profile page's tokens in app.css");
+const stPanels = full.ops.filter((o) => o.op === "panel");
+ok(stPanels.length >= 4 && full.ops.filter((o) => o.op === "icon").length >= 4 && ["quote", "document", "magnifier", "gavel"].every((n) => full.ops.some((o) => o.op === "icon" && o.name === n)), "v12: stance sections are separate panels with their own icons (quote, document, magnifier, gavel)");
+ok(tcard.ops.some((o) => o.op === "icon" && o.name === "ballot") && tcard.ops.filter((o) => o.op === "glow").length >= 1 && full.ops[0].rich === true, "v12: ballot icon on the votes panel, a glow behind the portrait and the rich backdrop");
+ok(tcard.texts.some((t) => t === "FY2025 budget resolution") && !tcard.texts.some((t) => /Establishing the congressional budget/.test(t)), "v12: the H.Con.Res. 14 row reads 'FY2025 budget resolution' (display only)");
+ok(!pv.ops.some((o) => o.op === "panel" || o.op === "glow" || o.op === "icon") && !sd.ops.some((o) => o.op === "panel" || o.op === "glow" || o.op === "icon") && !pv.ops[0].rich, "vote and state-vote cards keep their v11 layout (no panels, glows or icons)");
 
 // button + lazy loading
 const links = read("share-links.js");
