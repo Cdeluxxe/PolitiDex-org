@@ -121,5 +121,22 @@ const src = readFileSync(join(ROOT, "scripts/gen-trending-coverage.mjs"), "utf8"
 ok(!/getStore|@netlify\/blobs|process\.env|DATABASE|fetch\(\s*["'`]https?:\/\/(?!en\.wikipedia|wikimedia|www\.wikidata)/.test(src), "generator touches no store, env secret or non-Wikimedia host");
 ok(!/User-Agent["']?\s*:\s*["'](?:Mozilla|Chrome)/i.test(src), "no user-agent spoofing");
 
+// ── the twice-weekly refresh workflow ────────────────────────────────────────
+{
+  const yml = readFileSync(join(ROOT, ".github/workflows/trending-coverage.yml"), "utf8");
+  ok(/cron:\s*"41 10 \* \* 1,4"/.test(yml), "workflow: scheduled Mondays and Thursdays at 10:41 UTC");
+  ok(/workflow_dispatch:/.test(yml), "workflow: can also be run by hand");
+  ok(/gen-trending-coverage\.mjs --queue/.test(yml) && /test-trending-coverage\.mjs/.test(yml) && /test-priority-people\.mjs/.test(yml), "workflow: refreshes with --queue, then runs the related tests");
+  ok(/db\/trending-coverage\.json/.test(yml) && /db\/priority-people\.json/.test(yml), "workflow: commits only the report and groups.T file");
+  ok(/git diff --quiet/.test(yml) && /No change/.test(yml), "workflow: does nothing when the report and queue are unchanged");
+  ok(/--md/.test(yml) && /--body-file/.test(yml), "workflow: the PR body carries the report table on create and on update");
+  ok(!/gh pr edit[^\n]*--body "/.test(yml), "workflow: no static body overwrites the table");
+  ok(!/secrets\.(?!GITHUB_TOKEN)/.test(yml), "workflow: uses no secret except the built-in token");
+  ok(!/secrets\.NETLIFY|@netlify\/blobs|TAVILY/i.test(yml), "workflow: uses no Netlify secret, blob client or Tavily key");
+  ok(/permissions:[\s\S]*contents: write[\s\S]*pull-requests: write/.test(yml), "workflow: can open a PR, nothing more");
+  ok(/ref: main/.test(yml) && /--base main/.test(yml) && /automation\/trending-coverage/.test(yml), "workflow: one PR against main on a fixed branch");
+}
+
+
 console.log(fails ? `\n${fails} of ${n} checks failed` : `\n✓ ${n} checks passed`);
 process.exit(fails ? 1 : 0);
