@@ -2,8 +2,8 @@
 // share-og — the 1200×630 social card for any shared PolitiDex link
 // ─────────────────────────────────────────────────────────────────────────────
 // Sibling of stance-og.ts (which owns the ?views= "My Stances" card and is left
-// exactly as it was). This one renders the card for the other six surfaces:
-// profiles, Issue Spotlights, issue rankings, bills, receipts and roll calls.
+// exactly as it was). This one renders the card for the shared surfaces:
+// profiles, Issue Spotlights, issue rankings, bills, receipts, roll calls and topic files.
 //
 // It takes IDS, NOT TEXT. Every word on the card is looked up here from the same
 // resolver the meta rewriter uses, so /share-og cannot be handed a title and made
@@ -88,10 +88,13 @@ function card(r: Resolved): string {
   const subLines = r.subtitle ? wrap(r.subtitle, 34, 1040, 2) : [];
 
   let y = 250;
+  // Topic cards wear the family's colour on the title, the same way the /i/
+  // letterhead does. Other surfaces keep the white headline.
+  const titleFill = r.kind === "topic" ? r.accent : "#eef4ff";
   const titleSvg = titleLines
     .map((ln, i) => {
       const ty = y + i * (titleSize + 10);
-      return `<text x="80" y="${ty}" font-family="'Bebas Neue','Arial Narrow',sans-serif" font-size="${titleSize}" fill="#eef4ff">${esc(ln)}</text>`;
+      return `<text x="80" y="${ty}" font-family="'Bebas Neue','Arial Narrow',sans-serif" font-size="${titleSize}" fill="${esc(titleFill)}">${esc(ln)}</text>`;
     })
     .join("");
   y += (titleLines.length - 1) * (titleSize + 10) + 60;
@@ -284,6 +287,10 @@ function targetUrlFor(url: URL): URL | null {
     case "vote":
       if (!g("congress") || !g("chamber") || !g("roll")) return null;
       out.pathname = `/vote/${encodeURIComponent(g("congress"))}/${encodeURIComponent(g("chamber"))}/${encodeURIComponent(g("roll"))}`;
+      return out;
+    case "topic":
+      if (!g("key")) return null;
+      out.pathname = "/i/" + encodeURIComponent(g("key"));
       return out;
     default:
       return null;

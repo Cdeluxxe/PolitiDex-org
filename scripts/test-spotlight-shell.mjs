@@ -73,7 +73,7 @@
 //  12. THE SERVICE WORKER precaches /spotlight.html and falls back to it for
 //      /issue/, after the /p/ and /i/ branches.
 //  13. THE EDGE ANCHORS share-preview.ts rewrites are present in its exact tag
-//      shape — and /i/* is still deliberately NOT on its route list.
+//      shape — /issue/* is on the route list (the Spotlight); /i/* is the Issue File.
 //  14. THE DOCUMENT STAYS SMALL, against a hard ceiling and against index.html.
 //  15. INDEX.HTML ACTUALLY GOT SMALLER. The split is only real if the front page
 //      lost the weight; this compares the working tree against HEAD.
@@ -774,8 +774,8 @@ ok(/shell\.match\('\/spotlight\.html'\)/.test(sw), "sw: an offline /issue/ navig
 // setMeta/setCanonical match. A reordered attribute is a silent no-op: the head
 // keeps its static values and a shared Spotlight unfurls as the generic app.
 ok(/"\/issue\/\*"/.test(edge), "edge: /issue/* is on share-preview.ts's route list");
-ok(!/"\/i\/\*"/.test(edge),
-  "edge: /i/* is still NOT on the route list — there is no key resolver, so it would rewrite a head full of nothing");
+ok(/"\/i\/\*"/.test(edge),
+  "edge: /i/* is also routed, as the Issue File — a different document from /issue/*");
 for (const [sel, key] of [["property", "og:title"], ["property", "og:description"],
                           ["property", "og:url"], ["property", "og:image"],
                           ["property", "og:image:alt"], ["name", "twitter:title"],

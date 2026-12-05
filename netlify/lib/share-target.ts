@@ -39,6 +39,7 @@ import billDocsFile from "../../db/bill-docs.json" with { type: "json" };
 import { liveKeysFor, mergeDocIssues, type LiveBillIssues } from "./bill-live-issues.ts";
 import { pipelineKeys, pipelineFill, type PipelineKeys } from "./pipeline-positions.ts";
 import { provisionsForPage, type PagedProvisions } from "./bill-provisions-core.ts";
+import { familyToken } from "./issue-color-tokens.ts";
 
 // ── The generated index (see scripts/gen-share-index.mjs) ────────────────────
 type PersonRec = { n: string; o?: string; s?: string; p?: string };
@@ -483,7 +484,8 @@ export type TargetKind =
   | "bill"
   | "receipt"
   | "record"
-  | "vote";
+  | "vote"
+  | "topic";
 
 export type Target =
   | { kind: "profile"; id: string }
@@ -497,7 +499,8 @@ export type Target =
   | { kind: "bill"; congress: string; number: string }
   | { kind: "receipt"; pid: string; issue: string }
   | { kind: "record"; pid: string; issue: string }
-  | { kind: "vote"; congress: string; chamber: string; roll: string };
+  | { kind: "vote"; congress: string; chamber: string; roll: string }
+  | { kind: "topic"; key: string };
 
 // The two immutable halves of a Word-vs-Action comparison. Present only when both
 // (or at least one) could actually be resolved — never padded out with a guess.
@@ -638,6 +641,13 @@ export function parseTarget(url: URL): Target | null {
   // /issue/<slug> — the Issue Spotlight clean path (already server-visible).
   const spot = path.match(/^\/issue\/([A-Za-z0-9_-]+)\/?$/);
   if (spot) return { kind: "spotlight", slug: clean(spot[1]) };
+
+  // /i/<key> — the Issue File (the topic page). This is not /issue/<slug>,
+  // which is a curated Spotlight writeup; the two share a prefix in spelling
+  // only. A key the index does not hold still parses, and resolveTarget
+  // returns null so the preview fails open rather than inventing a title.
+  const topic = path.match(/^\/i\/([A-Za-z0-9_-]+)\/?$/);
+  if (topic) return { kind: "topic", key: clean(topic[1]).toLowerCase() };
 
   // /p/<pid> — the canonical person-file address. Checked AFTER ?p= above, and
   // the order matters in exactly one case: /p/<a>?p=<b>, which the app never
@@ -783,6 +793,7 @@ export function canonicalPath(t: Target): string {
     // record" means.
     case "record":    return `/p/${e(canonicalPersonId(t.pid))}` +
                         (t.issue ? `?record=${e(t.pid + "~" + t.issue)}` : "");
+    case "topic":     return `/i/${e(t.key)}`;
     case "rank":      return `/?rank=${e(t.core)}` + (t.focus ? `&key=${e(t.focus)}` : "");
   }
 }
@@ -799,6 +810,7 @@ const CHROME: Record<TargetKind, { eyebrow: string; accent: string }> = {
   receipt: { eyebrow: "🧾 SAY vs. DO", accent: "#fb923c" },
   record: { eyebrow: "🏛 OFFICIAL RECORD", accent: "#f87171" },
   vote: { eyebrow: "🗳 ROLL-CALL VOTE", accent: "#f59e0b" },
+  topic: { eyebrow: "TOPIC", accent: "#94a3b8" },
 };
 
 // THE BARE BRAND HOST, NOT A URL. No scheme on purpose: this is the wordmark a
@@ -912,11 +924,20 @@ function sittingText(m: any): string {
 
 function measureHeadline(m: any): { title: string; subtitle: string } {
   const number = String(m?.number || "").trim();
-  const title = squeeze(m?.shortTitle || m?.title || "", 120);
-  return {
-    title: number || title || "Legislation",
-    subtitle: number ? title : "",
-  };
+  let title = squeeze(m?.shortTitle || m?.title || "", 120);
+  // Some stored titles already lead with the number ("H.R. 1 — One Big…").
+  // Leaving that in the subtitle made the page title "H.R. 1 — H.R. 1 — …".
+  if (number && title) {
+    const prefix = new RegExp(
+      "^" + number.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*[—–:-]+\\s*",
+      "i"
+    );
+    title = title.replace(prefix, "");
+  }
+  if (number && title && title.toLowerCase() !== number.toLowerCase()) {
+    return { title: number, subtitle: title };
+  }
+  return { title: number || title || "Legislation", subtitle: "" };
 }
 
 // ── The SAID half ────────────────────────────────────────────────────────────
@@ -1303,12 +1324,38 @@ export async function resolveTarget(
     };
   }
 
+  if (t.kind === "topic") {
+    const raw = issueLabel(t.key);
+    // A key the share index does not name cannot get a title. Fail open (null)
+    // rather than print the raw key as if it were a heading.
+    if (!raw) return null;
+    const label = stripEmoji(raw);
+    const fam = familyToken(t.key);
+    const familyName = fam ? stripEmoji(fam.label) : "";
+    return {
+      kind: t.kind,
+      eyebrow: familyName ? `Topic · ${familyName}` : "Topic",
+      accent: fam ? fam.color : CHROME.topic.accent,
+      title: label,
+      subtitle: "",
+      description: squeeze(
+        `${label}. Bills on file that touch this topic, split into Supports and Opposes when a Yea vote has a clear direction, with official sources on each bill.`,
+        200
+      ),
+      footnote: "Topic file · official bill records on PolitiDex.",
+      ogQuery: `kind=topic&key=${encodeURIComponent(t.key)}`,
+    };
+  }
+
   return null;
 }
 
 // Shared by both consumers so the card and the meta always agree on the wording.
 export function pageTitle(r: Resolved): string {
-  const base = r.subtitle ? `${r.title} — ${r.subtitle}` : r.title;
+  const sub = r.subtitle && r.subtitle !== r.title && !String(r.subtitle).startsWith(r.title + " —")
+    ? r.subtitle
+    : "";
+  const base = sub ? `${r.title} — ${sub}` : r.title;
   return squeeze(`${base} · PolitiDex`, 110);
 }
 

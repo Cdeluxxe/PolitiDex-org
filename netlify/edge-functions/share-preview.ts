@@ -54,6 +54,9 @@ installBillPagesReader();
 // A person file's own address. Only this shape gets a crawl block: /p/<pid> is the
 // canonical person address, and the ?p= form is a query on some other surface.
 const PERSON_PATH = /^\/p\/([A-Za-z0-9_]+)\/?$/;
+// The Issue File address. /issue/<slug> is a Spotlight and is already handled
+// as kind "spotlight"; this pattern must not also catch it.
+const TOPIC_PATH = /^\/i\/([A-Za-z0-9_-]+)\/?$/;
 // A bill document's own address: /b/<sitting>/<number>, or /b/<number> cited
 // alone. Served by bill.html (netlify.toml), and the only shape whose BODY this
 // function writes a bill into. ?bill= on the front page is a query on another
@@ -899,6 +902,43 @@ function noindex(html: string): string {
 // sibling of the shell, not a wrapper around it. Once the live file opens,
 // person-file.js hides this node (see crawlDone there): the real file supersedes
 // the summary of it. An absent <body> tag is a no-op rather than a throw.
+// A short, crawlable introduction on /i/<key>. The issue file itself is a
+// JavaScript overlay, so scrapers that do not run scripts would otherwise
+// see only issue.html's generic shell. Every word here also appears on the
+// card and in the head. The jump is the bills list on this same page — not
+// a second route.
+const TOPIC_CRAWL_STYLE =
+  `<style>#pdx-crawl-topic{margin:0;padding:84px 20px 22px;background:#0a0f1e;` +
+  `border-bottom:1px solid rgba(255,255,255,0.08);color:#eef4ff;` +
+  `font-family:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;}` +
+  `#pdx-crawl-topic .pdx-crawl-eye{margin:0 0 8px;font-family:'Barlow Condensed',sans-serif;` +
+  `font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;` +
+  `color:var(--pdx-topic-accent,#94a3b8);}` +
+  `#pdx-crawl-topic h1{margin:0 0 8px;font-size:1.6rem;line-height:1.15;}` +
+  `#pdx-crawl-topic p{margin:0 0 10px;color:#9fb4d4;font-size:.95rem;line-height:1.5;max-width:70ch;}` +
+  `#pdx-crawl-topic a{color:#f5c842;}` +
+  `#pdx-crawl-topic .pdx-crawl-jump{display:inline-block;margin-top:6px;padding:.55rem .9rem;` +
+  `border:1px solid rgba(255,255,255,0.18);border-radius:999px;color:#eef4ff;` +
+  `text-decoration:none;font-weight:700;font-size:.9rem;}` +
+  `#pdx-crawl-topic .pdx-crawl-jump:hover{border-color:#f5c842;}` +
+  `#pdx-crawl-topic[hidden]{display:none !important;}</style>`;
+
+function topicCrawlBlock(r: Resolved, canonical: string, forPath: string): string {
+  if (r.kind !== "topic" || !r.title) return "";
+  const jump = attr(canonical + "#pdx-issue-bills");
+  const accent = attr(r.accent || "#94a3b8");
+  return (
+    TOPIC_CRAWL_STYLE +
+    `<header id="pdx-crawl-topic" data-pdx-crawl-topic data-pdx-crawl-for="${attr(forPath)}"` +
+    ` style="--pdx-topic-accent:${accent};border-left:6px solid ${accent};">` +
+    `<p class="pdx-crawl-eye">${text(r.eyebrow || "Topic")}</p>` +
+    `<h1>${text(r.title)}</h1>` +
+    (r.description ? `<p>${text(r.description)}</p>` : "") +
+    `<p><a class="pdx-crawl-jump" href="${jump}">See all bills on this topic</a></p>` +
+    `</header>`
+  );
+}
+
 function injectAfterBody(html: string, block: string): string {
   if (!block) return html;
   return html.replace(/<body[^>]*>/i, (m) => m + block);
@@ -1077,6 +1117,14 @@ export default async (req: Request, context: Context): Promise<Response | undefi
       html = injectAfterBody(html, personCrawlBlock(resolved, canonical, forPath));
     }
 
+    // The topic file's crawl header and the "See all bills" jump, only on the
+    // /i/<key> document itself. Unknown keys never reach here (resolveTarget
+    // returns null and we fail open, leaving issue.html's generic head).
+    const topicAsked = TOPIC_PATH.exec(url.pathname);
+    if (topicAsked && resolved.kind === "topic") {
+      html = injectAfterBody(html, topicCrawlBlock(resolved, canonical, "/i/" + topicAsked[1]));
+    }
+
     const headers = new Headers(res.headers);
     headers.set("content-type", "text/html; charset=utf-8");
     headers.set("cache-control", "public, max-age=300");
@@ -1104,14 +1152,14 @@ export const config: Config = {
   // twitter:title/description/image. spotlight.html carries all of them in that
   // order for exactly this reason, and scripts/test-spotlight-shell.mjs pins it.
   //
-  // /i/* IS DELIBERATELY NOT LISTED. An Issue File address is a vocabulary key,
-  // and there is still no resolver that turns a key into a title, a description
-  // and a card — so adding it would buy a rewritten head full of nothing. When
-  // there is a key resolver, that is the change; until then /i/<key> unfurls as
-  // issue.html's own static tags, which name the product and claim no record.
+  // /i/* is the Issue File. parseTarget/resolveTarget now turn a vocabulary key
+  // into a title, a description and a family-coloured card, so the head can
+  // name the topic instead of the generic site. A key the index does not hold
+  // fails open (issue.html's own static tags), rather than inventing a heading.
+  // /issue/* remains the Spotlight writeup and is a different document.
   //
   // /b/* SERVES /bill.html, and it is the one path here whose BODY is written as
   // well as its head (see billSeam): the bill document is a template with a
   // marked seam, and this function fills it with the measure or the empty.
-  path: ["/", "/index.html", "/issue/*", "/vote/*", "/p/*", "/b/*"],
+  path: ["/", "/index.html", "/issue/*", "/vote/*", "/p/*", "/b/*", "/i/*"],
 };

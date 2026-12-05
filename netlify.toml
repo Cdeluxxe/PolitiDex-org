@@ -577,27 +577,17 @@
 # desk's own resolver reads it — and re-stamps the bar with the key, so one
 # reading declares one address.
 #
-# NO EDGE FUNCTION STANDS IN FRONT OF THIS ONE, unlike /p/*, /b/* and /vote/*.
-# That is a deliberate limit of this pass rather than an oversight: share-preview
-# gives those paths a record-specific title, card and honest 404, and doing the
-# same here means resolving a key server-side against the generated index. Until
-# that lands, the rewrite answers 200 for /i/<anything> — so the CLIENT is where
-# the honesty has to live, and pdx-issue-profile.js says out loud on arrival when
-# the register carries no key by that name instead of showing the front page to
-# someone who followed a link. Sitemap entries for the register's keys are left
-# to that same later pass, for the same reason: an address a crawler is invited
-# to should have a head written for it first.
+# share-preview.ts NOW STANDS IN FRONT OF /i/* as well. A later pass added a
+# server-side key resolver (share-target.ts, against db/share-index.json), so a
+# pasted /i/<key> link can carry a topic-specific title, description, canonical
+# and 1200×630 card instead of issue.html's generic site tags. A key the index
+# does not hold still fails open — the generic head is left alone, and
+# pdx-issue-profile.js still says out loud on arrival when the register carries
+# no key by that name. The og:*, twitter:*, <title> and canonical anchors on
+# issue.html stay in share-preview's exact tag shape so the rewrite can fill them.
 #
-# share-preview.ts IS NOT BEING EXTENDED TO /i/* IN THIS PASS EITHER, and for a
-# sharper version of the same reason: its path list carries /issue/*, and adding
-# /i/* would put the edge in front of an address it cannot resolve. With no
-# server-side key lookup it would rewrite the tags with nothing to say and emit
-# the generic site card on every issue file — worse than the honest untouched
-# head issue.html already ships, because a wrong card looks authoritative. The
-# og:*, twitter:*, <title> and canonical anchors on issue.html are carried in
-# share-preview's exact tag shape, and scripts/test-issue-shell.mjs pins each one
-# against the regexes that function actually uses, so the day a resolver lands
-# the edge can be pointed here without touching the document.
+# /i/<anything> still answers HTTP 200 (this rewrite), including unknown keys:
+# the client, not a 404, is what tells the reader the register has no such key.
 #
 # ── WHAT CHANGED: /i/* NOW SERVES ITS OWN DOCUMENT ────────────────────────────
 # This rule used to answer /index.html, and that quietly undid the person-file

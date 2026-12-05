@@ -119,6 +119,12 @@ eq(parse("/?rank=healthcare&key=drug_prices"),
   { kind: "rank", core: "healthcare", focus: "drug_prices" }, "parse: ?rank= → ranking");
 eq(parse("/vote/119/House/190"),
   { kind: "vote", congress: "119", chamber: "house", roll: "190" }, "parse: /vote/ path, chamber lower-cased");
+eq(parse("/i/climate_action"), { kind: "topic", key: "climate_action" }, "parse: /i/<key> → topic");
+eq(parse("/i/Climate_Action/"), { kind: "topic", key: "climate_action" }, "parse: /i/<key>/ is canonicalised to the lower-case key");
+eq(parse("/issue/climate_action"), { kind: "spotlight", slug: "climate_action" },
+  "parse: /issue/<slug> stays a Spotlight, never a topic");
+eq(S.canonicalPath(parse("/i/climate_action")), "/i/climate_action", "canonical: a topic file is /i/<key>");
+ok(parse("/i/") == null && parse("/i") == null, "parse: /i/ alone is not a topic");
 
 // Receipt and record are two different surfaces and must never collapse into one.
 ok(parse("/?receipt=x~y").kind !== parse("/?record=x~y").kind,
@@ -370,6 +376,52 @@ ok(bill.bill && bill.bill.number === "H.R. 1" && bill.bill.sitting === "119", "b
 stubFetch({});
 ok((await resolve("/?bill=119/H.R.%20404")) === null, "bill: an unknown measure falls back to the site card");
 globalThis.fetch = realFetch;
+
+// The live H.R. 1 document title already starts with "H.R. 1 — …". The <title>
+// and og:title must not repeat the number.
+{
+  const hr1 = await resolve("/b/119/H.R.%201");
+  ok(hr1 && hr1.title === "H.R. 1", "H.R. 1: titled by its number once");
+  ok(hr1 && hr1.subtitle && !/^H\.R\. 1\b/.test(hr1.subtitle),
+    "H.R. 1: the subtitle is the short name, not another 'H.R. 1 —'");
+  ok(hr1 && !/H\.R\. 1 — H\.R\. 1/.test(S.pageTitle(hr1)),
+    "H.R. 1: page title does not say 'H.R. 1 — H.R. 1 —'");
+}
+
+// ── topic files: /i/<key> ────────────────────────────────────────────────────
+{
+  const climate = await resolve("/i/climate_action");
+  ok(climate && climate.kind === "topic" && /Climate Action & Clean Energy/i.test(climate.title),
+    "topic: climate_action resolves to its issue-map label");
+  ok(climate && /^Topic · Climate/i.test(climate.eyebrow), "topic: eyebrow names the family");
+  eq(climate && climate.accent, "#2ECC71", "topic: climate uses the climate family colour");
+  eq(climate && climate.ogQuery, "kind=topic&key=climate_action", "topic: the card is addressed by key, not free text");
+  ok(climate && !climate.hash, "topic: no hash — the issue file is this document");
+  ok(climate && /Supports and Opposes/i.test(climate.description) && !/\bscore\b|\bgrade\b|\d\s?%/i.test(climate.description),
+    "topic: description names the page and carries no score");
+  ok(/Climate Action & Clean Energy · PolitiDex/.test(S.pageTitle(climate)),
+    "topic: <title> is the label, branded, and not doubled");
+
+  const health = await resolve("/i/healthcare");
+  const taxes = await resolve("/i/lower_taxes");
+  eq(health && health.accent, "#4EA8DE", "topic: healthcare uses the healthcare family colour");
+  eq(taxes && taxes.accent, "#FF6B4A", "topic: lower_taxes uses the spending family colour");
+  ok(new Set([climate.accent, health.accent, taxes.accent]).size === 3,
+    "topic: climate, healthcare and taxes wear three different family colours");
+  ok((await resolve("/i/not_a_real_topic_key")) === null,
+    "topic: an unknown key fails open (null), never an invented title");
+}
+
+// The baked family table stays in lockstep with issue-colors.js + CORE_NATIONAL_ISSUES.
+{
+  const tokens = JSON.parse(readFileSync(join(ROOT, "netlify/lib/issue-core-of.json"), "utf8"));
+  ok(tokens.coreOf.climate_action === "climate_energy" && tokens.palette.climate_energy.color === "#2ECC71",
+    "issue-core-of: climate_action maps to the climate family colour");
+  const SP = readFileSync(join(ROOT, "netlify/edge-functions/share-preview.ts"), "utf8");
+  ok(/"\/i\/\*"/.test(SP), "share-preview: /i/* is on the path list");
+  ok(/case "topic"/.test(readFileSync(join(ROOT, "netlify/edge-functions/share-og.ts"), "utf8")),
+    "share-og: can render a topic card");
+}
 
 // ── 7. The card endpoint cannot be made to lie ───────────────────────────────
 // /share-og is a public URL anyone can construct and screenshot. It takes ids and
