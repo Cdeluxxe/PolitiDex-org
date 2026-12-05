@@ -13732,11 +13732,36 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CA-34 · Bioguide G000585
+ // ══ Identity-only office correction — resignation catch-up, Dec 2026 ══════════
+ // Jimmy Gomez resigned as U.S. Representative for California's 34th district,
+ // effective 9 a.m. ET on Dec. 3, 2026. Sources: clerk.house.gov Vacancies of
+ // the 119th Congress, Session 2 ("Resigned December 03, 2026, Rep. Jimmy
+ // Gomez"); clerk.house.gov/Members/G000585 ("Resigned: Dec. 03, 2026");
+ // Congressional Record, Dec. 3, 2026, H6521 (resignation letter dated Dec. 1,
+ // effective 9 a.m. ET Dec. 3; the Speaker announced the whole number of the
+ // House is 432). Official House History biography: served June 6, 2017 –
+ // December 3, 2026 (history.house.gov/People/Listing/G/GOMEZ,-Jimmy-(G000585)/).
+ // gomez.house.gov redirects to clerk.house.gov/Members#Vacancies. The Clerk
+ // lists no successor. The Nov 2026 election for this seat is still unsettled
+ // on PolitiDex's changeover schedule, so nobody is seated in CA-34.
+ //
+ // Same move as mullin and graham: THIS IS NOT A MERGE AND NOT A DELETION.
+ // Only the identity fields below move: `office` gains "Former", which is what
+ // _pdxOfficeStatusFromText() reads to drop the incumbent chip, termStart/termEnd
+ // give the tenure pill its dates and make _homeIsOfficeholder() false, and
+ // `state` is the bare state name so the browse tree keeps him under California.
+ // The score, the issue chips, every stance row and every attributed vote are
+ // untouched. serving119 is set false in db/vr-member-map.json; the pid stays
+ // on the admitted vote map so existing House roll calls still attribute.
  "jimmy_gomez": {
-  "name": "Jimmy Gomez", "office": "U.S. Representative",
+  "name": "Jimmy Gomez",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/G000585.jpg",
-  "state": "California · CA-34",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "office": "Former U.S. Representative",
+  "state": "California",
+  "party": "D",
+  "termStart": "2017-06-06",
+  "termEnd": "2026-12-03",
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  // CA-35 · Bioguide T000474

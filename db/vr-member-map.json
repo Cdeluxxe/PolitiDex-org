@@ -1,7 +1,7 @@
 {
   "_comment": "bioguide -> roster slug for the Voting Record ingest. Regenerate with scripts/vr-gen-member-map.mjs. The ingest reads `map`; `members` is for human review only. Roster scope is db/vr-roster-admitted.json.",
   "count": 548,
-  "serving119": 532,
+  "serving119": 531,
   "annotated": true,
   "unadmittedPortraits": 1,
   "map": {
@@ -2722,7 +2722,7 @@
       "chamber": "house",
       "state": "CA",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "P000613",

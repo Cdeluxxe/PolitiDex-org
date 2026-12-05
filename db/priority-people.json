@@ -9,12 +9,12 @@
  },
  "source": "English Wikipedia pageviews, agent=user, all-access (https://pageviews.wmcloud.org)",
  "counts": {
-  "A": 221,
+  "A": 220,
   "B": 100,
   "senators": 100,
   "houseLeadership": 26,
-  "houseFill": 74,
-  "skipped": 18,
+  "houseFill": 73,
+  "skipped": 19,
   "groupBBelowCutoff": 225,
   "houseRankingMembers": 21
  },
@@ -1188,14 +1188,6 @@
      "state": "Arizona · AZ-03",
      "why": "house_no_stance_by_pageviews",
      "views90": 100822
-    },
-    {
-     "pid": "jimmy_gomez",
-     "name": "Jimmy Gomez",
-     "office": "U.S. Representative",
-     "state": "California · CA-34",
-     "why": "house_no_stance_by_pageviews",
-     "views90": 100710
     },
     {
      "pid": "victoria_spartz",
@@ -2530,6 +2522,11 @@
    "reason": "office \"43rd President\" is not a current role"
   },
   {
+   "pid": "jimmy_gomez",
+   "name": "Jimmy Gomez",
+   "reason": "office \"Former U.S. Representative\" is not a current role"
+  },
+  {
    "pid": "john_whitmire",
    "name": "John Whitmire",
    "reason": "state / local office \"Mayor of Houston\""
@@ -2588,5 +2585,9 @@
  "rankingMembersAdded": {
   "date": "2026-12-04",
   "note": "Ranking members (top minority-party member) of the 20 standing House committees plus the Permanent Select Committee on Intelligence, read from each committee's Office of the Clerk page (minority list, rank 1). Pinned at Colt's request; Group A grew to fit them, nothing was dropped."
+ },
+ "rosterUpdates": {
+  "date": "2026-12-04",
+  "note": "Jimmy Gomez resigned as U.S. Representative for CA-34 on Dec. 3, 2026 (Clerk vacancies list and Members/G000585; Congressional Record, Dec. 3, 2026, H6521). Dropped from Group A; the seat is vacant and no successor is seated. His profile, score, stances and votes stay on file as Former U.S. Representative."
  }
 }

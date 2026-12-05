@@ -3739,20 +3739,6 @@
   to = "/district-ca-cd-33.html"
   status = 200
 
-# California's 34th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/ca-cd-34"
-  to = "/district-ca-cd-34.html"
-  status = 200
-[[redirects]]
-  from = "/district/ca-cd-34/"
-  to = "/district-ca-cd-34.html"
-  status = 200
-[[redirects]]
-  from = "/district/ca-cd-34.html"
-  to = "/district-ca-cd-34.html"
-  status = 200
-
 # California's 35th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/ca-cd-35"

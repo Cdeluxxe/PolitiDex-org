@@ -3,6 +3,16 @@
  "changes": [
   {
    "date": "2026-12-04",
+   "pid": "jimmy_gomez",
+   "state": "california",
+   "stateName": "California",
+   "change": "removed",
+   "name": "Jimmy Gomez",
+   "office": "U.S. Representative",
+   "seat": "California · CA-34"
+  },
+  {
+   "date": "2026-12-04",
    "pid": "aisha_wahab",
    "state": "california",
    "stateName": "California",
