@@ -11,6 +11,12 @@
 //                   totals, topCommittees, outside, proIsrael, spending,
 //                   coverageEnd, asOf. Null when the engine holds none, or when
 //                   the database cannot be read.
+//   aipacFec        AIPAC PAC (C00797670) and United Democracy Project
+//                   (C00799031), straight from their FEC filings, matched to this
+//                   person by FEC candidate id only: gifts and support / oppose
+//                   spending as filed, per cycle, with FEC links and an as-of
+//                   time (netlify/functions/aipac-fec-cron.mts, Blobs store
+//                   aipac-fec). Null when the job holds nothing for this person.
 //   trades          the scheduled STOCK Act job's one record for this person
 //                   (pdx_ptr_trades, netlify/functions/ptr-trades-cron.mts):
 //                   PTR trades since Jan 1, 2025, newest first, ranges as
@@ -31,7 +37,7 @@
 // for it.
 //
 // GET /api/person-coverage?pid=<roster id>&fields=money — the MONEY SLICE only:
-// { pid, fields: "money", funding, fec, trades, lobbying }, each with its own
+// { pid, fields: "money", funding, fec, aipacFec, trades, lobbying }, each with its own
 // asOf, exactly as the full read serves them. It skips the committees,
 // co-sponsorship and attendance reads (the published-roll-call query is the
 // slow part, and co-sponsorships are 20–140 KB per member), so the money chips
@@ -52,11 +58,25 @@ import { liveFile } from "../lib/congress-sync-live.mjs";
 import { fecRecordFor } from "../lib/fec-engine-db.js";
 import { ptrRecordFor } from "../lib/ptr-db.js";
 import { ldaRecordFor } from "../lib/lda-db.js";
+import { AIPAC_FEC_STORE, readRecord, servedFor } from "../lib/aipac-fec-core.mjs";
 import { limitPublicRead } from "../lib/rate-limit.js";
 
 const storeFor = (name: string) => getStore(name);
 const committeesNow = liveFile("db/person-committees.json", committeesFile, { storeFor });
 const cosponsorsNow = liveFile("db/cosponsorships.json", cosponsorFile, { storeFor });
+
+// The AIPAC / UDP record is one small blob, read at most every 5 minutes.
+let aipacFecCache: { at: number; record: any } | null = null;
+async function aipacFecRecord() {
+  if (aipacFecCache && Date.now() - aipacFecCache.at < 300_000) return aipacFecCache.record;
+  const record = await readRecord(getStore(AIPAC_FEC_STORE));
+  aipacFecCache = { at: Date.now(), record };
+  return record;
+}
+async function aipacFecFor(pid: string) {
+  try { return servedFor(await aipacFecRecord(), pid); }
+  catch (e: any) { console.log(`person-coverage: aipac-fec record unavailable (${e?.message || e})`); return null; }
+}
 
 const json = (status: number, body: unknown, cache = "public, max-age=300") =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": cache } });
@@ -98,12 +118,14 @@ export default async (req: Request): Promise<Response> => {
   } catch (e: any) {
     console.log(`person-coverage: lobbying record unavailable (${e?.message || e})`);
   }
+  const aipacFec = await aipacFecFor(pid);
   return json(200, {
     pid,
     committees: committeesFor(pid, await committeesNow()),
     cosponsorships: cosponsorshipsFor(pid, await cosponsorsNow()),
     funding: fundingFor(pid, fundingFile),
     fec,
+    aipacFec,
     trades,
     lobbying,
     attendance,
@@ -116,12 +138,13 @@ async function moneyFor(pid: string) {
   const safe = async (label: string, f: () => Promise<any>) => {
     try { return await f(); } catch (e: any) { console.log(`person-coverage: ${label} record unavailable (${e?.message || e})`); return null; }
   };
-  const [fec, trades, lobbying] = await Promise.all([
+  const [fec, aipacFec, trades, lobbying] = await Promise.all([
     safe("fec", () => fecRecordFor(pid)),
+    aipacFecFor(pid),
     safe("trades", () => ptrRecordFor(pid)),
     safe("lobbying", () => ldaRecordFor(pid)),
   ]);
-  return { pid, fields: "money", funding: fundingFor(pid, fundingFile), fec, trades, lobbying };
+  return { pid, fields: "money", funding: fundingFor(pid, fundingFile), fec, aipacFec, trades, lobbying };
 }
 
 export const config: Config = {

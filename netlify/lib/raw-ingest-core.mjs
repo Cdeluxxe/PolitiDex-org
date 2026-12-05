@@ -1,6 +1,6 @@
 import { REQUESTED_POLITICIANS } from "./raw-ingest-expansion.mjs";
 import { describeFetchError, pullProbeFirst } from "./raw-ingest-hosts.mjs";
-import { EXTRA_SOURCES, NEW_STATE_LEGISLATORS, SOURCE_CLASSES, NEW_SOCIAL_ROSTER, SOCIAL_SOURCES, OWN_SITE_NEWSROOMS, NEWLY_ELECTED_SOURCES, OFFICIAL_FEEDS } from "./raw-ingest-source-types.mjs";
+import { EXTRA_SOURCES, NEW_STATE_LEGISLATORS, SOURCE_CLASSES, NEW_SOCIAL_ROSTER, SOCIAL_SOURCES, OWN_SITE_NEWSROOMS, NEWLY_ELECTED_SOURCES, OFFICIAL_FEEDS, FOCUS_LIST_SOURCES } from "./raw-ingest-source-types.mjs";
 import { pullYouTube, pullYouTubeVideo, pullOfficialFeed, isSocial, SOCIAL_CLASSES } from "./raw-ingest-social.mjs";
 import { pullSpeechTranscript } from "./raw-ingest-video.mjs";
 import { preferWordGaps } from "./raw-ingest-word-gap.mjs";
@@ -12,6 +12,7 @@ import DIRECT_CITED from "../../db/raw-ingest-direct-cited-2026-11.json" with { 
 import DISCOVERED from "../../db/raw-ingest-discovered-2026-11.json" with { type: "json" };
 import OPENSTATES_MEMBER_PAGES from "../../db/raw-ingest-openstates-member-pages-2026-12.json" with { type: "json" };
 import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
+import PRIORITY_PEOPLE from "../../db/priority-people.json" with { type: "json" };
 import MEMBER_MAP from "../../db/vr-member-map.json" with { type: "json" };
 import { RETIRED_SOURCES } from "./raw-ingest-retired.mjs";
 import { resolveRoster } from "./raw-ingest-resolve.mjs";
@@ -666,6 +667,30 @@ if (NEWLY_ELECTED_APPLIED) {
   }
 }
 
+// Focus list pages (FOCUS_LIST_SOURCES, raw-ingest-source-types.mjs): one official
+// office or campaign page for each focus-list member who had none, so the planner
+// can reach them. Same shape as the newly-elected pages (tier 1, own source_id);
+// a URL the row already has is skipped. PDX_RAW_INGEST_NO_FOCUS_SOURCES=1 leaves
+// them out.
+export const FOCUS_SOURCES_APPLIED = POOL_EXPANSION_APPLIED && !(typeof process !== "undefined" && process.env?.PDX_RAW_INGEST_NO_FOCUS_SOURCES);
+export const FOCUS_SOURCES_MISSING = [];
+if (FOCUS_SOURCES_APPLIED) {
+  for (const fs of FOCUS_LIST_SOURCES) {
+    const row = ROSTER.find((r) => r.politician_id === fs.politician_id);
+    if (!row) { FOCUS_SOURCES_MISSING.push(fs.politician_id); continue; }
+    row.sources ||= [];
+    if ([...row.sources, row.official].some((x) => x && normUrl(x.url) === normUrl(fs.url))) continue;
+    if (fs.source_class === "youtube") { // an official channel feed: the social class, as SOCIAL_SOURCES rows are
+      row.sources.push({ politician_id: row.politician_id, topic: fs.topic, source_type: fs.source_type,
+        source_class: "youtube", source_id: "youtube-channel", url: fs.url, channel_id: fs.channel_id });
+      continue;
+    }
+    const n = row.sources.filter((x) => String(x.source_id || "").startsWith("focus-list-")).length + 1;
+    row.sources.push({ politician_id: row.politician_id, topic: fs.topic, source_type: fs.source_type,
+      source_class: "curated_page", source_id: `focus-list-${n}`, source_tier: 1, url: fs.url });
+  }
+}
+
 // Official URL resolution (raw-ingest-resolve.mjs): a TIER-3 row with no pages
 // (or only weak ones) gets official pages the engine resolves itself from data
 // the repo already trusts — first its Congress.gov member page (name + state +
@@ -823,6 +848,40 @@ export const ZERO_EVIDENCE_FIRST_APPLIED = !(typeof process !== "undefined" && p
 // constants for the same env.
 export const zeroEvidencePerRunFor = (maxPoliticians) => Math.max(1, Math.floor((maxPoliticians * 3) / 8));
 export const zeroEvidenceFirstFromEnv = (env) => !(env && env.PDX_RAW_INGEST_NO_ZERO_EVIDENCE_FIRST);
+
+// ── Focus lane (db/priority-people.json) ─────────────────────────────────────
+// A FIXED, hand-curated set list (group A: 200 people with a profile and a
+// federal voting record; group B: 100 high-profile people with no record yet),
+// picked once by scripts/pick-priority-people.mjs. Until the full roster's
+// baseline is built, planRun reserves most of each run's politician slots for
+// the people on that list, in the list's own lap (`focus_done` in the rotation
+// state, like `priority_done`): list order, each person once per lap, then the
+// lap starts over. The reserve is 7 of 12 slots (floor of 7/12 of the cap, so 4
+// of 8 when the cap is reverted). It is NOT exclusive: the zero-evidence lane
+// keeps up to its own 4, and at least one slot a run is left to the normal
+// rotation (with the zero-evidence lane still reaching people outside the list),
+// so the rest of the roster keeps moving. Same pull rules as everyone else —
+// same per-issue baseline, caps, host health, scorer, Locker writer. Planner
+// only: nothing here touches scoring, the Locker, promotion or publishing.
+// Off with PDX_RAW_INGEST_NO_FOCUS_LIST=1 in the site environment (read at load,
+// like the other PDX_RAW_INGEST_* switches); the planner then behaves exactly as
+// it did before the lane existed.
+export function focusListPids(doc = PRIORITY_PEOPLE) {
+  const out = [];
+  const seen = new Set();
+  for (const g of ["A", "B"]) {
+    for (const p of doc?.groups?.[g]?.people || []) {
+      const id = typeof p === "string" ? p : p?.pid;
+      if (typeof id === "string" && id && !seen.has(id)) { seen.add(id); out.push(id); }
+    }
+  }
+  return out;
+}
+export const FOCUS_LIST = focusListPids();
+export const focusPerRunFor = (maxPoliticians) => Math.max(1, Math.floor((maxPoliticians * 7) / 12));
+export const FOCUS_PER_RUN = focusPerRunFor(MAX_POLITICIANS_PER_RUN);
+export const focusListFromEnv = (env) => !(env && env.PDX_RAW_INGEST_NO_FOCUS_LIST);
+export const FOCUS_LIST_APPLIED = focusListFromEnv(typeof process !== "undefined" ? process.env : undefined);
 /** Set of politician ids with any Locker evidence (strong or weak) on any issue — one pass over `counts`. */
 export function pidsWithEvidence(counts = {}) {
   const out = new Set();
@@ -873,6 +932,7 @@ export function normaliseRotationState(doc) {
     cycle: Number.isFinite(cycle) && cycle >= 0 ? Math.trunc(cycle) : 0,
     done: Array.isArray(doc?.done) ? doc.done.map(String) : [],
     ...(Array.isArray(doc?.priority_done) ? { priority_done: doc.priority_done.map(String) } : {}),
+    ...(Array.isArray(doc?.focus_done) ? { focus_done: doc.focus_done.map(String) } : {}),
   };
 }
 
@@ -911,7 +971,7 @@ export function orderPagesForRun(pages, cap, cycle = 0) {
  * remaining_in_cycle, state, size }; `state` is what to persist for next run.
  * Never returns more than `max` sources even after every pattern is added.
  */
-export function planRun(state = {}, { roster = ROSTER, max = MAX_SOURCES_PER_RUN, counts = {}, every = DEPRIORITISED_EVERY_CYCLES, maxPoliticians = MAX_POLITICIANS_PER_RUN, perPolitician = MAX_SOURCES_PER_POLITICIAN, wordGaps = null, priorityPerRun = PRIORITY_NEWSROOMS_PER_RUN, zeroEvidencePerRun = ZERO_EVIDENCE_FIRST_APPLIED ? ZERO_EVIDENCE_PER_RUN : 0 } = {}) {
+export function planRun(state = {}, { roster = ROSTER, max = MAX_SOURCES_PER_RUN, counts = {}, every = DEPRIORITISED_EVERY_CYCLES, maxPoliticians = MAX_POLITICIANS_PER_RUN, perPolitician = MAX_SOURCES_PER_POLITICIAN, wordGaps = null, priorityPerRun = PRIORITY_NEWSROOMS_PER_RUN, zeroEvidencePerRun = ZERO_EVIDENCE_FIRST_APPLIED ? ZERO_EVIDENCE_PER_RUN : 0, focusList = FOCUS_LIST_APPLIED ? FOCUS_LIST : [], focusPerRun = focusPerRunFor(maxPoliticians) } = {}) {
   const st = normaliseRotationState(state);
   const ids = new Set(roster.map((r) => r.politician_id));
   const order = priorityOrder(roster, counts).filter((x) => x.open.length || x.filled.length);
@@ -937,14 +997,41 @@ export function planRun(state = {}, { roster = ROSTER, max = MAX_SOURCES_PER_RUN
     const picked = new Set(prioPicks.map((x) => x.r.politician_id));
     pending = [...prioPicks, ...pending.filter((x) => !picked.has(x.r.politician_id))];
   }
-  // Zero-evidence lane (see ZERO_EVIDENCE_PER_RUN): tops the reserved slots up to
-  // `zeroEvidencePerRun` (newsroom picks count toward it) with the next pending
-  // politicians who have a plannable source and no Locker evidence at all.
-  let zeroPicks = [];
-  const zeroWant = Math.min(Math.max(0, Math.trunc(zeroEvidencePerRun) || 0), Math.max(1, maxPoliticians)) - prioPicks.length;
-  if (zeroWant > 0) {
-    const withEvidence = pidsWithEvidence(counts);
+  // Focus lane (see FOCUS_LIST): up to `focusPerRun` slots go to the next people
+  // on the fixed list not yet planned this lap, after any priority-newsroom picks
+  // (which count toward it when they are on the list). Only people with an open
+  // issue are picked — a fully filled person stays on the baseline's rule.
+  let focusPicks = [];
+  const focusSet = new Set(focusList.filter((p) => ids.has(p)));
+  const focusEntries = [];
+  if (focusSet.size) {
+    const byPid = new Map(order.map((x) => [x.r.politician_id, x]));
+    for (const p of focusList) { const x = byPid.get(p); if (x && x.band === 0 && focusSet.has(p) && !focusEntries.includes(x)) focusEntries.push(x); }
+  }
+  const focusIds = new Set(focusEntries.map((x) => x.r.politician_id));
+  let focusDone = new Set((st.focus_done || []).filter((p) => focusIds.has(p)));
+  if (focusEntries.length) {
+    if (focusEntries.every((x) => focusDone.has(x.r.politician_id))) focusDone = new Set();
+    const have = prioPicks.filter((x) => focusIds.has(x.r.politician_id)).length;
+    const want = Math.max(0, Math.min(Math.trunc(focusPerRun) || 0, Math.max(1, maxPoliticians)) - have);
     const taken = new Set(prioPicks.map((x) => x.r.politician_id));
+    focusPicks = focusEntries.filter((x) => !taken.has(x.r.politician_id) && !focusDone.has(x.r.politician_id)).slice(0, want);
+    if (focusPicks.length) {
+      const fset = new Set(focusPicks.map((x) => x.r.politician_id));
+      pending = [...pending.filter((x) => taken.has(x.r.politician_id)), ...focusPicks, ...pending.filter((x) => !taken.has(x.r.politician_id) && !fset.has(x.r.politician_id))];
+    }
+  }
+  // Zero-evidence lane (see ZERO_EVIDENCE_PER_RUN): tops the reserved slots up to
+  // `zeroEvidencePerRun` (newsroom and focus picks with no evidence count toward
+  // it) with the next pending politicians who have a plannable source and no
+  // Locker evidence at all.
+  let zeroPicks = [];
+  const lanePicks = [...prioPicks, ...focusPicks];
+  const withEvidence = pidsWithEvidence(counts);
+  const laneNoEvidence = focusPicks.filter((x) => !withEvidence.has(x.r.politician_id)).length;
+  const zeroWant = Math.min(Math.max(0, Math.trunc(zeroEvidencePerRun) || 0), Math.max(1, maxPoliticians)) - prioPicks.length - laneNoEvidence;
+  if (zeroWant > 0) {
+    const taken = new Set(lanePicks.map((x) => x.r.politician_id));
     zeroPicks = pending.filter((x) => !taken.has(x.r.politician_id) && x.band === 0 && !withEvidence.has(x.r.politician_id)).slice(0, zeroWant);
     if (zeroPicks.length) {
       const zset = new Set(zeroPicks.map((x) => x.r.politician_id));
@@ -987,6 +1074,7 @@ export function planRun(state = {}, { roster = ROSTER, max = MAX_SOURCES_PER_RUN
     }
     politicians.push(r.politician_id);
     if (prioSet.has(r.politician_id)) prioDone.add(r.politician_id);
+    if (focusIds.has(r.politician_id)) focusDone.add(r.politician_id);
     planned.push({ pid: r.politician_id, take });
     if (x.band === 1) deprioritised.push(r.politician_id);
     else for (const y of x.filled) skipped.push({ politician_id: r.politician_id, topic: y.s.topic, url: y.s.url });
@@ -1012,7 +1100,8 @@ export function planRun(state = {}, { roster = ROSTER, max = MAX_SOURCES_PER_RUN
     remaining_in_cycle: pending.filter((x) => !done.has(x.r.politician_id)).map((x) => x.r.politician_id),
     priority: { pids: prioIds, planned: politicians.filter((p) => prioSet.has(p)), remaining_in_lap: prioIds.filter((p) => !prioDone.has(p)) },
     zero_evidence: { per_run: zeroEvidencePerRun, picked: zeroPicks.map((x) => x.r.politician_id), planned: politicians.filter((p) => zeroSet.has(p)) },
-    state: { cycle, done: [...done], ...(prioIds.length || st.priority_done ? { priority_done: [...prioDone] } : {}) },
+    focus: { per_run: focusEntries.length ? focusPerRun : 0, list: focusList.length, plannable: focusEntries.length, picked: focusPicks.map((x) => x.r.politician_id), planned: politicians.filter((p) => focusIds.has(p)), remaining_in_lap: focusEntries.filter((x) => !focusDone.has(x.r.politician_id)).length },
+    state: { cycle, done: [...done], ...(prioIds.length || st.priority_done ? { priority_done: [...prioDone] } : {}), ...(focusEntries.length || st.focus_done ? { focus_done: [...focusDone] } : {}) },
     size: sources.length + patterns.length,
   };
 }

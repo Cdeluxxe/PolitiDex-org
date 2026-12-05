@@ -78,6 +78,13 @@ section("1. state read path");
   eq([pg.items[0].resultLabel, pg.items[2].resultLabel], ["Failed", "Passed"], "chamber result labels");
   eq(pg.items[2].chamberLabel, "Georgia House", "chamber named with the state");
   eq(pg.items[2].sourceName, "Open States / Georgia Legislature", "source named per row");
+  eq(pg.through, "2025-03-06", "through is the newest state vote day (federal row dropped)");
+  eq(pg.asOf, null, "no ingest stamp on the fixture rows → no asOf invented");
+  const stamped = await R.readStateVotes(depsFor([
+    row({ voteDate: "2025-03-04T12:00:00Z", ingestedAt: "2026-11-20T18:00:00Z" }),
+    row({ voteDate: "2025-03-06T12:00:00Z", ingestedAt: "2026-12-01T09:00:00Z", billKey: "ga-2025_26-hb2", measureNumber: "HB 2" }),
+  ]), "alice_ga", { page: 1, pageSize: 10 });
+  eq([stamped.through, stamped.asOf], ["2025-03-06", "2026-12-01"], "asOf is the latest ingested_at day; through is the newest vote day");
   eq(pg.source, "Open States / Georgia Legislature", "source named for the block");
   eq(pg.items[1].sourceUrl, "https://openstates.org/", "a non-http source URL is replaced, never emitted");
   eq(pg.items[2].sourceUrl, "https://www.legis.ga.gov/api/vote/1", "the stored official source URL is the link");
@@ -90,7 +97,9 @@ section("1. state read path");
   const p3 = await R.readStateVotes(depsFor(many), "a", { page: 3, pageSize: 10 });
   eq([p1.items.length, p1.hasMore, p1.items[0].bill], [10, true, "HB 22"], "page 1: 10 rows, more to come, newest first");
   eq([p3.items.length, p3.hasMore, p3.total], [3, false, 23], "last page: the remainder, no more");
-  eq(R.pageParams(new URL("https://x/?page=0&pageSize=999")), { page: 1, pageSize: 25 }, "page params are clamped");
+  eq(R.pageParams(new URL("https://x/?page=0&pageSize=999")), { page: 1, pageSize: 25, issue: null }, "page params are clamped");
+  eq(R.pageParams(new URL("https://x/?issue=Water")).issue, "water", "issue param is read lower-case");
+  eq(R.pageParams(new URL("https://x/?issue=%3Cscript%3E")).issue, null, "a malformed issue param is dropped");
 
   const failing = await R.readStateVotes({ ...depsFor([row({ rawRef: "boom" })]), loadCurated: async () => { throw new Error("vr down"); } }, "a", { page: 1, pageSize: 5 });
   eq([failing.total, failing.items[0].title, failing.items[0].bill], [1, null, "HB 1"], "an unreadable raw payload or curated record still shows the vote, identifier only");
@@ -130,12 +139,20 @@ section("2. isolation in source, both ways");
   const vadb = read("netlify/lib/vote-actions-db.ts");
   ok((vadb.match(/jurisdiction(\s*=\s*'us'|,\s*"us"\))/g) || []).length >= 8, "federal reads in vote-actions-db.ts still filter jurisdiction = 'us'");
   for (const f of ["netlify/lib/vote-actions-db.ts", "netlify/lib/vote-actions-publish.ts", "netlify/functions/vote-page.mts", "netlify/functions/vote-actions-bill.mts",
-    "netlify/functions/vote-actions-published.mts", "netlify/functions/vote-actions-cross-links.mts", "netlify/lib/vr-derive.ts", "word-action.js", "consistency.js"]) {
+    "netlify/functions/vote-actions-published.mts", "netlify/functions/vote-actions-cross-links.mts", "netlify/lib/vr-derive.ts", "word-action.js"]) {
     ok(!/state-votes-(read|db)|PDXStateVotes|view=state-votes/.test(read(f)), `${f} does not touch the state read path`);
   }
+  // consistency.js reaches state votes in exactly one place: the drawer's
+  // display-only block (_gapStateVotesHtml → PDXStateVotes.drawerHtml).
+  {
+    const cs = read("consistency.js");
+    ok(!/state-votes-(read|db)|view=state-votes/.test(cs), "consistency.js never reads the state endpoint itself");
+    ok((cs.match(/PDXStateVotes/g) || []).length === 1 && /var SV = window\.PDXStateVotes;/.test(cs), "consistency.js names PDXStateVotes once, in the drawer hook");
+  }
   const lib = read("netlify/lib/state-votes-read.ts");
-  ok(!/^import\s/m.test(lib), "the read module imports nothing (no scoring, stance, Locker or issue map)");
-  ok(!/\b(issueKey|issue_key|topicTags|topic_tags|stances?|scores?)\b/i.test(lib.replace(/\/\/.*$/gm, "")), "the read module emits no issue key, tag, stance or score");
+  const imports = lib.match(/^import\s.*$/gm) || [];
+  ok(imports.length === 1 && /from "\.\.\/\.\.\/db\/state-bill-topics\.json"/.test(imports[0]), "the read module imports only the static topic file (no scoring, stance, Locker or issue map)");
+  ok(!/\b(topicTags|topic_tags|stances?|scores?|locker|verdict|direction)\b/i.test(lib.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "")), "the read module emits no tag column, stance, score, Locker item or direction");
 }
 
 section("3. endpoint");
@@ -179,6 +196,10 @@ section("4. rendering");
     ok(!/data-sv-more/.test(bAll) && /2 votes are already in the curated state record/.test(bAll), "no Show more when all shown; Utah note when votes were left out");
     const h = S.headHtml({ total: 23, states: [{ code: "GA", name: "Georgia" }], source: "Open States / Georgia Legislature" });
     ok(/State legislature votes/.test(h) && /Georgia Legislature/.test(h) && /not votes in Congress/.test(h) && /Source: <b>Open States \/ Georgia Legislature<\/b>/.test(h), "header says state legislature, not Congress, and names the source");
+    const hDated = S.headHtml({ total: 23, states: [{ code: "GA", name: "Georgia" }], source: "Open States / Georgia Legislature", asOf: "2026-12-01", through: "2025-03-06" });
+    ok(/Updated Dec 1, 2026/.test(hDated) && /votes through Mar 6, 2025/.test(hDated), "header dates the pull and the newest vote from real stamps");
+    const hThrough = S.headHtml({ total: 3, states: [{ code: "GA", name: "Georgia" }], source: "Open States / Georgia Legislature", items: [{ date: "2025-03-06" }] });
+    ok(/Votes through Mar 6, 2025/.test(hThrough) && !/Updated/.test(hThrough), "with no ingest stamp, the header still names the newest vote day");
     ok(!/utah-first|equity/i.test(src.slice(src.indexOf("State legislature votes — display only"))), "no banned wording");
     eq(["Georgia State Representative", "New York State Assembly Member", "Virginia State House Delegate", "UT State Representative", "Nebraska State Senator"].map(S.isStateSeat), [true, true, true, true, true], "state legislature offices pass the gate");
     eq(["U.S. Senator", "U.S. Representative", "Governor of Utah", "Former Georgia State Representative", "Candidate for State Senate", "Mayor of Atlanta"].map(S.isStateSeat), [false, false, false, false, false, false], "federal and other offices do not");

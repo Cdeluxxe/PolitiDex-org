@@ -4821,10 +4821,9 @@
     // actually used — the ledger inside the drawers, and the pledge tier of the one
     // score — and nothing above the fold restates them.
 
-    // Top bar
-    document.getElementById('modal-icon').textContent = p.icon;
-    document.getElementById('modal-icon').style.background = p.iconBg;
-    document.getElementById('modal-icon').style.borderColor = p.iconBorder;
+    // Top bar. The #modal-icon slot is the site wordmark, not the politician's
+    // office emoji: overwriting it with p.icon / p.iconBg made every profile
+    // look like a boxed Capitol building. Name and office still fill here.
     document.getElementById('modal-name-small').textContent = p.name;
     document.getElementById('modal-office-small').textContent = p.office + ' · ' + p.state;
 

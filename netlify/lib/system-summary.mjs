@@ -536,6 +536,7 @@ export function dailyCoverageSeries(snapshots, now = new Date()) {
 //   engineJobs.fec    { runs: [newest first, pdx_fec_runs rows: ranAt, attempted, ok, noData, failed, stoppedBy] }
 //   engineJobs.ptr    { hb: engine-heartbeat/ptr-trades.json, db: { last_attempt_at, last_good_at, total, errors } }
 //   engineJobs.lda    { hb: engine-heartbeat/lda-lobbying.json, db: { ... same ... } }
+//   engineJobs.aipac  { hb: engine-heartbeat/aipac-fec.json } (daily; counts: rows, matched, unmatched, people)
 //   engineJobs.bills  { hb: engine-heartbeat/bill-provisions.json, last_run: state/v1 lastRun }
 // Tone rules: a run record older than max(2 × schedule, 10 min) is yellow and
 // older than max(6 × schedule, 60 min) is red; a last run that failed is yellow
@@ -543,7 +544,7 @@ export function dailyCoverageSeries(snapshots, now = new Date()) {
 // lobbying job's runs with "nothing due" are normal. "Last good" comes from the
 // per-person as_of column (the last good read), never from the attempt time.
 const MIN = 60_000;
-const SCHEDULE_MS = { fec: 6 * MIN, ptr: 60 * MIN, lda: 1 * MIN, bills: 30 * MIN, stateVotes: 10 * MIN };
+const SCHEDULE_MS = { fec: 6 * MIN, ptr: 60 * MIN, lda: 1 * MIN, bills: 30 * MIN, stateVotes: 10 * MIN, aipac: 24 * 60 * MIN };
 const staleYellowMs = (sched) => Math.max(2 * sched, 10 * MIN);
 const staleRedMs = (sched) => Math.max(6 * sched, 60 * MIN);
 const tsOf = (v) => { const t = Date.parse(v || ""); return Number.isFinite(t) ? t : null; };
@@ -665,6 +666,8 @@ export function engineJobsStatus(input, nowMs) {
     fecJobPart(input.fec, nowMs),
     dbJobPart({ key: "ptr", label: "Stock trades", sched: SCHEDULE_MS.ptr, hb: input.ptr && input.ptr.hb, db: input.ptr && input.ptr.db, nowMs }),
     dbJobPart({ key: "lda", label: "Lobbying", sched: SCHEDULE_MS.lda, hb: input.lda && input.lda.hb, db: input.lda && input.lda.db, nowMs, idleNormal: true }),
+    // AIPAC PAC / United Democracy Project daily pull: a run record only (no per-person table).
+    dbJobPart({ key: "aipac", label: "AIPAC PAC and UDP filings", sched: SCHEDULE_MS.aipac, hb: input.aipac && input.aipac.hb, db: null, nowMs }),
   ];
   const tone = parts.reduce((t, p) => worstTone(t, p.tone), "none");
   const bills = billsJobPart(input.bills, nowMs);

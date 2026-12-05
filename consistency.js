@@ -2056,7 +2056,7 @@
       '.pdxgap-back.pdxgap-arrive{align-items:stretch;}' +
       '.pdxgap-arrive .pdxgap-sheet{min-height:100%;max-height:100%;border-radius:0;padding-bottom:2rem;}' +
       '@media (min-width:560px){.pdxgap-back.pdxgap-arrive{align-items:center;}.pdxgap-arrive .pdxgap-sheet{min-height:0;max-height:92vh;border-radius:1rem;padding-bottom:1.4rem;}}' +
-      '.pdxgap-x{position:absolute;top:0.45rem;right:0.5rem;width:1.85rem;height:1.85rem;border-radius:50%;border:1px solid rgba(255,255,255,0.15);background:rgba(10,15,30,0.6);color:#c6d4ec;font-size:1.15rem;line-height:1;cursor:pointer;z-index:2;}' +
+      '.pdxgap-sheet button.pdxgap-x{position:absolute;top:0.45rem;right:0.5rem;width:1.85rem;height:1.85rem;min-width:1.85rem;min-height:1.85rem;border-radius:50%;border:1px solid rgba(255,255,255,0.15);background:rgba(10,15,30,0.6);color:#c6d4ec;font-size:1.15rem;line-height:1;cursor:pointer;z-index:2;overflow:visible;}' +
       '.pdxgap-x:hover{background:rgba(10,15,30,0.9);}' +
       '.pdxgap-eyebrow{font-weight:700;font-size:0.62rem;letter-spacing:0.06em;text-transform:uppercase;color:#7e93b3;}' +
       // ── Header identity strip ───────────────────────────────────────────────
@@ -2064,32 +2064,34 @@
       // very top — a 3.1rem face, an eyebrow, the name at 1.02rem and a sub-line —
       // which on a 360px phone pushed the issue title and the verdict chip off the
       // first screen on the one surface whose whole job is to answer "what did the
-      // record say about this issue". Same facts, one row, far less height. The
-      // photo still comes from _getPhotoUrl (the app's single headshot source) and
-      // still degrades to party-tinted initials, never to a broken image frame.
-      '.pdxgap-id{display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem;}' +
-      // The PolitiDex mark closes the identity row — the same compact tile the
-      // person letterhead and the shell bars carry. Drawn by the stylesheet, so
-      // the drawer's markup (and every byte the ledger suites compare) is as it was.
-      '.pdxgap-id::after{content:"";flex:none;order:99;margin-left:auto;width:1.25rem;height:1.25rem;border-radius:0.3rem;background:url("/assets/pdx-mark-192.png") center/cover no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,0.12);}' +
-      '.pdxgap-id:has(.pdxgap-eyebrow)::after{margin-left:0.4rem;}' +
-      '.pdxgap-face{flex:none;position:relative;width:1.85rem;height:1.85rem;border-radius:0.45rem;overflow:hidden;background:#0a0f1e;border:1px solid var(--c,#8fa5c4);box-shadow:0 0 0 1px rgba(0,0,0,0.4);}' +
+      // record say about this issue". Same facts, one row. The face is large
+      // enough to read on a 470px phone; the name stacks above the office so a
+      // long name wraps instead of colliding with the lane cue. The photo still
+      // comes from _getPhotoUrl and still degrades to party-tinted initials.
+      // The PolitiDex wordmark no longer closes this row: it sits at the top
+      // left of the sheet (see .pdxgap-brand), the same asset the person-file
+      // header uses in #modal-icon.
+      '.pdxgap-brand{display:block;width:fit-content;line-height:0;margin:0 4.3rem 0.35rem 0;text-decoration:none;background:transparent;border:0;padding:0;}' +
+      '.pdxgap-brand img{display:block;width:3.5rem;max-width:3.5rem;height:auto;}' +
+      '.pdxgap-brand:hover,.pdxgap-brand:focus-visible{opacity:0.92;outline:2px solid rgba(127,180,255,0.7);outline-offset:2px;border-radius:0.2rem;}' +
+      '.pdxgap-id{display:flex;align-items:center;gap:0.65rem;margin-top:0.5rem;}' +
+      '.pdxgap-face{flex:none;position:relative;width:4.75rem;height:4.75rem;border-radius:0.7rem;overflow:hidden;background:#0a0f1e;border:1px solid var(--c,#8fa5c4);box-shadow:0 0 0 1px rgba(0,0,0,0.4);}' +
       '.pdxgap-face img{width:100%;height:100%;object-fit:cover;display:block;}' +
-      '.pdxgap-face-ph::after{content:attr(data-fb);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue",sans-serif;font-size:0.72rem;letter-spacing:0.02em;color:var(--c,#8fa5c4);background:linear-gradient(135deg,rgba(255,255,255,0.06),rgba(0,0,0,0.25));}' +
-      '.pdxgap-idmain{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0.2rem 0.45rem;}' +
+      '.pdxgap-face-ph::after{content:attr(data-fb);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue",sans-serif;font-size:1.45rem;letter-spacing:0.02em;color:var(--c,#8fa5c4);background:linear-gradient(135deg,rgba(255,255,255,0.06),rgba(0,0,0,0.25));}' +
+      '.pdxgap-idmain{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;gap:0.12rem;}' +
       // The member's name. Wraps rather than truncates — a clipped name on a page
       // that has to identify someone is worse than a second line — but it is no
       // longer the largest thing in the header; the issue title is.
-      '.pdxgap-who{font-weight:700;font-size:0.84rem;color:#e8eefc;line-height:1.2;}' +
+      '.pdxgap-who{font-weight:700;font-size:0.92rem;color:#e8eefc;line-height:1.2;overflow-wrap:anywhere;}' +
       '.pdxgap-who-sub{display:flex;flex-wrap:wrap;align-items:center;gap:0.3rem;font-weight:600;font-size:0.66rem;color:#8fa5c4;line-height:1.3;margin-top:0;}' +
       // The lane cue, pushed to the end of the strip. It is chrome that names which
       // record is speaking, so it reads last rather than first.
-      '.pdxgap-id .pdxgap-eyebrow{margin-left:auto;flex:none;font-size:0.58rem;text-align:right;}' +
-      '@media (max-width:420px){.pdxgap-id .pdxgap-eyebrow{display:none;}.pdxgap-id:has(.pdxgap-eyebrow)::after{margin-left:auto;}}' +
+      '.pdxgap-id .pdxgap-eyebrow{margin-left:auto;flex:none;font-size:0.58rem;text-align:right;white-space:nowrap;}' +
+      '@media (max-width:420px){.pdxgap-id .pdxgap-eyebrow{display:none;}}' +
       '.pdxgap-party{font-weight:700;font-size:0.62rem;letter-spacing:0.04em;padding:0.05rem 0.34rem;border-radius:999px;color:var(--c,#8fa5c4);border:1px solid var(--c,#8fa5c4);background:rgba(10,15,30,0.5);}' +
       // The issue leads the sheet, so it starts at the top of the header with no
       // margin above it — the tight sheet padding is the only gap.
-      '.pdxgap-title{font-family:"Bebas Neue",sans-serif;font-size:1.5rem;letter-spacing:0.02em;color:#e8eefc;line-height:1;margin:0 2.1rem 0.4rem 0;}' +
+      '.pdxgap-title{font-family:"Bebas Neue",sans-serif;font-size:1.85rem;letter-spacing:0.02em;color:#e8eefc;line-height:1;margin:0 2.1rem 0.4rem 0;}' +
       // The issue's own colour, carried in from the row that was tapped. Only ever
       // painted when the key resolved to a real core issue — an unmapped key gets no
       // spine rather than a neutral one that looks like a colour that failed.
@@ -2104,7 +2106,7 @@
       // replaced, with the underline a reader needs to know it goes somewhere.
       'a.pdxgap-title{text-decoration:none;color:#e8eefc;border-bottom:1px solid rgba(232,238,252,0.3);}' +
       'a.pdxgap-title:hover,a.pdxgap-title:focus-visible{border-bottom-color:#e8eefc;}' +
-      '@media (max-width:380px){.pdxgap-title{font-size:1.3rem;}.pdxgap-face{width:1.65rem;height:1.65rem;}}' +
+      '@media (max-width:380px){.pdxgap-title{font-size:1.65rem;}.pdxgap-face{width:4.5rem;height:4.5rem;}}' +
       '.pdxgap-meta{display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;}' +
       // The verdict, sized so it is the thing the eye lands on. Same colour and
       // wording as the chip everywhere else; only the scale changes.
@@ -2124,15 +2126,10 @@
       // the drawer's own voice, on a line of its own under the issue name — not a
       // small pill beside a louder sentence about something else.
       '.pdxgap-hrow>.pdxgap-hmeta{flex-basis:100%;}' +
-      '.pdxgap-hmeta .pdxgap-stance .pdxor-stance{font-family:"Barlow Condensed",sans-serif;font-size:1.35rem;' +
+      '.pdxgap-hmeta .pdxgap-stance .pdxor-stance{font-family:"Barlow Condensed",sans-serif;font-size:1.05rem;' +
         'font-weight:800;letter-spacing:0.01em;line-height:1.15;padding:0.16rem 0.75rem;border-width:2px;}' +
-      '.pdxgap-hmeta .pdxgap-stance .pdxgap-locker-said{font-family:"Barlow Condensed",sans-serif;font-size:1.2rem;' +
+      '.pdxgap-hmeta .pdxgap-stance .pdxgap-locker-said{font-family:"Barlow Condensed",sans-serif;font-size:1rem;' +
         'font-weight:700;line-height:1.2;}' +
-      // The door to the formal record, in the header: one tap down to the acts.
-      '.pdxgap-torec{cursor:pointer;display:inline-flex;align-items:center;gap:0.3rem;font-family:inherit;' +
-        'font-size:0.74rem;font-weight:700;color:#cfe0ff;background:rgba(127,180,255,0.1);' +
-        'border:1px solid rgba(127,180,255,0.45);border-radius:999px;padding:0.22rem 0.7rem;min-height:1.9rem;}' +
-      '.pdxgap-torec:hover,.pdxgap-torec:focus-visible{background:rgba(127,180,255,0.2);color:#fff;}' +
       // "No side published on this subject" is true about the SUBJECT, not about
       // the person: it says the record cannot be read for a direction. Beside a
       // stated position and a record on file it is a footnote, not the headline.
@@ -2157,6 +2154,23 @@
       '.pdxgap-sec-h{font-size:0.66rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#7e93b3;margin:0.75rem 0 0.3rem;}' +
       '.pdxgap-sec-k{font-size:0.62rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#7e93b3;margin-right:0.2rem;}' +
       '.pdxgap-sum{margin:0.45rem 0 0;font-size:0.86rem;line-height:1.45;color:#dbe5f5;}' +
+      // The compact formal-record tally is itself the jump-to-record control:
+      // text-sized, not a pill, with a visible focus ring. min-height:0 beats
+      // the site-wide 48px button floor so it stays a line of type.
+      '.pdxgap-sheet button.pdxgap-htally{display:inline;margin:0.45rem 0 0;padding:0;border:0;background:none;' +
+        'font:inherit;font-size:0.72rem;font-weight:700;letter-spacing:0.02em;line-height:1.35;color:#9fb4d4;' +
+        'cursor:pointer;text-align:left;width:auto;min-height:0 !important;min-width:0;border-radius:0;' +
+        'appearance:none;-webkit-appearance:none;}' +
+      '.pdxgap-sheet button.pdxgap-htally:hover{color:#cfe0ff;text-decoration:underline;text-underline-offset:0.15em;}' +
+      '.pdxgap-sheet button.pdxgap-htally:focus-visible{outline:2px solid #7fb4ff;outline-offset:3px;color:#fff;border-radius:2px;}' +
+      '.pdxgap-htally-a{color:#7fd4c1;}' +
+      '.pdxgap-htally-o{color:#f2a3a3;}' +
+      // The register line, painted as a topic chip in the issue's family colour
+      // and (when the issue file exists) a door to /i/<key>. Long chip sentences
+      // wrap inside the chip rather than overflowing a 470px sheet.
+      '.pdxgap-sum.pdxgap-sumchip{display:inline-block;box-sizing:border-box;max-width:100%;padding:0.28rem 0.7rem;font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.35;color:var(--pdx-ic-ink,#dbe5f5);text-decoration:none;border:1px solid var(--pdx-ic-soft,rgba(159,180,212,0.28));border-left:3px solid var(--pdx-ic,rgba(159,180,212,0.5));border-radius:10px;background:var(--pdx-ic-wash,rgba(10,15,30,0.45));overflow-wrap:anywhere;}' +
+      'a.pdxgap-sumchip:hover,a.pdxgap-sumchip:focus-visible{color:var(--pdx-ic-ink,#e8eefc);border-color:var(--pdx-ic,rgba(159,180,212,0.55));outline:2px solid var(--pdx-ic,#7fb4ff);outline-offset:2px;text-decoration:underline;text-underline-offset:0.15em;}' +
+
       '.pdxgap-sig{margin-top:0.6rem;font-size:0.8rem;line-height:1.45;color:#c9d6ea;}' +
       '.pdxgap-sig-side{color:#e8eefc;}' +
       '.pdxgap-sig-w{color:#9fb4d4;}' +
@@ -2167,6 +2181,8 @@
       '.pdxgap-ev-src{font-size:0.72rem;font-weight:600;color:#7fb4ff;text-decoration:none;word-break:break-word;}' +
       '.pdxgap-ev-src:hover,.pdxgap-ev-src:focus-visible{text-decoration:underline;}' +
       // 🧾 Quick proof: a short evidence + votes block under the Formal record head.
+      '.pdxgap-sheet section:not(#hero){padding-top:0 !important;padding-bottom:0 !important;}' +
+      '.pdxgap-sheet section.pdxgap-qp:not(#hero){padding:0.55rem 0.65rem !important;}' +
       '.pdxgap-qp{margin:0.35rem 0 0.7rem;padding:0.55rem 0.65rem;border:1px solid rgba(127,180,255,0.22);border-radius:0.6rem;background:rgba(18,30,58,0.45);}' +
       '.pdxgap-qp-h{font-size:0.7rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#cfe0fa;margin:0 0 0.35rem;}' +
       '.pdxgap-qp-g{margin:0.25rem 0 0.4rem;}' +
@@ -4819,6 +4835,22 @@
   // row's own expand control for the keyboard. Keyboard and screen-reader users get the
   // same destination from real buttons in the expanded body (see _orRowEvidenceHtml),
   // so the shortcut is additive rather than the only way through.
+  // The broader topic a borrowed vote was filed on, as a short tag — '' for a vote on
+  // this exact issue. Reads only the `viaParent` mark voting-record.js puts on a copy.
+  function _orViaParentTag(item, issueKey) {
+    try {
+      var ms = (item && item.issues) || [];
+      for (var i = 0; i < ms.length; i++) {
+        if (ms[i] && ms[i].issueKey === issueKey && ms[i].viaParent) {
+          var e = window.ISSUE_MAP && window.ISSUE_MAP[ms[i].viaParent];
+          var lab = (e && e.label) ? e.label : ms[i].viaParent;
+          return ' <span class="pdxor-proof-dir pdxor-proof-via" data-pdxor-via="' + escAttr(ms[i].viaParent) +
+            '">Vote on the broader topic: ' + esc(lab) + '</span>';
+        }
+      }
+    } catch (e2) {}
+    return '';
+  }
   function _orProofHtml(pid, issueKey, ov, limit) {
     // The ✒️ executive lane names a document, not a roll call — so it renders here
     // rather than falling through to the vote line. Two differences carry the whole
@@ -4901,6 +4933,11 @@
       // measure and the mapping, and it is the only thing on the line that tells a
       // reader what a Yea meant here.
       var pDir = _ledDirShort(_ledItemDir(p.item, 'record', issueKey));
+      // A VOTE BORROWED FROM THE PARENT TOPIC SAYS SO. When this stance had no votes
+      // of its own, voting-record.js tested it against votes filed on its declared
+      // parent key and marked each one `viaParent`. The line names that broader topic
+      // so nobody reads it as a vote on this exact issue.
+      var parTag = _orViaParentTag(p.item, issueKey);
       return '<div class="pdxor-proof pdxor-proof-act"' +
           ' data-pdxc-vrvote="' + escAttr(_orVoteKey(p.item)) + '"' +
           ' data-pdxc-vrissue="' + escAttr(issueKey) + '"' +
@@ -4909,6 +4946,7 @@
             (led ? _LED.ico : mv.ico) + '</span>' +
           '<span class="pdxor-proof-txt">' + bill + rest +
             (pDir ? ' <span class="pdxor-proof-dir">' + esc(pDir) + '</span>' : '') +
+            parTag +
             (multi ? '<span class="pdxor-proof-multi">🧩 ' + esc(multi) + '</span>' : '') +
           '</span>' +
           '<span class="pdxor-proof-go" aria-hidden="true">→</span>' +
@@ -17785,8 +17823,12 @@
   }
   function _dosFindHtml(r, t) {
     var f = _dosFinding(r, t);
+    // Label text only: say this chip is the words-vs-action check. The word
+    // itself (Backed up, Mixed, Contradicted) and the colour stay as they were.
+    var wva = /^(Backed up|Mixed|Contradicted)$/.test(f.word);
+    var findLabel = wva ? ('Words vs. action: ' + f.ico + ' ' + f.word) : (f.ico + ' ' + f.word);
     return '<div class="pdxlg-find" style="--c:' + f.color + '">' +
-      '<span>' + esc(f.ico + ' ' + f.word) + '</span>' +
+      '<span>' + esc(findLabel) + '</span>' +
       (f.q ? '<span class="pdxlg-find-q">' + esc('— ' + f.q) + '</span>' : '') +
     '</div>';
   }
@@ -20733,18 +20775,8 @@
   // Locker line with the same lead word and its Stronger signal and
   // Pipeline-sourced chips unchanged. Every other surface keeps its wording.
   // ── THE DOOR TO THE FORMAL RECORD, IN THE HEADER ────────────────────────────
-  // The record section sits several blocks down the drawer (sentence, signal,
-  // related issues, evidence first). A reader who opened the issue to see what
-  // they DID gets one scannable control at the top that lands on it. Printed only
-  // when there are acts on file to land on; the count is the ledger's own.
-  function _gapToRecordHtml(acts) {
-    var n = (typeof acts === 'number' && isFinite(acts) && acts > 0) ? Math.round(acts) : 0;
-    if (!n) return '';
-    return '<button type="button" class="pdxgap-torec" onclick="event.stopPropagation();' +
-      'if(window._pdxGapToRecord)window._pdxGapToRecord(this);">' +
-      '<span aria-hidden="true">🏛️</span> Formal record · ' + n + ' act' + (n === 1 ? '' : 's') + ' on file' +
-      ' <span aria-hidden="true">↓</span></button>';
-  }
+  // The record section sits several blocks down the drawer. The compact tally
+  // at the top is the jump control (printed only when there are acts on file).
   // Lands through the sheet's own scroll-and-flash helper, the one the 🧾 tally
   // and the lane line already use, so this door scrolls the sheet (not the page
   // behind it) and lights the heading it stops on.
@@ -20806,9 +20838,29 @@
       return t;
     } catch (e2) { return ''; }
   }
-  function _gapIssueLineHtml(issueKey) {
+  // The site wordmark opens the sheet, top left, the same asset #modal-icon
+  // uses on the person file. It is a link home. The close button (and the
+  // share icon) stay in the top-right corner, so the brand carries a right
+  // margin that clears them.
+  function _gapBrandHtml() {
+    return '<a href="/" class="pdxgap-brand" aria-label="PolitiDex home" title="PolitiDex \u2014 Bound by Truth">' +
+      '<img src="/assets/politidex-wordmark-360.png" alt="PolitiDex" width="360" height="197" decoding="async" />' +
+    '</a>';
+  }
+  function _gapIssueLineHtml(issueKey, pid) {
     var t = _gapIssueLineText(issueKey);
-    return t ? '<p class="pdxgap-sum" data-pdxgap-sec="sentence">' + esc(t) + '</p>' : '';
+    if (!t) return '';
+    var href = _issueFileHref(issueKey, pid);
+    var skin = _icSkin(issueKey);
+    var cls = 'pdxgap-sum pdxgap-sumchip' + (skin.cls || '');
+    var style = skin.on ? ' style="' + skin.style + '"' : '';
+    var body = esc(t);
+    if (href) {
+      return '<a class="' + cls + '" href="' + escAttr(href) + '"' + style +
+        ' data-pdxgap-sec="sentence" data-pdxgap-file="' + escAttr(issueKey) + '"' +
+        ' title="' + escAttr('Open the issue page for ' + t) + '">' + body + '</a>';
+    }
+    return '<p class="' + cls + '" data-pdxgap-sec="sentence"' + style + '>' + body + '</p>';
   }
   // THE STANCE SIGNAL — what kind of stance the header's position is: a curated
   // card or a pipeline read, and how strong. The same entry the header prints
@@ -21154,6 +21206,54 @@
         (more.length ? '<div class="pdxgap-qp-foot">' + more.join('') + '</div>' : '') +
       '</section><!--/pdxgap-qp-->';
   }
+  // STATE LEGISLATURE FLOOR VOTES, BY TOPIC — DISPLAY ONLY. A state legislator's
+  // Open States floor votes whose bill is filed under this issue key (generated
+  // file db/state-bill-topics.json) are listed in their own labelled block, built
+  // by voting-record.js. The block is appended to the sheet and nothing reads it
+  // back: it never enters _dosTally, a verdict, a chip, Direction Match, the
+  // Evidence Locker, a conflict or words-vs-actions line. '' until the votes are
+  // read; the open sheet is repainted once when they land.
+  function _gapStateVotesHtml(pid, issueKey) {
+    var SV = window.PDXStateVotes;
+    if (!SV || typeof SV.drawerHtml !== 'function') return '';
+    try {
+      return SV.drawerHtml(pid, issueKey, function () {
+        if (!_gapOpen || String(_gapOpen.pid) !== String(pid) || _gapOpen.key !== issueKey) return;
+        var sheet = _gapSheet, back = sheet && sheet.parentNode;
+        if (!sheet || (back && back.hidden)) return;
+        var gbx = sheet.querySelector('.pdxgap-body');
+        if (!gbx) return;
+        var now = '';
+        try { now = _gapViewHtml(pid, issueKey) || ''; } catch (e) { return; }
+        if (now) { gbx.innerHTML = now; gbx.__pdxgapHtml = now; }
+      }) || '';
+    } catch (e) { return ''; }
+  }
+
+
+  // A compact recap of the Formal record tally, for the top of the drawer.
+  // Display only: it prints the same `_dosTally` object the "On this issue"
+  // line and the for/against tiles already use, so the two can never disagree.
+  // '' when that section would itself be empty.
+  function _gapHeadTallyHtml(t, issueKey) {
+    if (!t || !t.acts) return '';
+    var noun = t.bill ? (t.bills === 1 ? 'bill' : 'bills') : (t.bills === 1 ? 'measure' : 'measures');
+    var spoken = t.bills + ' ' + noun + ' \u00b7 ' +
+      t.acts + ' formal ' + (t.acts === 1 ? 'act' : 'acts');
+    if (!_DOS_LEDGER_NO_SIDE[issueKey]) {
+      spoken += ' \u00b7 ' + t.advances + ' for \u00b7 ' + t.opposes + ' against';
+    }
+    var html = '<button type="button" class="pdxgap-htally" data-pdxgap-htally="1"' +
+      ' aria-label="' + escAttr('Jump to formal record: ' + spoken) + '"' +
+      ' onclick="event.stopPropagation();if(window._pdxGapToRecord)window._pdxGapToRecord(this);">' +
+      esc(t.bills + ' ' + noun) + ' \u00b7 ' +
+      esc(t.acts + ' formal ' + (t.acts === 1 ? 'act' : 'acts'));
+    if (!_DOS_LEDGER_NO_SIDE[issueKey]) {
+      html += ' \u00b7 <span class="pdxgap-htally-a">' + esc(String(t.advances)) + ' for</span>' +
+        ' \u00b7 <span class="pdxgap-htally-o">' + esc(String(t.opposes)) + ' against</span>';
+    }
+    return html + '</button>';
+  }
   function _gapViewHtml(pid, issueKey) {
     var off = officialIssue(pid, issueKey);
     var say = saydoIssue(pid, issueKey);
@@ -21314,10 +21414,10 @@
     // sits after the stance and the record door, never ahead of them.
     var _noSide = false;
     try { _noSide = _lgOn && _dosFinding(_dosRow, _lgT).rule === 'no_side'; } catch (e) { _noSide = false; }
-    var _toRec = _gapToRecordHtml(_lgOn ? _lgT.acts : 0);
-    var _metaHtml = (stance || '') + (_noSide ? _toRec + _verdictHtml : _verdictHtml + _toRec);
+    var _metaHtml = (stance || '') + _verdictHtml;
     var head =
       '<div class="pdxgap-h pdxgap-h2">' +
+        _gapBrandHtml() +
         '<div class="pdxgap-hrow" data-pdxgap-sec="header">' +
           _issueTitleHtml(issueKey, lbl, _titleAttr, pid) +
           '<div class="pdxgap-meta pdxgap-hmeta"' + (_noSide ? ' data-pdxgap-noside="1"' : '') + '>' + _metaHtml + '</div>' +
@@ -21346,6 +21446,7 @@
         // issue" is an account of the denominator, and the counts a reader needs
         // first are the ones in the tally directly below.
         (_lgOn ? '' : gapNote) +
+        _gapHeadTallyHtml(_lgT, issueKey) +
       '</div>';
 
     // 🏛️ Official Record side. omniBlock: the multi-issue disclosure on each vote
@@ -21533,7 +21634,7 @@
     var _st = statedStance(pid, issueKey);
     return head +
       // THE ISSUE IN ONE SENTENCE — the register's own line for this key.
-      _gapIssueLineHtml(issueKey) +
+      _gapIssueLineHtml(issueKey, pid) +
       // POSITION AND CONNECTIONS. The stance signal, then RELATED ISSUES
       // (related-issues.js): every issue the map relates to this one, with a
       // stated line and / or a record line for each, then WHERE THIS CONFLICTS.
@@ -21545,6 +21646,8 @@
       // 🧾 QUICK PROOF, first thing under the section header: a few evidence
       // snippets and the latest vote lines, so most proof is on the first screen.
       _gapQuickProofHtml(pid, issueKey, _st, _lgT) +
+      // STATE FLOOR VOTES ON THIS TOPIC — display only (see _gapStateVotesHtml).
+      _gapStateVotesHtml(pid, issueKey) +
       // Not in Direction Match: once, never on each row. On a ledger sheet it is
       // the first thing inside How this is scored rather than a gray box between
       // the finding and the tally: a reader meets the votes first, and the note

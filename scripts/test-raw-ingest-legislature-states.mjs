@@ -17,6 +17,9 @@
 //
 //   node scripts/test-raw-ingest-legislature-states.mjs
 // ═══════════════════════════════════════════════════════════════════════════
+// These tests cover the planner as it was before the focus list (db/priority-people.json), so they
+// run with the focus lane off; scripts/test-priority-people.mjs covers the lane itself.
+process.env.PDX_RAW_INGEST_NO_FOCUS_LIST = "1";
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";

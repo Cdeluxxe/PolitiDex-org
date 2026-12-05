@@ -16,6 +16,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   OUT_PATH, TITLES_PATH, buildRanking, validateFile, sumViews, windows, bioguideOf, isLivingUsPolitician, loadRanking,
+  missingProfilesSection, MISSING_PROFILES_N,
 } from "./gen-most-talked-about.mjs";
 import { loadEngine, buildFeatured, buildData, ALIAS_FILE } from "./gen-hero-showcase.mjs";
 
@@ -116,6 +117,31 @@ for (const x of file.notProfiled) ok(!win.CMP_DATA[x.title.toLowerCase().replace
   ok(/pool\[0\] && pool\[0\]\.attention/.test(js), "deck: opens on the first card when the seed is ranked");
   const sw = readFileSync(join(ROOT, "sw.js"), "utf8");
   ok(sw.length > 0, "sw.js readable (this change does not bump it)");
+}
+
+// ── the "Missing profiles" section of the weekly PR body ─────────────────────
+{
+  const np = [
+    { rank: 1, title: "Some Person", description: "American politician", views30: 1500, views90: 12345, nameMatchesProfile: false },
+    { rank: 2, title: "Pat Lee (Ohio politician)", description: "pipe | in text", views30: 7, views90: 99, nameMatchesProfile: true },
+    { rank: 3, title: "Third", description: "", views30: 1, views90: 2, nameMatchesProfile: false },
+  ];
+  const f = { window: { start: "20260904", end: "20261202" }, notProfiled: np };
+  const md = missingProfilesSection(f, 2);
+  ok(/^## Missing profiles/.test(md), "missing: the section opens with its heading");
+  ok(md.includes("12,345") && md.includes("1,500") && md.includes("Some Person"), "missing: lists each person with the file's own numbers");
+  ok(md.includes("https://en.wikipedia.org/wiki/Pat_Lee_(Ohio_politician)"), "missing: links the Wikipedia article");
+  ok(md.includes("check it is the same person"), "missing: flags a name that matches an existing profile");
+  ok(!md.includes("Third"), "missing: honours the row limit");
+  ok(md.split("\n").every((l) => !l.startsWith("|") || (l.match(/(?<!\\)\|/g) || []).length === 6), "missing: a pipe in a description cannot break the table");
+  ok(/report-only/.test(md) && /nothing is added automatically/.test(md), "missing: says it only reports");
+  ok(/None\./.test(missingProfilesSection({ notProfiled: [] })), "missing: an empty list says so");
+  ok(MISSING_PROFILES_N >= 10, "missing: the default section covers at least the top 10");
+  const real = JSON.parse(readFileSync(join(ROOT, OUT_PATH), "utf8"));
+  ok(missingProfilesSection(real).split("\n").filter((l) => /^\| \d+ \|/.test(l)).length === Math.min(MISSING_PROFILES_N, real.notProfiled.length), "missing: renders the committed file");
+  const yml = readFileSync(join(ROOT, ".github/workflows/most-talked-about.yml"), "utf8");
+  ok(/--missing-md/.test(yml) && /--body-file/.test(yml), "workflow: the PR body carries the Missing profiles section on create and on update");
+  ok(!/gh pr edit[^\n]*--body "/.test(yml), "workflow: no static body overwrites the section");
 }
 
 // ── the workflow ─────────────────────────────────────────────────────────────

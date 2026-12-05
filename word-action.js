@@ -883,6 +883,55 @@
     return Math.round(100 * (c + m / 2) / n);
   }
 
+  // ── FAMILY SCORES · FOR READING ONLY ──────────────────────────────────────
+  // One figure per core topic family (the thirteen in CORE_NATIONAL_ISSUES), made
+  // from the issues THIS read already tested and filed under that family. Same
+  // formula as the headline — round(100 × (Backed up + ½ Mixed) ÷ tested) — and
+  // the same two floors, applied inside the family: MIN_TESTED_ITEMS tested issues
+  // and MIN_TESTED_WEIGHT of weight, or no number. It also needs the headline
+  // itself to be publishable, so a family can never print a figure on a profile
+  // whose own number is withheld.
+  //   DISPLAY ONLY. Nothing here feeds read(), a verdict, a publish rule or a
+  // promotion rule; it is asked beside a read, never carried inside one (read()'s
+  // object is compared key for key by the drift harnesses). The topic tree prints
+  // it at the top of an open branch and nothing else reads it.
+  function familyScores(pid, p) {
+    var r;
+    try {
+      if (!p) p = (window.CMP_DATA && window.CMP_DATA[pid]) || (window.PROFILES && window.PROFILES[pid]) || null;
+      r = read(pid, p);
+    } catch (e) { return []; }
+    if (!r || !r.tested) return [];
+    var cores = (Object.prototype.toString.call(window.CORE_NATIONAL_ISSUES) === '[object Array]')
+      ? window.CORE_NATIONAL_ISSUES : [];
+    var byCore = {};
+    r.tested.forEach(function (it) {
+      var c = null;
+      try { c = (it && it.issueKey && typeof window.coreIssueForKey === 'function') ? window.coreIssueForKey(it.issueKey) : null; } catch (e) { c = null; }
+      if (!c || !c.key) return;
+      var f = byCore[c.key] || (byCore[c.key] = {
+        key: c.key, label: c.label, tested: 0, weight: 0,
+        counts: { consistent: 0, contradicts: 0, mixed: 0, limited: 0 }, issues: []
+      });
+      var tk = it.test && it.test.token;
+      f.tested++;
+      f.weight += (typeof it.appliedWeight === 'number') ? it.appliedWeight : 0;
+      if (f.counts[tk] === undefined) f.counts[tk] = 0;
+      f.counts[tk]++;
+      f.issues.push({ issueKey: it.issueKey, token: tk });
+    });
+    var out = [];
+    cores.forEach(function (c) {
+      var f = byCore[c && c.key];
+      if (!f) return;
+      f.publishable = !!r.publishable && f.tested >= MIN_TESTED_ITEMS && f.weight >= MIN_TESTED_WEIGHT;
+      f.pct = f.publishable ? directionPct(f.counts, f.tested) : null;
+      f.floors = { items: MIN_TESTED_ITEMS, weight: MIN_TESTED_WEIGHT };
+      out.push(f);
+    });
+    return out;
+  }
+
   function _read(pid, p, want) {
     var items = wordLedger(pid, p);
     var tested = [], untested = [];
@@ -7945,6 +7994,8 @@
   window.PDXWordAction = {
     FRAME: FRAME,
     directionPct: directionPct,
+    // Per-family figures for the topic tree. Display only — see familyScores().
+    familyScores: familyScores,
     TIERS: TIERS,
     TIER_ORDER: TIER_ORDER,
     MIN_TESTED_ITEMS: MIN_TESTED_ITEMS,

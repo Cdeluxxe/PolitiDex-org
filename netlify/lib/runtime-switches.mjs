@@ -72,6 +72,8 @@ export const SWITCHES = [
     label: "Stock trade disclosures", help: "Pulls congressional periodic transaction reports." },
   { name: "LDA_LOBBYING_DISABLED", engine: "money", kind: "pause", default: "on",
     label: "Lobbying disclosures", help: "Pulls Senate LDA lobbying filings." },
+  { name: "AIPAC_FEC_DISABLED", engine: "money", kind: "pause", default: "on",
+    label: "AIPAC PAC and UDP filings", help: "Pulls AIPAC PAC and United Democracy Project filings from the FEC once a day." },
   { name: "BILL_PROVISIONS_DISABLED", engine: "bills", kind: "pause", default: "on",
     label: "Bill provisions", help: "Breaks bill text into plain-language provisions." },
   { name: "PDX_STATE_VOTES_ENABLED", engine: "state-votes", kind: "enable", default: "off",

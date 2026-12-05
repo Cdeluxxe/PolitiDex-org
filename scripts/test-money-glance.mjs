@@ -230,7 +230,7 @@ eq(T.trackers, "AIPAC Tracker: accepted $1,234,567 · IMEU reading: votes mostly
 eq(T.office, "FD on file for 2025", "in office");
 for (const l of L.slice(0, 6)) ok(/^FEC /.test(l.meta) && /2026 cycle/.test(l.meta) && /(Oct 14, 2026|Nov 30, 2026)/.test(l.meta), `${l.label}: names its FEC source and date (${l.meta})`);
 eq(L[0].meta, "FEC candidate totals, 2026 cycle, reports through Oct 14, 2026", "the totals line's source and coverage date");
-ok(/^Third-party readings, not FEC filings · AIPAC Tracker as of 2026-11-05; IMEU Policy Project/.test(L.find((l) => l.key === "trackers").meta), "trackers are labelled third-party, with their dates");
+ok(/^Third-party readings, not FEC filings · AIPAC Tracker as of Nov 5, 2026; IMEU Policy Project/.test(L.find((l) => l.key === "trackers").meta), "trackers are labelled third-party, with their dates");
 ok(/not campaign money/.test(L.find((l) => l.key === "office").meta), "in office says it is not campaign money");
 const H = G.glanceHtml("test_person", rec, {});
 ok(/^<div class="pdx-glance" id="pdx-money-glance" data-pdx-glance="test_person" data-pdx-glance-state="file">/.test(H), "the block's host");

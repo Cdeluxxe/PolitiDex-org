@@ -656,6 +656,181 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+// High-attention former officials (Dec 2026). Each ranked in db/most-talked-about.json's "talked about, but no
+// PolitiDex profile yet" list, which is the roster's to-do list. Identity rows only: no stances, no scores. Every
+// office is a FORMER one with termStart/termEnd (so _pdxOfficeStatusFromText reads 'former' and no seat lookup,
+// roster-seats row or _homeIsOfficeholder() names them). Congressional portraits embed the Bioguide id, which
+// is how the id-keyed generators (vr-gen-member-map, gen-fec-ids, gen-most-talked-about) join them.
+// Read 2026-12-04: terms from congress-legislators (Bioguide), whitehouse.gov and each office's own archive.
+// Susie Wiles left the Chief of Staff post on Nov 6, 2026 (whitehouse.gov release of that date).
+ "bill_clinton": {
+  "name": "Bill Clinton",
+  "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Bill_Clinton_Portrait_%283x4_cropped%29.jpg/500px-Bill_Clinton_Portrait_%283x4_cropped%29.jpg",
+  "office": "42nd President",
+  "state": "U.S.",
+  "party": "D",
+  "termStart": "1993-01",
+  "termEnd": "2001-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🦅",
+  "issues": []
+ },
+ "susie_wiles": {
+  "name": "Susie Wiles",
+  "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Susie_Wiles_2025_%28cropped%29.jpg/500px-Susie_Wiles_2025_%28cropped%29.jpg",
+  "office": "Former White House Chief of Staff",
+  "state": "U.S.",
+  "party": "",
+  "termStart": "2025-01",
+  "termEnd": "2026-11",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ "sarah_palin": {
+  "name": "Sarah Palin",
+  "office": "Former Governor of Alaska",
+  "state": "Alaska",
+  "party": "R",
+  "termStart": "2006-12",
+  "termEnd": "2009-07",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ "pete_buttigieg": {
+  "name": "Pete Buttigieg",
+  "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Pete_Buttigieg%2C_Secretary_of_Transportation_%28crop%29.jpg/500px-Pete_Buttigieg%2C_Secretary_of_Transportation_%28crop%29.jpg",
+  "office": "Former U.S. Secretary of Transportation",
+  "state": "Indiana",
+  "party": "D",
+  "termStart": "2021-02",
+  "termEnd": "2025-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ "kamala_harris": {
+  "name": "Kamala Harris",
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/H001075.jpg",
+  "office": "Former Vice President",
+  "state": "California",
+  "party": "D",
+  "termStart": "2021-01",
+  "termEnd": "2025-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🦅",
+  "issues": []
+ },
+ "hillary_clinton": {
+  "name": "Hillary Clinton",
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001041.jpg",
+  "office": "Former U.S. Secretary of State",
+  "state": "New York",
+  "party": "D",
+  "termStart": "2009-01",
+  "termEnd": "2013-02",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ "mitt_romney": {
+  "name": "Mitt Romney",
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/R000615.jpg",
+  "office": "Former U.S. Senator",
+  "state": "Utah",
+  "party": "R",
+  "termStart": "2019-01",
+  "termEnd": "2025-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ "al_gore": {
+  "name": "Al Gore",
+  "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Al_Gore%2C_Vice_President_of_the_United_States%2C_official_portrait_1994_%283x4_cropped%29.jpg/500px-Al_Gore%2C_Vice_President_of_the_United_States%2C_official_portrait_1994_%283x4_cropped%29.jpg",
+  "office": "Former Vice President",
+  "state": "Tennessee",
+  "party": "D",
+  "termStart": "1993-01",
+  "termEnd": "2001-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🦅",
+  "issues": []
+ },
+ "beto_orourke": {
+  "name": "Beto O'Rourke",
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/O000170.jpg",
+  "office": "Former U.S. Rep",
+  "state": "Texas",
+  "party": "D",
+  "termStart": "2013-01",
+  "termEnd": "2019-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ "mike_pence": {
+  "name": "Mike Pence",
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/P000587.jpg",
+  "office": "Former Vice President",
+  "state": "Indiana",
+  "party": "R",
+  "termStart": "2017-01",
+  "termEnd": "2021-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🦅",
+  "issues": []
+ },// Mike Rogers (Michigan): the former House Intelligence chair and 2026 Republican U.S. Senate nominee in
+// Michigan. His stances and rotation row already use `mike_rogers`; this is the missing identity row (same
+// shape as the rows above). Terms from congress-legislators (Bioguide R000572), read 2026-12-04. Not
+// mike_rogers_al (Alabama's 3rd), a different person.
+ "mike_rogers": {
+  "name": "Mike Rogers",
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/R000572.jpg",
+  "office": "Former U.S. Representative",
+  "state": "Michigan",
+  "party": "R",
+  "termStart": "2001-01",
+  "termEnd": "2015-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+
 // National — state Attorneys General (AG wave 3, July 2026)
  "russell_coleman": {
   "name": "Russell Coleman",

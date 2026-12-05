@@ -548,11 +548,12 @@
         (why && why !== line
           ? '<details class="bd-omni-more" data-bd-more><summary class="bd-omni-more-sum">More</summary><div class="bd-omni-why">' + esc(why) + '</div></details>'
           : '') +
-        // Two doors per topic. "Open drawer" is the same delegate the issue name uses
-        // (data-issue → openIssue); "Issue page" is the issue's own address.
+        // Two doors per topic, with distinct labels. "Quick look" is the same
+        // delegate the issue name uses (data-issue → openIssue); "Open the issue
+        // page" is the issue's own address.
         '<div class="bd-omni-acts">' +
-          '<button type="button" class="bd-omni-act" data-issue="' + escAttr(it.issueKey) + '" aria-label="Open the issue drawer for ' + escAttr(issueLabel(it.issueKey)) + '">Open drawer</button>' +
-          '<a class="bd-omni-act" href="/i/' + encodeURIComponent(it.issueKey) + '" aria-label="Open the issue page for ' + escAttr(issueLabel(it.issueKey)) + '">Issue page</a>' +
+          '<button type="button" class="bd-omni-act" data-issue="' + escAttr(it.issueKey) + '" aria-label="Quick look at ' + escAttr(issueLabel(it.issueKey)) + ' on this page">Quick look</button>' +
+          '<a class="bd-omni-act" href="/i/' + encodeURIComponent(it.issueKey) + '" aria-label="Open the issue page for ' + escAttr(issueLabel(it.issueKey)) + '">Open the issue page</a>' +
         '</div>' +
       '</div>';
     }).join('');

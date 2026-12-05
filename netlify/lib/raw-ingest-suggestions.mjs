@@ -19,8 +19,18 @@
 //           silently) over a cross-topic one. A cross-topic read from another
 //           page never rewrites a held stance, so two pages scored onto one
 //           topic from different issue pages cannot flip it back and forth.
-//   key   — an issue key the scorer used this run that the related-issues map
-//           (RELATED_ISSUE_KEYS) does not name; logged once
+//   key   — a topic no issue key covers. Two sources, one list:
+//           · "unplaced" (the real input): a "stance-score: unplaced {…}" line,
+//             written by the scorer's log-only no-good-key check (unplaced-topic.mjs)
+//             for a page that takes a position on something no key's words touch.
+//             ONE entry per suggested key, updated in place as it recurs: how many
+//             distinct pages (`count`), which politicians (`people`, `people_count`),
+//             3 example URLs, and the suggested family / parent / nearest key. A
+//             page is counted once per suggested key, so re-reads do not inflate it.
+//             A suggestion only; nothing here reaches a score, a stance or the Locker.
+//           · the older rule: a key the scorer used that the related-issues map
+//             (RELATED_ISSUE_KEYS) does not name; logged once. It can only fire
+//             if a key ships without a related-issues entry.
 //   fail  — a source that has now failed FAIL_THRESHOLD pulls in a row (once
 //           per streak; a successful pull resets the streak)
 //
@@ -41,17 +51,22 @@ import { foldCampaignPagesRuns } from "./campaign-pages-health.mjs";
 
 export const SUGGESTIONS_STORE_NAME = "raw-ingest-suggestions";
 export const SUGGESTIONS_KEY = "suggestions.json";
-export const MAX_ENTRIES = 400;
-export const TYPE_CAPS = { url: 100, score: 200, key: 50, fail: 50 };
+export const MAX_ENTRIES = 450;
+export const TYPE_CAPS = { url: 100, score: 200, key: 100, fail: 50 };
 // Dedupe memory per type. Large so "log once" holds in practice (score keys are
 // politician + topic, bounded by roster × issue keys); a safety cap only.
 export const MAX_SEEN = 50000;
+// Pages already counted toward a suggested key ("key|url"); a small memory, oldest dropped first.
+export const MAX_SEEN_UNPLACED = 5000;
+export const MAX_PEOPLE = 30;
+export const MAX_EXAMPLE_URLS = 3;
+export const UNPLACED_NOTE = "a position-taking page no issue key covers (suggested by the scorer's log-only check)";
 export const MAX_FAILS_TRACKED = 1000;
 export const FAIL_THRESHOLD = 3;
 export const SUGGESTION_TYPES = ["url", "score", "key", "fail"];
 
 export function emptyDoc() {
-  return { entries: [], seen: { url: {}, score: {}, key: {} }, fails: {}, campaign_pages_runs: [], updated_at: null };
+  return { entries: [], seen: { url: {}, score: {}, key: {}, unplaced: {} }, fails: {}, campaign_pages_runs: [], updated_at: null };
 }
 
 /** Whatever was stored → a well-formed doc (a missing or broken doc starts empty). */
@@ -70,10 +85,12 @@ export function normaliseDoc(doc) {
 const NEW_URL_RE = /^discovery: NEW (\S+?)\|(\S+) (\S+) \((.*)\) — added to this run's pull list$/;
 const CROSS_RE = /^stance-score: cross-topic candidate (\{.*\})$/;
 const OWN_RE = /^stance-score: candidate (\{.*\})$/;
+const UNPLACED_RE = /^stance-score: unplaced (\{.*\})$/;
+const SUGGESTED_KEY_RE = /^[a-z0-9][a-z0-9_-]{2,59}$/;
 
 /** Pull the interesting facts out of one run's log lines. Never throws. */
 export function parseRunLines(lines = []) {
-  const urls = [], scores = [], own = [], topics = new Set();
+  const urls = [], scores = [], own = [], unplaced = [], topics = new Set();
   for (const raw of lines) {
     const l = String(raw ?? "");
     let m = l.match(NEW_URL_RE);
@@ -90,6 +107,18 @@ export function parseRunLines(lines = []) {
       } catch {}
       continue;
     }
+    m = l.match(UNPLACED_RE);
+    if (m) {
+      try {
+        const c = JSON.parse(m[1]);
+        if (c && typeof c.politician_id === "string" && typeof c.url === "string" && SUGGESTED_KEY_RE.test(String(c.suggested_key))) {
+          const t = (v, n = 120) => (typeof v === "string" && v ? v.slice(0, n) : null);
+          unplaced.push({ politician_id: c.politician_id, url: c.url, suggested_key: c.suggested_key, family: t(c.family), family_basis: t(c.family_basis, 20),
+            nearest_key: t(c.nearest_key), parent: t(c.parent), cue: t(c.cue, 40), sample: t(c.sample, 200), page_topic: t(c.page_topic) });
+        }
+      } catch {}
+      continue;
+    }
     m = l.match(OWN_RE);
     if (m) {
       try {
@@ -101,7 +130,7 @@ export function parseRunLines(lines = []) {
       } catch {}
     }
   }
-  return { urls, scores, own, topics: [...topics] };
+  return { urls, scores, own, unplaced, topics: [...topics] };
 }
 
 /** A held stance in the score memory: { position, url, on_topic, confidence }. */
@@ -180,7 +209,7 @@ export function foldRun(doc, { lines = [], report = {}, now = new Date(), relate
   const ts = now.toISOString();
   const added = [];
   const push = (type, details) => { const e = { ts, type, details }; d.entries.push(e); added.push(e); };
-  const { urls, scores, own, topics } = parseRunLines(lines);
+  const { urls, scores, own, unplaced, topics } = parseRunLines(lines);
   const held = [];
 
   for (const u of urls) {
@@ -218,6 +247,26 @@ export function foldRun(doc, { lines = [], report = {}, now = new Date(), relate
     d.seen.key[t] = ts;
     push("key", { key: t, note: "used by the scorer but not in the related-issues map" });
   }
+  // The real "new key" input: one entry per suggested key, updated in place.
+  for (const u of unplaced) {
+    if (mapped.has(u.suggested_key)) continue; // a key the register already names is placed, not new
+    const pageKey = `${u.suggested_key}|${u.url}`.toLowerCase();
+    if (d.seen.unplaced[pageKey]) continue; // this page already counted for this key
+    delete d.seen.unplaced[pageKey]; d.seen.unplaced[pageKey] = ts;
+    const at = d.entries.findIndex((e) => e.type === "key" && e.details?.key === u.suggested_key);
+    const prev = at >= 0 ? d.entries.splice(at, 1)[0] : null;
+    const det = prev ? { ...prev.details, people: [...(prev.details.people || [])], urls: [...(prev.details.urls || [])] }
+      : { key: u.suggested_key, note: UNPLACED_NOTE, family: null, family_basis: null, parent: null, nearest_key: null, count: 0, people: [], people_count: 0, urls: [], cue: null, sample: null, first_ts: ts };
+    det.count = (Number(det.count) || 0) + 1;
+    if (!det.people.includes(u.politician_id) && det.people.length < MAX_PEOPLE) det.people.push(u.politician_id);
+    det.people_count = det.people.length;
+    if (det.urls.length < MAX_EXAMPLE_URLS && !det.urls.includes(u.url)) det.urls.push(u.url);
+    for (const f of ["family", "family_basis", "parent", "nearest_key", "cue", "sample"]) if (!det[f] && u[f]) det[f] = u[f];
+    det.last_ts = ts;
+    const e = { ts, type: "key", details: det };
+    d.entries.push(e);
+    if (!prev) added.push(e);
+  }
   for (const r of Array.isArray(report?.results) ? report.results : []) {
     if (!r?.url) continue;
     const k = r.url;
@@ -232,7 +281,7 @@ export function foldRun(doc, { lines = [], report = {}, now = new Date(), relate
   }
 
   d.entries = pruneEntries(d.entries, { caps: typeCaps, max: maxEntries });
-  for (const k of Object.keys(d.seen)) d.seen[k] = capMap(d.seen[k], MAX_SEEN);
+  for (const k of Object.keys(d.seen)) d.seen[k] = capMap(d.seen[k], k === "unplaced" ? MAX_SEEN_UNPLACED : MAX_SEEN);
   d.fails = capMap(d.fails, MAX_FAILS_TRACKED);
   // Campaign-pages lane health for /admin (campaign-pages-health.mjs): a short
   // summary of this run, read from the same lines + report. Display only.

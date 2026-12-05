@@ -341,6 +341,23 @@ planned. In addition:
   Held rows are logged as `stated-positions: pid — N row(s) left as they are: …`.
   The one-time backfill follows the same rule.
 
+## Topics no key covers (the "no good key" signal)
+
+The scorer can only read a topic that already has a key and a word list, so a page
+about a topic with no key used to be invisible. While it scores a page, the crawler
+now also looks for sentences where the politician takes a position in their own voice
+("I support / oppose / fight to end …") on something no key's words touch, and logs
+one line per suggestion:
+
+    stance-score: unplaced {"politician_id": …, "url": …, "suggested_key": …, "family": …, "parent": …, …}
+
+It is **log-only**: it never feeds the scorer, a candidate, the Evidence Locker, a stance
+store or promotion, and it cannot change a score (`scripts/test-unplaced-topic.mjs`
+proves the scorer's output is identical with it on). The suggestions blob folds the
+lines into one entry per suggested key (pages, people, 3 example URLs) and
+`/admin` → Generator suggestions → **New keys** ranks them. When a key is justified,
+and how to add one, is in [`ISSUE_KEYS.md`](../ISSUE_KEYS.md).
+
 ## Safety rules (unchanged)
 
 - Unknown issue keys are refused. Targeting and the frontier only carry scored keys.

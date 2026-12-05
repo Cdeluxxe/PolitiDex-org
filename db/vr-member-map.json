@@ -1,6 +1,6 @@
 {
   "_comment": "bioguide -> roster slug for the Voting Record ingest. Regenerate with scripts/vr-gen-member-map.mjs. The ingest reads `map`; `members` is for human review only. Roster scope is db/vr-roster-admitted.json.",
-  "count": 540,
+  "count": 546,
   "serving119": 531,
   "annotated": true,
   "unadmittedPortraits": 0,
@@ -69,6 +69,7 @@
     "C000880": "crapo",
     "C001035": "collins",
     "C001039": "kat_cammack",
+    "C001041": "hillary_clinton",
     "C001047": "capito",
     "C001051": "john_carter",
     "C001053": "tom_cole",
@@ -173,6 +174,7 @@
     "F000483": "laura_friedman",
     "F000484": "rfine",
     "F000485": "clay_fuller",
+    "G000321": "al_gore",
     "G000359": "graham",
     "G000386": "grassley",
     "G000546": "sam_graves",
@@ -221,6 +223,7 @@
     "H001067": "hudson",
     "H001068": "jared_huffman",
     "H001072": "french_hill",
+    "H001075": "kamala_harris",
     "H001076": "maggie_hassan",
     "H001077": "clay_higgins",
     "H001079": "hyde_smith",
@@ -383,6 +386,7 @@
     "N000193": "zach_nunn",
     "O000019": "jay_obernolte",
     "O000086": "owens",
+    "O000170": "beto_orourke",
     "O000172": "aoc",
     "O000173": "omar",
     "O000174": "jon_ossoff",
@@ -393,6 +397,7 @@
     "P000048": "pfluger",
     "P000145": "padilla",
     "P000197": "nancy_pelosi",
+    "P000587": "mike_pence",
     "P000595": "peters",
     "P000597": "chellie_pingree",
     "P000603": "rand_paul",
@@ -423,6 +428,7 @@
     "R000610": "guy_reschenthaler",
     "R000612": "john_rose",
     "R000614": "chip_roy",
+    "R000615": "mitt_romney",
     "R000617": "delia_ramirez",
     "R000618": "ricketts",
     "R000619": "michael_rulli",
@@ -627,6 +633,15 @@
       "state": "CA",
       "party": "Democrat",
       "serving119": true
+    },
+    {
+      "bioguide": "G000321",
+      "slug": "al_gore",
+      "name": "Albert Gore",
+      "chamber": "senate",
+      "state": "TN",
+      "party": "Democrat",
+      "serving119": false
     },
     {
       "bioguide": "G000553",
@@ -924,6 +939,15 @@
       "state": "TX",
       "party": "Republican",
       "serving119": true
+    },
+    {
+      "bioguide": "O000170",
+      "slug": "beto_orourke",
+      "name": "Beto O’Rourke",
+      "chamber": "house",
+      "state": "TX",
+      "party": "Democrat",
+      "serving119": false
     },
     {
       "bioguide": "M001143",
@@ -2348,6 +2372,15 @@
       "serving119": true
     },
     {
+      "bioguide": "C001041",
+      "slug": "hillary_clinton",
+      "name": "Hillary Clinton",
+      "chamber": "senate",
+      "state": "NY",
+      "party": "Democrat",
+      "serving119": false
+    },
+    {
       "bioguide": "S001221",
       "slug": "hillary_scholten",
       "name": "Hillary J. Scholten",
@@ -2985,6 +3018,15 @@
       "state": "VA",
       "party": "Democrat",
       "serving119": true
+    },
+    {
+      "bioguide": "H001075",
+      "slug": "kamala_harris",
+      "name": "Kamala D. Harris",
+      "chamber": "senate",
+      "state": "CA",
+      "party": "Democrat",
+      "serving119": false
     },
     {
       "bioguide": "C001039",
@@ -3779,6 +3821,15 @@
       "serving119": true
     },
     {
+      "bioguide": "P000587",
+      "slug": "mike_pence",
+      "name": "Mike Pence",
+      "chamber": "house",
+      "state": "IN",
+      "party": "Republican",
+      "serving119": false
+    },
+    {
       "bioguide": "Q000023",
       "slug": "mike_quigley",
       "name": "Mike Quigley",
@@ -3829,6 +3880,15 @@
       "name": "Michael Waltz",
       "chamber": "house",
       "state": "FL",
+      "party": "Republican",
+      "serving119": false
+    },
+    {
+      "bioguide": "R000615",
+      "slug": "mitt_romney",
+      "name": "Mitt Romney",
+      "chamber": "senate",
+      "state": "UT",
       "party": "Republican",
       "serving119": false
     },

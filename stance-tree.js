@@ -45,6 +45,10 @@
         MIN_TESTED_WEIGHT, the record engine's member and judged floors) are not
         read here and not lowered anywhere: a one-item issue shows a Record LINE,
         never a number.
+     (COLT APPROVED ONE EXCEPTION to wall 1 and wall 2 — scores plan, phase 1: an
+        OPEN branch may print a topic score, a line inside its panel, built by
+        PDXWordAction.familyScores from issues Direction Match already tested. The
+        closed face still carries no percentage, and nothing here computes one.)
      2. BROAD NODES ARE NAVIGATION, AND THEY MAY DESCRIBE WHAT IS UNDER THEM.
         A branch face carries an icon, a name, a COUNT of the issues filed under
         it, and a STATE SUMMARY of the leaves currently visible beneath it — "2
@@ -1289,7 +1293,23 @@
         esc(b.label) + '</span>';
     }).join('') + '</span>';
   }
-  function branchHtml(g, uid, open) {
+  // ── THE FAMILY SCORE, INSIDE AN OPEN BRANCH ONLY ──────────────────────────
+  // COLT APPROVED THIS (scores plan, phases 1 and 2). It is the one place a branch
+  // may carry a percentage, and it is deliberately NOT on the closed face: the face
+  // stays counts-only (wall 2). The figure is PDXWordAction.familyScores — the same
+  // formula and the same two floors as the headline, applied to the issues Direction
+  // Match already tested inside this family. It is read, never computed here, it is
+  // display only, and it feeds no verdict, publish or promotion rule. Printed only
+  // in the unfiltered, unsearched topic view, where the issues it counts are the
+  // issues the panel lists; with no figure earned the line is simply not there.
+  function famLineHtml(fam) {
+    if (!fam || fam.pct === null || typeof fam.pct !== 'number') return '';
+    return '<p class="pdxtree-fam" data-pdxtree-fam="' + escAttr(fam.key) + '">' +
+      '<span class="pdxtree-fam-v">' + esc(fam.pct + '%') + '</span> ' +
+      '<span class="pdxtree-fam-l">topic score \u00b7 ' + esc(fam.tested) + ' tested issue' +
+      (fam.tested === 1 ? '' : 's') + '</span></p>';
+  }
+  function branchHtml(g, uid, open, fam) {
     var panel = uid + '-p-' + escAttr(g.key);
     var body = g.mids
       ? g.mids.map(function (m) {
@@ -1318,6 +1338,7 @@
           bsumHtml(g) +
         '</button>' +
         '<div class="pdxtree-panel" id="' + escAttr(panel) + '"' + (open ? '' : ' hidden') + '>' +
+          famLineHtml(fam) +
           body +
         '</div>' +
       '</div>';
@@ -1513,8 +1534,18 @@
       var openKeys = (opts.open || []).concat(searching ? gs.map(branchKey) : []).filter(function (k) {
         return gs.some(function (g) { return g.key === k; });
       });
+      // Family scores only in the plain topic view (no chip, no search).
+      var famBy = {};
+      if (active === FILTER_ALL && !searching) {
+        try {
+          var WA = window.PDXWordAction;
+          if (WA && typeof WA.familyScores === 'function') {
+            (WA.familyScores(pid) || []).forEach(function (f) { famBy[f.key] = f; });
+          }
+        } catch (eF) { famBy = {}; }
+      }
       body = gs.map(function (g) {
-        return branchHtml(g, uid, openKeys.indexOf(g.key) !== -1);
+        return branchHtml(g, uid, openKeys.indexOf(g.key) !== -1, famBy[g.key]);
       }).join('');
     }
     var anyOnly = false, anyBase = false;

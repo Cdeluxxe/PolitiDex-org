@@ -1,0 +1,2592 @@
+{
+ "_comment": "FIXED focus list for the raw-ingest focus lane (netlify/lib/raw-ingest-core.mjs planRun). Picked ONCE by scripts/pick-priority-people.mjs from public Wikipedia pageviews (human readers, trailing 90 days, no key); NOT refreshed weekly. Hand-curate by editing: the lane reads groups.A.people then groups.B.people, in file order. Group A = profile + federal voting record; Group B = high-profile, no record, goal: find all their stances. Nothing here changes scoring, the Evidence Locker, or publish / promotion rules.",
+ "version": 1,
+ "picked": "2026-12-04",
+ "window": {
+  "days": 90,
+  "start": "20260904",
+  "end": "20261202"
+ },
+ "source": "English Wikipedia pageviews, agent=user, all-access (https://pageviews.wmcloud.org)",
+ "counts": {
+  "A": 221,
+  "B": 100,
+  "senators": 100,
+  "houseLeadership": 26,
+  "houseFill": 74,
+  "skipped": 18,
+  "groupBBelowCutoff": 225,
+  "houseRankingMembers": 21
+ },
+ "groups": {
+  "A": {
+   "label": "Profile + federal voting record",
+   "people": [
+    {
+     "pid": "alan_armstrong",
+     "name": "Alan Armstrong",
+     "office": "U.S. Senator",
+     "state": "Oklahoma",
+     "why": "senate"
+    },
+    {
+     "pid": "alsobrooks",
+     "name": "Angela Alsobrooks",
+     "office": "U.S. Senator",
+     "state": "Maryland",
+     "why": "senate"
+    },
+    {
+     "pid": "andy_kim",
+     "name": "Andy Kim",
+     "office": "U.S. Senator",
+     "state": "New Jersey",
+     "why": "senate"
+    },
+    {
+     "pid": "angus_king",
+     "name": "Angus King",
+     "office": "U.S. Senator (Independent)",
+     "state": "Maine",
+     "why": "senate"
+    },
+    {
+     "pid": "ashley_moody",
+     "name": "Ashley Moody",
+     "office": "U.S. Senator",
+     "state": "Florida",
+     "why": "senate"
+    },
+    {
+     "pid": "banks",
+     "name": "Jim Banks",
+     "office": "U.S. Senator",
+     "state": "Indiana",
+     "why": "senate"
+    },
+    {
+     "pid": "barrasso",
+     "name": "John Barrasso",
+     "office": "U.S. Senate Majority Whip",
+     "state": "Wyoming",
+     "why": "senate"
+    },
+    {
+     "pid": "bennet",
+     "name": "Michael Bennet",
+     "office": "U.S. Senator",
+     "state": "Colorado",
+     "why": "senate"
+    },
+    {
+     "pid": "blackburn",
+     "name": "Marsha Blackburn",
+     "office": "U.S. Senator",
+     "state": "Tennessee",
+     "why": "senate"
+    },
+    {
+     "pid": "blumenthal",
+     "name": "Richard Blumenthal",
+     "office": "U.S. Senator",
+     "state": "Connecticut",
+     "why": "senate"
+    },
+    {
+     "pid": "blunt_rochester",
+     "name": "Lisa Blunt Rochester",
+     "office": "U.S. Senator",
+     "state": "Delaware",
+     "why": "senate"
+    },
+    {
+     "pid": "booker",
+     "name": "Cory Booker",
+     "office": "U.S. Senator",
+     "state": "New Jersey",
+     "why": "senate"
+    },
+    {
+     "pid": "boozman",
+     "name": "John Boozman",
+     "office": "Senate Agriculture Chair",
+     "state": "Arkansas",
+     "why": "senate"
+    },
+    {
+     "pid": "britt",
+     "name": "Katie Britt",
+     "office": "U.S. Senator",
+     "state": "Alabama",
+     "why": "senate"
+    },
+    {
+     "pid": "cantwell",
+     "name": "Maria Cantwell",
+     "office": "Senate Commerce Committee Ranking Member",
+     "state": "Washington",
+     "why": "senate"
+    },
+    {
+     "pid": "capito",
+     "name": "Shelley Moore Capito",
+     "office": "Senate Environment & Public Works Chair",
+     "state": "West Virginia",
+     "why": "senate"
+    },
+    {
+     "pid": "cassidy",
+     "name": "Bill Cassidy",
+     "office": "Senate HELP Committee Chair",
+     "state": "Louisiana",
+     "why": "senate"
+    },
+    {
+     "pid": "chris_murphy",
+     "name": "Chris Murphy",
+     "office": "U.S. Senator",
+     "state": "Connecticut",
+     "why": "senate"
+    },
+    {
+     "pid": "collins",
+     "name": "Susan Collins",
+     "office": "Senate Appropriations Committee Chair",
+     "state": "Maine",
+     "why": "senate"
+    },
+    {
+     "pid": "coons",
+     "name": "Chris Coons",
+     "office": "U.S. Senator",
+     "state": "Delaware",
+     "why": "senate"
+    },
+    {
+     "pid": "cortez_masto",
+     "name": "Catherine Cortez Masto",
+     "office": "U.S. Senator",
+     "state": "Nevada",
+     "why": "senate"
+    },
+    {
+     "pid": "cotton",
+     "name": "Tom Cotton",
+     "office": "Senate Intelligence Committee Chair",
+     "state": "Arkansas",
+     "why": "senate"
+    },
+    {
+     "pid": "crapo",
+     "name": "Mike Crapo",
+     "office": "Senate Finance Committee Chair",
+     "state": "Idaho",
+     "why": "senate"
+    },
+    {
+     "pid": "cruz",
+     "name": "Ted Cruz",
+     "office": "U.S. Senator",
+     "state": "Texas",
+     "why": "senate"
+    },
+    {
+     "pid": "curtis",
+     "name": "John Curtis",
+     "office": "U.S. Senator",
+     "state": "Utah",
+     "why": "senate"
+    },
+    {
+     "pid": "daines",
+     "name": "Steve Daines",
+     "office": "U.S. Senator",
+     "state": "Montana",
+     "why": "senate"
+    },
+    {
+     "pid": "dan_sullivan",
+     "name": "Dan Sullivan",
+     "office": "U.S. Senator",
+     "state": "Alaska",
+     "why": "senate"
+    },
+    {
+     "pid": "darline_graham",
+     "name": "Darline Graham",
+     "office": "U.S. Senate Candidate",
+     "state": "South Carolina",
+     "why": "senate"
+    },
+    {
+     "pid": "deb_fischer",
+     "name": "Deb Fischer",
+     "office": "U.S. Senator",
+     "state": "Nebraska",
+     "why": "senate"
+    },
+    {
+     "pid": "duckworth",
+     "name": "Tammy Duckworth",
+     "office": "U.S. Senator",
+     "state": "Illinois",
+     "why": "senate"
+    },
+    {
+     "pid": "durbin",
+     "name": "Dick Durbin",
+     "office": "U.S. Senate Minority Whip",
+     "state": "Illinois",
+     "why": "senate"
+    },
+    {
+     "pid": "ernst",
+     "name": "Joni Ernst",
+     "office": "U.S. Senator",
+     "state": "Iowa",
+     "why": "senate"
+    },
+    {
+     "pid": "fetterman",
+     "name": "John Fetterman",
+     "office": "U.S. Senator",
+     "state": "Pennsylvania",
+     "why": "senate"
+    },
+    {
+     "pid": "gallego",
+     "name": "Ruben Gallego",
+     "office": "U.S. Senator",
+     "state": "Arizona",
+     "why": "senate"
+    },
+    {
+     "pid": "gillibrand",
+     "name": "Kirsten Gillibrand",
+     "office": "U.S. Senator",
+     "state": "New York",
+     "why": "senate"
+    },
+    {
+     "pid": "grassley",
+     "name": "Chuck Grassley",
+     "office": "Senate Judiciary Chair & President pro tempore",
+     "state": "Iowa",
+     "why": "senate"
+    },
+    {
+     "pid": "hagerty",
+     "name": "Bill Hagerty",
+     "office": "U.S. Senator",
+     "state": "Tennessee",
+     "why": "senate"
+    },
+    {
+     "pid": "hawley",
+     "name": "Josh Hawley",
+     "office": "U.S. Senator",
+     "state": "Missouri",
+     "why": "senate"
+    },
+    {
+     "pid": "heinrich",
+     "name": "Martin Heinrich",
+     "office": "Senate Energy & Natural Resources Ranking Member",
+     "state": "New Mexico",
+     "why": "senate"
+    },
+    {
+     "pid": "hickenlooper",
+     "name": "John Hickenlooper",
+     "office": "U.S. Senator",
+     "state": "Colorado",
+     "why": "senate"
+    },
+    {
+     "pid": "hirono",
+     "name": "Mazie Hirono",
+     "office": "U.S. Senator",
+     "state": "Hawaii",
+     "why": "senate"
+    },
+    {
+     "pid": "hoeven",
+     "name": "John Hoeven",
+     "office": "U.S. Senator",
+     "state": "North Dakota",
+     "why": "senate"
+    },
+    {
+     "pid": "hyde_smith",
+     "name": "Cindy Hyde-Smith",
+     "office": "U.S. Senator",
+     "state": "Mississippi",
+     "why": "senate"
+    },
+    {
+     "pid": "jerry_moran",
+     "name": "Jerry Moran",
+     "office": "Senate Veterans' Affairs Chair",
+     "state": "Kansas",
+     "why": "senate"
+    },
+    {
+     "pid": "jim_justice",
+     "name": "Jim Justice",
+     "office": "U.S. Senator",
+     "state": "West Virginia",
+     "why": "senate"
+    },
+    {
+     "pid": "john_cornyn",
+     "name": "John Cornyn",
+     "office": "U.S. Senator",
+     "state": "Texas",
+     "why": "senate"
+    },
+    {
+     "pid": "jon_husted",
+     "name": "Jon Husted",
+     "office": "U.S. Senator",
+     "state": "Ohio",
+     "why": "senate"
+    },
+    {
+     "pid": "jon_ossoff",
+     "name": "Jon Ossoff",
+     "office": "U.S. Senator",
+     "state": "Georgia",
+     "why": "senate"
+    },
+    {
+     "pid": "kaine",
+     "name": "Tim Kaine",
+     "office": "U.S. Senator",
+     "state": "Virginia",
+     "why": "senate"
+    },
+    {
+     "pid": "kennedy_john",
+     "name": "John Kennedy",
+     "office": "U.S. Senator",
+     "state": "Louisiana",
+     "why": "senate"
+    },
+    {
+     "pid": "kevin_cramer",
+     "name": "Kevin Cramer",
+     "office": "U.S. Senator",
+     "state": "North Dakota",
+     "why": "senate"
+    },
+    {
+     "pid": "klobuchar",
+     "name": "Amy Klobuchar",
+     "office": "U.S. Senator",
+     "state": "Minnesota",
+     "why": "senate"
+    },
+    {
+     "pid": "lankford",
+     "name": "James Lankford",
+     "office": "U.S. Senator",
+     "state": "Oklahoma",
+     "why": "senate"
+    },
+    {
+     "pid": "lee",
+     "name": "Mike Lee",
+     "office": "U.S. Senator",
+     "state": "Utah",
+     "why": "senate"
+    },
+    {
+     "pid": "lujan",
+     "name": "Ben Ray Luján",
+     "office": "Assistant Senate Democratic Leader",
+     "state": "New Mexico",
+     "why": "senate"
+    },
+    {
+     "pid": "lummis",
+     "name": "Cynthia Lummis",
+     "office": "U.S. Senator",
+     "state": "Wyoming",
+     "why": "senate"
+    },
+    {
+     "pid": "maggie_hassan",
+     "name": "Maggie Hassan",
+     "office": "U.S. Senator",
+     "state": "New Hampshire",
+     "why": "senate"
+    },
+    {
+     "pid": "mark_kelly",
+     "name": "Mark Kelly",
+     "office": "U.S. Senator",
+     "state": "Arizona",
+     "why": "senate"
+    },
+    {
+     "pid": "markey",
+     "name": "Ed Markey",
+     "office": "U.S. Senator",
+     "state": "Massachusetts",
+     "why": "senate"
+    },
+    {
+     "pid": "mcconnell",
+     "name": "Mitch McConnell",
+     "office": "U.S. Senator",
+     "state": "Kentucky",
+     "why": "senate"
+    },
+    {
+     "pid": "mccormick",
+     "name": "Dave McCormick",
+     "office": "U.S. Senator",
+     "state": "Pennsylvania",
+     "why": "senate"
+    },
+    {
+     "pid": "merkley",
+     "name": "Jeff Merkley",
+     "office": "U.S. Senator",
+     "state": "Oregon",
+     "why": "senate"
+    },
+    {
+     "pid": "mike_rounds",
+     "name": "Mike Rounds",
+     "office": "U.S. Senator",
+     "state": "South Dakota",
+     "why": "senate"
+    },
+    {
+     "pid": "moreno",
+     "name": "Bernie Moreno",
+     "office": "U.S. Senator",
+     "state": "Ohio",
+     "why": "senate"
+    },
+    {
+     "pid": "murkowski",
+     "name": "Lisa Murkowski",
+     "office": "U.S. Senator",
+     "state": "Alaska",
+     "why": "senate"
+    },
+    {
+     "pid": "murray",
+     "name": "Patty Murray",
+     "office": "Senate Appropriations Vice Chair",
+     "state": "Washington",
+     "why": "senate"
+    },
+    {
+     "pid": "padilla",
+     "name": "Alex Padilla",
+     "office": "U.S. Senator",
+     "state": "California",
+     "why": "senate"
+    },
+    {
+     "pid": "peters",
+     "name": "Gary Peters",
+     "office": "Senate Homeland Security Ranking Member",
+     "state": "Michigan",
+     "why": "senate"
+    },
+    {
+     "pid": "rand_paul",
+     "name": "Rand Paul",
+     "office": "Senate Homeland Security Chair",
+     "state": "Kentucky",
+     "why": "senate"
+    },
+    {
+     "pid": "reed",
+     "name": "Jack Reed",
+     "office": "Senate Armed Services Ranking Member",
+     "state": "Rhode Island",
+     "why": "senate"
+    },
+    {
+     "pid": "rick_scott",
+     "name": "Rick Scott",
+     "office": "U.S. Senator",
+     "state": "Florida",
+     "why": "senate"
+    },
+    {
+     "pid": "ricketts",
+     "name": "Pete Ricketts",
+     "office": "U.S. Senator",
+     "state": "Nebraska",
+     "why": "senate"
+    },
+    {
+     "pid": "risch",
+     "name": "Jim Risch",
+     "office": "Senate Foreign Relations Committee Chair",
+     "state": "Idaho",
+     "why": "senate"
+    },
+    {
+     "pid": "roger_marshall",
+     "name": "Roger Marshall",
+     "office": "U.S. Senator",
+     "state": "Kansas",
+     "why": "senate"
+    },
+    {
+     "pid": "ron_johnson",
+     "name": "Ron Johnson",
+     "office": "U.S. Senator",
+     "state": "Wisconsin",
+     "why": "senate"
+    },
+    {
+     "pid": "rosen",
+     "name": "Jacky Rosen",
+     "office": "U.S. Senator",
+     "state": "Nevada",
+     "why": "senate"
+    },
+    {
+     "pid": "sanders",
+     "name": "Bernie Sanders",
+     "office": "U.S. Senator",
+     "state": "Vermont",
+     "why": "senate"
+    },
+    {
+     "pid": "schatz",
+     "name": "Brian Schatz",
+     "office": "U.S. Senator",
+     "state": "Hawaii",
+     "why": "senate"
+    },
+    {
+     "pid": "schiff",
+     "name": "Adam Schiff",
+     "office": "U.S. Senator",
+     "state": "California",
+     "why": "senate"
+    },
+    {
+     "pid": "schmitt",
+     "name": "Eric Schmitt",
+     "office": "U.S. Senator",
+     "state": "Missouri",
+     "why": "senate"
+    },
+    {
+     "pid": "schumer",
+     "name": "Chuck Schumer",
+     "office": "U.S. Senate Minority Leader",
+     "state": "New York",
+     "why": "senate"
+    },
+    {
+     "pid": "shaheen",
+     "name": "Jeanne Shaheen",
+     "office": "Senate Foreign Relations Ranking Member",
+     "state": "New Hampshire",
+     "why": "senate"
+    },
+    {
+     "pid": "sheehy",
+     "name": "Tim Sheehy",
+     "office": "U.S. Senator",
+     "state": "Montana",
+     "why": "senate"
+    },
+    {
+     "pid": "slotkin",
+     "name": "Elissa Slotkin",
+     "office": "U.S. Senator",
+     "state": "Michigan",
+     "why": "senate"
+    },
+    {
+     "pid": "tammy_baldwin",
+     "name": "Tammy Baldwin",
+     "office": "U.S. Senator",
+     "state": "Wisconsin",
+     "why": "senate"
+    },
+    {
+     "pid": "ted_budd",
+     "name": "Ted Budd",
+     "office": "U.S. Senator",
+     "state": "North Carolina",
+     "why": "senate"
+    },
+    {
+     "pid": "thune",
+     "name": "John Thune",
+     "office": "U.S. Senate Majority Leader",
+     "state": "South Dakota",
+     "why": "senate"
+    },
+    {
+     "pid": "tillis",
+     "name": "Thom Tillis",
+     "office": "U.S. Senator",
+     "state": "North Carolina",
+     "why": "senate"
+    },
+    {
+     "pid": "tim_scott",
+     "name": "Tim Scott",
+     "office": "Senate Banking Committee Chair",
+     "state": "South Carolina",
+     "why": "senate"
+    },
+    {
+     "pid": "tina_smith",
+     "name": "Tina Smith",
+     "office": "U.S. Senator",
+     "state": "Minnesota",
+     "why": "senate"
+    },
+    {
+     "pid": "todd_young",
+     "name": "Todd Young",
+     "office": "U.S. Senator",
+     "state": "Indiana",
+     "why": "senate"
+    },
+    {
+     "pid": "tommy_tuberville",
+     "name": "Tommy Tuberville",
+     "office": "U.S. Senator",
+     "state": "Alabama",
+     "why": "senate"
+    },
+    {
+     "pid": "van_hollen",
+     "name": "Chris Van Hollen",
+     "office": "U.S. Senator",
+     "state": "Maryland",
+     "why": "senate"
+    },
+    {
+     "pid": "warner",
+     "name": "Mark Warner",
+     "office": "Senate Intelligence Committee Vice Chair",
+     "state": "Virginia",
+     "why": "senate"
+    },
+    {
+     "pid": "warnock",
+     "name": "Raphael Warnock",
+     "office": "U.S. Senator",
+     "state": "Georgia",
+     "why": "senate"
+    },
+    {
+     "pid": "warren",
+     "name": "Elizabeth Warren",
+     "office": "U.S. Senator",
+     "state": "Massachusetts",
+     "why": "senate"
+    },
+    {
+     "pid": "welch",
+     "name": "Peter Welch",
+     "office": "U.S. Senator",
+     "state": "Vermont",
+     "why": "senate"
+    },
+    {
+     "pid": "whitehouse",
+     "name": "Sheldon Whitehouse",
+     "office": "Senate Environment & Public Works Ranking Member",
+     "state": "Rhode Island",
+     "why": "senate"
+    },
+    {
+     "pid": "wicker",
+     "name": "Roger Wicker",
+     "office": "Senate Armed Services Committee Chair",
+     "state": "Mississippi",
+     "why": "senate"
+    },
+    {
+     "pid": "wyden",
+     "name": "Ron Wyden",
+     "office": "Senate Finance Committee Ranking Member",
+     "state": "Oregon",
+     "why": "senate"
+    },
+    {
+     "pid": "aguilar",
+     "name": "Pete Aguilar",
+     "office": "House Democratic Caucus Chair",
+     "state": "California",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "arrington",
+     "name": "Jodey Arrington",
+     "office": "House Budget Committee Chair",
+     "state": "Texas",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "brian_babin",
+     "name": "Brian Babin",
+     "office": "House Science, Space & Technology Chair",
+     "state": "Texas",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "brian_mast",
+     "name": "Brian Mast",
+     "office": "House Foreign Affairs Committee Chair",
+     "state": "Florida",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "bryan_steil",
+     "name": "Bryan Steil",
+     "office": "House Administration Chair",
+     "state": "Wisconsin",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "comer",
+     "name": "James Comer",
+     "office": "House Oversight Committee Chair",
+     "state": "Kentucky",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "emmer",
+     "name": "Tom Emmer",
+     "office": "House Majority Whip",
+     "state": "Minnesota",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "foxx",
+     "name": "Virginia Foxx",
+     "office": "House Rules Committee Chair",
+     "state": "North Carolina",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "french_hill",
+     "name": "French Hill",
+     "office": "House Financial Services Committee Chair",
+     "state": "Arkansas",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "garbarino",
+     "name": "Andrew Garbarino",
+     "office": "House Homeland Security Chair",
+     "state": "New York",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "glenn_thompson",
+     "name": "Glenn Thompson",
+     "office": "House Agriculture Committee Chair",
+     "state": "Pennsylvania",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "guthrie",
+     "name": "Brett Guthrie",
+     "office": "House Energy & Commerce Committee Chair",
+     "state": "Kentucky",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "jason_smith",
+     "name": "Jason Smith",
+     "office": "House Ways & Means Chair",
+     "state": "Missouri",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "jeffries",
+     "name": "Hakeem Jeffries",
+     "office": "U.S. House Minority Leader",
+     "state": "New York",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "jim_jordan",
+     "name": "Jim Jordan",
+     "office": "House Judiciary Committee Chair",
+     "state": "Ohio",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "kclark",
+     "name": "Katherine Clark",
+     "office": "House Minority Whip",
+     "state": "Massachusetts",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "mcclain",
+     "name": "Lisa McClain",
+     "office": "House Republican Conference Chair",
+     "state": "Michigan",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "mike_bost",
+     "name": "Mike Bost",
+     "office": "House Veterans' Affairs Chair",
+     "state": "Illinois",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "mike_johnson",
+     "name": "Mike Johnson",
+     "office": "Speaker of the U.S. House",
+     "state": "Louisiana",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "neguse",
+     "name": "Joe Neguse",
+     "office": "Assistant House Democratic Leader",
+     "state": "Colorado",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "roger_williams",
+     "name": "Roger Williams",
+     "office": "House Small Business Chair",
+     "state": "Texas",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "sam_graves",
+     "name": "Sam Graves",
+     "office": "House Transportation & Infrastructure Chair",
+     "state": "Missouri",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "scalise",
+     "name": "Steve Scalise",
+     "office": "House Majority Leader",
+     "state": "Louisiana",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "ted_lieu",
+     "name": "Ted Lieu",
+     "office": "House Democratic Caucus Vice Chair",
+     "state": "California",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "tom_cole",
+     "name": "Tom Cole",
+     "office": "House Appropriations Committee Chair",
+     "state": "Oklahoma",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "walberg",
+     "name": "Tim Walberg",
+     "office": "House Education & Workforce Chair",
+     "state": "Michigan",
+     "why": "house_leadership"
+    },
+    {
+     "pid": "angie_craig",
+     "name": "Angie Craig",
+     "office": "House Agriculture Committee Ranking Member",
+     "state": "Minnesota",
+     "why": "house_ranking_member",
+     "committee": "Agriculture",
+     "source": "https://clerk.house.gov/committees/AG00"
+    },
+    {
+     "pid": "delauro",
+     "name": "Rosa DeLauro",
+     "office": "House Appropriations Committee Ranking Member",
+     "state": "Connecticut",
+     "why": "house_ranking_member",
+     "committee": "Appropriations",
+     "source": "https://clerk.house.gov/committees/AP00"
+    },
+    {
+     "pid": "adam_smith",
+     "name": "Adam Smith",
+     "office": "House Armed Services Committee Ranking Member",
+     "state": "Washington",
+     "why": "house_ranking_member",
+     "committee": "Armed Services",
+     "source": "https://clerk.house.gov/committees/AS00"
+    },
+    {
+     "pid": "maxine_waters",
+     "name": "Maxine Waters",
+     "office": "House Financial Services Committee Ranking Member",
+     "state": "California",
+     "why": "house_ranking_member",
+     "committee": "Financial Services",
+     "source": "https://clerk.house.gov/committees/BA00"
+    },
+    {
+     "pid": "brendan_boyle",
+     "name": "Brendan Boyle",
+     "office": "House Budget Committee Ranking Member",
+     "state": "Pennsylvania",
+     "why": "house_ranking_member",
+     "committee": "Budget",
+     "source": "https://clerk.house.gov/committees/BU00"
+    },
+    {
+     "pid": "bobby_scott",
+     "name": "Bobby Scott",
+     "office": "House Education and Workforce Committee Ranking Member",
+     "state": "Virginia",
+     "why": "house_ranking_member",
+     "committee": "Education and Workforce",
+     "source": "https://clerk.house.gov/committees/ED00"
+    },
+    {
+     "pid": "meeks",
+     "name": "Gregory Meeks",
+     "office": "House Foreign Affairs Committee Ranking Member",
+     "state": "New York",
+     "why": "house_ranking_member",
+     "committee": "Foreign Affairs",
+     "source": "https://clerk.house.gov/committees/FA00"
+    },
+    {
+     "pid": "robert_garcia",
+     "name": "Robert Garcia",
+     "office": "House Oversight and Government Reform Committee Ranking Member",
+     "state": "California",
+     "why": "house_ranking_member",
+     "committee": "Oversight and Government Reform",
+     "source": "https://clerk.house.gov/committees/GO00"
+    },
+    {
+     "pid": "joseph_morelle",
+     "name": "Joseph D. Morelle",
+     "office": "House House Administration Committee Ranking Member",
+     "state": "New York",
+     "why": "house_ranking_member",
+     "committee": "House Administration",
+     "source": "https://clerk.house.gov/committees/HA00"
+    },
+    {
+     "pid": "bennie_thompson",
+     "name": "Bennie Thompson",
+     "office": "House Homeland Security Committee Ranking Member",
+     "state": "Mississippi",
+     "why": "house_ranking_member",
+     "committee": "Homeland Security",
+     "source": "https://clerk.house.gov/committees/HM00"
+    },
+    {
+     "pid": "pallone",
+     "name": "Frank Pallone",
+     "office": "House Energy and Commerce Committee Ranking Member",
+     "state": "New Jersey",
+     "why": "house_ranking_member",
+     "committee": "Energy and Commerce",
+     "source": "https://clerk.house.gov/committees/IF00"
+    },
+    {
+     "pid": "jared_huffman",
+     "name": "Jared Huffman",
+     "office": "House Natural Resources Committee Ranking Member",
+     "state": "California",
+     "why": "house_ranking_member",
+     "committee": "Natural Resources",
+     "source": "https://clerk.house.gov/committees/II00"
+    },
+    {
+     "pid": "raskin",
+     "name": "Jamie Raskin",
+     "office": "House Judiciary Committee Ranking Member",
+     "state": "Maryland",
+     "why": "house_ranking_member",
+     "committee": "Judiciary",
+     "source": "https://clerk.house.gov/committees/JU00"
+    },
+    {
+     "pid": "rick_larsen",
+     "name": "Rick Larsen",
+     "office": "House Transportation and Infrastructure Committee Ranking Member",
+     "state": "Washington",
+     "why": "house_ranking_member",
+     "committee": "Transportation and Infrastructure",
+     "source": "https://clerk.house.gov/committees/PW00"
+    },
+    {
+     "pid": "jim_mcgovern",
+     "name": "Jim McGovern",
+     "office": "House Rules Committee Ranking Member",
+     "state": "Massachusetts",
+     "why": "house_ranking_member",
+     "committee": "Rules",
+     "source": "https://clerk.house.gov/committees/RU00"
+    },
+    {
+     "pid": "nydia_velazquez",
+     "name": "Nydia M. Velázquez",
+     "office": "House Small Business Committee Ranking Member",
+     "state": "New York",
+     "why": "house_ranking_member",
+     "committee": "Small Business",
+     "source": "https://clerk.house.gov/committees/SM00"
+    },
+    {
+     "pid": "zoe_lofgren",
+     "name": "Zoe Lofgren",
+     "office": "House Science, Space, and Technology Committee Ranking Member",
+     "state": "California",
+     "why": "house_ranking_member",
+     "committee": "Science, Space, and Technology",
+     "source": "https://clerk.house.gov/committees/SY00"
+    },
+    {
+     "pid": "takano",
+     "name": "Mark Takano",
+     "office": "House Veterans' Affairs Committee Ranking Member",
+     "state": "California",
+     "why": "house_ranking_member",
+     "committee": "Veterans' Affairs",
+     "source": "https://clerk.house.gov/committees/VR00"
+    },
+    {
+     "pid": "neal",
+     "name": "Richard Neal",
+     "office": "House Ways and Means Committee Ranking Member",
+     "state": "Massachusetts",
+     "why": "house_ranking_member",
+     "committee": "Ways and Means",
+     "source": "https://clerk.house.gov/committees/WM00"
+    },
+    {
+     "pid": "jim_himes",
+     "name": "Jim Himes",
+     "office": "House Intelligence (Permanent Select) Committee Ranking Member",
+     "state": "Connecticut",
+     "why": "house_ranking_member",
+     "committee": "Intelligence (Permanent Select)",
+     "source": "https://clerk.house.gov/committees/IG00"
+    },
+    {
+     "pid": "mark_desaulnier",
+     "name": "Mark DeSaulnier",
+     "office": "House Ethics Committee Ranking Member",
+     "state": "California",
+     "why": "house_ranking_member",
+     "committee": "Ethics",
+     "source": "https://clerk.house.gov/committees/SO00"
+    },
+    {
+     "pid": "chris_pappas",
+     "name": "Chris Pappas",
+     "office": "U.S. Representative",
+     "state": "New Hampshire · NH-01",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 521019
+    },
+    {
+     "pid": "nancy_pelosi",
+     "name": "Nancy Pelosi",
+     "office": "U.S. Representative",
+     "state": "California · CA-11",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 466094
+    },
+    {
+     "pid": "brandon_gill",
+     "name": "Brandon Gill",
+     "office": "U.S. Representative",
+     "state": "Texas · TX-26",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 343886
+    },
+    {
+     "pid": "ashley_hinson",
+     "name": "Ashley Hinson",
+     "office": "U.S. Representative",
+     "state": "Iowa · IA-02",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 274932
+    },
+    {
+     "pid": "julia_letlow",
+     "name": "Julia Letlow",
+     "office": "U.S. Representative",
+     "state": "Louisiana · LA-05",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 143087
+    },
+    {
+     "pid": "andy_barr",
+     "name": "Andy Barr",
+     "office": "U.S. Representative",
+     "state": "Kentucky · KY-06",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 139918
+    },
+    {
+     "pid": "john_james",
+     "name": "John James",
+     "office": "U.S. Representative",
+     "state": "Michigan · MI-10",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 139288
+    },
+    {
+     "pid": "max_miller",
+     "name": "Max L. Miller",
+     "office": "U.S. Representative",
+     "state": "Ohio · OH-07",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 119760
+    },
+    {
+     "pid": "maria_salazar",
+     "name": "Maria Elvira Salazar",
+     "office": "U.S. Representative",
+     "state": "Florida · FL-27",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 119426
+    },
+    {
+     "pid": "nicholas_begich",
+     "name": "Nicholas J. Begich III",
+     "office": "U.S. Representative",
+     "state": "Alaska · AK-AL",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 115323
+    },
+    {
+     "pid": "thomas_tiffany",
+     "name": "Thomas P. Tiffany",
+     "office": "U.S. Representative",
+     "state": "Wisconsin · WI-07",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 112841
+    },
+    {
+     "pid": "yassamin_ansari",
+     "name": "Yassamin Ansari",
+     "office": "U.S. Representative",
+     "state": "Arizona · AZ-03",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 100822
+    },
+    {
+     "pid": "jimmy_gomez",
+     "name": "Jimmy Gomez",
+     "office": "U.S. Representative",
+     "state": "California · CA-34",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 100710
+    },
+    {
+     "pid": "victoria_spartz",
+     "name": "Victoria Spartz",
+     "office": "U.S. Representative",
+     "state": "Indiana · IN-05",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 96773
+    },
+    {
+     "pid": "al_green",
+     "name": "Al Green",
+     "office": "U.S. Representative",
+     "state": "Texas · TX-09",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 93379
+    },
+    {
+     "pid": "kevin_kiley",
+     "name": "Kevin Kiley",
+     "office": "U.S. Representative",
+     "state": "California · CA-03",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 83102
+    },
+    {
+     "pid": "harriet_hageman",
+     "name": "Harriet M. Hageman",
+     "office": "U.S. Representative",
+     "state": "Wyoming · WY-AL",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 79849
+    },
+    {
+     "pid": "andy_biggs",
+     "name": "Andy Biggs",
+     "office": "U.S. Representative",
+     "state": "Arizona · AZ-05",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 76200
+    },
+    {
+     "pid": "scott_desjarlais",
+     "name": "Scott DesJarlais",
+     "office": "U.S. Representative",
+     "state": "Tennessee · TN-04",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 73350
+    },
+    {
+     "pid": "shri_thanedar",
+     "name": "Shri Thanedar",
+     "office": "U.S. Representative",
+     "state": "Michigan · MI-13",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 68986
+    },
+    {
+     "pid": "thomas_kean",
+     "name": "Thomas H. Kean, Jr.",
+     "office": "U.S. Representative",
+     "state": "New Jersey · NJ-07",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 66699
+    },
+    {
+     "pid": "gabe_evans",
+     "name": "Gabe Evans",
+     "office": "U.S. Representative",
+     "state": "Colorado · CO-08",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 65850
+    },
+    {
+     "pid": "derrick_van_orden",
+     "name": "Derrick Van Orden",
+     "office": "U.S. Representative",
+     "state": "Wisconsin · WI-03",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 64363
+    },
+    {
+     "pid": "jason_crow",
+     "name": "Jason Crow",
+     "office": "U.S. Representative",
+     "state": "Colorado · CO-06",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 63733
+    },
+    {
+     "pid": "monica_de_la_cruz",
+     "name": "Monica De La Cruz",
+     "office": "U.S. Representative",
+     "state": "Texas · TX-15",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 63418
+    },
+    {
+     "pid": "jefferson_van_drew",
+     "name": "Jefferson Van Drew",
+     "office": "U.S. Representative",
+     "state": "New Jersey · NJ-02",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 62576
+    },
+    {
+     "pid": "jared_moskowitz",
+     "name": "Jared Moskowitz",
+     "office": "U.S. Representative",
+     "state": "Florida · FL-23",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 62142
+    },
+    {
+     "pid": "barry_moore",
+     "name": "Barry Moore",
+     "office": "U.S. Representative",
+     "state": "Alabama · AL-01",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 60955
+    },
+    {
+     "pid": "marcy_kaptur",
+     "name": "Marcy Kaptur",
+     "office": "U.S. Representative",
+     "state": "Ohio · OH-09",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 60085
+    },
+    {
+     "pid": "kathy_castor",
+     "name": "Kathy Castor",
+     "office": "U.S. Representative",
+     "state": "Florida · FL-14",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 56656
+    },
+    {
+     "pid": "tim_burchett",
+     "name": "Tim Burchett",
+     "office": "U.S. Representative",
+     "state": "Tennessee · TN-02",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 56222
+    },
+    {
+     "pid": "eugene_vindman",
+     "name": "Eugene Simon Vindman",
+     "office": "U.S. Representative",
+     "state": "Virginia · VA-07",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 56012
+    },
+    {
+     "pid": "doris_matsui",
+     "name": "Doris O. Matsui",
+     "office": "U.S. Representative",
+     "state": "California · CA-07",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 51167
+    },
+    {
+     "pid": "shomari_figures",
+     "name": "Shomari Figures",
+     "office": "U.S. Representative",
+     "state": "Alabama · AL-02",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 50960
+    },
+    {
+     "pid": "wesley_hunt",
+     "name": "Wesley Hunt",
+     "office": "U.S. Representative",
+     "state": "Texas · TX-38",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 50026
+    },
+    {
+     "pid": "abraham_hamadeh",
+     "name": "Abraham J. Hamadeh",
+     "office": "U.S. Representative",
+     "state": "Arizona · AZ-08",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 49492
+    },
+    {
+     "pid": "ralph_norman",
+     "name": "Ralph Norman",
+     "office": "U.S. Representative",
+     "state": "South Carolina · SC-05",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 49353
+    },
+    {
+     "pid": "debbie_wasserman_schultz",
+     "name": "Debbie Wasserman Schultz",
+     "office": "U.S. Representative",
+     "state": "Florida · FL-25",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 48506
+    },
+    {
+     "pid": "young_kim",
+     "name": "Young Kim",
+     "office": "U.S. Representative",
+     "state": "California · CA-40",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 48335
+    },
+    {
+     "pid": "suhas_subramanyam",
+     "name": "Suhas Subramanyam",
+     "office": "U.S. Representative",
+     "state": "Virginia · VA-10",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 46548
+    },
+    {
+     "pid": "steve_cohen",
+     "name": "Steve Cohen",
+     "office": "U.S. Representative",
+     "state": "Tennessee · TN-09",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 46106
+    },
+    {
+     "pid": "sharice_davids",
+     "name": "Sharice Davids",
+     "office": "U.S. Representative",
+     "state": "Kansas · KS-03",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 46074
+    },
+    {
+     "pid": "tom_barrett",
+     "name": "Tom Barrett",
+     "office": "U.S. Representative",
+     "state": "Michigan · MI-07",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 44838
+    },
+    {
+     "pid": "robert_wittman",
+     "name": "Robert J. Wittman",
+     "office": "U.S. Representative",
+     "state": "Virginia · VA-01",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 44461
+    },
+    {
+     "pid": "sara_jacobs",
+     "name": "Sara Jacobs",
+     "office": "U.S. Representative",
+     "state": "California · CA-51",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 44061
+    },
+    {
+     "pid": "eli_crane",
+     "name": "Elijah Crane",
+     "office": "U.S. Representative",
+     "state": "Arizona · AZ-02",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 43796
+    },
+    {
+     "pid": "joyce_beatty",
+     "name": "Joyce Beatty",
+     "office": "U.S. Representative",
+     "state": "Ohio · OH-03",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 43031
+    },
+    {
+     "pid": "hal_rogers",
+     "name": "Harold Rogers",
+     "office": "U.S. Representative",
+     "state": "Kentucky · KY-05",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 43010
+    },
+    {
+     "pid": "darrell_issa",
+     "name": "Darrell Issa",
+     "office": "U.S. Representative",
+     "state": "California · CA-48",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 42609
+    },
+    {
+     "pid": "henry_cuellar",
+     "name": "Henry Cuellar",
+     "office": "U.S. Representative",
+     "state": "Texas · TX-28",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 42165
+    },
+    {
+     "pid": "lamonica_mciver",
+     "name": "LaMonica McIver",
+     "office": "U.S. Representative",
+     "state": "New Jersey · NJ-10",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 42000
+    },
+    {
+     "pid": "ann_wagner",
+     "name": "Ann Wagner",
+     "office": "U.S. Representative",
+     "state": "Missouri · MO-02",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 41273
+    },
+    {
+     "pid": "hank_johnson",
+     "name": "Henry C. \"Hank\" Johnson, Jr.",
+     "office": "U.S. Representative",
+     "state": "Georgia · GA-04",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 41059
+    },
+    {
+     "pid": "chris_deluzio",
+     "name": "Christopher R. Deluzio",
+     "office": "U.S. Representative",
+     "state": "Pennsylvania · PA-17",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 40971
+    },
+    {
+     "pid": "ryan_zinke",
+     "name": "Ryan K. Zinke",
+     "office": "U.S. Representative",
+     "state": "Montana · MT-01",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 40285
+    },
+    {
+     "pid": "chris_smith",
+     "name": "Christopher H. Smith",
+     "office": "U.S. Representative",
+     "state": "New Jersey · NJ-04",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 40156
+    },
+    {
+     "pid": "madeleine_dean",
+     "name": "Madeleine Dean",
+     "office": "U.S. Representative",
+     "state": "Pennsylvania · PA-04",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 39417
+    },
+    {
+     "pid": "analilia_mejia",
+     "name": "Analilia Mejia",
+     "office": "U.S. Representative",
+     "state": "New Jersey · NJ-11",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 39390
+    },
+    {
+     "pid": "david_valadao",
+     "name": "David G. Valadao",
+     "office": "U.S. Representative",
+     "state": "California · CA-22",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 39187
+    },
+    {
+     "pid": "nicole_malliotakis",
+     "name": "Nicole Malliotakis",
+     "office": "U.S. Representative",
+     "state": "New York · NY-11",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 39061
+    },
+    {
+     "pid": "christian_menefee",
+     "name": "Christian D. Menefee",
+     "office": "U.S. Representative",
+     "state": "Texas · TX-18",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 38960
+    },
+    {
+     "pid": "michael_turner",
+     "name": "Michael R. Turner",
+     "office": "U.S. Representative",
+     "state": "Ohio · OH-10",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 38684
+    },
+    {
+     "pid": "patrick_ryan",
+     "name": "Patrick Ryan",
+     "office": "U.S. Representative",
+     "state": "New York · NY-18",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 38617
+    },
+    {
+     "pid": "morgan_luttrell",
+     "name": "Morgan Luttrell",
+     "office": "U.S. Representative",
+     "state": "Texas · TX-08",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 38247
+    },
+    {
+     "pid": "mike_thompson",
+     "name": "Mike Thompson",
+     "office": "U.S. Representative",
+     "state": "California · CA-04",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 38226
+    },
+    {
+     "pid": "tim_moore",
+     "name": "Tim Moore",
+     "office": "U.S. Representative",
+     "state": "North Carolina · NC-14",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 38217
+    },
+    {
+     "pid": "beth_van_duyne",
+     "name": "Beth Van Duyne",
+     "office": "U.S. Representative",
+     "state": "Texas · TX-24",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 36661
+    },
+    {
+     "pid": "rich_mccormick",
+     "name": "Richard McCormick",
+     "office": "U.S. Representative",
+     "state": "Georgia · GA-07",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 36567
+    },
+    {
+     "pid": "joe_wilson",
+     "name": "Joe Wilson",
+     "office": "U.S. Representative",
+     "state": "South Carolina · SC-02",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 35973
+    },
+    {
+     "pid": "jennifer_kiggans",
+     "name": "Jennifer A. Kiggans",
+     "office": "U.S. Representative",
+     "state": "Virginia · VA-02",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 34722
+    },
+    {
+     "pid": "hillary_scholten",
+     "name": "Hillary J. Scholten",
+     "office": "U.S. Representative",
+     "state": "Michigan · MI-03",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 34067
+    },
+    {
+     "pid": "becca_balint",
+     "name": "Becca Balint",
+     "office": "U.S. Representative",
+     "state": "Vermont · VT-AL",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 33691
+    },
+    {
+     "pid": "paul_gosar",
+     "name": "Paul A. Gosar",
+     "office": "U.S. Representative",
+     "state": "Arizona · AZ-09",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 33564
+    },
+    {
+     "pid": "charles_chuck_edwards",
+     "name": "Chuck Edwards",
+     "office": "U.S. Representative",
+     "state": "North Carolina · NC-11",
+     "why": "house_no_stance_by_pageviews",
+     "views90": 33524
+    }
+   ]
+  },
+  "B": {
+   "label": "High-profile, no record yet — find all their stances",
+   "people": [
+    {
+     "pid": "abdul_el_sayed",
+     "name": "Abdul El-Sayed",
+     "office": "U.S. Senate Candidate",
+     "state": "Michigan",
+     "why": "no_record_by_pageviews",
+     "views90": 6893993
+    },
+    {
+     "pid": "james_talarico",
+     "name": "James Talarico",
+     "office": "U.S. Senate Candidate",
+     "state": "Texas",
+     "why": "no_record_by_pageviews",
+     "views90": 4366558
+    },
+    {
+     "pid": "gina_hinojosa",
+     "name": "Gina Hinojosa",
+     "office": "Governor Candidate",
+     "state": "Texas",
+     "why": "no_record_by_pageviews",
+     "views90": 2539289
+    },
+    {
+     "pid": "zohran_mamdani",
+     "name": "Zohran Mamdani",
+     "office": "Mayor of New York City",
+     "state": "New York",
+     "why": "no_record_by_pageviews",
+     "views90": 1819648
+    },
+    {
+     "pid": "hegseth",
+     "name": "Pete Hegseth",
+     "office": "Secretary of Defense",
+     "state": "National",
+     "why": "no_record_by_pageviews",
+     "views90": 1550631
+    },
+    {
+     "pid": "amy_acton",
+     "name": "Amy Acton",
+     "office": "Governor Candidate",
+     "state": "Ohio",
+     "why": "no_record_by_pageviews",
+     "views90": 1493449
+    },
+    {
+     "pid": "stephen_miller",
+     "name": "Stephen Miller",
+     "office": "White House Deputy Chief of Staff",
+     "state": "California",
+     "why": "no_record_by_pageviews",
+     "views90": 1491108
+    },
+    {
+     "pid": "vivek_ramaswamy",
+     "name": "Vivek Ramaswamy",
+     "office": "Governor Candidate",
+     "state": "Ohio",
+     "why": "no_record_by_pageviews",
+     "views90": 1471717
+    },
+    {
+     "pid": "vance",
+     "name": "J.D. Vance",
+     "office": "Vice President",
+     "state": "Ohio",
+     "why": "no_record_by_pageviews",
+     "views90": 1162795
+    },
+    {
+     "pid": "scott_colom",
+     "name": "Scott Colom",
+     "office": "U.S. Senate Candidate",
+     "state": "Mississippi",
+     "why": "no_record_by_pageviews",
+     "views90": 1135965
+    },
+    {
+     "pid": "ken_paxton",
+     "name": "Ken Paxton",
+     "office": "State Attorney General",
+     "state": "Texas",
+     "why": "no_record_by_pageviews",
+     "views90": 1100984
+    },
+    {
+     "pid": "duffy",
+     "name": "Sean Duffy",
+     "office": "U.S. Secretary of Transportation",
+     "state": "Wisconsin",
+     "why": "no_record_by_pageviews",
+     "views90": 1090559
+    },
+    {
+     "pid": "keisha_bottoms",
+     "name": "Keisha Lance Bottoms",
+     "office": "Governor Candidate",
+     "state": "Georgia",
+     "why": "no_record_by_pageviews",
+     "views90": 1033917
+    },
+    {
+     "pid": "gavin_newsom",
+     "name": "Gavin Newsom",
+     "office": "Governor",
+     "state": "California",
+     "why": "no_record_by_pageviews",
+     "views90": 946603
+    },
+    {
+     "pid": "mary_peltola",
+     "name": "Mary Peltola",
+     "office": "U.S. Senate Candidate",
+     "state": "Alaska",
+     "why": "no_record_by_pageviews",
+     "views90": 901310
+    },
+    {
+     "pid": "greg_abbott",
+     "name": "Greg Abbott",
+     "office": "Governor",
+     "state": "Texas",
+     "why": "no_record_by_pageviews",
+     "views90": 825726
+    },
+    {
+     "pid": "rob_sand",
+     "name": "Rob Sand",
+     "office": "Governor Candidate",
+     "state": "Iowa",
+     "why": "no_record_by_pageviews",
+     "views90": 719020
+    },
+    {
+     "pid": "rfkjr",
+     "name": "Robert F. Kennedy Jr.",
+     "office": "HHS Secretary",
+     "state": "National",
+     "why": "no_record_by_pageviews",
+     "views90": 628700
+    },
+    {
+     "pid": "sherrod_brown",
+     "name": "Sherrod Brown",
+     "office": "U.S. Senate Candidate",
+     "state": "Ohio",
+     "why": "no_record_by_pageviews",
+     "views90": 615461
+    },
+    {
+     "pid": "xavier_becerra",
+     "name": "Xavier Becerra",
+     "office": "Governor Candidate",
+     "state": "California",
+     "why": "no_record_by_pageviews",
+     "views90": 612069
+    },
+    {
+     "pid": "ron_desantis",
+     "name": "Ron DeSantis",
+     "office": "Governor",
+     "state": "Florida",
+     "why": "no_record_by_pageviews",
+     "views90": 581199
+    },
+    {
+     "pid": "josh_turek",
+     "name": "Josh Turek",
+     "office": "U.S. Senate Candidate",
+     "state": "Iowa",
+     "why": "no_record_by_pageviews",
+     "views90": 573918
+    },
+    {
+     "pid": "bessent",
+     "name": "Scott Bessent",
+     "office": "U.S. Secretary of the Treasury",
+     "state": "South Carolina",
+     "why": "no_record_by_pageviews",
+     "views90": 527466
+    },
+    {
+     "pid": "lutnick",
+     "name": "Howard Lutnick",
+     "office": "Secretary of Commerce",
+     "state": "New York",
+     "why": "no_record_by_pageviews",
+     "views90": 521983
+    },
+    {
+     "pid": "troy_jackson",
+     "name": "Troy D. Jackson",
+     "office": "U.S. Senate Candidate",
+     "state": "Maine",
+     "why": "no_record_by_pageviews",
+     "views90": 460465
+    },
+    {
+     "pid": "angie_nixon",
+     "name": "Angie Nixon",
+     "office": "U.S. Senate Candidate",
+     "state": "Florida",
+     "why": "no_record_by_pageviews",
+     "views90": 454867
+    },
+    {
+     "pid": "peggy_flanagan",
+     "name": "Peggy Flanagan",
+     "office": "Lieutenant Governor",
+     "state": "Minnesota",
+     "why": "no_record_by_pageviews",
+     "views90": 449843
+    },
+    {
+     "pid": "patel",
+     "name": "Kash Patel",
+     "office": "FBI Director",
+     "state": "New York",
+     "why": "no_record_by_pageviews",
+     "views90": 447463
+    },
+    {
+     "pid": "annie_andrews",
+     "name": "Annie Andrews",
+     "office": "U.S. Senate Candidate",
+     "state": "South Carolina",
+     "why": "no_record_by_pageviews",
+     "views90": 443487
+    },
+    {
+     "pid": "dan_osborn",
+     "name": "Dan Osborn",
+     "office": "U.S. Senate Candidate",
+     "state": "Nebraska",
+     "why": "no_record_by_pageviews",
+     "views90": 407538
+    },
+    {
+     "pid": "roy_cooper",
+     "name": "Roy Cooper",
+     "office": "U.S. Senate Candidate",
+     "state": "North Carolina",
+     "why": "no_record_by_pageviews",
+     "views90": 376331
+    },
+    {
+     "pid": "noem",
+     "name": "Kristi Noem",
+     "office": "Secretary of Homeland Security",
+     "state": "South Dakota",
+     "why": "no_record_by_pageviews",
+     "views90": 357718
+    },
+    {
+     "pid": "david_jolly",
+     "name": "David Jolly",
+     "office": "Governor Candidate",
+     "state": "Florida",
+     "why": "no_record_by_pageviews",
+     "views90": 351257
+    },
+    {
+     "pid": "bobby_pulido",
+     "name": "Bobby Pulido",
+     "office": "U.S. House Candidate (TX-15)",
+     "state": "Texas",
+     "why": "no_record_by_pageviews",
+     "views90": 330931
+    },
+    {
+     "pid": "jb_pritzker",
+     "name": "JB Pritzker",
+     "office": "Governor",
+     "state": "Illinois",
+     "why": "no_record_by_pageviews",
+     "views90": 312880
+    },
+    {
+     "pid": "deb_haaland",
+     "name": "Deb Haaland",
+     "office": "Governor Candidate",
+     "state": "New Mexico",
+     "why": "no_record_by_pageviews",
+     "views90": 309398
+    },
+    {
+     "pid": "nancy_lacore",
+     "name": "Nancy Lacore",
+     "office": "U.S. House Candidate (SC-1)",
+     "state": "South Carolina",
+     "why": "no_record_by_pageviews",
+     "views90": 302909
+    },
+    {
+     "pid": "sarah_huckabee_sanders",
+     "name": "Sarah Huckabee Sanders",
+     "office": "Governor",
+     "state": "Arkansas",
+     "why": "no_record_by_pageviews",
+     "views90": 301956
+    },
+    {
+     "pid": "andy_beshear",
+     "name": "Andy Beshear",
+     "office": "Governor",
+     "state": "Kentucky",
+     "why": "no_record_by_pageviews",
+     "views90": 297574
+    },
+    {
+     "pid": "kathy_hochul",
+     "name": "Kathy Hochul",
+     "office": "Governor",
+     "state": "New York",
+     "why": "no_record_by_pageviews",
+     "views90": 286506
+    },
+    {
+     "pid": "josh_shapiro",
+     "name": "Josh Shapiro",
+     "office": "Governor",
+     "state": "Pennsylvania",
+     "why": "no_record_by_pageviews",
+     "views90": 270010
+    },
+    {
+     "pid": "bruce_blakeman",
+     "name": "Bruce A. Blakeman",
+     "office": "Governor Candidate",
+     "state": "New York",
+     "why": "no_record_by_pageviews",
+     "views90": 262475
+    },
+    {
+     "pid": "mehmet_oz",
+     "name": "Mehmet Oz",
+     "office": "CMS Administrator",
+     "state": "Federal",
+     "why": "no_record_by_pageviews",
+     "views90": 262170
+    },
+    {
+     "pid": "kelly_loeffler",
+     "name": "Kelly Loeffler",
+     "office": "SBA Administrator",
+     "state": "Federal",
+     "why": "no_record_by_pageviews",
+     "views90": 258442
+    },
+    {
+     "pid": "john_sununu",
+     "name": "John E. Sununu",
+     "office": "U.S. Senate Candidate",
+     "state": "New Hampshire",
+     "why": "no_record_by_pageviews",
+     "views90": 248924
+    },
+    {
+     "pid": "wes_moore",
+     "name": "Wes Moore",
+     "office": "Governor",
+     "state": "Maryland",
+     "why": "no_record_by_pageviews",
+     "views90": 225505
+    },
+    {
+     "pid": "melat_kiros",
+     "name": "Melat Kiros",
+     "office": "U.S. House Candidate (CO-1)",
+     "state": "Colorado",
+     "why": "no_record_by_pageviews",
+     "views90": 219745
+    },
+    {
+     "pid": "jocelyn_benson",
+     "name": "Jocelyn Benson",
+     "office": "Secretary of State",
+     "state": "Michigan",
+     "why": "no_record_by_pageviews",
+     "views90": 206646
+    },
+    {
+     "pid": "manny_rutinel",
+     "name": "Manny Rutinel",
+     "office": "U.S. House Candidate (CO-8)",
+     "state": "Colorado",
+     "why": "no_record_by_pageviews",
+     "views90": 206424
+    },
+    {
+     "pid": "mike_dewine",
+     "name": "Mike DeWine",
+     "office": "Governor",
+     "state": "Ohio",
+     "why": "no_record_by_pageviews",
+     "views90": 199803
+    },
+    {
+     "pid": "letitia_james",
+     "name": "Letitia James",
+     "office": "Attorney General",
+     "state": "New York",
+     "why": "no_record_by_pageviews",
+     "views90": 197670
+    },
+    {
+     "pid": "tim_walz",
+     "name": "Tim Walz",
+     "office": "Governor",
+     "state": "Minnesota",
+     "why": "no_record_by_pageviews",
+     "views90": 195418
+    },
+    {
+     "pid": "beau_bayh",
+     "name": "Beau Bayh",
+     "office": "Secretary of State Candidate",
+     "state": "Indiana",
+     "why": "no_record_by_pageviews",
+     "views90": 194327
+    },
+    {
+     "pid": "gretchen_whitmer",
+     "name": "Gretchen Whitmer",
+     "office": "Governor",
+     "state": "Michigan",
+     "why": "no_record_by_pageviews",
+     "views90": 191456
+    },
+    {
+     "pid": "cait_conley",
+     "name": "Cait Conley",
+     "office": "U.S. House Candidate (NY-17)",
+     "state": "New York",
+     "why": "no_record_by_pageviews",
+     "views90": 186869
+    },
+    {
+     "pid": "darializa_chevalier",
+     "name": "Darializa Avila Chevalier",
+     "office": "U.S. House Candidate (NY-13)",
+     "state": "New York",
+     "why": "no_record_by_pageviews",
+     "views90": 184826
+    },
+    {
+     "pid": "cindy_holscher",
+     "name": "Cindy Holscher",
+     "office": "Governor Candidate",
+     "state": "Kansas",
+     "why": "no_record_by_pageviews",
+     "views90": 172864
+    },
+    {
+     "pid": "brian_kemp",
+     "name": "Brian Kemp",
+     "office": "Governor",
+     "state": "Georgia",
+     "why": "no_record_by_pageviews",
+     "views90": 171520
+    },
+    {
+     "pid": "bondi",
+     "name": "Pam Bondi",
+     "office": "U.S. Attorney General",
+     "state": "Florida",
+     "why": "no_record_by_pageviews",
+     "views90": 166909
+    },
+    {
+     "pid": "juliana_stratton",
+     "name": "Juliana Stratton",
+     "office": "U.S. Senate Candidate",
+     "state": "Illinois",
+     "why": "no_record_by_pageviews",
+     "views90": 160642
+    },
+    {
+     "pid": "vikki_goodwin",
+     "name": "Vikki Goodwin",
+     "office": "Lieutenant Governor Candidate",
+     "state": "Texas",
+     "why": "no_record_by_pageviews",
+     "views90": 157395
+    },
+    {
+     "pid": "pia_dandiya",
+     "name": "Pia Dandiya",
+     "office": "U.S. House Candidate (FL-22)",
+     "state": "Florida",
+     "why": "no_record_by_pageviews",
+     "views90": 152646
+    },
+    {
+     "pid": "michael_alfonso",
+     "name": "Michael Alfonso",
+     "office": "U.S. House Candidate (WI-7)",
+     "state": "Wisconsin",
+     "why": "no_record_by_pageviews",
+     "views90": 149707
+    },
+    {
+     "pid": "victoria_broderick",
+     "name": "Victoria Broderick",
+     "office": "U.S. House Candidate (TN-4)",
+     "state": "Tennessee",
+     "why": "no_record_by_pageviews",
+     "views90": 147811
+    },
+    {
+     "pid": "mark_teixeira",
+     "name": "Mark Teixeira",
+     "office": "U.S. House Candidate (TX-21)",
+     "state": "Texas",
+     "why": "no_record_by_pageviews",
+     "views90": 144400
+    },
+    {
+     "pid": "kay_ivey",
+     "name": "Kay Ivey",
+     "office": "Governor",
+     "state": "Alabama",
+     "why": "no_record_by_pageviews",
+     "views90": 142811
+    },
+    {
+     "pid": "mcmahon",
+     "name": "Linda McMahon",
+     "office": "U.S. Secretary of Education",
+     "state": "Connecticut",
+     "why": "no_record_by_pageviews",
+     "views90": 142519
+    },
+    {
+     "pid": "doug_jones_al",
+     "name": "Doug Jones",
+     "office": "Governor Candidate",
+     "state": "Alabama",
+     "why": "no_record_by_pageviews",
+     "views90": 133547
+    },
+    {
+     "pid": "tina_kotek",
+     "name": "Tina Kotek",
+     "office": "Governor",
+     "state": "Oregon",
+     "why": "no_record_by_pageviews",
+     "views90": 133273
+    },
+    {
+     "pid": "kelly_ayotte",
+     "name": "Kelly Ayotte",
+     "office": "Governor",
+     "state": "New Hampshire",
+     "why": "no_record_by_pageviews",
+     "views90": 132767
+    },
+    {
+     "pid": "dan_patrick",
+     "name": "Dan Patrick",
+     "office": "Lieutenant Governor",
+     "state": "Texas",
+     "why": "no_record_by_pageviews",
+     "views90": 127188
+    },
+    {
+     "pid": "vought",
+     "name": "Russ Vought",
+     "office": "Director, OMB",
+     "state": "Virginia",
+     "why": "no_record_by_pageviews",
+     "views90": 125589
+    },
+    {
+     "pid": "mikie_sherrill",
+     "name": "Mikie Sherrill",
+     "office": "Governor",
+     "state": "New Jersey",
+     "why": "no_record_by_pageviews",
+     "views90": 122818
+    },
+    {
+     "pid": "michael_whatley",
+     "name": "Michael Whatley",
+     "office": "U.S. Senate Candidate",
+     "state": "North Carolina",
+     "why": "no_record_by_pageviews",
+     "views90": 121158
+    },
+    {
+     "pid": "phil_scott",
+     "name": "Phil Scott",
+     "office": "Governor",
+     "state": "Vermont",
+     "why": "no_record_by_pageviews",
+     "views90": 120773
+    },
+    {
+     "pid": "maura_healey",
+     "name": "Maura Healey",
+     "office": "Governor",
+     "state": "Massachusetts",
+     "why": "no_record_by_pageviews",
+     "views90": 118853
+    },
+    {
+     "pid": "katie_hobbs",
+     "name": "Katie Hobbs",
+     "office": "Governor",
+     "state": "Arizona",
+     "why": "no_record_by_pageviews",
+     "views90": 118588
+    },
+    {
+     "pid": "amish_shah",
+     "name": "Amish Shah",
+     "office": "U.S. House Candidate (AZ-1)",
+     "state": "Arizona",
+     "why": "no_record_by_pageviews",
+     "views90": 114808
+    },
+    {
+     "pid": "dunleavy",
+     "name": "Mike Dunleavy",
+     "office": "Governor",
+     "state": "Alaska",
+     "why": "no_record_by_pageviews",
+     "views90": 113670
+    },
+    {
+     "pid": "laura_kelly",
+     "name": "Laura Kelly",
+     "office": "Governor",
+     "state": "Kansas",
+     "why": "no_record_by_pageviews",
+     "views90": 113591
+    },
+    {
+     "pid": "keith_ellison",
+     "name": "Keith Ellison",
+     "office": "Attorney General",
+     "state": "Minnesota",
+     "why": "no_record_by_pageviews",
+     "views90": 112839
+    },
+    {
+     "pid": "paul_lepage",
+     "name": "Paul R. LePage",
+     "office": "U.S. House Candidate (ME-2)",
+     "state": "Maine",
+     "why": "no_record_by_pageviews",
+     "views90": 112704
+    },
+    {
+     "pid": "dan_koh",
+     "name": "Dan Koh",
+     "office": "U.S. House Candidate (MA-6)",
+     "state": "Massachusetts",
+     "why": "no_record_by_pageviews",
+     "views90": 110136
+    },
+    {
+     "pid": "josh_stein",
+     "name": "Josh Stein",
+     "office": "Governor",
+     "state": "North Carolina",
+     "why": "no_record_by_pageviews",
+     "views90": 108982
+    },
+    {
+     "pid": "todd_achilles",
+     "name": "Todd Achilles",
+     "office": "U.S. Senate Candidate",
+     "state": "Idaho",
+     "why": "no_record_by_pageviews",
+     "views90": 105808
+    },
+    {
+     "pid": "ryan_fazio",
+     "name": "Ryan Fazio",
+     "office": "Governor Candidate",
+     "state": "Connecticut",
+     "why": "no_record_by_pageviews",
+     "views90": 104137
+    },
+    {
+     "pid": "ratcliffe",
+     "name": "John Ratcliffe",
+     "office": "CIA Director",
+     "state": "Texas",
+     "why": "no_record_by_pageviews",
+     "views90": 103779
+    },
+    {
+     "pid": "brad_lander",
+     "name": "Brad Lander",
+     "office": "U.S. House Candidate (NY-10)",
+     "state": "New York",
+     "why": "no_record_by_pageviews",
+     "views90": 103265
+    },
+    {
+     "pid": "jim_tressel",
+     "name": "Jim Tressel",
+     "office": "Lieutenant Governor",
+     "state": "Ohio",
+     "why": "no_record_by_pageviews",
+     "views90": 102520
+    },
+    {
+     "pid": "bill_lee",
+     "name": "Bill Lee",
+     "office": "Governor",
+     "state": "Tennessee",
+     "why": "no_record_by_pageviews",
+     "views90": 101283
+    },
+    {
+     "pid": "shiva_ayyadurai",
+     "name": "Shiva Ayyadurai",
+     "office": "U.S. Senate Candidate",
+     "state": "Massachusetts",
+     "why": "no_record_by_pageviews",
+     "views90": 95962
+    },
+    {
+     "pid": "kim_reynolds",
+     "name": "Kim Reynolds",
+     "office": "Governor",
+     "state": "Iowa",
+     "why": "no_record_by_pageviews",
+     "views90": 94341
+    },
+    {
+     "pid": "jerome_powell",
+     "name": "Jerome Powell",
+     "office": "Federal Reserve Chair",
+     "state": "Federal",
+     "why": "no_record_by_pageviews",
+     "views90": 91375
+    },
+    {
+     "pid": "jd_ford",
+     "name": "J.D. Ford",
+     "office": "U.S. House Candidate (IN-5)",
+     "state": "Indiana",
+     "why": "no_record_by_pageviews",
+     "views90": 90647
+    },
+    {
+     "pid": "jared_polis",
+     "name": "Jared Polis",
+     "office": "Governor",
+     "state": "Colorado",
+     "why": "no_record_by_pageviews",
+     "views90": 90453
+    },
+    {
+     "pid": "phil_weiser",
+     "name": "Phil Weiser",
+     "office": "State Attorney General",
+     "state": "Colorado",
+     "why": "no_record_by_pageviews",
+     "views90": 90170
+    },
+    {
+     "pid": "chuck_hubbard",
+     "name": "Chuck Hubbard",
+     "office": "U.S. House Candidate (NC-5)",
+     "state": "North Carolina",
+     "why": "no_record_by_pageviews",
+     "views90": 89902
+    },
+    {
+     "pid": "joe_lombardo",
+     "name": "Joe Lombardo",
+     "office": "Governor",
+     "state": "Nevada",
+     "why": "no_record_by_pageviews",
+     "views90": 86610
+    },
+    {
+     "pid": "hannah_pingree",
+     "name": "Hannah M. Pingree",
+     "office": "Governor Candidate",
+     "state": "Maine",
+     "why": "no_record_by_pageviews",
+     "views90": 84536
+    },
+    {
+     "pid": "paige_cognetti",
+     "name": "Paige Cognetti",
+     "office": "U.S. House Candidate (PA-8)",
+     "state": "Pennsylvania",
+     "why": "no_record_by_pageviews",
+     "views90": 83365
+    }
+   ]
+  }
+ },
+ "skipped": [
+  {
+   "pid": "biden",
+   "name": "Joe Biden",
+   "reason": "office \"46th President\" is not a current role"
+  },
+  {
+   "pid": "bill_clinton",
+   "name": "Bill Clinton",
+   "reason": "office \"42nd President\" is not a current role"
+  },
+  {
+   "pid": "brandon_johnson",
+   "name": "Brandon Johnson",
+   "reason": "state / local office \"Mayor of Chicago\""
+  },
+  {
+   "pid": "cherelle_parker",
+   "name": "Cherelle Parker",
+   "reason": "state / local office \"Mayor of Philadelphia\""
+  },
+  {
+   "pid": "daniel_lurie",
+   "name": "Daniel Lurie",
+   "reason": "state / local office \"Mayor of San Francisco\""
+  },
+  {
+   "pid": "eric_johnson_dallas",
+   "name": "Eric Johnson",
+   "reason": "state / local office \"Mayor of Dallas\""
+  },
+  {
+   "pid": "gwbush",
+   "name": "George W. Bush",
+   "reason": "office \"43rd President\" is not a current role"
+  },
+  {
+   "pid": "john_whitmire",
+   "name": "John Whitmire",
+   "reason": "state / local office \"Mayor of Houston\""
+  },
+  {
+   "pid": "karen_bass",
+   "name": "Karen Bass",
+   "reason": "state / local office \"Mayor of Los Angeles\""
+  },
+  {
+   "pid": "kate_gallego",
+   "name": "Kate Gallego",
+   "reason": "state / local office \"Mayor of Phoenix\""
+  },
+  {
+   "pid": "mattie_parker",
+   "name": "Mattie Parker",
+   "reason": "state / local office \"Mayor of Fort Worth\""
+  },
+  {
+   "pid": "mike_johnston",
+   "name": "Mike Johnston",
+   "reason": "state / local office \"Mayor of Denver\""
+  },
+  {
+   "pid": "nhaley",
+   "name": "Nikki Haley",
+   "reason": "office \"Former UN Ambassador\" is not a current role"
+  },
+  {
+   "pid": "obama",
+   "name": "Barack Obama",
+   "reason": "office \"44th President\" is not a current role"
+  },
+  {
+   "pid": "pete_buttigieg",
+   "name": "Pete Buttigieg",
+   "reason": "office \"Former U.S. Secretary of Transportation\" is not a current role"
+  },
+  {
+   "pid": "sarah_palin",
+   "name": "Sarah Palin",
+   "reason": "office \"Former Governor of Alaska\" is not a current role"
+  },
+  {
+   "pid": "susie_wiles",
+   "name": "Susie Wiles",
+   "reason": "office \"Former White House Chief of Staff\" is not a current role"
+  },
+  {
+   "pid": "trump",
+   "name": "Donald Trump",
+   "reason": "office \"45th & 47th President\" is not a current role"
+  }
+ ],
+ "rankingMembersAdded": {
+  "date": "2026-12-04",
+  "note": "Ranking members (top minority-party member) of the 20 standing House committees plus the Permanent Select Committee on Intelligence, read from each committee's Office of the Clerk page (minority list, rank 1). Pinned at Colt's request; Group A grew to fit them, nothing was dropped."
+ }
+}
