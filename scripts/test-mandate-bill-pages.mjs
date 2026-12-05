@@ -216,6 +216,28 @@ for (const [id, m] of Object.entries(CARDS.mandates)) for (const b of m.bills) {
   globalThis.fetch = realFetch;
 }
 
+// ── H.R. 2317: a standalone bill (on no card), hand topics, no side, honest status ──
+{
+  const d = DOCS["119|H.R. 2317"];
+  ok(d && d.n === "H.R. 2317", "H.R. 2317 has a bill document");
+  if (d) {
+    eq(d.sl, "Passed the Senate with changes — back to the House", "H.R. 2317: the Senate amended it, so it is not 'passed both chambers'");
+    eq((d.m || []).length, 7, "H.R. 2317: seven hand topics");
+    ok((d.m || []).every((x) => x.l && !x.d), "H.R. 2317: every topic has its line and none has a side");
+    ok(!(d.ld), "H.R. 2317: not a ledger bill");
+  }
+  {
+    const PB = JSON.parse(R("person-bills.json"));
+    const idx = PB.bills.findIndex((b) => b[0] === "119" && b[1] === "H.R. 2317");
+    const ref = (pid) => (PB.people[pid] || []).find((r) => r[0] === idx && r[2]);
+    const am = ref("mark_amodei"), ro = ref("rosen");
+    ok(am && am[1] === "s" && am[2].d === "2025-03-25" && /^https:\/\/www\.congress\.gov\//.test(am[2].u), "H.R. 2317: Amodei's file notes he sponsored it (introduced Mar. 25, 2025), source on Congress.gov");
+    ok(ro && ro[1] === "m" && ro[2].d === "2026-12-03" && /SA 7039/.test(ro[2].x) && /govinfo\.gov\/content\/pkg\/CREC-2026-12-03\//.test(ro[2].u), "H.R. 2317: Rosen's file notes the unanimous-consent request with SA 7039, source the Congressional Record");
+    ok(![am, ro].some((r) => r && /voice vote|passed|voted|yea|nay/i.test(r[2].x)), "H.R. 2317: the notes credit nobody for the passage");
+  }
+  ok(!SRC.mandates["agenda-water"].bills.some((b) => b.cit === "H.R. 2317"), "H.R. 2317 is on no People's Mandate card");
+}
+
 if (failures.length) {
   console.error(`✗ mandate bill pages: ${passed} checks passed, ${failures.length} failed`);
   for (const f of failures.slice(0, 40)) console.error("   ✗ " + f);

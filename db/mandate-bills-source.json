@@ -3,6 +3,61 @@
  "shortTitles": {
   "H.R. 8469": "Military Construction, Veterans Affairs, and Related Agencies Appropriations Act, 2027"
  },
+ "standalone": [
+  {
+   "cit": "H.R. 2317",
+   "congress": 119,
+   "note": "On no People's Mandate card. A bill page built from the official record (GovInfo BILLSTATUS) and read against the Senate-passed text (engrossed amendment, EAS, Dec. 3, 2026). The topics below are the ones its sections touch, one plain line each; each line was checked against the section it names. No side is set here. `people` lines are facts from the record about a person's own act on the bill (sponsor; moved a unanimous-consent request); they say nothing about who supported or opposed it.",
+   "topics": [
+    {
+     "k": "lands_keep_public",
+     "l": "Hands some federal land to Nevada, counties and cities, and orders sales of other parcels to qualified bidders."
+    },
+    {
+     "k": "lands_local",
+     "l": "Lets governors request talks on land plans and sets up a four-governor commission to suggest faster land swaps and sales."
+    },
+    {
+     "k": "lands_preserve",
+     "l": "Designates wilderness areas, including 12,392 acres at Burbank Canyons, and establishes five National Conservation Areas."
+    },
+    {
+     "k": "lands_balance",
+     "l": "Designates wilderness, keeps existing grazing allowed there, and frees leftover study land, such as about 48,600 acres in Pershing County."
+    },
+    {
+     "k": "tribal_consultation",
+     "l": "Takes federal land into trust for Nevada tribes, such as 11,373 acres for the Pyramid Lake Paiute Tribe, and keeps treaty rights intact."
+    },
+    {
+     "k": "housing",
+     "l": "Has the Interior Secretary review about 33 acres in Truckee Meadows and offer it to governments below market value for affordable housing."
+    },
+    {
+     "k": "water_storage",
+     "l": "Lets a Utah water district and Saint George buy about 1,691.4 acres of federal land at fair market value for water reuse projects."
+    }
+   ],
+   "people": [
+    {
+     "id": "mark_amodei",
+     "role": "s",
+     "date": "2025-03-25",
+     "text": "Sponsor of this bill. Introduced in the House Mar. 25, 2025.",
+     "source": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/house-bill/2317"
+    },
+    {
+     "id": "rosen",
+     "role": "m",
+     "date": "2026-12-03",
+     "text": "Asked the Senate, by unanimous consent, to take up the bill and agree to her substitute amendment (SA 7039). Dec. 3, 2026.",
+     "source": "Congressional Record, Senate, Dec. 3, 2026",
+     "url": "https://www.govinfo.gov/content/pkg/CREC-2026-12-03/pdf/CREC-2026-12-03-senate.pdf"
+    }
+   ]
+  }
+ ],
  "mandates": {
   "agenda-termlimits": {
    "title": "Term Limits for Congress",

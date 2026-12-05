@@ -85,7 +85,7 @@
     { key: 'failed', title: 'Failed' },
     { key: 'pending', title: 'Pending' }
   ];
-  var ROLE = { s: 'Sponsor', f: 'Floor sponsor', c: 'Co-sponsor' };
+  var ROLE = { s: 'Sponsor', f: 'Floor sponsor', c: 'Co-sponsor', m: 'Moved to pass' };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -187,7 +187,7 @@
     for (var i = 0; refs && i < refs.length; i++) {
       var b = data.bills[refs[i][0]];
       if (!b) continue;
-      out.push({ s: b[0], n: b[1], t: b[2], st: b[3], g: b[4], sl: b[5], r: refs[i][1],
+      out.push({ s: b[0], n: b[1], t: b[2], st: b[3], g: b[4], sl: b[5], r: refs[i][1], a: refs[i][2] || null,
         k: mergeKeys(Array.isArray(b[6]) ? b[6] : [], liveKeys(data._live, b[0], b[1])) });
     }
     return out;
@@ -217,6 +217,14 @@
     }).join('') + '</div>';
   }
 
+  // The person's own act on the bill, where the table carries one: the line, then its official source as a
+  // link. A fact from the record about what this person did; no score, and nothing about how anyone voted.
+  function noteHtml(a) {
+    if (!a || !a.x || !/^https:\/\/www\.(?:congress|govinfo)\.gov\//.test(a.u || '')) return '';
+    return '<div class="pdx-spb-note" data-pdx-sponsored-note>' + esc(a.x) +
+      ' <a href="' + esc(a.u) + '" rel="noopener" target="_blank" data-pdx-sponsored-source>' + esc(a.n || 'Official record') + '</a></div>';
+  }
+
   function html(rows) {
     var parts = [];
     for (var g = 0; g < GROUPS.length; g++) {
@@ -235,6 +243,7 @@
             '</div>' +
             (x.t ? '<div class="pdx-spb-t">' + esc(x.t) + '</div>' : '') +
             '<div class="pdx-spb-st" data-group="' + esc(x.g) + '">' + esc(x.sl) + '</div>' +
+            noteHtml(x.a) +
             tagsHtml(x.k) +
           '</li>';
         }).join('') + '</ul></div>'
@@ -260,6 +269,8 @@
       '#pdx-sponsored ul{margin:0;padding:0;list-style:none;}' +
       '#pdx-sponsored li{margin:0 0 0.4rem;padding:0.5rem 0.65rem;border:1px solid rgba(159,180,212,0.16);border-radius:0.6rem;background:rgba(10,15,30,0.45);}' +
       '#pdx-sponsored li a{color:#9fdbff;font-weight:700;text-decoration:none;}' +
+      '#pdx-sponsored .pdx-spb-note{margin:0.3rem 0 0;font-size:0.8rem;line-height:1.4;color:#c4d3ea;}' +
+      '#pdx-sponsored .pdx-spb-note a{font-weight:600;text-decoration:underline;}' +
       '#pdx-sponsored li a:hover,#pdx-sponsored li a:focus-visible{text-decoration:underline;}' +
       // The row's first line, and its two labels: small capsules a reader can
       // pick out down the column without reading the row.
@@ -309,7 +320,7 @@
     var n = { sponsored: 0, cosponsored: 0 };
     for (var i = 0; rows && i < rows.length; i++) {
       if (rows[i].r === 'c') n.cosponsored++;
-      else n.sponsored++;
+      else if (rows[i].r !== 'm') n.sponsored++; // "moved to pass" is neither
     }
     return n;
   }

@@ -9,12 +9,12 @@
  },
  "source": "English Wikipedia pageviews, agent=user, all-access (https://pageviews.wmcloud.org)",
  "counts": {
-  "A": 221,
+  "A": 220,
   "B": 100,
   "senators": 100,
   "houseLeadership": 26,
-  "houseFill": 74,
-  "skipped": 18,
+  "houseFill": 73,
+  "skipped": 19,
   "groupBBelowCutoff": 225,
   "houseRankingMembers": 21
  },
@@ -1188,14 +1188,6 @@
      "state": "Arizona · AZ-03",
      "why": "house_no_stance_by_pageviews",
      "views90": 100822
-    },
-    {
-     "pid": "jimmy_gomez",
-     "name": "Jimmy Gomez",
-     "office": "U.S. Representative",
-     "state": "California · CA-34",
-     "why": "house_no_stance_by_pageviews",
-     "views90": 100710
     },
     {
      "pid": "victoria_spartz",
@@ -2530,6 +2522,11 @@
    "reason": "office \"43rd President\" is not a current role"
   },
   {
+   "pid": "jimmy_gomez",
+   "name": "Jimmy Gomez",
+   "reason": "office \"Former U.S. Representative\" is not a current role"
+  },
+  {
    "pid": "john_whitmire",
    "name": "John Whitmire",
    "reason": "state / local office \"Mayor of Houston\""
@@ -2591,6 +2588,10 @@
  },
  "rosterUpdates": {
   "date": "2026-12-04",
+<<<<<<< HEAD
   "note": "Seat changes since the list was picked: Kevin Hern is Oklahoma's sitting senator and replaces Alan Armstrong (now a former senator); Darline Graham is South Carolina's sitting senator, no longer a candidate. Same 100 senators as db/vr-member-map.json; nothing else was re-ranked."
+=======
+  "note": "Jimmy Gomez resigned as U.S. Representative for CA-34 on Dec. 3, 2026 (Clerk vacancies list and Members/G000585; Congressional Record, Dec. 3, 2026, H6521). Dropped from Group A; the seat is vacant and no successor is seated. His profile, score, stances and votes stay on file as Former U.S. Representative."
+>>>>>>> origin/main
  }
 }

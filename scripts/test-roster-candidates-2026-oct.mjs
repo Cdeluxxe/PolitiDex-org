@@ -239,8 +239,14 @@ section("4 · nothing else moved: every sitting member and every Utah batch");
       stripped
     );
   };
-  if (h != null && h.indexOf(BANNER) < 0) eq(blankWy(h), blankWy(BASE_SRC), "with this batch carved out, cmp-data.js is byte-identical to HEAD");
-  else if (h != null) eq(blankWy(carveDeclaredAdmissions(h)), blankWy(carveDeclaredAdmissions(SRC)), "with the declared batches carved out, cmp-data.js is byte-identical to HEAD outside the known Wyoming identity updates");
+  // Jimmy Gomez resigned Dec. 3, 2026; his identity row (and the catch-up
+  // comment above it) moved outside any declared batch. Blank both sides so
+  // the byte-identical check still holds for everything else.
+  const blankGomez = (s) => blankWy(String(s)
+    .replace(/\n \/\/ ══ Identity-only office correction — resignation catch-up, Dec 2026 ═+[\s\S]*?House roll calls still attribute\.\n/, "\n")
+    .replace(/"jimmy_gomez":\s*\{[\s\S]*?\n \},/, '"jimmy_gomez":{/*known-gomez-resignation*/},'));
+  if (h != null && h.indexOf(BANNER) < 0) eq(blankGomez(h), blankGomez(BASE_SRC), "with this batch carved out, cmp-data.js is byte-identical to HEAD");
+  else if (h != null) eq(blankGomez(carveDeclaredAdmissions(h)), blankGomez(carveDeclaredAdmissions(SRC)), "with the declared batches carved out, cmp-data.js is byte-identical to HEAD outside the known Wyoming identity updates and the Gomez resignation");
   else passed++;
   for (const d of DECLARED_ADMISSIONS.filter((x) => x.banner !== BANNER && /utah|davis/i.test(x.wave + x.banner))) {
     ok(d.pids.every((p) => RO[p] && JSON.stringify(RO[p]) === JSON.stringify(BASE[p])), `${d.wave}: every Utah row unchanged`);
@@ -305,10 +311,11 @@ const join_ = (cmp) => {
   // The whole-state passes' governor boards and read-only U.S. House boards
   // (sitting members; test-six-state-deepen.mjs, test-four-state-deepen.mjs) are
   // not candidate boards.
-  // 519: the already-seated catch-up opened California's 14th district board
-  // (previously vacant). Oklahoma and South Carolina Senate boards changed
-  // holder keys, net zero.
-  eq(boards.filter((b) => !b.stateLeg && !b.outsideUtah && !FEDERAL_READ_ONLY_SEATS.has(b.seat)).length, 519, "the board plan is unchanged: no board opened for a candidate");
+  // 518: the already-seated catch-up opened California's 14th district board
+  // (previously vacant). Gomez's Dec. 3, 2026 resignation then closed
+  // California's 34th (vacant, no successor seated). Oklahoma and South
+  // Carolina Senate boards changed holder keys, net zero.
+  eq(boards.filter((b) => !b.stateLeg && !b.outsideUtah && !FEDERAL_READ_ONLY_SEATS.has(b.seat)).length, 518, "the board plan is unchanged: no board opened for a candidate");
   // The four seated members hold their own seats' boards now; no one else here does.
   ok(!boards.some((b) => (NEWSET.has(b.pid) && !SEATED.has(b.pid)) || (NEWSET.has(b.joinPid) && !SEATED.has(b.joinPid))), "no board names a candidate as its member");
   const LISTS = R("netlify/functions/district-board.mts") + R("netlify/lib/district-board-voice-core.mjs") + R("district-composer.js") +

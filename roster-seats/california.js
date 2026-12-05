@@ -81,7 +81,6 @@
     "jay_obernolte": {"name":"Jay Obernolte","office":"U.S. Representative","state":"California · CA-23","party":"R"},
     "jeff_gonzalez_ca": {"name":"Jeff Gonzalez","office":"California State Assembly Member","state":"California","district":"District 36"},
     "jim_costa": {"name":"Jim Costa","office":"U.S. Representative","state":"California · CA-21","party":"D"},
-    "jimmy_gomez": {"name":"Jimmy Gomez","office":"U.S. Representative","state":"California · CA-34","party":"D"},
     "jimmy_panetta": {"name":"Jimmy Panetta","office":"U.S. Representative","state":"California · CA-19","party":"D"},
     "john_garamendi": {"name":"John Garamendi","office":"U.S. Representative","state":"California · CA-08","party":"D"},
     "johnson_ca": {"name":"Natasha Johnson","office":"California State Assembly Member","state":"California","district":"District 63"},

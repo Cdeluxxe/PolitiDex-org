@@ -115,6 +115,14 @@ export function deriveStatus(sitting, number, rec, endedOn) {
 
   if (both) {
     if (kind === "concurrent_res") return { st: "adopted", why: "" };
+    // The second chamber passed it with an amendment and the first has not agreed since: both
+    // chambers have acted, but on different texts, so it goes back (H.R. 2317, Dec. 3, 2026).
+    if (!ended && !utah && kind === "bill" && !has("resolved") && origin) {
+      const lastPass = (c) => a.filter((x) => x.s === "passed" && x.c === c).map((x) => x.d || "").sort().pop();
+      const second = origin === "house" ? "senate" : "house";
+      const late = a.filter((x) => x.s === "passed" && x.c === second).sort((p, q) => (p.d || "").localeCompare(q.d || "")).pop();
+      if (late && /with an amendment|with amendments/i.test(late.x || "") && (lastPass(origin) || "") <= (late.d || "")) return { st: "passed_both", why: `amended-${second}` };
+    }
     return ended ? { st: "failed", why: "the House and Senate never agreed on one text" } : { st: "passed_both", why: "" };
   }
   if (passedH || passedS) {
@@ -142,7 +150,7 @@ export function statusLabel(st, why, sitting) {
     case "enacted": return utah ? "Enacted — signed into law" : "Enacted — became law";
     case "vetoed": return `Failed — ${why || "vetoed"}`;
     case "failed": return `Failed — ${why || "did not pass"}`;
-    case "passed_both": return "Passed both chambers — not yet law";
+    case "passed_both": return why === "amended-senate" ? "Passed the Senate with changes — back to the House" : why === "amended-house" ? "Passed the House with changes — back to the Senate" : "Passed both chambers — not yet law";
     case "passed_house": return "Passed the House — not law";
     case "passed_senate": return "Passed the Senate — not law";
     case "adopted": return "Adopted";
