@@ -404,3 +404,24 @@ rest — but that re-scoping has to be argued against the published chip, and ev
 affected dossier re-read, the way V1 paid cost 4 above.
 
 Still proposed: **this one.** Nothing else changed.
+
+## More keys pass (2026-12): 26 keys applied
+
+Applied. Colt approved the list; each key was checked against the four tests in `ISSUE_KEYS.md`
+(recurs, clear direction, an edge, one family). Eighteen sit under a parent in the same family;
+eight are standalone. No key was refused.
+
+- **Under a parent:** medicare (social_security), medicaid (healthcare), aca_subsidies
+  (healthcare_costs), minimum_wage and union_rights (econ_workers), ai_regulation and
+  kids_online_safety (tech_balance), taiwan_support and tiktok_ban (china_policy), nato_commitment
+  (foreign_balance), daca_dreamers (immigration_reform), asylum_rules (border_security), h1b_visas
+  (immig_legal), proof_of_citizenship (election_integrity), mail_voting (voting_access),
+  ev_mandates (climate_action), death_penalty (tough_on_crime), trans_athletes (lgbtq_rights).
+- **Standalone:** ivf_access, debt_ceiling, section_230, china_policy, russia_sanctions,
+  electoral_college, nuclear_power, police_reform. Each is a separate key because a member can
+  hold either side on it without that saying anything about a nearby key (for example, raising the
+  debt limit is not a step toward a smaller debt, and backing police funding does not settle
+  police conduct rules).
+- **Re-tagged bills:** none in this PR. 17 candidate rows are drafted and held back (see the PR body): they would move 33 published formal reads.
+- **Not done here:** a `RULES_VERSION` bump, so old Evidence Locker items are not re-read for the
+  new keys until the owner says so.

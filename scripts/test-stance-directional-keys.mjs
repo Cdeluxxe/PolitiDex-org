@@ -284,8 +284,11 @@ t('the register sweep and every existing key\'s rules are unchanged', () => {
   // the two register keys the S. 5653 ledger passes added (tribal_consultation, mine_cleanup),
   // the end-the-Fed key pass's one key (end_fed), and the Great Salt Lake key under Water.
   const LATER_KEYS = ['tribal_consultation', 'mine_cleanup', 'end_fed', 'great_salt_lake'];
+  // The more-keys pass (Dec 2026) adds 26 keys on purpose; none changes an existing key's rules.
+  const MORE_KEYS = ['medicare', 'medicaid', 'aca_subsidies', 'ivf_access', 'minimum_wage', 'union_rights', 'debt_ceiling', 'ai_regulation', 'kids_online_safety', 'section_230', 'china_policy', 'taiwan_support', 'tiktok_ban', 'russia_sanctions', 'nato_commitment', 'daca_dreamers', 'asylum_rules', 'h1b_visas', 'proof_of_citizenship', 'mail_voting', 'electoral_college', 'nuclear_power', 'ev_mandates', 'death_penalty', 'police_reform', 'trans_athletes'];
+  for (const k of MORE_KEYS) assert.ok(k in S.TOPIC_RULES && S.SCORED_TOPICS.includes(k), k);
   for (const k of LATER_KEYS) assert.ok(k in S.TOPIC_RULES, k);
-  const existing = Object.keys(S.TOPIC_RULES).filter((k) => !KEYS.includes(k) && !ACCOUNTABILITY_KEYS.includes(k) && !FAMILY_FAIRNESS_KEYS.includes(k) && !CIVIC_KEYS.includes(k) && !LATER_KEYS.includes(k)).sort();
+  const existing = Object.keys(S.TOPIC_RULES).filter((k) => !KEYS.includes(k) && !ACCOUNTABILITY_KEYS.includes(k) && !FAMILY_FAIRNESS_KEYS.includes(k) && !CIVIC_KEYS.includes(k) && !MORE_KEYS.includes(k) && !LATER_KEYS.includes(k)).sort();
   assert.equal(existing.length, 125);
   // Fingerprint of the 125 existing keys' compiled rules. It was
   // f3ca8a77ce70f58fbef03e2097d2ae260d423189bc20f78a9998c616e03e5bb1 at the start of

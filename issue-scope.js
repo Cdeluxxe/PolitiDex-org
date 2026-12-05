@@ -556,7 +556,34 @@
     tariffs_authority: "Whether Congress or the President has the power to set tariffs, and how far presidential tariff power should reach.",
     datacenter_growth: "Welcoming data-center and AI investment for the jobs, tax revenue and economic competitiveness it can bring.",
     datacenter_water: "Whether data centers must show that their water use will not strain scarce local water supplies.",
-    datacenter_power: "Who pays for the electricity data centers use, and whether they must supply their own power rather than raise utility bills for other customers."
+    datacenter_power: "Who pays for the electricity data centers use, and whether they must supply their own power rather than raise utility bills for other customers.",
+    // More keys pass (Dec 2026): the 26 keys added to the register.
+    medicare: "Whether Medicare benefits and eligibility for seniors and people with disabilities should be protected from cuts or privatization.",
+    medicaid: "Whether Medicaid and CHIP funding and eligibility for low-income families, children, seniors and people with disabilities should be kept or widened.",
+    aca_subsidies: "Whether to extend the enhanced premium tax credits that lower the monthly cost of Affordable Care Act marketplace plans.",
+    ivf_access: "Whether in vitro fertilization (IVF) and other fertility treatment should be legally protected and easier to afford.",
+    minimum_wage: "Whether to raise the federal or state minimum wage, including the minimum for tipped workers.",
+    union_rights: "Whether workers’ rights to form unions and bargain collectively should be protected or widened.",
+    debt_ceiling: "Whether Congress should raise or suspend the legal limit on federal borrowing so the government can pay bills it already owes.",
+    ai_regulation: "Whether to set safety, testing and transparency rules for artificial intelligence, and who should set them.",
+    kids_online_safety: "Whether online platforms must take steps to protect children, such as safer default settings, age checks and parent controls.",
+    section_230: "Whether to keep the 1996 law that says websites are not treated as the publisher of what their users post.",
+    china_policy: "How firm a line the United States should take with China’s government on technology, investment, land and military deterrence.",
+    taiwan_support: "Whether the United States should back Taiwan with arms sales, security aid and closer ties.",
+    tiktok_ban: "Whether TikTok and other apps controlled by a foreign adversary must be sold to new owners or banned in the United States.",
+    russia_sanctions: "Whether the United States should keep and tighten sanctions on Russia’s government, banks and oil trade.",
+    nato_commitment: "Whether the United States should stay in NATO and keep its pledge to defend member countries.",
+    daca_dreamers: "Whether people brought to the U.S. as children (Dreamers) should keep DACA protection and get a path to legal status.",
+    asylum_rules: "How strict the rules should be for people asking for asylum at or inside the U.S. border.",
+    h1b_visas: "Whether to keep and expand H-1B visas, which let U.S. employers hire skilled foreign workers.",
+    proof_of_citizenship: "Whether people must show documents proving U.S. citizenship to register to vote in federal elections.",
+    mail_voting: "Whether voting by mail and absentee ballots should be kept or widened.",
+    electoral_college: "Whether to keep the Electoral College or choose the president by national popular vote.",
+    nuclear_power: "Whether to build more nuclear power plants, including new small reactors, and keep existing plants running.",
+    ev_mandates: "Whether to keep rules and tax credits that push a growing share of new cars and trucks to be electric.",
+    death_penalty: "Whether to keep and use the death penalty, and for which crimes.",
+    police_reform: "Whether to set national rules on police use of force and misconduct, such as limits on chokeholds and changes to qualified immunity.",
+    trans_athletes: "Whether transgender students and athletes may play on sports teams that match their gender identity."
   };
 
   // The keys the pattern engine refuses a direction on, read from the engine itself

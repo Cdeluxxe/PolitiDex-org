@@ -33,6 +33,13 @@ const EXPECT = {
   student_debt_college_access: "edu_college_cost", voter_id: "election_integrity",
   election_security: "election_integrity", deportations: "border_security",
   tariffs_growth: "econ_trade", tariffs_china: "econ_trade",
+  // more keys pass (Dec 2026): each parent is in the child's own family
+  medicare: "social_security", medicaid: "healthcare", aca_subsidies: "healthcare_costs",
+  minimum_wage: "econ_workers", union_rights: "econ_workers", ai_regulation: "tech_balance",
+  kids_online_safety: "tech_balance", taiwan_support: "china_policy", tiktok_ban: "china_policy",
+  nato_commitment: "foreign_balance", daca_dreamers: "immigration_reform", asylum_rules: "border_security",
+  h1b_visas: "immig_legal", proof_of_citizenship: "election_integrity", mail_voting: "voting_access",
+  ev_mandates: "climate_action", death_penalty: "tough_on_crime", trans_athletes: "lgbtq_rights",
 };
 const parents = Object.keys(W.ISSUE_MAP).filter((k) => W.ISSUE_MAP[k].parent);
 eq(parents.sort().join(","), Object.keys(EXPECT).sort().join(","), "exactly the reviewed pairs declare a parent");

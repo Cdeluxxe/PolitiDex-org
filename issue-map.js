@@ -133,6 +133,14 @@
       gov_balance:        { label: '⚖️ Balance the Budget', chip: 'Balance the budget over time using both targeted spending cuts and closing tax loopholes', cat: 'gov', stanceKeys: ['debt'], keywords: ['balanced budget','fiscal responsibility','deficit','debt','spending','accountability','efficiency','waste','reform','budget','bipartisan','tax loophole'] },
       gov_services:       { label: '🏛 Invest in Public Services', chip: 'Protect Social Security, Medicaid and public services — even if it means higher taxes on top earners', cat: 'gov', lean: 'D', stanceKeys: [], keywords: ['social safety','safety net','public service','investment','medicaid','social security','funding','social','community service','services','paid leave','minimum wage','affordable','top earners','wealth tax'] },
       social_security:    { label: '👵 Protect Social Security & Medicare', chip: 'Protect Social Security and Medicare benefits from cuts or privatization', cat: 'gov', stanceKeys: [], keywords: ['social security','medicare','retirement','seniors','senior','entitlement','earned benefits','benefits','pension','fixed income','elderly','retiree'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (medicare): Medicare itself — who qualifies, what it covers, its trust fund, Medicare
+      // Advantage, and payment cuts that reach patients. A narrower key under Protect
+      // Social Security & Medicare, same family. Drug-price negotiation stays on
+      // health_drug_prices; Social Security cash benefits stay on social_security.
+      // POLARITY: 'support' = keep or widen Medicare benefits or eligibility. 'oppose' = cut
+      // benefits, raise the eligibility age, or turn it into a fixed voucher. No `lean`.
+      medicare: { label: '🩺 Protect Medicare', chip: 'Protect Medicare benefits for seniors and people with disabilities from cuts or privatization', cat: 'gov', parent: 'social_security', stanceKeys: [], keywords: ['medicare','medicare benefits','medicare advantage','medicare trust fund','medicare eligibility age'] },
       // SCOPE (national_debt): the fiscal TOTAL — whether a measure adds to the deficit
       // or subtracts from it, read off the enacted or reported text and nothing else. A
       // budget resolution whose published summary states that it provides reconciliation
@@ -153,6 +161,14 @@
       // Neither direction says anything about whether the underlying programme was worth
       // having; that argument belongs to the programme's own key.
       national_debt:      { label: '📉 Tackle the National Debt', chip: 'Bring down the national debt and stop running huge yearly deficits', cat: 'gov', stanceKeys: ['debt'], keywords: ['national debt','debt','deficit','deficit spending','balanced budget','debt ceiling','fiscal responsibility','interest on the debt','overspending','spending','fiscal'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (debt_ceiling): the statutory debt limit — votes to raise it, suspend it, or not. A bill
+      // that also cuts spending (the Fiscal Responsibility Act of 2023) is read
+      // here only for the limit; its cuts are read on cut_spending. Not a child of
+      // national_debt: raising the limit is not a step toward a smaller debt.
+      // POLARITY: 'support' = raise or suspend the limit. 'oppose' = refuse to raise or
+      // suspend it. No `lean`.
+      debt_ceiling: { label: '🏦 Debt Limit', chip: 'Raise or suspend the debt limit so the government can pay the bills it already owes', cat: 'gov', stanceKeys: [], keywords: ['debt ceiling','debt limit','raise the debt ceiling','suspend the debt limit','fiscal responsibility act'] },
       // NOTE: property taxes are intentionally listed in two places — `prop_tax`
       // here under Taxes & Government frames it as a tax-policy question (relief &
       // caps), while `property_tax` under Housing & Cost of Living (below) frames
@@ -212,8 +228,24 @@
       // authority, so it is severity, not capacity.
       border_security:    { label: '🛡 Strong Border & Enforcement', chip: 'Finish border barriers and deport people here illegally', cat: 'immig', lean: 'R', stanceKeys: ['border'], keywords: ['border','border security','immigration enforcement','wall','ice','deportation','illegal immigration','enforcement'] },
       immig_legal:        { label: '📋 Modernize Legal Immigration', chip: 'Expand and speed up merit-based and employment work visas', cat: 'immig', stanceKeys: [], keywords: ['legal immigration','work visa','h-1b','merit','green card','skilled worker','guest worker','visa backlog','employment','agriculture labor'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (h1b_visas): the H-1B program — its yearly cap, fees, lottery and wage rules. Wage
+      // rules that raise pay floors without cutting the number of visas are read
+      // as neither side. Green cards in general stay on immig_legal; farm guest
+      // workers are out. A narrower key under Modernize Legal Immigration, same
+      // family.
+      // POLARITY: 'support' = keep or expand H-1B visas. 'oppose' = cut, restrict or end
+      // them, including steep new fees. No `lean`.
+      h1b_visas: { label: '💼 H-1B Skilled-Worker Visas', chip: 'Keep and expand H-1B visas for skilled foreign workers', cat: 'immig', parent: 'immig_legal', stanceKeys: [], keywords: ['h-1b','h1b','h-1b visa','h-1b visas','specialty occupation'] },
       immig_balance:      { label: '⚖️ Secure Border + Legal Pathways', chip: 'Pair strong border security with earned legal pathways', cat: 'immig', stanceKeys: ['border'], keywords: ['border','immigration','legal immigration','work visa','reform','enforcement','pathway','comprehensive','bipartisan','guest worker'] },
       immigration_reform: { label: '🤝 Pathways to Citizenship', chip: 'Create earned pathways to citizenship for long-settled immigrants', cat: 'immig', lean: 'D', stanceKeys: [], keywords: ['immigration reform','pathway','citizenship','dreamer','daca','asylum','refugee','immigrant','work visa'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (daca_dreamers): Deferred Action for Childhood Arrivals and people brought to the U.S. as
+      // children (Dreamers) — keeping DACA, processing renewals, and the Dream Act.
+      // A narrower key under Pathways to Citizenship, same family.
+      // POLARITY: 'support' = keep DACA or give Dreamers legal status. 'oppose' = end
+      // DACA or remove its protection. No `lean`.
+      daca_dreamers: { label: '🎓 DACA & Dreamers', chip: 'Protect Dreamers brought to the U.S. as children, through DACA and a path to legal status', cat: 'immig', parent: 'immigration_reform', stanceKeys: [], keywords: ['daca','dreamers','deferred action for childhood arrivals','dream act'] },
       // SCOPE (immig_fentanyl): the drug itself and the organisations that move it.
       // Every instrument on file is a sanctions or anti-money-laundering measure against
       // opioid traffickers and the transnational organisations behind them (the BUST
@@ -247,6 +279,14 @@
       // POLARITY: 'support' = the vote widened mandatory detention or removal, or funded
       // it. Every instrument on file runs that way.
       deportations:       { label: '🚨 Mass Deportations & Border Security', chip: 'Carry out large-scale deportations of people here illegally and fully lock down the border', cat: 'immig', lean: 'R', parent: 'border_security', stanceKeys: ['border'], keywords: ['deportation','deportations','mass deportation','mass deportations','border security','illegal immigration','ice','removal','remove','secure the border','interior enforcement'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (asylum_rules): who may ask for asylum at or inside the border and how — the
+      // credible-fear screening bar, Remain in Mexico, safe-third-country deals and
+      // asylum bars. Refugees resettled from abroad and removals of people already
+      // here are out. A narrower key under Strong Border & Enforcement, same family.
+      // POLARITY: 'support' = tighten (a higher bar, new bars, Remain in Mexico). 'oppose'
+      // = keep or widen access to asylum. No `lean`.
+      asylum_rules: { label: '🛂 Tighter Asylum Rules', chip: 'Tighten asylum rules, with a higher screening bar and limits on claims made after crossing between ports of entry', cat: 'immig', parent: 'border_security', stanceKeys: [], keywords: ['asylum','asylum seekers','credible fear','remain in mexico','safe third country','asylum claims'] },
       // CIVIC RULES & SAFETY NET KEYS PASS (Nov 2026; keys only — no position is seeded).
       // SCOPE (birthright_citizenship): whether a child born on U.S. soil is a citizen
       // at birth regardless of the parents' status — the Fourteenth Amendment's
@@ -392,6 +432,15 @@
       health_drug_prices: { label: '💉 Lower Prescription Drug Prices', chip: 'Cap and negotiate prescription drug prices for patients', cat: 'health', parent: 'healthcare_costs', stanceKeys: ['healthcare'], keywords: ['prescription','drug price','insulin','medicare negotiation','pharmaceutical','pbm','out-of-pocket','medication cost','price cap','affordable'] },
       health_balance:     { label: '⚖️ Lower Costs, Keep Coverage', chip: 'Lower costs by keeping private insurance while adding a public option to compete', cat: 'health', stanceKeys: ['healthcare'], keywords: ['healthcare','health','cost','prescription','price transparency','coverage','insurance','medical','mental health','reform','affordable','public option'] },
       healthcare_costs:   { label: '💵 Lower Healthcare Costs', chip: 'Bring down the price of healthcare, hospital bills and medical care for families', cat: 'health', stanceKeys: ['healthcare'], keywords: ['healthcare costs','health care costs','medical costs','medical bills','hospital prices','hospital bills','price transparency','out-of-pocket','surprise billing','affordable care','cost of care'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (aca_subsidies): the premium tax credits for Affordable Care Act marketplace plans,
+      // including the enhanced credits first passed in 2021 (Public Law 117-2,
+      // sec. 9661) and extended through 2025 (Public Law 117-169, sec. 12001). A
+      // narrower key under Lower Healthcare Costs, same family. The ACA as a whole
+      // stays on healthcare / healthcare_market; Medicaid expansion is medicaid.
+      // POLARITY: 'support' = extend or widen the credits. 'oppose' = let them lapse or
+      // narrow them. No `lean`.
+      aca_subsidies: { label: '🧾 ACA Premium Tax Credits', chip: 'Extend the enhanced Affordable Care Act premium tax credits that lower monthly premiums for marketplace plans', cat: 'health', parent: 'healthcare_costs', stanceKeys: [], keywords: ['premium tax credit','premium tax credits','aca subsidies','obamacare subsidies','enhanced premium tax credits','marketplace subsidies'] },
       // SCOPE (healthcare): whether covered care actually REACHES the patient — who is
       // eligible, what is covered, and the plan procedures between the two. The
       // instruments on file are Medicaid and state wraparound benefits for people with
@@ -411,6 +460,13 @@
       // shortfall is filed yea_opposes, because a mandatory freeze is a coverage
       // contraction written into statute ahead of time.
       healthcare:         { label: '🏥 Expand Healthcare Access', chip: 'Expand healthcare access and coverage for everyone', cat: 'health', lean: 'D', stanceKeys: ['healthcare'], keywords: ['healthcare','health','medicaid','medicaid expansion','aca','coverage','uninsured','hospital','medical','mental health','insurance','prescription','public health','overdose'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (medicaid): Medicaid and CHIP — federal funding, who qualifies, and state expansion.
+      // A narrower key under Expand Healthcare Access, same family. Work
+      // requirements stay on safety_net_work_requirements; Medicare is its own key.
+      // POLARITY: 'support' = keep or widen Medicaid funding or eligibility. 'oppose' = cut
+      // federal Medicaid funding, cap it, or narrow who qualifies. No `lean`.
+      medicaid: { label: '🏥 Protect Medicaid', chip: 'Protect and expand Medicaid coverage for low-income families, children, seniors and people with disabilities', cat: 'health', parent: 'healthcare', stanceKeys: [], keywords: ['medicaid','medicaid expansion','medicaid cuts','medicaid funding','children\'s health insurance program'] },
       health_mental:      { label: '🧠 Mental Health & Addiction', chip: 'Expand mental-health care and fight the opioid and fentanyl crisis', cat: 'health', stanceKeys: ['healthcare'], keywords: ['mental health','addiction','opioid','fentanyl','overdose','substance abuse','suicide','behavioral health','recovery','treatment','crisis','drug epidemic','rehabilitation'] },
       health_rural:       { label: '🚑 Protect Rural Hospitals', chip: 'Keep rural hospitals, maternity wards and emergency care open and funded', cat: 'health', stanceKeys: ['healthcare'], keywords: ['rural hospital','rural health','critical access','emergency room','ambulance','maternity care','hospital closure','telehealth','rural healthcare','clinic','underserved','provider shortage'] },
       // CIVIC RULES & SAFETY NET KEYS PASS (Nov 2026; keys only — no position is seeded).
@@ -500,6 +556,22 @@
       tariffs_authority:  { label: '⚖️ Tariffs & Trade Authority', chip: 'Keep Congress’s constitutional role over tariffs rather than open-ended, unilateral executive tariff power', cat: 'econ', stanceKeys: [], keywords: ['tariff','tariffs','trade authority','congressional authority','ieepa','emergency powers','separation of powers','executive power','constitution','article i','delegation','section 122','major questions','rein in tariffs','congressional approval'] },
       econ_balance:       { label: '⚖️ Balanced Prosperity', chip: 'Support business growth but keep worker protections, overtime and benefit rules in place', cat: 'econ', stanceKeys: [], keywords: ['economy','jobs','small business','workers','wage','cost of living','middle class','manufacturing','affordable','growth','opportunity'] },
       econ_workers:       { label: '🛠 Raise Wages & Protect Workers', chip: 'Raise the minimum wage and protect workers from exploitation', cat: 'econ', lean: 'D', stanceKeys: [], keywords: ['worker','workers','wage','minimum wage','union','labor','paid leave','overtime','collective bargaining','cost of living','affordable','middle class','jobs'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (minimum_wage): the federal and state minimum wage, including the tipped minimum wage
+      // and whether states may block local increases. A narrower key under Raise
+      // Wages & Protect Workers, same family. Unions stay on union_rights.
+      // POLARITY: 'support' = raise it. 'oppose' = keep it where it is, freeze it, lower
+      // it, or block a local increase. No `lean`.
+      minimum_wage: { label: '💵 Raise the Minimum Wage', chip: 'Raise the minimum wage', cat: 'econ', parent: 'econ_workers', stanceKeys: [], keywords: ['minimum wage','raise the wage','living wage','tipped minimum wage','raise the wage act'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (union_rights): organizing and collective bargaining — union elections, first-contract
+      // rules, the PRO Act, right-to-work laws, and bargaining rights for public
+      // workers. A narrower key under Raise Wages & Protect Workers, same family.
+      // Wage floors stay on minimum_wage.
+      // POLARITY: 'support' = make organizing or bargaining easier or keep those rights.
+      // 'oppose' = right-to-work laws, or ending or narrowing bargaining rights.
+      // No `lean`.
+      union_rights: { label: '🤝 Union & Bargaining Rights', chip: 'Protect workers’ right to form unions and bargain collectively', cat: 'econ', parent: 'econ_workers', stanceKeys: [], keywords: ['labor union','labor unions','union rights','collective bargaining','pro act','right-to-work','right to work','first contract','card check'] },
       econ_corp_account:  { label: '🏦 Corporate Accountability', chip: 'Use antitrust and anti-price-gouging enforcement to check large corporations', cat: 'econ', lean: 'D', stanceKeys: [], keywords: ['corporate accountability','price gouging','monopoly','antitrust','big corporation','wall street','profiteering','consumer protection','fair competition','executive pay'] },
       // SCOPE (rural_ag), argued out September 2026. This key shipped as a one-line
       // entry with no boundary, and two federal waves refused to USE it in writing for
@@ -647,7 +719,24 @@
       // receipts are directed to some other public purpose is held below the top weight
       // because it is not purely a penalty.
       climate_action:     { label: '🌱 Climate Action & Clean Energy', chip: 'Act on climate and invest in clean energy', cat: 'enviro', lean: 'D', stanceKeys: [], keywords: ['climate','clean energy','renewable','renewables','emissions','carbon','greenhouse','solar','wind','pollution','environment','air quality','conservation','paris agreement','electric vehicle'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (ev_mandates): rules and credits that require or push sales of electric or zero-emission
+      // vehicles — California’s Advanced Clean Cars II and Advanced Clean Trucks
+      // waivers and the states that follow them, EPA vehicle standards set high
+      // enough to need EVs, and EV tax credits. A narrower key under Climate Action
+      // & Clean Energy, same family. Charging stations stay on infrastructure.
+      // POLARITY: 'support' = keep or add these rules or credits. 'oppose' = repeal them,
+      // such as the 2025 resolutions that ended the California waivers. No `lean`.
+      ev_mandates: { label: '🔌 Electric-Vehicle Rules & Credits', chip: 'Keep rules and tax credits that push a growing share of new cars and trucks to be electric', cat: 'enviro', parent: 'climate_action', stanceKeys: [], keywords: ['electric vehicle mandate','ev mandate','ev mandates','zero-emission vehicle','advanced clean cars','ev tax credit','clean vehicle credit','gas car ban'] },
       enviro_energy:      { label: '⚡ Energy Independence', chip: 'Use every energy source — gas, nuclear and renewables — to keep power reliable and affordable', cat: 'enviro', lean: 'R', stanceKeys: [], keywords: ['energy','energy independence','nuclear','natural gas','oil','grid','reliable','affordable','all of the above','domestic energy','baseload'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (nuclear_power): nuclear power plants — new reactors, small modular reactors, licensing
+      // speed, keeping plants open, and fuel and waste storage. Nuclear weapons are
+      // out. Not a child: backers span energy_production and climate_action, and a
+      // side here says nothing about oil, gas or renewables.
+      // POLARITY: 'support' = build or keep nuclear plants. 'oppose' = phase them out or
+      // block new ones. No `lean`.
+      nuclear_power: { label: '⚛️ Nuclear Power', chip: 'Build more nuclear power plants, including new small reactors', cat: 'enviro', stanceKeys: [], keywords: ['nuclear power','nuclear energy','nuclear reactor','nuclear reactors','small modular reactor','small modular reactors','advanced nuclear','nuclear plant'] },
       // SCOPE (energy_production): how much conventional supply and firm generating
       // capacity exists, and how hard it is to retire. The instruments on file are
       // federal lease sales and reopened acreage, pipeline authorisations ratified and
@@ -782,14 +871,39 @@
       // those words. A bill that is a single enhancement for one class of victim sits at
       // the narrow-link floor: the link is real, the measure is narrow.
       tough_on_crime:     { label: '🚔 Tough on Crime', chip: 'Crack down on crime with strong policing and tougher sentences for offenders', cat: 'justice', lean: 'R', stanceKeys: [], keywords: ['tough on crime','law and order','crime','violent crime','policing','police','criminal justice','repeat offenders','sentencing','safe streets','retail theft'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (death_penalty): capital punishment — federal and state death sentences, executions and
+      // methods, and which crimes qualify. Sentencing in general stays on
+      // justice_reform. A narrower key under Tough on Crime, same family.
+      // POLARITY: 'support' = keep, use or widen it. 'oppose' = abolish it, pause
+      // executions, or narrow it. No `lean`.
+      death_penalty: { label: '⚖️ Death Penalty', chip: 'Keep and use the death penalty for the worst crimes', cat: 'justice', parent: 'tough_on_crime', stanceKeys: [], keywords: ['death penalty','capital punishment','death row','death sentence'] },
       justice_balance:    { label: '⚖️ Safe & Fair Justice', chip: 'Fund police while adding training, body cameras and accountability for misconduct', cat: 'justice', stanceKeys: [], keywords: ['public safety','police','criminal justice','reform','accountability','community policing','safer communities','due process','rehabilitation','fair','balanced'] },
       justice_reform:     { label: '🤝 Criminal Justice Reform', chip: 'Reform sentencing and reduce mass incarceration', cat: 'justice', lean: 'D', stanceKeys: [], keywords: ['criminal justice reform','sentencing','incarceration','prison','first step act','bail reform','mass incarceration','reentry','rehabilitation','second chance','clemency','police reform'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (police_reform): rules on how police use force and answer for misconduct — chokehold and
+      // no-knock limits, misconduct databases, body cameras and qualified immunity.
+      // Police funding stays on back_police: a member can fund police and back
+      // these rules, so this is its own key, not the other side of back_police.
+      // justice_balance still states the blend. `police reform` stays in
+      // justice_reform's keywords so current routing is unchanged.
+      // POLARITY: 'support' = add these rules. 'oppose' = block them or keep qualified
+      // immunity as it is. No `lean`.
+      police_reform: { label: '🚓 Police Accountability Rules', chip: 'Set national rules for police conduct — limits on chokeholds and no-knock warrants, a misconduct registry and narrower qualified immunity', cat: 'justice', stanceKeys: [], keywords: ['police accountability','qualified immunity','chokehold','chokeholds','no-knock warrant','no-knock warrants','george floyd justice in policing act','police misconduct'] },
       cannabis_reform:    { label: '🌿 Cannabis Reform', chip: 'Legalize or decriminalize cannabis and clear past low-level convictions', cat: 'justice', stanceKeys: [], keywords: ['cannabis','marijuana','legalization','legalize','decriminalize','expunge','expungement','drug policy','hemp','recreational','medical marijuana'] },
 
       // ── Abortion & Reproductive Rights ──
       pro_life:           { label: '🕊 Pro-Life Protections', chip: 'Protect the unborn and limit abortion', cat: 'repro', lean: 'R', stanceKeys: [], keywords: ['pro-life','pro life','abortion','unborn','life','sanctity of life','heartbeat','dobbs','defund planned parenthood','adoption'] },
       repro_balance:      { label: '⚖️ Limits With Exceptions', chip: 'Allow early-term access with limits and clear exceptions', cat: 'repro', stanceKeys: [], keywords: ['abortion','reproductive','exceptions','rape','incest','life of the mother','viability','state','moderate','common ground','contraception'] },
       pro_choice:         { label: '✊ Protect Reproductive Rights', chip: 'Protect abortion access and reproductive freedom', cat: 'repro', lean: 'D', stanceKeys: [], keywords: ['reproductive rights','abortion rights','pro-choice','pro choice','roe','reproductive freedom','women\'s health','planned parenthood','bodily autonomy','contraception'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (ivf_access): in vitro fertilization and other fertility treatment — legal protection,
+      // insurance coverage and cost. Abortion stays on pro_life / pro_choice /
+      // repro_balance. Not a child of either: people on both sides of abortion back
+      // IVF, so a side here says nothing about a side there.
+      // POLARITY: 'support' = protect or widen access or coverage. 'oppose' = limit IVF or
+      // vote down a coverage or access protection. No `lean`.
+      ivf_access: { label: '👶 IVF & Fertility Care', chip: 'Protect access to IVF and other fertility treatment, and help families afford it', cat: 'repro', stanceKeys: [], keywords: ['ivf','in vitro fertilization','fertility treatment','fertility treatments','assisted reproductive technology','right to ivf'] },
 
       // ── Civil Rights & LGBTQ+ ──
       // SCOPE (religious_liberty): room for religious exercise and conscience inside a
@@ -835,6 +949,16 @@
       // 'oppose' = it subtracted one. The direction is read off the operative provision,
       // whatever the bill's stated purpose in enacting it.
       lgbtq_rights:       { label: '🏳️‍🌈 Protect LGBTQ+ Rights', chip: 'Protect LGBTQ+ rights and anti-discrimination laws', cat: 'rights', lean: 'D', stanceKeys: [], keywords: ['lgbtq','lgbt','gay','transgender','marriage equality','respect for marriage','anti-discrimination','equality','civil rights','pride','equal protection'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (trans_athletes): who may play on girls’ and women’s teams in school, college and
+      // service-academy sports, and the Title IX rules for sports. Other
+      // transgender questions (care, military service, documents) stay on
+      // lgbtq_rights. A narrower key under Protect LGBTQ+ Rights, same family:
+      // lgbtq_rights already counts participation rules.
+      // POLARITY: 'support' = let students play on the team that matches their gender
+      // identity. 'oppose' = limit girls’ and women’s teams by sex at birth, as the
+      // Protection of Women and Girls in Sports Act would. No `lean`.
+      trans_athletes: { label: '🏅 Transgender Athletes', chip: 'Let transgender students and athletes compete on teams that match their gender identity', cat: 'rights', parent: 'lgbtq_rights', stanceKeys: [], keywords: ['transgender athletes','transgender athlete','trans athletes','women\'s sports','girls\' sports','protection of women and girls in sports act'] },
       free_speech:        { label: '🗣 Free Speech Protections', chip: 'Protect free speech and limit government and Big Tech censorship', cat: 'rights', stanceKeys: [], keywords: ['free speech','first amendment','censorship','deplatform','viewpoint','expression','speech','big tech censorship','content moderation','silenced'] },
       end_dei:            { label: '🚫 End DEI Programs', chip: 'End diversity, equity and inclusion mandates in government and schools in favor of merit', cat: 'rights', lean: 'R', stanceKeys: [], keywords: ['dei','dei programs','diversity equity inclusion','diversity','equity','inclusion','end dei','anti-dei','anti dei','merit','merit based','meritocracy','affirmative action','colorblind','woke','wokeness','identity politics','critical race theory','crt'] },
 
@@ -864,6 +988,15 @@
       // posture.
       strong_defense:     { label: '🦅 Peace Through Strength', chip: 'Maintain the strongest military and stand firm abroad', cat: 'foreign', lean: 'R', stanceKeys: [], keywords: ['national defense','military','defense spending','ndaa','peace through strength','national security','armed forces','deterrence','china','adversaries','strong military'] },
       foreign_balance:    { label: '⚖️ Strategic Engagement', chip: 'Keep a strong military but lead through NATO and allied diplomacy, not solo action', cat: 'foreign', stanceKeys: [], keywords: ['foreign policy','diplomacy','alliances','nato','national security','strategic','allies','defense','engagement','statecraft','bipartisan'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (nato_commitment): U.S. membership in NATO and the Article 5 pledge — bills or statements on
+      // leaving, the rule that a President may not leave NATO without the Senate
+      // or an Act of Congress (FY2024 NDAA, sec. 1250A), and forces kept in Europe
+      // for NATO. Pressing allies to spend more is read as neither side. A narrower
+      // key under Strategic Engagement, same family. Ukraine aid stays on ukraine_aid.
+      // POLARITY: 'support' = stay in and keep the pledge. 'oppose' = leave NATO or cut
+      // the pledge. No `lean`.
+      nato_commitment: { label: '🛡️ NATO Commitment', chip: 'Stay in NATO and keep the U.S. pledge to defend its allies', cat: 'foreign', parent: 'foreign_balance', stanceKeys: [], keywords: ['nato','north atlantic treaty organization','article 5','nato allies','withdraw from nato'] },
       restraint:          { label: '🕊 Diplomacy & Restraint', chip: 'Prioritize diplomacy and limit foreign military intervention', cat: 'foreign', stanceKeys: [], keywords: ['diplomacy','restraint','end endless wars','foreign aid','intervention','peace','de-escalation','troops home','war powers','negotiation'] },
       // ACCOUNTABILITY STANCES PASS (Nov 2026; db/accountability-stances-2026-11.json).
       // SCOPE (no_new_wars): the pledge itself — that the United States starts no new
@@ -990,12 +1123,73 @@
       // OUT. NO POLE, for the iran_policy reason: it sits in _RD_NO_POLE and no side
       // is ever read on it. No `lean`.
       venezuela_policy:   { label: '🇻🇪 Venezuela', chip: 'What the United States does about Venezuela — hostilities, oil revenue, and duties on its oil buyers', cat: 'foreign', stanceKeys: [], keywords: ['venezuela','venezuelan','caracas','venezuelan oil','maduro'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (china_policy): U.S. policy toward the People’s Republic of China other than tariffs —
+      // export controls, investment screening both ways, Chinese purchases of U.S.
+      // farmland, apps and networks tied to Beijing, and military deterrence in
+      // the Indo-Pacific. Tariffs on Chinese goods stay on tariffs_china (Economy
+      // family). Unlike iran_policy or ukraine_policy this key has a side, so it can
+      // parent taiwan_support and tiktok_ban.
+      // POLARITY: 'support' = tighten those limits or strengthen deterrence. 'oppose' =
+      // ease them or favor closer engagement. No `lean`.
+      china_policy: { label: '🇨🇳 Countering China', chip: 'Take a firmer line on China’s government — limit its access to U.S. technology, land and investment, and deter it militarily', cat: 'foreign', stanceKeys: [], keywords: ['china policy','chinese communist party','ccp','people\'s republic of china','beijing','export controls','outbound investment','chinese farmland'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (taiwan_support): U.S. security aid, arms sales, training, trade and official ties with
+      // Taiwan. A narrower key under Countering China, same family: backing Taiwan
+      // is a firmer line toward Beijing.
+      // POLARITY: 'support' = more aid, arms or ties. 'oppose' = cut or hold them back.
+      // No `lean`.
+      taiwan_support: { label: '🇹🇼 Support for Taiwan', chip: 'Back Taiwan with U.S. arms sales, security aid and closer ties to deter an attack', cat: 'foreign', parent: 'china_policy', stanceKeys: [], keywords: ['taiwan','taiwanese','taipei','taiwan relations act','arms sales to taiwan','taiwan strait'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (tiktok_ban): the Protecting Americans from Foreign Adversary Controlled Applications
+      // Act (Public Law 118-50, Division H) and its enforcement — a forced sale or
+      // a ban for apps controlled by China or another foreign adversary. A narrower
+      // key under Countering China, same family. Kids-online rules stay on
+      // kids_online_safety.
+      // POLARITY: 'support' = require the sale or the ban. 'oppose' = repeal or block
+      // that requirement. No `lean`.
+      tiktok_ban: { label: '📱 TikTok Sell-or-Ban Law', chip: 'Require TikTok and other apps controlled by foreign adversaries to cut ties with them or be banned in the U.S.', cat: 'foreign', parent: 'china_policy', stanceKeys: [], keywords: ['tiktok ban','ban tiktok','bytedance','foreign adversary controlled applications','divest tiktok'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (russia_sanctions): sanctions, export controls and seizure of frozen state assets aimed at
+      // Russia’s government, banks, oil trade and leaders, including penalties on
+      // buyers of Russian oil. Aid to Ukraine stays on ukraine_aid. Not a child of
+      // ukraine_aid: a member can back sanctions and oppose more aid.
+      // POLARITY: 'support' = add or keep sanctions. 'oppose' = lift or ease them. No
+      // `lean`.
+      russia_sanctions: { label: '🇷🇺 Sanctions on Russia', chip: 'Keep and tighten U.S. sanctions on Russia’s government, banks and oil trade', cat: 'foreign', stanceKeys: [], keywords: ['russia sanctions','sanctions on russia','russian oil','russian sovereign assets','repo act','secondary sanctions'] },
       veterans:           { label: '🎖 Take Care of Veterans', chip: 'Deliver better healthcare, benefits and support for the men and women who served', cat: 'foreign', stanceKeys: [], keywords: ['veteran','veterans','va','veterans affairs','gi bill','servicemember','service member','military families','va health','troops','wounded warrior','military service'] },
 
       // ── Technology & Privacy ──
       tech_innovation:    { label: '🚀 Innovation & Light Rules', chip: 'Let American tech and AI innovate with minimal red tape', cat: 'tech', lean: 'R', stanceKeys: [], keywords: ['technology','innovation','ai','artificial intelligence','deregulation','tech leadership','startup','crypto','light touch','competitiveness','semiconductor'] },
       crypto_cbdc:        { label: '🪙 Cryptocurrency Rules & Digital Dollar', chip: 'Create clear rules for digital assets while protecting consumers and financial privacy', cat: 'tech', stanceKeys: [], keywords: ['cryptocurrency','crypto','bitcoin','digital asset','stablecoin','genius act','clarity act','blockchain','central bank digital currency','cbdc','digital dollar','financial privacy'] },
       tech_balance:       { label: '⚖️ Smart Tech Guardrails', chip: 'Let tech innovate but require data-privacy, online-safety and age-verification rules', cat: 'tech', stanceKeys: ['dataCenters'], keywords: ['technology','ai','guardrails','regulation','innovation','safety','age verification','social media','consumer protection','balanced','modernization'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (ai_regulation): rules on how AI systems are built and used — safety testing, disclosure,
+      // deepfake limits and who is liable for harm. A moratorium on state AI laws
+      // is read as oppose only when it sets no federal rule in their place. A
+      // narrower key under Smart Tech Guardrails, same family. Data centers stay on
+      // the datacenter_* keys; AI investment stays on tech_innovation.
+      // POLARITY: 'support' = add or keep AI rules. 'oppose' = block or remove them. No
+      // `lean`.
+      ai_regulation: { label: '🤖 AI Safety Rules', chip: 'Set safety, testing and transparency rules for artificial intelligence', cat: 'tech', parent: 'tech_balance', stanceKeys: [], keywords: ['ai regulation','artificial intelligence regulation','ai safety','ai guardrails','ai moratorium','deepfake','deepfakes'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (kids_online_safety): rules for minors online — the Kids Online Safety Act, COPPA, age checks
+      // for apps and sites, social-media limits for minors, and AI chatbots and
+      // minors. A narrower key under Smart Tech Guardrails, same family. Adult data
+      // privacy stays on privacy_rights; Section 230 is its own key.
+      // POLARITY: 'support' = add or keep these duties. 'oppose' = block or remove them.
+      // No `lean`.
+      kids_online_safety: { label: '🧒 Kids Online Safety', chip: 'Require online platforms to protect children — safer default settings, age checks and parent controls', cat: 'tech', parent: 'tech_balance', stanceKeys: [], keywords: ['kids online safety','kids online safety act','kosa','coppa','children\'s online privacy','age verification','online safety for kids'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (section_230): Section 230 of the Communications Act (47 U.S.C. 230) — bills to repeal,
+      // sunset or narrow it. Kids-online rules that leave 230 alone stay on
+      // kids_online_safety; government pressure on platforms stays on free_speech.
+      // Not a child of either guardrails or free speech: people on every side of
+      // those keys want to keep 230 or cut it. `section 230` stays in
+      // privacy_rights' keywords so current routing is unchanged.
+      // POLARITY: 'support' = keep the shield. 'oppose' = repeal, sunset or narrow it.
+      // No `lean`.
+      section_230: { label: '🌐 Section 230', chip: 'Keep Section 230’s legal shield, so websites are not treated as the publisher of what their users post', cat: 'tech', stanceKeys: [], keywords: ['section 230','communications decency act','230 protections','liability shield'] },
       // ── Data Centers & Growth (the 'dc' facet family) ──
       // Three flat issue keys let a record be pro-growth yet water/power-skeptical
       // at once — the tension is the data, not an editorial caveat. POLARITY: on
@@ -1084,6 +1278,16 @@
       // Electoral Count Act questions (checks_balances) — those are not
       // administration of the ballot.
       election_security:  { label: '🔐 Election Security & Ballot Safeguards', chip: 'Verify eligibility and secure how ballots are handled, tracked and audited', cat: 'democracy', parent: 'election_integrity', stanceKeys: ['campaign'], keywords: ['election security','ballot security','chain of custody','ballot handling','proof of citizenship','documentary proof of citizenship','citizenship verification','noncitizen voting','non-citizen voting','voter id','voter identification','photo id','voter roll','voter rolls','list maintenance','post-election audit','risk-limiting audit','audit','signature verification','ballot tracking','drop box security','election funding conditions','voter fraud','election crimes'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (proof_of_citizenship): documentary proof of citizenship when registering to vote (the SAVE Act
+      // and SAVE America Act) and checks of voter rolls against citizenship records.
+      // Photo ID at the polls stays on voter_id; non-citizen voting in local
+      // elections stays on election_security. A narrower key under Election
+      // Integrity, same family. `proof of citizenship` stays in election_security's
+      // keywords so current routing is unchanged.
+      // POLARITY: 'support' = require documents to register. 'oppose' = keep registration
+      // on a sworn statement of citizenship. No `lean`.
+      proof_of_citizenship: { label: '🪪 Proof of Citizenship to Register', chip: 'Require documentary proof of U.S. citizenship to register to vote in federal elections', cat: 'democracy', parent: 'election_integrity', stanceKeys: [], keywords: ['proof of citizenship','documentary proof of citizenship','save act','save america act','safeguard american voter eligibility'] },
       election_integrity: { label: '🗳 Election Integrity', chip: 'Secure elections with voter ID and audits', cat: 'democracy', lean: 'R', stanceKeys: ['campaign'], keywords: ['election integrity','voter id','election security','audit','clean elections','citizenship verification','ballot security','fraud','voter rolls'] },
       voter_id:           { label: '🪪 Voter ID & Election Integrity', chip: 'Require photo ID to vote and tighten safeguards against voter fraud', cat: 'democracy', lean: 'R', parent: 'election_integrity', stanceKeys: ['campaign'], keywords: ['voter id','voter identification','photo id','election integrity','voter fraud','ballot security','clean elections','citizenship verification','proof of citizenship'] },
       democracy_balance:  { label: '⚖️ Secure & Accessible Voting', chip: 'Require voter ID but keep early voting and mail ballots widely available', cat: 'democracy', stanceKeys: ['termLimits','campaign'], keywords: ['voting','elections','secure','accessible','bipartisan','term limits','transparency','accountability','reform','campaign finance','redistricting','voter id','mail voting','early voting'] },
@@ -1100,6 +1304,13 @@
       // scoring asymmetry — nothing in the match reads `lean` since the party nudge was
       // retired. Left in place as branding-disambiguation data for word-action.js.
       voting_access:      { label: '📩 Expand Voting Access', chip: 'Protect and expand access to the ballot box', cat: 'democracy', lean: 'D', stanceKeys: [], keywords: ['voting rights','voting access','ballot access','mail voting','early voting','automatic registration','john lewis','enfranchise','expand voting','democracy'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (mail_voting): mail and absentee voting — no-excuse absentee voting, all-mail elections,
+      // drop boxes, and the deadlines for mailing and counting ballots. ID rules stay
+      // on voter_id. A narrower key under Expand Voting Access, same family.
+      // POLARITY: 'support' = keep or widen mail voting. 'oppose' = end or narrow it, such
+      // as earlier receipt deadlines or fewer drop boxes. No `lean`.
+      mail_voting: { label: '📬 Vote by Mail', chip: 'Protect and expand voting by mail and absentee ballots', cat: 'democracy', parent: 'voting_access', stanceKeys: [], keywords: ['mail voting','vote by mail','mail-in ballot','mail-in ballots','mail ballots','absentee ballot','absentee voting','drop boxes'] },
       // CIVIC RULES & SAFETY NET KEYS PASS (Nov 2026; keys only — no position is seeded).
       // SCOPE (redistricting_gerrymandering): who draws congressional and legislative
       // district lines and by what rules — independent or nonpartisan commissions,
@@ -1109,6 +1320,13 @@
       // map-drawing away from partisan control; 'oppose' = keep it with the legislature
       // that holds the majority. No `lean`.
       redistricting_gerrymandering: { label: '🧩 Redistricting & Gerrymandering', chip: 'Draw congressional and legislative maps through independent, nonpartisan processes instead of partisan gerrymanders', cat: 'democracy', stanceKeys: [], keywords: ['gerrymandering','gerrymander','independent redistricting commission','mid-decade redistricting'] },
+      // More keys pass (Dec 2026); keys only, no position seeded.
+      // SCOPE (electoral_college): how the president is chosen — the Electoral College, a national popular
+      // vote, the National Popular Vote Interstate Compact, and amendments to
+      // abolish it. District maps stay on redistricting_gerrymandering.
+      // POLARITY: 'support' = keep it. 'oppose' = abolish it, replace it with a national
+      // popular vote, or join the compact. No `lean`.
+      electoral_college: { label: '🏛 Electoral College', chip: 'Keep the Electoral College for choosing the president', cat: 'democracy', stanceKeys: [], keywords: ['electoral college','national popular vote','national popular vote interstate compact','popular vote compact'] },
 
       // ── Government Reform & Term Limits ──
       term_limits:        { label: '⏳ Term Limits for Congress', chip: 'Set term limits so Congress gets fresh faces instead of career politicians', cat: 'reform', stanceKeys: ['termLimits'], keywords: ['term limit','term limits','career politician','citizen legislator','rotation in office','government reform','accountability','revolving door'] },
@@ -1354,31 +1572,31 @@
     var CORE_NATIONAL_ISSUES = [
       { key: 'economy_cost_of_living', label: '💵 Economy, Cost of Living & Infrastructure',
         blurb: 'Jobs, wages, inflation, taxes on households, housing, the cost of raising children, money and digital assets, the rules the tech and AI industries build under, and the public works — roads, transit, broadband — the rest of it runs on.',
-        keys: ['cost_living','tax_middle_class','prop_tax','econ_growth','econ_smallbiz','econ_trade','econ_balance','econ_workers','econ_corp_account','rural_ag','housing','housing_build','housing_support','housing_first_time','homeless','property_tax','tariffs_china','tariffs_growth','tariffs_prices','tariffs_authority','crypto_cbdc','sound_money','dev_district_finance','child_care','paid_leave','family_support','infrastructure','transit','broadband','tech_innovation','tech_balance'] },
+        keys: ['cost_living','tax_middle_class','prop_tax','econ_growth','econ_smallbiz','econ_trade','econ_balance','econ_workers','econ_corp_account','rural_ag','housing','housing_build','housing_support','housing_first_time','homeless','property_tax','tariffs_china','tariffs_growth','tariffs_prices','tariffs_authority','crypto_cbdc','sound_money','dev_district_finance','child_care','paid_leave','family_support','infrastructure','transit','broadband','tech_innovation','tech_balance','minimum_wage','union_rights','ai_regulation','kids_online_safety','section_230'] },
       { key: 'immigration_border', label: '🛡 Immigration & Border Security',
         blurb: 'Border enforcement, legal immigration, asylum, and fentanyl trafficking.',
-        keys: ['border_security','immig_legal','immig_balance','immigration_reform','immig_fentanyl','deportations','birthright_citizenship'] },
+        keys: ['border_security','immig_legal','immig_balance','immigration_reform','immig_fentanyl','deportations','birthright_citizenship','daca_dreamers','asylum_rules','h1b_visas'] },
       { key: 'healthcare', label: '🏥 Healthcare Costs & Access',
         blurb: 'Coverage, premiums, drug prices, rural care, mental health, senior benefits, and the rules on tobacco and nicotine products.',
-        keys: ['healthcare_market','health_drug_prices','health_balance','healthcare','health_mental','health_rural','medical_freedom','social_security','healthcare_costs','tobacco_nicotine','public_health_vs_chemical_liability','safety_net_work_requirements'] },
+        keys: ['healthcare_market','health_drug_prices','health_balance','healthcare','health_mental','health_rural','medical_freedom','social_security','healthcare_costs','tobacco_nicotine','public_health_vs_chemical_liability','safety_net_work_requirements','medicare','medicaid','aca_subsidies'] },
       { key: 'spending_debt_waste', label: '🧾 Government Spending, Debt & Waste',
         blurb: 'Federal spending, the national debt, balanced budgets, rooting out waste, and the case for funding public services instead.',
-        keys: ['lower_taxes','gov_waste','gov_balance','national_debt','audit_spending','end_fed','gov_regulation','cut_spending','gov_services','wealth_inequality_tax_fairness'] },
+        keys: ['lower_taxes','gov_waste','gov_balance','national_debt','audit_spending','end_fed','gov_regulation','cut_spending','gov_services','wealth_inequality_tax_fairness','debt_ceiling'] },
       { key: 'abortion_repro', label: '🕊 Abortion / Reproductive Rights',
         blurb: 'Abortion access, limits and exceptions, and reproductive freedom.',
-        keys: ['pro_life','repro_balance','pro_choice'] },
+        keys: ['pro_life','repro_balance','pro_choice','ivf_access'] },
       { key: 'guns', label: '🔫 Gun Rights & Gun Control',
         blurb: 'Second Amendment rights, background checks, red-flag laws, and gun-safety measures.',
         keys: ['gun_rights','gun_balance','gun_safety'] },
       { key: 'climate_energy', label: '🌱 Climate, Energy & Land',
         blurb: 'Climate action, clean and domestic energy, water, disaster resilience, who owns and may use the public estate, and what a government may do to a parcel its owner holds.',
-        keys: ['climate_action','enviro_energy','enviro_balance','lands_energy','lands_preserve','lands_keep_public','lands_balance','lands_local','property_rights','datacenter_growth','datacenter_water','datacenter_power','disaster_resilience','water','great_salt_lake','water_storage','energy_production','permitting_reform','tribal_consultation','mine_cleanup'] },
+        keys: ['climate_action','enviro_energy','enviro_balance','lands_energy','lands_preserve','lands_keep_public','lands_balance','lands_local','property_rights','datacenter_growth','datacenter_water','datacenter_power','disaster_resilience','water','great_salt_lake','water_storage','energy_production','permitting_reform','tribal_consultation','mine_cleanup','nuclear_power','ev_mandates'] },
       { key: 'crime_safety', label: '👮 Crime & Public Safety',
         blurb: 'Policing, violent crime, sentencing and justice reform, and public safety.',
-        keys: ['back_police','justice_balance','justice_reform','cannabis_reform','tough_on_crime'] },
+        keys: ['back_police','justice_balance','justice_reform','cannabis_reform','tough_on_crime','death_penalty','police_reform'] },
       { key: 'election_integrity', label: '🗳 Election Integrity',
         blurb: 'Election security, voter ID, ballot access, and the integrity of the vote.',
-        keys: ['election_integrity','election_security','democracy_balance','voting_access','voter_id','redistricting_gerrymandering'] },
+        keys: ['election_integrity','election_security','democracy_balance','voting_access','voter_id','redistricting_gerrymandering','proof_of_citizenship','mail_voting','electoral_college'] },
       { key: 'checks_and_balances', label: '⚖️ Checks, Balances & Government Reform',
         blurb: 'War powers, the power of the purse, congressional oversight, court orders and court structure, the line between federal and state authority, control of the career civil service, and the rules that hold officeholders to account — term limits, ethics, disclosure, stock trading and money in politics.',
         keys: ['checks_balances','war_powers','judicial_check','power_of_purse','congress_oversight','states_federal_power','state_standing','guard_authority','civil_service_control','scotus_reform','term_limits','stock_trading_ban','gov_transparency','campaign_finance','reform_balance','epstein_files_transparency','fed_independence','senate_filibuster'] },
@@ -1387,10 +1605,10 @@
         keys: ['school_choice','edu_balance','public_schools','edu_college_cost','edu_parental','student_debt_college_access'] },
       { key: 'civil_rights_culture', label: '⚖️ Civil Rights, Culture & DEI',
         blurb: 'Equal treatment and civil rights, religious liberty, free speech, personal privacy and surveillance, and the debate over DEI.',
-        keys: ['religious_liberty','rights_balance','lgbtq_rights','free_speech','end_dei','privacy_rights'] },
+        keys: ['religious_liberty','rights_balance','lgbtq_rights','free_speech','end_dei','privacy_rights','trans_athletes'] },
       { key: 'foreign_policy_defense', label: '🦅 Foreign Policy & National Security',
         blurb: 'National defense, alliances and diplomacy, America First priorities, support for Israel, U.S. policy toward Iran, Ukraine, Yemen and Venezuela, and support for veterans.',
-        keys: ['strong_defense','foreign_balance','restraint','no_new_wars','america_first','america_first_fp','israel_support','iran_policy','ukraine_policy','yemen_policy','venezuela_policy','veterans','ukraine_aid','iran_hostilities','israel_military_aid'] },
+        keys: ['strong_defense','foreign_balance','restraint','no_new_wars','america_first','america_first_fp','israel_support','iran_policy','ukraine_policy','yemen_policy','venezuela_policy','veterans','ukraine_aid','iran_hostilities','israel_military_aid','china_policy','taiwan_support','tiktok_ban','russia_sanctions','nato_commitment'] },
     ];
     try { window.CORE_NATIONAL_ISSUES = CORE_NATIONAL_ISSUES; } catch (e) {}
 
