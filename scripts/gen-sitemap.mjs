@@ -707,6 +707,10 @@ const urls = [
   // /about. Appended last: no existing line moves.
   "/terms",
   "/privacy",
+  // ── /sunlight-healthcare ──────────────────────────────────────────────────
+  // The Sunlight Healthcare ledger, a static public page of official records
+  // with its own canonical. Appended last: no existing line moves.
+  "/sunlight-healthcare",
 ];
 
 // Two addresses reaching the same page would be this file recommending a record

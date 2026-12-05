@@ -48,13 +48,14 @@ const S = w.PDXSunlight;
 const STUBS = [
   { key: "sunlight_banking", label: "Sunlight Banking", file: "sunlight-banking.html", href: "/sunlight-banking" },
   { key: "sunlight_concrete", label: "Sunlight Concrete", file: "sunlight-concrete.html", href: "/sunlight-concrete" },
+  { key: "sunlight_healthcare", label: "Sunlight Healthcare", file: "sunlight-healthcare.html", href: "/sunlight-healthcare" },
 ];
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("two sub-tags sit under Sunlight Governance");
 {
   eq(S.TAG.key, "sunlight_governance", "the parent tag key moved");
-  eq(S.SUB_TAGS.length, 2, "sub-tag count");
+  eq(S.SUB_TAGS.length, 3, "sub-tag count");
   for (const st of STUBS) {
     const t = S.subTagOf(st.key);
     ok(t, `sub-tag ${st.key} is missing`);
@@ -105,7 +106,7 @@ for (const st of STUBS) {
   ok(new RegExp(`<h1[^>]*>${st.label}</h1>`).test(main), `${st.file} heading`);
   ok(main.includes('data-sunlight-tag="sunlight_governance"') && main.includes(`data-sunlight-tag="${st.key}"`), `${st.file} does not carry both tags`);
   // Concrete now carries a first filled-in ledger (data-sg-ledger); Banking is still a stub.
-  ok(/data-sg-stub/.test(main) || (st.key === "sunlight_concrete" && /data-sg-ledger/.test(main) && /data-sg-notyet/.test(main)), `${st.file} is not marked as a stub or a ledger with a "not yet" note`);
+  ok(/data-sg-stub/.test(main) || (["sunlight_concrete", "sunlight_healthcare"].includes(st.key) && /data-sg-ledger/.test(main) && /data-sg-notyet/.test(main)), `${st.file} is not marked as a stub or a ledger with a "not yet" note`);
 
   const goal = /<p class="sg-summary" id="sg-goal" data-sg-goal>([\s\S]*?)<\/p>/.exec(main);
   ok(goal && strip(goal[1]).split(/(?<=[.!?])\s+/).filter(Boolean).length === 1, `${st.file} goal is not one sentence`);
@@ -153,12 +154,31 @@ section("the home lists both sub-tags; nothing else moved");
   const home = R("sunlight.html");
   for (const st of STUBS) ok(new RegExp(`data-sh-subtag="${st.key}"[\\s\\S]*?href="${st.href}"`).test(home), `/sunlight does not link ${st.href}`);
   const rmp = R("sunlight-rocky-mountain-power.html");
-  ok(!/sunlight-banking|sunlight-concrete|data-sunlight-mpt/.test(rmp), "the RMP page changed");
+  ok(!/sunlight-banking|sunlight-concrete|sunlight-healthcare|data-sunlight-mpt/.test(rmp), "the RMP page changed");
   const sw = R("sw.js");
   const shell = (/const SHELL_ASSETS = \[([\s\S]*?)\];/.exec(sw) || [])[1] || "";
-  ok(!/sunlight-banking|sunlight-concrete/.test(shell), "the stubs were added to the precache");
+  ok(!/sunlight-banking|sunlight-concrete|sunlight-healthcare/.test(shell), "the stubs were added to the precache");
   const migs = readdirSync(join(ROOT, "netlify/database/migrations"));
-  ok(!migs.some((m) => /banking|concrete|market_power/i.test(m)), "a migration was added for the sub-tags");
+  ok(!migs.some((m) => /banking|concrete|sunlight_healthcare|market_power/i.test(m)), "a migration was added for the sub-tags");
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+section("the Healthcare ledger stays honest");
+{
+  const html = R("sunlight-healthcare.html");
+  const L = JSON.parse(R("sunlight-healthcare-ledger.json"));
+  const rows = L.hospital_rows;
+  eq(rows.length, L.hospitals.count, "ledger hospital count");
+  const c = L.price_posting.counts;
+  eq(c.posted + c.could_not_check + c.not_found_where_checked + c.exempt, rows.length, "price-posting counts add up");
+  ok(rows.every((r) => ["posted", "could_not_check", "not_found", "exempt"].includes(r.price_file)), "a hospital has an unknown price-file status");
+  ok(rows.filter((r) => r.price_file === "posted").every((r) => /^https:\/\//.test(r.mrf_url || "")), "a posted row has no file link");
+  eq((html.match(/class="hc-st hc-cnc"/g) || []).length, c.could_not_check, "could-not-check rows on the page");
+  ok(/does <b>not<\/b> mean the file is missing/.test(html), "the could-not-check note is missing");
+  ok(!/\bmissing\b/i.test(strip(html).replace(/does not mean the file is missing/i, "")), "the page calls a hospital missing");
+  ok(/Idaho/.test(html), "the Idaho hospital in the Intermountain return is not noted");
+  ok(!/covered_recipient_(first|last)_name|Dr\. [A-Z]/.test(html), "an individual doctor is named");
+  ok(L.open_payments.general_total > 0 && Math.abs(L.open_payments.general_total - L.open_payments.general_total_from_records) < 1, "Open Payments totals disagree");
 }
 
 if (failures.length) {

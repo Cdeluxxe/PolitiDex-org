@@ -1,0 +1,1224 @@
+{
+ "title": "Sunlight Healthcare — Utah",
+ "as_of": "2026-12-05",
+ "note": "Built only from official public records. Each number says what it is and is not. A 'could not check' result means our check did not get an answer from the site; it says nothing about the hospital.",
+ "hospitals": {
+  "source": {
+   "title": "Hospital General Information",
+   "id": "xubh-q36u",
+   "modified": "2026-10-26",
+   "released": "2026-11-12",
+   "url": "https://data.cms.gov/provider-data/dataset/xubh-q36u"
+  },
+  "count": 52,
+  "owner_groups": {
+   "nonprofit": 31,
+   "for-profit": 16,
+   "government": 5
+  }
+ },
+ "price_posting": {
+  "rule": "45 CFR Part 180 (in effect since January 1, 2021)",
+  "checked_on": "2026-12-05",
+  "counts": {
+   "posted": 36,
+   "file_opened": 35,
+   "could_not_check": 14,
+   "not_found_where_checked": 1,
+   "exempt": 1
+  }
+ },
+ "hospital_rows": [
+  {
+   "ccn": "460001",
+   "name": "INTERMOUNTAIN HEALTH UTAH VALLEY HOSPITAL",
+   "city": "Provo",
+   "county": "Utah",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/utah-valley-hospital/about/price-transparency",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_utah-valley-hospital_standardcharges.ashx",
+   "mrf_http": 200,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460003",
+   "name": "HOLY CROSS HOSPITAL - SALT LAKE",
+   "city": "Salt Lake City",
+   "county": "Salt Lake",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Proprietary",
+   "owner_group": "for-profit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://mountain.commonspirit.org/cms-hpt.txt",
+   "source_page": "https://www.mountain.commonspirit.org/price-transparency",
+   "mrf_url": "https://csdam.widen.net/content/ap4lf1fhgd/original/621795214-1043915523_catholic-health-initiatives-colorado_standardcharges.csv",
+   "mrf_http": 206,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460004",
+   "name": "INTERMOUNTAIN HEALTH MCKAY-DEE HOSPITAL",
+   "city": "Ogden",
+   "county": "Weber",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/mckay-dee-hospital/about/price-transparency",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_mckaydee-hospital-center_standardcharges.ashx",
+   "mrf_http": 200,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460005",
+   "name": "OGDEN REGIONAL MEDICAL CENTER",
+   "city": "Ogden",
+   "county": "Weber",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Proprietary",
+   "owner_group": "for-profit",
+   "checked_on": "2026-12-05",
+   "price_file": "could_not_check",
+   "hpt_url": "https://www.ogdenregional.com/cms-hpt.txt",
+   "note": "The site answered with a bot check or rate limit (HTTP 429, Vercel Security Checkpoint), not the file."
+  },
+  {
+   "ccn": "460006",
+   "name": "LDS HOSPITAL",
+   "city": "Salt Lake City",
+   "county": "Salt Lake",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/lds-hospital/about/price-transparency",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_lds-hospital_standardcharges.ashx",
+   "mrf_http": 200,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460007",
+   "name": "INTERMOUNTAIN HEALTH CEDAR CITY HOSPITAL",
+   "city": "Cedar City",
+   "county": "Iron",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/cedar-city-hospital/about/price-transparency",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_cedar-city-hospital_standardcharges.ashx",
+   "mrf_http": 200,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460009",
+   "name": "UNIVERSITY OF UTAH HOSPITAL AND CLINICS",
+   "city": "Salt Lake City",
+   "county": "Salt Lake",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Government - State",
+   "owner_group": "government",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://healthcare.utah.edu/cms-hpt.txt",
+   "source_page": "https://healthcare.utah.edu/pricing",
+   "mrf_url": "https://md.utah.edu/pricing/876000525_UNIVERSITY-OF-UTAH-HOSPITAL-AND-CLINICS_standardcharges.csv",
+   "mrf_http": 206,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460010",
+   "name": "INTERMOUNTAIN MEDICAL CENTER",
+   "city": "Murray",
+   "county": "Salt Lake",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/intermountain-medical-center/about/price-transparency",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_intermountain-medical-center_standardcharges.ashx",
+   "mrf_http": 200,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460011",
+   "name": "CASTLEVIEW HOSPITAL",
+   "city": "Price",
+   "county": "Carbon",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Proprietary",
+   "owner_group": "for-profit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.castleviewhospital.net/cms-hpt.txt",
+   "source_page": "https://www.castleviewhospital.net/hospital-charges-listing",
+   "mrf_url": "https://www.castleviewhospital.net/docs/ahcastleviewhospitallibraries/hcl/mrf3q26/621762357_castleview-hospital_standardcharges.csv.zip",
+   "mrf_http": 206,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460013",
+   "name": "MOUNTAIN VIEW HOSPITAL",
+   "city": "Payson",
+   "county": "Utah",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Proprietary",
+   "owner_group": "for-profit",
+   "checked_on": "2026-12-05",
+   "price_file": "could_not_check",
+   "hpt_url": "https://mvhpayson.com/cms-hpt.txt",
+   "note": "The site answered with a bot check or rate limit (HTTP 429, Vercel Security Checkpoint), not the file."
+  },
+  {
+   "ccn": "460014",
+   "name": "MOUNTAIN WEST MEDICAL CENTER",
+   "city": "Tooele",
+   "county": "Tooele",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Proprietary",
+   "owner_group": "for-profit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://mountainwestmc.com/cms-hpt.txt",
+   "source_page": "https://apps.para-hcfs.com/PTT/FinalLinks/MountainWest.aspx",
+   "mrf_url": "https://apps.para-hcfs.com/PTT/FinalLinks/Reports.aspx?dbName=dbMWMCTOOELEUT&type=CDMWithoutLabel&fileType=CSV",
+   "mrf_http": 0,
+   "mrf_reachable": false
+  },
+  {
+   "ccn": "460015",
+   "name": "INTERMOUNTAIN HEALTH LOGAN REGIONAL HOSPITAL",
+   "city": "Logan",
+   "county": "Cache",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/logan-regional-hospital/about/price-transparency",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_logan-regional-hospital_standardcharges.ashx",
+   "mrf_http": 200,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460017",
+   "name": "BRIGHAM CITY COMMUNITY HOSPITAL",
+   "city": "Brigham City",
+   "county": "Box Elder",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Proprietary",
+   "owner_group": "for-profit",
+   "checked_on": "2026-12-05",
+   "price_file": "could_not_check",
+   "hpt_url": "https://brighamcityhospital.com/cms-hpt.txt",
+   "note": "The site answered with a bot check or rate limit (HTTP 429, Vercel Security Checkpoint), not the file."
+  },
+  {
+   "ccn": "460019",
+   "name": "UINTAH BASIN MEDICAL CENTER",
+   "city": "Roosevelt",
+   "county": "Duchesne",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Voluntary non-profit - Other",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://s46669.pcdn.co/wp-content/uploads/sites/227/2026/05/cms-hpt.txt",
+   "source_page": "https://www.cdmpricing.com/6e8a5a2ffad6b97f31198aa99dbc26b1",
+   "mrf_url": "https://apim.services.craneware.com/api-pricing-transparency/api/public/6e8a5a2ffad6b97f31198aa99dbc26b1/charges/mrf",
+   "mrf_http": 200,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460021",
+   "name": "ST. GEORGE REGIONAL HOSPITAL",
+   "city": "St George",
+   "county": "Washington",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/st-george-regional-hospital/about/price-transparency",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_st-george-regional-hospital_standardcharges.ashx",
+   "mrf_http": 200,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460023",
+   "name": "AMERICAN FORK HOSPITAL",
+   "city": "American Fork",
+   "county": "Utah",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/american-fork-hospital/about/price-transparency",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_american-fork-hospital_standardcharges.ashx",
+   "mrf_http": 200,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460026",
+   "name": "INTERMOUNTAIN HEALTH SEVIER VALLEY HOSPITAL",
+   "city": "Richfield",
+   "county": "Sevier",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/sevier-valley-hospital/about/price-transparency",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_sevier-valley-hospital_standardcharges.ashx",
+   "mrf_http": 200,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "46002F",
+   "name": "VA SALT LAKE CITY HEALTHCARE - GEORGE E. WAHLEN VA MEDICAL CENTER",
+   "city": "Salt Lake City",
+   "county": "Salt Lake",
+   "type": "Acute Care - Veterans Administration",
+   "cms_ownership": "Veterans Health Administration",
+   "owner_group": "government",
+   "checked_on": "2026-12-05",
+   "price_file": "exempt",
+   "note": "Hospitals run by the federal government, like VA medical centers, are not covered by the rule (45 CFR 180.30)."
+  },
+  {
+   "ccn": "460030",
+   "name": "ASHLEY REGIONAL MEDICAL CENTER",
+   "city": "Vernal",
+   "county": "Uintah",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Proprietary",
+   "owner_group": "for-profit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.ashleyregional.com/cms-hpt.txt",
+   "source_page": "https://www.ashleyregional.com/hospital-charges-listing",
+   "mrf_url": "https://www.ashleyregional.com/docs/ahashleyregionalmedicalcenterlibraries/hcl/mrf3q26/621762532_ashley-regional-medical-center_standardcharges.csv.zip",
+   "mrf_http": 206,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460039",
+   "name": "INTERMOUNTAIN HEALTH BEAR RIVER VALLEY HOSPITAL",
+   "city": "Tremonton",
+   "county": "Box Elder",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/bear-river-valley-hospital/about/hospital-prices",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_bear-river-valley-hospital_standardcharges.ashx",
+   "mrf_http": 200,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460041",
+   "name": "HOLY CROSS HOSPITAL-DAVIS",
+   "city": "Layton",
+   "county": "Davis",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://mountain.commonspirit.org/cms-hpt.txt",
+   "source_page": "https://www.mountain.commonspirit.org/price-transparency",
+   "mrf_url": "https://csdam.widen.net/content/isl9lrhj0x/original/680562507-1346945839_catholic-health-initiatives-colorado_standardcharges.csv",
+   "mrf_http": 206,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460042",
+   "name": "LAKEVIEW HOSPITAL",
+   "city": "Bountiful",
+   "county": "Davis",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Voluntary non-profit - Other",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "could_not_check",
+   "hpt_url": "https://lakeviewhospital.com/cms-hpt.txt",
+   "note": "The site answered with a bot check or rate limit (HTTP 429, Vercel Security Checkpoint), not the file."
+  },
+  {
+   "ccn": "460043",
+   "name": "OREM COMMUNITY HOSPITAL",
+   "city": "Orem",
+   "county": "Utah",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/orem-community-hospital/about/price-transparency",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_orem-community-hospital_standardcharges.ashx",
+   "mrf_http": 200,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460044",
+   "name": "INTERMOUNTAIN HEALTH ALTA VIEW HOSPITAL",
+   "city": "Sandy",
+   "county": "Salt Lake",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/alta-view-hospital/about/price-transparency",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_alta-view-hospital_standardcharges.ashx",
+   "mrf_http": 200,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460047",
+   "name": "ST MARK'S HOSPITAL",
+   "city": "Salt Lake City",
+   "county": "Salt Lake",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Proprietary",
+   "owner_group": "for-profit",
+   "checked_on": "2026-12-05",
+   "price_file": "could_not_check",
+   "hpt_url": "https://stmarkshospital.com/cms-hpt.txt",
+   "note": "The site answered with a bot check or rate limit (HTTP 429, Vercel Security Checkpoint), not the file."
+  },
+  {
+   "ccn": "460051",
+   "name": "HOLY CROSS HOSPITAL-JORDAN VALLEY",
+   "city": "West Jordan",
+   "county": "Salt Lake",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://mountain.commonspirit.org/cms-hpt.txt",
+   "source_page": "https://www.mountain.commonspirit.org/price-transparency",
+   "mrf_url": "https://csdam.widen.net/content/io0gtsq56o/original/820588653-1801591391_catholic-health-initiatives-colorado-holy-cross-hospital-jordan-valley_standardcharges.csv",
+   "mrf_http": 206,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460052",
+   "name": "TIMPANOGOS REGIONAL HOSPITAL",
+   "city": "Orem",
+   "county": "Utah",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Proprietary",
+   "owner_group": "for-profit",
+   "checked_on": "2026-12-05",
+   "price_file": "could_not_check",
+   "hpt_url": "https://timpanogosregionalhospital.com/cms-hpt.txt",
+   "note": "The site answered with a bot check or rate limit (HTTP 429, Vercel Security Checkpoint), not the file."
+  },
+  {
+   "ccn": "460054",
+   "name": "CACHE VALLEY HOSPITAL",
+   "city": "North Logan",
+   "county": "Cache",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Proprietary",
+   "owner_group": "for-profit",
+   "checked_on": "2026-12-05",
+   "price_file": "could_not_check",
+   "hpt_url": "https://cachevalleyhospital.com/cms-hpt.txt",
+   "note": "The site answered with a bot check or rate limit (HTTP 429, Vercel Security Checkpoint), not the file."
+  },
+  {
+   "ccn": "460057",
+   "name": "INTERMOUNTAIN HEALTH PARK CITY HOSPITAL",
+   "city": "Park City",
+   "county": "Summit",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Proprietary",
+   "owner_group": "for-profit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/park-city-hospital/about/price-transparency",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_park-city-hospital_standardcharges.ashx",
+   "mrf_http": 200,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460058",
+   "name": "INTERMOUNTAIN HEALTH RIVERTON HOSPITAL",
+   "city": "Riverton",
+   "county": "Salt Lake",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/riverton-hospital/about/price-transparency",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_riverton-hospital_standardcharges.ashx",
+   "mrf_http": 200,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460060",
+   "name": "LONE PEAK HOSPITAL",
+   "city": "Draper",
+   "county": "Salt Lake",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Proprietary",
+   "owner_group": "for-profit",
+   "checked_on": "2026-12-05",
+   "price_file": "could_not_check",
+   "hpt_url": "https://lonepeakhospital.com/cms-hpt.txt",
+   "note": "The site answered with a bot check or rate limit (HTTP 429, Vercel Security Checkpoint), not the file."
+  },
+  {
+   "ccn": "460061",
+   "name": "INTERMOUNTAIN HEALTH LAYTON HOSPITAL",
+   "city": "Layton",
+   "county": "Davis",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/layton-hospital/about/price-transparency",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_layton-hospital_standardcharges.ashx",
+   "mrf_http": 200,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460062",
+   "name": "INTERMOUNTAIN HEALTH SPANISH FORK HOSPITAL",
+   "city": "Spanish Fork",
+   "county": "Utah",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/spanish-fork-hospital/about/hospital-prices",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_spanish-fork-hospital_standardcharges.ashx",
+   "mrf_http": 200,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "460063",
+   "name": "WESTERN PEAKS SPECIALTY HOSPITAL",
+   "city": "Bountiful",
+   "county": "Davis",
+   "type": "Acute Care Hospitals",
+   "cms_ownership": "Proprietary",
+   "owner_group": "for-profit",
+   "checked_on": "2026-12-05",
+   "price_file": "could_not_check",
+   "hpt_url": "https://sdch.com/cms-hpt.txt",
+   "note": "The site answered with a bot check or rate limit (HTTP 200, One moment, please...), not the file."
+  },
+  {
+   "ccn": "461300",
+   "name": "INTERMOUNTAIN HEALTH DELTA COMMUNITY HOSPITAL",
+   "city": "Delta",
+   "county": "Millard",
+   "type": "Critical Access Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/delta-community-hospital/about/price-transparency",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_delta-community-hospital_standardcharges.ashx",
+   "mrf_http": 206,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "461301",
+   "name": "INTERMOUNTAIN HEALTH FILLMORE COMMUNITY HOSPITAL",
+   "city": "Fillmore",
+   "county": "Millard",
+   "type": "Critical Access Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/fillmore-community-hospital/about/price-transparency",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_fillmore-community-hospital_standardcharges.ashx",
+   "mrf_http": 206,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "461302",
+   "name": "MOAB REGIONAL HOSPITAL",
+   "city": "Moab",
+   "county": "Grand",
+   "type": "Critical Access Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "could_not_check",
+   "hpt_url": "https://mrhmoab.org/cms-hpt.txt",
+   "note": "The site answered with a bot check or rate limit (HTTP 202), not the file."
+  },
+  {
+   "ccn": "461303",
+   "name": "INTERMOUNTAIN HEALTH SANPETE VALLEY HOSPITAL",
+   "city": "Mount Pleasant",
+   "county": "Sanpete",
+   "type": "Critical Access Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/sanpete-valley-hospital/about/price-transparency",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_sanpete-valley-hospital_standardcharges.ashx",
+   "mrf_http": 206,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "461304",
+   "name": "CENTRAL VALLEY MEDICAL CENTER - CAH",
+   "city": "Nephi",
+   "county": "Juab",
+   "type": "Critical Access Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.centralvalleymedicalcenter.com/cms-hpt.txt",
+   "source_page": "https://cvmc.goredde.com/Estimator/",
+   "mrf_url": "https://cvmc.goredde.com/Estimator/Files/87-0419324_Central_Valley_Medical_Center_standardcharges.csv",
+   "mrf_http": 206,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "461305",
+   "name": "MILFORD MEMORIAL HOSPITAL",
+   "city": "Milford",
+   "county": "Beaver",
+   "type": "Critical Access Hospitals",
+   "cms_ownership": "Voluntary non-profit - Other",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "could_not_check",
+   "note": "We could not confirm an official website for this hospital, so it was not checked."
+  },
+  {
+   "ccn": "461306",
+   "name": "GUNNISON VALLEY HOSPITAL",
+   "city": "Gunnison",
+   "county": "Sanpete",
+   "type": "Critical Access Hospitals",
+   "cms_ownership": "Voluntary non-profit - Other",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "could_not_check",
+   "hpt_url": "https://gvhospital.org/cms-hpt.txt",
+   "note": "The site answered with a bot check or rate limit (HTTP 200, One moment, please...), not the file."
+  },
+  {
+   "ccn": "461307",
+   "name": "INTERMOUNTAIN HEALTH HEBER VALLEY HOSPITAL",
+   "city": "Heber City",
+   "county": "Wasatch",
+   "type": "Critical Access Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/heber-valley-hospital/about/price-transparency",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_heber-valley-hospital_standardcharges.ashx",
+   "mrf_http": 200,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "461308",
+   "name": "SAN JUAN HOSPITAL",
+   "city": "Monticello",
+   "county": "San Juan",
+   "type": "Critical Access Hospitals",
+   "cms_ownership": "Voluntary non-profit - Other",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://sanjuanhealth.org/cms-hpt.txt",
+   "source_page": "https://sanjuanhealth.goredde.com/Estimator/",
+   "mrf_url": "https://sanjuanhealth.goredde.com/Estimator/Files/876000616_san-juan-hospital_standardcharges.csv",
+   "mrf_http": 206,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "461309",
+   "name": "KANE COUNTY HOSPITAL",
+   "city": "Kanab",
+   "county": "Kane",
+   "type": "Critical Access Hospitals",
+   "cms_ownership": "Government - Hospital District or Authority",
+   "owner_group": "government",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://kchosp.net/cms-hpt.txt",
+   "source_page": "https://kaneco.goredde.com/Estimator/",
+   "mrf_url": "https://kaneco.goredde.com/Estimator/Files/87-0467930_Kane_County_Hospital_standardcharges.csv",
+   "mrf_http": 206,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "461310",
+   "name": "BLUE MOUNTAIN HOSPITAL",
+   "city": "Blanding",
+   "county": "San Juan",
+   "type": "Critical Access Hospitals",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.bmhutah.org/cms-hpt.txt",
+   "source_page": "https://ezcost.info/blue-mountain-hospital",
+   "mrf_url": "https://hospitalpricetransparencyfiles.com/blue-mountain-hospital/273785598_Blue-Mountain-Hospital_standardcharges.csv",
+   "mrf_http": 206,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "461333",
+   "name": "INTERMOUNTAIN HEALTH GARFIELD MEMORIAL HOSPITAL",
+   "city": "Panguitch",
+   "county": "Garfield",
+   "type": "Critical Access Hospitals",
+   "cms_ownership": "Voluntary non-profit - Other",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/garfield-memorial-hospital/about/price-transparency",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_garfield-memorial-hospital_standardcharges.ashx",
+   "mrf_http": 206,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "461335",
+   "name": "BEAVER VALLEY HOSPITAL",
+   "city": "Beaver",
+   "county": "Beaver",
+   "type": "Critical Access Hospitals",
+   "cms_ownership": "Government - Local",
+   "owner_group": "government",
+   "checked_on": "2026-12-05",
+   "price_file": "could_not_check",
+   "hpt_url": "https://bvhospital.com/cms-hpt.txt",
+   "note": "The site answered with a bot check or rate limit (HTTP 429), not the file."
+  },
+  {
+   "ccn": "463301",
+   "name": "PRIMARY CHILDREN'S HOSPITAL",
+   "city": "Salt Lake City",
+   "county": "Salt Lake",
+   "type": "Childrens",
+   "cms_ownership": "Voluntary non-profit - Private",
+   "owner_group": "nonprofit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://www.intermountainhealth.org/sc10media/files/intermountain-health/locations/hospital-prices/price-transparency.txt",
+   "source_page": "https://intermountainhealthcare.org/locations/primary-childrens-lehi/about/standard-charges",
+   "mrf_url": "https://intermountainhealthcare.org/-/media/files/intermountain-health/locations/hospital-prices/942854057_primary-childrens-hospital_lehi_standardcharges.ashx",
+   "mrf_http": 200,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "464001",
+   "name": "UTAH STATE HOSPITAL",
+   "city": "Provo",
+   "county": "Utah",
+   "type": "Psychiatric",
+   "cms_ownership": "Government - State",
+   "owner_group": "government",
+   "checked_on": "2026-12-05",
+   "price_file": "not_found",
+   "hpt_url": "https://ush.utah.gov/cms-hpt.txt",
+   "source_page": "https://ush.utah.gov/rates/",
+   "note": "No cms-hpt.txt at the site root (HTTP 404), and the hospital's rates page lists no price file."
+  },
+  {
+   "ccn": "464012",
+   "name": "MARIAN CENTER",
+   "city": "Salt Lake City",
+   "county": "Salt Lake",
+   "type": "Psychiatric",
+   "cms_ownership": "Proprietary",
+   "owner_group": "for-profit",
+   "checked_on": "2026-12-05",
+   "price_file": "could_not_check",
+   "hpt_url": "https://themariancenter.net/cms-hpt.txt",
+   "note": "The site answered with a bot check or rate limit (HTTP 200, One moment, please...), not the file."
+  },
+  {
+   "ccn": "464013",
+   "name": "SALT LAKE BEHAVIORAL HEALTH",
+   "city": "Salt Lake City",
+   "county": "Salt Lake",
+   "type": "Psychiatric",
+   "cms_ownership": "Proprietary",
+   "owner_group": "for-profit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://stronghope.com/wp-content/uploads/2026/11/cms-hpt.txt",
+   "source_page": "https://stronghope.com/standard-services/",
+   "mrf_url": "https://uhsfilecdn.eskycity.net/bh/271365684_salt-lake_standardcharges.csv",
+   "mrf_http": 206,
+   "mrf_reachable": true
+  },
+  {
+   "ccn": "464014",
+   "name": "ASPEN GROVE BEHAVIORAL HOSPITAL",
+   "city": "Orem",
+   "county": "Utah",
+   "type": "Psychiatric",
+   "cms_ownership": "Proprietary",
+   "owner_group": "for-profit",
+   "checked_on": "2026-12-05",
+   "price_file": "posted",
+   "hpt_url": "https://aspengrovehospital.com/wp-content/uploads/2024/09/cms-hpt.txt",
+   "source_page": "https://aspengrovehospital.com/standard-services/",
+   "mrf_url": "https://uhsfilecdn.eskycity.net/bh/233044423_aspen-grove_standardcharges.csv",
+   "mrf_http": 206,
+   "mrf_reachable": true
+  }
+ ],
+ "open_payments": {
+  "program_year": 2025,
+  "published": "2026-06-30",
+  "general_total": 32552596.39,
+  "research_total": 44305865.05,
+  "general_payments_count": 133947,
+  "general_total_from_records": 32552596.39,
+  "general_by_recipient": {
+   "Physician": {
+    "count": 5921,
+    "amount": 23913885.02,
+    "payments": 74772
+   },
+   "Teaching Hospital": {
+    "count": 10,
+    "amount": 4819950.71,
+    "payments": 393
+   },
+   "Non-Physician Practitioner": {
+    "count": 3571,
+    "amount": 3818760.66,
+    "payments": 58782
+   }
+  },
+  "general_by_type": [
+   {
+    "type": "Royalty or License",
+    "amount": 7318012.0,
+    "payments": 270
+   },
+   {
+    "type": "Compensation for services other than consulting, including serving as faculty or as a speaker at a venue other than a continuing education program",
+    "amount": 7228597.83,
+    "payments": 2639
+   },
+   {
+    "type": "Consulting Fee",
+    "amount": 6801651.82,
+    "payments": 1966
+   },
+   {
+    "type": "Food and Beverage",
+    "amount": 3438926.87,
+    "payments": 119065
+   },
+   {
+    "type": "Travel and Lodging",
+    "amount": 2142693.33,
+    "payments": 7330
+   },
+   {
+    "type": "Grant",
+    "amount": 1979633.05,
+    "payments": 101
+   },
+   {
+    "type": "Space rental or facility fees (teaching hospital only)",
+    "amount": 667504.7,
+    "payments": 133
+   },
+   {
+    "type": "Debt forgiveness",
+    "amount": 644895.26,
+    "payments": 36
+   },
+   {
+    "type": "Honoraria",
+    "amount": 634961.29,
+    "payments": 265
+   },
+   {
+    "type": "Education",
+    "amount": 634286.75,
+    "payments": 1147
+   },
+   {
+    "type": "Long term medical supply or device loan",
+    "amount": 404763.99,
+    "payments": 208
+   },
+   {
+    "type": "Compensation for serving as faculty or as a speaker for a medical education program",
+    "amount": 244978.1,
+    "payments": 153
+   },
+   {
+    "type": "Gift",
+    "amount": 234950.6,
+    "payments": 579
+   },
+   {
+    "type": "Acquisitions",
+    "amount": 166334.06,
+    "payments": 1
+   },
+   {
+    "type": "Charitable Contribution",
+    "amount": 6909.16,
+    "payments": 8
+   },
+   {
+    "type": "Entertainment",
+    "amount": 3497.58,
+    "payments": 46
+   }
+  ],
+  "companies_count": 756,
+  "top_companies_general": [
+   {
+    "company": "Stryker Corporation",
+    "amount": 2076117.87,
+    "payments": 1840
+   },
+   {
+    "company": "ABBVIE INC.",
+    "amount": 1827603.35,
+    "payments": 19304
+   },
+   {
+    "company": "ORTHO DEVELOPMENT CORPORATION",
+    "amount": 1794727.71,
+    "payments": 201
+   },
+   {
+    "company": "DePuy Synthes Products, Inc.",
+    "amount": 1729454.3,
+    "payments": 45
+   },
+   {
+    "company": "Zimmer Biomet Holdings, Inc.",
+    "amount": 1507190.08,
+    "payments": 416
+   },
+   {
+    "company": "Boston Scientific Corporation",
+    "amount": 1105795.61,
+    "payments": 4779
+   },
+   {
+    "company": "Arthrex, Inc.",
+    "amount": 979364.07,
+    "payments": 515
+   },
+   {
+    "company": "Takeda Pharmaceuticals U.S.A., Inc.",
+    "amount": 826042.49,
+    "payments": 1422
+   },
+   {
+    "company": "Smith+Nephew, Inc.",
+    "amount": 727271.44,
+    "payments": 403
+   },
+   {
+    "company": "INTUITIVE SURGICAL, INC.",
+    "amount": 618295.75,
+    "payments": 954
+   }
+  ],
+  "datasets": {
+   "general": {
+    "title": "2025 General Payment Data",
+    "id": "fb0b1734-1410-429d-92f6-3f4b35218e5e"
+   },
+   "state": {
+    "title": "State level payment total and averages for all years",
+    "id": "02157882-0f43-473a-a777-c96eb5b1b623"
+   },
+   "nature": {
+    "title": "2025 state payment totals grouped by Nature of Payment for all years",
+    "id": "0d5631f5-6600-428d-b326-64f68c302c54"
+   }
+  }
+ },
+ "form_990": {
+  "orgs": [
+   {
+    "ein": "942854057",
+    "name": "IHC HEALTH SERVICES INC",
+    "tax_year": "2024",
+    "period_begin": "2024-01-01",
+    "period_end": "2024-12-31",
+    "filed": "2025-11-07T12:41:55-06:00",
+    "total_revenue": 10650854026,
+    "total_expenses": 9506417272,
+    "revenue_less_expenses": 1144436754,
+    "net_assets_eoy": 16075126129,
+    "employees": 53049,
+    "schedule_h": {
+     "financial_assistance_at_cost_net": 189618934,
+     "financial_assistance_pct_of_expenses": "0.02110",
+     "unreimbursed_medicaid_net": 0,
+     "total_financial_assistance_and_means_tested_net": 189618934,
+     "total_community_benefit_net": 726634603,
+     "total_community_benefit_pct_of_expenses": "0.08080",
+     "bad_debt_expense": 501983947,
+     "medicare_surplus_or_shortfall": null
+    },
+    "top_pay": [
+     {
+      "title": "FORMER OFFICER",
+      "reportable_from_org": 5410130,
+      "reportable_from_related": 0,
+      "other": 4305226,
+      "total": 9715356
+     },
+     {
+      "title": "CHIEF OPERATING OFFICER",
+      "reportable_from_org": 2570342,
+      "reportable_from_related": 0,
+      "other": 1513604,
+      "total": 4083946
+     },
+     {
+      "title": "REGION PRES/TRUSTEE",
+      "reportable_from_org": 2317622,
+      "reportable_from_related": 0,
+      "other": 944330,
+      "total": 3261952
+     }
+    ],
+    "part_vii_count": 50,
+    "object_id": "202503119349302685",
+    "label": "Intermountain Health (IHC Health Services, Inc.)",
+    "runs": "Runs the Intermountain Health hospitals in Utah, including Primary Children's."
+   },
+   {
+    "ein": "870276435",
+    "name": "UINTAH BASIN MEDICAL CENTER",
+    "tax_year": "2024",
+    "period_begin": "2024-07-01",
+    "period_end": "2025-06-30",
+    "filed": "2026-03-11T13:50:36-04:00",
+    "total_revenue": 155679907,
+    "total_expenses": 147033825,
+    "revenue_less_expenses": 8646082,
+    "net_assets_eoy": 128753812,
+    "employees": 1172,
+    "schedule_h": {
+     "financial_assistance_at_cost_net": 901192,
+     "financial_assistance_pct_of_expenses": "0.00610",
+     "unreimbursed_medicaid_net": null,
+     "total_financial_assistance_and_means_tested_net": 901192,
+     "total_community_benefit_net": 12991474,
+     "total_community_benefit_pct_of_expenses": "0.08840",
+     "bad_debt_expense": 14915848,
+     "medicare_surplus_or_shortfall": null
+    },
+    "top_pay": [
+     {
+      "title": "UROLOGY, MD",
+      "reportable_from_org": 699358,
+      "reportable_from_related": 0,
+      "other": 77558,
+      "total": 776916
+     },
+     {
+      "title": "PRESIDENT/CE",
+      "reportable_from_org": 545954,
+      "reportable_from_related": 0,
+      "other": 71037,
+      "total": 616991
+     },
+     {
+      "title": "FAMILY PRACT",
+      "reportable_from_org": 512537,
+      "reportable_from_related": 0,
+      "other": 68528,
+      "total": 581065
+     }
+    ],
+    "part_vii_count": 19,
+    "object_id": "202640709349300144",
+    "label": "Uintah Basin Medical Center",
+    "runs": "Runs Uintah Basin Medical Center in Roosevelt."
+   },
+   {
+    "ein": "870419324",
+    "name": "Central Valley Medical Center",
+    "tax_year": "2024",
+    "period_begin": "2024-07-01",
+    "period_end": "2025-06-30",
+    "filed": "2026-05-14T18:31:28-05:00",
+    "total_revenue": 81614619,
+    "total_expenses": 73315367,
+    "revenue_less_expenses": 8299252,
+    "net_assets_eoy": 96715835,
+    "employees": 473,
+    "schedule_h": {
+     "financial_assistance_at_cost_net": 1035000,
+     "financial_assistance_pct_of_expenses": "0.01410",
+     "unreimbursed_medicaid_net": 22420,
+     "total_financial_assistance_and_means_tested_net": 1057420,
+     "total_community_benefit_net": 1583372,
+     "total_community_benefit_pct_of_expenses": "0.02160",
+     "bad_debt_expense": 3325558,
+     "medicare_surplus_or_shortfall": null
+    },
+    "top_pay": [
+     {
+      "title": "Physician",
+      "reportable_from_org": 452048,
+      "reportable_from_related": 0,
+      "other": 47575,
+      "total": 499623
+     },
+     {
+      "title": "Physician",
+      "reportable_from_org": 408115,
+      "reportable_from_related": 0,
+      "other": 45111,
+      "total": 453226
+     },
+     {
+      "title": "Physician",
+      "reportable_from_org": 277277,
+      "reportable_from_related": 0,
+      "other": 43470,
+      "total": 320747
+     }
+    ],
+    "part_vii_count": 14,
+    "object_id": "202631349349312738",
+    "label": "Central Valley Medical Center",
+    "runs": "Runs Central Valley Medical Center in Nephi."
+   },
+   {
+    "ein": "870543342",
+    "name": "MOAB VALLEY HEALTHCARE INC",
+    "tax_year": "2024",
+    "period_begin": "2024-01-01",
+    "period_end": "2024-12-31",
+    "filed": "2025-11-05T11:54:53-05:00",
+    "total_revenue": 52487208,
+    "total_expenses": 53882055,
+    "revenue_less_expenses": -1394847,
+    "net_assets_eoy": 43718581,
+    "employees": 361,
+    "schedule_h": {
+     "financial_assistance_at_cost_net": 915638,
+     "financial_assistance_pct_of_expenses": "0.01700",
+     "unreimbursed_medicaid_net": null,
+     "total_financial_assistance_and_means_tested_net": 915638,
+     "total_community_benefit_net": 3163670,
+     "total_community_benefit_pct_of_expenses": "0.05870",
+     "bad_debt_expense": 1963319,
+     "medicare_surplus_or_shortfall": null
+    },
+    "top_pay": [
+     {
+      "title": "SURGEON",
+      "reportable_from_org": 502960,
+      "reportable_from_related": 0,
+      "other": 72717,
+      "total": 575677
+     },
+     {
+      "title": "SURGEON",
+      "reportable_from_org": 466308,
+      "reportable_from_related": 0,
+      "other": 33920,
+      "total": 500228
+     },
+     {
+      "title": "PHYSICIAN",
+      "reportable_from_org": 376045,
+      "reportable_from_related": 0,
+      "other": 72702,
+      "total": 448747
+     }
+    ],
+    "part_vii_count": 15,
+    "object_id": "202513099349301966",
+    "label": "Moab Regional Hospital (Moab Valley Healthcare, Inc.)",
+    "runs": "Runs Moab Regional Hospital."
+   }
+  ],
+  "intermountain_parent": {
+   "ein": "870269232",
+   "name": "INTERMOUNTAIN HEALTH CARE INC",
+   "tax_year": "2024",
+   "period_end": "2024-12-31",
+   "top_pay": [
+    {
+     "title": "TRUSTEE/PRES/CEO",
+     "reportable_from_org": 0,
+     "reportable_from_related": 5410130,
+     "other": 4305226,
+     "total": 9715356
+    },
+    {
+     "title": "EVP/COO",
+     "reportable_from_org": 0,
+     "reportable_from_related": 2570342,
+     "other": 1513604,
+     "total": 4083946
+    },
+    {
+     "title": "EVP/CHIEF CLINICAL OFFICER",
+     "reportable_from_org": 0,
+     "reportable_from_related": 2247077,
+     "other": 1292195,
+     "total": 3539272
+    }
+   ],
+   "object_id": "202523119349302662"
+  }
+ }
+}
