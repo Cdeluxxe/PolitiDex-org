@@ -6304,6 +6304,12 @@
       ${(window.PDXMoneyGlance && typeof window.PDXMoneyGlance.blockMount === 'function')
         ? (function(){ try { return window.PDXMoneyGlance.blockMount(id, p) || ''; } catch(e){ return ''; } })()
         : ''}
+      <!-- AIPAC PAC and United Democracy Project filings (FEC), sourced and
+           hidden when the record holds nothing for this person. Sits with the
+           money stage, under the AIPAC Tracker chip's row; that chip is unchanged. -->
+      ${(window.PDXAipac && typeof window.PDXAipac.fecBlockMount === 'function')
+        ? (function(){ try { return window.PDXAipac.fecBlockMount(id) || ''; } catch(e){ return ''; } })()
+        : ''}
       <!--PDXSP:money-->
       ${(typeof window._pdxFundingSection === 'function') ? window._pdxFundingSection(id, p, { glance: false }) : ''}
 

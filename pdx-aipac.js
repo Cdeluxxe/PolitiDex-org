@@ -1710,6 +1710,169 @@
     } catch (e) { return ''; }
   }
 
+  // BEGIN AIPAC_FEC_BLOCK (its own source and surface; the chip and tracker above never read it)
+  // ── THE FEC FILINGS BLOCK (AIPAC PAC and United Democracy Project) ───────────
+  // A small block under the letterhead's money row, read from the `aipacFec`
+  // field of /api/person-coverage?fields=money (netlify/functions/aipac-fec-cron.mts,
+  // straight from the FEC's own filings, matched to this person by FEC
+  // candidate id only). It shows what the two AIPAC-run committees filed for or
+  // against this person, per two-year cycle, as filed: AIPAC PAC's own gifts to
+  // the campaign, and independent expenditures (money spent on its own, not given
+  // to the campaign) to support or oppose. Money for the person is green, money
+  // against is red, and the words say which, so colour is never the only signal.
+  // Every row links to the FEC; the block says when the FEC data was pulled.
+  // Hidden (zero pixels) when the record holds no rows for this person, and
+  // hidden if the read fails. The AIPAC Tracker chip above is a different
+  // source and is not touched. Display only — never an input to a score.
+  var AFEC_SRC = '/api/person-coverage?fields=money&pid=';
+  var _afec = {};   // pid → the served aipacFec record, null, or undefined while loading
+  var _afecReq = {};
+  function afecValid(d) {
+    return !!d && typeof d === 'object' && typeof d.asOf === 'string' && Array.isArray(d.rows) && d.rows.length > 0;
+  }
+  function fecUrl(u) {
+    var v = String(u || '');
+    return /^https:\/\/www\.fec\.gov\/data\//.test(v) ? v : '';
+  }
+  function afecMoney(n) {
+    var v = Number(n);
+    if (!isFinite(v)) return '';
+    return (v < 0 ? '-$' : '$') + String(Math.round(Math.abs(v))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  // The pull time, in the reader's own place (Denver) — "Dec 4, 2026".
+  function afecDay(iso) {
+    try {
+      var t = Date.parse(iso);
+      if (isFinite(t)) {
+        var s = new Date(t).toLocaleDateString('en-US', { timeZone: 'America/Denver', month: 'short', day: 'numeric', year: 'numeric' });
+        if (s && /\d{4}/.test(s)) return s;
+      }
+    } catch (e) {}
+    return dayLabel(iso);
+  }
+  function afecNames(d) {
+    var out = {};
+    (d.committees || []).forEach(function (c) { if (c && c.id) out[c.id] = { name: String(c.name || c.id), url: fecUrl(c.url) }; });
+    if (!out.C00797670) out.C00797670 = { name: 'AIPAC PAC', url: 'https://www.fec.gov/data/committee/C00797670/' };
+    if (!out.C00799031) out.C00799031 = { name: 'United Democracy Project', url: 'https://www.fec.gov/data/committee/C00799031/' };
+    return out;
+  }
+  // The three kinds of line, in the order they print.
+  function afecGroups(d) {
+    var order = ['direct', 'support', 'oppose'];
+    var groups = {};
+    d.rows.forEach(function (r) {
+      if (!r || !isFinite(Number(r.amount))) return;
+      var kind = r.kind === 'direct' ? 'direct' : r.side === 'oppose' ? 'oppose' : r.side === 'support' ? 'support' : '';
+      if (!kind) return;
+      var key = kind + '|' + r.committeeId;
+      (groups[key] = groups[key] || { kind: kind, committeeId: r.committeeId, rows: [] }).rows.push(r);
+    });
+    return Object.keys(groups).map(function (k) { return groups[k]; }).sort(function (a, b) {
+      return order.indexOf(a.kind) - order.indexOf(b.kind) || (a.committeeId < b.committeeId ? -1 : 1);
+    });
+  }
+  function afecHtml(pid, d) {
+    if (!afecValid(d)) return '';
+    var names = afecNames(d);
+    var groups = afecGroups(d);
+    if (!groups.length) return '';
+    var items = groups.map(function (g) {
+      var who = (names[g.committeeId] || { name: g.committeeId }).name;
+      var label = g.kind === 'direct' ? who + ' gave directly to the campaign'
+        : g.kind === 'support' ? who + ' spent to support (on its own)'
+        : who + ' spent to oppose (on its own)';
+      var rows = g.rows.slice().sort(function (a, b) { return Number(b.cycle) - Number(a.cycle); }).map(function (r) {
+        var n = Number(r.count) || 0;
+        // A net below zero is a refund or correction, not money spent: neutral, and says so.
+        var neg = Number(r.amount) < 0;
+        var cls = neg ? 'pdx-afec-neutral' : g.kind === 'oppose' ? 'pdx-afec-against' : 'pdx-afec-for';
+        var last = dayLabel(r.lastDate);
+        var link = fecUrl(r.links && r.links.filings);
+        var spoken = label + ': ' + afecMoney(r.amount) + ' in the ' + r.cycle + ' cycle';
+        return '<li class="pdx-afec-row">' +
+          '<span class="pdx-afec-cyc">' + esc(r.cycle) + ' cycle</span> ' +
+          '<span class="pdx-afec-amt ' + cls + '" aria-label="' + esc(spoken) + '">' + esc(afecMoney(r.amount)) + '</span>' +
+          '<span class="pdx-afec-meta"> · ' + esc(n) + (n === 1 ? ' entry' : ' entries') + (neg ? ' · net after refunds or corrections' : '') + (last ? ' · last ' + esc(last) : '') + '</span>' +
+          (link ? ' <a class="pdx-afec-link" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" aria-label="See the ' + esc(r.cycle) + ' filings on FEC.gov, an outside site, in a new tab">FEC filings</a>' : '') +
+          '</li>';
+      }).join('');
+      return '<li class="pdx-afec-item"><div class="pdx-afec-lbl">' + esc(label) + '</div><ul class="pdx-afec-rows">' + rows + '</ul></li>';
+    }).join('');
+    var asOf = afecDay(d.asOf);
+    var cm = Object.keys(names).map(function (id) {
+      return names[id].url ? '<a class="pdx-afec-link" href="' + esc(names[id].url) + '" target="_blank" rel="noopener noreferrer">' + esc(names[id].name) + ' on FEC.gov</a>' : '';
+    }).filter(Boolean).join(' · ');
+    return '<section class="pdx-afec" data-pdx-afec="' + esc(pid || '') + '" aria-label="AIPAC PAC and United Democracy Project filings with the FEC">' +
+      '<h3 class="pdx-afec-h">AIPAC PAC and United Democracy Project filings</h3>' +
+      '<p class="pdx-afec-note">What these two groups reported to the FEC about this person. Amounts and support or oppose are as filed.</p>' +
+      '<ul class="pdx-afec-list">' + items + '</ul>' +
+      '<p class="pdx-afec-foot">' + (asOf ? 'Pulled from the FEC on ' + esc(asOf) + '. ' : '') +
+        'Spending made on its own is not given to the campaign. Gifts passed through AIPAC PAC from individual donors are not counted. ' + cm + '</p>' +
+      '</section>';
+  }
+  function afecStyle() {
+    var doc = W.document;
+    if (!doc || typeof doc.getElementById !== 'function' || doc.getElementById('pdx-afec-style')) return;
+    var st = doc.createElement('style');
+    st.id = 'pdx-afec-style';
+    st.textContent =
+      '.pdx-afec-host:empty{display:none;}' +
+      '.pdx-afec{margin:0 0 0.9rem;padding:0.7rem 0.8rem;border:1px solid rgba(159,180,212,0.28);border-radius:0.7rem;background:rgba(10,15,30,0.5);color:#dbe6f7;font-size:0.84rem;line-height:1.4;max-width:100%;overflow-wrap:anywhere;}' +
+      '.pdx-afec-h{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:0.82rem;letter-spacing:0.07em;text-transform:uppercase;color:#9fb4d4;margin:0 0 0.25rem;}' +
+      '.pdx-afec-note{margin:0 0 0.45rem;font-size:0.76rem;color:#c9d8f2;}' +
+      '.pdx-afec-list,.pdx-afec-rows{margin:0;padding:0;list-style:none;}' +
+      '.pdx-afec-item{padding:0.4rem 0;border-top:1px solid rgba(159,180,212,0.12);}' +
+      '.pdx-afec-item:first-child{border-top:0;}' +
+      '.pdx-afec-lbl{font-weight:600;color:#eef4ff;}' +
+      '.pdx-afec-row{padding:0.12rem 0;}' +
+      '.pdx-afec-cyc{color:#9fb4d4;font-size:0.78rem;}' +
+      '.pdx-afec-amt{font-weight:700;font-variant-numeric:tabular-nums;}' +
+      '.pdx-afec-for{color:#4ade80;}' +
+      '.pdx-afec-against{color:#f87171;}' +
+      '.pdx-afec-neutral{color:#c9d8f2;}' +
+      '.pdx-afec-meta{color:#8ea3c4;font-size:0.74rem;}' +
+      '.pdx-afec-link{color:#9fdbff;font-size:0.74rem;text-decoration:none;white-space:nowrap;}' +
+      '.pdx-afec-link:hover,.pdx-afec-link:focus-visible{text-decoration:underline;}' +
+      '.pdx-afec-foot{margin:0.45rem 0 0;font-size:0.72rem;color:#8ea3c4;}' +
+      '@media (max-width:480px){.pdx-afec{padding:0.6rem 0.65rem;}.pdx-afec-row{line-height:1.5;}}';
+    (doc.head || doc.documentElement).appendChild(st);
+  }
+  function afecPaint(pid) {
+    var doc = W.document;
+    if (!doc || typeof doc.querySelectorAll !== 'function') return;
+    var hosts = doc.querySelectorAll('[data-pdx-afec-host]');
+    for (var i = 0; i < hosts.length; i++) {
+      if (hosts[i].getAttribute('data-pdx-afec-host') !== pid) continue;
+      var h = afecHtml(pid, _afec[pid]);
+      if (h) afecStyle();
+      hosts[i].innerHTML = h;
+    }
+  }
+  function afecLoad(pid) {
+    if (!pid || _afecReq[pid] || typeof W.fetch !== 'function') return;
+    _afecReq[pid] = W.fetch(AFEC_SRC + encodeURIComponent(pid), { headers: { accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; })
+      .then(function (data) {
+        _afec[pid] = data && afecValid(data.aipacFec) ? data.aipacFec : null;
+        afecPaint(pid);
+      });
+  }
+  // The mount: an empty host that fills in once the read lands. An empty host
+  // takes no space. A profile redrawn later re-renders from the cached read.
+  function fecBlockMount(pid) {
+    try {
+      var id = String(pid || '');
+      if (!id) return '';
+      afecLoad(id);
+      var inner = afecHtml(id, _afec[id]);
+      if (inner) afecStyle();
+      return '<div class="pdx-afec-host" data-pdx-afec-host="' + esc(id) + '">' + inner + '</div>';
+    } catch (e) { return ''; }
+  }
+  // END AIPAC_FEC_BLOCK
+
   if (typeof W.addEventListener === 'function') {
     W.addEventListener('pdx-record-noted', function (e) {
       var d = (e && e.detail) || {};
@@ -1726,6 +1889,8 @@
     trackerHtml: trackerHtml,
     trackerChipHtml: trackerChipHtml,
     trackerChipMount: trackerChipMount,
+    fecBlockMount: fecBlockMount,
+    fecBlockHtml: afecHtml,
     // One publisher's vote reading for one person — { state, source, reading }
     // or null below MIN_SCORED. Read by the Trackers line of PDXMoneyGlance (finance-lane.js), which
     // prints it as the publisher's reading, never as a figure.

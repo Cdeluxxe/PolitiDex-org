@@ -154,7 +154,10 @@ const fHtml = PC.fundingHtml(fs);
 ok(/Committee money \(FEC\)/.test(fHtml) && /gave directly/.test(fHtml) && /Not individual donors/.test(fHtml), "a separate, clearly labelled section");
 ok(/id="pdx-committee-money"/.test(fHtml) && !/pdx-atk|pdx-aipac/.test(fHtml), "it is not the AIPAC chip");
 ok(/from "\.\/fec-core\.mjs"/.test(R("scripts/gen-aipac-pac.mjs")) && /from "\.\/fec-core\.mjs"/.test(R("scripts/gen-funding.mjs")), "the AIPAC generator and the funding generator share one FEC reader");
-ok(!/person-funding|person-coverage/.test(R("pdx-aipac.js")), "the AIPAC chip does not read the new data");
+// The chip and tracker never read the funding data. The separate FEC filings block
+// (BEGIN/END AIPAC_FEC_BLOCK) reads only its own `aipacFec` field of person-coverage.
+const aipacChipSrc = R("pdx-aipac.js").replace(/ {2}\/\/ BEGIN AIPAC_FEC_BLOCK[\s\S]*?\/\/ END AIPAC_FEC_BLOCK\n/, "");
+ok(!/person-funding|person-coverage/.test(aipacChipSrc) && aipacChipSrc.length < R("pdx-aipac.js").length, "the AIPAC chip does not read the new data");
 const fundFile = JSON.parse(R("db/person-funding.json"));
 ok(Object.keys(fundFile.people).length > 300, "the committed funding table covers the federal roster");
 ok(Object.values(fundFile.people).every((p) => p.top.every(([id, n]) => fundFile.committees[id] && n > 0)), "every listed committee is named, with a net above zero");
