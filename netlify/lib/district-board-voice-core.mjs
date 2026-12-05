@@ -245,7 +245,6 @@ export const COMPOSER_SEATS = {
   "ca-house-31": "ca-cd-31",
   "ca-house-32": "ca-cd-32",
   "ca-house-33": "ca-cd-33",
-  "ca-house-34": "ca-cd-34",
   "ca-house-35": "ca-cd-35",
   "ca-house-36": "ca-cd-36",
   "ca-house-37": "ca-cd-37",

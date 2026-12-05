@@ -270,7 +270,6 @@
     'ca-house-31': '/district/ca-cd-31',
     'ca-house-32': '/district/ca-cd-32',
     'ca-house-33': '/district/ca-cd-33',
-    'ca-house-34': '/district/ca-cd-34',
     'ca-house-35': '/district/ca-cd-35',
     'ca-house-36': '/district/ca-cd-36',
     'ca-house-37': '/district/ca-cd-37',

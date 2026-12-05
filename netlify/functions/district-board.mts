@@ -247,7 +247,6 @@ const BOARD_SEATS: Record<string, 1> = {
   "ca-house-31": 1,
   "ca-house-32": 1,
   "ca-house-33": 1,
-  "ca-house-34": 1,
   "ca-house-35": 1,
   "ca-house-36": 1,
   "ca-house-37": 1,
