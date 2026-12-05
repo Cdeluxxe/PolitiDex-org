@@ -113,7 +113,7 @@ await t('the summary carries engine_jobs; buildSystemSummary without it is uncha
 
 // ── dashboard cards ──
 const loadEngines = () => { const sb = { window: {}, console }; vm.runInNewContext(src('admin-engines.js'), sb); return sb.window.pdxEngines; };
-const sw = (on) => ({ switches: [{ name: 'FEC_ENGINE_DISABLED', on: on.fec !== false, label: 'FEC' }, { name: 'PTR_TRADES_DISABLED', on: on.ptr !== false, label: 'Trades' }, { name: 'LDA_LOBBYING_DISABLED', on: on.lda !== false, label: 'Lobbying' }, { name: 'BILL_PROVISIONS_DISABLED', on: on.bills !== false, label: 'Bills' }], engines: [{ key: 'money', label: 'Money', switches: ['FEC_ENGINE_DISABLED', 'PTR_TRADES_DISABLED', 'LDA_LOBBYING_DISABLED'] }, { key: 'bills', label: 'Bill provisions', switches: ['BILL_PROVISIONS_DISABLED'] }] });
+const sw = (on) => ({ switches: [{ name: 'FEC_ENGINE_DISABLED', on: on.fec !== false, label: 'FEC' }, { name: 'PTR_TRADES_DISABLED', on: on.ptr !== false, label: 'Trades' }, { name: 'LDA_LOBBYING_DISABLED', on: on.lda !== false, label: 'Lobbying' }, { name: 'AIPAC_FEC_DISABLED', on: on.aipac !== false, label: 'AIPAC' }, { name: 'BILL_PROVISIONS_DISABLED', on: on.bills !== false, label: 'Bills' }], engines: [{ key: 'money', label: 'Money', switches: ['FEC_ENGINE_DISABLED', 'PTR_TRADES_DISABLED', 'LDA_LOBBYING_DISABLED', 'AIPAC_FEC_DISABLED'] }, { key: 'bills', label: 'Bill provisions', switches: ['BILL_PROVISIONS_DISABLED'] }] });
 const cardOf = (summary, key, on = {}) => loadEngines().cards({ summary, engines: sw(on) }, NOW.getTime()).find((c) => c.key === key);
 const summaryWith = (j) => JSON.parse(JSON.stringify({ engine_jobs: j }));
 
@@ -131,11 +131,11 @@ await t('cards: Money and Bill provisions show real colors and text instead of "
   assert.equal(cardOf(summaryWith(jobs({ fec: null, ptr: null, lda: null })), 'money').tone, 'none');
 });
 
-await t('cards: a switched-off job is not judged; all three off → switched off', () => {
+await t('cards: a switched-off job is not judged; all four off → switched off', () => {
   const stale = jobs({ fec: { runs: [fecRun(600)] } });
   assert.equal(cardOf(summaryWith(stale), 'money').tone, 'red');
   assert.equal(cardOf(summaryWith(stale), 'money', { fec: false }).tone, 'green');
-  assert.equal(cardOf(summaryWith(stale), 'money', { fec: false, ptr: false, lda: false }).tone, 'off');
+  assert.equal(cardOf(summaryWith(stale), 'money', { fec: false, ptr: false, lda: false, aipac: false }).tone, 'off');
 });
 
 await t('wiring: jobs write a heartbeat on finish and on abort; handler reads them; no new routes or migrations', () => {
