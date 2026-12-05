@@ -13037,7 +13037,20 @@
 //   and the roster snapshot (#1417). This bump does not change scoring,
 //   mapping, locker, or promotion rules.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v657';
+// v658 - BATCH PICKUP FOR THE NO-BUMP MERGES SINCE v657. Topic link previews
+//   (#1434): a pasted topic link shows the colored topic card as a real PNG,
+//   and the topic page has a jump to the bills; the bill cards no longer show
+//   an empty box where a symbol was. Wyoming State record (#1435): it moves
+//   below the vote list, with shorter copy, and each tested topic shows before
+//   an overall score. Share image (#1437): a bill or topic share can no longer
+//   hang on "Making image..." on Android; if the share menu does not open, the
+//   card shows on screen to save. Lobbying job (#1438): runs every 15 minutes
+//   and skips the database when nothing is due. Public data calls (#1439):
+//   cached at the Netlify CDN for a few minutes. No new files are precached;
+//   the changed client files are already in SHELL_ASSETS. This bump does not
+//   change scoring, mapping, locker, or promotion rules.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v658';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
