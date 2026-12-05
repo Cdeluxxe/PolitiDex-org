@@ -425,3 +425,12 @@ eight are standalone. No key was refused.
 - **Re-tagged bills:** none in this PR. 17 candidate rows are drafted and held back (see the PR body): they would move 33 published formal reads.
 - **Not done here:** a `RULES_VERSION` bump, so old Evidence Locker items are not re-read for the
   new keys until the owner says so.
+
+
+## Batch 2 (26 keys, stacked on batch 1)
+
+- **Under a parent:** child_tax_credit (family_support), snap_benefits (gov_services), postal_service (gov_services), antitrust_big_tech (econ_corp_account), insulin_costs (healthcare_costs), opioid_crisis (health_mental), mifepristone (pro_choice), federal_workforce_cuts (cut_spending), usaid_foreign_aid (america_first_fp), scotus_ethics (scotus_reform), foreign_election_interference (election_integrity), same_sex_marriage (lgbtq_rights).
+- **Standalone:** chips_manufacturing, retirement_savings, food_safety, contraception_access, congress_pay, dc_statehood, puerto_rico_status, ranked_choice_voting, cartel_strikes, cybersecurity, north_korea_policy, military_draft, english_official_language, flag_burning. Each is separate because a member can hold either side without that saying anything about a nearby key (for example, cartel strikes are not the same as fentanyl policy or war powers; contraception and DC statehood can cross a parent's direction).
+- **Direction note:** usaid_foreign_aid supports closing or cutting aid, matching america_first_fp's direction.
+- **Re-tagged bills:** none in this PR; vote rows are held back for the same reason as batch 1.
+- **Not done here:** a `RULES_VERSION` bump.
