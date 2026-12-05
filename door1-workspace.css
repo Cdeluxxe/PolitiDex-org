@@ -603,9 +603,15 @@
 .d1-led-cn { font-variant-numeric: tabular-nums; font-weight: 700; opacity: 0.8; }
 .d1-led-chip.is-on .d1-led-cn { opacity: 1; }
 .d1-led-nm {
-  flex: 1 1 9rem; min-width: 0; min-height: 30px;
+  flex: 1 1 9rem; min-width: 0; min-height: 30px; width: auto; max-width: 100%; box-sizing: border-box;
   padding: 0.2rem 0.5rem; border-radius: 0.5rem; font-size: 0.76rem; color: #e8eefb;
   background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.14);
+}
+@media (max-width: 480px) {
+  .d1-led-cg { width: 100%; display: flex; flex-wrap: wrap; }
+  .d1-led-nml { flex: 0 0 100%; min-width: 0; }
+  .d1-led-nm { flex: 1 1 100%; width: 100%; max-width: 100%; }
+  .d1-led-people, .d1-led-p { width: 100%; max-width: 100%; box-sizing: border-box; }
 }
 .d1-led-nm::placeholder { color: #7f93b0; }
 .d1-led-clear {

@@ -412,6 +412,54 @@
   function all() {
     return ORDER.map(function (k) { return CORE_ISSUE_COLORS[k]; });
   }
+  function coreOrder() { return ORDER.slice(); }
+  // Keys inside one family follow the order CORE_NATIONAL_ISSUES declares.
+  function childRank(core, key) {
+    var list = null;
+    try { list = window.CORE_NATIONAL_ISSUES; } catch (e) { list = null; }
+    if (!list) return 0;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && list[i].key === core && list[i].keys) {
+        var r = list[i].keys.indexOf(key);
+        return r < 0 ? 999 : r;
+      }
+    }
+    return 0;
+  }
+  // Group issue keys under the 13 core families, in family colour order. A key
+  // the table does not place goes last under "Other". Display only.
+  function groupByFamily(keys) {
+    var buckets = Object.create(null), other = [], i, k, c;
+    for (i = 0; i < (keys || []).length; i++) {
+      k = keys[i];
+      if (!k) continue;
+      c = coreKeyFor(k) || '';
+      if (!c || !CORE_ISSUE_COLORS[c]) { other.push(k); continue; }
+      if (!buckets[c]) buckets[c] = [];
+      buckets[c].push(k);
+    }
+    function byChild(core) {
+      return function (a, b) {
+        var d = childRank(core, a) - childRank(core, b);
+        return d || (a < b ? -1 : a > b ? 1 : 0);
+      };
+    }
+    var out = [];
+    for (i = 0; i < ORDER.length; i++) {
+      c = ORDER[i];
+      if (buckets[c] && buckets[c].length) {
+        buckets[c].sort(byChild(c));
+        out.push({ core: c, label: CORE_ISSUE_COLORS[c].label, token: CORE_ISSUE_COLORS[c], keys: buckets[c] });
+      }
+    }
+    if (other.length) out.push({ core: '', label: 'Other', token: FALLBACK, keys: other });
+    return out;
+  }
+  function sortByFamily(keys) {
+    var g = groupByFamily(keys), out = [];
+    for (var i = 0; i < g.length; i++) out = out.concat(g[i].keys);
+    return out;
+  }
 
   window.PDXIssueColors = {
     CORE_ISSUE_COLORS: CORE_ISSUE_COLORS,
@@ -426,7 +474,10 @@
     skin: skin,
     cssText: cssText,
     injectVars: injectVars,
-    all: all
+    all: all,
+    coreOrder: coreOrder,
+    groupByFamily: groupByFamily,
+    sortByFamily: sortByFamily
   };
   // Convenience alias — short enough to use inline in a template string.
   window._pdxIssueColor = getIssueColor;

@@ -947,9 +947,9 @@
        layout observer. None of that belongs on an address whose whole job is to
        open one issue's formal record. What a reader who followed a citation
        needs is to know whose site this is, a way to the front page, and — when
-       the address says which person's file they came from — a way back to it.
-       So that is all this is: static markup and one eight-line script that
-       fills in a href it has been handed.
+       they arrived from a person file or a bill file — a way back to it.
+       So that is all this is: static markup and one script that fills in a
+       href it has been handed.
        ══════════════════════════════════════════════════════════════════════ -->
   <header class="pdx-issue-bar">
     <a href="/" class="pdx-issue-wordmark" aria-label="PolitiDex home"><img src="/assets/pdx-mark-192.png" alt="PolitiDex" width="32" height="32" decoding="async" style="display:block;width:2rem;height:2rem;max-width:none" /></a>
@@ -965,14 +965,17 @@
        because the bar script below is its first caller. -->
   <script src="/person-link.js"></script>
 
-  <!-- ══ THE WAY BACK TO THE PERSON FILE ═══════════════════════════════
-       An issue file is usually arrived at FROM a person file, and /p/<pid> and
-       /i/<key> are two documents now, so that arrival is a real navigation. This
-       block is the way back, and it is a RECEIVER, not a new door: it reads the
-       pid the address was given, turns the hidden anchor above into a link to
-       that person's file, and publishes the same answer for the panel's own
-       close control to use. It never guesses. Absent, malformed or sentinel pid
-       and the anchor stays hidden — the bar simply offers the front page.
+  <!-- ══ THE WAY BACK TO THE PERSON FILE, OR THE BILL FILE ══════════════
+       An issue file is usually arrived at FROM a person file or a bill file,
+       and /p/<pid>, /b/… and /i/<key> are separate documents, so that arrival
+       is a real navigation. This block is the way back, and it is a RECEIVER,
+       not a new door: it reads the pid the address was given, or the bill
+       address in the referrer, turns the hidden anchor above into a link back,
+       and publishes the same answer for the panel's own close control to use.
+       It never guesses. Absent, malformed or sentinel pid, and no bill
+       referrer, and the anchor stays hidden — the bar simply offers the front
+       page. The logo stays a home link; the X and this back control are what
+       return a reader who came from a bill.
 
        WHY THE CLOSE CONTROL NEEDS THIS. On index.html the issue file is an
        overlay: closing it reveals the homepage that was underneath, and
@@ -982,19 +985,23 @@
        rewritten to "/", which is the "X goes to /, then pay for the homepage"
        path live smoke found. So the close has to LEAVE, and where it leaves to
        is the question this block answers: the person file when the address names
-       one, the front page when it does not.
+       one, the bill file when the referrer is a same-origin /b/… page, the front
+       page when it does not.
 
-       THREE TARGETS, THREE DIFFERENT THINGS, and that is deliberate:
+       FOUR TARGETS, AND THAT IS DELIBERATE:
          · "← Person file" (the anchor above) and the panel's X → /p/<pid>
+         · "← Bill file" (the same anchor, relabelled) and the panel's X → the
+           bill they came from
          · "← All politicians" → / — a separate control, never folded into the
-           other two, because "back to whose record I was reading" and "show me
-           everyone" are different questions and a reader on a phone needs both.
+           others, because "back to what I was reading" and "show me everyone"
+           are different questions and a reader on a phone needs both.
          · The browser's own Back → wherever they actually came from.
+         · The wordmark stays a home link.
        history.back() is PREFERRED for the X when the referrer says this document
-       was opened from that same person's file, because it restores their scroll
-       position in the file and spends no new history entry; the explicit href is
-       the fallback for a cold open, a shared link or a referrer the browser
-       withheld. Never both: the two would fight.
+       was opened from that same person's file, or from a bill file, because it
+       restores their scroll position and spends no new history entry; the
+       explicit href is the fallback for a cold open, a shared link or a
+       referrer the browser withheld. Never both: the two would fight.
 
        THE ADDRESS IS BUILT BY THE FILE THAT OWNS IT. PDXPersonLink.href() is the
        one builder for a person address — it runs the retired-id alias hop and
@@ -1014,6 +1021,8 @@
     var href = '';
     var pid = '';
     var viaBack = false;
+    var billHref = '';
+    var fromBill = false;
     try {
       var raw = '';
       var m = String(location.search || '').match(/[?&](?:pid|p)=([^&#]*)/);
@@ -1044,12 +1053,31 @@
           }
         }
       }
-      if (href) {
-        var a = document.getElementById('pdx-issue-back');
-        if (a) {
-          a.setAttribute('href', href);
-          a.removeAttribute('hidden');
+      // A same-origin /b/… referrer is a bill file this document was opened from.
+      // No new query and no new route: the existing referrer and history are enough.
+      // A person query still wins the painted label, because that address named
+      // the person file as the way back.
+      if (!href) {
+        var borg = '';
+        try { borg = String(location.origin || (location.protocol + '//' + location.host)); } catch (e5) { borg = ''; }
+        var bref = String(document.referrer || '');
+        if (borg && bref.indexOf(borg + '/b/') === 0) {
+          var bpath = bref.slice(borg.length).split('?')[0].split('#')[0];
+          if (/^\/b\/[^/]+(?:\/[^/]+)?\/?$/.test(bpath) && bpath !== '/b/') {
+            billHref = bpath.replace(/\/+$/, '');
+            fromBill = !!billHref;
+          }
         }
+      }
+      var a = document.getElementById('pdx-issue-back');
+      if (a && href) {
+        a.setAttribute('href', href);
+        try { a.textContent = '← Person file'; } catch (e6) {}
+        a.removeAttribute('hidden');
+      } else if (a && fromBill && billHref) {
+        a.setAttribute('href', billHref);
+        try { a.textContent = '← Bill file'; } catch (e7) {}
+        a.removeAttribute('hidden');
       }
     } catch (e) {}
     // The answer, published for pdx-issue-profile.js's restore(). Its presence is
@@ -1062,18 +1090,21 @@
       window.PDXIssueBack = {
         pid: pid,
         href: href,
+        billHref: billHref,
         fromPerson: viaBack,
-        target: function () { return href || '/'; },
+        fromBill: fromBill,
+        target: function () { return href || billHref || '/'; },
         leave: function () {
           try {
-            if (viaBack && typeof history !== 'undefined' && history.length > 1 &&
+            if ((viaBack || fromBill) && typeof history !== 'undefined' && history.length > 1 &&
                 typeof history.back === 'function') {
               history.back();
               return true;
             }
           } catch (e) {}
-          try { location.assign(href || '/'); return true; } catch (e2) {}
-          try { location.href = href || '/'; return true; } catch (e3) {}
+          var go = href || billHref || '/';
+          try { location.assign(go); return true; } catch (e2) {}
+          try { location.href = go; return true; } catch (e3) {}
           return false;
         }
       };

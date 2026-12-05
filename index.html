@@ -4599,7 +4599,9 @@ window.PDXLazy = (function () {
         .pdx-eye-conn-rel,.pdx-eye-conn-act{font-size:0.76rem;padding:0.44rem 0.72rem;}
       }
       @media (max-width:640px){
-        .pdx-eye-shell{padding-left:0.75rem;padding-right:0.75rem;}
+        .pdx-eye-shell{padding-left:0.75rem;padding-right:0.75rem;width:100%;max-width:none;box-sizing:border-box;}
+        .pdx-eye-box{max-width:none;width:100%;margin:0;}
+        .pdx-eye-panel,.pdx-eye-field,.pdx-eye-res,.pdx-eye-item{width:100%;max-width:100%;box-sizing:border-box;}
         .pdx-eye-key{display:none;}
         .pdx-eye-input{font-size:0.9rem;}
         .pdx-eye-ans{padding:0.6rem 0.7rem 0.5rem;}

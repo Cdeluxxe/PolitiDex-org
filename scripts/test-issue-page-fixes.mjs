@@ -137,7 +137,7 @@ function dirOf(rows, number) {
 }
 function cardOf(html, sitting, number) {
   const href = `/b/${encodeURIComponent(sitting)}/${encodeURIComponent(number)}`.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const re = new RegExp(`<li class="pdxif-bill[^"]*"[^>]*>[\\s\\S]*?href="${href}(?:#[^"]*)?"[\\s\\S]*?</li>`);
+  const re = new RegExp(`<li class="pdxif-bill[^"]*"[^>]*>(?:(?!</li>)[\\s\\S])*href="${href}(?:#[^"]*)?"(?:(?!</li>)[\\s\\S])*</li>`);
   return (html.match(re) || [""])[0];
 }
 
