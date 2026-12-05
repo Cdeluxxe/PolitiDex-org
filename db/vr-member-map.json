@@ -1,9 +1,9 @@
 {
   "_comment": "bioguide -> roster slug for the Voting Record ingest. Regenerate with scripts/vr-gen-member-map.mjs. The ingest reads `map`; `members` is for human review only. Roster scope is db/vr-roster-admitted.json.",
-  "count": 546,
-  "serving119": 531,
+  "count": 548,
+  "serving119": 532,
   "annotated": true,
-  "unadmittedPortraits": 0,
+  "unadmittedPortraits": 1,
   "map": {
     "A000055": "robert_aderholt",
     "A000148": "jake_auchincloss",
@@ -510,6 +510,7 @@
     "T000488": "shri_thanedar",
     "T000490": "david_taylor",
     "T000491": "derek_tran",
+    "T000493": "mark_tedford",
     "U000040": "lauren_underwood",
     "V000081": "nydia_velazquez",
     "V000128": "van_hollen",
@@ -547,6 +548,7 @@
     "W000829": "tony_wied",
     "W000830": "george_whitesides",
     "W000831": "james_walkinshaw",
+    "W000832": "aisha_wahab",
     "Y000064": "todd_young",
     "Y000067": "rudy_yakym",
     "Z000017": "zeldin",
@@ -635,6 +637,15 @@
       "serving119": true
     },
     {
+      "bioguide": "W000832",
+      "slug": "aisha_wahab",
+      "name": "Aisha Wahab",
+      "chamber": "house",
+      "state": "CA",
+      "party": "Democrat",
+      "serving119": true
+    },
+    {
       "bioguide": "G000321",
       "slug": "al_gore",
       "name": "Albert Gore",
@@ -659,7 +670,7 @@
       "chamber": "senate",
       "state": "OK",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "A000370",
@@ -3113,7 +3124,7 @@
       "bioguide": "H001082",
       "slug": "kevin_hern",
       "name": "Kevin Hern",
-      "chamber": "house",
+      "chamber": "senate",
       "state": "OK",
       "party": "Republican",
       "serving119": true
@@ -3521,6 +3532,15 @@
       "chamber": "house",
       "state": "WI",
       "party": "Democrat",
+      "serving119": true
+    },
+    {
+      "bioguide": "T000493",
+      "slug": "mark_tedford",
+      "name": "Mark Tedford",
+      "chamber": "house",
+      "state": "OK",
+      "party": "Republican",
       "serving119": true
     },
     {

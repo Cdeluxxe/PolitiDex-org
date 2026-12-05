@@ -3432,12 +3432,28 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Civil Liberties"
   ]
  },
+ // ══ Identity-only office correction — already-seated catch-up, Dec 2026 ═══════
+ // Lindsey Graham's Senate term ended 2026-07-11 (senate.gov/states/SC/senators.htm,
+ // Class II: "Jan. 3, 2003 – Jul. 11, 2026, Died"). The same official table seats
+ // Darline Graham from Jul. 13, 2026. This file still read "Senate Budget Committee
+ // Chair", which would have given South Carolina three sitting U.S. Senate files
+ // the moment darline_graham's row is labelled as holding the seat.
+ //
+ // Same move as mullin: THIS IS NOT A MERGE AND NOT A DELETION. graham and
+ // darline_graham are two different people with two files, and no alias is written
+ // between the two ids. Only the identity fields below move: `office` gains
+ // "Former", which is what _pdxOfficeStatusFromText() reads to drop the incumbent
+ // chip, and termStart/termEnd give the tenure pill its dates and make
+ // _homeIsOfficeholder() false. The score, the issue chips, every stance row and
+ // every attributed vote are untouched.
  "graham": {
   "name": "Lindsey Graham",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/G000359.jpg",
-  "office": "Senate Budget Committee Chair",
+  "office": "Former U.S. Senator",
   "state": "South Carolina",
   "party": "R",
+  "termStart": "2003-01-03",
+  "termEnd": "2026-07-11",
   "score": 58,
   "kept": 0,
   "broken": 0,
@@ -6911,13 +6927,33 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Defense"
   ]
  },
+ // ══ Identity-only office correction — already-seated catch-up, Dec 2026 ═══════
+ // Kevin Hern was sworn in as a U.S. Senator from Oklahoma on Nov. 30, 2026
+ // (senate.gov/states/OK/senators.htm, Class II, term began Nov. 30, 2026;
+ // Congressional Record, Nov. 30, 2026, Daily Digest and S5854–55; official
+ // Senate contact XML lists Hern, bioguide H001082, as Oklahoma Class II).
+ // He replaced Alan Armstrong (appointed; term ended Nov. 30, 2026 on the same
+ // official table). The Clerk of the House records that Rep. Hern resigned the
+ // OK-1 seat effective Nov. 27, 2026 (clerk.house.gov/Members/H001082).
+ //
+ // ONE PID, RECORDS KEPT SEPARATE PER OFFICE. kevin_hern stays the one roster
+ // id. `office` and termStart/termEnd describe only the CURRENT office — that
+ // is the existing tenure shape (see scripts/add-office-tenure-jun2026.mjs and
+ // the mullin correction). There is no second term pair on a CMP_DATA row, so
+ // termStart is the Senate start (2026-11-30) and termEnd is omitted: a present
+ // termEnd would mark him former and make _homeIsOfficeholder() false.
+ // His House record stays labelled as House on the voting-record side: the same
+ // pid and the same bioguide (H001082) already attribute House roll calls, and
+ // those rows carry the House chamber. This pass does not rewrite scores,
+ // stances, or votes. The House resignation date is the Clerk's Nov. 27, 2026;
+ // it is not written into termEnd.
  "kevin_hern": {
   "name": "Kevin Hern",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/H001082.jpg",
-  "office": "U.S. Representative",
+  "office": "U.S. Senator",
   "state": "Oklahoma",
-  "district": "OK-1",
   "party": "R",
+  "termStart": "2026-11-30",
   "score": 55,
   "kept": 0,
   "broken": 0,
@@ -15946,10 +15982,18 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // OK · U.S. Senate Class II · Bioguide A000383
+ // ══ Identity-only office correction — already-seated catch-up, Dec 2026 ═══════
+ // Alan Armstrong's appointed Senate term ended 2026-11-30
+ // (senate.gov/states/OK/senators.htm, Class II: "Mar. 24, 2026 – Nov. 30, 2026,
+ // Appointed"). Kevin Hern was sworn in the same day to complete the unexpired
+ // term and begin the elected term. Same move as mullin: office gains "Former",
+ // termStart/termEnd close the tenure pill, score and votes are untouched.
  "alan_armstrong": {
-  "name": "Alan Armstrong", "office": "U.S. Senator",
+  "name": "Alan Armstrong", "office": "Former U.S. Senator",
   "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Alan_S_Armstrong_official_portrait.jpg?width=500",
   "state": "Oklahoma",
+  "termStart": "2026-03-24",
+  "termEnd": "2026-11-30",
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -60325,10 +60369,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CA-14 · Democratic
+ // ══ Identity-only office correction — already-seated catch-up, Dec 2026 ═══════
+ // Aisha Wahab took the oath as U.S. Representative for California's 14th
+ // district on Sep. 2, 2026 (clerk.house.gov/Members/W000832, "Oath of Office:
+ // Sep. 02, 2026"; Congressional Record, Sep. 2, 2026, H5440; Clerk vacancies
+ // list, 119th Congress Session 2). She fills the vacancy left by Eric
+ // Swalwell's resignation on Apr. 14, 2026. This row is no longer a candidate
+ // row: candidate/candidacyStatus/nextElection come off, office is the sitting
+ // title, and the official Bioguide portrait is added so the voting-record
+ // member map can read bioguide W000832.
  "aisha_wahab": {
-  "name": "Aisha Wahab", "office": "U.S. House Candidate (CA-14)",
-  "state": "California", "district": "14",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Aisha Wahab", "office": "U.S. Representative",
+  "photo": "https://bioguide.congress.gov/bioguide/photo/W/W000832.jpg",
+  "state": "California · CA-14",
+  "district": "CA-14",
+  "party": "D",
+  "termStart": "2026-09-02",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -65085,10 +65141,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // OK-1 · Republican
+ // ══ Identity-only office correction — already-seated catch-up, Dec 2026 ═══════
+ // Mark Tedford took the oath as U.S. Representative for Oklahoma's 1st
+ // district on Nov. 30, 2026 (clerk.house.gov/Members/T000493, "Oath of Office:
+ // Nov. 30, 2026"; clerk.house.gov/members/ViewVacancies, 119th Congress
+ // Session 2: Hern resigned Nov. 27, Tedford oath Nov. 30; history.house.gov
+ // Vacancies & Successors). This row is no longer a candidate row. The official
+ // Bioguide portrait is added so the voting-record member map can read
+ // bioguide T000493.
  "mark_tedford": {
-  "name": "Mark Tedford", "office": "U.S. House Candidate (OK-1)",
-  "state": "Oklahoma", "district": "1",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Mark Tedford", "office": "U.S. Representative",
+  "photo": "https://bioguide.congress.gov/bioguide/photo/T/T000493.jpg",
+  "state": "Oklahoma · OK-01",
+  "district": "OK-1",
+  "party": "R",
+  "termStart": "2026-11-30",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -65344,10 +65411,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // U.S. Senate · Republican
+ // ══ Identity-only office correction — already-seated catch-up, Dec 2026 ═══════
+ // Darline Graham has been a sitting U.S. Senator from South Carolina since
+ // Jul. 13, 2026 (senate.gov/states/SC/senators.htm, Class II: "Jul. 13, 2026 –
+ // Present, Appointed"; official Senate contact XML lists her, bioguide
+ // G000608, as South Carolina Class II). She was appointed Jul. 13, 2026 to
+ // the vacancy caused by Lindsey Graham's death and took the oath on Jul. 14,
+ // 2026 (Congressional Record, Jul. 14, 2026, Daily Digest D701 and S3918).
+ // Appointed senators count as sitting once sworn; she remains in office until
+ // the 120th Congress convenes. This row is no longer a candidate row.
  "darline_graham": {
-  "name": "Darline Graham", "office": "U.S. Senate Candidate",
+  "name": "Darline Graham", "office": "U.S. Senator",
+  "photo": "https://bioguide.congress.gov/bioguide/photo/G/G000608.jpg",
   "state": "South Carolina",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "party": "R",
+  "termStart": "2026-07-13",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -67087,8 +67165,8 @@ window.CMP_CANDIDACIES = {
  "nicole_cannizzaro": { "office": "Attorney General Candidate", "state": "Nevada", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // NV Governor · Democratic Party
  "aaron_ford": { "office": "Governor Candidate", "state": "Nevada", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // OK U.S. Senate · Republican
- "kevin_hern": { "office": "U.S. Senate Candidate", "state": "Oklahoma", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ // OK U.S. Senate · Republican — kevin_hern removed: sworn in as U.S. Senator
+ // on Nov. 30, 2026, so this is no longer an active cross-office candidacy.
  // SC Governor · Republican
  "alan_wilson": { "office": "Governor Candidate", "state": "South Carolina", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // SD-AL · REP

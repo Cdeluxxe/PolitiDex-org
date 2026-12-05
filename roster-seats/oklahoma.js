@@ -8,7 +8,6 @@
   var T = window.PDX_SEAT_ROSTER = window.PDX_SEAT_ROSTER || {};
   var rows = {
     "adams_ok": {"name":"Stacy Adams","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 50"},
-    "alan_armstrong": {"name":"Alan Armstrong","office":"U.S. Senator","state":"Oklahoma","party":"R"},
     "alonso_ok": {"name":"Arturo Alonso","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 89"},
     "alvord_ok": {"name":"Jerry Alvord","office":"Oklahoma State Senator","state":"Oklahoma","district":"District 14"},
     "archer_ok": {"name":"Nick Archer","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 55"},
@@ -83,7 +82,7 @@
     "kendrix_ok": {"name":"Gerrid Kendrix","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 52"},
     "kerbs_ok": {"name":"Dell Kerbs","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 26"},
     "kern_ok": {"name":"Spencer Kern","office":"Oklahoma State Senator","state":"Oklahoma","district":"District 31"},
-    "kevin_hern": {"name":"Kevin Hern","office":"U.S. Representative","state":"Oklahoma","district":"OK-1","party":"R"},
+    "kevin_hern": {"name":"Kevin Hern","office":"U.S. Senator","state":"Oklahoma","party":"R"},
     "kevin_stitt": {"name":"Kevin Stitt","office":"Governor","state":"Oklahoma","party":"R"},
     "kevin_west_ok": {"name":"Kevin West","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 54"},
     "lankford": {"name":"James Lankford","office":"U.S. Senator","state":"Oklahoma","party":"R"},
@@ -96,6 +95,7 @@
     "luttrell_ok": {"name":"Ken Luttrell","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 37"},
     "manger_ok": {"name":"Robert Manger","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 101"},
     "mann_ok": {"name":"Mark Mann","office":"Oklahoma State Senator","state":"Oklahoma","district":"District 46"},
+    "mark_tedford": {"name":"Mark Tedford","office":"U.S. Representative","state":"Oklahoma · OK-01","district":"OK-1","party":"R"},
     "marti_ok": {"name":"T.J. Marti","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 75"},
     "may_ok": {"name":"Stan May","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 80"},
     "maynard_ok": {"name":"Cody Maynard","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 21"},
