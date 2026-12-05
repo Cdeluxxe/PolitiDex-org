@@ -327,11 +327,18 @@ section("4. client score uses the same math and floors; federal profiles do not 
   const paint = srBlk.slice(srBlk.indexOf("function svPaint()"), srBlk.indexOf("el.style.display"));
   ok(/svBodyHtml\(_sv\) \+ '<\/div>' \+ sr/.test(paint) && !/sr \+ '<div class="pdx-sv-body">/.test(paint), "the State record block is painted under the vote list");
 
-  // Block copy: floors, labels, official source.
+  // Block copy: floors, labels, official source. Tested topics still print
+  // under the overall-score floor, the way federal issue rows do.
   const htmlThin = SR.blockHtml(r2, rec2);
-  ok(/State record: not enough stated positions yet to score\./.test(htmlThin) && /data-sr-thin/.test(htmlThin) && !/data-sr-pct/.test(htmlThin), "under the floors the block is one short line and prints no number");
+  ok(/State record: 2 topics tested, need 3 for an overall score\./.test(htmlThin) && /data-sr-thin/.test(htmlThin) && !/data-sr-pct/.test(htmlThin), "under the floors, with tested topics, the line names how many are tested and prints no overall percentage");
+  ok(/pdx-sr-topics/.test(htmlThin) && /Backed up/.test(htmlThin) && /Early signal/.test(htmlThin) && /based on 1 vote/.test(htmlThin), "each tested topic still shows its result, Early signal, and based-on vote count under the floor");
+  const htmlZero = SR.blockHtml(rNone, recOf([vote("HB0199", "yea", "school_choice")]));
+  ok(/State record: not enough stated positions yet to score\./.test(htmlZero) && !/pdx-sr-topics/.test(htmlZero) && !/data-sr-pct/.test(htmlZero), "with no tested topics the block is one short line and lists no topics");
+  const htmlOne = SR.blockHtml(Object.assign({}, r2, { tested: r2.tested.slice(0, 1) }), rec2);
+  ok(/State record: 1 topic tested, need 3 for an overall score\./.test(htmlOne) && /based on 1 vote/.test(htmlOne), "one tested topic uses the singular headline");
   const htmlGo = SR.blockHtml(r3, rec3);
   ok(/data-sr-pct="100"/.test(htmlGo) && /State record: <b>100%<\/b> match · 3 topics/.test(htmlGo), "a publishable record prints a compact percentage line");
+  ok(/pdx-sr-topics/.test(htmlGo) && (htmlGo.match(/Backed up/g) || []).length >= 3 && /based on 1 vote/.test(htmlGo), "a publishable record still lists each topic's result");
   ok(/Official source/.test(htmlGo) && /wyoleg\.gov/.test(htmlGo), "counted votes name the official source");
   ok(/What\'s this\?/.test(htmlGo) && /This score uses only Wyoming floor votes\. It does not change the Direction Match number\./.test(htmlGo), "a short What's this? toggle explains that this is a separate state score");
   ok(!/utah-first|equity/i.test(htmlGo), "no banned wording");

@@ -2686,7 +2686,23 @@
     return res;
   }
 
-  var SR_TOKEN_WORD = { consistent: 'Votes match words', mixed: 'Mixed', contradicts: 'Votes go against words' };
+  var SR_TOKEN_WORD = { consistent: 'Backed up', mixed: 'Mixed', contradicts: 'Contradicted' };
+  // Same depth tags the Official Record uses: 1 act is an Early signal, 2–3 a Light record, 4+ none.
+  function srStrength(n) {
+    if (!(n >= 1)) return '';
+    if (n <= 1) return 'Early signal';
+    if (n <= 3) return 'Light record';
+    return '';
+  }
+  function srTopicLine(t) {
+    var n = (t.votes && t.votes.length) || t.judgedBills || 0;
+    var tag = srStrength(t.judgedBills || n);
+    var based = n ? ('based on ' + n + ' vote' + (n === 1 ? '' : 's')) : '';
+    return '<li><b>' + esc(t.label) + '</b> · <span class="pdx-sr-tok is-' + escAttr(t.token) + '">' +
+      esc(SR_TOKEN_WORD[t.token] || t.token) + '</span>' +
+      (tag ? ' · ' + esc(tag) : '') +
+      (based ? ' · ' + esc(based) : '') + '</li>';
+  }
   var SR_STANCE_WORD = { support: 'Says they support', oppose: 'Says they oppose', mixed: 'Mixed stance' };
   function srVoteHtml(v) {
     var yes = v.position === 'yea';
@@ -2721,13 +2737,13 @@
     if (r.publishable && r.pct !== null) {
       html += '<p class="pdx-sr-line pdx-sr-score" data-sr-pct="' + r.pct + '">State record: <b>' + r.pct + '%</b> match · ' + n + ' topic' + (n === 1 ? '' : 's') +
         (r.token && SR_TOKEN_WORD[r.token] ? ' · ' + esc(SR_TOKEN_WORD[r.token]) : '') + ' ' + srInfoHtml() + '</p>';
-      html += '<ul class="pdx-sr-topics">' + r.tested.map(function (t) {
-        return '<li><b>' + esc(t.label) + '</b> · ' + esc(SR_STANCE_WORD[t.stance] || '') + ' · <span class="pdx-sr-tok is-' + escAttr(t.token) + '">' +
-          esc(SR_TOKEN_WORD[t.token] || t.token) + '</span> · ' + t.votes.length + ' state vote' + (t.votes.length === 1 ? '' : 's') + '</li>';
-      }).join('') + '</ul>';
+    } else if (n) {
+      html += '<p class="pdx-sr-line pdx-sr-thin" data-sr-thin="1">State record: ' + n + ' topic' + (n === 1 ? '' : 's') +
+        ' tested, need ' + r.minItems + ' for an overall score. ' + srInfoHtml() + '</p>';
     } else {
       html += '<p class="pdx-sr-line pdx-sr-thin" data-sr-thin="1">State record: not enough stated positions yet to score. ' + srInfoHtml() + '</p>';
     }
+    if (n) html += '<ul class="pdx-sr-topics">' + r.tested.map(srTopicLine).join('') + '</ul>';
     var cv = rec.votes.length;
     html += '<details class="pdx-sr-votes"><summary>' + cv + ' counted vote' + (cv === 1 ? '' : 's') + '</summary>' +
       '<ul class="pdx-sv-list">' + rec.votes.map(srVoteHtml).join('') + '</ul></details>';
