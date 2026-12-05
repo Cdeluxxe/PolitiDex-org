@@ -923,6 +923,26 @@ export const BASELINE_CACHE_KEY = "baseline-counts.json";
 export const BASELINE_CACHE_TTL_MS = 30 * 60_000;
 export const BASELINE_REFRESH_CLAIM_MS = 3 * 60_000;
 
+/** Read the baseline-counts cache doc only. Never lists the Locker, never writes.
+ *  Returns { counts, video, computed_at, source: "cache" } or null. */
+export async function readBaselineCache(cacheStore, { pids = null } = {}) {
+  if (!cacheStore || typeof cacheStore.get !== "function") return null;
+  try {
+    let doc = await cacheStore.get(BASELINE_CACHE_KEY, { type: "json" });
+    if (typeof doc === "string") { try { doc = JSON.parse(doc); } catch { return null; } }
+    if (!doc || typeof doc !== "object" || !doc.counts || typeof doc.counts !== "object") return null;
+    return {
+      counts: onlyPids(doc.counts, pids),
+      video: onlyPids(doc.video && typeof doc.video === "object" ? doc.video : {}, pids, true),
+      computed_at: doc.computed_at || null,
+      source: "cache",
+    };
+  } catch {
+    return null;
+  }
+}
+
+
 // `byPid`: keys are bare politician ids (the video tally), not "pid|topic" pairs.
 const onlyPids = (counts, pids, byPid = false) => {
   if (!pids) return { ...counts };

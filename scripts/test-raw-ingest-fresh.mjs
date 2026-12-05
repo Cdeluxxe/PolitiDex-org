@@ -327,6 +327,26 @@ await t("coverage gaps: read-only lists of thin politicians, thin topics and fro
   const j = await res.json();
   assert.deepEqual(j.frontier_waiting_no_strong.map((x) => x.politician_id), ["a", "c"]);
   assert.equal(j.totals.roster, 3);
+  assert.equal(j.counts_source, "unavailable");
+
+  // Uses the raw-ingest baseline cache; never lists the Locker; never writes.
+  let listed = 0, wrote = 0;
+  const locker = { list: async () => { listed++; throw new Error("Locker listed"); }, get: async () => { throw new Error("Locker read"); } };
+  const cacheDoc = { computed_at: "2026-12-04T20:00:00.000Z", counts: { "a|healthcare_costs": { strong: 5, weak: 0 }, "c|lower_taxes": { strong: 0, weak: 1 } } };
+  const rotation = {
+    get: async (k, _opts) => k === "baseline-counts.json" ? JSON.parse(JSON.stringify(cacheDoc)) : k === "frontier.json" ? { items: frontier } : null,
+    setJSON: async () => { wrote++; throw new Error("write attempted"); },
+    list: async () => { listed++; throw new Error("rotation listed"); },
+  };
+  const cached = await ep.handle(new Request("https://x/api/admin/raw-ingest-coverage", { headers: { authorization: `Bearer ${tok}` } }), { ...deps, lockerStore: locker, rotationStore: rotation });
+  assert.equal(cached.status, 200);
+  const c = await cached.json();
+  assert.equal(c.counts_source, "cache");
+  assert.equal(listed, 0, "must not list the Locker");
+  assert.equal(wrote, 0, "must not write");
+  assert.deepEqual(c.politicians_under_strong.map((x) => [x.politician_id, x.strong]), [["b", 0], ["c", 0]]);
+  assert.deepEqual(c.frontier_waiting_no_strong.map((x) => x.politician_id), ["c"]);
+  assert.ok((c.notes || []).some((n) => /raw-ingest cache/.test(n)));
 });
 
 console.log(`\n${failures ? "✗" : "✓"} raw-ingest fresh evidence: ${passed} passed, ${failures} failed`);

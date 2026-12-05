@@ -26,6 +26,13 @@
 // page (2+ sentences) unless the verb is a strong act (introduced, sponsored,
 // voted for / against). At most MAX_PER_PAGE per page.
 //
+// A suggestion must also be a real policy topic: person names (from the sentence
+// or an optional roster/surname list), procedural vote words, verb- or filler-led
+// leftovers, and fragments are dropped. When the sentence clearly already fits an
+// existing key (for example elections, education, aviation), it is mapped there
+// or dropped instead of proposing a new key. The same filter hides already-logged
+// junk rows in the admin view; nothing here changes a score, a stance or the Locker.
+//
 // SUGGESTION. The key name is the phrase's last content words, snake_case. The
 // nearest existing key is the one whose label / position / mention words share the
 // most words with the phrase; the family is that key's family (else the page
@@ -50,6 +57,34 @@ const GENERIC = new Set(("america american americans country nation nations peop
   "freedom liberty justice future today tomorrow years year time day need needs best right rights fair fairness progress solutions solution results result").split(/\s+/));
 const LEAD_VERB = /^(?:end|ending|ban|banning|expand|expanding|protect|protecting|require|requiring|stop|stopping|cut|cutting|fund|funding|repeal|repealing|reform|reforming|create|creating|pass|passing|restore|restoring|raise|raising|lower|lowering|build|building|strengthen|strengthening|defend|defending|preserve|preserving|reduce|reducing|increase|increasing|eliminate|eliminating|improve|improving|ensure|ensuring|guarantee|guaranteeing|legalize|legalizing)\s+/i;
 
+// Procedural floor/vote leftover words: not a policy topic.
+const PROCEDURAL = new Set(("discharge discharging discharged cloture motion motions amendment amendments unanimous consent yielding yield adjourn adjournment " +
+  "quorum filibuster recommit tabling tabled germaneness enbloc en_bloc rider riders markup calendar invoking invoke proceeding proceedings " +
+  "previous_question point_of_order").split(/\s+/));
+// Verbs and filler words that should not lead a suggested key ("strengthen_education_system", "better_uphold").
+const VERB_FILLER_LEAD = new Set(("end ending ban banning expand expanding protect protecting require requiring stop stopping cut cutting fund funding " +
+  "repeal repealing reform reforming create creating pass passing restore restoring raise raising lower lowering build building strengthen strengthening " +
+  "defend defending preserve preserving reduce reducing increase increasing eliminate eliminating improve improving ensure ensuring guarantee guaranteeing " +
+  "legalize legalizing support supporting oppose opposing uphold upholding introduce introduced sponsor sponsored champion " +
+  "better best well further also several many piece pieces version versions").split(/\s+/));
+const FRAGMENT_TAILS = new Set(["version", "versions", "rider", "riders", "piece", "pieces", "text", "copy", "ones"]);
+// When these distinctive words show up, an existing key already covers the sentence.
+const EXISTING_TOPIC_WORDS = {
+  election: ["election_integrity", "voting_access"],
+  elections: ["election_integrity", "voting_access"],
+  voting: ["voting_access", "election_integrity", "ranked_choice_voting"],
+  ballot: ["voting_access", "mail_voting", "election_integrity"],
+  education: ["public_schools", "school_choice"],
+  school: ["public_schools", "school_choice", "school_safety"],
+  schools: ["public_schools", "school_choice"],
+  aviation: ["infrastructure"],
+  airport: ["infrastructure"],
+  airports: ["infrastructure"],
+  airline: ["infrastructure"],
+  airlines: ["infrastructure"],
+  aircraft: ["infrastructure"],
+};
+
 // The speaker's own position verb, then its object. The object stops at a
 // clause break. Strong verbs (an act, not a feeling) may stand on one sentence.
 const CUE = /\b(?:I|we)(?:[’']ve|[’']ll| have| will| must| should| am| are| do| did)?\s+(?:strongly |proudly |firmly |always |fully |wholeheartedly |also |again |keep |continue to |will continue to )*(?<verb>support(?:ed|s)?|oppos(?:e|ed|es|ing)|introduced|sponsored|co-?sponsored|fight(?:ing)? (?:for|to end|to ban|to stop|against)|fought (?:for|against)|voted (?:for|against)|work(?:ing)? to (?:end|ban|stop|expand|protect|require|pass|repeal|reform)|stand(?:ing)? (?:for|against)|champion(?:ed)?|believe in|want to (?:end|ban|expand|protect|require|stop|repeal))\s+(?<obj>[^.;:!?\n]{3,90})/i;
@@ -65,7 +100,10 @@ export function objectOf(sentence) {
   if (!m) return null;
   let obj = m.groups.obj.split(/\s+(?:and|but|because|so that|which|that would|that will|while|if|when|in|on|at|across|throughout|by|under|during|from)\s+|,/i)[0].trim();
   obj = obj.replace(/^(?:to|that|for|against|the|a|an|our|my|their|all|any)\s+/i, "");
-  obj = obj.replace(/^(?:legislation|a bill|bills|a resolution|efforts?|measures?|laws?)\s+(?:to|that|for)\s+/i, "");
+  // "several pieces of legislation to …", "a bill to …"
+  obj = obj.replace(/^(?:(?:several|many|multiple|some)\s+)?(?:pieces?\s+of\s+)?(?:legislation|a bill|bills|the bill|a resolution|efforts?|measures?|laws?)\s+(?:to|that|for)\s+/i, "");
+  obj = obj.replace(/^(?:to\s+)?(?:support|oppose|protect|uphold|defend|preserve)\s+/i, "");
+  obj = obj.replace(/^(?:better|well|further|more)\s+(?:to\s+)?(?:uphold|protect|defend|support|preserve|strengthen)\s+/i, "");
   obj = obj.replace(LEAD_VERB, "").replace(/^(?:the|a|an|our|my|their|all|any)\s+/i, "");
   if (/\b(?:act|bill|resolution|amendment)\b\s*$/i.test(obj)) return null; // a bill name is not a topic
   const tokens = content(obj).slice(-3);
@@ -88,11 +126,89 @@ export function nearestKey(tokens, vocab = {}) {
   return best;
 }
 
+/** Title-case person names in a sentence, including "Representative Jane Doe". */
+export function properNamesIn(text) {
+  const found = [];
+  const add = (s) => { const t = String(s || "").replace(/\s+/g, " ").trim(); if (t && !found.includes(t)) found.push(t); };
+  const src = String(text || "");
+  const titled = /\b(?:Representative|Senator|Governor|President|Congressman|Congresswoman|Rep\.|Sen\.|Gov\.|Delegate)\s+([A-Z][a-zA-Z'-]+(?:\s+[A-Z][a-zA-Z'-]+){0,3})/g;
+  let m;
+  while ((m = titled.exec(src))) add(m[1]);
+  const proper = /\b([A-Z][a-zA-Z'-]+(?:\s+[A-Z][a-zA-Z'-]+)+)\b/g;
+  while ((m = proper.exec(src))) add(m[1]);
+  return found;
+}
+
+const nameParts = (n) => words(n).map(stem).filter((w) => w.length >= 3);
+
+function keyLooksLikePerson(tokens, sample, { surnames, peopleIds } = {}) {
+  const key = tokens.join("_");
+  if (peopleIds && (peopleIds.has?.(key) || peopleIds.includes?.(key))) return true;
+  const names = properNamesIn(sample);
+  const stems = new Set(tokens.map(stem));
+  for (const n of names) {
+    const hits = nameParts(n).filter((p) => stems.has(p) || [...stems].some((s) => s.startsWith(p) || p.startsWith(s)));
+    if (hits.length >= 2) return true;
+  }
+  if (surnames && tokens.length >= 2) {
+    const hasSurname = tokens.some((t) => surnames.has?.(t) || surnames.has?.(t[0].toUpperCase() + t.slice(1)) || surnames.has?.(stem(t)));
+    const other = tokens.filter((t) => !PROCEDURAL.has(t) && !VERB_FILLER_LEAD.has(t));
+    if (hasSurname && other.length >= 2 && names.length) return true;
+  }
+  return false;
+}
+
+/** An existing key already covers this text (map there or drop; do not propose a new key). */
+export function fitsExistingKey(text, vocab = {}) {
+  const raw = new Set([...content(text), ...words(text).map(stem)]);
+  for (const w of raw) {
+    const mapped = EXISTING_TOPIC_WORDS[w] || EXISTING_TOPIC_WORDS[stem(w)];
+    if (mapped) return mapped[0];
+  }
+  const lower = String(text || "").toLowerCase();
+  for (const [key, v] of Object.entries(vocab || {})) {
+    const label = String(v?.label || "").replace(/^[^a-zA-Z]+/, "").toLowerCase();
+    if (label.length >= 8 && lower.includes(label)) return key;
+  }
+  return null;
+}
+
+/**
+ * True when `suggested_key` looks like a real policy topic a person might add.
+ * Rejects person names, procedural leftovers, verb/filler-led phrases and fragments.
+ * Real phrases such as "right to repair" or "AI and jobs" still pass.
+ */
+export function isPlausibleNewKey(details = {}, { surnames, peopleIds } = {}) {
+  const key = String(details.suggested_key || details.key || "").toLowerCase();
+  if (!/^[a-z0-9][a-z0-9_-]{2,59}$/.test(key)) return false;
+  const tokens = key.split(/[_-]+/).filter(Boolean);
+  if (!tokens.length) return false;
+  const sample = details.sample || "";
+  if (keyLooksLikePerson(tokens, sample, { surnames, peopleIds })) return false;
+  if (tokens.some((t) => PROCEDURAL.has(t))) return false;
+  if (VERB_FILLER_LEAD.has(tokens[0])) return false;
+  if (tokens[0] === "clean" && tokens.some((t) => FRAGMENT_TAILS.has(t))) return false;
+  if (tokens.every((t) => STOP.has(t) || GENERIC.has(t) || FRAGMENT_TAILS.has(t) || VERB_FILLER_LEAD.has(t) || /^\d+$/.test(t))) return false;
+  return true;
+}
+
+/**
+ * Whether this should appear as a New-key suggestion: a plausible policy topic
+ * that does not already clearly fit an existing key. Used by detectUnplaced and
+ * by the admin log (to hide already-logged junk) — never by scoring.
+ */
+export function shouldProposeNewKey(details = {}, { vocab = {}, surnames, peopleIds } = {}) {
+  if (!isPlausibleNewKey(details, { surnames, peopleIds })) return false;
+  const sample = details.sample || "";
+  if (sample && fitsExistingKey(sample, vocab)) return false;
+  return true;
+}
+
 /**
  * Position-taking sentences no key covers, as suggestions. Never throws on odd
  * input (returns []); never touches `raw`.
  */
-export function detectUnplaced(raw, { sentences = [], mentionRes = [], vocab = {}, categoryOf = coreCategories.categoryOf, keys = [] } = {}) {
+export function detectUnplaced(raw, { sentences = [], mentionRes = [], vocab = {}, categoryOf = coreCategories.categoryOf, keys = [], surnames, peopleIds } = {}) {
   const known = new Set([...keys, ...Object.keys(categoryOf)]);
   const found = new Map();
   const list = sentences.length > MAX_SENTENCES ? sentences.slice(0, MAX_SENTENCES) : sentences;
@@ -112,6 +228,7 @@ export function detectUnplaced(raw, { sentences = [], mentionRes = [], vocab = {
   const out = [];
   for (const [name, f] of found) {
     if (f.count < 2 && !f.strong) continue;
+    if (!shouldProposeNewKey({ suggested_key: name, sample: f.sample }, { vocab, surnames, peopleIds })) continue;
     const near = nearestKey(f.tokens, vocab);
     const pageFamily = categoryOf[raw?.topic] || null;
     // One shared word is noise; a clear match is 2+ shared words, or the one word of a one-word phrase named in the key's label.
