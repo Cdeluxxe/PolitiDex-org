@@ -621,7 +621,14 @@
   function personHtml(p, key) {
     var pat = '';
     if (p.pattern) {
-      var tail = [p.pattern.depth, p.pattern.counts].filter(Boolean).join(' · ');
+      var inv = '';
+      try {
+        var C = G('PDXConsistency');
+        if (C && typeof C.inventoryPhrase === 'function') inv = C.inventoryPhrase(p.pid, key) || '';
+      } catch (eInv) { inv = ''; }
+      var counts = inv || p.pattern.counts;
+      var tail = [p.pattern.depth, counts].filter(Boolean).join(' · ');
+      if (inv && p.pattern.depth && p.pattern.depth.indexOf('on file') >= 0) tail = inv;
       pat = '<span class="pdxip-p-pat' + (p.pattern.pending ? ' is-warm' : '') + '"' +
           (p.pattern.pending ? ' aria-busy="true"' : '') + '>' +
         '<b>🏛 Record:</b> ' + esc(p.pattern.label) +

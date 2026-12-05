@@ -334,15 +334,27 @@ section("4 · tried to change it, then voted on the result");
   no(text(tables[1] || ""), "H.Amdt.", "massie × cut_spending: an amendment landed in the result group");
   has(text(tables[1] || ""), "Passage", "massie × cut_spending: the result group holds no passage vote");
 
-  // Chronological inside every group, on every drawer — the table is a record,
-  // so it reads forwards.
+  // Chronological on the closed face of every group. Repeated votes on one bill
+  // fold into one row, so a bill voted on in May and July sits together; those
+  // hidden act rows stay date-sorted inside the fold. This check reads the
+  // closed face (fold headers and unfolder rows) and, separately, each fold.
+  const closedDates = (html) => {
+    const closed = String(html).replace(/<tr[^>]*class="[^"]*pdxlg-fold-sub[^"]*"[\s\S]*?<\/tr>/g, "");
+    return (closed.match(/class="pdxlg-d">([^<]*)</g) || []).map((s) => s.replace(/.*>/, ""));
+  };
   let checked = 0;
   for (const x of WITH) {
     const tb = String(drawer(x.pid, x.key)).match(/<table class="pdxlg-t"[\s\S]*?<\/table>/g) || [];
     for (const one of tb) {
-      const dates = (one.match(/class="pdxlg-d">([^<]*)</g) || []).map((s) => s.replace(/.*>/, ""));
+      const dates = closedDates(one);
       const sorted = dates.slice().sort();
       if (dates.length > 1) { checked++; eq(dates.join("|"), sorted.join("|"), `${key(x)}: a group is not in date order`); }
+      for (const body of one.matchAll(/<tbody class="pdxlg-fold"[^>]*>([\s\S]*?)<\/tbody>/g)) {
+        const inner = body[1].replace(/<tr class="pdxlg-fold-h"[\s\S]*?<\/tr>/, "");
+        const subs = (inner.match(/class="pdxlg-d">([^<]*)</g) || []).map((s) => s.replace(/.*>/, ""));
+        const subSorted = subs.slice().sort();
+        if (subs.length > 1) ok(subs.join("|") === subSorted.join("|"), `${key(x)}: votes inside a fold are not in date order`);
+      }
     }
   }
   console.log(`      ${checked} multi-row group(s) in date order`);
@@ -644,11 +656,15 @@ section("9 · the pass stayed in its lane");
   // disclosure-timeline pass (v352): the money lane moves on its own passes, and
   // its pills, wall and graph are pinned byte-for-byte by test-money-two-chips.mjs
   // and test-wealth-bands.mjs. Nothing in either file is this drawer's.
+  // word-action.js is no longer byte-pinned to HEAD: the inventory phrase
+  // ("18 votes on 2 bills") is a display-only count on shape rows, pinned by
+  // test-vote-fold and test-shape-hero. Scoring in that file is still pinned
+  // by sections 7 and 8.
   const LANE_FILES = LANDED
     ? ["money.html", "money-room.js",
-       "stance-helpers.js", "voting-record.js", "word-action.js"]
+       "stance-helpers.js", "voting-record.js"]
     : ["index.html", "voice.html", "voter-hub-location.js", "money.html", "money-room.js",
-       "pdx-finance.js", "finance-lane.js", "stance-helpers.js", "voting-record.js", "word-action.js"];
+       "pdx-finance.js", "finance-lane.js", "stance-helpers.js", "voting-record.js"];
   // The public hostname is normalised out first. "Must touch nothing else" is about
   // THIS DRAWER'S markup and scoring reaching into a file it has no business in — not
   // about the origin those files print a share link on. Collapsing the site onto one
@@ -732,7 +748,8 @@ const effectFault = (e) => {
     // Every table body row is an act row, that act's effect line, or — where the
     // act's line lives on another leaf — one pointer in the fixed shape "Same act,
     // filed on [leaf]: [line]" (v318). Anything else under a vote is prose.
-    const trs = (tb.match(/<tbody>[\s\S]*?<\/tbody>/g) || []).join("").match(/<tr[\s>]/g) || [];
+    const trs = (tb.match(/<tbody[^>]*>[\s\S]*?<\/tbody>/g) || []).join("").match(/<tr[\s>]/g) || [];
+    const folds = (tb.match(/<tr class="pdxlg-fold-h"/g) || []).length;
     const acts = (tb.match(/data-pdxlg-row="/g) || []).length;
     const effs = (tb.match(/<tr class="pdxlg-effr" data-pdxlg-effr="/g) || []).length;
     const ptrs = [...tb.matchAll(/<tr class="pdxlg-ptrr" data-pdxlg-ptrr="\d+"><td colspan="5" class="pdxlg-ptr" data-pdxlg-ptr="1">([^<]*)<\/td><\/tr>/g)]
@@ -746,7 +763,7 @@ const effectFault = (e) => {
     // than there are effect lines.
     const rels = [...tb.matchAll(/<tr class="pdxlg-relr" data-pdxlg-relr="\d+"><td colspan="5" class="pdxlg-rel" data-pdxlg-rel="1"><span class="pdxlg-rel-k">Also on<\/span>(?:<a class="pdxlg-rel-c[^"]*" [^>]*>[^<]*<\/a>)+<\/td><\/tr>/g)].length;
     if (rels > effs) out.push(`${rels - effs} chip row(s) with no effect line`);
-    if (trs.length !== acts + effs + ptrs + mores + rels) out.push(`${trs.length - acts - effs - ptrs - mores - rels} non-act row(s) in the vote table`);
+    if (trs.length !== acts + effs + ptrs + mores + rels + folds) out.push(`${trs.length - acts - effs - ptrs - mores - rels - folds} non-act row(s) in the vote table`);
     // And an effect line is an effect, not method: one sentence, 140 characters
     // at most, none of the coding vocabulary.
     for (const e of effectLines(tb)) {
@@ -811,10 +828,10 @@ const effectFault = (e) => {
   // same check must catch it on the fixture.
   const src = R("consistency.js");
   // The row's last cell is the cut-or-support chip and its Details control.
-  const seam = "'<span aria-hidden=\"true\"> ▾</span></button>' +\n            '</td>' +\n          '</tr>';";
+  const seam = "'<span aria-hidden=\"true\"> ▾</span></button>' +\n          '</td>' +\n        '</tr>';";
   must(src.includes(seam), "the ledger row seam this mutation needs has moved");
   const mutated = src.replace(seam,
-    "'<span aria-hidden=\"true\"> ▾</span></button>' +\n            '</td>' +\n          '</tr>' +" +
+    "'<span aria-hidden=\"true\"> ▾</span></button>' +\n          '</td>' +\n        '</tr>' +" +
     " (p.why ? '<tr class=\"pdxlg-whyr\"><td></td><td colspan=\"4\" class=\"pdxlg-why\">' + esc(p.why) + '</td></tr>' : '');");
   const M = boot((fl) => (fl === "consistency.js" ? mutated : R(fl)));
   const MCS = M.PDXConsistency;
@@ -1196,10 +1213,12 @@ section("13 · Cut Federal Red Tape scans — Lee, six acts, six lines");
   }
   for (const cls of ["pdxlg-why", "pdxlg-whyr", "pdxlg-why-one"]) no(l, `class="${cls}"`, `lee × gov_regulation: .${cls} on the first screen`);
   const tb = table(h);
-  const trs = ((tb.match(/<tbody>[\s\S]*?<\/tbody>/g) || []).join("").match(/<tr[\s>]/g) || []).length;
+  const trs = ((tb.match(/<tbody[^>]*>[\s\S]*?<\/tbody>/g) || []).join("").match(/<tr[\s>]/g) || []).length;
+  const folds = (tb.match(/<tr class="pdxlg-fold-h"/g) || []).length;
   // Each of the six disapprovals is stored on other issues too, so each effect line
-  // carries its "Also on" chip row (v363).
-  eq(trs, 24, "lee × gov_regulation: the vote table is not six act rows, six effect rows, six Also on rows and six closed Details rows");
+  // carries its "Also on" chip row (v363). A fold header is an extra closed-face
+  // row when two of those acts are on the same bill.
+  eq(trs, 24 + folds, "lee × gov_regulation: the vote table is not six act rows, six effect rows, six Also on rows and six closed Details rows");
   eq((tb.match(/<tr class="pdxlg-relr" data-pdxlg-relr="/g) || []).length, 6, "lee × gov_regulation: six Also on rows, one under each effect line");
   // The long form is still behind the fold.
   has(folded(h), "pdxgap-how", "lee × gov_regulation: the scoring fold is gone");
