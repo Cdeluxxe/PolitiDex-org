@@ -197,6 +197,43 @@ ok(lineRows > 300, `fixture: ${lineRows} rows have a plain line`);
   eq(SR.fileName(cardOf(d, "full").rec), "politidex-topic-climate-action-full-card.png", "full file name");
 }
 
+// ── the header wears the topic family's colours, not the generic eyebrow/teal ──
+{
+  const rows = ["s", "o", ""].map((dir, i) => ({ sitting: "119", number: "H.R. " + (i + 1), title: "A test bill", dir, lines: ["Funded a thing."], action: { label: "Passed the House", date: "2025-03-04" } }));
+  const samples = [
+    ["climate_action", "Climate & Energy"],
+    ["healthcare", "Healthcare Costs & Access"],
+    ["lower_taxes", "Spending, Debt & Waste"]
+  ];
+  const inks = new Set();
+  for (const [key, famLabel] of samples) {
+    const tok = rwin.PDXIssueColors.getIssueColor(key);
+    ok(tok && tok.mapped && tok.color && tok.ink, key + ": the family token is mapped");
+    inks.add(String(tok.ink).toUpperCase());
+    const { plan } = cardOf({ key, rows }, "short");
+    const t = plan.texts.join("\n");
+    const eyebrow = plan.ops.find((o) => o.op === "text" && String(o.t).toUpperCase() === ("TOPIC · " + famLabel).toUpperCase());
+    ok(eyebrow && String(eyebrow.color).toUpperCase() === String(tok.ink).toUpperCase(), key + ": eyebrow uses the family ink, not the generic #7596c0");
+    const titleOps = plan.ops.filter((o) => o.op === "text" && /118px|92px/.test(o.font || "") && String(o.font || "").includes("Bebas Neue"));
+    ok(titleOps.length && titleOps.every((o) => String(o.color).toUpperCase() === String(tok.ink).toUpperCase()), key + ": the big title is in the family ink, not white");
+    const topicPill = plan.ops.find((o) => o.op === "pill" && o.y === 64);
+    ok(topicPill && String(topicPill.line).toUpperCase() === String(tok.color).toUpperCase() && topicPill.fill === tok.soft, key + ": the TOPIC pill stroke and fill are the family colour");
+    const topicWord = plan.ops.find((o) => o.op === "text" && o.t === "TOPIC" && o.y === 99);
+    ok(topicWord && String(topicWord.color).toUpperCase() === String(tok.ink).toUpperCase(), key + ": the TOPIC pill text is the family ink");
+    const glows = plan.ops.filter((o) => o.op === "glow");
+    const rgb = String(tok.color).replace("#", "").match(/../g).map((h) => parseInt(h, 16)).join(",");
+    ok(glows.length >= 2 && glows.every((o) => o.rgb === rgb), key + ": the header glow is the family colour, not the generic teal");
+    ok(!glows.some((o) => o.rgb === "96,165,250"), key + ": the leftover generic blue glow is gone");
+    ok(plan.ops.some((o) => o.op === "rect" && String(o.fill).toUpperCase() === String(tok.color).toUpperCase() && o.w === 8), key + ": a family-colour rail sits beside the title");
+    const sup = plan.ops.filter((o) => o.op === "panel" && o.accent === "#4fd6b3").length;
+    const opp = plan.ops.filter((o) => o.op === "panel" && o.accent === "#ff9d84").length;
+    ok(sup === 1 && opp === 1, key + ": SUPPORT / OPPOSE stay teal and coral");
+    ok(!plan.overflow, key + ": the themed header still fits");
+    ok(/TOPIC/.test(t) && /SUPPORTS/.test(t) && /OPPOSES/.test(t), key + ": labels are unchanged");
+  }
+  ok(inks.size === 3, "climate, healthcare and taxes use three different family inks");
+}
+
 // ── wiring ──────────────────────────────────────────────────────────────────
 {
   const SL = R("share-links.js"), IF = R("issue-file.js"), SRI = R("share-record-image.js");
