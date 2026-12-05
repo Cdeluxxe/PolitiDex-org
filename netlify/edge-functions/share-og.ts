@@ -336,7 +336,7 @@ async function respond(svg: string, maxAge: number, asPng: boolean): Promise<Res
   }
 }
 
-export default async (req: Request): Promise<Response> => {
+export default async function handleShareOg(req: Request): Promise<Response> {
   // Fail open, always: a broken card must never be a broken response, because a
   // scraper that gets a 500 here caches the failure, not the retry.
   try {
