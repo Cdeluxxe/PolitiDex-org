@@ -1923,12 +1923,82 @@
       return canvas;
     });
   }
+  // Timeouts can be shortened in tests via window.PDXShareImageTimeouts.{toBlob,share,watchdog}.
+  function timeoutMs(key, fallback) {
+    try {
+      var t = window.PDXShareImageTimeouts && window.PDXShareImageTimeouts[key];
+      if (typeof t === 'number' && t >= 0) return t;
+    } catch (e) {}
+    return fallback;
+  }
+  function dataUrlToBlob(data) {
+    try {
+      if (!data || typeof data !== 'string' || data.slice(0, 5) !== 'data:') return null;
+      var i = data.indexOf(',');
+      if (i < 0) return null;
+      var meta = data.slice(5, i), payload = data.slice(i + 1);
+      var mime = meta.split(';')[0] || 'image/png';
+      var bytes;
+      if (/base64/i.test(meta)) {
+        if (typeof atob !== 'function') return null;
+        var raw = atob(payload), arr = new Uint8Array(raw.length), j;
+        for (j = 0; j < raw.length; j++) arr[j] = raw.charCodeAt(j);
+        bytes = arr;
+      } else bytes = payload;
+      return new Blob([bytes], { type: mime });
+    } catch (e) { return null; }
+  }
+  // canvas.toBlob can return null, or never call back on some Android devices with a large
+  // PNG. Fall back to toDataURL so the reader still gets an image, and time out so this
+  // never hangs on "Making image…".
   function toBlob(canvas) {
     return new Promise(function (resolve, reject) {
+      var done = false;
+      function finish(ok, val) { if (!done) { done = true; ok ? resolve(val) : reject(val); } }
+      function fromDataUrl() {
+        try {
+          var blob = canvas && canvas.toDataURL ? dataUrlToBlob(canvas.toDataURL('image/png')) : null;
+          if (blob) finish(true, blob);
+          else finish(false, new Error('toBlob failed'));
+        } catch (e) { finish(false, e); }
+      }
+      setTimeout(function () { if (!done) fromDataUrl(); }, timeoutMs('toBlob', 4000));
       try {
-        if (canvas.toBlob) canvas.toBlob(function (b) { b ? resolve(b) : reject(new Error('toBlob null')); }, 'image/png');
-        else reject(new Error('no toBlob'));
-      } catch (e) { reject(e); }
+        if (canvas && canvas.toBlob) {
+          canvas.toBlob(function (b) { b ? finish(true, b) : fromDataUrl(); }, 'image/png');
+        } else fromDataUrl();
+      } catch (e) { fromDataUrl(); }
+    });
+  }
+  // The Web Share API with files is present on Android Chrome and canShare often returns true,
+  // but after the async canvas draw the promise can hang forever instead of rejecting.
+  // If the page is still visible after a short wait, the OS sheet never opened — fall back.
+  // If the page hid, the sheet is likely open; wait until we are visible again.
+  function nativeOrTimeout(file, rec) {
+    var L = window.PDXShareLinks;
+    if (!(file && L && L.native)) return Promise.resolve({ outcome: 'unsupported' });
+    var go = L.native({ files: [file], title: 'PolitiDex', text: caption(rec) });
+    var ms = timeoutMs('share', 4000);
+    return new Promise(function (resolve) {
+      var settled = false;
+      function finish(r) { if (!settled) { settled = true; resolve(r || { outcome: 'failed' }); } }
+      function hidden() {
+        try { return !!(document.hidden || document.visibilityState === 'hidden'); } catch (e) { return false; }
+      }
+      function expire() { finish({ outcome: 'failed', error: 'share timeout' }); }
+      var timer = setTimeout(function tick() {
+        if (settled) return;
+        if (hidden()) {
+          var onVis = function () {
+            try { document.removeEventListener('visibilitychange', onVis); } catch (e) {}
+            if (!settled) setTimeout(function () { if (!settled && !hidden()) expire(); }, ms);
+          };
+          try { document.addEventListener('visibilitychange', onVis); } catch (e) { expire(); }
+          return;
+        }
+        expire();
+      }, ms);
+      Promise.resolve(go).then(function (r) { clearTimeout(timer); finish(r); }, function () { clearTimeout(timer); finish({ outcome: 'failed' }); });
     });
   }
   function fileName(rec) {
@@ -2023,28 +2093,51 @@
     return el;
   }
 
+  // After the PNG is ready: try the native share sheet, and if that is missing, refused,
+  // or hangs, show the image so it can be long-pressed or saved.
+  function offerBlob(blob, rec) {
+    var L = window.PDXShareLinks;
+    if (L && L.blobOk && !L.blobOk(blob)) throw new Error('empty image');
+    var file;
+    try { file = new File([blob], fileName(rec), { type: 'image/png' }); } catch (e) { file = null; }
+    return nativeOrTimeout(file, rec).then(function (r) {
+      if (r.outcome === 'shared' || r.outcome === 'cancelled') return r.outcome;
+      var msg = r.outcome === 'unsupported'
+        ? 'This browser can’t attach images to a share. Save the image, then add it to your post.'
+        : (r.error === 'share timeout'
+          ? 'Sharing didn’t open. Long-press the image to save it, or tap Share image to try again.'
+          : 'Tap Share image to open your share sheet, or save it and add it to your post.');
+      openSheet(blob, rec, msg);
+      return 'sheet';
+    });
+  }
+
   // Tap → draw → share sheet (or the fallback sheet). Resolves to the outcome.
+  // A watchdog makes sure "Making image…" never sits forever if render, toBlob, or
+  // the native share call fails to settle.
   function share(rec, btn) {
     if (!rec) return Promise.resolve('invalid');
     if (btn) { btn.setAttribute('aria-busy', 'true'); btn.disabled = true; }
-    function done(o) { if (btn) { btn.removeAttribute('aria-busy'); btn.disabled = false; } return o; }
-    return render(rec).then(toBlob).then(function (blob) {
-      var L = window.PDXShareLinks;
-      if (L && L.blobOk && !L.blobOk(blob)) throw new Error('empty image');
-      var file;
-      try { file = new File([blob], fileName(rec), { type: 'image/png' }); } catch (e) { file = null; }
-      var go = (file && L && L.native) ? L.native({ files: [file], title: 'PolitiDex', text: caption(rec) })
-        : Promise.resolve({ outcome: 'unsupported' });
-      return go.then(function (r) {
-        if (r.outcome === 'shared' || r.outcome === 'cancelled') return done(r.outcome);
-        openSheet(blob, rec, r.outcome === 'unsupported'
-          ? 'This browser can’t attach images to a share. Save the image, then add it to your post.'
-          : 'Tap Share image to open your share sheet, or save it and add it to your post.');
-        return done('sheet');
-      });
-    }).catch(function () {
+    var finished = false;
+    function done(o) {
+      if (finished) return o;
+      finished = true;
+      if (btn) { btn.removeAttribute('aria-busy'); btn.disabled = false; }
+      return o;
+    }
+    var work = render(rec).then(toBlob).then(function (blob) {
+      return offerBlob(blob, rec);
+    }).then(done, function () {
       try { if (window.PDXShareLinks && window.PDXShareLinks.notice) window.PDXShareLinks.notice('pdx-shr-fail', 'Share image', 'Could not build the image on this device.'); } catch (e) {}
       return done('failed');
+    });
+    return new Promise(function (resolve) {
+      var t = setTimeout(function () {
+        if (finished) return;
+        try { if (window.PDXShareLinks && window.PDXShareLinks.notice) window.PDXShareLinks.notice('pdx-shr-fail', 'Share image', 'Could not finish the image. Try again, or check your connection.'); } catch (e) {}
+        resolve(done('failed'));
+      }, timeoutMs('watchdog', 15000));
+      work.then(function (o) { clearTimeout(t); resolve(o); });
     });
   }
 
@@ -2253,6 +2346,7 @@
     plan: plan,
     render: render,
     toBlob: toBlob,
+    offerBlob: offerBlob,
     share: share,
     caption: caption,
     fileName: fileName,
