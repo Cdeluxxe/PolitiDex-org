@@ -1,6 +1,6 @@
 import { REQUESTED_POLITICIANS } from "./raw-ingest-expansion.mjs";
 import { describeFetchError, pullProbeFirst } from "./raw-ingest-hosts.mjs";
-import { EXTRA_SOURCES, NEW_STATE_LEGISLATORS, SOURCE_CLASSES, NEW_SOCIAL_ROSTER, SOCIAL_SOURCES, OWN_SITE_NEWSROOMS, NEWLY_ELECTED_SOURCES, OFFICIAL_FEEDS, FOCUS_LIST_SOURCES } from "./raw-ingest-source-types.mjs";
+import { EXTRA_SOURCES, NEW_STATE_LEGISLATORS, SOURCE_CLASSES, NEW_SOCIAL_ROSTER, SOCIAL_SOURCES, OWN_SITE_NEWSROOMS, NEWLY_ELECTED_SOURCES, OFFICIAL_FEEDS, FOCUS_LIST_SOURCES, WY_LEGISLATOR_SOURCES } from "./raw-ingest-source-types.mjs";
 import { pullYouTube, pullYouTubeVideo, pullOfficialFeed, isSocial, SOCIAL_CLASSES } from "./raw-ingest-social.mjs";
 import { pullSpeechTranscript } from "./raw-ingest-video.mjs";
 import { preferWordGaps } from "./raw-ingest-word-gap.mjs";
@@ -693,6 +693,27 @@ if (FOCUS_SOURCES_APPLIED) {
     const n = row.sources.filter((x) => String(x.source_id || "").startsWith("focus-list-")).length + 1;
     row.sources.push({ politician_id: row.politician_id, topic: fs.topic, source_type: fs.source_type,
       source_class: "curated_page", source_id: `focus-list-${n}`, source_tier: 1, url: fs.url });
+  }
+}
+
+// Wyoming legislator pages (WY_LEGISLATOR_SOURCES, raw-ingest-source-types.mjs):
+// the official wyoleg.gov member page for each of the 93 legislators in
+// db/wy-legislature-votes.json, plus first-party campaign pages that loaded and
+// clearly belong to them. Same shape as the focus-list pages (tier 1, own
+// source_id); a URL the row already has is skipped.
+// PDX_RAW_INGEST_NO_WY_SOURCES=1 leaves them out.
+export const WY_SOURCES_APPLIED = FULL_ROSTER_APPLIED && !(typeof process !== "undefined" && process.env?.PDX_RAW_INGEST_NO_WY_SOURCES);
+export const WY_SOURCES_MISSING = [];
+if (WY_SOURCES_APPLIED) {
+  for (const ws of WY_LEGISLATOR_SOURCES) {
+    const row = ROSTER.find((r) => r.politician_id === ws.politician_id);
+    if (!row) { WY_SOURCES_MISSING.push(ws.politician_id); continue; }
+    row.sources ||= [];
+    if ([...row.sources, row.official].some((x) => x && normUrl(x.url) === normUrl(ws.url))) continue;
+    const n = row.sources.filter((x) => String(x.source_id || "").startsWith("wy-legislator-")).length + 1;
+    const sourceClass = ws.source_class || "curated_page";
+    row.sources.push({ politician_id: row.politician_id, topic: ws.topic, source_type: ws.source_type,
+      source_class: sourceClass, source_id: `wy-legislator-${n}`, source_tier: 1, url: ws.url });
   }
 }
 
