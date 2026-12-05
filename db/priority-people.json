@@ -23,13 +23,6 @@
    "label": "Profile + federal voting record",
    "people": [
     {
-     "pid": "alan_armstrong",
-     "name": "Alan Armstrong",
-     "office": "U.S. Senator",
-     "state": "Oklahoma",
-     "why": "senate"
-    },
-    {
      "pid": "alsobrooks",
      "name": "Angela Alsobrooks",
      "office": "U.S. Senator",
@@ -214,7 +207,7 @@
     {
      "pid": "darline_graham",
      "name": "Darline Graham",
-     "office": "U.S. Senate Candidate",
+     "office": "U.S. Senator",
      "state": "South Carolina",
      "why": "senate"
     },
@@ -377,6 +370,13 @@
      "name": "Kevin Cramer",
      "office": "U.S. Senator",
      "state": "North Dakota",
+     "why": "senate"
+    },
+    {
+     "pid": "kevin_hern",
+     "name": "Kevin Hern",
+     "office": "U.S. Senator",
+     "state": "Oklahoma",
      "why": "senate"
     },
     {
@@ -2588,5 +2588,9 @@
  "rankingMembersAdded": {
   "date": "2026-12-04",
   "note": "Ranking members (top minority-party member) of the 20 standing House committees plus the Permanent Select Committee on Intelligence, read from each committee's Office of the Clerk page (minority list, rank 1). Pinned at Colt's request; Group A grew to fit them, nothing was dropped."
+ },
+ "rosterUpdates": {
+  "date": "2026-12-04",
+  "note": "Seat changes since the list was picked: Kevin Hern is Oklahoma's sitting senator and replaces Alan Armstrong (now a former senator); Darline Graham is South Carolina's sitting senator, no longer a candidate. Same 100 senators as db/vr-member-map.json; nothing else was re-ranked."
  }
 }

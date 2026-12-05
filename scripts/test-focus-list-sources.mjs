@@ -35,8 +35,20 @@ for (const s of FS) {
   if (s.source_class !== "youtube") ok(locker.isCampaignOrOfficial(s.source_type, s.url), `${s.url}: counts as a campaign or official page`);
   if (s.box_blocked) ok(s.source_class !== "youtube", `${s.url}: box_blocked marks a page`);
   ok(SCORED.has(s.topic), `${s.url}: ${s.topic} is a scored key`);
-  if (/house\.gov$/.test(h)) ok(s.found_on === "https://www.house.gov/representatives", `${s.url}: copied from the House directory`);
+  if (/house\.gov$/.test(h)) ok(s.found_on === "https://www.house.gov/representatives" || s.found_on === `https://${h}/`, `${s.url}: copied from the House directory, or linked from the member's own home page`);
 }
+
+console.log("── 1b. House members whose only page was a Congress.gov bio (second pass)");
+const HOUSE_GAP = ["brandon_gill", "ashley_hinson", "john_james", "max_miller", "maria_salazar", "nicholas_begich", "thomas_tiffany", "yassamin_ansari", "al_green", "harriet_hageman", "scott_desjarlais", "thomas_kean", "gabe_evans", "derrick_van_orden", "monica_de_la_cruz", "jefferson_van_drew", "jared_moskowitz", "marcy_kaptur", "tim_burchett", "eugene_vindman", "wesley_hunt", "abraham_hamadeh", "ralph_norman", "debbie_wasserman_schultz", "young_kim", "steve_cohen", "sharice_davids", "tom_barrett", "sara_jacobs", "eli_crane", "joyce_beatty", "hal_rogers", "darrell_issa", "ann_wagner", "hank_johnson", "ryan_zinke", "chris_smith", "madeleine_dean", "analilia_mejia", "nicole_malliotakis", "christian_menefee", "michael_turner", "patrick_ryan", "mike_thompson", "tim_moore", "beth_van_duyne", "rich_mccormick", "jennifer_kiggans", "hillary_scholten", "becca_balint", "paul_gosar", "charles_chuck_edwards", "chris_pappas", "julia_letlow"];
+for (const pid of HOUSE_GAP) {
+  const rows = FS.filter((s) => s.politician_id === pid);
+  ok(rows.some((s) => new URL(s.url).pathname === "/" && /\.house\.gov$/.test(new URL(s.url).hostname)), `${pid}: own house.gov home page listed`);
+  ok(rows.length >= 2, `${pid}: a second own-site page (press releases, issues, news or feed)`);
+  ok(rows.every((s) => new URL(s.url).hostname === new URL(rows[0].url).hostname), `${pid}: every page is on one host`);
+}
+ok(FS.filter((s) => s.source_class === "official_feed").map((s) => s.politician_id).sort().join() === "jared_moskowitz,max_miller", "feed rows: only the two script-built House sites");
+ok(!FS.some((s) => s.politician_id === "jimmy_gomez"), "jimmy_gomez: resigned Dec 3, 2026, no page listed");
+for (const pid of ["vivek_ramaswamy", "keisha_bottoms", "xavier_becerra", "darializa_chevalier", "amish_shah", "hannah_pingree"]) ok(FS.filter((s) => s.politician_id === pid).length >= 2, `${pid}: campaign home page plus an issues page`);
 
 console.log("── 2. skipped");
 for (const pid of SKIP) { ok(focus.has(pid), `${pid}: skipped member is on the focus list`); ok(!FS.some((s) => s.politician_id === pid), `${pid}: not in the rows`); }
@@ -54,6 +66,7 @@ for (const s of FS) {
   const hits = (r.sources || []).filter((x) => x.url === s.url);
   ok(hits.length === 1, `${s.url}: once in ${s.politician_id}'s row`);
   if (s.source_class === "youtube") ok(hits[0]?.source_class === "youtube" && hits[0]?.channel_id === s.channel_id, `${s.url}: merged as a youtube channel`);
+  if (s.source_class === "official_feed") ok(hits[0]?.source_class === "official_feed" && hits[0]?.source_id === "official-feed", `${s.url}: merged as an official feed`);
   if (hits[0]?.source_id?.startsWith("focus-list-")) ok(hits[0].source_tier === 1, `${s.url}: tier 1`);
   const ids = (r.sources || []).map((x) => x.source_id).filter(Boolean);
   ok(new Set(ids).size === ids.length, `${s.politician_id}: source ids unique`);
