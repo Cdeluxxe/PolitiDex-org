@@ -71,7 +71,8 @@ function boot(rows, issueMap) {
   `;
   vm.runInContext(pre + BLOCK + `
     this.__t = { topicBills: topicBills, topicChoices: topicChoices, topicGroupHtml: topicGroupHtml,
-      topicCardHtml: topicCardHtml, topicPickHtml: topicPickHtml, setRows: function (r) { _topicRows = r; } };`, ctx);
+      topicCardHtml: topicCardHtml, topicPickHtml: topicPickHtml, setRows: function (r) { _topicRows = r; },
+      setOfficial: function (d) { _topicOfficial = d; } };`, ctx);
   ctx.__t.setRows(rows);
   return ctx.__t;
 }
@@ -134,10 +135,28 @@ section("4 · display only");
 {
   ok(!/PDX_BILL_SEARCH\s*=[^=]|\[6\]\s*=[^=]|\.dir\s*=[^=]/.test(BLOCK), "the block writes a direction or the index");
   ok(!/score|promot|locker/i.test(BLOCK.replace(/^\s*\/\/.*$/gm, "")), "the block reaches for scoring, promotion or the locker");
-  ok(!/\bfetch\(|XMLHttpRequest|localStorage\.setItem/.test(BLOCK), "the block makes a network write or persists state");
+  ok(!/XMLHttpRequest|localStorage\.setItem/.test(BLOCK), "the block makes a network write or persists state");
+  ok(/fetch\('\/bill-official\.json'/.test(BLOCK), "the official bill pages are not read from bill-official.json");
+  ok(!/fetch\((?!['"]\/bill-official\.json['"])/.test(BLOCK), "the block fetches something other than the official bill pages");
 }
 
-section("5 · sw bump");
+section("5 · uncurated auto-tagged rows stay out of the topic list, not out of the index");
+{
+  const t = boot(ROWS.concat([
+    ["118", "H.Amdt. 1080", "An uncurated climate amendment", "failed", "house", ["gun_safety", "climate_action"]],
+  ]), Object.assign({ climate_action: { label: "Climate Action" } }, MAP));
+  eq(t.topicBills("gun_safety").length, 6, "without official pages loaded, the uncurated amendment is already hidden");
+  t.setOfficial({ docs: { "119|H.R. 10": {}, "118|S. 5": {}, "119|H.R. 11": {}, "119|H.R. 12": {}, "2025GS|H.B. 1": {} } });
+  const list = t.topicBills("gun_safety");
+  eq(list.length, 5, "an official-file bill was dropped, or an uncurated amendment was kept");
+  ok(!list.some((b) => b.number === "H.Amdt. 1080"), "an uncurated amendment with no official page is still listed");
+  ok(list.some((b) => b.number === "H.R. 12" && b.dir === ""), "a no-side bill that has an official page was hidden");
+  const ch = t.topicChoices();
+  eq(ch.find((c) => c.k === "gun_safety").n, 5, "the picker count still includes the uncurated amendment");
+  eq((ch.find((c) => c.k === "climate_action") || {}).n, undefined, "a topic that only has an uncurated bill is still offered");
+}
+
+section("6 · sw bump");
 {
   const m = R("sw.js").match(/const CACHE_VERSION = 'v(\d+)';/);
   ok(m && Number(m[1]) >= 655, "sw.js is not on v655 or later");
