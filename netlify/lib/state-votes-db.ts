@@ -14,7 +14,7 @@ export async function stateVoteRowsFor(politicianId: string, cap: number): Promi
     voteDate: pdxVoteActions.voteDate, billKey: pdxVoteActions.billKey, measureNumber: pdxVoteActions.measureNumber,
     vote: pdxVoteActions.vote, voteRaw: pdxVoteActions.voteRaw, question: pdxVoteActions.question,
     result: pdxVoteActions.result, sourceUrl: pdxVoteActions.sourceUrl, sourceLabel: pdxVoteActions.sourceLabel,
-    rawRef: pdxVoteActions.rawRef,
+    rawRef: pdxVoteActions.rawRef, ingestedAt: pdxVoteActions.ingestedAt,
   }).from(pdxVoteActions)
     .where(and(eq(pdxVoteActions.politicianId, politicianId), ne(pdxVoteActions.jurisdiction, "us")))
     .orderBy(desc(pdxVoteActions.voteDate), desc(pdxVoteActions.id))

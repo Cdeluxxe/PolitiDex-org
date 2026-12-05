@@ -67,6 +67,8 @@ export type StateVoteRow = {
   sourceUrl: string;
   sourceLabel: string | null;
   rawRef: string | null;
+  /** When this row was ingested. Optional so mocked reads without it still work. */
+  ingestedAt?: string | Date | null;
 };
 export type CuratedRoll = { chamber: string; number: string | null; voteDate: string | Date };
 export type RawInfo = { title: string | null; subjects?: string[]; tally: { yes: number; no: number; other: number } | null };
@@ -107,6 +109,10 @@ export type StateVotesPage = {
   issue: string | null;
   topics: Record<string, number>;
   items: StateVoteItem[];
+  /** Calendar day of the newest vote on this page's set (YYYY-MM-DD). */
+  through?: string | null;
+  /** Calendar day the file was last ingested, when a row carries ingestedAt (YYYY-MM-DD). */
+  asOf?: string | null;
 };
 
 export const DEFAULT_PAGE_SIZE = 10;
@@ -222,6 +228,15 @@ const dayOf = (d: string | Date) => {
   return Number.isFinite(t) ? new Date(t).toISOString().slice(0, 10) : "";
 };
 const dayNum = (day: string) => (day ? Math.round(Date.parse(`${day}T00:00:00Z`) / 86_400_000) : NaN);
+const maxDayOf = (vals: Array<string | Date | null | undefined>) => {
+  let best = "";
+  for (const v of vals) {
+    if (v == null || v === "") continue;
+    const d = dayOf(v);
+    if (d && d > best) best = d;
+  }
+  return best || null;
+};
 
 /** A curated (vr_*) state roll call → "house|hb77" plus its day, or null when it is not a state floor vote. */
 export function curatedRollKey(r: CuratedRoll): { key: string; day: number } | null {
@@ -361,5 +376,7 @@ export async function readStateVotes(deps: ReadDeps, politicianId: string, opts:
     issue,
     topics: topicCounts,
     items,
+    through: maxDayOf(kept.map((r) => r.voteDate)),
+    asOf: maxDayOf(stateRows.map((r) => r.ingestedAt)),
   };
 }

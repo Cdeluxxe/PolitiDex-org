@@ -1587,6 +1587,19 @@
     return '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
 
+  // YYYY-MM-DD (or an ISO stamp) → "Nov 5, 2026". Calendar day, no time zone shift.
+  function dayLabel(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || ''));
+    if (!m) return '';
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var mon = months[Number(m[2]) - 1];
+    return mon ? mon + ' ' + Number(m[3]) + ', ' + m[1] : '';
+  }
+  function trackerAsOf(r) {
+    return dayLabel((r && r.asOf) || TRACKER_AS_OF);
+  }
+
+
   // A person the tracker covers on a page of its own, outside the listing the
   // table above is read from (AIPAC_TRACKER_PAGES). Only ever consulted when the
   // listing placed nobody for that pid, so no listing match is overridden.
@@ -1623,13 +1636,16 @@
   }
 
   function trackerLine(r) {
-    return r.state === 'accepted' ? 'Accepted ' + (r.shown || dollars(r.amount)) + ' (AIPAC Tracker)'
-      : r.state === 'none' ? 'Has not accepted funds (AIPAC Tracker)'
-      : 'No data on AIPAC Tracker';
+    var asOf = trackerAsOf(r);
+    var tagged = asOf ? ', as of ' + asOf : '';
+    return r.state === 'accepted' ? 'Accepted ' + (r.shown || dollars(r.amount)) + ' (AIPAC Tracker' + tagged + ')'
+      : r.state === 'none' ? 'Has not accepted funds (AIPAC Tracker' + tagged + ')'
+      : 'No data on AIPAC Tracker' + tagged;
   }
 
   function trackerLabel(r) {
-    var asOf = (r.asOf || TRACKER_AS_OF) ? ' as of ' + (r.asOf || TRACKER_AS_OF) : '';
+    var stamped = trackerAsOf(r);
+    var asOf = stamped ? ' as of ' + stamped : '';
     var what = r.shown
       ? 'AIPAC Tracker reports ' + (r.spoken || r.shown) + asOf + '.'
       : r.state === 'accepted'
@@ -1672,6 +1688,7 @@
       var fig = r.state === 'accepted'
         ? (r.shown || dollars(r.amount)) + ' accepted'
         : 'Has not accepted funds';
+      var asOf = trackerAsOf(r);
       return '<a class="pdx-mchip" data-pdx-atk-chip="' + esc(pid || '') + '"' +
         ' data-pdx-atk-state="' + r.state + '"' +
         ' href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer"' +
@@ -1680,6 +1697,7 @@
         '<span class="pdx-mchip-fig">' + esc(fig) + '</span>' +
         '<span class="pdx-mchip-sep" aria-hidden="true">·</span>' +
         '<span class="pdx-mchip-hi">AIPAC Tracker</span>' +
+        (asOf ? '<span class="pdx-mchip-sep" aria-hidden="true">·</span><span class="pdx-mchip-hi">As of ' + esc(asOf) + '</span>' : '') +
       '</a>';
     } catch (e) { return ''; }
   }

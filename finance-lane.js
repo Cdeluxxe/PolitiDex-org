@@ -1438,6 +1438,14 @@
     var parts = n.toFixed(2).split('.');
     return '$' + parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + parts[1];
   }
+  // YYYY-MM-DD or an ISO stamp → "Oct 12, 2026". Local to this IIFE (day() lives in the glance IIFE).
+  function publishedDay(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || ''));
+    if (!m) return String(v || '');
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var mon = months[Number(m[2]) - 1];
+    return mon ? mon + ' ' + Number(m[3]) + ', ' + m[1] : String(v);
+  }
   function holdingsOverlapHtml(pid) {
     var F = W.PDXFinance, o = null;
     if (F && typeof F.overlap === 'function') {
@@ -1477,7 +1485,7 @@
         '<h5 class="pdx-bands-h">Largest contract signed each year with these companies</h5>' +
         '<p class="pdx-money-block-s">One line for each company in each year the graph covers: the single ' +
           'largest contract signed with it that year, and the amount obligated on that award, as ' +
-          'USASpending.gov published it on ' + esc(o.asOf) + '. This is federal money to a company, ' +
+          'USASpending.gov published it on ' + esc(publishedDay(o.asOf)) + '. This is federal money to a company, ' +
           'not money the member holds. No award is added to another, and nothing here is a ' +
           'profit figure.</p>' +
         '<ul class="pdx-overlap-awards">' + lines + '</ul>' +
@@ -1980,7 +1988,7 @@
         var r = A.trackerRead(pid);
         if (r && r.state === 'accepted') bits.push('AIPAC Tracker: accepted ' + (r.shown || fullMoney(r.amount)));
         else if (r && r.state === 'none') bits.push('AIPAC Tracker: has not accepted funds');
-        if (r && (r.asOf || A.TRACKER_AS_OF) && (r.state === 'accepted' || r.state === 'none')) dates.push('AIPAC Tracker as of ' + (r.asOf || A.TRACKER_AS_OF));
+        if (r && (r.asOf || A.TRACKER_AS_OF) && (r.state === 'accepted' || r.state === 'none')) dates.push('AIPAC Tracker as of ' + (day(r.asOf || A.TRACKER_AS_OF) || (r.asOf || A.TRACKER_AS_OF)));
       }
       if (A && typeof A.readingRead === 'function') {
         var im = A.readingRead(pid, 'imeu');
