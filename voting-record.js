@@ -1298,6 +1298,16 @@
     }, '');
   }
 
+  // "Share bill": the whole bill, or one themed card per group of topics (share-links.js owns the
+  // picker). A federal row with a printed bill number only; a state row has its own chip.
+  function billShareBtn(item) {
+    try {
+      var L = window.PDXShareLinks;
+      if (!item || !item.number || !/^\d{2,3}$/.test(String(item.congress || '')) || !L || typeof L.billCardButtonHtml !== 'function') return '';
+      return L.billCardButtonHtml({ sitting: String(item.congress), number: String(item.number), title: item.title || '', id: item.measureId, label: 'Share bill' });
+    } catch (e) { return ''; }
+  }
+
   function cardHtml(item, positionMap) {
     var num = item.number ? '<span class="vr-num">' + LNUM(item.number) + '</span>' : '';
     var date = item.date ? '<span class="vr-date-txt">' + esc(fmtDate(item.date)) + '</span>' : '';
@@ -1395,7 +1405,7 @@
       '<div class="vr-card-top"><div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;">' + num + date + '</div>' + verdictHtml + '</div>' +
       (item.title ? '<div class="vr-card-title">' + esc(item.title) + '</div>' : '') +
       '<div class="vr-meta">' + meta.join('') + '</div>' +
-      note + componentBreakdownHtml(item, positionMap) + src + voteShareBtn(item) +
+      note + componentBreakdownHtml(item, positionMap) + src + voteShareBtn(item) + billShareBtn(item) +
       '</div>';
   }
   // Exported for the same reason _vrTeachHtml is: a pure item → HTML function that a
@@ -2382,7 +2392,7 @@
       ' title="' + escAttr('Official record · ' + (it.sourceName || 'Open States')) + '">Official source ↗</a>');
     var kind = opts && opts.kind ? '<span class="pdx-sv-kind">' + esc(svKindLabel(it)) + '</span>' : '';
     meta.push(shareBtn('state_vote', {
-      stateName: it.stateName, chamberLabel: it.chamberLabel, bill: it.bill, title: it.title, motion: it.motion,
+      stateName: it.stateName, chamberLabel: it.chamberLabel, bill: it.bill, title: it.title, longTitle: it.longTitle, motion: it.motion,
       date: it.date, voteWord: it.voteWord, vote: it.vote, resultLabel: it.resultLabel, tally: it.tally,
       sourceUrl: it.sourceUrl
     }, ''));

@@ -42,6 +42,7 @@
   function G(n) { try { return window[n]; } catch (e) { return null; } }
 
   var _current = null; // the bill currently shown (for follow + share)
+  var _detail = null;  // its full record when the panel has it (the image share builds a card from the provisions)
 
   // The app's own label first; then the shipped issue map behind the ⓘ control,
   // which is the same table the issue faces read; and only then a key prettified
@@ -2312,6 +2313,7 @@
   function bodyHtml(data) {
     var m = data.measure || {};
     var issues = data.issues || [];
+    _detail = data;
     _current = {
       id: (m.id != null) ? m.id : null, number: m.number || '', congress: m.congress || '',
       // The sitting a shared address needs: a congress for a federal row, the
@@ -2338,6 +2340,7 @@
         '<button type="button" class="bd-btn bd-follow' + (following ? ' is-on' : '') + '" data-bd-follow aria-pressed="' + following + '">' +
           (following ? '★ Following' : '☆ Follow this bill') + '</button>' +
         '<button type="button" class="bd-btn bd-share" data-bd-share>🔗 Share</button>' +
+        '<button type="button" class="bd-btn bd-share-card" data-bd-share-card>🖼 Share image</button>' +
       '</div>';
     return '<div class="bd-head">' +
         '<div class="bd-head-top"><span class="bd-num">' + esc(m.number || 'Measure') + '</span>' + status + omni + '</div>' +
@@ -2404,6 +2407,8 @@
       if (fb) { toggleFollow(fb); return; }
       var shb = e.target.closest ? e.target.closest('[data-bd-share]') : null;
       if (shb) { share(shb); return; }
+      var scb = e.target.closest ? e.target.closest('[data-bd-share-card]') : null;
+      if (scb) { shareCard(scb); return; }
     });
     // Typing in a roll call's find box. Delegated like every other control on this
     // panel, so it survives the body being re-rendered under it.
@@ -2542,6 +2547,16 @@
     copy();
   }
 
+  // 🖼 Share image: the picker (whole bill + one card per lens) from share-links.js. The panel hands
+  // over the record it already loaded; a card is drawn only from sourced rows, else the link is offered.
+  function shareCard(btn) {
+    if (!_current) return;
+    var L = null;
+    try { L = window.PDXShareLinks; } catch (e) { L = null; }
+    if (!L || typeof L.openBillCardPicker !== 'function') return;
+    L.openBillCardPicker({ sitting: _current.sitting || '', number: _current.number, title: _current.title, id: _current.id }, _detail, btn);
+  }
+
   function show(html) {
     var ov = ensureOverlay();
     var scroll = document.getElementById('pdx-bd-scroll');
@@ -2641,6 +2656,7 @@
   function showLite(card) {
     if (!card) return false;
     _current = liteCurrent(card);
+    _detail = null;
     show(liteBodyHtml(card));
     loadCrs().then(fillCrsSlots);
     syncPath();
@@ -3121,7 +3137,13 @@
   // — measureIdent.session, else the congress) and this owns the card one, because
   // the two shapes spell the same fact differently and a caller guessing which is
   // which is how a door ends up addressing the wrong session.
-  window.PDXBillDetail = { open: open, close: close, sittingOf: sittingKeyOfCard, crsRecord: crsRecord, crsBodyHtml: crsBodyHtml, loadCrs: loadCrs };
+  // The full record of a bill by printed number (what the panel loads), for a surface that has only a row.
+  function detailFor(ref, sitting) {
+    var bills = G('PDXBills');
+    if (!bills || typeof bills.get !== 'function' || !bills.list) return Promise.resolve(null);
+    return resolveId(ref, bills, sitting).then(function (id) { return id == null ? null : bills.get(id); }).then(function (d) { return d && d.measure ? d : null; }).catch(function () { return null; });
+  }
+  window.PDXBillDetail = { open: open, close: close, detailFor: detailFor, sittingOf: sittingKeyOfCard, crsRecord: crsRecord, crsBodyHtml: crsBodyHtml, loadCrs: loadCrs };
 
   // ── Deep-link routing ───────────────────────────────────────────────────────
   // The bill's address is /b/<sitting>/<number>. On that document the path does

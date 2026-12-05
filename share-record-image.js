@@ -606,7 +606,43 @@
   // grouping the same sourced rows by what people are looking for. A card is drawn for one lens
   // by passing `lens` (the id, or its 1-based number) in the payload; with no `lens` the overview
   // card is drawn exactly as before. Nothing is added: a lens only filters the payload's rows.
+  // Any bill with sourced rows can be grouped without hand-made lenses: withLenses() sorts each row
+  // under the core family its topic key belongs to (the 13 families PDXIssueColors paints). A family
+  // with two or more rows becomes a lens; rows left in one-row families gather in "Other topics" when
+  // there are two or more of them. Fewer than two lenses means the bill has the overview card only.
+  // Payloads that bring their own `lenses` are used as they are. Nothing is added or reworded.
+  function familyOrderIds() {
+    try { return window.PDXIssueColors.all().map(function (x) { return str(x && x.key); }); } catch (e) { return []; }
+  }
+  function withLenses(b) {
+    if (!b || !Array.isArray(b.rows)) return b;
+    if (Array.isArray(b.lenses) && b.lenses.length) return b;
+    var groups = {}, order = [], assign = [];
+    b.rows.forEach(function (r, i) {
+      if (!r || !clean(r.text)) { assign[i] = ''; return; }
+      var f = familyColor(str(r.key));
+      var id = f.mapped && f.core ? f.core : '';
+      assign[i] = id;
+      if (!id) return;
+      if (!groups[id]) { groups[id] = { id: id, label: f.label, n: 0 }; order.push(id); }
+      groups[id].n++;
+    });
+    var rank = familyOrderIds();
+    order.sort(function (x, y) { var a = rank.indexOf(x), c = rank.indexOf(y); return (a < 0 ? 99 : a) - (c < 0 ? 99 : c); });
+    var lenses = [], keep = {};
+    order.forEach(function (id) { if (groups[id].n >= 2 && clean(groups[id].label)) { lenses.push({ id: id, label: clean(groups[id].label) + ' lens' }); keep[id] = true; } });
+    var strays = 0;
+    b.rows.forEach(function (r, i) { if (r && clean(r.text) && !keep[assign[i]]) strays++; });
+    if (strays >= 2) { lenses.push({ id: 'other', label: 'Other topics lens' }); keep.other = true; }
+    if (lenses.length < 2) return b;
+    var rows = b.rows.map(function (r, i) {
+      if (!r || !clean(r.text)) return r;
+      return Object.assign({}, r, { lens: keep[assign[i]] ? assign[i] : 'other' });
+    });
+    return Object.assign({}, b, { lenses: lenses, rows: rows });
+  }
   function lensesOf(b) {
+    b = withLenses(b);
     var raw = b && Array.isArray(b.lenses) ? b.lenses : [];
     var rows = b && Array.isArray(b.rows) ? b.rows : [];
     var out = [];
@@ -631,6 +667,7 @@
   //   { congress, number, title, publicLaw, issueKey, topic, whatItDoes:{ parts, source },
   //     outcomes:[{ label, text, date, cite }], sources:[{ label, url }] }
   function fromBill(b) {
+    b = withLenses(b);
     b = b || {};
     var lens = pickLens(b);
     var key = str(b.issueKey);
@@ -719,7 +756,7 @@
       var C = window.PDXIssueColors;
       if (issueKey && C && typeof C.getIssueColor === 'function') {
         var t = C.getIssueColor(issueKey);
-        if (t && t.mapped && t.color) return { color: t.color, soft: t.soft, ink: t.ink, label: t.label || '', mapped: true };
+        if (t && t.mapped && t.color) return { color: t.color, soft: t.soft, ink: t.ink, label: t.label || '', mapped: true, core: str(t.key) };
       }
     } catch (e) {}
     return { color: SLATE, soft: 'rgba(148,163,184,0.12)', ink: '#cbd5e1', label: '', mapped: false };
@@ -1739,11 +1776,157 @@
     });
   }
 
+
+  // ══ A BILL'S CARD, FROM WHATEVER THE SITE HAS FOR IT ═══════════════════════════════════════
+  // billPayloadFromDetail(detail) turns the bill panel's own record (/api measure + its named
+  // provisions) into a bill payload: one WHAT'S IN IT row per provision that has a plain description,
+  // each keeping its own topic key and source link, plus the bill's status when it has one. It adds no
+  // number and no sentence of its own; a long description is cut at a sentence or word boundary with
+  // an ellipsis, and the full text stays on the bill page. A bill with no described provisions has no
+  // card (null), and the caller offers the link only. Bills the ground-truth ledger covers (H.R. 1,
+  // S. 5653) ship a hand-checked payload in /share-bill-cards.json, which wins over this builder.
+  var ROW_TEXT_MAX = 170;
+  function clipSentence(s, n) {
+    s = clean(s);
+    if (s.length <= n) return s;
+    var first = /^(.+?[.!?])(\s|$)/.exec(s);
+    if (first && first[1].length <= n && first[1].length > 40) return first[1];
+    var cut = s.slice(0, n), sp = cut.lastIndexOf(' ');
+    return cut.slice(0, sp > n * 0.6 ? sp : n).replace(/[\s,;:(\-–—]+$/, '') + '…';
+  }
+  var STATUS_LINE = { introduced: 'Introduced.', in_committee: 'In committee.', pending: 'Pending.', passed_house: 'Passed the House.', passed_senate: 'Passed the Senate.',
+    passed: 'Passed.', enacted: 'Became law.', became_law: 'Became law.', signed: 'Signed into law.', failed: 'Failed.', vetoed: 'Vetoed.' };
+  function billPayloadFromDetail(detail) {
+    var m = detail && detail.measure;
+    if (!m || !clean(m.number)) return null;
+    var rows = [], srcUrl = '';
+    (Array.isArray(detail.provisions) ? detail.provisions : []).forEach(function (pv) {
+      if (!pv) return;
+      var d = clean(pv.description), l = clean(pv.label);
+      if (!d) return;
+      var url = pv.source && pv.source.url ? str(pv.source.url) : str(pv.sourceUrl);
+      if (!/^https?:\/\//i.test(url)) return;          // a row needs its own official link
+      if (!srcUrl) srcUrl = url;
+      rows.push({ key: str(pv.issueKey), text: clipSentence(l ? l + ': ' + d : d, ROW_TEXT_MAX), src: [url] });
+    });
+    if (!rows.length) return null;
+    var cong = /^\d{2,3}$/.test(str(m.congress)) ? str(m.congress) : '';
+    var outcomes = [], mu = m.source && m.source.url ? str(m.source.url) : '';
+    var line = STATUS_LINE[str(m.status)] || (m.status ? clean(str(m.status).replace(/_/g, ' ')).replace(/^./, function (c) { return c.toUpperCase(); }) + '.' : '');
+    if (line && /^https?:\/\//i.test(mu)) outcomes.push({ label: 'STATUS', text: line, cite: clean((m.source && m.source.label) || hostOf(mu)) });
+    var srcs = [{ label: "What's in it: " + clean(m.number) + ' provisions', url: srcUrl }];
+    return { congress: cong, number: clean(m.number), title: clean(m.title || m.shortTitle), outcomesLabel: 'WHERE IT STANDS',
+      rows: rows, lanes: [], sources: srcs, outcomes: outcomes };
+  }
+  // Which payload a bill gets: the hand-checked one for its key (a card is only ever drawn from what
+  // the ground-truth ledger or the bill's own record says), else the builder above. null = link only.
+  function cardKeyOf(ref) { return str(ref && ref.sitting) + '/' + clean(ref && ref.number); }
+  var _curated = null;
+  function loadCurated() {
+    if (_curated) return _curated;
+    _curated = (typeof fetch === 'function' ? fetch('/share-bill-cards.json', { credentials: 'same-origin' }) : Promise.reject(new Error('no fetch')))
+      .then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { return (j && j.cards) || {}; })
+      .catch(function () { _curated = null; return {}; });
+    return _curated;
+  }
+  function payloadFor(ref, detail) {
+    return loadCurated().then(function (cards) {
+      var hit = cards[cardKeyOf(ref)];
+      if (!hit && !str(ref && ref.sitting)) {
+        var n = clean(ref && ref.number), ks = Object.keys(cards).filter(function (k) { return k.slice(k.indexOf('/') + 1) === n; });
+        if (ks.length === 1) hit = cards[ks[0]];
+      }
+      if (hit) return hit;
+      if (detail) return billPayloadFromDetail(detail);
+      var BD = window.PDXBillDetail;
+      if (BD && typeof BD.detailFor === 'function') return BD.detailFor(ref.number, ref.sitting).then(billPayloadFromDetail, function () { return null; });
+      return null;
+    });
+  }
+  // The options a picker offers for a payload: the whole bill first, then one per lens.
+  function billChoices(payload) {
+    var out = [{ id: '', label: 'Whole bill', note: 'All the main topics in one card' }];
+    lensesOf(payload).forEach(function (l) { out.push({ id: l.id, label: l.label.replace(/\s+lens$/i, ''), note: l.rows + ' topic' + (l.rows === 1 ? '' : 's') }); });
+    return out;
+  }
+  function billRecord(payload, choiceId) { return normalize('bill', choiceId ? Object.assign({}, payload, { lens: choiceId }) : Object.assign({}, payload, { lens: '' })); }
+
+  // ── the picker: "Whole bill" + one button per lens ─────────────────────────────────────────
+  function closePicker() { var el = document.getElementById('pdx-bcard-sheet'); if (el && el.parentNode) el.parentNode.removeChild(el); }
+  function pickerShell(titleText) {
+    closePicker();
+    var el = document.createElement('div');
+    el.id = 'pdx-bcard-sheet';
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Share this bill as an image');
+    el.style.cssText = 'position:fixed;inset:0;z-index:2147482900;background:rgba(3,8,18,.78);display:flex;align-items:flex-end;justify-content:center;padding:0;';
+    el.innerHTML = '<div data-bc="panel" style="background:#0f1d36;border:1px solid rgba(159,180,212,.25);border-radius:16px 16px 0 0;max-width:460px;width:100%;max-height:86%;overflow:auto;padding:16px 14px calc(16px + env(safe-area-inset-bottom,0px));color:#dbe6f5;font:500 14px/1.4 Inter,Arial,sans-serif;">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;"><strong data-bc="title" style="font:700 15px/1.25 \'Barlow Condensed\',Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f5c842;"></strong>' +
+      '<button type="button" data-bc="close" aria-label="Close" style="min-height:36px;min-width:36px;border-radius:10px;border:1px solid rgba(159,180,212,.25);background:transparent;color:#9fb4d4;font-size:18px;line-height:1;">×</button></div>' +
+      '<div data-bc="body"></div></div>';
+    el.querySelector('[data-bc="title"]').textContent = titleText;
+    el.addEventListener('click', function (ev) {
+      if (ev.target === el || (ev.target.closest && ev.target.closest('[data-bc="close"]'))) closePicker();
+    });
+    document.body.appendChild(el);
+    return el;
+  }
+  function pickerMsg(el, text, link) {
+    var body = el.querySelector('[data-bc="body"]');
+    body.innerHTML = '<p data-bc="msg" style="margin:.4rem 0 .8rem;color:#9fb4d4;font-size:13px;"></p>' + (link ? '<button type="button" data-bc="link" style="width:100%;min-height:46px;border-radius:10px;border:1px solid rgba(159,180,212,.35);background:rgba(159,180,212,.1);color:#dbe6f5;font-weight:700;">Share the link</button>' : '');
+    body.querySelector('[data-bc="msg"]').textContent = text;
+    var lb = body.querySelector('[data-bc="link"]');
+    if (lb) lb.addEventListener('click', function () {
+      var L = window.PDXShareLinks, url = L && L.bill ? L.bill(link.sitting, link.number) : '';
+      var title = (link.number ? link.number + ' — ' : '') + (link.title || 'Bill');
+      var copy = function () { try { navigator.clipboard.writeText(url).then(function () { lb.textContent = '✓ Link copied'; }); } catch (e) { window.prompt('Copy this link', url); } };
+      if (L && L.native) L.native({ title: title, text: title, url: url }).then(function (r) { if (r.outcome === 'shared') closePicker(); else if (r.outcome !== 'cancelled') copy(); }); else copy();
+    });
+  }
+  // pickBill(ref, detail, btn): ref = { sitting, number, title }. Resolves to the picker element, or
+  // to 'direct' when the bill has one card only (no lenses) and it was shared straight away.
+  function pickBill(ref, detail, btn) {
+    ref = ref || {};
+    var el = pickerShell('Share ' + (clean(ref.number) || 'this bill') + ' as an image');
+    pickerMsg(el, 'Getting the bill…');
+    return payloadFor(ref, detail).then(function (payload) {
+      if (!el.parentNode) return null;
+      if (!payload) { pickerMsg(el, 'There is no picture card for this bill yet, because it has no sourced list of what is in it. You can share its link.', ref); return el; }
+      var choices = billChoices(payload);
+      if (choices.length === 1) { closePicker(); return share(billRecord(payload, ''), btn).then(function () { return 'direct'; }); }
+      var body = el.querySelector('[data-bc="body"]');
+      body.innerHTML = '<p style="margin:.2rem 0 .7rem;color:#9fb4d4;font-size:13px;">Pick a card. Each one shows only its own topics.</p><div data-bc="list" style="display:flex;flex-direction:column;gap:8px;"></div>';
+      var list = body.querySelector('[data-bc="list"]');
+      choices.forEach(function (c, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('data-bc-choice', c.id);
+        b.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:8px 14px;border-radius:12px;text-align:left;cursor:pointer;color:#eef3fc;font:700 15px/1.2 Inter,Arial,sans-serif;' +
+          (i === 0 ? 'border:1px solid #f5c842;background:rgba(245,200,66,.12);' : 'border:1px solid rgba(159,180,212,.3);background:rgba(159,180,212,.08);');
+        var a = document.createElement('span'); a.textContent = c.label;
+        var n = document.createElement('span'); n.textContent = c.note; n.style.cssText = 'font:600 12px/1 Inter,Arial,sans-serif;color:#9fb4d4;white-space:nowrap;';
+        b.appendChild(a); b.appendChild(n);
+        b.addEventListener('click', function () {
+          if (b.getAttribute('aria-busy') === 'true') return;
+          var rec = billRecord(payload, c.id);
+          n.textContent = 'Making image…';
+          share(rec, b).then(function (o) { n.textContent = c.note; if (o === 'shared' || o === 'sheet') closePicker(); });
+        });
+        list.appendChild(b);
+      });
+      return el;
+    }, function () { if (el.parentNode) pickerMsg(el, 'Could not get this bill right now. Try again in a moment.', ref); return el; });
+  }
+
   window.PDXShareRecordImage = {
     W: W, H: H, MAX_H: MAX_H, LENS_MAX_H: LENS_MAX_H,
     findLinkedVote: findLinkedVote,
     topicVotes: topicVotes,
     lensesOf: lensesOf,
+    withLenses: withLenses,
+    billPayloadFromDetail: billPayloadFromDetail,
+    billChoices: billChoices,
+    billRecord: billRecord,
+    payloadFor: payloadFor,
+    pickBill: pickBill,
     normalize: normalize,
     fromVrItem: fromVrItem,
     fromStateVote: fromStateVote,

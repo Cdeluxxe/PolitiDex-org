@@ -381,6 +381,18 @@
     return '/i/' + encodeURIComponent(String(key || ''));
   }
 
+  // "Share image" on a bill row: the picker (whole bill + one card per lens) from share-links.js. A row
+  // with no printed number has no bill to draw, and a page without the share module prints nothing.
+  function shareRowHtml(r) {
+    if (!r || !r.number) return '';
+    var L = G('PDXShareLinks');
+    try {
+      var h = (L && typeof L.billCardButtonHtml === 'function')
+        ? L.billCardButtonHtml({ sitting: r.sitting || '', number: r.number, title: r.title || '', id: r.id }) : '';
+      return h ? '<span class="pdxip-share">' + h + '</span>' : '';
+    } catch (e) { return ''; }
+  }
+
   function rowHtml(r) {
     var href = rowHref(r, r && r.key);
     var away = /^https?:/i.test(href);
@@ -409,6 +421,7 @@
       (r.number
         ? '<span class="pdxip-how" data-pdx-bill-how="' + escAttr(String(r.sitting || '') + '|' + String(r.number)) + '"></span>'
         : '') +
+      shareRowHtml(r) +
     '</li>';
   }
 
@@ -1254,6 +1267,7 @@
       '.pdxip-p-pat.is-warm b{font-style:normal;opacity:0.75;}',
       '.pdxip-how{display:block;margin:0;padding:0 0.7rem 0.65rem;font-size:0.86rem;line-height:1.45;color:#c9d8f2;}',
       '.pdxip-how:empty{display:none;}',
+      '.pdxip-share{display:block;padding:0 0.7rem 0.6rem;}',
       '.pdxip-how-t{display:block;}',
       '.pdxip-how p,.pdxip-how ul{margin:0;padding:0;}',
       '.pdxip-how ul{list-style:disc;padding-left:1.1rem;}',

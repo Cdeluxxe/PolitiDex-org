@@ -47,10 +47,13 @@ win.ISSUE_MAP = {
 };
 const FAM = { tax_middle_class: "#F5A623", safety_net_work_requirements: "#4DA3FF", national_debt: "#EF5350", border_security: "#26B07F", strong_defense: "#3D7BFF", climate_action: "#3FBF5F",
   permitting_reform: "#26B07F", judicial_check: "#7C5CBF", datacenter_power: "#F5A623", energy_production: "#26B07F", lands_preserve: "#3FBF5F", infrastructure: "#3D7BFF", mine_cleanup: "#8B7355", enviro_balance: "#3FBF5F", lands_energy: "#26B07F", gov_transparency: "#7C5CBF", tribal_consultation: "#8B7355", states_federal_power: "#3D7BFF", disaster_resilience: "#EF5350", family_support: "#F5A623", rural_ag: "#3FBF5F", edu_college_cost: "#4DA3FF" };
+const CORE_OF = { energy_production: "energy_env", datacenter_power: "energy_env", lands_preserve: "lands_fam", mine_cleanup: "lands_fam", enviro_balance: "lands_fam", permitting_reform: "govt_fam", judicial_check: "govt_fam", gov_transparency: "govt_fam" };
+const FAM_LABEL = { energy_env: "Energy & Environment", lands_fam: "Public Lands", govt_fam: "Government & Courts" };
 win.PDXIssueColors = {
+  all() { return ["energy_env", "lands_fam", "govt_fam"].map((key) => ({ key })); },
   getIssueColor(k) {
     if (k === "lower_taxes") return { mapped: true, color: "#FF6B4A", soft: "rgba(255, 107, 74, 0.14)", ink: "#FF6B4A", label: "Spending, Debt & Waste" };
-    if (FAM[k]) return { mapped: true, color: FAM[k], soft: "rgba(120, 120, 120, 0.14)", ink: FAM[k], label: "Family" };
+    if (FAM[k]) return { mapped: true, key: CORE_OF[k] || "misc_family", color: FAM[k], soft: "rgba(120, 120, 120, 0.14)", ink: FAM[k], label: FAM_LABEL[CORE_OF[k]] || "Family" };
     return { mapped: false, color: "#94A3B8", soft: "rgba(148, 163, 184, 0.12)", ink: "#94A3B8", label: "Other issue" };
   }
 };
@@ -169,7 +172,7 @@ ok(plainWid.texts.includes("WHAT IT DOES") && plainWid.texts.some((t) => /Cuts i
 ok(/Jul 1, 2025/.test(ft) && /Vote: U\.S\. Senate roll call 372/.test(ft), "the vote's date and citation are written out (midnight-UTC date reads as Jul 1)");
 ok(full.H <= R.MAX_H && full.H >= 1350, "canvas grows only as far as needed");
 ok(!/#4ade80|#f87171|#22c55e|#ef4444/i.test(JSON.stringify(full.ops)), "no green/red on the vote block");
-const sd = R.plan(R.normalize("state_vote", { bill: "SF 110", title: "Residential property tax revisions.", longTitle: "AN ACT relating to taxation and revenue; providing for administration of the property tax.", motion: "H 3rd Reading", voteWord: "No", date: "2026-03-05", sourceUrl: "https://lso.wyoleg.gov/x", stateName: "Wyoming" }, "harshman_wy"), measure);
+const sd = R.plan(R.normalize("state_vote", { bill: "SF 110", title: "Residential property tax revisions.", longTitle: "AN ACT relating to taxation and revenue; providing for administration of the property tax; specifying property tax assessment rates for residential real property; limiting the applicability of specified mills to residential real property used as a primary residence by the owner of the property; repealing a related property tax exemption; making conforming amendments; providing an appropriation; specifying applicability; and providing for an effective date.", motion: "H 3rd Reading", voteWord: "No", date: "2026-03-05", sourceUrl: "https://lso.wyoleg.gov/x", stateName: "Wyoming" }, "harshman_wy"), measure);
 ok(sd.texts.includes("OFFICIAL TITLE") && sd.texts.some((t) => /^AN ACT relating to taxation/.test(t)), "state vote shows the official long title when the row carries it");
 ok(!R.plan(R.normalize("state_vote", { bill: "SF 110", title: "Residential property tax revisions.", voteWord: "No", date: "2026-03-05" }, "harshman_wy"), measure).texts.includes("OFFICIAL TITLE"), "no long-title block when the row has none (nothing invented)");
 const emData = { topic: "H.R. 1: Extending the 2017 Tax Law", issueKey: "lower_taxes", issueStance: "support", text: "As Majority Whip, counted votes to pass the One Big Beautiful Bill Act 218–214 on July 3, 2025.",
@@ -429,6 +432,40 @@ ok(R.normalize("bill", baajaData).lens === null && R.normalize("bill", baajaData
 });
 ok(baajaData.rows.slice(11).every((r) => r.src.length >= 1 && /BILLS-119s5653is|CREC-2026-11-10/.test(r.src[0])) && baajaData.rows.slice(11).filter((r) => /Senate substitute/.test(r.text)).every((r) => /CREC-2026-11-10/.test(r.src[0])), "the 14 added BAAJA rows cite the ledger's source; substitute-only rows are labeled and cite the Congressional Record");
 ok(/lens: string/.test("lens: string") && /lens != null && String\(lens\)\.trim\(\) \? '\?lens=' \+ encodeURIComponent/.test(read("share-links.js")) && !/\/b\/[^'"]*lens/.test(read("netlify.toml")), "API.bill takes an optional lens (?lens=<id>) on the same /b/ address; no new route");
+
+// v15: any bill with sourced rows gets lenses by core family; a picker offers Whole bill + each lens
+const genRows = [
+  ["energy_production", "Hydropower: license conditions must relate to a project's effects."], ["datacenter_power", "Data centers: owners pay the full transmission costs they cause."],
+  ["lands_preserve", "Endangered species: consultations shrink from 90 to 60 days."], ["mine_cleanup", "Mining: a fund pays only for abandoned mine cleanup."], ["enviro_balance", "Brownfields: grants rise to $200 million a year."],
+  ["permitting_reform", "Reviews: an impact statement is due within 2 years."]
+].map(([key, text]) => ({ key, text, src: ["https://www.govinfo.gov/x"] }));
+const genBill = { congress: "119", number: "H.R. 9999", title: "A Test Act", rows: genRows, lanes: [], outcomes: [], sources: [{ label: "What's in it: test", url: "https://www.govinfo.gov/x" }] };
+const gl = R.lensesOf(genBill);
+ok(gl.length === 2 && gl[0].id === "energy_env" && gl[0].rows === 2 && gl[1].id === "lands_fam" && gl[1].rows === 3, "generic lenses: families with 2+ rows only (energy 2, lands 3); a lone row is not a lens, and one stray row is not an 'Other' lens");
+const gr = R.normalize("bill", Object.assign({}, genBill, { lens: "lands_fam" }));
+ok(gr.lens && gr.lens.id === "lands_fam" && gr.rows.length === 3 && gr.rows.every((r) => /Endangered|Mining|Brownfields/.test(r.text)), "generic lens card: only that family's sourced rows");
+ok(R.normalize("bill", genBill).rows.length === 6 && R.normalize("bill", genBill).lens === null, "generic bill, no lens: the overview keeps every row");
+ok(R.lensesOf(Object.assign({}, genBill, { rows: genRows.slice(0, 2) })).length === 0 && R.lensesOf(Object.assign({}, genBill, { rows: genRows.slice(1, 3) })).length === 0, "fewer than two lenses: overview only");
+ok(R.billChoices(genBill).map((c) => c.label).join("|") === "Whole bill|Energy & Environment|Public Lands" && R.billChoices(Object.assign({}, genBill, { rows: genRows.slice(0, 2) })).length === 1, "picker choices: Whole bill + each lens name; a bill without lenses offers only the overview");
+const detail = { measure: { number: "H.R. 9999", congress: 119, title: "A Test Act", status: "introduced", source: { url: "https://www.congress.gov/bill/119th-congress/house-bill/9999", label: "Congress.gov" } },
+  provisions: [{ label: "Hydropower", description: "License conditions must relate to a project's effects.", issueKey: "energy_production", source: { url: "https://www.govinfo.gov/x" } },
+    { label: "No text", description: "", issueKey: "lands_preserve", source: { url: "https://www.govinfo.gov/x" } },
+    { label: "No link", description: "Has text but no source link.", issueKey: "lands_preserve" },
+    { label: "Long", description: "A".repeat(60) + " is the first sentence. " + "word ".repeat(80), issueKey: "mine_cleanup", source: { url: "https://www.govinfo.gov/y" } }] };
+const dp = R.billPayloadFromDetail(detail);
+ok(dp && dp.rows.length === 2 && dp.rows.every((r) => r.src[0].startsWith("https://") && r.text.length <= 171), "payload from a bill record: only described provisions with their own source link, long text cut (no invented rows)");
+ok(dp.rows[0].text === "Hydropower: License conditions must relate to a project's effects." || /^Hydropower: /.test(dp.rows[0].text), "payload row text is the provision's own words");
+ok(dp.outcomes.length === 1 && /Introduced/.test(dp.outcomes[0].text) && R.billPayloadFromDetail({ measure: detail.measure, provisions: [] }) === null, "status line from the record; a bill with no described provisions has no card");
+const gp = R.plan(R.normalize("bill", Object.assign({}, genBill, { lens: "energy_env" })), measure);
+ok(!gp.overflow && gp.texts.some((t) => /LENS 1 OF 2/.test(t)) && gp.texts.some((t) => /Energy & Environment/i.test(t)), "generic lens card renders with its banner");
+const shipped = JSON.parse(read("share-bill-cards.json")).cards;
+ok(Object.keys(shipped).sort().join("|") === "119/H.R. 1|119/S. 5653" && JSON.stringify(shipped["119/S. 5653"]) === JSON.stringify(baajaData) && JSON.stringify(shipped["119/H.R. 1"]) === JSON.stringify(hr1DataL), "share-bill-cards.json ships the two hand-checked payloads, identical to the fixtures");
+// wiring: the bill share lives on the drawer, the bill page, issue-page rows and vote rows, through one picker
+const slinks = read("share-links.js");
+ok(/function billCardButtonHtml/.test(slinks) && /data-pdx-bcard/.test(slinks) && /API\.openBillCardPicker = openBillCardPicker/.test(slinks) && /addBillPageShare/.test(slinks), "share-links.js owns the bill chip, the picker opener and the /b/ page chip");
+ok(/data-bd-share-card/.test(read("bill-detail.js")) && /openBillCardPicker/.test(read("bill-detail.js")) && /detailFor: detailFor/.test(read("bill-detail.js")), "bill drawer: Share image button opens the picker with the record it loaded");
+ok(/shareRowHtml\(r\)/.test(read("issue-page.js")) && /billShareBtn\(item\)/.test(read("voting-record.js")) && /longTitle: it\.longTitle/.test(read("voting-record.js")), "issue-page rows and vote rows carry the bill share chip; the state-vote payload carries longTitle");
+ok(!/lens/i.test(read("netlify.toml")) && !/\/b\/.*lens/.test(read("netlify.toml")), "no new route for lenses");
 
 // button + lazy loading
 const links = read("share-links.js");

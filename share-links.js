@@ -720,7 +720,67 @@
       notice('pdx-shr-fail', 'Share image', 'Could not load the image maker. Check your connection and try again.');
     });
   }
+  // ── SHARE A BILL AS AN IMAGE: the overview card, plus one card per lens ───────────────────
+  // billCardButtonHtml({ sitting, number, title }) is the chip a bill row prints. Tapped, it lazy-loads
+  // the renderer and opens a small picker: "Whole bill" + each lens of the bill (themed cards that show
+  // only that group of topics). A bill with no lenses shares its one card straight away; a bill with no
+  // sourced "what's in it" has no card, and the picker offers the link. The picture's footer is the
+  // bill's existing page, and a lens card's link adds ?lens=<id> to that same address (bill()).
+  function openBillCardPicker(ref, detail, btn) {
+    if (!ref || !ref.number) return Promise.resolve(null);
+    return loadRecordImage().then(function (R) { return R.pickBill(ref, detail || null, btn || null); }).catch(function () {
+      notice('pdx-shr-fail', 'Share image', 'Could not load the image maker. Check your connection and try again.');
+      return null;
+    });
+  }
+  function billCardButtonHtml(ref) {
+    if (!ref || !String(ref.number || '').trim()) return '';
+    var payload;
+    try { payload = JSON.stringify({ sitting: String(ref.sitting == null ? '' : ref.sitting), number: String(ref.number), title: String(ref.title || ''), id: ref.id == null ? null : ref.id }); } catch (e) { return ''; }
+    try { recordImageStyles(); } catch (e) {}
+    return '<button type="button" class="pdx-shr-btn pdx-bcard-btn" data-pdx-bcard="' + esc(payload).replace(/"/g, '&quot;').replace(/'/g, '&#39;') + '"' +
+      ' aria-label="Share ' + esc(String(ref.number)) + ' as an image" title="Share this bill as an image"><span aria-hidden="true">⤴</span> ' + esc(String(ref.label || 'Share image')) + '</button>';
+  }
+  function onBillCardTap(ev) {
+    var t = ev.target;
+    var b = t && t.closest ? t.closest('[data-pdx-bcard]') : null;
+    if (!b) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    var ref;
+    try { ref = JSON.parse(b.getAttribute('data-pdx-bcard')); } catch (e) { ref = null; }
+    if (ref) openBillCardPicker(ref, null, null);
+  }
+  try { document.addEventListener('click', onBillCardTap, true); } catch (e) {}
   try { document.addEventListener('click', onRecordImageTap, true); } catch (e) {}
+  // The /b/ document: one "Share image" chip under the panel button (the edge writes the body, so the
+  // chip is added here). Skipped when the page has no bill, so nothing prints for an empty address.
+  function addBillPageShare() {
+    try {
+      if (!window.__PDX_BILL_DOC) return;
+      var seam = document.getElementById('pdx-bill-doc');
+      if (!seam || seam.hasAttribute('data-pdx-bill-empty') || document.querySelector('.pdx-bill-share')) return;
+      var n = seam.getAttribute('data-number');
+      if (!n) return;
+      var sit = seam.getAttribute('data-sitting') || '';
+      if (!sit) { var m = /^\/b\/([A-Za-z0-9]{1,12})\//.exec(location.pathname || ''); sit = m ? m[1] : ''; }
+      var tt = document.querySelector('.pdx-bill-title');
+      var h = billCardButtonHtml({ sitting: sit, number: n, title: tt ? tt.textContent : '' });
+      if (!h) return;
+      var p = document.createElement('p');
+      p.className = 'pdx-bill-share';
+      p.style.cssText = 'margin:.6rem 0 0;';
+      p.innerHTML = h;
+      var a = document.querySelector('.pdx-bill-panel');
+      if (a && a.parentNode) a.parentNode.insertBefore(p, a.nextSibling); else seam.appendChild(p);
+    } catch (e) {}
+  }
+  try {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addBillPageShare); else addBillPageShare();
+    setTimeout(addBillPageShare, 600);
+  } catch (e) {}
+  API.billCardButtonHtml = billCardButtonHtml;
+  API.openBillCardPicker = openBillCardPicker;
   API.recordImageButtonHtml = recordImageButtonHtml;
   API.loadRecordImage = loadRecordImage;
 
