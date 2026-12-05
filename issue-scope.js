@@ -610,7 +610,34 @@
     military_draft: "Whether the United States should keep draft registration through the Selective Service System.",
     same_sex_marriage: "Whether same-sex couples should keep the legal right to marry and have their marriages recognized.",
     english_official_language: "Whether English should be the official language of the United States.",
-    flag_burning: "Whether burning the U.S. flag should be made illegal."
+    flag_burning: "Whether burning the U.S. flag should be made illegal.",
+    // More keys pass, batch 3 (Dec 2026): 26 more keys.
+    no_tax_on_tips: "Whether tips should be exempt from federal income tax.",
+    estate_tax: "Whether to keep a federal estate tax on very large inheritances.",
+    corporate_tax_rate: "Whether to raise the federal corporate income tax rate.",
+    irs_funding: "Whether to fund the IRS, including more staff to collect taxes owed and help filers.",
+    ai_jobs_automation: "Whether to protect workers from AI job losses with notice, retraining and limits.",
+    right_to_repair: "Whether to require makers to sell the parts, tools and manuals people need to repair their own devices.",
+    noncompete_agreements: "Whether to ban or sharply limit noncompete agreements.",
+    gig_worker_rights: "Whether to give gig and app-based workers employee protections and benefits.",
+    medical_debt: "Whether to cancel or limit medical debt, including keeping it off credit reports.",
+    long_term_care: "Whether to expand and fund long-term care, including home care and nursing home staffing.",
+    pandemic_preparedness: "Whether to fund pandemic preparedness, including stockpiles, disease monitoring and early warning.",
+    institutional_homebuyers: "Whether to limit large investors from buying up single-family homes.",
+    border_wall: "Whether to build and finish a physical wall or barrier along the southern border.",
+    sanctuary_cities: "Whether to end sanctuary policies and require local police and jails to cooperate with federal immigration agents.",
+    e_verify: "Whether to require all employers to check workers’ legal status with E-Verify.",
+    bail_reform: "Whether to end or limit cash bail so release depends on risk, not money.",
+    civil_asset_forfeiture: "Whether to end or restrict police taking property without a criminal conviction.",
+    private_prisons: "Whether to end federal contracts with private prisons and detention centers.",
+    ai_deepfakes_elections: "Whether to ban or require labels on deceptive AI-made videos, audio and images in election ads.",
+    lobbying_revolving_door: "Whether to add longer waiting periods before lawmakers and senior officials can become lobbyists.",
+    pardon_power: "Whether to put new limits on the president’s pardon power.",
+    government_shutdowns: "Whether to pass a law that keeps the government funded automatically if Congress misses the deadline.",
+    school_library_books: "Whether to let parents and school boards review and remove school library books they find inappropriate.",
+    school_safety: "Whether to fund school safety, including building security, counselors and threat-assessment teams.",
+    net_neutrality: "Whether to require internet providers to treat all lawful web traffic equally.",
+    foreign_farmland_ownership: "Whether to limit foreign governments and adversary-linked buyers from owning U.S. farmland."
   };
 
   // The keys the pattern engine refuses a direction on, read from the engine itself
