@@ -115,7 +115,10 @@ function declaredVars(sql) {
   return vars;
 }
 
-// Which PL/pgSQL variable holds H.R. 1's id in this file (may be several).
+// Which PL/pgSQL variable holds H.R. 1's id in this chunk (may be several).
+// Callers must pass one scope at a time: a single DO $$ ... END $$; block, or the
+// file's top-level SQL. A later block may reuse a name like m_id for a different
+// measure, and that is not H.R. 1's id.
 function hr1Vars(sql) {
   const out = new Set();
   const re = /SELECT\s+id\s+INTO\s+(\w+)\s+FROM\s+vr_measures\s+WHERE\s+([^;]*?)\bLIMIT\b/gi;
@@ -250,6 +253,25 @@ function migrationFiles() {
   return fs.readdirSync(MIGDIR).filter((f) => f.endsWith(".sql")).sort();
 }
 
+// Split a migration into separate variable scopes: each DO $$ ... END $$; block
+// is its own scope (PL/pgSQL variables do not leak out of it), and any SQL
+// outside those blocks is one top-level scope. replay() runs hr1Vars on each
+// scope so a shared name like m_id in a later block is not treated as H.R. 1.
+function plpgsqlScopes(sql) {
+  const re = /DO\s+\$\$[\s\S]*?END\s+\$\$;/gi;
+  const blocks = [];
+  const top = [];
+  let last = 0, m;
+  while ((m = re.exec(sql))) {
+    if (m.index > last) top.push(sql.slice(last, m.index));
+    blocks.push(m[0]);
+    last = m.index + m[0].length;
+  }
+  if (last < sql.length) top.push(sql.slice(last));
+  const topSql = top.join("\n");
+  return [...(topSql.trim() ? [topSql] : []), ...blocks];
+}
+
 function replay(upTo) {
   const mappings = new Map();   // issue_key -> row
   const provisions = new Map(); // label -> row
@@ -259,38 +281,40 @@ function replay(upTo) {
     if (upTo && file > upTo) break;
     const sql = stripComments(fs.readFileSync(path.join(MIGDIR, file), "utf8"));
     if (!/vr_measure_(issues|provisions)/.test(sql)) continue;
-    const vars = declaredVars(sql);
-    const hv = hr1Vars(sql);
+    for (const scope of plpgsqlScopes(sql)) {
+    const vars = declaredVars(scope);
+    const hv = hr1Vars(scope);
     if (!hv.size) continue;
     const isHr1 = (v) => hv.has(v.trim());
 
-    for (const r of inserts(sql, "vr_measure_issues", ISSUE_COLS, vars, isHr1)) {
+    for (const r of inserts(scope, "vr_measure_issues", ISSUE_COLS, vars, isHr1)) {
       // every H.R. 1 mapping insert in the corpus is ON CONFLICT DO NOTHING
       if (!mappings.has(r.issue_key)) {
         mappings.set(r.issue_key, { ...r, firstSeenIn: file });
         touchedBy.mappings.set(r.issue_key, [file]);
       }
     }
-    for (const r of inserts(sql, "vr_measure_provisions", PROV_COLS, vars, isHr1)) {
+    for (const r of inserts(scope, "vr_measure_provisions", PROV_COLS, vars, isHr1)) {
       if (!provisions.has(r.label)) {
         provisions.set(r.label, { ...r, firstSeenIn: file });
         touchedBy.provisions.set(r.label, [file]);
       }
     }
-    for (const u of updates(sql, "vr_measure_issues", vars, isHr1)) {
+    for (const u of updates(scope, "vr_measure_issues", vars, isHr1)) {
       if (!u.targetsHr1 || !u.where.issueKey) continue;
       const row = mappings.get(u.where.issueKey);
       if (!row) continue;
       Object.assign(row, renameCols(u.set));
       (touchedBy.mappings.get(u.where.issueKey) || []).push(file);
     }
-    for (const u of updates(sql, "vr_measure_provisions", vars, isHr1)) {
+    for (const u of updates(scope, "vr_measure_provisions", vars, isHr1)) {
       if (!u.targetsHr1 || !u.where.label) continue;
       const row = provisions.get(u.where.label);
       if (!row) continue;
       Object.assign(row, renameCols(u.set));
       (touchedBy.provisions.get(u.where.label) || []).push(file);
     }
+    } // plpgsqlScopes
   }
   return { mappings, provisions, touchedBy };
 }

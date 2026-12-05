@@ -24,7 +24,7 @@ window.PDX_BILLS_INDEX = [
       'climate_action', 'tax_middle_class', 'deportations', 'lands_energy', 'strong_defense',
       'energy_production', 'family_support', 'edu_college_cost', 'school_choice',
       'gov_services', 'rural_ag', 'lands_preserve', 'child_care', 'health_drug_prices', 'pro_life',
-      'housing_support', 'econ_corp_account', 'econ_smallbiz', 'permitting_reform', 'water_storage'],
+      'housing_support', 'econ_corp_account', 'econ_smallbiz', 'permitting_reform', 'water_storage', 'medicaid', 'no_tax_on_tips', 'snap_benefits', 'border_wall', 'ev_mandates'],
     isOmnibus: true,
     keywords: 'obbba obbb one big beautiful bill public law 119-21 reconciliation taxes tax cuts spending megabill omnibus budget medicaid snap border energy no tax on tips overtime debt limit child tax credit healthcare medicare defense military school choice scholarship oil gas leasing drilling energy production farm bill',
     source: { url: 'https://www.congress.gov/bill/119th-congress/house-bill/1', label: 'Congress.gov' }
@@ -64,7 +64,7 @@ window.PDX_BILLS_INDEX = [
     number: 'H.R. 22', title: 'Safeguard American Voter Eligibility (SAVE) Act', shortTitle: 'SAVE Act',
     measureType: 'bill', chamber: 'house', congress: 119, status: 'passed_house',
     primaryIssue: 'election_integrity',
-    issueKeys: ['election_integrity', 'election_security', 'voter_id', 'voting_access', 'states_federal_power'], isOmnibus: true,
+    issueKeys: ['election_integrity', 'election_security', 'voter_id', 'voting_access', 'states_federal_power', 'proof_of_citizenship'], isOmnibus: true,
     keywords: 'save act voter registration proof of citizenship noncitizen voting elections voter id',
     source: { url: 'https://www.congress.gov/bill/119th-congress/house-bill/22', label: 'Congress.gov' }
   },
@@ -199,7 +199,7 @@ window.PDX_BILLS_INDEX = [
     number: 'H.J.Res. 88', title: 'Congressional disapproval of the EPA waiver for California Advanced Clean Cars II (EV mandate)', shortTitle: 'CRA — repeal California EV mandate waiver',
     measureType: 'resolution', chamber: 'house', congress: 119, status: 'enacted',
     primaryIssue: 'climate_action',
-    issueKeys: ['climate_action', 'energy_production', 'gov_regulation'], isOmnibus: true,
+    issueKeys: ['climate_action', 'energy_production', 'gov_regulation', 'ev_mandates'], isOmnibus: true,
     keywords: 'ev mandate electric vehicles california clean cars epa waiver emissions cra congressional review',
     source: { url: 'https://www.congress.gov/bill/119th-congress/house-joint-resolution/88', label: 'Congress.gov' }
   },

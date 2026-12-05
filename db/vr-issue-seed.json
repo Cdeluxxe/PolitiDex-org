@@ -42,6 +42,46 @@
           "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "Expands onshore and offshore oil, gas, and coal leasing on federal land."
+        },
+        {
+          "issueKey": "medicaid",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Title VII, Subtitle B, Chapter 1 of Public Law 119-21 cuts federal Medicaid spending and tightens Medicaid enrollment and eligibility. A yea enacts those changes, so it is read against protecting Medicaid. Weighted 60, the same as this bill's existing row for the Medicaid title on healthcare.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+        },
+        {
+          "issueKey": "no_tax_on_tips",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 70201 of Public Law 119-21, \"No tax on tips,\" creates a federal income tax deduction for qualified tips. A yea votes to exempt tips. Weighted 60, the same as this act's tax_middle_class row, the parent key that reads the same tax title.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+        },
+        {
+          "issueKey": "snap_benefits",
+          "weight": 50,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Title I, Subtitle A of Public Law 119-21 tightens SNAP work requirements (Sec. 10102), makes states pay a share of benefit costs (Sec. 10105) and raises the states' share of administrative costs (Sec. 10106). A yea cuts back SNAP funding and eligibility, so it is read against this key. Weighted 50, the same as this act's gov_services row (this key's parent), which reads the same cuts.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+        },
+        {
+          "issueKey": "border_wall",
+          "weight": 55,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 90001 of Public Law 119-21, \"Border infrastructure and wall system,\" appropriates money to build and finish barriers along the border. A yea votes to fund the wall. Weighted 55, the same as this act's border_security row (this key's parent).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+        },
+        {
+          "issueKey": "ev_mandates",
+          "weight": 55,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Secs. 70501, 70502 and 70503 of Public Law 119-21 end the used, new and commercial clean vehicle tax credits. This key covers credits that push new vehicles to be electric, so a yea is read against it. Weighted 55, the same as this act's climate_action row (this key's parent), which reads the same credit terminations.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
         }
       ]
     },
@@ -164,6 +204,14 @@
           "isPrimary": false,
           "supportMeaning": "yea_opposes",
           "rationale": "Section 2(b) inserts a new National Voter Registration Act section 4(b) reading \"Under any method of voter registration in a State, the State shall not accept and process an application to register to vote in an election for Federal office unless the applicant presents documentary proof of United States citizenship\", and section 2(f)(3)'s new section 8(j) repeats the command \"[n]otwithstanding any other provision of this Act\". Section 2(a) fixes the list of acceptable documents in federal law rather than leaving it to the State, and section 2(c) subordinates the State motor-vehicle registration channel to the same section 8(j). Section 2(k) reaches the States that had been outside the Act entirely: it narrows the section 4(c) exemption so the new section 8(i) and (j) requirements apply to them, and new section 4(d) lets such a State escape only by adopting requirements \"identical to\" the federal ones within 60 days of its next federal election. Enforcement is federal too: section 2(i) opens a private right of action against an election official who registers an applicant without the proof, section 2(j) makes that act a federal crime, and section 3 has the Election Assistance Commission transmit implementing guidance to every chief State election official within 10 days. Coded yea_opposes because a yea substitutes a uniform federal rule for the State's own registration procedure. The provisions running the other way were read and weighed rather than ignored: section 2(f)(1) adds non-compliance with \"applicable State law\" as a removal ground, section 2(g) clarifies State authority to remove noncitizens, and section 7 preserves State exemptions from federal laws other than the NVRA. Each accommodates the federal mandate rather than leaving the State's choice standing, which is why the row is directional and why it is weighted at 45 rather than at the level of the citizenship purpose itself. The engrossed text is word for word the text of H.R. 8281 (118th), which carries the same row.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr22eh/html/BILLS-119hr22eh.htm"
+        },
+        {
+          "issueKey": "proof_of_citizenship",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "The Safeguard American Voter Eligibility (SAVE) Act requires documentary proof of U.S. citizenship before a state registers someone to vote in a federal election. That is the bill's whole subject, so a yea is a vote to require it. Weighted 100, the weight this bill already carries for election_security.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr22eh/html/BILLS-119hr22eh.htm"
         }
       ]
@@ -346,6 +394,14 @@
           "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "Uses the Congressional Review Act to strike a federal waiver/rule."
+        },
+        {
+          "issueKey": "ev_mandates",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "The resolution disapproves the EPA rule granting California's Advanced Clean Cars II waiver (90 Fed. Reg. 642), which requires a rising share of new cars sold to be zero-emission. A yea strikes that rule, so it is read against this key. Weighted 100, the weight its climate_action row already carries.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres88enr/html/BILLS-119hjres88enr.htm"
         }
       ]
     },
@@ -737,6 +793,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Mace amendment to H.R. 8800 (FY2027 NDAA) prohibits male participation in female sports at Department of Defense Education Activity schools — a transgender sports-participation ban for military-dependent students; a yea restricts transgender participation.",
           "sourceUrl": "https://www.congress.gov/amendment/119th-congress/house-amendment/256"
+        },
+        {
+          "issueKey": "trans_athletes",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "The Mace amendment to H.R. 8800 bars male participation in female sports at Department of Defense Education Activity schools, defined by sex. A yea limits transgender students' participation, so it is read against this key. Single-subject amendment, weighted 100 like its lgbtq_rights row.",
+          "sourceUrl": "https://www.congress.gov/amendment/119th-congress/house-amendment/256"
         }
       ]
     },
@@ -1109,6 +1173,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The KIDS Act requires online platforms to adopt age-identification technology on sites where a third of the content is sexual material harmful to minors, to default minors' social-media accounts to settings that limit compulsive-usage features and adult contact, to give parents account and privacy controls, and to make AI chatbots disclose their nature to minors; a yea imposes those guardrails. Mapped to the key whose own vocabulary is age verification, social media, AI and guardrails."
+        },
+        {
+          "issueKey": "kids_online_safety",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "The Kids Internet and Digital Safety (KIDS) Act requires age-identification on sites with material harmful to minors, safer default settings for minors' accounts, parent controls, and AI chatbot disclosure to minors. A yea imposes those duties. Weighted 100, the weight its tech_balance row already carries.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7757ih/html/BILLS-119hr7757ih.htm"
         }
       ]
     },
@@ -1203,6 +1275,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "Part A amendment No. 15 to H.R. 3838 (Mace, Tenney) inserts a new section barring the Superintendent of a Service Academy from allowing a cadet or midshipman who is male to participate in any athletic program or activity designated exclusively for females, with 'male' and 'female' defined by reproductive biology; a yea restricts transgender participation. Same instrument and same direction as H.Amdt. 255 (Mace, DoDEA schools) and H.Amdt. 85 (Norman, EFMP care), both already mapped at full weight. Purpose text taken from the Rules Committee report accompanying H.Res. 682, because no source we previously held carried it — see migration 20260727000000, which created this measure row deliberately without a mapping."
+        },
+        {
+          "issueKey": "trans_athletes",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "The Mace-Tenney amendment to H.R. 3838 bars a male cadet or midshipman from athletic programs designated for females at the service academies, defined by reproductive biology. A yea limits transgender athletes' participation, so it is read against this key. Single-subject amendment, weighted 100 like its lgbtq_rights row.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/CRPT-119hrpt255/html/CRPT-119hrpt255.htm"
         }
       ]
     },
@@ -1267,6 +1347,30 @@
           "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "Title V funds the Restaurant Revitalization Fund, additional Paycheck Protection Program and Economic Injury Disaster Loan support, and the Shuttered Venue Operators Grant program."
+        },
+        {
+          "issueKey": "aca_subsidies",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 9661 of Public Law 117-2 (American Rescue Plan) expands the Affordable Care Act premium tax credits for 2021 and 2022. A yea votes for the expanded credits. Weighted 60, the same as this bill's existing row for the same subtitle on healthcare_costs.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ2/html/PLAW-117publ2.htm"
+        },
+        {
+          "issueKey": "child_tax_credit",
+          "weight": 70,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 9611 of Public Law 117-2 (American Rescue Plan) raises the child tax credit for 2021 to $3,000 per child ($3,600 under age six) and makes it fully refundable, so families with low or no earnings get the full amount. A yea votes to expand it. Weighted 70, the same as this act's cost_living row, which also reads the expanded credits.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ2/html/PLAW-117publ2.htm"
+        },
+        {
+          "issueKey": "snap_benefits",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 1101 of Public Law 117-2 extends the temporary increase in SNAP benefits from June 30 to September 30, 2021, and adds money for SNAP administration. A yea votes to protect and extend SNAP benefits. Weighted 45, the weight this act's other single-section rows carry (econ_workers).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ2/html/PLAW-117publ2.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117hr1319.xml"
@@ -1362,6 +1466,14 @@
           "isPrimary": false,
           "supportMeaning": "yea_opposes",
           "rationale": "The act appropriates new budget authority for the CHIPS funds with no offsetting revenue or spending reduction, so a yea adds to the deficit. Weighted 45 because the deficit effect is a by-product of the semiconductor programme rather than its purpose, and the act changes no revenue baseline, entitlement or fiscal rule."
+        },
+        {
+          "issueKey": "chips_manufacturing",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Division A, the CHIPS Act of 2022 (Public Law 117-167), funds semiconductor manufacturing incentives (Secs. 102 and 103) and creates an advanced manufacturing investment tax credit (Sec. 107). Those subsidies and credits are this key's subject, so a yea votes for them. Weighted 100, the weight its tech_innovation row already carries.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ167/html/PLAW-117publ167.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117hr4346.xml"
@@ -1420,6 +1532,38 @@
           "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "Title I, Subtitle A is captioned \"Deficit Reduction\" and contains the corporate minimum tax, the buyback excise tax and IRS enforcement funding. Weighted low because the act's net fiscal effect is contested, but the subtitle heading and its contents are what the enacted text says."
+        },
+        {
+          "issueKey": "aca_subsidies",
+          "weight": 70,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 12001 of Public Law 117-169 (Inflation Reduction Act) extends the expanded premium tax credit through 2025. A yea votes to extend it. Weighted 70, the same as this bill's existing row for the same section on healthcare_costs.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ169/html/PLAW-117publ169.htm"
+        },
+        {
+          "issueKey": "irs_funding",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 10301 of Public Law 117-169 (Inflation Reduction Act), \"Enhancement of Internal Revenue Service Resources,\" appropriates new money for IRS enforcement, operations, business systems and taxpayer services. A yea votes to fund the IRS. Weighted 45, the same as this act's national_debt row, which reads the same subtitle including the IRS money.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ169/html/PLAW-117publ169.htm"
+        },
+        {
+          "issueKey": "insulin_costs",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 11406 of Public Law 117-169, \"Appropriate cost-sharing for covered insulin products under Medicare Part D,\" caps what Medicare patients pay for insulin. A yea votes for that cap. Weighted 45 because it is one section of a large act, the weight this act's other single-section rows carry (energy_production, national_debt).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ169/html/PLAW-117publ169.htm"
+        },
+        {
+          "issueKey": "ev_mandates",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Sec. 13401 of Public Law 117-169, \"Clean vehicle credit,\" extends and rewrites the tax credit for buying a new electric car or truck. This key covers tax credits that push new vehicles to be electric, so a yea supports it. Weighted 45 because it is one section of a large act, the weight this act's other single-section rows carry.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ169/html/PLAW-117publ169.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117hr5376.xml"
@@ -1457,6 +1601,14 @@
           "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "The act funds school safety programs and school-based mental health service capacity, including Medicaid guidance directed specifically at services delivered in schools."
+        },
+        {
+          "issueKey": "school_safety",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "The Bipartisan Safer Communities Act (Public Law 117-159) includes the Luke and Alex School Safety Act of 2022 (a federal clearinghouse of school safety practices) and funds school-based mental health and safer-school programs. A yea votes to fund school safety. Weighted 45, the same as this act's public_schools row, which reads the same school funding.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ159/html/PLAW-117publ159.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/s/BILLSTATUS-117s2938.xml"
@@ -1504,6 +1656,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Sec. 4 inserts a new 28 U.S.C. 1738C providing that no person acting under color of State law may deny full faith and credit to another State's marriage record on the basis of the sex, race, ethnicity or national origin of the spouses, or deny a right or claim arising from such a marriage on the ground that the State would not itself recognize it, and it backs that with Attorney General enforcement and a private right of action. A yea overrides a State's own marriage-recognition rule with a federal one; a nay leaves each State's rule governing. Coded on the preemption question only — the merits are the lgbtq_rights row. Weighted 40 for the one section that does the overriding.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ228/html/PLAW-117publ228.htm"
+        },
+        {
+          "issueKey": "same_sex_marriage",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "The Respect for Marriage Act (Public Law 117-228) repeals the federal definition of marriage as only between a man and a woman and requires states to recognize a marriage that was valid where it was performed. That is the whole act, so a yea votes to protect same-sex couples' legal right to marry. Weighted 100, the weight its lgbtq_rights row already carries.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ228/html/PLAW-117publ228.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117hr8404.xml"
@@ -1527,6 +1687,14 @@
           "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "The act requires the Postal Service to publish an online public dashboard of service-performance data broken down by delivery unit — a standing disclosure any member of the public can open, not a report to Congress. Weighted 45 because the act's controlling subject is postal finance and service standards, and the dashboard is one provision inside it."
+        },
+        {
+          "issueKey": "postal_service",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "The Postal Service Reform Act of 2022 (Public Law 117-108) is about the Postal Service as a whole: it ends the retiree health prefunding rule, moves retirees onto Medicare, and writes into law that delivery \"shall occur at least six days a week\" through an integrated delivery network. A yea votes to keep the Postal Service public and on a sounder footing. Weighted 100, the weight its gov_services row already carries.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ108/html/PLAW-117publ108.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117hr3076.xml"
@@ -1612,6 +1780,14 @@
           "isPrimary": false,
           "supportMeaning": "yea_opposes",
           "rationale": "Division B terminates the suspension of federal student loan payments and resumes interest accrual, and bars the Secretary from extending it further absent new statutory authority."
+        },
+        {
+          "issueKey": "debt_ceiling",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "The act's enacted title is \"To provide for a responsible increase to the debt ceiling\" (Public Law 118-5), and Sec. 401 suspends the public debt limit. A yea votes to let the government keep paying bills it already owes. Only the limit is read here; the act's spending caps are read on its other keys. Weighted 100 like the other rows that read a bill's stated purpose, and not primary because the permitting title already holds that flag.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-118publ5/html/PLAW-118publ5.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/118/hr/BILLSTATUS-118hr3746.xml"
@@ -1757,6 +1933,30 @@
           "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "Division B, the Ukraine Security Supplemental Appropriations Act, 2024, sends more U.S. aid to Ukraine, including Ukraine Security Assistance Initiative funds. The package became Public Law 118-50. A yea votes for the package that carries the aid; weighted below H.R. 8035 because four other divisions ride with it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-118publ50/html/PLAW-118publ50.htm"
+        },
+        {
+          "issueKey": "tiktok_ban",
+          "weight": 50,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "The Protecting Americans from Foreign Adversary Controlled Applications Act is one division of Public Law 118-50 (Division H in the enacted text). It requires apps controlled by a foreign adversary to be sold or be barred from U.S. app stores and hosting. A yea votes for that package. Weighted 50, the same as this bill's existing row for the same division on tech_balance, because other divisions ride with it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-118publ50/html/PLAW-118publ50.htm"
+        },
+        {
+          "issueKey": "taiwan_support",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Division C (Indo-Pacific Security Supplemental Appropriations) funds \"to respond to the situation in Taiwan,\" including defense articles and services provided or notified for provision to Taiwan. A yea votes to send that support. Weighted 45, the same as the division-level row this bill carries for the fentanyl division, because Taiwan is one part of one division of the package.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-118publ50/html/PLAW-118publ50.htm"
+        },
+        {
+          "issueKey": "russia_sanctions",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "The Rebuilding Economic Prosperity and Opportunity for Ukrainians (REPO) Act division of Public Law 118-50 (Division F in the enacted text) directs the seizure of frozen Russian sovereign assets. A yea votes for that step against Russia's government. Weighted 45, the same as the division-level row this bill carries for the fentanyl division, because it is one division of the package.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-118publ50/html/PLAW-118publ50.htm"
         }
       ],
@@ -2246,6 +2446,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Section 2(b) inserts a new National Voter Registration Act section 4(b) reading \"Under any method of voter registration in a State, the State shall not accept and process an application to register to vote in an election for Federal office unless the applicant presents documentary proof of United States citizenship\", and section 2(f)(3)'s new section 8(j) repeats the command \"[n]otwithstanding any other provision of this Act\". Section 2(a) fixes the list of acceptable documents in federal law rather than leaving it to the State, and section 2(c) subordinates the State motor-vehicle registration channel to the same section 8(j). Section 2(k) reaches the States that had been outside the Act entirely: it narrows the section 4(c) exemption so the new section 8(i) and (j) requirements apply to them, and new section 4(d) lets such a State escape only by adopting requirements \"identical to\" the federal ones within 60 days of its next federal election. Enforcement is federal too: section 2(i) opens a private right of action against an election official who registers an applicant without the proof, section 2(j) makes that act a federal crime, and section 3 has the Election Assistance Commission transmit implementing guidance to every chief State election official within 10 days. Coded yea_opposes because a yea substitutes a uniform federal rule for the State's own registration procedure. The provisions running the other way were read and weighed rather than ignored: section 2(f)(1) adds non-compliance with \"applicable State law\" as a removal ground, section 2(g) clarifies State authority to remove noncitizens, and section 7 preserves State exemptions from federal laws other than the NVRA. Each accommodates the federal mandate rather than leaving the State's choice standing, which is why the row is directional and why it is weighted at 45 rather than at the level of the citizenship purpose itself.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr8281eh/html/BILLS-118hr8281eh.htm"
+        },
+        {
+          "issueKey": "proof_of_citizenship",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "The 118th Congress SAVE Act has the same operative text as H.R. 22 (119th): documentary proof of U.S. citizenship to register to vote in a federal election. A yea votes to require it. Weighted 100, the weight this bill already carries for election_security.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr8281eh/html/BILLS-118hr8281eh.htm"
         }
       ]
     },
@@ -2292,6 +2500,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "The substitute adds a barrier at both steps this facet measures. At registration, a mail-form applicant must present proof \"in person to the office of the appropriate election official\" by the registration deadline, which closes mail and online registration to anyone who cannot appear; at casting, photo identification becomes a precondition for receiving an in-person ballot, and an in-person voter without one may only cast a provisional ballot and must cure it within three days. The bill's easing provisions were read and weighed rather than ignored: an alternative-evidence pathway on a perjury attestation, a required process for applicants whose documents carry a former name, free public access to a copier or scanner in government buildings, and exemptions for uniformed-services and certain elderly and disabled voters. Each of those accommodates the new requirement rather than widening access on its own, so the yea does not point both ways here and the facet is not declined the way it is on H.R. 1 and H.R. 5746. Weighted above H.R. 8281's 70 because that bill reached only the registration step while this one also conditions casting. Primary: the substitute's operative provisions ARE the registration and casting steps this facet measures, so the access relation is the instrument's own subject rather than an incidental brush — the two-facet model records the same text as security-supporting and access-opposing at once. Weighted 80 rather than 100 because election_security carries the larger share and outranks it; the weight is what ranks the two axes."
+        },
+        {
+          "issueKey": "proof_of_citizenship",
+          "weight": 70,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "The SAVE America Act text substituted into S. 1383 requires documentary proof of citizenship to register, and it also adds photo ID to cast a ballot and voter-list checks. Proof of citizenship is one of four parts, so a yea here is a yea on that part and on three others. Weighted 70, the weight the same subject carries on H.R. 22 (voter_id) and H.R. 8281 (voting_access) where it is only part of the fit.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1383eah/html/BILLS-119s1383eah.htm"
         }
       ]
     },
@@ -2684,6 +2900,14 @@
           "supportMeaning": "yea_supports",
           "sourceUrl": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00156.htm",
           "rationale": "The amendment's stated purpose is its entire substance: \"To make funds available for the timely adjudication of DACA renewal applications.\" A yea funds processing of renewals under the existing Deferred Action for Childhood Arrivals policy, whose recipients lose work authorisation and protection from removal when a renewal lapses in the backlog; a nay leaves the bill's $69.545 billion entirely with border and immigration enforcement. immigration_reform is the chip \"Create earned pathways to citizenship for long-settled immigrants\" and its keyword set names DACA and Dreamers directly. Primary at 100 because a single-purpose amendment has no second axis, with one honest qualification recorded here: the amendment funds ADJUDICATION of an existing deferred-action policy and creates no pathway of its own, so it tests support for protecting long-settled DACA recipients rather than support for a new status. Rejected 47-52, so no renewal-adjudication funding is in Public Law 119-98."
+        },
+        {
+          "issueKey": "daca_dreamers",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "The Senate's stated purpose for the amendment is \"To make funds available for the timely adjudication of DACA renewal applications.\" A yea funds processing of DACA renewals. Single-purpose amendment, weighted 100 like its immigration_reform row. Rejected 47-52.",
+          "sourceUrl": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00156.htm"
         }
       ]
     },
@@ -2724,6 +2948,14 @@
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4enr/xml/BILLS-119hr4enr.xml",
           "rationale": "Nineteen of the enrolled Act's twenty rescission paragraphs strike unobligated foreign-assistance balances, roughly $7.9 billion in all: Development Assistance $2.5B, Economic Support Fund $1.65B, Migration and Refugee Assistance $800M, International Disaster Assistance $496M, Assistance for Europe, Eurasia and Central Asia $460M, International Organizations and Programs $436.9M, Global Health Programs $500M, the Clean Technology Fund $125M, USAID Operating Expenses $125M and the United States Institute of Peace $15M, among others. The america_first_fp chip reads \"Put U.S. interests first, end endless wars and rethink foreign aid commitments\" — rescinding appropriated foreign aid is that chip's own stated content, so a yea supports it. Weighted 65 and not primary because the measure's controlling axis is still spending, not foreign policy.",
           "_comment": "NEW mapping in this pass. Rationale written from the enrolled text (BILLS-119hr4enr), not from a secondary description."
+        },
+        {
+          "issueKey": "usaid_foreign_aid",
+          "weight": 65,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "The Rescissions Act of 2025 (Public Law 119-28) cancels foreign aid money, including USAID operating expenses, $2.5 billion of Development Assistance and $500 million of Global Health Programs. This key is closing or cutting back USAID and foreign aid, so a yea supports it. Weighted 65, the same as this act's america_first_fp row (this key's parent).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ28/html/PLAW-119publ28.htm"
         }
       ]
     },
@@ -2905,6 +3137,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The bill's entire operative text is a first-contract bargaining regime: negotiations must begin within 10 days of a written request from a newly certified or recognised representative, either party may call in the Federal Mediation and Conciliation Service after 90 days without an agreement, FMCS must refer the dispute to binding arbitration if mediation fails within 30, the resulting agreement binds for two years, and the employer must hold wages, hours and conditions steady while bargaining continues. A yea creates federal protection for workers trying to reach a first contract. The chip names the minimum wage and this bill does not touch it, so the row rests on the chip's second clause — 'protect workers from exploitation' — and on the key's own keyword list, which names 'collective bargaining', 'union' and 'labor'. The vocabulary declares this bill's subject in scope. Weighted 100 and primary because it is the measure's only subject: this is the record's first federal econ_workers primary, the three prior federal rows being secondaries on packages (S. 129 at 60, H.R. 1319 at 45)."
+        },
+        {
+          "issueKey": "union_rights",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "The Faster Labor Contracts Act sets deadlines for first-contract bargaining after workers organize, with mediation and binding arbitration if talks stall. That is the whole bill, so a yea makes bargaining rights easier to use. Weighted 100, the weight its econ_workers row already carries.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5408ih/html/BILLS-119hr5408ih.htm"
         }
       ]
     },
@@ -3558,6 +3798,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "The second operative limb reaches detainers and release notification -- the District may not decline a lawful request to hold or to notify before release -- and that is the hand-off by which a person in local custody enters removal proceedings. deportations' written scope names 'mandatory custody and removal -- who the executive must detain and place in removal proceedings'. This Act does not itself order a removal, which is why it is filed at 70 and secondary: it removes the local discretion that currently interrupts the chain. The CRS summary confirms the clause; the engrossed text was read for it rather than the summary alone.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2056eh/html/BILLS-119hr2056eh.htm"
+        },
+        {
+          "issueKey": "sanctuary_cities",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "The District of Columbia Federal Immigration Compliance Act of 2025, Sec. 2, \"Prohibition on District of Columbia serving as sanctuary jurisdiction,\" bars D.C. from any policy that limits sharing immigration-status information or honoring federal detainer requests. That is the whole bill, so a yea votes to end sanctuary policies. Weighted 100 under the stated-purpose rule.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2056eh/html/BILLS-119hr2056eh.htm"
         }
       ]
     },
@@ -3614,6 +3862,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "This one is argued on the key's IN headline and its pole line rather than on the enumeration, because bail is not in the enumeration and pretending otherwise would be the keyword reasoning rule 41 forbids. The headline is 'Criminal exposure and time served -- what is an offence, at what level, and how long a person or a case stays in the system', and the pole is 'Advanced = the vote increased exposure to punishment or time in custody'. The Act makes detention mandatory for two classes of charge where a judge now decides, and conditions release on cash for a third. Time in custody before trial is time in custody, and how long a case stays in the system is the headline in terms. Weight 90 because the mechanism is pretrial process rather than an offence level or a sentence, and the enumeration reaches the latter.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5214eh/html/BILLS-119hr5214eh.htm"
+        },
+        {
+          "issueKey": "bail_reform",
+          "weight": 90,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "The District of Columbia Cash Bail Reform Act of 2025 requires \"mandatory cash bail for certain offenses\" in D.C., along with mandatory pretrial detention for violent crimes. This key is ending or limiting cash bail, so a yea is read against it. Weighted 90, the same as this bill's tough_on_crime row, which reads the same text.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5214eh/html/BILLS-119hr5214eh.htm"
         }
       ]

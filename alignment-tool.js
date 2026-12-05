@@ -184,14 +184,14 @@
       // repealing it. A narrower key under Wealth Inequality & Tax Fairness, same family.
       // POLARITY: 'support' = keep or raise the estate tax on large estates. 'oppose' = repeal it
       // or widen the exemption. No `lean`.
-      estate_tax: { label: '🏛 Estate Tax', chip: 'Keep a federal estate tax on very large inheritances', cat: 'gov', parent: 'wealth_inequality_tax_fairness', stanceKeys: [], keywords: ['estate tax','death tax','inheritance tax','estate tax exemption'] },
+      estate_tax: { label: '🏛 Keep the Estate Tax', chip: 'Keep a federal estate tax on very large inheritances', cat: 'gov', parent: 'wealth_inequality_tax_fairness', stanceKeys: [], keywords: ['estate tax','death tax','inheritance tax','estate tax exemption'] },
       // More keys pass, batch 3 (Dec 2026); keys only, no position seeded.
       // SCOPE (corporate_tax_rate): the federal corporate income tax rate and corporate minimum taxes. A narrower key
       // under Wealth Inequality & Tax Fairness, same family. Individual tax rates stay on
       // lower_taxes and tax_middle_class.
       // POLARITY: 'support' = raise the corporate tax rate or add a corporate minimum tax. 'oppose' =
       // cut the rate or the minimum tax. No `lean`.
-      corporate_tax_rate: { label: '🏢 Corporate Tax Rate', chip: 'Raise the corporate income tax rate', cat: 'gov', parent: 'wealth_inequality_tax_fairness', stanceKeys: [], keywords: ['corporate tax rate','corporate income tax','corporate minimum tax','corporate taxes'] },
+      corporate_tax_rate: { label: '🏢 Raise Corporate Taxes', chip: 'Raise the corporate income tax rate', cat: 'gov', parent: 'wealth_inequality_tax_fairness', stanceKeys: [], keywords: ['corporate tax rate','corporate income tax','corporate minimum tax','corporate taxes'] },
       // More keys pass, batch 3 (Dec 2026); keys only, no position seeded.
       // SCOPE (irs_funding): funding and staffing for the Internal Revenue Service — enforcement, audits and
       // taxpayer help. A separate key: a member can back IRS funding without backing any
@@ -358,7 +358,7 @@
       // Enforcement, same family. Support here means ending sanctuary policies.
       // POLARITY: 'support' = end sanctuary policies or require local cooperation with ICE. 'oppose' =
       // keep or protect them. No `lean`.
-      sanctuary_cities: { label: '🚫 Sanctuary Policies', chip: 'End sanctuary policies and require local police and jails to cooperate with federal immigration agents', cat: 'immig', parent: 'border_security', stanceKeys: [], keywords: ['sanctuary cities','sanctuary policies','sanctuary jurisdictions','ice detainers','287(g)'] },
+      sanctuary_cities: { label: '🚫 End Sanctuary Cities', chip: 'End sanctuary policies and require local police and jails to cooperate with federal immigration agents', cat: 'immig', parent: 'border_security', stanceKeys: [], keywords: ['sanctuary cities','sanctuary policies','sanctuary jurisdictions','ice detainers','287(g)'] },
       // More keys pass, batch 3 (Dec 2026); keys only, no position seeded.
       // SCOPE (e_verify): E-Verify — the federal system employers use to check that new hires can work in the
       // U.S., and whether to make it mandatory. A narrower key under Strong Border &
@@ -572,7 +572,7 @@
       // school-board say, including removal.
       // POLARITY: 'support' = parents and school boards can review and remove books. 'oppose' = keep books
       // on shelves and limit removals. No `lean`.
-      school_library_books: { label: '📚 School Library Books', chip: 'Let parents and school boards review and remove school library books they find inappropriate', cat: 'edu', parent: 'edu_parental', stanceKeys: [], keywords: ['school library books','book bans','banned books','library books','book removals'] },
+      school_library_books: { label: '📚 Let Boards Remove Library Books', chip: 'Let parents and school boards review and remove school library books they find inappropriate', cat: 'edu', parent: 'edu_parental', stanceKeys: [], keywords: ['school library books','book bans','banned books','library books','book removals'] },
 
       // ── Family, Children & Work ──
       child_care:         { label: '🧸 Affordable Child Care', chip: 'Cut child-care costs and expand access to pre-K and early learning', cat: 'family', stanceKeys: [], keywords: ['child care','childcare','daycare','pre-k','prek','preschool','early childhood','early learning','head start','working parents','family'] },

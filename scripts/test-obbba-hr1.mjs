@@ -94,7 +94,15 @@ const NEW = {
   econ_smallbiz: [20, "yea_supports", "Sec. 70433"], permitting_reform: [20, "yea_supports", "Sec. 60026"],
   water_storage: [15, "yea_supports", "Sec. 50501"],
 };
+// Keys added later by 20261223000000_vr_new_keys_mapping.sql (batches 1-3 hookup).
+// Existing WAS/NEW rows are unchanged; these five are additional, non-primary mappings.
+const HOOKUP = {
+  no_tax_on_tips: [60, "yea_supports"], snap_benefits: [50, "yea_opposes"],
+  border_wall: [55, "yea_supports"], ev_mandates: [55, "yea_opposes"],
+  medicaid: [60, "yea_opposes"],
+};
 const KEYS = [...Object.keys(WAS), ...Object.keys(NEW)];
+const ALL_KEYS = [...KEYS, ...Object.keys(HOOKUP)];
 // Three of the fourteen print a vote row's line from their stored did, which the
 // fiscal pass recorded and pins. _dosMechFor gives a sponsorship row no mechanism
 // (it describes a ballot), so on the sponsor's file these three print no line.
@@ -119,7 +127,7 @@ for (const [k, [w, p, s]] of Object.entries(WAS)) {
 ok(/WHERE measure_id = m_id AND is_primary;\s*IF n <> 1/.test(BODY), "the migration verifies lower_taxes is still the one primary label");
 {
   const seedNow = SEED.find((m) => m.number === NUM && m.congress === 119);
-  eq(seedNow.issues.map((i) => i.issueKey).join(","), "lower_taxes,cut_spending,healthcare,border_security,lands_energy", "the seed still carries H.R. 1's five rows and no new one");
+  eq(seedNow.issues.map((i) => i.issueKey).join(","), "lower_taxes,cut_spending,healthcare,border_security,lands_energy,medicaid,no_tax_on_tips,snap_benefits,border_wall,ev_mandates", "the seed still carries H.R. 1's original five rows, plus the five hookup keys");
   eq(seedNow.issues.filter((i) => i.isPrimary).map((i) => i.issueKey).join(","), "lower_taxes", "lower_taxes is the seed's one primary label");
   const head = gitShow("db/vr-issue-seed.json"), headCons = gitShow("consistency.js");
   if (head === null) console.log("      (no git baseline)");
@@ -137,7 +145,7 @@ ok(/WHERE measure_id = m_id AND is_primary;\s*IF n <> 1/.test(BODY), "the migrat
     ok(withoutAccountabilityRegisterBlock(gitShow("issue-map.js")) === withoutAccountabilityRegisterBlock(R("issue-map.js")) /* both sides: HEAD may carry a declared pass */ /* the accountability pass's declared keys aside */, "issue-map.js is unchanged: no new issue key");
   }
   const addr = measureAddresses(ROOT).published.find((a) => a.sitting === "119" && a.number === NUM);
-  eq(JSON.stringify([...addr.issues].sort()), JSON.stringify([...KEYS].sort()), "the migrations map H.R. 1 to its fourteen keys plus the eleven new ones");
+  eq(JSON.stringify([...addr.issues].sort()), JSON.stringify([...ALL_KEYS].sort()), "the migrations map H.R. 1 to its fourteen keys, the eleven lens keys, and the five hookup keys");
   const VALID = new Set(JSON.parse(R("db/issue-keys.json")).keys);
   for (const k of Object.keys(NEW)) ok(VALID.has(k), `${k} is an existing issue key`);
 }
@@ -158,7 +166,7 @@ section("2 · the new rows");
     ok(!(k in WAS), `${k} is not already on file`);
   }
   const C = hr1CorpusCitations();
-  eq(C.mappings.size, KEYS.length, "the corpus holds twenty-five H.R. 1 mappings");
+  eq(C.mappings.size, ALL_KEYS.length, "the corpus holds thirty H.R. 1 mappings");
   for (const k of Object.keys(NEW)) {
     ok(C.owned.has(k), `${k}: a provision row names its section`);
     const prov = [...C.provisions.values()].find((p) => p.issue_key === k && p.firstSeenIn === MIG.split("/").pop());
@@ -172,7 +180,7 @@ section("2 · the new rows");
   const sorts = [...BODY.matchAll(/VALUES \(m_id, '[^']+', '(?:[^']|'')*', '[a-z_]+', 'yea_\w+', '[^']+', (\d+)\);/g)].map((m) => +m[1]);
   eq(sorts.length, Object.keys(NEW).length, "eleven provision rows are inserted");
   ok(sorts.every((n) => n >= 120), "the new provisions take unused sort orders, so no existing row is renumbered");
-  eq(D.m.length, KEYS.length, "the bill page lists all twenty-five topics");
+  eq(D.m.length, ALL_KEYS.length, "the bill page lists all thirty topics");
   ok(D.rs === CG, "the bill page links its Congress.gov record");
 }
 
@@ -288,11 +296,11 @@ function bootEye(rows, inline) {
 const ROWS = (() => { const w = {}; vm.runInNewContext(R("bill-search-index.js"), { window: w }); return w.PDX_BILL_SEARCH; })();
 const ROW = ROWS.find((r) => r[0] === "119" && r[1] === NUM);
 ok(ROW && /One Big Beautiful Bill Act/.test(ROW[2]), "H.R. 1 is in the eye's bill index under its title");
-eq(ROW && JSON.stringify([...ROW[5]].sort()), JSON.stringify([...KEYS].sort()), "the index row carries all twenty-five topics");
+eq(ROW && JSON.stringify([...ROW[5]].sort()), JSON.stringify([...ALL_KEYS].sort()), "the index row carries all thirty topics");
 const INLINE = (() => { const w = {}; vm.runInNewContext(R("bills-index.js"), { window: w }); return w.PDX_BILLS_INDEX; })();
 const CARD = INLINE.find((b) => b.number === NUM && b.congress === 119);
 ok(CARD && /\bobbb\b/.test(CARD.keywords) && /\bobbba\b/.test(CARD.keywords), "the curated index carries the OBBB and OBBBA shorthand");
-eq(CARD && JSON.stringify([...CARD.issueKeys].sort()), JSON.stringify([...KEYS].sort()), "the curated card carries all twenty-five topics");
+eq(CARD && JSON.stringify([...CARD.issueKeys].sort()), JSON.stringify([...ALL_KEYS].sort()), "the curated card carries all thirty topics");
 eq(CARD && CARD.primaryIssue, "lower_taxes", "the curated card's label is unchanged");
 const hrefs = (html) => [...String(html).matchAll(/<a role="option" class="pdx-eye-item pdx-eye-item--bill"[^>]*href="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&"));
 const PAGE = `/b/119/${encodeURIComponent(NUM)}`;
@@ -317,7 +325,7 @@ for (const [label, search, qs] of QUERIES) {
     ok(got.includes(PAGE), `${label}: "${q}" finds ${NUM}`);
     console.log(`      ${label}: "${q}" → ${NUM} at row ${got.indexOf(PAGE) + 1} of ${got.length}`);
     const a = String(html).split('<a role="option"').find((x) => x.includes(`href="${PAGE}"`)) || "";
-    ok(/\+\d+ of 25 topics/.test(a), `${label}: "${q}" — the result counts the bill's twenty-five topics`);
+    ok(/\+\d+ of 30 topics/.test(a), `${label}: "${q}" — the result counts the bill's thirty topics`);
   }
 }
 
