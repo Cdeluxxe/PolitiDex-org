@@ -916,6 +916,34 @@
       });
     });
   }
+  // ── THE TOPIC SHARE CARD'S DATA ───────────────────────────────────────────
+  // topicShareData(key, cb): the same bills, in the same Supports / Opposes /
+  // Neutral groups, with the same one plain line under each, that the list above
+  // prints. Nothing is composed here: `lines` is howLinesFor()'s own answer
+  // (ledger provision plains, else the bill page's effect line), and an empty
+  // `lines` means no usable line exists, which the card shows as the bill alone.
+  // Read-only; display only. cb(null) if the bill index would not load.
+  function topicShareData(key, cb) {
+    var k = String(key || '');
+    loadBillSearch(function (rows) {
+      if (!Array.isArray(rows)) { cb(null); return; }
+      var list = billSearchRowsFor(k, rows);
+      var meta = {};
+      rows.forEach(function (r) { if (r && r[1]) meta[String(r[0] || '') + '|' + String(r[1])] = { status: String(r[3] || ''), chamber: String(r[4] || '') }; });
+      loadHowOfficial(function (official) {
+        loadHowLib(function (L) {
+          var out = list.map(function (h) {
+            var id = h.sitting + '|' + h.number;
+            var lines = [];
+            try { lines = howLinesFor(official, L, id, k) || []; } catch (e) { lines = []; }
+            var m = meta[id] || {};
+            return { sitting: h.sitting, number: h.number, title: h.title, status: m.status || '', chamber: m.chamber || '', dir: h.dir, lines: lines };
+          });
+          cb({ key: k, rows: out });
+        });
+      });
+    });
+  }
   function paintTopicBills(key) {
     var host = el(ID_TOPIC_BILLS);
     if (!host) return;
@@ -1386,6 +1414,7 @@
     _ledger: ledger,
     _topicBills: topicBillsHtml,
     _topicRows: billSearchRowsFor,
+    topicShareData: topicShareData,
     _topicHasPole: topicHasPole,
     _node: function () { return el(ID); }
   };
