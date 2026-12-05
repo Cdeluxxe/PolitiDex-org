@@ -103,6 +103,12 @@ eq(parse("/b/119/H.R.%201"), { kind: "bill", congress: "119", number: "H.R. 1" }
   "parse: /b/<congress>/<number> → bill");
 eq(parse("/b/2024GS/H.B.%20257"), { kind: "bill", congress: "2024GS", number: "H.B. 257" },
   "parse: /b/<session>/<number> → bill, so a state measure has an address at all");
+// A lens card's link is the same bill document with ?lens=<id>; the edge reads the target from the
+// path, so the query passes through and the canonical address stays the plain bill page.
+eq(parse("/b/119/S.%205653?lens=energy"), { kind: "bill", congress: "119", number: "S. 5653" },
+  "parse: /b/<congress>/<number>?lens=<id> → the same bill target (lens is ignored by the edge)");
+eq(S.canonicalPath(parse("/b/119/S.%205653?lens=energy")), "/b/119/S.%205653",
+  "canonical: a ?lens= link canonicalises to the plain bill page (no duplicate document)");
 eq(parse("/b/H.R.%201"), { kind: "bill", congress: "", number: "H.R. 1" },
   "parse: /b/<number> alone → bill with no sitting claimed");
 eq(parse("/?receipt=aaron_ford~healthcare"),
@@ -590,6 +596,9 @@ ok(!loadLinks("https://politidex.fyi/?receipt=aaron_ford~healthcare").notice,
   const L = w2.PDXShareLinks;
   eq(L.bill(119, "H.R. 1"), "https://politidex.fyi/b/119/H.R.%201",
     "builder: bill link is the canonical /b/ path");
+  eq(L.bill(119, "S. 5653", "energy"), "https://politidex.fyi/b/119/S.%205653?lens=energy",
+    "builder: a lens card's link is the bill page with ?lens=<id>");
+  eq(L.bill(119, "S. 5653", ""), "https://politidex.fyi/b/119/S.%205653", "builder: no lens, the plain bill page");
   eq(L.bill("2024GS", "H.B. 257"), "https://politidex.fyi/b/2024GS/H.B.%20257",
     "builder: a state measure's sitting is its session code, not a congress");
   eq(L.bill("", "H.R. 1"), "https://politidex.fyi/b/H.R.%201",
