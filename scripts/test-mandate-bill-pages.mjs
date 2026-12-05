@@ -3,7 +3,7 @@
 //
 //   1  every mandate bill has a document in db/bill-docs.json: number, a real
 //      title, status, origin, key actions, a Congress.gov record page; none is
-//      mapped to an issue (nothing maps one); the five the Voting Record already
+//      mapped to an issue (nothing maps one); the bills the Voting Record already
 //      holds are unchanged by this path
 //   2  the record file: db/mandate-bill-record.json reads exactly like
 //      db/bill-record.json where the two overlap, and every bill has a title,
@@ -39,7 +39,7 @@ const BREC = JSON.parse(R("db/bill-record.json")).records;
 const DOCS = JSON.parse(R("db/bill-docs.json")).docs;
 const CARDS = JSON.parse(R("mandate-bills.json"));
 const keys = mandateKeys(SRC);
-const OLD = new Set(["119|H.R. 1", "119|H.R. 4", "119|H.R. 7008", "119|H.R. 7148", "119|S. 240"]);
+const OLD = new Set(["119|H.R. 1", "119|H.R. 4", "119|H.R. 22", "119|H.R. 6644", "119|H.R. 7008", "119|H.R. 7148", "119|S. 240"]);
 
 // ── 1 · documents ──────────────────────────────────────────────────────────
 ok(keys.length >= 70, `only ${keys.length} mandate bills`);
@@ -119,7 +119,9 @@ for (const k of keys) {
   ok(r && r.t && r.src && r.ch && r.in && r.sp && r.sp.length && r.a && r.a.length, `record: ${k} is short a title, source, origin, sponsor or action`);
   if (r) ok(r.sp.some((p) => p.r === "sponsor" && /^[A-Z]\d{6}$/.test(p.id)), `record: ${k} has no sponsor with a bioguide id`);
 }
-for (const k of OLD) { const { t, ...rest } = MREC[k]; eq(JSON.stringify(rest), JSON.stringify(BREC[k]), `record: ${k} reads differently from db/bill-record.json`); }
+const BOTH = Object.keys(MREC).filter((k) => BREC[k]);
+eq(BOTH.sort().join(","), [...OLD].sort().join(","), "record: the bills in both files are not the Voting Record-held set");
+for (const k of BOTH) { const { t, m, tx, dv, ...rest } = MREC[k]; eq(JSON.stringify(rest), JSON.stringify(BREC[k]), `record: ${k} reads differently from db/bill-record.json`); }
 ok(R("db/mandate-bill-record.json").endsWith("}\n"), "record: file ends with a newline");
 
 // ── 3 · BILLSTATUS fixture ─────────────────────────────────────────────────

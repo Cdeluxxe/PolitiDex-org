@@ -1462,7 +1462,7 @@
       var h = '<div class="mbill" data-mbill>' +
         '<div class="mbill-head"><span class="mbill-kicker">📜 Bills shaping this</span>' +
         (bills.length ? '<span class="mbill-count">' + bills.length + '</span>' : '') + '</div>';
-      if (!bills.length) h += '<p class="mbill-none">No bill in Congress yet.</p>';
+      if (!bills.length) h += '<p class="mbill-none">' + esc(m.none || 'No bill in Congress yet.') + '</p>';
       else if (m.none) h += '<p class="mbill-none">' + esc(m.none) + '</p>';
       if (bills.length) {
         h += '<ul class="mbill-list">' + bills.map(billHtml).join('') + '</ul>';

@@ -7666,7 +7666,13 @@
      "x": "On passage Passed by the Yeas and Nays: 220 - 208 (Roll no. 102)."
     }
    ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/22"
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/22",
+   "crs": {
+    "b": "Safeguard American Voter Eligibility Act or the SAVE Act This bill requires individuals to provide documentary proof of U.S. citizenship when registering to vote in federal elections.",
+    "x": "Specifically, the bill prohibits states from accepting and processing an application to register to vote in a federal election unless the applicant presents documentary proof of U.S. citizenship. The bill specifies what documents are considered acceptable proof of U.S. citizenship, such as identification that complies with the REAL ID Act of 2005 that indicates U.S. citizenship. Further, the bill (1) prohibits states from registering an individual to vote in a federal election unless, at the time the individual applies to register to vote, the individual provides documentary proof of U.S. citizenship; and (2) requires states to establish an alternative process under which an applicant may submit other evidence to demonstrate U.S. citizenship. Each state must take affirmative steps on an ongoing basis to ensure that only U.S. citizens are registered to vote, which shall include establishing a program to identify individuals who are not U.S. citizens using information supplied by certain sources. Additionally, states must remove noncitizens from their official lists of eligible voters. The bill allows for a private right of action against an election official who registers an applicant to vote in a federal election who fails to present documentary proof of U.S. citizenship. The bill establishes criminal penalties for certain offenses, including registering an applicant to vote in a federal election who fails to present documentary proof of U.S. citizenship.",
+    "d": "Introduced in House",
+    "a": "2025-01-03"
+   }
   },
   "119|H.R. 26": {
    "s": "119",
@@ -11211,7 +11217,13 @@
      "x": "Became Public Law No: 119-101."
     }
    ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6644"
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6644",
+   "crs": {
+    "b": "21st Century ROAD to Housing Act This act establishes and modifies various federal housing programs. TITLE I--OPPORTUNITIES FOR HOUSING (Sec. 101) This section requires the Department of Housing and Urban Development (HUD) to review the performance of organizations that receive grants to provide housing counseling services. Such review may take into account the performance of individual counselors.",
+    "x": "HUD may terminate assistance for such organizations that are not in compliance with the program's requirements. (Sec. 102) This section requires HUD to establish best practices and provide technical assistance to state and local entities to support permitting for point-access block buildings (i.e., apartments with a single staircase to access the dwelling units and that are no more than six stories high). It also allows HUD to award competitive grants to state and local entities to assess the feasibility, safety, and cost-effectiveness of such buildings. This authority expires after seven years. (Sec. 103) This section exempts from environmental review specified rural housing projects located on an infill site (i.e., a site served by existing infrastructure, including water lines, sewer lines, and roads). (Sec. 104) This section requires Community Development Block Grant (CDBG) grantees to maintain a publicly accessible, searchable database identifying undeveloped land owned by the grantee. (Sec. 105) This section authorizes the Federal Housing Administration (FHA) to establish a four-year pilot program to increase the number of mortgages originated with a principal balance of $100,000 or less. (Sec. 106) This section requires HUD to establish a three-year pilot program to award grants to public housing agencies (PHAs) and owners of federally assisted rental housing to install temperature sensors in residential dwelling units. (Sec. 107) This section requires HUD to publish guidelines and best practices for state and local zoning frameworks that support production of adequate housing to meet the needs of communities and provide housing opportunities for individuals of all income levels. TITLE II--BUILDING MORE IN AMERICA (Sec. 201) This section allows HUD to give additional weight to competitive housing grant applications that include proposals for projects located in, or substantially benefiting, communities designated as Qualified Opportunity Zones (i.e., designated low-income areas for which economic investments may receive certain tax benefits). (Sec.",
+    "d": "Public Law",
+    "a": "2026-07-11"
+   }
   },
   "119|H.R. 6703": {
    "s": "119",
@@ -40569,8 +40581,8 @@
     "d": "2025-01-03"
    },
    "crs": {
-    "b": "<p><strong>Modernizing Retrospective Regulatory Review Act</strong></p><p>This bill requires the Office of Information and Regulatory Affairs (OIRA) to issue guidance for using technology to retrospectively review existing federal regulations and, in consultation with relevant agencies, report on the progress of the federal government in making agency regulations available in a machine-readable…",
-    "x": "format.</p><p>Specifically, the OIRA&nbsp;report must (1) assess whether regulations of agencies have been made available to the public in a machine-readable format, and (2) provide information about the recognition by the Administrative&nbsp;Committee of the Federal Register of the Electronic Code of Federal Regulations (eCFR) as an official legal edition of the Code of Federal Regulations. Currently, the content of the eCFR is authoritative but unofficial.</p><p>Additionally, not later than 18 months after the enactment of this bill, the OIRA must issue guidance about how a federal agency can use technology to retrospectively review the agency's existing regulations. Each agency must plan and implement a strategy to comply with the&nbsp;OIRA's guidance for the retrospective review.</p>",
+    "b": "Modernizing Retrospective Regulatory Review Act This bill requires the Office of Information and Regulatory Affairs (OIRA) to issue guidance for using technology to retrospectively review existing federal regulations and, in consultation with relevant agencies, report on the progress of the federal government in making agency regulations available in a machine-readable format.",
+    "x": "Specifically, the OIRA report must (1) assess whether regulations of agencies have been made available to the public in a machine-readable format, and (2) provide information about the recognition by the Administrative Committee of the Federal Register of the Electronic Code of Federal Regulations (eCFR) as an official legal edition of the Code of Federal Regulations. Currently, the content of the eCFR is authoritative but unofficial. Additionally, not later than 18 months after the enactment of this bill, the OIRA must issue guidance about how a federal agency can use technology to retrospectively review the agency's existing regulations. Each agency must plan and implement a strategy to comply with the OIRA's guidance for the retrospective review.",
     "d": "Introduced in House",
     "a": "2025-01-03"
    }
@@ -40742,6 +40754,221 @@
     "a": "2025-01-03"
    }
   },
+  "119|H.R. 154": {
+   "s": "119",
+   "n": "H.R. 154",
+   "c": "house",
+   "t": "Election Day Act",
+   "m": [
+    {
+     "i": "Cut Federal Red Tape",
+     "k": "gov_regulation"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "fitzpatrick"
+    ],
+    "c": [
+     "debbie_dingell",
+     "joe_wilson",
+     "chrissy_houlahan",
+     "joe_courtney",
+     "tom_suozzi",
+     "shri_thanedar",
+     "eugene_vindman",
+     "neguse",
+     "susie_lee",
+     "johnny_olszewski",
+     "greg_landsman",
+     "derek_tran",
+     "gilbert_cisneros"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/154",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2025-01-03"
+   },
+   "crs": {
+    "b": "This bill establishes Election Day as a federal holiday.",
+    "d": "Introduced in House",
+    "a": "2025-01-03"
+   }
+  },
+  "119|H.R. 158": {
+   "s": "119",
+   "n": "H.R. 158",
+   "c": "house",
+   "t": "CLEAN Elections Act",
+   "m": [
+    {
+     "i": "Expand Voting Access",
+     "k": "voting_access",
+     "l": "This bill establishes requirements for nonpartisan redistricting."
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "fitzpatrick"
+    ],
+    "c": [
+     "chris_deluzio",
+     "angie_craig",
+     "eugene_vindman",
+     "tom_suozzi",
+     "greg_landsman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/158",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2025-01-03"
+   },
+   "crs": {
+    "b": "Citizen Legislature Anti-Corruption Reform of Elections Act or the CLEAN Elections Act This bill establishes requirements for nonpartisan redistricting.",
+    "x": "States must conduct congressional redistricting using a plan developed by a nonpartisan independent redistricting commission, beginning with the 2020 census. A state may not use federal funds provided for election administration purposes unless it certifies to the Election Assistance Commission that it conducts redistricting for its state legislative districts using a plan developed by a nonpartisan independent redistricting commission.",
+    "d": "Introduced in House",
+    "a": "2025-01-03"
+   }
+  },
+  "119|H.R. 251": {
+   "s": "119",
+   "n": "H.R. 251",
+   "c": "house",
+   "t": "Legal Workforce Act",
+   "m": [
+    {
+     "i": "Farmers & Rural Communities",
+     "k": "rural_ag",
+     "l": "The bill establishes a phased-in participation deadline for different sizes and categories of employers, including agricultural employers."
+    },
+    {
+     "i": "Pro-Growth Deregulation",
+     "k": "econ_growth",
+     "l": "The bill increases civil penalties related to hiring individuals without work authorization."
+    },
+    {
+     "i": "Protect Social Security & Medicare",
+     "k": "social_security",
+     "l": "The Social Security Administration shall notify employees if their Social Security number has been used multiple times in an unusual manner."
+    },
+    {
+     "i": "Raise Wages & Protect Workers",
+     "k": "econ_workers"
+    },
+    {
+     "i": "Secure Border + Legal Pathways",
+     "k": "immig_balance"
+    },
+    {
+     "i": "Strong Border & Enforcement",
+     "k": "border_security"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-09"
+   },
+   "sp": {
+    "s": [
+     "ken_calvert"
+    ],
+    "c": [
+     "tom_mcclintock",
+     "ed_case",
+     "andy_biggs",
+     "ann_wagner",
+     "sheri_biggs",
+     "brandon_gill",
+     "chris_smith",
+     "boebert",
+     "mike_collins",
+     "lloyd_smucker",
+     "troy_nehls",
+     "russell_fry",
+     "chip_roy",
+     "warren_davidson",
+     "andy_barr",
+     "wesley_hunt",
+     "michael_cloud",
+     "rfine",
+     "tony_wied",
+     "donalds",
+     "josh_brecheen",
+     "scott_desjarlais",
+     "keith_self",
+     "mary_miller",
+     "brian_jack",
+     "w_steube",
+     "riley_moore",
+     "ben_cline",
+     "dale_strong",
+     "addison_mcdowell",
+     "matt_van_epps",
+     "andrew_ogles",
+     "jimmy_patronis",
+     "brian_babin",
+     "scott_perry",
+     "gus_bilirakis",
+     "julia_letlow",
+     "ralph_norman",
+     "barry_moore",
+     "troy_downing",
+     "michael_baumgartner",
+     "beth_van_duyne",
+     "rich_mccormick",
+     "joe_wilson",
+     "michael_rulli"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/251",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2025-01-09"
+   },
+   "crs": {
+    "b": "This bill directs the Department of Homeland Security (DHS) to create an electronic employment eligibility confirmation system modeled after and to replace the E-Verify system, which allows employers and recruiters to verify the immigration status of individuals. The bill also mandates the use of such a system, where currently only some employers, such as those with federal contracts, are required to use E-Verify.",
+    "x": "The bill specifies documents that can establish an individual's identity and employment authorization. During the period starting when a job offer is made until three business days after hiring, the individual must attest to his or her employment authorization, and the employer or recruiter must attest that it has examined the individual's required documents. Employers shall reverify certain types of employees who were not previously verified using E-Verify. The Social Security Administration shall notify employees if their Social Security number has been used multiple times in an unusual manner. DHS shall establish programs for blocking and suspending misused numbers. Employers that are required to use the verification system shall not be liable for any employment-related action based on a good-faith reliance on the system. The bill establishes a phased-in participation deadline for different sizes and categories of employers, including agricultural employers. The bill increases civil penalties related to hiring individuals without work authorization. It also preempts state laws relating to hiring and employment eligibility verification, but states may use their authority of business licensing to penalize employers for failing to comply with the bill's provisions.",
+    "d": "Introduced in House",
+    "a": "2025-01-09"
+   }
+  },
   "119|H.R. 267": {
    "s": "119",
    "n": "H.R. 267",
@@ -40789,8 +41016,8 @@
     "d": "2025-01-09"
    },
    "crs": {
-    "b": "<p><strong>Health Care Prices Revealed and Information to Consumers Explained Transparency Act or the Health Care PRICE Transparency Act</strong><br/> <br> This bill provides statutory authority for requirements for hospitals and health insurance plans to disclose certain information about the costs for items and services.<br/> <br/> Specifically, hospitals must publish in their list of standard charges certain…",
-    "x": "rates negotiated with insurers, discounts for cash payments, and billing codes. Further, hospitals generally must publish the standard charges for the services provided by the hospital that may be scheduled in advance.<br/> <br/> Additionally, insurance plans must publish the in-network and out-of-network charges for covered items and services and the negotiated prices for covered prescription drugs. Plans must provide a tool for consumers to search for this cost information. Consumers also may request additional information about the costs of specific items or services under their plans.</br></p>",
+    "b": "Health Care Prices Revealed and Information to Consumers Explained Transparency Act or the Health Care PRICE Transparency Act This bill provides statutory authority for requirements for hospitals and health insurance plans to disclose certain information about the costs for items and services.",
+    "x": "Specifically, hospitals must publish in their list of standard charges certain rates negotiated with insurers, discounts for cash payments, and billing codes. Further, hospitals generally must publish the standard charges for the services provided by the hospital that may be scheduled in advance. Additionally, insurance plans must publish the in-network and out-of-network charges for covered items and services and the negotiated prices for covered prescription drugs. Plans must provide a tool for consumers to search for this cost information. Consumers also may request additional information about the costs of specific items or services under their plans.",
     "d": "Introduced in House",
     "a": "2025-01-09"
    }
@@ -40909,8 +41136,8 @@
     "d": "2025-01-16"
    },
    "crs": {
-    "b": "<p><strong>Federal Agency Sunset Commission Act of 2025</strong></p><p>This bill provides for the establishment of the Federal Agency Sunset Commission to submit to Congress a schedule for review and abolishment of each agency, including each advisory committee. The schedule for review shall be in the form of a joint resolution. Each agency shall be abolished unless reauthorized by Congress.",
-    "x": "For each agency, the commission must schedule a date of abolishment to occur at least once every 12 years.</p><p>The commission must (1) review and evaluate the efficiency and public need for each agency using specified criteria; (2) analyze the authority claimed by the executive branch but not specifically authorized by statute; (3) recommend whether each agency should be abolished, reorganized, or continued; and (4) report to Congress on introduced legislation that would establish a new agency or a new program.</p><p>The Government Accountability Office and the Congressional Budget Office, in cooperation with the Congressional Research Service, shall prepare an inventory of federal programs to assist Congress and the commission in carrying out this bill.</p><p>The bill provides for expedited congressional consideration of the schedule for review and abolishment.</p>",
+    "b": "This bill provides for the establishment of the Federal Agency Sunset Commission to submit to Congress a schedule for review and abolishment of each agency, including each advisory committee. The schedule for review shall be in the form of a joint resolution. Each agency shall be abolished unless reauthorized by Congress.",
+    "x": "For each agency, the commission must schedule a date of abolishment to occur at least once every 12 years. The commission must (1) review and evaluate the efficiency and public need for each agency using specified criteria; (2) analyze the authority claimed by the executive branch but not specifically authorized by statute; (3) recommend whether each agency should be abolished, reorganized, or continued; and (4) report to Congress on introduced legislation that would establish a new agency or a new program. The Government Accountability Office and the Congressional Budget Office, in cooperation with the Congressional Research Service, shall prepare an inventory of federal programs to assist Congress and the commission in carrying out this bill. The bill provides for expedited congressional consideration of the schedule for review and abolishment.",
     "d": "Introduced in House",
     "a": "2025-01-16"
    }
@@ -41115,6 +41342,50 @@
     "a": "2025-02-11"
    }
   },
+  "119|H.R. 1188": {
+   "s": "119",
+   "n": "H.R. 1188",
+   "c": "house",
+   "t": "Police CAMERA Act of 2025",
+   "m": [
+    {
+     "i": "Back Law Enforcement",
+     "k": "back_police"
+    },
+    {
+     "i": "Tough on Crime",
+     "k": "tough_on_crime"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-11"
+   },
+   "sp": {
+    "s": [
+     "steve_cohen"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-11",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1188",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2025-02-11"
+   },
+   "crs": {
+    "b": "Police Creating Accountability by Making Effective Recording Available Act of 2025 or the Police CAMERA Act of 2025 This bill authorizes the Bureau of Justice Assistance within the Department of Justice to make grants for states, local governments, and Indian tribes to purchase or lease body-worn cameras for use by law enforcement officers and to implement body-worn camera programs.",
+    "d": "Introduced in House",
+    "a": "2025-02-11"
+   }
+  },
   "119|H.R. 1416": {
    "s": "119",
    "n": "H.R. 1416",
@@ -41161,8 +41432,8 @@
     "d": "2025-02-18"
    },
    "crs": {
-    "b": "<p><strong>Parental Oversight and Educational Transparency Act</strong></p><p>This bill requires local educational agencies (LEAs) to provide additional notification to, and receive written consent from, parents of students regarding certain school activities that relate to students' privacy.&nbsp;</p><p>Under current law, an LEA must annually notify parents of the specific or approximate dates during the school…",
-    "x": "year when specified activities involving information collection, surveys, and screenings are scheduled or expected to be scheduled.</p><p>In addition to this required notification, the bill requires an LEA to directly notify a student's parent 14 days before the scheduled activity and receive written consent from the parent in order for the student to participate in the activity.</p>",
+    "b": "This bill requires local educational agencies (LEAs) to provide additional notification to, and receive written consent from, parents of students regarding certain school activities that relate to students' privacy. Under current law, an LEA must annually notify parents of the specific or approximate dates during the school year when specified activities involving information collection, surveys, and screenings are…",
+    "x": "scheduled or expected to be scheduled. In addition to this required notification, the bill requires an LEA to directly notify a student's parent 14 days before the scheduled activity and receive written consent from the parent in order for the student to participate in the activity.",
     "d": "Introduced in House",
     "a": "2025-02-18"
    }
@@ -41212,6 +41483,266 @@
     "b": "This bill makes actions or decisions of the National Telecommunications and Information Administration concerning the Broadband Equity, Access, and Deployment Program subject to the Freedom of Information Act, which governs the release of federal documents.",
     "d": "Introduced in House",
     "a": "2025-02-25"
+   }
+  },
+  "119|H.R. 1589": {
+   "s": "119",
+   "n": "H.R. 1589",
+   "c": "house",
+   "t": "American Dream and Promise Act of 2025",
+   "m": [
+    {
+     "i": "Strong Border & Enforcement",
+     "k": "border_security"
+    },
+    {
+     "i": "Stronger Gun Safety Laws",
+     "k": "gun_safety"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-26"
+   },
+   "sp": {
+    "s": [
+     "sylvia_garcia"
+    ],
+    "c": [
+     "nydia_velazquez",
+     "yvette_clarke",
+     "maria_salazar",
+     "zoe_lofgren",
+     "jayapal",
+     "delia_ramirez",
+     "j_correa",
+     "judy_chu",
+     "jeffries",
+     "kclark",
+     "aguilar",
+     "ted_lieu",
+     "neguse",
+     "delbene",
+     "raskin",
+     "delauro",
+     "bennie_thompson",
+     "bobby_scott",
+     "maxine_waters",
+     "pallone",
+     "neal",
+     "adam_smith",
+     "angie_craig",
+     "meeks",
+     "takano",
+     "rick_larsen",
+     "jared_huffman",
+     "jim_himes",
+     "joseph_morelle",
+     "jim_mcgovern",
+     "adriano_espaillat",
+     "casar",
+     "grace_meng",
+     "teresa_leger_fernandez",
+     "shomari_figures",
+     "terri_sewell",
+     "yassamin_ansari",
+     "greg_stanton",
+     "mike_thompson",
+     "ami_bera",
+     "doris_matsui",
+     "john_garamendi",
+     "josh_harder",
+     "mark_desaulnier",
+     "nancy_pelosi",
+     "lateefah_simon",
+     "adam_gray",
+     "kevin_mullin",
+     "sam_liccardo",
+     "khanna",
+     "jimmy_panetta",
+     "jim_costa",
+     "salud_carbajal",
+     "julia_brownley",
+     "george_whitesides",
+     "luz_rivas",
+     "gilbert_cisneros",
+     "raul_ruiz",
+     "laura_friedman",
+     "brad_sherman",
+     "jimmy_gomez",
+     "norma_torres",
+     "linda_sanchez",
+     "robert_garcia",
+     "nanette_barragan",
+     "derek_tran",
+     "mike_levin",
+     "scott_peters",
+     "sara_jacobs",
+     "juan_vargas",
+     "diana_degette",
+     "jason_crow",
+     "brittany_pettersen",
+     "john_larson",
+     "joe_courtney",
+     "jahana_hayes",
+     "sarah_mcbride",
+     "darren_soto",
+     "maxwell_frost",
+     "kathy_castor",
+     "frederica_wilson",
+     "debbie_wasserman_schultz",
+     "sanford_bishop",
+     "hank_johnson",
+     "nikema_williams",
+     "lucy_mcbath",
+     "jill_tokuda",
+     "sharice_davids",
+     "jonathan_jackson",
+     "robin_kelly",
+     "chuy_garcia",
+     "mike_quigley",
+     "sean_casten",
+     "danny_davis",
+     "raja_krishnamoorthi",
+     "jan_schakowsky",
+     "brad_schneider",
+     "bill_foster",
+     "nicole_nikki_budzinski",
+     "lauren_underwood",
+     "eric_sorensen",
+     "frank_mrvan",
+     "andre_carson",
+     "morgan_mcgarvey",
+     "troy_carter",
+     "lori_trahan",
+     "seth_moulton",
+     "ayanna_pressley",
+     "william_keating",
+     "johnny_olszewski",
+     "sarah_elfreth",
+     "glenn_ivey",
+     "steny_hoyer",
+     "april_mcclain_delaney",
+     "kweisi_mfume",
+     "chellie_pingree",
+     "hillary_scholten",
+     "debbie_dingell",
+     "kristen_mcdonald_rivet",
+     "haley_stevens",
+     "tlaib",
+     "shri_thanedar",
+     "kelly_morrison",
+     "betty_mccollum",
+     "omar",
+     "wesley_bell",
+     "emanuel_cleaver",
+     "deborah_ross",
+     "valerie_foushee",
+     "alma_adams",
+     "herbert_conaway",
+     "josh_gottheimer",
+     "robert_menendez",
+     "nellie_pou",
+     "lamonica_mciver",
+     "bonnie_watson_coleman",
+     "melanie_stansbury",
+     "gabe_vasquez",
+     "dina_titus",
+     "steven_horsford",
+     "tom_suozzi",
+     "dan_goldman",
+     "nadler",
+     "aoc",
+     "torres",
+     "george_latimer",
+     "paul_tonko",
+     "joyce_beatty",
+     "shontel_brown",
+     "suzanne_bonamici",
+     "maxine_dexter",
+     "valerie_hoyle",
+     "janelle_bynum",
+     "andrea_salinas",
+     "brendan_boyle",
+     "dwight_evans",
+     "madeleine_dean",
+     "mary_scanlon",
+     "chrissy_houlahan",
+     "summer_lee",
+     "chris_deluzio",
+     "gabe_amo",
+     "seth_magaziner",
+     "clyburn",
+     "steve_cohen",
+     "lizzie_fletcher",
+     "al_green",
+     "veronica_escobar",
+     "joaquin_castro",
+     "henry_cuellar",
+     "crockett",
+     "julie_johnson",
+     "marc_veasey",
+     "lloyd_doggett",
+     "jennifer_mcclellan",
+     "eugene_vindman",
+     "donald_beyer",
+     "suhas_subramanyam",
+     "becca_balint",
+     "emily_randall",
+     "kim_schrier",
+     "marilyn_strickland",
+     "mark_pocan",
+     "gwen_moore",
+     "jake_auchincloss",
+     "dave_min",
+     "donald_norcross",
+     "lois_frankel",
+     "patrick_ryan",
+     "vicente_gonzalez",
+     "maggie_goodlander",
+     "sydney_kamlager_dove",
+     "greg_landsman",
+     "cleo_fields",
+     "stephen_lynch",
+     "john_mannion",
+     "ed_case",
+     "timothy_kennedy",
+     "susie_lee",
+     "emilia_sykes",
+     "james_walkinshaw",
+     "jared_moskowitz",
+     "adelita_grijalva",
+     "christian_menefee",
+     "analilia_mejia",
+     "chris_pappas",
+     "marcy_kaptur",
+     "josh_riley",
+     "fitzpatrick",
+     "laura_gillen"
+    ]
+   },
+   "su": {
+    "c": 11
+   },
+   "h": [
+    {
+     "d": "2025-02-26",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1589",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2025-02-26"
+   },
+   "crs": {
+    "b": "This bill provides certain non-U.S. nationals ( aliens under federal law) with a path to receive permanent resident status and contains other immigration-related provisions. The Department of Homeland Security (DHS) or the Department of Justice (DOJ) shall provide conditional permanent resident status for 10 years to a qualifying individual who entered the United States as a minor and (1) is deportable or…",
+    "x": "inadmissible, (2) has deferred enforced departure (DED) status or temporary protected status (TPS), or (3) is the child of certain classes of nonimmigrants. The bill imposes various qualifying requirements, such as the individual being continuously physically present in the United States since January 1, 2021, passing a background check, and being enrolled in or having completed certain educational programs. DHS shall remove the conditions placed on permanent resident status granted under this bill if the individual applies and meets certain requirements, such as completing certain programs at an educational institution, serving in the military, or being employed. Furthermore, DHS or DOJ shall provide lawful permanent resident status to certain individuals who had TPS, were eligible for TPS, or were eligible for DED status on certain dates. Such individuals must meet certain requirements and apply for such status within three years of this bill's enactment. This bill also repeals a restriction that bars a state from providing higher education benefits to undocumented individuals unless those benefits are available to all U.S. nationals without regard to residency in the state.",
+    "d": "Introduced in House",
+    "a": "2025-02-26"
    }
   },
   "119|H.R. 1908": {
@@ -41465,6 +41996,267 @@
     "d": "2025-03-26"
    }
   },
+  "119|H.R. 2743": {
+   "s": "119",
+   "n": "H.R. 2743",
+   "c": "house",
+   "t": "Raise the Wage Act of 2025",
+   "m": [
+    {
+     "i": "Raise the Minimum Wage",
+     "k": "minimum_wage"
+    },
+    {
+     "i": "Raise Wages & Protect Workers",
+     "k": "econ_workers"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-04-08"
+   },
+   "sp": {
+    "s": [
+     "bobby_scott"
+    ],
+    "c": [
+     "casar",
+     "jahana_hayes",
+     "lucy_mcbath",
+     "gwen_moore",
+     "donald_beyer",
+     "frank_mrvan",
+     "deborah_ross",
+     "takano",
+     "jill_tokuda",
+     "betty_mccollum",
+     "jimmy_panetta",
+     "brendan_boyle",
+     "emanuel_cleaver",
+     "brad_schneider",
+     "lauren_underwood",
+     "chellie_pingree",
+     "robin_kelly",
+     "william_keating",
+     "paul_tonko",
+     "lori_trahan",
+     "bill_foster",
+     "tlaib",
+     "hank_johnson",
+     "stephen_lynch",
+     "joaquin_castro",
+     "glenn_ivey",
+     "diana_degette",
+     "jan_schakowsky",
+     "seth_moulton",
+     "donald_norcross",
+     "salud_carbajal",
+     "khanna",
+     "nikema_williams",
+     "john_garamendi",
+     "cleo_fields",
+     "aoc",
+     "nicole_nikki_budzinski",
+     "mike_quigley",
+     "delia_ramirez",
+     "mike_thompson",
+     "sean_casten",
+     "robert_menendez",
+     "steven_horsford",
+     "morgan_mcgarvey",
+     "suzanne_bonamici",
+     "omar",
+     "dina_titus",
+     "juan_vargas",
+     "tom_suozzi",
+     "madeleine_dean",
+     "lateefah_simon",
+     "mark_pocan",
+     "grace_meng",
+     "bennie_thompson",
+     "julie_johnson",
+     "chris_deluzio",
+     "sara_jacobs",
+     "julia_brownley",
+     "summer_lee",
+     "ted_lieu",
+     "delauro",
+     "veronica_escobar",
+     "joyce_beatty",
+     "maxine_waters",
+     "jimmy_gomez",
+     "judy_chu",
+     "sarah_mcbride",
+     "timothy_kennedy",
+     "kathy_castor",
+     "seth_magaziner",
+     "kevin_mullin",
+     "brad_sherman",
+     "frederica_wilson",
+     "gabe_amo",
+     "dan_goldman",
+     "teresa_leger_fernandez",
+     "yassamin_ansari",
+     "jennifer_mcclellan",
+     "neguse",
+     "melanie_stansbury",
+     "nanette_barragan",
+     "patrick_ryan",
+     "mary_scanlon",
+     "terri_sewell",
+     "delbene",
+     "valerie_foushee",
+     "linda_sanchez",
+     "debbie_wasserman_schultz",
+     "steny_hoyer",
+     "kweisi_mfume",
+     "chuy_garcia",
+     "robert_garcia",
+     "haley_stevens",
+     "raskin",
+     "brittany_pettersen",
+     "joseph_morelle",
+     "john_mannion",
+     "debbie_dingell",
+     "jason_crow",
+     "mark_desaulnier",
+     "darren_soto",
+     "raja_krishnamoorthi",
+     "shontel_brown",
+     "danny_davis",
+     "jayapal",
+     "becca_balint",
+     "yvette_clarke",
+     "ayanna_pressley",
+     "shri_thanedar",
+     "sarah_elfreth",
+     "torres",
+     "pallone",
+     "lloyd_doggett",
+     "angie_craig",
+     "maxwell_frost",
+     "marilyn_strickland",
+     "alma_adams",
+     "clyburn",
+     "suhas_subramanyam",
+     "valerie_hoyle",
+     "marcy_kaptur",
+     "maxine_dexter",
+     "jared_huffman",
+     "josh_gottheimer",
+     "rick_larsen",
+     "laura_friedman",
+     "jim_mcgovern",
+     "sydney_kamlager_dove",
+     "al_green",
+     "jonathan_jackson",
+     "joe_courtney",
+     "herbert_conaway",
+     "doris_matsui",
+     "lamonica_mciver",
+     "andrea_salinas",
+     "andre_carson",
+     "wesley_bell",
+     "johnny_olszewski",
+     "shomari_figures",
+     "nancy_pelosi",
+     "zoe_lofgren",
+     "steve_cohen",
+     "april_mcclain_delaney",
+     "bonnie_watson_coleman",
+     "dwight_evans",
+     "norma_torres",
+     "emily_randall",
+     "kelly_morrison",
+     "george_latimer",
+     "gilbert_cisneros",
+     "janelle_bynum",
+     "mike_levin",
+     "john_larson",
+     "jim_himes",
+     "adriano_espaillat",
+     "sylvia_garcia",
+     "james_walkinshaw",
+     "adelita_grijalva",
+     "ami_bera",
+     "raul_ruiz",
+     "crockett",
+     "eugene_vindman",
+     "chrissy_houlahan",
+     "luz_rivas",
+     "emilia_sykes",
+     "nellie_pou",
+     "christian_menefee",
+     "lizzie_fletcher",
+     "dave_min",
+     "greg_stanton",
+     "lois_frankel"
+    ]
+   },
+   "su": {
+    "c": 7
+   },
+   "h": [
+    {
+     "d": "2025-04-08",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2743",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2025-04-08"
+   }
+  },
+  "119|H.R. 3089": {
+   "s": "119",
+   "n": "H.R. 3089",
+   "c": "house",
+   "t": "More Paid Leave for More Americans Act",
+   "m": [
+    {
+     "i": "Paid Family & Medical Leave",
+     "k": "paid_leave"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-04-30"
+   },
+   "sp": {
+    "s": [
+     "stephanie_bice"
+    ],
+    "c": [
+     "chrissy_houlahan",
+     "mariannette_miller_meeks",
+     "haley_stevens",
+     "julia_letlow",
+     "donald_beyer",
+     "randy_feenstra",
+     "jimmy_gomez",
+     "ryan_mackenzie",
+     "gilbert_cisneros"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-30",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3089",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2025-04-30"
+   }
+  },
   "119|H.R. 3125": {
    "s": "119",
    "n": "H.R. 3125",
@@ -41516,6 +42308,228 @@
     "a": "2025-04-30"
    }
   },
+  "119|H.R. 3375": {
+   "s": "119",
+   "n": "H.R. 3375",
+   "c": "house",
+   "t": "Fair Prescription Drug Prices for Americans Act",
+   "m": [
+    {
+     "i": "Lower Prescription Drug Prices",
+     "k": "health_drug_prices"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-05-13"
+   },
+   "sp": {
+    "s": [
+     "jefferson_van_drew"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-13",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3375",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2025-05-13"
+   }
+  },
+  "119|H.R. 3493": {
+   "s": "119",
+   "n": "H.R. 3493",
+   "c": "house",
+   "t": "Global Fairness in Drug Pricing Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-05-19"
+   },
+   "sp": {
+    "s": [
+     "khanna"
+    ],
+    "c": [
+     "luna",
+     "marcy_kaptur",
+     "andy_biggs",
+     "eli_crane",
+     "mtg",
+     "suhas_subramanyam",
+     "tom_barrett"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-19",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3493",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2025-05-19"
+   }
+  },
+  "119|H.R. 3513": {
+   "s": "119",
+   "n": "H.R. 3513",
+   "c": "house",
+   "t": "Supreme Court Ethics, Recusal, and Transparency Act of 2025",
+   "m": [
+    {
+     "i": "Supreme Court Ethics Code",
+     "k": "scotus_ethics"
+    },
+    {
+     "i": "Supreme Court Reform",
+     "k": "scotus_reform"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-05-20"
+   },
+   "sp": {
+    "s": [
+     "hank_johnson"
+    ],
+    "c": [
+     "julia_brownley",
+     "andre_carson",
+     "madeleine_dean",
+     "lloyd_doggett",
+     "cleo_fields",
+     "bill_foster",
+     "maxwell_frost",
+     "dan_goldman",
+     "summer_lee",
+     "ted_lieu",
+     "jennifer_mcclellan",
+     "dave_min",
+     "nadler",
+     "chellie_pingree",
+     "delia_ramirez",
+     "raskin",
+     "deborah_ross",
+     "mary_scanlon",
+     "greg_stanton",
+     "bennie_thompson",
+     "jill_tokuda",
+     "juan_vargas",
+     "angie_craig",
+     "ayanna_pressley",
+     "neguse",
+     "shri_thanedar",
+     "lamonica_mciver",
+     "teresa_leger_fernandez",
+     "nikema_williams",
+     "chuy_garcia",
+     "aoc",
+     "becca_balint",
+     "kevin_mullin",
+     "eric_sorensen",
+     "tlaib",
+     "raja_krishnamoorthi",
+     "yassamin_ansari",
+     "adam_smith",
+     "marilyn_strickland",
+     "brad_sherman",
+     "dwight_evans",
+     "maxine_dexter",
+     "johnny_olszewski",
+     "mark_desaulnier",
+     "nicole_nikki_budzinski",
+     "seth_magaziner",
+     "joyce_beatty",
+     "sean_casten",
+     "hillary_scholten",
+     "john_larson",
+     "mike_levin",
+     "mike_quigley",
+     "susie_lee",
+     "valerie_hoyle",
+     "donald_norcross",
+     "haley_stevens",
+     "jason_crow",
+     "greg_landsman",
+     "lateefah_simon",
+     "chris_deluzio",
+     "analilia_mejia",
+     "paul_tonko",
+     "frank_mrvan",
+     "jonathan_jackson",
+     "maxine_waters",
+     "lauren_underwood",
+     "al_green",
+     "robert_menendez",
+     "rick_larsen",
+     "christian_menefee",
+     "morgan_mcgarvey",
+     "chris_pappas",
+     "shontel_brown",
+     "veronica_escobar",
+     "lizzie_fletcher",
+     "gabe_vasquez",
+     "eugene_vindman",
+     "jahana_hayes",
+     "robert_garcia",
+     "casar",
+     "lucy_mcbath",
+     "kim_schrier",
+     "frederica_wilson",
+     "linda_sanchez",
+     "stephen_lynch",
+     "troy_carter",
+     "mark_pocan",
+     "nanette_barragan",
+     "judy_chu",
+     "nellie_pou",
+     "emily_randall",
+     "james_walkinshaw",
+     "lois_frankel",
+     "gabe_amo",
+     "suhas_subramanyam"
+    ]
+   },
+   "su": {
+    "c": 3
+   },
+   "h": [
+    {
+     "d": "2025-05-20",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3513",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2025-05-20"
+   },
+   "crs": {
+    "b": "This bill makes various changes related to the ethical standards, financial disclosure requirements, and recusal requirements that apply to Supreme Court Justices. Among the changes, the bill requires the Supreme Court to",
+    "x": "• adopt a code of conduct for Justices and establish procedures to receive and investigate complaints of judicial misconduct; • adopt rules governing the disclosure of gifts, income, or reimbursements received by the Justices and law clerks that are at least as rigorous as the House and Senate disclosure rules; and • establish procedural rules requiring each party or amicus to disclose any gift, income, or reimbursement provided to Justices. Additionally, the bill • expands the circumstances under which a Justice or judge must be disqualified; and • requires the Supreme Court and the Judicial Conference to establish procedural rules for prohibiting the filing of or striking an amicus brief that would result in the disqualification of a Justice, judge, or magistrate judge.",
+    "d": "Introduced in House",
+    "a": "2025-05-20"
+   }
+  },
   "119|H.R. 3519": {
    "s": "119",
    "n": "H.R. 3519",
@@ -41555,11 +42569,65 @@
     "d": "2025-05-20"
    }
   },
+  "119|H.R. 3546": {
+   "s": "119",
+   "n": "H.R. 3546",
+   "c": "house",
+   "t": "Prescription Drug Price Relief Act of 2025",
+   "m": [
+    {
+     "i": "Lower Prescription Drug Prices",
+     "k": "health_drug_prices",
+     "l": "Specifically, HHS must review all brand-name drug prices at least annually and upon petition."
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-05-21"
+   },
+   "sp": {
+    "s": [
+     "khanna"
+    ],
+    "c": [
+     "jan_schakowsky",
+     "jayapal",
+     "omar",
+     "yassamin_ansari"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-21",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3546",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2025-05-21"
+   },
+   "crs": {
+    "b": "This bill requires the Department of Health and Human Services (HHS) to review brand-name drugs annually for excessive pricing and, if a drug is found to be priced excessively, to void any exclusivity granted to its sponsor. Specifically, HHS must review all brand-name drug prices at least annually and upon petition.",
+    "x": "If any such drugs are found to be excessively priced, HHS must (1) void any government-granted exclusivity; (2) issue open, nonexclusive licenses for the drugs; and (3) expedite the review of corresponding applications for generic drugs and biosimilar biological products. HHS must also create a public database with its determinations for each drug. An entity accepting an open, nonexclusive license under these provisions must pay a reasonable royalty to the holder of the relevant patent or approved new drug application, and must price the generic drug or biosimilar below the excessive rate. Under the bill, a price is considered excessive if the domestic average manufacturing price exceeds the median price for the drug in Canada, the United Kingdom, Germany, France, and Japan. If a price does not meet this criteria, or if pricing information is unavailable in at least three of these countries, the price is still considered excessive if it is higher than reasonable in light of specified factors, including development cost, revenue, and the size of the affected patient population. The bill also requires drug manufacturers to report specified financial information for brand-name drugs, including research and advertising expenditures.",
+    "d": "Introduced in House",
+    "a": "2025-05-21"
+   }
+  },
   "119|H.R. 3554": {
    "s": "119",
    "n": "H.R. 3554",
    "c": "house",
    "t": "Close the Revolving Door Act of 2025",
+   "m": [
+    {
+     "i": "Lobbying Revolving Door",
+     "k": "lobbying_revolving_door"
+    }
+   ],
    "st": "pending",
    "sl": "Pending — no final action yet",
    "o": {
@@ -41632,6 +42700,156 @@
     "x": "The bill voids an entire law or joint resolution that has a title which addresses two or more unrelated subjects. For noncompliant provisions of a law or joint resolution, the bill voids the specific noncompliant provisions. For example, this includes appropriation provisions that are outside of the relevant subcommittee's jurisdiction. Additionally, a person (individual or entity) who is aggrieved by the enforcement, or the attempted enforcement, of a law that passed without complying with this bill's requirements may sue the United States for appropriate relief.",
     "d": "Introduced in House",
     "a": "2025-07-10"
+   }
+  },
+  "119|H.R. 4418": {
+   "s": "119",
+   "n": "H.R. 4418",
+   "c": "house",
+   "t": "Child Care for Working Families Act",
+   "m": [
+    {
+     "i": "Affordable Child Care",
+     "k": "child_care"
+    },
+    {
+     "i": "Middle-Class Tax Relief",
+     "k": "tax_middle_class"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-07-15"
+   },
+   "sp": {
+    "s": [
+     "bobby_scott"
+    ],
+    "c": [
+     "summer_lee",
+     "danny_davis",
+     "julia_brownley",
+     "paul_tonko",
+     "cleo_fields",
+     "tlaib",
+     "delia_ramirez",
+     "nancy_pelosi",
+     "bennie_thompson",
+     "jonathan_jackson",
+     "melanie_stansbury",
+     "andrea_salinas",
+     "lamonica_mciver",
+     "nikema_williams",
+     "lucy_mcbath",
+     "yassamin_ansari",
+     "gwen_moore",
+     "joaquin_castro",
+     "maxwell_frost",
+     "andre_carson",
+     "kathy_castor",
+     "george_latimer",
+     "kclark",
+     "chellie_pingree",
+     "robert_garcia",
+     "maggie_goodlander",
+     "hillary_scholten",
+     "shri_thanedar",
+     "crockett",
+     "suzanne_bonamici",
+     "robin_kelly",
+     "lauren_underwood",
+     "troy_carter",
+     "mark_pocan",
+     "april_mcclain_delaney",
+     "ted_lieu",
+     "sarah_mcbride",
+     "juan_vargas",
+     "teresa_leger_fernandez",
+     "betty_mccollum",
+     "debbie_dingell",
+     "lois_frankel",
+     "donald_norcross",
+     "jennifer_mcclellan",
+     "kristen_mcdonald_rivet",
+     "sarah_elfreth",
+     "delbene",
+     "madeleine_dean",
+     "morgan_mcgarvey",
+     "jill_tokuda",
+     "yvette_clarke",
+     "seth_moulton",
+     "william_keating",
+     "linda_sanchez",
+     "judy_chu",
+     "robert_menendez",
+     "jan_schakowsky",
+     "lateefah_simon",
+     "frederica_wilson",
+     "adam_smith",
+     "haley_stevens",
+     "greg_landsman",
+     "deborah_ross",
+     "delauro",
+     "nadler",
+     "dwight_evans",
+     "suhas_subramanyam",
+     "joyce_beatty",
+     "josh_gottheimer",
+     "dina_titus",
+     "brittany_pettersen",
+     "nicole_nikki_budzinski",
+     "seth_magaziner",
+     "terri_sewell",
+     "shontel_brown",
+     "sean_casten",
+     "john_garamendi",
+     "raskin",
+     "donald_beyer",
+     "sharice_davids",
+     "gabe_amo",
+     "mark_desaulnier",
+     "maxine_waters",
+     "joe_courtney",
+     "debbie_wasserman_schultz",
+     "josh_riley",
+     "stephen_lynch",
+     "angie_craig",
+     "rick_larsen",
+     "dan_goldman",
+     "valerie_foushee",
+     "salud_carbajal",
+     "alma_adams",
+     "james_walkinshaw",
+     "eugene_vindman",
+     "doris_matsui",
+     "luz_rivas",
+     "aguilar",
+     "chris_pappas",
+     "greg_stanton",
+     "bill_foster",
+     "jared_huffman",
+     "steven_horsford",
+     "janelle_bynum",
+     "jahana_hayes",
+     "veronica_escobar"
+    ]
+   },
+   "su": {
+    "c": 2
+   },
+   "h": [
+    {
+     "d": "2025-07-15",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4418",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2025-07-15"
    }
   },
   "119|H.R. 4890": {
@@ -41858,6 +43076,50 @@
     "a": "2025-08-29"
    }
   },
+  "119|H.R. 5070": {
+   "s": "119",
+   "n": "H.R. 5070",
+   "c": "house",
+   "t": "Federal Police Camera and Accountability Act",
+   "m": [
+    {
+     "i": "Back Law Enforcement",
+     "k": "back_police"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-08-29"
+   },
+   "sp": {
+    "c": [
+     "donald_beyer",
+     "al_green"
+    ]
+   },
+   "su": {
+    "s": 1
+   },
+   "h": [
+    {
+     "d": "2025-08-29",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5070",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2025-08-29"
+   },
+   "crs": {
+    "b": "This bill establishes requirements for federal law enforcement officers to wear body cameras and for federal law enforcement agencies to install video cameras in patrol cars.",
+    "d": "Introduced in House",
+    "a": "2025-08-29"
+   }
+  },
   "119|H.R. 5238": {
    "s": "119",
    "n": "H.R. 5238",
@@ -41909,6 +43171,193 @@
     "a": "2025-09-09"
    }
   },
+  "119|H.R. 5361": {
+   "s": "119",
+   "n": "H.R. 5361",
+   "c": "house",
+   "t": "George Floyd Justice in Policing Act of 2025",
+   "m": [
+    {
+     "i": "Back Law Enforcement",
+     "k": "back_police",
+     "l": "This bill addresses a wide range of policies and issues regarding policing practices and law enforcement accountability."
+    },
+    {
+     "i": "Criminal Justice Reform",
+     "k": "justice_reform",
+     "l": "This bill addresses a wide range of policies and issues regarding policing practices and law enforcement accountability."
+    },
+    {
+     "i": "Police Accountability Rules",
+     "k": "police_reform",
+     "l": "It also limits the unnecessary use of force and restricts the use of no-knock warrants, chokeholds, and carotid holds."
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-15"
+   },
+   "sp": {
+    "s": [
+     "glenn_ivey"
+    ],
+    "c": [
+     "alma_adams",
+     "yassamin_ansari",
+     "becca_balint",
+     "joyce_beatty",
+     "wesley_bell",
+     "ami_bera",
+     "donald_beyer",
+     "shontel_brown",
+     "julia_brownley",
+     "andre_carson",
+     "troy_carter",
+     "sean_casten",
+     "kathy_castor",
+     "judy_chu",
+     "yvette_clarke",
+     "emanuel_cleaver",
+     "clyburn",
+     "steve_cohen",
+     "j_correa",
+     "jim_costa",
+     "crockett",
+     "jason_crow",
+     "danny_davis",
+     "madeleine_dean",
+     "delbene",
+     "diana_degette",
+     "chris_deluzio",
+     "mark_desaulnier",
+     "lloyd_doggett",
+     "veronica_escobar",
+     "adriano_espaillat",
+     "dwight_evans",
+     "shomari_figures",
+     "lizzie_fletcher",
+     "bill_foster",
+     "valerie_foushee",
+     "laura_friedman",
+     "maxwell_frost",
+     "john_garamendi",
+     "robert_garcia",
+     "chuy_garcia",
+     "sylvia_garcia",
+     "al_green",
+     "jahana_hayes",
+     "chrissy_houlahan",
+     "steny_hoyer",
+     "jared_huffman",
+     "jonathan_jackson",
+     "sara_jacobs",
+     "jayapal",
+     "hank_johnson",
+     "sydney_kamlager_dove",
+     "robin_kelly",
+     "khanna",
+     "raja_krishnamoorthi",
+     "rick_larsen",
+     "teresa_leger_fernandez",
+     "ted_lieu",
+     "stephen_lynch",
+     "doris_matsui",
+     "lucy_mcbath",
+     "sarah_mcbride",
+     "jennifer_mcclellan",
+     "betty_mccollum",
+     "morgan_mcgarvey",
+     "jim_mcgovern",
+     "lamonica_mciver",
+     "meeks",
+     "grace_meng",
+     "kweisi_mfume",
+     "gwen_moore",
+     "joseph_morelle",
+     "seth_moulton",
+     "frank_mrvan",
+     "nadler",
+     "neguse",
+     "aoc",
+     "johnny_olszewski",
+     "omar",
+     "jimmy_panetta",
+     "nancy_pelosi",
+     "scott_peters",
+     "chellie_pingree",
+     "mark_pocan",
+     "ayanna_pressley",
+     "delia_ramirez",
+     "deborah_ross",
+     "mary_scanlon",
+     "jan_schakowsky",
+     "brad_schneider",
+     "terri_sewell",
+     "lateefah_simon",
+     "brad_sherman",
+     "adam_smith",
+     "darren_soto",
+     "melanie_stansbury",
+     "haley_stevens",
+     "marilyn_strickland",
+     "shri_thanedar",
+     "bennie_thompson",
+     "tlaib",
+     "jill_tokuda",
+     "torres",
+     "lori_trahan",
+     "lauren_underwood",
+     "juan_vargas",
+     "marc_veasey",
+     "nydia_velazquez",
+     "debbie_wasserman_schultz",
+     "maxine_waters",
+     "bonnie_watson_coleman",
+     "nikema_williams",
+     "frederica_wilson",
+     "paul_tonko",
+     "julie_johnson",
+     "raskin",
+     "emily_randall",
+     "casar",
+     "sanford_bishop",
+     "john_larson",
+     "jimmy_gomez",
+     "donald_norcross",
+     "james_walkinshaw",
+     "sarah_elfreth",
+     "christian_menefee",
+     "debbie_dingell",
+     "nanette_barragan",
+     "suzanne_bonamici",
+     "luz_rivas",
+     "kevin_mullin"
+    ]
+   },
+   "su": {
+    "c": 6
+   },
+   "h": [
+    {
+     "d": "2025-09-15",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5361",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2025-09-15"
+   },
+   "crs": {
+    "b": "This bill addresses a wide range of policies and issues regarding policing practices and law enforcement accountability. It increases accountability for law enforcement misconduct, restricts the use of certain policing practices, enhances transparency and data collection, and establishes best practices and training requirements.",
+    "x": "The bill enhances existing enforcement mechanisms to remedy violations by law enforcement. Among other things, it does the following: • lowers the criminal intent standard—from willful to knowing or reckless—to convict a law enforcement officer for misconduct in a federal prosecution, • limits qualified immunity as a defense to liability in a private civil action against a law enforcement officer, and • grants administrative subpoena power to the Department of Justice (DOJ) in pattern-or-practice investigations. It establishes a framework to prevent and remedy racial profiling by law enforcement at the federal, state, and local levels. It also limits the unnecessary use of force and restricts the use of no-knock warrants, chokeholds, and carotid holds. The bill creates a national registry—the National Police Misconduct Registry—to compile data on complaints and records of police misconduct. It also establishes new reporting requirements, including on the use of force, officer misconduct, and routine policing practices (e.g., stops and searches). Finally, it directs DOJ to create uniform accreditation standards for law enforcement agencies and requires law enforcement officers to complete training on racial profiling, implicit bias, and the duty to intervene when another officer uses excessive force.",
+    "d": "Introduced in House",
+    "a": "2025-09-15"
+   }
+  },
   "119|H.R. 5371": {
    "s": "119",
    "n": "H.R. 5371",
@@ -41924,10 +43373,6 @@
      "k": "housing_support"
     },
     {
-     "i": "America First Foreign Aid & Commitments",
-     "k": "america_first_fp"
-    },
-    {
      "i": "Audit Spending & the Fed",
      "k": "audit_spending"
     },
@@ -41940,12 +43385,20 @@
      "k": "cut_spending"
     },
     {
+     "i": "Cybersecurity",
+     "k": "cybersecurity"
+    },
+    {
      "i": "Expand Healthcare Access",
      "k": "healthcare"
     },
     {
      "i": "Farmers & Rural Communities",
      "k": "rural_ag"
+    },
+    {
+     "i": "Food Dyes & Additives",
+     "k": "food_safety"
     },
     {
      "i": "Homelessness Policy",
@@ -41956,8 +43409,16 @@
      "k": "housing"
     },
     {
+     "i": "Long-Term Care",
+     "k": "long_term_care"
+    },
+    {
      "i": "Mental Health & Addiction",
      "k": "health_mental"
+    },
+    {
+     "i": "NATO Commitment",
+     "k": "nato_commitment"
     },
     {
      "i": "Peace Through Strength",
@@ -41972,6 +43433,14 @@
      "k": "econ_trade"
     },
     {
+     "i": "Protect Medicaid",
+     "k": "medicaid"
+    },
+    {
+     "i": "Protect Medicare",
+     "k": "medicare"
+    },
+    {
      "i": "Protect Public Lands",
      "k": "lands_preserve"
     },
@@ -41982,6 +43451,10 @@
     {
      "i": "Protect Social Security & Medicare",
      "k": "social_security"
+    },
+    {
+     "i": "SNAP Food Assistance",
+     "k": "snap_benefits"
     },
     {
      "i": "Tackle the National Debt",
@@ -41998,6 +43471,10 @@
     {
      "i": "Universal Broadband",
      "k": "broadband"
+    },
+    {
+     "i": "USAID & Foreign Aid Cuts",
+     "k": "usaid_foreign_aid"
     },
     {
      "i": "Who Commands the National Guard",
@@ -42028,16 +43505,16 @@
        "k": "housing_support"
       },
       {
-       "i": "America First Foreign Aid & Commitments",
-       "k": "america_first_fp"
-      },
-      {
        "i": "Audit Spending & the Fed",
        "k": "audit_spending"
       },
       {
        "i": "Farmers & Rural Communities",
        "k": "rural_ag"
+      },
+      {
+       "i": "Food Dyes & Additives",
+       "k": "food_safety"
       },
       {
        "i": "Housing Affordability",
@@ -42056,12 +43533,20 @@
        "k": "lands_preserve"
       },
       {
+       "i": "SNAP Food Assistance",
+       "k": "snap_benefits"
+      },
+      {
        "i": "Transparency & Anti-Corruption",
        "k": "gov_transparency"
       },
       {
        "i": "Universal Broadband",
        "k": "broadband"
+      },
+      {
+       "i": "USAID & Foreign Aid Cuts",
+       "k": "usaid_foreign_aid"
       },
       {
        "i": "Wildfire & Disaster Resilience",
@@ -42080,6 +43565,10 @@
       {
        "i": "Cut Federal Spending & Reduce Debt",
        "k": "cut_spending"
+      },
+      {
+       "i": "Cybersecurity",
+       "k": "cybersecurity"
       },
       {
        "i": "Power of the Purse",
@@ -42106,6 +43595,10 @@
       {
        "i": "Housing Affordability",
        "k": "housing"
+      },
+      {
+       "i": "NATO Commitment",
+       "k": "nato_commitment"
       },
       {
        "i": "Peace Through Strength",
@@ -42144,6 +43637,14 @@
        "k": "healthcare"
       },
       {
+       "i": "Protect Medicaid",
+       "k": "medicaid"
+      },
+      {
+       "i": "Protect Medicare",
+       "k": "medicare"
+      },
+      {
        "i": "Protect Rural Hospitals",
        "k": "health_rural"
       },
@@ -42166,16 +43667,16 @@
        "k": "congress_oversight"
       },
       {
-       "i": "Expand Healthcare Access",
-       "k": "healthcare"
-      },
-      {
        "i": "Homelessness Policy",
        "k": "homeless"
       },
       {
        "i": "Housing Affordability",
        "k": "housing"
+      },
+      {
+       "i": "Long-Term Care",
+       "k": "long_term_care"
       },
       {
        "i": "Mental Health & Addiction",
@@ -42268,6 +43769,346 @@
     "a": "2025-11-12"
    }
   },
+  "119|H.R. 5390": {
+   "s": "119",
+   "n": "H.R. 5390",
+   "c": "house",
+   "t": "FAMILY Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-16"
+   },
+   "sp": {
+    "s": [
+     "delauro"
+    ],
+    "c": [
+     "shomari_figures",
+     "terri_sewell",
+     "yassamin_ansari",
+     "jared_huffman",
+     "mike_thompson",
+     "ami_bera",
+     "doris_matsui",
+     "john_garamendi",
+     "mark_desaulnier",
+     "nancy_pelosi",
+     "lateefah_simon",
+     "kevin_mullin",
+     "khanna",
+     "zoe_lofgren",
+     "jimmy_panetta",
+     "jim_costa",
+     "salud_carbajal",
+     "raul_ruiz",
+     "julia_brownley",
+     "george_whitesides",
+     "judy_chu",
+     "luz_rivas",
+     "laura_friedman",
+     "gilbert_cisneros",
+     "brad_sherman",
+     "aguilar",
+     "jimmy_gomez",
+     "norma_torres",
+     "ted_lieu",
+     "sydney_kamlager_dove",
+     "linda_sanchez",
+     "takano",
+     "robert_garcia",
+     "maxine_waters",
+     "nanette_barragan",
+     "derek_tran",
+     "dave_min",
+     "mike_levin",
+     "sara_jacobs",
+     "juan_vargas",
+     "diana_degette",
+     "neguse",
+     "jason_crow",
+     "brittany_pettersen",
+     "john_larson",
+     "joe_courtney",
+     "jim_himes",
+     "jahana_hayes",
+     "sarah_mcbride",
+     "darren_soto",
+     "maxwell_frost",
+     "kathy_castor",
+     "lois_frankel",
+     "jared_moskowitz",
+     "frederica_wilson",
+     "debbie_wasserman_schultz",
+     "sanford_bishop",
+     "hank_johnson",
+     "nikema_williams",
+     "lucy_mcbath",
+     "ed_case",
+     "jill_tokuda",
+     "jonathan_jackson",
+     "robin_kelly",
+     "delia_ramirez",
+     "chuy_garcia",
+     "mike_quigley",
+     "sean_casten",
+     "danny_davis",
+     "raja_krishnamoorthi",
+     "jan_schakowsky",
+     "brad_schneider",
+     "bill_foster",
+     "nicole_nikki_budzinski",
+     "lauren_underwood",
+     "eric_sorensen",
+     "frank_mrvan",
+     "andre_carson",
+     "morgan_mcgarvey",
+     "troy_carter",
+     "cleo_fields",
+     "jim_mcgovern",
+     "lori_trahan",
+     "seth_moulton",
+     "ayanna_pressley",
+     "stephen_lynch",
+     "william_keating",
+     "johnny_olszewski",
+     "sarah_elfreth",
+     "glenn_ivey",
+     "steny_hoyer",
+     "april_mcclain_delaney",
+     "kweisi_mfume",
+     "raskin",
+     "chellie_pingree",
+     "hillary_scholten",
+     "debbie_dingell",
+     "kristen_mcdonald_rivet",
+     "haley_stevens",
+     "tlaib",
+     "shri_thanedar",
+     "angie_craig",
+     "kelly_morrison",
+     "betty_mccollum",
+     "omar",
+     "wesley_bell",
+     "emanuel_cleaver",
+     "bennie_thompson",
+     "deborah_ross",
+     "valerie_foushee",
+     "alma_adams",
+     "maggie_goodlander",
+     "donald_norcross",
+     "herbert_conaway",
+     "josh_gottheimer",
+     "pallone",
+     "robert_menendez",
+     "lamonica_mciver",
+     "bonnie_watson_coleman",
+     "melanie_stansbury",
+     "teresa_leger_fernandez",
+     "dina_titus",
+     "steven_horsford",
+     "grace_meng",
+     "nydia_velazquez",
+     "yvette_clarke",
+     "dan_goldman",
+     "nadler",
+     "adriano_espaillat",
+     "aoc",
+     "torres",
+     "george_latimer",
+     "josh_riley",
+     "paul_tonko",
+     "john_mannion",
+     "joseph_morelle",
+     "timothy_kennedy",
+     "greg_landsman",
+     "joyce_beatty",
+     "marcy_kaptur",
+     "shontel_brown",
+     "emilia_sykes",
+     "suzanne_bonamici",
+     "maxine_dexter",
+     "valerie_hoyle",
+     "janelle_bynum",
+     "andrea_salinas",
+     "brendan_boyle",
+     "dwight_evans",
+     "madeleine_dean",
+     "mary_scanlon",
+     "chrissy_houlahan",
+     "summer_lee",
+     "chris_deluzio",
+     "gabe_amo",
+     "seth_magaziner",
+     "clyburn",
+     "steve_cohen",
+     "lizzie_fletcher",
+     "al_green",
+     "veronica_escobar",
+     "joaquin_castro",
+     "sylvia_garcia",
+     "crockett",
+     "julie_johnson",
+     "marc_veasey",
+     "vicente_gonzalez",
+     "casar",
+     "lloyd_doggett",
+     "jennifer_mcclellan",
+     "donald_beyer",
+     "suhas_subramanyam",
+     "james_walkinshaw",
+     "becca_balint",
+     "delbene",
+     "rick_larsen",
+     "emily_randall",
+     "jayapal",
+     "adam_smith",
+     "marilyn_strickland",
+     "mark_pocan",
+     "gwen_moore",
+     "sam_liccardo",
+     "eugene_vindman",
+     "tom_suozzi",
+     "gabe_vasquez",
+     "adelita_grijalva",
+     "henry_cuellar",
+     "josh_harder",
+     "nellie_pou",
+     "meeks",
+     "kim_schrier",
+     "greg_stanton",
+     "susie_lee",
+     "patrick_ryan",
+     "chris_pappas",
+     "bobby_scott",
+     "christian_menefee",
+     "analilia_mejia",
+     "adam_gray"
+    ]
+   },
+   "su": {
+    "c": 8
+   },
+   "h": [
+    {
+     "d": "2025-09-16",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5390",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2025-09-16"
+   }
+  },
+  "119|H.R. 5449": {
+   "s": "119",
+   "n": "H.R. 5449",
+   "c": "house",
+   "t": "Redistricting Reform Act of 2025",
+   "m": [
+    {
+     "i": "Expand Voting Access",
+     "k": "voting_access",
+     "l": "This bill sets forth requirements for congressional redistricting and generally prohibits mid-decade redistricting."
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-18"
+   },
+   "sp": {
+    "s": [
+     "zoe_lofgren"
+    ],
+    "c": [
+     "julia_brownley",
+     "john_larson",
+     "deborah_ross",
+     "marc_veasey",
+     "aguilar",
+     "nanette_barragan",
+     "wesley_bell",
+     "ami_bera",
+     "salud_carbajal",
+     "judy_chu",
+     "gilbert_cisneros",
+     "emanuel_cleaver",
+     "j_correa",
+     "jim_costa",
+     "mark_desaulnier",
+     "lloyd_doggett",
+     "laura_friedman",
+     "john_garamendi",
+     "robert_garcia",
+     "jimmy_gomez",
+     "josh_harder",
+     "jared_huffman",
+     "hank_johnson",
+     "sydney_kamlager_dove",
+     "khanna",
+     "mike_levin",
+     "sam_liccardo",
+     "ted_lieu",
+     "doris_matsui",
+     "dave_min",
+     "kevin_mullin",
+     "jimmy_panetta",
+     "nancy_pelosi",
+     "scott_peters",
+     "luz_rivas",
+     "raul_ruiz",
+     "linda_sanchez",
+     "brad_sherman",
+     "lateefah_simon",
+     "takano",
+     "mike_thompson",
+     "norma_torres",
+     "derek_tran",
+     "george_whitesides",
+     "maxine_waters",
+     "sara_jacobs",
+     "adam_gray",
+     "greg_landsman",
+     "juan_vargas",
+     "andre_carson",
+     "frank_mrvan",
+     "al_green",
+     "valerie_foushee",
+     "mike_quigley",
+     "bobby_scott",
+     "james_walkinshaw",
+     "nicole_nikki_budzinski",
+     "raskin",
+     "lois_frankel"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-09-18",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5449",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2025-09-18"
+   },
+   "crs": {
+    "b": "This bill sets forth requirements for congressional redistricting and generally prohibits mid-decade redistricting. Specifically, the bill requires that congressional redistricting be conducted in accordance with a plan developed by (1) a state-established independent commission; or (2) if such a commission does not enact a plan, a three-judge panel from a U.S. District Court.",
+    "x": "This requirement does not apply to a state that has a plan developed and approved by an independent redistricting commission that complies with specified requirements. The bill outlines the criteria for a redistricting plan, including that congressional districts must be drawn to (1) ensure the practical ability of a protected group to participate in the political process, nominate candidates, and elect representatives of choice; and (2) represent communities of interest and neighborhoods. Additionally, the bill prohibits the use of a redistricting plan that was drawn with the intent (or has the effect of) materially favoring or disfavoring any political party. Further, the bill establishes the requirements for appointing members to a state-established independent redistricting commission, including diversity requirements. The Government Accountability Office must report on the extent to which these commissions meet the diversity requirements. The bill includes a provision to prevent states from redistricting more than once following an apportionment (i.e., mid-decade redistricting). The bill also directs the Election Assistance Commission to make payments to states to carry out congressional redistricting.",
+    "d": "Introduced in House",
+    "a": "2025-09-18"
+   }
+  },
   "119|H.R. 5582": {
    "s": "119",
    "n": "H.R. 5582",
@@ -42319,6 +44160,38 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2025-09-26"
+   }
+  },
+  "119|H.R. 6571": {
+   "s": "119",
+   "n": "H.R. 6571",
+   "c": "house",
+   "t": "REAL Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-12-10"
+   },
+   "sp": {
+    "s": [
+     "bill_foster"
+    ],
+    "c": [
+     "pete_sessions"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-12-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6571",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2025-12-10"
    }
   },
   "119|H.R. 6731": {
@@ -42490,6 +44363,92 @@
     "d": "2025-12-18"
    }
   },
+  "119|H.R. 7138": {
+   "s": "119",
+   "n": "H.R. 7138",
+   "c": "house",
+   "t": "Stop Wall Street Landlords Act of 2026",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-01-16"
+   },
+   "sp": {
+    "s": [
+     "khanna"
+    ],
+    "c": [
+     "bonnie_watson_coleman",
+     "chris_deluzio",
+     "chuy_garcia",
+     "jonathan_jackson",
+     "lateefah_simon",
+     "takano",
+     "maxwell_frost",
+     "tlaib",
+     "jill_tokuda",
+     "summer_lee",
+     "robin_kelly",
+     "shri_thanedar",
+     "gabe_vasquez",
+     "adelita_grijalva",
+     "yassamin_ansari",
+     "casar",
+     "nikema_williams"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-01-16",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7138",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2026-01-16"
+   }
+  },
+  "119|H.R. 7221": {
+   "s": "119",
+   "n": "H.R. 7221",
+   "c": "house",
+   "t": "Stopping Wall Street From Competing With Main Street Homebuyers Act",
+   "m": [
+    {
+     "i": "Help Small Businesses",
+     "k": "econ_smallbiz"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-01-22"
+   },
+   "sp": {
+    "s": [
+     "luna"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-22",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7221",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2026-01-22"
+   }
+  },
   "119|H.R. 7231": {
    "s": "119",
    "n": "H.R. 7231",
@@ -42524,6 +44483,115 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2026-01-22"
+   }
+  },
+  "119|H.R. 7300": {
+   "s": "119",
+   "n": "H.R. 7300",
+   "c": "house",
+   "t": "Make Elections Great Again Act",
+   "m": [
+    {
+     "i": "Secure & Accessible Voting",
+     "k": "democracy_balance"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-01-30"
+   },
+   "sp": {
+    "s": [
+     "bryan_steil"
+    ],
+    "c": [
+     "mary_miller",
+     "gregory_murphy",
+     "mike_carey",
+     "thomas_tiffany",
+     "derrick_van_orden",
+     "nicholas_begich",
+     "stephanie_bice",
+     "rob_bresnahan",
+     "vince_fong",
+     "charles_chuck_edwards",
+     "mariannette_miller_meeks",
+     "gus_bilirakis",
+     "kevin_hern",
+     "jimmy_patronis",
+     "young_kim",
+     "aaron_bean",
+     "abraham_hamadeh",
+     "walberg",
+     "john_rose",
+     "lance_gooden",
+     "ryan_mackenzie",
+     "rick_allen",
+     "pfluger",
+     "roger_williams",
+     "brian_babin",
+     "scott_fitzgerald",
+     "claudia_tenney",
+     "ken_calvert",
+     "donalds",
+     "john_mcguire",
+     "david_rouzer",
+     "russell_fry",
+     "david_kustoff",
+     "tim_moore",
+     "diana_harshbarger",
+     "mark_alford",
+     "max_miller",
+     "tracey_mann",
+     "pat_harrigan",
+     "scott_desjarlais",
+     "jefferson_shreve",
+     "tony_wied",
+     "mark_messmer",
+     "jake_ellzey",
+     "pete_sessions",
+     "brad_finstad",
+     "mike_collins",
+     "david_taylor",
+     "emmer",
+     "pete_stauber",
+     "tom_barrett",
+     "boebert",
+     "nicholas_langworthy",
+     "jennifer_kiggans",
+     "c_franklin",
+     "craig_goldman",
+     "ralph_norman",
+     "michael_rulli",
+     "foxx",
+     "mike_ezell",
+     "glenn_grothman",
+     "john_moolenaar",
+     "sheri_biggs",
+     "william_timmons",
+     "eric_burlison",
+     "mike_bost",
+     "dusty_johnson",
+     "adrian_smith",
+     "erin_houchin"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-01-30",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7300",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2026-01-30"
    }
   },
   "119|H.R. 7555": {
@@ -42595,8 +44663,8 @@
    "t": "Transparency in Foreign Assistance Act",
    "m": [
     {
-     "i": "America First Foreign Aid & Commitments",
-     "k": "america_first_fp"
+     "i": "USAID & Foreign Aid Cuts",
+     "k": "usaid_foreign_aid"
     }
    ],
    "st": "pending",
@@ -42625,6 +44693,63 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2026-02-23"
+   }
+  },
+  "119|H.R. 7692": {
+   "s": "119",
+   "n": "H.R. 7692",
+   "c": "house",
+   "t": "Supreme Court Ethics and Investigations Act",
+   "m": [
+    {
+     "i": "Supreme Court Ethics Code",
+     "k": "scotus_ethics"
+    },
+    {
+     "i": "Supreme Court Reform",
+     "k": "scotus_reform"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-02-25"
+   },
+   "sp": {
+    "s": [
+     "dan_goldman"
+    ],
+    "c": [
+     "hank_johnson",
+     "nadler",
+     "paul_tonko",
+     "shri_thanedar",
+     "sylvia_garcia",
+     "raja_krishnamoorthi",
+     "glenn_ivey",
+     "greg_landsman",
+     "george_whitesides"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-02-25",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7692",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2026-02-25"
    }
   },
   "119|H.R. 7802": {
@@ -42867,6 +44992,91 @@
     "a": "2026-03-04"
    }
   },
+  "119|H.R. 7852": {
+   "s": "119",
+   "n": "H.R. 7852",
+   "c": "house",
+   "t": "No Getting Rich in Congress Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-03-05"
+   },
+   "sp": {
+    "s": [
+     "haley_stevens"
+    ],
+    "c": [
+     "derek_tran",
+     "andrea_salinas",
+     "eric_sorensen",
+     "marcy_kaptur",
+     "chris_pappas"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-03-05",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7852",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2026-03-05"
+   }
+  },
+  "119|H.R. 7909": {
+   "s": "119",
+   "n": "H.R. 7909",
+   "c": "house",
+   "t": "Medicare Expansion and Lowering Costs Now Act",
+   "m": [
+    {
+     "i": "Expand Healthcare Access",
+     "k": "healthcare"
+    },
+    {
+     "i": "Protect Medicare",
+     "k": "medicare"
+    },
+    {
+     "i": "Protect Social Security & Medicare",
+     "k": "social_security"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-03-12"
+   },
+   "sp": {
+    "s": [
+     "raja_krishnamoorthi"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-03-12",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7909",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2026-03-12"
+   },
+   "crs": {
+    "b": "This bill establishes a Medicare buy-in option for certain qualifying individuals and makes a series of other changes relating to health care costs. It also repeals the health provisions that were enacted under what is commonly known as the One Big Beautiful Bill Act.",
+    "x": "Specifically, the bill allows individuals aged 50 to 64 to enroll in Medicare if such individuals would otherwise qualify for Medicare at the age of 65. The Centers for Medicare & Medicaid Services (CMS) must determine enrollment periods and set premiums for the buy-in option established under the bill, in accordance with specified requirements. The CMS must also award grants to states and nonprofit organizations for outreach and enrollment activities relating to the buy-in option. Additionally, the bill repeals the health provisions that were enacted under what is commonly known as the One Big Beautiful Bill Act. Among other provisions, the act required individuals who are eligible for Medicaid as part of the Medicaid expansion population to engage in community service, work, or other activities in order to qualify for Medicaid. (For more information about these and other health provisions in the act, see CRS Report R48633 .) The bill also (1) establishes a supplemental option under Medicare to cover cost-sharing for beneficiaries; (2) establishes an individual market reinsurance program relating to coverage of high-cost individuals, as specified; and (3) expands eligibility for the premium tax credit.",
+    "d": "Introduced in House",
+    "a": "2026-03-12"
+   }
+  },
   "119|H.R. 8147": {
    "s": "119",
    "n": "H.R. 8147",
@@ -42986,6 +45196,10 @@
      "k": "housing"
     },
     {
+     "i": "NATO Commitment",
+     "k": "nato_commitment"
+    },
+    {
      "i": "Peace Through Strength",
      "k": "strong_defense"
     },
@@ -43006,6 +45220,10 @@
       {
        "i": "Housing Affordability",
        "k": "housing"
+      },
+      {
+       "i": "NATO Commitment",
+       "k": "nato_commitment"
       },
       {
        "i": "Peace Through Strength",
@@ -43133,6 +45351,124 @@
     "d": "2026-06-23"
    }
   },
+  "119|H.R. 9519": {
+   "s": "119",
+   "n": "H.R. 9519",
+   "c": "house",
+   "t": "Social Security 2100 Act",
+   "m": [
+    {
+     "i": "Invest in Public Services",
+     "k": "gov_services"
+    },
+    {
+     "i": "Protect Social Security & Medicare",
+     "k": "social_security"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-06-29"
+   },
+   "sp": {
+    "s": [
+     "john_larson"
+    ],
+    "c": [
+     "timothy_kennedy",
+     "delbene",
+     "jahana_hayes",
+     "joe_courtney",
+     "gabe_amo",
+     "salud_carbajal"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-29",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9519",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2026-06-29"
+   }
+  },
+  "119|H.R. 9578": {
+   "s": "119",
+   "n": "H.R. 9578",
+   "c": "house",
+   "t": "Spot the Fakes Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-02"
+   },
+   "sp": {
+    "s": [
+     "josh_gottheimer"
+    ],
+    "c": [
+     "thomas_kean",
+     "sam_liccardo",
+     "fitzpatrick",
+     "valerie_hoyle",
+     "jared_huffman",
+     "chris_pappas"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-02",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9578",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2026-07-02"
+   }
+  },
+  "119|H.R. 9657": {
+   "s": "119",
+   "n": "H.R. 9657",
+   "c": "house",
+   "t": "Protecting American Homes from Hedge Funds Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-13"
+   },
+   "sp": {
+    "s": [
+     "adam_smith"
+    ],
+    "c": [
+     "khanna",
+     "nikema_williams",
+     "linda_sanchez"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-13",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9657",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2026-07-13"
+   }
+  },
   "119|H.R. 10786": {
    "s": "119",
    "n": "H.R. 10786",
@@ -43205,6 +45541,41 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2026-11-09"
+   }
+  },
+  "119|H.R. 11143": {
+   "s": "119",
+   "n": "H.R. 11143",
+   "c": "house",
+   "t": "Voter ID Act",
+   "m": [
+    {
+     "i": "Expand Voting Access",
+     "k": "voting_access"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-11-24"
+   },
+   "sp": {
+    "s": [
+     "bryan_steil"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-11-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11143",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2026-11-24"
    }
   },
   "119|S. 45": {
@@ -43290,8 +45661,8 @@
     "d": "2025-01-09"
    },
    "crs": {
-    "b": "<p><strong>Read the Bills Act</strong></p><p>This bill establishes requirements for bills and resolutions to be introduced or considered by the Senate or the House of Representatives.</p><p>First, the bill requires any bill or resolution to cite&nbsp;the specific powers granted to Congress in the Constitution to enact all provisions in the proposed measure.",
-    "x": "Without this information, the measure may not be accepted by the Clerk of the House or the Secretary of the Senate or submitted for a final vote. Each measure must also set forth the current law such measure is amending and show the proposed modifications to the law (except where a complete section of law is stricken).&nbsp;</p><p>Further, a vote on final passage of such measure&nbsp;may not occur&nbsp;unless (1) the full text of the measure is published at least seven days before the vote, (2) public notice of the calendar week during which the vote is scheduled to take place is posted at least six days before the Monday of such week, and (3) the full text of the measure is read verbatim to the assembled body in each chamber. Members must affirm in writing that they read the measure in full or were present throughout the reading before voting in favor of passing the measure (i.e., such requirements do not apply for a member who votes against passage).</p><p>The bill also authorizes a person aggrieved by a violation of the bill's provisions to sue for appropriate relief (such as an injunction against enacting the measure).</p>",
+    "b": "This bill establishes requirements for bills and resolutions to be introduced or considered by the Senate or the House of Representatives. First, the bill requires any bill or resolution to cite the specific powers granted to Congress in the Constitution to enact all provisions in the proposed measure.",
+    "x": "Without this information, the measure may not be accepted by the Clerk of the House or the Secretary of the Senate or submitted for a final vote. Each measure must also set forth the current law such measure is amending and show the proposed modifications to the law (except where a complete section of law is stricken). Further, a vote on final passage of such measure may not occur unless (1) the full text of the measure is published at least seven days before the vote, (2) public notice of the calendar week during which the vote is scheduled to take place is posted at least six days before the Monday of such week, and (3) the full text of the measure is read verbatim to the assembled body in each chamber. Members must affirm in writing that they read the measure in full or were present throughout the reading before voting in favor of passing the measure (i.e., such requirements do not apply for a member who votes against passage). The bill also authorizes a person aggrieved by a violation of the bill's provisions to sue for appropriate relief (such as an injunction against enacting the measure).",
     "d": "Introduced in Senate",
     "a": "2025-01-09"
    }
@@ -43375,6 +45746,120 @@
     "x": "supported services over the network. The FCC must require applicants to submit a proposal that contains sufficient detail and documentation for the FCC to ascertain that the applicant possesses the technical, financial, and operational capabilities related to the proposed deployment and has a reasonable business plan. The FCC must evaluate applications against reasonable and well-established standards and must consider each applicant’s history of compliance with the requirements of other government broadband funding programs. The FCC must establish this vetting process through a rulemaking proceeding. After the rule is finalized, funds may only be awarded to applicants that satisfy the standards established therein. Finally, the FCC must set financial penalties for applicants that default in some manner during the evaluation process before they are authorized to begin receiving support.",
     "d": "Public Law",
     "a": "2026-05-11"
+   }
+  },
+  "119|S. 128": {
+   "s": "119",
+   "n": "S. 128",
+   "c": "senate",
+   "t": "SAVE Act",
+   "m": [
+    {
+     "i": "Cut Federal Red Tape",
+     "k": "gov_regulation"
+    },
+    {
+     "i": "Expand Voting Access",
+     "k": "voting_access",
+     "l": "This bill requires individuals to provide documentary proof of U.S. citizenship when registering to vote in federal elections."
+    },
+    {
+     "i": "Pathways to Citizenship",
+     "k": "immigration_reform"
+    },
+    {
+     "i": "Proof of Citizenship to Register",
+     "k": "proof_of_citizenship",
+     "l": "This bill requires individuals to provide documentary proof of U.S. citizenship when registering to vote in federal elections."
+    },
+    {
+     "i": "Secure Border + Legal Pathways",
+     "k": "immig_balance"
+    },
+    {
+     "i": "U.S. Postal Service",
+     "k": "postal_service"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-16"
+   },
+   "sp": {
+    "s": [
+     "lee"
+    ],
+    "c": [
+     "cruz",
+     "tillis",
+     "cotton",
+     "kevin_cramer",
+     "kennedy_john",
+     "graham",
+     "tommy_tuberville",
+     "lummis",
+     "ron_johnson",
+     "john_cornyn",
+     "crapo",
+     "hoeven",
+     "schmitt",
+     "risch",
+     "dan_sullivan",
+     "moreno",
+     "jon_husted",
+     "ted_budd",
+     "roger_marshall",
+     "banks",
+     "blackburn",
+     "rick_scott",
+     "ernst",
+     "lankford",
+     "tim_scott",
+     "hawley",
+     "hyde_smith",
+     "jim_justice",
+     "cassidy",
+     "ashley_moody",
+     "sheehy",
+     "daines",
+     "mullin",
+     "rand_paul",
+     "mike_rounds",
+     "britt",
+     "hagerty",
+     "mccormick",
+     "deb_fischer",
+     "todd_young",
+     "barrasso",
+     "ricketts",
+     "jerry_moran",
+     "curtis",
+     "capito",
+     "boozman",
+     "wicker",
+     "grassley",
+     "thune"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-16",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/128",
+   "tx": {
+    "v": "Introduced in Senate",
+    "d": "2025-01-16"
+   },
+   "crs": {
+    "b": "Safeguard American Voter Eligibility Act or the SAVE Act This bill requires individuals to provide documentary proof of U.S. citizenship when registering to vote in federal elections.",
+    "x": "Specifically, the bill prohibits states from accepting and processing an application to register to vote in a federal election unless the applicant presents documentary proof of U.S. citizenship. The bill specifies what documents are considered acceptable proof of U.S. citizenship, such as identification that complies with the REAL ID Act of 2005 that indicates U.S. citizenship. Further, the bill (1) prohibits states from registering an individual to vote in a federal election unless, at the time the individual applies to register to vote, the individual provides documentary proof of U.S. citizenship; and (2) requires states to establish an alternative process under which an applicant may submit other evidence to demonstrate U.S. citizenship. Each state must take affirmative steps on an ongoing basis to ensure that only U.S. citizens are registered to vote, which shall include establishing a program to identify individuals who are not U.S. citizens using information supplied by certain sources. Additionally, states must remove noncitizens from their official lists of eligible voters. The bill allows for a private right of action against an election official who registers an applicant to vote in a federal election who fails to present documentary proof of U.S. citizenship. The bill establishes criminal penalties for certain offenses, including registering an applicant to vote in a federal election who fails to present documentary proof of U.S. citizenship.",
+    "d": "Introduced in Senate",
+    "a": "2025-01-16"
    }
   },
   "119|S. 154": {
@@ -43522,12 +46007,12 @@
    "t": "Foreign Assistance Accountability and Oversight Act",
    "m": [
     {
-     "i": "America First Foreign Aid & Commitments",
-     "k": "america_first_fp"
-    },
-    {
      "i": "Congressional Oversight",
      "k": "congress_oversight"
+    },
+    {
+     "i": "USAID & Foreign Aid Cuts",
+     "k": "usaid_foreign_aid"
     }
    ],
    "st": "pending",
@@ -43653,6 +46138,67 @@
     "a": "2026-05-04"
    }
   },
+  "119|S. 1096": {
+   "s": "119",
+   "n": "S. 1096",
+   "c": "senate",
+   "t": "Preserve Access to Affordable Generics and Biosimilars Act",
+   "m": [
+    {
+     "i": "Lower Prescription Drug Prices",
+     "k": "health_drug_prices",
+     "l": "Violators are subject to penalties including the forfeiture of the 180-day marketing exclusivity period for a generic drug."
+    },
+    {
+     "i": "Tariffs & American Industry",
+     "k": "tariffs_growth"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-03-24"
+   },
+   "sp": {
+    "s": [
+     "klobuchar"
+    ],
+    "c": [
+     "grassley",
+     "durbin",
+     "kevin_cramer",
+     "blumenthal",
+     "ernst",
+     "welch",
+     "mark_kelly",
+     "booker"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-24",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2025-04-10",
+     "a": "Reported from Senate committee",
+     "x": "Committee on the Judiciary. Reported by Senator Grassley with an amendment in the nature of a substitute. Without written report."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1096",
+   "tx": {
+    "v": "Reported to Senate",
+    "d": "2025-04-10"
+   },
+   "crs": {
+    "b": "This bill prohibits parties from entering into any agreement that resolves or settles a patent claim related to the sale of a drug or biological product and that has anticompetitive effects. Such an agreement is presumed to have anticompetitive effects if the filer of a generic drug or biosimilar application receives anything of value and agrees to limit or forego research, development, manufacturing, marketing, or…",
+    "x": "sales of the generic drug or biosimilar. An agreement is exempt if the only consideration granted to the generic manufacturer is (1) the right to market and secure final approval for its product prior to the expiration of any statutory exclusivity, (2) a payment for reasonable litigation expenses, or (3) a covenant not to sue on any claim that the generic drug or biosimilar infringes a U.S. patent. An agreement is also exempt if the agreement's pro-competitive benefits outweigh the anticompetitive effects. The bill provides for enforcement by the Federal Trade Commission (FTC). Violators are subject to penalties including the forfeiture of the 180-day marketing exclusivity period for a generic drug. Additionally, when a generic or biosimilar drug manufacturer enters into an agreement with another drug manufacturer related to the manufacturing, marketing, or sale of a drug, the manufacturers must certify that the material they have given the FTC and the Department of Justice concerning the agreement contains the complete agreement and any related agreements, including descriptions of any oral agreements or representations.",
+    "d": "Introduced in Senate",
+    "a": "2025-03-24"
+   }
+  },
   "119|S. 1244": {
    "s": "119",
    "n": "S. 1244",
@@ -43704,6 +46250,81 @@
     "x": "Funds in the savings account may be used for specified purposes, including the cost of attendance at a private elementary or private secondary school or institution of higher education, private tutoring, or costs associated with an apprenticeship or other vocational training program.",
     "d": "Introduced in Senate",
     "a": "2025-04-01"
+   }
+  },
+  "119|S. 1332": {
+   "s": "119",
+   "n": "S. 1332",
+   "c": "senate",
+   "t": "Raise the Wage Act of 2025",
+   "m": [
+    {
+     "i": "Raise the Minimum Wage",
+     "k": "minimum_wage"
+    },
+    {
+     "i": "Raise Wages & Protect Workers",
+     "k": "econ_workers"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-04-08"
+   },
+   "sp": {
+    "s": [
+     "sanders"
+    ],
+    "c": [
+     "alsobrooks",
+     "tammy_baldwin",
+     "blumenthal",
+     "blunt_rochester",
+     "booker",
+     "cantwell",
+     "duckworth",
+     "durbin",
+     "fetterman",
+     "gallego",
+     "gillibrand",
+     "hirono",
+     "kaine",
+     "mark_kelly",
+     "andy_kim",
+     "klobuchar",
+     "markey",
+     "merkley",
+     "chris_murphy",
+     "murray",
+     "padilla",
+     "peters",
+     "reed",
+     "schatz",
+     "schiff",
+     "tina_smith",
+     "van_hollen",
+     "warnock",
+     "warren",
+     "welch",
+     "whitehouse",
+     "wyden",
+     "slotkin",
+     "coons"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-08",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1332",
+   "tx": {
+    "v": "Introduced in Senate",
+    "d": "2025-04-08"
    }
   },
   "119|S. 1498": {
@@ -43809,8 +46430,8 @@
    "t": "Close the Revolving Door Act of 2025",
    "m": [
     {
-     "i": "Term Limits for Congress",
-     "k": "term_limits"
+     "i": "Lobbying Revolving Door",
+     "k": "lobbying_revolving_door"
     }
    ],
    "st": "pending",
@@ -44100,6 +46721,152 @@
     "d": "2025-09-17"
    }
   },
+  "119|S. 2885": {
+   "s": "119",
+   "n": "S. 2885",
+   "c": "senate",
+   "t": "Redistricting Reform Act of 2025",
+   "m": [
+    {
+     "i": "Secure & Accessible Voting",
+     "k": "democracy_balance"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-09-18"
+   },
+   "sp": {
+    "s": [
+     "padilla"
+    ],
+    "c": [
+     "warnock",
+     "angus_king",
+     "schiff"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-18",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2885",
+   "tx": {
+    "v": "Introduced in Senate",
+    "d": "2025-09-18"
+   }
+  },
+  "119|S. 3752": {
+   "s": "119",
+   "n": "S. 3752",
+   "c": "senate",
+   "t": "SAVE America Act",
+   "m": [
+    {
+     "i": "Expand Voting Access",
+     "k": "voting_access",
+     "l": "Individuals voting in federal elections must present an eligible photo identification document."
+    },
+    {
+     "i": "Proof of Citizenship to Register",
+     "k": "proof_of_citizenship"
+    },
+    {
+     "i": "Vote by Mail",
+     "k": "mail_voting"
+    },
+    {
+     "i": "Voter ID & Election Integrity",
+     "k": "voter_id"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-01-29"
+   },
+   "sp": {
+    "s": [
+     "lee"
+    ],
+    "c": [
+     "rick_scott",
+     "ted_budd",
+     "banks",
+     "ashley_moody",
+     "roger_marshall",
+     "jerry_moran",
+     "sheehy",
+     "john_cornyn",
+     "risch",
+     "cruz",
+     "tommy_tuberville",
+     "daines",
+     "lankford",
+     "ricketts",
+     "britt",
+     "graham",
+     "ron_johnson",
+     "hawley",
+     "crapo",
+     "blackburn",
+     "moreno",
+     "schmitt",
+     "hagerty",
+     "deb_fischer",
+     "lummis",
+     "mike_rounds",
+     "boozman",
+     "kevin_cramer",
+     "hoeven",
+     "mullin",
+     "jim_justice",
+     "barrasso",
+     "jon_husted",
+     "todd_young",
+     "mccormick",
+     "cotton",
+     "rand_paul",
+     "kennedy_john",
+     "ernst",
+     "grassley",
+     "cassidy",
+     "curtis",
+     "hyde_smith",
+     "thune",
+     "capito",
+     "tim_scott",
+     "wicker",
+     "dan_sullivan",
+     "darline_graham",
+     "kevin_hern"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-29",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3752",
+   "tx": {
+    "v": "Introduced in Senate",
+    "d": "2026-01-29"
+   },
+   "crs": {
+    "b": "Safeguard American Voter Eligibility Act or the SAVE America Act This bill requires individuals to provide documentary proof of U.S. citizenship when registering to vote, and requires photo identification to vote, in federal elections.",
+    "x": "Specifically, the bill prohibits states from accepting and processing an application to register to vote in a federal election unless the applicant presents documentary proof of U.S. citizenship. The bill specifies what documents are considered acceptable proof of U.S. citizenship, such as identification that complies with the REAL ID Act of 2005 that indicates U.S. citizenship. Further, the bill (1) prohibits states from registering an individual to vote in a federal election unless, at the time the individual applies to register to vote, the individual provides documentary proof of U.S. citizenship; and (2) requires states to establish an alternative process to demonstrate U.S. citizenship. Each state must take affirmative steps on an ongoing basis to ensure that only U.S. citizens are registered to vote, which shall include establishing a program to identify individuals who are not U.S. citizens using information supplied by certain sources. Additionally, states must remove noncitizens from their official lists of eligible voters. The bill (1) provides for a private right of action for certain violations, and (2) establishes criminal penalties for certain offenses. Individuals voting in federal elections must present an eligible photo identification document. An individual who votes by absentee ballot must submit a copy of their identification document with both the request for, and the submission of, the absentee ballot.",
+    "d": "Introduced in Senate",
+    "a": "2026-01-29"
+   }
+  },
   "119|S. 3991": {
    "s": "119",
    "n": "S. 3991",
@@ -44382,6 +47149,65 @@
     "d": "2026-07-16"
    }
   },
+  "119|S. 5121": {
+   "s": "119",
+   "n": "S. 5121",
+   "c": "senate",
+   "t": "Supreme Court Ethics Act",
+   "m": [
+    {
+     "i": "Supreme Court Ethics Code",
+     "k": "scotus_ethics"
+    },
+    {
+     "i": "Supreme Court Reform",
+     "k": "scotus_reform"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-07-23"
+   },
+   "sp": {
+    "s": [
+     "chris_murphy"
+    ],
+    "c": [
+     "tammy_baldwin",
+     "durbin",
+     "hickenlooper",
+     "klobuchar",
+     "markey",
+     "sanders",
+     "shaheen",
+     "tina_smith",
+     "van_hollen",
+     "wyden",
+     "welch",
+     "heinrich",
+     "schiff",
+     "gillibrand"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-23",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5121",
+   "tx": {
+    "v": "Introduced in Senate",
+    "d": "2026-07-23"
+   }
+  },
   "119|S. 5185": {
    "s": "119",
    "n": "S. 5185",
@@ -44441,6 +47267,57 @@
     "x": "(An unqualified opinio n or clean audit means an auditor has determined the financial statements are presented fairly and provide a true view of an entity’s financial position.) Specifically, the amount available to such department, agency, or element for the fiscal year when the determination is made must be reduced by 2%. Amounts unavailable to such department, agency, or element must be applied on a pro rata basis against each program, project, and activity. DOD must deposit such unavailable amounts in the general fund of the Department of the Treasury for purposes of deficit reduction.",
     "d": "Introduced in Senate",
     "a": "2026-07-30"
+   }
+  },
+  "119|S. 5700": {
+   "s": "119",
+   "n": "S. 5700",
+   "c": "senate",
+   "t": "Medicare at 50 Act",
+   "m": [
+    {
+     "i": "Protect Medicare",
+     "k": "medicare"
+    },
+    {
+     "i": "Protect Social Security & Medicare",
+     "k": "social_security"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-11-10"
+   },
+   "sp": {
+    "s": [
+     "tammy_baldwin"
+    ],
+    "c": [
+     "blumenthal",
+     "merkley",
+     "van_hollen",
+     "reed",
+     "duckworth",
+     "andy_kim",
+     "booker",
+     "markey",
+     "gillibrand",
+     "klobuchar"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-11-10",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5700",
+   "tx": {
+    "v": "Introduced in Senate",
+    "d": "2026-11-10"
    }
   },
   "119|S.J.Res. 1": {

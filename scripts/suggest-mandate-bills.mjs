@@ -192,6 +192,157 @@ export const CARDS = {
     side: [R("(?:land|lands) into trust"), R("tribal sovereignty")], direct: R("(?:honor|uphold|enforce|reaffirm)[^.]{0,80}(?:treaty|treaties)[^.]{0,80}(?:tribe|tribal|indian)"),
     subjects: [R("indian claims"), R("indian treaties"), R("indian lands and resources rights")], areas: [R("^native americans")],
   },
+  // Cards #24–#53 (added Dec. 2026): plain phrases a bill uses for each card's ask.
+  "agenda-minwage": {
+    main: [R("minimum wage"), R("raise the wage")],
+    side: [R("fair labor standards act"), R("tipped (?:employees|workers)")], direct: R("(?:raise|increase)[^.]{0,60}minimum wage|raise the wage act"),
+    subjects: [], areas: [],
+  },
+  "agenda-bodycams": {
+    main: [R("body[- ]worn cameras?"), R("body cameras?"), R("police cameras?")],
+    side: [R("law enforcement"), R("dashboard cameras?")], direct: R("(?:require|requiring)[^.]{0,80}(?:body[- ]worn cameras?|body cameras?)"),
+    subjects: [], areas: [],
+  },
+  "agenda-drugprices": {
+    main: [R("prescription drug pric"), R("drug pricing"), R("(?:drug|prescription)[^.]{0,60}(?:other|foreign|comparable) countries"), R("international (?:reference )?pric"), R("most favored nation")],
+    side: [R("drug prices?")], direct: R("(?:drug|prescription)[^.]{0,80}(?:price|pric)[^.]{0,80}(?:other|foreign|comparable) countries"),
+    subjects: [], areas: [],
+  },
+  "agenda-deepfakelabel": {
+    main: [R("deepfakes?"), R("spot the fakes"), R("(?:label|labeling|disclos)[^.]{0,60}(?:artificial intelligence|AI)[- ]generated"), R("synthetic media"), R("digital (?:forgery|replica)")],
+    side: [R("artificial intelligence"), R("generative")], direct: R("(?:label|labeling|disclos)[^.]{0,80}(?:AI|artificial intelligence)[- ](?:generated|altered)"),
+    subjects: [], areas: [],
+  },
+  "agenda-scotusethics": {
+    main: [R("supreme court[^.]{0,60}(?:ethics|code of conduct|recusal)"), R("(?:ethics|code of conduct|recusal)[^.]{0,60}supreme court"), R("justices?[^.]{0,40}(?:ethics|code of conduct|recusal)")],
+    side: [R("judicial ethics"), R("gifts")], direct: R("(?:code of conduct|ethics)[^.]{0,80}(?:supreme court|justices)"),
+    subjects: [], areas: [],
+  },
+  "agenda-deportcriminals": {
+    main: [R("(?:remov|deport)[^.]{0,80}(?:convicted|criminal)"), R("(?:convicted|criminal) aliens?")],
+    side: [R("removal"), R("inadmissib")], direct: R("(?:remov|deport)[^.]{0,60}aliens?[^.]{0,60}convicted"),
+    subjects: [], areas: [],
+  },
+  "agenda-energyworkers": {
+    main: [R("(?:coal|energy|fossil fuel)[^.]{0,60}workers?[^.]{0,60}(?:training|transition|assistance)"), R("(?:dislocated|displaced)[^.]{0,40}(?:coal|energy) workers?")],
+    side: [R("workforce development"), R("energy communities")], direct: R("(?:training|assistance)[^.]{0,80}(?:coal|oil|gas|energy) workers"),
+    subjects: [], areas: [],
+  },
+  "agenda-paperballots": {
+    main: [R("paper ballots?"), R("voter[- ]verified paper"), R("paper (?:record|trail)")],
+    side: [R("voting systems?"), R("post-election audits?")], direct: R("(?:requir)[^.]{0,60}(?:voter[- ]verified )?paper ballots?"),
+    subjects: [], areas: [],
+  },
+  "agenda-voterid": {
+    main: [R("voter (?:identification|id)"), R("photo (?:identification|id)"), R("identification[^.]{0,60}(?:vote|ballot)")],
+    side: [R("election integrity")], direct: R("(?:requir)[^.]{0,80}(?:photo )?identification[^.]{0,60}(?:vote|ballot)"),
+    subjects: [], areas: [],
+  },
+  "agenda-proofcitizenship": {
+    main: [R("proof of (?:united states )?citizenship"), R("documentary proof"), R("SAVE Act"), R("SAVE America Act"), R("safeguard american voter eligibility")],
+    side: [R("voter registration")], direct: R("proof of (?:united states )?citizenship[^.]{0,80}regist"),
+    subjects: [], areas: [],
+  },
+  "agenda-childcare": {
+    main: [R("child ?care")],
+    side: [R("early (?:childhood|learning)"), R("working families")], direct: R("child ?care[^.]{0,120}(?:7 percent|afford|cost)"),
+    subjects: [], areas: [],
+  },
+  "agenda-affordablebuilders": {
+    main: [R("(?:low|middle)[- ]income housing (?:tax )?credit"), R("affordable housing[^.]{0,60}(?:tax credit|incentive)"), R("neighborhood homes")],
+    side: [R("housing supply"), R("workforce housing")], direct: R("(?:tax credit|incentive)[^.]{0,80}affordable (?:housing|homes)"),
+    subjects: [], areas: [],
+  },
+  "agenda-dreamers": {
+    main: [R("dream act"), R("dreamers?"), R("american dream and promise"), R("(?:came|brought) to the united states as children")],
+    side: [R("conditional permanent resident"), R("deferred action")], direct: R("(?:permanent resident|citizenship)[^.]{0,80}(?:as children|childhood arrivals|dreamers)"),
+    subjects: [], areas: [],
+  },
+  "agenda-everify": {
+    main: [R("e-verify"), R("employment eligibility verification"), R("legal workforce")],
+    side: [R("work visas?"), R("guest workers?"), R("h-2[ab]")], direct: R("(?:requir|mandatory)[^.]{0,60}(?:e-verify|employment eligibility verification)"),
+    subjects: [], areas: [],
+  },
+  "agenda-deepfakeads": {
+    main: [R("deceptive[^.]{0,40}(?:AI|artificial intelligence)[^.]{0,60}(?:election|candidate|political)"), R("deepfakes?[^.]{0,60}(?:election|campaign|candidate|political)"), R("(?:election|campaign|political)[^.]{0,60}deepfakes?"), R("spot the fakes")],
+    side: [R("political advertis"), R("synthetic media")], direct: R("(?:prohibit|ban)[^.]{0,80}(?:deepfake|deceptive AI)[^.]{0,80}(?:election|campaign|candidate)"),
+    subjects: [], areas: [],
+  },
+  "agenda-foreignlobby": {
+    main: [R("(?:lobby|lobbying)[^.]{0,60}foreign (?:government|countr|principal)"), R("foreign agents? registration"), R("lifetime (?:lobbying )?ban")],
+    side: [R("revolving door"), R("former (?:senior )?officials?")], direct: R("(?:lifetime|permanent)[^.]{0,60}(?:ban|bar|prohibit)[^.]{0,80}foreign"),
+    subjects: [], areas: [],
+  },
+  "agenda-redistricting": {
+    main: [R("redistricting"), R("independent commissions?"), R("gerrymander")],
+    side: [R("congressional districts?"), R("apportionment")], direct: R("independent[^.]{0,40}(?:redistricting )?commission"),
+    subjects: [], areas: [],
+  },
+  "agenda-birthcontrol": {
+    main: [R("(?:long-acting reversible )?contracepti"), R("family planning"), R("title x")],
+    side: [R("reproductive health")], direct: R("(?:fund|grant)[^.]{0,80}contracepti"),
+    subjects: [], areas: [],
+  },
+  "agenda-earlyvoting": {
+    main: [R("early voting"), R("early in-person voting")],
+    side: [R("voting access"), R("polling places?")], direct: R("(?:require|provide)[^.]{0,60}early (?:in-person )?voting"),
+    subjects: [], areas: [],
+  },
+  "agenda-medicare55": {
+    main: [R("buy into medicare"), R("medicare buy-in"), R("medicare expansion"), R("medicare at (?:50|55|60)")],
+    side: [R("medicare eligibility"), R("age 50")], direct: R("(?:buy into|buy-in)[^.]{0,40}medicare"),
+    subjects: [], areas: [],
+  },
+  "agenda-corporatehomes": {
+    main: [R("wall street"), R("hedge funds?"), R("road to housing"), R("(?:institutional|corporate|hedge fund|wall street)[^.]{0,60}(?:investors?|landlords?|owners?)[^.]{0,80}(?:single-family|homes)"), R("single-family homes?[^.]{0,80}(?:institutional|large) investors?"), R("homes are for people")],
+    side: [R("single-family homes?"), R("homebuyers?")], direct: R("(?:prohibit|bar|ban)[^.]{0,80}(?:investors?|funds?|corporations?)[^.]{0,80}single-family"),
+    subjects: [], areas: [],
+  },
+  "agenda-agecap": {
+    main: [R("maximum age"), R("age limits?[^.]{0,60}(?:congress|senator|representative|member)"), R("(?:congress|senator|representative|member)[^.]{0,60}age limits?")],
+    side: [R("qualifications for (?:office|members)")], direct: R("amendment[^.]{0,120}(?:maximum age|age limit)"),
+    subjects: [], areas: [],
+  },
+  "agenda-socsec400k": {
+    main: [R("social security"), R("\\$400,000"), R("payroll tax cap")],
+    side: [R("social security trust fund"), R("solvency")], direct: R("(?:social security|payroll)[^.]{0,120}\\$400,000"),
+    subjects: [], areas: [],
+  },
+  "agenda-preschool": {
+    main: [R("pre-?k(?:indergarten)?"), R("preschool"), R("universal pre"), R("child ?care")],
+    side: [R("early (?:childhood|learning)"), R("head start")], direct: R("(?:free|universal)[^.]{0,40}(?:preschool|pre-?k)"),
+    subjects: [], areas: [],
+  },
+  "agenda-payfordelay": {
+    main: [R("pay[- ]for[- ]delay"), R("(?:delay|keep)[^.]{0,60}generic"), R("affordable generics")],
+    side: [R("biosimilars?"), R("generic drugs?")], direct: R("(?:prohibit|ban)[^.]{0,80}(?:pay[- ]for[- ]delay|delay[^.]{0,40}generic)"),
+    subjects: [], areas: [],
+  },
+  "agenda-asylumjudges": {
+    main: [R("immigration judges?"), R("asylum (?:officers?|judges?|backlog)"), R("immigration court backlog")],
+    side: [R("asylum"), R("executive office for immigration review")], direct: R("(?:hire|increase)[^.]{0,60}(?:immigration|asylum) judges"),
+    subjects: [], areas: [],
+  },
+  "agenda-paidleave": {
+    main: [R("paid (?:family|medical|parental) leave"), R("family and medical leave"), R("paid leave"), R("FAMILY Act")],
+    side: [R("sick leave")], direct: R("paid (?:family|medical|parental)[^.]{0,20}leave"),
+    subjects: [], areas: [],
+  },
+  "agenda-addiction": {
+    main: [R("(?:addiction|substance use disorder) treatment"), R("opioid (?:use disorder|treatment)")],
+    side: [R("recovery"), R("overdose")], direct: R("(?:expand|increase|fund)[^.]{0,80}(?:addiction|substance use disorder) treatment"),
+    subjects: [], areas: [],
+  },
+  "agenda-electionholiday": {
+    main: [R("election day"), R("election day[^.]{0,40}(?:holiday|legal public holiday)"), R("(?:holiday|legal public holiday)[^.]{0,40}election day")],
+    side: [R("time off to vote")], direct: R("election day[^.]{0,60}(?:legal public )?holiday"),
+    subjects: [], areas: [],
+  },
+  "agenda-execstocks": {
+    main: [R("(?:president|vice president|justices?)[^.]{0,90}(?:stocks?|securities|covered investments?)"), R("(?:stocks?|securities|covered investments?)[^.]{0,90}(?:president|vice president|justices?)")],
+    side: [R("blind trust"), R("divest")], direct: R("(?:prohibit|ban|bar|restrict)[^.]{0,120}(?:president|justices?)[^.]{0,120}(?:stocks?|securities|investments?|trading)"),
+    subjects: [], areas: [],
+  },
 };
 // A bill like this names everything in its summary, so a summary-only match is noise.
 const OMNIBUS_TITLE = /appropriations|reconciliation|authorization act for fiscal year|national defense authorization/i;
