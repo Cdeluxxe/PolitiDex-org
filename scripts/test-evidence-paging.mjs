@@ -34,7 +34,8 @@ ok(/_state\.category = \(_state\.category === k\) \? '' : k;/.test(EL), "a categ
 const block = EL.slice(EL.indexOf("    // ── Paging the flat grid"), EL.indexOf("    function _render() {"));
 ok(!/strength|_score|promot|admit|_build\(/i.test(block.replace(/^\s*\/\/.*$/gm, "")), "the paging block reaches into locker logic");
 ok(!/Digital Library/.test(HTML), "evidence.html still calls itself the Digital Library");
-ok(HTML.includes("Utah &amp; Federal · 2026"), "the Utah & Federal eyebrow changed beyond the rename");
+ok(HTML.includes("The Public Record · State, federal and 2026 candidates"), "the Evidence Locker eyebrow is missing");
+ok(!/Utah(?:&rsquo;s|&amp;)|Utah's sitting legislators first|Utah & Federal/.test(HTML), "the Evidence Locker headline still gives Utah priority");
 
 if (failures.length) { console.log(`✗ evidence paging: ${failures.length} failure(s), ${passed} passed`); failures.forEach((f) => console.log("   · " + f)); process.exit(1); }
 console.log(`✓ evidence paging: all ${passed} assertions passed`);
