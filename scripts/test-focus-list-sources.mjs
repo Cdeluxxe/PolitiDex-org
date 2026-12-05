@@ -47,7 +47,6 @@ for (const pid of HOUSE_GAP) {
   ok(rows.every((s) => new URL(s.url).hostname === new URL(rows[0].url).hostname), `${pid}: every page is on one host`);
 }
 ok(FS.filter((s) => s.source_class === "official_feed").map((s) => s.politician_id).sort().join() === "jared_moskowitz,max_miller", "feed rows: only the two script-built House sites");
-ok(!FS.some((s) => s.politician_id === "jimmy_gomez"), "jimmy_gomez: resigned Dec 3, 2026, no page listed");
 for (const pid of ["vivek_ramaswamy", "keisha_bottoms", "xavier_becerra", "darializa_chevalier", "amish_shah", "hannah_pingree"]) ok(FS.filter((s) => s.politician_id === pid).length >= 2, `${pid}: campaign home page plus an issues page`);
 
 console.log("── 2. skipped");

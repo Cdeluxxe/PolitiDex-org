@@ -751,11 +751,9 @@ export const FOCUS_LIST_SOURCES = [
 //   with Wix's "ConnectYourDomain" error page (the domain is not connected to a site right
 //   now; not a bot block), Wikidata lists no official site or YouTube channel, and no other
 //   first-party page was found. Re-check when the site is back.
-//   jimmy_gomez — resigned Dec 3, 2026 (Clerk of the House, Vacancies); gomez.house.gov now
-//   redirects to the Clerk's vacancy list, so no page is listed.
 //   X accounts are not used: the pipeline has no X source (no anonymous access to posts).
 // Also not listed: governor.colorado.gov (no connection from the box) and Blakeman's
 //   campaign site (no connection); hegseth's defense.gov / war.gov pages (403, and no
 //   exact page URL could be confirmed); the SASC confirmation transcript is a PDF,
 //   which the crawler does not read.
-export const FOCUS_LIST_SOURCES_SKIPPED = ["john_sununu", "jimmy_gomez"];
+export const FOCUS_LIST_SOURCES_SKIPPED = ["john_sununu"];
