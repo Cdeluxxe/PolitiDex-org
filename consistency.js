@@ -2599,6 +2599,16 @@
       '.pdxlg-tog{font:inherit;font-size:0.66rem;color:#9fdbff;background:transparent;border:none;cursor:pointer;' +
         'padding:0.2rem 0.1rem;min-height:28px;}' +
       '.pdxlg-t tr.pdxlg-morer td{border-top:none;padding:0 0.4rem 0.55rem 0;}' +
+      // DISPLAY ONLY: repeated votes on one bill fold into one closed row.
+      // The existing act rows stay in the markup and open with the fold control.
+      '.pdxlg-fold-h{cursor:pointer;}' +
+      '.pdxlg-fold-h td{font-family:system-ui,sans-serif;}' +
+      '.pdxlg-fold-sum{color:#e8eefc;font-size:0.73rem;line-height:1.4;}' +
+      '.pdxlg-fold-mix{color:#c6d4ec;font-weight:500;}' +
+      '.pdxlg-fold:not([data-pdxlg-fold-open]) tr:not(.pdxlg-fold-h){display:none;}' +
+      '.pdxlg-fold[data-pdxlg-fold-open] tr.pdxlg-fold-h{border-bottom:1px solid rgba(159,219,255,0.18);}' +
+      '.pdxlg-fold-tog{font:inherit;font-size:0.66rem;color:#9fdbff;background:transparent;border:none;cursor:pointer;' +
+        'padding:0.2rem 0.1rem;min-height:28px;}' +
       '.pdxlg-more{font-size:0.72rem;color:#c6d4ec;line-height:1.5;}' +
       '.pdxlg-more>*+*{margin-top:0.3rem;}' +
       '.pdxlg-more-ttl{color:#e8eefc;font-family:system-ui,sans-serif;}' +
@@ -3631,6 +3641,16 @@
       // fill the body the first time it is asked for, which is why L3 and L4 cost
       // nothing on a dossier whose rows are never opened.
       // A ledger row's "Details" control: opens that one row in place.
+      var lft = e.target.closest && e.target.closest('[data-pdxlg-fold-tog]');
+      if (!lft && e.target.closest && !e.target.closest('a,button,input,select,textarea')) {
+        var lfh = e.target.closest('tr[data-pdxlg-fold-h]');
+        if (lfh) lft = lfh.querySelector('[data-pdxlg-fold-tog]');
+      }
+      if (lft) {
+        e.preventDefault();
+        _lgFoldToggle(lft);
+        return;
+      }
       var lgt = e.target.closest && e.target.closest('[data-pdxlg-tog]');
       if (!lgt && e.target.closest && !e.target.closest('a,button,input,select,textarea')) {
         var lgr = e.target.closest('tr[data-pdxlg-row]');
@@ -7104,7 +7124,8 @@
     // disclosure attached — a screen reader reading "Record / Mostly opposes / 8
     // advanced" as three fragments loses the sentence that keeps it out of the
     // score.
-    var say = 'Formal record: ' + t.label + (t.counts ? ', ' + t.counts : '') + '. ' + note;
+    var shown = _countLabel(r && r.pid, r && r.key, t.counts);
+    var say = 'Formal record: ' + t.label + (shown ? ', ' + shown : '') + '. ' + note;
     return '<span class="pdxst-pat w-' + escAttr(t.weight) + '"' +
       ' style="--c:' + tone.c + ';--bg:' + bg + '"' +
       ' data-pdxst-pat="' + escAttr(t.tier) + '"' +
@@ -7112,7 +7133,7 @@
       ' title="' + escAttr(note) + '">' +
       '<span class="pdxst-pat-lane" aria-hidden="true">🏛 Record</span>' +
       '<span class="pdxst-pat-lb">' + esc(t.label) + '</span>' +
-      (t.counts ? '<span class="pdxst-pat-n">· ' + esc(t.counts) + '</span>' : '') +
+      (shown ? '<span class="pdxst-pat-n">· ' + esc(shown) + '</span>' : '') +
       '</span>';
   }
 
@@ -8129,12 +8150,13 @@
     // different things by them: the formal file is not thin, the said-versus-did
     // pairing is. Depth stays on the surfaces that already own it and the door
     // still opens the enumeration; this line stays the direction and its split.
-    var say = frame + ': ' + slot.word + (d.counts ? ' — ' + d.counts : '') + '. ' +
+    var shown = _countLabel(r && r.pid, r && r.key, d.counts);
+    var say = frame + ': ' + slot.word + (shown ? ' — ' + shown : '') + '. ' +
       (d.note || '');
     var body =
       '<span class="pdxst-lead-lb" aria-hidden="true">🏛 ' + esc(frame) + '</span>' +
       '<span class="pdxst-lead-v" style="color:' + tone.c + '">' + esc(slot.word) + '</span>' +
-      (d.counts ? '<span class="pdxst-lead-n">' + esc(d.counts) + '</span>' : '');
+      (shown ? '<span class="pdxst-lead-n">' + esc(shown) + '</span>' : '');
     // THE DOOR IS THE LINE. A signal a reader cannot check is a claim, so the whole
     // lead opens this issue's dossier on the Official Record enumeration — the same
     // (pid, issue) pair, the same origin hand-back, the same accessible name the
@@ -10788,8 +10810,9 @@
     var word = says ? says.label : x.patLabel;
     var frame = window._PDX_RD_SAYS_LEAD || 'The record indicates';
     var depth = x.held ? (x.held + ' ' + (x.held === 1 ? x.noun.one : x.noun.many) + ' on file') : '';
+    var shown = _countLabel(x.pid, x.key, x.counts);
     var say = x.label + ' — ' + frame + ': ' + word +
-      (x.counts ? ' (' + x.counts + ')' : '') + (depth ? '. ' + depth : '') +
+      (shown ? ' (' + shown + ')' : '') + (depth ? '. ' + depth : '') +
       '. Open the acts behind it.';
     var skin = _icSkin(x.key);
     return '<button type="button" class="pdxso-chip' + skin.cls + '" style="' + skin.style +
@@ -10802,7 +10825,7 @@
         ' aria-label="' + escAttr(say) + '">' +
         '<span class="pdxso-chip-iss">' + _icDot(skin) + esc(x.label) + '</span>' +
         '<span class="pdxso-chip-v" style="color:' + tone.c + '">' + esc(word) + '</span>' +
-        (x.counts ? '<span class="pdxso-chip-n">' + esc(x.counts) + '</span>' : '') +
+        (shown ? '<span class="pdxso-chip-n">' + esc(shown) + '</span>' : '') +
         (depth ? '<span class="pdxso-chip-d">' + esc(depth) + '</span>' : '') +
       '</button>';
   }
@@ -17025,7 +17048,8 @@
         '<span class="pdxgap-read-k">' + esc(_DOS_READ_K) + '</span>' +
         '<b class="pdxgap-read-lb">' + esc(d.says || d.label) + '</b>' +
         (d.label ? '<span class="pdxgap-read-t">' + esc(d.label) +
-          (d.counts ? ' · ' + esc(d.counts) : '') + '</span>' : '') +
+          (function () { var c = _countLabel(pid, issueKey, d.counts); return c ? ' · ' + esc(c) : ''; }()) +
+          '</span>' : '') +
       '</div>' +
       (d.summary ? '<div class="pdxgap-read-sum">' + _stTeach(esc(d.summary)) + '</div>' : '') +
       invHtml +
@@ -18154,6 +18178,178 @@
     }).catch(function () { delete _xlWait[pid]; if (_xlAsked[pid] === mode) delete _xlAsked[pid]; });
   }
 
+
+  // DISPLAY ONLY. Repeated votes on the same bill fold into one closed row, with
+  // a tap that opens the existing act rows unchanged. Counts used for scoring,
+  // verdicts, ground truth, Locker and publish rules are not read or written here.
+  var _DOS_KIND_ORDER = ['Procedural', 'Amendment', 'Recommit', 'Commit', 'Concurrence', 'Passage'];
+  function _dosFoldBillKey(d, rowI) {
+    var k = _xlBillKey(d);
+    if (k) return k;
+    var id = String((d && (d.ident || d.billNum)) || '').trim().toLowerCase();
+    if (id) return 'id:' + id + '|' + String((d && d.congress) || '');
+    return 'row:' + rowI;
+  }
+  function _dosFoldClusters(rows) {
+    var order = [], map = Object.create(null);
+    for (var i = 0; i < rows.length; i++) {
+      var p = rows[i];
+      var k = _dosFoldBillKey(p.d, p.i);
+      if (!map[k]) { map[k] = { key: k, rows: [] }; order.push(map[k]); }
+      map[k].rows.push(p);
+    }
+    return order;
+  }
+  function _dosCountParts(list, nameOf, prefer) {
+    var n = Object.create(null), seen = [];
+    for (var i = 0; i < list.length; i++) {
+      var w = nameOf(list[i]) || '';
+      if (!w) continue;
+      if (!n[w]) { n[w] = 0; seen.push(w); }
+      n[w]++;
+    }
+    var names = [];
+    if (prefer) for (var p = 0; p < prefer.length; p++) if (n[prefer[p]]) names.push(prefer[p]);
+    for (var s = 0; s < seen.length; s++) if (names.indexOf(seen[s]) < 0) names.push(seen[s]);
+    return names.map(function (w) { return { word: w, n: n[w] }; });
+  }
+  function _dosKindMix(rows, voteNoun) {
+    var parts = _dosCountParts(rows, function (p) { return p.kind && p.kind.word; }, _DOS_KIND_ORDER);
+    var one = voteNoun === 'act' ? 'act' : 'vote';
+    var many = voteNoun === 'act' ? 'acts' : 'votes';
+    return parts.map(function (x) {
+      return x.n + ' ' + String(x.word).toLowerCase() + ' ' + (x.n === 1 ? one : many);
+    }).join(', ');
+  }
+  function _dosVoteMix(rows) {
+    var parts = _dosCountParts(rows, function (p) { return p.vote && p.vote.word; }, ['Yea', 'Nay']);
+    return parts.map(function (x) { return x.n + ' ' + x.word; }).join(', ');
+  }
+  function _dosFoldDirHtml(rows, issueKey) {
+    if (_DOS_LEDGER_NO_SIDE[issueKey]) return '';
+    var a = 0, o = 0, z = 0, i;
+    for (i = 0; i < rows.length; i++) {
+      if (rows[i].dir === 'advances') a++;
+      else if (rows[i].dir === 'opposes') o++;
+      else z++;
+    }
+    var out = '';
+    if (a) out += '<span class="pdxlg-cut pdxlg-cut-a" data-pdxlg-cut="advances">' +
+      esc(_ledDirShort('advances')) + (a && o ? ' ' + a : '') + '</span>';
+    if (o) out += '<span class="pdxlg-cut pdxlg-cut-o" data-pdxlg-cut="opposes">' +
+      esc(_ledDirShort('opposes')) + (a && o ? ' ' + o : '') + '</span>';
+    if (!a && !o && z) out += '<span class="pdxlg-cut pdxlg-cut-n" data-pdxlg-cut="none">No side</span>';
+    return out;
+  }
+  function _dosFoldDate(rows) {
+    var days = [], i, d;
+    for (i = 0; i < rows.length; i++) {
+      d = _dosDay(rows[i].d && rows[i].d.date) || '';
+      if (d && days.indexOf(d) < 0) days.push(d);
+    }
+    days.sort();
+    if (!days.length) return '';
+    if (days.length === 1) return days[0];
+    return days[0] + ' \u2013 ' + days[days.length - 1];
+  }
+  // "18 votes on 2 bills" — the inventory next to a record label, instead of
+  // "18 advanced · 0 against". Display only; the judged side counts are unchanged.
+  function _dosInventoryPhrase(pid, issueKey) {
+    var t = null;
+    try { t = _dosTally(pid, issueKey); } catch (e) { t = null; }
+    if (!t || !t.acts) return '';
+    var actNoun = (t.exec && t.exec === t.acts)
+      ? (t.acts === 1 ? 'action' : 'actions')
+      : ((t.bill !== false && !t.exec)
+        ? (t.acts === 1 ? 'vote' : 'votes')
+        : (t.acts === 1 ? 'formal act' : 'formal acts'));
+    if (!t.bills) return t.acts + ' ' + actNoun;
+    var meas = t.bill ? (t.bills === 1 ? 'bill' : 'bills') : (t.bills === 1 ? 'measure' : 'measures');
+    return t.acts + ' ' + actNoun + ' on ' + t.bills + ' ' + meas;
+  }
+  function _countLabel(pid, key, fallback) {
+    if (!pid || !key) return fallback || '';
+    var inv = '';
+    try { inv = _dosInventoryPhrase(pid, key); } catch (e) { inv = ''; }
+    return inv || fallback || '';
+  }
+  function _dosLedgerActRowsHtml(pid, issueKey, rows, foldSub) {
+    var out = '', j;
+    var sub = foldSub ? ' class="pdxlg-fold-sub"' : '';
+    for (j = 0; j < rows.length; j++) {
+      var p = rows[j], d = p.d;
+      var num = _dosDoor('pdxlg-num', d, esc(d.ident || d.billNum || 'Measure'));
+      if (!d.docUrl) num += _billPageDoor(d.billNum, d.billSit, d.ident);
+      out += '<tr data-pdxlg-row="' + p.i + '"' + sub + '>' +
+          '<td class="pdxlg-d">' + esc(_dosDay(d.date) || '') + '</td>' +
+          '<td>' + num + '</td>' +
+          '<td class="pdxlg-k">' + esc(p.kind.word) + '</td>' +
+          '<td class="pdxlg-v pdxlg-v-' + p.vote.cls + '">' + esc(p.vote.word) + '</td>' +
+          '<td class="pdxlg-c">' + _dosCutChip(p, issueKey) +
+            '<button type="button" class="pdxlg-tog" data-pdxlg-tog="' + p.i + '" aria-expanded="false"' +
+              ' aria-label="' + escAttr('Details for ' + (d.ident || d.billNum || 'this measure') +
+                ': what it did, full title, the bill, other issues and how this row was coded') + '">Details' +
+              '<span aria-hidden="true"> ▾</span></button>' +
+          '</td>' +
+        '</tr>';
+      out += _xlRowHtml(pid, d, p.i);
+      var eff = d.effLine || '';
+      if (eff) {
+        out += '<tr class="pdxlg-effr" data-pdxlg-effr="' + p.i + '">' +
+          '<td colspan="5" class="pdxlg-eff" data-pdxlg-eff="1">' + esc(eff) + '</td></tr>';
+        out += _dosRelRowHtml(pid, issueKey, d, p.i);
+      } else if (d.ptrLine) {
+        out += '<tr class="pdxlg-ptrr" data-pdxlg-ptrr="' + p.i + '">' +
+          '<td colspan="5" class="pdxlg-ptr" data-pdxlg-ptr="1">' + esc(d.ptrLine) + '</td></tr>';
+      }
+      out += '<tr class="pdxlg-morer" data-pdxlg-morer="' + p.i + '" hidden>' +
+        '<td colspan="5" class="pdxlg-more" data-pdxlg-more="1"></td></tr>';
+    }
+    return out;
+  }
+  function _dosLedgerFoldHeadHtml(cluster, issueKey, voteNoun) {
+    var rows = cluster.rows;
+    var d0 = rows[0].d;
+    var ident = d0.ident || d0.billNum || 'Measure';
+    var num = _dosDoor('pdxlg-num', d0, esc(ident));
+    if (!d0.docUrl) num += _billPageDoor(d0.billNum, d0.billSit, d0.ident);
+    var kinds = _dosKindMix(rows, voteNoun);
+    var votes = _dosVoteMix(rows);
+    var n = rows.length;
+    var noun = voteNoun === 'act' ? (n === 1 ? 'act' : 'acts') : (n === 1 ? 'vote' : 'votes');
+    var sum = esc(ident) + (kinds ? ' \u00b7 ' + esc(kinds) : '') + (votes ? ' \u00b7 ' + esc(votes) : '');
+    var aria = ident + (kinds ? ' · ' + kinds : '') + (votes ? ' · ' + votes : '') + '. Show the ' + n + ' ' + noun + '.';
+    return '<tr class="pdxlg-fold-h" data-pdxlg-fold-h="' + escAttr(cluster.key) + '">' +
+      '<td class="pdxlg-d">' + esc(_dosFoldDate(rows)) + '</td>' +
+      '<td colspan="3"><div class="pdxlg-fold-sum">' + num +
+        (kinds || votes ? '<span class="pdxlg-fold-mix"> \u00b7 ' + esc([kinds, votes].filter(Boolean).join(' \u00b7 ')) + '</span>' : '') +
+      '</div></td>' +
+      '<td class="pdxlg-c">' + _dosFoldDirHtml(rows, issueKey) +
+        '<button type="button" class="pdxlg-fold-tog" data-pdxlg-fold-tog="' + escAttr(cluster.key) + '"' +
+          ' aria-expanded="false" aria-label="' + escAttr(aria) + '">Show ' + n + ' ' + noun +
+          '<span aria-hidden="true"> ▾</span></button>' +
+      '</td></tr>';
+  }
+  function _lgFoldToggle(btn) {
+    try {
+      var body = btn.closest && btn.closest('tbody[data-pdxlg-fold]');
+      if (!body) return;
+      var open = !body.getAttribute('data-pdxlg-fold-open');
+      if (open) body.setAttribute('data-pdxlg-fold-open', '1');
+      else if (body.removeAttribute) body.removeAttribute('data-pdxlg-fold-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var label = btn.getAttribute('aria-label') || '';
+      var html = btn.innerHTML || btn.textContent || '';
+      if (open) {
+        btn.innerHTML = html.replace(/Show /g, 'Hide ').replace(/▾/g, '▴');
+        if (label) btn.setAttribute('aria-label', label.replace('Show the ', 'Hide the '));
+      } else {
+        btn.innerHTML = html.replace(/Hide /g, 'Show ').replace(/▴/g, '▾');
+        if (label) btn.setAttribute('aria-label', label.replace('Hide the ', 'Show the '));
+      }
+    } catch (e) {}
+  }
+
   function _dosLedgerHtml(pid, issueKey, r, t, opts) {
     r = r || issueRow(pid, issueKey);
     t = t || _dosTally(pid, issueKey, r && r.ov);
@@ -18233,55 +18429,21 @@
         (heads ? '<div class="pdxlg-gh">' + esc(g.h) + '</div>' : '') +
         '<table class="pdxlg-t"><thead><tr>' +
           '<th>Date</th><th>Measure</th><th>Kind</th><th>' + (g.id === 'exec' ? 'Act' : 'Vote') + '</th><th>This issue</th>' +
-        '</tr></thead><tbody>';
-      for (j = 0; j < g.rows.length; j++) {
-        var p = g.rows[j], d = p.d;
-        // The bill number is the door it already is everywhere else on this sheet:
-        // same attributes, same handler, same bill file. A row whose measure has no
-        // resolvable file prints the identity as text rather than as a dead control.
-        var num = _dosDoor('pdxlg-num', d, esc(d.ident || d.billNum || 'Measure'));
-        if (!d.docUrl) num += _billPageDoor(d.billNum, d.billSit, d.ident);
-        out += '<tr data-pdxlg-row="' + p.i + '">' +
-            '<td class="pdxlg-d">' + esc(_dosDay(d.date) || '') + '</td>' +
-            '<td>' + num + '</td>' +
-            '<td class="pdxlg-k">' + esc(p.kind.word) + '</td>' +
-            '<td class="pdxlg-v pdxlg-v-' + p.vote.cls + '">' + esc(p.vote.word) + '</td>' +
-            // ONE CHIP, AND THE WAY IN. Which way this act cut on THIS issue, in the
-            // words the tally above uses, then the control that opens the row. The
-            // other issues the vote sits on, the full title and how the row was coded
-            // are behind that control, built on the first tap (_dosLedgerMoreHtml).
-            '<td class="pdxlg-c">' + _dosCutChip(p, issueKey) +
-              '<button type="button" class="pdxlg-tog" data-pdxlg-tog="' + p.i + '" aria-expanded="false"' +
-                ' aria-label="' + escAttr('Details for ' + (d.ident || d.billNum || 'this measure') +
-                  ': what it did, full title, the bill, other issues and how this row was coded') + '">Details' +
-                '<span aria-hidden="true"> ▾</span></button>' +
-            '</td>' +
-          '</tr>';
-        out += _xlRowHtml(pid, d, p.i);
-        var eff = d.effLine || '';
-        if (eff) {
-          // ONE LINE PER ROW UNTIL ASKED. The effect sentence and the Also-on chips
-          // are folded by the stylesheet (see .pdxlg-t tr.pdxlg-effr) and open with
-          // their own row's control, or a tap on the row, and with no other — so
-          // three votes fit on the first screen. The markup is unchanged.
-          out += '<tr class="pdxlg-effr" data-pdxlg-effr="' + p.i + '">' +
-            '<td colspan="5" class="pdxlg-eff" data-pdxlg-eff="1">' + esc(eff) + '</td></tr>';
-          // The other issues this same act is stored on, each a door to that
-          // issue's drawer for this file. Its own row, under the effect line it
-          // belongs to; nothing at all when the act sits on this issue alone.
-          out += _dosRelRowHtml(pid, issueKey, d, p.i);
-        } else if (d.ptrLine) {
-          // Not this leaf's line: a pointer to the same act's line on another leaf,
-          // in its own row class so nothing reads it as an effect on this one.
-          out += '<tr class="pdxlg-ptrr" data-pdxlg-ptrr="' + p.i + '">' +
-            '<td colspan="5" class="pdxlg-ptr" data-pdxlg-ptr="1">' + esc(d.ptrLine) + '</td></tr>';
+        '</tr></thead>';
+      var clusters = _dosFoldClusters(g.rows);
+      var voteNoun = g.id === 'exec' ? 'act' : 'vote';
+      for (j = 0; j < clusters.length; j++) {
+        var cl = clusters[j];
+        if (cl.rows.length === 1) {
+          out += '<tbody>' + _dosLedgerActRowsHtml(pid, issueKey, cl.rows, false) + '</tbody>';
+        } else {
+          out += '<tbody class="pdxlg-fold" data-pdxlg-fold="' + escAttr(cl.key) + '">' +
+            _dosLedgerFoldHeadHtml(cl, issueKey, voteNoun) +
+            _dosLedgerActRowsHtml(pid, issueKey, cl.rows, true) +
+          '</tbody>';
         }
-        // Closed by default and empty until asked for: nothing about how the row
-        // was coded is on the page until a reader opens this one row.
-        out += '<tr class="pdxlg-morer" data-pdxlg-morer="' + p.i + '" hidden>' +
-          '<td colspan="5" class="pdxlg-more" data-pdxlg-more="1"></td></tr>';
       }
-      out += '</tbody></table></div>';
+      out += '</table></div>';
     }
     return out + _dosOtherBillsHtml(issueKey) + '</div>';
   }
@@ -22775,6 +22937,8 @@
     dossierLedgerHtml: _dosLedgerHtml,
     dossierLedgerMoreHtml: _dosLedgerMoreHtml,
     ledgerToggle: _lgToggle,
+    ledgerFoldToggle: _lgFoldToggle,
+    inventoryPhrase: _dosInventoryPhrase,
     congressGovUrl: _congressGovUrl,
     dossierSaidHtml: _dosSaidHtml,
     dossierRecordsHtml: function (pid, issueKey) {

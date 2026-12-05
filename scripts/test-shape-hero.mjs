@@ -287,7 +287,8 @@ section("the shape hero itself");
   const tiers = A._PDX_RD_TIERS || {};
   ok(Object.keys(tiers).some((k) => tiers[k] && tiers[k].label && t.indexOf(tiers[k].label) >= 0),
     "no _RD_TIERS vocabulary word appears in the shape hero — it invented its own ranking words");
-  ok(/· \d+ advanced · \d+ against/.test(QUIET_HERO),
+  ok(/· \d+ advanced · \d+ against/.test(QUIET_HERO) ||
+     /· \d+ (?:votes?|formal acts?|actions?) on \d+ (?:bills?|measures?)/.test(QUIET_HERO),
     "the tops chips print a tier with no counts beside it");
 
   // SPLITS — present, headed, counted, and not folded into the thin line.
