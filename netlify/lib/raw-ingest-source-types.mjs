@@ -405,7 +405,7 @@ export const NEWLY_ELECTED_SKIPPED = ["jeff_livingston", "stefany_shaheen", "tro
 // site, then opened. `found_on` names where each came from. Every URL answered
 // HTTP 200 with HTML, on its own host, to a plain curl (no custom user agent) on
 // 2026-12-04. No news or social pages. Merged into ROSTER by raw-ingest-core.mjs.
-export const FOCUS_LIST_SOURCES_CHECKED = "2026-12-04";
+export const FOCUS_LIST_SOURCES_CHECKED = "2026-12-05";
 export const FOCUS_LIST_SOURCES = [
   { politician_id: "chris_pappas", topic: "cost_living", source_type: "official House site",
     url: "https://pappas.house.gov/", found_on: "https://www.house.gov/representatives" },
@@ -449,6 +449,8 @@ export const FOCUS_LIST_SOURCES = [
     url: "https://hannahforgovernor.com/", found_on: "wikidata:Q5648933" },
   { politician_id: "victoria_broderick", topic: "cost_living", source_type: "campaign issues page",
     url: "https://www.victoria4tennessee.org/more-about-my-platform", found_on: "https://www.victoria4tennessee.org/" },
+  { politician_id: "victoria_broderick", topic: "cost_living", source_type: "campaign issues page",
+    url: "https://www.victoria4tennessee.org/issues", found_on: "https://www.victoria4tennessee.org/" },
   { politician_id: "doug_jones_al", topic: "cost_living", source_type: "campaign priorities page",
     url: "https://www.dougjones.com/priorities", found_on: "https://www.dougjones.com/" },
   { politician_id: "jd_ford", topic: "cost_living", source_type: "campaign platform page",
@@ -515,6 +517,10 @@ export const FOCUS_LIST_SOURCES = [
     url: "https://hinson.house.gov/", found_on: "https://www.house.gov/representatives" },
   { politician_id: "ashley_hinson", topic: "cost_living", source_type: "official House press releases page",
     url: "https://hinson.house.gov/media/press-releases", found_on: "https://hinson.house.gov/" },
+  { politician_id: "ashley_hinson", topic: "cost_living", source_type: "official House issues page",
+    url: "https://hinson.house.gov/issues", found_on: "https://hinson.house.gov/" },
+  { politician_id: "ashley_hinson", topic: "cost_living", source_type: "official House press release feed", source_class: "official_feed",
+    url: "https://hinson.house.gov/rss.xml", found_on: "https://hinson.house.gov/" },
   { politician_id: "julia_letlow", topic: "cost_living", source_type: "official House press releases page",
     url: "https://letlow.house.gov/media/press-releases", found_on: "https://letlow.house.gov/" },
   { politician_id: "john_james", topic: "cost_living", source_type: "official House site",
@@ -541,6 +547,16 @@ export const FOCUS_LIST_SOURCES = [
     url: "https://ansari.house.gov/", found_on: "https://www.house.gov/representatives" },
   { politician_id: "yassamin_ansari", topic: "cost_living", source_type: "official House press releases page",
     url: "https://ansari.house.gov/media/press-releases", found_on: "https://ansari.house.gov/" },
+  { politician_id: "yassamin_ansari", topic: "cost_living", source_type: "official House issues page",
+    url: "https://ansari.house.gov/issues", found_on: "https://ansari.house.gov/" },
+  { politician_id: "yassamin_ansari", topic: "cost_living", source_type: "official House issue page",
+    url: "https://ansari.house.gov/issues/affordability", found_on: "https://ansari.house.gov/" },
+  { politician_id: "yassamin_ansari", topic: "cost_living", source_type: "official House issue page",
+    url: "https://ansari.house.gov/issues/climate-change", found_on: "https://ansari.house.gov/" },
+  { politician_id: "yassamin_ansari", topic: "cost_living", source_type: "official House issue page",
+    url: "https://ansari.house.gov/issues/housing", found_on: "https://ansari.house.gov/" },
+  { politician_id: "yassamin_ansari", topic: "cost_living", source_type: "official House issue page",
+    url: "https://ansari.house.gov/issues/immigration", found_on: "https://ansari.house.gov/" },
   { politician_id: "al_green", topic: "cost_living", source_type: "official House site",
     url: "https://algreen.house.gov/", found_on: "https://www.house.gov/representatives" },
   { politician_id: "al_green", topic: "cost_living", source_type: "official House press releases page",
@@ -553,6 +569,18 @@ export const FOCUS_LIST_SOURCES = [
     url: "https://desjarlais.house.gov/", found_on: "https://www.house.gov/representatives" },
   { politician_id: "scott_desjarlais", topic: "cost_living", source_type: "official House issues page",
     url: "https://desjarlais.house.gov/issues", found_on: "https://desjarlais.house.gov/" },
+  { politician_id: "scott_desjarlais", topic: "cost_living", source_type: "official House issue page",
+    url: "https://desjarlais.house.gov/border-immigration-enforcement", found_on: "https://desjarlais.house.gov/" },
+  { politician_id: "scott_desjarlais", topic: "cost_living", source_type: "official House issue page",
+    url: "https://desjarlais.house.gov/constitution-federal-oversight", found_on: "https://desjarlais.house.gov/" },
+  { politician_id: "scott_desjarlais", topic: "cost_living", source_type: "official House issue page",
+    url: "https://desjarlais.house.gov/energy-infrastructure", found_on: "https://desjarlais.house.gov/" },
+  { politician_id: "scott_desjarlais", topic: "cost_living", source_type: "official House issue page",
+    url: "https://desjarlais.house.gov/health-care", found_on: "https://desjarlais.house.gov/" },
+  { politician_id: "scott_desjarlais", topic: "cost_living", source_type: "official House issue page",
+    url: "https://desjarlais.house.gov/veterans-issues", found_on: "https://desjarlais.house.gov/" },
+  { politician_id: "scott_desjarlais", topic: "cost_living", source_type: "official House press release feed", source_class: "official_feed",
+    url: "https://desjarlais.house.gov/?a=rss.feed", found_on: "https://desjarlais.house.gov/" },
   { politician_id: "thomas_kean", topic: "cost_living", source_type: "official House site",
     url: "https://kean.house.gov/", found_on: "https://www.house.gov/representatives" },
   { politician_id: "thomas_kean", topic: "cost_living", source_type: "official House press releases page",
@@ -573,6 +601,20 @@ export const FOCUS_LIST_SOURCES = [
     url: "https://vandrew.house.gov/", found_on: "https://www.house.gov/representatives" },
   { politician_id: "jefferson_van_drew", topic: "cost_living", source_type: "official House news page",
     url: "https://vandrew.house.gov/news/documentquery.aspx?DocumentTypeID=27", found_on: "https://vandrew.house.gov/" },
+  { politician_id: "jefferson_van_drew", topic: "cost_living", source_type: "official House issue page",
+    url: "https://vandrew.house.gov/issues/issue/?IssueID=14997", found_on: "https://vandrew.house.gov/" },
+  { politician_id: "jefferson_van_drew", topic: "cost_living", source_type: "official House issue page",
+    url: "https://vandrew.house.gov/issues/issue/?IssueID=73", found_on: "https://vandrew.house.gov/" },
+  { politician_id: "jefferson_van_drew", topic: "cost_living", source_type: "official House issue page",
+    url: "https://vandrew.house.gov/issues/issue/?IssueID=10177", found_on: "https://vandrew.house.gov/" },
+  { politician_id: "jefferson_van_drew", topic: "cost_living", source_type: "official House issue page",
+    url: "https://vandrew.house.gov/issues/issue/?IssueID=74", found_on: "https://vandrew.house.gov/" },
+  { politician_id: "jefferson_van_drew", topic: "cost_living", source_type: "official House issue page",
+    url: "https://vandrew.house.gov/issues/issue/?IssueID=10360", found_on: "https://vandrew.house.gov/" },
+  { politician_id: "jefferson_van_drew", topic: "cost_living", source_type: "official House issue page",
+    url: "https://vandrew.house.gov/issues/issue/?IssueID=14998", found_on: "https://vandrew.house.gov/" },
+  { politician_id: "jefferson_van_drew", topic: "cost_living", source_type: "official House press release feed", source_class: "official_feed",
+    url: "https://vandrew.house.gov/news/rss.aspx", found_on: "https://vandrew.house.gov/" },
   { politician_id: "jared_moskowitz", topic: "cost_living", source_type: "official House site",
     url: "https://moskowitz.house.gov/", found_on: "https://www.house.gov/representatives" },
   { politician_id: "jared_moskowitz", topic: "cost_living", source_type: "official House news feed", source_class: "official_feed",
@@ -637,6 +679,10 @@ export const FOCUS_LIST_SOURCES = [
     url: "https://halrogers.house.gov/", found_on: "https://www.house.gov/representatives" },
   { politician_id: "hal_rogers", topic: "cost_living", source_type: "official House press releases page",
     url: "https://halrogers.house.gov/press-releases", found_on: "https://halrogers.house.gov/" },
+  { politician_id: "hal_rogers", topic: "cost_living", source_type: "official House issues page",
+    url: "https://halrogers.house.gov/issues", found_on: "https://halrogers.house.gov/" },
+  { politician_id: "hal_rogers", topic: "cost_living", source_type: "official House press release feed", source_class: "official_feed",
+    url: "https://halrogers.house.gov/?a=rss.feed", found_on: "https://halrogers.house.gov/" },
   { politician_id: "darrell_issa", topic: "cost_living", source_type: "official House site",
     url: "https://issa.house.gov/", found_on: "https://www.house.gov/representatives" },
   { politician_id: "darrell_issa", topic: "cost_living", source_type: "official House press releases page",
@@ -701,6 +747,8 @@ export const FOCUS_LIST_SOURCES = [
     url: "https://kiggans.house.gov/", found_on: "https://www.house.gov/representatives" },
   { politician_id: "jennifer_kiggans", topic: "cost_living", source_type: "official House issues page",
     url: "https://kiggans.house.gov/issues/", found_on: "https://kiggans.house.gov/" },
+  { politician_id: "jennifer_kiggans", topic: "cost_living", source_type: "official House news feed", source_class: "official_feed",
+    url: "https://kiggans.house.gov/feed", found_on: "https://kiggans.house.gov/" },
   { politician_id: "hillary_scholten", topic: "cost_living", source_type: "official House site",
     url: "https://scholten.house.gov/", found_on: "https://www.house.gov/representatives" },
   { politician_id: "hillary_scholten", topic: "cost_living", source_type: "official House press releases page",
@@ -722,6 +770,8 @@ export const FOCUS_LIST_SOURCES = [
     url: "https://vivekforohio.com/the-plan/", found_on: "https://vivekforohio.com/" },
   { politician_id: "vivek_ramaswamy", topic: "cost_living", source_type: "campaign press releases page",
     url: "https://vivekforohio.com/press-releases/", found_on: "https://vivekforohio.com/" },
+  { politician_id: "vivek_ramaswamy", topic: "cost_living", source_type: "campaign news feed", source_class: "official_feed",
+    url: "https://vivekforohio.com/feed/", found_on: "https://vivekforohio.com/" },
   { politician_id: "keisha_bottoms", topic: "cost_living", source_type: "campaign issues page",
     url: "https://www.keishaforgovernor.com/issues", found_on: "https://www.keishaforgovernor.com/" },
   { politician_id: "xavier_becerra", topic: "cost_living", source_type: "campaign issues page",
@@ -732,6 +782,8 @@ export const FOCUS_LIST_SOURCES = [
     url: "https://www.xavierbecerra2026.com/priorities/health-care/", found_on: "https://www.xavierbecerra2026.com/" },
   { politician_id: "xavier_becerra", topic: "cost_living", source_type: "campaign issues page",
     url: "https://www.xavierbecerra2026.com/priorities/housing/", found_on: "https://www.xavierbecerra2026.com/" },
+  { politician_id: "xavier_becerra", topic: "cost_living", source_type: "campaign news feed", source_class: "official_feed",
+    url: "https://www.xavierbecerra2026.com/feed/", found_on: "https://www.xavierbecerra2026.com/" },
   { politician_id: "darializa_chevalier", topic: "cost_living", source_type: "campaign issues page",
     url: "https://www.darializaforcongress.com/issues", found_on: "https://www.darializaforcongress.com/" },
   { politician_id: "amish_shah", topic: "cost_living", source_type: "campaign issues page",
@@ -746,11 +798,25 @@ export const FOCUS_LIST_SOURCES = [
     url: "https://hannahforgovernor.com/economic-development/", found_on: "https://hannahforgovernor.com/" },
 ];
 
+// Third pass (2026-12-05): the 11 focus-list people who still had no documented stance
+// after the 2026-12-04 house.gov / campaign-page pass. Home and newsroom index pages
+// were already listed; they hold almost no policy text of their own. The crawler can
+// harvest linked press releases and /issues/<slug> pages, but (a) some issue pages
+// do not use that URL shape, so they were never harvested, (b) some issue indexes
+// were never listed, so their subpages were never seen, and (c) an official_feed
+// row pulls item text on the first visit, without waiting for a second harvest run.
+// Each new URL returned 200 to plain curl (default user agent) and is allowed by
+// that host's robots.txt (or the host has no robots file). No scoring, Locker,
+// publish, route, migration or sw.js changes.
 // Still uncovered:
-//   john_sununu — his campaign site (sununusenator.com, with or without www) answers 404
-//   with Wix's "ConnectYourDomain" error page (the domain is not connected to a site right
-//   now; not a bot block), Wikidata lists no official site or YouTube channel, and no other
-//   first-party page was found. Re-check when the site is back.
+//   john_sununu — his campaign site (sununusenator.com, with or without www, including
+//   /about and /issues) still answers 404 with Wix's "ConnectYourDomain" error page
+//   (the domain is not connected to a site; not a bot block). Rechecked 2026-12-05.
+//   Wikidata lists no official site or YouTube channel, and no other first-party
+//   page was found.
+//   david_jolly — davidjolly.com (home, /issues/, /issues/ethics-reform/, and
+//   /about-david/) still answers 403 to plain curl, as already marked box_blocked.
+//   No other reachable first-party page was found. Do not spoof a user agent.
 //   X accounts are not used: the pipeline has no X source (no anonymous access to posts).
 // Also not listed: governor.colorado.gov (no connection from the box) and Blakeman's
 //   campaign site (no connection); hegseth's defense.gov / war.gov pages (403, and no
