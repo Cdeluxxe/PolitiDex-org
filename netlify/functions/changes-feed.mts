@@ -28,6 +28,7 @@ import { publishDeps } from "../lib/vote-actions-db.js";
 import { recentPublishedRolls } from "../lib/vote-actions-publish.js";
 import { voteItems, positionItems, seatItems, committeeItems, cosponsorItems, statusItems, feedBody, changesPageHtml } from "../lib/coverage-pages.js";
 import { limitPublicRead } from "../lib/rate-limit.js";
+import { publicCdnHeaders, CDN_DEFAULT, CDN_SHORT } from "../lib/public-cdn-cache.mjs";
 
 const LIMIT = 30;
 const names: Record<string, string> = {};
@@ -61,10 +62,12 @@ export default async (req: Request): Promise<Response> => {
   const statuses = statusItems(congressChanges as any, LIMIT);
   const feed = feedBody({ votes, positions, seats, committees, cosponsorships, statuses }, new Date().toISOString(), errors);
   const cache = errors.length ? "public, max-age=60" : "public, max-age=300";
+  const cdn = errors.length ? CDN_SHORT : CDN_DEFAULT;
+  const headers = publicCdnHeaders({ status: 200, body: feed, cacheControl: cache, cdn });
   if (url.pathname === "/api/changes") {
-    return new Response(JSON.stringify(feed), { status: 200, headers: { "content-type": "application/json", "cache-control": cache } });
+    return new Response(JSON.stringify(feed), { status: 200, headers: { "content-type": "application/json", ...headers } });
   }
-  return new Response(changesPageHtml(feed), { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": cache } });
+  return new Response(changesPageHtml(feed), { status: 200, headers: { "content-type": "text/html; charset=utf-8", ...headers } });
 };
 
 export const config: Config = {

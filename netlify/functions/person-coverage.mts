@@ -60,6 +60,7 @@ import { ptrRecordFor } from "../lib/ptr-db.js";
 import { ldaRecordFor } from "../lib/lda-db.js";
 import { AIPAC_FEC_STORE, readRecord, servedFor } from "../lib/aipac-fec-core.mjs";
 import { limitPublicRead } from "../lib/rate-limit.js";
+import { publicCdnHeaders } from "../lib/public-cdn-cache.mjs";
 
 const storeFor = (name: string) => getStore(name);
 const committeesNow = liveFile("db/person-committees.json", committeesFile, { storeFor });
@@ -79,7 +80,7 @@ async function aipacFecFor(pid: string) {
 }
 
 const json = (status: number, body: unknown, cache = "public, max-age=300") =>
-  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": cache } });
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", ...publicCdnHeaders({ status, body, cacheControl: cache, varyQuery: true }) } });
 
 export default async (req: Request): Promise<Response> => {
   const limited = await limitPublicRead(req);

@@ -13,9 +13,10 @@ import committeesFile from "../../db/person-committees.json" with { type: "json"
 import shareIndex from "../../db/share-index.json" with { type: "json" };
 import { parseCommitteePath, committeeData } from "../lib/committee-index.mjs";
 import { committeePageHtml, committeeNotFoundHtml } from "../lib/coverage-pages.js";
+import { publicCdnHeaders, CDN_COMMITTEE } from "../lib/public-cdn-cache.mjs";
 
 const html = (status: number, body: string, cache: string) =>
-  new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": cache } });
+  new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", ...publicCdnHeaders({ status, body, cacheControl: cache, cdn: CDN_COMMITTEE }) } });
 
 export default async (req: Request): Promise<Response> => {
   // The limiter is fail-open and loaded here so a counter outage (or a test
