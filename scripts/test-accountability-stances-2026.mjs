@@ -232,7 +232,7 @@ section("5 · nothing else moved; no route or gate; one shell version; no migrat
       // breaking the tie (not 51-50). Trump's existing tax-cuts card was corrected to
       // say so. The baseline at BASE_REV still has the old wording; rewrite that one
       // sentence before comparing so this suite still pins every other existing card.
-      // Spotlight files that still say "51-50" are left alone (waiting on an explicit OK).
+      // Spotlight files now use the same official 50-50 tally (Senate roll 372).
       const expect = pid === "trump" ? b.map((c) => {
         if (!c || c.topic !== "H.R.1: Tax Cuts" || typeof c.text !== "string") return c;
         return Object.assign({}, c, { text: c.text.replace(

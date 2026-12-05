@@ -400,9 +400,9 @@ ok(R.fileName(baajaRec) === "politidex-bill-s-5653-card.png", "BAAJA card: its o
 ok(R.caption(baajaRec).includes("S. 5653") && /politidex\.fyi\/b\/119\/S\.\s*5653/.test(R.caption(baajaRec).replace(/%20/g, " ")), "BAAJA card: the caption names the bill and its page");
 
 // v14: lens cards. A big bill is drawn once per lens: same header and sponsors, only that lens's rows
-const LENS_SPEC = { "S. 5653": [["energy", 9], ["permits", 8], ["lands", 8]], "H.R. 1": [["taxes", 3], ["health", 3], ["border", 2], ["energy-debt", 3]] };
+const LENS_SPEC = { "S. 5653": [["grid", 4], ["energy", 6], ["permits", 8], ["lands", 7]], "H.R. 1": [["taxes", 3], ["health", 3], ["border", 2], ["energy-debt", 3]] };
 const hr1DataL = JSON.parse(readFileSync(join(ROOT, "scripts/fixtures/share-bill-hr1.json"), "utf8"));
-ok(R.lensesOf(baajaData).length === 3 && R.lensesOf(hr1DataL).length === 4 && R.lensesOf({ rows: [{ text: "x", lens: "a" }], lenses: [{ id: "a", label: "A" }] }).length === 0, "lensesOf: BAAJA has 3 lenses, H.R. 1 has 4, a bill with fewer than two lenses has none");
+ok(R.lensesOf(baajaData).length === 4 && R.lensesOf(hr1DataL).length === 4 && R.lensesOf({ rows: [{ text: "x", lens: "a" }], lenses: [{ id: "a", label: "A" }] }).length === 0, "lensesOf: BAAJA has 4 lenses, H.R. 1 has 4, a bill with fewer than two lenses has none");
 ok(R.normalize("bill", baajaData).lens === null && R.normalize("bill", baajaData).rows.length === 25 && R.fileName(R.normalize("bill", baajaData)) === "politidex-bill-s-5653-card.png", "no lens param: the overview card is unchanged (all rows, same file name)");
 [[baajaData, "S. 5653"], [hr1DataL, "H.R. 1"]].forEach(([data, ident]) => {
   const all = R.lensesOf(data);
