@@ -77,6 +77,7 @@ const WAS = {
   voting_access: [60, false, "yea_opposes"],
 };
 const KEYS = [...Object.keys(WAS), "states_federal_power"];
+const ALL_KEYS = [...KEYS, "proof_of_citizenship"];
 const seedOf = () => SEED.find((m) => m.number === NUM && m.congress === 119);
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -107,7 +108,7 @@ eq(seedOf().issues.filter((i) => i.isPrimary).map((i) => i.issueKey).join(","), 
     ok(withoutAccountabilityRegisterBlock(gitShow("issue-map.js")) === withoutAccountabilityRegisterBlock(R("issue-map.js")) /* both sides: HEAD may carry a declared pass */ /* the accountability pass's declared keys aside */, "issue-map.js is unchanged: no new issue key");
   }
   const addr = measureAddresses(ROOT).published.find((a) => a.sitting === "119" && a.number === NUM);
-  eq(JSON.stringify([...addr.issues].sort()), JSON.stringify([...KEYS].sort()), "the migrations map H.R. 22 to its four keys plus states_federal_power");
+  eq(JSON.stringify([...addr.issues].sort()), JSON.stringify([...ALL_KEYS].sort()), "the migrations map H.R. 22 to its four keys plus states_federal_power and proof_of_citizenship");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -255,11 +256,11 @@ function bootEye(rows, inline) {
 const ROWS = (() => { const w = {}; vm.runInNewContext(R("bill-search-index.js"), { window: w }); return w.PDX_BILL_SEARCH; })();
 const ROW = ROWS.find((r) => r[0] === "119" && r[1] === NUM);
 ok(ROW && ROW[2] === "Safeguard American Voter Eligibility (SAVE) Act", "H.R. 22 is in the eye's bill index under its title");
-eq(ROW && JSON.stringify([...ROW[5]].sort()), JSON.stringify([...KEYS].sort()), "the index row carries all five mapped topics");
+eq(ROW && JSON.stringify([...ROW[5]].sort()), JSON.stringify([...ALL_KEYS].sort()), "the index row carries all six mapped topics");
 const INLINE = (() => { const w = {}; vm.runInNewContext(R("bills-index.js"), { window: w }); return w.PDX_BILLS_INDEX; })();
 const CARD = INLINE.find((b) => b.number === NUM && b.congress === 119);
 ok(CARD && /proof of citizenship/.test(CARD.keywords) && /voter id/.test(CARD.keywords), "the curated index carries the plain-language terms readers type");
-eq(CARD && JSON.stringify([...CARD.issueKeys].sort()), JSON.stringify([...KEYS].sort()), "the curated index card carries all five mapped topics");
+eq(CARD && JSON.stringify([...CARD.issueKeys].sort()), JSON.stringify([...ALL_KEYS].sort()), "the curated index card carries all six mapped topics");
 eq(CARD && CARD.primaryIssue, "election_integrity", "the curated card's label is unchanged");
 const hrefs = (html) => [...String(html).matchAll(/<a role="option" class="pdx-eye-item pdx-eye-item--bill"[^>]*href="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&"));
 const PAGE = `/b/119/${encodeURIComponent(NUM)}`;
@@ -274,7 +275,7 @@ for (const [label, search, qs] of QUERIES) {
     ok(got.includes(PAGE), `${label}: "${q}" finds ${NUM}`);
     console.log(`      ${label}: "${q}" → ${NUM} at row ${got.indexOf(PAGE) + 1} of ${got.length}`);
     const a = String(html).split('<a role="option"').find((x) => x.includes(`href="${PAGE.replace(/&/g, "&amp;")}"`) || x.includes(`href="${PAGE}"`)) || "";
-    ok(/Whose Rule Governs/.test(a) || /\+\d+ of 5 topics/.test(a), `${label}: "${q}" — the result names the bill's five topics`);
+    ok(/Whose Rule Governs/.test(a) || /\+\d+ of 6 topics/.test(a), `${label}: "${q}" — the result names the bill's six topics`);
   }
 }
 

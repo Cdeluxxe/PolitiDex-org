@@ -599,6 +599,11 @@
    "t": "American Rescue Plan Act of 2021",
    "m": [
     {
+     "i": "ACA Premium Tax Credits",
+     "k": "aca_subsidies",
+     "d": "s"
+    },
+    {
      "i": "Affordable Child Care",
      "k": "child_care",
      "l": "Provided child-care stabilisation funding, supplemental Child Care and Development Block Grant money, and Head Start funding.",
@@ -608,6 +613,11 @@
      "i": "Affordable Housing & Renters",
      "k": "housing_support",
      "l": "Funded emergency rental and homeowner assistance; the House cleared it 220-211, the Senate 50-49.",
+     "d": "s"
+    },
+    {
+     "i": "Child Tax Credit",
+     "k": "child_tax_credit",
      "d": "s"
     },
     {
@@ -650,6 +660,11 @@
      "i": "Raise Wages & Protect Workers",
      "k": "econ_workers",
      "l": "Extended pandemic unemployment compensation through September 2021; the House cleared it 220-211, the Senate 50-49.",
+     "d": "s"
+    },
+    {
+     "i": "SNAP Food Assistance",
+     "k": "snap_benefits",
      "d": "s"
     },
     {
@@ -1237,6 +1252,11 @@
      "k": "gov_transparency",
      "l": "Required the Postal Service to publish an online public dashboard of service-performance data, broken down by delivery unit.",
      "d": "s"
+    },
+    {
+     "i": "U.S. Postal Service",
+     "k": "postal_service",
+     "d": "s"
     }
    ],
    "st": "enacted",
@@ -1478,6 +1498,11 @@
    "t": "Chips and Science Act",
    "m": [
     {
+     "i": "CHIPS & Factory Incentives",
+     "k": "chips_manufacturing",
+     "d": "s"
+    },
+    {
      "i": "Innovation & Light Rules",
      "k": "tech_innovation",
      "l": "Created the CHIPS for America Fund and authorized NSF, NIST, DOE and NASA research; the House cleared it 243-187, the Senate 64-33.",
@@ -1605,6 +1630,11 @@
    "t": "Inflation Reduction Act of 2022",
    "m": [
     {
+     "i": "ACA Premium Tax Credits",
+     "k": "aca_subsidies",
+     "d": "s"
+    },
+    {
      "i": "Climate Action & Clean Energy",
      "k": "climate_action",
      "l": "Extended and expanded wind, solar, geothermal and hydropower tax credits; the House cleared it 220-207, the Senate 50-50.",
@@ -1623,9 +1653,24 @@
      "d": "o"
     },
     {
+     "i": "Electric-Vehicle Rules & Credits",
+     "k": "ev_mandates",
+     "d": "s"
+    },
+    {
      "i": "Expand Domestic Energy Production",
      "k": "energy_production",
      "l": "Reinstated Lease Sale 257, ordered sales 258, 259 and 261, and barred federal wind and solar rights-of-way without recent onshore sales.",
+     "d": "s"
+    },
+    {
+     "i": "Insulin Costs",
+     "k": "insulin_costs",
+     "d": "s"
+    },
+    {
+     "i": "IRS Funding",
+     "k": "irs_funding",
      "d": "s"
     },
     {
@@ -2020,6 +2065,11 @@
      "d": "s"
     },
     {
+     "i": "Same-Sex Marriage",
+     "k": "same_sex_marriage",
+     "d": "s"
+    },
+    {
      "i": "Whose Rule Governs: State or Federal",
      "k": "states_federal_power",
      "l": "Barred anyone acting under state law from refusing to honor another state’s marriage record; the House cleared it 258-169, the Senate 61-36."
@@ -2315,6 +2365,11 @@
      "k": "gun_rights",
      "l": "Held under-21 gun sales for review and barred dating partners with abuse convictions; the House cleared it 234-193, the Senate 65-33.",
      "d": "o"
+    },
+    {
+     "i": "School Safety",
+     "k": "school_safety",
+     "d": "s"
     },
     {
      "i": "Stronger Gun Safety Laws",
@@ -3176,9 +3231,19 @@
      "d": "o"
     },
     {
+     "i": "Further U.S. Aid to Ukraine",
+     "k": "ukraine_aid",
+     "d": "s"
+    },
+    {
      "i": "Iran",
      "k": "iran_policy",
      "l": "Carried Iran-related sanctions in Division D, the 21st Century Peace through Strength Act; the Senate concurred 79-18."
+    },
+    {
+     "i": "Sanctions on Russia",
+     "k": "russia_sanctions",
+     "d": "s"
     },
     {
      "i": "Smart Tech Guardrails",
@@ -3200,6 +3265,16 @@
      "i": "Support for Israel",
      "k": "israel_support",
      "l": "Provided $5.2 billion for Iron Dome, David’s Sling and Iron Beam and $3.5 billion in Israel military financing; the Senate concurred 79-18.",
+     "d": "s"
+    },
+    {
+     "i": "Support for Taiwan",
+     "k": "taiwan_support",
+     "d": "s"
+    },
+    {
+     "i": "TikTok Sell-or-Ban Law",
+     "k": "tiktok_ban",
      "d": "s"
     },
     {
@@ -3354,6 +3429,11 @@
      "i": "Cut Federal Spending & Reduce Debt",
      "k": "cut_spending",
      "l": "Set discretionary spending caps for FY2024 and FY2025, enforced by sequestration; the House cleared it 314-117, the Senate 63-36.",
+     "d": "s"
+    },
+    {
+     "i": "Debt Limit",
+     "k": "debt_ceiling",
      "d": "s"
     },
     {
@@ -4017,6 +4097,11 @@
      "d": "o"
     },
     {
+     "i": "Further U.S. Aid to Ukraine",
+     "k": "ukraine_aid",
+     "d": "s"
+    },
+    {
      "i": "Strategic Engagement",
      "k": "foreign_balance",
      "l": "Would have funded Ukraine security assistance and replacement of defense articles already transferred; the House passed it 311-112."
@@ -4078,6 +4163,11 @@
      "k": "voting_access",
      "l": "Would have required proof of citizenship in person at an election office, closing mail registration; the House passed it 221-198.",
      "d": "o"
+    },
+    {
+     "i": "Proof of Citizenship to Register",
+     "k": "proof_of_citizenship",
+     "d": "s"
     },
     {
      "i": "Whose Rule Governs: State or Federal",
@@ -4800,6 +4890,11 @@
      "i": "Protect LGBTQ+ Rights",
      "k": "lgbtq_rights",
      "l": "Would bar service academies from letting a male cadet or midshipman join athletic programs designated exclusively for females.",
+     "d": "o"
+    },
+    {
+     "i": "Transgender Athletes",
+     "k": "trans_athletes",
      "d": "o"
     }
    ],
@@ -5655,6 +5750,11 @@
      "d": "s"
     },
     {
+     "i": "Further U.S. Aid to Ukraine",
+     "k": "ukraine_aid",
+     "d": "o"
+    },
+    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "d": "o"
@@ -5823,6 +5923,11 @@
      "i": "Protect LGBTQ+ Rights",
      "k": "lgbtq_rights",
      "l": "Would prohibit male participation in female sports at Department of Defense Education Activity schools; the House agreed to it 221-203.",
+     "d": "o"
+    },
+    {
+     "i": "Transgender Athletes",
+     "k": "trans_athletes",
      "d": "o"
     }
    ],
@@ -6439,6 +6544,11 @@
      "d": "s"
     },
     {
+     "i": "Electric-Vehicle Rules & Credits",
+     "k": "ev_mandates",
+     "d": "o"
+    },
+    {
      "i": "Expand Domestic Energy Production",
      "k": "energy_production",
      "l": "Struck the EPA waiver for California’s Advanced Clean Cars II regulations and barred a substantially similar rule.",
@@ -6828,6 +6938,11 @@
      "d": "s"
     },
     {
+     "i": "Border Wall",
+     "k": "border_wall",
+     "d": "s"
+    },
+    {
      "i": "Climate Action & Clean Energy",
      "k": "climate_action",
      "l": "Phased out and repealed the 2022 clean-energy and electric-vehicle tax credits; the House cleared it 218-214, the Senate 50-50.",
@@ -6850,6 +6965,11 @@
      "k": "lower_taxes",
      "l": "Made the 2017 tax cuts permanent and raised the child tax credit to $2,200, indexed; the House cleared it 218-214, the Senate 50-50.",
      "d": "s"
+    },
+    {
+     "i": "Electric-Vehicle Rules & Credits",
+     "k": "ev_mandates",
+     "d": "o"
     },
     {
      "i": "Energy & Resource Development",
@@ -6924,6 +7044,11 @@
      "d": "s"
     },
     {
+     "i": "No Tax on Tips",
+     "k": "no_tax_on_tips",
+     "d": "s"
+    },
+    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Added a large increase in defense and military spending; the House cleared it 218-214, the Senate 50-50.",
@@ -6936,6 +7061,11 @@
      "d": "s"
     },
     {
+     "i": "Protect Medicaid",
+     "k": "medicaid",
+     "d": "o"
+    },
+    {
      "i": "Protect Public Lands",
      "k": "lands_preserve",
      "l": "Required four more Arctic refuge coastal plain lease sales and rescinded park and BLM conservation funds; the House cleared it 218-214.",
@@ -6946,6 +7076,11 @@
      "k": "school_choice",
      "l": "Created a federal tax credit for donations to K-12 private-school scholarship organizations; the House cleared it 218-214, the Senate 50-50.",
      "d": "s"
+    },
+    {
+     "i": "SNAP Food Assistance",
+     "k": "snap_benefits",
+     "d": "o"
     },
     {
      "i": "Strong Border & Enforcement",
@@ -7073,6 +7208,11 @@
      "i": "Tackle the National Debt",
      "k": "national_debt",
      "l": "Reduced federal outlays by the rescinded balances, below the House’s $9.4 billion; the House cleared it 214-212, the Senate 51-48.",
+     "d": "s"
+    },
+    {
+     "i": "USAID & Foreign Aid Cuts",
+     "k": "usaid_foreign_aid",
      "d": "s"
     }
    ],
@@ -7371,6 +7511,11 @@
      "k": "voting_access",
      "l": "Would make documentary proof of citizenship a precondition of registering by mail, online or in person; the House passed it 220-208.",
      "d": "o"
+    },
+    {
+     "i": "Proof of Citizenship to Register",
+     "k": "proof_of_citizenship",
+     "d": "s"
     },
     {
      "i": "Voter ID & Election Integrity",
@@ -7743,6 +7888,11 @@
      "i": "Strengthen Every School",
      "k": "edu_balance",
      "l": "Would set a federal rule for how sex is defined in school sports eligibility; the House passed it 218-206."
+    },
+    {
+     "i": "Transgender Athletes",
+     "k": "trans_athletes",
+     "d": "o"
     }
    ],
    "st": "passed_house",
@@ -9313,6 +9463,11 @@
    "t": "To require the District of Columbia to comply with federal immigration laws.",
    "m": [
     {
+     "i": "End Sanctuary Cities",
+     "k": "sanctuary_cities",
+     "d": "s"
+    },
+    {
      "i": "Mass Deportations & Border Security",
      "k": "deportations",
      "l": "Would bar the District from refusing lawful federal requests to hold someone in custody; the House passed it 224-194.",
@@ -9438,6 +9593,11 @@
      "i": "Mental Health & Addiction",
      "k": "health_mental",
      "l": "Would reauthorize addiction and behavioral-health treatment and prevention funding; the House passed it 366-57.",
+     "d": "s"
+    },
+    {
+     "i": "Opioid Crisis Response",
+     "k": "opioid_crisis",
      "d": "s"
     },
     {
@@ -10548,6 +10708,11 @@
    "t": "To require mandatory pretrial and post conviction detention for crimes of violence and dangerous crimes and require mandatory cash bail for certain offenses that pose a threat to public safety or order in the District of Columbia, and for other purposes.",
    "m": [
     {
+     "i": "Cash Bail Reform",
+     "k": "bail_reform",
+     "d": "o"
+    },
+    {
      "i": "Criminal Justice Reform",
      "k": "justice_reform",
      "l": "Would require mandatory cash bail in the District for certain offenses that threaten public safety; the House passed it 237-179.",
@@ -10728,6 +10893,11 @@
      "i": "Raise Wages & Protect Workers",
      "k": "econ_workers",
      "l": "Would put a clock on a first union contract, ending in mediation and then an arbitration panel’s award; the House passed it 230-193.",
+     "d": "s"
+    },
+    {
+     "i": "Union & Bargaining Rights",
+     "k": "union_rights",
      "d": "s"
     }
    ],
@@ -11592,6 +11762,11 @@
    "c": "house",
    "t": "KIDS Act",
    "m": [
+    {
+     "i": "Kids Online Safety",
+     "k": "kids_online_safety",
+     "d": "s"
+    },
     {
      "i": "Privacy & Big-Tech Accountability",
      "k": "privacy_rights",
@@ -13231,6 +13406,11 @@
      "k": "voting_access",
      "l": "Would make mail applicants prove citizenship in person and give voters without ID only a provisional ballot; the House passed it 218-213.",
      "d": "o"
+    },
+    {
+     "i": "Proof of Citizenship to Register",
+     "k": "proof_of_citizenship",
+     "d": "s"
     }
    ],
    "st": "passed_both",
@@ -14293,6 +14473,11 @@
    "c": "senate",
    "t": "Gallego amendment funding timely adjudication of DACA renewal applications (S.Amdt. 5813)",
    "m": [
+    {
+     "i": "DACA & Dreamers",
+     "k": "daca_dreamers",
+     "d": "s"
+    },
     {
      "i": "Pathways to Citizenship",
      "k": "immigration_reform",

@@ -69,7 +69,7 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 eq((MIG.match(/INSERT INTO vr_measure_issues/g) || []).length, ROWS.length, "migration: one insert per pinned row");
 for (const [num, cg, key, w, meaning] of ROWS) {
   ok(!!MAP[key], `${key} is in ISSUE_MAP`);
-  const re = new RegExp(`congress = ${cg} AND number = '${esc(num)}'[\\s\\S]*?issue_key = '${key}'\\)[\\s\\S]*?\\(m_id, '${key}', ${w}, false, '${meaning}'`);
+  const re = new RegExp(`congress = ${cg} AND number = '${esc(num)}'[\\s\\S]*?issue_key = '${key}'\\)[\\s\\S]*?\\(m_[a-z0-9_]+, '${key}', ${w}, false, '${meaning}'`);
   ok(re.test(MIG), `migration: ${num} (${cg}) → ${key} ${meaning} w${w}, guarded, not primary`);
   const m = SEED.find((x) => x.number === num && x.congress === cg);
   if (m) {
