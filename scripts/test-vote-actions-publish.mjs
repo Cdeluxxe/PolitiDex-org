@@ -184,6 +184,8 @@ const res = await EP.default(new Request("https://x/api/vote-actions/published?p
 const body = await res.json();
 eq(res.status, 200, "public endpoint 200 with no sign-in");
 eq(res.headers.get("cache-control"), "public, max-age=300", "cached briefly");
+eq(res.headers.get("netlify-cdn-cache-control"), "public, durable, s-maxage=300, stale-while-revalidate=3600", "CDN caches the public read");
+eq(res.headers.get("netlify-vary"), "query", "CDN key includes the query string");
 eq(Object.keys(body.billKeys).sort(), Object.keys((await P.publishedForPolitician("robert_aderholt", deps)).billKeys).sort(), "endpoint = the gate's output");
 ok(!/rawRef|raw-ingest|memberId|bioguide|"house\/119/.test(JSON.stringify(body)), "no raw key or member id in the public response");
 eq((await EP.default(new Request("https://x/api/vote-actions/published?pid=%3Cscript%3E"))).status, 400, "malformed pid → 400");
@@ -191,6 +193,8 @@ eq([EP.config.path, JSON.stringify(EP.config.method)], ["/api/vote-actions/publi
 globalThis.__deps = { rowsForPolitician: async () => { throw new Error("db down"); }, statsForBills: async () => [] };
 const down = await EP.default(new Request("https://x/api/vote-actions/published?pid=robert_aderholt"));
 ok(down.status === 500 && !/db down/.test(await down.text()), "a failing read returns 500 without leaking detail");
+eq(down.headers.get("cache-control"), "no-store", "a 500 is not cached in the browser");
+eq(down.headers.get("netlify-cdn-cache-control"), "no-store", "a 500 is not cached at the CDN");
 
 // ── 5 · the public drawer ────────────────────────────────────────────────────
 const FILES = ["cmp-data.js", "politician-stances-core.js", "politician-stances-ext.js", "state-senate-stances.js", "stance-helpers.js",
