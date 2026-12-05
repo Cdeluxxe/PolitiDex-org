@@ -544,7 +544,7 @@ export function dailyCoverageSeries(snapshots, now = new Date()) {
 // lobbying job's runs with "nothing due" are normal. "Last good" comes from the
 // per-person as_of column (the last good read), never from the attempt time.
 const MIN = 60_000;
-const SCHEDULE_MS = { fec: 6 * MIN, ptr: 60 * MIN, lda: 1 * MIN, bills: 30 * MIN, stateVotes: 10 * MIN, aipac: 24 * 60 * MIN };
+const SCHEDULE_MS = { fec: 6 * MIN, ptr: 60 * MIN, lda: 15 * MIN, bills: 30 * MIN, stateVotes: 10 * MIN, aipac: 24 * 60 * MIN };
 const staleYellowMs = (sched) => Math.max(2 * sched, 10 * MIN);
 const staleRedMs = (sched) => Math.max(6 * sched, 60 * MIN);
 const tsOf = (v) => { const t = Date.parse(v || ""); return Number.isFinite(t) ? t : null; };
