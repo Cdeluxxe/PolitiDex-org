@@ -4538,6 +4538,15 @@ window.PDXLazy = (function () {
       .pdx-eye-lane-n.is-warm{background:rgba(148,163,184,0.1);color:#8aa0c0;letter-spacing:0.04em;}
       /* The sentence takes the whole second line on a phone, because it is a
          sentence and not a caption. */
+      /* TYPE CHIPS inside the formal lane: one horizontally scrolling row that
+         never widens the panel. Chips do not shrink or wrap; on a very narrow
+         phone the row scrolls instead of overflowing. */
+      .pdx-eye-types{display:flex;flex-wrap:nowrap;gap:0.35rem;margin:0 0.25rem 0.45rem;padding:0.05rem 0.1rem 0.25rem;max-width:100%;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+      .pdx-eye-types::-webkit-scrollbar{display:none;}
+      .pdx-eye-type-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:0.3rem;padding:0.3rem 0.6rem;border:1px solid rgba(148,163,184,0.24);border-radius:9999px;background:none;color:#8aa0c0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .13s ease,border-color .13s ease,color .13s ease;}
+      .pdx-eye-type-btn:hover{border-color:rgba(245,200,66,0.4);color:#e7d9a8;}
+      .pdx-eye-type-btn.is-on{background:rgba(245,200,66,0.12);border-color:rgba(245,200,66,0.5);color:#ffe9a8;}
+      .pdx-eye-type-btn.is-on .pdx-eye-lane-n{background:rgba(245,200,66,0.22);color:#ffe9a8;}
       .pdx-eye-lane-say{flex:1 1 100%;padding:0 0.25rem;color:#7e93b0;font-size:0.68rem;line-height:1.45;}
       .pdx-eye-lane-say b{color:#c3d0e0;font-weight:700;}
       /* THE MANDATE LANE. A third lane, not a third filter: a People's Mandate
