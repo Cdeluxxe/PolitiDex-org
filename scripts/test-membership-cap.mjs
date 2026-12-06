@@ -4,11 +4,11 @@
 // ─────────────────────────────────────────────────────────────────────────────
 //   1. NO VENDOR ROW — 403 for a comment and a vote, member or not, and nothing
 //      is written. A location_match row or a neighbour seat's row is no row.
-//   2. VERIFIED NON-MEMBER — the first comment and the first vote of the
-//      Mountain-time day write; a second comment, a second vote and a changed
-//      vote do not, and the refusal names the daily cap. Re-sending the vote on
-//      file writes nothing. The next Mountain day opens again; a UTC rollover
-//      does not. No counter fails closed.
+//   2. VERIFIED NON-MEMBER — the first 3 comments and the first 5 votes of the
+//      Mountain-time day write; a further comment, a further vote and a changed
+//      vote past the cap do not, and the refusal names the daily cap. Re-sending
+//      the vote on file writes nothing. The next Mountain day opens again; a UTC
+//      rollover does not. No counter fails closed.
 //   3. VERIFIED MEMBER — no daily cap. A lapsed or inactive flag is capped.
 //   4. THE WEBHOOK — unsigned, badly signed, stale, wrong price, pending and
 //      foreign events write nothing; only a signed event for STRIPE_PRICE_ID
@@ -73,7 +73,7 @@ function fakeBoard({ residency = [], membership = null, noCounters = false } = {
       return s.posts.filter((p) => p.seatKey === seatKey && p.authorHash === hash && p.createdAt >= since).length;
     },
     async insertPost(v) {
-      if (v.capSince && s.posts.some((p) => p.seatKey === v.seatKey && p.authorHash === v.authorHash && p.createdAt >= v.capSince)) return null;
+      if (v.capSince && s.posts.filter((p) => p.seatKey === v.seatKey && p.authorHash === v.authorHash && p.createdAt >= v.capSince).length >= (v.capLimit ?? 1)) return null;
       const row = { id: s.posts.length + 1, seatKey: v.seatKey, issueKey: v.issueKey, body: v.body, authorHash: v.authorHash, createdAt: s.clock };
       s.posts.push(row);
       s.writes++;
@@ -120,41 +120,45 @@ const MEMBER = { status: "active", currentPeriodEnd: new Date("2027-10-01T00:00:
 // ═════════════════════════════════════════════════════════════════════════════
 section("1 · no vendor row for this seat: 403, member or not, and nothing written");
 // ═════════════════════════════════════════════════════════════════════════════
-section("2 · verified non-member: one comment and one vote a day on this seat");
+section("2 · verified non-member: 3 comments and 5 votes a day on this seat");
 // ═════════════════════════════════════════════════════════════════════════════
-eq(DAILY_COMMENTS, 1, "the cap is one comment a day");
-eq(DAILY_VOTES, 1, "…and one poll vote a day");
+eq(DAILY_COMMENTS, 3, "the cap is 3 comments a day");
+eq(DAILY_VOTES, 5, "…and 5 poll votes a day");
 {
   const s = fakeBoard({ residency: VERIFIED });
-  eq((await comment(s)).status, 201, "first comment of the day writes");
-  const second = await comment(s, "And another thing.");
-  eq(second.status, 429, "second comment the same day is refused");
-  const d = await second.json();
+  for (let i = 0; i < DAILY_COMMENTS; i++) {
+    eq((await comment(s, `Comment ${i + 1}.`)).status, 201, `comment ${i + 1} of the day writes`);
+  }
+  const extra = await comment(s, "And another thing.");
+  eq(extra.status, 429, "a fourth comment the same day is refused");
+  const d = await extra.json();
   eq(d.code, "daily_cap", "…coded as the daily cap");
   eq(d.error, CAP_COPY.comment, "…with the line that names the cap");
-  eq(s.posts.length, 1, "…and only one comment is on file");
+  eq(s.posts.length, DAILY_COMMENTS, "…and only 3 comments are on file");
   s.clock = new Date("2026-10-04T05:00:00Z"); // 23:00 MDT, Oct 3
   eq((await comment(s, "Other issue.", "water")).status, 429, "a different issue later the same Mountain day is still the cap");
 
-  eq((await vote(s, "support", "housing")).status, 200, "the day's one vote writes");
-  const secondIssue = await vote(s, "support", "water");
-  eq(secondIssue.status, 429, "a vote on a second issue the same day is refused");
-  const sd = await secondIssue.json();
+  for (let i = 0; i < DAILY_VOTES; i++) {
+    eq((await vote(s, "support", ISSUES[i])).status, 200, `poll vote ${i + 1} of the day writes`);
+  }
+  const extraVote = await vote(s, "support", ISSUES[DAILY_VOTES]);
+  eq(extraVote.status, 429, "a sixth vote the same day is refused");
+  const sd = await extraVote.json();
   eq(sd.code, "daily_cap", "…coded as the daily cap");
   eq(sd.error, CAP_COPY.vote, "…with the line that names the cap");
   const changed = await vote(s, "oppose", "housing");
-  eq(changed.status, 429, "changing the vote on file the same day is refused");
+  eq(changed.status, 429, "changing a vote on file the same day is refused");
   eq(s.votes.get(`${SEAT}|housing|${H}`).choice, "support", "…and the vote on file is unchanged");
   const before = s.writes;
   const same = await vote(s, "support", "housing");
   eq(same.status, 200, "re-sending the vote already on file is accepted…");
   eq(s.writes, before, "…and writes nothing");
-  eq(s.writes, 2, "one comment and one vote on file, total");
+  eq(s.writes, DAILY_COMMENTS + DAILY_VOTES, "3 comments and 5 votes on file, total");
 
   // Counts still publish to everyone.
   const pub = await (await handleVote(req(`/api/district-board-poll?seat=${ALIAS}`), s.deps)).json();
   eq(pub.polls.find((p) => p.issueKey === "housing")?.support, 1, "counts still publish to a signed-out reader");
-  eq((await (await handlePost(req(`/api/district-board-voice?seat=${ALIAS}`), s.deps)).json()).posts.length, 1,
+  eq((await (await handlePost(req(`/api/district-board-voice?seat=${ALIAS}`), s.deps)).json()).posts.length, DAILY_COMMENTS,
     "reading stays free");
 
   // The next Mountain-time day opens again — and 23:59 does not.
@@ -162,16 +166,22 @@ eq(DAILY_VOTES, 1, "…and one poll vote a day");
   eq((await comment(s, "Late.")).status, 429, "23:59 Mountain: still capped");
   eq((await vote(s, "oppose", "housing")).status, 429, "…and the vote too");
   s.clock = new Date("2026-10-04T06:01:00Z"); // 00:01 MDT, Oct 4
-  eq((await comment(s, "New day.")).status, 201, "00:01 Mountain the next day: the comment writes");
-  eq((await comment(s, "Again.")).status, 429, "…once");
-  eq((await vote(s, "oppose", "housing")).status, 200, "…a changed vote writes");
-  eq((await vote(s, "oppose", "water")).status, 429, "…and a second vote that day is refused");
+  for (let i = 0; i < DAILY_COMMENTS; i++) {
+    eq((await comment(s, `New day ${i + 1}.`)).status, 201, `00:01 Mountain the next day: comment ${i + 1} writes`);
+  }
+  eq((await comment(s, "Again.")).status, 429, "…and a fourth that day is refused");
+  for (let i = 0; i < DAILY_VOTES; i++) {
+    eq((await vote(s, "oppose", ISSUES[i])).status, 200, `…vote ${i + 1} the next day writes`);
+  }
+  eq((await vote(s, "oppose", ISSUES[DAILY_VOTES])).status, 429, "…and a sixth vote that day is refused");
 }
 {
   // Midnight is Mountain time, not UTC: 6 p.m. MDT is already the next UTC day.
   const s = fakeBoard({ residency: VERIFIED });
   s.clock = new Date("2026-10-03T23:30:00Z"); // 17:30 MDT, Oct 3
-  eq((await comment(s)).status, 201, "a comment late in the Mountain afternoon writes");
+  for (let i = 0; i < DAILY_COMMENTS; i++) {
+    eq((await comment(s, `Afternoon ${i + 1}.`)).status, 201, `comment ${i + 1} late in the Mountain afternoon writes`);
+  }
   s.clock = new Date("2026-10-04T01:00:00Z"); // 19:00 MDT, Oct 3 — UTC has rolled to Oct 4
   eq((await comment(s, "Still Oct 3 here.")).status, 429, "UTC rolling over does not open a new day");
 }
@@ -186,11 +196,11 @@ eq(DAILY_VOTES, 1, "…and one poll vote a day");
   const s = fakeBoard({ residency: VERIFIED });
   s.deps.countPostsSince = async () => 0;
   s.deps.countVotesSince = async () => 0;
-  await comment(s);
-  await vote(s, "support", ISSUES[0]);
+  for (let i = 0; i < DAILY_COMMENTS; i++) await comment(s, `Race comment ${i + 1}.`);
+  for (let i = 0; i < DAILY_VOTES; i++) await vote(s, "support", ISSUES[i]);
   eq((await comment(s, "Racing.")).status, 429, "a comment that slips past the count is refused by the write");
-  eq((await vote(s, "oppose", ISSUES[1])).status, 429, "a second vote that slips past the count is refused by the write");
-  eq(s.writes, 2, "…one comment and one vote on file");
+  eq((await vote(s, "oppose", ISSUES[DAILY_VOTES])).status, 429, "a vote that slips past the count is refused by the write");
+  eq(s.writes, DAILY_COMMENTS + DAILY_VOTES, "…3 comments and 5 votes on file");
 }
 {
   const t0 = new Date("2026-10-03T16:00:00Z");
@@ -222,7 +232,7 @@ for (const [label, row] of [
   ["a period that ended a week ago", { status: "active", currentPeriodEnd: new Date("2026-09-26T00:00:00Z") }],
 ]) {
   const s = fakeBoard({ residency: VERIFIED, membership: row });
-  await comment(s);
+  for (let i = 0; i < DAILY_COMMENTS; i++) await comment(s, `Post ${i + 1}.`);
   eq((await comment(s, "Again.")).status, 429, `${label} is capped like a non-member`);
 }
 ok(isMember({ status: "active", currentPeriodEnd: null }), "active with no period end is a member");
@@ -431,7 +441,7 @@ const block = (ME.match(/<!-- pdx:me-membership:begin[\s\S]*?<!-- pdx:me-members
 ok(block.length > 0, "/me carries the membership block");
 const text = block.replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 ok(/reading stays free for everyone/i.test(text), "/me: reading is free");
-ok(/a verified resident gets one comment and one poll vote a day on that seat/i.test(text), "/me: one comment and one poll vote a day on that seat");
+ok(/a verified resident gets 3 comments and 5 poll votes a day on that seat/i.test(text), "/me: 3 comments and 5 poll votes a day on that seat");
 ok(!/\ba month\b|\bmonthly\b/i.test(text), "/me: the block says day, not month");
 ok(/\$20 a year removes the cap/i.test(text), "/me: $20 a year removes the cap");
 ok(/does not verify residency and does not open a seat/i.test(text), "/me: membership is not residency");
@@ -447,7 +457,7 @@ for (const w of ["stock", "stocks", "unit", "units", "share", "shares", "shareho
   ok(!new RegExp(`\\b${w.replace(/ /g, "\\s+")}\\b`, "i").test(copy), `no "${w}" on the membership block, its script or its core`);
 }
 for (const line of Object.values(CAP_COPY)) {
-  ok(/(one comment|one poll vote) a day on this seat/.test(line), "the cap line names the daily cap");
+  ok(/(3 comments|5 poll votes) a day on this seat/.test(line), "the cap line names the daily cap");
   ok(!/\ba month\b|monthly|on the 1st/i.test(line), `the cap line says day, not month: ${line}`);
   ok(!/\$|member|upgrade|pay|unlock|premium|subscribe/i.test(line), `the cap line is not a paywall slogan: ${line}`);
 }

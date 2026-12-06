@@ -1881,7 +1881,7 @@ export const voiceResidency = pgTable(
 
 // The membership flag: one row per ACCOUNT, never per seat. Membership is a $20
 // yearly Stripe subscription, and it does exactly one thing — it lifts the daily
-// cap (one comment, one poll vote a day per seat) on seats the account is ALREADY
+// cap (3 comments, 5 poll votes a day per seat) on seats the account is ALREADY
 // vendor-verified for. It is not residency: nothing here names a seat, nothing
 // here is read by the residency gate, and no code path turns a row here into a
 // voice_residency row.
