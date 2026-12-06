@@ -9265,6 +9265,11 @@
      "k": "death_penalty",
      "l": "Would add killing a law enforcement officer as an aggravating factor for the federal death penalty.",
      "d": "s"
+    },
+    {
+     "i": "Tough on Crime",
+     "k": "tough_on_crime",
+     "d": "s"
     }
    ],
    "st": "pending",
@@ -10327,6 +10332,11 @@
      "k": "safety_net_work_requirements",
      "l": "Would stop Medicaid coverage for a month when an able-bodied adult has not met a work requirement.",
      "d": "s"
+    },
+    {
+     "i": "Protect Medicaid",
+     "k": "medicaid",
+     "d": "o"
     }
    ],
    "st": "pending",
@@ -10691,6 +10701,11 @@
    "t": "United States-Israel Defense Partnership Act of 2025",
    "m": [
     {
+     "i": "Support for Israel",
+     "k": "israel_support",
+     "d": "s"
+    },
+    {
      "i": "U.S. Military Support for Israel",
      "k": "israel_military_aid",
      "l": "Would expand U.S.-Israel military cooperation and extend the U.S. weapons stockpile authority in Israel to 2029.",
@@ -10906,6 +10921,11 @@
      "k": "safety_net_work_requirements",
      "l": "Would deny federal Medicaid funds for adults who miss a community engagement requirement for three or more months.",
      "d": "s"
+    },
+    {
+     "i": "Protect Medicaid",
+     "k": "medicaid",
+     "d": "o"
     }
    ],
    "st": "pending",
@@ -10944,6 +10964,11 @@
      "i": "Keep the Estate Tax",
      "k": "estate_tax",
      "l": "Would repeal the federal estate tax and the generation-skipping transfer tax.",
+     "d": "o"
+    },
+    {
+     "i": "Wealth Inequality & Tax Fairness",
+     "k": "wealth_inequality_tax_fairness",
      "d": "o"
     }
    ],
@@ -11443,6 +11468,11 @@
      "k": "safety_net_work_requirements",
      "l": "Would narrow the exceptions to the SNAP work requirement.",
      "d": "s"
+    },
+    {
+     "i": "SNAP Food Assistance",
+     "k": "snap_benefits",
+     "d": "o"
     }
    ],
    "st": "pending",
@@ -11661,6 +11691,11 @@
    "c": "house",
    "t": "American Dream and Promise Act of 2025",
    "m": [
+    {
+     "i": "DACA & Dreamers",
+     "k": "daca_dreamers",
+     "d": "s"
+    },
     {
      "i": "Pathways to Citizenship",
      "k": "immigration_reform",
@@ -14017,6 +14052,11 @@
    "t": "To provide for a limitation on the transfer of defense articles and defense services to Israel.",
    "m": [
     {
+     "i": "Support for Israel",
+     "k": "israel_support",
+     "d": "o"
+    },
+    {
      "i": "U.S. Military Support for Israel",
      "k": "israel_military_aid",
      "l": "Would bar sales and transfers of certain U.S. weapons to Israel unless a new law names their allowed uses.",
@@ -14550,6 +14590,11 @@
      "i": "Death Penalty",
      "k": "death_penalty",
      "l": "Would allow the death penalty for distributing fentanyl when a death results.",
+     "d": "s"
+    },
+    {
+     "i": "Stop Fentanyl & Cartels",
+     "k": "immig_fentanyl",
      "d": "s"
     }
    ],
@@ -15819,6 +15864,11 @@
    "t": "Tax Excessive CEO Pay Act of 2025",
    "m": [
     {
+     "i": "Cut Income & Business Taxes",
+     "k": "lower_taxes",
+     "d": "o"
+    },
+    {
      "i": "Raise Corporate Taxes",
      "k": "corporate_tax_rate",
      "l": "Would raise the corporate income tax rate for large companies that pay their top executive over 50 times the median worker.",
@@ -16164,6 +16214,11 @@
    "c": "house",
    "t": "Billionaires Income Tax Act",
    "m": [
+    {
+     "i": "Cut Income & Business Taxes",
+     "k": "lower_taxes",
+     "d": "o"
+    },
     {
      "i": "Wealth Inequality & Tax Fairness",
      "k": "wealth_inequality_tax_fairness",
@@ -16894,6 +16949,11 @@
      "k": "h1b_visas",
      "l": "Would phase out the H-1B visa program by lowering the yearly cap each year.",
      "d": "o"
+    },
+    {
+     "i": "Modernize Legal Immigration",
+     "k": "immig_legal",
+     "d": "o"
     }
    ],
    "st": "pending",
@@ -17555,6 +17615,11 @@
      "k": "safety_net_work_requirements",
      "l": "Would end the SNAP work requirement.",
      "d": "o"
+    },
+    {
+     "i": "SNAP Food Assistance",
+     "k": "snap_benefits",
+     "d": "s"
     }
    ],
    "st": "pending",
@@ -17854,6 +17919,11 @@
      "k": "mifepristone",
      "l": "Would withdraw FDA approval of mifepristone for ending a pregnancy.",
      "d": "o"
+    },
+    {
+     "i": "Protect Reproductive Rights",
+     "k": "pro_choice",
+     "d": "o"
     }
    ],
    "st": "pending",
@@ -18130,6 +18200,11 @@
      "k": "h1b_visas",
      "l": "Would stop issuing H-1B visas for three years after the bill becomes law.",
      "d": "o"
+    },
+    {
+     "i": "Modernize Legal Immigration",
+     "k": "immig_legal",
+     "d": "o"
     }
    ],
    "st": "pending",
@@ -18295,6 +18370,11 @@
      "i": "Congress Must Authorize Hostilities with Iran",
      "k": "iran_hostilities",
      "l": "Would bar funds for military force against Iran through 2026 unless Congress declares war or authorizes it.",
+     "d": "s"
+    },
+    {
+     "i": "Diplomacy & Restraint",
+     "k": "restraint",
      "d": "s"
     }
    ],
@@ -18661,6 +18741,11 @@
    "t": "Federal Death Penalty Prohibition Act",
    "m": [
     {
+     "i": "Criminal Justice Reform",
+     "k": "justice_reform",
+     "d": "s"
+    },
+    {
      "i": "Death Penalty",
      "k": "death_penalty",
      "l": "Would bar death sentences and executions for any violation of federal law.",
@@ -18909,6 +18994,11 @@
      "i": "Abortion Pill Access",
      "k": "mifepristone",
      "l": "Would strip a provider’s REMS certification for prescribing mifepristone without an in-person visit.",
+     "d": "o"
+    },
+    {
+     "i": "Protect Reproductive Rights",
+     "k": "pro_choice",
      "d": "o"
     }
    ],
@@ -19929,6 +20019,11 @@
      "k": "safety_net_work_requirements",
      "l": "Would end the Medicaid community engagement requirement.",
      "d": "o"
+    },
+    {
+     "i": "Protect Medicaid",
+     "k": "medicaid",
+     "d": "s"
     }
    ],
    "st": "pending",
@@ -21591,6 +21686,11 @@
      "k": "safety_net_work_requirements",
      "l": "Would stop Medicaid coverage for a month when an able-bodied adult has not met a work requirement.",
      "d": "s"
+    },
+    {
+     "i": "Protect Medicaid",
+     "k": "medicaid",
+     "d": "o"
     }
    ],
    "st": "pending",
@@ -21692,6 +21792,11 @@
    "t": "United States-Israel Defense Partnership Act of 2025",
    "m": [
     {
+     "i": "Support for Israel",
+     "k": "israel_support",
+     "d": "s"
+    },
+    {
      "i": "U.S. Military Support for Israel",
      "k": "israel_military_aid",
      "l": "Would expand U.S.-Israel military cooperation and extend the U.S. weapons stockpile authority in Israel to 2029.",
@@ -21762,6 +21867,11 @@
      "i": "Keep the Estate Tax",
      "k": "estate_tax",
      "l": "Would repeal the federal estate tax and the generation-skipping transfer tax.",
+     "d": "o"
+    },
+    {
+     "i": "Wealth Inequality & Tax Fairness",
+     "k": "wealth_inequality_tax_fairness",
      "d": "o"
     }
    ],
@@ -22627,6 +22737,11 @@
      "k": "iran_hostilities",
      "l": "Would bar funds for military force against Iran that Congress has not authorized.",
      "d": "s"
+    },
+    {
+     "i": "Diplomacy & Restraint",
+     "k": "restraint",
+     "d": "s"
     }
    ],
    "st": "pending",
@@ -23089,6 +23204,11 @@
    "t": "Tax Excessive CEO Pay Act of 2025",
    "m": [
     {
+     "i": "Cut Income & Business Taxes",
+     "k": "lower_taxes",
+     "d": "o"
+    },
+    {
      "i": "Raise Corporate Taxes",
      "k": "corporate_tax_rate",
      "l": "Would raise the corporate income tax rate for large companies that pay their top executive over 50 times the median worker.",
@@ -23128,6 +23248,11 @@
    "c": "senate",
    "t": "Billionaires Income Tax Act",
    "m": [
+    {
+     "i": "Cut Income & Business Taxes",
+     "k": "lower_taxes",
+     "d": "o"
+    },
     {
      "i": "Wealth Inequality & Tax Fairness",
      "k": "wealth_inequality_tax_fairness",
@@ -23647,6 +23772,11 @@
      "k": "mifepristone",
      "l": "Would withdraw FDA approval of mifepristone for ending a pregnancy.",
      "d": "o"
+    },
+    {
+     "i": "Protect Reproductive Rights",
+     "k": "pro_choice",
+     "d": "o"
     }
    ],
    "st": "pending",
@@ -23851,6 +23981,11 @@
    "c": "senate",
    "t": "Federal Death Penalty Prohibition Act",
    "m": [
+    {
+     "i": "Criminal Justice Reform",
+     "k": "justice_reform",
+     "d": "s"
+    },
     {
      "i": "Death Penalty",
      "k": "death_penalty",
@@ -24310,6 +24445,11 @@
      "i": "H-1B Skilled-Worker Visas",
      "k": "h1b_visas",
      "l": "Would stop issuing H-1B visas for three years after the bill becomes law.",
+     "d": "o"
+    },
+    {
+     "i": "Modernize Legal Immigration",
+     "k": "immig_legal",
      "d": "o"
     }
    ],
@@ -52231,12 +52371,6 @@
    "n": "H.R. 4324",
    "c": "house",
    "t": "One Subject at a Time Act",
-   "m": [
-    {
-     "i": "Power of the Purse",
-     "k": "power_of_purse"
-    }
-   ],
    "st": "pending",
    "sl": "Pending — no final action yet",
    "o": {
@@ -53399,10 +53533,6 @@
    "c": "house",
    "t": "Patients Deserve Price Tags Act",
    "m": [
-    {
-     "i": "Cut Federal Red Tape",
-     "k": "gov_regulation"
-    },
     {
      "i": "Expand Healthcare Access",
      "k": "healthcare"
@@ -55418,10 +55548,6 @@
    "c": "senate",
    "t": "Patients Deserve Price Tags Act",
    "m": [
-    {
-     "i": "Cut Federal Red Tape",
-     "k": "gov_regulation"
-    },
     {
      "i": "Expand Healthcare Access",
      "k": "healthcare"

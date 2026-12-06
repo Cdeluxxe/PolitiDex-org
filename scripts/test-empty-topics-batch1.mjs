@@ -160,7 +160,8 @@ for (const b of BILLS) {
   eq(row && row.weight, b.w, `${b.n} seed weight`);
   eq(row && row.isPrimary, b.p, `${b.n} seed primary`);
   eq(row && row.sourceUrl, b.text, `${b.n} seed source`);
-  if (!b.existing) eq(seed.issues.length, 1, `${b.n} seed has one issue row`);
+  // Later tagger-audit batches may add a second key as a weight-45 secondary; this batch's row stays the only one it wrote.
+  if (!b.existing) ok(seed.issues.every((i) => i.issueKey === b.key || (!i.isPrimary && i.weight === 45)), `${b.n} seed has one issue row from this batch (others are weight-45 tagger-audit secondaries)`);
 }
 const index = measureAddresses(ROOT);
 for (const b of BILLS) {

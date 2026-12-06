@@ -9589,11 +9589,6 @@
     }
    ],
    "t": "One Subject at a Time Act",
-   "m": [
-    {
-     "k": "power_of_purse"
-    }
-   ],
    "tx": {
     "v": "Introduced in House",
     "d": "2025-07-10"
@@ -14066,9 +14061,6 @@
    ],
    "t": "Patients Deserve Price Tags Act",
    "m": [
-    {
-     "k": "gov_regulation"
-    },
     {
      "k": "healthcare"
     }
@@ -20697,9 +20689,6 @@
    ],
    "t": "Patients Deserve Price Tags Act",
    "m": [
-    {
-     "k": "gov_regulation"
-    },
     {
      "k": "healthcare"
     }

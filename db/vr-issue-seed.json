@@ -4184,6 +4184,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "The introduced text, Title I \"Rules for Applicable Taxpayers,\" Sec. 101 \"Elimination of deferral of tax,\" applies mark-to-market rules so that applicable taxpayers (those with income over $100,000,000 or covered assets over $1,000,000,000 for three straight years) are taxed on gains in their assets each year rather than only at sale. A yea is a vote to tax the wealthiest households more.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5427ih/html/BILLS-119hr5427ih.htm"
+        },
+        {
+          "issueKey": "lower_taxes",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: ends tax-deferral loopholes and changes over 30 tax provisions so billionaires pay more income tax; this key cuts income taxes.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5427ih/html/BILLS-119hr5427ih.htm"
         }
       ]
     },
@@ -4200,6 +4208,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The introduced text, Title I \"Rules for Applicable Taxpayers,\" Sec. 101 \"Elimination of deferral of tax,\" applies mark-to-market rules so that applicable taxpayers (those with income over $100,000,000 or covered assets over $1,000,000,000 for three straight years) are taxed on gains in their assets each year rather than only at sale. A yea is a vote to tax the wealthiest households more.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2845is/html/BILLS-119s2845is.htm"
+        },
+        {
+          "issueKey": "lower_taxes",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: ends tax-deferral loopholes and changes over 30 tax provisions so billionaires pay more income tax; this key cuts income taxes.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2845is/html/BILLS-119s2845is.htm"
         }
       ]
@@ -4218,6 +4234,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "The introduced text, Sec. 2 \"Repeal of estate and generation-skipping transfer taxes,\" adds Internal Revenue Code sec. 2210 (Termination) ending the estate tax for estates of decedents dying on or after enactment, and sec. 2664 stating that the generation-skipping transfer tax \"shall not apply\" after enactment. This key keeps a federal estate tax, so a yea opposes it.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1301ih/html/BILLS-119hr1301ih.htm"
+        },
+        {
+          "issueKey": "wealth_inequality_tax_fairness",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: repeals the estate and generation-skipping transfer taxes; this key asks the wealthiest to pay a larger share.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1301ih/html/BILLS-119hr1301ih.htm"
         }
       ]
     },
@@ -4234,6 +4258,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "The introduced text, Sec. 2 \"Repeal of estate and generation-skipping transfer taxes,\" ends the estate tax for estates of decedents dying on or after enactment and states that the generation-skipping transfer tax shall not apply after enactment. This key keeps a federal estate tax, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s587is/html/BILLS-119s587is.htm"
+        },
+        {
+          "issueKey": "wealth_inequality_tax_fairness",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: repeals the estate and generation-skipping transfer taxes; this key asks the wealthiest to pay a larger share.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s587is/html/BILLS-119s587is.htm"
         }
       ]
@@ -4252,6 +4284,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "The introduced text adds a penalty to the corporate income tax: for corporations with average annual gross receipts of at least $100,000,000, the rate is increased by percentage points set in a table once the CEO-to-median-worker pay ratio is \"greater than 50 to 1.\" A yea raises the corporate income tax rate for those companies.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5298ih/html/BILLS-119hr5298ih.htm"
+        },
+        {
+          "issueKey": "lower_taxes",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: raises the corporate tax rate on companies whose top pay is more than 50 times median worker pay.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5298ih/html/BILLS-119hr5298ih.htm"
         }
       ]
     },
@@ -4268,6 +4308,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "The introduced text adds a penalty to the corporate income tax: for corporations with average annual gross receipts of at least $100,000,000, the rate is increased by percentage points set in a table once the CEO-to-median-worker pay ratio is \"greater than 50 to 1.\" A yea raises the corporate income tax rate for those companies.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2818is/html/BILLS-119s2818is.htm"
+        },
+        {
+          "issueKey": "lower_taxes",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: raises the corporate tax rate on companies whose top pay is more than 50 times median worker pay.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2818is/html/BILLS-119s2818is.htm"
         }
       ]
@@ -4660,6 +4708,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Official title as introduced: \"To enhance bilateral defense cooperation between the United States and Israel.\" The introduced text extends and modifies U.S.-Israel anti-tunnel and counter-drone cooperation (Secs. 4-5), and Sec. 7 \"Extension of war reserves stockpile authority\" moves the end date from January 1, 2027 to January 1, 2029. A yea continues U.S. military support for Israel.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1229ih/html/BILLS-119hr1229ih.htm"
+        },
+        {
+          "issueKey": "israel_support",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: requires new U.S.-Israel defense cooperation programs, including on countering drones.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1229ih/html/BILLS-119hr1229ih.htm"
         }
       ]
     },
@@ -4677,6 +4733,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Official title as introduced: \"to enhance bilateral defense cooperation between the United States and Israel.\" The introduced text extends and modifies U.S.-Israel anti-tunnel and counter-drone cooperation, and Sec. 7 \"Extension of war reserves stockpile authority\" moves the end date from January 1, 2027 to January 1, 2029. A yea continues U.S. military support for Israel.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s554is/html/BILLS-119s554is.htm"
+        },
+        {
+          "issueKey": "israel_support",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: requires new U.S.-Israel defense cooperation programs, including on countering drones.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s554is/html/BILLS-119s554is.htm"
         }
       ]
     },
@@ -4693,6 +4757,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "Official title as introduced: \"To provide for a limitation on the transfer of defense articles and defense services to Israel.\" The introduced text says the United States \"may not sell, transfer, or authorize a license for the export of any defense article described in subsection (b)\" to Israel unless a law is enacted identifying the specific purposes for their use. This key keeps U.S. military aid and arms sales to Israel, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3565ih/html/BILLS-119hr3565ih.htm"
+        },
+        {
+          "issueKey": "israel_support",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: bars selling or transferring certain bombs, guidance kits and artillery shells to Israel except under set conditions.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3565ih/html/BILLS-119hr3565ih.htm"
         }
       ]
@@ -4813,6 +4885,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Official title as introduced: \"To amend the Immigration and Nationality Act to provide for a pause on the issuance of H-1B visas until certain limitations on the issuance thereof are implemented.\" The introduced text in Sec. 2, \"Pausing the issuance of H-1B visas,\" says \"no alien may be issued\" an H-1B visa until 3 years after enactment. This key keeps and expands H-1B visas, so a yea opposes it.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8443ih/html/BILLS-119hr8443ih.htm"
+        },
+        {
+          "issueKey": "immig_legal",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: pauses issuing H-1B employment visas until new limits on them are in place.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8443ih/html/BILLS-119hr8443ih.htm"
         }
       ]
     },
@@ -4830,6 +4910,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Official title as introduced: \"A bill to amend the Immigration and Nationality Act to provide for a pause on the issuance of H-1B visas until certain limitations on the issuance thereof are implemented.\" The introduced text in Sec. 2, \"Suspending the issuance of H-1B visas,\" says \"no alien may be issued\" an H-1B visa until 3 years after enactment. This key keeps and expands H-1B visas, so a yea opposes it.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5097is/html/BILLS-119s5097is.htm"
+        },
+        {
+          "issueKey": "immig_legal",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: pauses issuing H-1B employment visas until new limits on them are in place.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5097is/html/BILLS-119s5097is.htm"
         }
       ]
     },
@@ -4846,6 +4934,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "Official title as introduced: \"To amend the Immigration and Nationality Act to eliminate the H-1B program, and for other purposes.\" The introduced text in Sec. 2, \"Elimination of H-1B program,\" lowers the yearly H-1B limit to 10,000 in fiscal year 2026, 9,000 in 2027, 8,000 in 2028, and so on. This key keeps and expands H-1B visas, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6937ih/html/BILLS-119hr6937ih.htm"
+        },
+        {
+          "issueKey": "immig_legal",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: eliminates the H-1B program, a main U.S. employment visa.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6937ih/html/BILLS-119hr6937ih.htm"
         }
       ]
@@ -5085,6 +5181,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Official title as introduced: \"To prohibit a REMS-certified provider from prescribing mifepristone without an in-person visit and a medical license in the State in which the patient resides, and for other purposes.\" The introduced text in Sec. 3 says a REMS-certified provider that knowingly prescribes, dispenses, or administers mifepristone without an in-person visit \"shall lose REMS-certified status\" for not less than 2 years. This key keeps mifepristone available, including by telehealth and mail, so a yea opposes it.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9421ih/html/BILLS-119hr9421ih.htm"
+        },
+        {
+          "issueKey": "pro_choice",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: bars prescribing mifepristone without an in-person visit and a medical license in the patient's state.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9421ih/html/BILLS-119hr9421ih.htm"
         }
       ]
     },
@@ -5119,6 +5223,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Official title as introduced: \"To provide that the approved application under the Federal Food, Drug, and Cosmetic Act for the drug mifepristone for the purpose of the termination of intrauterine pregnancy is deemed to have been withdrawn, to establish a Federal tort for harm to women caused by chemical abortion drugs, and for other purposes.\" The introduced text in Sec. 2, \"Withdrawal of approval of the drug mifepristone for termination of pregnancy,\" withdraws approval of the FDA application for mifepristone with that indication 14 days after enactment. This key keeps mifepristone available, including by telehealth and mail, so a yea opposes it.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7902ih/html/BILLS-119hr7902ih.htm"
+        },
+        {
+          "issueKey": "pro_choice",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: treats the approval of mifepristone for ending a pregnancy as withdrawn.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7902ih/html/BILLS-119hr7902ih.htm"
         }
       ]
     },
@@ -5135,6 +5247,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "Official title as introduced: \"A bill to provide that the approved application under the Federal Food, Drug, and Cosmetic Act for the drug mifepristone for the purpose of the termination of intrauterine pregnancy is deemed to have been withdrawn, to establish a Federal tort for harm to women caused by chemical abortion drugs, and for other purposes.\" The introduced text in Sec. 2, \"Withdrawal of approval of the drug mifepristone for termination of pregnancy,\" withdraws approval of the FDA application for mifepristone with that indication 14 days after enactment. This key keeps mifepristone available, including by telehealth and mail, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4066is/html/BILLS-119s4066is.htm"
+        },
+        {
+          "issueKey": "pro_choice",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: treats the approval of mifepristone for ending a pregnancy as withdrawn.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4066is/html/BILLS-119s4066is.htm"
         }
       ]
@@ -5272,6 +5392,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Official title as introduced: \"To amend title 18, United States Code, to provide additional aggravating factors for the imposition of the death penalty based on the status of the victim.\" The introduced text in Sec. 2 adds a new aggravating factor to 18 U.S.C. 3592(c), \"Killing or targeting of law enforcement officer\". This key keeps and uses the death penalty for the worst crimes, so a yea supports it.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr378ih/html/BILLS-119hr378ih.htm"
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: makes killing or targeting a police officer, firefighter or first responder a death-penalty aggravating factor.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr378ih/html/BILLS-119hr378ih.htm"
         }
       ]
     },
@@ -5288,6 +5416,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Official title as introduced: \"To amend the Controlled Substances Act to provide for punishment for the knowing distribution of fentanyl, if death results, and for other purposes.\" The introduced text in Sec. 2 adds Controlled Substances Act sec. 424, under which a person convicted of distributing, possessing with intent to distribute, or manufacturing fentanyl \"shall, if death results, be punished\" by death or imprisonment. This key keeps and uses the death penalty for the worst crimes, so a yea supports it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3764ih/html/BILLS-119hr3764ih.htm"
+        },
+        {
+          "issueKey": "immig_fentanyl",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: sets punishment for knowingly distributing fentanyl when death results.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3764ih/html/BILLS-119hr3764ih.htm"
         }
       ]
@@ -5306,6 +5442,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Official title as introduced: \"To prohibit the imposition of the death penalty for any violation of Federal law, and for other purposes.\" The introduced text in Sec. 2(a) says \"no person may be sentenced to death or put to death\" on or after enactment \"for any violation of Federal law\". This key keeps and uses the death penalty, so a yea opposes it.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8940ih/html/BILLS-119hr8940ih.htm"
+        },
+        {
+          "issueKey": "justice_reform",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: prohibits the death penalty for any violation of federal law.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8940ih/html/BILLS-119hr8940ih.htm"
         }
       ]
     },
@@ -5322,6 +5466,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "Official title as introduced: \"A bill to prohibit the imposition of the death penalty for any violation of Federal law, and for other purposes.\" The introduced text in Sec. 2(a) says \"no person may be sentenced to death or put to death\" on or after enactment \"for any violation of Federal law\". This key keeps and uses the death penalty, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4608is/html/BILLS-119s4608is.htm"
+        },
+        {
+          "issueKey": "justice_reform",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: prohibits the death penalty for any violation of federal law.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4608is/html/BILLS-119s4608is.htm"
         }
       ]
@@ -5408,6 +5560,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Official title as introduced: \"To prohibit the use of funds to use military force in or against Iran, and for other purposes.\" The introduced text in Sec. 2 says no funds \"may be obligated or expended\" through December 31, 2026 \"for any use of military force in or against the Islamic Republic of Iran unless Congress has declared war on Iran\" or enacted specific statutory authorization, with exceptions consistent with War Powers Resolution sec. 2(c). A yea requires Congress to authorize hostilities against Iran.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8707ih/html/BILLS-119hr8707ih.htm"
+        },
+        {
+          "issueKey": "restraint",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: bars federal funds for using military force in or against Iran.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8707ih/html/BILLS-119hr8707ih.htm"
         }
       ]
     },
@@ -5424,6 +5584,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Official title as introduced: \"A bill to prohibit the use of funds for military force against Iran, and for other purposes.\" The introduced text in Sec. 2, \"Prohibition of unauthorized military force in or against Iran,\" opens with findings that Congress has not declared war on Iran or enacted a specific authorization for force. A yea requires Congress to authorize hostilities against Iran.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2087is/html/BILLS-119s2087is.htm"
+        },
+        {
+          "issueKey": "restraint",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: bars federal funds for using military force against Iran.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2087is/html/BILLS-119s2087is.htm"
         }
       ]
@@ -5901,6 +6069,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Official title as introduced: \"To amend the Food and Nutrition Act of 2008 to standardize work requirements for able-bodied adults enrolled in the supplemental nutrition assistance program.\" The introduced text in Sec. 2 rewrites the exceptions in section 6(o)(3) of the Food and Nutrition Act of 2008 so the exceptions are limited to people \"under 18 or over 65 years of age,\" the medically unfit, parents of a child under 7, those otherwise exempt, and pregnant women. A yea requires work, training or volunteering to keep benefits.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1528ih/html/BILLS-119hr1528ih.htm"
+        },
+        {
+          "issueKey": "snap_benefits",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: applies SNAP work requirements to adults up to age 65 instead of 55; this key protects who is eligible.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1528ih/html/BILLS-119hr1528ih.htm"
         }
       ]
     },
@@ -5917,6 +6093,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Official title as introduced: \"To amend title XIX of the Social Security Act to implement a minimum work requirement for able-bodied adults enrolled in State Medicaid programs.\" The introduced text in Sec. 2 says that \"beginning January 1, 2026,\" a State plan may \"not provide medical assistance\" for a month to an able-bodied adult who has not met the work requirement. A yea requires work, training or volunteering to keep benefits.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1059ih/html/BILLS-119hr1059ih.htm"
+        },
+        {
+          "issueKey": "medicaid",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: adults 18 to 65 must work or volunteer 20 hours a week to qualify for Medicaid; this key keeps or widens eligibility.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1059ih/html/BILLS-119hr1059ih.htm"
         }
       ]
@@ -5935,6 +6119,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Official title as introduced: \"A bill to amend title XIX of the Social Security Act to implement a minimum work requirement for able-bodied adults enrolled in State Medicaid programs.\" The introduced text in Sec. 2 says that \"beginning January 1, 2026,\" a State plan may \"not provide medical assistance\" for a month to an able-bodied adult who has not met the work requirement. A yea requires work, training or volunteering to keep benefits.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s447is/html/BILLS-119s447is.htm"
+        },
+        {
+          "issueKey": "medicaid",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: adults 18 to 65 must work or volunteer 20 hours a week to qualify for Medicaid; this key keeps or widens eligibility.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s447is/html/BILLS-119s447is.htm"
         }
       ]
     },
@@ -5951,6 +6143,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Official title as introduced: \"To amend title XIX of the Social Security Act to establish a community engagement requirement for certain individuals under the Medicaid program.\" The introduced text in Sec. 1 adds a Medicaid funding limit for any individual who \"did not meet the community engagement requirement\" for \"3 or more preceding months\" in a calendar year. A yea requires work, training or volunteering to keep benefits.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1279ih/html/BILLS-119hr1279ih.htm"
+        },
+        {
+          "issueKey": "medicaid",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: adults 18 to 65 must log 80 hours a month of work or service, and states may disenroll those who do not.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1279ih/html/BILLS-119hr1279ih.htm"
         }
       ]
@@ -5969,6 +6169,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Official title as introduced: \"To amend the Food and Nutrition Act of 2008 to repeal the particular work requirement that disqualifies able-bodied adults for eligibility to participate in the supplemental nutrition assistance program.\" The introduced text in Sec. 3 amends section 6 of the Food and Nutrition Act of 2008 by \"striking subsection (o),\" the work requirement. This key requires work hours for benefits, so a yea opposes it.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7522ih/html/BILLS-119hr7522ih.htm"
+        },
+        {
+          "issueKey": "snap_benefits",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: repeals the SNAP work rule that limits some adults to 3 months of benefits in 36 months.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7522ih/html/BILLS-119hr7522ih.htm"
         }
       ]
     },
@@ -5985,6 +6193,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "Official title as introduced: \"To amend title XIX of the Social Security Act to eliminate the community engagement requirement under the Medicaid program, and to direct the Secretary of Health and Human Services to issue guidance on enrolling or reenrolling individuals affected by such requirement.\" The introduced text in Sec. 2, \"Elimination of Medicaid community engagement requirement,\" strikes \"subsection (xx)\" of section 1902 of the Social Security Act. This key requires work hours for benefits, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11194ih/html/BILLS-119hr11194ih.htm"
+        },
+        {
+          "issueKey": "medicaid",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: eliminates the Medicaid community engagement (work) requirement.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11194ih/html/BILLS-119hr11194ih.htm"
         }
       ]
@@ -7335,6 +7551,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "CRS summary: gives qualifying people who entered as minors a path to permanent resident status.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1589ih/html/BILLS-119hr1589ih.htm"
+        },
+        {
+          "issueKey": "daca_dreamers",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: gives 10-year conditional permanent resident status to people who came to the U.S. as minors.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1589ih/html/BILLS-119hr1589ih.htm"
         }
       ]
