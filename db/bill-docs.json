@@ -8367,6 +8367,175 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/471"
   },
+  "119|H.R. 569": {
+   "s": "119",
+   "n": "H.R. 569",
+   "c": "house",
+   "t": "Birthright Citizenship Act of 2025",
+   "m": [
+    {
+     "i": "Birthright Citizenship",
+     "k": "birthright_citizenship",
+     "l": "Would limit automatic citizenship at birth to children with a parent who is a citizen, green card holder or in the military.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-21"
+   },
+   "sp": {
+    "s": [
+     "brian_babin"
+    ],
+    "c": [
+     "dan_crenshaw",
+     "buddy_carter",
+     "derrick_van_orden",
+     "dale_strong",
+     "warren_davidson",
+     "ben_cline",
+     "troy_nehls",
+     "andy_biggs",
+     "andrew_ogles",
+     "eric_burlison",
+     "diana_harshbarger",
+     "chip_roy",
+     "john_rose",
+     "david_rouzer",
+     "brandon_gill",
+     "randy_weber",
+     "eli_crane",
+     "morgan_luttrell",
+     "nathaniel_moran",
+     "rich_mccormick",
+     "josh_brecheen",
+     "ralph_norman",
+     "arrington",
+     "ron_estes",
+     "ronny_jackson",
+     "thomas_tiffany",
+     "tony_wied",
+     "andrew_clyde",
+     "aaron_bean",
+     "hudson",
+     "c_franklin",
+     "austin_scott",
+     "mike_collins",
+     "keith_self",
+     "john_rutherford",
+     "harriet_hageman",
+     "pat_fallon",
+     "mary_miller",
+     "michael_guest",
+     "mike_haridopolos",
+     "andy_harris",
+     "mtg",
+     "mike_rogers_al",
+     "daniel_webster",
+     "russell_fry",
+     "troy_downing",
+     "sheri_biggs",
+     "john_mcguire",
+     "david_taylor",
+     "mark_harris",
+     "robert_aderholt",
+     "ashley_hinson",
+     "nancy_mace",
+     "charles_chuck_edwards",
+     "craig_goldman",
+     "brad_knott",
+     "kennedy",
+     "nicholas_begich",
+     "mark_messmer",
+     "andy_barr",
+     "addison_mcdowell",
+     "boebert",
+     "paul_gosar",
+     "tim_moore",
+     "w_steube",
+     "scott_desjarlais",
+     "wesley_hunt",
+     "glenn_grothman",
+     "rfine",
+     "donalds",
+     "michael_cloud",
+     "brian_jack",
+     "gus_bilirakis",
+     "pfluger",
+     "massie",
+     "tom_mcclintock",
+     "jimmy_patronis",
+     "scott_perry",
+     "derek_schmidt",
+     "matt_van_epps",
+     "cory_mills",
+     "julia_letlow",
+     "barry_moore",
+     "ken_calvert",
+     "h_griffith",
+     "michael_baumgartner",
+     "julie_fedorchak",
+     "beth_van_duyne",
+     "scott_fitzgerald",
+     "gregory_murphy",
+     "gary_palmer",
+     "rudy_yakym",
+     "joe_wilson",
+     "robert_onder"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-01-21",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/569"
+  },
+  "119|H.R. 694": {
+   "s": "119",
+   "n": "H.R. 694",
+   "c": "house",
+   "t": "Restoring Trade Fairness Act",
+   "m": [
+    {
+     "i": "Tariffs on China & Unfair Trade",
+     "k": "tariffs_china",
+     "l": "Would end normal trade relations with China and set tariffs of at least 35% on Chinese imports.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-23"
+   },
+   "sp": {
+    "s": [
+     "john_moolenaar"
+    ],
+    "c": [
+     "tom_suozzi",
+     "mario_diaz_balart"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-23",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/694"
+  },
   "119|H.R. 884": {
    "s": "119",
    "n": "H.R. 884",
@@ -8961,6 +9130,435 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1181"
   },
+  "119|H.R. 1229": {
+   "s": "119",
+   "n": "H.R. 1229",
+   "c": "house",
+   "t": "United States-Israel Defense Partnership Act of 2025",
+   "m": [
+    {
+     "i": "U.S. Military Support for Israel",
+     "k": "israel_military_aid",
+     "l": "Would expand U.S.-Israel military cooperation and extend the U.S. weapons stockpile authority in Israel to 2029.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-12"
+   },
+   "sp": {
+    "s": [
+     "joe_wilson"
+    ],
+    "c": [
+     "donald_norcross",
+     "zach_nunn",
+     "laura_gillen",
+     "claudia_tenney",
+     "josh_gottheimer",
+     "fitzpatrick",
+     "frederica_wilson",
+     "jared_moskowitz",
+     "don_davis",
+     "guy_reschenthaler",
+     "sanford_bishop",
+     "lois_frankel",
+     "chris_smith",
+     "jennifer_kiggans",
+     "dan_crenshaw",
+     "walberg",
+     "sarah_mcbride",
+     "debbie_wasserman_schultz",
+     "thomas_kean",
+     "shri_thanedar",
+     "eric_sorensen",
+     "brian_jack",
+     "patrick_ryan",
+     "jefferson_van_drew",
+     "mike_ezell",
+     "nikema_williams",
+     "sarah_elfreth",
+     "ted_lieu",
+     "wesley_hunt",
+     "joseph_morelle",
+     "mike_lawler",
+     "brendan_boyle",
+     "mike_haridopolos",
+     "dale_strong",
+     "pallone",
+     "timothy_kennedy",
+     "glenn_grothman",
+     "grace_meng",
+     "rob_bresnahan",
+     "pat_harrigan",
+     "tom_suozzi",
+     "john_rutherford",
+     "nicolas_lalota",
+     "meeks",
+     "nicholas_langworthy",
+     "ann_wagner",
+     "robert_wittman",
+     "adrian_smith",
+     "pete_stauber",
+     "dina_titus",
+     "carol_miller",
+     "scott_peters",
+     "chris_pappas",
+     "david_kustoff",
+     "ami_bera",
+     "garbarino",
+     "gus_bilirakis",
+     "david_valadao",
+     "wesley_bell",
+     "brad_schneider",
+     "greg_landsman",
+     "jared_golden",
+     "tim_moore",
+     "jonathan_jackson",
+     "yvette_clarke",
+     "chrissy_houlahan",
+     "tom_barrett",
+     "jake_auchincloss",
+     "shontel_brown",
+     "johnny_olszewski",
+     "neguse",
+     "susie_lee",
+     "dan_goldman",
+     "seth_moulton",
+     "lance_gooden",
+     "maria_salazar",
+     "angie_craig",
+     "derrick_van_orden",
+     "morgan_luttrell",
+     "william_keating",
+     "henry_cuellar",
+     "derek_schmidt",
+     "frank_mrvan",
+     "randy_feenstra",
+     "david_joyce",
+     "marie_gluesenkamp_perez",
+     "monica_de_la_cruz",
+     "gabe_evans",
+     "mike_flood",
+     "emilia_sykes",
+     "sydney_kamlager_dove",
+     "c_franklin",
+     "kelly_morrison",
+     "laurel_lee",
+     "torres",
+     "daniel_webster",
+     "vicente_gonzalez",
+     "john_mannion",
+     "suhas_subramanyam",
+     "bryan_steil",
+     "laura_friedman",
+     "brad_sherman",
+     "norma_torres",
+     "jeff_hurd",
+     "daniel_meuser",
+     "brandon_gill",
+     "hudson",
+     "ed_case",
+     "scott_desjarlais",
+     "janelle_bynum",
+     "gabe_amo",
+     "adam_gray",
+     "eugene_vindman",
+     "gilbert_cisneros",
+     "ben_cline",
+     "stefanik",
+     "mike_levin",
+     "kevin_kiley",
+     "randy_weber",
+     "julie_johnson",
+     "michael_baumgartner",
+     "lucy_mcbath",
+     "marc_veasey",
+     "juan_ciscomani",
+     "rudy_yakym",
+     "addison_mcdowell",
+     "salud_carbajal",
+     "josh_riley",
+     "john_rose",
+     "kristen_mcdonald_rivet",
+     "ashley_hinson",
+     "george_latimer",
+     "haley_stevens",
+     "april_mcclain_delaney",
+     "craig_goldman",
+     "darren_soto",
+     "rfine",
+     "michael_rulli",
+     "steny_hoyer",
+     "maggie_goodlander",
+     "john_mcguire",
+     "jeff_crank",
+     "luz_rivas",
+     "jason_smith",
+     "mike_quigley",
+     "buddy_carter",
+     "jack_bergman",
+     "pat_fallon",
+     "jefferson_shreve",
+     "brad_finstad",
+     "gregory_murphy",
+     "kweisi_mfume",
+     "chuck_fleischmann",
+     "mike_bost",
+     "don_bacon",
+     "russell_fry",
+     "glenn_ivey",
+     "marilyn_strickland",
+     "george_whitesides",
+     "mark_messmer",
+     "troy_downing",
+     "robert_menendez",
+     "young_kim",
+     "ron_estes",
+     "william_timmons",
+     "steven_horsford",
+     "hillary_scholten",
+     "john_larson",
+     "james_walkinshaw",
+     "brad_knott",
+     "kathy_castor",
+     "matt_van_epps",
+     "nicole_malliotakis"
+    ]
+   },
+   "su": {
+    "c": 5
+   },
+   "h": [
+    {
+     "d": "2025-02-12",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1229"
+  },
+  "119|H.R. 1301": {
+   "s": "119",
+   "n": "H.R. 1301",
+   "c": "house",
+   "t": "Death Tax Repeal Act",
+   "m": [
+    {
+     "i": "Keep the Estate Tax",
+     "k": "estate_tax",
+     "l": "Would repeal the federal estate tax and the generation-skipping transfer tax.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-13"
+   },
+   "sp": {
+    "s": [
+     "randy_feenstra"
+    ],
+    "c": [
+     "sanford_bishop",
+     "jason_smith",
+     "emmer",
+     "vern_buchanan",
+     "david_rouzer",
+     "brad_finstad",
+     "chuck_fleischmann",
+     "mark_amodei",
+     "claudia_tenney",
+     "scott_perry",
+     "daniel_meuser",
+     "dale_strong",
+     "ryan_zinke",
+     "scott_fitzgerald",
+     "darin_lahood",
+     "john_moolenaar",
+     "jake_ellzey",
+     "john_joyce",
+     "gus_bilirakis",
+     "andrew_clyde",
+     "mike_collins",
+     "diana_harshbarger",
+     "randy_weber",
+     "robert_latta",
+     "mike_bost",
+     "monica_de_la_cruz",
+     "bmoore",
+     "dan_crenshaw",
+     "pete_stauber",
+     "juan_ciscomani",
+     "eli_crane",
+     "eric_burlison",
+     "carol_miller",
+     "mike_lawler",
+     "beth_van_duyne",
+     "ronny_jackson",
+     "brian_babin",
+     "ann_wagner",
+     "nancy_mace",
+     "riley_moore",
+     "kat_cammack",
+     "boebert",
+     "russell_fry",
+     "michael_cloud",
+     "rich_mccormick",
+     "don_bacon",
+     "darrell_issa",
+     "pfluger",
+     "chip_roy",
+     "max_miller",
+     "buddy_carter",
+     "adrian_smith",
+     "derek_schmidt",
+     "roger_williams",
+     "ben_cline",
+     "nicholas_langworthy",
+     "lloyd_smucker",
+     "mike_ezell",
+     "mike_rogers_al",
+     "troy_downing",
+     "c_franklin",
+     "andy_biggs",
+     "john_rutherford",
+     "rudy_yakym",
+     "charles_chuck_edwards",
+     "addison_mcdowell",
+     "stephanie_bice",
+     "mike_kelly",
+     "tom_barrett",
+     "garbarino",
+     "james_baird",
+     "derrick_van_orden",
+     "david_kustoff",
+     "glenn_thompson",
+     "dan_newhouse",
+     "keith_self",
+     "sam_graves",
+     "brandon_gill",
+     "zach_nunn",
+     "david_valadao",
+     "julia_letlow",
+     "ken_calvert",
+     "kevin_hern",
+     "pat_fallon",
+     "russ_fulcher",
+     "foxx",
+     "gary_palmer",
+     "thomas_tiffany",
+     "andrew_ogles",
+     "nathaniel_moran",
+     "michael_mccaul",
+     "mark_alford",
+     "guthrie",
+     "michael_guest",
+     "clay_higgins",
+     "gabe_evans",
+     "mariannette_miller_meeks",
+     "ashley_hinson",
+     "h_griffith",
+     "steve_womack",
+     "trent_kelly",
+     "tim_moore",
+     "tom_mcclintock",
+     "mark_harris",
+     "troy_balderson",
+     "erin_houchin",
+     "tracey_mann",
+     "michael_rulli",
+     "tony_wied",
+     "vince_fong",
+     "mike_simpson",
+     "w_steube",
+     "pete_sessions",
+     "aaron_bean",
+     "gregory_murphy",
+     "david_taylor",
+     "jeff_crank",
+     "sheri_biggs",
+     "maloy",
+     "rob_bresnahan",
+     "comer",
+     "michelle_fischbach",
+     "warren_davidson",
+     "jefferson_van_drew",
+     "michael_turner",
+     "mike_carey",
+     "jeff_hurd",
+     "cory_mills",
+     "john_rose",
+     "joe_wilson",
+     "ralph_norman",
+     "bruce_westerman",
+     "lance_gooden",
+     "marlin_stutzman",
+     "austin_scott",
+     "kevin_kiley",
+     "mike_haridopolos",
+     "don_davis",
+     "mtg",
+     "mary_miller",
+     "barry_moore",
+     "rick_allen",
+     "jack_bergman",
+     "scott_desjarlais",
+     "mike_flood",
+     "andy_harris",
+     "andy_barr",
+     "jim_jordan",
+     "mark_messmer",
+     "mario_diaz_balart",
+     "paul_gosar",
+     "walberg",
+     "french_hill",
+     "john_mcguire",
+     "arrington",
+     "robert_aderholt",
+     "troy_nehls",
+     "julie_fedorchak",
+     "nicholas_begich",
+     "tim_burchett",
+     "donalds",
+     "michael_baumgartner",
+     "nicole_malliotakis",
+     "rick_crawford",
+     "morgan_luttrell",
+     "neal_dunn",
+     "massie",
+     "brian_mast",
+     "hal_rogers",
+     "john_carter",
+     "hudson",
+     "david_joyce",
+     "craig_goldman",
+     "guy_reschenthaler",
+     "jefferson_shreve",
+     "stefanik",
+     "brad_knott",
+     "daniel_webster",
+     "robert_onder",
+     "matt_van_epps"
+    ]
+   },
+   "su": {
+    "c": 2
+   },
+   "h": [
+    {
+     "d": "2025-02-13",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1301"
+  },
   "119|H.R. 1366": {
    "s": "119",
    "n": "H.R. 1366",
@@ -9007,6 +9605,43 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1366"
+  },
+  "119|H.R. 1504": {
+   "s": "119",
+   "n": "H.R. 1504",
+   "c": "house",
+   "t": "China Trade Relations Act of 2025",
+   "m": [
+    {
+     "i": "Tariffs on China & Unfair Trade",
+     "k": "tariffs_china",
+     "l": "Would end normal trade relations treatment for Chinese products, so higher tariff rates apply.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-21"
+   },
+   "sp": {
+    "s": [
+     "chris_smith"
+    ],
+    "c": [
+     "thomas_tiffany",
+     "andrew_ogles"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-21",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1504"
   },
   "119|H.R. 1526": {
    "s": "119",
@@ -9462,6 +10097,168 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1968"
   },
+  "119|H.R. 1973": {
+   "s": "119",
+   "n": "H.R. 1973",
+   "c": "house",
+   "t": "No Pay for Congress During Default or Shutdown Act",
+   "m": [
+    {
+     "i": "Congressional Pay",
+     "k": "congress_pay",
+     "l": "Would cut members' pay by one day for each day of a government shutdown or of reaching the debt limit.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-10"
+   },
+   "sp": {
+    "s": [
+     "eugene_vindman"
+    ],
+    "c": [
+     "fitzpatrick",
+     "rob_bresnahan",
+     "chris_pappas",
+     "george_whitesides",
+     "maggie_goodlander",
+     "chris_deluzio",
+     "thomas_kean",
+     "lloyd_smucker",
+     "sarah_elfreth",
+     "suhas_subramanyam",
+     "gilbert_cisneros",
+     "timothy_kennedy",
+     "jill_tokuda",
+     "greg_landsman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1973"
+  },
+  "119|H.R. 2049": {
+   "s": "119",
+   "n": "H.R. 2049",
+   "c": "house",
+   "t": "Access to Family Building Act",
+   "m": [
+    {
+     "i": "IVF & Fertility Care",
+     "k": "ivf_access",
+     "l": "Would create a federal right to IVF and other assisted reproductive technology.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-11"
+   },
+   "sp": {
+    "s": [
+     "laura_gillen"
+    ],
+    "c": [
+     "fitzpatrick",
+     "mike_lawler",
+     "lloyd_doggett",
+     "morgan_mcgarvey",
+     "steny_hoyer",
+     "frank_mrvan",
+     "sharice_davids",
+     "mary_scanlon",
+     "melanie_stansbury",
+     "delbene",
+     "nanette_barragan",
+     "crockett",
+     "scott_peters",
+     "shri_thanedar",
+     "paul_tonko",
+     "maxwell_frost",
+     "kathy_castor",
+     "hillary_scholten",
+     "jill_tokuda",
+     "becca_balint",
+     "patrick_ryan",
+     "debbie_dingell",
+     "brad_schneider",
+     "seth_moulton",
+     "emilia_sykes",
+     "ed_case",
+     "nicole_nikki_budzinski",
+     "jim_costa",
+     "aoc",
+     "juan_vargas",
+     "julia_brownley",
+     "gabe_vasquez",
+     "lori_trahan",
+     "delia_ramirez",
+     "suzanne_bonamici",
+     "josh_harder",
+     "teresa_leger_fernandez",
+     "andre_carson",
+     "timothy_kennedy",
+     "kevin_mullin",
+     "grace_meng",
+     "adam_smith",
+     "rick_larsen",
+     "lois_frankel",
+     "mike_quigley",
+     "jayapal",
+     "seth_magaziner",
+     "greg_stanton",
+     "mark_pocan",
+     "chris_deluzio",
+     "madeleine_dean",
+     "joyce_beatty",
+     "don_davis",
+     "john_garamendi",
+     "dina_titus",
+     "veronica_escobar",
+     "robin_kelly",
+     "angie_craig",
+     "tom_suozzi",
+     "darren_soto",
+     "susie_lee",
+     "j_correa",
+     "greg_landsman",
+     "jim_himes",
+     "mike_levin",
+     "mark_desaulnier",
+     "chellie_pingree",
+     "april_mcclain_delaney",
+     "george_whitesides",
+     "kristen_mcdonald_rivet",
+     "dan_goldman",
+     "josh_gottheimer",
+     "steve_cohen",
+     "marcy_kaptur",
+     "troy_carter"
+    ]
+   },
+   "su": {
+    "c": 2
+   },
+   "h": [
+    {
+     "d": "2025-03-11",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2049"
+  },
   "119|H.R. 2056": {
    "s": "119",
    "n": "H.R. 2056",
@@ -9756,6 +10553,47 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3106"
   },
+  "119|H.R. 3209": {
+   "s": "119",
+   "n": "H.R. 3209",
+   "c": "house",
+   "t": "App Store Freedom Act",
+   "m": [
+    {
+     "i": "Big Tech Antitrust",
+     "k": "antitrust_big_tech",
+     "l": "Would require the largest app store and phone system owners to allow other app stores and payment systems.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-05-06"
+   },
+   "sp": {
+    "s": [
+     "kat_cammack"
+    ],
+    "c": [
+     "lori_trahan",
+     "darren_soto",
+     "nicholas_langworthy",
+     "kevin_mullin",
+     "comer",
+     "jayapal"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-06",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3209"
+  },
   "119|H.R. 3486": {
    "s": "119",
    "n": "H.R. 3486",
@@ -9811,6 +10649,124 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3486"
+  },
+  "119|H.R. 3565": {
+   "s": "119",
+   "n": "H.R. 3565",
+   "c": "house",
+   "t": "To provide for a limitation on the transfer of defense articles and defense services to Israel.",
+   "m": [
+    {
+     "i": "U.S. Military Support for Israel",
+     "k": "israel_military_aid",
+     "l": "Would bar sales and transfers of certain U.S. weapons to Israel unless a new law names their allowed uses.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-05-21"
+   },
+   "sp": {
+    "s": [
+     "delia_ramirez"
+    ],
+    "c": [
+     "sara_jacobs",
+     "jayapal",
+     "mark_pocan",
+     "becca_balint",
+     "andre_carson",
+     "casar",
+     "lloyd_doggett",
+     "veronica_escobar",
+     "maxwell_frost",
+     "chuy_garcia",
+     "jonathan_jackson",
+     "hank_johnson",
+     "summer_lee",
+     "aoc",
+     "omar",
+     "ayanna_pressley",
+     "jan_schakowsky",
+     "lateefah_simon",
+     "tlaib",
+     "nydia_velazquez",
+     "bonnie_watson_coleman",
+     "jim_mcgovern",
+     "chellie_pingree",
+     "danny_davis",
+     "donald_beyer",
+     "al_green",
+     "khanna",
+     "judy_chu",
+     "valerie_foushee",
+     "raskin",
+     "joaquin_castro",
+     "paul_tonko",
+     "mike_thompson",
+     "bennie_thompson",
+     "mark_desaulnier",
+     "robin_kelly",
+     "valerie_hoyle",
+     "jared_huffman",
+     "john_garamendi",
+     "suzanne_bonamici",
+     "takano",
+     "seth_magaziner",
+     "mary_scanlon",
+     "madeleine_dean",
+     "zoe_lofgren",
+     "maxine_waters",
+     "dwight_evans",
+     "teresa_leger_fernandez",
+     "melanie_stansbury",
+     "maxine_dexter",
+     "jill_tokuda",
+     "robert_garcia",
+     "betty_mccollum",
+     "gabe_vasquez",
+     "lauren_underwood",
+     "steven_horsford",
+     "adelita_grijalva",
+     "andrea_salinas",
+     "derek_tran",
+     "sylvia_garcia",
+     "alma_adams",
+     "nanette_barragan",
+     "chris_deluzio",
+     "dave_min",
+     "sydney_kamlager_dove",
+     "mike_quigley",
+     "troy_carter",
+     "analilia_mejia",
+     "yassamin_ansari",
+     "christian_menefee",
+     "massie",
+     "jahana_hayes",
+     "lamonica_mciver",
+     "stephen_lynch",
+     "morgan_mcgarvey",
+     "bill_foster",
+     "linda_sanchez",
+     "sam_liccardo",
+     "patrick_ryan",
+     "nellie_pou",
+     "jennifer_mcclellan",
+     "aisha_wahab",
+     "pallone"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-21",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3565"
   },
   "119|H.R. 3616": {
    "s": "119",
@@ -10311,6 +11267,12 @@
    "t": "To require the Attorney General to release all documents and records in possession of the Department of Justice relating to Jeffrey Epstein, and for other purposes.",
    "m": [
     {
+     "i": "Epstein Files Transparency",
+     "k": "epstein_files_transparency",
+     "l": "Required the Justice Department to publish its unclassified Epstein investigation records within 30 days; signed into law.",
+     "d": "s"
+    },
+    {
      "i": "Transparency & Anti-Corruption",
      "k": "gov_transparency",
      "l": "Required the Justice Department to publish all unclassified Epstein investigation records, searchable; the House passed it 427-1.",
@@ -10766,6 +11728,73 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5214"
   },
+  "119|H.R. 5298": {
+   "s": "119",
+   "n": "H.R. 5298",
+   "c": "house",
+   "t": "Tax Excessive CEO Pay Act of 2025",
+   "m": [
+    {
+     "i": "Raise Corporate Taxes",
+     "k": "corporate_tax_rate",
+     "l": "Would raise the corporate income tax rate for large companies that pay their top executive over 50 times the median worker.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-11"
+   },
+   "sp": {
+    "s": [
+     "tlaib"
+    ],
+    "c": [
+     "chellie_pingree",
+     "jared_huffman",
+     "delia_ramirez",
+     "jim_mcgovern",
+     "omar",
+     "khanna",
+     "grace_meng",
+     "lateefah_simon",
+     "chuy_garcia",
+     "jayapal",
+     "chris_deluzio",
+     "bonnie_watson_coleman",
+     "yvette_clarke",
+     "becca_balint",
+     "ayanna_pressley",
+     "pallone",
+     "summer_lee",
+     "jonathan_jackson",
+     "emily_randall",
+     "kweisi_mfume",
+     "casar",
+     "shri_thanedar",
+     "julia_brownley",
+     "steve_cohen",
+     "dan_goldman",
+     "valerie_foushee",
+     "maxine_dexter",
+     "adelita_grijalva",
+     "zoe_lofgren"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-09-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5298"
+  },
   "119|H.R. 5345": {
    "s": "119",
    "n": "H.R. 5345",
@@ -11044,6 +12073,125 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5408"
+  },
+  "119|H.R. 5427": {
+   "s": "119",
+   "n": "H.R. 5427",
+   "c": "house",
+   "t": "Billionaires Income Tax Act",
+   "m": [
+    {
+     "i": "Wealth Inequality & Tax Fairness",
+     "k": "wealth_inequality_tax_fairness",
+     "l": "Would tax the yearly gains on the assets of the wealthiest taxpayers, instead of waiting until the assets are sold.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-17"
+   },
+   "sp": {
+    "s": [
+     "steve_cohen"
+    ],
+    "c": [
+     "donald_beyer",
+     "tlaib",
+     "chuy_garcia",
+     "jim_mcgovern",
+     "danny_davis",
+     "delauro",
+     "brendan_boyle",
+     "betty_mccollum",
+     "nadler",
+     "john_garamendi",
+     "robin_kelly",
+     "madeleine_dean",
+     "kevin_mullin",
+     "omar",
+     "greg_landsman",
+     "mary_scanlon",
+     "yvette_clarke",
+     "jared_huffman",
+     "donald_norcross",
+     "linda_sanchez",
+     "dwight_evans",
+     "maxwell_frost",
+     "summer_lee",
+     "lateefah_simon",
+     "jonathan_jackson",
+     "delia_ramirez",
+     "judy_chu",
+     "zoe_lofgren",
+     "nicole_nikki_budzinski",
+     "john_larson",
+     "chris_deluzio",
+     "maxine_dexter",
+     "andrea_salinas"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-09-17",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5427"
+  },
+  "119|H.R. 5891": {
+   "s": "119",
+   "n": "H.R. 5891",
+   "c": "house",
+   "t": "Withhold Member Pay During Shutdowns Act",
+   "m": [
+    {
+     "i": "Congressional Pay",
+     "k": "congress_pay",
+     "l": "Would withhold pay from members of Congress for each day of a government shutdown.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-10-31"
+   },
+   "sp": {
+    "s": [
+     "bryan_steil"
+    ],
+    "c": [
+     "young_kim",
+     "julie_fedorchak",
+     "gregory_murphy",
+     "mary_miller",
+     "cory_mills",
+     "rob_bresnahan",
+     "thomas_kean",
+     "jay_obernolte",
+     "maggie_goodlander",
+     "sheri_biggs",
+     "jeff_hurd",
+     "ryan_mackenzie",
+     "boebert"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-10-31",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5891"
   },
   "119|H.R. 6329": {
    "s": "119",
@@ -11819,6 +12967,51 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7757"
   },
+  "119|H.R. 7767": {
+   "s": "119",
+   "n": "H.R. 7767",
+   "c": "house",
+   "t": "Make Billionaires Pay Their Fair Share Act",
+   "m": [
+    {
+     "i": "Wealth Inequality & Tax Fairness",
+     "k": "wealth_inequality_tax_fairness",
+     "l": "Would place a yearly 5% tax on the net assets of people and trusts worth more than $1 billion.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-03-03"
+   },
+   "sp": {
+    "s": [
+     "khanna"
+    ],
+    "c": [
+     "yassamin_ansari",
+     "melanie_stansbury",
+     "adelita_grijalva",
+     "robin_kelly",
+     "al_green",
+     "andre_carson",
+     "jayapal"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-03-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7767"
+  },
   "119|H.R. 8352": {
    "s": "119",
    "n": "H.R. 8352",
@@ -12228,6 +13421,12 @@
    "t": "Epstein Files Transparency Act II",
    "m": [
     {
+     "i": "Epstein Files Transparency",
+     "k": "epstein_files_transparency",
+     "l": "Would let state attorneys general and victims sue to enforce the Epstein Files Transparency Act.",
+     "d": "s"
+    },
+    {
      "i": "Transparency & Anti-Corruption",
      "k": "gov_transparency",
      "l": "Would give state attorneys general and survivors standing to sue the Attorney General over withheld or redacted Epstein records.",
@@ -12309,6 +13508,218 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9770"
+  },
+  "119|H.R. 9925": {
+   "s": "119",
+   "n": "H.R. 9925",
+   "c": "house",
+   "t": "FRONTIER Act",
+   "m": [
+    {
+     "i": "AI Safety Rules",
+     "k": "ai_regulation",
+     "l": "Would set federal oversight and minimum safety rules for the most advanced AI models.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-23"
+   },
+   "sp": {
+    "s": [
+     "jay_obernolte"
+    ],
+    "c": [
+     "lori_trahan",
+     "erin_houchin",
+     "scott_peters",
+     "c_franklin",
+     "suhas_subramanyam",
+     "joe_wilson",
+     "gabe_vasquez",
+     "nicole_malliotakis",
+     "j_correa",
+     "james_gallagher",
+     "mike_quigley"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-23",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9925"
+  },
+  "119|H.R. 9941": {
+   "s": "119",
+   "n": "H.R. 9941",
+   "c": "house",
+   "t": "Right to IVF Act of 2026",
+   "m": [
+    {
+     "i": "IVF & Fertility Care",
+     "k": "ivf_access",
+     "l": "Would create a federal right to IVF and other fertility treatment and expand coverage for it.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-23"
+   },
+   "sp": {
+    "s": [
+     "lori_trahan"
+    ],
+    "c": [
+     "delauro",
+     "laura_gillen",
+     "rick_larsen",
+     "james_walkinshaw",
+     "gabe_amo",
+     "yassamin_ansari",
+     "jake_auchincloss",
+     "nanette_barragan",
+     "joyce_beatty",
+     "wesley_bell",
+     "julia_brownley",
+     "nicole_nikki_budzinski",
+     "janelle_bynum",
+     "salud_carbajal",
+     "andre_carson",
+     "troy_carter",
+     "kathy_castor",
+     "judy_chu",
+     "yvette_clarke",
+     "emanuel_cleaver",
+     "steve_cohen",
+     "joe_courtney",
+     "angie_craig",
+     "crockett",
+     "danny_davis",
+     "diana_degette",
+     "delbene",
+     "chris_deluzio",
+     "debbie_dingell",
+     "sarah_elfreth",
+     "veronica_escobar",
+     "adriano_espaillat",
+     "dwight_evans",
+     "lizzie_fletcher",
+     "bill_foster",
+     "valerie_foushee",
+     "lois_frankel",
+     "laura_friedman",
+     "maxwell_frost",
+     "john_garamendi",
+     "chuy_garcia",
+     "sylvia_garcia",
+     "josh_gottheimer",
+     "adelita_grijalva",
+     "jahana_hayes",
+     "chrissy_houlahan",
+     "steny_hoyer",
+     "valerie_hoyle",
+     "glenn_ivey",
+     "jonathan_jackson",
+     "hank_johnson",
+     "julie_johnson",
+     "sydney_kamlager_dove",
+     "robin_kelly",
+     "timothy_kennedy",
+     "khanna",
+     "john_larson",
+     "george_latimer",
+     "susie_lee",
+     "teresa_leger_fernandez",
+     "mike_levin",
+     "ted_lieu",
+     "stephen_lynch",
+     "john_mannion",
+     "doris_matsui",
+     "lucy_mcbath",
+     "sarah_mcbride",
+     "april_mcclain_delaney",
+     "jennifer_mcclellan",
+     "morgan_mcgarvey",
+     "jim_mcgovern",
+     "analilia_mejia",
+     "robert_menendez",
+     "gwen_moore",
+     "joseph_morelle",
+     "kelly_morrison",
+     "seth_moulton",
+     "kevin_mullin",
+     "nadler",
+     "aoc",
+     "johnny_olszewski",
+     "nancy_pelosi",
+     "scott_peters",
+     "brittany_pettersen",
+     "chellie_pingree",
+     "mark_pocan",
+     "nellie_pou",
+     "ayanna_pressley",
+     "mike_quigley",
+     "delia_ramirez",
+     "emily_randall",
+     "josh_riley",
+     "deborah_ross",
+     "patrick_ryan",
+     "linda_sanchez",
+     "mary_scanlon",
+     "jan_schakowsky",
+     "brad_schneider",
+     "kim_schrier",
+     "adam_smith",
+     "darren_soto",
+     "melanie_stansbury",
+     "greg_stanton",
+     "haley_stevens",
+     "takano",
+     "shri_thanedar",
+     "dina_titus",
+     "tlaib",
+     "paul_tonko",
+     "norma_torres",
+     "torres",
+     "derek_tran",
+     "marc_veasey",
+     "nydia_velazquez",
+     "eugene_vindman",
+     "debbie_wasserman_schultz",
+     "nikema_williams",
+     "frederica_wilson",
+     "steven_horsford",
+     "grace_meng",
+     "emilia_sykes",
+     "summer_lee",
+     "jayapal",
+     "greg_landsman",
+     "suzanne_bonamici",
+     "jared_huffman",
+     "alma_adams",
+     "bonnie_watson_coleman"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-07-23",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9941"
   },
   "119|H.Res. 1398": {
    "s": "119",
@@ -12839,6 +14250,87 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5"
   },
+  "119|S. 86": {
+   "s": "119",
+   "n": "S. 86",
+   "c": "senate",
+   "t": "A bill to repeal the provision of law that provides automatic pay adjustments for Members of Congress.",
+   "m": [
+    {
+     "i": "Congressional Pay",
+     "k": "congress_pay",
+     "l": "Would end automatic yearly pay raises for members of Congress.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-14"
+   },
+   "sp": {
+    "s": [
+     "rick_scott"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-14",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/86"
+  },
+  "119|S. 88": {
+   "s": "119",
+   "n": "S. 88",
+   "c": "senate",
+   "t": "No Budget, No Pay Act",
+   "m": [
+    {
+     "i": "Congressional Pay",
+     "k": "congress_pay",
+     "l": "Would stop pay for members of Congress after October 1 in any year the budget and spending bills are not passed.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-14"
+   },
+   "sp": {
+    "s": [
+     "rick_scott"
+    ],
+    "c": [
+     "rosen",
+     "blackburn",
+     "britt",
+     "ted_budd",
+     "cruz",
+     "daines",
+     "schmitt",
+     "sheehy",
+     "jon_husted",
+     "tommy_tuberville",
+     "jim_justice",
+     "ashley_moody",
+     "barrasso"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-14",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/88"
+  },
   "119|S. 129": {
    "s": "119",
    "n": "S. 129",
@@ -13065,6 +14557,44 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/195"
   },
+  "119|S. 206": {
+   "s": "119",
+   "n": "S. 206",
+   "c": "senate",
+   "t": "Restoring Trade Fairness Act",
+   "m": [
+    {
+     "i": "Tariffs on China & Unfair Trade",
+     "k": "tariffs_china",
+     "l": "Would end normal trade relations with China and set tariffs of at least 35% on Chinese imports.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-23"
+   },
+   "sp": {
+    "s": [
+     "cotton"
+    ],
+    "c": [
+     "banks",
+     "hawley",
+     "ricketts"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-23",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/206"
+  },
   "119|S. 240": {
    "s": "119",
    "n": "S. 240",
@@ -13219,6 +14749,52 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/283"
   },
+  "119|S. 304": {
+   "s": "119",
+   "n": "S. 304",
+   "c": "senate",
+   "t": "Birthright Citizenship Act of 2025",
+   "m": [
+    {
+     "i": "Birthright Citizenship",
+     "k": "birthright_citizenship",
+     "l": "Would limit automatic citizenship at birth to children with a parent who is a citizen, green card holder or in the military.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-29"
+   },
+   "sp": {
+    "s": [
+     "graham"
+    ],
+    "c": [
+     "cruz",
+     "britt",
+     "lee",
+     "blackburn",
+     "ted_budd",
+     "moreno",
+     "banks",
+     "sheehy",
+     "ricketts",
+     "darline_graham",
+     "tommy_tuberville"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-29",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/304"
+  },
   "119|S. 331": {
    "s": "119",
    "n": "S. 331",
@@ -13326,6 +14902,154 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/331"
+  },
+  "119|S. 554": {
+   "s": "119",
+   "n": "S. 554",
+   "c": "senate",
+   "t": "United States-Israel Defense Partnership Act of 2025",
+   "m": [
+    {
+     "i": "U.S. Military Support for Israel",
+     "k": "israel_military_aid",
+     "l": "Would expand U.S.-Israel military cooperation and extend the U.S. weapons stockpile authority in Israel to 2029.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-02-12"
+   },
+   "sp": {
+    "s": [
+     "dan_sullivan"
+    ],
+    "c": [
+     "peters",
+     "blumenthal",
+     "ricketts",
+     "rosen",
+     "ted_budd",
+     "warner",
+     "hawley",
+     "banks",
+     "grassley",
+     "rick_scott",
+     "fetterman",
+     "curtis",
+     "gallego",
+     "kaine",
+     "gillibrand",
+     "jon_ossoff",
+     "mccormick",
+     "wyden",
+     "cortez_masto",
+     "kevin_cramer",
+     "lankford",
+     "collins",
+     "jim_justice",
+     "booker",
+     "blackburn",
+     "murkowski",
+     "crapo",
+     "john_cornyn",
+     "mike_rounds",
+     "mullin",
+     "daines",
+     "cotton"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-12",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/554"
+  },
+  "119|S. 587": {
+   "s": "119",
+   "n": "S. 587",
+   "c": "senate",
+   "t": "Death Tax Repeal Act of 2025",
+   "m": [
+    {
+     "i": "Keep the Estate Tax",
+     "k": "estate_tax",
+     "l": "Would repeal the federal estate tax and the generation-skipping transfer tax.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-02-13"
+   },
+   "sp": {
+    "s": [
+     "thune"
+    ],
+    "c": [
+     "grassley",
+     "lankford",
+     "hyde_smith",
+     "hagerty",
+     "daines",
+     "tommy_tuberville",
+     "sheehy",
+     "ron_johnson",
+     "mullin",
+     "capito",
+     "jim_justice",
+     "john_cornyn",
+     "wicker",
+     "tim_scott",
+     "blackburn",
+     "tillis",
+     "ted_budd",
+     "crapo",
+     "hoeven",
+     "barrasso",
+     "risch",
+     "boozman",
+     "ernst",
+     "jerry_moran",
+     "roger_marshall",
+     "kevin_cramer",
+     "ricketts",
+     "rick_scott",
+     "kennedy_john",
+     "mike_rounds",
+     "lummis",
+     "deb_fischer",
+     "graham",
+     "mccormick",
+     "britt",
+     "todd_young",
+     "cotton",
+     "mcconnell",
+     "banks",
+     "curtis",
+     "schmitt",
+     "lee",
+     "hawley",
+     "cruz",
+     "moreno",
+     "jon_husted"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-13",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/587"
   },
   "119|S. 766": {
    "s": "119",
@@ -13549,6 +15273,54 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1582"
   },
+  "119|S. 1792": {
+   "s": "119",
+   "n": "S. 1792",
+   "c": "senate",
+   "t": "AI Whistleblower Protection Act",
+   "m": [
+    {
+     "i": "AI Safety Rules",
+     "k": "ai_regulation",
+     "l": "Would protect workers who report AI security risks or AI law violations from retaliation.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-05-15"
+   },
+   "sp": {
+    "s": [
+     "grassley"
+    ],
+    "c": [
+     "coons",
+     "blackburn",
+     "klobuchar",
+     "hawley",
+     "schatz",
+     "slotkin",
+     "schumer",
+     "blumenthal",
+     "gillibrand",
+     "durbin",
+     "curtis",
+     "mark_kelly",
+     "schiff"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-15",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1792"
+  },
   "119|S. 1879": {
    "s": "119",
    "n": "S. 1879",
@@ -13603,6 +15375,109 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1879"
+  },
+  "119|S. 2035": {
+   "s": "119",
+   "n": "S. 2035",
+   "c": "senate",
+   "t": "Protect IVF Act",
+   "m": [
+    {
+     "i": "IVF & Fertility Care",
+     "k": "ivf_access",
+     "l": "Would create federal rights to receive, provide and cover fertility treatments like IVF.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-06-11"
+   },
+   "sp": {
+    "s": [
+     "duckworth"
+    ],
+    "c": [
+     "murray",
+     "booker",
+     "schumer",
+     "reed",
+     "warren",
+     "padilla",
+     "welch",
+     "cantwell",
+     "fetterman",
+     "hickenlooper",
+     "merkley",
+     "schatz",
+     "warner",
+     "klobuchar",
+     "alsobrooks",
+     "coons",
+     "angus_king",
+     "blumenthal",
+     "whitehouse",
+     "sanders",
+     "peters",
+     "gallego",
+     "durbin",
+     "heinrich",
+     "hirono",
+     "shaheen",
+     "rosen",
+     "chris_murphy",
+     "gillibrand",
+     "tammy_baldwin",
+     "kaine",
+     "jon_ossoff",
+     "schiff",
+     "bennet",
+     "slotkin"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-06-11",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2035"
+  },
+  "119|S. 2168": {
+   "s": "119",
+   "n": "S. 2168",
+   "c": "senate",
+   "t": "Drones for America Act",
+   "m": [
+    {
+     "i": "Tariffs on China & Unfair Trade",
+     "k": "tariffs_china",
+     "l": "Would raise tariffs on drones and drone parts imported from China.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-06-25"
+   },
+   "sp": {
+    "s": [
+     "rick_scott"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-06-25",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2168"
   },
   "119|S. 2296": {
    "s": "119",
@@ -13735,6 +15610,263 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2403"
   },
+  "119|S. 2557": {
+   "s": "119",
+   "n": "S. 2557",
+   "c": "senate",
+   "t": "Epstein Files Transparency Act",
+   "m": [
+    {
+     "i": "Epstein Files Transparency",
+     "k": "epstein_files_transparency",
+     "l": "Would require the Justice Department to publish its unclassified Epstein investigation records.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-07-30"
+   },
+   "sp": {
+    "s": [
+     "merkley"
+    ],
+    "c": [
+     "lujan",
+     "durbin",
+     "schumer",
+     "booker",
+     "schiff",
+     "heinrich",
+     "hickenlooper",
+     "blumenthal",
+     "van_hollen",
+     "gallego",
+     "andy_kim",
+     "mark_kelly",
+     "alsobrooks",
+     "welch",
+     "warner",
+     "reed",
+     "shaheen",
+     "coons",
+     "wyden",
+     "hirono",
+     "sanders",
+     "duckworth",
+     "bennet",
+     "tammy_baldwin",
+     "cortez_masto",
+     "murkowski",
+     "rand_paul"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-07-30",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2557"
+  },
+  "119|S. 2818": {
+   "s": "119",
+   "n": "S. 2818",
+   "c": "senate",
+   "t": "Tax Excessive CEO Pay Act of 2025",
+   "m": [
+    {
+     "i": "Raise Corporate Taxes",
+     "k": "corporate_tax_rate",
+     "l": "Would raise the corporate income tax rate for large companies that pay their top executive over 50 times the median worker.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-09-16"
+   },
+   "sp": {
+    "s": [
+     "sanders"
+    ],
+    "c": [
+     "warren",
+     "van_hollen",
+     "markey",
+     "welch",
+     "merkley"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-16",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2818"
+  },
+  "119|S. 2845": {
+   "s": "119",
+   "n": "S. 2845",
+   "c": "senate",
+   "t": "Billionaires Income Tax Act",
+   "m": [
+    {
+     "i": "Wealth Inequality & Tax Fairness",
+     "k": "wealth_inequality_tax_fairness",
+     "l": "Would tax the yearly gains on the assets of the wealthiest taxpayers, instead of waiting until the assets are sold.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-09-17"
+   },
+   "sp": {
+    "s": [
+     "wyden"
+    ],
+    "c": [
+     "whitehouse",
+     "warren",
+     "sanders",
+     "tina_smith",
+     "lujan",
+     "welch",
+     "alsobrooks",
+     "tammy_baldwin",
+     "blumenthal",
+     "duckworth",
+     "fetterman",
+     "heinrich",
+     "hirono",
+     "markey",
+     "merkley",
+     "chris_murphy",
+     "murray",
+     "reed",
+     "schatz",
+     "van_hollen",
+     "schiff",
+     "coons",
+     "padilla"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-17",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2845"
+  },
+  "119|S. 3062": {
+   "s": "119",
+   "n": "S. 3062",
+   "c": "senate",
+   "t": "GUARD Act",
+   "m": [
+    {
+     "i": "AI Safety Rules",
+     "k": "ai_regulation",
+     "l": "Would require AI chatbot companies to verify users' ages and make certain disclosures to users.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-10-28"
+   },
+   "sp": {
+    "s": [
+     "hawley"
+    ],
+    "c": [
+     "blumenthal",
+     "britt",
+     "warner",
+     "chris_murphy",
+     "mark_kelly",
+     "gallego",
+     "lee",
+     "lankford",
+     "cotton",
+     "welch",
+     "maggie_hassan",
+     "cortez_masto",
+     "kaine",
+     "gillibrand",
+     "ricketts",
+     "blackburn",
+     "whitehouse",
+     "durbin",
+     "coons",
+     "booker"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-10-28",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-05-11",
+     "a": "Reported from Senate committee",
+     "x": "Committee on the Judiciary. Reported by Senator Grassley with an amendment in the nature of a substitute. Without written report."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3062"
+  },
+  "119|S. 3956": {
+   "s": "119",
+   "n": "S. 3956",
+   "c": "senate",
+   "t": "Make Billionaires Pay Their Fair Share Act",
+   "m": [
+    {
+     "i": "Wealth Inequality & Tax Fairness",
+     "k": "wealth_inequality_tax_fairness",
+     "l": "Would place a yearly 5% tax on the net assets of people and trusts worth more than $1 billion.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-03-02"
+   },
+   "sp": {
+    "s": [
+     "sanders"
+    ],
+    "c": [
+     "van_hollen",
+     "blumenthal"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-03-02",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3956"
+  },
   "119|S. 4134": {
    "s": "119",
    "n": "S. 4134",
@@ -13793,12 +15925,97 @@
     "a": "2026-03-18"
    }
   },
+  "119|S. 4746": {
+   "s": "119",
+   "n": "S. 4746",
+   "c": "senate",
+   "t": "American Innovation and Choice Online Act",
+   "m": [
+    {
+     "i": "Big Tech Antitrust",
+     "k": "antitrust_big_tech",
+     "l": "Would bar the largest online platforms from favoring their own products over rival businesses that use them.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-06-10"
+   },
+   "sp": {
+    "s": [
+     "grassley"
+    ],
+    "c": [
+     "klobuchar",
+     "durbin",
+     "hawley",
+     "whitehouse",
+     "booker"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-10",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4746"
+  },
+  "119|S. 4954": {
+   "s": "119",
+   "n": "S. 4954",
+   "c": "senate",
+   "t": "Citizenship Act of 2026",
+   "m": [
+    {
+     "i": "Birthright Citizenship",
+     "k": "birthright_citizenship",
+     "l": "Would exclude children of parents who entered without permission, or for birth tourism, from citizenship at birth.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-07-13"
+   },
+   "sp": {
+    "s": [
+     "banks"
+    ],
+    "c": [
+     "tommy_tuberville",
+     "blackburn",
+     "sheehy",
+     "lee"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-13",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4954"
+  },
   "119|S. 5005": {
    "s": "119",
    "n": "S. 5005",
    "c": "senate",
    "t": "Epstein Files Transparency Act II",
    "m": [
+    {
+     "i": "Epstein Files Transparency",
+     "k": "epstein_files_transparency",
+     "l": "Would let state attorneys general sue to enforce the Epstein Files Transparency Act.",
+     "d": "s"
+    },
     {
      "i": "Transparency & Anti-Corruption",
      "k": "gov_transparency",
@@ -13828,6 +16045,123 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5005"
+  },
+  "119|S. 5007": {
+   "s": "119",
+   "n": "S. 5007",
+   "c": "senate",
+   "t": "SEARCH Act of 2026",
+   "m": [
+    {
+     "i": "Big Tech Antitrust",
+     "k": "antitrust_big_tech",
+     "l": "Would set competition rules for the largest search engine and search ad companies.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-07-15"
+   },
+   "sp": {
+    "s": [
+     "klobuchar"
+    ],
+    "c": [
+     "schmitt"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-15",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5007"
+  },
+  "119|S. 5108": {
+   "s": "119",
+   "n": "S. 5108",
+   "c": "senate",
+   "t": "Right to IVF Act of 2026",
+   "m": [
+    {
+     "i": "IVF & Fertility Care",
+     "k": "ivf_access",
+     "l": "Would create a federal right to IVF and other fertility treatment and expand coverage for it.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-07-23"
+   },
+   "sp": {
+    "s": [
+     "duckworth"
+    ],
+    "c": [
+     "murray",
+     "booker",
+     "schumer",
+     "alsobrooks",
+     "tammy_baldwin",
+     "bennet",
+     "blumenthal",
+     "blunt_rochester",
+     "cantwell",
+     "coons",
+     "cortez_masto",
+     "durbin",
+     "fetterman",
+     "gallego",
+     "gillibrand",
+     "maggie_hassan",
+     "heinrich",
+     "hickenlooper",
+     "hirono",
+     "kaine",
+     "mark_kelly",
+     "andy_kim",
+     "angus_king",
+     "klobuchar",
+     "lujan",
+     "markey",
+     "merkley",
+     "chris_murphy",
+     "jon_ossoff",
+     "padilla",
+     "peters",
+     "reed",
+     "rosen",
+     "sanders",
+     "schatz",
+     "schiff",
+     "shaheen",
+     "slotkin",
+     "tina_smith",
+     "van_hollen",
+     "warner",
+     "warnock",
+     "warren",
+     "welch",
+     "whitehouse",
+     "wyden"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-23",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5108"
   },
   "119|S. 5653": {
    "s": "119",

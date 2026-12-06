@@ -8,10 +8,12 @@
 // secondary gov_transparency rows with the sponsors the Congress.gov record
 // names. What must stay true:
 //
-//   1. THE ROWS. Each bill is one measure with one issue row, gov_transparency,
-//      is_primary false, a congress.gov source, and the seed corpus holds the
-//      same row. No issue key is added anywhere: ISSUE_MAP is unchanged and the
-//      migration names no key but gov_transparency.
+//   1. THE ROWS. The Act II migration still files each bill as one measure with
+//      one issue row, gov_transparency, is_primary false, a congress.gov source.
+//      The seed and bill page still carry that row. A later data migration may
+//      add a non-primary epstein_files_transparency row; this test allows that
+//      extra row and keeps the gov_transparency asserts. ISSUE_MAP is unchanged
+//      and the Act II migration names no key but gov_transparency.
 //   2. THE SPONSORS ARE THE RECORD'S. The migration's vr_positions rows are
 //      exactly the bill page's roster-linked sponsors and co-sponsors, which are
 //      exactly db/bill-record.json's names — nobody invented, nobody dropped —
@@ -24,8 +26,10 @@
 //   4. SEARCH. The eye, booted on the bill-page index, answers "epstein" with
 //      H.R. 4405, H.R. 9694 and S. 5005, and "epstein 2" and "transparency act"
 //      with both new bills.
-//   5. H.R. 4405 IS UNCHANGED: its migration, seed entry, effect line and bill
-//      page are byte-identical to HEAD.
+//   5. H.R. 4405'S GOV_TRANSPARENCY ROW IS UNCHANGED: its landmark migration,
+//      primary gov_transparency seed row, gov_transparency effect line and the
+//      rest of its bill page are byte-identical to HEAD. A later data
+//      migration may add a non-primary epstein_files_transparency row.
 //
 //   node scripts/test-epstein-files-act-ii.mjs
 // ─────────────────────────────────────────────────────────────────────────────
@@ -85,12 +89,18 @@ for (const b of BILLS) {
   eq(issues[0] && issues[0][3], "false", `${b.n}'s row is not primary`);
   const seed = SEED.filter((m) => m.number === b.n && m.congress === 119);
   eq(seed.length, 1, `${b.n} has one seed entry`);
-  ok(seed[0] && seed[0].chamber === b.ch && seed[0].issues.length === 1 && seed[0].issues[0].issueKey === "gov_transparency" &&
-    seed[0].issues[0].isPrimary === false && seed[0].issues[0].weight === Number(issues[0] && issues[0][2]),
-    `${b.n}'s seed entry is the migration's row`);
+  const gt = seed[0] && seed[0].issues.find((i) => i.issueKey === "gov_transparency");
+  const extra = seed[0] ? seed[0].issues.filter((i) => i.issueKey !== "gov_transparency") : [];
+  ok(seed[0] && seed[0].chamber === b.ch && gt && gt.isPrimary === false && gt.weight === Number(issues[0] && issues[0][2]),
+    `${b.n}'s seed still has the Act II migration's gov_transparency row`);
+  ok(extra.every((i) => i.issueKey === "epstein_files_transparency" && i.isPrimary === false),
+    `${b.n}'s only extra seed row, if any, is a non-primary epstein_files_transparency row`);
   const d = DOCS[`119|${b.n}`];
-  ok(d.m && d.m.length === 1 && d.m[0].k === "gov_transparency" && d.m[0].i === "Transparency & Anti-Corruption",
-    `${b.n}'s bill page lists Transparency & Anti-Corruption and nothing else`);
+  const gtPage = (d.m || []).find((x) => x.k === "gov_transparency");
+  ok(gtPage && gtPage.i === "Transparency & Anti-Corruption",
+    `${b.n}'s bill page still lists Transparency & Anti-Corruption`);
+  ok((d.m || []).every((x) => x.k === "gov_transparency" || x.k === "epstein_files_transparency"),
+    `${b.n}'s bill page lists no topic other than Transparency & Anti-Corruption and Epstein Files Transparency`);
   ok(d.rs === b.cg, `${b.n}'s bill page links its Congress.gov record`);
 }
 ok(!/INSERT INTO vr_rollcalls|INSERT INTO vr_member_votes|UPDATE |DELETE /i.test(SQL), "the migration adds no roll call or vote and changes no existing row");
@@ -271,11 +281,17 @@ section("5 · H.R. 4405 is unchanged");
   const headSeed = gitShow("db/vr-issue-seed.json"), headDocs = gitShow("db/bill-docs.json"), headCons = gitShow("consistency.js");
   if (headSeed === null) console.log("      (no git baseline)");
   else {
-    const pick = (ms) => JSON.stringify(ms.filter((m) => m.number === "H.R. 4405"));
-    eq(pick(SEED), pick(JSON.parse(headSeed).measures), "H.R. 4405's seed entry");
-    eq(JSON.stringify(DOCS["119|H.R. 4405"]), JSON.stringify(JSON.parse(headDocs).docs["119|H.R. 4405"]), "H.R. 4405's bill page");
-    const lines = (src) => (src.match(/'H\.R\. 4405\|119\|[a-z_]+':\s*(?:\{[\s\S]*?\n    \}|\n?\s*'[^']*')/g) || []).join("\n");
-    ok(lines(R("consistency.js")) && lines(R("consistency.js")) === lines(headCons), "H.R. 4405's effect line and mechanism");
+    const stripIssues = (m) => ({ ...m, issues: (m.issues || []).filter((i) => i.issueKey !== "epstein_files_transparency") });
+    const pick = (ms) => JSON.stringify(ms.filter((m) => m.number === "H.R. 4405").map(stripIssues));
+    eq(pick(SEED), pick(JSON.parse(headSeed).measures), "H.R. 4405's seed entry, aside from a later epstein_files_transparency row");
+    const now4405 = SEED.find((m) => m.number === "H.R. 4405" && m.congress === 119);
+    const gt4405 = now4405 && now4405.issues.find((i) => i.issueKey === "gov_transparency");
+    ok(gt4405 && gt4405.isPrimary === true && gt4405.supportMeaning === "yea_supports",
+      "H.R. 4405's gov_transparency row stays primary");
+    const stripDoc = (d) => JSON.stringify({ ...d, m: (d.m || []).filter((x) => x.k !== "epstein_files_transparency") });
+    eq(stripDoc(DOCS["119|H.R. 4405"]), stripDoc(JSON.parse(headDocs).docs["119|H.R. 4405"]), "H.R. 4405's bill page, aside from the Epstein Files Transparency mapping");
+    const lines = (src) => (src.match(/'H\.R\. 4405\|119\|[a-z_]+':\s*(?:\{[\s\S]*?\n    \}|\n?\s*'[^']*')/g) || []).filter((x) => !x.includes("epstein_files_transparency")).join("\n");
+    ok(lines(R("consistency.js")) && lines(R("consistency.js")) === lines(headCons), "H.R. 4405's gov_transparency effect line and mechanism");
     const headMig = gitShow("netlify/database/migrations/20260820000000_vr_landmark_enacted_law_rollcalls.sql");
     ok(headMig === R("netlify/database/migrations/20260820000000_vr_landmark_enacted_law_rollcalls.sql"), "H.R. 4405's migration");
   }

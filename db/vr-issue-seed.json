@@ -2780,6 +2780,14 @@
           "supportMeaning": "yea_supports",
           "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4405",
           "rationale": "Requires the Department of Justice to publish, in a searchable and downloadable format, all unclassified records relating to the investigation and prosecution of Jeffrey Epstein — including materials relating to Ghislaine Maxwell, flight logs and travel records, and the individuals named or referenced, government officials among them — and to report to Congress within 15 days the categories released and withheld, a summary of redactions, and a list of the government officials and politically exposed individuals named. A yea compels disclosure the executive branch had withheld. This is the whole substance of the Act: it creates no offence and changes no penalty, so gov_transparency carries it alone."
+        },
+        {
+          "issueKey": "epstein_files_transparency",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Public Law 119-38. The enrolled text, Sec. 2(a): \"Not later than 30 days after the date of enactment of this Act, the Attorney General shall ... make publicly available in a searchable and downloadable format all unclassified records\" relating to the Epstein investigation. This is the law the key's chip refers to, so a yea supports full release on the law's deadline.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4405enr/html/BILLS-119hr4405enr.htm"
         }
       ]
     },
@@ -4049,6 +4057,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "The bill adds a Sec. 4 to the Epstein Files Transparency Act under which \"the attorney general of a State, a district attorney, or other authorized State officer\" and \"a victim\" may sue the Attorney General of the United States \"alleging an unlawful withholding, redaction, delay, removal, concealment, failure to publish, failure to produce, or failure to justify a withholding or redaction\" of the records the act requires released. Forcing out records the executive branch holds back is this key's subject, so a yea supports it. Weighted 55, secondary: it enforces disclosure H.R. 4405 already ordered rather than ordering new disclosure.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9694ih/html/BILLS-119hr9694ih.htm"
+        },
+        {
+          "issueKey": "epstein_files_transparency",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "The introduced text amends the Epstein Files Transparency Act (Public Law 119-38) to let a State attorney general, district attorney, or victim sue in federal court to enforce it. A yea supports full release on the law's terms.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9694ih/html/BILLS-119hr9694ih.htm"
         }
       ]
     },
@@ -4066,6 +4082,14 @@
           "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "The bill adds a Sec. 4 to the Epstein Files Transparency Act under which \"the attorney general of a State, a district attorney, or any other authorized State officer\" and \"a victim\" may bring an action \"against the Attorney General of the United States\" over the withholding or redaction of the records the act requires released. Forcing out records the executive branch holds back is this key's subject, so a yea supports it. Weighted 55, secondary: it enforces disclosure H.R. 4405 already ordered rather than ordering new disclosure.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5005is/html/BILLS-119s5005is.htm"
+        },
+        {
+          "issueKey": "epstein_files_transparency",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "The introduced text amends the Epstein Files Transparency Act (Public Law 119-38) by adding \"Sec. 4. Enforcement by attorney general of a State,\" letting a State attorney general, district attorney, or other authorized State officer sue to enforce it. A yea supports full release on the law's terms.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5005is/html/BILLS-119s5005is.htm"
         }
       ]
@@ -4101,6 +4125,567 @@
           "supportMeaning": "yea_supports",
           "rationale": "The introduced text, short-titled the Stop Insider Trading Act, adds 5 U.S.C. 13152(a): \"no covered individual may purchase a covered investment,\" covering Members of Congress and their spouses and dependent children, and 13152(b) requires public notice before a sale. Official title as introduced: \"to require certain restrictions on stocks for Members of Congress and their spouses and dependents.\" The CRS summary says the bill \"generally prohibits Members of Congress and their spouses and dependent children from purchasing stocks.\" A yea is a direct vote for the congressional stock-trading ban.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4134is/html/BILLS-119s4134is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7767",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7767",
+      "issues": [
+        {
+          "issueKey": "wealth_inequality_tax_fairness",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The introduced text, Title I (Wealth Tax), Sec. 101, adds a tax \"equal to 5 percent of the net value\" of all assets of an \"applicable taxpayer,\" defined as an individual or trust whose net assets exceed $1,000,000,000 (inflation adjusted). A yea is a vote to tax the wealthiest households more.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7767ih/html/BILLS-119hr7767ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 3956",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3956",
+      "issues": [
+        {
+          "issueKey": "wealth_inequality_tax_fairness",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The introduced text, Title I (Wealth Tax), Sec. 101 \"Imposition of tax on net value of assets,\" taxes 5 percent of the net value of all assets of an \"applicable taxpayer,\" defined as any individual or trust whose net assets exceed $1,000,000,000 (inflation adjusted). A yea is a vote to tax the wealthiest households more.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3956is/html/BILLS-119s3956is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 5427",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5427",
+      "issues": [
+        {
+          "issueKey": "wealth_inequality_tax_fairness",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The introduced text, Title I \"Rules for Applicable Taxpayers,\" Sec. 101 \"Elimination of deferral of tax,\" applies mark-to-market rules so that applicable taxpayers (those with income over $100,000,000 or covered assets over $1,000,000,000 for three straight years) are taxed on gains in their assets each year rather than only at sale. A yea is a vote to tax the wealthiest households more.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5427ih/html/BILLS-119hr5427ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2845",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2845",
+      "issues": [
+        {
+          "issueKey": "wealth_inequality_tax_fairness",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The introduced text, Title I \"Rules for Applicable Taxpayers,\" Sec. 101 \"Elimination of deferral of tax,\" applies mark-to-market rules so that applicable taxpayers (those with income over $100,000,000 or covered assets over $1,000,000,000 for three straight years) are taxed on gains in their assets each year rather than only at sale. A yea is a vote to tax the wealthiest households more.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2845is/html/BILLS-119s2845is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1301",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1301",
+      "issues": [
+        {
+          "issueKey": "estate_tax",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "The introduced text, Sec. 2 \"Repeal of estate and generation-skipping transfer taxes,\" adds Internal Revenue Code sec. 2210 (Termination) ending the estate tax for estates of decedents dying on or after enactment, and sec. 2664 stating that the generation-skipping transfer tax \"shall not apply\" after enactment. This key keeps a federal estate tax, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1301ih/html/BILLS-119hr1301ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 587",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/587",
+      "issues": [
+        {
+          "issueKey": "estate_tax",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "The introduced text, Sec. 2 \"Repeal of estate and generation-skipping transfer taxes,\" ends the estate tax for estates of decedents dying on or after enactment and states that the generation-skipping transfer tax shall not apply after enactment. This key keeps a federal estate tax, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s587is/html/BILLS-119s587is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 5298",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5298",
+      "issues": [
+        {
+          "issueKey": "corporate_tax_rate",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The introduced text adds a penalty to the corporate income tax: for corporations with average annual gross receipts of at least $100,000,000, the rate is increased by percentage points set in a table once the CEO-to-median-worker pay ratio is \"greater than 50 to 1.\" A yea raises the corporate income tax rate for those companies.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5298ih/html/BILLS-119hr5298ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2818",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2818",
+      "issues": [
+        {
+          "issueKey": "corporate_tax_rate",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The introduced text adds a penalty to the corporate income tax: for corporations with average annual gross receipts of at least $100,000,000, the rate is increased by percentage points set in a table once the CEO-to-median-worker pay ratio is \"greater than 50 to 1.\" A yea raises the corporate income tax rate for those companies.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2818is/html/BILLS-119s2818is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 4746",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4746",
+      "issues": [
+        {
+          "issueKey": "antitrust_big_tech",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"to provide that certain discriminatory conduct by covered platforms shall be unlawful.\" The introduced text says \"It shall be unlawful for a person operating a systemically important platform\" to preference its own products over another business user's in a way that materially harms competition, restrict interoperability, condition access on buying other products, or use nonpublic business-user data to compete. A yea restrains the largest technology platforms under competition law.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4746is/html/BILLS-119s4746is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5007",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5007",
+      "issues": [
+        {
+          "issueKey": "antitrust_big_tech",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The introduced text defines a \"covered platform\" as an entity that offers a general search engine, AI search, or search ads in the United States, distributes it through platforms it does not own, and has very large monthly active users, and bars those platforms from paying distributors for preferential default placement, from using control of search to advantage their own services, and from exclusive deals with publishers or distributors. A yea restrains the largest search and search-ad companies under competition law.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5007is/html/BILLS-119s5007is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3209",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3209",
+      "issues": [
+        {
+          "issueKey": "antitrust_big_tech",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The introduced text defines a \"covered company\" as one that owns or controls an app store with more than 100,000,000 U.S. users and the operating system it runs on, and Sec. 2 \"Protecting a competitive app market\" requires covered companies to let users choose and install third-party apps and app stores as defaults, and bars them from requiring developers to use the company's own in-app payment system. A yea restrains the largest app store operators.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3209ih/html/BILLS-119hr3209ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 3062",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3062",
+      "issues": [
+        {
+          "issueKey": "ai_regulation",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"to require artificial intelligence chatbots to implement age verification measures and make certain disclosures.\" The introduced text requires a user account for each chatbot user, a reasonable age verification process, regular disclosure that the chatbot is not human (Sec. 5), and Sec. 6 \"Prohibition on minor use of AI companions.\" The committee reported a substitute on 2026-05-11; this reading is from the introduced text. A yea sets safety and transparency rules for AI.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3062is/html/BILLS-119s3062is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9925",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9925",
+      "issues": [
+        {
+          "issueKey": "ai_regulation",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To provide for Federal oversight of the development and deployment of frontier artificial intelligence in interstate and foreign commerce.\" The introduced text directs regulations \"establishing minimum requirements\" for frontier developers, with added duties for very large frontier developers. A yea sets safety, testing and transparency rules for AI.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9925ih/html/BILLS-119hr9925ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 1792",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1792",
+      "issues": [
+        {
+          "issueKey": "ai_regulation",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"to prohibit employment discrimination against whistleblowers reporting AI security vulnerabilities or AI violations.\" The introduced text gives a covered individual a complaint and court action with relief including reinstatement. A yea adds a transparency safeguard to AI development.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1792is/html/BILLS-119s1792is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2557",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2557",
+      "issues": [
+        {
+          "issueKey": "epstein_files_transparency",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"to direct the Attorney General to make publicly available documents related to Jeffrey Epstein.\" The introduced text says the Attorney General \"shall make publicly available in a searchable and downloadable format all unclassified records\" in DOJ possession that relate to the Epstein investigation. A yea supports releasing the files.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2557is/html/BILLS-119s2557is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 88",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/88",
+      "issues": [
+        {
+          "issueKey": "congress_pay",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"to provide that Members of Congress may not receive pay after October 1 of any fiscal year in which Congress has not approved a concurrent resolution on the budget and passed the regular appropriations bills.\" A yea cuts Members' pay when the budget is late.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s88is/html/BILLS-119s88is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1973",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1973",
+      "issues": [
+        {
+          "issueKey": "congress_pay",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To reduce the annual rate of pay of Members of Congress if the public debt limit is reached or a Government shutdown occurs during a year.\" The introduced text reduces annual pay by one day's worth for each day of the event. A yea cuts Members' pay when the budget lapses.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1973ih/html/BILLS-119hr1973ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 5891",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5891",
+      "issues": [
+        {
+          "issueKey": "congress_pay",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To reduce the annual rate of pay of Members of Congress if a Government shutdown occurs during a year.\" The introduced text has each chamber's payroll administrator exclude pay for shutdown days, with salaries held in escrow before an election. The committee ordered a substitute reported 2026-03-18; this reading is from the introduced text. A yea cuts Members' pay when funding lapses.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5891ih/html/BILLS-119hr5891ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 86",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/86",
+      "issues": [
+        {
+          "issueKey": "congress_pay",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"to repeal the provision of law that provides automatic pay adjustments for Members of Congress.\" The introduced text repeals the automatic adjustment in 2 U.S.C. 4501. A yea freezes automatic pay raises for Members.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s86is/html/BILLS-119s86is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9941",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9941",
+      "issues": [
+        {
+          "issueKey": "ivf_access",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To protect and expand nationwide access to assisted reproductive technology, including in vitro fertilization.\" Title I (Protect IVF) Sec. 104 sets assisted reproductive technology rights. A yea protects IVF access and helps families afford it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9941ih/html/BILLS-119hr9941ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5108",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5108",
+      "issues": [
+        {
+          "issueKey": "ivf_access",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"to protect and expand nationwide access to assisted reproductive technology, including in vitro fertilization.\" Title I (Protect IVF) Sec. 104 sets assisted reproductive technology rights. A yea protects IVF access and helps families afford it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5108is/html/BILLS-119s5108is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2035",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2035",
+      "issues": [
+        {
+          "issueKey": "ivf_access",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"to establish statutory rights to choose to receive, provide, and cover fertility treatments.\" The introduced text protects the \"right to make decisions, in consultation with the individual's health care provider\" about fertility treatment, with a civil action to enforce it. A yea protects IVF access.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2035is/html/BILLS-119s2035is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 2049",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2049",
+      "issues": [
+        {
+          "issueKey": "ivf_access",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To prohibit the limitation of access to assisted reproductive technology, and all medical care surrounding such technology.\" The introduced text gives an individual \"a statutory right ... to access assisted reproductive technology\" and gives providers a right to perform it. A yea protects IVF access.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2049ih/html/BILLS-119hr2049ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 569",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/569",
+      "issues": [
+        {
+          "issueKey": "birthright_citizenship",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "The introduced text amends INA sec. 301 so that a person born in the United States is considered \"subject to the jurisdiction\" of the United States only if born \"of parents, one of whom is\" a citizen or national, a lawful permanent resident residing in the United States, or an alien with lawful status serving in the Armed Forces. This key keeps automatic citizenship for every child born on U.S. soil, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr569ih/html/BILLS-119hr569ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 304",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/304",
+      "issues": [
+        {
+          "issueKey": "birthright_citizenship",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "The introduced text amends INA sec. 301 so that a person born in the United States is considered \"subject to the jurisdiction\" of the United States only if born \"of parents, one of whom is\" a citizen or national, a lawful permanent resident residing in the United States, or an alien in lawful status performing active service in the Armed Forces. This key keeps automatic citizenship for every child born on U.S. soil, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s304is/html/BILLS-119s304is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 4954",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4954",
+      "issues": [
+        {
+          "issueKey": "birthright_citizenship",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"to declare that any person who enters the United States without authorization or for the purpose of engaging in birth tourism is considered an invader and to amend section 301(a) of the Immigration and Nationality Act to exclude the children of invaders from birthright citizenship.\" This key keeps automatic citizenship for every child born on U.S. soil, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4954is/html/BILLS-119s4954is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 206",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/206",
+      "issues": [
+        {
+          "issueKey": "tariffs_china",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"to suspend normal trade relations with the People's Republic of China and to increase the rates of duty applicable with respect to articles imported from the People's Republic of China.\" The introduced text applies column 2 rates to Chinese goods with a \"Minimum rate of 35 percent ad valorem.\" A yea uses tariffs to counter China.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s206is/html/BILLS-119s206is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 694",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/694",
+      "issues": [
+        {
+          "issueKey": "tariffs_china",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To suspend normal trade relations with the People's Republic of China and to increase the rates of duty applicable with respect to articles imported from the People's Republic of China.\" The introduced text applies column 2 rates to Chinese goods with a \"Minimum rate of 35 percent ad valorem.\" A yea uses tariffs to counter China.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr694ih/html/BILLS-119hr694ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1504",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1504",
+      "issues": [
+        {
+          "issueKey": "tariffs_china",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To withdraw normal trade relations treatment from, and apply certain provisions of title IV of the Trade Act of 1974 to, products of the People's Republic of China.\" The introduced text says normal trade relations treatment \"shall not apply\" to Chinese products. A yea uses higher tariffs to counter China.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1504ih/html/BILLS-119hr1504ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2168",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2168",
+      "issues": [
+        {
+          "issueKey": "tariffs_china",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"to amend the Harmonized Tariff Schedule of the United States to increase the rate of duty on unmanned aircraft imported from the People's Republic of China.\" The introduced text, Sec. 3 \"Duty increase for imports of unmanned aircraft from the People's Republic of China,\" adds the higher duties. A yea uses tariffs to counter China.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2168is/html/BILLS-119s2168is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1229",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1229",
+      "issues": [
+        {
+          "issueKey": "israel_military_aid",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To enhance bilateral defense cooperation between the United States and Israel.\" The introduced text extends and modifies U.S.-Israel anti-tunnel and counter-drone cooperation (Secs. 4-5), and Sec. 7 \"Extension of war reserves stockpile authority\" moves the end date from January 1, 2027 to January 1, 2029. A yea continues U.S. military support for Israel.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1229ih/html/BILLS-119hr1229ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 554",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/554",
+      "issues": [
+        {
+          "issueKey": "israel_military_aid",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"to enhance bilateral defense cooperation between the United States and Israel.\" The introduced text extends and modifies U.S.-Israel anti-tunnel and counter-drone cooperation, and Sec. 7 \"Extension of war reserves stockpile authority\" moves the end date from January 1, 2027 to January 1, 2029. A yea continues U.S. military support for Israel.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s554is/html/BILLS-119s554is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3565",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3565",
+      "issues": [
+        {
+          "issueKey": "israel_military_aid",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"To provide for a limitation on the transfer of defense articles and defense services to Israel.\" The introduced text says the United States \"may not sell, transfer, or authorize a license for the export of any defense article described in subsection (b)\" to Israel unless a law is enacted identifying the specific purposes for their use. This key keeps U.S. military aid and arms sales to Israel, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3565ih/html/BILLS-119hr3565ih.htm"
         }
       ]
     }
