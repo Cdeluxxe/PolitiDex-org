@@ -454,7 +454,7 @@
         c.aiFacts = Array.isArray(d.facts) ? d.facts : [];
         c.ai = { state: 'off', done: true, note: 'Here is your AI draft. Fill in your name and address, read it over, and change anything you like.' };
         toast('Your draft is ready — read it over before you send.');
-      } else if (r.status === 400 && d.error) {
+      } else if (r.status === 400 && d.error && d.code !== 'unknown_issue') {
         c.ai = { state: 'ready', note: d.error };
       } else {
         c.ai = { state: 'off', note: d.note || d.error || 'AI help isn\'t available right now. The letter below still works.' };
