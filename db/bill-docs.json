@@ -13549,6 +13549,61 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1582"
   },
+  "119|S. 1879": {
+   "s": "119",
+   "n": "S. 1879",
+   "c": "senate",
+   "t": "Ban Congressional Stock Trading Act",
+   "m": [
+    {
+     "i": "Ban Congressional Stock Trading",
+     "k": "stock_trading_ban",
+     "l": "Would require members of Congress, their spouses and dependent children to place certain assets into blind trusts.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-05-22"
+   },
+   "sp": {
+    "s": [
+     "jon_ossoff"
+    ],
+    "c": [
+     "mark_kelly",
+     "tammy_baldwin",
+     "duckworth",
+     "schatz",
+     "shaheen",
+     "warnock",
+     "bennet",
+     "gillibrand",
+     "slotkin",
+     "gallego",
+     "alsobrooks",
+     "klobuchar",
+     "hickenlooper",
+     "booker",
+     "coons",
+     "chris_murphy",
+     "markey",
+     "wyden",
+     "blunt_rochester",
+     "reed"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-22",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1879"
+  },
   "119|S. 2296": {
    "s": "119",
    "n": "S. 2296",
@@ -13679,6 +13734,64 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2403"
+  },
+  "119|S. 4134": {
+   "s": "119",
+   "n": "S. 4134",
+   "c": "senate",
+   "t": "Stop Insider Trading Act",
+   "m": [
+    {
+     "i": "Ban Congressional Stock Trading",
+     "k": "stock_trading_ban",
+     "l": "Would bar members of Congress, spouses and dependent children from buying individual stocks.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-03-18"
+   },
+   "sp": {
+    "s": [
+     "ricketts"
+    ],
+    "c": [
+     "mccormick",
+     "jon_husted",
+     "deb_fischer",
+     "roger_marshall",
+     "cassidy",
+     "todd_young",
+     "dan_sullivan",
+     "grassley",
+     "kevin_cramer",
+     "john_cornyn",
+     "lummis",
+     "daines",
+     "risch",
+     "britt",
+     "rick_scott",
+     "hoeven",
+     "schmitt"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-03-18",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4134",
+   "crs": {
+    "b": "This bill generally prohibits Members of Congress and their spouses and dependent children from purchasing stocks and requires public notice before these individuals may sell stocks. Specifically, Members of Congress and the spouses and dependent children of Members may not purchase covered investments.",
+    "x": "Between 7 and 14 days before a Member or a covered spouse or dependent sells a covered investment, the relevant Member must file a public notice of the intent to sell with the Clerk of the House of Representatives or the Secretary of the Senate, as appropriate. The Clerk or Secretary must publish this notice online. If the individual decides not to sell the investment, the notice must be withdrawn. Under the bill, a covered investment is a security issued by a publicly traded company or a related instrument (e.g., a derivative). Some investments are exempt, including interest in a widely held investment fund and certain investments held in a trust. Violations of these provisions are subject to a fee and, in the case of a purchase, a requirement to sell the covered investment. The fee equals the sum of (1) the greater of $2,000 or 10% of the transaction value, and (2) any net gain from the transaction during a specified period. The fee may not be paid using campaign donations or Members’ official allowances. Certain transactions by covered spouses and dependents are exempt, including transactions made on behalf of another person or made as part of compensation from the individual’s employer.",
+    "d": "Introduced in Senate",
+    "a": "2026-03-18"
+   }
   },
   "119|S. 5005": {
    "s": "119",
@@ -46627,63 +46740,6 @@
     "d": "2025-05-21"
    }
   },
-  "119|S. 1879": {
-   "s": "119",
-   "n": "S. 1879",
-   "c": "senate",
-   "t": "Ban Congressional Stock Trading Act",
-   "m": [
-    {
-     "i": "Ban Congressional Stock Trading",
-     "k": "stock_trading_ban"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2025-05-22"
-   },
-   "sp": {
-    "s": [
-     "jon_ossoff"
-    ],
-    "c": [
-     "mark_kelly",
-     "tammy_baldwin",
-     "duckworth",
-     "schatz",
-     "shaheen",
-     "warnock",
-     "bennet",
-     "gillibrand",
-     "slotkin",
-     "gallego",
-     "alsobrooks",
-     "klobuchar",
-     "hickenlooper",
-     "booker",
-     "coons",
-     "chris_murphy",
-     "markey",
-     "wyden",
-     "blunt_rochester",
-     "reed"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-05-22",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1879",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2025-05-22"
-   }
-  },
   "119|S. 2327": {
    "s": "119",
    "n": "S. 2327",
@@ -47132,66 +47188,6 @@
     "x": "Specifically, the bill expands existing foreign money prohibitions to include disbursements for paid web-based or digital communications and federal judicial nomination communications. It also prohibits foreign nationals from contributing to campaigns related to ballot initiatives and referenda. The Government Accountability Office must, for each four-year election cycle, study and report on the incidence of illicit foreign money in federal elections. Next, the bill makes it unlawful to establish or use a corporation, company, or other entity with the intent to conceal an election contribution or donation by a foreign national. A violator is subject to criminal penalties—a fine, a prison term of up to five years, or both. Covered organizations (e.g., corporations, labor organizations, and political organizations) must, within 24 hours, file reports with the Federal Election Commission to disclose campaign expenditures of more than $10,000 during an election cycle. The bill also requires organizations to provide additional disclosures regarding political advertisements, including the donors who contributed the most money to that organization in the last year.",
     "d": "Introduced in Senate",
     "a": "2026-03-04"
-   }
-  },
-  "119|S. 4134": {
-   "s": "119",
-   "n": "S. 4134",
-   "c": "senate",
-   "t": "Stop Insider Trading Act",
-   "m": [
-    {
-     "i": "Ban Congressional Stock Trading",
-     "k": "stock_trading_ban"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2026-03-18"
-   },
-   "sp": {
-    "s": [
-     "ricketts"
-    ],
-    "c": [
-     "mccormick",
-     "jon_husted",
-     "deb_fischer",
-     "roger_marshall",
-     "cassidy",
-     "todd_young",
-     "dan_sullivan",
-     "grassley",
-     "kevin_cramer",
-     "john_cornyn",
-     "lummis",
-     "daines",
-     "risch",
-     "britt",
-     "rick_scott",
-     "hoeven",
-     "schmitt"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-03-18",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4134",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2026-03-18"
-   },
-   "crs": {
-    "b": "This bill generally prohibits Members of Congress and their spouses and dependent children from purchasing stocks and requires public notice before these individuals may sell stocks. Specifically, Members of Congress and the spouses and dependent children of Members may not purchase covered investments.",
-    "x": "Between 7 and 14 days before a Member or a covered spouse or dependent sells a covered investment, the relevant Member must file a public notice of the intent to sell with the Clerk of the House of Representatives or the Secretary of the Senate, as appropriate. The Clerk or Secretary must publish this notice online. If the individual decides not to sell the investment, the notice must be withdrawn. Under the bill, a covered investment is a security issued by a publicly traded company or a related instrument (e.g., a derivative). Some investments are exempt, including interest in a widely held investment fund and certain investments held in a trust. Violations of these provisions are subject to a fee and, in the case of a purchase, a requirement to sell the covered investment. The fee equals the sum of (1) the greater of $2,000 or 10% of the transaction value, and (2) any net gain from the transaction during a specified period. The fee may not be paid using campaign donations or Members’ official allowances. Certain transactions by covered spouses and dependents are exempt, including transactions made on behalf of another person or made as part of compensation from the individual’s employer.",
-    "d": "Introduced in Senate",
-    "a": "2026-03-18"
    }
   },
   "119|S. 4602": {
