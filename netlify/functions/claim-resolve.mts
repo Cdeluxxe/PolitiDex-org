@@ -58,6 +58,7 @@ import {
   type IssueCandidate,
   type PolCandidate,
 } from "../lib/claim-candidates.js";
+import { smallModel, smallModelExtras } from "../lib/small-model.mjs";
 
 // ── Tunables ────────────────────────────────────────────────────────────────
 // The claim is a pasted sentence or short paragraph, not a document. A longer
@@ -70,8 +71,9 @@ const CLAIM_MIN = 12;
 // it has been screenshotted.
 const CONFIDENCE_GATE = 0.72;
 
-const MODEL = "claude-haiku-4-5";
-const MAX_TOKENS = 300;
+// Thinking tokens on Haiku 5.5 count against this cap, and the same text uses
+// about 30% more tokens than on Haiku 4.5, so this is higher than the old 300.
+const MAX_TOKENS = 1024;
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
 function json(data: unknown, status = 200): Response {
@@ -117,8 +119,9 @@ async function askModel(
 ): Promise<ModelPick | null> {
   const anthropic = new Anthropic();
   const msg = await anthropic.messages.create({
-    model: MODEL,
+    model: smallModel(),
     max_tokens: MAX_TOKENS,
+    ...smallModelExtras(),
     messages: [{ role: "user", content: buildPrompt(claim, pols, issues) }],
   });
   const textPart = msg.content.find((c) => c.type === "text");
