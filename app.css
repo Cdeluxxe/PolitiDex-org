@@ -20522,6 +20522,63 @@ button, [role="button"], a, .btn, summary, label[for] { touch-action: manipulati
   #pdx-topnav .pdx-brand-logo img { width: auto; height: 2.75rem; margin: -0.375rem 0; }
 }
 
+/* ── Bound by Truth fade (gold → white → blue). The pre-image hero lockup in
+   scripts/logo-pass-fold.mjs used this exact gradient on "BOUND BY TRUTH".
+   The wordmark image carries the same treatment; this class is the reusable
+   source so a top-bar motto cannot drift from it. No red. */
+:root { --pdx-truth-fade: linear-gradient(90deg, #f5c842, #ffffff, #60a5fa); }
+.pdx-truth-fade {
+  background: var(--pdx-truth-fade);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* "POWERED BY THE TRUTH" sits in the free space between the phone/tablet PDX
+   mark and the bell / account / menu. It is a flex item with a zero base so it
+   centres in that gap without widening the bar's minimum (controls stay put).
+   Hidden on the packed desktop bar, and hidden rather than wrapped when the
+   gap is too tight to read. */
+#pdx-topnav .pdx-nav-motto {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  container-type: inline-size;
+  container-name: pdx-nav-motto;
+}
+#pdx-topnav .pdx-nav-motto > .pdx-truth-fade {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.58rem, 2.8vw, 0.8rem);
+  letter-spacing: 0.3em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+}
+@container pdx-nav-motto (max-width: 148px) {
+  #pdx-topnav .pdx-nav-motto > .pdx-truth-fade {
+    letter-spacing: 0.12em;
+    font-size: 0.58rem;
+  }
+}
+@container pdx-nav-motto (max-width: 118px) {
+  #pdx-topnav .pdx-nav-motto > .pdx-truth-fade { visibility: hidden; }
+}
+@media (max-width: 339px) {
+  #pdx-topnav .pdx-nav-motto { visibility: hidden; }
+}
+@media (min-width: 1024px) {
+  #pdx-topnav .pdx-nav-motto { display: none; }
+}
+
 /* ── PROFILE TRIM, PART 1: ONE SWIPE ROW OF JUMP CHIPS ON A PHONE ────────────
    The letterhead's jump chips (By topic, Evidence, Record, Positions, Flashpoints,
    Votes, …) used to wrap to four or five rows, and the Biography "In this file"
