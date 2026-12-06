@@ -771,6 +771,17 @@ const TOML = readFileSync(join(ROOT, "netlify.toml"), "utf8");
 ok(/from = "\/vote\/\*"[\s\S]{0,80}status = 200/.test(TOML), "route: /vote/* still rewrites to the app");
 ok(/from = "\/issue\/\*"[\s\S]{0,80}status = 200/.test(TOML), "route: /issue/* rewrite is unchanged");
 
+// share-og must stay a pure v2 Function. A named `handler` export makes Netlify
+// build it as a legacy Lambda-compat function, which is subject to a 4 KB limit
+// on environment variables — production's exceed it, so every deploy failed.
+const SHARE_OG_FN = readFileSync(join(ROOT, "netlify/functions/share-og.mts"), "utf8");
+ok(/export default /.test(SHARE_OG_FN) && /path:\s*"\/share-og"/.test(SHARE_OG_FN),
+  "share-og function: v2 default export that claims /share-og itself");
+ok(!/export\s+(const|async function|function)\s+handler\b|export\s*\{[^}]*\bhandler\b/.test(SHARE_OG_FN),
+  "share-og function: no named `handler` export (that would make it a Lambda-compat function)");
+ok(!/to = "\/\.netlify\/functions\/share-og"/.test(TOML),
+  "share-og function: no rewrite to /.netlify/functions/share-og (config.path owns the route)");
+
 // ── report ───────────────────────────────────────────────────────────────────
 if (failures.length) {
   console.error(`\n✗ share previews: ${failures.length} failure(s), ${passed} passed\n`);

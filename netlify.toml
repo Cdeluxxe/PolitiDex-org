@@ -460,16 +460,12 @@
   status = 200
   force = true
 
-# /share-og is the social card. A regular Function paints it (SVG, or PNG when
-# ?fm=png) because an Edge Function's 50 ms CPU budget cannot rasterise a
-# 1200×630 card, and Netlify's Image CDN will not convert SVG. The Function is
-# invoked as a v1 handler at /.netlify/functions/share-og; this rewrite keeps
-# the public address that og:image already uses. Query strings are preserved.
-[[redirects]]
-  from = "/share-og"
-  to = "/.netlify/functions/share-og"
-  status = 200
-  force = true
+# /share-og is the social card. A Function paints it (SVG, or PNG when ?fm=png)
+# because an Edge Function's 50 ms CPU budget cannot rasterise a 1200×630 card,
+# and Netlify's Image CDN will not convert SVG. It is a pure v2 Function that
+# claims /share-og itself with config.path (netlify/functions/share-og.mts), so
+# no rewrite is needed here. Do NOT add a named `handler` export to that file:
+# it would turn the function back into a legacy Lambda-compat one.
 
 [[redirects]]
   from = "/vote/*"
