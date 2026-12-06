@@ -239,6 +239,21 @@ for (const room of ROOMS) {
   ok(!locs.some((u) => u.startsWith(room + "/") || u.startsWith(room + "?")),
     `${room} is advertised as one flat address — a filter is a query, not a page`);
 }
+// SUNLIGHT GOVERNANCE. The category home plus the pages that already exist
+// on main: Banking, Concrete, and the Rocky Mountain Power rate case.
+// Named here the way the rooms are named: adding one means naming it.
+// /sunlight is not in ROOMS above because the rate-case page is a real
+// child address (/sunlight/rocky-mountain-power), not a filter. The
+// trailing-slash and .html spellings stay unadvertised.
+const SUNLIGHT = [
+  ORIGIN + "/sunlight",
+  ORIGIN + "/sunlight-banking",
+  ORIGIN + "/sunlight-concrete",
+  ORIGIN + "/sunlight/rocky-mountain-power",
+];
+for (const page of SUNLIGHT) eq(locs.filter((u) => u === page).length, 1, `${page} is advertised exactly once`);
+ok(!locs.some((u) => u === ORIGIN + "/sunlight-governance" || u.startsWith(ORIGIN + "/sunlight?") || /\/sunlight[^<]*\.(?:html)\/?$/.test(u)),
+  "Sunlight is advertised only at its canonical spellings — not the governance forward or an .html twin");
 for (const priv of ["/ballot", "/me"])
   ok(!locs.some((u) => u === ORIGIN + priv),
     `${priv} is NOT advertised — it is one reader's own desk, not a public record`);
@@ -254,7 +269,7 @@ const { committeeCodes } = await import(new URL("../netlify/lib/committee-index.
 const COMMITTEES = committeeCodes(JSON.parse(readFileSync(new URL("../db/person-committees.json", import.meta.url), "utf8"))).map((c) => `${ORIGIN}/committee/${c}`);
 eq(locs.filter((u) => u.startsWith(ORIGIN + "/committee/")).sort().join(" "), [...COMMITTEES].sort().join(" "), "every committee page is advertised once, and no other /committee/ address");
 const unaccounted = locs.filter((u) =>
-  u !== ORIGIN + "/" && !ROOMS.includes(u) && !BALLOT_QUESTIONS.includes(u) && !COMMITTEES.includes(u) && !u.startsWith(ORIGIN + "/p/") &&
+  u !== ORIGIN + "/" && !ROOMS.includes(u) && !BALLOT_QUESTIONS.includes(u) && !SUNLIGHT.includes(u) && !COMMITTEES.includes(u) && !u.startsWith(ORIGIN + "/p/") &&
   !u.startsWith(ORIGIN + "/issue/") && !u.startsWith(ORIGIN + "/b/") &&
   !u.startsWith(ORIGIN + "/i/") && !u.startsWith(ORIGIN + "/d/"));
 eq(unaccounted.length, 0, `the sitemap carries ${unaccounted.length} address(es) of an unaccounted kind (e.g. ${unaccounted.slice(0, 3).join(", ")})`);

@@ -707,9 +707,17 @@ const urls = [
   // /about. Appended last: no existing line moves.
   "/terms",
   "/privacy",
-  // ── /sunlight-healthcare ──────────────────────────────────────────────────
-  // The Sunlight Healthcare ledger, a static public page of official records
-  // with its own canonical. Appended last: no existing line moves.
+  // ── SUNLIGHT GOVERNANCE ──────────────────────────────────────────────────
+  // /sunlight is the category home: open ledgers for systems people cannot
+  // opt out of. Banking, Concrete and Healthcare each have their own document
+  // and canonical, and /sunlight/rocky-mountain-power is the live rate-case
+  // example. Appended last: no existing line moves. Trailing-slash and
+  // .html spellings are not listed, one canonical spelling each.
+  // /sunlight-governance is a forward to /sunlight, so it is not listed.
+  "/sunlight",
+  "/sunlight-banking",
+  "/sunlight-concrete",
+  "/sunlight/rocky-mountain-power",
   "/sunlight-healthcare",
 ];
 
