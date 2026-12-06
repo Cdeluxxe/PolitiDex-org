@@ -840,16 +840,11 @@
 
 /* THE FAMILY SKIN ON THE SECTION (data-ic, from PDXIssueColors.skin). The
    section heading and the bill cards take the family's rail, wash and ink so
-   the list still reads as one topic. Supports stays green and Neutral stays
-   slate — border, heading and tint — so the direction of each group is obvious
-   at a glance, the same way each bill's Supports / Opposes pill already is.
-   Opposes still takes the family rail when the section has a family skin. A
-   key with no family has no data-ic and keeps the colours above. */
-.pdxif-topics[data-ic] .pdxif-topics-group[data-pdx-topic-group="opposes"] {
-  border-left-color: var(--pdx-ic); background: var(--pdx-ic-wash);
-}
-.pdxif-topics[data-ic] .pdxif-topics-group[data-pdx-topic-group="opposes"] h3,
-.pdxif-topics[data-ic] .pdxif-topics-group[data-pdx-topic-group="opposes"] h3 .pdxif-topics-n { color: var(--pdx-ic-ink); }
+   the list still reads as one topic. Supports stays green, Opposes stays red
+   and Neutral stays slate — border, heading and tint — so the direction of
+   each group is obvious at a glance, the same way each bill's Supports /
+   Opposes pill already is. A key with no family has no data-ic and keeps the
+   colours above. */
 .pdxif-topics[data-ic] .pdxif-topics-group .pdxif-topics-note { color: rgb(201, 216, 242); }
 .pdxif-topics[data-ic] .pdxif-bill,
 .pdxif-topics[data-ic] .pdxif-bill.is-supports,
