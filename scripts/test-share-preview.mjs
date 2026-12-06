@@ -782,6 +782,12 @@ ok(!/export\s+(const|async function|function)\s+handler\b|export\s*\{[^}]*\bhand
 ok(!/to = "\/\.netlify\/functions\/share-og"/.test(TOML),
   "share-og function: no rewrite to /.netlify/functions/share-og (config.path owns the route)");
 
+// The share-og zip must not carry the .ts files from og-raster/. A v2 build
+// transpiles each .ts file it ships onto the function's own output path, which
+// overwrote the real code with an empty module ("D.handler is not a function").
+ok(/\[functions\."share-og"\][\s\S]{0,200}"!netlify\/lib\/og-raster\/\*\*\/\*\.ts"/.test(TOML),
+  "share-og function: included_files excludes og-raster/**/*.ts so no .ts file is transpiled over the function");
+
 // ── report ───────────────────────────────────────────────────────────────────
 if (failures.length) {
   console.error(`\n✗ share previews: ${failures.length} failure(s), ${passed} passed\n`);

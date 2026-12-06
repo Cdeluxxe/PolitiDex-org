@@ -38576,6 +38576,13 @@
 
 # The share-og PNG rasteriser reads these at runtime (resvg wasm + the three
 # card fonts). They have to travel with the function; a Netlify Function has
-# no system fonts and no Image CDN SVG conversion.
+# no system fonts and no Image CDN SVG conversion. The "!" line keeps the .ts
+# files in that folder (png.ts, vendor/index.d.ts) out of the zip: they are
+# already inside the bundled function, and a v2 build transpiles every .ts file
+# it finds onto the function's own output path, overwriting the real code
+# (that is what produced "D.handler is not a function").
 [functions."share-og"]
-  included_files = ["netlify/lib/og-raster/**"]
+  included_files = [
+    "netlify/lib/og-raster/**",
+    "!netlify/lib/og-raster/**/*.ts",
+  ]
