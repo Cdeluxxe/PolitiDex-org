@@ -333,7 +333,7 @@
     if (c.contactUrl) return { mode: 'link', url: c.contactUrl, label: 'their official contact form', contact: c };
     if (c.site && c.kind === 'us-house') return { mode: 'link', url: c.site, label: 'their official website', extra: { url: HOUSE_FIND, label: 'house.gov · Find Your Representative' }, contact: c };
     if (c.site) return { mode: 'link', url: c.site, label: 'their official website', contact: c };
-    return { mode: 'link', url: c.lookup.url, label: c.lookup.label, contact: c };
+    return { mode: 'link', url: c.lookup.url, label: 'the official directory (' + c.lookup.label + ')', contact: c };
   }
   function doorNoteHtml(rep) {
     var d = doorFor(rep);
