@@ -7066,6 +7066,88 @@
     "d": "2025-03-10"
    }
   },
+  "119|H.R. 2069": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2069",
+   "ch": "house",
+   "in": "2025-03-11",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001212",
+     "n": "Rep. Moore, Barry [R-AL-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000613",
+     "n": "Rep. Panetta, Jimmy [D-CA-19]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000604",
+     "n": "Rep. Goodlander, Maggie [D-NH-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001096",
+     "n": "Rep. Hageman, Harriet M. [R-WY-At Large]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-03-11",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-07-20",
+     "s": "passed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H4657-4658)"
+    },
+    {
+     "d": "2026-08-07",
+     "s": "passed",
+     "c": "senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-09-03",
+     "s": "presented",
+     "c": "",
+     "x": "Presented to President."
+    },
+    {
+     "d": "2026-09-11",
+     "s": "signed",
+     "c": "",
+     "x": "Signed by President."
+    },
+    {
+     "d": "2026-09-11",
+     "s": "law",
+     "c": "",
+     "x": "Became Public Law No: 119-106."
+    }
+   ],
+   "t": "Stop Secret Spending Act of 2025",
+   "m": [
+    {
+     "k": "congress_oversight"
+    },
+    {
+     "k": "cut_spending"
+    }
+   ],
+   "tx": {
+    "v": "United States Legislative Markup",
+    "d": "2026-09-12"
+   }
+  },
   "119|H.R. 2317": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/2317",
    "ch": "house",
@@ -17876,6 +17958,148 @@
     "d": "2026-03-12"
    }
   },
+  "119|H.R. 7974": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7974",
+   "ch": "house",
+   "in": "2026-03-18",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "B001317",
+     "n": "Rep. Brecheen, Josh [R-OK-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000613",
+     "n": "Rep. Panetta, Jimmy [D-CA-19]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000614",
+     "n": "Rep. Roy, Chip [R-TX-21]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001323",
+     "n": "Rep. Begich, Nicholas J. [R-AK-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001077",
+     "n": "Rep. Higgins, Clay [R-LA-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001115",
+     "n": "Rep. Cloud, Michael [R-TX-27]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000032",
+     "n": "Rep. Donalds, Byron [R-FL-19]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001086",
+     "n": "Rep. Harshbarger, Diana [R-TN-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001224",
+     "n": "Rep. Self, Keith [R-TX-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000484",
+     "n": "Rep. Fine, Randy [R-FL-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001055",
+     "n": "Rep. Case, Ed [D-HI-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001325",
+     "n": "Rep. Biggs, Sheri [R-SC-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000230",
+     "n": "Rep. Davis, Donald G. [D-NC-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000605",
+     "n": "Rep. Perry, Scott [R-PA-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001102",
+     "n": "Rep. Harris, Mark [R-NC-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000609",
+     "n": "Rep. Palmer, Gary J. [R-AL-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001118",
+     "n": "Rep. Cline, Ben [R-VA-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001240",
+     "n": "Rep. McDowell, Addison P. [R-NC-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000590",
+     "n": "Rep. Lee, Susie [D-NV-3]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-03-18",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ],
+   "t": "To amend the Federal Funding Accountability and Transparency Act of 2006 to ensure real-time public access to Federal award information.",
+   "m": [
+    {
+     "k": "gov_transparency"
+    },
+    {
+     "k": "lands_keep_public"
+    }
+   ],
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2026-03-18"
+   }
+  },
   "119|H.R. 8147": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/8147",
    "ch": "house",
@@ -18211,6 +18435,37 @@
    "tx": {
     "v": "Placed on Calendar Senate",
     "d": "2026-07-14"
+   }
+  },
+  "119|H.R. 8947": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8947",
+   "ch": "house",
+   "in": "2026-05-20",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "V000138",
+     "n": "Rep. Vindman, Eugene Simon [D-VA-7]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-05-20",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ],
+   "t": "Utility Hikes Transparency Act",
+   "m": [
+    {
+     "k": "gov_transparency"
+    }
+   ],
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2026-05-20"
    }
   },
   "119|H.R. 9393": {

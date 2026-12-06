@@ -343,6 +343,11 @@ export const CARDS = {
     side: [R("blind trust"), R("divest")], direct: R("(?:prohibit|ban|bar|restrict)[^.]{0,120}(?:president|justices?)[^.]{0,120}(?:stocks?|securities|investments?|trading)"),
     subjects: [], areas: [],
   },
+  "agenda-sunlight": {
+    main: [R("usaspending"), R("federal funding accountability and transparency"), R("utility (?:rate (?:change|increase)s?|hikes)"), R("beneficial ownership"), R("(?:public|searchable) database[^.]{0,80}(?:rate|contract|award|owner)")],
+    side: [R("federal award"), R("rate case"), R("contractor[^.]{0,60}(?:disclos|owner)")], direct: R("(?:utilit|contractor|bank)[^.]{0,120}(?:publish|disclose|report)[^.]{0,120}(?:revenues?|costs?|profits?|contracts?|owners?)"),
+    subjects: [], areas: [],
+  },
 };
 // A bill like this names everything in its summary, so a summary-only match is noise.
 const OMNIBUS_TITLE = /appropriations|reconciliation|authorization act for fiscal year|national defense authorization/i;
