@@ -306,7 +306,7 @@
   }
 
   function paintMatches() {
-    var hostC = el('ap-closest'), hostO = el('ap-opposites'), hostS = el('ap-signals'), hostM = el('ap-mode');
+    var hostC = el('ap-closest'), hostO = el('ap-opposites'), hostS = el('ap-signals'), hostM = el('align-mode-main');
     if (hostM && fn(window._alignModeToggleHtml)) hostM.innerHTML = window._alignModeToggleHtml({});
     var n = engineCount();
     if (!n) {

@@ -226,9 +226,13 @@ const ROOMS = [
   ORIGIN + "/stances", ORIGIN + "/evidence", ORIGIN + "/courts",
   ORIGIN + "/mandate", ORIGIN + "/voice", ORIGIN + "/money",
   ORIGIN + "/about",
-  // The Promise Tracker joined them when it left the front page; /reps did not,
-  // because it is one reader's own seats, the /ballot and /me case.
+  // The Politician Tracker (then the Promise Tracker) joined them when it left
+  // the front page; /reps did not, because it is one reader's own seats, the
+  // /ballot and /me case.
   ORIGIN + "/tracker",
+  // The Alignment page (/align), a public document with its own canonical;
+  // what it shows is built on the reader's device from their own stances.
+  ORIGIN + "/align",
   // Terms of Use and Privacy are public legal documents with their own
   // canonicals, the /about case.
   ORIGIN + "/terms",

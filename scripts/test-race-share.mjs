@@ -263,9 +263,9 @@ section("1 · The URL shape, root-anchored");
   eq(SL.race("senate", { rmode: "all" }), "https://politidex.fyi/?race=senate",
      "race(): a ruler this sheet does not have is dropped rather than emitted");
   eq(SL.race(""), "https://politidex.fyi/", "race(): no seat, no claim");
-  // The slate's room is the Promise Tracker, its own document since the three
-  // tools left the front page; an old /?team= link is forwarded there.
-  eq(SL.team("TOKEN123"), "https://politidex.fyi/tracker?team=TOKEN123",
+  // The slate's room is the ballot (/ballot), whose import banner reads the
+  // token; old /?team= and /tracker?team= links are forwarded there.
+  eq(SL.team("TOKEN123"), "https://politidex.fyi/ballot?team=TOKEN123",
      "team(): the wire token is passed through untouched and lands on the slate");
   eq(SL.team(""), "", "team(): no token, no link");
 
@@ -544,7 +544,7 @@ const tok = (obj) =>
   eq(w.__shared.length, 1, "a filled slate goes to the platform once");
   const p = w.__shared[0];
   has(p.url, "?team=", "team share: the link carries the slate token");
-  has(p.url, "/tracker?team=", "team share: it lands on the slate's room, not the homepage");
+  has(p.url, "/ballot?team=", "team share: it lands on the slate's room, not the homepage");
   lacks(p.url, "/vote/", "team share: root-anchored");
   has(p.text, "U.S. Senate: " + w.CMP_DATA[FIELD_PIDS[0]].name,
       "team share: office label, then the name, one row per office");

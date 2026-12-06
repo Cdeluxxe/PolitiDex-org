@@ -45,6 +45,9 @@
   <meta name="twitter:title" content="Alignment &middot; PolitiDex" />
   <meta name="twitter:description" content="Set your stances and see who lines up with you, from documented positions and the formal record." />
   <meta name="theme-color" content="#0a0f1e" />
+  <!-- This page's own sheets. Declared here, outside the copied blocks below. -->
+  <link rel="stylesheet" href="/align-board.css" />
+  <link rel="stylesheet" href="/align-page.css" />
 
   <!-- THE FLAG. Declared first, so a module can tell this document from the front
        page without sniffing a path. first-visit-coach.js reads it: the guided
@@ -2361,8 +2364,6 @@ window.PDXLazy = (function () {
 
   <!-- Alignment Tool styles extracted to alignment-tool.css -->
   <link rel="stylesheet" href="/alignment-tool.css" />
-  <link rel="stylesheet" href="/align-board.css" />
-  <link rel="stylesheet" href="/align-page.css" />
   <link rel="stylesheet" href="/shell-chrome.css" />
 
   <style>
@@ -2429,7 +2430,7 @@ window.PDXLazy = (function () {
       <div class="ap-head-row"><h2 class="ap-h2" id="ap-matches-h">Your matches</h2></div>
       <p class="ap-sub">Only officials with a position on at least half your issues are listed, so a number never rests on one quote.</p>
       <div class="ap-seg-row" id="ap-scope" role="group" aria-label="Who to rank"></div>
-      <div class="ap-mode" id="ap-mode"></div>
+      <div class="ap-mode" id="align-mode-main"></div>
       <div class="ap-two">
         <div><h3 class="ap-list-h">🤝 Closest matches</h3><div id="ap-closest"></div></div>
         <div><h3 class="ap-list-h">↔️ Least aligned with you</h3><div id="ap-opposites"></div></div>
@@ -3149,6 +3150,8 @@ window.PDXLazy = (function () {
   <script defer src="/profile-connect.js"></script>
   <script defer src="/issue-compare.js"></script>
   <script defer src="/race-sheet.js"></script>
+  <!-- The shared Best-Matches board (and, on /align, the hub). Outside the
+       copied blocks above, which stay byte-identical to index.html. -->
   <script defer src="/align-board.js"></script>
   <script defer src="/align-page.js"></script>
   <!-- ══ COPIED VERBATIM FROM index.html: the ballot workspace shim ══ -->
