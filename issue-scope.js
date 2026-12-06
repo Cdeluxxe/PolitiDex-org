@@ -221,7 +221,7 @@
     },
     national_debt: {
       inn: 'The fiscal total — the deficit and the debt taken as a whole: budget resolutions, debt-limit measures, rescissions, and the net fiscal direction of a package.',
-      out: 'Which line to cut (Cut Federal Spending & Reduce Debt is the programme-cut chip, Audit Spending & the Fed the waste-and-audit one), which tax to change, the balanced-budget framing, and what the money buys.',
+      out: 'Which line to cut (Cut Federal Spending & Waste is the programme-cut chip, Audit Spending & the Fed the waste-and-audit one), which tax to change, the balanced-budget framing, and what the money buys.',
       pole: 'Advanced = the vote reduced the deficit. Against = it increased it. Neither direction says anything about whether the underlying programme was worth having; that argument belongs to the programme’s own key.',
       note: 'Read off the enacted or reported text and nothing else. Where a bill summary lists programmes without a topline figure, no slice is filed at all rather than asserting one.'
     },

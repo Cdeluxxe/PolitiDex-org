@@ -886,7 +886,7 @@ export const ISSUE_TOPIC_VOCAB = {
     up: [String.raw`(?:inspectors? general|independent audits|(?:the )?GAO)`],
     problems: [String.raw`(?:failed|unaccounted) (?:pentagon )?audits`, String.raw`unaccounted(?:-for)? (?:spending|funds|dollars)`] },
   // oppose-gt-vocab (2026-11-28): mention terms only, from db/oppose-ground-truth-2026-11.json; the side lists are unchanged.
-  cut_spending: { label: "Cut Federal Spending & Reduce Debt", pos: "Slash federal spending and the national debt by shrinking government",
+  cut_spending: { label: "Cut Federal Spending & Waste", pos: "Slash federal spending by cutting waste and shrinking government",
     terms: String.raw`(?:federal |government |reckless )?spending|size of government|big government|omnibus|rescissions? (?:bills?|packages?|act|requests?)|pocket rescissions?`,
     down: [String.raw`(?:federal |government |wasteful |reckless |out-of-control |discretionary )?spending`, String.raw`(?:the )?size of (?:the federal )?government`, String.raw`big government`, String.raw`(?:bloated )?(?:federal )?bureaucracy`, String.raw`(?:the )?omnibus`],
     pro: [String.raw`\bshrink\w{0,3}\b${GAP}\b(?:the )?(?:federal )?government\b`],

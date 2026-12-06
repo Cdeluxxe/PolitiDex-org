@@ -168,7 +168,7 @@ BEGIN
   -- the act DOES should cite the act. The CBO projection stays cited on the Deficit
   -- impact row, which is the row that is actually about a projection.
   UPDATE vr_measure_provisions
-     SET description = 'Subtitle B, Chapter 1 reduces federal Medicaid spending and adds new eligibility and work requirements. Also read under: Cut Federal Spending & Reduce Debt.',
+     SET description = 'Subtitle B, Chapter 1 reduces federal Medicaid spending and adds new eligibility and work requirements. Also read under: Cut Federal Spending & Waste.',
          source_url = PLAW
    WHERE measure_id = m_hr1 AND label = 'Medicaid spending cut';
 

@@ -82,7 +82,7 @@ const KEYS = Object.keys(NEW_KEYS);
 const PAIR_NAMES = {
   cost_living: "Tackle the Cost of Living", econ_workers: "Raise Wages & Protect Workers", healthcare: "Expand Healthcare Access",
   gov_regulation: "Cut Federal Red Tape", econ_growth: "Pro-Growth Deregulation", housing_build: "Build More Housing",
-  cut_spending: "Cut Federal Spending & Reduce Debt", edu_college_cost: "Lower College & Trade Costs",
+  cut_spending: "Cut Federal Spending & Waste", edu_college_cost: "Lower College & Trade Costs",
 };
 
 const FILES = [

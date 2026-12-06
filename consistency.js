@@ -22008,7 +22008,7 @@
     //
     //   · THE MEMBER WAS NEVER NAMED. The header printed an eyebrow, the issue
     //     label and two chips. Someone who tapped a card about Mike Simpson landed
-    //     on a page that says "Cut Federal Spending & Reduce Debt" and never says
+    //     on a page that says "Cut Federal Spending & Waste" and never says
     //     Mike Simpson. There is no way to tell it is the same object.
     //
     //   · THE COMPARISON FRAME MISFIRES ON EVERY SINGLE SHARED CARD. All 212 core

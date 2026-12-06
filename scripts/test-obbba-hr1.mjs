@@ -310,7 +310,7 @@ const PAGE = `/b/119/${encodeURIComponent(NUM)}`;
 // a twenty-five-topic act, which is the right order, and no keyword is added to
 // beat them.
 const TOPICS = [
-  "Cut Income & Business Taxes", "Cut Federal Spending & Reduce Debt", "Tackle the National Debt",
+  "Cut Income & Business Taxes", "Cut Federal Spending & Waste", "Tackle the National Debt",
   "Middle-Class Tax Relief", "Expand Healthcare Access", "Strong Border & Enforcement",
   "Climate Action & Clean Energy", "Mass Deportations & Border Security", "Expand Domestic Energy Production",
   "Help Families with Kids", "Lower College & Trade Costs", "Energy & Resource Development",

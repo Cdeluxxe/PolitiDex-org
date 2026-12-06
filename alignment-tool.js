@@ -1773,7 +1773,7 @@
       // Where the same act's tax title runs the other way on the fiscal total, that is
       // read on its own chip rather than netted out here. A reporting requirement is
       // filed as a secondary and low-weight because it is not a cut.
-      cut_spending:       { label: '✂️ Cut Federal Spending & Reduce Debt', chip: 'Slash federal spending and the national debt by cutting waste and shrinking government', cat: 'reform', lean: 'R', stanceKeys: ['debt','audit'], keywords: ['federal spending','cut spending','spending cuts','national debt','government waste','doge','deficit','shrink government','fiscal responsibility','overspending','bloat'] },
+      cut_spending:       { label: '✂️ Cut Federal Spending & Waste', chip: 'Slash federal spending by cutting waste and shrinking government', cat: 'reform', lean: 'R', stanceKeys: ['debt','audit'], keywords: ['federal spending','cut spending','spending cuts','national debt','government waste','doge','deficit','shrink government','fiscal responsibility','overspending','bloat'] },
       // More keys pass, batch 2 (Dec 2026); keys only, no position seeded.
       // SCOPE (federal_workforce_cuts): the size of the federal civil workforce — layoffs, buyouts, hiring freezes and the
       // DOGE effort. Who may be hired or fired by what rules stays on civil_service_control. A
