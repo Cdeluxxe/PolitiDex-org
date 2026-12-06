@@ -3,30 +3,55 @@
 // ─────────────────────────────────────────────────────────────────────────────
 //   POST /api/membership-webhook   configured in Stripe for
 //                                  customer.subscription.created / .updated /
-//                                  .deleted, signed with STRIPE_WEBHOOK_SECRET.
+//                                  .deleted, and checkout.session.completed /
+//                                  .async_payment_succeeded for the one-time
+//                                  check, signed with STRIPE_WEBHOOK_SECRET.
 //
 // The wiring for handleWebhook() in netlify/lib/membership-core.mjs, which
 // decides everything: the Stripe-Signature check, the price (STRIPE_PRICE_ID and
 // nothing else), active vs ended vs pending, and stale or foreign events. This
 // file supplies the secrets and the ONE write.
 //
-// THE ONE WRITE: voice_membership, upserted on account_hash. It is the only
-// writer of the membership flag anywhere in the repo. It never touches
-// voice_residency, so paying can never verify anybody or open a seat. The
-// payload is never logged.
+// THE WRITES: voice_membership, upserted on account_hash — the only writer of
+// the membership flag anywhere in the repo — and, for a paid one-time check
+// (STRIPE_VERIFY_PRICE_ID only), one voice_verify_credit row per checkout
+// session, inserted once. Neither ever touches voice_residency, so paying can
+// never verify anybody or open a seat. The payload is never logged.
 
 import type { Config } from "@netlify/functions";
 import { eq, sql } from "drizzle-orm";
 import { db } from "../../db/index.js";
-import { voiceMembership } from "../../db/schema.js";
-import { handleWebhook } from "../lib/membership-core.mjs";
+import { voiceMembership, voiceVerifyCredit } from "../../db/schema.js";
+import { STRIPE_API, handleWebhook } from "../lib/membership-core.mjs";
 
 const deps = {
   config() {
     return {
       webhookSecret: process.env.STRIPE_WEBHOOK_SECRET || "",
       priceId: process.env.STRIPE_PRICE_ID || "",
+      verifyPriceId: process.env.STRIPE_VERIFY_PRICE_ID || "",
+      secretKey: process.env.STRIPE_SECRET_KEY || "",
     };
+  },
+
+  // Stripe's own line items for a checkout session: the price is read here,
+  // never from the event's metadata.
+  async listLineItems(sessionId: string, secretKey: string) {
+    const res = await fetch(`${STRIPE_API}/checkout/sessions/${encodeURIComponent(sessionId)}/line_items?limit=10`, {
+      headers: { authorization: `Bearer ${secretKey}` },
+    });
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok, data };
+  },
+
+  // One row per paid checkout session; a repeat delivery inserts nothing.
+  async grantVerifyCredit(row: { accountHash: string; checkoutId: string; starts: number }) {
+    const out = await db
+      .insert(voiceVerifyCredit)
+      .values({ accountHash: row.accountHash, checkoutId: row.checkoutId, startsRemaining: row.starts })
+      .onConflictDoNothing({ target: voiceVerifyCredit.checkoutId })
+      .returning({ id: voiceVerifyCredit.id });
+    return out.length > 0;
   },
 
   async findMembership(accountHash: string) {

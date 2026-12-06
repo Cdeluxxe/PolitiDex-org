@@ -17,8 +17,14 @@
    then asks the server again, because only the signed webhook turns the flag
    on and that can land a few seconds after the reader does.
 
-   It never writes a flag, never claims residency, and is not on any board —
-   boards do not grow a pay button in this pass.
+   THE ONE-TIME CHECK (#pdx-me-verify-act). For a signed-in account that is
+   not a member and whose check is not done: "Pay $3 once for the ID and
+   address check, includes 3 tries" → POST /api/membership { kind: "verify" }
+   → Stripe Checkout, back to /me?verify=paid. With starts already bought it
+   says how many are left; with no one-time price configured it says checkout
+   is not available. A member sees nothing here: the year includes the check.
+
+   It never writes a flag, never claims residency, and paying opens no seat.
    ───────────────────────────────────────────────────────────────────────────── */
 (function () {
   'use strict';
@@ -33,7 +39,16 @@
     active: 'You are a member. The daily cap is off on every seat you are verified for.',
     returned: 'Thanks. Your membership turns on as soon as Stripe confirms the payment.',
     cancelled: 'Checkout was cancelled. Nothing was charged.',
-    unavailable: 'Membership checkout is not available right now.'
+    unavailable: 'Membership checkout is not available right now.',
+    // The one-time check.
+    verifyPay: 'Pay $3 once for the ID and address check, includes 3 tries',
+    verifyOpening: 'Opening checkout…',
+    verifyDone: 'Your ID and address check is done.',
+    verifyTriesA: 'You have ',
+    verifyTriesB: ' left for the ID and address check. Go to your district room and press Prove you live here.',
+    verifyOff: "Verification checkout isn't available right now. Please try again later.",
+    verifyPaid: 'Thanks for paying. Your 3 tries turn on as soon as Stripe confirms, which can take a minute.',
+    verifyCancelled: 'Checkout was cancelled. Nothing was charged.'
   };
 
   function fn(v) { return typeof v === 'function'; }
@@ -87,6 +102,11 @@
   }
 
   var _host = null;
+  var _vhost = null;
+  var _v = { verified: false, tries: 0, checkout: false };
+  var _vbusy = false;
+  var _vstatus = '';
+  var _vback = '';   // 'paid' | 'cancelled' — Stripe's return, copy only
   var _state = { signedIn: false, member: false };
   var _known = false;
   var _busy = false;
@@ -112,6 +132,54 @@
     }
     if (_status) html += '<p class="pdxmm-status" role="status">' + esc(_status) + '</p>';
     _host.innerHTML = html;
+    paintVerify();
+  }
+
+  // THE ONE-TIME CHECK'S CONTROL, under the year's.
+  function paintVerify() {
+    if (!_vhost) return;
+    var html = '';
+    if (_vback === 'paid' && !_v.verified) html += '<p class="pdxmm-status" role="status">' + esc(COPY.verifyPaid) + '</p>';
+    if (_vback === 'cancelled') html += '<p class="pdxmm-status" role="status">' + esc(COPY.verifyCancelled) + '</p>';
+    if (_known && _state.signedIn && !_state.member) {
+      if (_v.verified) {
+        html += '<p class="pdxmm-note">' + esc(COPY.verifyDone) + '</p>';
+      } else if (_v.tries > 0) {
+        html += '<p class="pdxmm-note" data-pdxmm-verify-tries="1">' + esc(COPY.verifyTriesA + _v.tries +
+          (_v.tries === 1 ? ' try' : ' tries') + COPY.verifyTriesB) + '</p>' +
+          '<p class="pdxmm-rooms"><a href="' + esc(ROOMS_HREF) + '">' + esc(COPY.rooms) + '</a></p>';
+      } else if (!_v.checkout) {
+        html += '<p class="pdxmm-note" data-pdxmm-verify-off="1">' + esc(COPY.verifyOff) + '</p>';
+      } else {
+        html += '<button type="button" class="pdxmm-join" data-pdxmm-verify="1"' + (_vbusy ? ' disabled' : '') + '>' +
+          esc(_vbusy ? COPY.verifyOpening : COPY.verifyPay) + '</button>';
+      }
+    }
+    if (_vstatus) html += '<p class="pdxmm-status" role="status">' + esc(_vstatus) + '</p>';
+    _vhost.innerHTML = html;
+  }
+
+  function payForCheck() {
+    if (_vbusy) return;
+    _vbusy = true; _vstatus = ''; paintVerify();
+    bearer().then(function (t) {
+      if (!t) return { ok: false, status: 403, data: {} };
+      return fetch(API, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+        cache: 'no-store',
+        body: JSON.stringify({ kind: 'verify', return: '/me' })
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok, status: res.status, data: d || {} }; });
+      });
+    }).catch(function () { return { ok: false, status: 0, data: {} }; }).then(function (res) {
+      _vbusy = false;
+      var url = res.ok && res.data && typeof res.data.url === 'string' ? res.data.url : '';
+      if (/^https:\/\/checkout\.stripe\.com\//.test(url)) { window.location.assign(url); return; }
+      if (res.ok && res.data && res.data.message) { _vstatus = res.data.message; load(); return; }
+      _vstatus = (res.data && res.data.error) || COPY.verifyOff;
+      paintVerify();
+    });
   }
 
   function load() {
@@ -120,6 +188,11 @@
       var d = res.data || {};
       _known = true;
       _state = { signedIn: !!(res.ok && d.signedIn), member: !!(res.ok && d.member) };
+      _v = {
+        verified: !!(res.ok && d.verified),
+        tries: res.ok && Number(d.verifyTries) > 0 ? Math.floor(Number(d.verifyTries)) : 0,
+        checkout: !!(res.ok && d.verifyCheckout)
+      };
       paint();
       return _state;
     });
@@ -141,10 +214,19 @@
   function boot() {
     _host = document.getElementById('pdx-me-membership-act');
     if (!_host) return;
+    _vhost = document.getElementById('pdx-me-verify-act');
     try {
       var q = new URLSearchParams(window.location.search).get('membership');
       if (q === 'returned' || q === 'cancelled') _returned = q;
+      var vq = new URLSearchParams(window.location.search).get('verify');
+      if (vq === 'paid' || vq === 'cancelled') _vback = vq;
     } catch (e) {}
+    if (_vhost) {
+      _vhost.addEventListener('click', function (e) {
+        var t = e.target && e.target.closest ? e.target.closest('[data-pdxmm-verify]') : null;
+        if (t) payForCheck();
+      });
+    }
     _host.addEventListener('click', function (e) {
       var t = e.target && e.target.closest ? e.target.closest('[data-pdxmm-join]') : null;
       if (t) join();
@@ -154,6 +236,11 @@
     if (_returned === 'returned') {
       [5000, 15000, 40000].forEach(function (ms) {
         setTimeout(function () { if (!_state.member) load(); }, ms);
+      });
+    }
+    if (_vback === 'paid') {
+      [5000, 15000, 40000].forEach(function (ms) {
+        setTimeout(function () { if (!_v.tries && !_v.verified) load(); }, ms);
       });
     }
     try {

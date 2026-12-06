@@ -1914,6 +1914,65 @@ export const voiceMembership = pgTable(
   ]
 );
 
+// The ONE-TIME SELF-PAY CHECK: one row per paid Stripe Checkout session. A
+// signed-in account that is not a member may pay once ($3) for the ID and
+// address check; the signed Stripe webhook (checkout.session.completed for
+// STRIPE_VERIFY_PRICE_ID and nothing else) inserts one row granting 3 starts.
+// POST /api/residency-verify spends one start, with an atomic decrement, only
+// when Didit hands back a session URL. It is NOT residency: nothing here names
+// a seat, and only the signed Didit decision writes voice_residency. Paying,
+// refunding or a chargeback never writes or clears a residency row.
+//
+//   account_hash      sha256('member:' + uid), truncated — the same account hash
+//                     as voice_membership; not the uid, and not the seat-scoped
+//                     author hash, so a row cannot be joined to a post.
+//   checkout_id       the Stripe Checkout session that paid. Unique, so a
+//                     webhook Stripe sends twice grants once.
+//   starts_remaining  Didit starts left on this payment; never below zero.
+//
+// No name, email, customer id, card, amount or seat. Never on a board's JSON.
+export const voiceVerifyCredit = pgTable(
+  "voice_verify_credit",
+  {
+    id: serial().primaryKey(),
+    accountHash: text("account_hash").notNull(),
+    checkoutId: text("checkout_id").notNull(),
+    startsRemaining: integer("starts_remaining").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("voice_verify_credit_checkout_unique").on(t.checkoutId),
+    index("voice_verify_credit_account_idx").on(t.accountHash),
+    check("voice_verify_credit_starts_check", sql`${t.startsRemaining} >= 0`),
+  ]
+);
+
+// THE MEMBERS' LIFETIME LIMIT on Didit starts PolitiDex pays for: one row per
+// ACCOUNT, counting member starts that actually got a Didit session URL. After
+// MEMBER_VERIFY_STARTS (10) the start is refused with a line to contact
+// PolitiDex; a reset is a hand edit. Self-pay starts (voice_verify_credit) are
+// not counted here and have no overall limit.
+//
+//   account_hash  sha256('member:' + uid), truncated — as voice_membership.
+//   starts_used   member starts spent, raised by one atomic upsert per start.
+//
+// No name, email, customer id, card, amount or seat. Never on a board's JSON.
+export const voiceVerifyMemberStarts = pgTable(
+  "voice_verify_member_starts",
+  {
+    id: serial().primaryKey(),
+    accountHash: text("account_hash").notNull(),
+    startsUsed: integer("starts_used").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("voice_verify_member_starts_account_unique").on(t.accountHash),
+    check("voice_verify_member_starts_used_check", sql`${t.startsUsed} >= 0`),
+  ]
+);
+
 // ─────────────────────────────────────────────────────────────────────────────
 // pdx_stated_positions — Evidence Locker items promoted to stance cards
 // ─────────────────────────────────────────────────────────────────────────────
