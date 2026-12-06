@@ -310,16 +310,28 @@ function boot(opts) {
      /@keyframes pdx-boot-ink-w/.test(css.textContent) &&
      /transform:translate\(/.test(css.textContent),
     "injected CSS is missing the soft ink-blob motion");
+  ok(!!css && /pdx-boot-fill 3s/.test(css.textContent) &&
+     /pdx-boot-ink-w 3s/.test(css.textContent) &&
+     /pdx-boot-ink-b 3s/.test(css.textContent) &&
+     /pdx-boot-ink-r 3s/.test(css.textContent) &&
+     !/pdx-boot-(?:fill|ink-[wbr]) 6s/.test(css.textContent),
+    "the color cycle is not the 3s (doubled) timing");
+  ok(!!css && /@keyframes pdx-boot-wave/.test(css.textContent) &&
+     /pdx-boot-wave \.9s/.test(css.textContent) &&
+     /skewX\(/.test(css.textContent) && /translateX\(/.test(css.textContent),
+    "injected CSS is missing the flag-in-the-wind wave");
   ok(!!css && !/@keyframes pdx-boot-colors/.test(css.textContent),
     "the color motion still uses the old straight sliding-gradient wipe");
   for (const c of BRAND) {
     ok(css && css.textContent.includes(c), `injected CSS is missing brand color ${c}`);
   }
   const markKids = el && el.children.find((c) => c.className === "pdx-boot-mark");
-  ok(!!markKids && markKids.children.some((c) => c.className === "pdx-boot-fill"),
+  const wave = markKids && markKids.children.find((c) => c.className === "pdx-boot-wave");
+  ok(!!wave, "the animated mark is missing the flag-wave wrapper");
+  ok(!!wave && wave.children.some((c) => c.className === "pdx-boot-fill"),
     "the animated mark is missing the solid fill layer");
-  ok(!!markKids && ["w", "b", "r"].every((k) =>
-      markKids.children.some((c) => String(c.className).includes("pdx-boot-ink-" + k))),
+  ok(!!wave && ["w", "b", "r"].every((k) =>
+      wave.children.some((c) => String(c.className).includes("pdx-boot-ink-" + k))),
     "the animated mark is missing the three ink blob layers");
   ok(!!css && css.textContent.includes("/assets/pdx-mark-header.png"),
     "injected CSS does not mask with the existing header mark");
@@ -366,15 +378,16 @@ function boot(opts) {
     "reduced-motion did not use the masked mark for the still wash");
   ok(el && !el.children.some((c) => c.tagName === "IMG"),
     "reduced-motion still used a static img instead of the still wash");
-  ok(mark && !mark.children.some((c) => String(c.className).includes("pdx-boot-ink")),
-    "reduced-motion still built the animated ink layers");
+  ok(mark && !mark.children.some((c) => String(c.className).includes("pdx-boot-ink")) &&
+     !mark.children.some((c) => String(c.className).includes("pdx-boot-wave")),
+    "reduced-motion still built the animated ink or wave layers");
   const css = env.document.getElementById("pdx-boot-splash-css");
   ok(css && /linear-gradient\(125deg/.test(css.textContent) &&
      css.textContent.includes("/assets/pdx-mark-header.png"),
     "reduced-motion is missing the still red-white-blue wash on the header mark");
   ok(css && !/animation:/.test(css.textContent) && !/pdx-boot-ink-w/.test(css.textContent) &&
-     !/pdx-boot-pulse/.test(css.textContent),
-    "reduced-motion still attached the ink motion or pulse");
+     !/pdx-boot-pulse/.test(css.textContent) && !/pdx-boot-wave/.test(css.textContent),
+    "reduced-motion still attached the ink motion, wave or pulse");
   for (const c of BRAND) {
     ok(css && css.textContent.includes(c), `reduced-motion CSS is missing brand color ${c}`);
   }

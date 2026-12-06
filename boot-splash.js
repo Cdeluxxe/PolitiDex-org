@@ -5,14 +5,16 @@
    booting after ~300ms (no flash on a fast load). It washes the site's red,
    white and blue through the mark like ink bleeding into water — soft,
    irregular blobs that grow and drift along a path, not a straight wipe —
-   and pulses gently, then fades out at first meaningful paint
+   about twice as fast as a slow wash, so all three colors show in a short
+   look, with a light flag-in-the-wind wave. It pulses gently, then fades
+   out at first meaningful paint
    (DOMContentLoaded + two animation frames) or when anything calls
    PDXBoot.ready(). A safety timer always removes it at ~8s so a hung
    request, including a Firestore quota error, can never trap the page or
    hide "Reading the record…".
 
    prefers-reduced-motion: the real mark with a still red-white-blue wash,
-   no ink motion and no pulse.
+   no ink motion, no wave and no pulse.
    The overlay never sets overflow on html or body, never captures taps
    (pointer-events: none), and adds no new asset beyond the existing
    /assets/pdx-mark-header.png already used in the chrome.
@@ -111,13 +113,15 @@
             : 'background:transparent;') +
           '-webkit-mask:url(' + MARK + ') center/contain no-repeat;mask:url(' + MARK + ') center/contain no-repeat;}' +
         (quiet ? '' : (
-          '#pdx-boot-splash .pdx-boot-fill{position:absolute;inset:0;background:' + COLORS[0] + ';animation:pdx-boot-fill 6s linear infinite;}' +
+          '#pdx-boot-splash .pdx-boot-wave{position:absolute;inset:0;animation:pdx-boot-wave .9s ease-in-out infinite;}' +
+          '#pdx-boot-splash .pdx-boot-fill{position:absolute;inset:0;background:' + COLORS[0] + ';animation:pdx-boot-fill 3s linear infinite;}' +
           '#pdx-boot-splash .pdx-boot-ink{position:absolute;width:180%;height:180%;left:-40%;top:-40%;opacity:0;pointer-events:none;}' +
-          '#pdx-boot-splash .pdx-boot-ink-w{background-image:' + inkBg(COLORS[1]) + ';animation:pdx-boot-ink-w 6s linear infinite;}' +
-          '#pdx-boot-splash .pdx-boot-ink-b{background-image:' + inkBg(COLORS[2]) + ';animation:pdx-boot-ink-b 6s linear infinite;}' +
-          '#pdx-boot-splash .pdx-boot-ink-r{background-image:' + inkBg(COLORS[0]) + ';animation:pdx-boot-ink-r 6s linear infinite;}' +
+          '#pdx-boot-splash .pdx-boot-ink-w{background-image:' + inkBg(COLORS[1]) + ';animation:pdx-boot-ink-w 3s linear infinite;}' +
+          '#pdx-boot-splash .pdx-boot-ink-b{background-image:' + inkBg(COLORS[2]) + ';animation:pdx-boot-ink-b 3s linear infinite;}' +
+          '#pdx-boot-splash .pdx-boot-ink-r{background-image:' + inkBg(COLORS[0]) + ';animation:pdx-boot-ink-r 3s linear infinite;}' +
           '#pdx-boot-splash .pdx-boot-mark{animation:pdx-boot-pulse 1.8s ease-in-out infinite;}' +
           '@keyframes pdx-boot-pulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 10px rgba(255,255,255,.16))}50%{transform:scale(1.06);filter:drop-shadow(0 0 22px rgba(255,255,255,.34))}}' +
+          '@keyframes pdx-boot-wave{0%,100%{transform:translateX(0) skewX(0deg) scaleY(1)}25%{transform:translateX(4%) skewX(-5deg) scaleY(1.03)}50%{transform:translateX(0) skewX(0deg) scaleY(1)}75%{transform:translateX(-4%) skewX(5deg) scaleY(.97)}}' +
           '@keyframes pdx-boot-fill{0%,8%{background:' + COLORS[0] + '}33%,41%{background:' + COLORS[1] + '}66%,74%{background:' + COLORS[2] + '}100%{background:' + COLORS[0] + '}}' +
           // White bleeds in from the lower left and drifts up-right.
           '@keyframes pdx-boot-ink-w{0%,7.9%{opacity:0;transform:translate(-30%,22%) scale(.18);background-color:transparent}8%{opacity:1;transform:translate(-30%,22%) scale(.18);background-color:transparent}20%{opacity:1;transform:translate(-8%,8%) scale(.9);background-color:transparent}33%{opacity:1;transform:translate(10%,-12%) scale(2.35);background-color:' + COLORS[1] + '}33.1%,100%{opacity:0;transform:translate(-30%,22%) scale(.18);background-color:transparent}}' +
@@ -149,15 +153,18 @@
       markEl.className = 'pdx-boot-mark';
       markEl.setAttribute('aria-hidden', 'true');
       if (!quiet) {
+        var wave = document.createElement('span');
+        wave.className = 'pdx-boot-wave';
         var fill = document.createElement('span');
         fill.className = 'pdx-boot-fill';
-        markEl.appendChild(fill);
+        wave.appendChild(fill);
         var kinds = ['w', 'b', 'r'];
         for (var i = 0; i < kinds.length; i++) {
           var ink = document.createElement('span');
           ink.className = 'pdx-boot-ink pdx-boot-ink-' + kinds[i];
-          markEl.appendChild(ink);
+          wave.appendChild(ink);
         }
+        markEl.appendChild(wave);
       }
       var sr = document.createElement('span');
       sr.className = 'pdx-boot-sr';
