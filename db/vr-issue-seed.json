@@ -4069,6 +4069,40 @@
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5005is/html/BILLS-119s5005is.htm"
         }
       ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 1879",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1879",
+      "issues": [
+        {
+          "issueKey": "stock_trading_ban",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The introduced text, short-titled the Ban Congressional Stock Trading Act, amends chapter 131 of title 5 to require Members of Congress and their spouses and dependent children to place covered investments (securities, commodities, futures, and comparable synthetic interests) into a qualified blind trust. Official title as introduced: \"to require Members of Congress and their spouses and dependent children to place certain assets into blind trusts.\" A yea is a direct vote for the congressional stock-trading ban.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1879is/html/BILLS-119s1879is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 4134",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4134",
+      "issues": [
+        {
+          "issueKey": "stock_trading_ban",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "The introduced text, short-titled the Stop Insider Trading Act, adds 5 U.S.C. 13152(a): \"no covered individual may purchase a covered investment,\" covering Members of Congress and their spouses and dependent children, and 13152(b) requires public notice before a sale. Official title as introduced: \"to require certain restrictions on stocks for Members of Congress and their spouses and dependents.\" The CRS summary says the bill \"generally prohibits Members of Congress and their spouses and dependent children from purchasing stocks.\" A yea is a direct vote for the congressional stock-trading ban.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4134is/html/BILLS-119s4134is.htm"
+        }
+      ]
     }
   ],
   "_phase12_overlap_priority": {

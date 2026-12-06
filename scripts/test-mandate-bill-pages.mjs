@@ -39,7 +39,7 @@ const BREC = JSON.parse(R("db/bill-record.json")).records;
 const DOCS = JSON.parse(R("db/bill-docs.json")).docs;
 const CARDS = JSON.parse(R("mandate-bills.json"));
 const keys = mandateKeys(SRC);
-const OLD = new Set(["119|H.R. 1", "119|H.R. 4", "119|H.R. 22", "119|H.R. 6644", "119|H.R. 7008", "119|H.R. 7148", "119|S. 240"]);
+const OLD = new Set(["119|H.R. 1", "119|H.R. 4", "119|H.R. 22", "119|H.R. 6644", "119|H.R. 7008", "119|H.R. 7148", "119|S. 240", "119|S. 1879", "119|S. 4134"]);
 
 // ── 1 · documents ──────────────────────────────────────────────────────────
 ok(keys.length >= 70, `only ${keys.length} mandate bills`);

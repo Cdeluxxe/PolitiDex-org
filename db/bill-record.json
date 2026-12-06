@@ -33049,6 +33049,147 @@
     }
    ]
   },
+  "119|S. 1879": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1879",
+   "ch": "senate",
+   "in": "2025-05-22",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "O000174",
+     "n": "Sen. Ossoff, Jon [D-GA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000377",
+     "n": "Sen. Kelly, Mark [D-AZ]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001230",
+     "n": "Sen. Baldwin, Tammy [D-WI]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000622",
+     "n": "Sen. Duckworth, Tammy [D-IL]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001194",
+     "n": "Sen. Schatz, Brian [D-HI]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001181",
+     "n": "Sen. Shaheen, Jeanne [D-NH]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000790",
+     "n": "Sen. Warnock, Raphael G. [D-GA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001267",
+     "n": "Sen. Bennet, Michael F. [D-CO]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000555",
+     "n": "Sen. Gillibrand, Kirsten E. [D-NY]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001208",
+     "n": "Sen. Slotkin, Elissa [D-MI]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000574",
+     "n": "Sen. Gallego, Ruben [D-AZ]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "A000382",
+     "n": "Sen. Alsobrooks, Angela D. [D-MD]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000367",
+     "n": "Sen. Klobuchar, Amy [D-MN]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H000273",
+     "n": "Sen. Hickenlooper, John W. [D-CO]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001288",
+     "n": "Sen. Booker, Cory A. [D-NJ]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001088",
+     "n": "Sen. Coons, Christopher A. [D-DE]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001169",
+     "n": "Sen. Murphy, Christopher [D-CT]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M000133",
+     "n": "Sen. Markey, Edward J. [D-MA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000779",
+     "n": "Sen. Wyden, Ron [D-OR]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001303",
+     "n": "Sen. Blunt Rochester, Lisa [D-DE]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000122",
+     "n": "Sen. Reed, Jack [D-RI]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-05-22",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
   "119|S. 2296": {
    "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2296",
    "ch": "senate",
@@ -33136,6 +33277,129 @@
      "s": "law",
      "c": "",
      "x": "Became Public Law No: 119-124."
+    }
+   ]
+  },
+  "119|S. 4134": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4134",
+   "ch": "senate",
+   "in": "2026-03-18",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "R000618",
+     "n": "Sen. Ricketts, Pete [R-NE]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001243",
+     "n": "Sen. McCormick, David [R-PA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001104",
+     "n": "Sen. Husted, Jon [R-OH]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000463",
+     "n": "Sen. Fischer, Deb [R-NE]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001198",
+     "n": "Sen. Marshall, Roger [R-KS]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001075",
+     "n": "Sen. Cassidy, Bill [R-LA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "Y000064",
+     "n": "Sen. Young, Todd [R-IN]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001198",
+     "n": "Sen. Sullivan, Dan [R-AK]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000386",
+     "n": "Sen. Grassley, Chuck [R-IA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001096",
+     "n": "Sen. Cramer, Kevin [R-ND]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001056",
+     "n": "Sen. Cornyn, John [R-TX]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000571",
+     "n": "Sen. Lummis, Cynthia M. [R-WY]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000618",
+     "n": "Sen. Daines, Steve [R-MT]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000584",
+     "n": "Sen. Risch, James E. [R-ID]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001319",
+     "n": "Sen. Britt, Katie Boyd [R-AL]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001217",
+     "n": "Sen. Scott, Rick [R-FL]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001061",
+     "n": "Sen. Hoeven, John [R-ND]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001227",
+     "n": "Sen. Schmitt, Eric [R-MO]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-03-18",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
     }
    ]
   },

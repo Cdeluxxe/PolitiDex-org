@@ -19018,6 +19018,14 @@
       'Would require a member to post public notice seven to fourteen days before selling a covered investment; the House passed it 232-198.',
     'H.R. 7008|119|stock_trading_ban':
       'Would bar members of Congress, spouses and dependent children from buying individual stocks; the House passed it 232-198.',
+    // S. 1879 and S. 4134 (119th). Both are still in committee, so each opens
+    // "Would". Lines are from the official title and introduced GovInfo text
+    // (S. 4134 also from its CRS summary). No House or Senate tally is on
+    // either bill's own actions list.
+    'S. 1879|119|stock_trading_ban':
+      'Would require members of Congress, their spouses and dependent children to place certain assets into blind trusts.',
+    'S. 4134|119|stock_trading_ban':
+      'Would bar members of Congress, spouses and dependent children from buying individual stocks.',
     'H.R. 1181|119|states_federal_power':
       'Would pre-empt state and local laws on merchant category codes for firearms retailers; the House passed it 221-201.',
     'S. 331|119|health_mental':
