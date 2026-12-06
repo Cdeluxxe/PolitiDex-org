@@ -755,9 +755,9 @@
   // topicCardButtonHtml(key) is the chip the /i/<key> bill list prints (only when the topic has bills).
   // Tapped, it lazy-loads the renderer and opens a small picker: "Short card" (the top bills and "+N more")
   // or "Full list" (every bill, a taller picture). The footer is the topic's existing page, /i/<key>.
-  function openTopicCardPicker(key, btn) {
+  function openTopicCardPicker(key, btn, opts) {
     if (!key) return Promise.resolve(null);
-    return loadRecordImage().then(function (R) { return R.pickTopic(String(key), btn || null); }).catch(function () {
+    return loadRecordImage().then(function (R) { return R.pickTopic(String(key), btn || null, opts || null); }).catch(function () {
       notice('pdx-shr-fail', 'Share image', 'Could not load the image maker. Check your connection and try again.');
       return null;
     });

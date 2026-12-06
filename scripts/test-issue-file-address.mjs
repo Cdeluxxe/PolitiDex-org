@@ -1383,7 +1383,11 @@ const ledgerOf = (w) => {
   eq(jumps.length, 2, "the letterhead does not carry exactly the two jumps the work order names");
   has(jumps[0], `window.PDXIssueFile.deskJump('${LKEY}')`, "the first jump is not the desk, scoped to this key");
   has(jumps[1], `window.PDXIssueFile.share('${LKEY}')`, "the second jump is not the share");
-  has(head, `copy /i/${LKEY}`, "the share jump does not say what it copies");
+  has(head, "Open in Desk", "the desk jump is not labelled in plain words");
+  has(head, "See this topic's records", "the desk jump does not say what the desk shows");
+  has(head, "Image or link", "the share jump does not say it can send an image or a link");
+  no(head, "scoped to this key", "the desk jump still uses jargon in the label");
+  no(head, `copy /i/${LKEY}`, "the share jump still describes itself as only copying the path");
 
   // ── THE BODY IS STILL THE DESK'S, BYTE FOR BYTE ───────────────────────────
   // The letterhead is a SIBLING of the ledger host, never a wrapper and never a
@@ -1531,8 +1535,43 @@ const ledgerOf = (w) => {
   console.log(`      crumb → the ${LCORE} desk · /i/${LCORE} is not a file, and has no letterhead`);
 }
 
-// ── THE SHARE JUMP COPIES THIS FILE'S ADDRESS, FROM THE MODULE THAT OWNS IT ─
+// ── THE SHARE JUMP OPENS THE TOPIC IMAGE PICKER, AND FALLS BACK TO THE LINK ─
 {
+  // When the image maker is loaded, the jump opens the same picker the bill-list
+  // chip uses, and asks it to offer Copy link as well as the picture.
+  const wPick = boot({ path: `/i/${LKEY}` });
+  await arriveAt(wPick);
+  const asked = [];
+  wPick.PDXShareLinks.openTopicCardPicker = (key, btn, opts) => {
+    asked.push({ key, btn, opts });
+    return Promise.resolve("picker");
+  };
+  const copiedPick = [];
+  wPick.navigator = { clipboard: { writeText: (u) => { copiedPick.push(u); return Promise.resolve(); } } };
+  eq(wPick.PDXIssueFile.share(LKEY), false, "the share jump does not answer false when the picker is present");
+  await tick(); await tick();
+  eq(asked.length, 1, "the share jump did not open the topic image picker");
+  eq(asked[0].key, LKEY, "the picker was not opened for this key");
+  ok(asked[0].opts && asked[0].opts.offerLink === true, "the picker was not asked to offer Copy link");
+  eq(copiedPick.length, 0, "the share jump copied the link instead of opening the picker");
+  eq(wPick.PDXIssueFile.isOpen(), true, "the share jump closed the file it was sharing");
+
+  // If the image maker fails to load, the jump still copies the address.
+  const wFail = boot({ path: `/i/${LKEY}` });
+  await arriveAt(wFail);
+  const copiedFail = [];
+  const saidFail = [];
+  wFail.PDXShareLinks.openTopicCardPicker = () => Promise.reject(new Error("load failed"));
+  wFail.navigator = { clipboard: { writeText: (u) => { copiedFail.push(u); return Promise.resolve(); } } };
+  wFail._showToast = (m) => { saidFail.push(String(m)); };
+  eq(wFail.PDXIssueFile.share(LKEY), false, "a failed picker load does not answer false");
+  await tick(); await tick();
+  eq(copiedFail.join(","), wFail.PDXIssueProfile.url(LKEY), "a failed picker load did not fall back to this file's address");
+  ok(saidFail.length === 1 && saidFail[0].indexOf("copied") >= 0, "a failed picker load did not tell the reader the link was copied");
+
+  // This harness does not load share-links.js, so a bare PDXShareLinks stub (notice
+  // only) is the same miss path a reader hits when the image maker is absent:
+  // copy the address, and say so.
   const w = boot({ path: `/i/${LKEY}` });
   await arriveAt(w);
   const copied = [];
@@ -1555,7 +1594,7 @@ const ledgerOf = (w) => {
   dry._showToast = (m) => { toldDry.push(String(m)); };
   eq(dry.PDXIssueFile.share(LKEY), false, "the clipboard-less share jump does not answer false");
   eq(toldDry.join(","), `${ORIGIN}/i/${LKEY}`, "a reader with no clipboard was told nothing");
-  console.log(`      share → ${ORIGIN}/i/${LKEY} · no clipboard → the address in the notice`);
+  console.log(`      share → picker (with Copy link) · fallback → ${ORIGIN}/i/${LKEY}`);
 }
 
 // ── THE DESK JUMP IS THE DESK'S ONE ISSUE DOOR, SCOPED TO THIS KEY ──────────

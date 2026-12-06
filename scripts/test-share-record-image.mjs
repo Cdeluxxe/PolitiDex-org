@@ -536,15 +536,24 @@ const PNG1 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ
   ok(hungShare === "sheet" && Date.now() - t0 < 1000, "offerBlob: a hanging native share opens the fallback sheet quickly");
   const sheet = kids.find((e) => e.id === "pdx-shr-sheet");
   ok(sheet && /Long-press the image to save it/.test(sheet.innerHTML), "offerBlob: the timeout message tells the reader to long-press or save the image");
+  ok(sheet && /Save image/.test(sheet.innerHTML) && /data-shr="save"/.test(sheet.innerHTML), "the fallback sheet still has a Save image button");
   kids.length = 0;
-  win.PDXShareLinks.native = () => Promise.resolve({ outcome: "shared" });
+  const payloads = [];
+  win.PDXShareLinks.native = (p) => { payloads.push(p); return Promise.resolve({ outcome: "shared" }); };
   const okShare = await R.offerBlob(tiny, taxRec);
   ok(okShare === "shared" && !kids.some((e) => e.id === "pdx-shr-sheet"), "offerBlob: a successful native share does not open the fallback sheet");
+  ok(payloads.length === 1 && payloads[0].files && payloads[0].files.length === 1 && !payloads[0].url && !payloads[0].text && !payloads[0].title,
+    "offerBlob: native share sends only the image file — the address is already on the card, and a url/text payload made Facebook drop the picture");
   win.document = prev.document; win.navigator = prev.navigator; win.URL = prev.URL;
   win.innerHeight = prev.innerHeight; win.getComputedStyle = prev.getComputedStyle; win.PDXShareLinks = prev.L;
 }
 ok(typeof R.offerBlob === "function" && /timeoutMs\('toBlob'/.test(read("share-record-image.js")) && /timeoutMs\('share'/.test(read("share-record-image.js")) && /timeoutMs\('watchdog'/.test(read("share-record-image.js")), "toBlob, native share, and the share() watchdog all have timeouts");
 ok(/n\.textContent = c\.note/.test(read("share-record-image.js")) && /Making image/.test(read("share-record-image.js")), "the bill picker still resets the Making image label when share settles");
+const sri = read("share-record-image.js");
+ok(/native\(\{ files: \[file\] \}\)/.test(sri) && /native\(\{ files: \[f\] \}\)/.test(sri) && !/native\(\{ files: \[[^\]]+\], title:/.test(sri),
+  "both native share call sites send only the file, with no title, text, or url");
+ok(pv.texts.some((t) => /politidex\.fyi\/p\//.test(t)) && stp.texts.some((t) => /politidex\.fyi\/p\//.test(t)) && bc.texts.some((t) => /politidex\.fyi\/b\//.test(t)),
+  "vote, stance and bill cards all print a politidex.fyi address on the image, so the share can drop the url without losing the way back");
 
 if (failures.length) { console.error("✗ share record image:\n  " + failures.join("\n  ")); process.exit(1); }
 console.log(`✓ share record image: all ${passed} assertions passed`);

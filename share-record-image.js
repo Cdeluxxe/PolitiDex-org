@@ -1977,7 +1977,10 @@
   function nativeOrTimeout(file, rec) {
     var L = window.PDXShareLinks;
     if (!(file && L && L.native)) return Promise.resolve({ outcome: 'unsupported' });
-    var go = L.native({ files: [file], title: 'PolitiDex', text: caption(rec) });
+    // File only. Facebook (and some other apps) drop the picture when a url or
+    // caption travels with the file. The site address is already printed on every
+    // card (politidex.fyi/p/<slug>, /b/<bill>, or /i/<topic>).
+    var go = L.native({ files: [file] });
     var ms = timeoutMs('share', 4000);
     return new Promise(function (resolve) {
       var settled = false;
@@ -2084,7 +2087,7 @@
       else if (a === 'share') {
         var f = new File([blob], name, { type: 'image/png' });
         var L = window.PDXShareLinks;
-        var go = L && L.native ? L.native({ files: [f], title: 'PolitiDex', text: caption(rec) })
+        var go = L && L.native ? L.native({ files: [f] })
           : Promise.resolve({ outcome: 'unsupported' });
         go.then(function (r) { if (r.outcome === 'shared') closeSheet(); else if (r.outcome !== 'cancelled') download(url, name); });
       }
@@ -2283,11 +2286,52 @@
   }
 
   // ── the topic picker: "Short card" or "Full list" ───────────────────────────────────────────
-  // pickTopic(key, btn): reads the same bills and lines the /i/ page lists (PDXIssueFile.topicShareData).
-  // A topic with up to four bills has one card, so it is shared straight away; with none there is no card.
+  // pickTopic(key, btn, opts): reads the same bills and lines the /i/ page lists (PDXIssueFile.topicShareData).
+  // A topic with up to four bills has one card, so it is shared straight away; with none there is no card,
+  // and the link is copied instead. opts.offerLink (the issue-page SHARE jump) also puts a Copy link
+  // choice on the sheet, and shows that choice even when there is only one card.
   function topicRecord(data, mode) { return normalize('topic', Object.assign({}, data, { mode: mode })); }
-  function pickTopic(key, btn) {
-    var el = pickerShell('Share this topic as an image');
+  function topicPageUrl(key) {
+    var A = window.PDXIssueProfile;
+    try { if (A && typeof A.url === 'function') { var u = A.url(key); if (u) return u; } } catch (e) {}
+    return 'https://' + SITE + '/i/' + String(key || '');
+  }
+  function copyTopicLink(key, noteEl) {
+    var url = topicPageUrl(key);
+    function done(ok) {
+      if (noteEl) noteEl.textContent = ok ? '✓ Copied' : url;
+      try { if (window._showToast) window._showToast(ok ? 'Link copied — it opens this issue file ✓' : url); } catch (e) {}
+    }
+    try {
+      var c = navigator && navigator.clipboard;
+      if (c && typeof c.writeText === 'function') {
+        c.writeText(url).then(function () { done(true); }, function () { done(false); });
+        return;
+      }
+    } catch (e) {}
+    done(false);
+  }
+  function choiceBtn(label, note, primary, onClick) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:8px 14px;border-radius:12px;text-align:left;cursor:pointer;color:#eef3fc;font:700 15px/1.2 Inter,Arial,sans-serif;' +
+      (primary ? 'border:1px solid #f5c842;background:rgba(245,200,66,.12);' : 'border:1px solid rgba(159,180,212,.3);background:rgba(159,180,212,.08);');
+    var a = document.createElement('span'); a.textContent = label;
+    var nn = document.createElement('span'); nn.textContent = note; nn.style.cssText = 'font:600 12px/1 Inter,Arial,sans-serif;color:#9fb4d4;white-space:nowrap;';
+    b.appendChild(a); b.appendChild(nn);
+    b.addEventListener('click', function () { onClick(b, nn); });
+    return b;
+  }
+  function addCopyLinkChoice(list, key) {
+    list.appendChild(choiceBtn('Copy link', 'The page address', false, function (b, nn) {
+      if (b.getAttribute('aria-busy') === 'true') return;
+      copyTopicLink(key, nn);
+    }));
+  }
+  function pickTopic(key, btn, opts) {
+    opts = opts || {};
+    var offerLink = !!opts.offerLink;
+    var el = pickerShell(offerLink ? 'Share this topic' : 'Share this topic as an image');
     pickerMsg(el, 'Getting the bills…');
     var F = window.PDXIssueFile;
     if (!F || typeof F.topicShareData !== 'function') { pickerMsg(el, 'Could not get this topic right now. Try again in a moment.'); return Promise.resolve(el); }
@@ -2295,30 +2339,32 @@
       if (!el.parentNode) return null;
       if (!data) { pickerMsg(el, 'Could not get this topic right now. Try again in a moment.'); return el; }
       var n = (data.rows || []).length;
-      if (!n) { pickerMsg(el, 'No bills are on file for this topic yet, so there is no picture card.'); return el; }
-      if (n <= 4) { closePicker(); return share(topicRecord(data, 'full'), btn).then(function () { return 'direct'; }); }
-      var choices = [
-        { id: 'short', label: 'Short card', note: 'Top bills, then “+N more”' },
-        { id: 'full', label: 'Full list', note: 'All ' + n + ' bills, taller image' }
-      ];
+      if (!n) {
+        var empty = el.querySelector('[data-bc="body"]');
+        empty.innerHTML = '<p style="margin:.4rem 0 .8rem;color:#9fb4d4;font-size:13px;"></p><div data-bc="list" style="display:flex;flex-direction:column;gap:8px;"></div>';
+        empty.querySelector('p').textContent = 'No bills are on file for this topic yet, so there is no picture card. You can copy the link instead.';
+        addCopyLinkChoice(empty.querySelector('[data-bc="list"]'), key);
+        copyTopicLink(key, null);
+        return el;
+      }
+      if (n <= 4 && !offerLink) { closePicker(); return share(topicRecord(data, 'full'), btn).then(function () { return 'direct'; }); }
+      var choices = n <= 4
+        ? [{ id: 'full', label: 'Share image', note: n === 1 ? '1 bill on file' : 'All ' + n + ' bills' }]
+        : [
+            { id: 'short', label: 'Short card', note: 'Top bills, then “+N more”' },
+            { id: 'full', label: 'Full list', note: 'All ' + n + ' bills, taller image' }
+          ];
       var body = el.querySelector('[data-bc="body"]');
-      body.innerHTML = '<p style="margin:.2rem 0 .7rem;color:#9fb4d4;font-size:13px;">Pick a card. Both split the bills into Supports and Opposes.</p><div data-bc="list" style="display:flex;flex-direction:column;gap:8px;"></div>';
+      body.innerHTML = '<p style="margin:.2rem 0 .7rem;color:#9fb4d4;font-size:13px;">' + (n <= 4 ? 'Share a picture of the bills on this topic, or copy the link.' : 'Pick a card. Both split the bills into Supports and Opposes.') + '</p><div data-bc="list" style="display:flex;flex-direction:column;gap:8px;"></div>';
       var list = body.querySelector('[data-bc="list"]');
       choices.forEach(function (c, i) {
-        var b = document.createElement('button');
-        b.type = 'button'; b.setAttribute('data-bc-choice', c.id);
-        b.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:8px 14px;border-radius:12px;text-align:left;cursor:pointer;color:#eef3fc;font:700 15px/1.2 Inter,Arial,sans-serif;' +
-          (i === 0 ? 'border:1px solid #f5c842;background:rgba(245,200,66,.12);' : 'border:1px solid rgba(159,180,212,.3);background:rgba(159,180,212,.08);');
-        var a = document.createElement('span'); a.textContent = c.label;
-        var nn = document.createElement('span'); nn.textContent = c.note; nn.style.cssText = 'font:600 12px/1 Inter,Arial,sans-serif;color:#9fb4d4;white-space:nowrap;';
-        b.appendChild(a); b.appendChild(nn);
-        b.addEventListener('click', function () {
+        list.appendChild(choiceBtn(c.label, c.note, i === 0, function (b, nn) {
           if (b.getAttribute('aria-busy') === 'true') return;
           nn.textContent = 'Making image…';
           share(topicRecord(data, c.id), b).then(function (o) { nn.textContent = c.note; if (o === 'shared' || o === 'sheet') closePicker(); });
-        });
-        list.appendChild(b);
+        }));
       });
+      addCopyLinkChoice(list, key);
       return el;
     }, function () { if (el.parentNode) pickerMsg(el, 'Could not get this topic right now. Try again in a moment.'); return el; });
   }
