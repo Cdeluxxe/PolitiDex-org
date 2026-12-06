@@ -19026,6 +19026,81 @@
       'Would require members of Congress, their spouses and dependent children to place certain assets into blind trusts.',
     'S. 4134|119|stock_trading_ban':
       'Would bar members of Congress, spouses and dependent children from buying individual stocks.',
+    // Empty-topic fills, batch 1 (119th). Lines are from each bill's official
+    // title and GovInfo text. All but H.R. 4405 (Public Law 119-38) are still
+    // pending, so they open "Would".
+    'H.R. 7767|119|wealth_inequality_tax_fairness':
+      'Would place a yearly 5% tax on the net assets of people and trusts worth more than $1 billion.',
+    'S. 3956|119|wealth_inequality_tax_fairness':
+      'Would place a yearly 5% tax on the net assets of people and trusts worth more than $1 billion.',
+    'H.R. 5427|119|wealth_inequality_tax_fairness':
+      'Would tax the yearly gains on the assets of the wealthiest taxpayers, instead of waiting until the assets are sold.',
+    'S. 2845|119|wealth_inequality_tax_fairness':
+      'Would tax the yearly gains on the assets of the wealthiest taxpayers, instead of waiting until the assets are sold.',
+    'H.R. 1301|119|estate_tax':
+      'Would repeal the federal estate tax and the generation-skipping transfer tax.',
+    'S. 587|119|estate_tax':
+      'Would repeal the federal estate tax and the generation-skipping transfer tax.',
+    'H.R. 5298|119|corporate_tax_rate':
+      'Would raise the corporate income tax rate for large companies that pay their top executive over 50 times the median worker.',
+    'S. 2818|119|corporate_tax_rate':
+      'Would raise the corporate income tax rate for large companies that pay their top executive over 50 times the median worker.',
+    'S. 4746|119|antitrust_big_tech':
+      'Would bar the largest online platforms from favoring their own products over rival businesses that use them.',
+    'S. 5007|119|antitrust_big_tech':
+      'Would set competition rules for the largest search engine and search ad companies.',
+    'H.R. 3209|119|antitrust_big_tech':
+      'Would require the largest app store and phone system owners to allow other app stores and payment systems.',
+    'S. 3062|119|ai_regulation':
+      'Would require AI chatbot companies to verify users\' ages and make certain disclosures to users.',
+    'H.R. 9925|119|ai_regulation':
+      'Would set federal oversight and minimum safety rules for the most advanced AI models.',
+    'S. 1792|119|ai_regulation':
+      'Would protect workers who report AI security risks or AI law violations from retaliation.',
+    'H.R. 4405|119|epstein_files_transparency':
+      'Required the Justice Department to publish its unclassified Epstein investigation records within 30 days; signed into law.',
+    'S. 2557|119|epstein_files_transparency':
+      'Would require the Justice Department to publish its unclassified Epstein investigation records.',
+    'H.R. 9694|119|epstein_files_transparency':
+      'Would let state attorneys general and victims sue to enforce the Epstein Files Transparency Act.',
+    'S. 5005|119|epstein_files_transparency':
+      'Would let state attorneys general sue to enforce the Epstein Files Transparency Act.',
+    'S. 88|119|congress_pay':
+      'Would stop pay for members of Congress after October 1 in any year the budget and spending bills are not passed.',
+    'H.R. 1973|119|congress_pay':
+      'Would cut members\' pay by one day for each day of a government shutdown or of reaching the debt limit.',
+    'H.R. 5891|119|congress_pay':
+      'Would withhold pay from members of Congress for each day of a government shutdown.',
+    'S. 86|119|congress_pay':
+      'Would end automatic yearly pay raises for members of Congress.',
+    'H.R. 9941|119|ivf_access':
+      'Would create a federal right to IVF and other fertility treatment and expand coverage for it.',
+    'S. 5108|119|ivf_access':
+      'Would create a federal right to IVF and other fertility treatment and expand coverage for it.',
+    'S. 2035|119|ivf_access':
+      'Would create federal rights to receive, provide and cover fertility treatments like IVF.',
+    'H.R. 2049|119|ivf_access':
+      'Would create a federal right to IVF and other assisted reproductive technology.',
+    'H.R. 569|119|birthright_citizenship':
+      'Would limit automatic citizenship at birth to children with a parent who is a citizen, green card holder or in the military.',
+    'S. 304|119|birthright_citizenship':
+      'Would limit automatic citizenship at birth to children with a parent who is a citizen, green card holder or in the military.',
+    'S. 4954|119|birthright_citizenship':
+      'Would exclude children of parents who entered without permission, or for birth tourism, from citizenship at birth.',
+    'S. 206|119|tariffs_china':
+      'Would end normal trade relations with China and set tariffs of at least 35% on Chinese imports.',
+    'H.R. 694|119|tariffs_china':
+      'Would end normal trade relations with China and set tariffs of at least 35% on Chinese imports.',
+    'H.R. 1504|119|tariffs_china':
+      'Would end normal trade relations treatment for Chinese products, so higher tariff rates apply.',
+    'S. 2168|119|tariffs_china':
+      'Would raise tariffs on drones and drone parts imported from China.',
+    'H.R. 1229|119|israel_military_aid':
+      'Would expand U.S.-Israel military cooperation and extend the U.S. weapons stockpile authority in Israel to 2029.',
+    'S. 554|119|israel_military_aid':
+      'Would expand U.S.-Israel military cooperation and extend the U.S. weapons stockpile authority in Israel to 2029.',
+    'H.R. 3565|119|israel_military_aid':
+      'Would bar sales and transfers of certain U.S. weapons to Israel unless a new law names their allowed uses.',
     'H.R. 1181|119|states_federal_power':
       'Would pre-empt state and local laws on merchant category codes for firearms retailers; the House passed it 221-201.',
     'S. 331|119|health_mental':
