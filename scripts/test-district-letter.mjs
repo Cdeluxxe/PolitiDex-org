@@ -1,0 +1,289 @@
+/* test-district-letter.mjs — Write Your Rep (/api/district-letter)
+   Drives the REAL handler in netlify/lib/district-letter-core.mjs against an
+   in-memory fake: the gate, the caps and the Mountain-time reset, the once-a-month
+   dedupe, the fact checker, the minimum-5 tally, no account hash in voice_letters,
+   no banned words, and the unknown-issue refusal.
+     node scripts/test-district-letter.mjs */
+import fs from "node:fs";
+import path from "node:path";
+import {
+  handle, checkFacts, codeRules, checkStory, publicTally, pickFacts, buildPacket, modelName, modelParams, textOf,
+  FREE_DAILY_DRAFTS, MEMBER_DAILY_DRAFTS, TALLY_MIN, mtDay, mtMonth, seatsForPid, greetingFor, COPY, SYSTEM_PROMPT,
+  PARTY_RE, parseDraft, parseCheck,
+} from "../netlify/lib/district-letter-core.mjs";
+import { seatHash } from "../netlify/lib/district-board-voice-core.mjs";
+import { accountHash } from "../netlify/lib/membership-core.mjs";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+let passed = 0; const failures = [];
+const ok = (c, m) => { if (c) passed++; else failures.push(m); };
+
+const SEAT = "ut-gov";               // sitting member: pid "cox"
+const PID = "cox";
+const FACT_ROWS = [
+  { kind: "vote", measureId: 1, number: "H.R. 1234", title: "Clean Water Access Act", position: "yea", question: "On Passage", result: "passed", date: "2026-03-05T12:00:00Z", sourceUrl: "https://clerk.house.gov/evs/2026/roll100.xml", sourceLabel: "House Clerk", actionType: "passage" },
+  { kind: "sponsor", measureId: 2, number: "S. 55", title: "Rural Broadband Act", date: "2026-02-01T00:00:00Z", sourceUrl: "https://www.congress.gov/bill/119th-congress/senate-bill/55" },
+  { kind: "vote", measureId: 3, number: "H.R. 9", title: "No Source Bill", position: "nay", date: "2026-01-01T00:00:00Z", sourceUrl: "" },
+];
+const GOOD_BODY = "I live in your district and I care about clean drinking water for my family and my neighbors. " +
+  "I saw that you voted yea on H.R. 1234, the Clean Water Access Act, on March 5, 2026. " +
+  "I would like to hear how you plan to keep water safe and affordable in our area. " +
+  "[Add a sentence about why this matters to you] " +
+  "Please tell me what steps you will take next, and how I can follow your work on this issue. " +
+  "Thank you for reading my note and for listening to the people you represent in our community.";
+
+function fake(over = {}) {
+  const s = {
+    residency: new Map(), members: new Map(), budget: new Map(), letters: [], issues: new Set(["water", "medicaid_ok"]),
+    modelCalls: [], now: new Date("2026-12-06T20:00:00Z"), verified: true, replies: [],
+  };
+  const uid = "u1";
+  if (s.verified) s.residency.set(`${SEAT}|${seatHash(uid, SEAT)}`, { seatKey: SEAT, status: "verified", method: "vendor" });
+  const d = {
+    verifyUser: async (req) => { const a = req.headers.get("authorization"); return a ? { uid: a.replace("Bearer ", ""), isAnonymous: false } : null; },
+    findResidency: async (seat, hash) => s.residency.get(`${seat}|${hash}`) || null,
+    findMembership: async (h) => s.members.get(h) || null,
+    issueExists: async (k) => s.issues.has(k),
+    budgetUsed: async (h, day) => s.budget.get(`${h}|${day}`) || 0,
+    spendDraft: async (h, day, cap) => { const k = `${h}|${day}`; const n = s.budget.get(k) || 0; if (n >= cap) return false; s.budget.set(k, n + 1); return true; },
+    refundDraft: async (h, day) => { const k = `${h}|${day}`; s.budget.set(k, Math.max(0, (s.budget.get(k) || 0) - 1)); },
+    factsFor: async () => FACT_ROWS,
+    askModel: async (params) => {
+      s.modelCalls.push(params);
+      if (/review a letter/.test(params.system)) return '{"ok": true}';
+      return s.replies.length ? s.replies.shift() : JSON.stringify({ subject: "Clean water in our district", body: GOOD_BODY });
+    },
+    recordLetter: async (v) => { if (s.letters.some((l) => l.seatKey === v.seatKey && l.issueKey === v.issueKey && l.month === v.month && l.authorHash === v.authorHash)) return false; s.letters.push(v); return true; },
+    tallyFor: async (seat, month) => { const m = {}; for (const l of s.letters) if (l.seatKey === seat && l.month === month) m[l.issueKey] = (m[l.issueKey] || 0) + 1; return Object.entries(m).map(([issueKey, n]) => ({ issueKey, n })); },
+    now: () => s.now,
+    env: {},
+    ...over,
+  };
+  return { s, d };
+}
+const post = (body, uid = "u1") => new Request("https://x/api/district-letter", { method: "POST", headers: uid ? { authorization: "Bearer " + uid } : {}, body: JSON.stringify(body) });
+const get = (q, uid) => new Request("https://x/api/district-letter" + q, { headers: uid ? { authorization: "Bearer " + uid } : {} });
+const J = async (r) => ({ status: r.status, ...(await r.json()) });
+const draft = (extra = {}) => ({ action: "draft", pid: PID, issueKey: "water", ask: "stand", story: "", ...extra });
+
+// ── 1. THE GATE ─────────────────────────────────────────────────────────────
+{
+  const { s, d } = fake();
+  let r = await J(await handle(post(draft(), null), d));
+  ok(r.status === 403 && r.code === "signed_out" && r.fallback === true, "signed out → 403 template fallback");
+  r = await J(await handle(post(draft(), "stranger"), d));
+  ok(r.status === 403 && r.code === "unverified", "signed in but not verified → 403");
+  ok(s.modelCalls.length === 0 && s.budget.size === 0, "a refused caller reaches no model and spends nothing");
+  r = await J(await handle(post({ ...draft(), pid: "nobody_here" }), d));
+  ok(r.status === 404 && r.code === "no_seat", "a rep with no seat → 404");
+  // verified elsewhere (another seat) is not "your rep"
+  const other = "ut-house-2";
+  s.residency.set(`${other}|${seatHash("u2", other)}`, { seatKey: other, status: "verified", method: "vendor" });
+  r = await J(await handle(post(draft(), "u2"), d));
+  ok(r.status === 403 && r.code === "not_your_rep", "verified for a different seat → not_your_rep");
+  // location_match / revoked rows never count
+  s.residency.set(`${SEAT}|${seatHash("u3", SEAT)}`, { seatKey: SEAT, status: "verified", method: "location_match" });
+  r = await J(await handle(post(draft(), "u3"), d));
+  ok(r.status === 403, "a location_match row does not open it");
+  s.residency.set(`${SEAT}|${seatHash("u4", SEAT)}`, { seatKey: SEAT, status: "revoked", method: "vendor" });
+  r = await J(await handle(post(draft(), "u4"), d));
+  ok(r.status === 403, "a revoked row does not open it");
+  r = await J(await handle(post({ action: "record", pid: PID, issueKey: "water" }, "stranger"), d));
+  ok(r.status === 403 && s.letters.length === 0, "an unverified record writes nothing");
+  r = await J(await handle(get(`?pid=${PID}`, null), d));
+  ok(r.ai === false && r.reason === "signed_out", "status read: signed out → ai false");
+}
+
+// ── 2. A VERIFIED DRAFT, AND THE MODEL REQUEST ──────────────────────────────
+{
+  const { s, d } = fake();
+  const r = await J(await handle(post(draft({ story: "My kids drink tap water every day." })), d));
+  ok(r.status === 200 && r.ai === true && /^Dear Governor Cox,/.test(r.body), "verified draft returns a letter with the greeting");
+  ok(/\[Your name\]/.test(r.body) && /\[Your address/.test(r.body), "name and address are left as placeholders");
+  ok(Array.isArray(r.facts) && r.facts.length === 1 && r.facts[0].sourceUrl.startsWith("https://"), "cited facts carry a source link");
+  ok(s.modelCalls.length === 2, "one draft call plus one separate safety check");
+  const forbidden = ["temperature", "top_p", "top_k", "thinking", "budget_tokens"];
+  ok(s.modelCalls.every((c) => forbidden.every((k) => !(k in c))), "no temperature/top_p/top_k/thinking sent");
+  ok(s.modelCalls.every((c) => c.messages.length === 1 && c.messages[0].role === "user"), "no assistant prefill");
+  ok(s.modelCalls[0].model === "claude-haiku-5-5", "default model is claude-haiku-5-5");
+  ok(!/No Source Bill/.test(s.modelCalls[0].messages[0].content), "a fact with no source never reaches the model");
+  ok(/<own_words>\nMy kids drink tap water every day\.\n<\/own_words>/.test(s.modelCalls[0].messages[0].content), "own words are fenced as data");
+  ok(!/u1/.test(JSON.stringify(s.modelCalls)), "the model never sees an account id");
+  ok(modelName({ DISTRICT_LETTER_MODEL: "claude-haiku-4-5" }) === "claude-haiku-4-5", "env switches the model");
+  ok(modelName({ DISTRICT_LETTER_MODEL: "bad model!" }) === "claude-haiku-5-5", "a bad env value falls back");
+  ok(modelParams("claude-haiku-4-5", 10).output_config === undefined, "4.5 gets no effort setting");
+  ok(modelParams("claude-haiku-5-5", 10).output_config.effort === "low", "5.5 asks for low effort");
+  ok(textOf({ content: [{ type: "thinking", thinking: "hmm" }, { type: "text", text: "hi" }] }) === "hi", "thinking blocks are skipped");
+}
+
+// ── 3. CAPS AND THE MOUNTAIN-TIME RESET ─────────────────────────────────────
+{
+  const { s, d } = fake();
+  let r = await J(await handle(post(draft()), d));
+  ok(r.ai === true, "free: first draft of the day works");
+  r = await J(await handle(post(draft()), d));
+  ok(r.status === 429 && r.code === "daily_cap" && r.fallback === true && /midnight, Mountain time/.test(r.error), "free: second draft is refused with the calm line");
+  ok(FREE_DAILY_DRAFTS === 1, "free cap is 1");
+  r = await J(await handle(get(`?pid=${PID}`, "u1"), d));
+  ok(r.ai === false && r.reason === "daily_cap", "status read shows the cap");
+  // 11:59 pm Mountain (UTC-7 in December) = 06:59 UTC next day: still the same day
+  s.now = new Date("2026-12-07T06:59:00Z");
+  ok(mtDay(s.now) === "2026-12-06", "06:59 UTC is still Dec 6 in Denver");
+  r = await J(await handle(post(draft()), d));
+  ok(r.status === 429, "still capped just before Mountain midnight");
+  s.now = new Date("2026-12-07T07:01:00Z");
+  ok(mtDay(s.now) === "2026-12-07", "07:01 UTC is Dec 7 in Denver");
+  r = await J(await handle(post(draft()), d));
+  ok(r.ai === true, "the cap resets at midnight Mountain");
+  ok(mtMonth(new Date("2026-12-01T06:59:00Z")) === "2026-11", "month turns on Mountain time too");
+  // summer: UTC-6
+  ok(mtDay(new Date("2026-07-01T05:59:00Z")) === "2026-06-30", "DST day boundary is right (MDT)");
+  // member: hidden cap of 30
+  const { s: s2, d: d2 } = fake();
+  s2.members.set(accountHash("u1"), { status: "active", currentPeriodEnd: null });
+  let okCount = 0, last;
+  for (let i = 0; i < 31; i++) { last = await J(await handle(post(draft()), d2)); if (last.ai) okCount++; }
+  ok(okCount === MEMBER_DAILY_DRAFTS && last.status === 429 && last.code === "daily_cap", "member: 30 drafts then refused");
+  ok(!/\b30\b/.test(last.error), "the refusal never shows the number");
+  // member still needs residency
+  s2.residency.clear();
+  last = await J(await handle(post(draft()), d2));
+  ok(last.status === 403, "membership never stands in for verification");
+  // our failure refunds the try
+  const { s: s3, d: d3 } = fake({ askModel: async () => { throw new Error("down"); } });
+  let r3 = await J(await handle(post(draft()), d3));
+  ok(r3.fallback === true && r3.code === "unavailable", "model down → template fallback");
+  ok([...s3.budget.values()].every((n) => n === 0), "a model failure hands the try back");
+  // no counter → no draft
+  const { d: d4 } = fake({ spendDraft: undefined });
+  r3 = await J(await handle(post(draft()), d4));
+  ok(r3.status === 429, "no counter means no AI draft (fails closed)");
+}
+
+// ── 4. RECORD, ONCE PER PERSON / SEAT / ISSUE / MONTH ───────────────────────
+{
+  const { s, d } = fake();
+  const rec = (issueKey = "water") => handle(post({ action: "record", pid: PID, issueKey }), d).then(J);
+  let r = await rec();
+  ok(r.counted === true && r.added === true && s.letters.length === 1, "first 'Use this letter' writes one row");
+  r = await rec();
+  ok(r.added === false && s.letters.length === 1, "a second tap the same month writes nothing");
+  await rec("medicaid_ok");
+  ok(s.letters.length === 2, "a different issue is its own row");
+  s.now = new Date("2027-01-02T20:00:00Z");
+  await rec();
+  ok(s.letters.length === 3, "a new month counts again");
+  const row = s.letters[0];
+  ok(Object.keys(row).sort().join() === "authorHash,issueKey,month,seatKey", "the row holds seat, issue, month and author hash only");
+  ok(row.authorHash === seatHash("u1", SEAT) && row.authorHash !== accountHash("u1"), "the author hash is the seat-scoped one, not the account hash");
+  ok(!JSON.stringify(s.letters).includes(accountHash("u1")) && !JSON.stringify(s.letters).includes("u1\""), "no account hash or uid in voice_letters rows");
+  ok(![...s.budget.keys()].some((k) => k.includes(SEAT) || k.includes("water")), "the budget keys carry no seat or issue");
+  // a record needs no draft left and no model
+  ok(s.modelCalls.length === 0, "recording never calls a model");
+}
+
+// ── 5. UNKNOWN ISSUE KEYS ───────────────────────────────────────────────────
+{
+  const { s, d } = fake();
+  let r = await J(await handle(post(draft({ issueKey: "medicare" })), d));
+  ok(r.status === 400 && r.code === "unknown_issue" && r.issueKey === "medicare" && /medicare/.test(r.error), "draft: an unknown key is refused and named");
+  ok(s.modelCalls.length === 0 && s.budget.size === 0, "an unknown key spends nothing and calls no model");
+  r = await J(await handle(post({ action: "record", pid: PID, issueKey: "medicare" }), d));
+  ok(r.status === 400 && r.code === "unknown_issue" && s.letters.length === 0, "record: an unknown key writes nothing");
+  r = await J(await handle(post(draft({ issueKey: "Bad Key!" })), d));
+  ok(r.status === 400 && r.code === "bad_issue", "a malformed key is bad_issue");
+}
+
+// ── 6. THE FACT CHECKER ─────────────────────────────────────────────────────
+{
+  const facts = pickFacts(FACT_ROWS);
+  ok(facts.length === 2 && facts[0].number === "H.R. 1234" && facts.every((f) => f.sourceUrl), "pickFacts keeps sourced facts only, votes first");
+  const p = buildPacket({ seatKey: SEAT, holder: { name: "Spencer Cox" }, issueKey: "water", ask: "stand", story: "I have 3 kids.", facts });
+  const D = (body, subject = "Water") => ({ subject, body });
+  ok(checkFacts(D(GOOD_BODY), p).ok, "a draft that sticks to the packet passes");
+  ok(!checkFacts(D(GOOD_BODY + " Also see H.R. 9999."), p).ok, "a bill not in the packet fails");
+  ok(!checkFacts(D(GOOD_BODY + " It saved 47 lives."), p).ok, "a number not in the packet fails");
+  ok(checkFacts(D(GOOD_BODY + " I have 3 kids."), p).ok, "a number from the reader's own words passes");
+  ok(!checkFacts(D(GOOD_BODY + " It costs a million dollars."), p).ok, "a scale word not in the packet fails");
+  ok(!checkFacts(D(GOOD_BODY + " Senate bill S. 77 matters."), p).ok, "a second bill style not in the packet fails");
+  ok(!checkFacts(D(GOOD_BODY.replace("H.R. 1234", "H.R. 1235")), p).ok, "a near-miss bill number fails");
+  ok(codeRules(D(GOOD_BODY), p).ok, "clean draft passes the code rules");
+  for (const [bad, why] of [[" See https://example.com", "link"], [" Write me@example.com", "email"], [" <b>hi</b>", "html"], [" Democrats are wrong.", "party"], [" This is a bipartisan idea.", "bipartisan"], [" You are a liar.", "rude"], [" You are a conservative.", "label"], [" Visit PolitiDex.", "site name"], [" I will hurt you.", "threat"]]) {
+    ok(!codeRules(D(GOOD_BODY + bad), p).ok, "code rules reject: " + why);
+  }
+  ok(!codeRules(D("Too short."), p).ok, "too short fails");
+  ok(!codeRules(D("Dear Governor, " + GOOD_BODY), p).ok, "a model-written greeting fails");
+  ok(parseDraft("not json") === null && parseDraft('{"subject":"a","body":"b"}').body === "b", "parseDraft is strict");
+  ok(parseCheck('{"ok": true}') && !parseCheck('{"ok": "yes"}') && !parseCheck("garbage"), "the second check passes only on an explicit true");
+  // a failing draft twice → template fallback; a bad second check → template
+  const { s, d } = fake();
+  s.replies.push(JSON.stringify({ subject: "x", body: GOOD_BODY + " It saved 47 lives." }), JSON.stringify({ subject: "x", body: GOOD_BODY + " Ask 12 people." }));
+  let r = await J(await handle(post(draft()), d));
+  ok(r.fallback === true && r.code === "fact_check" && !r.body, "two failed fact checks → the template, no draft shown");
+  ok(s.modelCalls.length === 2, "exactly one retry");
+  const { d: d2 } = fake({ askModel: async (params) => /review a letter/.test(params.system) ? '{"ok": false, "reason": "tone"}' : JSON.stringify({ subject: "s", body: GOOD_BODY }) });
+  r = await J(await handle(post(draft()), d2));
+  ok(r.fallback === true && r.code === "safety_check" && !r.body, "a failed second check → the template");
+  // the reader's own words
+  ok(checkStory("x".repeat(301)).code === "story_long", "own words capped at 300");
+  ok(checkStory("You are an idiot").code === "story_rude", "own words: insults refused");
+  ok(checkStory("Republicans ruined it").code === "story_party", "own words: party names refused");
+  ok(checkStory("see www.x.com").code === "story_links", "own words: links refused");
+  ok(checkStory("Kill the bill, please.").ok, "'kill the bill' is not a threat");
+  const { s: s5, d: d5 } = fake();
+  r = await J(await handle(post(draft({ story: "You idiot" })), d5));
+  ok(r.status === 400 && r.code === "story_rude" && s5.budget.size === 0 && s5.modelCalls.length === 0, "bad own words are refused before anything is spent");
+}
+
+// ── 7. THE TALLY: MINIMUM 5, NO PEOPLE ──────────────────────────────────────
+{
+  ok(TALLY_MIN === 5, "minimum is 5");
+  const t = publicTally([{ issueKey: "a", n: 4 }, { issueKey: "b", n: 5 }, { issueKey: "c", n: 12 }, { issueKey: "Bad Key", n: 50 }]);
+  ok(t.length === 2 && t[0].issueKey === "c" && t[1].letters === 5, "counts under 5 are left out entirely, sorted by count");
+  ok(Object.keys(t[0]).sort().join() === "issueKey,letters", "tally entries carry an issue and a whole number only");
+  const { s, d } = fake();
+  for (let i = 0; i < 6; i++) s.letters.push({ seatKey: SEAT, issueKey: "water", month: "2026-12", authorHash: "h" + i });
+  for (let i = 0; i < 4; i++) s.letters.push({ seatKey: SEAT, issueKey: "medicaid_ok", month: "2026-12", authorHash: "h" + i });
+  const r = await J(await handle(get(`?seat=${SEAT}`), d));
+  ok(r.status === 200 && r.issues.length === 1 && r.issues[0].issueKey === "water" && r.issues[0].letters === 6, "the tally route hides the 4 and shows the 6");
+  const text = JSON.stringify(r);
+  ok(!/h0|authorHash|uid|%|support|oppose|party|percent/i.test(text.replace(/Counts under 5 are not shown\./, "")), "the tally carries no hashes, percentages, split or party");
+  ok(/letters written/i.test(r.note) && !/\bsent\b/i.test(r.note), "the tally says 'letters written', never 'sent'");
+  const bad = await J(await handle(get("?seat=not-a-seat"), d));
+  ok(bad.status === 404, "an unknown seat has no tally");
+}
+
+// ── 8. SEATS, GREETINGS, COPY, BANNED WORDS ─────────────────────────────────
+{
+  ok(seatsForPid("cox").includes("ut-gov") && seatsForPid("maloy").includes("ut-house-2") && seatsForPid("nope_nope").length === 0, "seatsForPid maps a rep to the seats they hold");
+  ok(greetingFor("ut-us-senate-lee", "Mike Lee") === "Dear Senator Lee," && greetingFor("ut-house-2", "Celeste Maloy") === "Dear Representative Maloy,", "greetings by office");
+  const src = fs.readFileSync(path.join(ROOT, "netlify/lib/district-letter-core.mjs"), "utf8");
+  const copyText = Object.values(COPY).join(" ") + " " + SYSTEM_PROMPT;
+  ok(!/\bbipartisan\b/i.test(Object.values(COPY).join(" ")), "no 'bipartisan' in the reader-facing copy");
+  ok(!/utah[- ]first|\bequity\b/i.test(copyText), "no banned wording in copy or prompt");
+  ok(!PARTY_RE.test(Object.values(COPY).join(" ")), "no party names in the reader-facing copy");
+  ok(!/\bsent\b/i.test(Object.values(COPY).filter((c) => c !== COPY.fallback).join(" ").replace(/sends nothing/g, "")), "reader-facing copy never claims 'sent'");
+  ok(!/\bsend(?:s)? (?:email|mail|the letter)|nodemailer|resend|smtp|sendgrid|mailgun/i.test(src), "the core has no send path");
+  const fn = fs.readFileSync(path.join(ROOT, "netlify/functions/district-letter.mts"), "utf8");
+  ok(!/nodemailer|smtp|sendgrid|mailgun|resend|fetch\(/i.test(fn), "the function has no send path or outside fetch");
+  ok(!/temperature|top_p|top_k|budget_tokens|prefill/.test(fn.replace(/\/\/.*$/gm, "")), "the function sets no forbidden model parameters");
+  const mig = fs.readFileSync(path.join(ROOT, "netlify/database/migrations/20261229000000_create_voice_letters/migration.sql"), "utf8");
+  const lettersSql = mig.split('CREATE TABLE IF NOT EXISTS "voice_letters"')[1].split(");")[0];
+  ok(!/account_hash/.test(lettersSql) && /author_hash/.test(lettersSql), "migration: voice_letters has no account_hash column");
+  const budgetSql = mig.split('CREATE TABLE IF NOT EXISTS "voice_letter_budget"')[1].split(");")[0];
+  ok(!/seat_key|issue_key/.test(budgetSql) && /account_hash/.test(budgetSql), "migration: voice_letter_budget has no seat or issue");
+  ok(/UNIQUE INDEX IF NOT EXISTS "voice_letters_seat_issue_month_author_unique" ON "voice_letters" \("seat_key","issue_key","month","author_hash"\)/.test(mig), "migration: the unique rule is seat, issue, month, author");
+  const schema = fs.readFileSync(path.join(ROOT, "db/schema.ts"), "utf8");
+  const sl = schema.split('export const voiceLetters = pgTable(')[1].split("\n);\n")[0];
+  ok(!/accountHash|account_hash/.test(sl), "schema.ts: voiceLetters has no account hash");
+  ok(fs.existsSync(path.join(ROOT, "rep-contacts.js")) && /window\.PDX_REP_CONTACTS/.test(fs.readFileSync(path.join(ROOT, "rep-contacts.js"), "utf8")), "rep-contacts.js defines PDX_REP_CONTACTS");
+  const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+  ok(!/rep-contacts|district-letter/.test(sw), "sw.js is untouched by this feature");
+}
+
+if (failures.length) {
+  console.error(`\n✗ district-letter: ${failures.length} failed, ${passed} passed`);
+  for (const f of failures) console.error("   - " + f);
+  process.exit(1);
+}
+console.log(`✓ district-letter: ${passed} checks passed`);

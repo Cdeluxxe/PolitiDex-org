@@ -1974,6 +1974,68 @@ export const voiceVerifyMemberStarts = pgTable(
 );
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Write Your Rep — voice_letter_budget + voice_letters (/api/district-letter)
+// ─────────────────────────────────────────────────────────────────────────────
+// TWO TABLES, KEPT APART ON PURPOSE, so no row links who a person is (the
+// account hash membership uses) to what they wrote about (a seat and an issue).
+// No letter text, name, email, address or party is stored in either.
+//
+// voice_letter_budget: the daily AI-draft cap. One row per ACCOUNT per
+// Mountain-time day. Verified free users get 1 AI draft a day, members a hidden
+// 30. Raised by one atomic upsert that refuses past the cap. No seat, no issue.
+//
+//   account_hash  sha256('member:' + uid), truncated — the same account hash as
+//                 voice_membership; never the uid, never the seat-scoped hash.
+//   day           the Mountain-time calendar day, 'YYYY-MM-DD'.
+//   drafts        AI drafts handed out that day; CHECK >= 0.
+export const voiceLetterBudget = pgTable(
+  "voice_letter_budget",
+  {
+    id: serial().primaryKey(),
+    accountHash: text("account_hash").notNull(),
+    day: text().notNull(),
+    drafts: integer().notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("voice_letter_budget_account_day_unique").on(t.accountHash, t.day),
+    check("voice_letter_budget_drafts_check", sql`${t.drafts} >= 0`),
+    check("voice_letter_budget_day_check", sql`${t.day} ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'`),
+  ]
+);
+
+// voice_letters: "letters written". One row per verified resident, per seat,
+// per issue, per Mountain-time month, written when they tap "Use this letter".
+// The unique rule on those four makes a second tap that month a no-op. It feeds
+// the district tally (counts under 5 are never shown). NO account hash.
+//
+//   seat_key     the canonical composer seat (as voice_takes).
+//   issue_key    an ISSUE_MAP key (as voice_takes).
+//   month        the Mountain-time month, 'YYYY-MM'.
+//   author_hash  the same seat-scoped hash the boards already use.
+export const voiceLetters = pgTable(
+  "voice_letters",
+  {
+    id: serial().primaryKey(),
+    seatKey: text("seat_key")
+      .notNull()
+      .references(() => ddDistricts.districtId, { onDelete: "restrict" }),
+    issueKey: text("issue_key")
+      .notNull()
+      .references(() => ddIssueKeys.issueKey, { onDelete: "restrict" }),
+    month: text().notNull(),
+    authorHash: text("author_hash").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("voice_letters_seat_issue_month_author_unique").on(t.seatKey, t.issueKey, t.month, t.authorHash),
+    index("voice_letters_seat_month_idx").on(t.seatKey, t.month),
+    check("voice_letters_month_check", sql`${t.month} ~ '^[0-9]{4}-[0-9]{2}$'`),
+  ]
+);
+
+// ─────────────────────────────────────────────────────────────────────────────
 // pdx_stated_positions — Evidence Locker items promoted to stance cards
 // ─────────────────────────────────────────────────────────────────────────────
 // The runtime half of the stated layer. The curated cards (politician-stances*.js,
