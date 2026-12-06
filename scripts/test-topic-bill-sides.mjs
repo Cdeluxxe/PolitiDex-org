@@ -213,6 +213,14 @@ ok(/data-pdx-topic-group="neutral"[\s\S]{0,400}#cbd5e1/.test(IFCSS),
   "the Neutral group is slate");
 ok(!/data-pdx-topic-group="neutral"[\s\S]{0,200}#(?:86efac|fca5a5|4ade80|f87171)/.test(IFCSS),
   "Neutral is not green or red");
+// A family skin on the section must not recolor Supports or Neutral. Those two
+// keep green and slate (border, heading, tint) even when data-ic is set.
+ok(!/\.pdxif-topics\[data-ic\] \.pdxif-topics-group\[data-pdx-topic-group\]\s*\{/.test(IFCSS),
+  "the family skin does not restyle every stance group at once");
+ok(!/\.pdxif-topics\[data-ic\][^{]*\[data-pdx-topic-group="supports"\][^{]*\{[^}]*var\(--pdx-ic/.test(IFCSS),
+  "Supports stays green under a family skin");
+ok(!/\.pdxif-topics\[data-ic\][^{]*\[data-pdx-topic-group="neutral"\][^{]*\{[^}]*var\(--pdx-ic/.test(IFCSS),
+  "Neutral stays slate under a family skin");
 const BILLCSS = R("bill.html");
 ok(/\.pdx-bill-topics-sup[^}]*#86efac/.test(BILLCSS) && /\.pdx-bill-topics-opp[^}]*#fca5a5/.test(BILLCSS),
   "the bill-page split colours Supports green and Opposes red");
