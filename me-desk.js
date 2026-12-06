@@ -1781,6 +1781,36 @@
   // and the hallway describe one reader's seat the same way. A board we have not
   // built is not a board that is coming, and "yet" is a promise this app has not
   // made — the same refusal the record makes with "no formal record on file".
+  // ── THE VERIFY STEP, ON THE DISTRICT VOICE CARD ───────────────────────────
+  // A saved location is not a verification. The ID and address check is a
+  // separate step, and the only way into it is the board's own "Prove you live
+  // here" button, so this card links to that button: the first seat on file that
+  // has a board, plus #prove, which district-composer.js scrolls to and
+  // highlights. No new route and no second copy of the flow. Whether the check
+  // is already done comes from me-membership.js (GET /api/membership's own
+  // answer, through PDXMembership.state()); this document asks no network.
+  var VERIFY_STEPS = 'Step 1: set your location. Step 2: verify you live there.';
+  var VERIFY_BTN = 'Verify where you live';
+  var VERIFY_DONE = 'You are verified. Your ID and address check is done.';
+  function memberState() {
+    try { var M = window.PDXMembership; return M && fn(M.state) ? M.state() : null; } catch (e) { return null; }
+  }
+  function isVerified() { var m = memberState(); return !!(m && m.known && m.signedIn && m.verified); }
+  function verifyHref(v) {
+    for (var i = 0; i < v.seats.length; i++) {
+      if (v.seats[i].path) return v.seats[i].path + '#prove';
+    }
+    return v.href || '/voice';
+  }
+  function verifyHtml(v) {
+    var m = memberState();
+    if (!m || !m.known || !m.signedIn) return '';
+    if (m.verified) return '<p class="me-rline" data-me-verified="1">' + esc(VERIFY_DONE) + '</p>';
+    return '<p class="me-rline" data-me-verify-steps="1">Your location is saved. Step 2: verify you live there.</p>' +
+      '<p class="me-rline" style="margin:0.5rem 0 0;">' +
+        '<a class="pdxhv-door" data-me-verify="1" href="' + esc(verifyHref(v)) + '">' + esc(VERIFY_BTN) + '</a></p>';
+  }
+
   function regionVoice() {
     var v = voice();
     var V = voiceApi();
@@ -1806,7 +1836,11 @@
         '<p class="me-rline" style="margin:0.7rem 0 0;">' +
           '<button type="button" class="pdxhv-door" data-me-signin="1">Sign in</button></p>';
     } else if (v.standing === 'unverified') {
+      // NO SAVED LOCATION. Say what comes next, in order: the location first,
+      // then the ID check that proves it. Nothing here is a claim of residency.
       body = '<p class="me-rline">No seats on file for this account.</p>' +
+        (isVerified() ? '<p class="me-rline" data-me-verified="1">' + esc(VERIFY_DONE) + ' Set your location to see your seats.</p>'
+                      : '<p class="me-rline" data-me-verify-steps="1">' + esc(VERIFY_STEPS) + '</p>') +
         '<p class="me-rline" style="margin:0.7rem 0 0;">' +
           '<a class="pdxhv-door" href="' + esc(v.finder) + '">Set my location</a></p>';
     } else {
@@ -1834,6 +1868,7 @@
       }).join('');
       body = '<p class="me-rline">Seats on file:</p>' +
         '<ul class="me-voiceseats">' + rows + '</ul>' +
+        verifyHtml(v) +
         '<p class="me-rline" style="margin:0.7rem 0 0;">' +
           '<a class="pdxhv-door" href="' + esc(v.href) + '">Open District Voice</a></p>';
     }
@@ -2225,6 +2260,8 @@
     // An account arriving or leaving changes the name in region a, and it
     // repoints every namespaced key underneath the regions below it.
     try { window.addEventListener('pdx-account-change', renderSoon); } catch (e) {}
+    // me-membership.js has asked whether the ID and address check is done.
+    try { window.addEventListener('pdx-membership-change', renderSoon); } catch (e) {}
     try {
       var a = (typeof auth !== 'undefined' && auth) ? auth : null;
       if (a && fn(a.onAuthStateChanged)) a.onAuthStateChanged(function () { renderSoon(); });

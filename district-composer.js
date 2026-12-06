@@ -2628,6 +2628,8 @@
     prove: 'Prove you live here',
     proveSignin: 'Sign in to prove you live here',
     proving: 'Opening the ID check…',
+    proveTop: 'You can read this board now. To post here, ',
+    proveTopLink: 'prove you live here',
     proveNote: 'One ID and proof-of-address check covers this seat and the other boards your saved location names. ' +
       'PolitiDex keeps that you passed, not your ID or your address.',
     proveFailed: 'Residency check is not available right now',
@@ -2751,6 +2753,11 @@
   var _busy = false;
   var _proving = false;
   var _proveStatus = '';
+  // #prove in the address (the link /me and /voice send a signed-in, unverified
+  // reader to): scroll to the Prove button once and keep it highlighted.
+  var _wantProve = false;
+  var _proveHit = false;
+  var _proveJumped = false;
   var _returned = false;
   // { price, tries } once the server answers verify_payment_required.
   var _pay = null;
@@ -3110,7 +3117,7 @@
     if (reason !== 'unverified' || !canProve()) return '';
     var dis = _proving ? ' disabled aria-disabled="true"' : '';
     var back = _payBack === 'paid' ? COPY.paid : (_payBack === 'cancelled' ? COPY.payCancelled : '');
-    return '<div class="pdxdc-prove" data-pdxdc-prove="1">' +
+    return '<div class="pdxdc-prove" data-pdxdc-prove="1"' + (_proveHit ? ' data-pdxdc-hit="1"' : '') + '>' +
       '<button class="pdxdc-btn" type="button" data-pdxdc-prove-btn="1"' + dis + '>' +
         esc(_proving ? COPY.proving : COPY.prove) + '</button>' +
       '<p class="pdxdb-foot">' + esc(_returned ? COPY.returned : COPY.proveNote) + '</p>' +
@@ -3143,6 +3150,7 @@
   function prove() {
     if (_proving || !canProve()) return;
     _proving = true;
+    _proveHit = false;
     _proveStatus = '';
     render();
     bearer().then(function (t) {
@@ -3318,6 +3326,49 @@
     load();
   }
 
+  // THE PROVE STEP, FOUND FROM THE TOP. A signed-in reader the server calls
+  // unverified for this seat gets one short line above the board's record that
+  // links to the Prove button below; everyone else gets none (the line is
+  // removed when the answer changes). It opens nothing and starts nothing.
+  function paintTopLine() {
+    try {
+      var board = document.getElementById('pdx-district-board');
+      if (!board || !board.parentNode || typeof document.createElement !== 'function') return;
+      var line = document.getElementById('pdxdc-topline');
+      if (!canProve()) {
+        if (line && line.parentNode) line.parentNode.removeChild(line);
+        return;
+      }
+      if (line) return;
+      line = document.createElement('p');
+      line.id = 'pdxdc-topline';
+      line.className = 'pdxdc-topline';
+      line.setAttribute('data-pdxdc-topline', '1');
+      line.innerHTML = esc(COPY.proveTop) + '<a href="#prove" data-pdxdc-topline-a="1">' + esc(COPY.proveTopLink) + '</a>.';
+      board.parentNode.insertBefore(line, board);
+      var a = line.querySelector('a');
+      if (a) a.addEventListener('click', function (ev) { ev.preventDefault(); showProve(true); });
+    } catch (e) {}
+  }
+
+  // Bring the Prove button into view and mark it. `force` is the reader tapping
+  // the top line; otherwise it runs once, on arrival with #prove.
+  function showProve(force) {
+    if (!force && (!_wantProve || _proveJumped)) return;
+    if (!canProve()) return;
+    _proveJumped = true;
+    _proveHit = true;
+    render();
+    try {
+      var el = _host && _host.querySelector('[data-pdxdc-prove]');
+      if (!el) return;
+      var still = fn(window.matchMedia) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+      var b = el.querySelector('button');
+      if (b && fn(b.focus)) b.focus({ preventScroll: true });
+    } catch (e) {}
+  }
+
   // Once, after the first read on a topic jump: bring the topic's comments
   // into view. Never again on a later repaint, so it cannot pull a reader back.
   function jumpToTopic() {
@@ -3342,6 +3393,8 @@
       }
       render();
       jumpToTopic();
+      paintTopLine();
+      showProve(false);
       loadMember();
       // The server just opened this seat: let the poll re-ask too.
       if (!was && canPost()) {
@@ -3418,6 +3471,7 @@
       var vq = /[?&]verify=(paid|cancelled)(?=$|[&#])/.exec(String(window.location.search || ''));
       _payBack = vq ? vq[1] : '';
     } catch (e) { _payBack = ''; }
+    try { _wantProve = /^#prove(?:$|[&?])/.test(String(window.location.hash || '')); } catch (e) { _wantProve = false; }
     try { _topic = topicFrom(window.location.search); } catch (e) { _topic = ''; }
     try { _g.holder = generalFrom(window.location.search); } catch (e) { _g.holder = ''; }
     if (_topic && !_issue) _issue = _topic;
