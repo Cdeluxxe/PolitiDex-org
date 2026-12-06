@@ -8426,6 +8426,92 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/139"
   },
+  "119|H.R. 251": {
+   "s": "119",
+   "n": "H.R. 251",
+   "c": "house",
+   "t": "Legal Workforce Act",
+   "m": [
+    {
+     "i": "E-Verify",
+     "k": "e_verify",
+     "l": "Would make E-Verify mandatory and permanent for employers.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-09"
+   },
+   "sp": {
+    "s": [
+     "ken_calvert"
+    ],
+    "c": [
+     "tom_mcclintock",
+     "ed_case",
+     "andy_biggs",
+     "ann_wagner",
+     "sheri_biggs",
+     "brandon_gill",
+     "chris_smith",
+     "boebert",
+     "mike_collins",
+     "lloyd_smucker",
+     "troy_nehls",
+     "russell_fry",
+     "chip_roy",
+     "warren_davidson",
+     "andy_barr",
+     "wesley_hunt",
+     "michael_cloud",
+     "rfine",
+     "tony_wied",
+     "donalds",
+     "josh_brecheen",
+     "scott_desjarlais",
+     "keith_self",
+     "mary_miller",
+     "brian_jack",
+     "w_steube",
+     "riley_moore",
+     "ben_cline",
+     "dale_strong",
+     "addison_mcdowell",
+     "matt_van_epps",
+     "andrew_ogles",
+     "jimmy_patronis",
+     "brian_babin",
+     "scott_perry",
+     "gus_bilirakis",
+     "julia_letlow",
+     "ralph_norman",
+     "barry_moore",
+     "troy_downing",
+     "michael_baumgartner",
+     "beth_van_duyne",
+     "rich_mccormick",
+     "joe_wilson",
+     "michael_rulli"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/251",
+   "crs": {
+    "b": "This bill directs the Department of Homeland Security (DHS) to create an electronic employment eligibility confirmation system modeled after and to replace the E-Verify system, which allows employers and recruiters to verify the immigration status of individuals. The bill also mandates the use of such a system, where currently only some employers, such as those with federal contracts, are required to use E-Verify.",
+    "x": "The bill specifies documents that can establish an individual's identity and employment authorization. During the period starting when a job offer is made until three business days after hiring, the individual must attest to his or her employment authorization, and the employer or recruiter must attest that it has examined the individual's required documents. Employers shall reverify certain types of employees who were not previously verified using E-Verify. The Social Security Administration shall notify employees if their Social Security number has been used multiple times in an unusual manner. DHS shall establish programs for blocking and suspending misused numbers. Employers that are required to use the verification system shall not be liable for any employment-related action based on a good-faith reliance on the system. The bill establishes a phased-in participation deadline for different sizes and categories of employers, including agricultural employers. The bill increases civil penalties related to hiring individuals without work authorization. It also preempts state laws relating to hiring and employment eligibility verification, but states may use their authority of business licensing to penalize employers for failing to comply with the bill's provisions.",
+    "d": "Introduced in House",
+    "a": "2025-01-09"
+   }
+  },
   "119|H.R. 276": {
    "s": "119",
    "n": "H.R. 276",
@@ -8850,6 +8936,98 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/694"
+  },
+  "119|H.R. 809": {
+   "s": "119",
+   "n": "H.R. 809",
+   "c": "house",
+   "t": "Securing America’s Land from Foreign Interference Act",
+   "m": [
+    {
+     "i": "Countering China",
+     "k": "china_policy",
+     "l": "Would bar Chinese Communist Party members and linked entities from buying land in the United States.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-28"
+   },
+   "sp": {
+    "s": [
+     "chip_roy"
+    ],
+    "c": [
+     "eric_burlison",
+     "andrew_ogles",
+     "pat_fallon",
+     "troy_nehls",
+     "jake_ellzey",
+     "randy_weber",
+     "luna",
+     "brandon_gill",
+     "tim_burchett",
+     "nathaniel_moran",
+     "michael_guest",
+     "pete_stauber",
+     "john_rose"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-01-28",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/809"
+  },
+  "119|H.R. 871": {
+   "s": "119",
+   "n": "H.R. 871",
+   "c": "house",
+   "t": "RULES Act",
+   "m": [
+    {
+     "i": "Tighter Asylum Rules",
+     "k": "asylum_rules",
+     "l": "Would let people apply for asylum only at a port of entry and bar release into the country while they wait.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-31"
+   },
+   "sp": {
+    "s": [
+     "luna"
+    ],
+    "c": [
+     "andrew_ogles",
+     "randy_weber",
+     "michael_rulli",
+     "kennedy",
+     "brandon_gill",
+     "josh_brecheen"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-31",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/871"
   },
   "119|H.R. 884": {
    "s": "119",
@@ -9458,6 +9636,82 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1048"
   },
+  "119|H.R. 1059": {
+   "s": "119",
+   "n": "H.R. 1059",
+   "c": "house",
+   "t": "Jobs and Opportunities for Medicaid Act",
+   "m": [
+    {
+     "i": "Medicaid & SNAP Work Requirements",
+     "k": "safety_net_work_requirements",
+     "l": "Would stop Medicaid coverage for a month when an able-bodied adult has not met a work requirement.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-06"
+   },
+   "sp": {
+    "s": [
+     "dan_crenshaw"
+    ],
+    "c": [
+     "beth_van_duyne",
+     "pfluger",
+     "claudia_tenney"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-06",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1059"
+  },
+  "119|H.R. 1108": {
+   "s": "119",
+   "n": "H.R. 1108",
+   "c": "house",
+   "t": "Diagnostics Testing Preparedness Plan Act of 2025",
+   "m": [
+    {
+     "i": "Pandemic Preparedness",
+     "k": "pandemic_preparedness",
+     "l": "Would require a public plan for quickly making and distributing tests in a health emergency.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-07"
+   },
+   "sp": {
+    "s": [
+     "mariannette_miller_meeks"
+    ],
+    "c": [
+     "kim_schrier",
+     "dan_crenshaw",
+     "andre_carson"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-07",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1108"
+  },
   "119|H.R. 1118": {
    "s": "119",
    "n": "H.R. 1118",
@@ -9896,6 +10150,45 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1229"
   },
+  "119|H.R. 1279": {
+   "s": "119",
+   "n": "H.R. 1279",
+   "c": "house",
+   "t": "To amend title XIX of the Social Security Act to establish a community engagement requirement for certain individuals under the Medicaid program.",
+   "m": [
+    {
+     "i": "Medicaid & SNAP Work Requirements",
+     "k": "safety_net_work_requirements",
+     "l": "Would deny federal Medicaid funds for adults who miss a community engagement requirement for three or more months.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-13"
+   },
+   "sp": {
+    "s": [
+     "aaron_bean"
+    ],
+    "c": [
+     "randy_weber",
+     "kennedy",
+     "c_franklin",
+     "harriet_hageman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-13",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1279"
+  },
   "119|H.R. 1301": {
    "s": "119",
    "n": "H.R. 1301",
@@ -10114,6 +10407,51 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1301"
   },
+  "119|H.R. 1312": {
+   "s": "119",
+   "n": "H.R. 1312",
+   "c": "house",
+   "t": "No Asylum for Criminals Act of 2025",
+   "m": [
+    {
+     "i": "Tighter Asylum Rules",
+     "k": "asylum_rules",
+     "l": "Would bar anyone convicted of a felony or misdemeanor from getting asylum.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-13"
+   },
+   "sp": {
+    "s": [
+     "mark_harris"
+    ],
+    "c": [
+     "nancy_mace",
+     "randy_weber",
+     "barry_moore",
+     "marlin_stutzman",
+     "charles_chuck_edwards",
+     "keith_self",
+     "andy_biggs",
+     "andrew_ogles",
+     "brandon_gill",
+     "josh_brecheen"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-13",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1312"
+  },
   "119|H.R. 1366": {
    "s": "119",
    "n": "H.R. 1366",
@@ -10250,6 +10588,42 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1504"
   },
+  "119|H.R. 1511": {
+   "s": "119",
+   "n": "H.R. 1511",
+   "c": "house",
+   "t": "REDUCE Act",
+   "m": [
+    {
+     "i": "Federal Workforce Cuts",
+     "k": "federal_workforce_cuts",
+     "l": "Would limit agencies to one new hire for every four who leave, until staffing falls to 80 percent.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-21"
+   },
+   "sp": {
+    "s": [
+     "beth_van_duyne"
+    ],
+    "c": [
+     "w_steube"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-21",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1511"
+  },
   "119|H.R. 1526": {
    "s": "119",
    "n": "H.R. 1526",
@@ -10312,6 +10686,53 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1526"
+  },
+  "119|H.R. 1528": {
+   "s": "119",
+   "n": "H.R. 1528",
+   "c": "house",
+   "t": "America Works Act of 2025",
+   "m": [
+    {
+     "i": "Medicaid & SNAP Work Requirements",
+     "k": "safety_net_work_requirements",
+     "l": "Would narrow the exceptions to the SNAP work requirement.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-24"
+   },
+   "sp": {
+    "s": [
+     "dusty_johnson"
+    ],
+    "c": [
+     "randy_feenstra",
+     "warren_davidson",
+     "brad_finstad",
+     "randy_weber",
+     "c_franklin",
+     "foxx",
+     "william_timmons",
+     "mark_harris",
+     "tony_wied"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-02-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1528"
   },
   "119|H.R. 1566": {
    "s": "119",
@@ -10393,6 +10814,372 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1566"
+  },
+  "119|H.R. 1575": {
+   "s": "119",
+   "n": "H.R. 1575",
+   "c": "house",
+   "t": "No American Land for Communist China Act",
+   "m": [
+    {
+     "i": "Countering China",
+     "k": "china_policy",
+     "l": "Would bar agents of China’s government from buying land next to certain federal lands.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-25"
+   },
+   "sp": {
+    "s": [
+     "dan_newhouse"
+    ],
+    "c": [
+     "daniel_meuser",
+     "michael_guest",
+     "cliff_bentz",
+     "robert_latta",
+     "claudia_tenney",
+     "john_moolenaar",
+     "abraham_hamadeh",
+     "c_franklin",
+     "daniel_webster",
+     "harriet_hageman",
+     "ryan_zinke",
+     "randy_weber",
+     "chuck_fleischmann",
+     "aaron_bean",
+     "jake_ellzey",
+     "ashley_hinson",
+     "robert_onder",
+     "lance_gooden",
+     "don_bacon",
+     "mike_bost",
+     "mike_haridopolos",
+     "gabe_evans",
+     "luna",
+     "mike_flood",
+     "mike_collins",
+     "monica_de_la_cruz",
+     "adrian_smith",
+     "derrick_van_orden",
+     "david_valadao",
+     "mariannette_miller_meeks",
+     "john_rose",
+     "riley_moore",
+     "jeff_hurd",
+     "john_joyce",
+     "pfluger",
+     "mary_miller",
+     "mark_alford",
+     "boebert",
+     "zach_nunn",
+     "darin_lahood",
+     "maloy",
+     "roger_williams",
+     "buddy_carter",
+     "hudson",
+     "jefferson_shreve",
+     "sheri_biggs",
+     "michael_baumgartner",
+     "michelle_fischbach",
+     "david_rouzer",
+     "julie_fedorchak",
+     "rick_allen",
+     "jack_bergman",
+     "tim_moore",
+     "russell_fry",
+     "thomas_tiffany",
+     "james_baird",
+     "cory_mills",
+     "guthrie",
+     "addison_mcdowell",
+     "nicole_malliotakis"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-25",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1575"
+  },
+  "119|H.R. 1637": {
+   "s": "119",
+   "n": "H.R. 1637",
+   "c": "house",
+   "t": "Protect Veteran Jobs Act",
+   "m": [
+    {
+     "i": "Federal Workforce Cuts",
+     "k": "federal_workforce_cuts",
+     "l": "Would make veterans dismissed from federal jobs since January 20, 2025 eligible for reinstatement.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-26"
+   },
+   "sp": {
+    "s": [
+     "derek_tran"
+    ],
+    "c": [
+     "raskin",
+     "ted_lieu",
+     "salud_carbajal",
+     "mike_thompson",
+     "chris_deluzio",
+     "mike_levin",
+     "neguse",
+     "marc_veasey",
+     "john_garamendi",
+     "lloyd_doggett",
+     "greg_landsman",
+     "dina_titus",
+     "sarah_mcbride",
+     "marilyn_strickland",
+     "john_mannion",
+     "jan_schakowsky",
+     "clyburn",
+     "steven_horsford",
+     "yassamin_ansari",
+     "aoc",
+     "j_correa",
+     "shri_thanedar",
+     "tom_suozzi",
+     "sarah_elfreth",
+     "jim_mcgovern",
+     "cleo_fields",
+     "eugene_vindman",
+     "brendan_boyle",
+     "juan_vargas",
+     "eric_sorensen",
+     "brad_schneider",
+     "kim_schrier",
+     "josh_riley",
+     "hillary_scholten",
+     "nicole_nikki_budzinski",
+     "andrea_salinas",
+     "suhas_subramanyam",
+     "tlaib",
+     "marcy_kaptur",
+     "nanette_barragan",
+     "delia_ramirez",
+     "veronica_escobar",
+     "emily_randall",
+     "johnny_olszewski",
+     "john_larson",
+     "khanna",
+     "josh_gottheimer",
+     "andre_carson",
+     "morgan_mcgarvey",
+     "dave_min",
+     "shomari_figures",
+     "steny_hoyer",
+     "jimmy_panetta",
+     "patrick_ryan",
+     "jahana_hayes",
+     "laura_friedman",
+     "scott_peters",
+     "joe_courtney",
+     "suzanne_bonamici",
+     "julia_brownley",
+     "gilbert_cisneros",
+     "dan_goldman",
+     "laura_gillen",
+     "angie_craig",
+     "judy_chu",
+     "julie_johnson",
+     "mike_quigley",
+     "joaquin_castro",
+     "kelly_morrison",
+     "linda_sanchez",
+     "melanie_stansbury",
+     "kweisi_mfume",
+     "lizzie_fletcher",
+     "sanford_bishop",
+     "herbert_conaway",
+     "steve_cohen",
+     "madeleine_dean",
+     "nikema_williams",
+     "maxine_dexter",
+     "april_mcclain_delaney",
+     "sharice_davids",
+     "robert_garcia",
+     "becca_balint",
+     "diana_degette",
+     "chrissy_houlahan",
+     "sam_liccardo",
+     "lois_frankel",
+     "jason_crow",
+     "haley_stevens",
+     "crockett"
+    ]
+   },
+   "su": {
+    "c": 6
+   },
+   "h": [
+    {
+     "d": "2025-02-26",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1637"
+  },
+  "119|H.R. 1772": {
+   "s": "119",
+   "n": "H.R. 1772",
+   "c": "house",
+   "t": "Designation of English as the Official Language of the United States Act of 2025",
+   "m": [
+    {
+     "i": "English as the Official Language",
+     "k": "english_official_language",
+     "l": "Would make English the official language of the United States.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-03"
+   },
+   "sp": {
+    "s": [
+     "robert_aderholt"
+    ],
+    "c": [
+     "ralph_norman",
+     "diana_harshbarger",
+     "sam_graves",
+     "abraham_hamadeh",
+     "paul_gosar",
+     "dale_strong",
+     "barry_moore",
+     "mike_rogers_al",
+     "gary_palmer",
+     "mary_miller",
+     "neal_dunn",
+     "brian_jack",
+     "adrian_smith",
+     "w_steube",
+     "rich_mccormick",
+     "barry_loudermilk",
+     "brandon_gill",
+     "clay_fuller",
+     "mike_collins",
+     "rick_allen",
+     "andrew_clyde"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1772"
+  },
+  "119|H.R. 1846": {
+   "s": "119",
+   "n": "H.R. 1846",
+   "c": "house",
+   "t": "Federal Reserve Board Abolition Act",
+   "m": [
+    {
+     "i": "End the Federal Reserve",
+     "k": "end_fed",
+     "l": "Would abolish the Federal Reserve Board and Reserve Banks and repeal the Federal Reserve Act after one year.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-05"
+   },
+   "sp": {
+    "s": [
+     "massie"
+    ],
+    "c": [
+     "andy_biggs",
+     "boebert",
+     "eric_burlison",
+     "kat_cammack",
+     "michael_cloud",
+     "eli_crane",
+     "mtg",
+     "harriet_hageman",
+     "scott_perry",
+     "chip_roy",
+     "josh_brecheen"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-05",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1846"
+  },
+  "119|H.R. 1862": {
+   "s": "119",
+   "n": "H.R. 1862",
+   "c": "house",
+   "t": "English Language Unity Act of 2025",
+   "m": [
+    {
+     "i": "English as the Official Language",
+     "k": "english_official_language",
+     "l": "Would make English the official language of the United States.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-05"
+   },
+   "sp": {
+    "s": [
+     "mtg"
+    ],
+    "c": [
+     "josh_brecheen",
+     "mary_miller",
+     "mike_collins",
+     "brandon_gill",
+     "paul_gosar",
+     "andy_biggs"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-05",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1862"
   },
   "119|H.R. 1919": {
    "s": "119",
@@ -11247,6 +12034,168 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2561"
   },
+  "119|H.R. 2622": {
+   "s": "119",
+   "n": "H.R. 2622",
+   "c": "house",
+   "t": "Russia-North Korea Cooperation Sanctions Act",
+   "m": [
+    {
+     "i": "North Korea Pressure",
+     "k": "north_korea_policy",
+     "l": "Would require sanctions on those who help move North Korean arms to Russia for its war in Ukraine.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-04-03"
+   },
+   "sp": {
+    "c": [
+     "joe_wilson",
+     "dan_goldman",
+     "michael_turner",
+     "william_keating",
+     "dina_titus",
+     "linda_sanchez",
+     "gabe_amo",
+     "mike_quigley",
+     "josh_gottheimer",
+     "fitzpatrick",
+     "wesley_bell"
+    ]
+   },
+   "su": {
+    "s": 1,
+    "c": 2
+   },
+   "h": [
+    {
+     "d": "2025-04-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2622"
+  },
+  "119|H.R. 2696": {
+   "s": "119",
+   "n": "H.R. 2696",
+   "c": "house",
+   "t": "Retirement Savings for Americans Act of 2025",
+   "m": [
+    {
+     "i": "Retirement Savings",
+     "k": "retirement_savings",
+     "l": "Would create the American Worker Retirement Plan with a government match tax credit to help workers save.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-04-07"
+   },
+   "sp": {
+    "s": [
+     "lloyd_smucker"
+    ],
+    "c": [
+     "terri_sewell",
+     "nicole_malliotakis",
+     "claudia_tenney",
+     "fitzpatrick",
+     "carol_miller",
+     "adrian_smith",
+     "mike_carey",
+     "charles_chuck_edwards"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-04-07",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2696"
+  },
+  "119|H.R. 2880": {
+   "s": "119",
+   "n": "H.R. 2880",
+   "c": "house",
+   "t": "To provide employment protections for, and reinstatement of, certain probationary Federal career employees, and for other purposes.",
+   "m": [
+    {
+     "i": "Federal Workforce Cuts",
+     "k": "federal_workforce_cuts",
+     "l": "Would reinstate certain probationary federal workers removed since January 20, 2025, with back pay.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-04-10"
+   },
+   "sp": {
+    "s": [
+     "johnny_olszewski"
+    ],
+    "c": [
+     "andre_carson",
+     "robert_garcia",
+     "steny_hoyer",
+     "glenn_ivey",
+     "sam_liccardo",
+     "dina_titus",
+     "paul_tonko",
+     "lauren_underwood",
+     "nydia_velazquez",
+     "nikema_williams",
+     "debbie_dingell",
+     "sarah_elfreth",
+     "cleo_fields",
+     "steven_horsford",
+     "jonathan_jackson",
+     "julie_johnson",
+     "timothy_kennedy",
+     "jared_huffman",
+     "khanna",
+     "ted_lieu",
+     "aoc",
+     "raskin",
+     "derek_tran",
+     "wesley_bell",
+     "morgan_mcgarvey",
+     "greg_stanton",
+     "emanuel_cleaver",
+     "andrea_salinas",
+     "tlaib",
+     "nicole_nikki_budzinski",
+     "seth_magaziner"
+    ]
+   },
+   "su": {
+    "c": 3
+   },
+   "h": [
+    {
+     "d": "2025-04-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2880"
+  },
   "119|H.R. 3040": {
    "s": "119",
    "n": "H.R. 3040",
@@ -11467,6 +12416,53 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3486"
   },
+  "119|H.R. 3535": {
+   "s": "119",
+   "n": "H.R. 3535",
+   "c": "house",
+   "t": "Stop Foreign Funds in Elections Act",
+   "m": [
+    {
+     "i": "Foreign Election Interference",
+     "k": "foreign_election_interference",
+     "l": "Would bar foreign money in ballot measures and recall elections.",
+     "d": "s"
+    }
+   ],
+   "st": "passed_house",
+   "sl": "Passed the House — not law",
+   "o": {
+    "c": "house",
+    "d": "2025-05-21"
+   },
+   "sp": {
+    "s": [
+     "fitzpatrick"
+    ],
+    "c": [
+     "jared_golden",
+     "susie_lee"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-21",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-07-13",
+     "a": "Reported from House committee",
+     "x": "Reported by the Committee on House Administration. H. Rept. 119-745."
+    },
+    {
+     "d": "2026-07-13",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H4400)"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3535"
+  },
   "119|H.R. 3565": {
    "s": "119",
    "n": "H.R. 3565",
@@ -11584,6 +12580,47 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3565"
+  },
+  "119|H.R. 3612": {
+   "s": "119",
+   "n": "H.R. 3612",
+   "c": "house",
+   "t": "End For-Profit Prisons Act of 2025",
+   "m": [
+    {
+     "i": "Private Prisons",
+     "k": "private_prisons",
+     "l": "Would end private contracting for federal prison operations after six years.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-05-23"
+   },
+   "sp": {
+    "s": [
+     "bonnie_watson_coleman"
+    ],
+    "c": [
+     "summer_lee",
+     "lamonica_mciver",
+     "hank_johnson",
+     "delia_ramirez",
+     "jim_mcgovern",
+     "chuy_garcia"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-23",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3612"
   },
   "119|H.R. 3616": {
    "s": "119",
@@ -11832,6 +12869,43 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3633"
   },
+  "119|H.R. 3667": {
+   "s": "119",
+   "n": "H.R. 3667",
+   "c": "house",
+   "t": "Strengthening American Nuclear Energy Act",
+   "m": [
+    {
+     "i": "Nuclear Power",
+     "k": "nuclear_power",
+     "l": "Would make four 2025 executive orders on nuclear energy into law.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-06-02"
+   },
+   "sp": {
+    "s": [
+     "donalds"
+    ],
+    "c": [
+     "jefferson_shreve",
+     "kennedy"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-06-02",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3667"
+  },
   "119|H.R. 3668": {
    "s": "119",
    "n": "H.R. 3668",
@@ -11879,6 +12953,45 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3668"
+  },
+  "119|H.R. 3745": {
+   "s": "119",
+   "n": "H.R. 3745",
+   "c": "house",
+   "t": "American Neighborhoods Protection Act of 2025",
+   "m": [
+    {
+     "i": "Big Investors Buying Homes",
+     "k": "institutional_homebuyers",
+     "l": "Would tax covered owners $10,000 for each single-family home held above 75.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-06-05"
+   },
+   "sp": {
+    "s": [
+     "alma_adams"
+    ],
+    "c": [
+     "lamonica_mciver",
+     "cleo_fields",
+     "bennie_thompson",
+     "yassamin_ansari"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-06-05",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3745"
   },
   "119|H.R. 3764": {
    "s": "119",
@@ -12640,6 +13753,58 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4776"
   },
+  "119|H.R. 4827": {
+   "s": "119",
+   "n": "H.R. 4827",
+   "c": "house",
+   "t": "Medical Debt Relief Act of 2025",
+   "m": [
+    {
+     "i": "Medical Debt",
+     "k": "medical_debt",
+     "l": "Would keep medical debt off credit reports.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-07-29"
+   },
+   "sp": {
+    "s": [
+     "nikema_williams"
+    ],
+    "c": [
+     "j_correa",
+     "raja_krishnamoorthi",
+     "mary_scanlon",
+     "timothy_kennedy",
+     "chuy_garcia",
+     "bennie_thompson",
+     "mark_pocan",
+     "kevin_mullin",
+     "shri_thanedar",
+     "tlaib",
+     "jonathan_jackson",
+     "aoc",
+     "john_larson",
+     "george_latimer",
+     "seth_magaziner",
+     "nadler",
+     "summer_lee"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-07-29",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4827"
+  },
   "119|H.R. 4922": {
    "s": "119",
    "n": "H.R. 4922",
@@ -12687,6 +13852,39 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4922"
+  },
+  "119|H.R. 4975": {
+   "s": "119",
+   "n": "H.R. 4975",
+   "c": "house",
+   "t": "TOO LATE Act",
+   "m": [
+    {
+     "i": "Federal Reserve Independence",
+     "k": "fed_independence",
+     "l": "Would let the President remove the Fed Chair if interest rates miss set benchmarks two quarters in a row.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-08-15"
+   },
+   "sp": {
+    "s": [
+     "buddy_carter"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-08-15",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4975"
   },
   "119|H.R. 5140": {
    "s": "119",
@@ -12839,6 +14037,60 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5272"
+  },
+  "119|H.R. 5283": {
+   "s": "119",
+   "n": "H.R. 5283",
+   "c": "house",
+   "t": "Healthcare Workforce Resilience Act",
+   "m": [
+    {
+     "i": "Modernize Legal Immigration",
+     "k": "immig_legal",
+     "l": "Would recapture up to 40,000 unused employment-based visas for nurses and doctors.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-10"
+   },
+   "sp": {
+    "s": [
+     "brad_schneider"
+    ],
+    "c": [
+     "don_bacon",
+     "jill_tokuda",
+     "deborah_ross",
+     "seth_moulton",
+     "delbene",
+     "suzanne_bonamici",
+     "jimmy_panetta",
+     "seth_magaziner",
+     "scott_peters",
+     "andrea_salinas",
+     "gabe_vasquez",
+     "eric_sorensen",
+     "sharice_davids",
+     "bill_foster",
+     "chellie_pingree",
+     "janelle_bynum"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-09-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5283"
   },
   "119|H.R. 5298": {
    "s": "119",
@@ -13256,6 +14508,109 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5427"
+  },
+  "119|H.R. 5449": {
+   "s": "119",
+   "n": "H.R. 5449",
+   "c": "house",
+   "t": "Redistricting Reform Act of 2025",
+   "m": [
+    {
+     "i": "Redistricting & Gerrymandering",
+     "k": "redistricting_gerrymandering",
+     "l": "Would require states to draw congressional maps through independent commissions.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-18"
+   },
+   "sp": {
+    "s": [
+     "zoe_lofgren"
+    ],
+    "c": [
+     "julia_brownley",
+     "john_larson",
+     "deborah_ross",
+     "marc_veasey",
+     "aguilar",
+     "nanette_barragan",
+     "wesley_bell",
+     "ami_bera",
+     "salud_carbajal",
+     "judy_chu",
+     "gilbert_cisneros",
+     "emanuel_cleaver",
+     "j_correa",
+     "jim_costa",
+     "mark_desaulnier",
+     "lloyd_doggett",
+     "laura_friedman",
+     "john_garamendi",
+     "robert_garcia",
+     "jimmy_gomez",
+     "josh_harder",
+     "jared_huffman",
+     "hank_johnson",
+     "sydney_kamlager_dove",
+     "khanna",
+     "mike_levin",
+     "sam_liccardo",
+     "ted_lieu",
+     "doris_matsui",
+     "dave_min",
+     "kevin_mullin",
+     "jimmy_panetta",
+     "nancy_pelosi",
+     "scott_peters",
+     "luz_rivas",
+     "raul_ruiz",
+     "linda_sanchez",
+     "brad_sherman",
+     "lateefah_simon",
+     "takano",
+     "mike_thompson",
+     "norma_torres",
+     "derek_tran",
+     "george_whitesides",
+     "maxine_waters",
+     "sara_jacobs",
+     "adam_gray",
+     "greg_landsman",
+     "juan_vargas",
+     "andre_carson",
+     "frank_mrvan",
+     "al_green",
+     "valerie_foushee",
+     "mike_quigley",
+     "bobby_scott",
+     "james_walkinshaw",
+     "nicole_nikki_budzinski",
+     "raskin",
+     "lois_frankel"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-09-18",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5449",
+   "crs": {
+    "b": "This bill sets forth requirements for congressional redistricting and generally prohibits mid-decade redistricting. Specifically, the bill requires that congressional redistricting be conducted in accordance with a plan developed by (1) a state-established independent commission; or (2) if such a commission does not enact a plan, a three-judge panel from a U.S. District Court.",
+    "x": "This requirement does not apply to a state that has a plan developed and approved by an independent redistricting commission that complies with specified requirements. The bill outlines the criteria for a redistricting plan, including that congressional districts must be drawn to (1) ensure the practical ability of a protected group to participate in the political process, nominate candidates, and elect representatives of choice; and (2) represent communities of interest and neighborhoods. Additionally, the bill prohibits the use of a redistricting plan that was drawn with the intent (or has the effect of) materially favoring or disfavoring any political party. Further, the bill establishes the requirements for appointing members to a state-established independent redistricting commission, including diversity requirements. The Government Accountability Office must report on the extent to which these commissions meet the diversity requirements. The bill includes a provision to prevent states from redistricting more than once following an apportionment (i.e., mid-decade redistricting). The bill also directs the Election Assistance Commission to make payments to states to carry out congressional redistricting.",
+    "d": "Introduced in House",
+    "a": "2025-09-18"
+   }
   },
   "119|H.R. 5552": {
    "s": "119",
@@ -13763,6 +15118,51 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6703"
   },
+  "119|H.R. 6738": {
+   "s": "119",
+   "n": "H.R. 6738",
+   "c": "house",
+   "t": "Protecting Ballot Measures From Foreign Influence Act of 2025",
+   "m": [
+    {
+     "i": "Foreign Election Interference",
+     "k": "foreign_election_interference",
+     "l": "Would bar foreign nationals from giving money to state and local ballot measures.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-12-16"
+   },
+   "sp": {
+    "s": [
+     "ben_cline"
+    ],
+    "c": [
+     "marie_gluesenkamp_perez",
+     "stephanie_bice",
+     "john_mcguire",
+     "adrian_smith",
+     "barry_loudermilk",
+     "clay_higgins",
+     "wesley_hunt",
+     "addison_mcdowell",
+     "derek_schmidt",
+     "w_steube"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-12-16",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6738"
+  },
   "119|H.R. 6937": {
    "s": "119",
    "n": "H.R. 6937",
@@ -14119,6 +15519,61 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7128"
   },
+  "119|H.R. 7138": {
+   "s": "119",
+   "n": "H.R. 7138",
+   "c": "house",
+   "t": "Stop Wall Street Landlords Act of 2026",
+   "m": [
+    {
+     "i": "Big Investors Buying Homes",
+     "k": "institutional_homebuyers",
+     "l": "Would deny mortgage interest and depreciation deductions to large investors on single-family homes.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-01-16"
+   },
+   "sp": {
+    "s": [
+     "khanna"
+    ],
+    "c": [
+     "bonnie_watson_coleman",
+     "chris_deluzio",
+     "chuy_garcia",
+     "jonathan_jackson",
+     "lateefah_simon",
+     "takano",
+     "maxwell_frost",
+     "tlaib",
+     "jill_tokuda",
+     "summer_lee",
+     "robin_kelly",
+     "shri_thanedar",
+     "gabe_vasquez",
+     "adelita_grijalva",
+     "yassamin_ansari",
+     "casar",
+     "nikema_williams"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-01-16",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7138"
+  },
   "119|H.R. 7148": {
    "s": "119",
    "n": "H.R. 7148",
@@ -14228,6 +15683,39 @@
     "a": "2026-02-03"
    }
   },
+  "119|H.R. 7256": {
+   "s": "119",
+   "n": "H.R. 7256",
+   "c": "house",
+   "t": "Federal Workforce Early Separation Incentives Act",
+   "m": [
+    {
+     "i": "Federal Workforce Cuts",
+     "k": "federal_workforce_cuts",
+     "l": "Would change the cap on buyout payments for federal employees who leave voluntarily.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-01-27"
+   },
+   "sp": {
+    "s": [
+     "nicholas_langworthy"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-27",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7256"
+  },
   "119|H.R. 7401": {
    "s": "119",
    "n": "H.R. 7401",
@@ -14303,6 +15791,113 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7404"
   },
+  "119|H.R. 7478": {
+   "s": "119",
+   "n": "H.R. 7478",
+   "c": "house",
+   "t": "Patient Debt Relief Act",
+   "m": [
+    {
+     "i": "Medical Debt",
+     "k": "medical_debt",
+     "l": "Would set hospital financial aid and debt collection rules as a condition of taking Medicare.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-02-10"
+   },
+   "sp": {
+    "s": [
+     "gabe_vasquez"
+    ],
+    "c": [
+     "melanie_stansbury",
+     "raul_ruiz",
+     "kathy_castor",
+     "shri_thanedar",
+     "yvette_clarke",
+     "kim_schrier",
+     "robert_garcia",
+     "nanette_barragan",
+     "greg_landsman",
+     "maxwell_frost",
+     "angie_craig",
+     "chuy_garcia",
+     "lateefah_simon",
+     "dan_goldman",
+     "steven_horsford",
+     "delbene",
+     "steve_cohen"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-02-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7478"
+  },
+  "119|H.R. 7522": {
+   "s": "119",
+   "n": "H.R. 7522",
+   "c": "house",
+   "t": "Improving Access to Nutrition Act of 2026",
+   "m": [
+    {
+     "i": "Medicaid & SNAP Work Requirements",
+     "k": "safety_net_work_requirements",
+     "l": "Would end the SNAP work requirement.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-02-12"
+   },
+   "sp": {
+    "s": [
+     "alma_adams"
+    ],
+    "c": [
+     "jahana_hayes",
+     "summer_lee",
+     "lateefah_simon",
+     "jim_mcgovern",
+     "seth_moulton",
+     "shri_thanedar",
+     "frederica_wilson",
+     "cleo_fields",
+     "luz_rivas",
+     "j_correa",
+     "mike_levin",
+     "valerie_foushee",
+     "william_keating",
+     "april_mcclain_delaney"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-02-12",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7522"
+  },
   "119|H.R. 7567": {
    "s": "119",
    "n": "H.R. 7567",
@@ -14356,6 +15951,44 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7567"
+  },
+  "119|H.R. 7691": {
+   "s": "119",
+   "n": "H.R. 7691",
+   "c": "house",
+   "t": "Fight Book Bans Act",
+   "m": [
+    {
+     "i": "Let Boards Remove Library Books",
+     "k": "school_library_books",
+     "l": "Would repay school districts up to $100,000 per decision for the costs of keeping a challenged book.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-02-25"
+   },
+   "sp": {
+    "s": [
+     "maxwell_frost"
+    ],
+    "c": [
+     "raskin",
+     "frederica_wilson",
+     "seth_magaziner"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-02-25",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7691"
   },
   "119|H.R. 7757": {
    "s": "119",
@@ -14725,6 +16358,49 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8443"
   },
+  "119|H.R. 8447": {
+   "s": "119",
+   "n": "H.R. 8447",
+   "c": "house",
+   "t": "Protecting America from Seasonal and Pandemic Influenza Act of 2026",
+   "m": [
+    {
+     "i": "Pandemic Preparedness",
+     "k": "pandemic_preparedness",
+     "l": "Would set goals to deliver flu vaccine doses within 12 weeks of a new pandemic strain and to develop a universal flu vaccine.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-04-22"
+   },
+   "sp": {
+    "s": [
+     "rick_larsen"
+    ],
+    "c": [
+     "deborah_ross",
+     "melanie_stansbury",
+     "nanette_barragan",
+     "shri_thanedar",
+     "torres"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-04-22",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8447"
+  },
   "119|H.R. 8595": {
    "s": "119",
    "n": "H.R. 8595",
@@ -14900,6 +16576,44 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8707"
+  },
+  "119|H.R. 8721": {
+   "s": "119",
+   "n": "H.R. 8721",
+   "c": "house",
+   "t": "Preventing Foreign Interference in American Elections Act",
+   "m": [
+    {
+     "i": "Foreign Election Interference",
+     "k": "foreign_election_interference",
+     "l": "Would bar foreign donations used for voter registration, ballot collection and get-out-the-vote work.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-05-11"
+   },
+   "sp": {
+    "s": [
+     "bryan_steil"
+    ],
+    "c": [
+     "mary_miller",
+     "ken_calvert",
+     "tom_barrett"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-05-11",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8721"
   },
   "119|H.R. 8734": {
    "s": "119",
@@ -15465,6 +17179,44 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9634"
   },
+  "119|H.R. 9657": {
+   "s": "119",
+   "n": "H.R. 9657",
+   "c": "house",
+   "t": "Protecting American Homes from Hedge Funds Act",
+   "m": [
+    {
+     "i": "Big Investors Buying Homes",
+     "k": "institutional_homebuyers",
+     "l": "Would tax certain taxpayers’ purchases of single-family homes at half the home’s value.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-13"
+   },
+   "sp": {
+    "s": [
+     "adam_smith"
+    ],
+    "c": [
+     "khanna",
+     "nikema_williams",
+     "linda_sanchez"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-13",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9657"
+  },
   "119|H.R. 9694": {
    "s": "119",
    "n": "H.R. 9694",
@@ -15559,6 +17311,162 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9770"
+  },
+  "119|H.R. 9860": {
+   "s": "119",
+   "n": "H.R. 9860",
+   "c": "house",
+   "t": "Pardon Transparency and Accountability Act of 2026",
+   "m": [
+    {
+     "i": "Presidential Pardon Power",
+     "k": "pardon_power",
+     "l": "Would require the President to publish written reasons for each pardon.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-22"
+   },
+   "sp": {
+    "s": [
+     "dave_min"
+    ],
+    "c": [
+     "suhas_subramanyam"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-22",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9860"
+  },
+  "119|H.R. 9874": {
+   "s": "119",
+   "n": "H.R. 9874",
+   "c": "house",
+   "t": "Get Foreign Money Out of United States Elections Act",
+   "m": [
+    {
+     "i": "Foreign Election Interference",
+     "k": "foreign_election_interference",
+     "l": "Would extend the ban on foreign election spending to U.S. businesses with set levels of foreign ownership.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-22"
+   },
+   "sp": {
+    "s": [
+     "raskin"
+    ],
+    "c": [
+     "jan_schakowsky",
+     "seth_moulton",
+     "dan_goldman",
+     "stephen_lynch",
+     "jared_golden",
+     "delia_ramirez",
+     "chris_deluzio",
+     "mark_pocan",
+     "julia_brownley",
+     "betty_mccollum",
+     "kathy_castor",
+     "deborah_ross",
+     "debbie_dingell",
+     "casar",
+     "neguse",
+     "debbie_wasserman_schultz",
+     "yvette_clarke",
+     "jason_crow",
+     "andre_carson",
+     "marie_gluesenkamp_perez",
+     "melanie_stansbury",
+     "angie_craig",
+     "salud_carbajal",
+     "khanna",
+     "mark_desaulnier",
+     "mike_quigley",
+     "yassamin_ansari",
+     "jim_mcgovern",
+     "sylvia_garcia",
+     "mike_levin",
+     "maggie_goodlander",
+     "brendan_boyle",
+     "tlaib",
+     "ted_lieu",
+     "suzanne_bonamici",
+     "danny_davis",
+     "lori_trahan",
+     "linda_sanchez",
+     "paul_tonko",
+     "andrea_salinas",
+     "lateefah_simon",
+     "ed_case",
+     "bonnie_watson_coleman",
+     "adriano_espaillat",
+     "chuy_garcia",
+     "chris_pappas",
+     "nikema_williams",
+     "nadler",
+     "hank_johnson",
+     "josh_riley",
+     "nicole_nikki_budzinski",
+     "adelita_grijalva",
+     "robin_kelly",
+     "eugene_vindman",
+     "al_green",
+     "maxine_dexter",
+     "kristen_mcdonald_rivet",
+     "troy_carter",
+     "dwight_evans",
+     "chellie_pingree",
+     "norma_torres",
+     "steve_cohen",
+     "aoc",
+     "jill_tokuda",
+     "takano",
+     "jayapal",
+     "valerie_hoyle",
+     "valerie_foushee",
+     "mary_scanlon",
+     "lizzie_fletcher",
+     "analilia_mejia",
+     "judy_chu",
+     "april_mcclain_delaney",
+     "timothy_kennedy",
+     "gabe_amo",
+     "gilbert_cisneros",
+     "grace_meng",
+     "zoe_lofgren",
+     "shontel_brown",
+     "vicente_gonzalez",
+     "jared_huffman",
+     "brittany_pettersen"
+    ]
+   },
+   "su": {
+    "c": 2
+   },
+   "h": [
+    {
+     "d": "2026-07-22",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9874"
   },
   "119|H.R. 9925": {
    "s": "119",
@@ -15772,6 +17680,131 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9941"
   },
+  "119|H.R. 9963": {
+   "s": "119",
+   "n": "H.R. 9963",
+   "c": "house",
+   "t": "North Korean FAKER Act",
+   "m": [
+    {
+     "i": "North Korea Pressure",
+     "k": "north_korea_policy",
+     "l": "Would push allied sanctions and counter-evasion steps against North Korea’s remote worker revenue schemes.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-27"
+   },
+   "sp": {
+    "s": [
+     "young_kim"
+    ],
+    "c": [
+     "ami_bera"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-27",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9963"
+  },
+  "119|H.R. 10032": {
+   "s": "119",
+   "n": "H.R. 10032",
+   "c": "house",
+   "t": "No Payoffs for Pardons Act",
+   "m": [
+    {
+     "i": "Presidential Pardon Power",
+     "k": "pardon_power",
+     "l": "Would require clemency recipients to file financial disclosure reports.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-08-03"
+   },
+   "sp": {
+    "s": [
+     "joseph_morelle"
+    ],
+    "c": [
+     "mike_levin",
+     "yassamin_ansari",
+     "valerie_hoyle",
+     "timothy_kennedy",
+     "dave_min",
+     "glenn_ivey",
+     "andrea_salinas",
+     "melanie_stansbury",
+     "lizzie_fletcher",
+     "lois_frankel",
+     "susie_lee"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-08-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10032"
+  },
+  "119|H.R. 10044": {
+   "s": "119",
+   "n": "H.R. 10044",
+   "c": "house",
+   "t": "AI Tax and Work Protection Act",
+   "m": [
+    {
+     "i": "AI and Jobs",
+     "k": "ai_jobs_automation",
+     "l": "Would tax AI token use to fund a Work Protection Administration and jobs grants.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-08-06"
+   },
+   "sp": {
+    "s": [
+     "casar"
+    ],
+    "c": [
+     "valerie_foushee",
+     "sara_jacobs",
+     "khanna",
+     "valerie_hoyle",
+     "maxwell_frost"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-08-06",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10044"
+  },
   "119|H.R. 10215": {
    "s": "119",
    "n": "H.R. 10215",
@@ -15807,6 +17840,48 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10215"
+  },
+  "119|H.R. 10380": {
+   "s": "119",
+   "n": "H.R. 10380",
+   "c": "house",
+   "t": "Problem Solvers Independent Commissions Act",
+   "m": [
+    {
+     "i": "Redistricting & Gerrymandering",
+     "k": "redistricting_gerrymandering",
+     "l": "Would require states to draw congressional maps through independent commissions or, if needed, the top state court.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-09-15"
+   },
+   "sp": {
+    "s": [
+     "fitzpatrick"
+    ],
+    "c": [
+     "debbie_dingell",
+     "jeff_hurd",
+     "salud_carbajal",
+     "mike_lawler",
+     "ed_case",
+     "tom_suozzi",
+     "ryan_mackenzie"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-15",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10380"
   },
   "119|H.R. 10455": {
    "s": "119",
@@ -15976,6 +18051,117 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10879"
+  },
+  "119|H.R. 11003": {
+   "s": "119",
+   "n": "H.R. 11003",
+   "c": "house",
+   "t": "Abuse of the Pardon Prevention Act of 2026",
+   "m": [
+    {
+     "i": "Presidential Pardon Power",
+     "k": "pardon_power",
+     "l": "Would require an Inspector General review of certain pardons for conflicts of interest.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-11-11"
+   },
+   "sp": {
+    "s": [
+     "mike_levin"
+    ],
+    "c": [
+     "greg_landsman",
+     "wesley_bell",
+     "betty_mccollum",
+     "jared_huffman",
+     "yassamin_ansari",
+     "stephen_lynch",
+     "delbene",
+     "julia_brownley",
+     "jim_costa",
+     "gabe_amo",
+     "andre_carson",
+     "jason_crow",
+     "dan_goldman",
+     "mark_pocan",
+     "chris_deluzio",
+     "norma_torres",
+     "steven_horsford"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-11-11",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11003"
+  },
+  "119|H.R. 11194": {
+   "s": "119",
+   "n": "H.R. 11194",
+   "c": "house",
+   "t": "KEEP Medicaid Coverage Act of 2026",
+   "m": [
+    {
+     "i": "Medicaid & SNAP Work Requirements",
+     "k": "safety_net_work_requirements",
+     "l": "Would end the Medicaid community engagement requirement.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-12-02"
+   },
+   "sp": {
+    "s": [
+     "raul_ruiz"
+    ],
+    "c": [
+     "kim_schrier",
+     "herbert_conaway",
+     "maxine_dexter",
+     "ami_bera",
+     "kelly_morrison",
+     "andre_carson",
+     "nikema_williams",
+     "emily_randall",
+     "aoc",
+     "yvette_clarke",
+     "melanie_stansbury",
+     "greg_landsman",
+     "veronica_escobar",
+     "analilia_mejia",
+     "madeleine_dean",
+     "kristen_mcdonald_rivet",
+     "jill_tokuda",
+     "nanette_barragan",
+     "doris_matsui",
+     "robin_kelly",
+     "gilbert_cisneros"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-12-02",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11194"
   },
   "119|H.Res. 1398": {
    "s": "119",
@@ -16940,6 +19126,42 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/195"
   },
+  "119|S. 200": {
+   "s": "119",
+   "n": "S. 200",
+   "c": "senate",
+   "t": "RULES Act",
+   "m": [
+    {
+     "i": "Tighter Asylum Rules",
+     "k": "asylum_rules",
+     "l": "Would let people apply for asylum only at a port of entry and bar release into the country while they wait.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-23"
+   },
+   "sp": {
+    "s": [
+     "moreno"
+    ],
+    "c": [
+     "lee"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-23",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/200"
+  },
   "119|S. 206": {
    "s": "119",
    "n": "S. 206",
@@ -17131,6 +19353,42 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/283"
+  },
+  "119|S. 295": {
+   "s": "119",
+   "n": "S. 295",
+   "c": "senate",
+   "t": "Reducing the Federal Workforce Through Attrition Act",
+   "m": [
+    {
+     "i": "Federal Workforce Cuts",
+     "k": "federal_workforce_cuts",
+     "l": "Would cap the federal workforce at 90 percent of its September 30, 2025 size starting in fiscal year 2028.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-29"
+   },
+   "sp": {
+    "s": [
+     "ron_johnson"
+    ],
+    "c": [
+     "rick_scott"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-29",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/295"
   },
   "119|S. 304": {
    "s": "119",
@@ -17362,6 +19620,42 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/422"
   },
+  "119|S. 447": {
+   "s": "119",
+   "n": "S. 447",
+   "c": "senate",
+   "t": "Jobs and Opportunities for Medicaid Act",
+   "m": [
+    {
+     "i": "Medicaid & SNAP Work Requirements",
+     "k": "safety_net_work_requirements",
+     "l": "Would stop Medicaid coverage for a month when an able-bodied adult has not met a work requirement.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-02-06"
+   },
+   "sp": {
+    "s": [
+     "kennedy_john"
+    ],
+    "c": [
+     "schmitt"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-06",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/447"
+  },
   "119|S. 499": {
    "s": "119",
    "n": "S. 499",
@@ -17394,6 +19688,42 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/499"
+  },
+  "119|S. 542": {
+   "s": "119",
+   "n": "S. 542",
+   "c": "senate",
+   "t": "English Language Unity Act of 2025",
+   "m": [
+    {
+     "i": "English as the Official Language",
+     "k": "english_official_language",
+     "l": "Would make English the official language of the United States.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-02-12"
+   },
+   "sp": {
+    "s": [
+     "moreno"
+    ],
+    "c": [
+     "kevin_cramer"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-12",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/542"
   },
   "119|S. 554": {
    "s": "119",
@@ -17617,6 +19947,127 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/766"
   },
+  "119|S. 788": {
+   "s": "119",
+   "n": "S. 788",
+   "c": "senate",
+   "t": "HOPE (Humans over Private Equity) for Homeownership Act",
+   "m": [
+    {
+     "i": "Big Investors Buying Homes",
+     "k": "institutional_homebuyers",
+     "l": "Would tax hedge fund purchases of single-family homes.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-02-27"
+   },
+   "sp": {
+    "s": [
+     "merkley"
+    ],
+    "c": [
+     "angus_king",
+     "van_hollen",
+     "gallego",
+     "sanders",
+     "mark_kelly",
+     "heinrich"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-27",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/788"
+  },
+  "119|S. 869": {
+   "s": "119",
+   "n": "S. 869",
+   "c": "senate",
+   "t": "Federal Reserve Board Abolition Act",
+   "m": [
+    {
+     "i": "End the Federal Reserve",
+     "k": "end_fed",
+     "l": "Would abolish the Federal Reserve Board and Reserve Banks and repeal the Federal Reserve Act after one year.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-03-05"
+   },
+   "sp": {
+    "s": [
+     "lee"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-05",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/869"
+  },
+  "119|S. 1151": {
+   "s": "119",
+   "n": "S. 1151",
+   "c": "senate",
+   "t": "Accountability Through Electronic Verification Act",
+   "m": [
+    {
+     "i": "E-Verify",
+     "k": "e_verify",
+     "l": "Would make E-Verify permanent and required for employers.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-03-26"
+   },
+   "sp": {
+    "s": [
+     "grassley"
+    ],
+    "c": [
+     "tommy_tuberville",
+     "lee",
+     "cruz",
+     "britt",
+     "lankford",
+     "capito",
+     "ernst",
+     "moreno",
+     "banks",
+     "hagerty",
+     "sheehy",
+     "wicker"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-26",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1151"
+  },
   "119|S. 1213": {
    "s": "119",
    "n": "S. 1213",
@@ -17762,6 +20213,44 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1383"
+  },
+  "119|S. 1526": {
+   "s": "119",
+   "n": "S. 1526",
+   "c": "senate",
+   "t": "Retirement Savings for Americans Act of 2025",
+   "m": [
+    {
+     "i": "Retirement Savings",
+     "k": "retirement_savings",
+     "l": "Would create the American Worker Retirement Plan with a government match tax credit to help workers save.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-04-30"
+   },
+   "sp": {
+    "s": [
+     "hickenlooper"
+    ],
+    "c": [
+     "tillis",
+     "coons",
+     "sheehy"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-30",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1526"
   },
   "119|S. 1582": {
    "s": "119",
@@ -18325,6 +20814,46 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2403"
   },
+  "119|S. 2519": {
+   "s": "119",
+   "n": "S. 2519",
+   "c": "senate",
+   "t": "Medical Debt Relief Act of 2025",
+   "m": [
+    {
+     "i": "Medical Debt",
+     "k": "medical_debt",
+     "l": "Would keep medical debt off credit reports.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-07-29"
+   },
+   "sp": {
+    "s": [
+     "merkley"
+    ],
+    "c": [
+     "blumenthal",
+     "fetterman",
+     "welch",
+     "warnock",
+     "gillibrand"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-07-29",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2519"
+  },
   "119|S. 2557": {
    "s": "119",
    "n": "S. 2557",
@@ -18437,6 +20966,54 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2721"
   },
+  "119|S. 2759": {
+   "s": "119",
+   "n": "S. 2759",
+   "c": "senate",
+   "t": "Healthcare Workforce Resilience Act",
+   "m": [
+    {
+     "i": "Modernize Legal Immigration",
+     "k": "immig_legal",
+     "l": "Would recapture up to 40,000 unused employment-based visas for nurses and doctors.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-09-10"
+   },
+   "sp": {
+    "s": [
+     "durbin"
+    ],
+    "c": [
+     "kevin_cramer",
+     "welch",
+     "collins",
+     "coons",
+     "roger_marshall",
+     "mark_kelly",
+     "todd_young",
+     "padilla",
+     "mike_rounds",
+     "booker",
+     "tillis",
+     "duckworth",
+     "boozman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-10",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2759"
+  },
   "119|S. 2818": {
    "s": "119",
    "n": "S. 2818",
@@ -18535,6 +21112,97 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2845"
   },
+  "119|S. 2885": {
+   "s": "119",
+   "n": "S. 2885",
+   "c": "senate",
+   "t": "Redistricting Reform Act of 2025",
+   "m": [
+    {
+     "i": "Redistricting & Gerrymandering",
+     "k": "redistricting_gerrymandering",
+     "l": "Would require states to draw congressional maps through independent commissions.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-09-18"
+   },
+   "sp": {
+    "s": [
+     "padilla"
+    ],
+    "c": [
+     "warnock",
+     "angus_king",
+     "schiff"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-18",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2885"
+  },
+  "119|S. 2960": {
+   "s": "119",
+   "n": "S. 2960",
+   "c": "senate",
+   "t": "Deter PRC Aggression Against Taiwan Act",
+   "m": [
+    {
+     "i": "Countering China",
+     "k": "china_policy",
+     "l": "Would set up a sanctions task force to deter China’s aggression against Taiwan.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-10-01"
+   },
+   "sp": {
+    "s": [
+     "risch"
+    ],
+    "c": [
+     "shaheen",
+     "coons",
+     "ricketts",
+     "bennet",
+     "john_cornyn",
+     "andy_kim",
+     "ted_budd",
+     "hagerty",
+     "rick_scott",
+     "boozman",
+     "merkley",
+     "wicker",
+     "mccormick"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-10-01",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2025-10-30",
+     "a": "Reported from Senate committee",
+     "x": "Committee on Foreign Relations. Reported by Senator Risch with an amendment in the nature of a substitute. Without written report."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2960"
+  },
   "119|S. 3062": {
    "s": "119",
    "n": "S. 3062",
@@ -18594,6 +21262,48 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3062"
+  },
+  "119|S. 3129": {
+   "s": "119",
+   "n": "S. 3129",
+   "c": "senate",
+   "t": "Preventing Foreign Interference in American Elections Act",
+   "m": [
+    {
+     "i": "Foreign Election Interference",
+     "k": "foreign_election_interference",
+     "l": "Would bar foreign donations used for voter registration, ballot collection and get-out-the-vote work.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-11-06"
+   },
+   "sp": {
+    "s": [
+     "hagerty"
+    ],
+    "c": [
+     "blackburn",
+     "ted_budd",
+     "cruz",
+     "kennedy_john",
+     "lee",
+     "lummis",
+     "roger_marshall"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-11-06",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3129"
   },
   "119|S. 3193": {
    "s": "119",
@@ -18674,6 +21384,42 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3546"
+  },
+  "119|S. 3814": {
+   "s": "119",
+   "n": "S. 3814",
+   "c": "senate",
+   "t": "ARC Act of 2026",
+   "m": [
+    {
+     "i": "Nuclear Power",
+     "k": "nuclear_power",
+     "l": "Would set up a program that adds cost certainty to federal loan guarantees for advanced nuclear projects.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-02-10"
+   },
+   "sp": {
+    "s": [
+     "risch"
+    ],
+    "c": [
+     "gallego"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-02-10",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3814"
   },
   "119|S. 3821": {
    "s": "119",
@@ -18845,6 +21591,79 @@
     "a": "2026-03-18"
    }
   },
+  "119|S. 4267": {
+   "s": "119",
+   "n": "S. 4267",
+   "c": "senate",
+   "t": "Strengthening American Nuclear Energy Act of 2026",
+   "m": [
+    {
+     "i": "Nuclear Power",
+     "k": "nuclear_power",
+     "l": "Would make four 2025 executive orders on nuclear energy into law.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-03-26"
+   },
+   "sp": {
+    "s": [
+     "lummis"
+    ],
+    "c": [
+     "cotton"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-03-26",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4267"
+  },
+  "119|S. 4537": {
+   "s": "119",
+   "n": "S. 4537",
+   "c": "senate",
+   "t": "A bill to repeal the Military Selective Service Act.",
+   "m": [
+    {
+     "i": "Draft Registration",
+     "k": "military_draft",
+     "l": "Would repeal the Military Selective Service Act.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-05-14"
+   },
+   "sp": {
+    "s": [
+     "wyden"
+    ],
+    "c": [
+     "rand_paul",
+     "lummis"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-05-14",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4537"
+  },
   "119|S. 4608": {
    "s": "119",
    "n": "S. 4608",
@@ -18896,6 +21715,53 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4608"
+  },
+  "119|S. 4620": {
+   "s": "119",
+   "n": "S. 4620",
+   "c": "senate",
+   "t": "Mandatory E-Verify Act of 2026",
+   "m": [
+    {
+     "i": "E-Verify",
+     "k": "e_verify",
+     "l": "Would require every employer to use E-Verify to check that new hires can work in the United States.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-05-21"
+   },
+   "sp": {
+    "s": [
+     "britt"
+    ],
+    "c": [
+     "cotton",
+     "ted_budd",
+     "lankford",
+     "graham",
+     "tommy_tuberville",
+     "capito",
+     "cruz",
+     "blackburn",
+     "hyde_smith",
+     "banks",
+     "ernst",
+     "darline_graham"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-05-21",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4620"
   },
   "119|S. 4746": {
    "s": "119",
@@ -19119,6 +21985,88 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5007"
   },
+  "119|S. 5055": {
+   "s": "119",
+   "n": "S. 5055",
+   "c": "senate",
+   "t": "National Workforce Transition Fund Act of 2026",
+   "m": [
+    {
+     "i": "AI and Jobs",
+     "k": "ai_jobs_automation",
+     "l": "Would create a national fund to help workers through job changes caused by AI.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-07-21"
+   },
+   "sp": {
+    "s": [
+     "warner"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-21",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5055"
+  },
+  "119|S. 5075": {
+   "s": "119",
+   "n": "S. 5075",
+   "c": "senate",
+   "t": "Get Foreign Money Out of U.S. Elections Act",
+   "m": [
+    {
+     "i": "Foreign Election Interference",
+     "k": "foreign_election_interference",
+     "l": "Would extend the ban on foreign election spending to U.S. businesses with set levels of foreign ownership.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-07-22"
+   },
+   "sp": {
+    "s": [
+     "whitehouse"
+    ],
+    "c": [
+     "warren",
+     "blumenthal",
+     "sanders",
+     "gillibrand",
+     "welch",
+     "schiff",
+     "hickenlooper",
+     "andy_kim",
+     "slotkin",
+     "maggie_hassan",
+     "padilla",
+     "mark_kelly",
+     "reed",
+     "gallego"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-22",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5075"
+  },
   "119|S. 5097": {
    "s": "119",
    "n": "S. 5097",
@@ -19237,6 +22185,44 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5108"
   },
+  "119|S. 5256": {
+   "s": "119",
+   "n": "S. 5256",
+   "c": "senate",
+   "t": "Abuse of the Pardon Prevention Act of 2026",
+   "m": [
+    {
+     "i": "Presidential Pardon Power",
+     "k": "pardon_power",
+     "l": "Would require an Inspector General investigation of certain pardons.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-08-05"
+   },
+   "sp": {
+    "s": [
+     "cortez_masto"
+    ],
+    "c": [
+     "schiff",
+     "blumenthal",
+     "hirono"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-08-05",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5256"
+  },
   "119|S. 5403": {
    "s": "119",
    "n": "S. 5403",
@@ -19280,6 +22266,39 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5403"
+  },
+  "119|S. 5507": {
+   "s": "119",
+   "n": "S. 5507",
+   "c": "senate",
+   "t": "Saver's Match Enhancement Act of 2026",
+   "m": [
+    {
+     "i": "Retirement Savings",
+     "k": "retirement_savings",
+     "l": "Would raise the Saver’s Match rate from 50 to 100 percent and lift its income limit from $41,000 to $85,000.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-09-24"
+   },
+   "sp": {
+    "s": [
+     "wyden"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-24",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5507"
   },
   "119|S. 5539": {
    "s": "119",
@@ -19838,6 +22857,78 @@
     },
     "vr": true
    }
+  },
+  "119|S. 5664": {
+   "s": "119",
+   "n": "S. 5664",
+   "c": "senate",
+   "t": "FUTURE of Workers Act",
+   "m": [
+    {
+     "i": "AI and Jobs",
+     "k": "ai_jobs_automation",
+     "l": "Would set up federal job tracking, retraining and support for workers displaced by automation or AI.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-09-30"
+   },
+   "sp": {
+    "s": [
+     "schatz"
+    ],
+    "c": [
+     "booker"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-30",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5664"
+  },
+  "119|S. 5671": {
+   "s": "119",
+   "n": "S. 5671",
+   "c": "senate",
+   "t": "State Strategic Stockpile Act of 2026",
+   "m": [
+    {
+     "i": "Pandemic Preparedness",
+     "k": "pandemic_preparedness",
+     "l": "Would extend a pilot program that supports state medical stockpiles.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-09-30"
+   },
+   "sp": {
+    "s": [
+     "maggie_hassan"
+    ],
+    "c": [
+     "john_cornyn"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-30",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5671"
   },
   "119|S.Amdt. 8": {
    "s": "119",
@@ -46490,117 +49581,6 @@
     "a": "2025-01-03"
    }
   },
-  "119|H.R. 251": {
-   "s": "119",
-   "n": "H.R. 251",
-   "c": "house",
-   "t": "Legal Workforce Act",
-   "m": [
-    {
-     "i": "Farmers & Rural Communities",
-     "k": "rural_ag",
-     "l": "The bill establishes a phased-in participation deadline for different sizes and categories of employers, including agricultural employers."
-    },
-    {
-     "i": "Pro-Growth Deregulation",
-     "k": "econ_growth",
-     "l": "The bill increases civil penalties related to hiring individuals without work authorization."
-    },
-    {
-     "i": "Protect Social Security & Medicare",
-     "k": "social_security",
-     "l": "The Social Security Administration shall notify employees if their Social Security number has been used multiple times in an unusual manner."
-    },
-    {
-     "i": "Raise Wages & Protect Workers",
-     "k": "econ_workers"
-    },
-    {
-     "i": "Secure Border + Legal Pathways",
-     "k": "immig_balance"
-    },
-    {
-     "i": "Strong Border & Enforcement",
-     "k": "border_security"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-01-09"
-   },
-   "sp": {
-    "s": [
-     "ken_calvert"
-    ],
-    "c": [
-     "tom_mcclintock",
-     "ed_case",
-     "andy_biggs",
-     "ann_wagner",
-     "sheri_biggs",
-     "brandon_gill",
-     "chris_smith",
-     "boebert",
-     "mike_collins",
-     "lloyd_smucker",
-     "troy_nehls",
-     "russell_fry",
-     "chip_roy",
-     "warren_davidson",
-     "andy_barr",
-     "wesley_hunt",
-     "michael_cloud",
-     "rfine",
-     "tony_wied",
-     "donalds",
-     "josh_brecheen",
-     "scott_desjarlais",
-     "keith_self",
-     "mary_miller",
-     "brian_jack",
-     "w_steube",
-     "riley_moore",
-     "ben_cline",
-     "dale_strong",
-     "addison_mcdowell",
-     "matt_van_epps",
-     "andrew_ogles",
-     "jimmy_patronis",
-     "brian_babin",
-     "scott_perry",
-     "gus_bilirakis",
-     "julia_letlow",
-     "ralph_norman",
-     "barry_moore",
-     "troy_downing",
-     "michael_baumgartner",
-     "beth_van_duyne",
-     "rich_mccormick",
-     "joe_wilson",
-     "michael_rulli"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-01-09",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/251",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-01-09"
-   },
-   "crs": {
-    "b": "This bill directs the Department of Homeland Security (DHS) to create an electronic employment eligibility confirmation system modeled after and to replace the E-Verify system, which allows employers and recruiters to verify the immigration status of individuals. The bill also mandates the use of such a system, where currently only some employers, such as those with federal contracts, are required to use E-Verify.",
-    "x": "The bill specifies documents that can establish an individual's identity and employment authorization. During the period starting when a job offer is made until three business days after hiring, the individual must attest to his or her employment authorization, and the employer or recruiter must attest that it has examined the individual's required documents. Employers shall reverify certain types of employees who were not previously verified using E-Verify. The Social Security Administration shall notify employees if their Social Security number has been used multiple times in an unusual manner. DHS shall establish programs for blocking and suspending misused numbers. Employers that are required to use the verification system shall not be liable for any employment-related action based on a good-faith reliance on the system. The bill establishes a phased-in participation deadline for different sizes and categories of employers, including agricultural employers. The bill increases civil penalties related to hiring individuals without work authorization. It also preempts state laws relating to hiring and employment eligibility verification, but states may use their authority of business licensing to penalize employers for failing to comply with the bill's provisions.",
-    "d": "Introduced in House",
-    "a": "2025-01-09"
-   }
-  },
   "119|H.R. 267": {
    "s": "119",
    "n": "H.R. 267",
@@ -49710,112 +52690,6 @@
     "d": "2025-09-16"
    }
   },
-  "119|H.R. 5449": {
-   "s": "119",
-   "n": "H.R. 5449",
-   "c": "house",
-   "t": "Redistricting Reform Act of 2025",
-   "m": [
-    {
-     "i": "Expand Voting Access",
-     "k": "voting_access",
-     "l": "This bill sets forth requirements for congressional redistricting and generally prohibits mid-decade redistricting."
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-09-18"
-   },
-   "sp": {
-    "s": [
-     "zoe_lofgren"
-    ],
-    "c": [
-     "julia_brownley",
-     "john_larson",
-     "deborah_ross",
-     "marc_veasey",
-     "aguilar",
-     "nanette_barragan",
-     "wesley_bell",
-     "ami_bera",
-     "salud_carbajal",
-     "judy_chu",
-     "gilbert_cisneros",
-     "emanuel_cleaver",
-     "j_correa",
-     "jim_costa",
-     "mark_desaulnier",
-     "lloyd_doggett",
-     "laura_friedman",
-     "john_garamendi",
-     "robert_garcia",
-     "jimmy_gomez",
-     "josh_harder",
-     "jared_huffman",
-     "hank_johnson",
-     "sydney_kamlager_dove",
-     "khanna",
-     "mike_levin",
-     "sam_liccardo",
-     "ted_lieu",
-     "doris_matsui",
-     "dave_min",
-     "kevin_mullin",
-     "jimmy_panetta",
-     "nancy_pelosi",
-     "scott_peters",
-     "luz_rivas",
-     "raul_ruiz",
-     "linda_sanchez",
-     "brad_sherman",
-     "lateefah_simon",
-     "takano",
-     "mike_thompson",
-     "norma_torres",
-     "derek_tran",
-     "george_whitesides",
-     "maxine_waters",
-     "sara_jacobs",
-     "adam_gray",
-     "greg_landsman",
-     "juan_vargas",
-     "andre_carson",
-     "frank_mrvan",
-     "al_green",
-     "valerie_foushee",
-     "mike_quigley",
-     "bobby_scott",
-     "james_walkinshaw",
-     "nicole_nikki_budzinski",
-     "raskin",
-     "lois_frankel"
-    ]
-   },
-   "su": {
-    "c": 1
-   },
-   "h": [
-    {
-     "d": "2025-09-18",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5449",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-09-18"
-   },
-   "crs": {
-    "b": "This bill sets forth requirements for congressional redistricting and generally prohibits mid-decade redistricting. Specifically, the bill requires that congressional redistricting be conducted in accordance with a plan developed by (1) a state-established independent commission; or (2) if such a commission does not enact a plan, a three-judge panel from a U.S. District Court.",
-    "x": "This requirement does not apply to a state that has a plan developed and approved by an independent redistricting commission that complies with specified requirements. The bill outlines the criteria for a redistricting plan, including that congressional districts must be drawn to (1) ensure the practical ability of a protected group to participate in the political process, nominate candidates, and elect representatives of choice; and (2) represent communities of interest and neighborhoods. Additionally, the bill prohibits the use of a redistricting plan that was drawn with the intent (or has the effect of) materially favoring or disfavoring any political party. Further, the bill establishes the requirements for appointing members to a state-established independent redistricting commission, including diversity requirements. The Government Accountability Office must report on the extent to which these commissions meet the diversity requirements. The bill includes a provision to prevent states from redistricting more than once following an apportionment (i.e., mid-decade redistricting). The bill also directs the Election Assistance Commission to make payments to states to carry out congressional redistricting.",
-    "d": "Introduced in House",
-    "a": "2025-09-18"
-   }
-  },
   "119|H.R. 5582": {
    "s": "119",
    "n": "H.R. 5582",
@@ -50068,57 +52942,6 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2025-12-18"
-   }
-  },
-  "119|H.R. 7138": {
-   "s": "119",
-   "n": "H.R. 7138",
-   "c": "house",
-   "t": "Stop Wall Street Landlords Act of 2026",
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-01-16"
-   },
-   "sp": {
-    "s": [
-     "khanna"
-    ],
-    "c": [
-     "bonnie_watson_coleman",
-     "chris_deluzio",
-     "chuy_garcia",
-     "jonathan_jackson",
-     "lateefah_simon",
-     "takano",
-     "maxwell_frost",
-     "tlaib",
-     "jill_tokuda",
-     "summer_lee",
-     "robin_kelly",
-     "shri_thanedar",
-     "gabe_vasquez",
-     "adelita_grijalva",
-     "yassamin_ansari",
-     "casar",
-     "nikema_williams"
-    ]
-   },
-   "su": {
-    "c": 1
-   },
-   "h": [
-    {
-     "d": "2026-01-16",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7138",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2026-01-16"
    }
   },
   "119|H.R. 7221": {
@@ -51234,40 +54057,6 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2026-07-02"
-   }
-  },
-  "119|H.R. 9657": {
-   "s": "119",
-   "n": "H.R. 9657",
-   "c": "house",
-   "t": "Protecting American Homes from Hedge Funds Act",
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-07-13"
-   },
-   "sp": {
-    "s": [
-     "adam_smith"
-    ],
-    "c": [
-     "khanna",
-     "nikema_williams",
-     "linda_sanchez"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-07-13",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9657",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2026-07-13"
    }
   },
   "119|H.R. 10786": {
@@ -52463,46 +55252,6 @@
    "tx": {
     "v": "Introduced in Senate",
     "d": "2025-09-17"
-   }
-  },
-  "119|S. 2885": {
-   "s": "119",
-   "n": "S. 2885",
-   "c": "senate",
-   "t": "Redistricting Reform Act of 2025",
-   "m": [
-    {
-     "i": "Secure & Accessible Voting",
-     "k": "democracy_balance"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2025-09-18"
-   },
-   "sp": {
-    "s": [
-     "padilla"
-    ],
-    "c": [
-     "warnock",
-     "angus_king",
-     "schiff"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-09-18",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2885",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2025-09-18"
    }
   },
   "119|S. 3752": {
