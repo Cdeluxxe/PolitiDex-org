@@ -5644,23 +5644,6 @@
     {
       "measureType": "bill",
       "congress": 119,
-      "chamber": "house",
-      "number": "H.R. 251",
-      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/251",
-      "issues": [
-        {
-          "issueKey": "e_verify",
-          "weight": 100,
-          "isPrimary": true,
-          "supportMeaning": "yea_supports",
-          "rationale": "Official title as introduced: \"To amend the Immigration and Nationality Act to make mandatory and permanent requirements relating to use of an electronic employment eligibility verification system, and for other purposes.\" The introduced text in Sec. 2 rewrites section 274A(b) of the Immigration and Nationality Act, \"Employment Eligibility Verification Process,\" and is read with its official title, which says it makes the system mandatory and permanent. A yea makes E-Verify mandatory or wider.",
-          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr251ih/html/BILLS-119hr251ih.htm"
-        }
-      ]
-    },
-    {
-      "measureType": "bill",
-      "congress": 119,
       "chamber": "senate",
       "number": "S. 1151",
       "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1151",
@@ -6052,23 +6035,6 @@
     {
       "measureType": "bill",
       "congress": 119,
-      "chamber": "house",
-      "number": "H.R. 7138",
-      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7138",
-      "issues": [
-        {
-          "issueKey": "institutional_homebuyers",
-          "weight": 100,
-          "isPrimary": true,
-          "supportMeaning": "yea_supports",
-          "rationale": "Official title as introduced: \"To amend the Internal Revenue Code of 1986 to disallow the deduction of certain expenses relating to ownership of single-family homes by specified large investors, to impose an excise tax on the sale of such homes by such investors, and to prohibit Federal mortgage assistance relating to certain large investors.\" The introduced text in Sec. 2 adds tax code section 280I: for a specified large investor, \"no deduction shall be allowed\" for mortgage interest or depreciation on a single-family home. A yea limits large investors from buying homes.",
-          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7138ih/html/BILLS-119hr7138ih.htm"
-        }
-      ]
-    },
-    {
-      "measureType": "bill",
-      "congress": 119,
       "chamber": "senate",
       "number": "S. 788",
       "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/788",
@@ -6080,23 +6046,6 @@
           "supportMeaning": "yea_supports",
           "rationale": "Official title as introduced: \"A bill to amend the Internal Revenue Code of 1986 to impose an excise tax on the failure of certain hedge funds owning excess single-family residences to dispose of such residences, and for other purposes.\" The introduced text in Sec. 2 imposes on a \"hedge fund taxpayer\" a tax on each newly acquired single-family residence of \"the greater of\" \"15 percent of the purchase price\" or \"$10,000\". A yea limits large investors from buying homes.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s788is/html/BILLS-119s788is.htm"
-        }
-      ]
-    },
-    {
-      "measureType": "bill",
-      "congress": 119,
-      "chamber": "house",
-      "number": "H.R. 9657",
-      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9657",
-      "issues": [
-        {
-          "issueKey": "institutional_homebuyers",
-          "weight": 100,
-          "isPrimary": true,
-          "supportMeaning": "yea_supports",
-          "rationale": "Official title as introduced: \"To impose an excise tax on the failure of certain hedge funds owning excess single-family residences to dispose of such residences, and for other purposes.\" The introduced text in Sec. 2 imposes on an \"applicable taxpayer\" a tax on each newly acquired single-family residence equal to \"50 percent of the fair market value\". A yea limits large investors from buying homes.",
-          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9657ih/html/BILLS-119hr9657ih.htm"
         }
       ]
     },
@@ -6437,40 +6386,6 @@
           "supportMeaning": "yea_supports",
           "rationale": "Official title as introduced: \"To amend the Federal Election Campaign Act of 1971 to prevent foreign interference in United States elections, and for other purposes.\" The introduced text in Sec. 2, \"Modifications to foreign money ban,\" adds a ban on a foreign national’s \"donation for the purpose of\" voter registration activity, ballot collection, voter identification and get-out-the-vote activity. A yea adds protections against foreign money and interference in U.S. elections.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8721ih/html/BILLS-119hr8721ih.htm"
-        }
-      ]
-    },
-    {
-      "measureType": "bill",
-      "congress": 119,
-      "chamber": "house",
-      "number": "H.R. 5449",
-      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5449",
-      "issues": [
-        {
-          "issueKey": "redistricting_gerrymandering",
-          "weight": 100,
-          "isPrimary": true,
-          "supportMeaning": "yea_supports",
-          "rationale": "Official title as introduced: \"To require congressional redistricting conducted by a State to be conducted in accordance with a redistricting plan developed and enacted into law by an independent redistricting commission established by the State, and for other purposes.\" The introduced text is read with its official title, which says it requires congressional redistricting by a State to follow a plan developed by an independent redistricting commission established by the State. A yea takes map drawing away from partisan control.",
-          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5449ih/html/BILLS-119hr5449ih.htm"
-        }
-      ]
-    },
-    {
-      "measureType": "bill",
-      "congress": 119,
-      "chamber": "senate",
-      "number": "S. 2885",
-      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2885",
-      "issues": [
-        {
-          "issueKey": "redistricting_gerrymandering",
-          "weight": 100,
-          "isPrimary": true,
-          "supportMeaning": "yea_supports",
-          "rationale": "Official title as introduced: \"A bill to require congressional redistricting conducted by a State to be conducted in accordance with a redistricting plan developed and enacted into law by an independent redistricting commission established by the State, and for other purposes.\" The introduced text is read with its official title, which says it requires congressional redistricting by a State to follow a plan developed by an independent redistricting commission established by the State. A yea takes map drawing away from partisan control.",
-          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2885is/html/BILLS-119s2885is.htm"
         }
       ]
     },

@@ -19219,8 +19219,6 @@
       'Would create the American Worker Retirement Plan with a government match tax credit to help workers save.',
     'S. 5507|119|retirement_savings':
       'Would raise the Saver’s Match rate from 50 to 100 percent and lift its income limit from $41,000 to $85,000.',
-    'H.R. 251|119|e_verify':
-      'Would make E-Verify mandatory and permanent for employers.',
     'S. 1151|119|e_verify':
       'Would make E-Verify permanent and required for employers.',
     'S. 4620|119|e_verify':
@@ -19267,12 +19265,8 @@
       'Would make four 2025 executive orders on nuclear energy into law.',
     'S. 3814|119|nuclear_power':
       'Would set up a program that adds cost certainty to federal loan guarantees for advanced nuclear projects.',
-    'H.R. 7138|119|institutional_homebuyers':
-      'Would deny mortgage interest and depreciation deductions to large investors on single-family homes.',
     'S. 788|119|institutional_homebuyers':
       'Would tax hedge fund purchases of single-family homes.',
-    'H.R. 9657|119|institutional_homebuyers':
-      'Would tax certain taxpayers’ purchases of single-family homes at half the home’s value.',
     'H.R. 3745|119|institutional_homebuyers':
       'Would tax covered owners $10,000 for each single-family home held above 75.',
     'H.R. 3612|119|private_prisons':
@@ -19313,10 +19307,6 @@
       'Would bar foreign donations used for voter registration, ballot collection and get-out-the-vote work.',
     'H.R. 8721|119|foreign_election_interference':
       'Would bar foreign donations used for voter registration, ballot collection and get-out-the-vote work.',
-    'H.R. 5449|119|redistricting_gerrymandering':
-      'Would require states to draw congressional maps through independent commissions.',
-    'S. 2885|119|redistricting_gerrymandering':
-      'Would require states to draw congressional maps through independent commissions.',
     'H.R. 10380|119|redistricting_gerrymandering':
       'Would require states to draw congressional maps through independent commissions or, if needed, the top state court.',
     'H.R. 9860|119|pardon_power':

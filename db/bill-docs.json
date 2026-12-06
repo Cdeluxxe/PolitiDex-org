@@ -8426,92 +8426,6 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/139"
   },
-  "119|H.R. 251": {
-   "s": "119",
-   "n": "H.R. 251",
-   "c": "house",
-   "t": "Legal Workforce Act",
-   "m": [
-    {
-     "i": "E-Verify",
-     "k": "e_verify",
-     "l": "Would make E-Verify mandatory and permanent for employers.",
-     "d": "s"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-01-09"
-   },
-   "sp": {
-    "s": [
-     "ken_calvert"
-    ],
-    "c": [
-     "tom_mcclintock",
-     "ed_case",
-     "andy_biggs",
-     "ann_wagner",
-     "sheri_biggs",
-     "brandon_gill",
-     "chris_smith",
-     "boebert",
-     "mike_collins",
-     "lloyd_smucker",
-     "troy_nehls",
-     "russell_fry",
-     "chip_roy",
-     "warren_davidson",
-     "andy_barr",
-     "wesley_hunt",
-     "michael_cloud",
-     "rfine",
-     "tony_wied",
-     "donalds",
-     "josh_brecheen",
-     "scott_desjarlais",
-     "keith_self",
-     "mary_miller",
-     "brian_jack",
-     "w_steube",
-     "riley_moore",
-     "ben_cline",
-     "dale_strong",
-     "addison_mcdowell",
-     "matt_van_epps",
-     "andrew_ogles",
-     "jimmy_patronis",
-     "brian_babin",
-     "scott_perry",
-     "gus_bilirakis",
-     "julia_letlow",
-     "ralph_norman",
-     "barry_moore",
-     "troy_downing",
-     "michael_baumgartner",
-     "beth_van_duyne",
-     "rich_mccormick",
-     "joe_wilson",
-     "michael_rulli"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-01-09",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/251",
-   "crs": {
-    "b": "This bill directs the Department of Homeland Security (DHS) to create an electronic employment eligibility confirmation system modeled after and to replace the E-Verify system, which allows employers and recruiters to verify the immigration status of individuals. The bill also mandates the use of such a system, where currently only some employers, such as those with federal contracts, are required to use E-Verify.",
-    "x": "The bill specifies documents that can establish an individual's identity and employment authorization. During the period starting when a job offer is made until three business days after hiring, the individual must attest to his or her employment authorization, and the employer or recruiter must attest that it has examined the individual's required documents. Employers shall reverify certain types of employees who were not previously verified using E-Verify. The Social Security Administration shall notify employees if their Social Security number has been used multiple times in an unusual manner. DHS shall establish programs for blocking and suspending misused numbers. Employers that are required to use the verification system shall not be liable for any employment-related action based on a good-faith reliance on the system. The bill establishes a phased-in participation deadline for different sizes and categories of employers, including agricultural employers. The bill increases civil penalties related to hiring individuals without work authorization. It also preempts state laws relating to hiring and employment eligibility verification, but states may use their authority of business licensing to penalize employers for failing to comply with the bill's provisions.",
-    "d": "Introduced in House",
-    "a": "2025-01-09"
-   }
-  },
   "119|H.R. 276": {
    "s": "119",
    "n": "H.R. 276",
@@ -14509,109 +14423,6 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5427"
   },
-  "119|H.R. 5449": {
-   "s": "119",
-   "n": "H.R. 5449",
-   "c": "house",
-   "t": "Redistricting Reform Act of 2025",
-   "m": [
-    {
-     "i": "Redistricting & Gerrymandering",
-     "k": "redistricting_gerrymandering",
-     "l": "Would require states to draw congressional maps through independent commissions.",
-     "d": "s"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-09-18"
-   },
-   "sp": {
-    "s": [
-     "zoe_lofgren"
-    ],
-    "c": [
-     "julia_brownley",
-     "john_larson",
-     "deborah_ross",
-     "marc_veasey",
-     "aguilar",
-     "nanette_barragan",
-     "wesley_bell",
-     "ami_bera",
-     "salud_carbajal",
-     "judy_chu",
-     "gilbert_cisneros",
-     "emanuel_cleaver",
-     "j_correa",
-     "jim_costa",
-     "mark_desaulnier",
-     "lloyd_doggett",
-     "laura_friedman",
-     "john_garamendi",
-     "robert_garcia",
-     "jimmy_gomez",
-     "josh_harder",
-     "jared_huffman",
-     "hank_johnson",
-     "sydney_kamlager_dove",
-     "khanna",
-     "mike_levin",
-     "sam_liccardo",
-     "ted_lieu",
-     "doris_matsui",
-     "dave_min",
-     "kevin_mullin",
-     "jimmy_panetta",
-     "nancy_pelosi",
-     "scott_peters",
-     "luz_rivas",
-     "raul_ruiz",
-     "linda_sanchez",
-     "brad_sherman",
-     "lateefah_simon",
-     "takano",
-     "mike_thompson",
-     "norma_torres",
-     "derek_tran",
-     "george_whitesides",
-     "maxine_waters",
-     "sara_jacobs",
-     "adam_gray",
-     "greg_landsman",
-     "juan_vargas",
-     "andre_carson",
-     "frank_mrvan",
-     "al_green",
-     "valerie_foushee",
-     "mike_quigley",
-     "bobby_scott",
-     "james_walkinshaw",
-     "nicole_nikki_budzinski",
-     "raskin",
-     "lois_frankel"
-    ]
-   },
-   "su": {
-    "c": 1
-   },
-   "h": [
-    {
-     "d": "2025-09-18",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5449",
-   "crs": {
-    "b": "This bill sets forth requirements for congressional redistricting and generally prohibits mid-decade redistricting. Specifically, the bill requires that congressional redistricting be conducted in accordance with a plan developed by (1) a state-established independent commission; or (2) if such a commission does not enact a plan, a three-judge panel from a U.S. District Court.",
-    "x": "This requirement does not apply to a state that has a plan developed and approved by an independent redistricting commission that complies with specified requirements. The bill outlines the criteria for a redistricting plan, including that congressional districts must be drawn to (1) ensure the practical ability of a protected group to participate in the political process, nominate candidates, and elect representatives of choice; and (2) represent communities of interest and neighborhoods. Additionally, the bill prohibits the use of a redistricting plan that was drawn with the intent (or has the effect of) materially favoring or disfavoring any political party. Further, the bill establishes the requirements for appointing members to a state-established independent redistricting commission, including diversity requirements. The Government Accountability Office must report on the extent to which these commissions meet the diversity requirements. The bill includes a provision to prevent states from redistricting more than once following an apportionment (i.e., mid-decade redistricting). The bill also directs the Election Assistance Commission to make payments to states to carry out congressional redistricting.",
-    "d": "Introduced in House",
-    "a": "2025-09-18"
-   }
-  },
   "119|H.R. 5552": {
    "s": "119",
    "n": "H.R. 5552",
@@ -15518,61 +15329,6 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7128"
-  },
-  "119|H.R. 7138": {
-   "s": "119",
-   "n": "H.R. 7138",
-   "c": "house",
-   "t": "Stop Wall Street Landlords Act of 2026",
-   "m": [
-    {
-     "i": "Big Investors Buying Homes",
-     "k": "institutional_homebuyers",
-     "l": "Would deny mortgage interest and depreciation deductions to large investors on single-family homes.",
-     "d": "s"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-01-16"
-   },
-   "sp": {
-    "s": [
-     "khanna"
-    ],
-    "c": [
-     "bonnie_watson_coleman",
-     "chris_deluzio",
-     "chuy_garcia",
-     "jonathan_jackson",
-     "lateefah_simon",
-     "takano",
-     "maxwell_frost",
-     "tlaib",
-     "jill_tokuda",
-     "summer_lee",
-     "robin_kelly",
-     "shri_thanedar",
-     "gabe_vasquez",
-     "adelita_grijalva",
-     "yassamin_ansari",
-     "casar",
-     "nikema_williams"
-    ]
-   },
-   "su": {
-    "c": 1
-   },
-   "h": [
-    {
-     "d": "2026-01-16",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7138"
   },
   "119|H.R. 7148": {
    "s": "119",
@@ -17178,44 +16934,6 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9634"
-  },
-  "119|H.R. 9657": {
-   "s": "119",
-   "n": "H.R. 9657",
-   "c": "house",
-   "t": "Protecting American Homes from Hedge Funds Act",
-   "m": [
-    {
-     "i": "Big Investors Buying Homes",
-     "k": "institutional_homebuyers",
-     "l": "Would tax certain taxpayers’ purchases of single-family homes at half the home’s value.",
-     "d": "s"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-07-13"
-   },
-   "sp": {
-    "s": [
-     "adam_smith"
-    ],
-    "c": [
-     "khanna",
-     "nikema_williams",
-     "linda_sanchez"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-07-13",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9657"
   },
   "119|H.R. 9694": {
    "s": "119",
@@ -21111,44 +20829,6 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2845"
-  },
-  "119|S. 2885": {
-   "s": "119",
-   "n": "S. 2885",
-   "c": "senate",
-   "t": "Redistricting Reform Act of 2025",
-   "m": [
-    {
-     "i": "Redistricting & Gerrymandering",
-     "k": "redistricting_gerrymandering",
-     "l": "Would require states to draw congressional maps through independent commissions.",
-     "d": "s"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2025-09-18"
-   },
-   "sp": {
-    "s": [
-     "padilla"
-    ],
-    "c": [
-     "warnock",
-     "angus_king",
-     "schiff"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-09-18",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2885"
   },
   "119|S. 2960": {
    "s": "119",
@@ -49581,6 +49261,117 @@
     "a": "2025-01-03"
    }
   },
+  "119|H.R. 251": {
+   "s": "119",
+   "n": "H.R. 251",
+   "c": "house",
+   "t": "Legal Workforce Act",
+   "m": [
+    {
+     "i": "Farmers & Rural Communities",
+     "k": "rural_ag",
+     "l": "The bill establishes a phased-in participation deadline for different sizes and categories of employers, including agricultural employers."
+    },
+    {
+     "i": "Pro-Growth Deregulation",
+     "k": "econ_growth",
+     "l": "The bill increases civil penalties related to hiring individuals without work authorization."
+    },
+    {
+     "i": "Protect Social Security & Medicare",
+     "k": "social_security",
+     "l": "The Social Security Administration shall notify employees if their Social Security number has been used multiple times in an unusual manner."
+    },
+    {
+     "i": "Raise Wages & Protect Workers",
+     "k": "econ_workers"
+    },
+    {
+     "i": "Secure Border + Legal Pathways",
+     "k": "immig_balance"
+    },
+    {
+     "i": "Strong Border & Enforcement",
+     "k": "border_security"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-09"
+   },
+   "sp": {
+    "s": [
+     "ken_calvert"
+    ],
+    "c": [
+     "tom_mcclintock",
+     "ed_case",
+     "andy_biggs",
+     "ann_wagner",
+     "sheri_biggs",
+     "brandon_gill",
+     "chris_smith",
+     "boebert",
+     "mike_collins",
+     "lloyd_smucker",
+     "troy_nehls",
+     "russell_fry",
+     "chip_roy",
+     "warren_davidson",
+     "andy_barr",
+     "wesley_hunt",
+     "michael_cloud",
+     "rfine",
+     "tony_wied",
+     "donalds",
+     "josh_brecheen",
+     "scott_desjarlais",
+     "keith_self",
+     "mary_miller",
+     "brian_jack",
+     "w_steube",
+     "riley_moore",
+     "ben_cline",
+     "dale_strong",
+     "addison_mcdowell",
+     "matt_van_epps",
+     "andrew_ogles",
+     "jimmy_patronis",
+     "brian_babin",
+     "scott_perry",
+     "gus_bilirakis",
+     "julia_letlow",
+     "ralph_norman",
+     "barry_moore",
+     "troy_downing",
+     "michael_baumgartner",
+     "beth_van_duyne",
+     "rich_mccormick",
+     "joe_wilson",
+     "michael_rulli"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/251",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2025-01-09"
+   },
+   "crs": {
+    "b": "This bill directs the Department of Homeland Security (DHS) to create an electronic employment eligibility confirmation system modeled after and to replace the E-Verify system, which allows employers and recruiters to verify the immigration status of individuals. The bill also mandates the use of such a system, where currently only some employers, such as those with federal contracts, are required to use E-Verify.",
+    "x": "The bill specifies documents that can establish an individual's identity and employment authorization. During the period starting when a job offer is made until three business days after hiring, the individual must attest to his or her employment authorization, and the employer or recruiter must attest that it has examined the individual's required documents. Employers shall reverify certain types of employees who were not previously verified using E-Verify. The Social Security Administration shall notify employees if their Social Security number has been used multiple times in an unusual manner. DHS shall establish programs for blocking and suspending misused numbers. Employers that are required to use the verification system shall not be liable for any employment-related action based on a good-faith reliance on the system. The bill establishes a phased-in participation deadline for different sizes and categories of employers, including agricultural employers. The bill increases civil penalties related to hiring individuals without work authorization. It also preempts state laws relating to hiring and employment eligibility verification, but states may use their authority of business licensing to penalize employers for failing to comply with the bill's provisions.",
+    "d": "Introduced in House",
+    "a": "2025-01-09"
+   }
+  },
   "119|H.R. 267": {
    "s": "119",
    "n": "H.R. 267",
@@ -52690,6 +52481,112 @@
     "d": "2025-09-16"
    }
   },
+  "119|H.R. 5449": {
+   "s": "119",
+   "n": "H.R. 5449",
+   "c": "house",
+   "t": "Redistricting Reform Act of 2025",
+   "m": [
+    {
+     "i": "Expand Voting Access",
+     "k": "voting_access",
+     "l": "This bill sets forth requirements for congressional redistricting and generally prohibits mid-decade redistricting."
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-18"
+   },
+   "sp": {
+    "s": [
+     "zoe_lofgren"
+    ],
+    "c": [
+     "julia_brownley",
+     "john_larson",
+     "deborah_ross",
+     "marc_veasey",
+     "aguilar",
+     "nanette_barragan",
+     "wesley_bell",
+     "ami_bera",
+     "salud_carbajal",
+     "judy_chu",
+     "gilbert_cisneros",
+     "emanuel_cleaver",
+     "j_correa",
+     "jim_costa",
+     "mark_desaulnier",
+     "lloyd_doggett",
+     "laura_friedman",
+     "john_garamendi",
+     "robert_garcia",
+     "jimmy_gomez",
+     "josh_harder",
+     "jared_huffman",
+     "hank_johnson",
+     "sydney_kamlager_dove",
+     "khanna",
+     "mike_levin",
+     "sam_liccardo",
+     "ted_lieu",
+     "doris_matsui",
+     "dave_min",
+     "kevin_mullin",
+     "jimmy_panetta",
+     "nancy_pelosi",
+     "scott_peters",
+     "luz_rivas",
+     "raul_ruiz",
+     "linda_sanchez",
+     "brad_sherman",
+     "lateefah_simon",
+     "takano",
+     "mike_thompson",
+     "norma_torres",
+     "derek_tran",
+     "george_whitesides",
+     "maxine_waters",
+     "sara_jacobs",
+     "adam_gray",
+     "greg_landsman",
+     "juan_vargas",
+     "andre_carson",
+     "frank_mrvan",
+     "al_green",
+     "valerie_foushee",
+     "mike_quigley",
+     "bobby_scott",
+     "james_walkinshaw",
+     "nicole_nikki_budzinski",
+     "raskin",
+     "lois_frankel"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-09-18",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5449",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2025-09-18"
+   },
+   "crs": {
+    "b": "This bill sets forth requirements for congressional redistricting and generally prohibits mid-decade redistricting. Specifically, the bill requires that congressional redistricting be conducted in accordance with a plan developed by (1) a state-established independent commission; or (2) if such a commission does not enact a plan, a three-judge panel from a U.S. District Court.",
+    "x": "This requirement does not apply to a state that has a plan developed and approved by an independent redistricting commission that complies with specified requirements. The bill outlines the criteria for a redistricting plan, including that congressional districts must be drawn to (1) ensure the practical ability of a protected group to participate in the political process, nominate candidates, and elect representatives of choice; and (2) represent communities of interest and neighborhoods. Additionally, the bill prohibits the use of a redistricting plan that was drawn with the intent (or has the effect of) materially favoring or disfavoring any political party. Further, the bill establishes the requirements for appointing members to a state-established independent redistricting commission, including diversity requirements. The Government Accountability Office must report on the extent to which these commissions meet the diversity requirements. The bill includes a provision to prevent states from redistricting more than once following an apportionment (i.e., mid-decade redistricting). The bill also directs the Election Assistance Commission to make payments to states to carry out congressional redistricting.",
+    "d": "Introduced in House",
+    "a": "2025-09-18"
+   }
+  },
   "119|H.R. 5582": {
    "s": "119",
    "n": "H.R. 5582",
@@ -52942,6 +52839,57 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2025-12-18"
+   }
+  },
+  "119|H.R. 7138": {
+   "s": "119",
+   "n": "H.R. 7138",
+   "c": "house",
+   "t": "Stop Wall Street Landlords Act of 2026",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-01-16"
+   },
+   "sp": {
+    "s": [
+     "khanna"
+    ],
+    "c": [
+     "bonnie_watson_coleman",
+     "chris_deluzio",
+     "chuy_garcia",
+     "jonathan_jackson",
+     "lateefah_simon",
+     "takano",
+     "maxwell_frost",
+     "tlaib",
+     "jill_tokuda",
+     "summer_lee",
+     "robin_kelly",
+     "shri_thanedar",
+     "gabe_vasquez",
+     "adelita_grijalva",
+     "yassamin_ansari",
+     "casar",
+     "nikema_williams"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-01-16",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7138",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2026-01-16"
    }
   },
   "119|H.R. 7221": {
@@ -54057,6 +54005,40 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2026-07-02"
+   }
+  },
+  "119|H.R. 9657": {
+   "s": "119",
+   "n": "H.R. 9657",
+   "c": "house",
+   "t": "Protecting American Homes from Hedge Funds Act",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-13"
+   },
+   "sp": {
+    "s": [
+     "adam_smith"
+    ],
+    "c": [
+     "khanna",
+     "nikema_williams",
+     "linda_sanchez"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-13",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9657",
+   "tx": {
+    "v": "Introduced in House",
+    "d": "2026-07-13"
    }
   },
   "119|H.R. 10786": {
@@ -55252,6 +55234,46 @@
    "tx": {
     "v": "Introduced in Senate",
     "d": "2025-09-17"
+   }
+  },
+  "119|S. 2885": {
+   "s": "119",
+   "n": "S. 2885",
+   "c": "senate",
+   "t": "Redistricting Reform Act of 2025",
+   "m": [
+    {
+     "i": "Secure & Accessible Voting",
+     "k": "democracy_balance"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-09-18"
+   },
+   "sp": {
+    "s": [
+     "padilla"
+    ],
+    "c": [
+     "warnock",
+     "angus_king",
+     "schiff"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-18",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2885",
+   "tx": {
+    "v": "Introduced in Senate",
+    "d": "2025-09-18"
    }
   },
   "119|S. 3752": {

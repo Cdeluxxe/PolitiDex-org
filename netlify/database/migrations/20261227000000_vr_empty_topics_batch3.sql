@@ -2,13 +2,13 @@
 -- Empty topic pages, batch 3 — curated bill directions for 22 topic keys
 -- that had no bills (DATA MIGRATION: rows only, no schema change)
 -- ────────────────────────────────────────────────────────────────────────────
--- WHAT IT ADDS. 65 new vr_measures rows (119th-Congress bills) and 65
+-- WHAT IT ADDS. 60 new vr_measures rows (119th-Congress bills) and 60
 -- vr_measure_issues rows, one per bill. No vr_positions, no roll call, no
 -- member vote, and no score input. Each topic page (/i/<key>) lists bills from
 -- these curated rows only, so until now these keys showed no bills:
 --
 --   retirement_savings             H.R. 2696, S. 1526, S. 5507
---   e_verify                       H.R. 251, S. 1151, S. 4620
+--   e_verify                       S. 1151, S. 4620
 --   immig_legal                    H.R. 5283, S. 2759
 --   asylum_rules                   H.R. 1312, H.R. 871, S. 200
 --   school_library_books           H.R. 7691
@@ -16,7 +16,7 @@
 --   pandemic_preparedness          H.R. 1108, H.R. 8447, S. 5671
 --   safety_net_work_requirements   H.R. 1528, H.R. 1059, S. 447, H.R. 1279, H.R. 7522, H.R. 11194
 --   nuclear_power                  S. 4267, H.R. 3667, S. 3814
---   institutional_homebuyers       H.R. 7138, S. 788, H.R. 9657, H.R. 3745
+--   institutional_homebuyers       S. 788, H.R. 3745
 --   private_prisons                H.R. 3612
 --   english_official_language      H.R. 1772, H.R. 1862, S. 542
 --   military_draft                 S. 4537
@@ -24,7 +24,7 @@
 --   china_policy                   H.R. 1575, H.R. 809, S. 2960
 --   ai_jobs_automation             S. 5664, S. 5055, H.R. 10044
 --   foreign_election_interference  H.R. 9874, S. 5075, H.R. 6738, H.R. 3535, S. 3129, H.R. 8721
---   redistricting_gerrymandering   H.R. 5449, S. 2885, H.R. 10380
+--   redistricting_gerrymandering   H.R. 10380
 --   pardon_power                   H.R. 9860, H.R. 11003, S. 5256, H.R. 10032
 --   fed_independence               H.R. 4975
 --   end_fed                        H.R. 1846, S. 869
@@ -46,6 +46,8 @@
 -- property_tax, flag_burning, cartel_strikes, yemen_policy, no_new_wars,
 -- electoral_college, puerto_rico_status, net_neutrality, great_salt_lake, and
 -- gun_balance (a *_balance key never reads a side, so a row would show Neutral).
+-- Also left out because they already have mandate bill pages: H.R. 251, H.R. 5449,
+-- H.R. 7138, H.R. 9657 and S. 2885.
 --
 -- WHAT IT DOES NOT DO. No sponsorship or cosponsorship rows, so member scores
 -- do not move. No roll call is written. No scoring rule, ground truth,
@@ -57,7 +59,7 @@
 -- Idempotent: each block selects its measure first and creates it only when
 -- missing; every mapping is guarded by NOT EXISTS.
 --
--- pack-generation: derived — 65 vr_measure_issues rows below, each
+-- pack-generation: derived — 60 vr_measure_issues rows below, each
 --   guarded by NOT EXISTS so a re-run is a no-op. Every row that lands moves
 --   mappingVersion() in netlify/lib/vr-pack.ts, so every member pack built on
 --   the old mapping is retired by its key.
@@ -134,31 +136,6 @@ BEGIN
       support_meaning, rationale, source_url)
     VALUES (m_id, 'retirement_savings', 100, true,
       'yea_supports', 'Official title as introduced: "A bill to amend the Internal Revenue Code of 1986 to expand retirement savings opportunities for more American families." The introduced text in Sec. 2 changes the Saver’s Match rate in section 6433(b)(1) of the tax code from "50 percent" to "100 percent" and raises the income limit from "$41,000" to "$85,000". A yea backs helping workers save for retirement.', 'https://www.govinfo.gov/content/pkg/BILLS-119s5507is/html/BILLS-119s5507is.htm');
-  END IF;
-END $$;
-
--- H.R. 251 · 119th · Legal Workforce Act — e_verify
-DO $$
-DECLARE m_id integer;
-BEGIN
-  SELECT id INTO m_id FROM vr_measures
-   WHERE measure_type = 'bill' AND chamber = 'house' AND congress = 119 AND number = 'H.R. 251'
-   LIMIT 1;
-  IF m_id IS NULL THEN
-    INSERT INTO vr_measures (measure_type, congress, chamber, number, title,
-      short_title, summary, status, source_url, source_label, external_ids)
-    VALUES ('bill', 119, 'house', 'H.R. 251', 'Legal Workforce Act',
-      'Legal Workforce Act', 'Makes the electronic employment eligibility verification system mandatory and permanent. Introduced 2025-01-09. Latest action (2025-01-09): Referred to the Committee on the Judiciary.', 'introduced',
-      'https://www.congress.gov/bill/119th-congress/house-bill/251', 'Congress.gov',
-      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/house-bill/251', 'billStatusUrl', 'https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr251.xml', 'mappingReadFrom', 'introduced', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119hr251ih/html/BILLS-119hr251ih.htm'))
-    RETURNING id INTO m_id;
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues
-                  WHERE measure_id = m_id AND issue_key = 'e_verify') THEN
-    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary,
-      support_meaning, rationale, source_url)
-    VALUES (m_id, 'e_verify', 100, true,
-      'yea_supports', 'Official title as introduced: "To amend the Immigration and Nationality Act to make mandatory and permanent requirements relating to use of an electronic employment eligibility verification system, and for other purposes." The introduced text in Sec. 2 rewrites section 274A(b) of the Immigration and Nationality Act, "Employment Eligibility Verification Process," and is read with its official title, which says it makes the system mandatory and permanent. A yea makes E-Verify mandatory or wider.', 'https://www.govinfo.gov/content/pkg/BILLS-119hr251ih/html/BILLS-119hr251ih.htm');
   END IF;
 END $$;
 
@@ -737,31 +714,6 @@ BEGIN
   END IF;
 END $$;
 
--- H.R. 7138 · 119th · Stop Wall Street Landlords Act of 2026 — institutional_homebuyers
-DO $$
-DECLARE m_id integer;
-BEGIN
-  SELECT id INTO m_id FROM vr_measures
-   WHERE measure_type = 'bill' AND chamber = 'house' AND congress = 119 AND number = 'H.R. 7138'
-   LIMIT 1;
-  IF m_id IS NULL THEN
-    INSERT INTO vr_measures (measure_type, congress, chamber, number, title,
-      short_title, summary, status, source_url, source_label, external_ids)
-    VALUES ('bill', 119, 'house', 'H.R. 7138', 'Stop Wall Street Landlords Act of 2026',
-      'Stop Wall Street Landlords Act of 2026', 'Denies certain tax deductions to large investors for single-family homes. Introduced 2026-01-16. Latest action (2026-01-16): Referred to the Committee on Ways and Means.', 'introduced',
-      'https://www.congress.gov/bill/119th-congress/house-bill/7138', 'Congress.gov',
-      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/house-bill/7138', 'billStatusUrl', 'https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr7138.xml', 'mappingReadFrom', 'introduced', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119hr7138ih/html/BILLS-119hr7138ih.htm'))
-    RETURNING id INTO m_id;
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues
-                  WHERE measure_id = m_id AND issue_key = 'institutional_homebuyers') THEN
-    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary,
-      support_meaning, rationale, source_url)
-    VALUES (m_id, 'institutional_homebuyers', 100, true,
-      'yea_supports', 'Official title as introduced: "To amend the Internal Revenue Code of 1986 to disallow the deduction of certain expenses relating to ownership of single-family homes by specified large investors, to impose an excise tax on the sale of such homes by such investors, and to prohibit Federal mortgage assistance relating to certain large investors." The introduced text in Sec. 2 adds tax code section 280I: for a specified large investor, "no deduction shall be allowed" for mortgage interest or depreciation on a single-family home. A yea limits large investors from buying homes.', 'https://www.govinfo.gov/content/pkg/BILLS-119hr7138ih/html/BILLS-119hr7138ih.htm');
-  END IF;
-END $$;
-
 -- S. 788 · 119th · HOPE (Humans over Private Equity) for Homeownership Act — institutional_homebuyers
 DO $$
 DECLARE m_id integer;
@@ -784,31 +736,6 @@ BEGIN
       support_meaning, rationale, source_url)
     VALUES (m_id, 'institutional_homebuyers', 100, true,
       'yea_supports', 'Official title as introduced: "A bill to amend the Internal Revenue Code of 1986 to impose an excise tax on the failure of certain hedge funds owning excess single-family residences to dispose of such residences, and for other purposes." The introduced text in Sec. 2 imposes on a "hedge fund taxpayer" a tax on each newly acquired single-family residence of "the greater of" "15 percent of the purchase price" or "$10,000". A yea limits large investors from buying homes.', 'https://www.govinfo.gov/content/pkg/BILLS-119s788is/html/BILLS-119s788is.htm');
-  END IF;
-END $$;
-
--- H.R. 9657 · 119th · Protecting American Homes from Hedge Funds Act — institutional_homebuyers
-DO $$
-DECLARE m_id integer;
-BEGIN
-  SELECT id INTO m_id FROM vr_measures
-   WHERE measure_type = 'bill' AND chamber = 'house' AND congress = 119 AND number = 'H.R. 9657'
-   LIMIT 1;
-  IF m_id IS NULL THEN
-    INSERT INTO vr_measures (measure_type, congress, chamber, number, title,
-      short_title, summary, status, source_url, source_label, external_ids)
-    VALUES ('bill', 119, 'house', 'H.R. 9657', 'Protecting American Homes from Hedge Funds Act',
-      'Protecting American Homes from Hedge Funds Act', 'Taxes certain purchases of single-family homes and homes held beyond a limit. Introduced 2026-07-13. Latest action (2026-07-13): Referred to the Committee on Ways and Means.', 'introduced',
-      'https://www.congress.gov/bill/119th-congress/house-bill/9657', 'Congress.gov',
-      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/house-bill/9657', 'billStatusUrl', 'https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9657.xml', 'mappingReadFrom', 'introduced', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119hr9657ih/html/BILLS-119hr9657ih.htm'))
-    RETURNING id INTO m_id;
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues
-                  WHERE measure_id = m_id AND issue_key = 'institutional_homebuyers') THEN
-    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary,
-      support_meaning, rationale, source_url)
-    VALUES (m_id, 'institutional_homebuyers', 100, true,
-      'yea_supports', 'Official title as introduced: "To impose an excise tax on the failure of certain hedge funds owning excess single-family residences to dispose of such residences, and for other purposes." The introduced text in Sec. 2 imposes on an "applicable taxpayer" a tax on each newly acquired single-family residence equal to "50 percent of the fair market value". A yea limits large investors from buying homes.', 'https://www.govinfo.gov/content/pkg/BILLS-119hr9657ih/html/BILLS-119hr9657ih.htm');
   END IF;
 END $$;
 
@@ -1309,56 +1236,6 @@ BEGIN
       support_meaning, rationale, source_url)
     VALUES (m_id, 'foreign_election_interference', 100, true,
       'yea_supports', 'Official title as introduced: "To amend the Federal Election Campaign Act of 1971 to prevent foreign interference in United States elections, and for other purposes." The introduced text in Sec. 2, "Modifications to foreign money ban," adds a ban on a foreign national’s "donation for the purpose of" voter registration activity, ballot collection, voter identification and get-out-the-vote activity. A yea adds protections against foreign money and interference in U.S. elections.', 'https://www.govinfo.gov/content/pkg/BILLS-119hr8721ih/html/BILLS-119hr8721ih.htm');
-  END IF;
-END $$;
-
--- H.R. 5449 · 119th · Redistricting Reform Act of 2025 — redistricting_gerrymandering
-DO $$
-DECLARE m_id integer;
-BEGIN
-  SELECT id INTO m_id FROM vr_measures
-   WHERE measure_type = 'bill' AND chamber = 'house' AND congress = 119 AND number = 'H.R. 5449'
-   LIMIT 1;
-  IF m_id IS NULL THEN
-    INSERT INTO vr_measures (measure_type, congress, chamber, number, title,
-      short_title, summary, status, source_url, source_label, external_ids)
-    VALUES ('bill', 119, 'house', 'H.R. 5449', 'Redistricting Reform Act of 2025',
-      'Redistricting Reform Act of 2025', 'Requires congressional redistricting by a State to follow a plan developed and enacted through an independent redistricting commission. Introduced 2025-09-18. Latest action (2025-09-18): Referred to the House Committee on the Judiciary.', 'introduced',
-      'https://www.congress.gov/bill/119th-congress/house-bill/5449', 'Congress.gov',
-      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/house-bill/5449', 'billStatusUrl', 'https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5449.xml', 'mappingReadFrom', 'introduced', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119hr5449ih/html/BILLS-119hr5449ih.htm'))
-    RETURNING id INTO m_id;
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues
-                  WHERE measure_id = m_id AND issue_key = 'redistricting_gerrymandering') THEN
-    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary,
-      support_meaning, rationale, source_url)
-    VALUES (m_id, 'redistricting_gerrymandering', 100, true,
-      'yea_supports', 'Official title as introduced: "To require congressional redistricting conducted by a State to be conducted in accordance with a redistricting plan developed and enacted into law by an independent redistricting commission established by the State, and for other purposes." The introduced text is read with its official title, which says it requires congressional redistricting by a State to follow a plan developed by an independent redistricting commission established by the State. A yea takes map drawing away from partisan control.', 'https://www.govinfo.gov/content/pkg/BILLS-119hr5449ih/html/BILLS-119hr5449ih.htm');
-  END IF;
-END $$;
-
--- S. 2885 · 119th · Redistricting Reform Act of 2025 — redistricting_gerrymandering
-DO $$
-DECLARE m_id integer;
-BEGIN
-  SELECT id INTO m_id FROM vr_measures
-   WHERE measure_type = 'bill' AND chamber = 'senate' AND congress = 119 AND number = 'S. 2885'
-   LIMIT 1;
-  IF m_id IS NULL THEN
-    INSERT INTO vr_measures (measure_type, congress, chamber, number, title,
-      short_title, summary, status, source_url, source_label, external_ids)
-    VALUES ('bill', 119, 'senate', 'S. 2885', 'Redistricting Reform Act of 2025',
-      'Redistricting Reform Act of 2025', 'Requires congressional redistricting by a State to follow a plan developed and enacted through an independent redistricting commission. Introduced 2025-09-18. Latest action (2025-09-18): Read twice and referred to the Committee on the Judiciary.', 'introduced',
-      'https://www.congress.gov/bill/119th-congress/senate-bill/2885', 'Congress.gov',
-      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/senate-bill/2885', 'billStatusUrl', 'https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2885.xml', 'mappingReadFrom', 'introduced', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119s2885is/html/BILLS-119s2885is.htm'))
-    RETURNING id INTO m_id;
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues
-                  WHERE measure_id = m_id AND issue_key = 'redistricting_gerrymandering') THEN
-    INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary,
-      support_meaning, rationale, source_url)
-    VALUES (m_id, 'redistricting_gerrymandering', 100, true,
-      'yea_supports', 'Official title as introduced: "A bill to require congressional redistricting conducted by a State to be conducted in accordance with a redistricting plan developed and enacted into law by an independent redistricting commission established by the State, and for other purposes." The introduced text is read with its official title, which says it requires congressional redistricting by a State to follow a plan developed by an independent redistricting commission established by the State. A yea takes map drawing away from partisan control.', 'https://www.govinfo.gov/content/pkg/BILLS-119s2885is/html/BILLS-119s2885is.htm');
   END IF;
 END $$;
 
