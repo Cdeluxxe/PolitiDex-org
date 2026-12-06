@@ -3254,7 +3254,7 @@
           '<span class="kr-norecord-ico">🗳️</span>' +
           '<span class="kr-norecord-text">' +
             '<span class="kr-norecord-title">New candidate — no voting record yet</span>' +
-            '<span class="kr-norecord-sub">Promise &amp; Truth Scores appear once they hold office and cast votes. Compare their positions below.</span>' +
+            '<span class="kr-norecord-sub">A Word vs Action read and pledge receipts appear once they hold office and cast votes. Compare their positions below.</span>' +
           '</span>' +
         '</div>';
     }
@@ -4997,7 +4997,7 @@
           : 'PolitiDex is compiling this official’s voting record.',
         body: (d.office || '2026 candidate') + '. ' + (headlineIssue ? ('Signature focus: ' + headlineIssue + '. ') : '') +
           (isCandidate ? 'No public voting record yet — there is nothing to hold them to so far.' : 'A voting record is being compiled for this office right now.'),
-        why: 'Watch this space: the Promise % and Truth Score begin the moment they cast votes or make an on-the-record pledge.',
+        why: 'Watch this space: a Word vs Action read and pledge receipts begin the moment they cast votes or make an on-the-record pledge.',
         total: 0
       };
     }

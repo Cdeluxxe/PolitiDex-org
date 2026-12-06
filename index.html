@@ -2306,7 +2306,7 @@ window.PDXLazy = (function () {
     "@type": "WebSite",
     "name": "PolitiDex",
     "url": "https://politidex.fyi",
-    "description": "We track every promise, vote, and claim politicians make, then check what they say against how they vote — one transparent Word vs Action read.",
+    "description": "We check what politicians say against how they actually vote — one clear Word vs Action read, backed by sourced official records.",
     "publisher": {
       "@type": "Organization",
       "name": "PolitiDex",
@@ -7742,9 +7742,9 @@ window.PDXLazy = (function () {
 
 
   <!-- Claim submission toasts -->
-  <div id="claim-success-toast" class="claim-success-toast">Claim submitted! Your contribution helps hold our leaders accountable.</div>
+  <div id="claim-success-toast" class="claim-success-toast">Source received. Community review of submissions is planned for later.</div>
   <div id="claim-signin-toast" class="claim-signin-toast">
-    <span>Sign in to submit claims and contribute to the community</span>
+    <span>Sign in to use the Submit Evidence form or join the community boards</span>
     <button class="signin-prompt-btn" onclick="if(typeof openAuthModal==='function')openAuthModal();_hideClaimSigninToast();">Sign In</button>
   </div>
 
@@ -7767,11 +7767,11 @@ window.PDXLazy = (function () {
             <img src="/assets/politidex-wordmark.png" alt="PolitiDex — Bound by Truth" width="720" height="393" loading="lazy" decoding="async" style="height:5.5rem;width:auto;max-width:100%;" />
             <sup class="font-display" style="font-size:0.75rem;opacity:0.7;align-self:flex-start;">™</sup>
           </div>
-          <p class="text-steel-400 text-sm max-w-xs leading-relaxed mx-auto md:mx-0">Neutral political accountability for all parties, all politicians, all promises.</p>
+          <p class="text-steel-400 text-sm max-w-xs leading-relaxed mx-auto md:mx-0">Neutral political accountability, built from official public records.</p>
           <p class="font-condensed text-xs tracking-widest uppercase mt-4" style="background:linear-gradient(90deg,#f5c842,#c0152a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Bound by Truth — no spin, no sides, just the record.</p>
           <div class="flex items-center justify-center md:justify-start gap-2 mt-4">
-            <span class="w-2 h-2 bg-green-400 rounded-full badge-live" style="box-shadow:0 0 6px rgba(74,222,128,0.4);"></span>
-            <span class="text-steel-500 text-xs font-condensed tracking-wider">Data updated live by community</span>
+            <span class="w-2 h-2 bg-green-400 rounded-full" style="box-shadow:0 0 6px rgba(74,222,128,0.4);"></span>
+            <span class="text-steel-500 text-xs font-condensed tracking-wider">Built from official public records, with sources you can open</span>
           </div>
         </div>
 
@@ -7808,8 +7808,8 @@ window.PDXLazy = (function () {
                      reader who scrolled to the bottom looking for a way to give
                      does not end up on the People's Mandate instead. -->
                 <a href="/about#support-politidex" data-pdx-support class="hover:text-white transition-colors" style="color:#f2d38a;">Support PolitiDex</a>
-                <a href="#" class="hover:text-white transition-colors">Editorial Policy</a>
-                <a href="#" class="hover:text-white transition-colors">Contact</a>
+                <a href="/about#m-neutrality" class="hover:text-white transition-colors">Editorial Policy</a>
+                <a href="mailto:hello@politidex.fyi" data-pdx-legal-email class="hover:text-white transition-colors">Contact</a>
               </div>
             </div>
             <div>

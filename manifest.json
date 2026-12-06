@@ -1,7 +1,7 @@
 {
   "name": "PolitiDex — Bound by Truth",
   "short_name": "PolitiDex",
-  "description": "Track every promise, vote, and claim politicians make — transparent Promise % scores. No spin. No sides. Just receipts.",
+  "description": "We check what politicians say against how they actually vote — one clear Word vs Action read, backed by sourced receipts. No spin. No sides. Just receipts.",
   "id": "/",
   "start_url": "/?source=pwa",
   "scope": "/",
