@@ -444,7 +444,8 @@ section("7 · the copy: /me says it plainly, and nobody is selling equity");
 const ME = R("me.html");
 const block = (ME.match(/<!-- pdx:me-membership:begin[\s\S]*?<!-- pdx:me-membership:end -->/) || [""])[0];
 ok(block.length > 0, "/me carries the membership block");
-const text = block.replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+// The two notes are static; the state lines (free, cap, $20) are me-membership.js's COPY.
+const text = (block.replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, " ") + " " + R("me-membership.js")).replace(/\s+/g, " ");
 ok(/reading stays free for everyone/i.test(text), "/me: reading is free");
 ok(/a verified resident gets 3 comments and 5 poll votes a day on that seat/i.test(text), "/me: 3 comments and 5 poll votes a day on that seat");
 ok(!/\ba month\b|\bmonthly\b/i.test(text), "/me: the block says day, not month");

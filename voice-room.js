@@ -351,6 +351,54 @@
     return unplacedHtml();
   }
 
+
+  // ── THE VERIFY STEP, FOUND FROM THE TOP ───────────────────────────────────
+  // A signed-in reader whose location is saved but whose ID and address check is
+  // not done gets one short line under the intro that links to the Prove button
+  // on their first board (#prove: district-composer.js scrolls to it and marks
+  // it). The one fact comes from GET /api/membership's own `verified` answer,
+  // read once for a real signed-in account. Nobody else sees the line, and it
+  // starts nothing: the check itself is the board's existing button.
+  var VERIFY_ID = 'pdx-voice-verify';
+  var _verified = null;       // null = not asked / not signed in; true | false = the server's answer
+  var _verifyAsked = false;
+  function authUser() {
+    try {
+      var a = (typeof auth !== 'undefined' && auth) ? auth
+        : (window.firebase && fn(window.firebase.auth) ? window.firebase.auth() : null);
+      var u = a && a.currentUser;
+      return (u && u.isAnonymous !== true && fn(u.getIdToken)) ? u : null;
+    } catch (e) { return null; }
+  }
+  function askVerified() {
+    if (_verifyAsked || !fn(window.fetch)) return;
+    var u = authUser();
+    if (!u) return;
+    _verifyAsked = true;
+    Promise.resolve(u.getIdToken()).then(function (t) {
+      if (!t) throw new Error('no token');
+      return fetch('/api/membership', { headers: { 'Accept': 'application/json', 'Authorization': 'Bearer ' + t }, cache: 'no-store' });
+    }).then(function (res) { return res.ok ? res.json() : null; }).then(function (d) {
+      if (d && d.signedIn === true) { _verified = !!d.verified; paintVerify(); }
+      else _verifyAsked = false;
+    }).catch(function () { _verifyAsked = false; });
+  }
+  function paintVerify() {
+    var host = el(VERIFY_ID);
+    if (!host) return;
+    var href = '';
+    for (var i = 0; i < _seats.length; i++) {
+      if (_seats[i] && _seats[i].board) { href = String(_seats[i].board) + '#prove'; break; }
+    }
+    if (_verified === false && href) {
+      host.innerHTML = 'Next step: <a href="' + esc(href) + '">verify you live there</a> so your voice counts on your board.';
+      host.hidden = false;
+    } else {
+      host.innerHTML = '';
+      host.hidden = true;
+    }
+  }
+
   // ── PAINT ─────────────────────────────────────────────────────────────────
   // Two hosts, one signature. The signature is every field that can appear on
   // the page, so an unchanged answer never rewrites the DOM — and a card that
@@ -390,7 +438,9 @@
       }
       _lastSig = sig;
       _seats = d.seats;
+      paintVerify();
     }
+    if (d.standing === 'placed') askVerified();
     return d.standing;
   }
 
@@ -458,6 +508,10 @@
     try { paint(); } catch (e) {}
     hookRoster();
     schedule();
+    try {
+      var a = (typeof auth !== 'undefined' && auth) ? auth : null;
+      if (a && fn(a.onAuthStateChanged)) a.onAuthStateChanged(function () { _verifyAsked = false; _verified = null; paintVerify(); try { paint(); } catch (e) {} });
+    } catch (e) {}
   }
 
   // THE RESOLVER'S HOOK, CLAIMED HERE. See the header. Guarded so a future owner

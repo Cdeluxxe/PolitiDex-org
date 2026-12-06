@@ -173,7 +173,19 @@
   function located() {
     try { return !!window._hasUserLocation; } catch (e) { return false; }
   }
-  function shouldShow() { return !seen() && !shownThisVisit(); }
+  // A READER WHO HAS ALREADY JOINED. A real signed-in account (window.PDXAuth
+  // .state === 'in', which firebase-boot.js publishes; the anonymous roster
+  // session is 'out') has a PersonalDex profile at /me, so "Join the people /
+  // Start my profile" has nothing to offer them. The welcome is for new and
+  // signed-out readers only. Until Firebase has answered nobody is known, and
+  // authPending() lets the timer wait a moment instead of guessing.
+  function joined() {
+    try { var A = window.PDXAuth; return !!(A && A.state === 'in'); } catch (e) { return false; }
+  }
+  function authPending() {
+    try { var A = window.PDXAuth; return !!(A && !A.known); } catch (e) { return false; }
+  }
+  function shouldShow() { return !seen() && !shownThisVisit() && !joined(); }
 
   // ── The guided path's step, for this visit only ──────────────────────────
   // { step: 'loc' | 'see' | 'rooms' | 'stance' | 'ballot' | 'align' } while
@@ -241,6 +253,7 @@
     if (st.never) return 'pdx_coach_seen says never (the reader chose "Don\u2019t show this again")';
     if (st.shows >= MAX_SHOWS) return 'pdx_coach_seen is set (the popup has shown ' + st.shows + ' of ' + MAX_SHOWS + ' times)';
     if (shownThisVisit()) return 'the popup already showed this visit';
+    if (joined()) return 'the reader is signed in with a profile; the welcome is for new readers';
     return '';
   }
 
@@ -833,6 +846,13 @@
         var why = whyNot();
         if (why) { log('skipped: ' + why + '.'); return; }
       }
+      // Nobody knows yet whether this reader is signed in: look again shortly
+      // rather than show a new-reader welcome to a member. Bounded, like the rest.
+      if (!want && authPending() && waited < MAX_WAIT_MS) {
+        log('waiting: the account has not answered yet; looking again in ' + (RETRY_MS / 1000) + 's.');
+        schedule(RETRY_MS, waited + RETRY_MS, step);
+        return;
+      }
       var blocker = busy();
       if (blocker && waited < MAX_WAIT_MS) {
         log('waiting: ' + blocker + ' is open; looking again in ' + (RETRY_MS / 1000) + 's.');
@@ -853,6 +873,12 @@
   function showNext() {
     var step = resolve(true);
     if (!step) return false;
+    // Step 1 with no location is the welcome's job for a new reader. A reader
+    // who has joined only needs the finder, so take them straight there.
+    if (step === 'loc' && joined()) {
+      log('asked: signed in, so step 1 goes straight to the location finder.');
+      try { window.location.assign(finderHref()); return true; } catch (e) { return false; }
+    }
     if (root) remove();
     writePath({ step: step === 'see' ? 'see' : step === 'loc' ? 'loc' : 'rooms', at: Date.now(), asked: 1 });
     log('asked: showing path step ' + step + '.');
@@ -929,6 +955,7 @@
     BALLOT_LINE: BALLOT_LINE,
     ALIGN_LINE: ALIGN_LINE,
     shouldShow: shouldShow,
+    joined: joined,
     showNext: showNext,
     step: function () { return current; },
     pathStep: pathStep,

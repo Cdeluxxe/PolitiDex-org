@@ -1,12 +1,13 @@
 /* ─────────────────────────────────────────────────────────────────────────────
    /me — MEMBERSHIP, ONE CONTROL
    ─────────────────────────────────────────────────────────────────────────────
-   The block's five lines are static in me.html (#pdx-me-membership): reading is
-   free, a verified resident gets 3 comments and 5 poll votes a day on
-   that seat, $20 a year removes the cap, one ID and address check covers every
-   board seat the saved location names (a second check is not), and only a verified
-   resident of that seat has a voice that counts. This file paints the one control under
-   them, and nothing else:
+   The block's two notes are static in me.html (#pdx-me-membership): a room is
+   only the people who live in the seat, and membership is not residency and
+   opens no seat. Everything that depends on WHO IS LOOKING is painted here from
+   GET /api/membership's own answer, so a reader sees only the lines for their
+   state: signed out, signed in and not verified, signed in and verified, or
+   member. A member never sees the $3 offer, and a verified reader never does
+   either. This file paints those lines and the one control under them:
 
      signed out      the sign-in line, no button
      signed in       "Become a member — $20 a year" → POST /api/membership →
@@ -32,7 +33,13 @@
   var ROOMS_HREF = '/voice';
   var COPY = {
     checking: 'Checking membership…',
-    signedOut: 'Sign in to become a member.',
+    signedOut: 'Reading stays free for everyone. Sign in to become a member or to check that you live in your district.',
+    // The lines for each signed-in state.
+    freeUnverified: 'Reading stays free for everyone. A verified resident gets 3 comments and 5 poll votes a day on that seat. $20 a year removes the cap.',
+    freeVerified: 'Reading stays free for everyone. You get 3 comments and 5 poll votes a day on your verified seat. $20 a year removes the cap.',
+    coverage: 'One ID and address check covers every board seat your saved location names.',
+    memberUnverified: 'Membership includes the ID and address check. Start it from District Voice above, with Verify where you live.',
+    verifyOffer: 'Membership includes the ID and address check and lifts the daily cap. Not ready for the year? You can pay $3 once for just the ID and address check. That includes 3 tries, and the daily cap stays on.',
     join: 'Become a member — $20 a year',
     rooms: 'See your district rooms',
     joining: 'Opening checkout…',
@@ -122,10 +129,14 @@
       html += '<p class="pdxmm-note" role="status">' + esc(COPY.checking) + '</p>';
     } else if (_state.member) {
       html += '<p class="pdxmm-active">' + esc(COPY.active) + '</p>';
+      html += '<p class="pdxmm-note">' + esc(_v.verified ? COPY.verifyDone : COPY.memberUnverified) + '</p>';
     } else if (!_state.signedIn) {
-      html += '<p class="pdxmm-note">' + esc(COPY.signedOut) + '</p>';
+      html += '<p class="pdxmm-line">' + esc(COPY.signedOut) + '</p>';
     } else {
-      // THE PRIMARY CONTROL of the block, and the district rooms one line under it.
+      // THE LINES FOR THIS STATE, THEN THE PRIMARY CONTROL and the district rooms one line under it.
+      html += '<p class="pdxmm-line" data-pdxmm-state="' + (_v.verified ? 'verified' : 'unverified') + '">' +
+        esc(_v.verified ? COPY.freeVerified : COPY.freeUnverified) + '</p>' +
+        '<p class="pdxmm-line">' + esc(COPY.coverage) + '</p>';
       html += '<button type="button" class="pdxmm-join pdxmm-join--primary" data-pdxmm-join="1"' + (_busy ? ' disabled' : '') + '>' +
         esc(_busy ? COPY.joining : COPY.join) + '</button>' +
         '<p class="pdxmm-rooms" data-pdxmm-rooms="1"><a href="' + esc(ROOMS_HREF) + '">' + esc(COPY.rooms) + '</a></p>';
@@ -141,17 +152,20 @@
     var html = '';
     if (_vback === 'paid' && !_v.verified) html += '<p class="pdxmm-status" role="status">' + esc(COPY.verifyPaid) + '</p>';
     if (_vback === 'cancelled') html += '<p class="pdxmm-status" role="status">' + esc(COPY.verifyCancelled) + '</p>';
-    if (_known && _state.signedIn && !_state.member) {
-      if (_v.verified) {
-        html += '<p class="pdxmm-note">' + esc(COPY.verifyDone) + '</p>';
-      } else if (_v.tries > 0) {
+    // Only a signed-in reader who is not a member sees anything here. Verified
+    // readers get the done line; the $3 offer is for unverified free readers only.
+    if (_known && _state.signedIn && !_state.member && _v.verified) {
+      html += '<p class="pdxmm-note">' + esc(COPY.verifyDone) + '</p>';
+    } else if (_known && _state.signedIn && !_state.member) {
+      if (_v.tries > 0) {
         html += '<p class="pdxmm-note" data-pdxmm-verify-tries="1">' + esc(COPY.verifyTriesA + _v.tries +
           (_v.tries === 1 ? ' try' : ' tries') + COPY.verifyTriesB) + '</p>' +
           '<p class="pdxmm-rooms"><a href="' + esc(ROOMS_HREF) + '">' + esc(COPY.rooms) + '</a></p>';
       } else if (!_v.checkout) {
         html += '<p class="pdxmm-note" data-pdxmm-verify-off="1">' + esc(COPY.verifyOff) + '</p>';
       } else {
-        html += '<button type="button" class="pdxmm-join" data-pdxmm-verify="1"' + (_vbusy ? ' disabled' : '') + '>' +
+        html += '<p class="pdxmm-line" data-pdxmm-verify-line="1">' + esc(COPY.verifyOffer) + '</p>' +
+          '<button type="button" class="pdxmm-join" data-pdxmm-verify="1"' + (_vbusy ? ' disabled' : '') + '>' +
           esc(_vbusy ? COPY.verifyOpening : COPY.verifyPay) + '</button>';
       }
     }
@@ -182,6 +196,16 @@
     });
   }
 
+  // The desk's District Voice card needs one fact from this answer: is the ID
+  // and address check done. It asks state() and repaints on this event; it
+  // never calls the API itself.
+  function state() {
+    return { known: _known, signedIn: !!_state.signedIn, member: !!_state.member, verified: !!_v.verified, tries: _v.tries };
+  }
+  function announce() {
+    try { window.dispatchEvent(new CustomEvent('pdx-membership-change')); } catch (e) {}
+  }
+
   function load() {
     if (!authKnown()) { paint(); return Promise.resolve(_state); }
     return call('GET').then(function (res) {
@@ -194,6 +218,7 @@
         checkout: !!(res.ok && d.verifyCheckout)
       };
       paint();
+      announce();
       return _state;
     });
   }
@@ -249,7 +274,7 @@
     } catch (e) {}
   }
 
-  window.PDXMembership = { COPY: COPY, load: load };
+  window.PDXMembership = { COPY: COPY, load: load, state: state };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
