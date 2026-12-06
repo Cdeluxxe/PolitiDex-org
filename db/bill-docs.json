@@ -621,6 +621,11 @@
      "d": "s"
     },
     {
+     "i": "Cut Federal Spending & Reduce Debt",
+     "k": "cut_spending",
+     "d": "o"
+    },
+    {
      "i": "Expand Healthcare Access",
      "k": "healthcare",
      "l": "Expanded Affordable Care Act premium tax credits; the House cleared it 220-211, the Senate 50-49.",
@@ -1389,6 +1394,11 @@
      "d": "s"
     },
     {
+     "i": "Cut Federal Spending & Reduce Debt",
+     "k": "cut_spending",
+     "d": "o"
+    },
+    {
      "i": "Public Transit & Transportation",
      "k": "transit",
      "l": "Reauthorized federal public transportation and funded passenger and freight rail; the House cleared it 228-206, the Senate 69-30.",
@@ -1501,6 +1511,11 @@
      "i": "CHIPS & Factory Incentives",
      "k": "chips_manufacturing",
      "d": "s"
+    },
+    {
+     "i": "Cut Federal Spending & Reduce Debt",
+     "k": "cut_spending",
+     "d": "o"
     },
     {
      "i": "Innovation & Light Rules",
@@ -3281,6 +3296,11 @@
      "i": "Ukraine",
      "k": "ukraine_policy",
      "l": "Carried the Ukraine security supplemental as Division B of the 2024 national-security package; the Senate concurred 79-18."
+    },
+    {
+     "i": "USAID & Foreign Aid Cuts",
+     "k": "usaid_foreign_aid",
+     "d": "o"
     }
    ],
    "st": "enacted",
@@ -4110,6 +4130,11 @@
      "i": "Ukraine",
      "k": "ukraine_policy",
      "l": "Appropriated supplemental security aid for Ukraine, including the Ukraine Security Assistance Initiative; the House passed it 311-112."
+    },
+    {
+     "i": "USAID & Foreign Aid Cuts",
+     "k": "usaid_foreign_aid",
+     "d": "o"
     }
    ],
    "st": "failed",
@@ -6440,6 +6465,358 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/113"
   },
+  "119|H.J.Res. 5": {
+   "s": "119",
+   "n": "H.J.Res. 5",
+   "c": "house",
+   "t": "Proposing an amendment to the Constitution of the United States to limit the number of terms an individual may serve as a Member of Congress.",
+   "m": [
+    {
+     "i": "Term Limits for Congress",
+     "k": "term_limits",
+     "l": "Would amend the Constitution to limit House members to six two-year terms and senators to two six-year terms.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "fitzpatrick"
+    ],
+    "c": [
+     "khanna",
+     "maggie_goodlander"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/5",
+   "crs": {
+    "b": "This joint resolution proposes an amendment to the Constitution to limit terms in the Senate and the House of Representatives. Specifically, the amendment limits an individual serving as a Member of the House of Representatives to six two-year terms and an individual serving as a Senator to two six-year terms.",
+    "x": "The amendment specifies that the term limits do not apply to an individual who served in either chamber of Congress before the 118th Congress. The joint resolution provides that the amendment shall be valid when ratified by the legislatures of three-fourths of the states within seven years after the date of its submission for ratification. Under Article V of the Constitution, both chambers of Congress may propose an amendment by a vote of two-thirds of all Members present for such vote. A proposed amendment must be ratified by the states as prescribed in Article V and as specified by Congress.",
+    "d": "Introduced in House",
+    "a": "2025-01-03"
+   }
+  },
+  "119|H.J.Res. 8": {
+   "s": "119",
+   "n": "H.J.Res. 8",
+   "c": "house",
+   "t": "Proposing an amendment to the Constitution of the United States to provide certain line item veto authority to the President.",
+   "m": [
+    {
+     "i": "Power of the Purse",
+     "k": "power_of_purse",
+     "l": "Would amend the Constitution to let the President use a line item veto to reduce an appropriation.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "tom_mcclintock"
+    ],
+    "c": [
+     "randy_weber"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/8",
+   "crs": {
+    "b": "This joint resolution proposes a constitutional amendment that authorizes the President to use a line item veto to reduce an appropriation in a bill or joint resolution. Under the amendment, the President must notify Congress within 10 days of using this authority to reduce an appropriation. The House and Senate may then consider disapproval of the reduction.",
+    "x": "If at least two-thirds of each chamber of Congress votes to disapprove the reduction, the amount of the appropriation that is subject to the reduction must be returned to the amount that was originally presented to the President.",
+    "d": "Introduced in House",
+    "a": "2025-01-03"
+   }
+  },
+  "119|H.J.Res. 10": {
+   "s": "119",
+   "n": "H.J.Res. 10",
+   "c": "house",
+   "t": "Proposing a balanced budget amendment to the Constitution of the United States.",
+   "m": [
+    {
+     "i": "Balance the Budget",
+     "k": "gov_balance",
+     "l": "Would amend the Constitution to bar federal outlays from exceeding receipts in a year unless three-fifths of Congress allows it."
+    },
+    {
+     "i": "Cut Federal Spending & Reduce Debt",
+     "k": "cut_spending",
+     "l": "Would amend the Constitution to bar federal outlays from exceeding receipts in a year unless three-fifths of Congress allows it.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "zach_nunn"
+    ],
+    "c": [
+     "rick_allen",
+     "robert_latta",
+     "ryan_zinke",
+     "french_hill",
+     "ron_estes",
+     "erin_houchin",
+     "glenn_grothman",
+     "tracey_mann",
+     "ken_calvert",
+     "don_bacon",
+     "guthrie",
+     "michelle_fischbach",
+     "derek_schmidt",
+     "tony_wied",
+     "charles_chuck_edwards"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/10",
+   "crs": {
+    "b": "This joint resolution proposes a constitutional amendment prohibiting total outlays for a fiscal year from exceeding total receipts for that fiscal year unless Congress authorizes the excess by a three-fifths roll call vote of each chamber. The prohibition excludes outlays for repayment of debt principal and receipts derived from borrowing.",
+    "x": "The amendment requires a three-fifths roll call vote of each chamber to increase the public debt limit. It prohibits a bill to increase revenue from becoming law unless it has been approved by a majority roll call vote of each chamber. The amendment also requires the President to submit an annual budget in which total outlays do not exceed total receipts. Congress may waive these requirements due to a declaration of war or a military conflict that causes an imminent and serious military threat to national security.",
+    "d": "Introduced in House",
+    "a": "2025-01-03"
+   }
+  },
+  "119|H.J.Res. 12": {
+   "s": "119",
+   "n": "H.J.Res. 12",
+   "c": "house",
+   "t": "Proposing an amendment to the Constitution of the United States to limit the number of terms that a Member of Congress may serve.",
+   "m": [
+    {
+     "i": "Term Limits for Congress",
+     "k": "term_limits",
+     "l": "Would amend the Constitution to limit senators to two terms and House members to three terms.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-06"
+   },
+   "sp": {
+    "s": [
+     "ralph_norman"
+    ],
+    "c": [
+     "rick_allen",
+     "nancy_mace",
+     "josh_brecheen",
+     "keith_self",
+     "michael_rulli",
+     "jeff_crank",
+     "jennifer_kiggans",
+     "michelle_fischbach",
+     "gabe_evans",
+     "warren_davidson",
+     "greg_landsman",
+     "scott_perry",
+     "david_taylor",
+     "sheri_biggs",
+     "aaron_bean",
+     "marie_gluesenkamp_perez",
+     "mike_ezell",
+     "andrew_ogles",
+     "nathaniel_moran",
+     "andy_biggs",
+     "jared_golden",
+     "gary_palmer",
+     "chip_roy",
+     "dale_strong",
+     "bmoore",
+     "kat_cammack",
+     "thomas_tiffany",
+     "tom_barrett",
+     "garbarino",
+     "addison_mcdowell",
+     "ryan_mackenzie",
+     "rich_mccormick",
+     "mike_collins",
+     "don_bacon",
+     "ronny_jackson",
+     "ryan_zinke",
+     "mike_haridopolos",
+     "eric_burlison",
+     "robert_onder",
+     "michael_baumgartner",
+     "barry_moore",
+     "hudson",
+     "mark_harris",
+     "tim_burchett",
+     "zach_nunn",
+     "tim_moore",
+     "marlin_stutzman",
+     "stephanie_bice",
+     "tracey_mann",
+     "john_joyce",
+     "laurel_lee",
+     "kevin_hern",
+     "darin_lahood",
+     "comer",
+     "mark_messmer",
+     "boebert",
+     "mike_lawler",
+     "cory_mills",
+     "young_kim",
+     "tony_wied",
+     "jefferson_shreve",
+     "mike_flood",
+     "brad_knott",
+     "diana_harshbarger",
+     "gus_bilirakis",
+     "eli_crane",
+     "jake_ellzey",
+     "c_franklin",
+     "pat_harrigan",
+     "donalds",
+     "nicholas_begich",
+     "david_schweikert",
+     "mike_johnson",
+     "troy_downing",
+     "derek_schmidt",
+     "nicholas_langworthy",
+     "brandon_gill",
+     "eugene_vindman",
+     "frank_lucas",
+     "rob_bresnahan",
+     "mary_miller",
+     "brian_jack",
+     "wesley_hunt",
+     "eric_sorensen",
+     "victoria_spartz",
+     "morgan_luttrell",
+     "josh_riley",
+     "russell_fry",
+     "daniel_meuser",
+     "riley_moore",
+     "rfine",
+     "erin_houchin",
+     "kennedy",
+     "ann_wagner",
+     "mark_alford",
+     "massie",
+     "nicole_malliotakis",
+     "guy_reschenthaler",
+     "owens",
+     "russ_fulcher",
+     "charles_chuck_edwards",
+     "mike_carey",
+     "buddy_carter",
+     "don_davis",
+     "julia_letlow",
+     "crockett",
+     "matt_van_epps",
+     "john_james",
+     "randy_feenstra",
+     "clay_fuller",
+     "ben_cline",
+     "michael_cloud",
+     "juan_ciscomani",
+     "maggie_goodlander"
+    ]
+   },
+   "su": {
+    "c": 2
+   },
+   "h": [
+    {
+     "d": "2025-01-06",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/12",
+   "crs": {
+    "b": "This joint resolution proposes an amendment to the Constitution establishing term limits for individuals serving in the Senate and the House of Representatives. The proposed amendment makes an individual who has served two terms in the Senate ineligible for appointment or election to the Senate and an individual who has served three terms as a Member of the House of Representatives ineligible for election to the…",
+    "x": "House of Representatives. The joint resolution provides that the amendment shall be valid when ratified by the legislatures of three-fourths of the states within seven years after the date of its submission for ratification. Under Article V of the Constitution, both chambers of Congress may propose an amendment by a vote of two-thirds of all Members present for such vote. A proposed amendment must be ratified by the states as prescribed in Article V and as specified by Congress.",
+    "d": "Introduced in House",
+    "a": "2025-01-06"
+   }
+  },
+  "119|H.J.Res. 17": {
+   "s": "119",
+   "n": "H.J.Res. 17",
+   "c": "house",
+   "t": "Proposing a balanced budget amendment to the Constitution of the United States.",
+   "m": [
+    {
+     "i": "Balance the Budget",
+     "k": "gov_balance",
+     "l": "Would amend the Constitution to bar federal outlays from exceeding receipts in a year unless two-thirds of Congress allows it."
+    },
+    {
+     "i": "Cut Federal Spending & Reduce Debt",
+     "k": "cut_spending",
+     "l": "Would amend the Constitution to bar federal outlays from exceeding receipts in a year unless two-thirds of Congress allows it.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-13"
+   },
+   "sp": {
+    "s": [
+     "jay_obernolte"
+    ],
+    "c": [
+     "randy_weber",
+     "c_franklin"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-13",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/17",
+   "crs": {
+    "b": "This joint resolution proposes a constitutional amendment prohibiting total outlays for a fiscal year from exceeding total receipts for that fiscal year unless Congress authorizes the excess by a two-thirds roll call vote of each chamber. The prohibition excludes outlays for repayment of debt principal and receipts derived from borrowing.",
+    "x": "The amendment also requires the President to submit an annual budget in which total outlays do not exceed total receipts.",
+    "d": "Introduced in House",
+    "a": "2025-01-13"
+   }
+  },
   "119|H.J.Res. 25": {
    "s": "119",
    "n": "H.J.Res. 25",
@@ -6773,6 +7150,258 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/89"
   },
+  "119|H.J.Res. 121": {
+   "s": "119",
+   "n": "H.J.Res. 121",
+   "c": "house",
+   "t": "Proposing an amendment to the Constitution of the United States relating to contributions and expenditures intended to affect elections.",
+   "m": [
+    {
+     "i": "Get Money Out of Politics",
+     "k": "campaign_finance",
+     "l": "Would amend the Constitution to let Congress and the states limit raising and spending money to influence elections.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-11"
+   },
+   "sp": {
+    "s": [
+     "mary_scanlon"
+    ],
+    "c": [
+     "greg_landsman",
+     "donald_norcross",
+     "chris_deluzio",
+     "seth_magaziner",
+     "josh_riley",
+     "raja_krishnamoorthi",
+     "jared_golden",
+     "delbene",
+     "lloyd_doggett",
+     "marilyn_strickland",
+     "brad_sherman",
+     "delia_ramirez",
+     "lori_trahan",
+     "tlaib",
+     "seth_moulton",
+     "diana_degette",
+     "mark_pocan",
+     "john_garamendi",
+     "ed_case",
+     "hank_johnson",
+     "paul_tonko",
+     "madeleine_dean",
+     "bill_foster",
+     "jimmy_panetta",
+     "stephen_lynch",
+     "maxwell_frost",
+     "emanuel_cleaver",
+     "jan_schakowsky",
+     "becca_balint",
+     "mike_quigley",
+     "lois_frankel",
+     "emilia_sykes",
+     "pallone",
+     "sara_jacobs",
+     "haley_stevens",
+     "kelly_morrison",
+     "teresa_leger_fernandez",
+     "jared_huffman",
+     "john_mannion",
+     "marie_gluesenkamp_perez",
+     "john_larson",
+     "eric_sorensen",
+     "george_whitesides",
+     "brendan_boyle",
+     "hillary_scholten",
+     "marcy_kaptur",
+     "lamonica_mciver",
+     "jim_mcgovern",
+     "jennifer_mcclellan"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-09-11",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/121",
+   "crs": {
+    "b": "This joint resolution proposes a constitutional amendment authorizing Congress and the states to set reasonable limits on the raising and spending of money by candidates and others to influence elections. The amendment grants Congress and the states the power to implement and enforce this amendment by legislation.",
+    "x": "They are allowed to distinguish between natural persons and corporations or other artificial entities created by law, including by prohibiting such entities from spending money to influence elections.",
+    "d": "Introduced in House",
+    "a": "2025-09-11"
+   }
+  },
+  "119|H.J.Res. 122": {
+   "s": "119",
+   "n": "H.J.Res. 122",
+   "c": "house",
+   "t": "Proposing an amendment to the Constitution of the United States relating to the authority of Congress and the States to regulate contributions and expenditures intended to affect elections and to enact public financing systems for political campaigns.",
+   "m": [
+    {
+     "i": "Get Money Out of Politics",
+     "k": "campaign_finance",
+     "l": "Would amend the Constitution to let Congress and the states limit election money and set up public campaign financing.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-17"
+   },
+   "sp": {
+    "s": [
+     "neguse"
+    ],
+    "c": [
+     "jim_mcgovern",
+     "summer_lee",
+     "lloyd_doggett",
+     "betty_mccollum",
+     "danny_davis",
+     "julia_brownley",
+     "seth_moulton",
+     "william_keating",
+     "hank_johnson",
+     "kevin_mullin",
+     "delbene",
+     "robin_kelly",
+     "dwight_evans",
+     "cleo_fields",
+     "shontel_brown",
+     "patrick_ryan",
+     "stephen_lynch",
+     "tlaib",
+     "john_garamendi",
+     "gabe_amo",
+     "brendan_boyle",
+     "jimmy_gomez",
+     "yassamin_ansari",
+     "nicole_nikki_budzinski",
+     "shri_thanedar",
+     "jason_crow",
+     "salud_carbajal",
+     "andrea_salinas",
+     "delia_ramirez",
+     "aoc",
+     "dan_goldman",
+     "brittany_pettersen",
+     "johnny_olszewski",
+     "maggie_goodlander",
+     "lizzie_fletcher",
+     "melanie_stansbury",
+     "teresa_leger_fernandez",
+     "becca_balint",
+     "emily_randall",
+     "john_mannion",
+     "john_larson",
+     "donald_beyer",
+     "maxwell_frost",
+     "suzanne_bonamici",
+     "jared_huffman",
+     "nadler",
+     "juan_vargas",
+     "ted_lieu",
+     "delauro",
+     "chellie_pingree",
+     "omar",
+     "chris_deluzio",
+     "ayanna_pressley",
+     "diana_degette",
+     "mike_levin",
+     "valerie_foushee",
+     "mark_desaulnier",
+     "mike_quigley",
+     "angie_craig",
+     "debbie_dingell",
+     "susie_lee",
+     "jared_golden",
+     "chuy_garcia",
+     "jan_schakowsky",
+     "steve_cohen",
+     "mike_thompson",
+     "suhas_subramanyam",
+     "grace_meng",
+     "donald_norcross",
+     "eugene_vindman",
+     "paul_tonko",
+     "george_latimer",
+     "greg_landsman",
+     "sarah_elfreth",
+     "robert_garcia",
+     "analilia_mejia",
+     "josh_gottheimer",
+     "robert_menendez",
+     "laura_friedman",
+     "nikema_williams",
+     "steven_horsford",
+     "kweisi_mfume",
+     "rick_larsen",
+     "jake_auchincloss",
+     "sarah_mcbride",
+     "emanuel_cleaver",
+     "bobby_scott",
+     "dina_titus",
+     "derek_tran",
+     "joyce_beatty",
+     "hillary_scholten",
+     "gabe_vasquez",
+     "lauren_underwood",
+     "lucy_mcbath",
+     "greg_stanton",
+     "linda_sanchez",
+     "lateefah_simon",
+     "frederica_wilson",
+     "raja_krishnamoorthi",
+     "doris_matsui",
+     "deborah_ross",
+     "sydney_kamlager_dove",
+     "andre_carson",
+     "glenn_ivey",
+     "george_whitesides",
+     "torres",
+     "marilyn_strickland",
+     "morgan_mcgarvey",
+     "jonathan_jackson",
+     "dave_min",
+     "sharice_davids",
+     "valerie_hoyle",
+     "judy_chu",
+     "khanna",
+     "j_correa"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-09-17",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/122",
+   "crs": {
+    "b": "This joint resolution proposes a constitutional amendment authorizing Congress and the states to (1) regulate and impose reasonable viewpoint-neutral limitations on the raising and spending of money by candidates and others to influence elections; and (2) regulate and enact public campaign financing systems, including those designed to restrict the influence of private wealth by offsetting the raising and spending…",
+    "x": "of money by candidates and others with increased public funding. The amendment grants Congress and the states the power to implement and enforce this amendment by legislation. They are allowed to distinguish between natural persons and corporations or other artificial entities created by law, including by prohibiting such entities from spending money to influence elections.",
+    "d": "Introduced in House",
+    "a": "2025-09-17"
+   }
+  },
   "119|H.J.Res. 131": {
    "s": "119",
    "n": "H.J.Res. 131",
@@ -6848,6 +7477,64 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/131"
+  },
+  "119|H.J.Res. 139": {
+   "s": "119",
+   "n": "H.J.Res. 139",
+   "c": "house",
+   "t": "Proposing an amendment to the Constitution of the United States requiring a balanced budget for the Federal Government.",
+   "m": [
+    {
+     "i": "Balance the Budget",
+     "k": "gov_balance",
+     "l": "Would amend the Constitution to cap yearly federal spending at the average receipts of the three prior years."
+    },
+    {
+     "i": "Cut Federal Spending & Reduce Debt",
+     "k": "cut_spending",
+     "l": "Would amend the Constitution to cap yearly federal spending at the average receipts of the three prior years.",
+     "d": "s"
+    }
+   ],
+   "st": "failed",
+   "sl": "Failed — failed on the floor",
+   "o": {
+    "c": "house",
+    "d": "2026-01-09"
+   },
+   "sp": {
+    "s": [
+     "andy_biggs"
+    ],
+    "c": [
+     "andrew_clyde",
+     "josh_brecheen"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-02-25",
+     "a": "Reported from House committee",
+     "x": "Reported by the Committee on Judiciary. H. Rept. 119-520."
+    },
+    {
+     "d": "2026-03-18",
+     "a": "Failed on the House floor",
+     "x": "Failed of passage/not agreed to in House On motion to suspend the rules and pass the resolution Failed by the Yeas and Nays: (2/3 required): 211 - 207 (Roll no. 95)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/139",
+   "crs": {
+    "b": "This joint resolution proposes a constitutional amendment prohibiting total federal expenditures for a year from exceeding the average annual federal receipts collected in the three prior years, adjusted for changes in the population of U.S. citizens and inflation. Expenditures for payment of debt and receipts derived from borrowing are excluded.",
+    "x": "Under the amendment, Congress may authorize specific expenditures in excess of the limit with (1) a roll call vote of two-thirds of each chamber, or (2) a roll call vote for any year in which a declaration of war is in effect. The amendment also prohibits any bill to levy a new tax or increase the rate of any tax from becoming law unless it has been approved by a roll call vote of two-thirds of the whole number of each chamber of Congress. The requirements take effect in the fifth year beginning after ratification of the amendment.",
+    "d": "Introduced in House",
+    "a": "2026-01-09"
+   }
   },
   "119|H.J.Res. 140": {
    "s": "119",
@@ -8426,6 +9113,105 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/139"
   },
+  "119|H.R. 154": {
+   "s": "119",
+   "n": "H.R. 154",
+   "c": "house",
+   "t": "Election Day Act",
+   "m": [
+    {
+     "i": "Expand Voting Access",
+     "k": "voting_access",
+     "l": "Would make Election Day a federal holiday.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "fitzpatrick"
+    ],
+    "c": [
+     "debbie_dingell",
+     "joe_wilson",
+     "chrissy_houlahan",
+     "joe_courtney",
+     "tom_suozzi",
+     "shri_thanedar",
+     "eugene_vindman",
+     "neguse",
+     "susie_lee",
+     "johnny_olszewski",
+     "greg_landsman",
+     "derek_tran",
+     "gilbert_cisneros"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/154",
+   "crs": {
+    "b": "This bill establishes Election Day as a federal holiday.",
+    "d": "Introduced in House",
+    "a": "2025-01-03"
+   }
+  },
+  "119|H.R. 158": {
+   "s": "119",
+   "n": "H.R. 158",
+   "c": "house",
+   "t": "CLEAN Elections Act",
+   "m": [
+    {
+     "i": "Redistricting & Gerrymandering",
+     "k": "redistricting_gerrymandering",
+     "l": "Would require independent nonpartisan commissions to draw congressional districts.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "fitzpatrick"
+    ],
+    "c": [
+     "chris_deluzio",
+     "angie_craig",
+     "eugene_vindman",
+     "tom_suozzi",
+     "greg_landsman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/158",
+   "crs": {
+    "b": "Citizen Legislature Anti-Corruption Reform of Elections Act or the CLEAN Elections Act This bill establishes requirements for nonpartisan redistricting.",
+    "x": "States must conduct congressional redistricting using a plan developed by a nonpartisan independent redistricting commission, beginning with the 2020 census. A state may not use federal funds provided for election administration purposes unless it certifies to the Election Assistance Commission that it conducts redistricting for its state legislative districts using a plan developed by a nonpartisan independent redistricting commission.",
+    "d": "Introduced in House",
+    "a": "2025-01-03"
+   }
+  },
   "119|H.R. 276": {
    "s": "119",
    "n": "H.R. 276",
@@ -9659,6 +10445,71 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1118"
   },
+  "119|H.R. 1180": {
+   "s": "119",
+   "n": "H.R. 1180",
+   "c": "house",
+   "t": "To repeal the Impoundment Control Act of 1974.",
+   "m": [
+    {
+     "i": "Power of the Purse",
+     "k": "power_of_purse",
+     "l": "Would repeal the Impoundment Control Act of 1974, which limits the President's power to withhold appropriated funds.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-11"
+   },
+   "sp": {
+    "s": [
+     "andrew_clyde"
+    ],
+    "c": [
+     "keith_self",
+     "andy_biggs",
+     "mary_miller",
+     "donalds",
+     "boebert",
+     "barry_moore",
+     "clay_higgins",
+     "eric_burlison",
+     "tim_burchett",
+     "chip_roy",
+     "troy_nehls",
+     "eli_crane",
+     "wesley_hunt",
+     "w_steube",
+     "mark_harris",
+     "thomas_tiffany",
+     "mtg",
+     "randy_weber",
+     "andy_harris",
+     "paul_gosar",
+     "brandon_gill",
+     "mark_amodei",
+     "ben_cline",
+     "cory_mills",
+     "victoria_spartz"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-11",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1180",
+   "crs": {
+    "b": "This bill repeals the Impoundment Control Act of 1974 (ICA). The ICA generally limits the authority of the President to impound (i.e., withhold from obligation or expenditure) funds that have been appropriated by Congress and establishes related procedures. It also establishes expedited legislative procedures that Congress may use to consider legislation to enact rescissions proposed by the President.",
+    "d": "Introduced in House",
+    "a": "2025-02-11"
+   }
+  },
   "119|H.R. 1181": {
    "s": "119",
    "n": "H.R. 1181",
@@ -10824,6 +11675,260 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1575"
   },
+  "119|H.R. 1589": {
+   "s": "119",
+   "n": "H.R. 1589",
+   "c": "house",
+   "t": "American Dream and Promise Act of 2025",
+   "m": [
+    {
+     "i": "Pathways to Citizenship",
+     "k": "immigration_reform",
+     "l": "Would let certain immigrants who arrived as minors earn conditional and then permanent resident status.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-26"
+   },
+   "sp": {
+    "s": [
+     "sylvia_garcia"
+    ],
+    "c": [
+     "nydia_velazquez",
+     "yvette_clarke",
+     "maria_salazar",
+     "zoe_lofgren",
+     "jayapal",
+     "delia_ramirez",
+     "j_correa",
+     "judy_chu",
+     "jeffries",
+     "kclark",
+     "aguilar",
+     "ted_lieu",
+     "neguse",
+     "delbene",
+     "raskin",
+     "delauro",
+     "bennie_thompson",
+     "bobby_scott",
+     "maxine_waters",
+     "pallone",
+     "neal",
+     "adam_smith",
+     "angie_craig",
+     "meeks",
+     "takano",
+     "rick_larsen",
+     "jared_huffman",
+     "jim_himes",
+     "joseph_morelle",
+     "jim_mcgovern",
+     "adriano_espaillat",
+     "casar",
+     "grace_meng",
+     "teresa_leger_fernandez",
+     "shomari_figures",
+     "terri_sewell",
+     "yassamin_ansari",
+     "greg_stanton",
+     "mike_thompson",
+     "ami_bera",
+     "doris_matsui",
+     "john_garamendi",
+     "josh_harder",
+     "mark_desaulnier",
+     "nancy_pelosi",
+     "lateefah_simon",
+     "adam_gray",
+     "kevin_mullin",
+     "sam_liccardo",
+     "khanna",
+     "jimmy_panetta",
+     "jim_costa",
+     "salud_carbajal",
+     "julia_brownley",
+     "george_whitesides",
+     "luz_rivas",
+     "gilbert_cisneros",
+     "raul_ruiz",
+     "laura_friedman",
+     "brad_sherman",
+     "jimmy_gomez",
+     "norma_torres",
+     "linda_sanchez",
+     "robert_garcia",
+     "nanette_barragan",
+     "derek_tran",
+     "mike_levin",
+     "scott_peters",
+     "sara_jacobs",
+     "juan_vargas",
+     "diana_degette",
+     "jason_crow",
+     "brittany_pettersen",
+     "john_larson",
+     "joe_courtney",
+     "jahana_hayes",
+     "sarah_mcbride",
+     "darren_soto",
+     "maxwell_frost",
+     "kathy_castor",
+     "frederica_wilson",
+     "debbie_wasserman_schultz",
+     "sanford_bishop",
+     "hank_johnson",
+     "nikema_williams",
+     "lucy_mcbath",
+     "jill_tokuda",
+     "sharice_davids",
+     "jonathan_jackson",
+     "robin_kelly",
+     "chuy_garcia",
+     "mike_quigley",
+     "sean_casten",
+     "danny_davis",
+     "raja_krishnamoorthi",
+     "jan_schakowsky",
+     "brad_schneider",
+     "bill_foster",
+     "nicole_nikki_budzinski",
+     "lauren_underwood",
+     "eric_sorensen",
+     "frank_mrvan",
+     "andre_carson",
+     "morgan_mcgarvey",
+     "troy_carter",
+     "lori_trahan",
+     "seth_moulton",
+     "ayanna_pressley",
+     "william_keating",
+     "johnny_olszewski",
+     "sarah_elfreth",
+     "glenn_ivey",
+     "steny_hoyer",
+     "april_mcclain_delaney",
+     "kweisi_mfume",
+     "chellie_pingree",
+     "hillary_scholten",
+     "debbie_dingell",
+     "kristen_mcdonald_rivet",
+     "haley_stevens",
+     "tlaib",
+     "shri_thanedar",
+     "kelly_morrison",
+     "betty_mccollum",
+     "omar",
+     "wesley_bell",
+     "emanuel_cleaver",
+     "deborah_ross",
+     "valerie_foushee",
+     "alma_adams",
+     "herbert_conaway",
+     "josh_gottheimer",
+     "robert_menendez",
+     "nellie_pou",
+     "lamonica_mciver",
+     "bonnie_watson_coleman",
+     "melanie_stansbury",
+     "gabe_vasquez",
+     "dina_titus",
+     "steven_horsford",
+     "tom_suozzi",
+     "dan_goldman",
+     "nadler",
+     "aoc",
+     "torres",
+     "george_latimer",
+     "paul_tonko",
+     "joyce_beatty",
+     "shontel_brown",
+     "suzanne_bonamici",
+     "maxine_dexter",
+     "valerie_hoyle",
+     "janelle_bynum",
+     "andrea_salinas",
+     "brendan_boyle",
+     "dwight_evans",
+     "madeleine_dean",
+     "mary_scanlon",
+     "chrissy_houlahan",
+     "summer_lee",
+     "chris_deluzio",
+     "gabe_amo",
+     "seth_magaziner",
+     "clyburn",
+     "steve_cohen",
+     "lizzie_fletcher",
+     "al_green",
+     "veronica_escobar",
+     "joaquin_castro",
+     "henry_cuellar",
+     "crockett",
+     "julie_johnson",
+     "marc_veasey",
+     "lloyd_doggett",
+     "jennifer_mcclellan",
+     "eugene_vindman",
+     "donald_beyer",
+     "suhas_subramanyam",
+     "becca_balint",
+     "emily_randall",
+     "kim_schrier",
+     "marilyn_strickland",
+     "mark_pocan",
+     "gwen_moore",
+     "jake_auchincloss",
+     "dave_min",
+     "donald_norcross",
+     "lois_frankel",
+     "patrick_ryan",
+     "vicente_gonzalez",
+     "maggie_goodlander",
+     "sydney_kamlager_dove",
+     "greg_landsman",
+     "cleo_fields",
+     "stephen_lynch",
+     "john_mannion",
+     "ed_case",
+     "timothy_kennedy",
+     "susie_lee",
+     "emilia_sykes",
+     "james_walkinshaw",
+     "jared_moskowitz",
+     "adelita_grijalva",
+     "christian_menefee",
+     "analilia_mejia",
+     "chris_pappas",
+     "marcy_kaptur",
+     "josh_riley",
+     "fitzpatrick",
+     "laura_gillen"
+    ]
+   },
+   "su": {
+    "c": 11
+   },
+   "h": [
+    {
+     "d": "2025-02-26",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1589",
+   "crs": {
+    "b": "This bill provides certain non-U.S. nationals ( aliens under federal law) with a path to receive permanent resident status and contains other immigration-related provisions. The Department of Homeland Security (DHS) or the Department of Justice (DOJ) shall provide conditional permanent resident status for 10 years to a qualifying individual who entered the United States as a minor and (1) is deportable or…",
+    "x": "inadmissible, (2) has deferred enforced departure (DED) status or temporary protected status (TPS), or (3) is the child of certain classes of nonimmigrants. The bill imposes various qualifying requirements, such as the individual being continuously physically present in the United States since January 1, 2021, passing a background check, and being enrolled in or having completed certain educational programs. DHS shall remove the conditions placed on permanent resident status granted under this bill if the individual applies and meets certain requirements, such as completing certain programs at an educational institution, serving in the military, or being employed. Furthermore, DHS or DOJ shall provide lawful permanent resident status to certain individuals who had TPS, were eligible for TPS, or were eligible for DED status on certain dates. Such individuals must meet certain requirements and apply for such status within three years of this bill's enactment. This bill also repeals a restriction that bars a state from providing higher education benefits to undocumented individuals unless those benefits are available to all U.S. nationals without regard to residency in the state.",
+    "d": "Introduced in House",
+    "a": "2025-02-26"
+   }
+  },
   "119|H.R. 1637": {
    "s": "119",
    "n": "H.R. 1637",
@@ -11759,6 +12864,146 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2056"
   },
+  "119|H.R. 2069": {
+   "s": "119",
+   "n": "H.R. 2069",
+   "c": "house",
+   "t": "Stop Secret Spending Act of 2025",
+   "m": [
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Requires agencies to report other transaction agreement spending on USAspending.gov.",
+     "d": "s"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — became law",
+   "o": {
+    "c": "house",
+    "d": "2025-03-11"
+   },
+   "sp": {
+    "s": [
+     "barry_moore"
+    ],
+    "c": [
+     "jimmy_panetta",
+     "maggie_goodlander",
+     "harriet_hageman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-11",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-07-20",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H4657-4658)"
+    },
+    {
+     "d": "2026-08-07",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-09-03",
+     "a": "Presented to the President",
+     "x": "Presented to President."
+    },
+    {
+     "d": "2026-09-11",
+     "a": "Signed by the President",
+     "x": "Signed by President."
+    },
+    {
+     "d": "2026-09-11",
+     "a": "Became law",
+     "x": "Became Public Law No: 119-106."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2069",
+   "crs": {
+    "b": "This bill expands a requirement for federal agencies to report expenditures on the USAspending.gov website to include other transaction agreement expenditures. (Other transaction agreements, or OTAs, are contractual instruments other than standard procurement contracts, grants, or cooperative agreements; they are exempt from many federal procurement laws and regulations).",
+    "x": "Under current law, federal agencies must report expenditures on federal awards to USAspending.gov with the term federal award defined as federal grants, loans, cooperative agreements, contracts, and certain other types of expenditures. This bill expands the definition of federal award to include expenditures under OTAs, and therefore such expenditures must be included on the USAspending.gov website. The Department of the Treasury must ensure that data relating to OTAs are automatically transmitted to the website and a centralized view of this data is available on the website. Treasury must also annually post on the USAspending.gov website a report that includes (1) the total amount of federal spending on federal awards for which data has not been posted on the website, and (2) the reason why such spending data was not posted. For 10 years after enactment, the Office of Inspector General of specified federal agencies must periodically submit to Congress and make publicly available a report assessing the agency's spending data and use of data standards.",
+    "d": "Introduced in House",
+    "a": "2025-03-11"
+   }
+  },
+  "119|H.R. 2352": {
+   "s": "119",
+   "n": "H.R. 2352",
+   "c": "house",
+   "t": "Abolish Super PACs Act",
+   "m": [
+    {
+     "i": "Get Money Out of Politics",
+     "k": "campaign_finance",
+     "l": "Would place limits on contributions to super PACs that make independent expenditures.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-26"
+   },
+   "sp": {
+    "s": [
+     "summer_lee"
+    ],
+    "c": [
+     "khanna",
+     "jim_mcgovern",
+     "jayapal",
+     "tlaib",
+     "chris_deluzio",
+     "delia_ramirez",
+     "chuy_garcia",
+     "kelly_morrison",
+     "melanie_stansbury",
+     "mike_thompson",
+     "casar",
+     "sarah_elfreth",
+     "valerie_foushee",
+     "al_green",
+     "grace_meng",
+     "emily_randall",
+     "yassamin_ansari",
+     "jill_tokuda",
+     "seth_magaziner",
+     "omar",
+     "ayanna_pressley",
+     "robert_garcia",
+     "adelita_grijalva",
+     "mark_desaulnier",
+     "maxine_dexter",
+     "paul_tonko",
+     "maxwell_frost",
+     "frederica_wilson",
+     "zoe_lofgren",
+     "gabe_amo",
+     "mark_pocan",
+     "judy_chu",
+     "neguse"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-03-26",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2352"
+  },
   "119|H.R. 2478": {
    "s": "119",
    "n": "H.R. 2478",
@@ -12040,6 +13285,221 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2696"
+  },
+  "119|H.R. 2743": {
+   "s": "119",
+   "n": "H.R. 2743",
+   "c": "house",
+   "t": "Raise the Wage Act of 2025",
+   "m": [
+    {
+     "i": "Raise the Minimum Wage",
+     "k": "minimum_wage",
+     "l": "Would increase the federal minimum wage.",
+     "d": "s"
+    },
+    {
+     "i": "Raise Wages & Protect Workers",
+     "k": "econ_workers",
+     "l": "Would increase the federal minimum wage.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-04-08"
+   },
+   "sp": {
+    "s": [
+     "bobby_scott"
+    ],
+    "c": [
+     "casar",
+     "jahana_hayes",
+     "lucy_mcbath",
+     "gwen_moore",
+     "donald_beyer",
+     "frank_mrvan",
+     "deborah_ross",
+     "takano",
+     "jill_tokuda",
+     "betty_mccollum",
+     "jimmy_panetta",
+     "brendan_boyle",
+     "emanuel_cleaver",
+     "brad_schneider",
+     "lauren_underwood",
+     "chellie_pingree",
+     "robin_kelly",
+     "william_keating",
+     "paul_tonko",
+     "lori_trahan",
+     "bill_foster",
+     "tlaib",
+     "hank_johnson",
+     "stephen_lynch",
+     "joaquin_castro",
+     "glenn_ivey",
+     "diana_degette",
+     "jan_schakowsky",
+     "seth_moulton",
+     "donald_norcross",
+     "salud_carbajal",
+     "khanna",
+     "nikema_williams",
+     "john_garamendi",
+     "cleo_fields",
+     "aoc",
+     "nicole_nikki_budzinski",
+     "mike_quigley",
+     "delia_ramirez",
+     "mike_thompson",
+     "sean_casten",
+     "robert_menendez",
+     "steven_horsford",
+     "morgan_mcgarvey",
+     "suzanne_bonamici",
+     "omar",
+     "dina_titus",
+     "juan_vargas",
+     "tom_suozzi",
+     "madeleine_dean",
+     "lateefah_simon",
+     "mark_pocan",
+     "grace_meng",
+     "bennie_thompson",
+     "julie_johnson",
+     "chris_deluzio",
+     "sara_jacobs",
+     "julia_brownley",
+     "summer_lee",
+     "ted_lieu",
+     "delauro",
+     "veronica_escobar",
+     "joyce_beatty",
+     "maxine_waters",
+     "jimmy_gomez",
+     "judy_chu",
+     "sarah_mcbride",
+     "timothy_kennedy",
+     "kathy_castor",
+     "seth_magaziner",
+     "kevin_mullin",
+     "brad_sherman",
+     "frederica_wilson",
+     "gabe_amo",
+     "dan_goldman",
+     "teresa_leger_fernandez",
+     "yassamin_ansari",
+     "jennifer_mcclellan",
+     "neguse",
+     "melanie_stansbury",
+     "nanette_barragan",
+     "patrick_ryan",
+     "mary_scanlon",
+     "terri_sewell",
+     "delbene",
+     "valerie_foushee",
+     "linda_sanchez",
+     "debbie_wasserman_schultz",
+     "steny_hoyer",
+     "kweisi_mfume",
+     "chuy_garcia",
+     "robert_garcia",
+     "haley_stevens",
+     "raskin",
+     "brittany_pettersen",
+     "joseph_morelle",
+     "john_mannion",
+     "debbie_dingell",
+     "jason_crow",
+     "mark_desaulnier",
+     "darren_soto",
+     "raja_krishnamoorthi",
+     "shontel_brown",
+     "danny_davis",
+     "jayapal",
+     "becca_balint",
+     "yvette_clarke",
+     "ayanna_pressley",
+     "shri_thanedar",
+     "sarah_elfreth",
+     "torres",
+     "pallone",
+     "lloyd_doggett",
+     "angie_craig",
+     "maxwell_frost",
+     "marilyn_strickland",
+     "alma_adams",
+     "clyburn",
+     "suhas_subramanyam",
+     "valerie_hoyle",
+     "marcy_kaptur",
+     "maxine_dexter",
+     "jared_huffman",
+     "josh_gottheimer",
+     "rick_larsen",
+     "laura_friedman",
+     "jim_mcgovern",
+     "sydney_kamlager_dove",
+     "al_green",
+     "jonathan_jackson",
+     "joe_courtney",
+     "herbert_conaway",
+     "doris_matsui",
+     "lamonica_mciver",
+     "andrea_salinas",
+     "andre_carson",
+     "wesley_bell",
+     "johnny_olszewski",
+     "shomari_figures",
+     "nancy_pelosi",
+     "zoe_lofgren",
+     "steve_cohen",
+     "april_mcclain_delaney",
+     "bonnie_watson_coleman",
+     "dwight_evans",
+     "norma_torres",
+     "emily_randall",
+     "kelly_morrison",
+     "george_latimer",
+     "gilbert_cisneros",
+     "janelle_bynum",
+     "mike_levin",
+     "john_larson",
+     "jim_himes",
+     "adriano_espaillat",
+     "sylvia_garcia",
+     "james_walkinshaw",
+     "adelita_grijalva",
+     "ami_bera",
+     "raul_ruiz",
+     "crockett",
+     "eugene_vindman",
+     "chrissy_houlahan",
+     "luz_rivas",
+     "emilia_sykes",
+     "nellie_pou",
+     "christian_menefee",
+     "lizzie_fletcher",
+     "dave_min",
+     "greg_stanton",
+     "lois_frankel"
+    ]
+   },
+   "su": {
+    "c": 7
+   },
+   "h": [
+    {
+     "d": "2025-04-08",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2743"
   },
   "119|H.R. 2880": {
    "s": "119",
@@ -12330,6 +13790,157 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3486"
   },
+  "119|H.R. 3513": {
+   "s": "119",
+   "n": "H.R. 3513",
+   "c": "house",
+   "t": "Supreme Court Ethics, Recusal, and Transparency Act of 2025",
+   "m": [
+    {
+     "i": "Supreme Court Ethics Code",
+     "k": "scotus_ethics",
+     "l": "Would require the Supreme Court to adopt a code of conduct and stricter gift and income disclosure rules for justices.",
+     "d": "s"
+    },
+    {
+     "i": "Supreme Court Reform",
+     "k": "scotus_reform",
+     "l": "Would require the Supreme Court to adopt a code of conduct and stricter gift and income disclosure rules for justices.",
+     "d": "s"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would require the Supreme Court to adopt a code of conduct and stricter gift and income disclosure rules for justices.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-05-20"
+   },
+   "sp": {
+    "s": [
+     "hank_johnson"
+    ],
+    "c": [
+     "julia_brownley",
+     "andre_carson",
+     "madeleine_dean",
+     "lloyd_doggett",
+     "cleo_fields",
+     "bill_foster",
+     "maxwell_frost",
+     "dan_goldman",
+     "summer_lee",
+     "ted_lieu",
+     "jennifer_mcclellan",
+     "dave_min",
+     "nadler",
+     "chellie_pingree",
+     "delia_ramirez",
+     "raskin",
+     "deborah_ross",
+     "mary_scanlon",
+     "greg_stanton",
+     "bennie_thompson",
+     "jill_tokuda",
+     "juan_vargas",
+     "angie_craig",
+     "ayanna_pressley",
+     "neguse",
+     "shri_thanedar",
+     "lamonica_mciver",
+     "teresa_leger_fernandez",
+     "nikema_williams",
+     "chuy_garcia",
+     "aoc",
+     "becca_balint",
+     "kevin_mullin",
+     "eric_sorensen",
+     "tlaib",
+     "raja_krishnamoorthi",
+     "yassamin_ansari",
+     "adam_smith",
+     "marilyn_strickland",
+     "brad_sherman",
+     "dwight_evans",
+     "maxine_dexter",
+     "johnny_olszewski",
+     "mark_desaulnier",
+     "nicole_nikki_budzinski",
+     "seth_magaziner",
+     "joyce_beatty",
+     "sean_casten",
+     "hillary_scholten",
+     "john_larson",
+     "mike_levin",
+     "mike_quigley",
+     "susie_lee",
+     "valerie_hoyle",
+     "donald_norcross",
+     "haley_stevens",
+     "jason_crow",
+     "greg_landsman",
+     "lateefah_simon",
+     "chris_deluzio",
+     "analilia_mejia",
+     "paul_tonko",
+     "frank_mrvan",
+     "jonathan_jackson",
+     "maxine_waters",
+     "lauren_underwood",
+     "al_green",
+     "robert_menendez",
+     "rick_larsen",
+     "christian_menefee",
+     "morgan_mcgarvey",
+     "chris_pappas",
+     "shontel_brown",
+     "veronica_escobar",
+     "lizzie_fletcher",
+     "gabe_vasquez",
+     "eugene_vindman",
+     "jahana_hayes",
+     "robert_garcia",
+     "casar",
+     "lucy_mcbath",
+     "kim_schrier",
+     "frederica_wilson",
+     "linda_sanchez",
+     "stephen_lynch",
+     "troy_carter",
+     "mark_pocan",
+     "nanette_barragan",
+     "judy_chu",
+     "nellie_pou",
+     "emily_randall",
+     "james_walkinshaw",
+     "lois_frankel",
+     "gabe_amo",
+     "suhas_subramanyam"
+    ]
+   },
+   "su": {
+    "c": 3
+   },
+   "h": [
+    {
+     "d": "2025-05-20",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3513",
+   "crs": {
+    "b": "This bill makes various changes related to the ethical standards, financial disclosure requirements, and recusal requirements that apply to Supreme Court Justices. Among the changes, the bill requires the Supreme Court to",
+    "x": "• adopt a code of conduct for Justices and establish procedures to receive and investigate complaints of judicial misconduct; • adopt rules governing the disclosure of gifts, income, or reimbursements received by the Justices and law clerks that are at least as rigorous as the House and Senate disclosure rules; and • establish procedural rules requiring each party or amicus to disclose any gift, income, or reimbursement provided to Justices. Additionally, the bill • expands the circumstances under which a Justice or judge must be disqualified; and • requires the Supreme Court and the Judicial Conference to establish procedural rules for prohibiting the filing of or striking an amicus brief that would result in the disqualification of a Justice, judge, or magistrate judge.",
+    "d": "Introduced in House",
+    "a": "2025-05-20"
+   }
+  },
   "119|H.R. 3535": {
    "s": "119",
    "n": "H.R. 3535",
@@ -12376,6 +13987,48 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3535"
+  },
+  "119|H.R. 3554": {
+   "s": "119",
+   "n": "H.R. 3554",
+   "c": "house",
+   "t": "Close the Revolving Door Act of 2025",
+   "m": [
+    {
+     "i": "Lobbying Revolving Door",
+     "k": "lobbying_revolving_door",
+     "l": "Would add tighter controls and limits on revolving-door lobbying.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-05-21"
+   },
+   "sp": {
+    "s": [
+     "neguse"
+    ],
+    "c": [
+     "angie_craig",
+     "chris_deluzio",
+     "patrick_ryan",
+     "hillary_scholten",
+     "aoc",
+     "khanna",
+     "josh_riley"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-21",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3554"
   },
   "119|H.R. 3565": {
    "s": "119",
@@ -13800,6 +15453,130 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4975"
   },
+  "119|H.R. 5068": {
+   "s": "119",
+   "n": "H.R. 5068",
+   "c": "house",
+   "t": "MORE Act",
+   "m": [
+    {
+     "i": "Cannabis Reform",
+     "k": "cannabis_reform",
+     "l": "Would decriminalize and deschedule cannabis and provide for expunging certain cannabis offenses.",
+     "d": "s"
+    },
+    {
+     "i": "Criminal Justice Reform",
+     "k": "justice_reform",
+     "l": "Would decriminalize and deschedule cannabis and provide for expunging certain cannabis offenses.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-08-29"
+   },
+   "sp": {
+    "s": [
+     "nadler"
+    ],
+    "c": [
+     "dina_titus",
+     "omar",
+     "nydia_velazquez",
+     "ted_lieu",
+     "steve_cohen",
+     "morgan_mcgarvey",
+     "j_correa",
+     "shri_thanedar",
+     "becca_balint",
+     "chellie_pingree",
+     "paul_tonko",
+     "salud_carbajal",
+     "adam_smith",
+     "lloyd_doggett",
+     "jayapal",
+     "tlaib",
+     "emanuel_cleaver",
+     "frederica_wilson",
+     "julia_brownley",
+     "diana_degette",
+     "jared_huffman",
+     "nikema_williams",
+     "maxwell_frost",
+     "bonnie_watson_coleman",
+     "adriano_espaillat",
+     "robin_kelly",
+     "sylvia_garcia",
+     "mark_pocan",
+     "troy_carter",
+     "delbene",
+     "brad_sherman",
+     "chuy_garcia",
+     "crockett",
+     "casar",
+     "khanna",
+     "hank_johnson",
+     "frank_mrvan",
+     "kathy_castor",
+     "raskin",
+     "lateefah_simon",
+     "jason_crow",
+     "ayanna_pressley",
+     "bill_foster",
+     "chris_deluzio",
+     "mary_scanlon",
+     "jahana_hayes",
+     "betty_mccollum",
+     "robert_garcia",
+     "dwight_evans",
+     "shontel_brown",
+     "summer_lee",
+     "delia_ramirez",
+     "teresa_leger_fernandez",
+     "mike_levin",
+     "jennifer_mcclellan",
+     "adelita_grijalva",
+     "emily_randall",
+     "julie_johnson",
+     "emilia_sykes",
+     "joaquin_castro",
+     "kweisi_mfume",
+     "jim_mcgovern",
+     "jan_schakowsky",
+     "torres",
+     "brendan_boyle",
+     "donald_beyer",
+     "nicole_nikki_budzinski",
+     "suzanne_bonamici",
+     "grace_meng",
+     "valerie_hoyle",
+     "melanie_stansbury",
+     "marilyn_strickland",
+     "yassamin_ansari",
+     "valerie_foushee"
+    ]
+   },
+   "su": {
+    "c": 2
+   },
+   "h": [
+    {
+     "d": "2025-08-29",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5068",
+   "crs": {
+    "b": "Marijuana Opportunity Reinvestment and Expungement Act or the MORE Act This bill decriminalizes marijuana.",
+    "x": "Specifically, it removes marijuana from the list of scheduled substances under the Controlled Substances Act and eliminates criminal penalties for an individual who manufactures, distributes, or possesses marijuana. The bill replaces statutory references to marijuana and marihuana with cannabis . The bill also makes changes related to the economic impact of decriminalization, including the following: • requires the Bureau of Labor Statistics to regularly publish demographic data on cannabis business owners and employees, • establishes a trust fund to support various programs and services for individuals and businesses in communities impacted by the war on drugs, • imposes an excise tax on cannabis products produced in or imported into the United States and an occupational tax on cannabis production facilities and export warehouses, and • makes Small Business Administration loans and services available to entities that are cannabis-related legitimate businesses or service providers. The bill also makes changes to other federal programs and legal processes to account for decriminalization, including the following: • prohibits the denial of federal public benefits to a person on the basis of certain cannabis-related conduct or convictions, • prohibits the denial of benefits and protections under immigration laws on the basis of an event (e.g., conduct or conviction) relating to possession or use of cannabis that is no longer prohibited under the bill, and • establishes a process to expunge convictions and conduct sentencing review hearings related to federal cannabis offenses.",
+    "d": "Introduced in House",
+    "a": "2025-08-29"
+   }
+  },
   "119|H.R. 5140": {
    "s": "119",
    "n": "H.R. 5140",
@@ -13904,6 +15681,55 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5214"
+  },
+  "119|H.R. 5238": {
+   "s": "119",
+   "n": "H.R. 5238",
+   "c": "house",
+   "t": "Stop Super PAC-Candidate Coordination Act",
+   "m": [
+    {
+     "i": "Get Money Out of Politics",
+     "k": "campaign_finance",
+     "l": "Would treat spending coordinated with a candidate as a campaign contribution and penalize breaking the limits.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-09"
+   },
+   "sp": {
+    "s": [
+     "delia_ramirez"
+    ],
+    "c": [
+     "kevin_mullin",
+     "tlaib",
+     "betty_mccollum",
+     "summer_lee",
+     "nanette_barragan",
+     "hank_johnson",
+     "julia_brownley",
+     "valerie_foushee"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5238",
+   "crs": {
+    "b": "This bill treats certain payments for coordinated expenditures as campaign contributions for purposes of disclosure and reporting requirements. The bill generally defines a coordinated expenditure as a payment made by any person in cooperation with a candidate, an authorized committee of a candidate, a political committee of a political party, or an agent of a candidate or committee.",
+    "x": "Further, the bill sets forth penalties for willfully violating limits related to making contributions to a candidate for coordinated expenditures. The bill also prohibits a candidate or an individual holding federal office from soliciting, receiving, directing, or transferring funds to or on behalf of certain types of political committees.",
+    "d": "Introduced in House",
+    "a": "2025-09-09"
+   }
   },
   "119|H.R. 5272": {
    "s": "119",
@@ -14422,6 +16248,109 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5427"
+  },
+  "119|H.R. 5449": {
+   "s": "119",
+   "n": "H.R. 5449",
+   "c": "house",
+   "t": "Redistricting Reform Act of 2025",
+   "m": [
+    {
+     "i": "Redistricting & Gerrymandering",
+     "k": "redistricting_gerrymandering",
+     "l": "Would require congressional maps to be drawn by independent commissions and generally bar mid-decade redistricting.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-18"
+   },
+   "sp": {
+    "s": [
+     "zoe_lofgren"
+    ],
+    "c": [
+     "julia_brownley",
+     "john_larson",
+     "deborah_ross",
+     "marc_veasey",
+     "aguilar",
+     "nanette_barragan",
+     "wesley_bell",
+     "ami_bera",
+     "salud_carbajal",
+     "judy_chu",
+     "gilbert_cisneros",
+     "emanuel_cleaver",
+     "j_correa",
+     "jim_costa",
+     "mark_desaulnier",
+     "lloyd_doggett",
+     "laura_friedman",
+     "john_garamendi",
+     "robert_garcia",
+     "jimmy_gomez",
+     "josh_harder",
+     "jared_huffman",
+     "hank_johnson",
+     "sydney_kamlager_dove",
+     "khanna",
+     "mike_levin",
+     "sam_liccardo",
+     "ted_lieu",
+     "doris_matsui",
+     "dave_min",
+     "kevin_mullin",
+     "jimmy_panetta",
+     "nancy_pelosi",
+     "scott_peters",
+     "luz_rivas",
+     "raul_ruiz",
+     "linda_sanchez",
+     "brad_sherman",
+     "lateefah_simon",
+     "takano",
+     "mike_thompson",
+     "norma_torres",
+     "derek_tran",
+     "george_whitesides",
+     "maxine_waters",
+     "sara_jacobs",
+     "adam_gray",
+     "greg_landsman",
+     "juan_vargas",
+     "andre_carson",
+     "frank_mrvan",
+     "al_green",
+     "valerie_foushee",
+     "mike_quigley",
+     "bobby_scott",
+     "james_walkinshaw",
+     "nicole_nikki_budzinski",
+     "raskin",
+     "lois_frankel"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-09-18",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5449",
+   "crs": {
+    "b": "This bill sets forth requirements for congressional redistricting and generally prohibits mid-decade redistricting. Specifically, the bill requires that congressional redistricting be conducted in accordance with a plan developed by (1) a state-established independent commission; or (2) if such a commission does not enact a plan, a three-judge panel from a U.S. District Court.",
+    "x": "This requirement does not apply to a state that has a plan developed and approved by an independent redistricting commission that complies with specified requirements. The bill outlines the criteria for a redistricting plan, including that congressional districts must be drawn to (1) ensure the practical ability of a protected group to participate in the political process, nominate candidates, and elect representatives of choice; and (2) represent communities of interest and neighborhoods. Additionally, the bill prohibits the use of a redistricting plan that was drawn with the intent (or has the effect of) materially favoring or disfavoring any political party. Further, the bill establishes the requirements for appointing members to a state-established independent redistricting commission, including diversity requirements. The Government Accountability Office must report on the extent to which these commissions meet the diversity requirements. The bill includes a provision to prevent states from redistricting more than once following an apportionment (i.e., mid-decade redistricting). The bill also directs the Election Assistance Commission to make payments to states to carry out congressional redistricting.",
+    "d": "Introduced in House",
+    "a": "2025-09-18"
+   }
   },
   "119|H.R. 5552": {
    "s": "119",
@@ -15439,6 +17368,39 @@
     "a": "2026-02-03"
    }
   },
+  "119|H.R. 7221": {
+   "s": "119",
+   "n": "H.R. 7221",
+   "c": "house",
+   "t": "Stopping Wall Street From Competing With Main Street Homebuyers Act",
+   "m": [
+    {
+     "i": "Big Investors Buying Homes",
+     "k": "institutional_homebuyers",
+     "l": "Would bar certain large private funds and investment companies from buying single-family homes.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-01-22"
+   },
+   "sp": {
+    "s": [
+     "luna"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-22",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7221"
+  },
   "119|H.R. 7256": {
    "s": "119",
    "n": "H.R. 7256",
@@ -15746,6 +17708,65 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7691"
   },
+  "119|H.R. 7692": {
+   "s": "119",
+   "n": "H.R. 7692",
+   "c": "house",
+   "t": "Supreme Court Ethics and Investigations Act",
+   "m": [
+    {
+     "i": "Supreme Court Ethics Code",
+     "k": "scotus_ethics",
+     "l": "Would create an Office of Ethics Counsel and an Office of Investigative Counsel within the Supreme Court.",
+     "d": "s"
+    },
+    {
+     "i": "Supreme Court Reform",
+     "k": "scotus_reform",
+     "l": "Would create an Office of Ethics Counsel and an Office of Investigative Counsel within the Supreme Court.",
+     "d": "s"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would create an Office of Ethics Counsel and an Office of Investigative Counsel within the Supreme Court.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-02-25"
+   },
+   "sp": {
+    "s": [
+     "dan_goldman"
+    ],
+    "c": [
+     "hank_johnson",
+     "nadler",
+     "paul_tonko",
+     "shri_thanedar",
+     "sylvia_garcia",
+     "raja_krishnamoorthi",
+     "glenn_ivey",
+     "greg_landsman",
+     "george_whitesides"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-02-25",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7692"
+  },
   "119|H.R. 7757": {
    "s": "119",
    "n": "H.R. 7757",
@@ -15989,6 +18010,59 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7961"
+  },
+  "119|H.R. 7974": {
+   "s": "119",
+   "n": "H.R. 7974",
+   "c": "house",
+   "t": "To amend the Federal Funding Accountability and Transparency Act of 2006 to ensure real-time public access to Federal award information.",
+   "m": [
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would require real-time public access to federal award information.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-03-18"
+   },
+   "sp": {
+    "s": [
+     "josh_brecheen"
+    ],
+    "c": [
+     "jimmy_panetta",
+     "chip_roy",
+     "nicholas_begich",
+     "clay_higgins",
+     "michael_cloud",
+     "donalds",
+     "diana_harshbarger",
+     "keith_self",
+     "rfine",
+     "ed_case",
+     "sheri_biggs",
+     "don_davis",
+     "scott_perry",
+     "mark_harris",
+     "gary_palmer",
+     "ben_cline",
+     "addison_mcdowell",
+     "susie_lee"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-03-18",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7974"
   },
   "119|H.R. 8352": {
    "s": "119",
@@ -17825,6 +19899,45 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11003"
   },
+  "119|H.R. 11143": {
+   "s": "119",
+   "n": "H.R. 11143",
+   "c": "house",
+   "t": "Voter ID Act",
+   "m": [
+    {
+     "i": "Expand Voting Access",
+     "k": "voting_access",
+     "l": "Would require voters to show identification to cast a ballot in federal elections.",
+     "d": "o"
+    },
+    {
+     "i": "Voter ID & Election Integrity",
+     "k": "voter_id",
+     "l": "Would require voters to show identification to cast a ballot in federal elections.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-11-24"
+   },
+   "sp": {
+    "s": [
+     "bryan_steil"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-11-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11143"
+  },
   "119|H.R. 11194": {
    "s": "119",
    "n": "H.R. 11194",
@@ -18410,6 +20523,53 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5"
   },
+  "119|S. 45": {
+   "s": "119",
+   "n": "S. 45",
+   "c": "senate",
+   "t": "Balanced Budget Accountability Act",
+   "m": [
+    {
+     "i": "Balance the Budget",
+     "k": "gov_balance",
+     "l": "Would withhold pay from Members of Congress in a chamber that has not adopted a balanced budget resolution."
+    },
+    {
+     "i": "Cut Federal Spending & Reduce Debt",
+     "k": "cut_spending",
+     "l": "Would withhold pay from Members of Congress in a chamber that has not adopted a balanced budget resolution.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-09"
+   },
+   "sp": {
+    "s": [
+     "daines"
+    ],
+    "c": [
+     "mccormick"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-09",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/45",
+   "crs": {
+    "b": "This bill withholds Members of Congress's salaries in each chamber if the Office of Management and Budget (OMB) does not certify that the chamber has adopted a balanced budget. The bill also requires that revenue increases be agreed upon by an affirmative three-fifths vote in each chamber.",
+    "x": "Balanced budget means a concurrent budget resolution providing that for FY2035 and each succeeding fiscal year to which the resolution applies total outlays do not exceed total receipts and are not more than 18% of the projected gross domestic product for such fiscal year. For the 119th Congress, if OMB does not certify that a chamber has adopted a balanced budget for the next fiscal year before April 16, salaries of Members of that chamber must be held in escrow until passage of a balanced budget or, if none is passed, the conclusion of the 119th Congress. For subsequent Congresses, if OMB does not certify that a chamber has adopted a balanced budget for the next fiscal year before April 16, each Member of that chamber shall be paid at the rate of $1 annually for the remainder of the calendar year.",
+    "d": "Introduced in Senate",
+    "a": "2025-01-09"
+   }
+  },
   "119|S. 51": {
    "s": "119",
    "n": "S. 51",
@@ -18568,6 +20728,108 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/88"
+  },
+  "119|S. 128": {
+   "s": "119",
+   "n": "S. 128",
+   "c": "senate",
+   "t": "SAVE Act",
+   "m": [
+    {
+     "i": "Election Security & Ballot Safeguards",
+     "k": "election_security",
+     "l": "Would require documentary proof of U.S. citizenship to register to vote in federal elections.",
+     "d": "s"
+    },
+    {
+     "i": "Expand Voting Access",
+     "k": "voting_access",
+     "l": "Would require documentary proof of U.S. citizenship to register to vote in federal elections.",
+     "d": "o"
+    },
+    {
+     "i": "Proof of Citizenship to Register",
+     "k": "proof_of_citizenship",
+     "l": "Would require documentary proof of U.S. citizenship to register to vote in federal elections.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-16"
+   },
+   "sp": {
+    "s": [
+     "lee"
+    ],
+    "c": [
+     "cruz",
+     "tillis",
+     "cotton",
+     "kevin_cramer",
+     "kennedy_john",
+     "graham",
+     "tommy_tuberville",
+     "lummis",
+     "ron_johnson",
+     "john_cornyn",
+     "crapo",
+     "hoeven",
+     "schmitt",
+     "risch",
+     "dan_sullivan",
+     "moreno",
+     "jon_husted",
+     "ted_budd",
+     "roger_marshall",
+     "banks",
+     "blackburn",
+     "rick_scott",
+     "ernst",
+     "lankford",
+     "tim_scott",
+     "hawley",
+     "hyde_smith",
+     "jim_justice",
+     "cassidy",
+     "ashley_moody",
+     "sheehy",
+     "daines",
+     "mullin",
+     "rand_paul",
+     "mike_rounds",
+     "britt",
+     "hagerty",
+     "mccormick",
+     "deb_fischer",
+     "todd_young",
+     "barrasso",
+     "ricketts",
+     "jerry_moran",
+     "curtis",
+     "capito",
+     "boozman",
+     "wicker",
+     "grassley",
+     "thune"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-16",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/128",
+   "crs": {
+    "b": "Safeguard American Voter Eligibility Act or the SAVE Act This bill requires individuals to provide documentary proof of U.S. citizenship when registering to vote in federal elections.",
+    "x": "Specifically, the bill prohibits states from accepting and processing an application to register to vote in a federal election unless the applicant presents documentary proof of U.S. citizenship. The bill specifies what documents are considered acceptable proof of U.S. citizenship, such as identification that complies with the REAL ID Act of 2005 that indicates U.S. citizenship. Further, the bill (1) prohibits states from registering an individual to vote in a federal election unless, at the time the individual applies to register to vote, the individual provides documentary proof of U.S. citizenship; and (2) requires states to establish an alternative process under which an applicant may submit other evidence to demonstrate U.S. citizenship. Each state must take affirmative steps on an ongoing basis to ensure that only U.S. citizens are registered to vote, which shall include establishing a program to identify individuals who are not U.S. citizens using information supplied by certain sources. Additionally, states must remove noncitizens from their official lists of eligible voters. The bill allows for a private right of action against an election official who registers an applicant to vote in a federal election who fails to present documentary proof of U.S. citizenship. The bill establishes criminal penalties for certain offenses, including registering an applicant to vote in a federal election who fails to present documentary proof of U.S. citizenship.",
+    "d": "Introduced in Senate",
+    "a": "2025-01-16"
+   }
   },
   "119|S. 129": {
    "s": "119",
@@ -19825,6 +22087,81 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1213"
   },
+  "119|S. 1332": {
+   "s": "119",
+   "n": "S. 1332",
+   "c": "senate",
+   "t": "Raise the Wage Act of 2025",
+   "m": [
+    {
+     "i": "Raise the Minimum Wage",
+     "k": "minimum_wage",
+     "l": "Would increase the federal minimum wage.",
+     "d": "s"
+    },
+    {
+     "i": "Raise Wages & Protect Workers",
+     "k": "econ_workers",
+     "l": "Would increase the federal minimum wage.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-04-08"
+   },
+   "sp": {
+    "s": [
+     "sanders"
+    ],
+    "c": [
+     "alsobrooks",
+     "tammy_baldwin",
+     "blumenthal",
+     "blunt_rochester",
+     "booker",
+     "cantwell",
+     "duckworth",
+     "durbin",
+     "fetterman",
+     "gallego",
+     "gillibrand",
+     "hirono",
+     "kaine",
+     "mark_kelly",
+     "andy_kim",
+     "klobuchar",
+     "markey",
+     "merkley",
+     "chris_murphy",
+     "murray",
+     "padilla",
+     "peters",
+     "reed",
+     "schatz",
+     "schiff",
+     "tina_smith",
+     "van_hollen",
+     "warnock",
+     "warren",
+     "welch",
+     "whitehouse",
+     "wyden",
+     "slotkin",
+     "coons"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-08",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1332"
+  },
   "119|S. 1379": {
    "s": "119",
    "n": "S. 1379",
@@ -20102,6 +22439,39 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1792"
+  },
+  "119|S. 1850": {
+   "s": "119",
+   "n": "S. 1850",
+   "c": "senate",
+   "t": "Close the Revolving Door Act of 2025",
+   "m": [
+    {
+     "i": "Lobbying Revolving Door",
+     "k": "lobbying_revolving_door",
+     "l": "Would add tighter controls and limits on revolving-door lobbying.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-05-21"
+   },
+   "sp": {
+    "s": [
+     "bennet"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-21",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1850"
   },
   "119|S. 1879": {
    "s": "119",
@@ -21065,6 +23435,121 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3546"
   },
+  "119|S. 3752": {
+   "s": "119",
+   "n": "S. 3752",
+   "c": "senate",
+   "t": "SAVE America Act",
+   "m": [
+    {
+     "i": "Election Security & Ballot Safeguards",
+     "k": "election_security",
+     "l": "Would require proof of U.S. citizenship to register and photo ID to vote in federal elections, including by absentee ballot.",
+     "d": "s"
+    },
+    {
+     "i": "Expand Voting Access",
+     "k": "voting_access",
+     "l": "Would require proof of U.S. citizenship to register and photo ID to vote in federal elections, including by absentee ballot.",
+     "d": "o"
+    },
+    {
+     "i": "Proof of Citizenship to Register",
+     "k": "proof_of_citizenship",
+     "l": "Would require proof of U.S. citizenship to register and photo ID to vote in federal elections, including by absentee ballot.",
+     "d": "s"
+    },
+    {
+     "i": "Vote by Mail",
+     "k": "mail_voting",
+     "l": "Would require proof of U.S. citizenship to register and photo ID to vote in federal elections, including by absentee ballot.",
+     "d": "o"
+    },
+    {
+     "i": "Voter ID & Election Integrity",
+     "k": "voter_id",
+     "l": "Would require proof of U.S. citizenship to register and photo ID to vote in federal elections, including by absentee ballot.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-01-29"
+   },
+   "sp": {
+    "s": [
+     "lee"
+    ],
+    "c": [
+     "rick_scott",
+     "ted_budd",
+     "banks",
+     "ashley_moody",
+     "roger_marshall",
+     "jerry_moran",
+     "sheehy",
+     "john_cornyn",
+     "risch",
+     "cruz",
+     "tommy_tuberville",
+     "daines",
+     "lankford",
+     "ricketts",
+     "britt",
+     "graham",
+     "ron_johnson",
+     "hawley",
+     "crapo",
+     "blackburn",
+     "moreno",
+     "schmitt",
+     "hagerty",
+     "deb_fischer",
+     "lummis",
+     "mike_rounds",
+     "boozman",
+     "kevin_cramer",
+     "hoeven",
+     "mullin",
+     "jim_justice",
+     "barrasso",
+     "jon_husted",
+     "todd_young",
+     "mccormick",
+     "cotton",
+     "rand_paul",
+     "kennedy_john",
+     "ernst",
+     "grassley",
+     "cassidy",
+     "curtis",
+     "hyde_smith",
+     "thune",
+     "capito",
+     "tim_scott",
+     "wicker",
+     "dan_sullivan",
+     "darline_graham",
+     "kevin_hern"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-29",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3752",
+   "crs": {
+    "b": "Safeguard American Voter Eligibility Act or the SAVE America Act This bill requires individuals to provide documentary proof of U.S. citizenship when registering to vote, and requires photo identification to vote, in federal elections.",
+    "x": "Specifically, the bill prohibits states from accepting and processing an application to register to vote in a federal election unless the applicant presents documentary proof of U.S. citizenship. The bill specifies what documents are considered acceptable proof of U.S. citizenship, such as identification that complies with the REAL ID Act of 2005 that indicates U.S. citizenship. Further, the bill (1) prohibits states from registering an individual to vote in a federal election unless, at the time the individual applies to register to vote, the individual provides documentary proof of U.S. citizenship; and (2) requires states to establish an alternative process to demonstrate U.S. citizenship. Each state must take affirmative steps on an ongoing basis to ensure that only U.S. citizens are registered to vote, which shall include establishing a program to identify individuals who are not U.S. citizens using information supplied by certain sources. Additionally, states must remove noncitizens from their official lists of eligible voters. The bill (1) provides for a private right of action for certain violations, and (2) establishes criminal penalties for certain offenses. Individuals voting in federal elections must present an eligible photo identification document. An individual who votes by absentee ballot must submit a copy of their identification document with both the request for, and the submission of, the absentee ballot.",
+    "d": "Introduced in Senate",
+    "a": "2026-01-29"
+   }
+  },
   "119|S. 3814": {
    "s": "119",
    "n": "S. 3814",
@@ -21343,6 +23828,42 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4537"
+  },
+  "119|S. 4602": {
+   "s": "119",
+   "n": "S. 4602",
+   "c": "senate",
+   "t": "Abolish Super PACs Act",
+   "m": [
+    {
+     "i": "Get Money Out of Politics",
+     "k": "campaign_finance",
+     "l": "Would place limits on contributions to super PACs that make independent expenditures.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-05-20"
+   },
+   "sp": {
+    "s": [
+     "sanders"
+    ],
+    "c": [
+     "gillibrand"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-05-20",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4602"
   },
   "119|S. 4608": {
    "s": "119",
@@ -21665,6 +24186,58 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5007"
   },
+  "119|S. 5022": {
+   "s": "119",
+   "n": "S. 5022",
+   "c": "senate",
+   "t": "Cannabis Administration and Opportunity Act",
+   "m": [
+    {
+     "i": "Cannabis Reform",
+     "k": "cannabis_reform",
+     "l": "Would decriminalize and deschedule cannabis and provide for expunging certain cannabis offenses.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-07-16"
+   },
+   "sp": {
+    "s": [
+     "booker"
+    ],
+    "c": [
+     "schumer",
+     "wyden",
+     "bennet",
+     "fetterman",
+     "gillibrand",
+     "hickenlooper",
+     "lujan",
+     "padilla",
+     "peters",
+     "tina_smith",
+     "warnock",
+     "markey",
+     "merkley",
+     "murray",
+     "warren",
+     "welch",
+     "andy_kim"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-16",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5022"
+  },
   "119|S. 5055": {
    "s": "119",
    "n": "S. 5055",
@@ -21864,6 +24437,67 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5108"
+  },
+  "119|S. 5121": {
+   "s": "119",
+   "n": "S. 5121",
+   "c": "senate",
+   "t": "Supreme Court Ethics Act",
+   "m": [
+    {
+     "i": "Supreme Court Ethics Code",
+     "k": "scotus_ethics",
+     "l": "Would set a code of conduct for federal justices and judges and require them to disclose recusals.",
+     "d": "s"
+    },
+    {
+     "i": "Supreme Court Reform",
+     "k": "scotus_reform",
+     "l": "Would set a code of conduct for federal justices and judges and require them to disclose recusals.",
+     "d": "s"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would set a code of conduct for federal justices and judges and require them to disclose recusals.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-07-23"
+   },
+   "sp": {
+    "s": [
+     "chris_murphy"
+    ],
+    "c": [
+     "tammy_baldwin",
+     "durbin",
+     "hickenlooper",
+     "klobuchar",
+     "markey",
+     "sanders",
+     "shaheen",
+     "tina_smith",
+     "van_hollen",
+     "wyden",
+     "welch",
+     "heinrich",
+     "schiff",
+     "gillibrand"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-23",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5121"
   },
   "119|S. 5256": {
    "s": "119",
@@ -22911,6 +25545,67 @@
    ],
    "rs": "https://www.congress.gov/amendment/119th-congress/senate-amendment/5813"
   },
+  "119|S.J.Res. 1": {
+   "s": "119",
+   "n": "S.J.Res. 1",
+   "c": "senate",
+   "t": "A joint resolution proposing an amendment to the Constitution of the United States relative to limiting the number of terms that a Member of Congress may serve.",
+   "m": [
+    {
+     "i": "Term Limits for Congress",
+     "k": "term_limits",
+     "l": "Would amend the Constitution to limit senators to two terms and House members to three terms.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-07"
+   },
+   "sp": {
+    "s": [
+     "cruz"
+    ],
+    "c": [
+     "lee",
+     "rick_scott",
+     "schmitt",
+     "rand_paul",
+     "todd_young",
+     "daines",
+     "hagerty",
+     "lummis",
+     "britt",
+     "roger_marshall",
+     "banks",
+     "moreno",
+     "sheehy",
+     "ted_budd",
+     "cassidy",
+     "hawley",
+     "tim_scott",
+     "ricketts",
+     "ernst",
+     "ashley_moody"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-07",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/1",
+   "crs": {
+    "b": "This joint resolution proposes an amendment to the Constitution establishing term limits for individuals serving in the Senate and the House of Representatives. The proposed amendment makes an individual who has served two terms in the Senate ineligible for appointment or election to the Senate and an individual who has served three terms as a Member of the House of Representatives ineligible for election to the…",
+    "x": "House of Representatives. The joint resolution provides that the amendment shall be valid when ratified by the legislatures of three-fourths of the states within seven years after the date of its submission for ratification. Under Article V of the Constitution, both chambers of Congress may propose an amendment by a vote of two-thirds of all Members present for such vote. A proposed amendment must be ratified by the states as prescribed in Article V and as specified by Congress.",
+    "d": "Introduced in Senate",
+    "a": "2025-01-07"
+   }
+  },
   "119|S.J.Res. 7": {
    "s": "119",
    "n": "S.J.Res. 7",
@@ -23297,6 +25992,88 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/41"
   },
+  "119|S.J.Res. 43": {
+   "s": "119",
+   "n": "S.J.Res. 43",
+   "c": "senate",
+   "t": "A joint resolution proposing an amendment to the Constitution of the United States relating to contributions and expenditures intended to affect elections.",
+   "m": [
+    {
+     "i": "Get Money Out of Politics",
+     "k": "campaign_finance",
+     "l": "Would amend the Constitution to let Congress and the states limit raising and spending money to influence elections.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-03-27"
+   },
+   "sp": {
+    "s": [
+     "shaheen"
+    ],
+    "c": [
+     "padilla",
+     "schatz",
+     "van_hollen",
+     "coons",
+     "warnock",
+     "klobuchar",
+     "tina_smith",
+     "wyden",
+     "merkley",
+     "whitehouse",
+     "bennet",
+     "blumenthal",
+     "angus_king",
+     "mark_kelly",
+     "heinrich",
+     "andy_kim",
+     "cortez_masto",
+     "schumer",
+     "maggie_hassan",
+     "welch",
+     "markey",
+     "sanders",
+     "murray",
+     "gillibrand",
+     "warren",
+     "duckworth",
+     "gallego",
+     "rosen",
+     "reed",
+     "kaine",
+     "hirono",
+     "schiff",
+     "fetterman",
+     "peters",
+     "durbin",
+     "tammy_baldwin",
+     "lujan",
+     "warner",
+     "booker",
+     "slotkin",
+     "hickenlooper"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-27",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43",
+   "crs": {
+    "b": "This joint resolution proposes a constitutional amendment authorizing Congress and the states to set reasonable limits on the raising and spending of money by candidates and others to influence elections. The amendment grants Congress and the states the power to implement and enforce this amendment by legislation.",
+    "x": "They are allowed to distinguish between natural persons and corporations or other artificial entities created by law, including by prohibiting such entities from spending money to influence elections.",
+    "d": "Introduced in Senate",
+    "a": "2025-03-27"
+   }
+  },
   "119|S.J.Res. 59": {
    "s": "119",
    "n": "S.J.Res. 59",
@@ -23538,6 +26315,49 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/90"
+  },
+  "119|S.J.Res. 97": {
+   "s": "119",
+   "n": "S.J.Res. 97",
+   "c": "senate",
+   "t": "A joint resolution proposing a balanced budget amendment to the Constitution of the United States.",
+   "m": [
+    {
+     "i": "Cut Federal Spending & Reduce Debt",
+     "k": "cut_spending",
+     "l": "Would amend the Constitution to require balanced federal spending and receipts within 10 years of ratification.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-11-20"
+   },
+   "sp": {
+    "s": [
+     "jon_husted"
+    ],
+    "c": [
+     "lummis",
+     "rick_scott"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-11-20",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/97",
+   "crs": {
+    "b": "This joint resolution proposes a constitutional amendment that requires federal expenditures and receipts to be balanced, which may occur over more than one year. Under the amendment, expenditures include all federal expenditures except those for payment of debt. Receipts do not include receipts derived from borrowing.",
+    "x": "The amendment requires Congress to achieve balance within 10 years of the ratification of the amendment. In an emergency situation, Congress may authorize additional expenditures that are not otherwise permitted by the amendment if two-thirds of the House of Representatives and the Senate agree to pass the bill. The additional expenditures must be for a limited time, and debts incurred from the expenditures must be paid as soon as practicable.",
+    "d": "Introduced in Senate",
+    "a": "2025-11-20"
+   }
   },
   "119|S.J.Res. 98": {
    "s": "119",
@@ -48109,639 +50929,6 @@
    ],
    "rs": "https://le.utah.gov/~2026/bills/static/SB0318.html"
   },
-  "119|H.J.Res. 5": {
-   "s": "119",
-   "n": "H.J.Res. 5",
-   "c": "house",
-   "t": "Proposing an amendment to the Constitution of the United States to limit the number of terms an individual may serve as a Member of Congress.",
-   "m": [
-    {
-     "i": "Secure & Accessible Voting",
-     "k": "democracy_balance"
-    },
-    {
-     "i": "Term Limits for Congress",
-     "k": "term_limits"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-01-03"
-   },
-   "sp": {
-    "s": [
-     "fitzpatrick"
-    ],
-    "c": [
-     "khanna",
-     "maggie_goodlander"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-01-03",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/5",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-01-03"
-   },
-   "crs": {
-    "b": "This joint resolution proposes an amendment to the Constitution to limit terms in the Senate and the House of Representatives. Specifically, the amendment limits an individual serving as a Member of the House of Representatives to six two-year terms and an individual serving as a Senator to two six-year terms.",
-    "x": "The amendment specifies that the term limits do not apply to an individual who served in either chamber of Congress before the 118th Congress. The joint resolution provides that the amendment shall be valid when ratified by the legislatures of three-fourths of the states within seven years after the date of its submission for ratification. Under Article V of the Constitution, both chambers of Congress may propose an amendment by a vote of two-thirds of all Members present for such vote. A proposed amendment must be ratified by the states as prescribed in Article V and as specified by Congress.",
-    "d": "Introduced in House",
-    "a": "2025-01-03"
-   }
-  },
-  "119|H.J.Res. 8": {
-   "s": "119",
-   "n": "H.J.Res. 8",
-   "c": "house",
-   "t": "Proposing an amendment to the Constitution of the United States to provide certain line item veto authority to the President.",
-   "m": [
-    {
-     "i": "Power of the Purse",
-     "k": "power_of_purse"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-01-03"
-   },
-   "sp": {
-    "s": [
-     "tom_mcclintock"
-    ],
-    "c": [
-     "randy_weber"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-01-03",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/8",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-01-03"
-   },
-   "crs": {
-    "b": "This joint resolution proposes a constitutional amendment that authorizes the President to use a line item veto to reduce an appropriation in a bill or joint resolution. Under the amendment, the President must notify Congress within 10 days of using this authority to reduce an appropriation. The House and Senate may then consider disapproval of the reduction.",
-    "x": "If at least two-thirds of each chamber of Congress votes to disapprove the reduction, the amount of the appropriation that is subject to the reduction must be returned to the amount that was originally presented to the President.",
-    "d": "Introduced in House",
-    "a": "2025-01-03"
-   }
-  },
-  "119|H.J.Res. 10": {
-   "s": "119",
-   "n": "H.J.Res. 10",
-   "c": "house",
-   "t": "Proposing a balanced budget amendment to the Constitution of the United States.",
-   "m": [
-    {
-     "i": "Balance the Budget",
-     "k": "gov_balance"
-    },
-    {
-     "i": "Cut Federal Spending & Reduce Debt",
-     "k": "cut_spending",
-     "l": "The amendment requires a three-fifths roll call vote of each chamber to increase the public debt limit."
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-01-03"
-   },
-   "sp": {
-    "s": [
-     "zach_nunn"
-    ],
-    "c": [
-     "rick_allen",
-     "robert_latta",
-     "ryan_zinke",
-     "french_hill",
-     "ron_estes",
-     "erin_houchin",
-     "glenn_grothman",
-     "tracey_mann",
-     "ken_calvert",
-     "don_bacon",
-     "guthrie",
-     "michelle_fischbach",
-     "derek_schmidt",
-     "tony_wied",
-     "charles_chuck_edwards"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-01-03",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/10",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-01-03"
-   },
-   "crs": {
-    "b": "This joint resolution proposes a constitutional amendment prohibiting total outlays for a fiscal year from exceeding total receipts for that fiscal year unless Congress authorizes the excess by a three-fifths roll call vote of each chamber. The prohibition excludes outlays for repayment of debt principal and receipts derived from borrowing.",
-    "x": "The amendment requires a three-fifths roll call vote of each chamber to increase the public debt limit. It prohibits a bill to increase revenue from becoming law unless it has been approved by a majority roll call vote of each chamber. The amendment also requires the President to submit an annual budget in which total outlays do not exceed total receipts. Congress may waive these requirements due to a declaration of war or a military conflict that causes an imminent and serious military threat to national security.",
-    "d": "Introduced in House",
-    "a": "2025-01-03"
-   }
-  },
-  "119|H.J.Res. 12": {
-   "s": "119",
-   "n": "H.J.Res. 12",
-   "c": "house",
-   "t": "Proposing an amendment to the Constitution of the United States to limit the number of terms that a Member of Congress may serve.",
-   "m": [
-    {
-     "i": "Secure & Accessible Voting",
-     "k": "democracy_balance"
-    },
-    {
-     "i": "Term Limits for Congress",
-     "k": "term_limits"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-01-06"
-   },
-   "sp": {
-    "s": [
-     "ralph_norman"
-    ],
-    "c": [
-     "rick_allen",
-     "nancy_mace",
-     "josh_brecheen",
-     "keith_self",
-     "michael_rulli",
-     "jeff_crank",
-     "jennifer_kiggans",
-     "michelle_fischbach",
-     "gabe_evans",
-     "warren_davidson",
-     "greg_landsman",
-     "scott_perry",
-     "david_taylor",
-     "sheri_biggs",
-     "aaron_bean",
-     "marie_gluesenkamp_perez",
-     "mike_ezell",
-     "andrew_ogles",
-     "nathaniel_moran",
-     "andy_biggs",
-     "jared_golden",
-     "gary_palmer",
-     "chip_roy",
-     "dale_strong",
-     "bmoore",
-     "kat_cammack",
-     "thomas_tiffany",
-     "tom_barrett",
-     "garbarino",
-     "addison_mcdowell",
-     "ryan_mackenzie",
-     "rich_mccormick",
-     "mike_collins",
-     "don_bacon",
-     "ronny_jackson",
-     "ryan_zinke",
-     "mike_haridopolos",
-     "eric_burlison",
-     "robert_onder",
-     "michael_baumgartner",
-     "barry_moore",
-     "hudson",
-     "mark_harris",
-     "tim_burchett",
-     "zach_nunn",
-     "tim_moore",
-     "marlin_stutzman",
-     "stephanie_bice",
-     "tracey_mann",
-     "john_joyce",
-     "laurel_lee",
-     "kevin_hern",
-     "darin_lahood",
-     "comer",
-     "mark_messmer",
-     "boebert",
-     "mike_lawler",
-     "cory_mills",
-     "young_kim",
-     "tony_wied",
-     "jefferson_shreve",
-     "mike_flood",
-     "brad_knott",
-     "diana_harshbarger",
-     "gus_bilirakis",
-     "eli_crane",
-     "jake_ellzey",
-     "c_franklin",
-     "pat_harrigan",
-     "donalds",
-     "nicholas_begich",
-     "david_schweikert",
-     "mike_johnson",
-     "troy_downing",
-     "derek_schmidt",
-     "nicholas_langworthy",
-     "brandon_gill",
-     "eugene_vindman",
-     "frank_lucas",
-     "rob_bresnahan",
-     "mary_miller",
-     "brian_jack",
-     "wesley_hunt",
-     "eric_sorensen",
-     "victoria_spartz",
-     "morgan_luttrell",
-     "josh_riley",
-     "russell_fry",
-     "daniel_meuser",
-     "riley_moore",
-     "rfine",
-     "erin_houchin",
-     "kennedy",
-     "ann_wagner",
-     "mark_alford",
-     "massie",
-     "nicole_malliotakis",
-     "guy_reschenthaler",
-     "owens",
-     "russ_fulcher",
-     "charles_chuck_edwards",
-     "mike_carey",
-     "buddy_carter",
-     "don_davis",
-     "julia_letlow",
-     "crockett",
-     "matt_van_epps",
-     "john_james",
-     "randy_feenstra",
-     "clay_fuller",
-     "ben_cline",
-     "michael_cloud",
-     "juan_ciscomani",
-     "maggie_goodlander"
-    ]
-   },
-   "su": {
-    "c": 2
-   },
-   "h": [
-    {
-     "d": "2025-01-06",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/12",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-01-06"
-   },
-   "crs": {
-    "b": "This joint resolution proposes an amendment to the Constitution establishing term limits for individuals serving in the Senate and the House of Representatives. The proposed amendment makes an individual who has served two terms in the Senate ineligible for appointment or election to the Senate and an individual who has served three terms as a Member of the House of Representatives ineligible for election to the…",
-    "x": "House of Representatives. The joint resolution provides that the amendment shall be valid when ratified by the legislatures of three-fourths of the states within seven years after the date of its submission for ratification. Under Article V of the Constitution, both chambers of Congress may propose an amendment by a vote of two-thirds of all Members present for such vote. A proposed amendment must be ratified by the states as prescribed in Article V and as specified by Congress.",
-    "d": "Introduced in House",
-    "a": "2025-01-06"
-   }
-  },
-  "119|H.J.Res. 17": {
-   "s": "119",
-   "n": "H.J.Res. 17",
-   "c": "house",
-   "t": "Proposing a balanced budget amendment to the Constitution of the United States.",
-   "m": [
-    {
-     "i": "Balance the Budget",
-     "k": "gov_balance"
-    },
-    {
-     "i": "Cut Federal Spending & Reduce Debt",
-     "k": "cut_spending"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-01-13"
-   },
-   "sp": {
-    "s": [
-     "jay_obernolte"
-    ],
-    "c": [
-     "randy_weber",
-     "c_franklin"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-01-13",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/17",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-01-13"
-   },
-   "crs": {
-    "b": "This joint resolution proposes a constitutional amendment prohibiting total outlays for a fiscal year from exceeding total receipts for that fiscal year unless Congress authorizes the excess by a two-thirds roll call vote of each chamber. The prohibition excludes outlays for repayment of debt principal and receipts derived from borrowing.",
-    "x": "The amendment also requires the President to submit an annual budget in which total outlays do not exceed total receipts.",
-    "d": "Introduced in House",
-    "a": "2025-01-13"
-   }
-  },
-  "119|H.J.Res. 121": {
-   "s": "119",
-   "n": "H.J.Res. 121",
-   "c": "house",
-   "t": "Proposing an amendment to the Constitution of the United States relating to contributions and expenditures intended to affect elections.",
-   "m": [
-    {
-     "i": "Cut Federal Spending & Reduce Debt",
-     "k": "cut_spending"
-    },
-    {
-     "i": "Secure & Accessible Voting",
-     "k": "democracy_balance"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-09-11"
-   },
-   "sp": {
-    "s": [
-     "mary_scanlon"
-    ],
-    "c": [
-     "greg_landsman",
-     "donald_norcross",
-     "chris_deluzio",
-     "seth_magaziner",
-     "josh_riley",
-     "raja_krishnamoorthi",
-     "jared_golden",
-     "delbene",
-     "lloyd_doggett",
-     "marilyn_strickland",
-     "brad_sherman",
-     "delia_ramirez",
-     "lori_trahan",
-     "tlaib",
-     "seth_moulton",
-     "diana_degette",
-     "mark_pocan",
-     "john_garamendi",
-     "ed_case",
-     "hank_johnson",
-     "paul_tonko",
-     "madeleine_dean",
-     "bill_foster",
-     "jimmy_panetta",
-     "stephen_lynch",
-     "maxwell_frost",
-     "emanuel_cleaver",
-     "jan_schakowsky",
-     "becca_balint",
-     "mike_quigley",
-     "lois_frankel",
-     "emilia_sykes",
-     "pallone",
-     "sara_jacobs",
-     "haley_stevens",
-     "kelly_morrison",
-     "teresa_leger_fernandez",
-     "jared_huffman",
-     "john_mannion",
-     "marie_gluesenkamp_perez",
-     "john_larson",
-     "eric_sorensen",
-     "george_whitesides",
-     "brendan_boyle",
-     "hillary_scholten",
-     "marcy_kaptur",
-     "lamonica_mciver",
-     "jim_mcgovern",
-     "jennifer_mcclellan"
-    ]
-   },
-   "su": {
-    "c": 1
-   },
-   "h": [
-    {
-     "d": "2025-09-11",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/121",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-09-11"
-   },
-   "crs": {
-    "b": "This joint resolution proposes a constitutional amendment authorizing Congress and the states to set reasonable limits on the raising and spending of money by candidates and others to influence elections. The amendment grants Congress and the states the power to implement and enforce this amendment by legislation.",
-    "x": "They are allowed to distinguish between natural persons and corporations or other artificial entities created by law, including by prohibiting such entities from spending money to influence elections.",
-    "d": "Introduced in House",
-    "a": "2025-09-11"
-   }
-  },
-  "119|H.J.Res. 122": {
-   "s": "119",
-   "n": "H.J.Res. 122",
-   "c": "house",
-   "t": "Proposing an amendment to the Constitution of the United States relating to the authority of Congress and the States to regulate contributions and expenditures intended to affect elections and to enact public financing systems for political campaigns.",
-   "m": [
-    {
-     "i": "Cut Federal Spending & Reduce Debt",
-     "k": "cut_spending"
-    },
-    {
-     "i": "Development Districts & Public Financing",
-     "k": "dev_district_finance"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-09-17"
-   },
-   "sp": {
-    "s": [
-     "neguse"
-    ],
-    "c": [
-     "jim_mcgovern",
-     "summer_lee",
-     "lloyd_doggett",
-     "betty_mccollum",
-     "danny_davis",
-     "julia_brownley",
-     "seth_moulton",
-     "william_keating",
-     "hank_johnson",
-     "kevin_mullin",
-     "delbene",
-     "robin_kelly",
-     "dwight_evans",
-     "cleo_fields",
-     "shontel_brown",
-     "patrick_ryan",
-     "stephen_lynch",
-     "tlaib",
-     "john_garamendi",
-     "gabe_amo",
-     "brendan_boyle",
-     "jimmy_gomez",
-     "yassamin_ansari",
-     "nicole_nikki_budzinski",
-     "shri_thanedar",
-     "jason_crow",
-     "salud_carbajal",
-     "andrea_salinas",
-     "delia_ramirez",
-     "aoc",
-     "dan_goldman",
-     "brittany_pettersen",
-     "johnny_olszewski",
-     "maggie_goodlander",
-     "lizzie_fletcher",
-     "melanie_stansbury",
-     "teresa_leger_fernandez",
-     "becca_balint",
-     "emily_randall",
-     "john_mannion",
-     "john_larson",
-     "donald_beyer",
-     "maxwell_frost",
-     "suzanne_bonamici",
-     "jared_huffman",
-     "nadler",
-     "juan_vargas",
-     "ted_lieu",
-     "delauro",
-     "chellie_pingree",
-     "omar",
-     "chris_deluzio",
-     "ayanna_pressley",
-     "diana_degette",
-     "mike_levin",
-     "valerie_foushee",
-     "mark_desaulnier",
-     "mike_quigley",
-     "angie_craig",
-     "debbie_dingell",
-     "susie_lee",
-     "jared_golden",
-     "chuy_garcia",
-     "jan_schakowsky",
-     "steve_cohen",
-     "mike_thompson",
-     "suhas_subramanyam",
-     "grace_meng",
-     "donald_norcross",
-     "eugene_vindman",
-     "paul_tonko",
-     "george_latimer",
-     "greg_landsman",
-     "sarah_elfreth",
-     "robert_garcia",
-     "analilia_mejia",
-     "josh_gottheimer",
-     "robert_menendez",
-     "laura_friedman",
-     "nikema_williams",
-     "steven_horsford",
-     "kweisi_mfume",
-     "rick_larsen",
-     "jake_auchincloss",
-     "sarah_mcbride",
-     "emanuel_cleaver",
-     "bobby_scott",
-     "dina_titus",
-     "derek_tran",
-     "joyce_beatty",
-     "hillary_scholten",
-     "gabe_vasquez",
-     "lauren_underwood",
-     "lucy_mcbath",
-     "greg_stanton",
-     "linda_sanchez",
-     "lateefah_simon",
-     "frederica_wilson",
-     "raja_krishnamoorthi",
-     "doris_matsui",
-     "deborah_ross",
-     "sydney_kamlager_dove",
-     "andre_carson",
-     "glenn_ivey",
-     "george_whitesides",
-     "torres",
-     "marilyn_strickland",
-     "morgan_mcgarvey",
-     "jonathan_jackson",
-     "dave_min",
-     "sharice_davids",
-     "valerie_hoyle",
-     "judy_chu",
-     "khanna",
-     "j_correa"
-    ]
-   },
-   "su": {
-    "c": 1
-   },
-   "h": [
-    {
-     "d": "2025-09-17",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/122",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-09-17"
-   },
-   "crs": {
-    "b": "This joint resolution proposes a constitutional amendment authorizing Congress and the states to (1) regulate and impose reasonable viewpoint-neutral limitations on the raising and spending of money by candidates and others to influence elections; and (2) regulate and enact public campaign financing systems, including those designed to restrict the influence of private wealth by offsetting the raising and spending…",
-    "x": "of money by candidates and others with increased public funding. The amendment grants Congress and the states the power to implement and enforce this amendment by legislation. They are allowed to distinguish between natural persons and corporations or other artificial entities created by law, including by prohibiting such entities from spending money to influence elections.",
-    "d": "Introduced in House",
-    "a": "2025-09-17"
-   }
-  },
   "119|H.J.Res. 127": {
    "s": "119",
    "n": "H.J.Res. 127",
@@ -48790,65 +50977,6 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2025-09-19"
-   }
-  },
-  "119|H.J.Res. 139": {
-   "s": "119",
-   "n": "H.J.Res. 139",
-   "c": "house",
-   "t": "Proposing an amendment to the Constitution of the United States requiring a balanced budget for the Federal Government.",
-   "m": [
-    {
-     "i": "Balance the Budget",
-     "k": "gov_balance"
-    },
-    {
-     "i": "Cut Federal Spending & Reduce Debt",
-     "k": "cut_spending"
-    }
-   ],
-   "st": "failed",
-   "sl": "Failed — failed on the floor",
-   "o": {
-    "c": "house",
-    "d": "2026-01-09"
-   },
-   "sp": {
-    "s": [
-     "andy_biggs"
-    ],
-    "c": [
-     "andrew_clyde",
-     "josh_brecheen"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-01-09",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    },
-    {
-     "d": "2026-02-25",
-     "a": "Reported from House committee",
-     "x": "Reported by the Committee on Judiciary. H. Rept. 119-520."
-    },
-    {
-     "d": "2026-03-18",
-     "a": "Failed on the House floor",
-     "x": "Failed of passage/not agreed to in House On motion to suspend the rules and pass the resolution Failed by the Yeas and Nays: (2/3 required): 211 - 207 (Roll no. 95)."
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/139",
-   "tx": {
-    "v": "Reported in House",
-    "d": "2026-02-25"
-   },
-   "crs": {
-    "b": "This joint resolution proposes a constitutional amendment prohibiting total federal expenditures for a year from exceeding the average annual federal receipts collected in the three prior years, adjusted for changes in the population of U.S. citizens and inflation. Expenditures for payment of debt and receipts derived from borrowing are excluded.",
-    "x": "Under the amendment, Congress may authorize specific expenditures in excess of the limit with (1) a roll call vote of two-thirds of each chamber, or (2) a roll call vote for any year in which a declaration of war is in effect. The amendment also prohibits any bill to levy a new tax or increase the rate of any tax from becoming law unless it has been approved by a roll call vote of two-thirds of the whole number of each chamber of Congress. The requirements take effect in the fifth year beginning after ratification of the amendment.",
-    "d": "Introduced in House",
-    "a": "2026-01-09"
    }
   },
   "119|H.R. 24": {
@@ -49005,29 +51133,9 @@
      "k": "congress_oversight"
     },
     {
-     "i": "Corporate Accountability",
-     "k": "econ_corp_account"
-    },
-    {
-     "i": "Court Orders on the Executive",
-     "k": "judicial_check"
-    },
-    {
      "i": "Cut Federal Red Tape",
      "k": "gov_regulation",
      "l": "This bill revises provisions relating to congressional review of agency rulemaking."
-    },
-    {
-     "i": "Innovation & Light Rules",
-     "k": "tech_innovation"
-    },
-    {
-     "i": "Market-Based Healthcare",
-     "k": "healthcare_market"
-    },
-    {
-     "i": "Tackle the National Debt",
-     "k": "national_debt"
     }
    ],
    "st": "pending",
@@ -49157,116 +51265,16 @@
     "a": "2025-01-03"
    }
   },
-  "119|H.R. 154": {
-   "s": "119",
-   "n": "H.R. 154",
-   "c": "house",
-   "t": "Election Day Act",
-   "m": [
-    {
-     "i": "Cut Federal Red Tape",
-     "k": "gov_regulation"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-01-03"
-   },
-   "sp": {
-    "s": [
-     "fitzpatrick"
-    ],
-    "c": [
-     "debbie_dingell",
-     "joe_wilson",
-     "chrissy_houlahan",
-     "joe_courtney",
-     "tom_suozzi",
-     "shri_thanedar",
-     "eugene_vindman",
-     "neguse",
-     "susie_lee",
-     "johnny_olszewski",
-     "greg_landsman",
-     "derek_tran",
-     "gilbert_cisneros"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-01-03",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/154",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-01-03"
-   },
-   "crs": {
-    "b": "This bill establishes Election Day as a federal holiday.",
-    "d": "Introduced in House",
-    "a": "2025-01-03"
-   }
-  },
-  "119|H.R. 158": {
-   "s": "119",
-   "n": "H.R. 158",
-   "c": "house",
-   "t": "CLEAN Elections Act",
-   "m": [
-    {
-     "i": "Expand Voting Access",
-     "k": "voting_access",
-     "l": "This bill establishes requirements for nonpartisan redistricting."
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-01-03"
-   },
-   "sp": {
-    "s": [
-     "fitzpatrick"
-    ],
-    "c": [
-     "chris_deluzio",
-     "angie_craig",
-     "eugene_vindman",
-     "tom_suozzi",
-     "greg_landsman"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-01-03",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/158",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-01-03"
-   },
-   "crs": {
-    "b": "Citizen Legislature Anti-Corruption Reform of Elections Act or the CLEAN Elections Act This bill establishes requirements for nonpartisan redistricting.",
-    "x": "States must conduct congressional redistricting using a plan developed by a nonpartisan independent redistricting commission, beginning with the 2020 census. A state may not use federal funds provided for election administration purposes unless it certifies to the Election Assistance Commission that it conducts redistricting for its state legislative districts using a plan developed by a nonpartisan independent redistricting commission.",
-    "d": "Introduced in House",
-    "a": "2025-01-03"
-   }
-  },
   "119|H.R. 251": {
    "s": "119",
    "n": "H.R. 251",
    "c": "house",
    "t": "Legal Workforce Act",
    "m": [
+    {
+     "i": "E-Verify",
+     "k": "e_verify"
+    },
     {
      "i": "Farmers & Rural Communities",
      "k": "rural_ag",
@@ -49276,11 +51284,6 @@
      "i": "Pro-Growth Deregulation",
      "k": "econ_growth",
      "l": "The bill increases civil penalties related to hiring individuals without work authorization."
-    },
-    {
-     "i": "Protect Social Security & Medicare",
-     "k": "social_security",
-     "l": "The Social Security Administration shall notify employees if their Social Security number has been used multiple times in an unusual manner."
     },
     {
      "i": "Raise Wages & Protect Workers",
@@ -49673,78 +51676,6 @@
     "d": "2025-01-31"
    }
   },
-  "119|H.R. 1180": {
-   "s": "119",
-   "n": "H.R. 1180",
-   "c": "house",
-   "t": "To repeal the Impoundment Control Act of 1974.",
-   "m": [
-    {
-     "i": "Cut Federal Spending & Reduce Debt",
-     "k": "cut_spending"
-    },
-    {
-     "i": "Power of the Purse",
-     "k": "power_of_purse",
-     "l": "This bill repeals the Impoundment Control Act of 1974 (ICA)."
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-02-11"
-   },
-   "sp": {
-    "s": [
-     "andrew_clyde"
-    ],
-    "c": [
-     "keith_self",
-     "andy_biggs",
-     "mary_miller",
-     "donalds",
-     "boebert",
-     "barry_moore",
-     "clay_higgins",
-     "eric_burlison",
-     "tim_burchett",
-     "chip_roy",
-     "troy_nehls",
-     "eli_crane",
-     "wesley_hunt",
-     "w_steube",
-     "mark_harris",
-     "thomas_tiffany",
-     "mtg",
-     "randy_weber",
-     "andy_harris",
-     "paul_gosar",
-     "brandon_gill",
-     "mark_amodei",
-     "ben_cline",
-     "cory_mills",
-     "victoria_spartz"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-02-11",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1180",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-02-11"
-   },
-   "crs": {
-    "b": "This bill repeals the Impoundment Control Act of 1974 (ICA). The ICA generally limits the authority of the President to impound (i.e., withhold from obligation or expenditure) funds that have been appropriated by Congress and establishes related procedures. It also establishes expedited legislative procedures that Congress may use to consider legislation to enact rescissions proposed by the President.",
-    "d": "Introduced in House",
-    "a": "2025-02-11"
-   }
-  },
   "119|H.R. 1188": {
    "s": "119",
    "n": "H.R. 1188",
@@ -49754,10 +51685,6 @@
     {
      "i": "Back Law Enforcement",
      "k": "back_police"
-    },
-    {
-     "i": "Tough on Crime",
-     "k": "tough_on_crime"
     }
    ],
    "st": "pending",
@@ -49796,16 +51723,12 @@
    "t": "Parental Oversight and Educational Transparency Act",
    "m": [
     {
-     "i": "Congressional Oversight",
-     "k": "congress_oversight"
+     "i": "Parental Rights in Schools",
+     "k": "edu_parental"
     },
     {
      "i": "Privacy & Big-Tech Accountability",
      "k": "privacy_rights"
-    },
-    {
-     "i": "Transparency & Anti-Corruption",
-     "k": "gov_transparency"
     }
    ],
    "st": "pending",
@@ -49888,266 +51811,6 @@
     "a": "2025-02-25"
    }
   },
-  "119|H.R. 1589": {
-   "s": "119",
-   "n": "H.R. 1589",
-   "c": "house",
-   "t": "American Dream and Promise Act of 2025",
-   "m": [
-    {
-     "i": "Strong Border & Enforcement",
-     "k": "border_security"
-    },
-    {
-     "i": "Stronger Gun Safety Laws",
-     "k": "gun_safety"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-02-26"
-   },
-   "sp": {
-    "s": [
-     "sylvia_garcia"
-    ],
-    "c": [
-     "nydia_velazquez",
-     "yvette_clarke",
-     "maria_salazar",
-     "zoe_lofgren",
-     "jayapal",
-     "delia_ramirez",
-     "j_correa",
-     "judy_chu",
-     "jeffries",
-     "kclark",
-     "aguilar",
-     "ted_lieu",
-     "neguse",
-     "delbene",
-     "raskin",
-     "delauro",
-     "bennie_thompson",
-     "bobby_scott",
-     "maxine_waters",
-     "pallone",
-     "neal",
-     "adam_smith",
-     "angie_craig",
-     "meeks",
-     "takano",
-     "rick_larsen",
-     "jared_huffman",
-     "jim_himes",
-     "joseph_morelle",
-     "jim_mcgovern",
-     "adriano_espaillat",
-     "casar",
-     "grace_meng",
-     "teresa_leger_fernandez",
-     "shomari_figures",
-     "terri_sewell",
-     "yassamin_ansari",
-     "greg_stanton",
-     "mike_thompson",
-     "ami_bera",
-     "doris_matsui",
-     "john_garamendi",
-     "josh_harder",
-     "mark_desaulnier",
-     "nancy_pelosi",
-     "lateefah_simon",
-     "adam_gray",
-     "kevin_mullin",
-     "sam_liccardo",
-     "khanna",
-     "jimmy_panetta",
-     "jim_costa",
-     "salud_carbajal",
-     "julia_brownley",
-     "george_whitesides",
-     "luz_rivas",
-     "gilbert_cisneros",
-     "raul_ruiz",
-     "laura_friedman",
-     "brad_sherman",
-     "jimmy_gomez",
-     "norma_torres",
-     "linda_sanchez",
-     "robert_garcia",
-     "nanette_barragan",
-     "derek_tran",
-     "mike_levin",
-     "scott_peters",
-     "sara_jacobs",
-     "juan_vargas",
-     "diana_degette",
-     "jason_crow",
-     "brittany_pettersen",
-     "john_larson",
-     "joe_courtney",
-     "jahana_hayes",
-     "sarah_mcbride",
-     "darren_soto",
-     "maxwell_frost",
-     "kathy_castor",
-     "frederica_wilson",
-     "debbie_wasserman_schultz",
-     "sanford_bishop",
-     "hank_johnson",
-     "nikema_williams",
-     "lucy_mcbath",
-     "jill_tokuda",
-     "sharice_davids",
-     "jonathan_jackson",
-     "robin_kelly",
-     "chuy_garcia",
-     "mike_quigley",
-     "sean_casten",
-     "danny_davis",
-     "raja_krishnamoorthi",
-     "jan_schakowsky",
-     "brad_schneider",
-     "bill_foster",
-     "nicole_nikki_budzinski",
-     "lauren_underwood",
-     "eric_sorensen",
-     "frank_mrvan",
-     "andre_carson",
-     "morgan_mcgarvey",
-     "troy_carter",
-     "lori_trahan",
-     "seth_moulton",
-     "ayanna_pressley",
-     "william_keating",
-     "johnny_olszewski",
-     "sarah_elfreth",
-     "glenn_ivey",
-     "steny_hoyer",
-     "april_mcclain_delaney",
-     "kweisi_mfume",
-     "chellie_pingree",
-     "hillary_scholten",
-     "debbie_dingell",
-     "kristen_mcdonald_rivet",
-     "haley_stevens",
-     "tlaib",
-     "shri_thanedar",
-     "kelly_morrison",
-     "betty_mccollum",
-     "omar",
-     "wesley_bell",
-     "emanuel_cleaver",
-     "deborah_ross",
-     "valerie_foushee",
-     "alma_adams",
-     "herbert_conaway",
-     "josh_gottheimer",
-     "robert_menendez",
-     "nellie_pou",
-     "lamonica_mciver",
-     "bonnie_watson_coleman",
-     "melanie_stansbury",
-     "gabe_vasquez",
-     "dina_titus",
-     "steven_horsford",
-     "tom_suozzi",
-     "dan_goldman",
-     "nadler",
-     "aoc",
-     "torres",
-     "george_latimer",
-     "paul_tonko",
-     "joyce_beatty",
-     "shontel_brown",
-     "suzanne_bonamici",
-     "maxine_dexter",
-     "valerie_hoyle",
-     "janelle_bynum",
-     "andrea_salinas",
-     "brendan_boyle",
-     "dwight_evans",
-     "madeleine_dean",
-     "mary_scanlon",
-     "chrissy_houlahan",
-     "summer_lee",
-     "chris_deluzio",
-     "gabe_amo",
-     "seth_magaziner",
-     "clyburn",
-     "steve_cohen",
-     "lizzie_fletcher",
-     "al_green",
-     "veronica_escobar",
-     "joaquin_castro",
-     "henry_cuellar",
-     "crockett",
-     "julie_johnson",
-     "marc_veasey",
-     "lloyd_doggett",
-     "jennifer_mcclellan",
-     "eugene_vindman",
-     "donald_beyer",
-     "suhas_subramanyam",
-     "becca_balint",
-     "emily_randall",
-     "kim_schrier",
-     "marilyn_strickland",
-     "mark_pocan",
-     "gwen_moore",
-     "jake_auchincloss",
-     "dave_min",
-     "donald_norcross",
-     "lois_frankel",
-     "patrick_ryan",
-     "vicente_gonzalez",
-     "maggie_goodlander",
-     "sydney_kamlager_dove",
-     "greg_landsman",
-     "cleo_fields",
-     "stephen_lynch",
-     "john_mannion",
-     "ed_case",
-     "timothy_kennedy",
-     "susie_lee",
-     "emilia_sykes",
-     "james_walkinshaw",
-     "jared_moskowitz",
-     "adelita_grijalva",
-     "christian_menefee",
-     "analilia_mejia",
-     "chris_pappas",
-     "marcy_kaptur",
-     "josh_riley",
-     "fitzpatrick",
-     "laura_gillen"
-    ]
-   },
-   "su": {
-    "c": 11
-   },
-   "h": [
-    {
-     "d": "2025-02-26",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1589",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-02-26"
-   },
-   "crs": {
-    "b": "This bill provides certain non-U.S. nationals ( aliens under federal law) with a path to receive permanent resident status and contains other immigration-related provisions. The Department of Homeland Security (DHS) or the Department of Justice (DOJ) shall provide conditional permanent resident status for 10 years to a qualifying individual who entered the United States as a minor and (1) is deportable or…",
-    "x": "inadmissible, (2) has deferred enforced departure (DED) status or temporary protected status (TPS), or (3) is the child of certain classes of nonimmigrants. The bill imposes various qualifying requirements, such as the individual being continuously physically present in the United States since January 1, 2021, passing a background check, and being enrolled in or having completed certain educational programs. DHS shall remove the conditions placed on permanent resident status granted under this bill if the individual applies and meets certain requirements, such as completing certain programs at an educational institution, serving in the military, or being employed. Furthermore, DHS or DOJ shall provide lawful permanent resident status to certain individuals who had TPS, were eligible for TPS, or were eligible for DED status on certain dates. Such individuals must meet certain requirements and apply for such status within three years of this bill's enactment. This bill also repeals a restriction that bars a state from providing higher education benefits to undocumented individuals unless those benefits are available to all U.S. nationals without regard to residency in the state.",
-    "d": "Introduced in House",
-    "a": "2025-02-26"
-   }
-  },
   "119|H.R. 1908": {
    "s": "119",
    "n": "H.R. 1908",
@@ -50220,81 +51883,6 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2025-03-10"
-   }
-  },
-  "119|H.R. 2069": {
-   "s": "119",
-   "n": "H.R. 2069",
-   "c": "house",
-   "t": "Stop Secret Spending Act of 2025",
-   "m": [
-    {
-     "i": "Congressional Oversight",
-     "k": "congress_oversight"
-    },
-    {
-     "i": "Cut Federal Spending & Reduce Debt",
-     "k": "cut_spending"
-    }
-   ],
-   "st": "enacted",
-   "sl": "Enacted — became law",
-   "o": {
-    "c": "house",
-    "d": "2025-03-11"
-   },
-   "sp": {
-    "s": [
-     "barry_moore"
-    ],
-    "c": [
-     "jimmy_panetta",
-     "maggie_goodlander",
-     "harriet_hageman"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-03-11",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    },
-    {
-     "d": "2026-07-20",
-     "a": "Passed the House",
-     "x": "On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H4657-4658)"
-    },
-    {
-     "d": "2026-08-07",
-     "a": "Passed the Senate",
-     "x": "Passed Senate without amendment by Unanimous Consent."
-    },
-    {
-     "d": "2026-09-03",
-     "a": "Presented to the President",
-     "x": "Presented to President."
-    },
-    {
-     "d": "2026-09-11",
-     "a": "Signed by the President",
-     "x": "Signed by President."
-    },
-    {
-     "d": "2026-09-11",
-     "a": "Became law",
-     "x": "Became Public Law No: 119-106."
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2069",
-   "tx": {
-    "v": "United States Legislative Markup",
-    "d": "2026-09-12"
-   },
-   "crs": {
-    "b": "This bill expands a requirement for federal agencies to report expenditures on the USAspending.gov website to include other transaction agreement expenditures. (Other transaction agreements, or OTAs, are contractual instruments other than standard procurement contracts, grants, or cooperative agreements; they are exempt from many federal procurement laws and regulations).",
-    "x": "Under current law, federal agencies must report expenditures on federal awards to USAspending.gov with the term federal award defined as federal grants, loans, cooperative agreements, contracts, and certain other types of expenditures. This bill expands the definition of federal award to include expenditures under OTAs, and therefore such expenditures must be included on the USAspending.gov website. The Department of the Treasury must ensure that data relating to OTAs are automatically transmitted to the website and a centralized view of this data is available on the website. Treasury must also annually post on the USAspending.gov website a report that includes (1) the total amount of federal spending on federal awards for which data has not been posted on the website, and (2) the reason why such spending data was not posted. For 10 years after enactment, the Office of Inspector General of specified federal agencies must periodically submit to Congress and make publicly available a report assessing the agency's spending data and use of data standards.",
-    "d": "Introduced in House",
-    "a": "2025-03-11"
    }
   },
   "119|H.R. 2317": {
@@ -50399,294 +51987,6 @@
    "tx": {
     "v": "Engrossed Amendment Senate",
     "d": "2026-12-03"
-   }
-  },
-  "119|H.R. 2352": {
-   "s": "119",
-   "n": "H.R. 2352",
-   "c": "house",
-   "t": "Abolish Super PACs Act",
-   "m": [
-    {
-     "i": "Get Money Out of Politics",
-     "k": "campaign_finance"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-03-26"
-   },
-   "sp": {
-    "s": [
-     "summer_lee"
-    ],
-    "c": [
-     "khanna",
-     "jim_mcgovern",
-     "jayapal",
-     "tlaib",
-     "chris_deluzio",
-     "delia_ramirez",
-     "chuy_garcia",
-     "kelly_morrison",
-     "melanie_stansbury",
-     "mike_thompson",
-     "casar",
-     "sarah_elfreth",
-     "valerie_foushee",
-     "al_green",
-     "grace_meng",
-     "emily_randall",
-     "yassamin_ansari",
-     "jill_tokuda",
-     "seth_magaziner",
-     "omar",
-     "ayanna_pressley",
-     "robert_garcia",
-     "adelita_grijalva",
-     "mark_desaulnier",
-     "maxine_dexter",
-     "paul_tonko",
-     "maxwell_frost",
-     "frederica_wilson",
-     "zoe_lofgren",
-     "gabe_amo",
-     "mark_pocan",
-     "judy_chu",
-     "neguse"
-    ]
-   },
-   "su": {
-    "c": 1
-   },
-   "h": [
-    {
-     "d": "2025-03-26",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2352",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-03-26"
-   }
-  },
-  "119|H.R. 2743": {
-   "s": "119",
-   "n": "H.R. 2743",
-   "c": "house",
-   "t": "Raise the Wage Act of 2025",
-   "m": [
-    {
-     "i": "Raise the Minimum Wage",
-     "k": "minimum_wage"
-    },
-    {
-     "i": "Raise Wages & Protect Workers",
-     "k": "econ_workers"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-04-08"
-   },
-   "sp": {
-    "s": [
-     "bobby_scott"
-    ],
-    "c": [
-     "casar",
-     "jahana_hayes",
-     "lucy_mcbath",
-     "gwen_moore",
-     "donald_beyer",
-     "frank_mrvan",
-     "deborah_ross",
-     "takano",
-     "jill_tokuda",
-     "betty_mccollum",
-     "jimmy_panetta",
-     "brendan_boyle",
-     "emanuel_cleaver",
-     "brad_schneider",
-     "lauren_underwood",
-     "chellie_pingree",
-     "robin_kelly",
-     "william_keating",
-     "paul_tonko",
-     "lori_trahan",
-     "bill_foster",
-     "tlaib",
-     "hank_johnson",
-     "stephen_lynch",
-     "joaquin_castro",
-     "glenn_ivey",
-     "diana_degette",
-     "jan_schakowsky",
-     "seth_moulton",
-     "donald_norcross",
-     "salud_carbajal",
-     "khanna",
-     "nikema_williams",
-     "john_garamendi",
-     "cleo_fields",
-     "aoc",
-     "nicole_nikki_budzinski",
-     "mike_quigley",
-     "delia_ramirez",
-     "mike_thompson",
-     "sean_casten",
-     "robert_menendez",
-     "steven_horsford",
-     "morgan_mcgarvey",
-     "suzanne_bonamici",
-     "omar",
-     "dina_titus",
-     "juan_vargas",
-     "tom_suozzi",
-     "madeleine_dean",
-     "lateefah_simon",
-     "mark_pocan",
-     "grace_meng",
-     "bennie_thompson",
-     "julie_johnson",
-     "chris_deluzio",
-     "sara_jacobs",
-     "julia_brownley",
-     "summer_lee",
-     "ted_lieu",
-     "delauro",
-     "veronica_escobar",
-     "joyce_beatty",
-     "maxine_waters",
-     "jimmy_gomez",
-     "judy_chu",
-     "sarah_mcbride",
-     "timothy_kennedy",
-     "kathy_castor",
-     "seth_magaziner",
-     "kevin_mullin",
-     "brad_sherman",
-     "frederica_wilson",
-     "gabe_amo",
-     "dan_goldman",
-     "teresa_leger_fernandez",
-     "yassamin_ansari",
-     "jennifer_mcclellan",
-     "neguse",
-     "melanie_stansbury",
-     "nanette_barragan",
-     "patrick_ryan",
-     "mary_scanlon",
-     "terri_sewell",
-     "delbene",
-     "valerie_foushee",
-     "linda_sanchez",
-     "debbie_wasserman_schultz",
-     "steny_hoyer",
-     "kweisi_mfume",
-     "chuy_garcia",
-     "robert_garcia",
-     "haley_stevens",
-     "raskin",
-     "brittany_pettersen",
-     "joseph_morelle",
-     "john_mannion",
-     "debbie_dingell",
-     "jason_crow",
-     "mark_desaulnier",
-     "darren_soto",
-     "raja_krishnamoorthi",
-     "shontel_brown",
-     "danny_davis",
-     "jayapal",
-     "becca_balint",
-     "yvette_clarke",
-     "ayanna_pressley",
-     "shri_thanedar",
-     "sarah_elfreth",
-     "torres",
-     "pallone",
-     "lloyd_doggett",
-     "angie_craig",
-     "maxwell_frost",
-     "marilyn_strickland",
-     "alma_adams",
-     "clyburn",
-     "suhas_subramanyam",
-     "valerie_hoyle",
-     "marcy_kaptur",
-     "maxine_dexter",
-     "jared_huffman",
-     "josh_gottheimer",
-     "rick_larsen",
-     "laura_friedman",
-     "jim_mcgovern",
-     "sydney_kamlager_dove",
-     "al_green",
-     "jonathan_jackson",
-     "joe_courtney",
-     "herbert_conaway",
-     "doris_matsui",
-     "lamonica_mciver",
-     "andrea_salinas",
-     "andre_carson",
-     "wesley_bell",
-     "johnny_olszewski",
-     "shomari_figures",
-     "nancy_pelosi",
-     "zoe_lofgren",
-     "steve_cohen",
-     "april_mcclain_delaney",
-     "bonnie_watson_coleman",
-     "dwight_evans",
-     "norma_torres",
-     "emily_randall",
-     "kelly_morrison",
-     "george_latimer",
-     "gilbert_cisneros",
-     "janelle_bynum",
-     "mike_levin",
-     "john_larson",
-     "jim_himes",
-     "adriano_espaillat",
-     "sylvia_garcia",
-     "james_walkinshaw",
-     "adelita_grijalva",
-     "ami_bera",
-     "raul_ruiz",
-     "crockett",
-     "eugene_vindman",
-     "chrissy_houlahan",
-     "luz_rivas",
-     "emilia_sykes",
-     "nellie_pou",
-     "christian_menefee",
-     "lizzie_fletcher",
-     "dave_min",
-     "greg_stanton",
-     "lois_frankel"
-    ]
-   },
-   "su": {
-    "c": 7
-   },
-   "h": [
-    {
-     "d": "2025-04-08",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2743",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-04-08"
    }
   },
   "119|H.R. 3089": {
@@ -50859,155 +52159,6 @@
     "d": "2025-05-19"
    }
   },
-  "119|H.R. 3513": {
-   "s": "119",
-   "n": "H.R. 3513",
-   "c": "house",
-   "t": "Supreme Court Ethics, Recusal, and Transparency Act of 2025",
-   "m": [
-    {
-     "i": "Supreme Court Ethics Code",
-     "k": "scotus_ethics"
-    },
-    {
-     "i": "Supreme Court Reform",
-     "k": "scotus_reform"
-    },
-    {
-     "i": "Transparency & Anti-Corruption",
-     "k": "gov_transparency"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-05-20"
-   },
-   "sp": {
-    "s": [
-     "hank_johnson"
-    ],
-    "c": [
-     "julia_brownley",
-     "andre_carson",
-     "madeleine_dean",
-     "lloyd_doggett",
-     "cleo_fields",
-     "bill_foster",
-     "maxwell_frost",
-     "dan_goldman",
-     "summer_lee",
-     "ted_lieu",
-     "jennifer_mcclellan",
-     "dave_min",
-     "nadler",
-     "chellie_pingree",
-     "delia_ramirez",
-     "raskin",
-     "deborah_ross",
-     "mary_scanlon",
-     "greg_stanton",
-     "bennie_thompson",
-     "jill_tokuda",
-     "juan_vargas",
-     "angie_craig",
-     "ayanna_pressley",
-     "neguse",
-     "shri_thanedar",
-     "lamonica_mciver",
-     "teresa_leger_fernandez",
-     "nikema_williams",
-     "chuy_garcia",
-     "aoc",
-     "becca_balint",
-     "kevin_mullin",
-     "eric_sorensen",
-     "tlaib",
-     "raja_krishnamoorthi",
-     "yassamin_ansari",
-     "adam_smith",
-     "marilyn_strickland",
-     "brad_sherman",
-     "dwight_evans",
-     "maxine_dexter",
-     "johnny_olszewski",
-     "mark_desaulnier",
-     "nicole_nikki_budzinski",
-     "seth_magaziner",
-     "joyce_beatty",
-     "sean_casten",
-     "hillary_scholten",
-     "john_larson",
-     "mike_levin",
-     "mike_quigley",
-     "susie_lee",
-     "valerie_hoyle",
-     "donald_norcross",
-     "haley_stevens",
-     "jason_crow",
-     "greg_landsman",
-     "lateefah_simon",
-     "chris_deluzio",
-     "analilia_mejia",
-     "paul_tonko",
-     "frank_mrvan",
-     "jonathan_jackson",
-     "maxine_waters",
-     "lauren_underwood",
-     "al_green",
-     "robert_menendez",
-     "rick_larsen",
-     "christian_menefee",
-     "morgan_mcgarvey",
-     "chris_pappas",
-     "shontel_brown",
-     "veronica_escobar",
-     "lizzie_fletcher",
-     "gabe_vasquez",
-     "eugene_vindman",
-     "jahana_hayes",
-     "robert_garcia",
-     "casar",
-     "lucy_mcbath",
-     "kim_schrier",
-     "frederica_wilson",
-     "linda_sanchez",
-     "stephen_lynch",
-     "troy_carter",
-     "mark_pocan",
-     "nanette_barragan",
-     "judy_chu",
-     "nellie_pou",
-     "emily_randall",
-     "james_walkinshaw",
-     "lois_frankel",
-     "gabe_amo",
-     "suhas_subramanyam"
-    ]
-   },
-   "su": {
-    "c": 3
-   },
-   "h": [
-    {
-     "d": "2025-05-20",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3513",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-05-20"
-   },
-   "crs": {
-    "b": "This bill makes various changes related to the ethical standards, financial disclosure requirements, and recusal requirements that apply to Supreme Court Justices. Among the changes, the bill requires the Supreme Court to",
-    "x": "• adopt a code of conduct for Justices and establish procedures to receive and investigate complaints of judicial misconduct; • adopt rules governing the disclosure of gifts, income, or reimbursements received by the Justices and law clerks that are at least as rigorous as the House and Senate disclosure rules; and • establish procedural rules requiring each party or amicus to disclose any gift, income, or reimbursement provided to Justices. Additionally, the bill • expands the circumstances under which a Justice or judge must be disqualified; and • requires the Supreme Court and the Judicial Conference to establish procedural rules for prohibiting the filing of or striking an amicus brief that would result in the disqualification of a Justice, judge, or magistrate judge.",
-    "d": "Introduced in House",
-    "a": "2025-05-20"
-   }
-  },
   "119|H.R. 3519": {
    "s": "119",
    "n": "H.R. 3519",
@@ -51093,50 +52244,6 @@
     "x": "If any such drugs are found to be excessively priced, HHS must (1) void any government-granted exclusivity; (2) issue open, nonexclusive licenses for the drugs; and (3) expedite the review of corresponding applications for generic drugs and biosimilar biological products. HHS must also create a public database with its determinations for each drug. An entity accepting an open, nonexclusive license under these provisions must pay a reasonable royalty to the holder of the relevant patent or approved new drug application, and must price the generic drug or biosimilar below the excessive rate. Under the bill, a price is considered excessive if the domestic average manufacturing price exceeds the median price for the drug in Canada, the United Kingdom, Germany, France, and Japan. If a price does not meet this criteria, or if pricing information is unavailable in at least three of these countries, the price is still considered excessive if it is higher than reasonable in light of specified factors, including development cost, revenue, and the size of the affected patient population. The bill also requires drug manufacturers to report specified financial information for brand-name drugs, including research and advertising expenditures.",
     "d": "Introduced in House",
     "a": "2025-05-21"
-   }
-  },
-  "119|H.R. 3554": {
-   "s": "119",
-   "n": "H.R. 3554",
-   "c": "house",
-   "t": "Close the Revolving Door Act of 2025",
-   "m": [
-    {
-     "i": "Lobbying Revolving Door",
-     "k": "lobbying_revolving_door"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-05-21"
-   },
-   "sp": {
-    "s": [
-     "neguse"
-    ],
-    "c": [
-     "angie_craig",
-     "chris_deluzio",
-     "patrick_ryan",
-     "hillary_scholten",
-     "aoc",
-     "khanna",
-     "josh_riley"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-05-21",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3554",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-05-21"
    }
   },
   "119|H.R. 4324": {
@@ -51430,130 +52537,6 @@
     "a": "2025-08-12"
    }
   },
-  "119|H.R. 5068": {
-   "s": "119",
-   "n": "H.R. 5068",
-   "c": "house",
-   "t": "MORE Act",
-   "m": [
-    {
-     "i": "Criminal Justice Reform",
-     "k": "justice_reform"
-    },
-    {
-     "i": "Protect American Jobs",
-     "k": "econ_trade"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-08-29"
-   },
-   "sp": {
-    "s": [
-     "nadler"
-    ],
-    "c": [
-     "dina_titus",
-     "omar",
-     "nydia_velazquez",
-     "ted_lieu",
-     "steve_cohen",
-     "morgan_mcgarvey",
-     "j_correa",
-     "shri_thanedar",
-     "becca_balint",
-     "chellie_pingree",
-     "paul_tonko",
-     "salud_carbajal",
-     "adam_smith",
-     "lloyd_doggett",
-     "jayapal",
-     "tlaib",
-     "emanuel_cleaver",
-     "frederica_wilson",
-     "julia_brownley",
-     "diana_degette",
-     "jared_huffman",
-     "nikema_williams",
-     "maxwell_frost",
-     "bonnie_watson_coleman",
-     "adriano_espaillat",
-     "robin_kelly",
-     "sylvia_garcia",
-     "mark_pocan",
-     "troy_carter",
-     "delbene",
-     "brad_sherman",
-     "chuy_garcia",
-     "crockett",
-     "casar",
-     "khanna",
-     "hank_johnson",
-     "frank_mrvan",
-     "kathy_castor",
-     "raskin",
-     "lateefah_simon",
-     "jason_crow",
-     "ayanna_pressley",
-     "bill_foster",
-     "chris_deluzio",
-     "mary_scanlon",
-     "jahana_hayes",
-     "betty_mccollum",
-     "robert_garcia",
-     "dwight_evans",
-     "shontel_brown",
-     "summer_lee",
-     "delia_ramirez",
-     "teresa_leger_fernandez",
-     "mike_levin",
-     "jennifer_mcclellan",
-     "adelita_grijalva",
-     "emily_randall",
-     "julie_johnson",
-     "emilia_sykes",
-     "joaquin_castro",
-     "kweisi_mfume",
-     "jim_mcgovern",
-     "jan_schakowsky",
-     "torres",
-     "brendan_boyle",
-     "donald_beyer",
-     "nicole_nikki_budzinski",
-     "suzanne_bonamici",
-     "grace_meng",
-     "valerie_hoyle",
-     "melanie_stansbury",
-     "marilyn_strickland",
-     "yassamin_ansari",
-     "valerie_foushee"
-    ]
-   },
-   "su": {
-    "c": 2
-   },
-   "h": [
-    {
-     "d": "2025-08-29",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5068",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-08-29"
-   },
-   "crs": {
-    "b": "Marijuana Opportunity Reinvestment and Expungement Act or the MORE Act This bill decriminalizes marijuana.",
-    "x": "Specifically, it removes marijuana from the list of scheduled substances under the Controlled Substances Act and eliminates criminal penalties for an individual who manufactures, distributes, or possesses marijuana. The bill replaces statutory references to marijuana and marihuana with cannabis . The bill also makes changes related to the economic impact of decriminalization, including the following: • requires the Bureau of Labor Statistics to regularly publish demographic data on cannabis business owners and employees, • establishes a trust fund to support various programs and services for individuals and businesses in communities impacted by the war on drugs, • imposes an excise tax on cannabis products produced in or imported into the United States and an occupational tax on cannabis production facilities and export warehouses, and • makes Small Business Administration loans and services available to entities that are cannabis-related legitimate businesses or service providers. The bill also makes changes to other federal programs and legal processes to account for decriminalization, including the following: • prohibits the denial of federal public benefits to a person on the basis of certain cannabis-related conduct or convictions, • prohibits the denial of benefits and protections under immigration laws on the basis of an event (e.g., conduct or conviction) relating to possession or use of cannabis that is no longer prohibited under the bill, and • establishes a process to expunge convictions and conduct sentencing review hearings related to federal cannabis offenses.",
-    "d": "Introduced in House",
-    "a": "2025-08-29"
-   }
-  },
   "119|H.R. 5070": {
    "s": "119",
    "n": "H.R. 5070",
@@ -51596,57 +52579,6 @@
     "b": "This bill establishes requirements for federal law enforcement officers to wear body cameras and for federal law enforcement agencies to install video cameras in patrol cars.",
     "d": "Introduced in House",
     "a": "2025-08-29"
-   }
-  },
-  "119|H.R. 5238": {
-   "s": "119",
-   "n": "H.R. 5238",
-   "c": "house",
-   "t": "Stop Super PAC-Candidate Coordination Act",
-   "m": [
-    {
-     "i": "Get Money Out of Politics",
-     "k": "campaign_finance"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-09-09"
-   },
-   "sp": {
-    "s": [
-     "delia_ramirez"
-    ],
-    "c": [
-     "kevin_mullin",
-     "tlaib",
-     "betty_mccollum",
-     "summer_lee",
-     "nanette_barragan",
-     "hank_johnson",
-     "julia_brownley",
-     "valerie_foushee"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-09-09",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5238",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-09-09"
-   },
-   "crs": {
-    "b": "This bill treats certain payments for coordinated expenditures as campaign contributions for purposes of disclosure and reporting requirements. The bill generally defines a coordinated expenditure as a payment made by any person in cooperation with a candidate, an authorized committee of a candidate, a political committee of a political party, or an agent of a candidate or committee.",
-    "x": "Further, the bill sets forth penalties for willfully violating limits related to making contributions to a candidate for coordinated expenditures. The bill also prohibits a candidate or an individual holding federal office from soliciting, receiving, directing, or transferring funds to or on behalf of certain types of political committees.",
-    "d": "Introduced in House",
-    "a": "2025-09-09"
    }
   },
   "119|H.R. 5361": {
@@ -52481,112 +53413,6 @@
     "d": "2025-09-16"
    }
   },
-  "119|H.R. 5449": {
-   "s": "119",
-   "n": "H.R. 5449",
-   "c": "house",
-   "t": "Redistricting Reform Act of 2025",
-   "m": [
-    {
-     "i": "Expand Voting Access",
-     "k": "voting_access",
-     "l": "This bill sets forth requirements for congressional redistricting and generally prohibits mid-decade redistricting."
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-09-18"
-   },
-   "sp": {
-    "s": [
-     "zoe_lofgren"
-    ],
-    "c": [
-     "julia_brownley",
-     "john_larson",
-     "deborah_ross",
-     "marc_veasey",
-     "aguilar",
-     "nanette_barragan",
-     "wesley_bell",
-     "ami_bera",
-     "salud_carbajal",
-     "judy_chu",
-     "gilbert_cisneros",
-     "emanuel_cleaver",
-     "j_correa",
-     "jim_costa",
-     "mark_desaulnier",
-     "lloyd_doggett",
-     "laura_friedman",
-     "john_garamendi",
-     "robert_garcia",
-     "jimmy_gomez",
-     "josh_harder",
-     "jared_huffman",
-     "hank_johnson",
-     "sydney_kamlager_dove",
-     "khanna",
-     "mike_levin",
-     "sam_liccardo",
-     "ted_lieu",
-     "doris_matsui",
-     "dave_min",
-     "kevin_mullin",
-     "jimmy_panetta",
-     "nancy_pelosi",
-     "scott_peters",
-     "luz_rivas",
-     "raul_ruiz",
-     "linda_sanchez",
-     "brad_sherman",
-     "lateefah_simon",
-     "takano",
-     "mike_thompson",
-     "norma_torres",
-     "derek_tran",
-     "george_whitesides",
-     "maxine_waters",
-     "sara_jacobs",
-     "adam_gray",
-     "greg_landsman",
-     "juan_vargas",
-     "andre_carson",
-     "frank_mrvan",
-     "al_green",
-     "valerie_foushee",
-     "mike_quigley",
-     "bobby_scott",
-     "james_walkinshaw",
-     "nicole_nikki_budzinski",
-     "raskin",
-     "lois_frankel"
-    ]
-   },
-   "su": {
-    "c": 1
-   },
-   "h": [
-    {
-     "d": "2025-09-18",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5449",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-09-18"
-   },
-   "crs": {
-    "b": "This bill sets forth requirements for congressional redistricting and generally prohibits mid-decade redistricting. Specifically, the bill requires that congressional redistricting be conducted in accordance with a plan developed by (1) a state-established independent commission; or (2) if such a commission does not enact a plan, a three-judge panel from a U.S. District Court.",
-    "x": "This requirement does not apply to a state that has a plan developed and approved by an independent redistricting commission that complies with specified requirements. The bill outlines the criteria for a redistricting plan, including that congressional districts must be drawn to (1) ensure the practical ability of a protected group to participate in the political process, nominate candidates, and elect representatives of choice; and (2) represent communities of interest and neighborhoods. Additionally, the bill prohibits the use of a redistricting plan that was drawn with the intent (or has the effect of) materially favoring or disfavoring any political party. Further, the bill establishes the requirements for appointing members to a state-established independent redistricting commission, including diversity requirements. The Government Accountability Office must report on the extent to which these commissions meet the diversity requirements. The bill includes a provision to prevent states from redistricting more than once following an apportionment (i.e., mid-decade redistricting). The bill also directs the Election Assistance Commission to make payments to states to carry out congressional redistricting.",
-    "d": "Introduced in House",
-    "a": "2025-09-18"
-   }
-  },
   "119|H.R. 5582": {
    "s": "119",
    "n": "H.R. 5582",
@@ -52892,41 +53718,6 @@
     "d": "2026-01-16"
    }
   },
-  "119|H.R. 7221": {
-   "s": "119",
-   "n": "H.R. 7221",
-   "c": "house",
-   "t": "Stopping Wall Street From Competing With Main Street Homebuyers Act",
-   "m": [
-    {
-     "i": "Help Small Businesses",
-     "k": "econ_smallbiz"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-01-22"
-   },
-   "sp": {
-    "s": [
-     "luna"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-01-22",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7221",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2026-01-22"
-   }
-  },
   "119|H.R. 7231": {
    "s": "119",
    "n": "H.R. 7231",
@@ -53173,63 +53964,6 @@
     "d": "2026-02-23"
    }
   },
-  "119|H.R. 7692": {
-   "s": "119",
-   "n": "H.R. 7692",
-   "c": "house",
-   "t": "Supreme Court Ethics and Investigations Act",
-   "m": [
-    {
-     "i": "Supreme Court Ethics Code",
-     "k": "scotus_ethics"
-    },
-    {
-     "i": "Supreme Court Reform",
-     "k": "scotus_reform"
-    },
-    {
-     "i": "Transparency & Anti-Corruption",
-     "k": "gov_transparency"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-02-25"
-   },
-   "sp": {
-    "s": [
-     "dan_goldman"
-    ],
-    "c": [
-     "hank_johnson",
-     "nadler",
-     "paul_tonko",
-     "shri_thanedar",
-     "sylvia_garcia",
-     "raja_krishnamoorthi",
-     "glenn_ivey",
-     "greg_landsman",
-     "george_whitesides"
-    ]
-   },
-   "su": {
-    "c": 1
-   },
-   "h": [
-    {
-     "d": "2026-02-25",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7692",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2026-02-25"
-   }
-  },
   "119|H.R. 7802": {
    "s": "119",
    "n": "H.R. 7802",
@@ -53237,13 +53971,12 @@
    "t": "DISCLOSE Act of 2026",
    "m": [
     {
-     "i": "Criminal Justice Reform",
-     "k": "justice_reform",
-     "l": "A violator is subject to criminal penalties—a fine, a prison term of up to five years, or both."
+     "i": "Foreign Election Interference",
+     "k": "foreign_election_interference"
     },
     {
-     "i": "Expand Voting Access",
-     "k": "voting_access"
+     "i": "Get Money Out of Politics",
+     "k": "campaign_finance"
     },
     {
      "i": "Transparency & Anti-Corruption",
@@ -53553,65 +54286,6 @@
     "x": "Specifically, the bill allows individuals aged 50 to 64 to enroll in Medicare if such individuals would otherwise qualify for Medicare at the age of 65. The Centers for Medicare & Medicaid Services (CMS) must determine enrollment periods and set premiums for the buy-in option established under the bill, in accordance with specified requirements. The CMS must also award grants to states and nonprofit organizations for outreach and enrollment activities relating to the buy-in option. Additionally, the bill repeals the health provisions that were enacted under what is commonly known as the One Big Beautiful Bill Act. Among other provisions, the act required individuals who are eligible for Medicaid as part of the Medicaid expansion population to engage in community service, work, or other activities in order to qualify for Medicaid. (For more information about these and other health provisions in the act, see CRS Report R48633 .) The bill also (1) establishes a supplemental option under Medicare to cover cost-sharing for beneficiaries; (2) establishes an individual market reinsurance program relating to coverage of high-cost individuals, as specified; and (3) expands eligibility for the premium tax credit.",
     "d": "Introduced in House",
     "a": "2026-03-12"
-   }
-  },
-  "119|H.R. 7974": {
-   "s": "119",
-   "n": "H.R. 7974",
-   "c": "house",
-   "t": "To amend the Federal Funding Accountability and Transparency Act of 2006 to ensure real-time public access to Federal award information.",
-   "m": [
-    {
-     "i": "Keep Public Lands Public",
-     "k": "lands_keep_public"
-    },
-    {
-     "i": "Transparency & Anti-Corruption",
-     "k": "gov_transparency"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-03-18"
-   },
-   "sp": {
-    "s": [
-     "josh_brecheen"
-    ],
-    "c": [
-     "jimmy_panetta",
-     "chip_roy",
-     "nicholas_begich",
-     "clay_higgins",
-     "michael_cloud",
-     "donalds",
-     "diana_harshbarger",
-     "keith_self",
-     "rfine",
-     "ed_case",
-     "sheri_biggs",
-     "don_davis",
-     "scott_perry",
-     "mark_harris",
-     "gary_palmer",
-     "ben_cline",
-     "addison_mcdowell",
-     "susie_lee"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-03-18",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7974",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2026-03-18"
    }
   },
   "119|H.R. 8147": {
@@ -54046,12 +54720,6 @@
    "n": "H.R. 10786",
    "c": "house",
    "t": "Civic Literacy in Higher Education Act",
-   "m": [
-    {
-     "i": "Lower College & Trade Costs",
-     "k": "edu_college_cost"
-    }
-   ],
    "st": "pending",
    "sl": "Pending — no final action yet",
    "o": {
@@ -54113,89 +54781,6 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2026-11-09"
-   }
-  },
-  "119|H.R. 11143": {
-   "s": "119",
-   "n": "H.R. 11143",
-   "c": "house",
-   "t": "Voter ID Act",
-   "m": [
-    {
-     "i": "Expand Voting Access",
-     "k": "voting_access"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-11-24"
-   },
-   "sp": {
-    "s": [
-     "bryan_steil"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-11-24",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11143",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2026-11-24"
-   }
-  },
-  "119|S. 45": {
-   "s": "119",
-   "n": "S. 45",
-   "c": "senate",
-   "t": "Balanced Budget Accountability Act",
-   "m": [
-    {
-     "i": "Balance the Budget",
-     "k": "gov_balance"
-    },
-    {
-     "i": "Cut Federal Spending & Reduce Debt",
-     "k": "cut_spending"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2025-01-09"
-   },
-   "sp": {
-    "s": [
-     "daines"
-    ],
-    "c": [
-     "mccormick"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-01-09",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/45",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2025-01-09"
-   },
-   "crs": {
-    "b": "This bill withholds Members of Congress's salaries in each chamber if the Office of Management and Budget (OMB) does not certify that the chamber has adopted a balanced budget. The bill also requires that revenue increases be agreed upon by an affirmative three-fifths vote in each chamber.",
-    "x": "Balanced budget means a concurrent budget resolution providing that for FY2035 and each succeeding fiscal year to which the resolution applies total outlays do not exceed total receipts and are not more than 18% of the projected gross domestic product for such fiscal year. For the 119th Congress, if OMB does not certify that a chamber has adopted a balanced budget for the next fiscal year before April 16, salaries of Members of that chamber must be held in escrow until passage of a balanced budget or, if none is passed, the conclusion of the 119th Congress. For subsequent Congresses, if OMB does not certify that a chamber has adopted a balanced budget for the next fiscal year before April 16, each Member of that chamber shall be paid at the rate of $1 annually for the remainder of the calendar year.",
-    "d": "Introduced in Senate",
-    "a": "2025-01-09"
    }
   },
   "119|S. 55": {
@@ -54320,120 +54905,6 @@
     "a": "2026-05-11"
    }
   },
-  "119|S. 128": {
-   "s": "119",
-   "n": "S. 128",
-   "c": "senate",
-   "t": "SAVE Act",
-   "m": [
-    {
-     "i": "Cut Federal Red Tape",
-     "k": "gov_regulation"
-    },
-    {
-     "i": "Expand Voting Access",
-     "k": "voting_access",
-     "l": "This bill requires individuals to provide documentary proof of U.S. citizenship when registering to vote in federal elections."
-    },
-    {
-     "i": "Pathways to Citizenship",
-     "k": "immigration_reform"
-    },
-    {
-     "i": "Proof of Citizenship to Register",
-     "k": "proof_of_citizenship",
-     "l": "This bill requires individuals to provide documentary proof of U.S. citizenship when registering to vote in federal elections."
-    },
-    {
-     "i": "Secure Border + Legal Pathways",
-     "k": "immig_balance"
-    },
-    {
-     "i": "U.S. Postal Service",
-     "k": "postal_service"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2025-01-16"
-   },
-   "sp": {
-    "s": [
-     "lee"
-    ],
-    "c": [
-     "cruz",
-     "tillis",
-     "cotton",
-     "kevin_cramer",
-     "kennedy_john",
-     "graham",
-     "tommy_tuberville",
-     "lummis",
-     "ron_johnson",
-     "john_cornyn",
-     "crapo",
-     "hoeven",
-     "schmitt",
-     "risch",
-     "dan_sullivan",
-     "moreno",
-     "jon_husted",
-     "ted_budd",
-     "roger_marshall",
-     "banks",
-     "blackburn",
-     "rick_scott",
-     "ernst",
-     "lankford",
-     "tim_scott",
-     "hawley",
-     "hyde_smith",
-     "jim_justice",
-     "cassidy",
-     "ashley_moody",
-     "sheehy",
-     "daines",
-     "mullin",
-     "rand_paul",
-     "mike_rounds",
-     "britt",
-     "hagerty",
-     "mccormick",
-     "deb_fischer",
-     "todd_young",
-     "barrasso",
-     "ricketts",
-     "jerry_moran",
-     "curtis",
-     "capito",
-     "boozman",
-     "wicker",
-     "grassley",
-     "thune"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-01-16",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/128",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2025-01-16"
-   },
-   "crs": {
-    "b": "Safeguard American Voter Eligibility Act or the SAVE Act This bill requires individuals to provide documentary proof of U.S. citizenship when registering to vote in federal elections.",
-    "x": "Specifically, the bill prohibits states from accepting and processing an application to register to vote in a federal election unless the applicant presents documentary proof of U.S. citizenship. The bill specifies what documents are considered acceptable proof of U.S. citizenship, such as identification that complies with the REAL ID Act of 2005 that indicates U.S. citizenship. Further, the bill (1) prohibits states from registering an individual to vote in a federal election unless, at the time the individual applies to register to vote, the individual provides documentary proof of U.S. citizenship; and (2) requires states to establish an alternative process under which an applicant may submit other evidence to demonstrate U.S. citizenship. Each state must take affirmative steps on an ongoing basis to ensure that only U.S. citizens are registered to vote, which shall include establishing a program to identify individuals who are not U.S. citizens using information supplied by certain sources. Additionally, states must remove noncitizens from their official lists of eligible voters. The bill allows for a private right of action against an election official who registers an applicant to vote in a federal election who fails to present documentary proof of U.S. citizenship. The bill establishes criminal penalties for certain offenses, including registering an applicant to vote in a federal election who fails to present documentary proof of U.S. citizenship.",
-    "d": "Introduced in Senate",
-    "a": "2025-01-16"
-   }
-  },
   "119|S. 154": {
    "s": "119",
    "n": "S. 154",
@@ -54503,18 +54974,6 @@
     {
      "i": "Cut Federal Red Tape",
      "k": "gov_regulation"
-    },
-    {
-     "i": "Innovation & Light Rules",
-     "k": "tech_innovation"
-    },
-    {
-     "i": "Market-Based Healthcare",
-     "k": "healthcare_market"
-    },
-    {
-     "i": "Smart Tech Guardrails",
-     "k": "tech_balance"
     }
    ],
    "st": "pending",
@@ -54824,81 +55283,6 @@
     "a": "2025-04-01"
    }
   },
-  "119|S. 1332": {
-   "s": "119",
-   "n": "S. 1332",
-   "c": "senate",
-   "t": "Raise the Wage Act of 2025",
-   "m": [
-    {
-     "i": "Raise the Minimum Wage",
-     "k": "minimum_wage"
-    },
-    {
-     "i": "Raise Wages & Protect Workers",
-     "k": "econ_workers"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2025-04-08"
-   },
-   "sp": {
-    "s": [
-     "sanders"
-    ],
-    "c": [
-     "alsobrooks",
-     "tammy_baldwin",
-     "blumenthal",
-     "blunt_rochester",
-     "booker",
-     "cantwell",
-     "duckworth",
-     "durbin",
-     "fetterman",
-     "gallego",
-     "gillibrand",
-     "hirono",
-     "kaine",
-     "mark_kelly",
-     "andy_kim",
-     "klobuchar",
-     "markey",
-     "merkley",
-     "chris_murphy",
-     "murray",
-     "padilla",
-     "peters",
-     "reed",
-     "schatz",
-     "schiff",
-     "tina_smith",
-     "van_hollen",
-     "warnock",
-     "warren",
-     "welch",
-     "whitehouse",
-     "wyden",
-     "slotkin",
-     "coons"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-04-08",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1332",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2025-04-08"
-   }
-  },
   "119|S. 1498": {
    "s": "119",
    "n": "S. 1498",
@@ -54993,41 +55377,6 @@
    "tx": {
     "v": "Introduced in Senate",
     "d": "2025-05-06"
-   }
-  },
-  "119|S. 1850": {
-   "s": "119",
-   "n": "S. 1850",
-   "c": "senate",
-   "t": "Close the Revolving Door Act of 2025",
-   "m": [
-    {
-     "i": "Lobbying Revolving Door",
-     "k": "lobbying_revolving_door"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2025-05-21"
-   },
-   "sp": {
-    "s": [
-     "bennet"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-05-21",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1850",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2025-05-21"
    }
   },
   "119|S. 2327": {
@@ -55276,112 +55625,6 @@
     "d": "2025-09-18"
    }
   },
-  "119|S. 3752": {
-   "s": "119",
-   "n": "S. 3752",
-   "c": "senate",
-   "t": "SAVE America Act",
-   "m": [
-    {
-     "i": "Expand Voting Access",
-     "k": "voting_access",
-     "l": "Individuals voting in federal elections must present an eligible photo identification document."
-    },
-    {
-     "i": "Proof of Citizenship to Register",
-     "k": "proof_of_citizenship"
-    },
-    {
-     "i": "Vote by Mail",
-     "k": "mail_voting"
-    },
-    {
-     "i": "Voter ID & Election Integrity",
-     "k": "voter_id"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2026-01-29"
-   },
-   "sp": {
-    "s": [
-     "lee"
-    ],
-    "c": [
-     "rick_scott",
-     "ted_budd",
-     "banks",
-     "ashley_moody",
-     "roger_marshall",
-     "jerry_moran",
-     "sheehy",
-     "john_cornyn",
-     "risch",
-     "cruz",
-     "tommy_tuberville",
-     "daines",
-     "lankford",
-     "ricketts",
-     "britt",
-     "graham",
-     "ron_johnson",
-     "hawley",
-     "crapo",
-     "blackburn",
-     "moreno",
-     "schmitt",
-     "hagerty",
-     "deb_fischer",
-     "lummis",
-     "mike_rounds",
-     "boozman",
-     "kevin_cramer",
-     "hoeven",
-     "mullin",
-     "jim_justice",
-     "barrasso",
-     "jon_husted",
-     "todd_young",
-     "mccormick",
-     "cotton",
-     "rand_paul",
-     "kennedy_john",
-     "ernst",
-     "grassley",
-     "cassidy",
-     "curtis",
-     "hyde_smith",
-     "thune",
-     "capito",
-     "tim_scott",
-     "wicker",
-     "dan_sullivan",
-     "darline_graham",
-     "kevin_hern"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-01-29",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3752",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2026-01-29"
-   },
-   "crs": {
-    "b": "Safeguard American Voter Eligibility Act or the SAVE America Act This bill requires individuals to provide documentary proof of U.S. citizenship when registering to vote, and requires photo identification to vote, in federal elections.",
-    "x": "Specifically, the bill prohibits states from accepting and processing an application to register to vote in a federal election unless the applicant presents documentary proof of U.S. citizenship. The bill specifies what documents are considered acceptable proof of U.S. citizenship, such as identification that complies with the REAL ID Act of 2005 that indicates U.S. citizenship. Further, the bill (1) prohibits states from registering an individual to vote in a federal election unless, at the time the individual applies to register to vote, the individual provides documentary proof of U.S. citizenship; and (2) requires states to establish an alternative process to demonstrate U.S. citizenship. Each state must take affirmative steps on an ongoing basis to ensure that only U.S. citizens are registered to vote, which shall include establishing a program to identify individuals who are not U.S. citizens using information supplied by certain sources. Additionally, states must remove noncitizens from their official lists of eligible voters. The bill (1) provides for a private right of action for certain violations, and (2) establishes criminal penalties for certain offenses. Individuals voting in federal elections must present an eligible photo identification document. An individual who votes by absentee ballot must submit a copy of their identification document with both the request for, and the submission of, the absentee ballot.",
-    "d": "Introduced in Senate",
-    "a": "2026-01-29"
-   }
-  },
   "119|S. 3991": {
    "s": "119",
    "n": "S. 3991",
@@ -55389,13 +55632,12 @@
    "t": "DISCLOSE Act of 2026",
    "m": [
     {
-     "i": "Criminal Justice Reform",
-     "k": "justice_reform",
-     "l": "A violator is subject to criminal penalties—a fine, a prison term of up to five years, or both."
+     "i": "Foreign Election Interference",
+     "k": "foreign_election_interference"
     },
     {
-     "i": "Expand Voting Access",
-     "k": "voting_access"
+     "i": "Get Money Out of Politics",
+     "k": "campaign_finance"
     },
     {
      "i": "Transparency & Anti-Corruption",
@@ -55480,44 +55722,6 @@
     "a": "2026-03-04"
    }
   },
-  "119|S. 4602": {
-   "s": "119",
-   "n": "S. 4602",
-   "c": "senate",
-   "t": "Abolish Super PACs Act",
-   "m": [
-    {
-     "i": "Get Money Out of Politics",
-     "k": "campaign_finance"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2026-05-20"
-   },
-   "sp": {
-    "s": [
-     "sanders"
-    ],
-    "c": [
-     "gillibrand"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-05-20",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4602",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2026-05-20"
-   }
-  },
   "119|S. 4890": {
    "s": "119",
    "n": "S. 4890",
@@ -55548,119 +55752,6 @@
    "tx": {
     "v": "Introduced in Senate",
     "d": "2026-06-24"
-   }
-  },
-  "119|S. 5022": {
-   "s": "119",
-   "n": "S. 5022",
-   "c": "senate",
-   "t": "Cannabis Administration and Opportunity Act",
-   "m": [
-    {
-     "i": "Cannabis Reform",
-     "k": "cannabis_reform"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2026-07-16"
-   },
-   "sp": {
-    "s": [
-     "booker"
-    ],
-    "c": [
-     "schumer",
-     "wyden",
-     "bennet",
-     "fetterman",
-     "gillibrand",
-     "hickenlooper",
-     "lujan",
-     "padilla",
-     "peters",
-     "tina_smith",
-     "warnock",
-     "markey",
-     "merkley",
-     "murray",
-     "warren",
-     "welch",
-     "andy_kim"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-07-16",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5022",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2026-07-16"
-   }
-  },
-  "119|S. 5121": {
-   "s": "119",
-   "n": "S. 5121",
-   "c": "senate",
-   "t": "Supreme Court Ethics Act",
-   "m": [
-    {
-     "i": "Supreme Court Ethics Code",
-     "k": "scotus_ethics"
-    },
-    {
-     "i": "Supreme Court Reform",
-     "k": "scotus_reform"
-    },
-    {
-     "i": "Transparency & Anti-Corruption",
-     "k": "gov_transparency"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2026-07-23"
-   },
-   "sp": {
-    "s": [
-     "chris_murphy"
-    ],
-    "c": [
-     "tammy_baldwin",
-     "durbin",
-     "hickenlooper",
-     "klobuchar",
-     "markey",
-     "sanders",
-     "shaheen",
-     "tina_smith",
-     "van_hollen",
-     "wyden",
-     "welch",
-     "heinrich",
-     "schiff",
-     "gillibrand"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-07-23",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5121",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2026-07-23"
    }
   },
   "119|S. 5185": {
@@ -55775,161 +55866,6 @@
     "d": "2026-11-10"
    }
   },
-  "119|S.J.Res. 1": {
-   "s": "119",
-   "n": "S.J.Res. 1",
-   "c": "senate",
-   "t": "A joint resolution proposing an amendment to the Constitution of the United States relative to limiting the number of terms that a Member of Congress may serve.",
-   "m": [
-    {
-     "i": "Secure & Accessible Voting",
-     "k": "democracy_balance"
-    },
-    {
-     "i": "Term Limits for Congress",
-     "k": "term_limits"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2025-01-07"
-   },
-   "sp": {
-    "s": [
-     "cruz"
-    ],
-    "c": [
-     "lee",
-     "rick_scott",
-     "schmitt",
-     "rand_paul",
-     "todd_young",
-     "daines",
-     "hagerty",
-     "lummis",
-     "britt",
-     "roger_marshall",
-     "banks",
-     "moreno",
-     "sheehy",
-     "ted_budd",
-     "cassidy",
-     "hawley",
-     "tim_scott",
-     "ricketts",
-     "ernst",
-     "ashley_moody"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-01-07",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/1",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2025-01-07"
-   },
-   "crs": {
-    "b": "This joint resolution proposes an amendment to the Constitution establishing term limits for individuals serving in the Senate and the House of Representatives. The proposed amendment makes an individual who has served two terms in the Senate ineligible for appointment or election to the Senate and an individual who has served three terms as a Member of the House of Representatives ineligible for election to the…",
-    "x": "House of Representatives. The joint resolution provides that the amendment shall be valid when ratified by the legislatures of three-fourths of the states within seven years after the date of its submission for ratification. Under Article V of the Constitution, both chambers of Congress may propose an amendment by a vote of two-thirds of all Members present for such vote. A proposed amendment must be ratified by the states as prescribed in Article V and as specified by Congress.",
-    "d": "Introduced in Senate",
-    "a": "2025-01-07"
-   }
-  },
-  "119|S.J.Res. 43": {
-   "s": "119",
-   "n": "S.J.Res. 43",
-   "c": "senate",
-   "t": "A joint resolution proposing an amendment to the Constitution of the United States relating to contributions and expenditures intended to affect elections.",
-   "m": [
-    {
-     "i": "Cut Federal Spending & Reduce Debt",
-     "k": "cut_spending"
-    },
-    {
-     "i": "Secure & Accessible Voting",
-     "k": "democracy_balance"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2025-03-27"
-   },
-   "sp": {
-    "s": [
-     "shaheen"
-    ],
-    "c": [
-     "padilla",
-     "schatz",
-     "van_hollen",
-     "coons",
-     "warnock",
-     "klobuchar",
-     "tina_smith",
-     "wyden",
-     "merkley",
-     "whitehouse",
-     "bennet",
-     "blumenthal",
-     "angus_king",
-     "mark_kelly",
-     "heinrich",
-     "andy_kim",
-     "cortez_masto",
-     "schumer",
-     "maggie_hassan",
-     "welch",
-     "markey",
-     "sanders",
-     "murray",
-     "gillibrand",
-     "warren",
-     "duckworth",
-     "gallego",
-     "rosen",
-     "reed",
-     "kaine",
-     "hirono",
-     "schiff",
-     "fetterman",
-     "peters",
-     "durbin",
-     "tammy_baldwin",
-     "lujan",
-     "warner",
-     "booker",
-     "slotkin",
-     "hickenlooper"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-03-27",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2025-03-27"
-   },
-   "crs": {
-    "b": "This joint resolution proposes a constitutional amendment authorizing Congress and the states to set reasonable limits on the raising and spending of money by candidates and others to influence elections. The amendment grants Congress and the states the power to implement and enforce this amendment by legislation.",
-    "x": "They are allowed to distinguish between natural persons and corporations or other artificial entities created by law, including by prohibiting such entities from spending money to influence elections.",
-    "d": "Introduced in Senate",
-    "a": "2025-03-27"
-   }
-  },
   "119|S.J.Res. 48": {
    "s": "119",
    "n": "S.J.Res. 48",
@@ -55960,51 +55896,6 @@
    "tx": {
     "v": "Introduced in Senate",
     "d": "2025-04-10"
-   }
-  },
-  "119|S.J.Res. 97": {
-   "s": "119",
-   "n": "S.J.Res. 97",
-   "c": "senate",
-   "t": "A joint resolution proposing a balanced budget amendment to the Constitution of the United States.",
-   "m": [
-    {
-     "i": "Cut Federal Spending & Reduce Debt",
-     "k": "cut_spending"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2025-11-20"
-   },
-   "sp": {
-    "s": [
-     "jon_husted"
-    ],
-    "c": [
-     "lummis",
-     "rick_scott"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-11-20",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/97",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2025-11-20"
-   },
-   "crs": {
-    "b": "This joint resolution proposes a constitutional amendment that requires federal expenditures and receipts to be balanced, which may occur over more than one year. Under the amendment, expenditures include all federal expenditures except those for payment of debt. Receipts do not include receipts derived from borrowing.",
-    "x": "The amendment requires Congress to achieve balance within 10 years of the ratification of the amendment. In an emergency situation, Congress may authorize additional expenditures that are not otherwise permitted by the amendment if two-thirds of the House of Representatives and the Senate agree to pass the bill. The additional expenditures must be for a limited time, and debts incurred from the expenditures must be paid as soon as practicable.",
-    "d": "Introduced in Senate",
-    "a": "2025-11-20"
    }
   }
  }

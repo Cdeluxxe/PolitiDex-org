@@ -37,9 +37,6 @@
    "t": "Proposing an amendment to the Constitution of the United States to limit the number of terms an individual may serve as a Member of Congress.",
    "m": [
     {
-     "k": "democracy_balance"
-    },
-    {
      "k": "term_limits"
     }
    ],
@@ -929,9 +926,6 @@
    "t": "Proposing an amendment to the Constitution of the United States to limit the number of terms that a Member of Congress may serve.",
    "m": [
     {
-     "k": "democracy_balance"
-    },
-    {
      "k": "term_limits"
     }
    ],
@@ -1309,10 +1303,7 @@
    "t": "Proposing an amendment to the Constitution of the United States relating to contributions and expenditures intended to affect elections.",
    "m": [
     {
-     "k": "cut_spending"
-    },
-    {
-     "k": "democracy_balance"
+     "k": "campaign_finance"
     }
    ],
    "tx": {
@@ -2039,10 +2030,7 @@
    "t": "Proposing an amendment to the Constitution of the United States relating to the authority of Congress and the States to regulate contributions and expenditures intended to affect elections and to enact public financing systems for political campaigns.",
    "m": [
     {
-     "k": "cut_spending"
-    },
-    {
-     "k": "dev_district_finance"
+     "k": "campaign_finance"
     }
    ],
    "tx": {
@@ -3982,26 +3970,11 @@
      "k": "congress_oversight"
     },
     {
-     "k": "econ_corp_account"
-    },
-    {
      "k": "gov_balance"
     },
     {
      "k": "gov_regulation",
      "l": "This bill revises provisions relating to congressional review of agency rulemaking."
-    },
-    {
-     "k": "healthcare_market"
-    },
-    {
-     "k": "judicial_check"
-    },
-    {
-     "k": "national_debt"
-    },
-    {
-     "k": "tech_innovation"
     }
    ],
    "tx": {
@@ -4110,7 +4083,7 @@
    "t": "Election Day Act",
    "m": [
     {
-     "k": "gov_regulation"
+     "k": "voting_access"
     }
    ],
    "tx": {
@@ -4171,8 +4144,7 @@
    "t": "CLEAN Elections Act",
    "m": [
     {
-     "k": "voting_access",
-     "l": "This bill establishes requirements for nonpartisan redistricting."
+     "k": "redistricting_gerrymandering"
     }
    ],
    "tx": {
@@ -4490,8 +4462,7 @@
      "l": "The bill establishes a phased-in participation deadline for different sizes and categories of employers, including agricultural employers."
     },
     {
-     "k": "social_security",
-     "l": "The Social Security Administration shall notify employees if their Social Security number has been used multiple times in an unusual manner."
+     "k": "e_verify"
     }
    ],
    "tx": {
@@ -5463,9 +5434,6 @@
    "t": "To repeal the Impoundment Control Act of 1974.",
    "m": [
     {
-     "k": "cut_spending"
-    },
-    {
      "k": "power_of_purse",
      "l": "This bill repeals the Impoundment Control Act of 1974 (ICA)."
     }
@@ -5499,9 +5467,6 @@
    "m": [
     {
      "k": "back_police"
-    },
-    {
-     "k": "tough_on_crime"
     }
    ],
    "tx": {
@@ -5538,13 +5503,10 @@
    "t": "Parental Oversight and Educational Transparency Act",
    "m": [
     {
-     "k": "congress_oversight"
-    },
-    {
-     "k": "gov_transparency"
-    },
-    {
      "k": "privacy_rights"
+    },
+    {
+     "k": "edu_parental"
     }
    ],
    "tx": {
@@ -6962,10 +6924,7 @@
    "t": "American Dream and Promise Act of 2025",
    "m": [
     {
-     "k": "border_security"
-    },
-    {
-     "k": "gun_safety"
+     "k": "immigration_reform"
     }
    ],
    "tx": {
@@ -7137,10 +7096,7 @@
    "t": "Stop Secret Spending Act of 2025",
    "m": [
     {
-     "k": "congress_oversight"
-    },
-    {
-     "k": "cut_spending"
+     "k": "gov_transparency"
     }
    ],
    "tx": {
@@ -10981,10 +10937,10 @@
    "t": "MORE Act",
    "m": [
     {
-     "k": "econ_trade"
+     "k": "justice_reform"
     },
     {
-     "k": "justice_reform"
+     "k": "cannabis_reform"
     }
    ],
    "tx": {
@@ -14008,8 +13964,7 @@
    "t": "Redistricting Reform Act of 2025",
    "m": [
     {
-     "k": "voting_access",
-     "l": "This bill sets forth requirements for congressional redistricting and generally prohibits mid-decade redistricting."
+     "k": "redistricting_gerrymandering"
     }
    ],
    "tx": {
@@ -15869,7 +15824,7 @@
    "t": "Stopping Wall Street From Competing With Main Street Homebuyers Act",
    "m": [
     {
-     "k": "econ_smallbiz"
+     "k": "institutional_homebuyers"
     }
    ],
    "tx": {
@@ -17853,11 +17808,10 @@
      "k": "gov_transparency"
     },
     {
-     "k": "justice_reform",
-     "l": "A violator is subject to criminal penalties—a fine, a prison term of up to five years, or both."
+     "k": "campaign_finance"
     },
     {
-     "k": "voting_access"
+     "k": "foreign_election_interference"
     }
    ],
    "tx": {
@@ -18090,9 +18044,6 @@
    "m": [
     {
      "k": "gov_transparency"
-    },
-    {
-     "k": "lands_keep_public"
     }
    ],
    "tx": {
@@ -18702,11 +18653,6 @@
     }
    ],
    "t": "Civic Literacy in Higher Education Act",
-   "m": [
-    {
-     "k": "edu_college_cost"
-    }
-   ],
    "tx": {
     "v": "Introduced in House",
     "d": "2026-10-09"
@@ -18770,6 +18716,9 @@
    "m": [
     {
      "k": "voting_access"
+    },
+    {
+     "k": "voter_id"
     }
    ],
    "tx": {
@@ -19259,24 +19208,15 @@
    "t": "SAVE Act",
    "m": [
     {
-     "k": "gov_regulation"
-    },
-    {
-     "k": "immig_balance"
-    },
-    {
-     "k": "immigration_reform"
-    },
-    {
-     "k": "postal_service"
-    },
-    {
      "k": "proof_of_citizenship",
      "l": "This bill requires individuals to provide documentary proof of U.S. citizenship when registering to vote in federal elections."
     },
     {
      "k": "voting_access",
      "l": "This bill requires individuals to provide documentary proof of U.S. citizenship when registering to vote in federal elections."
+    },
+    {
+     "k": "election_security"
     }
    ],
    "tx": {
@@ -19586,15 +19526,6 @@
    "m": [
     {
      "k": "gov_regulation"
-    },
-    {
-     "k": "healthcare_market"
-    },
-    {
-     "k": "tech_balance"
-    },
-    {
-     "k": "tech_innovation"
     }
    ],
    "tx": {
@@ -21271,6 +21202,9 @@
     {
      "k": "voting_access",
      "l": "Individuals voting in federal elections must present an eligible photo identification document."
+    },
+    {
+     "k": "election_security"
     }
    ],
    "tx": {
@@ -21580,11 +21514,10 @@
      "k": "gov_transparency"
     },
     {
-     "k": "justice_reform",
-     "l": "A violator is subject to criminal penalties—a fine, a prison term of up to five years, or both."
+     "k": "campaign_finance"
     },
     {
-     "k": "voting_access"
+     "k": "foreign_election_interference"
     }
    ],
    "tx": {
@@ -22398,9 +22331,6 @@
    "t": "A joint resolution proposing an amendment to the Constitution of the United States relative to limiting the number of terms that a Member of Congress may serve.",
    "m": [
     {
-     "k": "democracy_balance"
-    },
-    {
      "k": "term_limits"
     }
    ],
@@ -22678,10 +22608,7 @@
    "t": "A joint resolution proposing an amendment to the Constitution of the United States relating to contributions and expenditures intended to affect elections.",
    "m": [
     {
-     "k": "cut_spending"
-    },
-    {
-     "k": "democracy_balance"
+     "k": "campaign_finance"
     }
    ],
    "tx": {

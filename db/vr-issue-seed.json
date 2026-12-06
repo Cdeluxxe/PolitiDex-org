@@ -1371,6 +1371,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Sec. 1101 of Public Law 117-2 extends the temporary increase in SNAP benefits from June 30 to September 30, 2021, and adds money for SNAP administration. A yea votes to protect and extend SNAP benefits. Weighted 45, the weight this act's other single-section rows carry (econ_workers).",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ2/html/PLAW-117publ2.htm"
+        },
+        {
+          "issueKey": "cut_spending",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary (public law): provides additional COVID-19 relief funding across the economy; already reads national_debt opposes.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1319enr/html/BILLS-117hr1319enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117hr1319.xml"
@@ -1429,6 +1437,14 @@
           "isPrimary": false,
           "supportMeaning": "yea_opposes",
           "rationale": "The act's new spending was only partially offset; a yea increases the deficit. Weighted low for the same reason as the climate slice — it is a consequence, not the stated purpose."
+        },
+        {
+          "issueKey": "cut_spending",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary (public law): \"provides new funding for infrastructure projects\"; already reads national_debt opposes.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr3684enr/html/BILLS-117hr3684enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117hr3684.xml"
@@ -1474,6 +1490,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Division A, the CHIPS Act of 2022 (Public Law 117-167), funds semiconductor manufacturing incentives (Secs. 102 and 103) and creates an advanced manufacturing investment tax credit (Sec. 107). Those subsidies and credits are this key's subject, so a yea votes for them. Weighted 100, the weight its tech_innovation row already carries.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ167/html/PLAW-117publ167.htm"
+        },
+        {
+          "issueKey": "cut_spending",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary (public law): \"provides funds to support the domestic production of semiconductors\"; already reads national_debt opposes.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr4346enr/html/BILLS-117hr4346enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117hr4346.xml"
@@ -1958,6 +1982,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "The Rebuilding Economic Prosperity and Opportunity for Ukrainians (REPO) Act division of Public Law 118-50 (Division F in the enacted text) directs the seizure of frozen Russian sovereign assets. A yea votes for that step against Russia's government. Weighted 45, the same as the division-level row this bill carries for the fentanyl division, because it is one division of the package.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-118publ50/html/PLAW-118publ50.htm"
+        },
+        {
+          "issueKey": "usaid_foreign_aid",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary (public law): funds International Disaster Assistance, Migration and Refugee Assistance and the Economic Support Fund; this key is cutting foreign aid.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/118/hr/BILLSTATUS-118hr815.xml"
@@ -2005,6 +2037,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "The bill's own subject is more U.S. aid to Ukraine: emergency supplemental appropriations \"to respond to the situation in Ukraine,\" including money for the Ukraine Security Assistance Initiative. A yea votes to send that aid.",
           "sourceUrl": "https://www.congress.gov/bill/118th-congress/house-bill/8035"
+        },
+        {
+          "issueKey": "usaid_foreign_aid",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: appropriates money to the State Department and USAID, including economic support for Ukraine; this key is cutting foreign aid.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr8035ih/html/BILLS-118hr8035ih.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/118/hr/BILLSTATUS-118hr8035.xml"
@@ -6607,6 +6647,761 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Official title as introduced: \"To reinstate veteran Federal employees, to require reports from executive branch agencies of the Federal Government on the number of veteran employees fired from such agencies, and for other purposes.\" The introduced text in Sec. 2(a) says a veteran \"involuntarily removed or otherwise dismissed without cause\" from a civil service position since January 20, 2025 \"shall be eligible for reinstatement\". This key shrinks the federal workforce, so a yea opposes it.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1637ih/html/BILLS-119hr1637ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.J.Res. 10",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/10",
+      "issues": [
+        {
+          "issueKey": "cut_spending",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: bars total outlays from exceeding total receipts in a year unless three-fifths of each chamber votes to allow it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres10ih/html/BILLS-119hjres10ih.htm"
+        },
+        {
+          "issueKey": "gov_balance",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Balance key (stored, never shown as a side): the amendment requires a balanced budget.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres10ih/html/BILLS-119hjres10ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.J.Res. 17",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/17",
+      "issues": [
+        {
+          "issueKey": "cut_spending",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: bars total outlays from exceeding total receipts unless two-thirds of each chamber votes to allow it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres17ih/html/BILLS-119hjres17ih.htm"
+        },
+        {
+          "issueKey": "gov_balance",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Balance key (stored, never shown as a side): the amendment requires a balanced budget.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres17ih/html/BILLS-119hjres17ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.J.Res. 139",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/139",
+      "issues": [
+        {
+          "issueKey": "cut_spending",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: caps yearly federal spending at the average of the three prior years' receipts.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres139rh/html/BILLS-119hjres139rh.htm"
+        },
+        {
+          "issueKey": "gov_balance",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Balance key (stored, never shown as a side): the amendment requires a balanced budget.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres139rh/html/BILLS-119hjres139rh.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S.J.Res. 97",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/97",
+      "issues": [
+        {
+          "issueKey": "cut_spending",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: requires federal expenditures and receipts to be balanced within 10 years of ratification.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119sjres97is/html/BILLS-119sjres97is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 45",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/45",
+      "issues": [
+        {
+          "issueKey": "cut_spending",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: withholds Members' pay unless their chamber adopts a budget where outlays do not exceed receipts.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s45is/html/BILLS-119s45is.htm"
+        },
+        {
+          "issueKey": "gov_balance",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Balance key (stored, never shown as a side): the bill pushes Congress to adopt a balanced budget.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s45is/html/BILLS-119s45is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.J.Res. 121",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/121",
+      "issues": [
+        {
+          "issueKey": "campaign_finance",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: lets Congress and the states set reasonable limits on raising and spending money to influence elections.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres121ih/html/BILLS-119hjres121ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.J.Res. 122",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/122",
+      "issues": [
+        {
+          "issueKey": "campaign_finance",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: lets Congress and the states limit election spending and set up public campaign financing.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres122ih/html/BILLS-119hjres122ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S.J.Res. 43",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43",
+      "issues": [
+        {
+          "issueKey": "campaign_finance",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: lets Congress and the states set reasonable limits on raising and spending money to influence elections.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119sjres43is/html/BILLS-119sjres43is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.J.Res. 5",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/5",
+      "issues": [
+        {
+          "issueKey": "term_limits",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: limits House members to six two-year terms and senators to two six-year terms.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres5ih/html/BILLS-119hjres5ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.J.Res. 12",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/12",
+      "issues": [
+        {
+          "issueKey": "term_limits",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: limits senators to two terms and House members to three terms.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres12ih/html/BILLS-119hjres12ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S.J.Res. 1",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/1",
+      "issues": [
+        {
+          "issueKey": "term_limits",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: limits senators to two terms and House members to three terms.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119sjres1is/html/BILLS-119sjres1is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 2743",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2743",
+      "issues": [
+        {
+          "issueKey": "minimum_wage",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: \"to provide for increases in the Federal minimum wage.\"",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2743ih/html/BILLS-119hr2743ih.htm"
+        },
+        {
+          "issueKey": "econ_workers",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: \"to provide for increases in the Federal minimum wage.\"",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2743ih/html/BILLS-119hr2743ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 1332",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1332",
+      "issues": [
+        {
+          "issueKey": "minimum_wage",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: \"to provide for increases in the Federal minimum wage.\"",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1332is/html/BILLS-119s1332is.htm"
+        },
+        {
+          "issueKey": "econ_workers",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: \"to provide for increases in the Federal minimum wage.\"",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1332is/html/BILLS-119s1332is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3554",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3554",
+      "issues": [
+        {
+          "issueKey": "lobbying_revolving_door",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: \"to provide greater controls and restrictions on revolving door lobbying.\"",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3554ih/html/BILLS-119hr3554ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 1850",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1850",
+      "issues": [
+        {
+          "issueKey": "lobbying_revolving_door",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: \"to provide greater controls and restrictions on revolving door lobbying.\"",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1850is/html/BILLS-119s1850is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3513",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3513",
+      "issues": [
+        {
+          "issueKey": "scotus_ethics",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: requires the Supreme Court to adopt a code of conduct, misconduct complaint procedures and gift and income disclosure rules.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3513ih/html/BILLS-119hr3513ih.htm"
+        },
+        {
+          "issueKey": "scotus_reform",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: requires the Supreme Court to adopt a code of conduct, misconduct complaint procedures and gift and income disclosure rules.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3513ih/html/BILLS-119hr3513ih.htm"
+        },
+        {
+          "issueKey": "gov_transparency",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: requires the Supreme Court to adopt a code of conduct, misconduct complaint procedures and gift and income disclosure rules.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3513ih/html/BILLS-119hr3513ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7692",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7692",
+      "issues": [
+        {
+          "issueKey": "scotus_ethics",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: \"to establish an Office of Ethics Counsel and an Office of Investigative Counsel within the Supreme Court.\"",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7692ih/html/BILLS-119hr7692ih.htm"
+        },
+        {
+          "issueKey": "scotus_reform",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: \"to establish an Office of Ethics Counsel and an Office of Investigative Counsel within the Supreme Court.\"",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7692ih/html/BILLS-119hr7692ih.htm"
+        },
+        {
+          "issueKey": "gov_transparency",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: \"to establish an Office of Ethics Counsel and an Office of Investigative Counsel within the Supreme Court.\"",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7692ih/html/BILLS-119hr7692ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5121",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5121",
+      "issues": [
+        {
+          "issueKey": "scotus_ethics",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: \"to provide for a code of conduct for justices and judges… establish an Ethics Investigations Counsel, and require disclosure of recusals.\"",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5121is/html/BILLS-119s5121is.htm"
+        },
+        {
+          "issueKey": "scotus_reform",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: \"to provide for a code of conduct for justices and judges… establish an Ethics Investigations Counsel, and require disclosure of recusals.\"",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5121is/html/BILLS-119s5121is.htm"
+        },
+        {
+          "issueKey": "gov_transparency",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: \"to provide for a code of conduct for justices and judges… establish an Ethics Investigations Counsel, and require disclosure of recusals.\"",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5121is/html/BILLS-119s5121is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 2352",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2352",
+      "issues": [
+        {
+          "issueKey": "campaign_finance",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: \"to place reasonable limits on contributions to Super PACs which make independent expenditures.\"",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2352ih/html/BILLS-119hr2352ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 4602",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4602",
+      "issues": [
+        {
+          "issueKey": "campaign_finance",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: \"to place reasonable limits on contributions to super PACs which make independent expenditures.\"",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4602is/html/BILLS-119s4602is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 5238",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5238",
+      "issues": [
+        {
+          "issueKey": "campaign_finance",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: treats coordinated expenditures as campaign contributions and sets penalties for breaking the contribution limits.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5238ih/html/BILLS-119hr5238ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 128",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/128",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: states may not register anyone to vote without documentary proof of citizenship; same reading the record gives H.R. 22.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s128is/html/BILLS-119s128is.htm"
+        },
+        {
+          "issueKey": "proof_of_citizenship",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: requires documentary proof of U.S. citizenship to register to vote in federal elections.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s128is/html/BILLS-119s128is.htm"
+        },
+        {
+          "issueKey": "election_security",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: states must verify citizenship on an ongoing basis and remove noncitizens from voter lists.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s128is/html/BILLS-119s128is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 3752",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3752",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: adds proof of citizenship to register and photo ID to vote; same reading the record gives H.R. 22.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3752is/html/BILLS-119s3752is.htm"
+        },
+        {
+          "issueKey": "proof_of_citizenship",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: requires documentary proof of U.S. citizenship to register to vote.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3752is/html/BILLS-119s3752is.htm"
+        },
+        {
+          "issueKey": "voter_id",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: voters in federal elections must present an eligible photo ID.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3752is/html/BILLS-119s3752is.htm"
+        },
+        {
+          "issueKey": "mail_voting",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: absentee voters must send a copy of their ID with both the ballot request and the ballot.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3752is/html/BILLS-119s3752is.htm"
+        },
+        {
+          "issueKey": "election_security",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: states must verify citizenship on an ongoing basis and remove noncitizens from voter lists.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3752is/html/BILLS-119s3752is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 11143",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11143",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: requires \"identification as a condition of casting a ballot\"; same reading the record gives H.R. 22's ID rules.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11143ih/html/BILLS-119hr11143ih.htm"
+        },
+        {
+          "issueKey": "voter_id",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: \"to require the provision of identification as a condition of casting a ballot in an election for Federal office.\"",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11143ih/html/BILLS-119hr11143ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5022",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5022",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: \"to decriminalize and deschedule cannabis… and to provide for expungement of certain cannabis offenses.\"",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5022is/html/BILLS-119s5022is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 5068",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5068",
+      "issues": [
+        {
+          "issueKey": "cannabis_reform",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: removes marijuana from the scheduled substances list and ends criminal penalties for it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5068ih/html/BILLS-119hr5068ih.htm"
+        },
+        {
+          "issueKey": "justice_reform",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: sets up a process to expunge federal cannabis convictions and hold sentencing review hearings.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5068ih/html/BILLS-119hr5068ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.J.Res. 8",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/8",
+      "issues": [
+        {
+          "issueKey": "power_of_purse",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: lets the President use a line item veto to reduce an appropriation Congress passed.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres8ih/html/BILLS-119hjres8ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1180",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1180",
+      "issues": [
+        {
+          "issueKey": "power_of_purse",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: repeals the Impoundment Control Act, which limits the President's power to withhold funds Congress appropriated.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1180ih/html/BILLS-119hr1180ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 5449",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5449",
+      "issues": [
+        {
+          "issueKey": "redistricting_gerrymandering",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: requires congressional maps drawn by independent commissions and generally bars mid-decade redistricting.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5449ih/html/BILLS-119hr5449ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 158",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/158",
+      "issues": [
+        {
+          "issueKey": "redistricting_gerrymandering",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: states must draw congressional districts using a nonpartisan independent redistricting commission.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr158ih/html/BILLS-119hr158ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 2069",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2069",
+      "issues": [
+        {
+          "issueKey": "gov_transparency",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: requires agencies to report other transaction agreement spending on USAspending.gov.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2069enr/html/BILLS-119hr2069enr.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7974",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7974",
+      "issues": [
+        {
+          "issueKey": "gov_transparency",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: \"to ensure real-time public access to Federal award information.\"",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7974ih/html/BILLS-119hr7974ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1589",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1589",
+      "issues": [
+        {
+          "issueKey": "immigration_reform",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: gives qualifying people who entered as minors a path to permanent resident status.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1589ih/html/BILLS-119hr1589ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7221",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7221",
+      "issues": [
+        {
+          "issueKey": "institutional_homebuyers",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: \"to prohibit certain large private funds and registered investment companies from purchasing single family homes.\"",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7221ih/html/BILLS-119hr7221ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 154",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/154",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: establishes Election Day as a federal holiday.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr154ih/html/BILLS-119hr154ih.htm"
         }
       ]
     }
