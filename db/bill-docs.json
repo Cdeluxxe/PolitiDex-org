@@ -41819,6 +41819,81 @@
     "d": "2025-03-10"
    }
   },
+  "119|H.R. 2069": {
+   "s": "119",
+   "n": "H.R. 2069",
+   "c": "house",
+   "t": "Stop Secret Spending Act of 2025",
+   "m": [
+    {
+     "i": "Congressional Oversight",
+     "k": "congress_oversight"
+    },
+    {
+     "i": "Cut Federal Spending & Reduce Debt",
+     "k": "cut_spending"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — became law",
+   "o": {
+    "c": "house",
+    "d": "2025-03-11"
+   },
+   "sp": {
+    "s": [
+     "barry_moore"
+    ],
+    "c": [
+     "jimmy_panetta",
+     "maggie_goodlander",
+     "harriet_hageman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-11",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-07-20",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H4657-4658)"
+    },
+    {
+     "d": "2026-08-07",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-09-03",
+     "a": "Presented to the President",
+     "x": "Presented to President."
+    },
+    {
+     "d": "2026-09-11",
+     "a": "Signed by the President",
+     "x": "Signed by President."
+    },
+    {
+     "d": "2026-09-11",
+     "a": "Became law",
+     "x": "Became Public Law No: 119-106."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2069",
+   "tx": {
+    "v": "United States Legislative Markup",
+    "d": "2026-09-12"
+   },
+   "crs": {
+    "b": "This bill expands a requirement for federal agencies to report expenditures on the USAspending.gov website to include other transaction agreement expenditures. (Other transaction agreements, or OTAs, are contractual instruments other than standard procurement contracts, grants, or cooperative agreements; they are exempt from many federal procurement laws and regulations).",
+    "x": "Under current law, federal agencies must report expenditures on federal awards to USAspending.gov with the term federal award defined as federal grants, loans, cooperative agreements, contracts, and certain other types of expenditures. This bill expands the definition of federal award to include expenditures under OTAs, and therefore such expenditures must be included on the USAspending.gov website. The Department of the Treasury must ensure that data relating to OTAs are automatically transmitted to the website and a centralized view of this data is available on the website. Treasury must also annually post on the USAspending.gov website a report that includes (1) the total amount of federal spending on federal awards for which data has not been posted on the website, and (2) the reason why such spending data was not posted. For 10 years after enactment, the Office of Inspector General of specified federal agencies must periodically submit to Congress and make publicly available a report assessing the agency's spending data and use of data standards.",
+    "d": "Introduced in House",
+    "a": "2025-03-11"
+   }
+  },
   "119|H.R. 2317": {
    "s": "119",
    "n": "H.R. 2317",
@@ -46230,68 +46305,6 @@
     "x": "days, depending on the type of application. Additionally, the act sets forth requirements for the BIA regarding (1) response times for the completion of certified title status reports, (2) notification of delays in processing, and (3) the form of notices and delivery of certain reports. The act also provides relevant federal agencies and Indian tribes with read-only access to the Trust Asset and Accounting Management System maintained by the BIA. The Government Accountability Office must report on digitizing documents for the purpose of streamlining and expediting the completion of mortgage packages for residential mortgages on Indian land. Finally, the act establishes within the BIA's Division of Real Estate Services the position of Realty Ombudsman.",
     "d": "Public Law",
     "a": "2026-05-04"
-   }
-  },
-  "119|S. 872": {
-   "s": "119",
-   "n": "S. 872",
-   "c": "senate",
-   "t": "Stop Secret Spending Act of 2025",
-   "m": [
-    {
-     "i": "Congressional Oversight",
-     "k": "congress_oversight"
-    },
-    {
-     "i": "Cut Federal Spending & Reduce Debt",
-     "k": "cut_spending"
-    }
-   ],
-   "st": "passed_senate",
-   "sl": "Passed the Senate — not law",
-   "o": {
-    "c": "senate",
-    "d": "2025-03-05"
-   },
-   "sp": {
-    "s": [
-     "ernst"
-    ],
-    "c": [
-     "peters",
-     "lankford",
-     "moreno",
-     "ashley_moody",
-     "maggie_hassan"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-03-05",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    },
-    {
-     "d": "2025-11-07",
-     "a": "Reported from Senate committee",
-     "x": "Committee on Homeland Security and Governmental Affairs. Reported by Senator Paul with amendments. Without written report."
-    },
-    {
-     "d": "2026-06-10",
-     "a": "Passed the Senate",
-     "x": "Passed Senate with amendments by Unanimous Consent."
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/872",
-   "tx": {
-    "v": "Engrossed in Senate",
-    "d": "2026-06-10"
-   },
-   "crs": {
-    "b": "This bill expands a requirement for federal agencies to report expenditures on the USAspending.gov website to include other transaction agreement expenditures. (Other transaction agreements, or OTAs, are contractual instruments other than standard procurement contracts, grants, or cooperative agreements; they are exempt from many federal procurement laws and regulations).",
-    "x": "Under current law, federal agencies must report expenditures on federal awards to USAspending.gov with the term federal award defined as federal grants, loans, cooperative agreements, contracts, and certain other types of expenditures. This bill expands the definition of federal award to include expenditures under OTAs, and therefore such expenditures must be included on the USAspending.gov website. The Department of the Treasury must ensure that data relating to OTAs are automatically transmitted to the website and a centralized view of this data is available on the website. Treasury must also annually post on the USAspending.gov website a report that includes (1) the total amount of federal spending on federal awards for which data has not been posted on the website, and (2) the reason why such spending data was not posted. For 10 years after enactment, the Office of Inspector General of specified federal agencies must periodically submit to Congress and make publicly available a report assessing the agency's spending data and use of data standards.",
-    "d": "Introduced in Senate",
-    "a": "2025-03-05"
    }
   },
   "119|S. 1096": {

@@ -7066,6 +7066,88 @@
     "d": "2025-03-10"
    }
   },
+  "119|H.R. 2069": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2069",
+   "ch": "house",
+   "in": "2025-03-11",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001212",
+     "n": "Rep. Moore, Barry [R-AL-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000613",
+     "n": "Rep. Panetta, Jimmy [D-CA-19]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000604",
+     "n": "Rep. Goodlander, Maggie [D-NH-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001096",
+     "n": "Rep. Hageman, Harriet M. [R-WY-At Large]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-03-11",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-07-20",
+     "s": "passed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H4657-4658)"
+    },
+    {
+     "d": "2026-08-07",
+     "s": "passed",
+     "c": "senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-09-03",
+     "s": "presented",
+     "c": "",
+     "x": "Presented to President."
+    },
+    {
+     "d": "2026-09-11",
+     "s": "signed",
+     "c": "",
+     "x": "Signed by President."
+    },
+    {
+     "d": "2026-09-11",
+     "s": "law",
+     "c": "",
+     "x": "Became Public Law No: 119-106."
+    }
+   ],
+   "t": "Stop Secret Spending Act of 2025",
+   "m": [
+    {
+     "k": "congress_oversight"
+    },
+    {
+     "k": "cut_spending"
+    }
+   ],
+   "tx": {
+    "v": "United States Legislative Markup",
+    "d": "2026-09-12"
+   }
+  },
   "119|H.R. 2317": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/2317",
    "ch": "house",
@@ -19763,82 +19845,6 @@
    "tx": {
     "v": "United States Legislative Markup",
     "d": "2026-05-05"
-   }
-  },
-  "119|S. 872": {
-   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/872",
-   "ch": "senate",
-   "in": "2025-03-05",
-   "sp": [
-    {
-     "r": "sponsor",
-     "id": "E000295",
-     "n": "Sen. Ernst, Joni [R-IA]",
-     "h": "S"
-    },
-    {
-     "r": "cosponsor",
-     "id": "P000595",
-     "n": "Sen. Peters, Gary C. [D-MI]",
-     "h": "S"
-    },
-    {
-     "r": "cosponsor",
-     "id": "L000575",
-     "n": "Sen. Lankford, James [R-OK]",
-     "h": "S"
-    },
-    {
-     "r": "cosponsor",
-     "id": "M001242",
-     "n": "Sen. Moreno, Bernie [R-OH]",
-     "h": "S"
-    },
-    {
-     "r": "cosponsor",
-     "id": "M001244",
-     "n": "Sen. Moody, Ashley [R-FL]",
-     "h": "S"
-    },
-    {
-     "r": "cosponsor",
-     "id": "H001076",
-     "n": "Sen. Hassan, Margaret Wood [D-NH]",
-     "h": "S"
-    }
-   ],
-   "a": [
-    {
-     "d": "2025-03-05",
-     "s": "introduced",
-     "c": "senate",
-     "x": "Introduced in Senate"
-    },
-    {
-     "d": "2025-11-07",
-     "s": "reported",
-     "c": "senate",
-     "x": "Committee on Homeland Security and Governmental Affairs. Reported by Senator Paul with amendments. Without written report."
-    },
-    {
-     "d": "2026-06-10",
-     "s": "passed",
-     "c": "senate",
-     "x": "Passed Senate with amendments by Unanimous Consent."
-    }
-   ],
-   "t": "Stop Secret Spending Act of 2025",
-   "m": [
-    {
-     "k": "congress_oversight"
-    },
-    {
-     "k": "cut_spending"
-    }
-   ],
-   "tx": {
-    "v": "Engrossed in Senate",
-    "d": "2026-06-10"
    }
   },
   "119|S. 1096": {
