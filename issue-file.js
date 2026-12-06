@@ -480,17 +480,15 @@
   // citation, and the two things a reader wants from one are the shelf it came
   // off and the string they can paste.
   function jumpsHtml(key) {
-    var p = pathOf(key);
     return '<p class="pdxif-jumps">' +
         '<button type="button" class="pdxif-jump" ' +
           'onclick="return window.PDXIssueFile.deskJump(\'' + jsq(key) + '\')" ' +
-          'aria-label="' + esc('Open the issue desk on ' + labelOf(key)) + '">' +
-          'Desk<span class="pdxif-jump-h">scoped to this key</span></button>' +
+          'aria-label="' + esc('Open ' + labelOf(key) + ' in Desk') + '">' +
+          'Open in Desk<span class="pdxif-jump-h">See this topic\'s records</span></button>' +
         '<button type="button" class="pdxif-jump" ' +
           'onclick="return window.PDXIssueFile.share(\'' + jsq(key) + '\')" ' +
-          'aria-label="' + esc('Copy the link to this issue file') + '">' +
-          'Share<span class="pdxif-jump-h">' + esc(p ? 'copy ' + p : 'copy the link') +
-          '</span></button>' +
+          'aria-label="' + esc('Share this topic as an image or copy the link') + '">' +
+          'Share<span class="pdxif-jump-h">Image or link</span></button>' +
       '</p>';
   }
 
@@ -1340,10 +1338,10 @@
   // behind this panel already holds the pick (the arrival committed it through
   // the same door), so this is a re-sync and a landing rather than a new reading.
   //
-  // share(key) · the link. There is no issue lane in the share-card pipelines —
-  // those cards are about a person's own act — so what a reader gets is the one
-  // thing that is unambiguously theirs to paste: this file's address, from the
-  // module that owns it. Copied where the platform allows it and printed in the
+  // share(key) · the topic image picker (the same Short card / Full list sheet
+  // the bill-list chip opens), with Copy link on that sheet. If the image maker
+  // is not loaded, or it cannot build a card, the jump falls back to copying
+  // this file's address. Copied where the platform allows it and printed in the
   // toast where it does not, so the answer is never "nothing happened".
   function familyJump(core) {
     var k = String(core == null ? '' : core).trim();
@@ -1403,7 +1401,7 @@
   function said(msg) {
     try { if (fn(window._showToast)) window._showToast(msg); } catch (e) {}
   }
-  function share(key) {
+  function copyLink(key) {
     var A = addr();
     var u = '';
     try { if (A && fn(A.url)) u = A.url(key) || ''; } catch (e) { u = ''; }
@@ -1419,6 +1417,20 @@
     } catch (e) {}
     said(u);
     return false;
+  }
+  function share(key) {
+    var k = String(key == null ? '' : key).trim();
+    if (!k) return false;
+    var SL = window.PDXShareLinks;
+    if (SL && fn(SL.openTopicCardPicker)) {
+      try {
+        Promise.resolve(SL.openTopicCardPicker(k, null, { offerLink: true })).catch(function () {
+          copyLink(k);
+        });
+        return false;
+      } catch (e) {}
+    }
+    return copyLink(k);
   }
 
   // ── The keyboard, and the batches ─────────────────────────────────────────

@@ -240,7 +240,10 @@ ok(lineRows > 300, `fixture: ${lineRows} rows have a plain line`);
   ok(/function topicCardButtonHtml/.test(SL) && /API\.topicCardButtonHtml = topicCardButtonHtml/.test(SL) && /R\.pickTopic/.test(SL), "share-links.js owns the topic button and opens the picker");
   ok(/data-pdx-tcard/.test(SL) && /addEventListener\('click', onTopicCardTap, true\)/.test(SL), "the topic button is taken in the capture phase like the bill button");
   ok(/Short card/.test(SRI) && /Full list/.test(SRI) && /pickTopic: pickTopic/.test(SRI), "the picker offers Short card and Full list");
+  ok(/Copy link/.test(SRI) && /offerLink/.test(SRI) && /copyTopicLink/.test(SRI), "the picker can also copy the page link, and does so when there is no picture card");
   ok(/topicCardButtonHtml/.test(IF), "the /i/ list prints the button through share-links.js");
+  ok(/openTopicCardPicker/.test(IF) && /Image or link/.test(IF) && /Open in Desk/.test(IF), "the issue-page SHARE jump opens the topic picker and the labels are plain words");
+  ok(/R\.pickTopic\(String\(key\), btn \|\| null, opts \|\| null\)/.test(SL), "share-links.js forwards the offerLink option to pickTopic");
   const html = (f) => R(f);
   for (const f of fs.readdirSync(ROOT).filter((x) => x.endsWith(".html"))) ok(!/share-record-image\.js/.test(html(f)), `${f}: the renderer is still loaded on demand only`);
 }
