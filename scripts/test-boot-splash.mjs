@@ -81,6 +81,18 @@ ok(appCss.includes("#c0152a") && appCss.includes("#ffffff") && appCss.includes("
   "the red/white/blue trio is not already used together in app.css");
 ok(JS.includes("radial-gradient") && JS.includes("pdx-boot-ink") && JS.includes("translate("),
   "the color change is not an ink-like flow of soft radial blobs");
+ok(/var CYCLE = 2\.1/.test(JS) && /var COLS = 6/.test(JS),
+  "the color cycle is not 2.1s or the flag ripple is not 6 columns");
+ok(JS.includes("pdx-boot-ripple") && JS.includes("pdx-boot-col") && JS.includes("clip-path"),
+  "the splash is missing the per-column flag ripple");
+ok(JS.includes("translateY(-16%)") && JS.includes("pdx-boot-sheen"),
+  "the flag ripple is too subtle or is missing the traveling sheen");
+// Path must visit the P, the tight gold columns, the D, the X, then the blue bars —
+// not flood in from a corner.
+ok(JS.includes("[22, 40, 0.32, 0]") && JS.includes("[36, 68, 0.34, 0.32]") &&
+   JS.includes("[52, 50, 0.42, 0.50]") && JS.includes("[80, 54, 0.45, 0.72]") &&
+   JS.includes("[62, 80, 0.40, 0.91]"),
+  "the ink path no longer traces the P, D, X and the packed columns");
 ok(!/feTurbulence|feDisplacementMap|filter:\s*blur\(/.test(JS),
   "the splash uses an SVG or CSS blur filter, which is heavier than the blob fallback");
 
@@ -304,35 +316,37 @@ function boot(opts) {
   ok(!!css && /pointer-events:\s*none/.test(css.textContent),
     "injected CSS is missing pointer-events: none");
   ok(!!css && /pdx-boot-ink-w/.test(css.textContent) && /pdx-boot-ink-b/.test(css.textContent) &&
-     /pdx-boot-ink-r/.test(css.textContent) && /pdx-boot-pulse/.test(css.textContent),
-    "injected CSS is missing the ink layers or the pulse");
+     /pdx-boot-ink-r/.test(css.textContent) && /pdx-boot-ripple/.test(css.textContent),
+    "injected CSS is missing the ink layers or the flag ripple");
   ok(!!css && /radial-gradient\(ellipse/.test(css.textContent) &&
      /@keyframes pdx-boot-ink-w/.test(css.textContent) &&
      /transform:translate\(/.test(css.textContent),
     "injected CSS is missing the soft ink-blob motion");
-  ok(!!css && /pdx-boot-fill 3s/.test(css.textContent) &&
-     /pdx-boot-ink-w 3s/.test(css.textContent) &&
-     /pdx-boot-ink-b 3s/.test(css.textContent) &&
-     /pdx-boot-ink-r 3s/.test(css.textContent) &&
-     !/pdx-boot-(?:fill|ink-[wbr]) 6s/.test(css.textContent),
-    "the color cycle is not the 3s (doubled) timing");
-  ok(!!css && /@keyframes pdx-boot-wave/.test(css.textContent) &&
-     /pdx-boot-wave \.9s/.test(css.textContent) &&
-     /skewX\(/.test(css.textContent) && /translateX\(/.test(css.textContent),
-    "injected CSS is missing the flag-in-the-wind wave");
-  ok(!!css && !/@keyframes pdx-boot-colors/.test(css.textContent),
-    "the color motion still uses the old straight sliding-gradient wipe");
+  ok(!!css && /pdx-boot-fill 2\.1s/.test(css.textContent) &&
+     /pdx-boot-ink-w 2\.1s/.test(css.textContent) &&
+     /pdx-boot-ink-b 2\.1s/.test(css.textContent) &&
+     /pdx-boot-ink-r 2\.1s/.test(css.textContent) &&
+     !/pdx-boot-(?:fill|ink-[wbr]) (?:6s|3s)/.test(css.textContent),
+    "the color cycle is not the 2.1s timing");
+  ok(!!css && /@keyframes pdx-boot-ripple/.test(css.textContent) &&
+     /translateY\(-16%\)/.test(css.textContent) &&
+     /clip-path:inset/.test(css.textContent) &&
+     /@keyframes pdx-boot-sheen/.test(css.textContent),
+    "injected CSS is missing the visible per-column flag ripple or sheen");
+  ok(!!css && !/@keyframes pdx-boot-colors/.test(css.textContent) &&
+     !/@keyframes pdx-boot-wave/.test(css.textContent),
+    "the color motion still uses the old wipe or the too-subtle wrapper wave");
   for (const c of BRAND) {
     ok(css && css.textContent.includes(c), `injected CSS is missing brand color ${c}`);
   }
   const markKids = el && el.children.find((c) => c.className === "pdx-boot-mark");
-  const wave = markKids && markKids.children.find((c) => c.className === "pdx-boot-wave");
-  ok(!!wave, "the animated mark is missing the flag-wave wrapper");
-  ok(!!wave && wave.children.some((c) => c.className === "pdx-boot-fill"),
-    "the animated mark is missing the solid fill layer");
-  ok(!!wave && ["w", "b", "r"].every((k) =>
-      wave.children.some((c) => String(c.className).includes("pdx-boot-ink-" + k))),
-    "the animated mark is missing the three ink blob layers");
+  const cols = (markKids && markKids.children.filter((c) => c.className === "pdx-boot-col")) || [];
+  ok(cols.length === 6, `the animated mark has ${cols.length} ripple columns, not 6`);
+  ok(cols.every((col, i) => col.attrs["data-c"] === String(i)),
+    "the ripple columns are missing data-c clip indexes");
+  ok(cols.every((col) => ["w", "b", "r"].every((k) =>
+      col.children.some((c) => String(c.className).includes("pdx-boot-ink-" + k)))),
+    "each ripple column is missing the three ink blob layers");
   ok(!!css && css.textContent.includes("/assets/pdx-mark-header.png"),
     "injected CSS does not mask with the existing header mark");
   ok(!env.body.style.overflow && !env.document.documentElement.style.overflow,
@@ -379,15 +393,15 @@ function boot(opts) {
   ok(el && !el.children.some((c) => c.tagName === "IMG"),
     "reduced-motion still used a static img instead of the still wash");
   ok(mark && !mark.children.some((c) => String(c.className).includes("pdx-boot-ink")) &&
-     !mark.children.some((c) => String(c.className).includes("pdx-boot-wave")),
-    "reduced-motion still built the animated ink or wave layers");
+     !mark.children.some((c) => String(c.className).includes("pdx-boot-col")),
+    "reduced-motion still built the animated ink or ripple columns");
   const css = env.document.getElementById("pdx-boot-splash-css");
   ok(css && /linear-gradient\(125deg/.test(css.textContent) &&
      css.textContent.includes("/assets/pdx-mark-header.png"),
     "reduced-motion is missing the still red-white-blue wash on the header mark");
   ok(css && !/animation:/.test(css.textContent) && !/pdx-boot-ink-w/.test(css.textContent) &&
-     !/pdx-boot-pulse/.test(css.textContent) && !/pdx-boot-wave/.test(css.textContent),
-    "reduced-motion still attached the ink motion, wave or pulse");
+     !/pdx-boot-ripple/.test(css.textContent) && !/pdx-boot-sheen/.test(css.textContent),
+    "reduced-motion still attached the ink motion, ripple or sheen");
   for (const c of BRAND) {
     ok(css && css.textContent.includes(c), `reduced-motion CSS is missing brand color ${c}`);
   }
