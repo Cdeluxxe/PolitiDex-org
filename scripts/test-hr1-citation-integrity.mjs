@@ -33,7 +33,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { auditHr1Citations, issueLabels, THIS_PASS } from "./vr-audit-hr1-citations.mjs";
+import { auditHr1Citations, issueLabels, currentTopicName, THIS_PASS } from "./vr-audit-hr1-citations.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const R = (f) => readFileSync(join(ROOT, f), "utf8");
@@ -55,6 +55,8 @@ const SQL = MIG.split("\n").filter((l) => !/^\s*--/.test(l)).join("\n").trim();
 const AUDIT = JSON.parse(R("db/vr-hr1-citation-audit.json"));
 const SEED = JSON.parse(R("db/vr-issue-seed.json"));
 const LABELS = issueLabels();
+const LABEL_REWRITE = R("netlify/database/migrations/20270101000001_vr_cut_spending_label_waste.sql");
+
 const REPORT = auditHr1Citations();
 
 const PLAW = "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm";
@@ -164,7 +166,10 @@ for (const s of SHARED) {
   if (!got) continue;
   eq(got.owner, s.owner, `${s.provision}: owner moved`);
   eq(got.alsoReadBy, s.second, `${s.provision}: the co-read note does not resolve to the second claiming key`);
-  eq(got.alsoReadLabel, LABELS[s.second],
+  // The September pass wrote the then-current topic name into the co-read note.
+  // Display names can change later; 20270101000001 rewrites the old cut_spending
+  // name to the current register. Compare after that rewrite, so a typo still fails.
+  eq(currentTopicName(got.alsoReadLabel), LABELS[s.second],
     `${s.provision}: the co-read note is not written in the shipped taxonomy's own words`);
   eq(got.duplicateRowsCreated, 0, `${s.provision}: a duplicate row was created for the second key`);
   // The whole point: exactly one row in the corpus carries this operative text.
@@ -179,9 +184,18 @@ for (const o of REPORT.ownership) {
 // Every co-read note resolves — a typo'd topic would be an uncitable claim in prose.
 for (const o of REPORT.ownership) {
   if (!o.alsoReadUnder) continue;
-  ok(Object.values(LABELS).includes(o.alsoReadUnder),
+  ok(Object.values(LABELS).includes(currentTopicName(o.alsoReadUnder)),
     `${o.label}: "Also read under: ${o.alsoReadUnder}" names no topic in the shipped taxonomy`);
 }
+
+
+// A later pass may rename a topic in the co-read prose; it must not touch scoring.
+const REWRITE_SQL = LABEL_REWRITE.split("\n").filter((l) => !/^\s*--/.test(l)).join("\n");
+has(REWRITE_SQL, "Cut Federal Spending & Reduce Debt", "the label rewrite does not name the retired display name");
+has(REWRITE_SQL, "Cut Federal Spending & Waste", "the label rewrite does not name the current display name");
+lacks(REWRITE_SQL, "support_meaning", "the label rewrite touches support_meaning");
+lacks(REWRITE_SQL, "is_primary", "the label rewrite touches is_primary");
+lacks(REWRITE_SQL, "weight", "the label rewrite touches weight");
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("5 · nothing renamed, no owner moved — labels are load-bearing");

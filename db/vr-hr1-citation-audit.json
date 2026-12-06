@@ -120,7 +120,7 @@
       "label": "Medicaid spending cut",
       "owner": "healthcare",
       "supportMeaning": "yea_opposes",
-      "alsoReadUnder": "Cut Federal Spending & Waste",
+      "alsoReadUnder": "Cut Federal Spending & Reduce Debt",
       "source": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
       "anchor": null
     },
@@ -224,7 +224,7 @@
       "provision": "Medicaid spending cut",
       "owner": "healthcare",
       "alsoReadBy": "cut_spending",
-      "alsoReadLabel": "Cut Federal Spending & Waste",
+      "alsoReadLabel": "Cut Federal Spending & Reduce Debt",
       "duplicateRowsCreated": 0
     },
     {

@@ -371,7 +371,7 @@ export function auditHr1Citations() {
   const labelFor = issueLabels();
   const coReadKeys = new Map(); // issue_key -> [provision labels]
   for (const [topic, labels] of aShape.coRead) {
-    const k = Object.keys(labelFor).find((kk) => labelFor[kk] === topic);
+    const k = keyForTopicLabel(labelFor, topic);
     if (k) coReadKeys.set(k, labels);
   }
   const afterUncited = afterOwnerless.filter((k) => !coReadKeys.has(k));
@@ -390,7 +390,7 @@ export function auditHr1Citations() {
   const sharedAnchors = ownership
     .filter((o) => o.alsoReadUnder)
     .map((o) => {
-      const second = Object.keys(labelFor).find((k) => labelFor[k] === o.alsoReadUnder) || null;
+      const second = keyForTopicLabel(labelFor, o.alsoReadUnder);
       return { provision: o.label, owner: o.owner, alsoReadBy: second, alsoReadLabel: o.alsoReadUnder, duplicateRowsCreated: 0 };
     });
 
@@ -461,6 +461,26 @@ export function issueLabels() {
     if (plain && !(m[1] in out)) out[m[1]] = plain;
   }
   return out;
+}
+
+// Display names can change after this pass without changing the key. Later
+// migrations that only rewrite "Also read under: …" prose are applied here so
+// a historical note still resolves to the same key.
+export function currentTopicName(name) {
+  let s = String(name || "");
+  const files = migrationFiles().filter((f) => f > THIS_PASS);
+  for (const f of files) {
+    const sql = fs.readFileSync(path.join(MIGDIR, f), "utf8");
+    for (const m of sql.matchAll(/replace\(\s*description,\s*'([^']+)',\s*'([^']+)'/g)) {
+      s = s.split(m[1]).join(m[2]);
+    }
+  }
+  return s;
+}
+
+export function keyForTopicLabel(labelFor, name) {
+  const current = currentTopicName(name);
+  return Object.keys(labelFor).find((k) => labelFor[k] === name || labelFor[k] === current) || null;
 }
 
 // ── CLI ──────────────────────────────────────────────────────────────────────
