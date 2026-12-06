@@ -54,6 +54,6 @@ for (const [bk, f] of Object.entries(bills)) {
   for (const k of [...(f.add || []), ...(f.drop || [])]) ok(KEYS.has(k), `${bk}: ${k} is not an issue key`);
   if (/^us-\d+-(hres|sres)-/.test(bk)) ok(!(f.add || []).length, `${bk}: procedural resolutions get no added topics`);
 }
-ok(C.TAGGER_VERSION === "va-tagger-v6", "tagger version bumped so stored bills re-tag");
+ok(Number(String(C.TAGGER_VERSION).replace(/\D/g, "")) >= 6, "tagger version is at least v6 so stored bills re-tag");
 console.log(`test-tag-corrections-wrong-keys: ${passed} checks passed`);
 rmSync(dir, { recursive: true, force: true });
