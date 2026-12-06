@@ -19101,6 +19101,115 @@
       'Would expand U.S.-Israel military cooperation and extend the U.S. weapons stockpile authority in Israel to 2029.',
     'H.R. 3565|119|israel_military_aid':
       'Would bar sales and transfers of certain U.S. weapons to Israel unless a new law names their allowed uses.',
+
+    // Empty-topic fills, batch 2 (119th). Lines are from each bill's official
+    // title and GovInfo text. All are still pending, so each opens "Would".
+    'S. 2721|119|government_shutdowns':
+      'Would keep the government funded automatically if Congress misses a funding deadline.',
+    'H.R. 5870|119|government_shutdowns':
+      'Would keep the government funded automatically if Congress misses a funding deadline.',
+    'H.R. 5552|119|government_shutdowns':
+      'Would keep the government funded automatically if Congress misses a funding deadline.',
+    'S. 499|119|government_shutdowns':
+      'Would make funding continue automatically when a yearly spending bill has not passed.',
+    'H.R. 6305|119|h1b_visas':
+      'Would double the yearly H-1B visa cap from 65,000 to 130,000.',
+    'H.R. 7961|119|h1b_visas':
+      'Would exempt H-1B health care workers from the $100,000 payment set by a 2025 presidential proclamation.',
+    'H.R. 8443|119|h1b_visas':
+      'Would stop issuing H-1B visas for three years after the bill becomes law.',
+    'S. 5097|119|h1b_visas':
+      'Would stop issuing H-1B visas for three years after the bill becomes law.',
+    'H.R. 6937|119|h1b_visas':
+      'Would phase out the H-1B visa program by lowering the yearly cap each year.',
+    'H.R. 1566|119|right_to_repair':
+      'Would bar car makers from blocking owners and repair shops from vehicle data, repair information and tools.',
+    'S. 1379|119|right_to_repair':
+      'Would bar car makers from blocking owners and repair shops from vehicle data, repair information and tools.',
+    'S. 3821|119|right_to_repair':
+      'Would require makers of digital electronics to give owners and repair shops the parts, tools and manuals to fix them.',
+    'H.R. 7404|119|right_to_repair':
+      'Would require makers of digital electronics to give owners and repair shops the parts, tools and manuals to fix them.',
+    'S. 2031|119|noncompete_agreements':
+      'Would prohibit certain noncompete agreements between employers and workers.',
+    'H.R. 10215|119|noncompete_agreements':
+      'Would prohibit certain noncompete agreements between employers and workers.',
+    'H.R. 10879|119|noncompete_agreements':
+      'Would prohibit noncompete agreements for workers whose pay falls below set income levels.',
+    'S. 3546|119|section_230':
+      'Would repeal Section 230, the legal shield for websites over what their users post.',
+    'H.R. 7045|119|section_230':
+      'Would repeal Section 230, the legal shield for websites over what their users post.',
+    'S. 3193|119|section_230':
+      'Would limit Section 230 protection for social media platforms and add a duty of care for recommendation algorithms.',
+    'H.R. 6266|119|section_230':
+      'Would limit Section 230 protection for social media platforms and add a duty of care for recommendation algorithms.',
+    'H.R. 5272|119|ai_deepfakes_elections':
+      'Would bar distributing deceptive AI-made audio or video of federal candidates before an election.',
+    'S. 1213|119|ai_deepfakes_elections':
+      'Would bar distributing deceptive AI-made audio or video of federal candidates before an election.',
+    'H.R. 9421|119|mifepristone':
+      'Would strip a provider’s REMS certification for prescribing mifepristone without an in-person visit.',
+    'H.R. 5646|119|mifepristone':
+      'Would withdraw the current mifepristone safety plan and restore the version approved in June 2011.',
+    'H.R. 7902|119|mifepristone':
+      'Would withdraw FDA approval of mifepristone for ending a pregnancy.',
+    'S. 4066|119|mifepristone':
+      'Would withdraw FDA approval of mifepristone for ending a pregnancy.',
+    'H.R. 8734|119|mifepristone':
+      'Would state the sense of Congress that medication abortion is safe and that FDA approval overrides state limits.',
+    'H.R. 999|119|contraception_access':
+      'Would create a federal right to get and use contraception, and for providers to offer it.',
+    'S. 422|119|contraception_access':
+      'Would create a federal right to get and use contraception, and for providers to offer it.',
+    'H.R. 10597|119|contraception_access':
+      'Would require insurers to cover over-the-counter birth control with no cost-sharing.',
+    'S. 5539|119|contraception_access':
+      'Would require insurers to cover over-the-counter birth control with no cost-sharing.',
+    'H.R. 4084|119|contraception_access':
+      'Would set duties for pharmacies to make sure patients can get contraception.',
+    'S. 2302|119|contraception_access':
+      'Would set duties for pharmacies to make sure patients can get contraception.',
+    'H.R. 378|119|death_penalty':
+      'Would add killing a law enforcement officer as an aggravating factor for the federal death penalty.',
+    'H.R. 3764|119|death_penalty':
+      'Would allow the death penalty for distributing fentanyl when a death results.',
+    'H.R. 8940|119|death_penalty':
+      'Would bar death sentences and executions for any violation of federal law.',
+    'S. 4608|119|death_penalty':
+      'Would bar death sentences and executions for any violation of federal law.',
+    'H.R. 1438|119|foreign_farmland_ownership':
+      'Would direct the President to bar people tied to certain foreign governments from buying or leasing U.S. farmland.',
+    'H.R. 4706|119|foreign_farmland_ownership':
+      'Would make it unlawful for certain foreign entities to acquire or lease U.S. farmland.',
+    'H.R. 1920|119|foreign_farmland_ownership':
+      'Would tighten foreign farmland reporting rules and bar foreign persons from Farm Service Agency programs.',
+    'S. 179|119|foreign_farmland_ownership':
+      'Would add the Agriculture Secretary to the foreign-investment review panel and review foreign farmland deals.',
+    'H.R. 8707|119|iran_hostilities':
+      'Would bar funds for military force against Iran through 2026 unless Congress declares war or authorizes it.',
+    'S. 2087|119|iran_hostilities':
+      'Would bar funds for military force against Iran that Congress has not authorized.',
+    'H.R. 51|119|dc_statehood':
+      'Would admit Washington, D.C. as a state, with elections for its senators and a representative.',
+    'S. 51|119|dc_statehood':
+      'Would admit Washington, D.C. as a state, with elections for its senators and a representative.',
+    'H.R. 9634|119|ranked_choice_voting':
+      'Would give technical help and grants to states and cities moving to ranked-choice voting.',
+    'H.R. 3040|119|ranked_choice_voting':
+      'Would prohibit ranked-choice voting in federal elections.',
+    'H.R. 2561|119|ranked_choice_voting':
+      'Would bar states from using ranked-choice voting in federal elections.',
+    'H.R. 10455|119|student_debt_college_access':
+      'Would create state-federal partnerships so students can attend public colleges without debt.',
+    'S. 5403|119|student_debt_college_access':
+      'Would create state-federal partnerships so students can attend public colleges without debt.',
+    'H.R. 9414|119|student_debt_college_access':
+      'Would raise the maximum Pell Grant to $10,000 for 2026-27 and higher in later years.',
+    'S. 4859|119|student_debt_college_access':
+      'Would raise the maximum Pell Grant to $10,000 for 2026-27 and higher in later years.',
+    'H.R. 4444|119|student_debt_college_access':
+      'Would ease the bankruptcy standard for discharging student loan debt.',
     'H.R. 1181|119|states_federal_power':
       'Would pre-empt state and local laws on merchant category codes for firearms retailers; the House passed it 221-201.',
     'S. 331|119|health_mental':
