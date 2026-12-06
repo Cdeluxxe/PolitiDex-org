@@ -24,6 +24,7 @@ import {
   nationalDecisionPassed,
   parseVendorData,
   coveredSeats,
+  workflowFor,
 } from "../netlify/lib/residency-vendor-core.mjs";
 import {
   COMPOSER_SEATS,
@@ -224,6 +225,62 @@ function startDeps(s, user = USER) {
   const r = await read(await handleStart(post({ seat: "ut-sd-3" }), startDeps(s)));
   eq(r.status, 200, "a usa-verified reader can still start a district check");
   ok(!!r.data.url, "and gets a district session");
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+section("4b · two workflows: /usa may run an ID-only one; districts always ID + address");
+{
+  // DIDIT_WORKFLOW_ID_USA set: /usa runs it, every district board runs the main one.
+  const cfg = { apiKey: "k", workflowId: "w-district", workflowIdUsa: "w-usa", verifyCheckout: true };
+  eq(workflowFor("usa", cfg), "w-usa", "/usa uses DIDIT_WORKFLOW_ID_USA when set");
+  for (const k of ["ut-statesenate-3", "ut-house-2", "ut-gov", "ut-us-senate-lee"]) {
+    eq(workflowFor(k, cfg), "w-district", `${k} always uses DIDIT_WORKFLOW_ID`);
+  }
+  // Unset or blank: /usa falls back to the main workflow.
+  for (const usa of ["", "   ", undefined, null, 42]) {
+    eq(workflowFor("usa", { apiKey: "k", workflowId: "w-district", workflowIdUsa: usa }), "w-district", `/usa with DIDIT_WORKFLOW_ID_USA=${JSON.stringify(usa)} falls back`);
+  }
+  const withUsa = (s) => ({ ...startDeps(s), config: () => cfg });
+  const s1 = store();
+  eq((await read(await handleStart(post({ seat: "usa" }), withUsa(s1)))).status, 200, "a /usa start with both set: 200");
+  eq(s1.sessions[0].body.workflow_id, "w-usa", "…on the ID-only workflow");
+  eq(JSON.parse(s1.sessions[0].body.vendor_data).seats.join(","), "usa", "…bound to usa only");
+  const s2 = store();
+  eq((await read(await handleStart(post({ seat: "ut-sd-3", seats: ["ut-statesenate-3"] }), withUsa(s2)))).status, 200, "a district start with both set: 200");
+  eq(s2.sessions[0].body.workflow_id, "w-district", "…on the ID + address workflow");
+  ok(!JSON.parse(s2.sessions[0].body.vendor_data).seats.includes("usa"), "…and never bound to usa");
+  // Only DIDIT_WORKFLOW_ID_USA set (no main workflow): still 503, nothing created.
+  const s3 = store();
+  const off = { ...startDeps(s3), config: () => ({ apiKey: "k", workflowId: "", workflowIdUsa: "w-usa", verifyCheckout: true }) };
+  eq((await read(await handleStart(post({ seat: "usa" }), off))).status, 503, "no DIDIT_WORKFLOW_ID: 503 even for /usa");
+  eq(s3.sessions.length, 0, "…no session");
+}
+{
+  // THE DECISION STILL FOLLOWS THE BOUND SEAT, NOT THE WORKFLOW.
+  // An ID-only (national) result can never open a district seat: a session
+  // bound to usa writes usa alone, even if its payload names district seats.
+  const s = store();
+  const forged = decision();
+  forged.vendor_data = JSON.stringify({ uid: UID, seat: "usa", seats: ["usa", "ut-statesenate-3", "ut-gov"] });
+  forged.decision.vendor_data = forged.vendor_data;
+  const r = await read(await handleWebhook(hook(forged), hookDeps(s)));
+  eq(r.data.written, true, "a /usa ID-only pass writes");
+  eq(JSON.stringify(s.writes.map((w) => w.seatKey)), JSON.stringify(["usa"]), "…usa and no district seat");
+  // A district session run on an ID-only workflow (no address result) writes nothing.
+  const d = store();
+  const idOnlyDistrict = decision({ seat: "ut-statesenate-3" });
+  const rd = await read(await handleWebhook(hook(idOnlyDistrict), hookDeps(d)));
+  eq(rd.data.written, false, "a district session with no proof-of-address result writes nothing");
+  eq(d.writes.length, 0, "…no row");
+  // A district session with a declined address check writes nothing either.
+  const dd = store();
+  const rdd = await read(await handleWebhook(hook(decision({ seat: "ut-statesenate-3", poa: [{ status: "Declined" }] })), hookDeps(dd)));
+  eq(rdd.data.written, false, "a district session with a declined address check writes nothing");
+  // And a district session with ID + address still writes its district seat, not usa.
+  const ok3 = store();
+  await handleWebhook(hook(decision({ seat: "ut-statesenate-3", poa: [{ status: "Approved" }] })), hookDeps(ok3));
+  ok(ok3.writes.some((w) => w.seatKey === "ut-statesenate-3") && !ok3.writes.some((w) => w.seatKey === "usa"),
+    "an ID + address district pass writes the district seat and not usa");
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

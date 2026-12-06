@@ -246,7 +246,9 @@ for (const b of [HOUSE[0], SENATE[0], FED.filter((x) => x.alias === "mo-cd-5")[0
   eq((await voiceHandle(comment(b.alias, "u-start"), s.deps)).status, 403, `${b.alias}: the composer stays shut`);
   // Configured, the start names this board's own seat and returns to its own address.
   let sent = null;
+  // A member (the fake's findMembership) starts free and is counted toward the 10.
   const deps2 = { ...deps, config: async () => ({ apiKey: "k", workflowId: "w" }),
+    findMemberStarts: async () => 0, spendMemberStart: async () => true,
     createSession: async (url, h, bodyStr) => { sent = JSON.parse(bodyStr); return { ok: true, data: { url: "https://verify.example/s" } }; } };
   const r2 = await handleStart(postTo("https://politidex.fyi/api/residency-verify", { seat: b.alias }, "u-start"), deps2);
   eq(r2.status, 200, `${b.alias}: a configured start returns the session`);

@@ -18,6 +18,8 @@
 //
 // SECRETS LIVE IN NETLIFY ENV ONLY: DIDIT_API_KEY, and DIDIT_WORKFLOW_ID for
 // the workflow that runs BOTH the ID document check and Proof of Address.
+// Optional DIDIT_WORKFLOW_ID_USA is an ID-only workflow used only for the
+// all-America board (/usa); without it /usa falls back to DIDIT_WORKFLOW_ID.
 // Neither is sent to the browser; the browser only ever receives the session
 // URL. Without both, every start is 503 and nothing is created.
 //
@@ -48,6 +50,9 @@ const deps = {
     return {
       apiKey: process.env.DIDIT_API_KEY || "",
       workflowId: process.env.DIDIT_WORKFLOW_ID || "",
+      // Optional: the ID-only workflow for the all-America board (/usa). Unset
+      // means /usa uses DIDIT_WORKFLOW_ID too. District boards never use it.
+      workflowIdUsa: process.env.DIDIT_WORKFLOW_ID_USA || "",
       // Whether a non-member can buy the one-time check. The same rule as
       // membership-core.mjs verifyConfigured(); the values stay here.
       verifyCheckout: !!(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_VERIFY_PRICE_ID &&

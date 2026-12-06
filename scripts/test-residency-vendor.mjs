@@ -110,7 +110,7 @@ for (const f of ["netlify/functions/residency-verify.mts", "netlify/functions/re
   if (f.endsWith("residency-verify.mts")) ok(stripeAsk.test(raw), `${f}: the Stripe settings are read only as the verifyCheckout boolean`);
   const s = raw.replace(stripeAsk, "");
   const envs = [...s.matchAll(/process\.env\.([A-Z_]+)/g)].map((m) => m[1]).sort();
-  ok(envs.every((n) => ["URL", "DIDIT_API_KEY", "DIDIT_WORKFLOW_ID", "DIDIT_WEBHOOK_SECRET"].includes(n)),
+  ok(envs.every((n) => ["URL", "DIDIT_API_KEY", "DIDIT_WORKFLOW_ID", "DIDIT_WORKFLOW_ID_USA", "DIDIT_WEBHOOK_SECRET"].includes(n)),
      `${f}: reads only the Didit settings and the site URL from env — ${envs.join(",")}`);
   ok(!/veriff/i.test(s), `${f}: no Veriff call remains`);
   ok(!/console\.(log|error)\([^)]*(raw|payload|body)\b/.test(s), `${f}: never logs a vendor payload`);
@@ -669,6 +669,17 @@ const NON_MEMBERS = [
   for (const f of ["netlify/lib/residency-vendor-core.mjs", "netlify/functions/residency-verify.mts", "district-composer.js"]) {
     ok(!/open to members/i.test(R(f)), `${f}: no members-only line`);
   }
+}
+{
+  // DIDIT_WORKFLOW_ID_USA is for /usa only: every district and statewide board
+  // still runs DIDIT_WORKFLOW_ID (ID + proof of address).
+  for (const [alias] of Object.entries(CLUSTER).concat([["ut-gov"], ["ut-us-senate-lee"]])) {
+    const t = startDeps({ cfg: { apiKey: KEY, workflowId: WORKFLOW, workflowIdUsa: "usa-only-workflow", verifyCheckout: true } });
+    eq((await handleStart(start(alias, UID), t.deps)).status, 200, `${alias} with a /usa workflow set: 200`);
+    eq(JSON.parse(t.calls[0].body).workflow_id, WORKFLOW, `${alias}: …still on DIDIT_WORKFLOW_ID`);
+  }
+  ok(/workflowIdUsa: process\.env\.DIDIT_WORKFLOW_ID_USA \|\| ""/.test(R("netlify/functions/residency-verify.mts")), "the start reads DIDIT_WORKFLOW_ID_USA as optional");
+  ok(!/DIDIT_WORKFLOW_ID_USA/.test(R("netlify/functions/residency-webhook.mts")), "the webhook does not branch on the workflow");
 }
 {
   // MEMBERS: FREE, UP TO 10 STARTS IN ALL, counted only when Didit hands back a URL.

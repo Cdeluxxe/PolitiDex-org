@@ -247,6 +247,10 @@ async function checkOn(alias) {
   const res = await handleStart(req("/api/residency-verify", { seat: alias }, UID), {
     verifyUser: async () => ({ uid: UID, isAnonymous: false }),
     config: () => ({ apiKey: "test-key", workflowId: "test-workflow" }),
+    // A member starts the check free, counted toward the 10 a member gets.
+    findMembership: async () => ({ status: "active", currentPeriodEnd: null }),
+    findMemberStarts: async () => 0,
+    spendMemberStart: async () => true,
     async findResidency(s, h) { return rows.find((r) => r.seatKey === s && r.authorHash === h) || null; },
     callbackUrl: (_r, a) => `https://politidex.fyi/district/${a}`,
     async createSession(url, headers, body) { calls.push(body); return { ok: true, data: { url: "https://verify.didit.me/x" } }; },

@@ -275,7 +275,7 @@ function vendorDataOf(payload) {
 // ── START ───────────────────────────────────────────────────────────────────
 // deps:
 //   verifyUser(req)                → { uid, isAnonymous } | null
-//   config()                       → { apiKey, workflowId, verifyCheckout } ('' / false when unset)
+//   config()                       → { apiKey, workflowId, workflowIdUsa?, verifyCheckout } ('' / false when unset)
 //   findResidency(seatKey, hash)   → { status, method } | null
 //   findMembership(accountHash)    → voice_membership row | null  (a member starts free)
 //   findVerifyCredit(accountHash)  → starts left on paid one-time checks (number)
@@ -332,7 +332,7 @@ export async function handleStart(req, deps) {
   if (!member && (await verifyTriesFor(deps, user)) < 1) return payRefusal(cfg);
 
   const body = JSON.stringify({
-    workflow_id: String(cfg.workflowId),
+    workflow_id: String(workflowFor(seatKey, cfg)),
     vendor_data: vendorData(user.uid, seatKey, payload.seats),
     callback: deps.callbackUrl(req, seatAlias(seatKey)),
   });
@@ -367,6 +367,20 @@ export async function handleStart(req, deps) {
     if (!spent) return payRefusal(cfg);
   }
   return json({ url, seat: seatAlias(seatKey) }, 200);
+}
+
+// WHICH DIDIT WORKFLOW. The all-America board (/usa) only needs a U.S. ID, so
+// it runs DIDIT_WORKFLOW_ID_USA (ID only) when that is set, and the main
+// workflow otherwise. Every district and statewide board always runs
+// DIDIT_WORKFLOW_ID (ID + proof of address). The workflow only changes what
+// Didit asks for: the webhook still judges each session by the seat bound at
+// start — a /usa session is bound to "usa" alone and can never open a district
+// seat, and a district session still needs an approved proof-of-address result.
+export function workflowFor(seatKey, cfg) {
+  if (seatKey === NATIONAL_SEAT && cfg && typeof cfg.workflowIdUsa === "string" && cfg.workflowIdUsa.trim()) {
+    return cfg.workflowIdUsa.trim();
+  }
+  return cfg.workflowId;
 }
 
 // A member's starts so far, failing CLOSED: a missing dep or an error counts
