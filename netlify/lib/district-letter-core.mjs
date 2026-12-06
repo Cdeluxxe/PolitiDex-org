@@ -113,6 +113,8 @@ export const COPY = {
   ready: "AI help is on for this rep. It writes from the site's own record and leaves room for your own words.",
   badIssue: "Pick an issue to write about.",
   unknownIssue: "AI help and letter counts aren't set up for this issue yet. The letter below still works.",
+  badOffice: "We couldn't tell which kind of office this letter is for.",
+  officeMismatch: "That office type doesn't match this representative.",
   storyLong: "Keep your own words to " + STORY_MAX + " characters.",
   storyRude: "Please keep your own words respectful. Leave out threats, insults and name-calling.",
   storyParty: "Please leave out party names. Letters work best when they stick to the issue.",
@@ -182,6 +184,30 @@ export function officeOf(seatKey) {
     return { title, office: `${state} ${body}, District ${m[1]}`, level: "state" };
   }
   return { title: "", office: state, level: "state" };
+}
+
+// Which kind of office a seat is, for the letter tally. Set on the server from
+// the seat, never from a name. Governor is included because people can already
+// write to their governor.
+export const OFFICE_LEVELS = ["us_senate", "us_house", "state_senate", "state_house", "governor"];
+export function officeLevelOf(seatKey) {
+  const k = String(seatKey || "");
+  if (/-us-senate-/.test(k)) return "us_senate";
+  if (/^[a-z]{2}-house-[1-9][0-9]*$/.test(k)) return "us_house";
+  if (/^[a-z]{2}-gov$/.test(k)) return "governor";
+  if (/^[a-z]{2}-statesenate-/.test(k)) return "state_senate";
+  if (/^[a-z]{2}-statehouse-/.test(k)) return "state_house";
+  return "";
+}
+export function resolveOfficeLevel(seatKey, asked) {
+  const level = officeLevelOf(seatKey);
+  if (!level) return { ok: false, code: "bad_office", message: COPY.badOffice };
+  const raw = String(asked == null ? "" : asked).trim().toLowerCase();
+  if (!raw) return { ok: true, officeLevel: level };
+  if (!OFFICE_LEVELS.includes(raw) || raw !== level) {
+    return { ok: false, code: raw && !OFFICE_LEVELS.includes(raw) ? "bad_office" : "office_mismatch", message: OFFICE_LEVELS.includes(raw) ? COPY.officeMismatch : COPY.badOffice };
+  }
+  return { ok: true, officeLevel: level };
 }
 
 export function lastName(name) {
@@ -512,18 +538,20 @@ export function finishLetter(draft, p) {
 }
 
 // ── THE TALLY ───────────────────────────────────────────────────────────────
-// Counts by issue for one seat and month. Whole numbers only; any count under
-// TALLY_MIN is left out entirely (not shown as "<5", not shown at all). No
-// names, no text, no party, no percentages, no support/oppose split.
+// Counts by issue and office level for one seat and month. Whole numbers
+// only; any count under TALLY_MIN is left out entirely (not shown as "<5",
+// not shown at all). No names, no text, no party, no percentages, no
+// support/oppose split.
 export function publicTally(rows) {
   const out = [];
   for (const r of rows || []) {
     const issueKey = String((r && r.issueKey) || "");
+    const officeLevel = String((r && (r.officeLevel || r.office_level)) || "");
     const n = Math.max(0, Math.floor(Number(r && r.n) || 0));
-    if (!/^[a-z0-9_]+$/.test(issueKey) || n < TALLY_MIN) continue;
-    out.push({ issueKey, letters: n });
+    if (!/^[a-z0-9_]+$/.test(issueKey) || !OFFICE_LEVELS.includes(officeLevel) || n < TALLY_MIN) continue;
+    out.push({ issueKey, officeLevel, letters: n });
   }
-  out.sort((a, b) => b.letters - a.letters || a.issueKey.localeCompare(b.issueKey));
+  out.sort((a, b) => b.letters - a.letters || a.issueKey.localeCompare(b.issueKey) || a.officeLevel.localeCompare(b.officeLevel));
   return out;
 }
 
@@ -571,8 +599,8 @@ export async function draftLetter(deps, packet) {
 //   refundDraft(accountHash, day)      → void (our failure only)
 //   factsFor(pid, issueKey, seatKey)   → rows for pickFacts()
 //   askModel(params)                   → reply text (thinking already skipped)
-//   recordLetter({ seatKey, issueKey, month, authorHash }) → true if new
-//   tallyFor(seatKey, month)           → [{ issueKey, n }]
+//   recordLetter({ seatKey, issueKey, month, officeLevel, authorHash }) → true if new
+//   tallyFor(seatKey, month)           → [{ issueKey, officeLevel, n }]
 //   limit(req, user, kind)             → Response | null   (optional)
 //   holders, env, now()                (optional)
 export async function handle(req, deps) {
@@ -636,10 +664,15 @@ export async function handle(req, deps) {
   }
 
   if (action === "record") {
+    // The office level is set HERE from the seat of the rep the reader
+    // picked, never from a name. A level the caller sent is accepted only
+    // when it matches that seat; anything else is a 400 and writes nothing.
+    const office = resolveOfficeLevel(v.seatKey, payload.officeLevel ?? payload.office_level);
+    if (!office.ok) return json({ error: office.message, code: office.code }, 400);
     const added = typeof deps.recordLetter === "function"
-      ? !!(await deps.recordLetter({ seatKey: v.seatKey, issueKey: issueRaw, month: mtMonth(now), authorHash: v.hash }))
+      ? !!(await deps.recordLetter({ seatKey: v.seatKey, issueKey: issueRaw, month: mtMonth(now), officeLevel: office.officeLevel, authorHash: v.hash }))
       : false;
-    return json({ counted: true, added, note: COPY.recorded });
+    return json({ counted: true, added, officeLevel: office.officeLevel, note: COPY.recorded });
   }
 
   // DRAFT. The reader's own words are checked before anything is spent.

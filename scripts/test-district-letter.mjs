@@ -9,7 +9,7 @@ import path from "node:path";
 import {
   handle, checkFacts, codeRules, checkStory, publicTally, pickFacts, buildPacket, modelName, modelParams, textOf,
   FREE_DAILY_DRAFTS, MEMBER_DAILY_DRAFTS, TALLY_MIN, mtDay, mtMonth, seatsForPid, greetingFor, COPY, SYSTEM_PROMPT,
-  PARTY_RE, parseDraft, parseCheck,
+  PARTY_RE, parseDraft, parseCheck, officeLevelOf, OFFICE_LEVELS,
 } from "../netlify/lib/district-letter-core.mjs";
 import { seatHash } from "../netlify/lib/district-board-voice-core.mjs";
 import { accountHash } from "../netlify/lib/membership-core.mjs";
@@ -53,8 +53,8 @@ function fake(over = {}) {
       if (/review a letter/.test(params.system)) return '{"ok": true}';
       return s.replies.length ? s.replies.shift() : JSON.stringify({ subject: "Clean water in our district", body: GOOD_BODY });
     },
-    recordLetter: async (v) => { if (s.letters.some((l) => l.seatKey === v.seatKey && l.issueKey === v.issueKey && l.month === v.month && l.authorHash === v.authorHash)) return false; s.letters.push(v); return true; },
-    tallyFor: async (seat, month) => { const m = {}; for (const l of s.letters) if (l.seatKey === seat && l.month === month) m[l.issueKey] = (m[l.issueKey] || 0) + 1; return Object.entries(m).map(([issueKey, n]) => ({ issueKey, n })); },
+    recordLetter: async (v) => { if (s.letters.some((l) => l.seatKey === v.seatKey && l.issueKey === v.issueKey && l.month === v.month && l.officeLevel === v.officeLevel && l.authorHash === v.authorHash)) return false; s.letters.push(v); return true; },
+    tallyFor: async (seat, month) => { const m = {}; for (const l of s.letters) if (l.seatKey === seat && l.month === month) { const k = l.issueKey + "|" + (l.officeLevel || ""); m[k] = (m[k] || 0) + 1; } return Object.entries(m).map(([k, n]) => { const [issueKey, officeLevel] = k.split("|"); return { issueKey, officeLevel, n }; }); },
     now: () => s.now,
     env: {},
     ...over,
@@ -165,7 +165,8 @@ const draft = (extra = {}) => ({ action: "draft", pid: PID, issueKey: "water", a
   const { s, d } = fake();
   const rec = (issueKey = "water") => handle(post({ action: "record", pid: PID, issueKey }), d).then(J);
   let r = await rec();
-  ok(r.counted === true && r.added === true && s.letters.length === 1, "first 'Use this letter' writes one row");
+  ok(r.counted === true && r.added === true && r.officeLevel === "governor" && s.letters.length === 1, "first 'Use this letter' writes one row and stores the office level");
+  ok(s.letters[0].officeLevel === "governor", "the office level is set on the server from the seat");
   r = await rec();
   ok(r.added === false && s.letters.length === 1, "a second tap the same month writes nothing");
   await rec("medicaid_ok");
@@ -174,12 +175,35 @@ const draft = (extra = {}) => ({ action: "draft", pid: PID, issueKey: "water", a
   await rec();
   ok(s.letters.length === 3, "a new month counts again");
   const row = s.letters[0];
-  ok(Object.keys(row).sort().join() === "authorHash,issueKey,month,seatKey", "the row holds seat, issue, month and author hash only");
+  ok(Object.keys(row).sort().join() === "authorHash,issueKey,month,officeLevel,seatKey", "the row holds seat, issue, month, office level and author hash only");
+  ok(!/name|party|body|text/i.test(Object.keys(row).join()), "the row has no official name, party or letter text");
   ok(row.authorHash === seatHash("u1", SEAT) && row.authorHash !== accountHash("u1"), "the author hash is the seat-scoped one, not the account hash");
   ok(!JSON.stringify(s.letters).includes(accountHash("u1")) && !JSON.stringify(s.letters).includes("u1\""), "no account hash or uid in voice_letters rows");
   ok(![...s.budget.keys()].some((k) => k.includes(SEAT) || k.includes("water")), "the budget keys carry no seat or issue");
   // a record needs no draft left and no model
   ok(s.modelCalls.length === 0, "recording never calls a model");
+}
+
+// ── 4b. OFFICE LEVEL ────────────────────────────────────────────────────────
+{
+  const { s, d } = fake();
+  // u1 is also verified for their US House seat, so two office levels can count.
+  s.residency.set("ut-house-2|" + seatHash("u1", "ut-house-2"), { seatKey: "ut-house-2", status: "verified", method: "vendor" });
+  const rec = (pid, extra = {}) => handle(post({ action: "record", pid, issueKey: "water", ...extra }), d).then(J);
+  let r = await rec("cox");
+  ok(r.added === true && r.officeLevel === "governor" && s.letters[0].officeLevel === "governor", "office level stored: governor, from the seat, not a name");
+  r = await rec("maloy");
+  ok(r.added === true && r.officeLevel === "us_house" && s.letters.length === 2, "two levels on the same issue and month both count");
+  r = await rec("maloy");
+  ok(r.added === false && s.letters.length === 2, "the same level twice the same month is a no-op");
+  r = await rec("cox", { officeLevel: "us_house" });
+  ok(r.status === 400 && r.code === "office_mismatch" && s.letters.length === 2, "a level that does not match this rep is refused");
+  r = await rec("cox", { officeLevel: "not_an_office" });
+  ok(r.status === 400 && r.code === "bad_office" && s.letters.length === 2, "a bad office level is refused");
+  r = await rec("cox", { officeLevel: "governor" });
+  ok(r.added === false && r.officeLevel === "governor", "a matching office level the caller sent is accepted, and still a no-op this month");
+  ok(officeLevelOf("ut-us-senate-lee") === "us_senate" && officeLevelOf("ut-house-2") === "us_house" && officeLevelOf("ut-statesenate-3") === "state_senate" && officeLevelOf("ut-statehouse-16") === "state_house" && officeLevelOf("ut-gov") === "governor" && officeLevelOf("usa") === "", "officeLevelOf maps each seat, and unknown seats have no level");
+  ok(OFFICE_LEVELS.join() === "us_senate,us_house,state_senate,state_house,governor", "the allowed office levels are the four legislatures plus governor");
 }
 
 // ── 5. UNKNOWN ISSUE KEYS, AND FORMERLY MISSING ONES ───────────────────────
@@ -245,14 +269,25 @@ const draft = (extra = {}) => ({ action: "draft", pid: PID, issueKey: "water", a
 // ── 7. THE TALLY: MINIMUM 5, NO PEOPLE ──────────────────────────────────────
 {
   ok(TALLY_MIN === 5, "minimum is 5");
-  const t = publicTally([{ issueKey: "a", n: 4 }, { issueKey: "b", n: 5 }, { issueKey: "c", n: 12 }, { issueKey: "Bad Key", n: 50 }]);
+  const t = publicTally([
+    { issueKey: "a", officeLevel: "us_house", n: 4 },
+    { issueKey: "b", officeLevel: "us_house", n: 5 },
+    { issueKey: "c", officeLevel: "governor", n: 12 },
+    { issueKey: "Bad Key", officeLevel: "us_house", n: 50 },
+  ]);
   ok(t.length === 2 && t[0].issueKey === "c" && t[1].letters === 5, "counts under 5 are left out entirely, sorted by count");
-  ok(Object.keys(t[0]).sort().join() === "issueKey,letters", "tally entries carry an issue and a whole number only");
+  ok(Object.keys(t[0]).sort().join() === "issueKey,letters,officeLevel", "tally entries carry an issue, an office level and a whole number only");
+  const split = publicTally([
+    { issueKey: "water", officeLevel: "us_house", n: 6 },
+    { issueKey: "water", officeLevel: "governor", n: 6 },
+    { issueKey: "water", officeLevel: "us_senate", n: 4 },
+  ]);
+  ok(split.length === 2 && split.every((x) => x.issueKey === "water") && split.some((x) => x.officeLevel === "us_house") && split.some((x) => x.officeLevel === "governor"), "the tally groups by issue and office level, and still hides a group under 5");
   const { s, d } = fake();
-  for (let i = 0; i < 6; i++) s.letters.push({ seatKey: SEAT, issueKey: "water", month: "2026-12", authorHash: "h" + i });
-  for (let i = 0; i < 4; i++) s.letters.push({ seatKey: SEAT, issueKey: "medicaid_ok", month: "2026-12", authorHash: "h" + i });
+  for (let i = 0; i < 6; i++) s.letters.push({ seatKey: SEAT, issueKey: "water", month: "2026-12", officeLevel: "governor", authorHash: "h" + i });
+  for (let i = 0; i < 4; i++) s.letters.push({ seatKey: SEAT, issueKey: "medicaid_ok", month: "2026-12", officeLevel: "governor", authorHash: "h" + i });
   const r = await J(await handle(get(`?seat=${SEAT}`), d));
-  ok(r.status === 200 && r.issues.length === 1 && r.issues[0].issueKey === "water" && r.issues[0].letters === 6, "the tally route hides the 4 and shows the 6");
+  ok(r.status === 200 && r.issues.length === 1 && r.issues[0].issueKey === "water" && r.issues[0].letters === 6 && r.issues[0].officeLevel === "governor", "the tally route hides the 4 and shows the 6, with the office level");
   const text = JSON.stringify(r);
   ok(!/h0|authorHash|uid|%|support|oppose|party|percent/i.test(text.replace(/Counts under 5 are not shown\./, "")), "the tally carries no hashes, percentages, split or party");
   ok(/letters written/i.test(r.note) && !/\bsent\b/i.test(r.note), "the tally says 'letters written', never 'sent'");
@@ -279,10 +314,13 @@ const draft = (extra = {}) => ({ action: "draft", pid: PID, issueKey: "water", a
   ok(!/account_hash/.test(lettersSql) && /author_hash/.test(lettersSql), "migration: voice_letters has no account_hash column");
   const budgetSql = mig.split('CREATE TABLE IF NOT EXISTS "voice_letter_budget"')[1].split(");")[0];
   ok(!/seat_key|issue_key/.test(budgetSql) && /account_hash/.test(budgetSql), "migration: voice_letter_budget has no seat or issue");
-  ok(/UNIQUE INDEX IF NOT EXISTS "voice_letters_seat_issue_month_author_unique" ON "voice_letters" \("seat_key","issue_key","month","author_hash"\)/.test(mig), "migration: the unique rule is seat, issue, month, author");
+  ok(/UNIQUE INDEX IF NOT EXISTS "voice_letters_seat_issue_month_office_author_unique" ON "voice_letters" \("seat_key","issue_key","month","office_level","author_hash"\)/.test(mig), "migration: the unique rule is seat, issue, month, office level, author");
+  ok(/CONSTRAINT "voice_letters_office_level_check" CHECK \("office_level" in \('us_senate', 'us_house', 'state_senate', 'state_house', 'governor'\)\)/.test(mig), "migration: office_level is checked to the five kinds of office");
+  ok(/"office_level" text NOT NULL/.test(lettersSql) && !/official|party|body/.test(lettersSql), "migration: office_level is required, with no official name, party or letter text");
+  ok(/INDEX IF NOT EXISTS "voice_letters_seat_month_idx"/.test(mig) && /INDEX IF NOT EXISTS "voice_letters_seat_month_office_idx"/.test(mig), "migration: keeps the seat+month index and adds office_level to a companion index");
   const schema = fs.readFileSync(path.join(ROOT, "db/schema.ts"), "utf8");
   const sl = schema.split('export const voiceLetters = pgTable(')[1].split("\n);\n")[0];
-  ok(!/accountHash|account_hash/.test(sl), "schema.ts: voiceLetters has no account hash");
+  ok(!/accountHash|account_hash/.test(sl) && /officeLevel/.test(sl), "schema.ts: voiceLetters has officeLevel and no account hash");
   const issueKeys = JSON.parse(fs.readFileSync(path.join(ROOT, "db/issue-keys.json"), "utf8")).keys;
   const seedSql = fs.readdirSync(path.join(ROOT, "netlify/database/migrations"), { recursive: true })
     .filter((f) => String(f).endsWith(".sql"))

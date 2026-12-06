@@ -204,24 +204,25 @@ const deps = {
 
   // ON CONFLICT DO NOTHING against the (seat, issue, month, author) unique
   // index: a second tap the same month writes nothing and answers false.
-  async recordLetter(v: { seatKey: string; issueKey: string; month: string; authorHash: string }) {
+  async recordLetter(v: { seatKey: string; issueKey: string; month: string; officeLevel: string; authorHash: string }) {
     const rows = await db
       .insert(voiceLetters)
       .values(v)
-      .onConflictDoNothing({ target: [voiceLetters.seatKey, voiceLetters.issueKey, voiceLetters.month, voiceLetters.authorHash] })
+      .onConflictDoNothing({ target: [voiceLetters.seatKey, voiceLetters.issueKey, voiceLetters.month, voiceLetters.officeLevel, voiceLetters.authorHash] })
       .returning({ id: voiceLetters.id });
     return rows.length > 0;
   },
 
-  // Counts only, and the minimum is applied in SQL as well as in the core.
+  // Counts only, grouped by issue and office level, with the minimum applied
+  // in SQL as well as in the core.
   async tallyFor(seatKey: string, month: string) {
     const rows = await db
-      .select({ issueKey: voiceLetters.issueKey, n: count() })
+      .select({ issueKey: voiceLetters.issueKey, officeLevel: voiceLetters.officeLevel, n: count() })
       .from(voiceLetters)
       .where(and(eq(voiceLetters.seatKey, seatKey), eq(voiceLetters.month, month)))
-      .groupBy(voiceLetters.issueKey)
+      .groupBy(voiceLetters.issueKey, voiceLetters.officeLevel)
       .having(sql`count(*) >= ${TALLY_MIN}`);
-    return rows.map((r) => ({ issueKey: r.issueKey, n: Number(r.n) || 0 }));
+    return rows.map((r) => ({ issueKey: r.issueKey, officeLevel: r.officeLevel, n: Number(r.n) || 0 }));
   },
 
   // Drafts: 3 a minute per person (the hidden per-minute limit), plus an

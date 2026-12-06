@@ -2006,14 +2006,18 @@ export const voiceLetterBudget = pgTable(
 );
 
 // voice_letters: "letters written". One row per verified resident, per seat,
-// per issue, per Mountain-time month, written when they tap "Use this letter".
-// The unique rule on those four makes a second tap that month a no-op. It feeds
-// the district tally (counts under 5 are never shown). NO account hash.
+// per issue, per office level, per Mountain-time month, written when they tap
+// "Use this letter". The unique rule on those five makes a second tap that
+// month to the same kind of office a no-op. A letter to a House member and a
+// letter to a senator on the same issue both count. It feeds the district
+// tally (counts under 5 are never shown). NO account hash.
 //
-//   seat_key     the canonical composer seat (as voice_takes).
-//   issue_key    an ISSUE_MAP key (as voice_takes).
-//   month        the Mountain-time month, 'YYYY-MM'.
-//   author_hash  the same seat-scoped hash the boards already use.
+//   seat_key      the canonical composer seat (as voice_takes).
+//   issue_key     an ISSUE_MAP key (as voice_takes).
+//   month         the Mountain-time month, 'YYYY-MM'.
+//   office_level  us_senate | us_house | state_senate | state_house | governor,
+//                 set on the server from the seat. No official's name, no party.
+//   author_hash   the same seat-scoped hash the boards already use.
 export const voiceLetters = pgTable(
   "voice_letters",
   {
@@ -2025,13 +2029,16 @@ export const voiceLetters = pgTable(
       .notNull()
       .references(() => ddIssueKeys.issueKey, { onDelete: "restrict" }),
     month: text().notNull(),
+    officeLevel: text("office_level").notNull(),
     authorHash: text("author_hash").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => [
-    uniqueIndex("voice_letters_seat_issue_month_author_unique").on(t.seatKey, t.issueKey, t.month, t.authorHash),
+    uniqueIndex("voice_letters_seat_issue_month_office_author_unique").on(t.seatKey, t.issueKey, t.month, t.officeLevel, t.authorHash),
     index("voice_letters_seat_month_idx").on(t.seatKey, t.month),
+    index("voice_letters_seat_month_office_idx").on(t.seatKey, t.month, t.officeLevel),
     check("voice_letters_month_check", sql`${t.month} ~ '^[0-9]{4}-[0-9]{2}$'`),
+    check("voice_letters_office_level_check", sql`${t.officeLevel} in ('us_senate', 'us_house', 'state_senate', 'state_house', 'governor')`),
   ]
 );
 
