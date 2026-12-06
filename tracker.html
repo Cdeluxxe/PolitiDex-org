@@ -20,8 +20,8 @@
          a short card below links there, and #alignment-panel forwards there;
        · the "My 2026 Ballot" summary and Saved Teams were a second copy of the
          ballot; /ballot is the one place to work it;
-       · a shared ?team= link opens /ballot now (the head script below
-         forwards /tracker?team=), where
+       · a shared ?team= link opens /ballot now (netlify.toml forwards
+         /tracker?team=, and the head script below does too), where
          ballot-breakdown.js shows the import banner.
      The "Rank these politicians by my values" button opens the shared
      Best-Matches board (align-board.js), which only the front page had before.
@@ -52,7 +52,8 @@
 
   <!-- THE TWO ADDRESSES THAT LEFT. Runs before anything else paints.
        · A shared slate (?team=<token>) is a ballot, so it opens /ballot with the
-         query whole, before anything else on this page runs.
+         query whole. netlify.toml does the same at the edge; this covers a
+         cached document or a host without that rule.
        · The alignment fragments (#alignment-panel and the panel's inner ids)
          name the Alignment Tool, which is /align now. -->
   <script>

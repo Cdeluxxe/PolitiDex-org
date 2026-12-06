@@ -38168,6 +38168,27 @@
   to = "/reps.html"
   status = 200
 
+# A SHARED SLATE IS A BALLOT. /tracker?team=<token> was the share address while
+# the import banner lived on the tracker; the banner is on /ballot now, so the
+# old links forward there with the token. Placed BEFORE the /tracker rewrite
+# because the first matching rule wins, and forced because /tracker also
+# resolves to a file. Only a request carrying ?team= matches; every other
+# /tracker request falls through to the rewrite below. tracker.html's <head>
+# does the same hop for anything that slips past.
+[[redirects]]
+  from = "/tracker"
+  to = "/ballot?team=:team"
+  status = 302
+  force = true
+  query = {team = ":team"}
+
+[[redirects]]
+  from = "/tracker/"
+  to = "/ballot?team=:team"
+  status = 302
+  force = true
+  query = {team = ":team"}
+
 [[redirects]]
   from = "/tracker"
   to = "/tracker.html"
