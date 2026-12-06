@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // ─────────────────────────────────────────────────────────────────────────────
-// test-boot-splash.mjs — the boot mark waits, cycles family colors, and leaves
+// test-boot-splash.mjs — the boot mark waits, washes a rainbow of family colors, and leaves
 // ─────────────────────────────────────────────────────────────────────────────
 // The splash is a display-only boot mark. It must never flash on a fast load,
 // never trap the page, never lock the body, never invent a color, and never
 // hide "Reading the record…" or an error state. The 13 colors are the ones
-// issue-colors.js already publishes. The mark is the existing header asset.
+// issue-colors.js already publishes, shown all at once as a looping gradient.
+// The mark is the existing header asset.
 //
 //   node scripts/test-boot-splash.mjs
 // ─────────────────────────────────────────────────────────────────────────────
@@ -296,7 +297,12 @@ function boot(opts) {
   ok(!!css && /pointer-events:\s*none/.test(css.textContent),
     "injected CSS is missing pointer-events: none");
   ok(!!css && /pdx-boot-colors/.test(css.textContent) && /pdx-boot-pulse/.test(css.textContent),
-    "injected CSS is missing the color cycle or the pulse");
+    "injected CSS is missing the color slide or the pulse");
+  ok(!!css && /linear-gradient\(90deg/.test(css.textContent),
+    "injected CSS is missing the looping rainbow gradient");
+  ok(!!css && /background-position/.test(css.textContent) &&
+     !/@keyframes pdx-boot-colors\{[^}]*background-color/.test(css.textContent),
+    "the color motion still paints one family color at a time instead of sliding the gradient");
   for (const c of paletteColors) {
     ok(css && css.textContent.includes(c), `injected CSS is missing family color ${c}`);
   }
@@ -335,17 +341,26 @@ function boot(opts) {
 }
 
 {
-  // prefers-reduced-motion: static <img> of the real mark, no animations.
+  // prefers-reduced-motion: still rainbow gradient on the real mark, no motion.
   const { env } = boot({ reduced: true });
   env.flushTo(332);
   const el = env.document.getElementById("pdx-boot-splash");
   ok(!!el, "reduced-motion did not show the static mark");
-  const img = el && el.children.find((c) => c.tagName === "IMG");
-  ok(!!img && img.src === "/assets/pdx-mark-header.png",
-    "reduced-motion did not use the existing header mark as a static image");
+  const mark = el && el.children.find((c) => c.className === "pdx-boot-mark");
+  ok(!!mark && mark.tagName === "SPAN",
+    "reduced-motion did not use the masked mark for the still gradient");
+  ok(el && !el.children.some((c) => c.tagName === "IMG"),
+    "reduced-motion still used a static img instead of the still gradient");
   const css = env.document.getElementById("pdx-boot-splash-css");
-  ok(css && !/animation:/.test(css.textContent) && !/pdx-boot-colors/.test(css.textContent),
-    "reduced-motion still attached the color cycle or pulse");
+  ok(css && /linear-gradient\(90deg/.test(css.textContent) &&
+     css.textContent.includes("/assets/pdx-mark-header.png"),
+    "reduced-motion is missing the still rainbow gradient on the header mark");
+  ok(css && !/animation:/.test(css.textContent) && !/pdx-boot-colors/.test(css.textContent) &&
+     !/pdx-boot-pulse/.test(css.textContent),
+    "reduced-motion still attached the color slide or pulse");
+  for (const c of paletteColors) {
+    ok(css && css.textContent.includes(c), `reduced-motion CSS is missing family color ${c}`);
+  }
 }
 
 {
@@ -365,4 +380,4 @@ if (failures.length) {
   console.error("\n✗ boot-splash: " + failures.length + " failed:\n  - " + failures.join("\n  - ") + "\n");
   process.exit(1);
 }
-console.log(`\n✓ boot-splash: all ${passed} assertions passed — the mark waits 300ms, cycles the 13 family colors, and always leaves\n`);
+console.log(`\n✓ boot-splash: all ${passed} assertions passed — the mark waits 300ms, washes the 13 family colors as a looping rainbow, and always leaves\n`);
