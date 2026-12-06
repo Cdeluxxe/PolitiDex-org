@@ -5984,7 +5984,7 @@
           return window.PDXShareLinks.team(token);
         }
       } catch (e) {}
-      return location.origin + '/tracker?team=' + token;
+      return location.origin + '/ballot?team=' + token;
     }
 
     // What a slate says when it leaves the device. Office labels and names, one
@@ -6370,7 +6370,10 @@
       _flashSavedBadge();
       window.myteamDismissImport();
       _showShareToast('Team loaded into your ballot — also kept under Saved Teams.');
-      var box = document.getElementById('myteam-summary-box');
+      // /ballot's desk paints from the same store but listens to ballotPickCard,
+      // not _ballotRender, so tell it the picks moved. No-op on other pages.
+      try { if (window.PDXBallotWorkspace && typeof window.PDXBallotWorkspace.sync === 'function') window.PDXBallotWorkspace.sync(); } catch (e) {}
+      var box = document.getElementById('myteam-summary-box') || document.getElementById('ballot-workspace');
       if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 

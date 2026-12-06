@@ -552,6 +552,50 @@
     var note = document.getElementById('pdx-bal-note');
     if (note && note.parentNode) note.parentNode.removeChild(note);
 
+    // ── A SHARED SLATE LANDS HERE ──────────────────────────────────────
+    // A ?team= link (share-links.js, ballot-breakdown.js) used to open the
+    // Politician Tracker, whose banner offered "Load / Merge". The slate is a
+    // ballot, so the link now opens the ballot, and /tracker?team= forwards
+    // here. ballot-breakdown.js already owns the whole import — decode, the
+    // per-seat banner, load or merge, a named copy under Saved Teams — and it
+    // looks the banner up by these ids, so this ships the same markup it found
+    // on /tracker. It stays hidden unless a link carried a slate. This page
+    // carries no app.css, so the few rules it needs travel with it.
+    var css = document.createElement('style');
+    css.id = 'pdx-bal-import-css';
+    css.textContent =
+      '.myteam-import-banner{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.6rem;margin:.75rem auto;max-width:46rem;' +
+        'padding:.8rem .9rem;border-radius:.9rem;background:rgba(250,217,106,.08);border:1px solid rgba(250,217,106,.35);color:#eaf2ff;font-family:Barlow,system-ui,sans-serif;box-sizing:border-box;}' +
+      '.myteam-import-ico{font-size:1.4rem;line-height:1;}' +
+      '.myteam-import-body{flex:1;min-width:180px;}' +
+      '.myteam-import-title{font-weight:700;color:#fad96a;font-size:1rem;}' +
+      '.myteam-import-sub{color:#bcd0ee;font-size:.82rem;margin-top:2px;}' +
+      '.myteam-import-seat{display:flex;align-items:baseline;gap:.4rem;margin-top:3px;}' +
+      '.myteam-import-office{flex:0 0 auto;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8fa6c8;}' +
+      '.myteam-import-pick{color:#eaf2ff;font-weight:600;}' +
+      '.myteam-import-seat.is-gone .myteam-import-pick{color:#8fa6c8;font-style:italic;}' +
+      '.myteam-import-note{display:block;margin-top:4px;color:#fad96a;}' +
+      '.myteam-import-actions{display:flex;flex-wrap:wrap;gap:.4rem;width:100%;}' +
+      '.myteam-import-actions button{font:700 .85rem Barlow,system-ui,sans-serif;border-radius:.6rem;padding:.55rem .9rem;cursor:pointer;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#eaf2ff;}' +
+      '.myteam-import-actions .myteam-import-load{background:linear-gradient(135deg,#7c3aed,#6d28d9);border-color:transparent;color:#fff;}';
+    document.head.appendChild(css);
+    var imp = document.createElement('div');
+    imp.id = 'myteam-import-banner';
+    imp.className = 'myteam-import-banner';
+    imp.style.display = 'none';
+    imp.innerHTML =
+      '<div class="myteam-import-ico">🔗</div>' +
+      '<div class="myteam-import-body">' +
+        '<div id="myteam-import-title" class="myteam-import-title">A ballot was shared with you</div>' +
+        '<div id="myteam-import-sub" class="myteam-import-sub"></div>' +
+      '</div>' +
+      '<div class="myteam-import-actions">' +
+        '<button type="button" id="myteam-import-load" class="myteam-import-load" onclick="myteamImportShared(false)">Load This Ballot</button>' +
+        '<button type="button" id="myteam-import-merge" class="myteam-import-merge" onclick="myteamImportShared(true)">Merge With Mine</button>' +
+        '<button type="button" class="myteam-import-dismiss" onclick="myteamDismissImport()" aria-label="Dismiss">✕</button>' +
+      '</div>';
+    document.body.appendChild(imp);
+
     var sec = document.createElement('section');
     sec.id = 'ballot-workspace';
     sec.className = 'bw';

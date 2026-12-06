@@ -5,56 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
 <!-- ══════════════════════════════════════════════════════════════════════════════
-     tracker.html — THE PROMISE TRACKER, AT ITS OWN ADDRESS.
+     tracker.html — THE POLITICIAN TRACKER, AT /tracker.
      ────────────────────────────────────────────────────────────────────────────
-     WHAT WAS WRONG. Phase 2 took the Promise Tracker — browse every politician,
-     the Personalized Alignment Tool and the saved slate — off the front page but
-     left it in the front page's document, closed, because the modules that
-     drive it and the inline boot they lean on ran only there. A shared ?team=
-     link, the nav's "All Politicians" and "Alignment Tool", the coach's last
-     step and every "browse the field" button had to boot the homepage to reach
-     a section the homepage no longer showed. And a ?team= link had stopped
-     arriving at all: the front page forwarded its #my-politicians fragment to
-     /ballot, which has no import banner, so the slate someone sent was dropped
-     without a word.
+     WHAT THIS IS. Browse every politician PolitiDex tracks: search, filters,
+     state tabs and side-by-side compare, served for /tracker by one netlify.toml
+     rewrite. compare-hub.js paints the browse grid from the same files the front
+     page loads. The inline blocks it reads at boot are COPIED VERBATIM from
+     index.html, each under a header naming its source lines, so the boot order
+     and the globals are the ones the homepage gives them.
 
-     WHAT THIS IS. The tracker, at /tracker, served by one netlify.toml rewrite.
-     The section below is the one that stood in index.html, byte for byte,
-     except that it ships open (no `hidden`). The engines did not fork:
-     compare-hub.js paints the browse grid, alignment-tool.js the alignment
-     panel and ballot-breakdown.js the slate, the saved teams and the ?team=
-     import banner, from the same files the front page loads. The inline blocks
-     they read at boot are COPIED VERBATIM from index.html, each under a header
-     naming its source lines, so the boot order and the globals are the ones the
-     homepage gives them.
+     WHAT MOVED OUT (Dec 2026). This page used to be called the Promise Tracker
+     and carried three jobs that belong elsewhere:
+       · the Personalized Alignment Tool is its own hub at /align (align.html);
+         a short card below links there, and #alignment-panel forwards there;
+       · the "My 2026 Ballot" summary and Saved Teams were a second copy of the
+         ballot; /ballot is the one place to work it;
+       · a shared ?team= link opens /ballot now (netlify.toml forwards
+         /tracker?team=, and the head script below does too), where
+         ballot-breakdown.js shows the import banner.
+     The "Rank these politicians by my values" button opens the shared
+     Best-Matches board (align-board.js), which only the front page had before.
 
-     WHAT IT DOES NOT CARRY. No hero, no record carousel, no Door 1 work layer,
-     no Who Represents Me band (that is /reps). A person opens at /p/<pid>, the
-     person's own document (SEAM 1 below), instead of a file painted over this
-     page. The old fragments still land: index.html forwards /#tracker,
-     /#compare-hub, /#myteam-browse-panel and /#alignment-panel here, and a
-     /?team= link here with its query intact.
+     WHAT IT DOES NOT CARRY. No hero, no record carousel, no Who Represents Me
+     band (that is /reps). A person opens at /p/<pid> (SEAM 1 below).
      ══════════════════════════════════════════════════════════════════════════════ -->
 
-  <title>Promise Tracker &middot; browse the record, align, build your slate &middot; PolitiDex</title>
+  <title>Politician Tracker &middot; browse and compare every politician &middot; PolitiDex</title>
   <link rel="canonical" href="https://politidex.fyi/tracker" />
-  <meta name="description" content="The Promise Tracker — browse every politician PolitiDex tracks, see who matches what you stand for with the Alignment Tool, and keep a personal slate saved between visits." />
+  <meta name="description" content="The Politician Tracker — browse every politician PolitiDex tracks, filter by state and office, and compare records side by side." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="PolitiDex" />
-  <meta property="og:title" content="Promise Tracker &middot; PolitiDex" />
-  <meta property="og:description" content="Browse every politician PolitiDex tracks, see who matches what you stand for, and keep your slate." />
+  <meta property="og:title" content="Politician Tracker &middot; PolitiDex" />
+  <meta property="og:description" content="Browse every politician PolitiDex tracks and compare their records side by side." />
   <meta property="og:url" content="https://politidex.fyi/tracker" />
   <meta property="og:image" content="https://politidex.fyi/og-image.png" />
-  <meta property="og:image:alt" content="PolitiDex — Promise Tracker" />
+  <meta property="og:image:alt" content="PolitiDex — Politician Tracker" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Promise Tracker &middot; PolitiDex" />
-  <meta name="twitter:description" content="Browse every politician PolitiDex tracks, see who matches what you stand for, and keep your slate." />
+  <meta name="twitter:title" content="Politician Tracker &middot; PolitiDex" />
+  <meta name="twitter:description" content="Browse every politician PolitiDex tracks and compare their records side by side." />
   <meta name="theme-color" content="#0a0f1e" />
 
   <!-- THE FLAG. Declared first, so a module can tell this document from the front
-       page without sniffing a path. first-visit-coach.js reads it: the guided
-       path's "See where you line up" step opens the alignment panel here. -->
+       page without sniffing a path. first-visit-coach.js reads it (the guided
+       path ends here and on /align). -->
   <script>window.__PDX_TRACKER_DOC = true;</script>
+
+  <!-- THE TWO ADDRESSES THAT LEFT. Runs before anything else paints.
+       · A shared slate (?team=<token>) is a ballot, so it opens /ballot with the
+         query whole. netlify.toml does the same at the edge; this covers a
+         cached document or a host without that rule.
+       · The alignment fragments (#alignment-panel and the panel's inner ids)
+         name the Alignment Tool, which is /align now. -->
+  <script>
+  (function () {
+    try {
+      var q = String(location.search || '');
+      if (/[?&]team=[^&]/.test(q)) { location.replace('/ballot' + q); return; }
+      var h = String(location.hash || '').replace(/^#/, '');
+      var ALIGN = { 'alignment-panel': 1, 'align-expandable': 1, 'align-board': 1, 'alignment': 1 };
+      if (ALIGN[h]) location.replace('/align');
+    } catch (e) {}
+  })();
+  </script>
 
   <!-- ══ COPIED VERBATIM FROM index.html: the app boot: PDXPerf, the data tags, PDXStore/PDXTeam, PDXTeamView, the DOMContentLoaded hold, PDXLazy, Firebase ══ -->
 <script>
@@ -2366,6 +2378,7 @@ window.PDXLazy = (function () {
 
   <!-- Alignment Tool styles extracted to alignment-tool.css -->
   <link rel="stylesheet" href="/alignment-tool.css" />
+  <link rel="stylesheet" href="/align-board.css" />
   <link rel="stylesheet" href="/shell-chrome.css" />
 
   <style>
@@ -2405,17 +2418,17 @@ window.PDXLazy = (function () {
   <main id="pdx-tracker">
   <section id="compare-hub" data-pdx-tool-surface="compare-hub" class="py-16 md:py-24 px-4 max-w-6xl mx-auto">
 
-    <!-- ═══ PROMISE TRACKER ═══ -->
+    <!-- ═══ POLITICIAN TRACKER ═══ -->
     <div id="tracker">
       <div id="myteam-browse-panel" class="w-full">
-        <!-- Promise Tracker Section Header -->
+        <!-- Politician Tracker Section Header -->
         <div class="mb-6 animate-on-scroll" style="background:linear-gradient(135deg, rgba(192,21,42,0.1) 0%, rgba(245,200,66,0.05) 100%); border:2px solid rgba(192,21,42,0.2); border-radius:1.25rem; padding:1.25rem 1.5rem;">
           <div class="flex items-center gap-4 flex-wrap justify-between">
             <div class="flex items-center gap-4">
               <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-crimson-600 to-crimson-500/60 flex items-center justify-center text-2xl shadow-lg flex-shrink-0" style="box-shadow:0 0 24px rgba(192,21,42,0.25);">📊</div>
               <div>
-                <h3 class="font-display text-2xl md:text-3xl tracking-wider text-white" style="line-height:1.1;">PROMISE TRACKER <span id="myteam-browse-count" class="font-condensed text-sm font-bold tracking-wider text-steel-400 bg-navy-700/60 border border-white/10 rounded-full px-3 py-0.5 ml-2">0</span></h3>
-                <p class="font-condensed text-sm text-steel-300 tracking-wide mt-1">The central hub for all politician profiles and promise receipts. Tracked and verified on public record. <a href="#m-promise" class="text-gold-400 hover:text-gold-300 underline">How the receipts are counted →</a></p>
+                <h3 class="font-display text-2xl md:text-3xl tracking-wider text-white" style="line-height:1.1;">POLITICIAN TRACKER <span id="myteam-browse-count" class="font-condensed text-sm font-bold tracking-wider text-steel-400 bg-navy-700/60 border border-white/10 rounded-full px-3 py-0.5 ml-2">0</span></h3>
+                <p class="font-condensed text-sm text-steel-300 tracking-wide mt-1">The central hub for all politician profiles and promise receipts. Tracked and verified on public record. <a href="/about#m-promise" class="text-gold-400 hover:text-gold-300 underline">How the receipts are counted →</a></p>
                 <!-- Live "collection depth" line — the real totals behind the roster
                      (documented issue positions + tracked promises), computed from the
                      loaded data in _mypolUpdateCount(). Hidden until those totals are
@@ -2439,196 +2452,18 @@ window.PDXLazy = (function () {
           </div>
         </div>
 
-        <!-- 🔗 Shared-team import banner — appears only when someone opens a ?team= share link -->
-        <div id="myteam-import-banner" class="myteam-import-banner" style="display:none;">
-          <div class="myteam-import-ico">🔗</div>
-          <div class="myteam-import-body">
-            <div id="myteam-import-title" class="myteam-import-title">A ballot was shared with you</div>
-            <div id="myteam-import-sub" class="myteam-import-sub"></div>
-          </div>
-          <div class="myteam-import-actions">
-            <button id="myteam-import-load" class="myteam-import-load" onclick="myteamImportShared(false)">Load This Ballot</button>
-            <button id="myteam-import-merge" class="myteam-import-merge" onclick="myteamImportShared(true)">Merge With Mine</button>
-            <button class="myteam-import-dismiss" onclick="myteamDismissImport()" aria-label="Dismiss">✕</button>
-          </div>
-        </div>
-
-        <!-- ★ MY 2026 VOTING TEAM — Compact Reference Summary Box ★ -->
-        <div id="myteam-summary-box" class="myteam-summary-box mb-6 animate-on-scroll" style="position:relative;z-index:1; transition-delay:0.02s;">
-          <div class="myteam-summary-header">
-            <div class="myteam-summary-title-group">
-              <div class="myteam-summary-icon">⭐</div>
-              <div>
-                <div class="font-display text-base tracking-wider text-white uppercase" style="line-height:1.1;">MY 2026 BALLOT</div>
-                <div class="font-condensed text-xs text-steel-400 tracking-wide" style="margin-top:2px;">Your personal slate — saved automatically between visits</div>
-              </div>
-              <div id="myteam-saved-badge" class="myteam-saved-badge">&#10003; Saved</div>
-            </div>
-            <div class="myteam-summary-actions" id="myteam-summary-actions">
-              <button id="myteam-share-btn" class="myteam-share-btn myteam-share-btn-primary" onclick="ballotShareTeamLink()" title="Share a link that opens this exact ballot — offices and names, no scores">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                Share ballot
-              </button>
-              <button id="myteam-sharetext-btn" class="myteam-share-btn myteam-share-btn-text" onclick="ballotShareTeam()" title="Copy your picks as plain text to paste anywhere">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                Copy Text
-              </button>
-              <button onclick="ballotClearAll()" class="font-condensed text-xs text-steel-600 hover:text-crimson-400 tracking-wider uppercase transition-colors cursor-pointer" style="background:none;border:1px solid rgba(255,255,255,0.06);padding:0.4rem 0.65rem;border-radius:0.5rem;">Reset</button>
-            </div>
-          </div>
-          <!-- Reframe as a lightweight overview that feeds the one authoritative
-               builder up top: a clear round-trip link plus a "this mirrors your
-               main team" line so it never reads as a second place to build. -->
-          <div style="margin:-0.2rem 0 0.95rem;display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
-            <button type="button" onclick="document.getElementById('my-politicians') && document.getElementById('my-politicians').scrollIntoView({behavior:'smooth',block:'start'})" class="pdx-back-to-team pdx-back-to-team--strong">↑ Manage your picks up top</button>
-            <span class="font-condensed text-xs text-steel-500 tracking-wide">A quick-reference &amp; share view of the slate you build above.</span>
-          </div>
-          <!-- Empty state prompt - shown when no picks made -->
-          <div id="myteam-empty-prompt" class="myteam-empty-prompt">
-            <div class="myteam-empty-inner">
-              <div class="myteam-empty-icons">
-                <span>🏛</span><span>🦅</span><span>🏙</span>
-              </div>
-              <div class="font-display text-sm tracking-wider text-white uppercase" style="margin-bottom:0.25rem;">Your Ballot Summary</div>
-              <div class="font-condensed text-xs" style="color:#7596c0;max-width:28rem;line-height:1.5;">Choose the candidates who match your values in the Voter Hub above. Your ballot is <strong style="color:#4ade80;">saved automatically</strong> and gathered here as a quick reference panel.</div>
-            </div>
-          </div>
-          <div id="myteam-summary-grid" class="myteam-summary-grid"></div>
-          <div id="myteam-summary-stats" class="myteam-summary-stats" style="display:none;"></div>
-        </div>
-
-        <!-- 💾 SAVED TEAMS — name, save, reload, share and manage multiple slates -->
-        <div id="myteam-saved-panel" class="myteam-saved-panel mb-6 animate-on-scroll" style="transition-delay:0.025s;">
-          <div class="myteam-saved-head">
-            <div class="myteam-saved-head-title">
-              <span class="myteam-saved-head-ico">💾</span>
-              <div>
-                <div class="font-display text-base tracking-wider text-white uppercase" style="line-height:1.1;">Saved Teams</div>
-                <div class="font-condensed text-xs text-steel-400 tracking-wide" style="margin-top:2px;">Save your slate under a name and come back to it anytime — or keep several side&nbsp;by&nbsp;side.</div>
-              </div>
-            </div>
-            <span id="myteam-saved-count" class="myteam-saved-count-badge"></span>
-          </div>
-          <div id="myteam-editing-bar" class="myteam-editing-bar">
-            <span class="myteam-editing-text">✏️ You’re editing <strong id="myteam-editing-name">your saved ballot</strong> — your changes aren’t kept until you update it.</span>
-            <button class="myteam-update-btn" onclick="myteamUpdateActive()" title="Save your current picks back into this saved ballot">⟳ Update This Ballot</button>
-            <button class="myteam-editing-clear" onclick="myteamClearActive()" title="Stop editing this saved ballot and save your picks as a brand-new one instead">Save as new instead</button>
-          </div>
-          <div class="myteam-saved-form">
-            <input id="myteam-name-input" type="text" maxlength="60" class="myteam-name-input" placeholder="Name this ballot — e.g. “My Utah picks”, “Presidential picks”…" onkeydown="if(event.key==='Enter'){event.preventDefault();myteamSaveCurrent();}" aria-label="Ballot name" autocomplete="off" />
-            <button class="myteam-save-btn" onclick="myteamSaveCurrent()">＋ Save ballot</button>
-          </div>
-          <div id="myteam-saved-list" class="myteam-saved-list"></div>
-        </div>
-
-        <!-- 🎯 Alignment Score Tool Panel — compact feature card by default, expands to the full picker on demand -->
-        <div id="alignment-panel" class="align-panel align-collapsed mb-6 animate-on-scroll" style="transition-delay:0.03s;">
-          <div class="align-head-row flex items-start justify-between gap-3 mb-4 flex-wrap">
-            <div class="align-head-main flex items-start gap-3 cursor-pointer flex-1 min-w-0" role="button" tabindex="0" aria-expanded="false" aria-controls="align-expandable" onclick="alignTogglePanel()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();alignTogglePanel();}">
-              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-lg shadow-md flex-none" style="box-shadow:0 0 15px rgba(139,92,246,0.35);">🎯</div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <h4 class="font-display text-xl tracking-wider text-purple-300 uppercase leading-none">Personalized Alignment Tool</h4>
-                  <span class="font-condensed text-[0.6rem] font-700 tracking-[0.12em] uppercase text-purple-200 bg-purple-500/15 border border-purple-400/40 rounded-full px-2.5 py-1 leading-none">See past party</span>
-                </div>
-                <p class="font-condensed text-xs text-steel-400 mt-1.5">The other half of <strong class="text-purple-300">My Stances</strong>: once you've set <strong>what you stand for</strong>, this shows <strong>who matches</strong> it. Every politician gets a <strong class="text-purple-300">Your Match&nbsp;%</strong> — how their stated positions fit <em class="text-steel-200">your</em> values, not their party — paired with <strong class="text-purple-300">Say-vs-Do</strong>, whether their record actually backs it up.</p>
-              </div>
-              <span class="align-head-chev" aria-hidden="true">⌄</span>
-            </div>
-            <button onclick="alignClearAll()" class="align-clear-btn font-condensed text-xs text-purple-400 hover:text-purple-300 tracking-wider uppercase transition-colors" style="background:none;border:none;padding:0;">Clear Issues</button>
-          </div>
-
-          <!-- Compact (collapsed) call-to-action: a plain-language status + tagline that
-               frames the tool around team-building, the primary "open the picker" button,
-               and — once issues are chosen — a forward action that jumps straight to the
-               best-match candidates so the visitor can act on their alignment. -->
-          <div class="align-compact" id="align-compact">
-            <div class="align-compact-info">
-              <span class="align-compact-status" id="align-compact-status">No stances set yet</span>
-              <span class="align-compact-mode" id="align-compact-mode" data-align-mode="stated">💬 Matching on <b>stated positions</b></span>
-              <span class="align-compact-tagline" id="align-compact-tagline">Set your stances — what you stand for — and this shows who matches, plus whether their record backs it up. Add your best matches to your ballot.</span>
-            </div>
-            <div class="align-compact-actions">
-              <button type="button" class="align-compact-btn" onclick="alignTogglePanel(true)">
-                <span id="align-compact-btn-label">Start Matching Politicians</span>
-                <span class="align-compact-btn-arrow" aria-hidden="true">→</span>
-              </button>
-              <button type="button" class="align-compact-matches" id="align-compact-matches" onclick="alignSeeMatches()" style="display:none;">
-                🎯 See My Best Matches <span class="align-compact-btn-arrow" aria-hidden="true">→</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Expandable body: the full picker. Animates open via grid-template-rows. -->
-          <div id="align-expandable" class="align-expandable">
-            <div class="align-expandable-inner">
-              <!-- Light "how it works" guidance, shown when the tool is open so a
-                   first-time visitor knows the payoff of checking boxes. Three short
-                   steps, no tutorial. -->
-              <div class="pdx-hint pdx-hint-purple" style="margin-bottom:1rem;">
-                <span class="pdx-hint-ico" aria-hidden="true">🎯</span>
-                <p class="pdx-hint-text"><strong>Stances → matches → ballot.</strong> ① Set the positions you actually believe in below — these are your <strong>stances</strong> (also saved in My Stances). ② Every politician instantly gets a <strong>🎯 Your Match %</strong> (how their stated positions fit yours) paired with <strong>⚖️ Say-vs-Do</strong> (whether their voting record backs those positions up). ③ Compare the candidates in your district and add your strongest matches to your ballot. Change your stances anytime.<br><span style="display:inline-block;margin-top:0.5rem;color:#c4b5fd;">🌱 <strong>New or 2026 candidate?</strong> Even without a long voting record, your match is built from their <strong>stated positions</strong> — and each candidate&rsquo;s profile tells you exactly how much of the score rests on a documented record versus an early read, so you always know what you&rsquo;re looking at.</span></p>
-              </div>
-
-              <!-- MATCH INPUT MODE — stated positions vs formal-record patterns.
-                   Rendered by _alignRenderModeRow() so both this panel and the
-                   "My Key Alignments" mirror below read one piece of state. Same
-                   issue list and same values either way; only the politician-side
-                   input changes. Default is stated positions. -->
-              <div id="align-mode-main" class="align-mode-mount"></div>
-
-              <!-- My Alignment Profile — live, scannable overview of the visitor's picks,
-                   their strength mix, and the areas they have / haven't weighed in on.
-                   Rendered by _alignRenderProfile(); every chip jumps into the picker. -->
-              <div id="align-profile-summary" class="align-profile"></div>
-
-              <!-- Quick Picks — one-tap shortcuts to the most-asked-about specific
-                   issues, so a visitor can start matching in seconds without opening
-                   every topic. Rendered by _alignRenderQuickPicks(); the chips share
-                   the .align-chip[data-align-issue] contract so their active state and
-                   toggling are handled by the same engine as the full picker. -->
-              <div id="align-quickpicks" class="align-quickpicks"></div>
-
-              <!-- Quick search across every issue in every category -->
-              <div class="align-search-wrap">
-                <span class="align-search-ico">🔍</span>
-                <input type="text" id="align-search-main" placeholder="Search issues — e.g. taxes, climate, guns, housing…" oninput="alignSearch(this,'align-cats-main')" aria-label="Search alignment issues" autocomplete="off" />
-                <button type="button" class="align-search-clear" aria-label="Clear search" onclick="var i=document.getElementById('align-search-main');i.value='';alignSearch(i,'align-cats-main');i.focus();">✕</button>
-              </div>
-
-              <!-- Accordion controls: live count of chosen positions + open/close every topic at once -->
-              <div class="align-toolbar">
-                <span class="align-sel-count" id="align-sel-count-main" data-n="0">No stances set yet</span>
-                <div class="align-toolbar-actions">
-                  <button type="button" class="align-tool-btn" onclick="alignExpandAll('align-cats-main')">⊕ Expand all</button>
-                  <button type="button" class="align-tool-btn" onclick="alignCollapseAll('align-cats-main')">⊖ Collapse all</button>
-                </div>
-              </div>
-
-              <p class="align-cov-legend">📍 <b>Coverage</b> shows how many politicians have a <b>documented, sourced position</b> on each issue — higher means more candidates you can match against. Issues without it still score from each candidate's broader record.</p>
-              <div class="align-cats" id="align-cats-main">
-                <!-- Collapsible category accordion rendered by _alignRenderPickers() -->
-              </div>
-              <div id="align-cats-main-empty" class="align-search-empty"><span class="align-empty-ico">🔍</span><span class="align-empty-title">No issues match that search</span><span class="align-empty-sub">Try a broader word like <b>taxes</b>, <b>climate</b>, or <b>guns</b> — or <button type="button" class="align-empty-clear" onclick="var i=document.getElementById('align-search-main');i.value='';alignSearch(i,'align-cats-main');i.focus();">show all issues</button>.</span></div>
-              <p id="align-status" class="font-condensed text-xs text-steel-400 tracking-wide"></p>
-              <!-- Alignment Signature save status. Populated by _alignUpdateSigninPrompt():
-                   signed-in members see a "saved to your account" confirmation; signed-out
-                   visitors see a prompt to sign in so their picks persist across devices. -->
-              <div id="align-signature-status" class="align-future-note">
-                <span class="align-future-ico">💾</span>
-                <span>Save these positions as your personal <strong>Alignment Signature</strong> — sign in and your picks follow you across devices, so your personalized matches and top races load automatically every time.</span>
-              </div>
-
-              <!-- Collapse back to the compact card, plus a forward action (shown once
-                   issues are chosen) that takes the visitor straight to their best-match
-                   candidates so picking issues flows naturally into building the team. -->
-              <div class="align-done-row">
-                <button type="button" class="align-collapse-link" onclick="alignTogglePanel(false)"><span aria-hidden="true">⌃</span> Collapse tool</button>
-                <button type="button" class="align-done-btn" id="align-done-btn" onclick="alignSeeMatches()" style="display:none;">✓ Done — see my best matches <span aria-hidden="true">→</span></button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <!-- 🧭 ALIGNMENT HAS ITS OWN PAGE. The Personalized Alignment Tool that
+             stood here (and the ballot summary and Saved Teams above it) moved:
+             alignment is /align, the ballot is /ballot. One short card points
+             the way so a returning reader is not left looking for it. -->
+        <a id="tracker-align-card" href="/align" class="mb-6" style="display:flex;align-items:center;gap:0.85rem;text-decoration:none;background:linear-gradient(160deg,rgba(20,30,56,0.85),rgba(10,15,30,0.9));border:1px solid rgba(255,255,255,0.12);border-radius:1rem;padding:0.9rem 1rem;">
+          <span aria-hidden="true" style="font-size:1.6rem;flex:none;">🧭</span>
+          <span style="flex:1;min-width:0;">
+            <span class="font-condensed" style="display:block;font-weight:800;color:#fff;font-size:1rem;letter-spacing:0.02em;">See who lines up with you</span>
+            <span class="font-condensed" style="display:block;color:#b8c7dc;font-size:0.82rem;line-height:1.4;margin-top:2px;">Set your stances and see your closest matches, who is least aligned, and topics to set next on the Alignment page.</span>
+          </span>
+          <span class="font-condensed" style="flex:none;color:#fff;font-weight:800;font-size:0.8rem;letter-spacing:0.04em;text-transform:uppercase;background:linear-gradient(135deg,#7c3aed,#6d28d9);border-radius:0.6rem;padding:0.5rem 0.75rem;">Open</span>
+        </a>
 
         <!-- Compare & decide flow guide — shows the path from discovering
              politicians to comparing them to building a team, plus a short
@@ -2843,7 +2678,7 @@ window.PDXLazy = (function () {
 
   <noscript>
     <p class="pdx-sh-note">
-      The Promise Tracker is built in your browser from the record PolitiDex
+      The Politician Tracker is built in your browser from the record PolitiDex
       tracks, so it needs JavaScript. Every politician's record is also its own
       page, reachable from the <a href="/">front page</a>.
     </p>
@@ -3524,6 +3359,7 @@ window.PDXLazy = (function () {
   <script defer src="/profile-connect.js"></script>
   <script defer src="/issue-compare.js"></script>
   <script defer src="/race-sheet.js"></script>
+  <script defer src="/align-board.js"></script>
   <!-- ══ COPIED VERBATIM FROM index.html: the ballot workspace shim ══ -->
   <script>
   (function () {

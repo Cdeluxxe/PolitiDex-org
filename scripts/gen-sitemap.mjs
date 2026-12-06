@@ -697,7 +697,7 @@ const urls = [
   // as /mandate, /voice and /money above. Appended last: no existing line moves.
   "/about",
   // ── /tracker ──────────────────────────────────────────────────────────────
-  // The Promise Tracker, a public browse of every politician on file, which the
+  // The Politician Tracker (once called the Promise Tracker), a public browse of every politician on file, which the
   // front page held closed until it became a document of its own. Appended
   // last. /reps is deliberately NOT here: like /ballot and /me it is one
   // reader's own seats, read from the location saved on their device.
@@ -719,6 +719,11 @@ const urls = [
   "/sunlight-concrete",
   "/sunlight/rocky-mountain-power",
   "/sunlight-healthcare",
+  // ── /align ────────────────────────────────────────────────────────────────
+  // The Alignment page: set your stances, see who lines up with you. A public
+  // document with its own canonical; what it shows is built on the reader's
+  // device from their own stances. Appended last: no existing line moves.
+  "/align",
 ];
 
 // Two addresses reaching the same page would be this file recommending a record

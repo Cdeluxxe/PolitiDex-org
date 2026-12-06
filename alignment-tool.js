@@ -5191,6 +5191,12 @@
       // change — or a vote pack landing from the warmer above — has to re-order
       // it. No-op until race-sheet.js has loaded AND a sheet is actually open.
       if (typeof window._pdxRaceSheetRefresh === 'function') window._pdxRaceSheetRefresh();
+
+      // The /align hub and the shared Best-Matches board (align-page.js,
+      // align-board.js) live in their own files and repaint on this event, so
+      // they never need a slot in the list above. Notification only: nothing
+      // listening can change a score.
+      try { document.dispatchEvent(new CustomEvent('pdx-align-refresh')); } catch (e) {}
     }
 
     // Exposed for the one class of change that happens OUTSIDE this file and still

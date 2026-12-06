@@ -422,12 +422,13 @@
     // above describes — a team shared from /vote/119/house/12 came out as a
     // roll-call address carrying a team token, and voteFallback() then apologised
     // over the top of the slate that had loaded correctly underneath.
-    // The anchor is the Promise Tracker (/tracker), the document whose import
-    // banner reads the token. A link minted before the split (/?team=…) still
-    // arrives: index.html forwards any ?team= query to /tracker from <head>.
+    // The anchor is the ballot (/ballot), the document whose import banner
+    // reads the token: a slate is a ballot. Links minted earlier still arrive:
+    // index.html forwards any /?team= query to /ballot from <head>, and
+    // /tracker?team= forwards to /ballot (netlify.toml, plus tracker.html's head).
     team: function (token) {
       if (!token) return '';
-      return origin() + '/tracker?team=' + encodeURIComponent(token);
+      return origin() + '/ballot?team=' + encodeURIComponent(token);
     },
     // Same links, on the public share domain — for anything leaving the device.
     on: function (base, url) {
