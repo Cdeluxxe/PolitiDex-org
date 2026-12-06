@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // test-tag-corrections-batch3.mjs — pins batch 3 of the bill topic audit:
 //   1. every curated Supports / Opposes reading added by
-//      20261230000000_vr_tagger_batch3_sides.sql reaches db/bill-docs.json and
+//      20261231000000_vr_tagger_batch3_sides.sql reaches db/bill-docs.json and
 //      the eye's index (bill-search-index.js) with the same direction;
 //   2. *_balance rows are stored but never print a side;
 //   3. dropped topic keys are gone from the bill page, and every correction
@@ -23,7 +23,7 @@ const SIDES = [["119", "H.J.Res. 10", "cut_spending", "s"], ["119", "H.J.Res. 17
 const BALANCE = [["119", "H.J.Res. 10", "gov_balance"], ["119", "H.J.Res. 17", "gov_balance"], ["119", "H.J.Res. 139", "gov_balance"], ["119", "S. 45", "gov_balance"]];
 const GONE = {"119|H.J.Res. 121": ["cut_spending", "democracy_balance"], "119|H.J.Res. 122": ["cut_spending", "dev_district_finance"], "119|S.J.Res. 43": ["cut_spending", "democracy_balance"], "119|H.J.Res. 5": ["democracy_balance"], "119|H.J.Res. 12": ["democracy_balance"], "119|S.J.Res. 1": ["democracy_balance"], "119|S. 128": ["gov_regulation", "immigration_reform", "immig_balance", "postal_service"], "119|H.R. 5068": ["econ_trade"], "119|H.R. 1180": ["cut_spending"], "119|H.R. 5449": ["voting_access"], "119|H.R. 158": ["voting_access"], "119|H.R. 2069": ["cut_spending", "congress_oversight"], "119|H.R. 7974": ["lands_keep_public"], "119|H.R. 1589": ["gun_safety", "border_security"], "119|H.R. 7221": ["econ_smallbiz"], "119|H.R. 154": ["gov_regulation"], "119|H.R. 7802": ["justice_reform", "voting_access"], "119|S. 3991": ["justice_reform", "voting_access"], "119|H.R. 251": ["social_security"], "119|H.R. 142": ["national_debt", "judicial_check", "healthcare_market", "tech_innovation", "econ_corp_account"], "119|S. 485": ["tech_innovation", "healthcare_market", "tech_balance"], "119|H.R. 1416": ["congress_oversight", "gov_transparency"], "119|H.R. 10786": ["edu_college_cost"], "119|H.R. 1188": ["tough_on_crime"]};
 const DOCS = JSON.parse(R("db/bill-docs.json")).docs;
-const SQL = R("netlify/database/migrations/20261230000000_vr_tagger_batch3_sides.sql");
+const SQL = R("netlify/database/migrations/20261231000000_vr_tagger_batch3_sides.sql");
 const sb = { window: {} }; vm.createContext(sb); vm.runInContext(R("bill-search-index.js"), sb);
 const ROWS = sb.window.PDX_BILL_SEARCH;
 const row = (s, n) => ROWS.find((r) => r[0] === s && r[1] === n);
