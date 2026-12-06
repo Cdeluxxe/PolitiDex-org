@@ -4688,6 +4688,907 @@
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3565ih/html/BILLS-119hr3565ih.htm"
         }
       ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2721",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2721",
+      "issues": [
+        {
+          "issueKey": "government_shutdowns",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to provide for a period of continuing appropriations in the event of a lapse in appropriations under the normal appropriations process, to establish procedures and consequences in the event of a failure to enact appropriations, and for other purposes.\" The introduced text in Sec. 2 adds 31 U.S.C. 1311, \"Automatic continuing appropriations,\" which covers any \"lapse in appropriations\". A yea is a vote for a law that keeps the government funded automatically if Congress misses the deadline.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2721is/html/BILLS-119s2721is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 5870",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5870",
+      "issues": [
+        {
+          "issueKey": "government_shutdowns",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To provide for a period of continuing appropriations in the event of a lapse in appropriations under the normal appropriations process, to establish procedures and consequences in the event of a failure to enact appropriations, and for other purposes.\" The introduced text in Sec. 2 adds 31 U.S.C. 1311, \"Automatic continuing appropriations,\" which covers any \"lapse in appropriations\". A yea is a vote for a law that keeps the government funded automatically if Congress misses the deadline.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5870ih/html/BILLS-119hr5870ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 5552",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5552",
+      "issues": [
+        {
+          "issueKey": "government_shutdowns",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To provide for automatic continuing appropriations.\" The introduced text in Sec. 2 adds 31 U.S.C. 1311, \"Automatic continuing appropriations,\" which covers any \"lapse in appropriations\". A yea is a vote for a law that keeps the government funded automatically if Congress misses the deadline.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5552ih/html/BILLS-119hr5552ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 499",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/499",
+      "issues": [
+        {
+          "issueKey": "government_shutdowns",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to amend title 31, United States Code, to provide for automatic continuing resolutions.\" The introduced text in Sec. 2 adds 31 U.S.C. 1311, \"Continuing appropriations,\" so that if an appropriation Act for a fiscal year has not been enacted, funds are appropriated to continue programs. A yea is a vote for a law that keeps the government funded automatically if Congress misses the deadline.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s499is/html/BILLS-119s499is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 6305",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6305",
+      "issues": [
+        {
+          "issueKey": "h1b_visas",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend the Immigration and Nationality Act to expand availability of H-1B nonimmigrant visas, and for other purposes.\" The introduced text in Sec. 2 changes the H-1B numerical limit in INA 214(g)(1)(A)(vii) from 65,000 to 130,000. A yea keeps and expands H-1B visas.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6305ih/html/BILLS-119hr6305ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7961",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7961",
+      "issues": [
+        {
+          "issueKey": "h1b_visas",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To exempt H-1B health care workers from the restriction under the Presidential Proclamation entitled \"Restriction on Entry of Certain Nonimmigrant Workers\", and for other purposes.\" The introduced text in Sec. 2, \"Exemption from additional fee for H-1B health care workers,\" exempts H-1B health care workers from the restriction in the September 19, 2025 proclamation, which lets H-1B workers in only if their petitions carry a $100,000 payment. A yea keeps H-1B visas open to these skilled workers.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7961ih/html/BILLS-119hr7961ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 8443",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8443",
+      "issues": [
+        {
+          "issueKey": "h1b_visas",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"To amend the Immigration and Nationality Act to provide for a pause on the issuance of H-1B visas until certain limitations on the issuance thereof are implemented.\" The introduced text in Sec. 2, \"Pausing the issuance of H-1B visas,\" says \"no alien may be issued\" an H-1B visa until 3 years after enactment. This key keeps and expands H-1B visas, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8443ih/html/BILLS-119hr8443ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5097",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5097",
+      "issues": [
+        {
+          "issueKey": "h1b_visas",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"A bill to amend the Immigration and Nationality Act to provide for a pause on the issuance of H-1B visas until certain limitations on the issuance thereof are implemented.\" The introduced text in Sec. 2, \"Suspending the issuance of H-1B visas,\" says \"no alien may be issued\" an H-1B visa until 3 years after enactment. This key keeps and expands H-1B visas, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5097is/html/BILLS-119s5097is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 6937",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6937",
+      "issues": [
+        {
+          "issueKey": "h1b_visas",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"To amend the Immigration and Nationality Act to eliminate the H-1B program, and for other purposes.\" The introduced text in Sec. 2, \"Elimination of H-1B program,\" lowers the yearly H-1B limit to 10,000 in fiscal year 2026, 9,000 in 2027, 8,000 in 2028, and so on. This key keeps and expands H-1B visas, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6937ih/html/BILLS-119hr6937ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1566",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1566",
+      "issues": [
+        {
+          "issueKey": "right_to_repair",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To ensure consumers have access to data relating to motor vehicles of the consumers and critical repair information and tools for such motor vehicles, to provide such consumers with choices for the maintenance, service, and repair of such vehicles, and for other purposes.\" The introduced text in Sec. 2 says a motor vehicle manufacturer \"may not employ any technological barrier or specified legal barrier\" that impairs owners or their designees from accessing vehicle-generated data, critical repair information and tools. A yea requires makers to share what people need to fix their own products.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1566ih/html/BILLS-119hr1566ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 1379",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1379",
+      "issues": [
+        {
+          "issueKey": "right_to_repair",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to ensure consumers have access to data relating to their motor vehicles, critical repair information, and tools, and to provide them choices for the maintenance, service, and repair of their motor vehicles, and for other purposes.\" The introduced text is read from its official title, which says it ensures consumers have access to data relating to their motor vehicles, critical repair information, and tools. A yea requires makers to share what people need to fix their own products.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1379is/html/BILLS-119s1379is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 3821",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3821",
+      "issues": [
+        {
+          "issueKey": "right_to_repair",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to require original equipment manufacturers of digital electronic equipment to make available certain documentation, diagnostic, and repair information to independent repair providers, and for other purposes.\" The introduced text in Sec. 2(a) says the original equipment manufacturer \"shall make available, for the purposes of diagnosis, maintenance, or repair\" to independent repair providers and owners, \"on fair and reasonable terms, documentation, parts, and tools\". A yea requires makers to share what people need to fix their own products.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3821is/html/BILLS-119s3821is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7404",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7404",
+      "issues": [
+        {
+          "issueKey": "right_to_repair",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To require original equipment manufacturers of digital electronic equipment to make available certain documentation, diagnostic, and repair information to independent repair providers, and for other purposes.\" The introduced text in Sec. 2(a) says the original equipment manufacturer \"shall make available, for the purposes of diagnosis, maintenance, or repair\" to independent repair providers and owners, \"on fair and reasonable terms, documentation, parts, and tools\". A yea requires makers to share what people need to fix their own products.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7404ih/html/BILLS-119hr7404ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2031",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2031",
+      "issues": [
+        {
+          "issueKey": "noncompete_agreements",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to prohibit certain noncompete agreements, and for other purposes.\" The introduced text is read with its official title, which says it would prohibit certain noncompete agreements; Sec. 2 findings call noncompete agreements \"contrary to the commitment of Congress to foster stronger wage growth for workers\". A yea bans or sharply limits noncompete agreements.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2031is/html/BILLS-119s2031is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10215",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10215",
+      "issues": [
+        {
+          "issueKey": "noncompete_agreements",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To prohibit certain noncompete agreements, and for other purposes.\" The introduced text is read with its official title, which says it would prohibit certain noncompete agreements; Sec. 2 findings call noncompete agreements \"contrary to the commitment of Congress to foster stronger wage growth for workers\". A yea bans or sharply limits noncompete agreements.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10215ih/html/BILLS-119hr10215ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10879",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10879",
+      "issues": [
+        {
+          "issueKey": "noncompete_agreements",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To prohibit noncompete agreements for workers whose annual income falls below specified thresholds, and for other purposes.\" The introduced text is read with its official title, which says it would prohibit noncompete agreements for workers whose annual income falls below specified thresholds. A yea bans or sharply limits noncompete agreements.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10879ih/html/BILLS-119hr10879ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 3546",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3546",
+      "issues": [
+        {
+          "issueKey": "section_230",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"A bill to repeal section 230 of the Communications Act of 1934.\" The introduced text in Sec. 2, \"Repeal of Section 230,\" says \"Section 230 of the Communications Act of 1934 (47 U.S.C. 230) is repealed\". This key keeps Section 230’s legal shield, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3546is/html/BILLS-119s3546is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7045",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7045",
+      "issues": [
+        {
+          "issueKey": "section_230",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"To repeal section 230 of the Communications Act of 1934, and for other purposes.\" The introduced text in Sec. 2, \"Repeal of Section 230,\" says \"Section 230 of the Communications Act of 1934 (47 U.S.C. 230) is repealed\". This key keeps Section 230’s legal shield, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7045ih/html/BILLS-119hr7045ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 3193",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3193",
+      "issues": [
+        {
+          "issueKey": "section_230",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"A bill to amend section 230 of the Communications Act of 1934 to limit liability protection under that section for certain social media platforms, and for other purposes.\" The introduced text in Sec. 2 amends section 230 to add subsection (f), \"Algorithmic Product Design Accountability,\" under which a social media platform provider \"shall exercise reasonable care in the design, training, testing, deployment, operation, and maintenance of a recommendation-based algorithm\". This key keeps Section 230’s legal shield, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3193is/html/BILLS-119s3193is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 6266",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6266",
+      "issues": [
+        {
+          "issueKey": "section_230",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"To amend section 230 of the Communications Act of 1934 to limit liability protection under that section for certain social media platforms, and for other purposes.\" The introduced text in Sec. 2 amends section 230 to add subsection (f), \"Algorithmic Product Design Accountability,\" under which a social media platform provider \"shall exercise reasonable care in the design, training, testing, deployment, operation, and maintenance of a recommendation-based algorithm\". This key keeps Section 230’s legal shield, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6266ih/html/BILLS-119hr6266ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 5272",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5272",
+      "issues": [
+        {
+          "issueKey": "ai_deepfakes_elections",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To prohibit the distribution of materially deceptive AI-generated audio or visual media relating to candidates for Federal office, and for other purposes.\" The introduced text in Sec. 2 adds Federal Election Campaign Act sec. 325, \"Prohibition on distribution of materially deceptive AI-generated audio or visual media,\" covering a candidate for Federal office. A yea bans deceptive AI-made audio or video aimed at federal candidates.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5272ih/html/BILLS-119hr5272ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 1213",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1213",
+      "issues": [
+        {
+          "issueKey": "ai_deepfakes_elections",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to prohibit the distribution of materially deceptive AI-generated audio or visual media relating to candidates for Federal office, and for other purposes.\" The introduced text in Sec. 2 adds Federal Election Campaign Act sec. 325, \"Prohibition on distribution of materially deceptive AI-generated audio or visual media,\" covering a candidate for Federal office. A yea bans deceptive AI-made audio or video aimed at federal candidates.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1213is/html/BILLS-119s1213is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9421",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9421",
+      "issues": [
+        {
+          "issueKey": "mifepristone",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"To prohibit a REMS-certified provider from prescribing mifepristone without an in-person visit and a medical license in the State in which the patient resides, and for other purposes.\" The introduced text in Sec. 3 says a REMS-certified provider that knowingly prescribes, dispenses, or administers mifepristone without an in-person visit \"shall lose REMS-certified status\" for not less than 2 years. This key keeps mifepristone available, including by telehealth and mail, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9421ih/html/BILLS-119hr9421ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 5646",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5646",
+      "issues": [
+        {
+          "issueKey": "mifepristone",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"To require the Secretary of Health and Human Services to approve a risk evaluation and mitigation strategy for mifepristone that is identical to the strategy previously approved, and for other purposes.\" The introduced text in Sec. 3 directs the Secretary of Health and Human Services to withdraw approval of the current mifepristone REMS and approve one identical to the REMS approved in June 2011. This key keeps mifepristone available, including by telehealth and mail, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5646ih/html/BILLS-119hr5646ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7902",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7902",
+      "issues": [
+        {
+          "issueKey": "mifepristone",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"To provide that the approved application under the Federal Food, Drug, and Cosmetic Act for the drug mifepristone for the purpose of the termination of intrauterine pregnancy is deemed to have been withdrawn, to establish a Federal tort for harm to women caused by chemical abortion drugs, and for other purposes.\" The introduced text in Sec. 2, \"Withdrawal of approval of the drug mifepristone for termination of pregnancy,\" withdraws approval of the FDA application for mifepristone with that indication 14 days after enactment. This key keeps mifepristone available, including by telehealth and mail, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7902ih/html/BILLS-119hr7902ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 4066",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4066",
+      "issues": [
+        {
+          "issueKey": "mifepristone",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"A bill to provide that the approved application under the Federal Food, Drug, and Cosmetic Act for the drug mifepristone for the purpose of the termination of intrauterine pregnancy is deemed to have been withdrawn, to establish a Federal tort for harm to women caused by chemical abortion drugs, and for other purposes.\" The introduced text in Sec. 2, \"Withdrawal of approval of the drug mifepristone for termination of pregnancy,\" withdraws approval of the FDA application for mifepristone with that indication 14 days after enactment. This key keeps mifepristone available, including by telehealth and mail, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4066is/html/BILLS-119s4066is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 8734",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8734",
+      "issues": [
+        {
+          "issueKey": "mifepristone",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To express the Sense of Congress with respect to safety of medication abortion and Federal preemption of State restrictions on dispensing medication abortion, and for other purposes.\" The introduced text in Sec. 1 states the sense of Congress that medication abortion is \"an extremely safe medical treatment\" that the FDA appropriately approved and that the approval preempts State restrictions on dispensing it. It is a statement of Congress’s view, not a binding rule. A yea supports keeping mifepristone available.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8734ih/html/BILLS-119hr8734ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 999",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/999",
+      "issues": [
+        {
+          "issueKey": "contraception_access",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To protect an individual's ability to access contraceptives and to engage in contraception and to protect a health care provider's ability to provide contraceptives, contraception, and information related to contraception.\" The introduced text gives an individual \"a statutory right under this Act to obtain contraceptives and to voluntarily engage in contraception\" and gives a health care provider a corresponding right to provide them. A yea protects access to birth control.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr999ih/html/BILLS-119hr999ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 422",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/422",
+      "issues": [
+        {
+          "issueKey": "contraception_access",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to protect an individual's ability to access contraceptives and to engage in contraception and to protect a health care provider's ability to provide contraceptives, contraception, and information related to contraception.\" The introduced text gives an individual \"a statutory right under this Act to obtain contraceptives and to voluntarily engage in contraception\" and gives a health care provider a corresponding right to provide them. A yea protects access to birth control.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s422is/html/BILLS-119s422is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10597",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10597",
+      "issues": [
+        {
+          "issueKey": "contraception_access",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To require group health plans and group or individual health insurance coverage to provide coverage for over-the-counter contraceptives.\" The introduced text in Sec. 2 states its purpose as ensuring timely access to affordable birth control \"by requiring coverage without cost-sharing for contraceptives\" legally marketed for use without a prescription. A yea protects access to birth control.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10597ih/html/BILLS-119hr10597ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5539",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5539",
+      "issues": [
+        {
+          "issueKey": "contraception_access",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to require group health plans and group or individual health insurance coverage to provide coverage for over-the-counter contraceptives.\" The introduced text in Sec. 2 states its purpose as ensuring timely access to affordable birth control \"by requiring coverage without cost-sharing for contraceptives\" legally marketed for use without a prescription. A yea protects access to birth control.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5539is/html/BILLS-119s5539is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 4084",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4084",
+      "issues": [
+        {
+          "issueKey": "contraception_access",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend the Public Health Service Act to establish certain duties for pharmacies to ensure provision of Food and Drug Administration-approved contraception and medication related to contraception, and for other purposes.\" The introduced text in Sec. 3 adds Public Health Service Act sec. 249, \"Duties of pharmacies to ensure provision of contraception and medication related to contraception\". A yea protects access to birth control.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4084ih/html/BILLS-119hr4084ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2302",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2302",
+      "issues": [
+        {
+          "issueKey": "contraception_access",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to amend the Public Health Service Act to establish certain duties for pharmacies to ensure provision of Food and Drug Administration-approved contraception and medication related to contraception, and for other purposes.\" The introduced text in Sec. 3 adds Public Health Service Act sec. 249, \"Duties of pharmacies to ensure provision of contraception and medication related to contraception\". A yea protects access to birth control.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2302is/html/BILLS-119s2302is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 378",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/378",
+      "issues": [
+        {
+          "issueKey": "death_penalty",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend title 18, United States Code, to provide additional aggravating factors for the imposition of the death penalty based on the status of the victim.\" The introduced text in Sec. 2 adds a new aggravating factor to 18 U.S.C. 3592(c), \"Killing or targeting of law enforcement officer\". This key keeps and uses the death penalty for the worst crimes, so a yea supports it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr378ih/html/BILLS-119hr378ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3764",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3764",
+      "issues": [
+        {
+          "issueKey": "death_penalty",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend the Controlled Substances Act to provide for punishment for the knowing distribution of fentanyl, if death results, and for other purposes.\" The introduced text in Sec. 2 adds Controlled Substances Act sec. 424, under which a person convicted of distributing, possessing with intent to distribute, or manufacturing fentanyl \"shall, if death results, be punished\" by death or imprisonment. This key keeps and uses the death penalty for the worst crimes, so a yea supports it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3764ih/html/BILLS-119hr3764ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 8940",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8940",
+      "issues": [
+        {
+          "issueKey": "death_penalty",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"To prohibit the imposition of the death penalty for any violation of Federal law, and for other purposes.\" The introduced text in Sec. 2(a) says \"no person may be sentenced to death or put to death\" on or after enactment \"for any violation of Federal law\". This key keeps and uses the death penalty, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8940ih/html/BILLS-119hr8940ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 4608",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4608",
+      "issues": [
+        {
+          "issueKey": "death_penalty",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"A bill to prohibit the imposition of the death penalty for any violation of Federal law, and for other purposes.\" The introduced text in Sec. 2(a) says \"no person may be sentenced to death or put to death\" on or after enactment \"for any violation of Federal law\". This key keeps and uses the death penalty, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4608is/html/BILLS-119s4608is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1438",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1438",
+      "issues": [
+        {
+          "issueKey": "foreign_farmland_ownership",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To prohibit the purchase or lease of agricultural land in the United States by persons associated with certain foreign governments, and for other purposes.\" The introduced text directs the President to \"take such actions as may be necessary to prohibit the purchase or lease\" of agricultural land by covered persons associated with certain foreign governments. A yea limits foreign government and adversary-linked ownership of U.S. farmland.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1438ih/html/BILLS-119hr1438ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 4706",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4706",
+      "issues": [
+        {
+          "issueKey": "foreign_farmland_ownership",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To prohibit the acquisition and ownership of agricultural land and residential real property by certain foreign entities, and for other purposes.\" The introduced text makes it \"unlawful for a covered foreign entity\" to acquire or lease an interest in United States agricultural land. A yea limits foreign government and adversary-linked ownership of U.S. farmland.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4706ih/html/BILLS-119hr4706ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1920",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1920",
+      "issues": [
+        {
+          "issueKey": "foreign_farmland_ownership",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend the Agricultural Foreign Investment Disclosure Act of 1978 to strengthen oversight over foreign investment in the United States agricultural industry, and for other purposes.\" The introduced text amends the Agricultural Foreign Investment Disclosure Act of 1978 to strengthen oversight, adds public disclosure of noncompliant persons, and adds a section on \"Prohibition of participation in Farm Service Agency programs by foreign persons\". A yea limits foreign government and adversary-linked ownership of U.S. farmland.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1920ih/html/BILLS-119hr1920ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 179",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/179",
+      "issues": [
+        {
+          "issueKey": "foreign_farmland_ownership",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to amend the Defense Production Act of 1950 to prevent harm and disruption to the United States agriculture industry by protecting against foreign influence over agriculture production and supply chains, and for other purposes.\" The introduced text in Sec. 2 adds the Secretary of Agriculture to the Committee on Foreign Investment in the United States and amends section 721(a)(4) of the Defense Production Act of 1950 to cover review of agriculture investments by foreign entities. A yea limits foreign government and adversary-linked ownership of U.S. farmland.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s179is/html/BILLS-119s179is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 8707",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8707",
+      "issues": [
+        {
+          "issueKey": "iran_hostilities",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To prohibit the use of funds to use military force in or against Iran, and for other purposes.\" The introduced text in Sec. 2 says no funds \"may be obligated or expended\" through December 31, 2026 \"for any use of military force in or against the Islamic Republic of Iran unless Congress has declared war on Iran\" or enacted specific statutory authorization, with exceptions consistent with War Powers Resolution sec. 2(c). A yea requires Congress to authorize hostilities against Iran.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8707ih/html/BILLS-119hr8707ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2087",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2087",
+      "issues": [
+        {
+          "issueKey": "iran_hostilities",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to prohibit the use of funds for military force against Iran, and for other purposes.\" The introduced text in Sec. 2, \"Prohibition of unauthorized military force in or against Iran,\" opens with findings that Congress has not declared war on Iran or enacted a specific authorization for force. A yea requires Congress to authorize hostilities against Iran.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2087is/html/BILLS-119s2087is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 51",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/51",
+      "issues": [
+        {
+          "issueKey": "dc_statehood",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To provide for the admission of the State of Washington, D.C. into the Union.\" The introduced text in Title I provides for \"Admission into the Union\" (Sec. 101) and \"Elections of Senators and Representative\" (Sec. 102). A yea makes Washington, D.C. the 51st state.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr51ih/html/BILLS-119hr51ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 51",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/51",
+      "issues": [
+        {
+          "issueKey": "dc_statehood",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to provide for the admission of the State of Washington, D.C. into the Union.\" The introduced text in Title I provides for \"Admission into the Union\" (Sec. 101) and \"Elections of Senators and Representative\" (Sec. 102). A yea makes Washington, D.C. the 51st state.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s51is/html/BILLS-119s51is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9634",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9634",
+      "issues": [
+        {
+          "issueKey": "ranked_choice_voting",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend the Help America Vote Act of 2002 to support State and local governments making a transition to ranked choice voting.\" The introduced text in Sec. 2 adds Help America Vote Act sec. 511, a Ranked Choice Voting Program under which the Commission \"provides technical assistance to State and local governments\" making a transition to ranked choice voting and \"awards grants\". A yea lets states and cities use ranked-choice voting.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9634ih/html/BILLS-119hr9634ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3040",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3040",
+      "issues": [
+        {
+          "issueKey": "ranked_choice_voting",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"To prohibit the use of ranked choice voting in elections for Federal office.\" The introduced text in Sec. 2, \"Prohibiting ranked choice voting in Federal elections,\" adds a prohibition to Title III of the Help America Vote Act. This key lets states and cities use ranked-choice voting, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3040ih/html/BILLS-119hr3040ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 2561",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2561",
+      "issues": [
+        {
+          "issueKey": "ranked_choice_voting",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"To amend the Help America Vote Act of 2002 to prohibit States from using ranked choice voting to carry out an election for Federal office, and for other purposes.\" The introduced text in Sec. 2, \"Prohibiting States from using ranked choice voting in Federal elections,\" adds sec. 305 to the Help America Vote Act. This key lets states and cities use ranked-choice voting, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2561ih/html/BILLS-119hr2561ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10455",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10455",
+      "issues": [
+        {
+          "issueKey": "student_debt_college_access",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To establish State-Federal partnerships to provide students the opportunity to attain higher education at in-State public institutions of higher education without debt, to provide Federal Pell Grant eligibility to DREAMer students, and for other purposes.\" The introduced text in Sec. 2 adds Higher Education Act Part J, \"Debt-Free College Partnership,\" to increase investment in public higher education and give students the opportunity to attain it \"without debt\". A yea helps relieve student debt or widen access to college.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10455ih/html/BILLS-119hr10455ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5403",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5403",
+      "issues": [
+        {
+          "issueKey": "student_debt_college_access",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to establish State-Federal partnerships to provide students the opportunity to attain higher education at in-State public institutions of higher education without debt, to provide Federal Pell Grant eligibility to DREAMer students, and for other purposes.\" The introduced text in Sec. 2 adds Higher Education Act Part J, \"Debt-Free College Partnership,\" to increase investment in public higher education and give students the opportunity to attain it \"without debt\". A yea helps relieve student debt or widen access to college.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5403is/html/BILLS-119s5403is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9414",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9414",
+      "issues": [
+        {
+          "issueKey": "student_debt_college_access",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To improve the structure of the Federal Pell Grant program, and for other purposes.\" The introduced text sets the total maximum Federal Pell Grant at $10,000 for award year 2026-2027 and $11,000 for 2027-2028, with later increases. A yea helps relieve student debt or widen access to college.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9414ih/html/BILLS-119hr9414ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 4859",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4859",
+      "issues": [
+        {
+          "issueKey": "student_debt_college_access",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to improve the structure of the Federal Pell Grant program, and for other purposes.\" The introduced text sets the total maximum Federal Pell Grant at $10,000 for award year 2026-2027 and $11,000 for 2027-2028, with later increases. A yea helps relieve student debt or widen access to college.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4859is/html/BILLS-119s4859is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 4444",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4444",
+      "issues": [
+        {
+          "issueKey": "student_debt_college_access",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To provide a more equitable discharge standard for student loan borrowers.\" The introduced text in Sec. 3 amends 11 U.S.C. 523(a)(8) by striking \"undue,\" and applies to cases begun before, on, and after enactment. A yea helps relieve student debt or widen access to college.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4444ih/html/BILLS-119hr4444ih.htm"
+        }
+      ]
     }
   ],
   "_phase12_overlap_priority": {
