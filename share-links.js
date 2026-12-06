@@ -425,7 +425,7 @@
     // The anchor is the ballot (/ballot), the document whose import banner
     // reads the token: a slate is a ballot. Links minted earlier still arrive:
     // index.html forwards any /?team= query to /ballot from <head>, and
-    // /tracker?team= forwards to /ballot (netlify.toml, plus tracker.html's head).
+    // /tracker?team= forwards to /ballot from tracker.html's head.
     team: function (token) {
       if (!token) return '';
       return origin() + '/ballot?team=' + encodeURIComponent(token);

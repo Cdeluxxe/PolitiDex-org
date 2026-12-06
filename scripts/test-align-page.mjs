@@ -14,7 +14,7 @@
         person on both lists; neutral label, no party words.
      6. Old addresses: #alignment-panel lands on /align (index.html head,
         tracker.html head, pdx-tools.js), and a ?team= slate lands on /ballot
-        (netlify.toml, tracker.html head, index.html head), which carries the
+        (tracker.html head, index.html head), which carries the
         import banner.
    ═══════════════════════════════════════════════════════════════════════════ */
 import { readFileSync } from "node:fs";
@@ -241,10 +241,9 @@ function runHead(html, marker, loc) {
   ok(ixh.length === 1 && /^\/align(#|$)/.test(ixh[0]), `index.html does not forward #alignment-panel to /align (got ${JSON.stringify(ixh)})`);
   ok(/'alignment-panel': '\/align'/.test(R("pdx-tools.js")), "pdx-tools.js does not map alignment-panel to /align");
   ok(/'myteam-import-banner': '\/ballot'/.test(R("pdx-tools.js")), "pdx-tools.js does not map the import banner to /ballot");
-  // netlify: the ?team= rule wins before the /tracker rewrite
-  const q = TOML.indexOf('to = "/ballot?team=:team"'), rw = TOML.indexOf('to = "/tracker.html"');
-  ok(q > 0 && rw > q, "netlify.toml's /tracker?team= forward is missing or after the rewrite");
-  ok(/from = "\/tracker"\s*\n\s*to = "\/ballot\?team=:team"\s*\n\s*status = 30[12]\s*\n\s*force = true\s*\n\s*query = \{team = ":team"\}/.test(TOML), "the /tracker?team= rule is not a forced, query-matched redirect");
+  // The forward is tracker.html's own head script (above), the same way
+  // index.html forwards /?team=; netlify.toml keeps /tracker a plain rewrite.
+  ok(TRACKER.indexOf("location.replace('/ballot' + q)") > 0 && TRACKER.indexOf("location.replace('/ballot' + q)") < TRACKER.indexOf("<!-- ══ COPIED VERBATIM"), "tracker.html's ?team= forward does not run before the page boots");
   // the ballot carries the banner ballot-breakdown.js fills
   for (const id of ["myteam-import-banner", "myteam-import-title", "myteam-import-sub", "myteam-import-load", "myteam-import-merge"]) {
     ok(BALLOT.includes(`'${id}'`) || BALLOT.includes(`id="${id}"`), `ballot.html has no #${id}`);
