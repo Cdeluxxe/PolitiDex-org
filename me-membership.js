@@ -2,7 +2,7 @@
    /me — MEMBERSHIP, ONE CONTROL
    ─────────────────────────────────────────────────────────────────────────────
    The block's five lines are static in me.html (#pdx-me-membership): reading is
-   free, a verified resident gets one comment and one poll vote a day on
+   free, a verified resident gets 3 comments and 5 poll votes a day on
    that seat, $20 a year removes the cap, one ID and address check covers every
    board seat the saved location names (a second check is not), and only a verified
    resident of that seat has a voice that counts. This file paints the one control under
