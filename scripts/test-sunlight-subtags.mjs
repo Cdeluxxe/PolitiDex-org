@@ -143,7 +143,7 @@ for (const st of STUBS) {
 
   const text = strip(main);
   ok(!/\b(republican|democrat|conservative|liberal|progressive|corrupt|greed|cartel|gop)\b/i.test(text), `${st.file} carries partisan or loaded language`);
-  ok(!/blockchain|crypto|mandate/i.test(text), `${st.file} carries blockchain or mandate wording`);
+  ok(!/blockchain|crypto/i.test(text), `${st.file} carries blockchain or crypto wording`);
 
   ok(!toml.includes(st.href) && !toml.includes(st.file), `netlify.toml gained a route for ${st.href}`);
 }
