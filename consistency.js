@@ -19210,6 +19210,129 @@
       'Would raise the maximum Pell Grant to $10,000 for 2026-27 and higher in later years.',
     'H.R. 4444|119|student_debt_college_access':
       'Would ease the bankruptcy standard for discharging student loan debt.',
+
+    // Empty-topic fills, batch 3 (119th). Lines are from each bill's official
+    // title and GovInfo text. All are still pending, so each opens "Would".
+    'H.R. 2696|119|retirement_savings':
+      'Would create the American Worker Retirement Plan with a government match tax credit to help workers save.',
+    'S. 1526|119|retirement_savings':
+      'Would create the American Worker Retirement Plan with a government match tax credit to help workers save.',
+    'S. 5507|119|retirement_savings':
+      'Would raise the Saver’s Match rate from 50 to 100 percent and lift its income limit from $41,000 to $85,000.',
+    'S. 1151|119|e_verify':
+      'Would make E-Verify permanent and required for employers.',
+    'S. 4620|119|e_verify':
+      'Would require every employer to use E-Verify to check that new hires can work in the United States.',
+    'H.R. 5283|119|immig_legal':
+      'Would recapture up to 40,000 unused employment-based visas for nurses and doctors.',
+    'S. 2759|119|immig_legal':
+      'Would recapture up to 40,000 unused employment-based visas for nurses and doctors.',
+    'H.R. 1312|119|asylum_rules':
+      'Would bar anyone convicted of a felony or misdemeanor from getting asylum.',
+    'H.R. 871|119|asylum_rules':
+      'Would let people apply for asylum only at a port of entry and bar release into the country while they wait.',
+    'S. 200|119|asylum_rules':
+      'Would let people apply for asylum only at a port of entry and bar release into the country while they wait.',
+    'H.R. 7691|119|school_library_books':
+      'Would repay school districts up to $100,000 per decision for the costs of keeping a challenged book.',
+    'H.R. 4827|119|medical_debt':
+      'Would keep medical debt off credit reports.',
+    'S. 2519|119|medical_debt':
+      'Would keep medical debt off credit reports.',
+    'H.R. 7478|119|medical_debt':
+      'Would set hospital financial aid and debt collection rules as a condition of taking Medicare.',
+    'H.R. 1108|119|pandemic_preparedness':
+      'Would require a public plan for quickly making and distributing tests in a health emergency.',
+    'H.R. 8447|119|pandemic_preparedness':
+      'Would set goals to deliver flu vaccine doses within 12 weeks of a new pandemic strain and to develop a universal flu vaccine.',
+    'S. 5671|119|pandemic_preparedness':
+      'Would extend a pilot program that supports state medical stockpiles.',
+    'H.R. 1528|119|safety_net_work_requirements':
+      'Would narrow the exceptions to the SNAP work requirement.',
+    'H.R. 1059|119|safety_net_work_requirements':
+      'Would stop Medicaid coverage for a month when an able-bodied adult has not met a work requirement.',
+    'S. 447|119|safety_net_work_requirements':
+      'Would stop Medicaid coverage for a month when an able-bodied adult has not met a work requirement.',
+    'H.R. 1279|119|safety_net_work_requirements':
+      'Would deny federal Medicaid funds for adults who miss a community engagement requirement for three or more months.',
+    'H.R. 7522|119|safety_net_work_requirements':
+      'Would end the SNAP work requirement.',
+    'H.R. 11194|119|safety_net_work_requirements':
+      'Would end the Medicaid community engagement requirement.',
+    'S. 4267|119|nuclear_power':
+      'Would make four 2025 executive orders on nuclear energy into law.',
+    'H.R. 3667|119|nuclear_power':
+      'Would make four 2025 executive orders on nuclear energy into law.',
+    'S. 3814|119|nuclear_power':
+      'Would set up a program that adds cost certainty to federal loan guarantees for advanced nuclear projects.',
+    'S. 788|119|institutional_homebuyers':
+      'Would tax hedge fund purchases of single-family homes.',
+    'H.R. 3745|119|institutional_homebuyers':
+      'Would tax covered owners $10,000 for each single-family home held above 75.',
+    'H.R. 3612|119|private_prisons':
+      'Would end private contracting for federal prison operations after six years.',
+    'H.R. 1772|119|english_official_language':
+      'Would make English the official language of the United States.',
+    'H.R. 1862|119|english_official_language':
+      'Would make English the official language of the United States.',
+    'S. 542|119|english_official_language':
+      'Would make English the official language of the United States.',
+    'S. 4537|119|military_draft':
+      'Would repeal the Military Selective Service Act.',
+    'H.R. 2622|119|north_korea_policy':
+      'Would require sanctions on those who help move North Korean arms to Russia for its war in Ukraine.',
+    'H.R. 9963|119|north_korea_policy':
+      'Would push allied sanctions and counter-evasion steps against North Korea’s remote worker revenue schemes.',
+    'H.R. 1575|119|china_policy':
+      'Would bar agents of China’s government from buying land next to certain federal lands.',
+    'H.R. 809|119|china_policy':
+      'Would bar Chinese Communist Party members and linked entities from buying land in the United States.',
+    'S. 2960|119|china_policy':
+      'Would set up a sanctions task force to deter China’s aggression against Taiwan.',
+    'S. 5664|119|ai_jobs_automation':
+      'Would set up federal job tracking, retraining and support for workers displaced by automation or AI.',
+    'S. 5055|119|ai_jobs_automation':
+      'Would create a national fund to help workers through job changes caused by AI.',
+    'H.R. 10044|119|ai_jobs_automation':
+      'Would tax AI token use to fund a Work Protection Administration and jobs grants.',
+    'H.R. 9874|119|foreign_election_interference':
+      'Would extend the ban on foreign election spending to U.S. businesses with set levels of foreign ownership.',
+    'S. 5075|119|foreign_election_interference':
+      'Would extend the ban on foreign election spending to U.S. businesses with set levels of foreign ownership.',
+    'H.R. 6738|119|foreign_election_interference':
+      'Would bar foreign nationals from giving money to state and local ballot measures.',
+    'H.R. 3535|119|foreign_election_interference':
+      'Would bar foreign money in ballot measures and recall elections.',
+    'S. 3129|119|foreign_election_interference':
+      'Would bar foreign donations used for voter registration, ballot collection and get-out-the-vote work.',
+    'H.R. 8721|119|foreign_election_interference':
+      'Would bar foreign donations used for voter registration, ballot collection and get-out-the-vote work.',
+    'H.R. 10380|119|redistricting_gerrymandering':
+      'Would require states to draw congressional maps through independent commissions or, if needed, the top state court.',
+    'H.R. 9860|119|pardon_power':
+      'Would require the President to publish written reasons for each pardon.',
+    'H.R. 11003|119|pardon_power':
+      'Would require an Inspector General review of certain pardons for conflicts of interest.',
+    'S. 5256|119|pardon_power':
+      'Would require an Inspector General investigation of certain pardons.',
+    'H.R. 10032|119|pardon_power':
+      'Would require clemency recipients to file financial disclosure reports.',
+    'H.R. 4975|119|fed_independence':
+      'Would let the President remove the Fed Chair if interest rates miss set benchmarks two quarters in a row.',
+    'H.R. 1846|119|end_fed':
+      'Would abolish the Federal Reserve Board and Reserve Banks and repeal the Federal Reserve Act after one year.',
+    'S. 869|119|end_fed':
+      'Would abolish the Federal Reserve Board and Reserve Banks and repeal the Federal Reserve Act after one year.',
+    'S. 295|119|federal_workforce_cuts':
+      'Would cap the federal workforce at 90 percent of its September 30, 2025 size starting in fiscal year 2028.',
+    'H.R. 1511|119|federal_workforce_cuts':
+      'Would limit agencies to one new hire for every four who leave, until staffing falls to 80 percent.',
+    'H.R. 7256|119|federal_workforce_cuts':
+      'Would change the cap on buyout payments for federal employees who leave voluntarily.',
+    'H.R. 2880|119|federal_workforce_cuts':
+      'Would reinstate certain probationary federal workers removed since January 20, 2025, with back pay.',
+    'H.R. 1637|119|federal_workforce_cuts':
+      'Would make veterans dismissed from federal jobs since January 20, 2025 eligible for reinstatement.',
     'H.R. 1181|119|states_federal_power':
       'Would pre-empt state and local laws on merchant category codes for firearms retailers; the House passed it 221-201.',
     'S. 331|119|health_mental':

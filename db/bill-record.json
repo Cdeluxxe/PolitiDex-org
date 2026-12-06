@@ -25881,6 +25881,168 @@
     }
    ]
   },
+  "119|H.R. 809": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/809",
+   "ch": "house",
+   "in": "2025-01-28",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "R000614",
+     "n": "Rep. Roy, Chip [R-TX-21]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001316",
+     "n": "Rep. Burlison, Eric [R-MO-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "O000175",
+     "n": "Rep. Ogles, Andrew [R-TN-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000246",
+     "n": "Rep. Fallon, Pat [R-TX-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "N000026",
+     "n": "Rep. Nehls, Troy E. [R-TX-22]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "E000071",
+     "n": "Rep. Ellzey, Jake [R-TX-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000814",
+     "n": "Rep. Weber, Randy K. Sr. [R-TX-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000596",
+     "n": "Rep. Luna, Anna Paulina [R-FL-13]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000603",
+     "n": "Rep. Gill, Brandon [R-TX-26]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001309",
+     "n": "Rep. Burchett, Tim [R-TN-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001224",
+     "n": "Rep. Moran, Nathaniel [R-TX-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000591",
+     "n": "Rep. Guest, Michael [R-MS-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001212",
+     "n": "Rep. Stauber, Pete [R-MN-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000590",
+     "n": "Rep. Green, Mark E. [R-TN-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000612",
+     "n": "Rep. Rose, John W. [R-TN-6]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-01-28",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 871": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/871",
+   "ch": "house",
+   "in": "2025-01-31",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "L000596",
+     "n": "Rep. Luna, Anna Paulina [R-FL-13]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "O000175",
+     "n": "Rep. Ogles, Andrew [R-TN-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000814",
+     "n": "Rep. Weber, Randy K. Sr. [R-TX-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000619",
+     "n": "Rep. Rulli, Michael A. [R-OH-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000403",
+     "n": "Rep. Kennedy, Mike [R-UT-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000603",
+     "n": "Rep. Gill, Brandon [R-TX-26]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001317",
+     "n": "Rep. Brecheen, Josh [R-OK-2]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-01-31",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
   "119|H.R. 884": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/884",
    "ch": "house",
@@ -28089,6 +28251,84 @@
     }
    ]
   },
+  "119|H.R. 1059": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1059",
+   "ch": "house",
+   "in": "2025-02-06",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "C001120",
+     "n": "Rep. Crenshaw, Dan [R-TX-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "V000134",
+     "n": "Rep. Van Duyne, Beth [R-TX-24]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000048",
+     "n": "Rep. Pfluger, August [R-TX-11]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000478",
+     "n": "Rep. Tenney, Claudia [R-NY-24]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-02-06",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 1108": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1108",
+   "ch": "house",
+   "in": "2025-02-07",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001215",
+     "n": "Rep. Miller-Meeks, Mariannette [R-IA-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001216",
+     "n": "Rep. Schrier, Kim [D-WA-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001120",
+     "n": "Rep. Crenshaw, Dan [R-TX-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001072",
+     "n": "Rep. Carson, André [D-IN-7]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-02-07",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
   "119|H.R. 1118": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/1118",
    "ch": "house",
@@ -30036,6 +30276,51 @@
     }
    ]
   },
+  "119|H.R. 1279": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1279",
+   "ch": "house",
+   "in": "2025-02-13",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "B001314",
+     "n": "Rep. Bean, Aaron [R-FL-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000814",
+     "n": "Rep. Weber, Randy K. Sr. [R-TX-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000403",
+     "n": "Rep. Kennedy, Mike [R-UT-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000472",
+     "n": "Rep. Franklin, Scott [R-FL-18]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001096",
+     "n": "Rep. Hageman, Harriet M. [R-WY-At Large]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-02-13",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
   "119|H.R. 1301": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/1301",
    "ch": "house",
@@ -31149,6 +31434,87 @@
     }
    ]
   },
+  "119|H.R. 1312": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1312",
+   "ch": "house",
+   "in": "2025-02-13",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "H001102",
+     "n": "Rep. Harris, Mark [R-NC-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M000194",
+     "n": "Rep. Mace, Nancy [R-SC-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000814",
+     "n": "Rep. Weber, Randy K. Sr. [R-TX-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001212",
+     "n": "Rep. Moore, Barry [R-AL-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001188",
+     "n": "Rep. Stutzman, Marlin A. [R-IN-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "E000246",
+     "n": "Rep. Edwards, Chuck [R-NC-11]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001224",
+     "n": "Rep. Self, Keith [R-TX-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001302",
+     "n": "Rep. Biggs, Andy [R-AZ-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "O000175",
+     "n": "Rep. Ogles, Andrew [R-TN-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000603",
+     "n": "Rep. Gill, Brandon [R-TX-26]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001317",
+     "n": "Rep. Brecheen, Josh [R-OK-2]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-02-13",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
   "119|H.R. 1366": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/1366",
    "ch": "house",
@@ -31350,6 +31716,33 @@
     }
    ]
   },
+  "119|H.R. 1511": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1511",
+   "ch": "house",
+   "in": "2025-02-21",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "V000134",
+     "n": "Rep. Van Duyne, Beth [R-TX-24]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001214",
+     "n": "Rep. Steube, W. Gregory [R-FL-17]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-02-21",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
   "119|H.R. 1526": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/1526",
    "ch": "house",
@@ -31464,6 +31857,87 @@
      "s": "passed",
      "c": "house",
      "x": "On passage Passed by the Yeas and Nays: 219 - 213 (Roll no. 98)."
+    }
+   ]
+  },
+  "119|H.R. 1528": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1528",
+   "ch": "house",
+   "in": "2025-02-24",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "J000301",
+     "n": "Rep. Johnson, Dusty [R-SD-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000446",
+     "n": "Rep. Feenstra, Randy [R-IA-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000626",
+     "n": "Rep. Davidson, Warren [R-OH-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000578",
+     "n": "Rep. LaMalfa, Doug [R-CA-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000475",
+     "n": "Rep. Finstad, Brad [R-MN-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000814",
+     "n": "Rep. Weber, Randy K. Sr. [R-TX-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000472",
+     "n": "Rep. Franklin, Scott [R-FL-18]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000450",
+     "n": "Rep. Foxx, Virginia [R-NC-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000480",
+     "n": "Rep. Timmons, William R. [R-SC-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001102",
+     "n": "Rep. Harris, Mark [R-NC-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000829",
+     "n": "Rep. Wied, Tony [R-WI-8]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-02-24",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
     }
    ]
   },
@@ -31746,6 +32220,1275 @@
    "a": [
     {
      "d": "2025-02-25",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 1575": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1575",
+   "ch": "house",
+   "in": "2025-02-25",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "N000189",
+     "n": "Rep. Newhouse, Dan [R-WA-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001204",
+     "n": "Rep. Meuser, Daniel [R-PA-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000591",
+     "n": "Rep. Guest, Michael [R-MS-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B000668",
+     "n": "Rep. Bentz, Cliff [R-OR-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000566",
+     "n": "Rep. Latta, Robert E. [R-OH-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000478",
+     "n": "Rep. Tenney, Claudia [R-NY-24]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001194",
+     "n": "Rep. Moolenaar, John R. [R-MI-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001098",
+     "n": "Rep. Hamadeh, Abraham [R-AZ-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000472",
+     "n": "Rep. Franklin, Scott [R-FL-18]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000806",
+     "n": "Rep. Webster, Daniel [R-FL-11]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001096",
+     "n": "Rep. Hageman, Harriet M. [R-WY-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "Z000018",
+     "n": "Rep. Zinke, Ryan K. [R-MT-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000814",
+     "n": "Rep. Weber, Randy K. Sr. [R-TX-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000459",
+     "n": "Rep. Fleischmann, Charles J. \"Chuck\" [R-TN-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001314",
+     "n": "Rep. Bean, Aaron [R-FL-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "E000071",
+     "n": "Rep. Ellzey, Jake [R-TX-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001091",
+     "n": "Rep. Hinson, Ashley [R-IA-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "O000177",
+     "n": "Rep. Onder, Robert [R-MO-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000589",
+     "n": "Rep. Gooden, Lance [R-TX-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001298",
+     "n": "Rep. Bacon, Don [R-NE-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001295",
+     "n": "Rep. Bost, Mike [R-IL-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001099",
+     "n": "Rep. Haridopolos, Mike [R-FL-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "E000300",
+     "n": "Rep. Evans, Gabe [R-CO-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000596",
+     "n": "Rep. Luna, Anna Paulina [R-FL-13]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000474",
+     "n": "Rep. Flood, Mike [R-NE-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001129",
+     "n": "Rep. Collins, Mike [R-GA-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000594",
+     "n": "Rep. De La Cruz, Monica [R-TX-15]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001172",
+     "n": "Rep. Smith, Adrian [R-NE-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "V000135",
+     "n": "Rep. Van Orden, Derrick [R-WI-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "V000129",
+     "n": "Rep. Valadao, David G. [R-CA-22]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001215",
+     "n": "Rep. Miller-Meeks, Mariannette [R-IA-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000612",
+     "n": "Rep. Rose, John W. [R-TN-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001235",
+     "n": "Rep. Moore, Riley [R-WV-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001100",
+     "n": "Rep. Hurd, Jeff [R-CO-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "J000302",
+     "n": "Rep. Joyce, John [R-PA-13]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000048",
+     "n": "Rep. Pfluger, August [R-TX-11]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001211",
+     "n": "Rep. Miller, Mary E. [R-IL-15]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "A000379",
+     "n": "Rep. Alford, Mark [R-MO-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B000825",
+     "n": "Rep. Boebert, Lauren [R-CO-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "N000193",
+     "n": "Rep. Nunn, Zachary [R-IA-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000585",
+     "n": "Rep. LaHood, Darin [R-IL-16]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001228",
+     "n": "Rep. Maloy, Celeste [R-UT-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000816",
+     "n": "Rep. Williams, Roger [R-TX-25]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001103",
+     "n": "Rep. Carter, Earl L. \"Buddy\" [R-GA-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001067",
+     "n": "Rep. Hudson, Richard [R-NC-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001229",
+     "n": "Rep. Shreve, Jefferson [R-IN-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001325",
+     "n": "Rep. Biggs, Sheri [R-SC-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001322",
+     "n": "Rep. Baumgartner, Michael [R-WA-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000470",
+     "n": "Rep. Fischbach, Michelle [R-MN-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000603",
+     "n": "Rep. Rouzer, David [R-NC-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000482",
+     "n": "Rep. Fedorchak, Julie [R-ND-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "A000372",
+     "n": "Rep. Allen, Rick W. [R-GA-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001301",
+     "n": "Rep. Bergman, Jack [R-MI-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001236",
+     "n": "Rep. Moore, Tim [R-NC-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000478",
+     "n": "Rep. Fry, Russell [R-SC-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000165",
+     "n": "Rep. Tiffany, Thomas P. [R-WI-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001307",
+     "n": "Rep. Baird, James R. [R-IN-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001216",
+     "n": "Rep. Mills, Cory [R-FL-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000558",
+     "n": "Rep. Guthrie, Brett [R-KY-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001240",
+     "n": "Rep. McDowell, Addison P. [R-NC-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M000317",
+     "n": "Rep. Malliotakis, Nicole [R-NY-11]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-02-25",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 1637": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1637",
+   "ch": "house",
+   "in": "2025-02-26",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "T000491",
+     "n": "Rep. Tran, Derek [D-CA-45]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000606",
+     "n": "Rep. Raskin, Jamie [D-MD-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000582",
+     "n": "Rep. Lieu, Ted [D-CA-36]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001112",
+     "n": "Rep. Carbajal, Salud O. [D-CA-24]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000460",
+     "n": "Rep. Thompson, Mike [D-CA-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000530",
+     "n": "Rep. Deluzio, Christopher R. [D-PA-17]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000593",
+     "n": "Rep. Levin, Mike [D-CA-49]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "N000191",
+     "n": "Rep. Neguse, Joe [D-CO-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "V000131",
+     "n": "Rep. Veasey, Marc A. [D-TX-33]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000559",
+     "n": "Rep. Garamendi, John [D-CA-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000399",
+     "n": "Rep. Doggett, Lloyd [D-TX-37]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000601",
+     "n": "Rep. Landsman, Greg [D-OH-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000468",
+     "n": "Rep. Titus, Dina [D-NV-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001238",
+     "n": "Rep. McBride, Sarah [D-DE-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001159",
+     "n": "Rep. Strickland, Marilyn [D-WA-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001231",
+     "n": "Rep. Mannion, John [D-NY-22]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001145",
+     "n": "Rep. Schakowsky, Janice D. [D-IL-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001193",
+     "n": "Rep. Swalwell, Eric [D-CA-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C000537",
+     "n": "Rep. Clyburn, James E. [D-SC-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001066",
+     "n": "Rep. Horsford, Steven [D-NV-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "A000381",
+     "n": "Rep. Ansari, Yassamin [D-AZ-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "O000172",
+     "n": "Rep. Ocasio-Cortez, Alexandria [D-NY-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001110",
+     "n": "Rep. Correa, J. Luis [D-CA-46]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000488",
+     "n": "Rep. Thanedar, Shri [D-MI-13]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001201",
+     "n": "Rep. Suozzi, Thomas R. [D-NY-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "E000301",
+     "n": "Rep. Elfreth, Sarah [D-MD-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M000312",
+     "n": "Rep. McGovern, James P. [D-MA-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000110",
+     "n": "Rep. Fields, Cleo [D-LA-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000489",
+     "n": "Rep. Turner, Sylvester [D-TX-18]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "V000138",
+     "n": "Rep. Vindman, Eugene [D-VA-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001296",
+     "n": "Rep. Boyle, Brendan F. [D-PA-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "V000130",
+     "n": "Rep. Vargas, Juan [D-CA-52]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001225",
+     "n": "Rep. Sorensen, Eric [D-IL-17]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001190",
+     "n": "Rep. Schneider, Bradley Scott [D-IL-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001216",
+     "n": "Rep. Schrier, Kim [D-WA-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000622",
+     "n": "Rep. Riley, Josh [D-NY-19]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001221",
+     "n": "Rep. Scholten, Hillary J. [D-MI-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "N000147",
+     "n": "Del. Norton, Eleanor Holmes [D-DC-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001315",
+     "n": "Rep. Budzinski, Nikki [D-IL-13]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001103",
+     "n": "Rescom. Hernández, Pablo [D-PR-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001226",
+     "n": "Rep. Salinas, Andrea [D-OR-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001230",
+     "n": "Rep. Subramanyam, Suhas [D-VA-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000481",
+     "n": "Rep. Tlaib, Rashida [D-MI-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000009",
+     "n": "Rep. Kaptur, Marcy [D-OH-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001300",
+     "n": "Rep. Barragán, Nanette Diaz [D-CA-44]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000617",
+     "n": "Rep. Ramirez, Delia C. [D-IL-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "E000299",
+     "n": "Rep. Escobar, Veronica [D-TX-16]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000621",
+     "n": "Rep. Randall, Emily [D-WA-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "O000176",
+     "n": "Rep. Olszewski, Johnny [D-MD-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000557",
+     "n": "Rep. Larson, John B. [D-CT-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000389",
+     "n": "Rep. Khanna, Ro [D-CA-17]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000583",
+     "n": "Rep. Gottheimer, Josh [D-NJ-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001072",
+     "n": "Rep. Carson, André [D-IN-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001220",
+     "n": "Rep. McGarvey, Morgan [D-KY-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001241",
+     "n": "Rep. Min, Dave [D-CA-47]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000481",
+     "n": "Rep. Figures, Shomari [D-AL-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H000874",
+     "n": "Rep. Hoyer, Steny H. [D-MD-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000613",
+     "n": "Rep. Panetta, Jimmy [D-CA-19]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000579",
+     "n": "Rep. Ryan, Patrick [D-NY-18]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001081",
+     "n": "Rep. Hayes, Jahana [D-CT-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000483",
+     "n": "Rep. Friedman, Laura [D-CA-30]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000608",
+     "n": "Rep. Peters, Scott H. [D-CA-50]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001069",
+     "n": "Rep. Courtney, Joe [D-CT-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001278",
+     "n": "Rep. Bonamici, Suzanne [D-OR-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001285",
+     "n": "Rep. Brownley, Julia [D-CA-26]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001123",
+     "n": "Rep. Cisneros, Gilbert Ray, Jr. [D-CA-31]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000599",
+     "n": "Rep. Goldman, Daniel S. [D-NY-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000602",
+     "n": "Rep. Gillen, Laura [D-NY-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001119",
+     "n": "Rep. Craig, Angie [D-MN-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001080",
+     "n": "Rep. Chu, Judy [D-CA-28]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "J000310",
+     "n": "Rep. Johnson, Julie [D-TX-32]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "Q000023",
+     "n": "Rep. Quigley, Mike [D-IL-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001207",
+     "n": "Rep. Sherrill, Mikie [D-NJ-11]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001091",
+     "n": "Rep. Castro, Joaquin [D-TX-20]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001234",
+     "n": "Rep. Morrison, Kelly [D-MN-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001156",
+     "n": "Rep. Sánchez, Linda T. [D-CA-38]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001218",
+     "n": "Rep. Stansbury, Melanie A. [D-NM-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M000687",
+     "n": "Rep. Mfume, Kweisi [D-MD-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000468",
+     "n": "Rep. Fletcher, Lizzie [D-TX-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B000490",
+     "n": "Rep. Bishop, Sanford D. [D-GA-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001136",
+     "n": "Rep. Conaway, Herbert [D-NJ-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001078",
+     "n": "Rep. Connolly, Gerald E. [D-VA-11]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001068",
+     "n": "Rep. Cohen, Steve [D-TN-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000631",
+     "n": "Rep. Dean, Madeleine [D-PA-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000788",
+     "n": "Rep. Williams, Nikema [D-GA-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000635",
+     "n": "Rep. Dexter, Maxine [D-OR-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001232",
+     "n": "Rep. McClain Delaney, April [D-MD-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000629",
+     "n": "Rep. Davids, Sharice [D-KS-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000598",
+     "n": "Rep. Garcia, Robert [D-CA-42]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001318",
+     "n": "Rep. Balint, Becca [D-VT-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000197",
+     "n": "Rep. DeGette, Diana [D-CO-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001085",
+     "n": "Rep. Houlahan, Chrissy [D-PA-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000607",
+     "n": "Rep. Liccardo, Sam T. [D-CA-16]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000462",
+     "n": "Rep. Frankel, Lois [D-FL-22]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001121",
+     "n": "Rep. Crow, Jason [D-CO-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001215",
+     "n": "Rep. Stevens, Haley M. [D-MI-11]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001130",
+     "n": "Rep. Crockett, Jasmine [D-TX-30]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-02-26",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 1772": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1772",
+   "ch": "house",
+   "in": "2025-03-03",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "A000055",
+     "n": "Rep. Aderholt, Robert B. [R-AL-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "N000190",
+     "n": "Rep. Norman, Ralph [R-SC-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001086",
+     "n": "Rep. Harshbarger, Diana [R-TN-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000546",
+     "n": "Rep. Graves, Sam [R-MO-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001098",
+     "n": "Rep. Hamadeh, Abraham [R-AZ-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000565",
+     "n": "Rep. Gosar, Paul A. [R-AZ-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001220",
+     "n": "Rep. Strong, Dale W. [R-AL-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001212",
+     "n": "Rep. Moore, Barry [R-AL-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000575",
+     "n": "Rep. Rogers, Mike D. [R-AL-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000609",
+     "n": "Rep. Palmer, Gary J. [R-AL-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001211",
+     "n": "Rep. Miller, Mary E. [R-IL-15]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000628",
+     "n": "Rep. Dunn, Neal P. [R-FL-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "J000311",
+     "n": "Rep. Jack, Brian [R-GA-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001172",
+     "n": "Rep. Smith, Adrian [R-NE-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001214",
+     "n": "Rep. Steube, W. Gregory [R-FL-17]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001218",
+     "n": "Rep. McCormick, Richard [R-GA-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000583",
+     "n": "Rep. Loudermilk, Barry [R-GA-11]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000603",
+     "n": "Rep. Gill, Brandon [R-TX-26]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000485",
+     "n": "Rep. Fuller, Clay [R-GA-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001129",
+     "n": "Rep. Collins, Mike [R-GA-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "A000372",
+     "n": "Rep. Allen, Rick W. [R-GA-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001116",
+     "n": "Rep. Clyde, Andrew S. [R-GA-9]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-03-03",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 1846": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1846",
+   "ch": "house",
+   "in": "2025-03-05",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001184",
+     "n": "Rep. Massie, Thomas [R-KY-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001302",
+     "n": "Rep. Biggs, Andy [R-AZ-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B000825",
+     "n": "Rep. Boebert, Lauren [R-CO-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001316",
+     "n": "Rep. Burlison, Eric [R-MO-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001039",
+     "n": "Rep. Cammack, Kat [R-FL-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001115",
+     "n": "Rep. Cloud, Michael [R-TX-27]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001132",
+     "n": "Rep. Crane, Elijah [R-AZ-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000596",
+     "n": "Rep. Greene, Marjorie Taylor [R-GA-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001096",
+     "n": "Rep. Hageman, Harriet M. [R-WY-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000605",
+     "n": "Rep. Perry, Scott [R-PA-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000614",
+     "n": "Rep. Roy, Chip [R-TX-21]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001317",
+     "n": "Rep. Brecheen, Josh [R-OK-2]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-03-05",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 1862": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1862",
+   "ch": "house",
+   "in": "2025-03-05",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "G000596",
+     "n": "Rep. Greene, Marjorie Taylor [R-GA-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001317",
+     "n": "Rep. Brecheen, Josh [R-OK-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001211",
+     "n": "Rep. Miller, Mary E. [R-IL-15]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001129",
+     "n": "Rep. Collins, Mike [R-GA-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000603",
+     "n": "Rep. Gill, Brandon [R-TX-26]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000565",
+     "n": "Rep. Gosar, Paul A. [R-AZ-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001302",
+     "n": "Rep. Biggs, Andy [R-AZ-5]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-03-05",
      "s": "introduced",
      "c": "house",
      "x": "Introduced in House"
@@ -33912,6 +35655,405 @@
     }
    ]
   },
+  "119|H.R. 2622": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2622",
+   "ch": "house",
+   "in": "2025-04-03",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "C001078",
+     "n": "Rep. Connolly, Gerald E. [D-VA-11]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000795",
+     "n": "Rep. Wilson, Joe [R-SC-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000599",
+     "n": "Rep. Goldman, Daniel S. [D-NY-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001127",
+     "n": "Rep. Cherfilus-McCormick, Sheila [D-FL-20]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000463",
+     "n": "Rep. Turner, Michael R. [R-OH-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000375",
+     "n": "Rep. Keating, William R. [D-MA-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000468",
+     "n": "Rep. Titus, Dina [D-NV-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001156",
+     "n": "Rep. Sánchez, Linda T. [D-CA-38]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "A000380",
+     "n": "Rep. Amo, Gabe [D-RI-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000600",
+     "n": "Del. Radewagen, Aumua Amata Coleman [R-AS-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "Q000023",
+     "n": "Rep. Quigley, Mike [D-IL-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000583",
+     "n": "Rep. Gottheimer, Josh [D-NJ-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000466",
+     "n": "Rep. Fitzpatrick, Brian K. [R-PA-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001324",
+     "n": "Rep. Bell, Wesley [D-MO-1]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-04-03",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 2696": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2696",
+   "ch": "house",
+   "in": "2025-04-07",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "S001199",
+     "n": "Rep. Smucker, Lloyd [R-PA-11]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001185",
+     "n": "Rep. Sewell, Terri A. [D-AL-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M000317",
+     "n": "Rep. Malliotakis, Nicole [R-NY-11]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000478",
+     "n": "Rep. Tenney, Claudia [R-NY-24]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000466",
+     "n": "Rep. Fitzpatrick, Brian K. [R-PA-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001205",
+     "n": "Rep. Miller, Carol D. [R-WV-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001172",
+     "n": "Rep. Smith, Adrian [R-NE-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001193",
+     "n": "Rep. Swalwell, Eric [D-CA-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001126",
+     "n": "Rep. Carey, Mike [R-OH-15]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "E000246",
+     "n": "Rep. Edwards, Chuck [R-NC-11]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-04-07",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 2880": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2880",
+   "ch": "house",
+   "in": "2025-04-10",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "O000176",
+     "n": "Rep. Olszewski, Johnny [D-MD-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001072",
+     "n": "Rep. Carson, André [D-IN-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000598",
+     "n": "Rep. Garcia, Robert [D-CA-42]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001103",
+     "n": "Rescom. Hernández, Pablo [D-PR-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H000874",
+     "n": "Rep. Hoyer, Steny H. [D-MD-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "I000058",
+     "n": "Rep. Ivey, Glenn [D-MD-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000607",
+     "n": "Rep. Liccardo, Sam [D-CA-16]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "N000147",
+     "n": "Del. Norton, Eleanor Holmes [D-DC-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000468",
+     "n": "Rep. Titus, Dina [D-NV-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000469",
+     "n": "Rep. Tonko, Paul [D-NY-20]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "U000040",
+     "n": "Rep. Underwood, Lauren [D-IL-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "V000081",
+     "n": "Rep. Velázquez, Nydia M. [D-NY-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000788",
+     "n": "Rep. Williams, Nikema [D-GA-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000624",
+     "n": "Rep. Dingell, Debbie [D-MI-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "E000301",
+     "n": "Rep. Elfreth, Sarah [D-MD-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000110",
+     "n": "Rep. Fields, Cleo [D-LA-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001066",
+     "n": "Rep. Horsford, Steven [D-NV-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "J000309",
+     "n": "Rep. Jackson, Jonathan L. [D-IL-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "J000310",
+     "n": "Rep. Johnson, Julie [D-TX-32]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000402",
+     "n": "Rep. Kennedy, Timothy M. [D-NY-26]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001068",
+     "n": "Rep. Huffman, Jared [D-CA-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000389",
+     "n": "Rep. Khanna, Ro [D-CA-17]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000582",
+     "n": "Rep. Lieu, Ted [D-CA-36]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "O000172",
+     "n": "Rep. Ocasio-Cortez, Alexandria [D-NY-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000606",
+     "n": "Rep. Raskin, Jamie [D-MD-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000491",
+     "n": "Rep. Tran, Derek [D-CA-45]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001324",
+     "n": "Rep. Bell, Wesley [D-MO-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001220",
+     "n": "Rep. McGarvey, Morgan [D-KY-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001157",
+     "n": "Rep. Scott, David [D-GA-13]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001211",
+     "n": "Rep. Stanton, Greg [D-AZ-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001061",
+     "n": "Rep. Cleaver, Emanuel [D-MO-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001226",
+     "n": "Rep. Salinas, Andrea [D-OR-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000481",
+     "n": "Rep. Tlaib, Rashida [D-MI-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001315",
+     "n": "Rep. Budzinski, Nikki [D-IL-13]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001223",
+     "n": "Rep. Magaziner, Seth [D-RI-2]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-04-10",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
   "119|H.R. 3040": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/3040",
    "ch": "house",
@@ -34152,6 +36294,51 @@
      "s": "passed",
      "c": "house",
      "x": "On passage Passed by the Yeas and Nays: 226 - 197 (Roll no. 264). (text of amendment in the nature of a substitute: CR H4242: 4)"
+    }
+   ]
+  },
+  "119|H.R. 3535": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3535",
+   "ch": "house",
+   "in": "2025-05-21",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "F000466",
+     "n": "Rep. Fitzpatrick, Brian K. [R-PA-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000592",
+     "n": "Rep. Golden, Jared F. [D-ME-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000590",
+     "n": "Rep. Lee, Susie [D-NV-3]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-05-21",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-07-13",
+     "s": "reported",
+     "c": "house",
+     "x": "Reported by the Committee on House Administration. H. Rept. 119-745."
+    },
+    {
+     "d": "2026-07-13",
+     "s": "passed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H4400)"
     }
    ]
   },
@@ -34674,6 +36861,63 @@
     }
    ]
   },
+  "119|H.R. 3612": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3612",
+   "ch": "house",
+   "in": "2025-05-23",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "W000822",
+     "n": "Rep. Watson Coleman, Bonnie [D-NJ-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000602",
+     "n": "Rep. Lee, Summer L. [D-PA-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001229",
+     "n": "Rep. McIver, LaMonica [D-NJ-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "J000288",
+     "n": "Rep. Johnson, Henry C. \"Hank\" [D-GA-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000617",
+     "n": "Rep. Ramirez, Delia C. [D-IL-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M000312",
+     "n": "Rep. McGovern, James P. [D-MA-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000586",
+     "n": "Rep. García, Jesús G. \"Chuy\" [D-IL-4]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-05-23",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
   "119|H.R. 3616": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/3616",
    "ch": "house",
@@ -35094,6 +37338,39 @@
     }
    ]
   },
+  "119|H.R. 3667": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3667",
+   "ch": "house",
+   "in": "2025-06-02",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "D000032",
+     "n": "Rep. Donalds, Byron [R-FL-19]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001229",
+     "n": "Rep. Shreve, Jefferson [R-IN-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000403",
+     "n": "Rep. Kennedy, Mike [R-UT-3]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-06-02",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
   "119|H.R. 3668": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/3668",
    "ch": "house",
@@ -35142,6 +37419,51 @@
      "s": "passed",
      "c": "house",
      "x": "On passage Passed by the Yeas and Nays: 213 - 184 (Roll no. 334)."
+    }
+   ]
+  },
+  "119|H.R. 3745": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3745",
+   "ch": "house",
+   "in": "2025-06-05",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "A000370",
+     "n": "Rep. Adams, Alma S. [D-NC-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001229",
+     "n": "Rep. McIver, LaMonica [D-NJ-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000110",
+     "n": "Rep. Fields, Cleo [D-LA-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000193",
+     "n": "Rep. Thompson, Bennie G. [D-MS-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "A000381",
+     "n": "Rep. Ansari, Yassamin [D-AZ-3]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-06-05",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
     }
    ]
   },
@@ -36660,6 +38982,129 @@
     }
    ]
   },
+  "119|H.R. 4827": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/4827",
+   "ch": "house",
+   "in": "2025-07-29",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "W000788",
+     "n": "Rep. Williams, Nikema [D-GA-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001110",
+     "n": "Rep. Correa, J. Luis [D-CA-46]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000391",
+     "n": "Rep. Krishnamoorthi, Raja [D-IL-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001205",
+     "n": "Rep. Scanlon, Mary Gay [D-PA-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000402",
+     "n": "Rep. Kennedy, Timothy M. [D-NY-26]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000586",
+     "n": "Rep. García, Jesús G. \"Chuy\" [D-IL-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000193",
+     "n": "Rep. Thompson, Bennie G. [D-MS-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000607",
+     "n": "Rep. Pocan, Mark [D-WI-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001225",
+     "n": "Rep. Mullin, Kevin [D-CA-15]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000488",
+     "n": "Rep. Thanedar, Shri [D-MI-13]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000481",
+     "n": "Rep. Tlaib, Rashida [D-MI-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "J000309",
+     "n": "Rep. Jackson, Jonathan L. [D-IL-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "O000172",
+     "n": "Rep. Ocasio-Cortez, Alexandria [D-NY-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000557",
+     "n": "Rep. Larson, John B. [D-CT-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000606",
+     "n": "Rep. Latimer, George [D-NY-16]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001223",
+     "n": "Rep. Magaziner, Seth [D-RI-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "N000002",
+     "n": "Rep. Nadler, Jerrold [D-NY-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000602",
+     "n": "Rep. Lee, Summer L. [D-PA-12]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-07-29",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
   "119|H.R. 4922": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/4922",
    "ch": "house",
@@ -36732,6 +39177,27 @@
      "s": "passed",
      "c": "house",
      "x": "On passage Passed by the Yeas and Nays: 240 - 179 (Roll no. 270). (text: CR H4333)"
+    }
+   ]
+  },
+  "119|H.R. 4975": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/4975",
+   "ch": "house",
+   "in": "2025-08-15",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "C001103",
+     "n": "Rep. Carter, Earl L. \"Buddy\" [R-GA-1]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-08-15",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
     }
    ]
   },
@@ -36918,6 +39384,129 @@
      "r": "cosponsor",
      "id": "N000002",
      "n": "Rep. Nadler, Jerrold [D-NY-12]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-09-10",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 5283": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5283",
+   "ch": "house",
+   "in": "2025-09-10",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "S001190",
+     "n": "Rep. Schneider, Bradley Scott [D-IL-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001298",
+     "n": "Rep. Bacon, Don [R-NE-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000487",
+     "n": "Rep. Tokuda, Jill N. [D-HI-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000305",
+     "n": "Rep. Ross, Deborah K. [D-NC-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001196",
+     "n": "Rep. Moulton, Seth [D-MA-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000617",
+     "n": "Rep. DelBene, Suzan K. [D-WA-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001278",
+     "n": "Rep. Bonamici, Suzanne [D-OR-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000613",
+     "n": "Rep. Panetta, Jimmy [D-CA-19]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001223",
+     "n": "Rep. Magaziner, Seth [D-RI-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "N000147",
+     "n": "Del. Norton, Eleanor Holmes [D-DC-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000608",
+     "n": "Rep. Peters, Scott H. [D-CA-50]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001226",
+     "n": "Rep. Salinas, Andrea [D-OR-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "V000136",
+     "n": "Rep. Vasquez, Gabe [D-NM-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001225",
+     "n": "Rep. Sorensen, Eric [D-IL-17]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000629",
+     "n": "Rep. Davids, Sharice [D-KS-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000454",
+     "n": "Rep. Foster, Bill [D-IL-11]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000597",
+     "n": "Rep. Pingree, Chellie [D-ME-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001326",
+     "n": "Rep. Bynum, Janelle S. [D-OR-5]",
      "h": "H"
     }
    ],
@@ -38994,6 +41583,87 @@
     }
    ]
   },
+  "119|H.R. 6738": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/6738",
+   "ch": "house",
+   "in": "2025-12-16",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "C001118",
+     "n": "Rep. Cline, Ben [R-VA-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000600",
+     "n": "Rep. Perez, Marie Gluesenkamp [D-WA-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B000740",
+     "n": "Rep. Bice, Stephanie I. [R-OK-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001239",
+     "n": "Rep. McGuire, John J. [R-VA-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001172",
+     "n": "Rep. Smith, Adrian [R-NE-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000583",
+     "n": "Rep. Loudermilk, Barry [R-GA-11]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001077",
+     "n": "Rep. Higgins, Clay [R-LA-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001095",
+     "n": "Rep. Hunt, Wesley [R-TX-38]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001240",
+     "n": "Rep. McDowell, Addison P. [R-NC-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001228",
+     "n": "Rep. Schmidt, Derek [R-KS-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001214",
+     "n": "Rep. Steube, W. Gregory [R-FL-17]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-12-16",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
   "119|H.R. 6937": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/6937",
    "ch": "house",
@@ -39996,6 +42666,27 @@
     }
    ]
   },
+  "119|H.R. 7256": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7256",
+   "ch": "house",
+   "in": "2026-01-27",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "L000600",
+     "n": "Rep. Langworthy, Nicholas A. [R-NY-23]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-01-27",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
   "119|H.R. 7401": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/7401",
    "ch": "house",
@@ -40068,6 +42759,246 @@
     }
    ]
   },
+  "119|H.R. 7478": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7478",
+   "ch": "house",
+   "in": "2026-02-10",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "V000136",
+     "n": "Rep. Vasquez, Gabe [D-NM-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001218",
+     "n": "Rep. Stansbury, Melanie A. [D-NM-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000599",
+     "n": "Rep. Ruiz, Raul [D-CA-25]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001066",
+     "n": "Rep. Castor, Kathy [D-FL-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000488",
+     "n": "Rep. Thanedar, Shri [D-MI-13]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001067",
+     "n": "Rep. Clarke, Yvette D. [D-NY-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001216",
+     "n": "Rep. Schrier, Kim [D-WA-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000598",
+     "n": "Rep. Garcia, Robert [D-CA-42]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001300",
+     "n": "Rep. Barragán, Nanette Diaz [D-CA-44]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000601",
+     "n": "Rep. Landsman, Greg [D-OH-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000476",
+     "n": "Rep. Frost, Maxwell [D-FL-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "N000147",
+     "n": "Del. Norton, Eleanor Holmes [D-DC-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001119",
+     "n": "Rep. Craig, Angie [D-MN-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000586",
+     "n": "Rep. García, Jesús G. \"Chuy\" [D-IL-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001231",
+     "n": "Rep. Simon, Lateefah [D-CA-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000599",
+     "n": "Rep. Goldman, Daniel S. [D-NY-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001066",
+     "n": "Rep. Horsford, Steven [D-NV-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000617",
+     "n": "Rep. DelBene, Suzan K. [D-WA-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001068",
+     "n": "Rep. Cohen, Steve [D-TN-9]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-02-10",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 7522": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7522",
+   "ch": "house",
+   "in": "2026-02-12",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "A000370",
+     "n": "Rep. Adams, Alma S. [D-NC-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001081",
+     "n": "Rep. Hayes, Jahana [D-CT-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000602",
+     "n": "Rep. Lee, Summer L. [D-PA-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001231",
+     "n": "Rep. Simon, Lateefah [D-CA-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M000312",
+     "n": "Rep. McGovern, James P. [D-MA-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001196",
+     "n": "Rep. Moulton, Seth [D-MA-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000488",
+     "n": "Rep. Thanedar, Shri [D-MI-13]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "N000147",
+     "n": "Del. Norton, Eleanor Holmes [D-DC-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000808",
+     "n": "Rep. Wilson, Frederica S. [D-FL-24]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000110",
+     "n": "Rep. Fields, Cleo [D-LA-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000620",
+     "n": "Rep. Rivas, Luz M. [D-CA-29]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001110",
+     "n": "Rep. Correa, J. Luis [D-CA-46]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000593",
+     "n": "Rep. Levin, Mike [D-CA-49]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000477",
+     "n": "Rep. Foushee, Valerie P. [D-NC-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000375",
+     "n": "Rep. Keating, William R. [D-MA-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001232",
+     "n": "Rep. McClain Delaney, April [D-MD-6]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-02-12",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
   "119|H.R. 7567": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/7567",
    "ch": "house",
@@ -40098,6 +43029,45 @@
      "s": "passed",
      "c": "house",
      "x": "On passage Passed by the Yeas and Nays: 224 - 200 (Roll no. 154)."
+    }
+   ]
+  },
+  "119|H.R. 7691": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7691",
+   "ch": "house",
+   "in": "2026-02-25",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "F000476",
+     "n": "Rep. Frost, Maxwell [D-FL-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000606",
+     "n": "Rep. Raskin, Jamie [D-MD-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000808",
+     "n": "Rep. Wilson, Frederica S. [D-FL-24]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001223",
+     "n": "Rep. Magaziner, Seth [D-RI-2]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-02-25",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
     }
    ]
   },
@@ -40893,6 +43863,63 @@
     }
    ]
   },
+  "119|H.R. 8447": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8447",
+   "ch": "house",
+   "in": "2026-04-22",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "L000560",
+     "n": "Rep. Larsen, Rick [D-WA-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000305",
+     "n": "Rep. Ross, Deborah K. [D-NC-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001218",
+     "n": "Rep. Stansbury, Melanie A. [D-NM-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "N000147",
+     "n": "Del. Norton, Eleanor Holmes [D-DC-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001300",
+     "n": "Rep. Barragán, Nanette Diaz [D-CA-44]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000488",
+     "n": "Rep. Thanedar, Shri [D-MI-13]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000486",
+     "n": "Rep. Torres, Ritchie [D-NY-15]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-04-22",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
   "119|H.R. 8595": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/8595",
    "ch": "house",
@@ -41325,6 +44352,45 @@
    "a": [
     {
      "d": "2026-05-07",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 8721": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8721",
+   "ch": "house",
+   "in": "2026-05-11",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "S001213",
+     "n": "Rep. Steil, Bryan [R-WI-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001211",
+     "n": "Rep. Miller, Mary E. [R-IL-15]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C000059",
+     "n": "Rep. Calvert, Ken [R-CA-41]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001321",
+     "n": "Rep. Barrett, Tom [R-MI-7]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-05-11",
      "s": "introduced",
      "c": "house",
      "x": "Introduced in House"
@@ -42693,6 +45759,558 @@
     }
    ]
   },
+  "119|H.R. 9860": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9860",
+   "ch": "house",
+   "in": "2026-07-22",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001241",
+     "n": "Rep. Min, Dave [D-CA-47]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001230",
+     "n": "Rep. Subramanyam, Suhas [D-VA-10]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-07-22",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 9874": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9874",
+   "ch": "house",
+   "in": "2026-07-22",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "R000606",
+     "n": "Rep. Raskin, Jamie [D-MD-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001145",
+     "n": "Rep. Schakowsky, Janice D. [D-IL-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "N000147",
+     "n": "Del. Norton, Eleanor Holmes [D-DC-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001196",
+     "n": "Rep. Moulton, Seth [D-MA-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000599",
+     "n": "Rep. Goldman, Daniel S. [D-NY-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000562",
+     "n": "Rep. Lynch, Stephen F. [D-MA-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000592",
+     "n": "Rep. Golden, Jared F. [D-ME-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000617",
+     "n": "Rep. Ramirez, Delia C. [D-IL-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000530",
+     "n": "Rep. Deluzio, Christopher R. [D-PA-17]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000607",
+     "n": "Rep. Pocan, Mark [D-WI-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001285",
+     "n": "Rep. Brownley, Julia [D-CA-26]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001143",
+     "n": "Rep. McCollum, Betty [D-MN-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001066",
+     "n": "Rep. Castor, Kathy [D-FL-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000305",
+     "n": "Rep. Ross, Deborah K. [D-NC-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000624",
+     "n": "Rep. Dingell, Debbie [D-MI-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001131",
+     "n": "Rep. Casar, Greg [D-TX-35]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "N000191",
+     "n": "Rep. Neguse, Joe [D-CO-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000797",
+     "n": "Rep. Wasserman Schultz, Debbie [D-FL-25]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001067",
+     "n": "Rep. Clarke, Yvette D. [D-NY-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001121",
+     "n": "Rep. Crow, Jason [D-CO-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001072",
+     "n": "Rep. Carson, André [D-IN-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000600",
+     "n": "Rep. Perez, Marie Gluesenkamp [D-WA-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001218",
+     "n": "Rep. Stansbury, Melanie A. [D-NM-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001119",
+     "n": "Rep. Craig, Angie [D-MN-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001112",
+     "n": "Rep. Carbajal, Salud O. [D-CA-24]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000389",
+     "n": "Rep. Khanna, Ro [D-CA-17]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000623",
+     "n": "Rep. DeSaulnier, Mark [D-CA-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "Q000023",
+     "n": "Rep. Quigley, Mike [D-IL-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "A000381",
+     "n": "Rep. Ansari, Yassamin [D-AZ-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M000312",
+     "n": "Rep. McGovern, James P. [D-MA-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000587",
+     "n": "Rep. Garcia, Sylvia R. [D-TX-29]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000593",
+     "n": "Rep. Levin, Mike [D-CA-49]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000604",
+     "n": "Rep. Goodlander, Maggie [D-NH-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001296",
+     "n": "Rep. Boyle, Brendan F. [D-PA-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000481",
+     "n": "Rep. Tlaib, Rashida [D-MI-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000582",
+     "n": "Rep. Lieu, Ted [D-CA-36]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001278",
+     "n": "Rep. Bonamici, Suzanne [D-OR-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000096",
+     "n": "Rep. Davis, Danny K. [D-IL-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000482",
+     "n": "Rep. Trahan, Lori [D-MA-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001156",
+     "n": "Rep. Sánchez, Linda T. [D-CA-38]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000469",
+     "n": "Rep. Tonko, Paul [D-NY-20]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001226",
+     "n": "Rep. Salinas, Andrea [D-OR-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001231",
+     "n": "Rep. Simon, Lateefah [D-CA-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001055",
+     "n": "Rep. Case, Ed [D-HI-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000822",
+     "n": "Rep. Watson Coleman, Bonnie [D-NJ-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "E000297",
+     "n": "Rep. Espaillat, Adriano [D-NY-13]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000586",
+     "n": "Rep. García, Jesús G. \"Chuy\" [D-IL-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000614",
+     "n": "Rep. Pappas, Chris [D-NH-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000788",
+     "n": "Rep. Williams, Nikema [D-GA-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "N000002",
+     "n": "Rep. Nadler, Jerrold [D-NY-12]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "J000288",
+     "n": "Rep. Johnson, Henry C. \"Hank\" [D-GA-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000622",
+     "n": "Rep. Riley, Josh [D-NY-19]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001315",
+     "n": "Rep. Budzinski, Nikki [D-IL-13]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000606",
+     "n": "Rep. Grijalva, Adelita S. [D-AZ-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000385",
+     "n": "Rep. Kelly, Robin L. [D-IL-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "V000138",
+     "n": "Rep. Vindman, Eugene Simon [D-VA-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001103",
+     "n": "Rescom. Hernández, Pablo Jose [D-PR-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000553",
+     "n": "Rep. Green, Al [D-TX-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000635",
+     "n": "Rep. Dexter, Maxine [D-OR-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001237",
+     "n": "Rep. McDonald Rivet, Kristen [D-MI-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001125",
+     "n": "Rep. Carter, Troy A. [D-LA-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "E000296",
+     "n": "Rep. Evans, Dwight [D-PA-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000597",
+     "n": "Rep. Pingree, Chellie [D-ME-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000474",
+     "n": "Rep. Torres, Norma J. [D-CA-35]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001068",
+     "n": "Rep. Cohen, Steve [D-TN-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "O000172",
+     "n": "Rep. Ocasio-Cortez, Alexandria [D-NY-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000487",
+     "n": "Rep. Tokuda, Jill N. [D-HI-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000472",
+     "n": "Rep. Takano, Mark [D-CA-39]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "J000298",
+     "n": "Rep. Jayapal, Pramila [D-WA-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001094",
+     "n": "Rep. Hoyle, Val T. [D-OR-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000477",
+     "n": "Rep. Foushee, Valerie P. [D-NC-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001205",
+     "n": "Rep. Scanlon, Mary Gay [D-PA-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000468",
+     "n": "Rep. Fletcher, Lizzie [D-TX-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001246",
+     "n": "Rep. Mejia, Analilia [D-NJ-11]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001080",
+     "n": "Rep. Chu, Judy [D-CA-28]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001232",
+     "n": "Rep. McClain Delaney, April [D-MD-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000402",
+     "n": "Rep. Kennedy, Timothy M. [D-NY-26]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "A000380",
+     "n": "Rep. Amo, Gabe [D-RI-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001123",
+     "n": "Rep. Cisneros, Gilbert Ray [D-CA-31]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001188",
+     "n": "Rep. Meng, Grace [D-NY-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000397",
+     "n": "Rep. Lofgren, Zoe [D-CA-18]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001313",
+     "n": "Rep. Brown, Shontel M. [D-OH-11]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000581",
+     "n": "Rep. Gonzalez, Vicente [D-TX-34]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001068",
+     "n": "Rep. Huffman, Jared [D-CA-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000620",
+     "n": "Rep. Pettersen, Brittany [D-CO-7]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-07-22",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
   "119|H.R. 9925": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/9925",
    "ch": "house",
@@ -43575,6 +47193,177 @@
     }
    ]
   },
+  "119|H.R. 9963": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9963",
+   "ch": "house",
+   "in": "2026-07-27",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "K000397",
+     "n": "Rep. Kim, Young [R-CA-40]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001287",
+     "n": "Rep. Bera, Ami [D-CA-6]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-07-27",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 10032": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10032",
+   "ch": "house",
+   "in": "2026-08-03",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001206",
+     "n": "Rep. Morelle, Joseph D. [D-NY-25]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000593",
+     "n": "Rep. Levin, Mike [D-CA-49]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "N000147",
+     "n": "Del. Norton, Eleanor Holmes [D-DC-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "A000381",
+     "n": "Rep. Ansari, Yassamin [D-AZ-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001094",
+     "n": "Rep. Hoyle, Val T. [D-OR-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000402",
+     "n": "Rep. Kennedy, Timothy M. [D-NY-26]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001241",
+     "n": "Rep. Min, Dave [D-CA-47]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "I000058",
+     "n": "Rep. Ivey, Glenn [D-MD-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001226",
+     "n": "Rep. Salinas, Andrea [D-OR-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001218",
+     "n": "Rep. Stansbury, Melanie A. [D-NM-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000468",
+     "n": "Rep. Fletcher, Lizzie [D-TX-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000462",
+     "n": "Rep. Frankel, Lois [D-FL-22]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000590",
+     "n": "Rep. Lee, Susie [D-NV-3]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-08-03",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 10044": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10044",
+   "ch": "house",
+   "in": "2026-08-06",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "C001131",
+     "n": "Rep. Casar, Greg [D-TX-35]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000477",
+     "n": "Rep. Foushee, Valerie P. [D-NC-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "J000305",
+     "n": "Rep. Jacobs, Sara [D-CA-51]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000389",
+     "n": "Rep. Khanna, Ro [D-CA-17]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001094",
+     "n": "Rep. Hoyle, Val T. [D-OR-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000476",
+     "n": "Rep. Frost, Maxwell [D-FL-10]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-08-06",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
   "119|H.R. 10215": {
    "src": "https://www.congress.gov/bill/119th-congress/house-bill/10215",
    "ch": "house",
@@ -43596,6 +47385,69 @@
    "a": [
     {
      "d": "2026-09-01",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 10380": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10380",
+   "ch": "house",
+   "in": "2026-09-15",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "F000466",
+     "n": "Rep. Fitzpatrick, Brian K. [R-PA-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000624",
+     "n": "Rep. Dingell, Debbie [D-MI-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001100",
+     "n": "Rep. Hurd, Jeff [R-CO-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001112",
+     "n": "Rep. Carbajal, Salud O. [D-CA-24]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000599",
+     "n": "Rep. Lawler, Michael [R-NY-17]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001055",
+     "n": "Rep. Case, Ed [D-HI-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001201",
+     "n": "Rep. Suozzi, Thomas R. [D-NY-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001230",
+     "n": "Rep. Mackenzie, Ryan [R-PA-7]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-09-15",
      "s": "introduced",
      "c": "house",
      "x": "Introduced in House"
@@ -44019,6 +47871,282 @@
    "a": [
     {
      "d": "2026-10-22",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 11003": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11003",
+   "ch": "house",
+   "in": "2026-11-11",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "L000593",
+     "n": "Rep. Levin, Mike [D-CA-49]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000601",
+     "n": "Rep. Landsman, Greg [D-OH-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001324",
+     "n": "Rep. Bell, Wesley [D-MO-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001143",
+     "n": "Rep. McCollum, Betty [D-MN-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001068",
+     "n": "Rep. Huffman, Jared [D-CA-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "A000381",
+     "n": "Rep. Ansari, Yassamin [D-AZ-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000562",
+     "n": "Rep. Lynch, Stephen F. [D-MA-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000617",
+     "n": "Rep. DelBene, Suzan K. [D-WA-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001285",
+     "n": "Rep. Brownley, Julia [D-CA-26]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "N000147",
+     "n": "Del. Norton, Eleanor Holmes [D-DC-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001059",
+     "n": "Rep. Costa, Jim [D-CA-21]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "A000380",
+     "n": "Rep. Amo, Gabe [D-RI-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001072",
+     "n": "Rep. Carson, André [D-IN-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001121",
+     "n": "Rep. Crow, Jason [D-CO-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000599",
+     "n": "Rep. Goldman, Daniel S. [D-NY-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000607",
+     "n": "Rep. Pocan, Mark [D-WI-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000530",
+     "n": "Rep. Deluzio, Christopher R. [D-PA-17]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000474",
+     "n": "Rep. Torres, Norma J. [D-CA-35]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001066",
+     "n": "Rep. Horsford, Steven [D-NV-4]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-11-11",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 11194": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11194",
+   "ch": "house",
+   "in": "2026-12-02",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "R000599",
+     "n": "Rep. Ruiz, Raul [D-CA-25]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001216",
+     "n": "Rep. Schrier, Kim [D-WA-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001136",
+     "n": "Rep. Conaway, Herbert C. [D-NJ-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000635",
+     "n": "Rep. Dexter, Maxine [D-OR-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001287",
+     "n": "Rep. Bera, Ami [D-CA-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001234",
+     "n": "Rep. Morrison, Kelly [D-MN-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001072",
+     "n": "Rep. Carson, André [D-IN-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000788",
+     "n": "Rep. Williams, Nikema [D-GA-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000621",
+     "n": "Rep. Randall, Emily [D-WA-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "O000172",
+     "n": "Rep. Ocasio-Cortez, Alexandria [D-NY-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001067",
+     "n": "Rep. Clarke, Yvette D. [D-NY-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001218",
+     "n": "Rep. Stansbury, Melanie A. [D-NM-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000601",
+     "n": "Rep. Landsman, Greg [D-OH-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "E000299",
+     "n": "Rep. Escobar, Veronica [D-TX-16]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001246",
+     "n": "Rep. Mejia, Analilia [D-NJ-11]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000631",
+     "n": "Rep. Dean, Madeleine [D-PA-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001237",
+     "n": "Rep. McDonald Rivet, Kristen [D-MI-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000487",
+     "n": "Rep. Tokuda, Jill N. [D-HI-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001300",
+     "n": "Rep. Barragán, Nanette Diaz [D-CA-44]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001163",
+     "n": "Rep. Matsui, Doris O. [D-CA-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000385",
+     "n": "Rep. Kelly, Robin L. [D-IL-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001123",
+     "n": "Rep. Cisneros, Gilbert Ray [D-CA-31]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-12-02",
      "s": "introduced",
      "c": "house",
      "x": "Introduced in House"
@@ -45538,6 +49666,33 @@
     }
    ]
   },
+  "119|S. 200": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/200",
+   "ch": "senate",
+   "in": "2025-01-23",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001242",
+     "n": "Sen. Moreno, Bernie [R-OH]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000577",
+     "n": "Sen. Lee, Mike [R-UT]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-01-23",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
   "119|S. 206": {
    "src": "https://www.congress.gov/bill/119th-congress/senate-bill/206",
    "ch": "senate",
@@ -45730,6 +49885,33 @@
      "s": "law",
      "c": "",
      "x": "Became Public Law No: 119-123."
+    }
+   ]
+  },
+  "119|S. 295": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/295",
+   "ch": "senate",
+   "in": "2025-01-29",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "J000293",
+     "n": "Sen. Johnson, Ron [R-WI]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001217",
+     "n": "Sen. Scott, Rick [R-FL]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-01-29",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
     }
    ]
   },
@@ -46330,6 +50512,33 @@
     }
    ]
   },
+  "119|S. 447": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/447",
+   "ch": "senate",
+   "in": "2025-02-06",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "K000393",
+     "n": "Sen. Kennedy, John [R-LA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001227",
+     "n": "Sen. Schmitt, Eric [R-MO]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-02-06",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
   "119|S. 499": {
    "src": "https://www.congress.gov/bill/119th-congress/senate-bill/499",
    "ch": "senate",
@@ -46345,6 +50554,33 @@
    "a": [
     {
      "d": "2025-02-10",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
+  "119|S. 542": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/542",
+   "ch": "senate",
+   "in": "2025-02-12",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001242",
+     "n": "Sen. Moreno, Bernie [R-OH]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001096",
+     "n": "Sen. Cramer, Kevin [R-ND]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-02-12",
      "s": "introduced",
      "c": "senate",
      "x": "Introduced in Senate"
@@ -46942,6 +51178,177 @@
     }
    ]
   },
+  "119|S. 788": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/788",
+   "ch": "senate",
+   "in": "2025-02-27",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001176",
+     "n": "Sen. Merkley, Jeff [D-OR]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000383",
+     "n": "Sen. King, Angus S., Jr. [I-ME]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "V000128",
+     "n": "Sen. Van Hollen, Chris [D-MD]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000574",
+     "n": "Sen. Gallego, Ruben [D-AZ]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S000033",
+     "n": "Sen. Sanders, Bernard [I-VT]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000377",
+     "n": "Sen. Kelly, Mark [D-AZ]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001046",
+     "n": "Sen. Heinrich, Martin [D-NM]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-02-27",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
+  "119|S. 869": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/869",
+   "ch": "senate",
+   "in": "2025-03-05",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "L000577",
+     "n": "Sen. Lee, Mike [R-UT]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-03-05",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
+  "119|S. 1151": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1151",
+   "ch": "senate",
+   "in": "2025-03-26",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "G000386",
+     "n": "Sen. Grassley, Chuck [R-IA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000278",
+     "n": "Sen. Tuberville, Tommy [R-AL]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000577",
+     "n": "Sen. Lee, Mike [R-UT]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001098",
+     "n": "Sen. Cruz, Ted [R-TX]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001319",
+     "n": "Sen. Britt, Katie Boyd [R-AL]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000575",
+     "n": "Sen. Lankford, James [R-OK]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001047",
+     "n": "Sen. Capito, Shelley Moore [R-WV]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "E000295",
+     "n": "Sen. Ernst, Joni [R-IA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001242",
+     "n": "Sen. Moreno, Bernie [R-OH]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001299",
+     "n": "Sen. Banks, Jim [R-IN]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H000601",
+     "n": "Sen. Hagerty, Bill [R-TN]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001232",
+     "n": "Sen. Sheehy, Tim [R-MT]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000437",
+     "n": "Sen. Wicker, Roger F. [R-MS]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-03-26",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
   "119|S. 1213": {
    "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1213",
    "ch": "senate",
@@ -47110,6 +51517,45 @@
      "s": "passed",
      "c": "house",
      "x": "On passage Passed by the Yeas and Nays: 218 - 213 (Roll no. 69)."
+    }
+   ]
+  },
+  "119|S. 1526": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1526",
+   "ch": "senate",
+   "in": "2025-04-30",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "H000273",
+     "n": "Sen. Hickenlooper, John W. [D-CO]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000476",
+     "n": "Sen. Tillis, Thomas [R-NC]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001088",
+     "n": "Sen. Coons, Christopher A. [D-DE]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001232",
+     "n": "Sen. Sheehy, Tim [R-MT]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-04-30",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
     }
    ]
   },
@@ -48055,6 +52501,57 @@
     }
    ]
   },
+  "119|S. 2519": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2519",
+   "ch": "senate",
+   "in": "2025-07-29",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001176",
+     "n": "Sen. Merkley, Jeff [D-OR]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001277",
+     "n": "Sen. Blumenthal, Richard [D-CT]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000479",
+     "n": "Sen. Fetterman, John [D-PA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000800",
+     "n": "Sen. Welch, Peter [D-VT]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000790",
+     "n": "Sen. Warnock, Raphael G. [D-GA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000555",
+     "n": "Sen. Gillibrand, Kirsten E. [D-NY]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-07-29",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
   "119|S. 2557": {
    "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2557",
    "ch": "senate",
@@ -48349,6 +52846,105 @@
     }
    ]
   },
+  "119|S. 2759": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2759",
+   "ch": "senate",
+   "in": "2025-09-10",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "D000563",
+     "n": "Sen. Durbin, Richard J. [D-IL]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001096",
+     "n": "Sen. Cramer, Kevin [R-ND]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000800",
+     "n": "Sen. Welch, Peter [D-VT]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001035",
+     "n": "Sen. Collins, Susan M. [R-ME]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001088",
+     "n": "Sen. Coons, Christopher A. [D-DE]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001198",
+     "n": "Sen. Marshall, Roger [R-KS]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000377",
+     "n": "Sen. Kelly, Mark [D-AZ]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "Y000064",
+     "n": "Sen. Young, Todd [R-IN]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000145",
+     "n": "Sen. Padilla, Alex [D-CA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000605",
+     "n": "Sen. Rounds, Mike [R-SD]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001288",
+     "n": "Sen. Booker, Cory A. [D-NJ]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000476",
+     "n": "Sen. Tillis, Thomas [R-NC]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000622",
+     "n": "Sen. Duckworth, Tammy [D-IL]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001236",
+     "n": "Sen. Boozman, John [R-AR]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-09-10",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
   "119|S. 2818": {
    "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2818",
    "ch": "senate",
@@ -48559,6 +53155,111 @@
     }
    ]
   },
+  "119|S. 2960": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2960",
+   "ch": "senate",
+   "in": "2025-10-01",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "R000584",
+     "n": "Sen. Risch, James E. [R-ID]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001181",
+     "n": "Sen. Shaheen, Jeanne [D-NH]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001088",
+     "n": "Sen. Coons, Christopher A. [D-DE]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000618",
+     "n": "Sen. Ricketts, Pete [R-NE]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001267",
+     "n": "Sen. Bennet, Michael F. [D-CO]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001056",
+     "n": "Sen. Cornyn, John [R-TX]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000394",
+     "n": "Sen. Kim, Andy [D-NJ]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001305",
+     "n": "Sen. Budd, Ted [R-NC]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H000601",
+     "n": "Sen. Hagerty, Bill [R-TN]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001217",
+     "n": "Sen. Scott, Rick [R-FL]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001236",
+     "n": "Sen. Boozman, John [R-AR]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001176",
+     "n": "Sen. Merkley, Jeff [D-OR]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000437",
+     "n": "Sen. Wicker, Roger F. [R-MS]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001243",
+     "n": "Sen. McCormick, David [R-PA]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-10-01",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2025-10-30",
+     "s": "reported",
+     "c": "senate",
+     "x": "Committee on Foreign Relations. Reported by Senator Risch with an amendment in the nature of a substitute. Without written report."
+    }
+   ]
+  },
   "119|S. 3062": {
    "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3062",
    "ch": "senate",
@@ -48706,6 +53407,69 @@
     }
    ]
   },
+  "119|S. 3129": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3129",
+   "ch": "senate",
+   "in": "2025-11-06",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "H000601",
+     "n": "Sen. Hagerty, Bill [R-TN]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001243",
+     "n": "Sen. Blackburn, Marsha [R-TN]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001305",
+     "n": "Sen. Budd, Ted [R-NC]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001098",
+     "n": "Sen. Cruz, Ted [R-TX]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000393",
+     "n": "Sen. Kennedy, John [R-LA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000577",
+     "n": "Sen. Lee, Mike [R-UT]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000571",
+     "n": "Sen. Lummis, Cynthia M. [R-WY]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001198",
+     "n": "Sen. Marshall, Roger [R-KS]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-11-06",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
   "119|S. 3193": {
    "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3193",
    "ch": "senate",
@@ -48802,6 +53566,33 @@
    "a": [
     {
      "d": "2025-12-17",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
+  "119|S. 3814": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3814",
+   "ch": "senate",
+   "in": "2026-02-10",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "R000584",
+     "n": "Sen. Risch, James E. [R-ID]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000574",
+     "n": "Sen. Gallego, Ruben [D-AZ]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-02-10",
      "s": "introduced",
      "c": "senate",
      "x": "Introduced in Senate"
@@ -49048,6 +53839,66 @@
     }
    ]
   },
+  "119|S. 4267": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4267",
+   "ch": "senate",
+   "in": "2026-03-26",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "L000571",
+     "n": "Sen. Lummis, Cynthia M. [R-WY]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001095",
+     "n": "Sen. Cotton, Tom [R-AR]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-03-26",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
+  "119|S. 4537": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4537",
+   "ch": "senate",
+   "in": "2026-05-14",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "W000779",
+     "n": "Sen. Wyden, Ron [D-OR]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000603",
+     "n": "Sen. Paul, Rand [R-KY]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000571",
+     "n": "Sen. Lummis, Cynthia M. [R-WY]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-05-14",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
   "119|S. 4608": {
    "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4608",
    "ch": "senate",
@@ -49165,6 +54016,99 @@
    "a": [
     {
      "d": "2026-05-20",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
+  "119|S. 4620": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4620",
+   "ch": "senate",
+   "in": "2026-05-21",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "B001319",
+     "n": "Sen. Britt, Katie Boyd [R-AL]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001095",
+     "n": "Sen. Cotton, Tom [R-AR]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001305",
+     "n": "Sen. Budd, Ted [R-NC]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000575",
+     "n": "Sen. Lankford, James [R-OK]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000359",
+     "n": "Sen. Graham, Lindsey [R-SC]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000278",
+     "n": "Sen. Tuberville, Tommy [R-AL]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001047",
+     "n": "Sen. Capito, Shelley Moore [R-WV]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001098",
+     "n": "Sen. Cruz, Ted [R-TX]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001243",
+     "n": "Sen. Blackburn, Marsha [R-TN]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001079",
+     "n": "Sen. Hyde-Smith, Cindy [R-MS]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001299",
+     "n": "Sen. Banks, Jim [R-IN]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "E000295",
+     "n": "Sen. Ernst, Joni [R-IA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000608",
+     "n": "Sen. Graham, Darline [R-SC]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-05-21",
      "s": "introduced",
      "c": "senate",
      "x": "Introduced in Senate"
@@ -49522,6 +54466,132 @@
     }
    ]
   },
+  "119|S. 5055": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5055",
+   "ch": "senate",
+   "in": "2026-07-21",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "W000805",
+     "n": "Sen. Warner, Mark R. [D-VA]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-07-21",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
+  "119|S. 5075": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5075",
+   "ch": "senate",
+   "in": "2026-07-22",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "W000802",
+     "n": "Sen. Whitehouse, Sheldon [D-RI]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000817",
+     "n": "Sen. Warren, Elizabeth [D-MA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001277",
+     "n": "Sen. Blumenthal, Richard [D-CT]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S000033",
+     "n": "Sen. Sanders, Bernard [I-VT]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000555",
+     "n": "Sen. Gillibrand, Kirsten E. [D-NY]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000800",
+     "n": "Sen. Welch, Peter [D-VT]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001150",
+     "n": "Sen. Schiff, Adam B. [D-CA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H000273",
+     "n": "Sen. Hickenlooper, John W. [D-CO]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000394",
+     "n": "Sen. Kim, Andy [D-NJ]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001208",
+     "n": "Sen. Slotkin, Elissa [D-MI]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001076",
+     "n": "Sen. Hassan, Margaret Wood [D-NH]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000145",
+     "n": "Sen. Padilla, Alex [D-CA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000377",
+     "n": "Sen. Kelly, Mark [D-AZ]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000122",
+     "n": "Sen. Reed, Jack [D-RI]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000574",
+     "n": "Sen. Gallego, Ruben [D-AZ]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-07-22",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
   "119|S. 5097": {
    "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5097",
    "ch": "senate",
@@ -49852,6 +54922,45 @@
     }
    ]
   },
+  "119|S. 5256": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5256",
+   "ch": "senate",
+   "in": "2026-08-05",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "C001113",
+     "n": "Sen. Cortez Masto, Catherine [D-NV]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001150",
+     "n": "Sen. Schiff, Adam B. [D-CA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001277",
+     "n": "Sen. Blumenthal, Richard [D-CT]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001042",
+     "n": "Sen. Hirono, Mazie K. [D-HI]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-08-05",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
   "119|S. 5403": {
    "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5403",
    "ch": "senate",
@@ -49921,6 +55030,27 @@
    "a": [
     {
      "d": "2026-09-15",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
+  "119|S. 5507": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5507",
+   "ch": "senate",
+   "in": "2026-09-24",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "W000779",
+     "n": "Sen. Wyden, Ron [D-OR]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-09-24",
      "s": "introduced",
      "c": "senate",
      "x": "Introduced in Senate"
@@ -50134,6 +55264,60 @@
    "a": [
     {
      "d": "2026-09-24",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
+  "119|S. 5664": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5664",
+   "ch": "senate",
+   "in": "2026-09-30",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "S001194",
+     "n": "Sen. Schatz, Brian [D-HI]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001288",
+     "n": "Sen. Booker, Cory A. [D-NJ]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-09-30",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
+  "119|S. 5671": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5671",
+   "ch": "senate",
+   "in": "2026-09-30",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "H001076",
+     "n": "Sen. Hassan, Margaret Wood [D-NH]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001056",
+     "n": "Sen. Cornyn, John [R-TX]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-09-30",
      "s": "introduced",
      "c": "senate",
      "x": "Introduced in Senate"

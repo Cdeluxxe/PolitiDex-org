@@ -5589,6 +5589,1026 @@
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4444ih/html/BILLS-119hr4444ih.htm"
         }
       ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 2696",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2696",
+      "issues": [
+        {
+          "issueKey": "retirement_savings",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To establish the American Worker Retirement Plan, improve the financial security of working Americans by facilitating the accumulation of wealth, and for other purposes.\" The introduced text in Sec. 101 sets up \"The American Worker Retirement Fund,\" Sec. 104 covers enrollment, and Sec. 301 adds a \"Government Match Tax Credit\". A yea backs helping workers save for retirement.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2696ih/html/BILLS-119hr2696ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 1526",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1526",
+      "issues": [
+        {
+          "issueKey": "retirement_savings",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to establish the American Worker Retirement Plan, improve the financial security of working Americans by facilitating the accumulation of wealth, and for other purposes.\" The introduced text in Sec. 101 sets up \"The American Worker Retirement Fund,\" Sec. 104 covers enrollment, and Sec. 301 adds a \"Government Match Tax Credit\". A yea backs helping workers save for retirement.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1526is/html/BILLS-119s1526is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5507",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5507",
+      "issues": [
+        {
+          "issueKey": "retirement_savings",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to amend the Internal Revenue Code of 1986 to expand retirement savings opportunities for more American families.\" The introduced text in Sec. 2 changes the Saver’s Match rate in section 6433(b)(1) of the tax code from \"50 percent\" to \"100 percent\" and raises the income limit from \"$41,000\" to \"$85,000\". A yea backs helping workers save for retirement.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5507is/html/BILLS-119s5507is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 1151",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1151",
+      "issues": [
+        {
+          "issueKey": "e_verify",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to expand the use of E-Verify to hold employers accountable, and for other purposes.\" The introduced text in Sec. 2, \"Permanent reauthorization,\" makes E-Verify permanent and in Sec. 3, \"Mandatory use of E-Verify,\" requires its use. A yea makes E-Verify mandatory or wider.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1151is/html/BILLS-119s1151is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 4620",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4620",
+      "issues": [
+        {
+          "issueKey": "e_verify",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to permanently establish the E-Verify employment eligibility verification system, to mandate the use of E-Verify by all employers, and for other purposes.\" The introduced text in Sec. 2, \"Establishment of permanent E-Verify,\" makes it permanent and in Sec. 3, \"Mandatory E-Verify for all employers,\" requires its use. A yea makes E-Verify mandatory or wider.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4620is/html/BILLS-119s4620is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 5283",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5283",
+      "issues": [
+        {
+          "issueKey": "immig_legal",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To enhance our Nation's nurse and physician workforce by recapturing unused immigrant visas.\" The introduced text in Sec. 2 raises the number of employment-based visas by up to \"40,000,\" with \"25,000\" reserved for professional nurses and \"15,000\" for physicians. A yea expands and speeds up work visas.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5283ih/html/BILLS-119hr5283ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2759",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2759",
+      "issues": [
+        {
+          "issueKey": "immig_legal",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to enhance our Nation's nurse and physician workforce by recapturing unused immigrant visas.\" The introduced text in Sec. 2 raises the number of employment-based visas by up to \"40,000,\" with \"25,000\" reserved for professional nurses and \"15,000\" for physicians. A yea expands and speeds up work visas.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2759is/html/BILLS-119s2759is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1312",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1312",
+      "issues": [
+        {
+          "issueKey": "asylum_rules",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend the Immigration and Nationality Act to provide that an alien who has been convicted of a crime is ineligible for asylum, and for other purposes.\" The introduced text in Sec. 2 bars asylum when \"the alien has been finally convicted of a felony or misdemeanor\". A yea tightens asylum rules.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1312ih/html/BILLS-119hr1312ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 871",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/871",
+      "issues": [
+        {
+          "issueKey": "asylum_rules",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend the Immigration and Nationality Act to modify the eligibility requirements for asylum.\" The introduced text in Sec. 2 says an alien who arrives at a port of entry \"may, only at such a port of entry, apply for asylum\" and \"may not be paroled or released into the United States\". A yea tightens asylum rules.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr871ih/html/BILLS-119hr871ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 200",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/200",
+      "issues": [
+        {
+          "issueKey": "asylum_rules",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to amend the Immigration and Nationality Act to modify the eligibility requirements for asylum.\" The introduced text in Sec. 2 says an alien who arrives at a port of entry \"may, only at such a port of entry, apply for asylum\" and \"may not be paroled or released into the United States\". A yea tightens asylum rules.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s200is/html/BILLS-119s200is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7691",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7691",
+      "issues": [
+        {
+          "issueKey": "school_library_books",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"To authorize the Secretary of Education to provide grants to local educational agencies to cover the costs of challenges to determinations not to discontinue the use of specific instructional materials, or the availability of specific school library materials, in public elementary and secondary schools, and for other purposes.\" The introduced text in Sec. 2 lets the Secretary of Education reimburse districts for costs of a challenge \"initiated due to a determination by the covered local educational agency not to discontinue the use of an instructional material or the availability of a school library material,\" up to \"$100,000\" for each decision. This key lets boards remove library books, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7691ih/html/BILLS-119hr7691ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 4827",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4827",
+      "issues": [
+        {
+          "issueKey": "medical_debt",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend the Fair Credit Reporting Act to prohibit the inclusion of medical debt on a consumer report, and for other purposes.\" The introduced text in Sec. 2 replaces Fair Credit Reporting Act section 605(a)(6) with \"Any adverse information related to a medical debt\". A yea cancels, limits or protects people from medical debt.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4827ih/html/BILLS-119hr4827ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2519",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2519",
+      "issues": [
+        {
+          "issueKey": "medical_debt",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to amend the Fair Credit Reporting Act to prohibit the inclusion of medical debt on a consumer report, and for other purposes.\" The introduced text in Sec. 2 replaces Fair Credit Reporting Act section 605(a)(6) with \"Any adverse information related to a medical debt\". A yea cancels, limits or protects people from medical debt.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2519is/html/BILLS-119s2519is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7478",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7478",
+      "issues": [
+        {
+          "issueKey": "medical_debt",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend title XVIII of the Social Security Act to establish certain standards and requirements with respect to financial assistance and medical debt collection for hospitals participating in the Medicare program, and to amend title III of the Public Health Service Act to establish a grant program for purposes of medical debt relief.\" The introduced text in Sec. 2 adds a Medicare hospital condition, beginning \"January 1, 2028,\" to comply with the \"financial assistance and debt collection requirements\" set in the bill. A yea cancels, limits or protects people from medical debt.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7478ih/html/BILLS-119hr7478ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1108",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1108",
+      "issues": [
+        {
+          "issueKey": "pandemic_preparedness",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend the Public Health Service Act to direct the Secretary of Health and Human Services to develop a plan to improve the development and distribution of diagnostic tests during a public health emergency, and for other purposes.\" The introduced text in Sec. 2, \"Diagnostic Testing Preparedness Plan,\" requires a plan for \"rapid development, validation, authorization, manufacture, procurement, and distribution of diagnostic tests\". A yea funds and plans for future outbreaks.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1108ih/html/BILLS-119hr1108ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 8447",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8447",
+      "issues": [
+        {
+          "issueKey": "pandemic_preparedness",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To protect against seasonal and pandemic influenza, and for other purposes.\" The introduced text in Sec. 3 sets a national goal to deliver first doses of finished influenza vaccine \"within 12 weeks of emergence of an influenza strain with pandemic potential\" and a goal to develop a \"universal influenza vaccine\". A yea funds and plans for future outbreaks.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8447ih/html/BILLS-119hr8447ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5671",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5671",
+      "issues": [
+        {
+          "issueKey": "pandemic_preparedness",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to reauthorize and improve the pilot program to support State medical stockpiles, to ensure that State, local, Tribal, and territorial public health departments or officials are consulted by the Public Health Emergency Medical Countermeasures Enterprise, and for other purposes.\" The introduced text in Sec. 2, \"Pilot program to support State medical stockpiles,\" amends section 319F-2(i) of the Public Health Service Act and extends its years \"through 2028\". A yea funds and plans for future outbreaks.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5671is/html/BILLS-119s5671is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1528",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1528",
+      "issues": [
+        {
+          "issueKey": "safety_net_work_requirements",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend the Food and Nutrition Act of 2008 to standardize work requirements for able-bodied adults enrolled in the supplemental nutrition assistance program.\" The introduced text in Sec. 2 rewrites the exceptions in section 6(o)(3) of the Food and Nutrition Act of 2008 so the exceptions are limited to people \"under 18 or over 65 years of age,\" the medically unfit, parents of a child under 7, those otherwise exempt, and pregnant women. A yea requires work, training or volunteering to keep benefits.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1528ih/html/BILLS-119hr1528ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1059",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1059",
+      "issues": [
+        {
+          "issueKey": "safety_net_work_requirements",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend title XIX of the Social Security Act to implement a minimum work requirement for able-bodied adults enrolled in State Medicaid programs.\" The introduced text in Sec. 2 says that \"beginning January 1, 2026,\" a State plan may \"not provide medical assistance\" for a month to an able-bodied adult who has not met the work requirement. A yea requires work, training or volunteering to keep benefits.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1059ih/html/BILLS-119hr1059ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 447",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/447",
+      "issues": [
+        {
+          "issueKey": "safety_net_work_requirements",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to amend title XIX of the Social Security Act to implement a minimum work requirement for able-bodied adults enrolled in State Medicaid programs.\" The introduced text in Sec. 2 says that \"beginning January 1, 2026,\" a State plan may \"not provide medical assistance\" for a month to an able-bodied adult who has not met the work requirement. A yea requires work, training or volunteering to keep benefits.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s447is/html/BILLS-119s447is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1279",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1279",
+      "issues": [
+        {
+          "issueKey": "safety_net_work_requirements",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend title XIX of the Social Security Act to establish a community engagement requirement for certain individuals under the Medicaid program.\" The introduced text in Sec. 1 adds a Medicaid funding limit for any individual who \"did not meet the community engagement requirement\" for \"3 or more preceding months\" in a calendar year. A yea requires work, training or volunteering to keep benefits.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1279ih/html/BILLS-119hr1279ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7522",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7522",
+      "issues": [
+        {
+          "issueKey": "safety_net_work_requirements",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"To amend the Food and Nutrition Act of 2008 to repeal the particular work requirement that disqualifies able-bodied adults for eligibility to participate in the supplemental nutrition assistance program.\" The introduced text in Sec. 3 amends section 6 of the Food and Nutrition Act of 2008 by \"striking subsection (o),\" the work requirement. This key requires work hours for benefits, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7522ih/html/BILLS-119hr7522ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 11194",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11194",
+      "issues": [
+        {
+          "issueKey": "safety_net_work_requirements",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"To amend title XIX of the Social Security Act to eliminate the community engagement requirement under the Medicaid program, and to direct the Secretary of Health and Human Services to issue guidance on enrolling or reenrolling individuals affected by such requirement.\" The introduced text in Sec. 2, \"Elimination of Medicaid community engagement requirement,\" strikes \"subsection (xx)\" of section 1902 of the Social Security Act. This key requires work hours for benefits, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11194ih/html/BILLS-119hr11194ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 4267",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4267",
+      "issues": [
+        {
+          "issueKey": "nuclear_power",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to codify certain Executive orders relating to nuclear energy.\" The introduced text in Sec. 2 says four executive orders signed on May 23, 2025, including Executive Order 14299 on deploying advanced nuclear reactor technologies and Executive Order 14300 on reforming the Nuclear Regulatory Commission, \"shall have the force and effect of law\". A yea builds or keeps nuclear plants.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4267is/html/BILLS-119s4267is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3667",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3667",
+      "issues": [
+        {
+          "issueKey": "nuclear_power",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To codify certain Executive orders relating to nuclear energy.\" The introduced text in Sec. 2 says four executive orders signed on May 23, 2025, including one on \"Deploying Advanced Nuclear Reactor Technologies for National Security\" and one on reforming the Nuclear Regulatory Commission, \"shall have the force and effect of law\". A yea builds or keeps nuclear plants.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3667ih/html/BILLS-119hr3667ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 3814",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3814",
+      "issues": [
+        {
+          "issueKey": "nuclear_power",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to provide enhanced provisions for advanced nuclear energy projects receiving loan guarantees through the Department of Energy, and for other purposes.\" The introduced text in Sec. 2, \"Accelerating Reliable Capacity Program,\" aims to increase cost certainty for projects with loan guarantees under sections 1703 and 1706 of the Energy Policy Act of 2005 and covers each \"advanced nuclear energy project\". A yea builds or keeps nuclear plants.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3814is/html/BILLS-119s3814is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 788",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/788",
+      "issues": [
+        {
+          "issueKey": "institutional_homebuyers",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to amend the Internal Revenue Code of 1986 to impose an excise tax on the failure of certain hedge funds owning excess single-family residences to dispose of such residences, and for other purposes.\" The introduced text in Sec. 2 imposes on a \"hedge fund taxpayer\" a tax on each newly acquired single-family residence of \"the greater of\" \"15 percent of the purchase price\" or \"$10,000\". A yea limits large investors from buying homes.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s788is/html/BILLS-119s788is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3745",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3745",
+      "issues": [
+        {
+          "issueKey": "institutional_homebuyers",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To prohibit individuals and entities from owning more than 75 single-family residences, and for other purposes.\" The introduced text in Sec. 2 imposes on each covered taxpayer a yearly tax of \"$10,000\" for each single-family residence owned above \"75\". A yea limits large investors from buying homes.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3745ih/html/BILLS-119hr3745ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3612",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3612",
+      "issues": [
+        {
+          "issueKey": "private_prisons",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To restrict the authority of the Attorney General to enter into contracts for Federal correctional facilities and community confinement facilities, and for other purposes.\" The introduced text in Sec. 2 adds 18 U.S.C. 4015, so that beginning 6 years after enactment \"all core correctional services\" at Bureau of Prisons facilities are performed by federal employees. A yea ends private prison and detention contracts.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3612ih/html/BILLS-119hr3612ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1772",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1772",
+      "issues": [
+        {
+          "issueKey": "english_official_language",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To declare English as the official language of the United States, to establish a uniform English language rule for naturalization, and to avoid misconstructions of the English language texts of the laws of the United States, pursuant to Congress' powers to provide for the general welfare of the United States and to establish a uniform rule of naturalization under article I, section 8, of the Constitution.\" The introduced text in Sec. 3 adds chapter 6 to title 4 of the U.S. Code, which says \"The official language of the United States is English.\". A yea makes English the official language.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1772ih/html/BILLS-119hr1772ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1862",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1862",
+      "issues": [
+        {
+          "issueKey": "english_official_language",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To declare English as the official language of the United States, to establish a uniform English language rule for naturalization, and to avoid misconstructions of the English language texts of the laws of the United States, pursuant to Congress' powers to provide for the general welfare of the United States and to establish a uniform rule of naturalization under article I, section 8, of the Constitution.\" The introduced text in Sec. 3 adds chapter 6 to title 4 of the U.S. Code, which says \"The official language of the United States is English.\". A yea makes English the official language.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1862ih/html/BILLS-119hr1862ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 542",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/542",
+      "issues": [
+        {
+          "issueKey": "english_official_language",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to declare English as the official language of the United States, to establish a uniform English language rule for naturalization, and to avoid misconstructions of the English language texts of the laws of the United States, pursuant to Congress' powers to provide for the general welfare of the United States and to establish a uniform rule of naturalization under article I, section 8, of the Constitution.\" The introduced text in Sec. 3 adds chapter 6 to title 4 of the U.S. Code, which says \"The official language of the United States is English.\". A yea makes English the official language.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s542is/html/BILLS-119s542is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 4537",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4537",
+      "issues": [
+        {
+          "issueKey": "military_draft",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"A bill to repeal the Military Selective Service Act.\" The introduced text in Sec. 1(a) says \"The Military Selective Service Act (50 U.S.C. 3801 et seq.) is repealed\". This key keeps draft registration, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4537is/html/BILLS-119s4537is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 2622",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2622",
+      "issues": [
+        {
+          "issueKey": "north_korea_policy",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To provide for the imposition of sanctions with respect to North Korea's support for Russia's illegal war in Ukraine.\" The introduced text in Sec. 3, \"Sanctions,\" says \"The President shall impose sanctions\" on any foreign person responsible for or facilitating the transfer or sale of arms or material support from North Korea for use in Russia’s war. A yea keeps sanctions and pressure on North Korea.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2622ih/html/BILLS-119hr2622ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9963",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9963",
+      "issues": [
+        {
+          "issueKey": "north_korea_policy",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To authorize the Secretary of State to coordinate and engage with allies and partners of the United States to detect, attribute, and disrupt certain activities of North Korea, and for other purposes.\" The introduced text in Sec. 3, \"Diplomatic coordination and counter-evasion measures,\" lets the Secretary of State work with allies to \"align sanctions and other restrictive measures\" on persons tied to North Korea’s remote information technology worker schemes. A yea keeps sanctions and pressure on North Korea.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9963ih/html/BILLS-119hr9963ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1575",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1575",
+      "issues": [
+        {
+          "issueKey": "china_policy",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To prohibit certain businesses and persons from purchasing real estate adjacent to covered Federal lands in the United States, and for other purposes.\" The introduced text in Sec. 2 directs the President to \"prohibit the purchase of real estate located adjacent to covered Federal land\" by any agent of the Government of the People’s Republic of China. A yea takes a firmer line on China’s government.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1575ih/html/BILLS-119hr1575ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 809",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/809",
+      "issues": [
+        {
+          "issueKey": "china_policy",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To direct the President to take such actions as may be necessary to prohibit the purchase of public or private real estate located in the United States by members of the Chinese Communist Party and entities that are under the ownership, control, or influence of the Chinese Communist Party.\" The introduced text in Sec. 2 directs the President to \"prohibit the purchase of public or private real estate located in the United States\" by members of the Chinese Communist Party and entities under its ownership, control or influence. A yea takes a firmer line on China’s government.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr809ih/html/BILLS-119hr809ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2960",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2960",
+      "issues": [
+        {
+          "issueKey": "china_policy",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to develop economic tools to deter aggression by the People's Republic of China against Taiwan.\" The introduced text in Sec. 2 says the United States must be prepared to impose sanctions on entities that support actions against Taiwan, and Sec. 4 sets up a \"PRC Sanctions Task Force\". A yea takes a firmer line on China’s government.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2960is/html/BILLS-119s2960is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5664",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5664",
+      "issues": [
+        {
+          "issueKey": "ai_jobs_automation",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to provide for the retraining and support of workers displaced by automation technologies or artificial intelligence, to require Federal action during periods of elevated unemployment, and for other purposes.\" The introduced text in Sec. 3 adds section 12 to the Employment Act of 1946, \"Government action during periods of unemployment,\" and defines \"covered technology\" as automation technologies or artificial intelligence. A yea adds worker help for AI job loss.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5664is/html/BILLS-119s5664is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5055",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5055",
+      "issues": [
+        {
+          "issueKey": "ai_jobs_automation",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to establish a National Workforce Transition Board to support training and education activities for workers, in response to the adoption of artificial intelligence and emerging technology, and for other purposes.\" The introduced text in Sec. 2 replaces title III of the Workforce Innovation and Opportunity Act with \"Workforce Transition,\" whose purpose is to help workers navigate \"labor market transitions caused by increasing adoption of artificial intelligence\". A yea adds worker help for AI job loss.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5055is/html/BILLS-119s5055is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10044",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10044",
+      "issues": [
+        {
+          "issueKey": "ai_jobs_automation",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To impose a tax on artificial intelligence token usage and establish a Work Protection Administration within the Department of Labor, and for other purposes.\" The introduced text is read with its official title and table of contents, which cover a tax on artificial intelligence token usage, a trust fund, an Office of Job Creation and a jobs grant program. A yea adds worker help for AI job loss.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10044ih/html/BILLS-119hr10044ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9874",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9874",
+      "issues": [
+        {
+          "issueKey": "foreign_election_interference",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend the Federal Election Campaign Act of 1971 to apply the ban on contributions and expenditures by foreign nationals under such Act to foreign-controlled, foreign-influenced, and foreign-owned domestic business entities, and for other purposes.\" The introduced text in Sec. 2, whose heading covers domestic business entities that are foreign-controlled, foreign-influenced and foreign-owned, applies the ban in section 319(b) of the Federal Election Campaign Act to business entities in which foreign nationals hold set ownership shares, such as \"50 percent or more of the voting shares\". A yea adds protections against foreign money and interference in U.S. elections.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9874ih/html/BILLS-119hr9874ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5075",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5075",
+      "issues": [
+        {
+          "issueKey": "foreign_election_interference",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to amend the Federal Election Campaign Act of 1971 to apply the ban on contributions and expenditures by foreign nationals under such Act to foreign-controlled, foreign-influenced, and foreign-owned domestic business entities, and for other purposes.\" The introduced text in Sec. 2, whose heading covers domestic business entities that are foreign-controlled, foreign-influenced and foreign-owned, applies the ban in section 319(b) of the Federal Election Campaign Act to business entities in which foreign nationals hold set ownership shares, such as \"50 percent or more of the voting shares\". A yea adds protections against foreign money and interference in U.S. elections.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5075is/html/BILLS-119s5075is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 6738",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6738",
+      "issues": [
+        {
+          "issueKey": "foreign_election_interference",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend the Federal Election Campaign Act of 1971 to prohibit contributions and donations by foreign nationals in connection with ballot initiatives and referenda.\" The introduced text in Sec. 2 amends section 319(a)(1)(A) of the Federal Election Campaign Act by inserting \"or a State or local ballot initiative or ballot referendum\". A yea adds protections against foreign money and interference in U.S. elections.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6738ih/html/BILLS-119hr6738ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3535",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3535",
+      "issues": [
+        {
+          "issueKey": "foreign_election_interference",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend the Federal Election Campaign Act of 1971 to apply the prohibition against contributions and donations by foreign nationals in connection with elections to contributions or donations in connection with ballot initiatives and referenda.\" The introduced text in Sec. 2 amends section 319(a)(1)(A) of the Federal Election Campaign Act by inserting \"including a State or local ballot initiative or referendum or recall election\". A yea adds protections against foreign money and interference in U.S. elections.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3535ih/html/BILLS-119hr3535ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 3129",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3129",
+      "issues": [
+        {
+          "issueKey": "foreign_election_interference",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to amend the Federal Election Campaign Act of 1971 to further restrict contributions of foreign nationals, and for other purposes.\" The introduced text in Sec. 2, \"Modifications to foreign money ban,\" adds a ban on a foreign national’s \"donation for the purpose of\" voter registration activity, ballot collection, voter identification and get-out-the-vote activity. A yea adds protections against foreign money and interference in U.S. elections.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3129is/html/BILLS-119s3129is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 8721",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8721",
+      "issues": [
+        {
+          "issueKey": "foreign_election_interference",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend the Federal Election Campaign Act of 1971 to prevent foreign interference in United States elections, and for other purposes.\" The introduced text in Sec. 2, \"Modifications to foreign money ban,\" adds a ban on a foreign national’s \"donation for the purpose of\" voter registration activity, ballot collection, voter identification and get-out-the-vote activity. A yea adds protections against foreign money and interference in U.S. elections.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8721ih/html/BILLS-119hr8721ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10380",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10380",
+      "issues": [
+        {
+          "issueKey": "redistricting_gerrymandering",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To require States to conduct Congressional redistricting through independent commissions, and for other purposes.\" The introduced text in Sec. 2 says any congressional redistricting by a State \"shall be conducted in accordance with\" the plan developed by the independent redistricting commission or, if that plan is not enacted, the plan of the highest State court. A yea takes map drawing away from partisan control.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10380ih/html/BILLS-119hr10380ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9860",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9860",
+      "issues": [
+        {
+          "issueKey": "pardon_power",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To require the President to publish a statement of reasons for pardons, and for other purposes.\" The introduced text in Sec. 3 says the President \"shall publish in the Federal Register and on the official website of the President a written explanation of the reasons for granting such executive clemency,\" and Sec. 4 has the Pardon Attorney prepare a Justice Impact Statement. A yea adds a limit or check on pardons.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9860ih/html/BILLS-119hr9860ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 11003",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11003",
+      "issues": [
+        {
+          "issueKey": "pardon_power",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To provide increased oversight of certain pardons, to clarify the applicability of bribery prohibitions to pardons and commutations, and for other purposes.\" The introduced text in Sec. 3 says that when the President pardons a covered offense, the Inspector General \"shall begin an investigation of the pardon to determine whether the granting of the pardon presents a conflict of interest or the appearance thereof\". A yea adds a limit or check on pardons.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11003ih/html/BILLS-119hr11003ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5256",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5256",
+      "issues": [
+        {
+          "issueKey": "pardon_power",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to provide increased oversight of certain pardons, to clarify the applicability of bribery prohibitions to pardons and commutations, and for other purposes.\" The introduced text in Sec. 3 says that when the President pardons a covered offense, the Inspector General \"shall begin an investigation of the pardon\". A yea adds a limit or check on pardons.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5256is/html/BILLS-119s5256is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10032",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10032",
+      "issues": [
+        {
+          "issueKey": "pardon_power",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend title 18, United States Code, to reform executive clemency.\" The introduced text in Sec. 3 adds 18 U.S.C. 227A, \"Financial disclosure reports by recipients of executive clemency\". A yea adds a limit or check on pardons.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10032ih/html/BILLS-119hr10032ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 4975",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4975",
+      "issues": [
+        {
+          "issueKey": "fed_independence",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"To amend the Federal Reserve Act to establish procedures for removal of the Chairman of the Board of Governors of the Federal Reserve System, and for other purposes.\" The introduced text in Sec. 2 adds to the Federal Reserve Act that \"The President may remove the Chairman of the Board\" if the federal funds target rate deviates by more than 200 basis points from set benchmarks for two consecutive quarters. This key keeps the Fed independent of presidential control, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4975ih/html/BILLS-119hr4975ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1846",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1846",
+      "issues": [
+        {
+          "issueKey": "end_fed",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To abolish the Board of Governors of the Federal Reserve System and the Federal reserve banks, to repeal the Federal Reserve Act, and for other purposes.\" The introduced text in Sec. 2 says that at the end of a 1-year period the Board of Governors and each Federal reserve bank \"are hereby abolished\" and the Federal Reserve Act \"is hereby repealed\". A yea abolishes the Federal Reserve.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1846ih/html/BILLS-119hr1846ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 869",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/869",
+      "issues": [
+        {
+          "issueKey": "end_fed",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to abolish the Board of Governors of the Federal Reserve System and the Federal reserve banks, to repeal the Federal Reserve Act, and for other purposes.\" The introduced text in Sec. 2 says that at the end of a 1-year period the Board of Governors and each Federal reserve bank \"are hereby abolished\" and the Federal Reserve Act \"is hereby repealed\". A yea abolishes the Federal Reserve.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s869is/html/BILLS-119s869is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 295",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/295",
+      "issues": [
+        {
+          "issueKey": "federal_workforce_cuts",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"A bill to reduce the size of the Federal workforce through attrition, and for other purposes.\" The introduced text in Sec. 2(b) says that starting in fiscal year 2028 the total number of Federal employees \"shall not exceed 90 percent\" of the number as of September 30, 2025. A yea shrinks the federal workforce.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s295is/html/BILLS-119s295is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1511",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1511",
+      "issues": [
+        {
+          "issueKey": "federal_workforce_cuts",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To direct executive branch agencies to conduct a review of redundant positions, to limit civil service hiring, to require agency plans for reductions in force or reorganization, and for other purposes.\" The introduced text in Sec. 2(b) lets an agency appoint \"no more than 1 employee for every 4 employees\" who leave, until staffing is 80 percent or less of its size at enactment. A yea shrinks the federal workforce.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1511ih/html/BILLS-119hr1511ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7256",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7256",
+      "issues": [
+        {
+          "issueKey": "federal_workforce_cuts",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title as introduced: \"To amend section 3523 of title 5, United States Code, to increase the limit on voluntary separation incentive payments, and for other purposes.\" The introduced text is read with its official title, which says it would increase the limit on voluntary separation incentive payments, and in Sec. 2 amends section 3523(b)(3) of title 5 to let the agency head set a payment \"not to exceed 6 month’s pay\". A yea shrinks the federal workforce.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7256ih/html/BILLS-119hr7256ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 2880",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2880",
+      "issues": [
+        {
+          "issueKey": "federal_workforce_cuts",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"To provide employment protections for, and reinstatement of, certain probationary Federal career employees, and for other purposes.\" The introduced text in Sec. 1(b) says certain probationary employees removed from January 20, 2025 on \"shall, at the election of the individual, be reinstated\" \"with backpay\". This key shrinks the federal workforce, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2880ih/html/BILLS-119hr2880ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1637",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1637",
+      "issues": [
+        {
+          "issueKey": "federal_workforce_cuts",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title as introduced: \"To reinstate veteran Federal employees, to require reports from executive branch agencies of the Federal Government on the number of veteran employees fired from such agencies, and for other purposes.\" The introduced text in Sec. 2(a) says a veteran \"involuntarily removed or otherwise dismissed without cause\" from a civil service position since January 20, 2025 \"shall be eligible for reinstatement\". This key shrinks the federal workforce, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1637ih/html/BILLS-119hr1637ih.htm"
+        }
+      ]
     }
   ],
   "_phase12_overlap_priority": {
