@@ -48,6 +48,13 @@
   }
   function jsq(s) { return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
 
+
+  // A trailing party-state tag on an office title, e.g. "(D-NY)" or "(I)".
+  // Display only: the roster is not rewritten. Narrow on purpose — a lone
+  // two-letter state in parens, or "(Appointed 2025)", is left alone.
+  function cleanOffice(s) {
+    return String(s == null ? '' : s).replace(/\s*\([A-Z](?:-[A-Z]{2})?\)\s*$/, '');
+  }
   // ── Pure helpers (exported for the test suite) ───────────────────────────
 
   // A family's chip order is the fixed order of CORE_NATIONAL_ISSUES. Counts
@@ -299,7 +306,7 @@
     return '<div class="ap-person" data-pid="' + esc(e.pid) + '">' +
       '<button type="button" class="ap-person-main" onclick="PDXAlignPage.breakdown(\'' + jsq(e.pid) + '\')">' + av +
         '<span class="ap-person-txt"><span class="ap-person-n">' + esc(d.name || e.pid) + '</span>' +
-        '<span class="ap-person-o">' + esc(d.office || '') + '</span>' +
+        '<span class="ap-person-o">' + esc(cleanOffice(d.office)) + '</span>' +
         '<span class="ap-person-c">' + covLine + '</span></span>' +
         '<span class="ap-person-pct" style="color:' + c + '">' + e.s + '<i>%</i></span>' +
       '</button>' + note + '</div>';
@@ -440,6 +447,7 @@
     // pure (tests)
     familyAreas: familyAreas, tally: tally, recommend: recommend,
     enoughCoverage: enoughCoverage, rankLists: rankLists, selectRows: selectRows,
+    cleanOffice: cleanOffice,
     // live
     families: families, refresh: queue,
     setPos: setPos, setPri: setPri,

@@ -121,7 +121,7 @@ function boot() {
   win.CustomEvent = function (t, d) { return { type: t, detail: (d && d.detail) || null }; };
   win.__store = store;
   const ctx = vm.createContext(win);
-  for (const f of ["issue-map.js", "issue-scope.js", "issue-colors.js", "stance-sides.js", "my-stances.js", "align-page.js"]) {
+  for (const f of ["issue-map.js", "issue-scope.js", "issue-colors.js", "stance-sides.js", "my-stances.js", "align-page.js", "align-board.js"]) {
     vm.runInContext(R(f), ctx, { filename: f });
   }
   return win;
@@ -255,6 +255,36 @@ function runHead(html, marker, loc) {
   // nav
   ok((INDEX.match(/href="\/align"[^>]*>[\s\S]{0,200}?Alignment Tool/g) || []).length >= 2, "the homepage nav does not send Alignment Tool to /align (desktop and mobile)");
   ok(!INDEX.includes("/tracker#alignment-panel"), "index.html still links /tracker#alignment-panel");
+}
+
+
+// ── 7 · office titles drop a trailing party-state tag, display only ────────
+{
+  const win = boot();
+  const P = win.PDXAlignPage, B = win.PDXAlignBoard;
+  ok(!!P && typeof P.cleanOffice === "function", "PDXAlignPage.cleanOffice is missing");
+  ok(!!B && typeof B.cleanOffice === "function", "PDXAlignBoard.cleanOffice is missing");
+  const cases = [
+    ["U.S. House Minority Leader (D-NY)", "U.S. House Minority Leader"],
+    ["U.S. Senator (R-TX)", "U.S. Senator"],
+    ["U.S. Senator (I)", "U.S. Senator"],
+    ["Governor (D)", "Governor"],
+    ["U.S. Senator — Ohio (Appointed 2025)", "U.S. Senator — Ohio (Appointed 2025)"],
+    ["Representative (FL)", "Representative (FL)"],
+    ["Governor (Utah)", "Governor (Utah)"],
+    ["President", "President"],
+    ["Mayor (D)  ", "Mayor"],
+    ["Leader (D-NY) of the House", "Leader (D-NY) of the House"],
+    ["", ""],
+    [null, ""],
+  ];
+  for (const [inS, want] of cases) {
+    eq(P.cleanOffice(inS), want, `align-page cleanOffice(${JSON.stringify(inS)})`);
+    eq(B.cleanOffice(inS), want, `align-board cleanOffice(${JSON.stringify(inS)})`);
+  }
+  // The paint paths actually call it (not a dead export).
+  ok(PAGE_JS.includes("esc(cleanOffice(d.office))"), "the hub person row does not clean the office title");
+  ok((BOARD_JS.match(/office=cleanOffice\(d\.office\)/g) || []).length >= 2, "the board rows do not clean the office title");
 }
 
 if (failures.length) {

@@ -19,6 +19,9 @@
   if (window.__ambInit) return; window.__ambInit = true;
 
   function _e(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  // Trailing party-state tag on an office title, display only. Same rule as
+  // align-page.js cleanOffice: "(D-NY)" and "(I)" come off; "(Appointed 2025)" stays.
+  function cleanOffice(s){ return String(s==null?'':s).replace(/\s*\([A-Z](?:-[A-Z]{2})?\)\s*$/, ''); }
   function D(pid){ try { return (typeof CMP_DATA!=='undefined' && CMP_DATA) ? CMP_DATA[pid] : null; } catch(e){ return null; } }
   function IM(){ return window._alignIssueMap || {}; }
   function ISS(){ return window._alignIssues || new Set(); }
@@ -126,7 +129,7 @@
     var d=D(pid); if(!d) return '';
     var s=scoreOf(pid), bd=bdOf(pid);
     var c=col(s==null?0:s), pm=party(d.party);
-    var office=(d.office||'');
+    var office=cleanOffice(d.office);
     var topChips='', clash='', matchCount=0, total=0, directCount=0;
     if(bd && bd.issues){
       total=bd.issues.length;
@@ -175,7 +178,7 @@
   function heroHtml(pid){
     var d=D(pid); if(!d) return '';
     var s=scoreOf(pid); var c=col(s==null?0:s); var ot=onTeam(pid);
-    var pm=party(d.party); var office=(d.office||'');
+    var pm=party(d.party); var office=cleanOffice(d.office);
     var sub=(pm.l?'<span style="color:'+pm.c+';">'+pm.l+'</span>':'')+(office?(pm.l?' · ':'')+_e(office):'');
     var addBtn='<button type="button" class="amb-hero-add'+(ot?' on':'')+'" onclick="event.stopPropagation();ambToggleTeam(\''+pid+'\')" aria-label="'+(ot?'Remove '+_e(d.name)+' from your ballot':'Add '+_e(d.name)+' to your ballot')+'">'+(ot?'✓ Your pick':'⭐ Add to ballot')+'</button>';
     var pct=(s==null)?'—':s+'<i>%</i>';
@@ -410,7 +413,8 @@
       renderBody();
     },
     refresh: function(){ renderBody(); },
-    scopePids: scopePids
+    scopePids: scopePids,
+    cleanOffice: cleanOffice
   };
   // alignment-tool.js announces every pass that can move a match number —
   // a stance change, a mode switch, a vote pack landing — with this event.
