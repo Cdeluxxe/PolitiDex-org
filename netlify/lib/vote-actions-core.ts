@@ -72,7 +72,7 @@ import coreCategories from "../../db/issue-core-categories.json" with { type: "j
 import tagCorrectionsFile from "../../db/vote-actions-tag-corrections.json" with { type: "json" };
 
 // ── Knobs ────────────────────────────────────────────────────────────────────
-export const TAGGER_VERSION = "va-tagger-v5"; // v2: no tag-count cap · v3: presence-only · v4: high / low impact tiers · v5: whole-word keywords, measure stoplist, amendments inherit the parent bill, one subject term no longer forces high, reviewed corrections
+export const TAGGER_VERSION = "va-tagger-v6"; // v6: 55 reviewed wrong-key corrections (db/vote-actions-tag-corrections.json) · v2: no tag-count cap · v3: presence-only · v4: high / low impact tiers · v5: whole-word keywords, measure stoplist, amendments inherit the parent bill, one subject term no longer forces high, reviewed corrections
 export const STATE_STORE_NAME = "vote-actions-state";
 export const STATE_KEY = "state.json";
 export const RUN_BUDGET_MS = 22_000;          // scheduled functions stop at ~30 s
