@@ -372,7 +372,10 @@ const mReq = (method, token) => new Request("https://politidex.fyi/api/membershi
   eq(already.calls.length, 0, "…no new session");
 
   const g = await (await handleMembership(mReq("GET", UID), already.deps)).json();
-  eq(JSON.stringify(Object.keys(g).sort()), JSON.stringify(["member", "signedIn"]), "GET /api/membership: the caller's own flag and nothing else");
+  // The caller's own flag, plus its own one-time check state for /me — never an
+  // account id, a seat, an email or an amount.
+  eq(JSON.stringify(Object.keys(g).sort()), JSON.stringify(["member", "signedIn", "verified", "verifyCheckout", "verifyTries"]),
+     "GET /api/membership: the caller's own flag and its own check state, nothing else");
 }
 {
   const fn = R("netlify/functions/membership.mts") + R("netlify/functions/membership-webhook.mts");
@@ -418,7 +421,9 @@ section("6 · the public wire: no flag, no account id, no pay button on a board"
   const PLAIN_LINK = (src) => src
     .replace(/   ONE PLAIN DOOR TO MEMBERSHIP \(v428\)\.[\s\S]*?it never opens a seat\./, "")
     .replace("var MEMBER_API = '/api/membership';", "")
-    .replace("var MEMBER_LINK = 'Become a member';", "");
+    .replace("var MEMBER_LINK = 'Become a member';", "")
+    // The one-time check's checkout, asked only after verify_payment_required.
+    .replace("var VERIFY_PAY_API = '/api/membership';", "");
   const payOnBoard = boards.filter((f) => /\/api\/membership|checkout\.stripe|\$20|become a member/i.test(PLAIN_LINK(R(f).replace(CAP_LINE, ""))));
   eq(payOnBoard.length, 0, `no board grows a pay button — ${JSON.stringify(payOnBoard)}`);
 }

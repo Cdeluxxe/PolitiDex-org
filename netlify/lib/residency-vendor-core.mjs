@@ -6,8 +6,18 @@
 //   handleStart(req, deps)    POST /api/residency-verify { seat, seats? }
 //     Any signed-in reader on a composer board (every board) asks to prove
 //     they live in that seat AND in every other composer seat their saved
-//     location resolves. Membership is never asked: it only lifts the monthly
-//     comment/poll cap. ONE CHECK COVERS THEM ALL: an account that already
+//     location resolves. WHO PAYS DIDIT: a member's start is free (PolitiDex
+//     pays), up to MEMBER_VERIFY_STARTS (10) in all per account, counted in
+//     voice_verify_member_starts with one atomic upsert once Didit hands back
+//     a session URL; past that it is 403 verify_tries_used with a line to
+//     contact PolitiDex — never a pay button, and a member's starts never
+//     spend self-pay credit. An account that is not a member spends one of the starts it
+//     bought once ($3 for 3, voice_verify_credit, membership-core.mjs THE
+//     ONE-TIME CHECK) — with an atomic decrement, and only once Didit hands
+//     back a session URL. No start left is 403 verify_payment_required; no
+//     one-time price configured is 503 verify_checkout_unavailable. Either
+//     way no session is created, so nobody gets a free start. Paying never
+//     writes residency. ONE CHECK COVERS THEM ALL: an account that already
 //     holds a verified vendor row on any composer seat is 403 already_checked,
 //     read from voice_residency itself — there is no counter. The seat comes
 //     from the board they pressed the button on (COMPOSER_SEATS, named rows, no
@@ -59,6 +69,7 @@
 
 import crypto from "node:crypto";
 import { COMPOSER_SEATS, NATIONAL_SEAT, STATEWIDE_KEY_RE, anyVerifiedSeat, composerSeat, seatAlias, seatHash } from "./district-board-voice-core.mjs";
+import { MEMBER_VERIFY_STARTS, VERIFY_PRICE_LABEL, VERIFY_STARTS, accountHash, memberFor, verifyTriesFor } from "./membership-core.mjs";
 
 export const VENDOR = "didit";
 export const SESSION_URL = "https://verification.didit.me/v3/session/";
@@ -74,6 +85,12 @@ export const COPY = {
   revoked: "Residency for this seat was revoked by a reviewer.",
   already: "You are already verified for this seat.",
   alreadyChecked: "Your ID and address check is already done. It covered the seats your saved location named when you ran it, and this seat was not one of them.",
+  // The one-time check. Neither line says "member": the composer drops any
+  // refusal that does.
+  payRequired: `The ID and address check costs ${VERIFY_PRICE_LABEL}, paid once, and that includes ${VERIFY_STARTS} tries. ` +
+    "The $20 yearly plan includes the check at no extra cost.",
+  payUnavailable: "Verification checkout isn't available right now. Please try again later.",
+  triesUsed: "You've used all your ID and address check tries. Please contact PolitiDex for help.",
 };
 
 function json(data, status = 200) {
@@ -258,8 +275,13 @@ function vendorDataOf(payload) {
 // ── START ───────────────────────────────────────────────────────────────────
 // deps:
 //   verifyUser(req)                → { uid, isAnonymous } | null
-//   config()                       → { apiKey, workflowId } (strings; '' when unset)
+//   config()                       → { apiKey, workflowId, verifyCheckout } ('' / false when unset)
 //   findResidency(seatKey, hash)   → { status, method } | null
+//   findMembership(accountHash)    → voice_membership row | null  (a member starts free)
+//   findVerifyCredit(accountHash)  → starts left on paid one-time checks (number)
+//   spendVerifyCredit(accountHash) → boolean  (one atomic decrement; false = none left)
+//   findMemberStarts(accountHash)  → member starts used so far (number)
+//   spendMemberStart(accountHash, max) → boolean (one atomic upsert; false = at max)
 //   createSession(url, headers, body) → { ok, data }    (fetch, injected)
 //   callbackUrl(req, alias)        → string
 //   limit(req, user)               → Response | null    (optional)
@@ -303,6 +325,12 @@ export async function handleStart(req, deps) {
     return json({ error: COPY.unavailable, code: "vendor_unavailable" }, 503);
   }
 
+  // WHO PAYS. A member's start is free. Anybody else needs a start they paid
+  // for; both lookups fail closed (no flag, no starts).
+  const member = await memberFor(deps, user);
+  if (member && (await memberStartsUsed(deps, user)) >= MEMBER_VERIFY_STARTS) return triesUsedRefusal();
+  if (!member && (await verifyTriesFor(deps, user)) < 1) return payRefusal(cfg);
+
   const body = JSON.stringify({
     workflow_id: String(cfg.workflowId),
     vendor_data: vendorData(user.uid, seatKey, payload.seats),
@@ -322,7 +350,46 @@ export async function handleStart(req, deps) {
   if (typeof url !== "string" || !/^https:\/\//.test(url)) {
     return json({ error: COPY.unavailable, code: "vendor_unavailable" }, 502);
   }
+  // SPENT ONLY NOW, AND ATOMICALLY. A failed session above spent nothing. If
+  // the decrement finds no start left (two taps raced for the last one), the
+  // URL is not handed over: an unopened Didit session is never billed.
+  if (member) {
+    // One atomic upsert that refuses at the limit, so racing taps cannot pass it.
+    let counted = false;
+    try {
+      counted = typeof deps.spendMemberStart === "function" &&
+        !!(await deps.spendMemberStart(accountHash(user.uid), MEMBER_VERIFY_STARTS));
+    } catch { counted = false; }
+    if (!counted) return triesUsedRefusal();
+  } else {
+    let spent = false;
+    try { spent = typeof deps.spendVerifyCredit === "function" && !!(await deps.spendVerifyCredit(accountHash(user.uid))); } catch { spent = false; }
+    if (!spent) return payRefusal(cfg);
+  }
   return json({ url, seat: seatAlias(seatKey) }, 200);
+}
+
+// A member's starts so far, failing CLOSED: a missing dep or an error counts
+// as the limit reached, so PolitiDex never pays for a start it cannot count.
+async function memberStartsUsed(deps, user) {
+  if (!deps || typeof deps.findMemberStarts !== "function") return MEMBER_VERIFY_STARTS;
+  try {
+    const n = Math.floor(Number(await deps.findMemberStarts(accountHash(user.uid))));
+    return Number.isFinite(n) && n >= 0 ? n : MEMBER_VERIFY_STARTS;
+  } catch {
+    return MEMBER_VERIFY_STARTS;
+  }
+}
+
+function triesUsedRefusal() {
+  return json({ error: COPY.triesUsed, code: "verify_tries_used" }, 403);
+}
+
+// No start to spend: pay once, or — with no one-time price configured — a
+// plain "not available", never a free session.
+function payRefusal(cfg) {
+  if (!cfg.verifyCheckout) return json({ error: COPY.payUnavailable, code: "verify_checkout_unavailable" }, 503);
+  return json({ error: COPY.payRequired, code: "verify_payment_required", price: VERIFY_PRICE_LABEL, tries: VERIFY_STARTS }, 403);
 }
 
 // ── WEBHOOK ─────────────────────────────────────────────────────────────────

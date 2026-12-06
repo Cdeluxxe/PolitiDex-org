@@ -6,22 +6,31 @@
 //   POST /api/membership   { url } to a Stripe Checkout session for the $20
 //                          yearly price, returning to /me. 403 signed out,
 //                          503 when Stripe is not configured.
+//   POST { kind: "verify", return? }
+//                          { url } to a ONE-TIME Stripe Checkout ($3 for 3 ID
+//                          and address check starts) for an account that is not
+//                          a member, returning to the board or /me. 503
+//                          verify_checkout_unavailable when STRIPE_VERIFY_PRICE_ID
+//                          is not set. GET also answers the caller's own
+//                          { verified, verifyTries, verifyCheckout } for /me.
 //
 // The wiring for handleMembership() in netlify/lib/membership-core.mjs. Starting
 // checkout WRITES NOTHING: only the signed webhook moves the flag.
 //
-// SECRETS LIVE IN NETLIFY ENV ONLY: STRIPE_SECRET_KEY and STRIPE_PRICE_ID. The
-// browser only ever receives the Checkout URL.
+// SECRETS LIVE IN NETLIFY ENV ONLY: STRIPE_SECRET_KEY, STRIPE_PRICE_ID and
+// STRIPE_VERIFY_PRICE_ID. The browser only ever receives the Checkout URL.
 //
-// WHAT THIS FILE CAN REACH: voice_membership (read only).
+// WHAT THIS FILE CAN REACH: voice_membership, voice_verify_credit and
+// voice_residency, all read only.
 
 import type { Config } from "@netlify/functions";
-import { eq } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import { db } from "../../db/index.js";
-import { voiceMembership } from "../../db/schema.js";
+import { voiceMembership, voiceResidency, voiceVerifyCredit } from "../../db/schema.js";
 import { verifyUser } from "../../db/firebase-auth.js";
 import { checkLimits, clientIp, tooManyRequests } from "../lib/rate-limit.js";
 import { STRIPE_API, handleMembership } from "../lib/membership-core.mjs";
+import { anyVerifiedSeat } from "../lib/district-board-voice-core.mjs";
 
 const deps = {
   verifyUser,
@@ -31,7 +40,41 @@ const deps = {
       secretKey: process.env.STRIPE_SECRET_KEY || "",
       webhookSecret: process.env.STRIPE_WEBHOOK_SECRET || "",
       priceId: process.env.STRIPE_PRICE_ID || "",
+      verifyPriceId: process.env.STRIPE_VERIFY_PRICE_ID || "",
     };
+  },
+
+  // The caller's one-time check starts left, summed over its paid sessions.
+  async findVerifyCredit(accountHash: string) {
+    const [row] = await db
+      .select({ n: sql<number>`coalesce(sum(${voiceVerifyCredit.startsRemaining}), 0)` })
+      .from(voiceVerifyCredit)
+      .where(eq(voiceVerifyCredit.accountHash, accountHash));
+    return Number(row?.n) || 0;
+  },
+
+  // Whether the caller already holds a verified vendor row on any composer
+  // seat — the same read POST /api/residency-verify answers already_checked on.
+  async alreadyVerified(uid: string) {
+    return !!(await anyVerifiedSeat({
+      async findVendorVerified(pairs: { seatKey: string; authorHash: string }[]) {
+        const hashes = pairs.map((p) => p.authorHash).filter(Boolean);
+        if (!hashes.length) return [];
+        return db
+          .select({
+            seatKey: voiceResidency.seatKey,
+            authorHash: voiceResidency.authorHash,
+            status: voiceResidency.status,
+            method: voiceResidency.method,
+          })
+          .from(voiceResidency)
+          .where(and(
+            inArray(voiceResidency.authorHash, hashes),
+            eq(voiceResidency.status, "verified"),
+            eq(voiceResidency.method, "vendor"),
+          ));
+      },
+    }, uid));
   },
 
   async findMembership(accountHash: string) {

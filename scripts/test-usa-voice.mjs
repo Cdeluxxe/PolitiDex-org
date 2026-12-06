@@ -179,9 +179,13 @@ section("4 · the start reuses the same Didit session");
 function startDeps(s, user = USER) {
   return {
     verifyUser: async () => user,
-    config: () => ({ apiKey: "k", workflowId: "w" }),
+    config: () => ({ apiKey: "k", workflowId: "w", verifyCheckout: true }),
     findResidency: s.find,
     findVendorVerified: s.findVendorVerified,
+    // Not a member: one paid one-time start (residency-vendor-core.mjs WHO PAYS).
+    findMembership: async () => null,
+    findVerifyCredit: async () => (s.credit == null ? 1 : s.credit),
+    spendVerifyCredit: async () => { const c = s.credit == null ? 1 : s.credit; if (c < 1) return false; s.credit = c - 1; return true; },
     createSession: async (url, headers, body) => { s.sessions.push({ url, body: JSON.parse(body) }); return { ok: true, data: { url: "https://verify.didit.me/session/abc" } }; },
     callbackUrl: (req, alias) => `https://politidex.fyi/${alias === "usa" ? "usa" : "district/" + alias}?residency=returned`,
   };
@@ -195,6 +199,7 @@ function startDeps(s, user = USER) {
   eq(s.sessions[0].body.workflow_id, "w", "on the same configured workflow");
   eq(JSON.parse(s.sessions[0].body.vendor_data).seats.join(","), "usa", "bound to usa only");
   eq(s.sessions[0].body.callback, "https://politidex.fyi/usa?residency=returned", "and returns to /usa");
+  eq(s.credit, 0, "…spending the one paid start");
 }
 {
   const s = store([vendorRow("ut-statesenate-3")]);

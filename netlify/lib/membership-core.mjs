@@ -12,9 +12,13 @@
 //   3. membership  a voice_membership row for the ACCOUNT, active. It names no
 //                  seat, writes no residency row and opens no seat. It does two
 //                  things: it lifts the daily cap on seats door 2 already
-//                  opened, and it lets the account START the vendor check for
-//                  one seat (residency-vendor-core.mjs). Only the signed vendor
-//                  decision then writes door 2; a second seat is not included.
+//                  opened, and it makes the ID and address check free — PolitiDex
+//                  pays Didit for a member's start, up to 10 in all
+//                  (residency-vendor-core.mjs).
+//                  An account that is not a member pays for its own check once
+//                  ($3 for 3 starts, voice_verify_credit — see THE ONE-TIME
+//                  CHECK below). Either way only the signed vendor decision
+//                  writes door 2; paying never does.
 //
 // THE CAP. A verified non-member gets ONE comment and ONE poll vote a day on a
 // seat — the day is Utah's calendar day (America/Denver, from midnight), on
@@ -204,9 +208,24 @@ export async function handleMembership(req, deps) {
 
   if (method === "GET") {
     const member = signedIn ? await memberFor(deps, user) : false;
-    return json({ signedIn, member });
+    if (!signedIn) return json({ signedIn, member });
+    // THE ONE-TIME CHECK, for /me's second control: the caller's own starts
+    // left, whether its check is already done, and whether checkout is on.
+    const cfg = (await deps.config()) || {};
+    return json({
+      signedIn,
+      member,
+      verified: await verifiedFor(deps, user),
+      verifyTries: await verifyTriesFor(deps, user),
+      verifyCheckout: verifyConfigured(cfg),
+    });
   }
   if (method !== "POST") return json({ error: "Method not allowed" }, 405);
+
+  // { kind: "verify" } asks for the one-time check; anything else is the year.
+  let body = {};
+  try { body = (await req.json()) || {}; } catch { body = {}; }
+  if (body && body.kind === "verify") return verifyCheckout(req, deps, user, signedIn, body);
 
   if (!signedIn) return json({ error: ME_COPY.signedOut, code: "signed_out" }, 403);
   if (deps.limit) {
@@ -306,13 +325,19 @@ export async function handleWebhook(req, deps) {
   const now = deps.now ? deps.now() : new Date();
 
   // Unsigned, badly signed, stale, or no secret configured: refuse before parsing.
-  if (!cfg.webhookSecret || !cfg.priceId) return json({ error: "unauthorized" }, 401);
+  if (!cfg.webhookSecret || (!cfg.priceId && !cfg.verifyPriceId)) return json({ error: "unauthorized" }, 401);
   if (!stripeSignatureOk(cfg.webhookSecret, raw, req.headers.get("stripe-signature"), Math.floor(now.getTime() / 1000))) {
     return json({ error: "unauthorized" }, 400);
   }
 
   let event;
   try { event = JSON.parse(raw); } catch { return json({ received: true, written: false, reason: "malformed" }); }
+
+  // A paid one-time check grants starts and NOTHING else: it never moves the
+  // membership flag and never writes residency.
+  if (event && typeof event === "object" && VERIFY_EVENTS.includes(event.type)) {
+    return verifyWebhook(event, cfg, deps);
+  }
 
   const d = decide(event, cfg.priceId);
   if (!d.write) return json({ received: true, written: false, reason: d.reason });
@@ -329,4 +354,160 @@ export async function handleWebhook(req, deps) {
   }
   await deps.writeMembership(d.row);
   return json({ received: true, written: true });
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// THE ONE-TIME CHECK — a non-member pays once for its own ID and address check
+// ─────────────────────────────────────────────────────────────────────────────
+// A member's check is free (PolitiDex pays Didit). An account that is not a
+// member pays VERIFY_PRICE_LABEL once, through a Stripe Checkout in payment
+// mode for STRIPE_VERIFY_PRICE_ID, and the signed webhook grants VERIFY_STARTS
+// Didit starts in voice_verify_credit. POST /api/residency-verify spends one
+// start, with an atomic decrement, only when Didit hands back a session URL —
+// a closed tab or a declined photo can be tried again until the starts run out.
+//
+// THE DOORS STAY APART. Paying writes voice_verify_credit and nothing else: no
+// residency row, no membership flag. The year's price (STRIPE_PRICE_ID) never
+// grants starts, and the one-time price never turns membership on — each event
+// is matched to ITS price, and a price set to both is refused for the check.
+// No automatic refunds; a refund or chargeback in Stripe clears nothing here.
+//
+// NO PRICE, NO FREE START. Without STRIPE_SECRET_KEY and STRIPE_VERIFY_PRICE_ID
+// a non-member with no starts left is told checkout is not available and no
+// Didit session is created.
+//
+// The webhook confirms the price from Stripe's own line items for the session
+// (GET /v1/checkout/sessions/:id/line_items, injected), not from anything the
+// browser sent. One row per checkout session id, so a repeat delivery grants once.
+export const VERIFY_PRICE_LABEL = "$3";
+export const VERIFY_STARTS = 3;
+// A member's Didit starts are paid by PolitiDex, up to this many in all per
+// account (voice_verify_member_starts). After that: contact PolitiDex.
+export const MEMBER_VERIFY_STARTS = 10;
+export const VERIFY_EVENTS = ["checkout.session.completed", "checkout.session.async_payment_succeeded"];
+
+// The server's lines for the one-time check. None says "member": the board's
+// composer drops any refusal that does.
+export const VERIFY_COPY = {
+  signedOut: "Sign in to pay for the ID and address check.",
+  unavailable: "Verification checkout isn't available right now. Please try again later.",
+  included: "Your $20 yearly plan already includes the ID and address check. Press Prove you live here on your district board.",
+  verified: "Your ID and address check is already done.",
+  hasTries: (n) => `You have ${n} ${n === 1 ? "try" : "tries"} left for the ID and address check. ` +
+    "Press Prove you live here on your district board.",
+};
+
+// Checkout is on only with the secret key AND a one-time price that is not
+// the year's price.
+export function verifyConfigured(cfg) {
+  return !!(cfg && cfg.secretKey && cfg.verifyPriceId && cfg.verifyPriceId !== cfg.priceId);
+}
+
+// Where Stripe sends the reader back: a district board, /usa, or /me. Nothing
+// else, so the return address is never an open redirect.
+export function verifyReturnPath(p) {
+  const s = String(p == null ? "" : p);
+  return /^\/(?:district\/[a-z0-9][a-z0-9-]{0,80}|usa|me)$/.test(s) ? s : "/me";
+}
+
+// The caller's starts left, failing to 0 on a missing dep or a lookup error.
+export async function verifyTriesFor(deps, user) {
+  if (!deps || typeof deps.findVerifyCredit !== "function") return 0;
+  if (!user || user.isAnonymous || !user.uid) return 0;
+  try {
+    const n = Math.floor(Number(await deps.findVerifyCredit(accountHash(user.uid))));
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  } catch {
+    return 0;
+  }
+}
+
+// Whether the caller's check is already done (optional dep), failing to false.
+async function verifiedFor(deps, user) {
+  if (!deps || typeof deps.alreadyVerified !== "function") return false;
+  try { return !!(await deps.alreadyVerified(user.uid)); } catch { return false; }
+}
+
+// POST /api/membership { kind: "verify", return? } → { url } to Stripe Checkout.
+// Starting checkout writes nothing.
+async function verifyCheckout(req, deps, user, signedIn, body) {
+  if (!signedIn) return json({ error: VERIFY_COPY.signedOut, code: "signed_out" }, 403);
+  if (deps.limit) {
+    const limited = await deps.limit(req, user);
+    if (limited) return limited;
+  }
+  // Nobody pays for what they already have.
+  if (await memberFor(deps, user)) return json({ included: true, message: VERIFY_COPY.included }, 200);
+  if (await verifiedFor(deps, user)) return json({ verified: true, message: VERIFY_COPY.verified }, 200);
+  const tries = await verifyTriesFor(deps, user);
+  if (tries > 0) return json({ tries, message: VERIFY_COPY.hasTries(tries) }, 200);
+
+  const cfg = (await deps.config()) || {};
+  if (!verifyConfigured(cfg)) {
+    return json({ error: VERIFY_COPY.unavailable, code: "verify_checkout_unavailable" }, 503);
+  }
+  const hash = accountHash(user.uid);
+  const origin = String(deps.origin(req) || "").replace(/\/+$/, "");
+  const back = verifyReturnPath(body && body.return);
+  const params = {
+    mode: "payment",
+    "line_items[0][price]": cfg.verifyPriceId,
+    "line_items[0][quantity]": "1",
+    success_url: `${origin}${back}?verify=paid`,
+    cancel_url: `${origin}${back}?verify=cancelled`,
+    client_reference_id: hash,
+    "metadata[account]": hash,
+    "metadata[kind]": "verify",
+  };
+  let res;
+  try { res = await deps.createCheckout(params, cfg.secretKey); } catch { res = null; }
+  const url = res && res.ok && res.data && res.data.url;
+  if (typeof url !== "string" || !/^https:\/\//.test(url)) {
+    return json({ error: VERIFY_COPY.unavailable, code: "verify_checkout_unavailable" }, 502);
+  }
+  return json({ url }, 200);
+}
+
+// What a signed checkout event would grant, or { write: false, reason }. Pure
+// over the event and the line items Stripe reports for the session.
+export function decideVerify(event, items, cfg) {
+  if (!cfg || !cfg.verifyPriceId || cfg.verifyPriceId === cfg.priceId) return { write: false, reason: "verify_off" };
+  if (!event || !VERIFY_EVENTS.includes(event.type)) return { write: false, reason: "ignored_event" };
+  const s = event.data && event.data.object;
+  if (!s || typeof s !== "object" || typeof s.id !== "string" || !s.id) return { write: false, reason: "malformed" };
+  if (s.mode !== "payment") return { write: false, reason: "wrong_mode" };
+  if (s.payment_status !== "paid") return { write: false, reason: "pending" };
+  const hash = s.metadata && s.metadata.account;
+  if (!s.metadata || s.metadata.kind !== "verify" || !isAccountHash(hash) || s.client_reference_id !== hash) {
+    return { write: false, reason: "no_account" };
+  }
+  const list = Array.isArray(items) ? items : [];
+  const one = list.length === 1 && list[0] && list[0].price && list[0].price.id === cfg.verifyPriceId &&
+    Number(list[0].quantity) === 1;
+  if (!one) return { write: false, reason: "wrong_price" };
+  return { write: true, row: { accountHash: hash, checkoutId: s.id, starts: VERIFY_STARTS } };
+}
+
+// deps (beside handleWebhook's):
+//   config()                         → { …, secretKey, verifyPriceId }
+//   listLineItems(sessionId, secretKey) → { ok, data: { data: [ { price: { id }, quantity } ] } }
+//   grantVerifyCredit(row)           → boolean   (insert on checkout_id; false = already granted)
+async function verifyWebhook(event, cfg, deps) {
+  const pre = decideVerify(event, [{ price: { id: cfg.verifyPriceId }, quantity: 1 }], cfg);
+  if (!pre.write) return json({ received: true, written: false, reason: pre.reason });
+  // The price comes from Stripe, never from the event's metadata. A lookup that
+  // cannot run is a 500, so Stripe delivers the event again later.
+  if (!cfg.secretKey || typeof deps.listLineItems !== "function" || typeof deps.grantVerifyCredit !== "function") {
+    return json({ received: false, error: "line items unavailable" }, 500);
+  }
+  let res;
+  try { res = await deps.listLineItems(event.data.object.id, cfg.secretKey); } catch { res = null; }
+  if (!res || !res.ok || !res.data || !Array.isArray(res.data.data)) {
+    return json({ received: false, error: "line items unavailable" }, 500);
+  }
+  const d = decideVerify(event, res.data.data, cfg);
+  if (!d.write) return json({ received: true, written: false, reason: d.reason });
+  const fresh = await deps.grantVerifyCredit(d.row);
+  if (!fresh) return json({ received: true, written: false, reason: "duplicate" });
+  return json({ received: true, written: true, starts: d.row.starts });
 }
