@@ -240,8 +240,8 @@ for (const room of ROOMS) {
     `${room} is advertised as one flat address — a filter is a query, not a page`);
 }
 // SUNLIGHT GOVERNANCE. The category home plus the pages that already exist
-// on main: Banking, Concrete, and the Rocky Mountain Power rate case.
-// Named here the way the rooms are named: adding one means naming it.
+// on main: Banking, Concrete, Healthcare, and the Rocky Mountain Power rate
+// case. Named here the way the rooms are named: adding one means naming it.
 // /sunlight is not in ROOMS above because the rate-case page is a real
 // child address (/sunlight/rocky-mountain-power), not a filter. The
 // trailing-slash and .html spellings stay unadvertised.
@@ -250,6 +250,7 @@ const SUNLIGHT = [
   ORIGIN + "/sunlight-banking",
   ORIGIN + "/sunlight-concrete",
   ORIGIN + "/sunlight/rocky-mountain-power",
+  ORIGIN + "/sunlight-healthcare",
 ];
 for (const page of SUNLIGHT) eq(locs.filter((u) => u === page).length, 1, `${page} is advertised exactly once`);
 ok(!locs.some((u) => u === ORIGIN + "/sunlight-governance" || u.startsWith(ORIGIN + "/sunlight?") || /\/sunlight[^<]*\.(?:html)\/?$/.test(u)),

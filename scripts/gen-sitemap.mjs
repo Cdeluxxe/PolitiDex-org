@@ -709,8 +709,8 @@ const urls = [
   "/privacy",
   // ── SUNLIGHT GOVERNANCE ──────────────────────────────────────────────────
   // /sunlight is the category home: open ledgers for systems people cannot
-  // opt out of. Banking and Concrete each have their own document and
-  // canonical, and /sunlight/rocky-mountain-power is the live rate-case
+  // opt out of. Banking, Concrete and Healthcare each have their own document
+  // and canonical, and /sunlight/rocky-mountain-power is the live rate-case
   // example. Appended last: no existing line moves. Trailing-slash and
   // .html spellings are not listed, one canonical spelling each.
   // /sunlight-governance is a forward to /sunlight, so it is not listed.
@@ -718,6 +718,7 @@ const urls = [
   "/sunlight-banking",
   "/sunlight-concrete",
   "/sunlight/rocky-mountain-power",
+  "/sunlight-healthcare",
 ];
 
 // Two addresses reaching the same page would be this file recommending a record
