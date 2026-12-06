@@ -19026,6 +19026,118 @@
       'Would require members of Congress, their spouses and dependent children to place certain assets into blind trusts.',
     'S. 4134|119|stock_trading_ban':
       'Would bar members of Congress, spouses and dependent children from buying individual stocks.',
+    // Tagger audit batch 3 (119th). Lines are from each bill's official title or CRS
+    // summary (GovInfo BILLSTATUS). H.R. 2069 is law; the rest open "Would".
+    'H.J.Res. 10|119|cut_spending':
+      'Would amend the Constitution to bar federal outlays from exceeding receipts in a year unless three-fifths of Congress allows it.',
+    'H.J.Res. 10|119|gov_balance':
+      'Would amend the Constitution to bar federal outlays from exceeding receipts in a year unless three-fifths of Congress allows it.',
+    'H.J.Res. 17|119|cut_spending':
+      'Would amend the Constitution to bar federal outlays from exceeding receipts in a year unless two-thirds of Congress allows it.',
+    'H.J.Res. 17|119|gov_balance':
+      'Would amend the Constitution to bar federal outlays from exceeding receipts in a year unless two-thirds of Congress allows it.',
+    'H.J.Res. 139|119|cut_spending':
+      'Would amend the Constitution to cap yearly federal spending at the average receipts of the three prior years.',
+    'H.J.Res. 139|119|gov_balance':
+      'Would amend the Constitution to cap yearly federal spending at the average receipts of the three prior years.',
+    'S.J.Res. 97|119|cut_spending':
+      'Would amend the Constitution to require balanced federal spending and receipts within 10 years of ratification.',
+    'S. 45|119|cut_spending':
+      'Would withhold pay from Members of Congress in a chamber that has not adopted a balanced budget resolution.',
+    'S. 45|119|gov_balance':
+      'Would withhold pay from Members of Congress in a chamber that has not adopted a balanced budget resolution.',
+    'H.J.Res. 121|119|campaign_finance':
+      'Would amend the Constitution to let Congress and the states limit raising and spending money to influence elections.',
+    'H.J.Res. 122|119|campaign_finance':
+      'Would amend the Constitution to let Congress and the states limit election money and set up public campaign financing.',
+    'S.J.Res. 43|119|campaign_finance':
+      'Would amend the Constitution to let Congress and the states limit raising and spending money to influence elections.',
+    'H.J.Res. 5|119|term_limits':
+      'Would amend the Constitution to limit House members to six two-year terms and senators to two six-year terms.',
+    'H.J.Res. 12|119|term_limits':
+      'Would amend the Constitution to limit senators to two terms and House members to three terms.',
+    'S.J.Res. 1|119|term_limits':
+      'Would amend the Constitution to limit senators to two terms and House members to three terms.',
+    'H.R. 2743|119|minimum_wage':
+      'Would increase the federal minimum wage.',
+    'H.R. 2743|119|econ_workers':
+      'Would increase the federal minimum wage.',
+    'S. 1332|119|minimum_wage':
+      'Would increase the federal minimum wage.',
+    'S. 1332|119|econ_workers':
+      'Would increase the federal minimum wage.',
+    'H.R. 3554|119|lobbying_revolving_door':
+      'Would add tighter controls and limits on revolving-door lobbying.',
+    'S. 1850|119|lobbying_revolving_door':
+      'Would add tighter controls and limits on revolving-door lobbying.',
+    'H.R. 3513|119|scotus_ethics':
+      'Would require the Supreme Court to adopt a code of conduct and stricter gift and income disclosure rules for justices.',
+    'H.R. 3513|119|scotus_reform':
+      'Would require the Supreme Court to adopt a code of conduct and stricter gift and income disclosure rules for justices.',
+    'H.R. 3513|119|gov_transparency':
+      'Would require the Supreme Court to adopt a code of conduct and stricter gift and income disclosure rules for justices.',
+    'H.R. 7692|119|scotus_ethics':
+      'Would create an Office of Ethics Counsel and an Office of Investigative Counsel within the Supreme Court.',
+    'H.R. 7692|119|scotus_reform':
+      'Would create an Office of Ethics Counsel and an Office of Investigative Counsel within the Supreme Court.',
+    'H.R. 7692|119|gov_transparency':
+      'Would create an Office of Ethics Counsel and an Office of Investigative Counsel within the Supreme Court.',
+    'S. 5121|119|scotus_ethics':
+      'Would set a code of conduct for federal justices and judges and require them to disclose recusals.',
+    'S. 5121|119|scotus_reform':
+      'Would set a code of conduct for federal justices and judges and require them to disclose recusals.',
+    'S. 5121|119|gov_transparency':
+      'Would set a code of conduct for federal justices and judges and require them to disclose recusals.',
+    'H.R. 2352|119|campaign_finance':
+      'Would place limits on contributions to super PACs that make independent expenditures.',
+    'S. 4602|119|campaign_finance':
+      'Would place limits on contributions to super PACs that make independent expenditures.',
+    'H.R. 5238|119|campaign_finance':
+      'Would treat spending coordinated with a candidate as a campaign contribution and penalize breaking the limits.',
+    'S. 128|119|voting_access':
+      'Would require documentary proof of U.S. citizenship to register to vote in federal elections.',
+    'S. 128|119|proof_of_citizenship':
+      'Would require documentary proof of U.S. citizenship to register to vote in federal elections.',
+    'S. 128|119|election_security':
+      'Would require documentary proof of U.S. citizenship to register to vote in federal elections.',
+    'S. 3752|119|voting_access':
+      'Would require proof of U.S. citizenship to register and photo ID to vote in federal elections, including by absentee ballot.',
+    'S. 3752|119|proof_of_citizenship':
+      'Would require proof of U.S. citizenship to register and photo ID to vote in federal elections, including by absentee ballot.',
+    'S. 3752|119|voter_id':
+      'Would require proof of U.S. citizenship to register and photo ID to vote in federal elections, including by absentee ballot.',
+    'S. 3752|119|mail_voting':
+      'Would require proof of U.S. citizenship to register and photo ID to vote in federal elections, including by absentee ballot.',
+    'S. 3752|119|election_security':
+      'Would require proof of U.S. citizenship to register and photo ID to vote in federal elections, including by absentee ballot.',
+    'H.R. 11143|119|voting_access':
+      'Would require voters to show identification to cast a ballot in federal elections.',
+    'H.R. 11143|119|voter_id':
+      'Would require voters to show identification to cast a ballot in federal elections.',
+    'S. 5022|119|cannabis_reform':
+      'Would decriminalize and deschedule cannabis and provide for expunging certain cannabis offenses.',
+    'H.R. 5068|119|cannabis_reform':
+      'Would decriminalize and deschedule cannabis and provide for expunging certain cannabis offenses.',
+    'H.R. 5068|119|justice_reform':
+      'Would decriminalize and deschedule cannabis and provide for expunging certain cannabis offenses.',
+    'H.J.Res. 8|119|power_of_purse':
+      'Would amend the Constitution to let the President use a line item veto to reduce an appropriation.',
+    'H.R. 1180|119|power_of_purse':
+      "Would repeal the Impoundment Control Act of 1974, which limits the President's power to withhold appropriated funds.",
+    'H.R. 5449|119|redistricting_gerrymandering':
+      'Would require congressional maps to be drawn by independent commissions and generally bar mid-decade redistricting.',
+    'H.R. 158|119|redistricting_gerrymandering':
+      'Would require independent nonpartisan commissions to draw congressional districts.',
+    'H.R. 2069|119|gov_transparency':
+      'Requires agencies to report other transaction agreement spending on USAspending.gov.',
+    'H.R. 7974|119|gov_transparency':
+      'Would require real-time public access to federal award information.',
+    'H.R. 1589|119|immigration_reform':
+      'Would let certain immigrants who arrived as minors earn conditional and then permanent resident status.',
+    'H.R. 7221|119|institutional_homebuyers':
+      'Would bar certain large private funds and investment companies from buying single-family homes.',
+    'H.R. 154|119|voting_access':
+      'Would make Election Day a federal holiday.',
     // Empty-topic fills, batch 1 (119th). Lines are from each bill's official
     // title and GovInfo text. All but H.R. 4405 (Public Law 119-38) are still
     // pending, so they open "Would".
