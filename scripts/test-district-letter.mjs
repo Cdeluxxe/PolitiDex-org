@@ -34,7 +34,7 @@ const GOOD_BODY = "I live in your district and I care about clean drinking water
 
 function fake(over = {}) {
   const s = {
-    residency: new Map(), members: new Map(), budget: new Map(), letters: [], issues: new Set(["water", "medicaid_ok"]),
+    residency: new Map(), members: new Map(), budget: new Map(), letters: [], issues: new Set(["water", "medicaid_ok", "medicare"]),
     modelCalls: [], now: new Date("2026-12-06T20:00:00Z"), verified: true, replies: [],
   };
   const uid = "u1";
@@ -182,15 +182,22 @@ const draft = (extra = {}) => ({ action: "draft", pid: PID, issueKey: "water", a
   ok(s.modelCalls.length === 0, "recording never calls a model");
 }
 
-// ── 5. UNKNOWN ISSUE KEYS ───────────────────────────────────────────────────
+// ── 5. UNKNOWN ISSUE KEYS, AND FORMERLY MISSING ONES ───────────────────────
 {
   const { s, d } = fake();
+  // medicare was one of the 95 keys missing from dd_issue_keys; once seeded,
+  // a draft and a record on it are accepted like any other shipped key.
   let r = await J(await handle(post(draft({ issueKey: "medicare" })), d));
-  ok(r.status === 400 && r.code === "unknown_issue" && r.issueKey === "medicare" && /medicare/.test(r.error), "draft: an unknown key is refused and named");
-  ok(s.modelCalls.length === 0 && s.budget.size === 0, "an unknown key spends nothing and calls no model");
+  ok(r.status === 200 && r.ai === true, "draft: a formerly missing key like medicare is accepted");
   r = await J(await handle(post({ action: "record", pid: PID, issueKey: "medicare" }), d));
-  ok(r.status === 400 && r.code === "unknown_issue" && s.letters.length === 0, "record: an unknown key writes nothing");
-  r = await J(await handle(post(draft({ issueKey: "Bad Key!" })), d));
+  ok(r.counted === true && r.added === true && s.letters.some((l) => l.issueKey === "medicare"), "record: a formerly missing key like medicare is accepted");
+  const { s: sU, d: dU } = fake();
+  r = await J(await handle(post(draft({ issueKey: "not_a_real_issue" })), dU));
+  ok(r.status === 400 && r.code === "unknown_issue" && r.issueKey === "not_a_real_issue" && /not_a_real_issue/.test(r.error), "draft: an unknown key is refused and named");
+  ok(sU.modelCalls.length === 0 && sU.budget.size === 0, "an unknown key spends nothing and calls no model");
+  r = await J(await handle(post({ action: "record", pid: PID, issueKey: "not_a_real_issue" }), dU));
+  ok(r.status === 400 && r.code === "unknown_issue" && sU.letters.length === 0, "record: an unknown key writes nothing");
+  r = await J(await handle(post(draft({ issueKey: "Bad Key!" })), dU));
   ok(r.status === 400 && r.code === "bad_issue", "a malformed key is bad_issue");
 }
 
@@ -276,6 +283,18 @@ const draft = (extra = {}) => ({ action: "draft", pid: PID, issueKey: "water", a
   const schema = fs.readFileSync(path.join(ROOT, "db/schema.ts"), "utf8");
   const sl = schema.split('export const voiceLetters = pgTable(')[1].split("\n);\n")[0];
   ok(!/accountHash|account_hash/.test(sl), "schema.ts: voiceLetters has no account hash");
+  const issueKeys = JSON.parse(fs.readFileSync(path.join(ROOT, "db/issue-keys.json"), "utf8")).keys;
+  const seedSql = fs.readdirSync(path.join(ROOT, "netlify/database/migrations"), { recursive: true })
+    .filter((f) => String(f).endsWith(".sql"))
+    .map((f) => fs.readFileSync(path.join(ROOT, "netlify/database/migrations", f), "utf8"))
+    .join("\n");
+  const seeded = new Set();
+  for (const block of seedSql.matchAll(/INSERT INTO "?dd_issue_keys"?[^;]*?VALUES(.*?);/gis)) {
+    for (const k of block[1].matchAll(/\('([a-z0-9_]+)'\)/g)) seeded.add(k[1]);
+  }
+  const missing = issueKeys.filter((k) => !seeded.has(k));
+  ok(missing.length === 0 && seeded.size >= issueKeys.length, "every key in issue-keys.json is seeded into dd_issue_keys" + (missing.length ? " — missing: " + missing.join(",") : ""));
+  ok(/20261230000000_dd_issue_keys_remaining_vocabulary\.sql/.test(fs.readdirSync(path.join(ROOT, "netlify/database/migrations")).join("\n")) && /ON CONFLICT \("issue_key"\) DO NOTHING/.test(fs.readFileSync(path.join(ROOT, "netlify/database/migrations/20261230000000_dd_issue_keys_remaining_vocabulary.sql"), "utf8")), "the 95-key seed is idempotent and sorts after the letter tables");
   ok(fs.existsSync(path.join(ROOT, "rep-contacts.js")) && /window\.PDX_REP_CONTACTS/.test(fs.readFileSync(path.join(ROOT, "rep-contacts.js"), "utf8")), "rep-contacts.js defines PDX_REP_CONTACTS");
   const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
   ok(!/rep-contacts|district-letter/.test(sw), "sw.js is untouched by this feature");

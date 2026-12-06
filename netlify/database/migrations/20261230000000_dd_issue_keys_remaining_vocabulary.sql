@@ -1,0 +1,116 @@
+-- ─────────────────────────────────────────────────────────────────────────────
+-- Seed the 95 ISSUE_MAP keys that were never written into dd_issue_keys
+-- ─────────────────────────────────────────────────────────────────────────────
+-- WHY. The original seed (20261029000000) wrote 121 keys, and four later
+-- migrations added iran_policy, ukraine_policy, yemen_policy and
+-- venezuela_policy, for 125. db/issue-keys.json — the generated mirror of
+-- ISSUE_MAP — holds 220. The 95 that were missing include medicare, medicaid
+-- and minimum_wage. voice_letters and the district-board composers both
+-- foreign-key this table, so a letter or a post on those issues was refused.
+--
+-- WHAT IT DOES. Inserts exactly those 95 keys, the same column and the same
+-- ON CONFLICT ("issue_key") DO NOTHING as the original seed, so re-applying
+-- is a no-op. It adds no table, alters no table and edits no applied
+-- migration. Colt approved adding all 95 on Dec 6, 2026, so people can write
+-- letters and post about them on district boards.
+--
+-- WHY THE VERSION WAS HAND-SET. One version after
+-- 20261229000000_create_voice_letters.
+
+INSERT INTO "dd_issue_keys" ("issue_key") VALUES
+	('aca_subsidies'),
+	('ai_deepfakes_elections'),
+	('ai_jobs_automation'),
+	('ai_regulation'),
+	('antitrust_big_tech'),
+	('asylum_rules'),
+	('bail_reform'),
+	('birthright_citizenship'),
+	('border_wall'),
+	('cartel_strikes'),
+	('child_tax_credit'),
+	('china_policy'),
+	('chips_manufacturing'),
+	('civil_asset_forfeiture'),
+	('congress_pay'),
+	('contraception_access'),
+	('corporate_tax_rate'),
+	('cybersecurity'),
+	('daca_dreamers'),
+	('dc_statehood'),
+	('death_penalty'),
+	('debt_ceiling'),
+	('e_verify'),
+	('electoral_college'),
+	('end_fed'),
+	('english_official_language'),
+	('epstein_files_transparency'),
+	('estate_tax'),
+	('ev_mandates'),
+	('fed_independence'),
+	('federal_workforce_cuts'),
+	('flag_burning'),
+	('food_safety'),
+	('foreign_election_interference'),
+	('foreign_farmland_ownership'),
+	('gig_worker_rights'),
+	('government_shutdowns'),
+	('great_salt_lake'),
+	('h1b_visas'),
+	('institutional_homebuyers'),
+	('insulin_costs'),
+	('iran_hostilities'),
+	('irs_funding'),
+	('israel_military_aid'),
+	('ivf_access'),
+	('kids_online_safety'),
+	('lobbying_revolving_door'),
+	('long_term_care'),
+	('mail_voting'),
+	('medicaid'),
+	('medical_debt'),
+	('medicare'),
+	('mifepristone'),
+	('military_draft'),
+	('mine_cleanup'),
+	('minimum_wage'),
+	('nato_commitment'),
+	('net_neutrality'),
+	('no_new_wars'),
+	('no_tax_on_tips'),
+	('noncompete_agreements'),
+	('north_korea_policy'),
+	('nuclear_power'),
+	('opioid_crisis'),
+	('pandemic_preparedness'),
+	('pardon_power'),
+	('police_reform'),
+	('postal_service'),
+	('private_prisons'),
+	('proof_of_citizenship'),
+	('public_health_vs_chemical_liability'),
+	('puerto_rico_status'),
+	('ranked_choice_voting'),
+	('redistricting_gerrymandering'),
+	('retirement_savings'),
+	('right_to_repair'),
+	('russia_sanctions'),
+	('safety_net_work_requirements'),
+	('same_sex_marriage'),
+	('sanctuary_cities'),
+	('school_library_books'),
+	('school_safety'),
+	('scotus_ethics'),
+	('section_230'),
+	('senate_filibuster'),
+	('snap_benefits'),
+	('student_debt_college_access'),
+	('taiwan_support'),
+	('tiktok_ban'),
+	('trans_athletes'),
+	('tribal_consultation'),
+	('ukraine_aid'),
+	('union_rights'),
+	('usaid_foreign_aid'),
+	('wealth_inequality_tax_fairness')
+ON CONFLICT ("issue_key") DO NOTHING;
