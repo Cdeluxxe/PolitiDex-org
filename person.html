@@ -2349,25 +2349,27 @@ window.PDXLazy = (function () {
   </script>
 
   <!--pdx:boot-splash-->
-  <!-- PDX boot splash: a centered mark that waits ~300ms, washes the 13
-       family colors across the mark as a looping rainbow, and always gets
-       out of the way. Source of truth:
+  <!-- PDX boot splash: a centered mark that waits ~300ms, washes red,
+       white and blue through the PDX letters like ink in water, ripples
+       like a flag, and always gets out of the way. Source of truth:
        boot-splash.js. Identical on index, person, issue and bill. -->
   <script>
 /* ═══════════════════════════════════════════════════════════════════════════
    boot-splash.js — the PolitiDex boot mark
    ────────────────────────────────────────────────────────────────────────────
    A centered PDX mark on the site navy, shown only when the page is still
-   booting after ~300ms (no flash on a fast load). It washes the 13 core
-   family colors from issue-colors.js across the mark as a looping rainbow
-   gradient and pulses gently, then fades out at first meaningful paint
-   (DOMContentLoaded + two animation frames) or when anything calls
-   PDXBoot.ready(). A safety timer always removes it at ~8s so a hung
-   request, including a Firestore quota error, can never trap the page or
-   hide "Reading the record…".
+   booting after ~300ms (no flash on a fast load). It washes the site's red,
+   white and blue through the mark like ink bleeding into water — a compact
+   blob that travels the P, the gold columns under it, the D, the X, then
+   the packed blue bars, hopping faster across the tight gaps — and the
+   mark itself ripples in vertical slices, left to right, like a flag in
+   the wind. It fades out at first meaningful paint (DOMContentLoaded +
+   two animation frames) or when anything calls PDXBoot.ready(). A safety
+   timer always removes it at ~8s so a hung request, including a Firestore
+   quota error, can never trap the page or hide "Reading the record…".
 
-   prefers-reduced-motion: the real mark with a still rainbow gradient, no
-   slide and no pulse.
+   prefers-reduced-motion: the real mark with a still red-white-blue wash,
+   no ink motion, no ripple and no sheen.
    The overlay never sets overflow on html or body, never captures taps
    (pointer-events: none), and adds no new asset beyond the existing
    /assets/pdx-mark-header.png already used in the chrome.
@@ -2382,15 +2384,36 @@ window.PDXLazy = (function () {
   try {
     if (window.PDXBoot) return;
 
-    // The 13 core family colors, in the same key order as PALETTE in
-    // issue-colors.js. Copied here because this script must run before that
-    // module has loaded. The test fails the build if the two lists drift.
-    var COLORS = ['#F5A623','#2EC4B6','#4EA8DE','#FF6B4A','#E83E8C','#8B9BB4','#2ECC71','#E74C3C','#6C5CE7','#64748B','#FB923C','#FD79A8','#0984E3'];
+    // Brand red, white and blue already used together on the academy
+    // progress bar and the ballot section rule (app.css). White is #ffffff
+    // so the mark still reads on the site navy. Copied here because this
+    // script must run before the rest of the page has loaded.
+    var COLORS = ['#c0152a','#ffffff','#3b82f6'];
     var MARK = '/assets/pdx-mark-header.png';
     var BG = '#0a0f1e'; // issue-colors.js DARK_BG — the site navy
     var DELAY = 300;
     var LIMIT = 8000;
     var FADE = 280;
+    var CYCLE = 2.1; // seconds — all three colors show clearly in the 4s demo
+    var COLS = 6;
+
+    // Centers (x%, y%, scale, t 0-1) along the logo. The path starts at the
+    // top of the P, runs down the stem and through the bowl, hops the tight
+    // gold columns, crosses the D, hops to the X, then hops the packed blue
+    // bars. Short gaps in t are the fast hops between close shapes.
+    var PATH = [
+      [22, 40, 0.32, 0],
+      [20, 64, 0.36, 0.14],
+      [30, 48, 0.40, 0.26],
+      [36, 68, 0.34, 0.32],
+      [52, 50, 0.42, 0.50],
+      [68, 48, 0.40, 0.58],
+      [80, 54, 0.45, 0.72],
+      [88, 62, 0.40, 0.80],
+      [76, 78, 0.38, 0.86],
+      [62, 80, 0.40, 0.91],
+      [48, 80, 0.42, 0.96]
+    ];
 
     var shown = false, done = false;
     var showT = 0, killT = 0, hideT = 0;
@@ -2436,27 +2459,73 @@ window.PDXLazy = (function () {
       hideT = setTimeout(drop, FADE + 80);
     }
 
-    // Two copies of the 13 family colors, left to right. background-size
-    // 200% shows one full set at a time; sliding to 100% lands on the
-    // second copy, so the loop has no seam.
-    function gradient() {
-      return 'linear-gradient(90deg,' + COLORS.concat(COLORS).join(',') + ')';
+    function stillWash() {
+      return 'linear-gradient(125deg,' + COLORS[0] + ' 0%,' + COLORS[1] + ' 48%,' + COLORS[2] + ' 100%)';
     }
 
-    function css() {
-      var quiet = reduced();
+    // Soft, slightly irregular ink head — edges feather; the motion comes
+    // from transform on the layer, not from a wipe or a corner flood.
+    function inkBg(c) {
+      return 'radial-gradient(ellipse 70% 85% at 50% 50%,' + c + ' 0%,' + c + ' 28%,transparent 62%),' +
+        'radial-gradient(ellipse 90% 65% at 42% 58%,' + c + ' 0%,' + c + ' 18%,transparent 52%),' +
+        'radial-gradient(ellipse 60% 80% at 60% 40%,' + c + ' 0%,' + c + ' 16%,transparent 48%)';
+    }
+
+    function inkXf(pt) {
+      return 'transform:translate(' + (pt[0] - 50) + '%,' + (pt[1] - 50) + '%) scale(' + pt[2] + ')';
+    }
+
+    function inkKeys(name, color, start, end) {
+      var travelEnd = start + (end - start) * 0.86;
+      var frames = [];
+      var hideUntil = (start - 0.15).toFixed(2);
+      frames.push('0%,' + hideUntil + '%{opacity:0;' + inkXf(PATH[0]) + ';background-color:transparent}');
+      var i, pct;
+      for (i = 0; i < PATH.length; i++) {
+        pct = start + PATH[i][3] * (travelEnd - start);
+        frames.push(pct.toFixed(2) + '%{opacity:1;' + inkXf(PATH[i]) + ';background-color:transparent}');
+      }
+      frames.push(end.toFixed(2) + '%{opacity:1;transform:translate(0,0) scale(2.5);background-color:' + color + '}');
+      if (end < 99.5) {
+        frames.push((end + 0.15).toFixed(2) + '%,100%{opacity:0;' + inkXf(PATH[0]) + ';background-color:transparent}');
+      }
+      return '@keyframes ' + name + '{' + frames.join('') + '}';
+    }
+
+    function colRules() {
+      var out = '', i, left, right, delay;
+      for (i = 0; i < COLS; i++) {
+        left = (i * 100 / COLS).toFixed(3);
+        right = (100 - ((i + 1) * 100 / COLS)).toFixed(3);
+        delay = (i * 0.08 - 0.7).toFixed(2);
+        out += '#pdx-boot-splash .pdx-boot-col[data-c="' + i + '"]{clip-path:inset(0 ' + right + '% 0 ' + left + '%);-webkit-clip-path:inset(0 ' + right + '% 0 ' + left + '%);animation-delay:' + delay + 's}';
+      }
+      return out;
+    }
+
+    function css(quiet) {
+      var mask = '-webkit-mask:url(' + MARK + ') center/contain no-repeat;mask:url(' + MARK + ') center/contain no-repeat;';
       return (
         '#pdx-boot-splash{position:fixed;inset:0;z-index:8000;display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:' + BG + ';pointer-events:none;opacity:0;transition:opacity ' + FADE + 'ms ease;}' +
         '#pdx-boot-splash.is-on{opacity:1;}' +
         '#pdx-boot-splash.is-off{opacity:0;}' +
-        '#pdx-boot-splash .pdx-boot-mark{display:block;width:6rem;height:6rem;max-width:40vw;max-height:40vw;' +
-          'background-image:' + gradient() + ';' +
-          'background-size:200% 100%;background-position:0% 50%;' +
-          '-webkit-mask:url(' + MARK + ') center/contain no-repeat;mask:url(' + MARK + ') center/contain no-repeat;}' +
+        '#pdx-boot-splash .pdx-boot-mark{position:relative;display:block;width:6rem;height:6rem;max-width:40vw;max-height:40vw;' +
+          (quiet ? ('background-image:' + stillWash() + ';background-size:100% 100%;' + mask) : 'background:transparent;') + '}' +
         (quiet ? '' : (
-          '#pdx-boot-splash .pdx-boot-mark{animation:pdx-boot-colors 6s linear infinite,pdx-boot-pulse 1.8s ease-in-out infinite;}' +
-          '@keyframes pdx-boot-pulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 10px rgba(255,255,255,.16))}50%{transform:scale(1.06);filter:drop-shadow(0 0 22px rgba(255,255,255,.34))}}' +
-          '@keyframes pdx-boot-colors{0%{background-position:0% 50%}100%{background-position:100% 50%}}'
+          '#pdx-boot-splash .pdx-boot-col{position:absolute;inset:0;' + mask + 'animation:pdx-boot-ripple .7s ease-in-out infinite;}' +
+          colRules() +
+          '#pdx-boot-splash .pdx-boot-col::before{content:"";position:absolute;inset:0;background:' + COLORS[0] + ';animation:pdx-boot-fill ' + CYCLE + 's linear infinite;}' +
+          '#pdx-boot-splash .pdx-boot-col::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:250% 100%;animation:pdx-boot-sheen 1s ease-in-out infinite;}' +
+          '#pdx-boot-splash .pdx-boot-ink{position:absolute;inset:0;opacity:0;pointer-events:none;}' +
+          '#pdx-boot-splash .pdx-boot-ink-w{background-image:' + inkBg(COLORS[1]) + ';animation:pdx-boot-ink-w ' + CYCLE + 's linear infinite;}' +
+          '#pdx-boot-splash .pdx-boot-ink-b{background-image:' + inkBg(COLORS[2]) + ';animation:pdx-boot-ink-b ' + CYCLE + 's linear infinite;}' +
+          '#pdx-boot-splash .pdx-boot-ink-r{background-image:' + inkBg(COLORS[0]) + ';animation:pdx-boot-ink-r ' + CYCLE + 's linear infinite;}' +
+          '@keyframes pdx-boot-ripple{0%,100%{transform:translateY(0)}25%{transform:translateY(-16%)}75%{transform:translateY(16%)}}' +
+          '@keyframes pdx-boot-sheen{0%{background-position:120% 0;opacity:0}25%{opacity:1}100%{background-position:-40% 0;opacity:0}}' +
+          '@keyframes pdx-boot-fill{0%,6%{background:' + COLORS[0] + '}33%,39%{background:' + COLORS[1] + '}66%,72%{background:' + COLORS[2] + '}100%{background:' + COLORS[0] + '}}' +
+          inkKeys('pdx-boot-ink-w', COLORS[1], 6, 33) +
+          inkKeys('pdx-boot-ink-b', COLORS[2], 39, 66) +
+          inkKeys('pdx-boot-ink-r', COLORS[0], 72, 100)
         )) +
         '#pdx-boot-splash .pdx-boot-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}'
       );
@@ -2467,9 +2536,10 @@ window.PDXLazy = (function () {
       if (!document.body) return;
       shown = true;
       mark('boot-splash-shown');
+      var quiet = reduced();
       var st = document.createElement('style');
       st.id = 'pdx-boot-splash-css';
-      st.textContent = css();
+      st.textContent = css(quiet);
       (document.head || document.documentElement).appendChild(st);
       var el = document.createElement('div');
       el.id = 'pdx-boot-splash';
@@ -2479,6 +2549,21 @@ window.PDXLazy = (function () {
       var markEl = document.createElement('span');
       markEl.className = 'pdx-boot-mark';
       markEl.setAttribute('aria-hidden', 'true');
+      if (!quiet) {
+        var kinds = ['w', 'b', 'r'];
+        var c, k, col, ink;
+        for (c = 0; c < COLS; c++) {
+          col = document.createElement('span');
+          col.className = 'pdx-boot-col';
+          col.setAttribute('data-c', String(c));
+          for (k = 0; k < kinds.length; k++) {
+            ink = document.createElement('span');
+            ink.className = 'pdx-boot-ink pdx-boot-ink-' + kinds[k];
+            col.appendChild(ink);
+          }
+          markEl.appendChild(col);
+        }
+      }
       var sr = document.createElement('span');
       sr.className = 'pdx-boot-sr';
       sr.textContent = 'Loading PolitiDex';
