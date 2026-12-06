@@ -67,7 +67,7 @@
       </div>
       <h1 class="section-title font-display text-5xl md:text-6xl tracking-wider mb-3">PRIVACY</h1>
       <p class="text-steel-300 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">This page describes what PolitiDex actually collects when you use the site, why, who it is shared with, and how to ask us to delete it. We do not sell your data.</p>
-      <p class="text-steel-500 text-xs font-condensed tracking-widest uppercase mt-3">Last updated December 4, 2026</p>
+      <p class="text-steel-500 text-xs font-condensed tracking-widest uppercase mt-3">Last updated December 6, 2026</p>
     </div>
 
     <div class="pdx-legal bg-navy-800/70 border border-white/8 rounded-2xl p-5 sm:p-7">
@@ -100,6 +100,9 @@
       <h2>People's Mandate and similar actions</h2>
       <p>Some write actions on the site, such as supporting a People's Mandate item, are rate-limited. Those limits are stored as hashed counters for a short window so one script cannot flood the count. They are not a profile of you, and they are not published.</p>
 
+      <h2>Writing to your reps</h2>
+      <p>The "Contact your rep" letter is yours. PolitiDex never sends it. You copy it and send it yourself through your rep's official form, website or email. If you are a verified resident and ask for AI help with a letter to your own rep, the issue you picked, your own words and the official record we cite are sent to an AI model (Anthropic's Claude, through Netlify's AI Gateway) to write the draft. We do not store your letter or your own words. When you tap "Use this letter" on an issue, we save one count for that seat, issue, month and kind of office (like US House), tied to the same hashed seat identifier the district boards use, so we can show how many verified neighbors wrote about an issue and which kind of office the letter was for. We do not save your name, address, email, letter text, or the position you asked for. We also keep a hashed daily count of AI drafts so the daily limit works. Counts under 5 are never shown.</p>
+
       <h2>Who this is shared with</h2>
       <p>We share data with the services that actually run these features, and only as needed to provide them:</p>
       <ul>
@@ -107,6 +110,7 @@
         <li>Google Firebase, for accounts and sign-in.</li>
         <li>Stripe, if you become a member, for payment.</li>
         <li>Didit, if you use a residency check, for identity verification.</li>
+        <li>Anthropic, through Netlify's AI Gateway, if you ask for an AI-drafted letter, to write the draft.</li>
         <li>Resend, if you opt into the email digest, for sending that email.</li>
       </ul>
       <p>We do not sell your data. We do not share it with advertisers. We may disclose information if the law requires it.</p>
