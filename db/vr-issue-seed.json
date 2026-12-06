@@ -1371,14 +1371,6 @@
           "supportMeaning": "yea_supports",
           "rationale": "Sec. 1101 of Public Law 117-2 extends the temporary increase in SNAP benefits from June 30 to September 30, 2021, and adds money for SNAP administration. A yea votes to protect and extend SNAP benefits. Weighted 45, the weight this act's other single-section rows carry (econ_workers).",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ2/html/PLAW-117publ2.htm"
-        },
-        {
-          "issueKey": "cut_spending",
-          "weight": 45,
-          "isPrimary": false,
-          "supportMeaning": "yea_opposes",
-          "rationale": "CRS summary (public law): provides additional COVID-19 relief funding across the economy; already reads national_debt opposes.",
-          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr1319enr/html/BILLS-117hr1319enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117hr1319.xml"
@@ -1437,14 +1429,6 @@
           "isPrimary": false,
           "supportMeaning": "yea_opposes",
           "rationale": "The act's new spending was only partially offset; a yea increases the deficit. Weighted low for the same reason as the climate slice — it is a consequence, not the stated purpose."
-        },
-        {
-          "issueKey": "cut_spending",
-          "weight": 45,
-          "isPrimary": false,
-          "supportMeaning": "yea_opposes",
-          "rationale": "CRS summary (public law): \"provides new funding for infrastructure projects\"; already reads national_debt opposes.",
-          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr3684enr/html/BILLS-117hr3684enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117hr3684.xml"
@@ -1490,14 +1474,6 @@
           "supportMeaning": "yea_supports",
           "rationale": "Division A, the CHIPS Act of 2022 (Public Law 117-167), funds semiconductor manufacturing incentives (Secs. 102 and 103) and creates an advanced manufacturing investment tax credit (Sec. 107). Those subsidies and credits are this key's subject, so a yea votes for them. Weighted 100, the weight its tech_innovation row already carries.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-117publ167/html/PLAW-117publ167.htm"
-        },
-        {
-          "issueKey": "cut_spending",
-          "weight": 45,
-          "isPrimary": false,
-          "supportMeaning": "yea_opposes",
-          "rationale": "CRS summary (public law): \"provides funds to support the domestic production of semiconductors\"; already reads national_debt opposes.",
-          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-117hr4346enr/html/BILLS-117hr4346enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/117/hr/BILLSTATUS-117hr4346.xml"
@@ -1982,14 +1958,6 @@
           "supportMeaning": "yea_supports",
           "rationale": "The Rebuilding Economic Prosperity and Opportunity for Ukrainians (REPO) Act division of Public Law 118-50 (Division F in the enacted text) directs the seizure of frozen Russian sovereign assets. A yea votes for that step against Russia's government. Weighted 45, the same as the division-level row this bill carries for the fentanyl division, because it is one division of the package.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-118publ50/html/PLAW-118publ50.htm"
-        },
-        {
-          "issueKey": "usaid_foreign_aid",
-          "weight": 45,
-          "isPrimary": false,
-          "supportMeaning": "yea_opposes",
-          "rationale": "CRS summary (public law): funds International Disaster Assistance, Migration and Refugee Assistance and the Economic Support Fund; this key is cutting foreign aid.",
-          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm"
         }
       ],
       "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/118/hr/BILLSTATUS-118hr815.xml"

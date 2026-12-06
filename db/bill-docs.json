@@ -621,11 +621,6 @@
      "d": "s"
     },
     {
-     "i": "Cut Federal Spending & Reduce Debt",
-     "k": "cut_spending",
-     "d": "o"
-    },
-    {
      "i": "Expand Healthcare Access",
      "k": "healthcare",
      "l": "Expanded Affordable Care Act premium tax credits; the House cleared it 220-211, the Senate 50-49.",
@@ -1394,11 +1389,6 @@
      "d": "s"
     },
     {
-     "i": "Cut Federal Spending & Reduce Debt",
-     "k": "cut_spending",
-     "d": "o"
-    },
-    {
      "i": "Public Transit & Transportation",
      "k": "transit",
      "l": "Reauthorized federal public transportation and funded passenger and freight rail; the House cleared it 228-206, the Senate 69-30.",
@@ -1511,11 +1501,6 @@
      "i": "CHIPS & Factory Incentives",
      "k": "chips_manufacturing",
      "d": "s"
-    },
-    {
-     "i": "Cut Federal Spending & Reduce Debt",
-     "k": "cut_spending",
-     "d": "o"
     },
     {
      "i": "Innovation & Light Rules",
@@ -3296,11 +3281,6 @@
      "i": "Ukraine",
      "k": "ukraine_policy",
      "l": "Carried the Ukraine security supplemental as Division B of the 2024 national-security package; the Senate concurred 79-18."
-    },
-    {
-     "i": "USAID & Foreign Aid Cuts",
-     "k": "usaid_foreign_aid",
-     "d": "o"
     }
    ],
    "st": "enacted",
