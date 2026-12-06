@@ -931,8 +931,8 @@
 <body class="bg-navy-900 text-white font-body">
 
   <!--pdx:boot-splash-->
-  <!-- PDX boot splash: a centered mark that waits ~300ms, washes the 13
-       family colors across the mark as a looping rainbow, and always gets
+  <!-- PDX boot splash: a centered mark that waits ~300ms, washes red,
+       white and blue through the mark like ink in water, and always gets
        out of the way. Source of truth:
        boot-splash.js. Identical on index, person, issue and bill. -->
   <script>
@@ -940,16 +940,17 @@
    boot-splash.js — the PolitiDex boot mark
    ────────────────────────────────────────────────────────────────────────────
    A centered PDX mark on the site navy, shown only when the page is still
-   booting after ~300ms (no flash on a fast load). It washes the 13 core
-   family colors from issue-colors.js across the mark as a looping rainbow
-   gradient and pulses gently, then fades out at first meaningful paint
+   booting after ~300ms (no flash on a fast load). It washes the site's red,
+   white and blue through the mark like ink bleeding into water — soft,
+   irregular blobs that grow and drift along a path, not a straight wipe —
+   and pulses gently, then fades out at first meaningful paint
    (DOMContentLoaded + two animation frames) or when anything calls
    PDXBoot.ready(). A safety timer always removes it at ~8s so a hung
    request, including a Firestore quota error, can never trap the page or
    hide "Reading the record…".
 
-   prefers-reduced-motion: the real mark with a still rainbow gradient, no
-   slide and no pulse.
+   prefers-reduced-motion: the real mark with a still red-white-blue wash,
+   no ink motion and no pulse.
    The overlay never sets overflow on html or body, never captures taps
    (pointer-events: none), and adds no new asset beyond the existing
    /assets/pdx-mark-header.png already used in the chrome.
@@ -964,10 +965,11 @@
   try {
     if (window.PDXBoot) return;
 
-    // The 13 core family colors, in the same key order as PALETTE in
-    // issue-colors.js. Copied here because this script must run before that
-    // module has loaded. The test fails the build if the two lists drift.
-    var COLORS = ['#F5A623','#2EC4B6','#4EA8DE','#FF6B4A','#E83E8C','#8B9BB4','#2ECC71','#E74C3C','#6C5CE7','#64748B','#FB923C','#FD79A8','#0984E3'];
+    // Brand red, white and blue already used together on the academy
+    // progress bar and the ballot section rule (app.css). White is #ffffff
+    // so the mark still reads on the site navy. Copied here because this
+    // script must run before the rest of the page has loaded.
+    var COLORS = ['#c0152a','#ffffff','#3b82f6'];
     var MARK = '/assets/pdx-mark-header.png';
     var BG = '#0a0f1e'; // issue-colors.js DARK_BG — the site navy
     var DELAY = 300;
@@ -1018,27 +1020,49 @@
       hideT = setTimeout(drop, FADE + 80);
     }
 
-    // Two copies of the 13 family colors, left to right. background-size
-    // 200% shows one full set at a time; sliding to 100% lands on the
-    // second copy, so the loop has no seam.
-    function gradient() {
-      return 'linear-gradient(90deg,' + COLORS.concat(COLORS).join(',') + ')';
+    // Soft still wash of the three brand colors, used when the reader
+    // prefers reduced motion. Not a hard vertical stripe.
+    function stillWash() {
+      return 'linear-gradient(125deg,' + COLORS[0] + ' 0%,' + COLORS[1] + ' 48%,' + COLORS[2] + ' 100%)';
     }
 
-    function css() {
-      var quiet = reduced();
+    // One ink layer is three overlapping elliptical radials. The cores stay
+    // solid so the new color can cover the mark; the falloff is long so the
+    // edge feathers instead of drawing a hard line. Motion is transform and
+    // opacity only — no SVG filters, no CSS blur — so it stays cheap on
+    // a phone. A late background-color snap guarantees a full cover before
+    // the fill takes over and the layer resets.
+    function inkBg(c) {
+      return 'radial-gradient(ellipse 70% 88% at 36% 40%,' + c + ' 0%,' + c + ' 30%,transparent 62%),' +
+        'radial-gradient(ellipse 86% 60% at 66% 58%,' + c + ' 0%,' + c + ' 24%,transparent 58%),' +
+        'radial-gradient(ellipse 58% 74% at 48% 28%,' + c + ' 0%,' + c + ' 20%,transparent 54%)';
+    }
+
+    function css(quiet) {
       return (
         '#pdx-boot-splash{position:fixed;inset:0;z-index:8000;display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:' + BG + ';pointer-events:none;opacity:0;transition:opacity ' + FADE + 'ms ease;}' +
         '#pdx-boot-splash.is-on{opacity:1;}' +
         '#pdx-boot-splash.is-off{opacity:0;}' +
-        '#pdx-boot-splash .pdx-boot-mark{display:block;width:6rem;height:6rem;max-width:40vw;max-height:40vw;' +
-          'background-image:' + gradient() + ';' +
-          'background-size:200% 100%;background-position:0% 50%;' +
+        '#pdx-boot-splash .pdx-boot-mark{position:relative;display:block;width:6rem;height:6rem;max-width:40vw;max-height:40vw;' +
+          (quiet
+            ? ('background-image:' + stillWash() + ';background-size:100% 100%;')
+            : 'background:transparent;') +
           '-webkit-mask:url(' + MARK + ') center/contain no-repeat;mask:url(' + MARK + ') center/contain no-repeat;}' +
         (quiet ? '' : (
-          '#pdx-boot-splash .pdx-boot-mark{animation:pdx-boot-colors 6s linear infinite,pdx-boot-pulse 1.8s ease-in-out infinite;}' +
+          '#pdx-boot-splash .pdx-boot-fill{position:absolute;inset:0;background:' + COLORS[0] + ';animation:pdx-boot-fill 6s linear infinite;}' +
+          '#pdx-boot-splash .pdx-boot-ink{position:absolute;width:180%;height:180%;left:-40%;top:-40%;opacity:0;pointer-events:none;}' +
+          '#pdx-boot-splash .pdx-boot-ink-w{background-image:' + inkBg(COLORS[1]) + ';animation:pdx-boot-ink-w 6s linear infinite;}' +
+          '#pdx-boot-splash .pdx-boot-ink-b{background-image:' + inkBg(COLORS[2]) + ';animation:pdx-boot-ink-b 6s linear infinite;}' +
+          '#pdx-boot-splash .pdx-boot-ink-r{background-image:' + inkBg(COLORS[0]) + ';animation:pdx-boot-ink-r 6s linear infinite;}' +
+          '#pdx-boot-splash .pdx-boot-mark{animation:pdx-boot-pulse 1.8s ease-in-out infinite;}' +
           '@keyframes pdx-boot-pulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 10px rgba(255,255,255,.16))}50%{transform:scale(1.06);filter:drop-shadow(0 0 22px rgba(255,255,255,.34))}}' +
-          '@keyframes pdx-boot-colors{0%{background-position:0% 50%}100%{background-position:100% 50%}}'
+          '@keyframes pdx-boot-fill{0%,8%{background:' + COLORS[0] + '}33%,41%{background:' + COLORS[1] + '}66%,74%{background:' + COLORS[2] + '}100%{background:' + COLORS[0] + '}}' +
+          // White bleeds in from the lower left and drifts up-right.
+          '@keyframes pdx-boot-ink-w{0%,7.9%{opacity:0;transform:translate(-30%,22%) scale(.18);background-color:transparent}8%{opacity:1;transform:translate(-30%,22%) scale(.18);background-color:transparent}20%{opacity:1;transform:translate(-8%,8%) scale(.9);background-color:transparent}33%{opacity:1;transform:translate(10%,-12%) scale(2.35);background-color:' + COLORS[1] + '}33.1%,100%{opacity:0;transform:translate(-30%,22%) scale(.18);background-color:transparent}}' +
+          // Blue starts high and flows down-left.
+          '@keyframes pdx-boot-ink-b{0%,40.9%{opacity:0;transform:translate(18%,-28%) scale(.18);background-color:transparent}41%{opacity:1;transform:translate(18%,-28%) scale(.18);background-color:transparent}53%{opacity:1;transform:translate(2%,-4%) scale(.9);background-color:transparent}66%{opacity:1;transform:translate(-12%,14%) scale(2.35);background-color:' + COLORS[2] + '}66.1%,100%{opacity:0;transform:translate(18%,-28%) scale(.18);background-color:transparent}}' +
+          // Red comes in from the right and spreads left through the mark.
+          '@keyframes pdx-boot-ink-r{0%,73.9%{opacity:0;transform:translate(28%,6%) scale(.18);background-color:transparent}74%{opacity:1;transform:translate(28%,6%) scale(.18);background-color:transparent}86%{opacity:1;transform:translate(6%,2%) scale(.9);background-color:transparent}100%{opacity:1;transform:translate(-14%,-8%) scale(2.35);background-color:' + COLORS[0] + '}}'
         )) +
         '#pdx-boot-splash .pdx-boot-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}'
       );
@@ -1049,9 +1073,10 @@
       if (!document.body) return;
       shown = true;
       mark('boot-splash-shown');
+      var quiet = reduced();
       var st = document.createElement('style');
       st.id = 'pdx-boot-splash-css';
-      st.textContent = css();
+      st.textContent = css(quiet);
       (document.head || document.documentElement).appendChild(st);
       var el = document.createElement('div');
       el.id = 'pdx-boot-splash';
@@ -1061,6 +1086,17 @@
       var markEl = document.createElement('span');
       markEl.className = 'pdx-boot-mark';
       markEl.setAttribute('aria-hidden', 'true');
+      if (!quiet) {
+        var fill = document.createElement('span');
+        fill.className = 'pdx-boot-fill';
+        markEl.appendChild(fill);
+        var kinds = ['w', 'b', 'r'];
+        for (var i = 0; i < kinds.length; i++) {
+          var ink = document.createElement('span');
+          ink.className = 'pdx-boot-ink pdx-boot-ink-' + kinds[i];
+          markEl.appendChild(ink);
+        }
+      }
       var sr = document.createElement('span');
       sr.className = 'pdx-boot-sr';
       sr.textContent = 'Loading PolitiDex';

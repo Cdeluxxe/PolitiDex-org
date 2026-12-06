@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // ─────────────────────────────────────────────────────────────────────────────
-// test-boot-splash.mjs — the boot mark waits, washes a rainbow of family colors, and leaves
+// test-boot-splash.mjs — the boot mark waits, washes red, white and blue like ink, and leaves
 // ─────────────────────────────────────────────────────────────────────────────
 // The splash is a display-only boot mark. It must never flash on a fast load,
 // never trap the page, never lock the body, never invent a color, and never
-// hide "Reading the record…" or an error state. The 13 colors are the ones
-// issue-colors.js already publishes, shown all at once as a looping gradient.
-// The mark is the existing header asset.
+// hide "Reading the record…" or an error state. The three colors are the
+// site's existing red, white and blue, flowing through the mark as soft
+// ink-like blobs rather than a straight wipe. The mark is the existing
+// header asset.
 //
 //   node scripts/test-boot-splash.mjs
 // ─────────────────────────────────────────────────────────────────────────────
@@ -61,21 +62,27 @@ for (const name of SHELLS) {
 ok(new Set(SHELLS.map((n) => snippets[n])).size === 1,
   "the four shells do not carry identical splash blocks");
 
-// ── 2. Colors come from issue-colors.js, not a new palette ──────────────────
-section("13 core family colors, from issue-colors.js");
-const paletteBlock = COLORS_SRC.match(/var PALETTE = \[([\s\S]*?)\];/);
-must(paletteBlock, "issue-colors.js no longer declares var PALETTE = […]");
-const paletteColors = [...paletteBlock[1].matchAll(/'(#[0-9A-Fa-f]{6})'/g)].map((m) => m[1]);
-ok(paletteColors.length === 13, `PALETTE has ${paletteColors.length} colors, not 13`);
+// ── 2. Colors are the site's existing red, white and blue ───────────────────
+section("red, white and blue, from the existing brand trio");
+const BRAND = ["#c0152a", "#ffffff", "#3b82f6"];
 const splashColors = [...JS.matchAll(/'(#[0-9A-Fa-f]{6})'/g)].map((m) => m[1]);
-// The first 13 hex literals in boot-splash.js are the palette; BG is also a hex.
-ok(splashColors[0] === paletteColors[0] && splashColors.slice(0, 13).join() === paletteColors.join(),
-  "boot-splash.js COLORS is not the PALETTE list from issue-colors.js, in order: " +
-  `splash=${splashColors.slice(0, 13).join(" ")} palette=${paletteColors.join(" ")}`);
+ok(splashColors[0] === BRAND[0] && splashColors.slice(0, 3).join() === BRAND.join(),
+  "boot-splash.js COLORS is not the brand red, white and blue, in order: " +
+  `splash=${splashColors.slice(0, 3).join(" ")} brand=${BRAND.join(" ")}`);
+ok(splashColors.filter((c) => c !== "#0a0f1e").every((c) => BRAND.includes(c)),
+  "boot-splash.js introduces a hex that is not the brand trio or the site navy");
 ok(/var BG = '#0a0f1e'/.test(JS) && COLORS_SRC.includes("var DARK_BG = '#0a0f1e'"),
   "the splash background is not the site navy from issue-colors.js DARK_BG");
-ok(JS.includes("issue-colors.js"),
-  "boot-splash.js does not name issue-colors.js as the color source");
+const academy = read("academy.html");
+const appCss = read("app.css");
+ok(academy.includes("#c0152a") && academy.includes("#3b82f6") && /#fff(?:fff)?/.test(academy),
+  "the red/white/blue trio is not already used together on the academy page");
+ok(appCss.includes("#c0152a") && appCss.includes("#ffffff") && appCss.includes("#3b82f6"),
+  "the red/white/blue trio is not already used together in app.css");
+ok(JS.includes("radial-gradient") && JS.includes("pdx-boot-ink") && JS.includes("translate("),
+  "the color change is not an ink-like flow of soft radial blobs");
+ok(!/feTurbulence|feDisplacementMap|filter:\s*blur\(/.test(JS),
+  "the splash uses an SVG or CSS blur filter, which is heavier than the blob fallback");
 
 // ── 3. Existing mark, existing timers, no new route, no sw bump ─────────────
 section("existing mark, timers, no new route, no sw bump");
@@ -282,8 +289,8 @@ function boot(opts) {
 {
   const { env, PDXBoot } = boot();
   ok(!!PDXBoot && typeof PDXBoot.ready === "function", "PDXBoot.ready is published");
-  ok(Array.isArray(PDXBoot.colors) && PDXBoot.colors.join() === paletteColors.join(),
-    "PDXBoot.colors is not the 13 family colors");
+  ok(Array.isArray(PDXBoot.colors) && PDXBoot.colors.join() === BRAND.join(),
+    "PDXBoot.colors is not the brand red, white and blue");
   env.flushTo(299);
   ok(!env.document.getElementById("pdx-boot-splash"),
     "the splash painted before 300ms — that is a flash on a fast load");
@@ -296,16 +303,24 @@ function boot(opts) {
   const css = env.document.getElementById("pdx-boot-splash-css");
   ok(!!css && /pointer-events:\s*none/.test(css.textContent),
     "injected CSS is missing pointer-events: none");
-  ok(!!css && /pdx-boot-colors/.test(css.textContent) && /pdx-boot-pulse/.test(css.textContent),
-    "injected CSS is missing the color slide or the pulse");
-  ok(!!css && /linear-gradient\(90deg/.test(css.textContent),
-    "injected CSS is missing the looping rainbow gradient");
-  ok(!!css && /background-position/.test(css.textContent) &&
-     !/@keyframes pdx-boot-colors\{[^}]*background-color/.test(css.textContent),
-    "the color motion still paints one family color at a time instead of sliding the gradient");
-  for (const c of paletteColors) {
-    ok(css && css.textContent.includes(c), `injected CSS is missing family color ${c}`);
+  ok(!!css && /pdx-boot-ink-w/.test(css.textContent) && /pdx-boot-ink-b/.test(css.textContent) &&
+     /pdx-boot-ink-r/.test(css.textContent) && /pdx-boot-pulse/.test(css.textContent),
+    "injected CSS is missing the ink layers or the pulse");
+  ok(!!css && /radial-gradient\(ellipse/.test(css.textContent) &&
+     /@keyframes pdx-boot-ink-w/.test(css.textContent) &&
+     /transform:translate\(/.test(css.textContent),
+    "injected CSS is missing the soft ink-blob motion");
+  ok(!!css && !/@keyframes pdx-boot-colors/.test(css.textContent),
+    "the color motion still uses the old straight sliding-gradient wipe");
+  for (const c of BRAND) {
+    ok(css && css.textContent.includes(c), `injected CSS is missing brand color ${c}`);
   }
+  const markKids = el && el.children.find((c) => c.className === "pdx-boot-mark");
+  ok(!!markKids && markKids.children.some((c) => c.className === "pdx-boot-fill"),
+    "the animated mark is missing the solid fill layer");
+  ok(!!markKids && ["w", "b", "r"].every((k) =>
+      markKids.children.some((c) => String(c.className).includes("pdx-boot-ink-" + k))),
+    "the animated mark is missing the three ink blob layers");
   ok(!!css && css.textContent.includes("/assets/pdx-mark-header.png"),
     "injected CSS does not mask with the existing header mark");
   ok(!env.body.style.overflow && !env.document.documentElement.style.overflow,
@@ -341,25 +356,27 @@ function boot(opts) {
 }
 
 {
-  // prefers-reduced-motion: still rainbow gradient on the real mark, no motion.
+  // prefers-reduced-motion: still red-white-blue wash on the real mark, no motion.
   const { env } = boot({ reduced: true });
   env.flushTo(332);
   const el = env.document.getElementById("pdx-boot-splash");
   ok(!!el, "reduced-motion did not show the static mark");
   const mark = el && el.children.find((c) => c.className === "pdx-boot-mark");
   ok(!!mark && mark.tagName === "SPAN",
-    "reduced-motion did not use the masked mark for the still gradient");
+    "reduced-motion did not use the masked mark for the still wash");
   ok(el && !el.children.some((c) => c.tagName === "IMG"),
-    "reduced-motion still used a static img instead of the still gradient");
+    "reduced-motion still used a static img instead of the still wash");
+  ok(mark && !mark.children.some((c) => String(c.className).includes("pdx-boot-ink")),
+    "reduced-motion still built the animated ink layers");
   const css = env.document.getElementById("pdx-boot-splash-css");
-  ok(css && /linear-gradient\(90deg/.test(css.textContent) &&
+  ok(css && /linear-gradient\(125deg/.test(css.textContent) &&
      css.textContent.includes("/assets/pdx-mark-header.png"),
-    "reduced-motion is missing the still rainbow gradient on the header mark");
-  ok(css && !/animation:/.test(css.textContent) && !/pdx-boot-colors/.test(css.textContent) &&
+    "reduced-motion is missing the still red-white-blue wash on the header mark");
+  ok(css && !/animation:/.test(css.textContent) && !/pdx-boot-ink-w/.test(css.textContent) &&
      !/pdx-boot-pulse/.test(css.textContent),
-    "reduced-motion still attached the color slide or pulse");
-  for (const c of paletteColors) {
-    ok(css && css.textContent.includes(c), `reduced-motion CSS is missing family color ${c}`);
+    "reduced-motion still attached the ink motion or pulse");
+  for (const c of BRAND) {
+    ok(css && css.textContent.includes(c), `reduced-motion CSS is missing brand color ${c}`);
   }
 }
 
@@ -380,4 +397,4 @@ if (failures.length) {
   console.error("\n✗ boot-splash: " + failures.length + " failed:\n  - " + failures.join("\n  - ") + "\n");
   process.exit(1);
 }
-console.log(`\n✓ boot-splash: all ${passed} assertions passed — the mark waits 300ms, washes the 13 family colors as a looping rainbow, and always leaves\n`);
+console.log(`\n✓ boot-splash: all ${passed} assertions passed — the mark waits 300ms, washes red, white and blue like ink in water, and always leaves\n`);
