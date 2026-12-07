@@ -410,6 +410,13 @@
   line-height: 1.5;
   color: rgb(226, 232, 240);
 }
+/* Display note for one topic (cut_spending). Not a scope rewrite. */
+.pdxif-topicnote {
+  margin: 0.45rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgb(226, 232, 240);
+}
 /* No scope on file. Italic and quieter, so the blank cannot be mistaken for a
    definition somebody wrote. */
 .pdxif-scope.is-blank {

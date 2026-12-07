@@ -492,10 +492,16 @@
       '</p>';
   }
 
+  // Reader note for one topic only. Does not change the label, chip, key or score.
+  var TOPIC_NOTES = {
+    cut_spending: 'These bills cut or cap federal spending. Whether a cut targets waste is your call.'
+  };
+
   function headHtml(key) {
     var c = census(key);
     var chip = chipOf(key);
     var sc = scopeProse(key);
+    var topicNote = TOPIC_NOTES[key] || '';
     var inv = reading(c) ? '' : inventoryLine(c);
     // Printed in EITHER state, and outside the gate above: while a read is out it
     // is the one caveat the waiting line does not imply, and once the read has
@@ -533,6 +539,7 @@
     return '<div class="pdxif-head"' + skinAttr(key) + '>' +
         '<div class="pdxif-hid">' +
           '<p class="pdxif-scope' + (sc.defined ? '' : (sc.written ? ' is-def' : ' is-blank')) + '">' + esc(sc.text) + '</p>' +
+          (topicNote ? '<p class="pdxif-topicnote">' + esc(topicNote) + '</p>' : '') +
           (chip ? '<p class="pdxif-chip">' + esc(chip) + '</p>' : '') +
           (reading(c)
             ? '<p class="pdxif-busy" role="status">' + esc(BUSY) +

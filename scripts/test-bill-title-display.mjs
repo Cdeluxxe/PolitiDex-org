@@ -137,6 +137,10 @@ section("2 · topic sheet uses the helper and the cut_spending note");
   const otherHead = IP.headHtml("national_debt", null);
   hasNot(otherHead, NOTE, "the cut_spending note leaked onto another topic");
 
+  has(R("issue-file.js"), "pdxif-topicnote", "issue-file.js does not print the reader note on the live /i/ sheet");
+  has(R("issue-file.js"), NOTE, "issue-file.js is missing the cut_spending reader note");
+  has(R("issue-file.css"), ".pdxif-topicnote", "issue-file.css has no rule for the reader note");
+
   const row = IP.rowHtml({
     number: "H.Amdt. 232",
     title: "H.Amdt. 232 (Boebert) to H.R. 8595 — eliminate funding for the Fulbright Program",
