@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Voting Record — mapping catch-up for unmapped House + Senate bills (every 15 min)
+// Voting Record — mapping catch-up for unmapped House + Senate bills (:28 and :58)
 // ─────────────────────────────────────────────────────────────────────────────
 // Each run takes up to 25 House and Senate bills of the current Congress that have
 // no issue mapping, newest vote first. It replaces a placeholder title ("H.R. 4758",
@@ -10,8 +10,9 @@
 //
 // Why its own job: vr-derive-cron deliberately never proposes or approves (its
 // tests pin that), and vr-ingest-cron spends its 30 s on the ingest + reconcile.
-// This runs three minutes before each derive tick (:12/:27/:42/:57), so a bill
-// approved here has its member votes derived at the next quarter hour.
+// This runs three minutes before each derive tick (:28/:58, derive at :31/:01),
+// and :28 is five minutes after vote-actions (:23) stores new roll calls, so a
+// bill approved here has its member votes derived at once. See SCHEDULES.md.
 //
 // Needs no API key — it reads only what the ingest and vote-actions stored.
 // State (Blobs "vr-config"):
@@ -111,5 +112,5 @@ export default async (): Promise<Response> => {
 
 // Three minutes before each vr-derive-cron tick (*/15).
 export const config: Config = {
-  schedule: "12,27,42,57 * * * *",
+  schedule: "28,58 * * * *",
 };

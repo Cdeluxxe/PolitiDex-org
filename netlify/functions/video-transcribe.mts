@@ -17,7 +17,8 @@ import { getStore } from "@netlify/blobs";
 // function when a run queued videos; a run that leaves work in the queue wakes
 // the next one — unless most of its calls failed (likely a Gemini 429), then
 // the chain stops. A run takes up to 3 videos (TRANSCRIBE_PER_RUN) and the
-// scheduled wake comes every 3 minutes: ~3 videos every 3–4 minutes. No call
+// self-wake chain gives ~3 videos every 3–4 minutes; the scheduled wake (every
+// 10 minutes) restarts a stopped chain. No call
 // starts past the 11-min budget and each call is cut off after 2.5 min, so
 // the queue work ends inside the 15-min lock. Gemini calls run one at a time, 18 s apart
 // (TRANSCRIBE_CALL_DELAY_MS), and a self-wake waits the same pause first so

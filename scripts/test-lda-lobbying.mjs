@@ -248,7 +248,7 @@ ok(G.NEVER_FEEDS.includes("directionMatch") && G.scored === false, "the glance s
 // ── 5. wiring ───────────────────────────────────────────────────────────────
 section("5. wiring");
 const CRON = R("netlify/functions/lda-lobbying-cron.mts");
-ok(/schedule:\s*"\*\/15 \* \* \* \*"/.test(CRON) && !/\bpath\s*:/.test(CRON), "the job is scheduled every 15 minutes and has no route");
+ok(/schedule:\s*"8,38 \* \* \* \*"/.test(CRON) && !/\bpath\s*:/.test(CRON), "the job is scheduled every 30 minutes and has no route");
 ok(/LDA_LOBBYING_DISABLED/.test(CRON) && /LDA_API_KEY/.test(CRON), "an off switch and an optional key");
 ok(!/import \{ ldaRepo \}/.test(CRON) && /import\("\.\.\/lib\/lda-db\.js"\)/.test(CRON), "the database is imported only when work is due");
 ok(/shouldSkipDue/.test(CRON) && /LDA_DUE_KEY/.test(CRON), "a Blobs due cursor is checked before opening the database");
