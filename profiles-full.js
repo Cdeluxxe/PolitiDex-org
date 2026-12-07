@@ -7030,7 +7030,7 @@
       <!-- Promise breakdown table -->
       <span id="pdxsec-record" class="pdx-nav-anchor" aria-hidden="true"></span>
       <div class="modal-section" id="pdx-promise-section">
-        <div class="modal-section-title">📊 Promise Tracker</div>
+        <div class="modal-section-title">📊 Promises</div>
         <p class="modal-section-sub">Every tracked promise, grouped by verdict — kept, broken, and still pending — so the record speaks plainly. Tap a status to filter.</p>
         ${promiseFilterBar}
         <div id="pdx-promise-status" class="pdx-pfilter-status" style="display:none;">

@@ -11217,7 +11217,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "promises": [
    {
     "title": "Tighten Utah’s marriage age-gap rules for minors (SB 76, 2025)",
-    "detail": "As House floor sponsor, carried Sen. Jen Plumb’s bill narrowing the permissible age gap for a married 16- or 17-year-old from seven years to four and adding a 72-hour waiting period. It passed nearly unanimously and was signed into law — a Republican shepherding a Democrat’s child-protection bill across the finish line.",
+    "detail": "As House floor sponsor, carried Sen. Jen Plumb’s bill narrowing the permissible age gap for a married 16- or 17-year-old from seven years to four and adding a 72-hour waiting period. It passed nearly unanimously and was signed into law.",
     "verdict": "kept",
     "sources": [
      {
@@ -11288,7 +11288,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    },
    {
     "title": "Create a state AI-in-education task force (HB 168, 2025)",
-    "detail": "Chief-sponsored legislation to stand up an Artificial Intelligence in Education Task Force with student-data and privacy protections. Despite unanimous, bipartisan support at every committee and floor vote, the bill ran out of time on the session’s final day and did not become law.",
+    "detail": "Chief-sponsored legislation to stand up an Artificial Intelligence in Education Task Force with student-data and privacy protections. Despite unanimous support at every committee and floor vote, the bill ran out of time on the session’s final day and did not become law.",
     "verdict": "broken",
     "sources": [
      {
@@ -12928,7 +12928,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "promises": [
    {
     "title": "Connect rural Mississippi to high-speed internet",
-    "detail": "Voted for the bipartisan infrastructure law and announced the resulting $1.2 billion BEAD allocation to build out Mississippi broadband.",
+    "detail": "Voted for the 2021 infrastructure law and announced the resulting $1.2 billion BEAD allocation to build out Mississippi broadband.",
     "verdict": "kept",
     "issueKey": "broadband",
     "sources": [{ "label": "House.gov", "url": "https://benniethompson.house.gov/media/press-releases/congressman-thompson-announces-12-billion-allocated-mississippi-broadband" }]
@@ -13283,7 +13283,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    },
    {
     "title": "Pass emergency payments for struggling crop producers",
-    "detail": "Introduced the bipartisan Farmer Assistance and Revenue Mitigation Act of 2024. It did not receive a floor vote and has not been enacted.",
+    "detail": "Introduced the Farmer Assistance and Revenue Mitigation Act of 2024. It did not receive a floor vote and has not been enacted.",
     "verdict": "pending",
     "issueKey": "rural_ag",
     "sources": [{ "label": "House.gov", "url": "https://trentkelly.house.gov/newsroom/documentsingle.aspx?DocumentID=7467" }]

@@ -524,7 +524,7 @@
       foot: 'No card is ever inferred. If a vote is not in the official record, it is not here.'
     },
     'say-vs-do': {
-      eyebrow: '⚖️ Promise tracker',
+      eyebrow: '⚖️ Promises',
       title: 'How to read “Say vs. Do”',
       lead: 'Two separate reads on whether someone’s word holds up. We keep them apart on purpose and never blend them into a single honesty score.',
       steps: [

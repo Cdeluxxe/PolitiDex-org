@@ -3555,8 +3555,8 @@
     ensureStyles();
     bindGateway();
     opts = opts || {};
-    return '<section class="pdxc-gate" data-pdxc-gate-pid="' + esc(pid) + '" aria-label="Promise Tracker">' +
-        '<div class="pdxc-gate-h"><span aria-hidden="true">📋</span> Promise Tracker</div>' +
+    return '<section class="pdxc-gate" data-pdxc-gate-pid="' + esc(pid) + '" aria-label="Promises">' +
+        '<div class="pdxc-gate-h"><span aria-hidden="true">📋</span> Promises</div>' +
         // Terms live in this line, not inside the two cards below: each card is a
         // <button>, and a definition button nested inside it would be invalid
         // markup and would swallow the card's own tap.

@@ -69,7 +69,7 @@ const PLAN = [
     add: [
       {
         title: 'Push to expand Medicaid for low-income Utahns',
-        detail: 'As House Minority Leader he repeatedly pressed for full Medicaid expansion and criticized GOP leaders for sidelining it; Utah voters approved expansion in 2018 and it took effect in 2020.',
+        detail: 'As House Minority Leader he repeatedly pressed for full Medicaid expansion and criticized legislative leaders for sidelining it; Utah voters approved expansion in 2018 and it took effect in 2020.',
         verdict: 'kept',
         sources: [
           { url: 'https://en.wikipedia.org/wiki/Brian_King_(politician)', label: 'Wikipedia' },
@@ -86,7 +86,7 @@ const PLAN = [
       },
       {
         title: 'Win the governorship and end one-party rule in 2024',
-        detail: 'Became the 2024 Democratic nominee for governor on a pledge to break decades of single-party control, but lost the November 2024 general election to incumbent Republican Spencer Cox.',
+        detail: 'Ran for governor in 2024 on a pledge to break decades of unchanged control of state government, but lost the November 2024 general election to incumbent Spencer Cox.',
         verdict: 'broken',
         sources: [
           { url: 'https://ballotpedia.org/Brian_King', label: 'Ballotpedia' },
@@ -95,7 +95,7 @@ const PLAN = [
       },
       {
         title: 'Keep building the Utah Democratic Party',
-        detail: 'After the 2024 loss he stayed in the arena, running for and winning the Utah Democratic Party chairmanship in May 2025.',
+        detail: 'After the 2024 loss he stayed in the arena, running for and winning his state party’s chairmanship in May 2025.',
         verdict: 'kept',
         sources: [
           { url: 'https://en.wikipedia.org/wiki/Brian_King_(politician)', label: 'Wikipedia' },
@@ -204,7 +204,7 @@ const PLAN = [
     add: [
       {
         title: '“Fire Fauci” — make-good on her signature pledge',
-        detail: 'Her marquee “Fire Fauci Act” never advanced out of committee and drew only a small fraction of Republican co-sponsors; Dr. Anthony Fauci ultimately retired on his own terms in December 2022 rather than being removed.',
+        detail: 'Her marquee “Fire Fauci Act” never advanced out of committee and drew few co-sponsors; Dr. Anthony Fauci ultimately retired on his own terms in December 2022 rather than being removed.',
         verdict: 'broken',
         sources: [
           { url: 'https://www.newsweek.com/marjorie-taylor-greene-pushes-vote-fire-fauci-act-despite-slim-chances-success-1642316', label: 'Newsweek' },
@@ -220,7 +220,7 @@ const PLAN = [
       },
       {
         title: 'Regain influence after being stripped of committees',
-        detail: 'Removed from all committees by House Democrats in 2021, she backed Kevin McCarthy for Speaker and in January 2023 was seated on the Oversight & Accountability and Homeland Security committees.',
+        detail: 'Removed from all committees by a House vote in 2021, she backed Kevin McCarthy for Speaker and in January 2023 was seated on the Oversight & Accountability and Homeland Security committees.',
         verdict: 'kept',
         sources: [
           { url: 'https://www.cnn.com/2023/01/17/politics/marjorie-taylor-greene-paul-gosar-committee-assignments/index.html', label: 'CNN' },
@@ -267,7 +267,7 @@ const PLAN = [
       },
       {
         title: 'Counter foreign-intelligence threats — KREMLIN Act',
-        detail: 'Co-authored the bipartisan KREMLIN Act with Rep. Raja Krishnamoorthi to expose Russian efforts to recruit former U.S. officials; the bill passed the House.',
+        detail: 'Co-authored the KREMLIN Act with Rep. Raja Krishnamoorthi to expose Russian efforts to recruit former U.S. officials; the bill passed the House.',
         verdict: 'kept',
         sources: [
           { url: 'https://stewart.house.gov/', label: 'stewart.house.gov' },
