@@ -3636,19 +3636,24 @@
       var val = hit && hit.val ? String(hit.val) : '';
       if (!val && g.promises) val = window._pdxPromiseTally(promises);
       out.push({ to: g.to, ico: g.ico, name: g.name, what: (hit && hit.what) || g.what, val: val,
-        color: (hit && hit.color) || '', src: (hit && hit.src) || null });
+        color: (hit && hit.color) || '', src: (hit && hit.src) || null, pending: !!(hit && hit.pending) });
     });
     return out;
   };
   window._pdxGuideHtml = function (items, status) {
     if (!items || items.length < 2) return '';
-    return '<nav class="pdx-onpage pdx-hybrid" aria-label="On this page">' +
+    var head = '<nav class="pdx-onpage pdx-hybrid" aria-label="On this page">' +
       '<div class="pdx-onpage-h">On this page</div>' +
       (status && status.length
         ? '<div class="pdx-onpage-status">' + status.map(function (t) {
             return '<span class="pdx-onpage-fact">' + _pdxHyEsc(t) + '</span>';
           }).join('') + '</div>'
-        : '') +
+        : '');
+    // The game-style board (below) when its helpers are loaded; else plain tiles.
+    if (typeof window._pdxGmLayout === 'function') {
+      try { return head + window._pdxGmLayout(items) + '</nav>'; } catch (e) {}
+    }
+    return head +
       '<div class="pdx-onpage-row">' + items.map(function (g, i) {
         return '<button type="button" class="pdx-onpage-a" data-pdx-guide="' + _pdxHyEsc(g.to || g.name) + '" data-pdx-guide-i="' + i + '"' +
           ' aria-label="' + _pdxHyEsc(g.name + (g.val ? ': ' + g.val : '') + ' — ' + g.what) + '">' +
@@ -3672,8 +3677,9 @@
       if (!b) return null;
       var v = b.querySelector('.pdx-pnav-val');
       var val = _pdxHyText(v);
+      var pend = !!b.getAttribute('data-pdxnav-pending');
       if (b.getAttribute('data-pdxnav-pending')) val = '';
-      return { val: val, color: v && v.style ? v.style.color : '', src: b };
+      return { val: val, color: v && v.style ? v.style.color : '', src: b, pending: pend };
     }
     return function (g) {
       if (g.chip === 'bills') {
@@ -3715,6 +3721,226 @@
     var facts = nav ? Array.prototype.map.call(nav.querySelectorAll('.pdx-pnav-fact'), _pdxHyText) : [];
     return facts.filter(Boolean);
   }
+  // ── GAME-STYLE RECAP v2 (display only) ──────────────────────────────────────
+  // The panel above, dressed as a circuit board. Every figure is the text the
+  // tile already carries (nothing is counted or computed here):
+  //   · Positions moves up beside the portrait as one line ("PolitiDex has 45
+  //     stated positions"), only when the chip reads "N Stated".
+  //   · Word vs Action gets its own stage at the top with a balance scale
+  //     (Word | Action), apart from the board.
+  //   · The board: each section is its own kind of part (crystal, IC, capacitor,
+  //     transistor, memory stick, power module, lamp, LED bar) wired part to part.
+  //     Wires live ONLY in the gaps between parts (CSS boxes placed in the gutters,
+  //     no measured overlay), so they can never cross a part's text.
+  //   · Money + Raised + AIPAC Tracker (green Funding), Record + All votes, and
+  //     Flashpoints + Spotlight are each one bigger part with a tap target per row.
+  //   · Bills moves up beside the portrait as a line too; Activity is left off
+  //     (it only repeats Promises, Evidence and the issue counts).
+  // One-time power-on per session, a press + lit wires on tap, a hex portrait.
+  // Reduced motion keeps the look and drops every animation. Fails open to the
+  // plain tiles.
+  //
+  // Status light: steady in the tile's colour once its value is in, blinking
+  // amber while its chip is still loading, dim when the tile carries no figure.
+  window._pdxGmLed = function (g) {
+    if (!g) return 'off';
+    // A chip still saying "Checking the FEC file…" is loading, not loaded.
+    if (g.val) return /(\.\.\.|…)\s*$/.test(String(g.val)) ? 'wait' : 'on';
+    return g.pending ? 'wait' : 'off';
+  };
+  // A count ("11 tracked", "39 on file") gets its number set as a level badge.
+  // The visible text is unchanged; anything else is printed as it is.
+  window._pdxGmVal = function (val) {
+    var v = String(val == null ? '' : val);
+    var m = /^(\d[\d,]*)(\s+)([A-Za-z][A-Za-z -]*)$/.exec(v);
+    if (!m) return _pdxHyEsc(v);
+    return '<span class="pdx-gm-lv">' + _pdxHyEsc(m[1]) + '</span>' + m[2] + _pdxHyEsc(m[3]);
+  };
+  // Meters read straight off the tile's value: Word vs Action fills to the
+  // percentage the tile prints; Promises splits by the counts the tile prints.
+  var _PDX_GM_PL = { kept: '#4ade80', broken: '#f87171', partial: '#60a5fa', pending: '#f5c842' };
+  window._pdxGmMeter = function (g) {
+    if (!g || !g.val) return '';
+    var v = String(g.val);
+    if (g.to === 'pdxsec-wordaction') {
+      var m = /(\d{1,3}(?:\.\d+)?)%/.exec(v);
+      if (!m) return '';
+      var pct = Math.max(0, Math.min(100, parseFloat(m[1])));
+      return '<span class="pdx-gm-xp" aria-hidden="true"><i style="width:' + pct + '%;"></i></span>';
+    }
+    if (g.promises || g.to === 'pdx-promise-section') {
+      var re = /(\d+)\s+(kept|broken|partial|pending)/g, seg = [], r;
+      while ((r = re.exec(v))) { if (+r[1] > 0) seg.push('<i class="is-' + r[2] + '" style="flex-grow:' + (+r[1]) + ';background:' + _PDX_GM_PL[r[2]] + ';"></i>'); }
+      return seg.length ? '<span class="pdx-gm-seg" aria-hidden="true">' + seg.join('') + '</span>' : '';
+    }
+    return '';
+  };
+  // Power-on runs once per visit (this tab's session), never with reduced motion.
+  var _PDX_GM_BOOT_KEY = 'pdx_gm_boot_v1';
+  window._pdxGmBootOnce = function (store, reduced) {
+    if (reduced) return false;
+    try {
+      if (!store || store.getItem(_PDX_GM_BOOT_KEY)) return false;
+      store.setItem(_PDX_GM_BOOT_KEY, '1');
+      return true;
+    } catch (e) { return false; }
+  };
+  function _pdxGmReduced() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+  }
+  // Positions, said once beside the portrait. Only a chip that reads "N Stated"
+  // makes the line; otherwise Positions stays a part on the board.
+  window._pdxGmPosCount = function (items) {
+    for (var i = 0; i < (items || []).length; i++) {
+      var g = items[i];
+      if (g && g.to === 'pdxsec-stated') {
+        var m = /^(\d[\d,]*)\s+Stated\b/i.exec(String(g.val || ''));
+        return m && m[1] !== '0' ? { i: i, n: m[1] } : null;
+      }
+    }
+    return null;
+  };
+  window._pdxGmPosLine = function (items) {
+    var pc = window._pdxGmPosCount(items);
+    if (!pc) return '';
+    return '<button type="button" class="pdx-gm-posline" data-pdx-guide="pdxsec-stated" data-pdx-guide-i="' + pc.i + '"' +
+      ' aria-label="Positions: ' + _pdxHyEsc(pc.n) + ' stated — what they say they stand for">' +
+      '<span class="pdx-gm-posdot" aria-hidden="true"></span>' +
+      '<span class="pdx-gm-postxt">PolitiDex has <b>' + _pdxHyEsc(pc.n) + '</b> stated position' + (pc.n === '1' ? '' : 's') + '</span>' +
+      '<span class="pdx-gm-poschev" aria-hidden="true">›</span></button>';
+  };
+  // Bills, said once beside the portrait too: the chip's own wording, tappable.
+  // No figure yet → no line, and Bills stays a part on the board.
+  window._pdxGmBillsIdx = function (items) {
+    for (var i = 0; i < (items || []).length; i++) {
+      var g = items[i];
+      if (g && g.to === 'pdx-sponsored') return g.val ? i : -1;
+    }
+    return -1;
+  };
+  window._pdxGmBillsLine = function (items) {
+    var i = window._pdxGmBillsIdx(items);
+    if (i < 0) return '';
+    var g = items[i];
+    return '<button type="button" class="pdx-gm-posline pdx-gm-billsline" data-pdx-guide="pdx-sponsored" data-pdx-guide-i="' + i + '"' +
+      ' aria-label="' + _pdxHyEsc('Bills: ' + g.val + ' — ' + g.what) + '">' +
+      '<span class="pdx-gm-posdot" aria-hidden="true"></span>' +
+      '<span class="pdx-gm-postxt"><b>Bills</b> · ' + _pdxHyEsc(g.val) + '</span>' +
+      '<span class="pdx-gm-poschev" aria-hidden="true">›</span></button>';
+  };
+  // Activity (the tracking counts) only repeats Promises, Evidence and the issue
+  // counts, so it is left off the board. Its section is still on the page.
+  var _PDX_GM_SKIP = { 'pdxsec-activity': 1 };
+  // Each section's part. Anything unlisted is an IC.
+  var _PDX_GM_KIND = { 'pdxsec-activity': 'xtal', 'pdxsec-stancetree': 'dip', 'pdxsec-evidence': 'cap',
+    'pdx-sponsored': 'qfp', 'pdxsec-stated': 'dip', aipac: 'tr', 'pdx-promise-section': 'led' };
+  function _pdxGmKey(g) { return g.to || (g.name === 'Raised' ? 'fec' : g.name === 'AIPAC Tracker' ? 'aipac' : g.name); }
+  var _PDX_GM_GROUPS = [
+    { kind: 'ram',  title: 'Voting record', c: '#9fdbd0', members: ['pdxsec-official-record', 'pdxsec-voting'] },
+    { kind: 'psu',  title: 'Funding',       c: '#4ade80', members: ['pdxsec-funding', 'fec', 'aipac'] },
+    { kind: 'lamp', title: 'In the news',   c: '#f87171', members: ['pdxsec-controversies', 'spotlight-modal-section'] }
+  ];
+  var _PDX_GM_ICO = {
+    ram: '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="5" y="8" width="22" height="16" rx="2" fill="#0a1022" stroke="currentColor" stroke-width="1.6"/><rect x="10" y="12" width="12" height="8" rx="1" fill="currentColor" opacity=".35"/><path d="M8 8V4M12 8V4M16 8V4M20 8V4M24 8V4M8 24v4M12 24v4M16 24v4M20 24v4M24 24v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    psu: '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="#0a1022" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><text x="16" y="21.2" text-anchor="middle" font-size="14" font-weight="700" font-family="Barlow Condensed, sans-serif" fill="currentColor">$</text></svg>',
+    lamp: '<svg viewBox="0 0 48 40" width="46" height="38" aria-hidden="true"><path d="M27 17C28 10 32 8 34 2c1.5 5 6 7.5 5 13.5-.8 5-6.5 6.8-10.5 4z" fill="#f87171"/><path d="M29.5 17.5c.8-3.6 2.8-4.8 3.6-7.6.9 2.8 3 4.4 2.4 7.3-.5 2.3-3.6 3.2-6 .3z" fill="#f5c842"/><path d="M7 24l15-10 6 8.5-15 10z" fill="#0a1022" stroke="#e6eefb" stroke-width="1.8" stroke-linejoin="round"/><path d="M22 14l6 8.5" stroke="#f5c842" stroke-width="3" stroke-linecap="round"/><path d="M17 28l-5 10M17 28l5 10M17 28v10M9 38h17" stroke="#9fb4d4" stroke-width="1.6" stroke-linecap="round"/></svg>'
+  };
+  var _PDX_GM_SCALE = '<svg class="pdx-gm-scale-svg" viewBox="0 0 120 84" aria-hidden="true">' +
+    '<path d="M60 14V74M42 76h36" stroke="#cbd9ec" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<circle cx="60" cy="12" r="3.4" fill="#a78bfa"/>' +
+    '<path d="M16 18h88" stroke="#e6eefb" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M22 18l-12 24M22 18l12 24M98 18l-12 24M98 18l12 24" stroke="#9fb4d4" stroke-width="1.2"/>' +
+    '<path d="M6 42h32a16 7 0 0 1-32 0zM82 42h32a16 7 0 0 1-32 0z" fill="#0a1022" stroke="#a78bfa" stroke-width="1.8"/>' +
+    '<text x="22" y="62" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1" font-family="Barlow Condensed, sans-serif" fill="#c4b5fd">WORD</text>' +
+    '<text x="98" y="62" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1" font-family="Barlow Condensed, sans-serif" fill="#93c5fd">ACTION</text></svg>';
+  // One tap target, the same inner markup as the plain tile.
+  function _pdxGmBtn(g, i, cls) {
+    // Promises with a tally: the tally and its bar already say "kept, broken,
+    // pending", so the plain line under it is left off.
+    var showWhat = !(g.to === 'pdx-promise-section' && g.val);
+    return '<button type="button" class="pdx-onpage-a ' + cls + '" data-pdx-guide="' + _pdxHyEsc(g.to || g.name) + '" data-pdx-guide-i="' + i + '"' +
+      ' data-gm-led="' + window._pdxGmLed(g) + '"' + (g.color ? ' style="--gm-c:' + _pdxHyEsc(g.color) + ';"' : '') +
+      ' aria-label="' + _pdxHyEsc(g.name + (g.val ? ': ' + g.val : '') + ' — ' + g.what) + '">' +
+      '<span class="pdx-gm-led" aria-hidden="true"></span>' +
+      '<span class="pdx-onpage-k"><span aria-hidden="true">' + g.ico + '</span> ' + _pdxHyEsc(g.name) + '</span>' +
+      '<span class="pdx-onpage-v"' + (g.color ? ' style="color:' + _pdxHyEsc(g.color) + ';"' : '') + '>' + window._pdxGmVal(g.val) + '</span>' +
+      window._pdxGmMeter(g) +
+      (showWhat ? '<span class="pdx-onpage-w">' + _pdxHyEsc(g.what) + '</span>' : '') + '</button>';
+  }
+  function _pdxGmStage(g, i) {
+    return '<button type="button" class="pdx-onpage-a pdx-gm-stage" data-pdx-guide="' + _pdxHyEsc(g.to || g.name) + '" data-pdx-guide-i="' + i + '"' +
+      ' data-gm-led="' + window._pdxGmLed(g) + '"' + (g.color ? ' style="--gm-c:' + _pdxHyEsc(g.color) + ';"' : '') +
+      ' aria-label="' + _pdxHyEsc(g.name + (g.val ? ': ' + g.val : '') + ' — ' + g.what) + '">' +
+      '<span class="pdx-gm-led" aria-hidden="true"></span>' +
+      '<span class="pdx-gm-scale" aria-hidden="true">' + _PDX_GM_SCALE + '</span>' +
+      '<span class="pdx-gm-stage-txt">' +
+        '<span class="pdx-onpage-k"><span aria-hidden="true">' + g.ico + '</span> ' + _pdxHyEsc(g.name) + '</span>' +
+        '<span class="pdx-onpage-v"' + (g.color ? ' style="color:' + _pdxHyEsc(g.color) + ';"' : '') + '>' + _pdxHyEsc(g.val) + '</span>' +
+        window._pdxGmMeter(g) +
+        '<span class="pdx-onpage-w">' + _pdxHyEsc(g.what) + '</span></span></button>';
+  }
+  // Pure: items → the stage and the board. Rows alternate a pair of small parts
+  // with one wide part; a lone small part takes the full row. Wires: a pair is
+  // joined across its column gap, and every row is joined to the next across the
+  // row gap. All of it sits in the gaps.
+  window._pdxGmLayout = function (items) {
+    var idx = {}, used = {};
+    items.forEach(function (g, i) { var k = _pdxGmKey(g); if (idx[k] == null) idx[k] = i; });
+    var stage = '';
+    var wi = idx['pdxsec-wordaction'];
+    if (wi != null) { stage = '<div class="pdx-gm-stagebox">' + _pdxGmStage(items[wi], wi) + '</div>'; used[wi] = 1; }
+    var pc = window._pdxGmPosCount(items);
+    if (pc) used[pc.i] = 1;
+    var bl = window._pdxGmBillsIdx(items);
+    if (bl >= 0) used[bl] = 1;
+    items.forEach(function (g, i) { if (_PDX_GM_SKIP[_pdxGmKey(g)]) used[i] = 1; });
+    var bigs = [];
+    _PDX_GM_GROUPS.forEach(function (G) {
+      var mem = G.members.map(function (k) { return idx[k]; }).filter(function (i) { return i != null && !used[i]; });
+      if (mem.length < 2) return;
+      mem.forEach(function (i) { used[i] = 1; });
+      bigs.push({ G: G, mem: mem, at: mem[0] });
+    });
+    var pi = idx['pdx-promise-section'];
+    if (pi != null && !used[pi]) { used[pi] = 1; bigs.push({ wide: pi, at: pi }); }
+    bigs.sort(function (a, b) { return a.at - b.at; });
+    var smalls = [];
+    items.forEach(function (g, i) { if (!used[i]) smalls.push(i); });
+    var rows = [], si = 0, bi = 0;
+    while (si < smalls.length || bi < bigs.length) {
+      if (si < smalls.length) { rows.push({ pair: smalls.slice(si, si + 2) }); si += 2; }
+      if (bi < bigs.length) { rows.push({ big: bigs[bi] }); bi++; }
+    }
+    var n = 0, out = [];
+    rows.forEach(function (row, r) {
+      var down = r < rows.length - 1;
+      if (row.pair) {
+        row.pair.forEach(function (i, c) {
+          var g = items[i], solo = row.pair.length === 1;
+          out.push('<div class="pdx-gm-mod pdx-gm-k-' + (_PDX_GM_KIND[_pdxGmKey(g)] || 'dip') + (solo ? ' is-solo' : '') + '"' +
+            ' style="--gm-i:' + (n++) + ';' + (g.color ? '--gm-c:' + _pdxHyEsc(g.color) + ';' : '') + '">' +
+            '<span class="pdx-gm-pins" aria-hidden="true"></span><span class="pdx-gm-pins is-b" aria-hidden="true"></span>' +
+            (!solo && c === 0 ? '<span class="pdx-gm-th" aria-hidden="true"></span>' : '') +
+            (down ? '<span class="pdx-gm-tv ' + (solo ? 'is-a' : c === 0 ? 'is-l' : 'is-r') + '" aria-hidden="true"></span>' : '') +
+            _pdxGmBtn(g, i, 'pdx-gm-tile') + '</div>');
+        });
+        return;
+      }
+      var B = row.big;
+      var tv = down ? '<span class="pdx-gm-tv is-a" aria-hidden="true"></span><span class="pdx-gm-tv is-b" aria-hidden="true"></span>' : '';
+      if (B.wide != null) {
+        var w = items[B.wide];
+        out.push('<div class="pdx-gm-mod pdx-gm-big pdx-gm-k-led" style="--gm-i:' + (n++) + ';' + (w.color ? '--gm-c:' + _pdxHyEsc(w.color) + ';' : '') + '">' +
+          '<span class="pdx-gm-pins" aria-hidden="true"></span><span class="pdx-gm-pins is-b" aria-hidden="true"></span>' + tv + _pdxGmBtn(w, B.wide, 'pdx-gm-tile') + '</div>');
+        return;
+      }
+      out.push('<div class="pdx-gm-mod pdx-gm-big pdx-gm-k-' + B.G.kind + '" role="group" aria-label="' + _pdxHyEsc(B.G.title) + '" style="--gm-i:' + (n++) + ';--gm-c:' + B.G.c + ';">' +
+        '<span class="pdx-gm-pins" aria-hidden="true"></span><span class="pdx-gm-pins is-b" aria-hidden="true"></span>' + tv +
+        '<div class="pdx-gm-mh"><span class="pdx-gm-ico">' + _PDX_GM_ICO[B.G.kind] + '</span><span class="pdx-gm-mt">' + _pdxHyEsc(B.G.title) + '</span></div>' +
+        '<div class="pdx-gm-subs">' + B.mem.map(function (i) { return _pdxGmBtn(items[i], i, 'pdx-gm-sub'); }).join('') + '</div></div>');
+    });
+    return stage + '<div class="pdx-onpage-row pdx-gm-board">' + out.join('') + '</div>';
+  };
   window._pdxGuideMount = function (mc, p) {
     try {
       if (!mc) return;
@@ -3729,7 +3955,43 @@
       };
       var promises = (p && p.promises) || [];
       var panel = mc.querySelector('.pdx-onpage');
+      var posEl = null;
       var items = [];
+      var bootT0 = 0;
+      var lastInner = '', lastPos = null;
+      // A tap on a tile, a part's row or the Positions line.
+      var onTap = function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest('[data-pdx-guide-i]') : null;
+        if (!b) return;
+        var g = items[+b.getAttribute('data-pdx-guide-i')];
+        if (!g) return;
+        var go = function () {
+          if (g.src && g.src.isConnected && typeof g.src.click === 'function') { g.src.click(); return; }
+          if (g.to && window._pdxNavJump) window._pdxNavJump(g.to);
+        };
+        // Tap feedback: the part presses in and its wires light, then the jump.
+        var mod = (b.closest && b.closest('.pdx-gm-mod')) || b;
+        b.classList.add('is-press'); mod.classList.add('is-press');
+        setTimeout(function () { b.classList.remove('is-press'); mod.classList.remove('is-press'); }, 650);
+        if (_pdxGmReduced()) { go(); return; }
+        setTimeout(go, 170);
+      };
+      var paintPos = function () {
+        if (typeof window._pdxGmPosLine !== 'function' || !heroEl) return;
+        var ph = window._pdxGmPosLine(items) + (typeof window._pdxGmBillsLine === 'function' ? window._pdxGmBillsLine(items) : '');
+        if (ph === lastPos) return;
+        lastPos = ph;
+        if (!ph) { if (posEl && posEl.parentNode) posEl.parentNode.removeChild(posEl); posEl = null; return; }
+        if (!posEl) {
+          var seat = heroEl.querySelector('.profile-hero-id > .profile-office') || heroEl.querySelector('.profile-hero-id > .profile-name');
+          if (!seat) return;
+          posEl = document.createElement('div');
+          posEl.className = 'pdx-gm-posbox';
+          posEl.addEventListener('click', onTap);
+          seat.insertAdjacentElement('afterend', posEl);
+        }
+        posEl.innerHTML = ph;
+      };
       var paint = function () {
         var find = _pdxHyFinder(mc);
         items = window._pdxGuideItems(has, find, promises);
@@ -3739,21 +4001,38 @@
         wrap.innerHTML = html;
         var fresh = wrap.firstChild;
         if (panel && panel.parentNode) {
-          // Same node, new contents: no remount, no jump in the scroll.
-          panel.innerHTML = fresh.innerHTML;
+          // Same node, new contents: no remount, no jump in the scroll. Nothing
+          // new to say → leave the parts alone (no restarted pulse or flicker).
+          if (fresh.innerHTML !== lastInner) {
+            panel.innerHTML = fresh.innerHTML;
+            // A repaint mid power-on keeps each tile's place in the sequence.
+            if (bootT0) panel.style.setProperty('--gm-el', -(Date.now() - bootT0) + 'ms');
+          }
         } else {
           anchor.insertAdjacentElement('afterend', fresh);
           panel = fresh;
-          panel.addEventListener('click', function (ev) {
-            var b = ev.target && ev.target.closest ? ev.target.closest('[data-pdx-guide-i]') : null;
-            if (!b) return;
-            var g = items[+b.getAttribute('data-pdx-guide-i')];
-            if (!g) return;
-            if (g.src && g.src.isConnected && typeof g.src.click === 'function') { g.src.click(); return; }
-            if (g.to && window._pdxNavJump) window._pdxNavJump(g.to);
-          });
+          panel.classList.add('pdx-gm');
+          if (heroEl) heroEl.classList.add('pdx-gm-hero');
+          // Power-on, once per visit; starts as the boot mark fades.
+          var ss = null; try { ss = window.sessionStorage; } catch (e) {}
+          if (window._pdxGmBootOnce(ss, _pdxGmReduced())) {
+            bootT0 = Date.now();
+            panel.classList.add('pdx-gm-boot');
+            setTimeout(function () { bootT0 = 0; panel.classList.remove('pdx-gm-boot'); panel.style.removeProperty('--gm-el'); }, 2600);
+          }
+          panel.addEventListener('click', onTap);
           if (heroEl) heroEl.classList.add('pdx-hybrid-on');
+          // Pause the wire pulse while the panel is off screen.
+          if (typeof IntersectionObserver === 'function') {
+            try {
+              new IntersectionObserver(function (es) {
+                es.forEach(function (e) { panel.classList.toggle('pdx-gm-idle', !e.isIntersecting); });
+              }).observe(panel);
+            } catch (e) {}
+          }
         }
+        lastInner = fresh.innerHTML;
+        try { paintPos(); } catch (e) {}
       };
       paint();
       if (!panel) return;
@@ -3763,7 +4042,8 @@
         var mo = new MutationObserver(function (list) {
           if (!panel.isConnected) { mo.disconnect(); return; }
           for (var i = 0; i < list.length; i++) {
-            if (!panel.contains(list[i].target)) {
+            var tg = list[i].target;
+            if (!panel.contains(tg) && !(posEl && posEl.contains(tg))) {
               clearTimeout(t); t = setTimeout(function () { try { paint(); } catch (e) {} }, 60);
               return;
             }
