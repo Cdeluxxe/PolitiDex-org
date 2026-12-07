@@ -544,23 +544,7 @@
       ]
     },
     "debbie_dingell": {
-      "mappings": [
-        {
-          "key": "social_security",
-          "bill": "H.R. 9519",
-          "congress": 119,
-          "title": "Social Security 2100 Act",
-          "page": "/b/119/H.R.%209519",
-          "confidence": "medium",
-          "basis": "short title + subject words in the text",
-          "justification": "“Social Security was created on the promise that no American will grow poor into retirement - a promise of economic security and dignity after a lifetime of hard work, and a promise to make sure no one is left behind as they age,” Dingell…",
-          "source": {
-            "type": "official press release",
-            "date": "2024-08-14",
-            "link": "https://debbiedingell.house.gov/news/documentsingle.aspx?DocumentID=5225"
-          }
-        }
-      ],
+      "mappings": [],
       "stances": [
         {
           "key": "social_security",
@@ -923,7 +907,10 @@
       "mappings": [
         {
           "key": "lands_preserve",
-          "name": "Public Lands in Public Hands Act",
+          "bill": "H.R. 718",
+          "congress": 119,
+          "title": "Public Lands in Public Hands Act",
+          "page": "/b/119/H.R.%20718",
           "confidence": "medium",
           "basis": "short title + subject words in the text",
           "justification": "“Let me be absolutely clear—our public lands are not for sale. … New Mexicans cherish our open spaces, our national parks, and the public lands that fuel our outdoor economy and define us as Americans. … “I’ve worked across the aisle with…",
@@ -1262,10 +1249,7 @@
       "mappings": [
         {
           "key": "back_police",
-          "bill": "H.R. 7045",
-          "congress": 119,
-          "title": "PROTECT Act",
-          "page": "/b/119/H.R.%207045",
+          "name": "Invest to Protect Act",
           "confidence": "medium",
           "basis": "short title + subject words in the text",
           "justification": "WASHINGTON, D.C. — Today, May 11, 2023, ahead of National Police Week, the bipartisan Invest to Protect Act is being introduced in the House. … This bipartisan legislation will make critical, targeted investments in small and midsize…",
@@ -1439,23 +1423,7 @@
       ]
     },
     "marie_gluesenkamp_perez": {
-      "mappings": [
-        {
-          "key": "voting_access",
-          "bill": "S. 128",
-          "congress": 119,
-          "title": "SAVE Act",
-          "page": "/b/119/S.%20128",
-          "confidence": "medium",
-          "basis": "short title + subject words in the text",
-          "justification": "“I do not support noncitizens voting in American elections – and that’s common sense to folks in Southwest Washington. … Voting in our nation’s elections is a sacred right belonging only to American citizens, and my vote for the SAVE Act…",
-          "source": {
-            "type": "official statement",
-            "date": "2025-04-10",
-            "link": "https://gluesenkampperez.house.gov/posts/gluesenkamp-perez-statement-on-save-act-vote"
-          }
-        }
-      ],
+      "mappings": [],
       "stances": [
         {
           "key": "voting_access",
@@ -2553,10 +2521,7 @@
       "mappings": [
         {
           "key": "back_police",
-          "bill": "H.R. 7045",
-          "congress": 119,
-          "title": "PROTECT Act",
-          "page": "/b/119/H.R.%207045",
+          "name": "Invest to Protect Act",
           "confidence": "medium",
           "basis": "short title + subject words in the text",
           "justification": "WASHINGTON, D.C. – Today, Congresswoman Susie Lee (NV-03) joined Congressman Josh Gottheimer (NJ-5) to announce the introduction of the bipartisan, bicameral Invest to Protect Act in the U.S. House. … This legislation makes targeted…",

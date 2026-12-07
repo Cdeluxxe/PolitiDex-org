@@ -128,6 +128,30 @@ t('second-pass people: each on their record key, bills where the source names on
   for (const m of P.cruz.mappings.filter(m => !m.bill)) assert.ok(m.name, 'a bill named only by title keeps its title');
   assert.ok(P.cruz.mappings.some(m => !m.bill), 'Cruz still has a title-only bill (the 2017 Tax Cuts and Jobs Act)');
 });
+t('wrong-bill links are gone: a longer name is not its tail, and a statement cannot name a bill from after its date (PR #1486)', () => {
+  const P = data.people;
+  // "Invest to Protect Act" (police funding, 2023/2025) is not H.R. 7045, the PROTECT Act (Section 230).
+  for (const pid of ['josh_gottheimer', 'susie_lee']) {
+    assert.deepEqual(P[pid].mappings.map((m) => [m.bill || null, m.name || null, m.key]), [[null, 'Invest to Protect Act', 'back_police']], pid);
+  }
+  // Dingell's 2024 release cannot name H.R. 9519 (introduced 2026).
+  assert.deepEqual(P.debbie_dingell.mappings, []);
+  // Gluesenkamp Perez voted on the House SAVE Act; S. 128 never reached the House floor.
+  assert.deepEqual(P.marie_gluesenkamp_perez.mappings, []);
+  // The right ones stay.
+  assert.deepEqual(P.cruz.mappings.map((m) => m.bill || null), ['H.R. 833', null]);
+  // Every bill link: the bill exists by the source's date, and is of that Congress or an earlier law.
+  const docs = JSON.parse(fs.readFileSync(path.join(root, 'db/bill-docs.json'), 'utf8')).docs;
+  const congressOf = (d) => Math.floor((Number(d.slice(0, 4)) - (d.slice(5) < '01-03' && Number(d.slice(0, 4)) % 2 === 1 ? 1 : 0) - 1789) / 2) + 1;
+  for (const [pid, p] of Object.entries(P)) for (const m of p.mappings) {
+    if (!m.bill || !m.source.date) continue;
+    const d = docs[`${m.congress}|${m.bill}`];
+    if (!d) continue;
+    assert.ok(!d.o?.d || d.o.d <= m.source.date, `${pid}: ${m.bill} was introduced after the source's date`);
+    const c = congressOf(m.source.date);
+    assert.ok(m.congress === c || (m.congress < c && d.st === 'enacted'), `${pid}: ${m.bill} is from Congress ${m.congress}, the source is from ${c}`);
+  }
+});
 t('expansion people: each on their record key, with bill matches where the source names a bill and the scorer read as it is', () => {
   const P = data.people;
   assert.deepEqual(P.owens.mappings.map((x) => [x.bill, x.key, x.confidence]), [['H.R. 7691', 'ukraine_aid', 'high']]);
@@ -589,7 +613,7 @@ t('fourth-pass people: each on their v8 record key, bills where the source names
       ],
       "gabe_vasquez": [
           [
-              "Public Lands in Public Hands Act→lands_preserve"
+              "H.R. 718→lands_preserve"
           ],
           [
               "lands_preserve:support"

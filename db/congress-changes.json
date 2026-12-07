@@ -9805,6 +9805,608 @@
  "status": [
   {
    "date": "2026-12-02",
+   "key": "119|H.J.Res. 218",
+   "sitting": "119",
+   "number": "H.J.Res. 218",
+   "title": "Proposing an amendment to the Constitution of the United States to abolish the electoral college and to provide for the direct election of the President and Vice President of the United States.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/218"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.J.Res. 81",
+   "sitting": "119",
+   "number": "H.J.Res. 81",
+   "title": "Authorizing the use of military force against certain Mexican cartels.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/81"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 10144",
+   "sitting": "119",
+   "number": "H.R. 10144",
+   "title": "Pesticide Harm Accountability Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10144"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 10586",
+   "sitting": "119",
+   "number": "H.R. 10586",
+   "title": "NATO Shield Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10586"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 12",
+   "sitting": "119",
+   "number": "H.R. 12",
+   "title": "Women’s Health Protection Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/12"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1232",
+   "sitting": "119",
+   "number": "H.R. 1232",
+   "title": "National Right-to-Work Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1232"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 196",
+   "sitting": "119",
+   "number": "H.R. 196",
+   "title": "Family and Small Business Taxpayer Protection Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/196"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 2010",
+   "sitting": "119",
+   "number": "H.R. 2010",
+   "title": "NATO Edge Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2010"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 2304",
+   "sitting": "119",
+   "number": "H.R. 2304",
+   "title": "Ensuring Access to Affordable and Quality Home Care for Seniors and People with Disabilities Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2304"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 25",
+   "sitting": "119",
+   "number": "H.R. 25",
+   "title": "FairTax Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/25"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 2848",
+   "sitting": "119",
+   "number": "H.R. 2848",
+   "title": "Stop Arctic Ocean Drilling Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2848"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 2881",
+   "sitting": "119",
+   "number": "H.R. 2881",
+   "title": "COAST Anti-Drilling Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2881"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3499",
+   "sitting": "119",
+   "number": "H.R. 3499",
+   "title": "Outdoor Recreational Outfitting and Guiding Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3499"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3602",
+   "sitting": "119",
+   "number": "H.R. 3602",
+   "title": "Ending Qualified Immunity Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3602"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 374",
+   "sitting": "119",
+   "number": "H.R. 374",
+   "title": "DIRECT Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/374"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 391",
+   "sitting": "119",
+   "number": "H.R. 391",
+   "title": "Extend the TikTok Deadline Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/391"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 4611",
+   "sitting": "119",
+   "number": "H.R. 4611",
+   "title": "EACH Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/4611"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 503",
+   "sitting": "119",
+   "number": "H.R. 503",
+   "title": "Qualified Immunity Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/503"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 564",
+   "sitting": "119",
+   "number": "H.R. 564",
+   "title": "Repeal the TikTok Ban Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/564"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 6068",
+   "sitting": "119",
+   "number": "H.R. 6068",
+   "title": "PROTECT Florida Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/6068"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 6508",
+   "sitting": "119",
+   "number": "H.R. 6508",
+   "title": "NATO Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/6508"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7046",
+   "sitting": "119",
+   "number": "H.R. 7046",
+   "title": "Qualified Immunity Abolition Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7046"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 718",
+   "sitting": "119",
+   "number": "H.R. 718",
+   "title": "Public Lands in Public Hands Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/718"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7608",
+   "sitting": "119",
+   "number": "H.R. 7608",
+   "title": "Southeast Asian Deportation Relief Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7608"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 8605",
+   "sitting": "119",
+   "number": "H.R. 8605",
+   "title": "Honor Our Commitment Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8605"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 9528",
+   "sitting": "119",
+   "number": "H.R. 9528",
+   "title": "People Over Poison Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9528"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 9807",
+   "sitting": "119",
+   "number": "H.R. 9807",
+   "title": "Americans vs. Poisonous Pesticides Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9807"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 103",
+   "sitting": "119",
+   "number": "S. 103",
+   "title": "Extend the TikTok Deadline Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/103"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 122",
+   "sitting": "119",
+   "number": "S. 122",
+   "title": "Qualified Immunity Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/122"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1445",
+   "sitting": "119",
+   "number": "S. 1445",
+   "title": "Stop Arctic Ocean Drilling Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1445"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1486",
+   "sitting": "119",
+   "number": "S. 1486",
+   "title": "COAST Anti-Drilling Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1486"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 153",
+   "sitting": "119",
+   "number": "S. 153",
+   "title": "Repeal the TikTok Ban Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/153"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1745",
+   "sitting": "119",
+   "number": "S. 1745",
+   "title": "Dismantling Ideological Policies for Semiconductors and Science Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1745"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 175",
+   "sitting": "119",
+   "number": "S. 175",
+   "title": "A bill to rescind the unobligated balances of amounts appropriated for Internal Revenue Service enhancements and use such funding for an External Revenue Service.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/175"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1913",
+   "sitting": "119",
+   "number": "S. 1913",
+   "title": "Ending Qualified Immunity Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1913"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2150",
+   "sitting": "119",
+   "number": "S. 2150",
+   "title": "Women’s Health Protection Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2150"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2174",
+   "sitting": "119",
+   "number": "S. 2174",
+   "title": "NATO Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2174"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2324",
+   "sitting": "119",
+   "number": "S. 2324",
+   "title": "Pesticide Injury Accountability Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2324"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2377",
+   "sitting": "119",
+   "number": "S. 2377",
+   "title": "EACH Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2377"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 3625",
+   "sitting": "119",
+   "number": "S. 3625",
+   "title": "Qualified Immunity Abolition Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3625"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 4838",
+   "sitting": "119",
+   "number": "S. 4838",
+   "title": "Outdoor Recreational Outfitting and Guiding Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4838"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 533",
+   "sitting": "119",
+   "number": "S. 533",
+   "title": "National Right-to-Work Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/533"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S.J.Res. 218",
+   "sitting": "119",
+   "number": "S.J.Res. 218",
+   "title": "A joint resolution proposing an amendment to the Constitution of the United States to abolish the electoral college and to provide for the direct election of the President and Vice President of the United States.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/218"
+  },
+  {
+   "date": "2026-12-02",
    "key": "119|H.R. 10032",
    "sitting": "119",
    "number": "H.R. 10032",
