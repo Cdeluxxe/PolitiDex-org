@@ -1442,10 +1442,21 @@
   // location.replace fallback: failing to navigate is recoverable (the caller
   // gets false and the <a href> that surface printed is left to do the work),
   // whereas navigating without a history entry is the defect.
+  // ── The boot mark, for the gap between a tap and the next document ─────────
+  // A card or search result that navigates to /p/<pid> leaves the page it was
+  // tapped on showing (menu and all) until the next document paints. The
+  // same PDX mark person.html boots with (boot-splash.js) is raised over it
+  // now, so the gap reads as one loading screen. It has its own ~3.5s cap, a
+  // bfcache restore clears it, and a missing or throwing PDXBoot is a no-op.
+  function coverNav() {
+    try { if (window.PDXBoot && fn(window.PDXBoot.cover)) window.PDXBoot.cover(); } catch (e) {}
+  }
+
   function goToPerson(pid, section) {
     var to = path(pid);
     if (!to) return false;
     to += sectionHash(section);
+    coverNav();
     try { location.assign(to); return true; } catch (e) {}
     try { location.href = to; return true; } catch (e2) {}
     return false;
@@ -1469,6 +1480,7 @@
     var to = (opts.issue && cardPath(pid, opts.issue)) || path(pid);
     if (!to) return false;
     if (!opts.issue) to += sectionHash(opts.section);
+    coverNav();
     try { location.replace(to); return true; } catch (e) {}
     return false;
   }
@@ -1636,6 +1648,7 @@
   function goToCard(pid, issueKey) {
     var to = cardPath(pid, issueKey);
     if (!to) return false;
+    coverNav();
     try { location.assign(to); return true; } catch (e) {}
     try { location.href = to; return true; } catch (e2) {}
     return false;

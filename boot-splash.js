@@ -12,6 +12,15 @@
    timer always removes it at ~8s so a hung request, including a Firestore
    quota error, can never trap the page or hide "Reading the record…".
 
+   IN-APP OPENS. PDXBoot.cover() raises this same mark at once (no 300ms wait)
+   for ~3.5s, or until PDXBoot.ready(). A card or search result calls it just
+   before it navigates to /p/<pid>, so the page and menu being left are covered
+   instead of showing through, and person.html keeps it up until the profile
+   header is drawn. A person.html shell (<html data-pdx-boot-hold>) also shows
+   the mark at once, so the edge's plain-text preview, which stays in the HTML
+   for crawlers and no-JS readers, is never what a JS reader sees first.
+   cover() never throws, always has a cap, and a bfcache restore clears it.
+
    prefers-reduced-motion: the real mark with a still red-white-blue wash,
    no ink motion, no ripple and no sheen.
    The overlay never sets overflow on html or body, never captures taps
@@ -107,6 +116,32 @@
       hideT = setTimeout(drop, FADE + 80);
     }
 
+    // Raise the mark again for an in-app open. Same markup, same CSS, same
+    // fade; only the wait is gone and the cap is HOLD. Fails open: the cap
+    // timer, ready() and a bfcache restore all take it down.
+    function cover() {
+      try {
+        if (!document.body) return false;
+        // Already up and not leaving: the mark covering the page is this one.
+        var live = document.getElementById('pdx-boot-splash');
+        if (live && !done && live.classList.contains('is-on')) return true;
+        if (hideT) { clearTimeout(hideT); hideT = 0; }
+        if (showT) { clearTimeout(showT); showT = 0; }
+        if (killT) { clearTimeout(killT); killT = 0; }
+        var old = document.getElementById('pdx-boot-splash');
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+        var oldCss = document.getElementById('pdx-boot-splash-css');
+        if (oldCss && oldCss.parentNode) oldCss.parentNode.removeChild(oldCss);
+        done = false;
+        shown = false;
+        killT = setTimeout(ready, HOLD);
+        covering = true;
+        show(true);
+        covering = false;
+        return shown;
+      } catch (e) { return false; }
+    }
+
     function stillWash() {
       return 'linear-gradient(125deg,' + COLORS[0] + ' 0%,' + COLORS[1] + ' 48%,' + COLORS[2] + ' 100%)';
     }
@@ -156,6 +191,9 @@
       return (
         '#pdx-boot-splash{position:fixed;inset:0;z-index:8000;display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:' + BG + ';pointer-events:none;opacity:0;transition:opacity ' + FADE + 'ms ease;}' +
         '#pdx-boot-splash.is-on{opacity:1;}' +
+        // An in-app cover sits above the menu, bottom bar and any first-visit
+        // sheet it is hiding, but still under the offline banner.
+        '#pdx-boot-splash.is-cover{z-index:2147482000;}' +
         '#pdx-boot-splash.is-off{opacity:0;}' +
         '#pdx-boot-splash .pdx-boot-mark{position:relative;display:block;width:6rem;height:6rem;max-width:40vw;max-height:40vw;' +
           (quiet ? ('background-image:' + stillWash() + ';background-size:100% 100%;' + mask) : 'background:transparent;') + '}' +
@@ -179,7 +217,8 @@
       );
     }
 
-    function show() {
+    var covering = false;
+    function show(now) {
       if (done || shown) return;
       if (!document.body) return;
       shown = true;
@@ -217,9 +256,13 @@
       sr.textContent = 'Loading PolitiDex';
       el.appendChild(markEl);
       el.appendChild(sr);
+      // An immediate show (cover, or a holding shell) is opaque from its first
+      // paint, so nothing it is covering gets a frame of its own.
+      if (now === true) el.classList.add('is-on');
+      if (covering) el.classList.add('is-cover');
       document.body.appendChild(el);
       // Next frames so the opacity transition actually runs.
-      frames(function () { if (!done && el.parentNode) el.classList.add('is-on'); });
+      if (now !== true) frames(function () { if (!done && el.parentNode) el.classList.add('is-on'); });
     }
 
     function armReady() {
@@ -234,9 +277,15 @@
       }
     }
 
-    window.PDXBoot = { ready: ready, colors: COLORS, mark: MARK, delay: DELAY, limit: LIMIT, hold: HOLD };
+    window.PDXBoot = { ready: ready, cover: cover, colors: COLORS, mark: MARK, delay: DELAY, limit: LIMIT, hold: HOLD };
 
-    showT = setTimeout(show, demo ? 0 : DELAY);
+    // A shell that holds the mark (person.html) shows it at once: its first
+    // paint is the edge's plain-text preview, which a JS reader should never
+    // see. Every other shell keeps the 300ms wait so a fast load never flashes.
+    var holdShell = false;
+    try { holdShell = !demo && !!document.body && document.documentElement.hasAttribute('data-pdx-boot-hold'); } catch (e) {}
+    if (holdShell) show(true);
+    else showT = setTimeout(show, demo ? 0 : DELAY);
     killT = setTimeout(ready, LIMIT);
     if (demo) setTimeout(ready, 4000);
     armReady();

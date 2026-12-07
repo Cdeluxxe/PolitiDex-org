@@ -3407,6 +3407,11 @@
         if (crawl && !crawl.hidden && crawl.style.display !== 'none') return;
       }
     } catch (e) {}
+    // The same PDX mark person.html boots with covers the modal, the menu and
+    // the page behind it while the full profile is fetched, instead of a small
+    // spinner over the page. Never stacked (cover() leaves a live one alone),
+    // capped at ~3.5s, and let go by the first header paint (PDXBoot.ready below).
+    try { if (window.PDXBoot && typeof window.PDXBoot.cover === 'function') window.PDXBoot.cover(); } catch (e) {}
     var host = document.getElementById('modal-content');
     if (host) {
       host.innerHTML = '<div class="pdx-modal-loading" role="status" aria-label="Loading profile">' +
@@ -3427,6 +3432,8 @@
   // the tap silently doing nothing, reveal the modal with a clear message and an
   // obvious way out, so a missing record is communicated rather than felt as a bug.
   window._pdxShowModalError = function (id) {
+    // An honest error must never sit under the boot mark.
+    try { if (window.PDXBoot && typeof window.PDXBoot.ready === 'function') window.PDXBoot.ready(); } catch (e) {}
     var host = document.getElementById('modal-content');
     if (host) {
       host.innerHTML = '<div class="pdx-modal-loading" role="alert" style="text-align:center;">' +
