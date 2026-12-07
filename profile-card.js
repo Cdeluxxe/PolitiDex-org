@@ -1221,6 +1221,21 @@
     return true;
   }
 
+  // Android Brave and some in-app browsers ignore <a download>. Opening the picture on its
+  // own page lets the reader press and hold it to save. Detection only; nothing is spoofed.
+  function openImageTab(dataUrl) {
+    try {
+      var w = window.open('', '_blank');
+      if (!w || !w.document) return false;
+      w.document.write('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>PolitiDex image</title>' +
+        '<body style="margin:0;background:#0f1d36;color:#dbe6f5;font:500 15px/1.4 Arial,sans-serif;text-align:center">' +
+        '<p style="margin:12px">Press and hold the picture, then choose Download image.</p>' +
+        '<img alt="Record card" style="width:100%;height:auto" src="' + dataUrl + '"></body>');
+      w.document.close();
+      return true;
+    } catch (e) { return false; }
+  }
+
   function copyText(txt) {
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(txt).catch(function () {});
     try {
@@ -1254,7 +1269,8 @@
       '<div class="svd-sm-note">' + (saved
         ? '✅ Image saved to your device — attach it to your post.'
         : '⚠️ The image wouldn’t build on this device. The link below still works.') + '</div>' +
-      (saved ? '<button type="button" data-act="save">📥 Save image again</button>' : '') +
+      (saved ? '<button type="button" data-act="save">📥 Save image again</button>' +
+        '<button type="button" data-act="open">🖼 Open image (press and hold to save)</button>' : '') +
       '<button type="button" data-act="link">🔗 Copy link</button>' +
       '<button type="button" data-act="copy">📝 Copy the summary</button>' +
       '<button type="button" data-act="x">𝕏  Post on X</button>' +
@@ -1269,16 +1285,17 @@
     if (anchored) {
       left = Math.min(Math.max(8, rect.left), window.innerWidth - mw - 8);
       top = rect.bottom + 8;
-      if (top + 230 > window.innerHeight) top = Math.max(8, rect.top - 238);
+      if (top + 272 > window.innerHeight) top = Math.max(8, rect.top - 280);
     } else {
       left = Math.max(8, Math.round((window.innerWidth - mw) / 2));
-      top = Math.max(8, Math.round((window.innerHeight - 230) / 2));
+      top = Math.max(8, Math.round((window.innerHeight - 272) / 2));
     }
     m.style.left = left + 'px'; m.style.top = top + 'px';
     m.addEventListener('click', function (e) {
       var bt = e.target.closest && e.target.closest('button'); if (!bt) return;
       var act = bt.getAttribute('data-act');
       if (act === 'save') download(dataUrl, fileName);
+      else if (act === 'open') openImageTab(dataUrl);
       else if (act === 'link') copyText(url).then(function () { toast('Link copied — it opens this profile ✓'); });
       else if (act === 'copy') copyText(cap).then(function () { toast('Summary copied'); });
       else if (act === 'x') window.open('https://twitter.com/intent/tweet?text=' +

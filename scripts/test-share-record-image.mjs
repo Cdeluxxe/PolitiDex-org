@@ -547,6 +547,53 @@ const PNG1 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ
   win.document = prev.document; win.navigator = prev.navigator; win.URL = prev.URL;
   win.innerHeight = prev.innerHeight; win.getComputedStyle = prev.getComputedStyle; win.PDXShareLinks = prev.L;
 }
+// Save must work on Android Brave / in-app browsers, which ignore blob: downloads.
+{
+  const prev = { document: win.document, navigator: win.navigator, URL: win.URL, innerHeight: win.innerHeight, getComputedStyle: win.getComputedStyle, L: win.PDXShareLinks, FR: win.FileReader, open: win.open };
+  const kids = []; const clicks = []; const opened = []; let handler = null;
+  const imgEl = { src: "blob:test" }; const hintEl = { style: {}, textContent: "" };
+  win.innerHeight = 900;
+  win.getComputedStyle = () => ({ position: "static", display: "block", visibility: "visible", opacity: "1" });
+  win.URL = { createObjectURL: () => "blob:test", revokeObjectURL() {} };
+  win.FileReader = class { readAsDataURL() { this.result = PNG1; this.onload(); } };
+  win.open = () => { const w = { html: "", document: { write(h) { w.html += h; }, close() {} } }; opened.push(w); return w; };
+  win.PDXShareLinks = { blobOk: (b) => !!(b && b.size >= 64), native: () => Promise.resolve({ outcome: "unsupported" }), notice() {} };
+  const mkDoc = () => ({
+    hidden: false, visibilityState: "visible",
+    body: { appendChild(el) { kids.push(el); return el; }, getElementsByTagName: () => [] },
+    getElementById: (id) => kids.find((e) => e.id === id) || null,
+    createElement(tag) {
+      return { tag, style: {}, attrs: {}, id: "", _html: "", setAttribute(k, v) { this.attrs[k] = v; if (k === "id") this.id = v; }, getAttribute(k) { return this.attrs[k]; }, click() { clicks.push(this.href); },
+        addEventListener(t, f) { if (t === "click") handler = f; }, set innerHTML(v) { this._html = v; }, get innerHTML() { return this._html; },
+        querySelector(q) { return q === "img" ? imgEl : (/hint/.test(q) ? hintEl : null); } };
+    },
+    addEventListener() {}, removeEventListener() {}
+  });
+  const tiny = new Blob([new Uint8Array(80)], { type: "image/png" });
+  const rec = R.normalize("bill", Object.assign({}, hr1DataL, { lens: "taxes" }));
+  const tap = (act) => handler({ target: { closest: () => ({ getAttribute: () => act }) } });
+  for (const brave of [false, true]) {
+    kids.length = 0; clicks.length = 0; opened.length = 0; imgEl.src = "blob:test"; hintEl.style = {}; hintEl.textContent = "";
+    win.document = mkDoc(); win.navigator = brave ? { canShare: () => false, brave: { isBrave() {} } } : { canShare: () => false, userAgent: "Mozilla/5.0 (Linux; Android 14) Chrome/120 Mobile Safari/537.36" };
+    await R.offerBlob(tiny, rec);
+    const sheet = kids.find((e) => e.id === "pdx-shr-sheet");
+    ok(sheet && /Tip: press and hold the picture to save it\./.test(sheet.innerHTML), "sheet always shows the press-and-hold tip");
+    ok(imgEl.src === PNG1, "preview image is swapped to a data: URL so press-and-hold Download image works");
+    tap("save");
+    ok(clicks.length === 1 && clicks[0] === PNG1, "Save image downloads the data: URL, not the blob: URL");
+    ok(/Nothing downloaded\?/.test(hintEl.textContent) && hintEl.style.background, "after Save the hint is highlighted");
+    ok(brave ? (opened.length === 1 && opened[0].html.includes(PNG1) && /Download image/.test(opened[0].html)) : opened.length === 0,
+      brave ? "Brave: Save also opens the picture on its own page" : "other browsers: Save does not open an extra tab");
+  }
+  ok(R._needsTabFallback() === true, "needsTabFallback is true for Brave");
+  win.navigator = { userAgent: "Mozilla/5.0 (Linux; Android 14; wv) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36 Instagram 300" };
+  ok(R._needsTabFallback() === true, "needsTabFallback is true for in-app browsers");
+  win.navigator = { userAgent: "Mozilla/5.0 (Linux; Android 14) Chrome/120 Mobile Safari/537.36" };
+  ok(R._needsTabFallback() === false, "needsTabFallback is false for plain Chrome");
+  win.document = prev.document; win.navigator = prev.navigator; win.URL = prev.URL; win.innerHeight = prev.innerHeight; win.getComputedStyle = prev.getComputedStyle; win.PDXShareLinks = prev.L; win.FileReader = prev.FR; win.open = prev.open;
+  const pc = read("profile-card.js");
+  ok(/data-act="open"/.test(pc) && /Press and hold the picture/.test(pc), "profile share menu offers an Open image button for press-and-hold saving");
+}
 ok(typeof R.offerBlob === "function" && /timeoutMs\('toBlob'/.test(read("share-record-image.js")) && /timeoutMs\('share'/.test(read("share-record-image.js")) && /timeoutMs\('watchdog'/.test(read("share-record-image.js")), "toBlob, native share, and the share() watchdog all have timeouts");
 ok(/n\.textContent = c\.note/.test(read("share-record-image.js")) && /Making image/.test(read("share-record-image.js")), "the bill picker still resets the Making image label when share settles");
 const sri = read("share-record-image.js");
