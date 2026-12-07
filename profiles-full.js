@@ -4063,7 +4063,12 @@
     _pdxOpenClosedChain(el);
     var navH = window._pdxNavStickyH();
     var top = body.scrollTop + el.getBoundingClientRect().top - body.getBoundingClientRect().top - navH - 12;
-    try { body.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
+    // A far jump lands in one step. A smooth scroll across thousands of pixels
+    // runs for seconds while the lazily-sized sections it passes settle to their
+    // real heights, so the target slides away under it and the page ends up past
+    // the header (the Bills jump on a long file). Near jumps still glide.
+    var far = Math.abs(top - body.scrollTop) > (body.clientHeight || 700) * 1.5;
+    try { body.scrollTo({ top: Math.max(0, top), behavior: far ? 'auto' : 'smooth' }); }
     catch (e) { body.scrollTop = Math.max(0, top); }
     if (btn && btn.parentElement) {
       Array.prototype.forEach.call(btn.parentElement.children, function (c) { c.classList.remove('is-active'); });
@@ -4101,8 +4106,13 @@
     if (!body || !el) return;
     var cancelled = false;
     function stop() { cancelled = true; }
-    var evs = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+    // Only a real scroll takes it back: a wheel, a finger that MOVES, a key. A
+    // plain tap (touchstart, or the mouse press a tap sends) is not a scroll, and
+    // standing down for it left the page stranded where the jump had overshot.
+    var evs = ['wheel', 'touchmove', 'keydown'];
     evs.forEach(function (n) { try { body.addEventListener(n, stop, { passive: true, once: true }); } catch (e) {} });
+    var stopMouse = function (ev) { if (ev && ev.pointerType === 'mouse') stop(); };
+    try { body.addEventListener('pointerdown', stopMouse, { passive: true, once: true }); } catch (e) {}
     function fix(last, instant) {
       if (cancelled || !el.isConnected) return;
       var navH = window._pdxNavStickyH();
@@ -4112,12 +4122,17 @@
         try { body.scrollTo({ top: top, behavior: (last || instant) ? 'auto' : 'smooth' }); }
         catch (e) { body.scrollTop = top; }
       }
-      if (last) evs.forEach(function (n) { try { body.removeEventListener(n, stop); } catch (e) {} });
+      if (last) {
+        evs.forEach(function (n) { try { body.removeEventListener(n, stop); } catch (e) {} });
+        try { body.removeEventListener('pointerdown', stopMouse); } catch (e) {}
+      }
     }
     // A long jump through lazily-sized sections keeps growing the page for a couple of
     // seconds (placeholders become real heights as the scroll passes them), so the
     // landing is re-checked a few more times instead of once at 1.4s.
-    _pdxSettleTimers.push(setTimeout(function () { fix(false); }, 700));
+    // Every correction is a single step, never a second glide down the page.
+    _pdxSettleTimers.push(setTimeout(function () { fix(false, true); }, 250));
+    _pdxSettleTimers.push(setTimeout(function () { fix(false, true); }, 700));
     _pdxSettleTimers.push(setTimeout(function () { fix(false, true); }, 1400));
     _pdxSettleTimers.push(setTimeout(function () { fix(false, true); }, 2200));
     _pdxSettleTimers.push(setTimeout(function () { fix(true); }, 3200));
