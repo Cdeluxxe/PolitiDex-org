@@ -19,13 +19,11 @@
    evidence:
 
      WORD (what they said) ─────────────────────────────────────────────────────
-       🤝 pledge    weight 3   an explicit commitment — "I will", "I pledge",
-                               or a tracked promise in the ledger. Highest
-                               confidence: they told you what they were going to
-                               do, in their own words, on the record.
-       🧭 position  weight 2   an operational stance they have stated and sourced.
-                               Not phrased as a promise, but unambiguous about
-                               where they stand.
+       🤝 pledge    weight 3   a tracked promise in the hand-entered ledger,
+                               marked kept or broken from the record.
+       🧭 position  weight 2   a stance they have stated and sourced. Every
+                               stated position weighs the same, however it is
+                               phrased ("I will…" counts no more than "I support…").
        📣 branding  weight 1   a signature issue they campaign on, repeated and
                                issue-linked. Lower weight, deliberately non-zero:
                                running on an issue is a claim about yourself.
@@ -61,8 +59,7 @@
       total weight there is no percentage — an honest "not enough tested word yet",
       never a 0% or a 100% resting on one vote.
    5. IT DOUBLE-COUNTS NOTHING. At most one SCORED word item per issue; branding is
-      dropped on any issue a scored item already holds; a stance promoted to the
-      pledge tier still occupies exactly one slot on its issue.
+      dropped on any issue a scored item already holds.
 
    Reads (all optional / guarded — load order never matters):
      window.PDXConsistency.officialRecord(pid, issueKey)   → the ACTION test
@@ -134,22 +131,6 @@
   // one heavily-voted issue cannot swamp a profile, and floored at 1 so a scored
   // issue is never silently weightless.
   var EVIDENCE_CAP = 3;
-
-  // Explicit-commitment phrasing, in the FIRST PERSON only. Matching this promotes
-  // a sourced stance from `position` to `pledge` — it raises the weight of word that
-  // already exists and never creates a new item, so a false positive costs a little
-  // over-weighting and never a fabricated claim. Third-person description ("he is
-  // committed to…") is deliberately excluded: that is a reporter's word, not theirs.
-  var PLEDGE_RE = new RegExp(
-    '(?:^|[\\s"“‘(\\u2014-])(?:' +
-      "i will\\b|i'll\\b|i’ll\\b|" +
-      "we will\\b|we'll\\b|we’ll\\b|" +
-      'i pledge\\b|i promise\\b|i vow\\b|' +
-      'i commit to\\b|i am committed to\\b|' +
-      "i'm committed to\\b|i’m committed to\\b|" +
-      'if elected\\b|on day one\\b|' +
-      'i will never\\b|i would never\\b' +
-    ')', 'i');
 
   function esc(s) {
     if (typeof window._slEsc === 'function') return window._slEsc(String(s == null ? '' : s));
@@ -347,9 +328,9 @@
       if (key) scoredIssue[key] = 1;
     });
 
-    // 2. Documented positions — one per issue. A stance whose sourced quote carries
-    //    first-person commitment language is the same word said more firmly, so it
-    //    moves up a tier rather than into a separate lane.
+    // 2. Documented positions — one per issue. Every stated position weighs the same
+    //    (TIERS.position). How a quote is phrased ("I will…", "I promise…") does not
+    //    change its weight: only a hand-entered promise (step 1) sits in the pledge tier.
     var list = null;
     try {
       list = (typeof window._resolveStanceList === 'function') ? window._resolveStanceList(pid, p) : null;
@@ -380,14 +361,12 @@
       .forEach(function (rec) {
       var s = rec.s, i = rec.i;
       var independent = isIndependentWord(s.text, s.source);
-      var sourced = !!(s.source && (s.source.url || s.source.label));
-      var promoted = independent && sourced && PLEDGE_RE.test(String(s.text || ''));
-      var tier = promoted ? 'pledge' : 'position';
+      var tier = 'position';
       var scored = independent && !scoredIssue[s.issueKey];
       if (scored) scoredIssue[s.issueKey] = 1;
       out.push({
         id: 'wa-st-' + i, seq: n++, tier: tier, scored: scored,
-        kind: promoted ? 'pledge-stated' : (independent ? 'position' : 'position-derived'),
+        kind: independent ? 'position' : 'position-derived',
         weight: TIERS[tier].weight,
         issueKey: s.issueKey, label: s.topic || issueLabel(s.issueKey), text: s.text || '',
         stance: s.issueStance || s.pos || 'mixed',

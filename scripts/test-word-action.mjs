@@ -439,19 +439,24 @@ const voteNarration = (issueKey, extra = {}) => ({
   eq(r.tiers.branding.tested, 1, 'the tested item was not attributed to the branding tier');
 }
 {
-  // Pledge promotion raises weight; it never adds an item.
+  // Pledge phrasing no longer raises weight: every stated position weighs the same.
+  // Only a hand-entered promise (kind "pledge-tracked") sits in the pledge tier.
   const pledgey = quoted('gun_rights', { text: 'Says plainly: "I will never vote for a gun registry."' });
+  const plain = quoted('gun_rights', { text: 'Says plainly: "A gun registry is the wrong approach."' });
   const { WA } = build({ stances: [pledgey], record: { gun_rights: { score: 100, token: 'consistent', judged: 2 } } });
-  const led = WA.wordLedger('p1', { name: 'Promoted' });
-  eq(led.length, 1, 'promoting a stance to the pledge tier duplicated it into two items');
-  eq(led[0].tier, 'pledge', 'a first-person commitment in a sourced quote was not promoted to the pledge tier');
-  eq(led[0].weight, 3, 'the promoted item did not take the pledge weight');
-  // Unsourced commitment language must NOT promote.
+  const led = WA.wordLedger('p1', { name: 'Pledge-worded' });
+  eq(led.length, 1, 'a pledge-worded stance was duplicated into two items');
+  eq(led[0].tier, 'position', 'a first-person commitment in a sourced quote was promoted out of the position tier');
+  eq(led[0].weight, 2, 'a pledge-worded stance did not take the ordinary position weight');
+  const { WA: WAp } = build({ stances: [plain], record: { gun_rights: { score: 100, token: 'consistent', judged: 2 } } });
+  const ledP = WAp.wordLedger('p1', { name: 'Plain' });
+  eq(led[0].weight, ledP[0].weight, 'a pledge-worded stance weighs differently from a plainly worded one');
+  eq(led[0].kind, ledP[0].kind, 'a pledge-worded stance is a different kind of item from a plainly worded one');
+  ok(!/PLEDGE_RE/.test(WA_SRC), 'word-action.js still carries a pledge-phrasing matcher');
+  // Unsourced commitment language is still just a position, never the top tier.
   const { WA: WA2 } = build({ stances: [{ issueKey: 'gun_rights', topic: 'Guns', text: 'I will never vote for a registry.', pos: 'support' }] });
   const led2 = WA2.wordLedger('p1', { name: 'Unsourced' });
-  eq(led2[0].tier, 'position',
-    'an unsourced claim was promoted to the top tier — the pledge tier is meant to be the\n' +
-    '    highest-confidence word, which requires a source');
+  eq(led2[0].tier, 'position', 'an unsourced claim was placed in the top tier');
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

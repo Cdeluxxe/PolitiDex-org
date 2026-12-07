@@ -458,8 +458,13 @@ ok(r.tested.some((t) => t.test.basis === "exec-actions"),
 // pledge is the stated word on them) rather than going decorative.
 ok(!r.tested.some((t) => t.test.basis === "pledge-ledger"),
   "read: no tested issue rests on the pledge ledger alone — every one has a formal-record verdict");
-ok(r.tested.some((t) => t.tier === "pledge"),
-  "read: the pledge tier still carries tested issues — the tier is not decorative");
+// Tested-or-not: since pledge phrasing stopped promoting a stance into this tier, the
+// only things in it are the hand-entered ledger rows, so the tier is not decorative
+// when those rows are on the read (tested or waiting on a formal record to test them).
+ok(r.items.some((t) => t.tier === "pledge" && t.kind === "pledge-tracked"),
+  "read: the pledge tier still carries the hand-entered ledger rows — the tier is not decorative");
+ok(!r.items.some((t) => t.tier === "pledge" && t.kind !== "pledge-tracked"),
+  "read: only hand-entered promises sit in the pledge tier — pledge-worded stances weigh as positions");
 
 // ONE percentage. Not two, not a presidential variant, not a pledge tally.
 eq(ER.issue(PID, "border_security").score, null,
@@ -475,17 +480,10 @@ if (heroR) {
 // that they feed the SAME percentage and produce no second one. The count is derived
 // from the data so itemizing more pledges never has to touch this line.
 //
-// The tier is NOT only the itemized ledger, and this assertion used to read as
-// though it were. word-action.js also promotes a sourced stance card into the tier
-// when the card quotes first-person commitment language (PLEDGE_RE) — an existing
-// rule that had simply never fired on this profile, so `total` and the ledger length
-// happened to be the same number. Two of the 2024-platform cards added by the
-// stance-unlock pass quote the platform's own "We will …", so it fires now. Equality
-// was therefore the wrong shape for the claim above it: what "none silently dropped"
-// means is that no ITEMIZED pledge fails to arrive, which is the pledge-tracked
-// subset matching exactly, plus a tier at least that large. Loosening `total` to a
-// floor while pinning the subset exactly says that, and says it about a tier that
-// can legitimately grow.
+// The tier is the itemized ledger and nothing else. word-action.js used to promote a
+// sourced stance card into it when the card quoted first-person commitment language;
+// that bump is gone (every stated position weighs the same), so the pledge-tracked
+// subset and the tier now match exactly.
 const pledgeTracked = r.tested.concat(r.untested || [])
   .filter((t) => t.kind === "pledge-tracked").length;
 eq(r.tiers.pledge && r.tiers.pledge.total >= (P.promises || []).length, true,
