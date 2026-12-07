@@ -7947,7 +7947,9 @@
     // captured yet (e.g. board opened before the first filter pass).
     window._alignBoardFromBrowse = function() {
       var pids = (window._myteamLastFilteredPids || []).slice();
-      if (typeof window.openAlignBoard !== 'function') return;
+      // The board is align-board.js. A page that has not loaded it sends the
+      // reader to the Alignment page rather than leaving a dead button.
+      if (typeof window.openAlignBoard !== 'function') { try { location.assign('/align'); } catch (e) {} return; }
       if (!pids.length) { window.openAlignBoard('all'); return; }
       var desc = window._myteamLastFilterDesc || '';
       window.openAlignBoard('__focus', {

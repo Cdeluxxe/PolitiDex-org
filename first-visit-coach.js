@@ -72,12 +72,11 @@
               to the alignment step in the same card.
      align    the page they come back to from /ballot (the workshop's
               "← Home", or Back to /voice). "Open alignment" opens the
-              Personalized Alignment Tool panel (/tracker#alignment-panel);
-              "I'm done" ends the path.
-     end      /tracker, with the alignment panel open. One line and "Done".
+              Alignment page (/align); "I'm done" ends the path.
+     end      /align, the Alignment hub. One line and "Done".
 
    SINCE THE THREE TOOLS LEFT THE FRONT PAGE (v624), the band is /reps and
-   the alignment panel is /tracker. "Show me the next step" on the homepage
+   alignment is its own page, /align. "Show me the next step" on the homepage
    takes the reader to /reps for step 2; a running path is never moved off the
    page it is on without being asked.
 
@@ -116,7 +115,7 @@
   var HOME_BAND = 'who-represents-me';
   var ROOMS = '/voice';
   var BALLOT = '/ballot';
-  var ALIGN_ID = 'alignment-panel';
+  var ALIGN_ID = 'align-page';          // /align's own <main> (align.html)
   var EYE_ID = 'pdx-eye-input';        // the homepage's search box (the All-Seeing Eye)
   var EYE_HREF = '/#say-vs-do';        // the existing "Find the Record" link other pages carry
   var HOME_VOICE_DOOR = 'pdx-home-voice-door';   // inside the homepage's District Voice card
@@ -204,29 +203,30 @@
   function pathOff() { var v = readPath(); return !!(v && v.off); }
 
   // Which document this is. The path runs on the homepage, /reps, /voice and
-  // /tracker; /find only ever shows the welcome. Each room declares a flag;
+  // /align; /find only ever shows the welcome. Each room declares a flag;
   // the homepage is the document with the destinations grid.
   var HOME_MARK = 'pdx-home-destinations';
   function page() {
     if (window.__PDX_FIND_DOC) return 'find';
     if (window.__PDX_VOICE_DOC) return 'voice';
     if (window.__PDX_REPS_DOC) return 'reps';
+    if (window.__PDX_ALIGN_DOC) return 'align';
     if (window.__PDX_TRACKER_DOC) return 'tracker';
     try { if (document.getElementById(HOME_MARK)) return 'home'; } catch (e) {}
     return '';
   }
   var REPS = '/reps';
-  var ALIGN_HREF = '/tracker#' + ALIGN_ID;
+  var ALIGN_HREF = '/align';
 
   // The step to show on this page. `asked` is the reader pressing "Show me the
   // next step"; without it only a running path continues, and only on the page
   // its step belongs to. No location is always step 1, wherever they are.
   function resolve(asked) {
     var pg = page();
-    if (pg !== 'home' && pg !== 'voice' && pg !== 'reps' && pg !== 'tracker') return '';
+    if (pg !== 'home' && pg !== 'voice' && pg !== 'reps' && pg !== 'align') return '';
     if (!located()) return 'loc';
     var st = asked ? '' : pathStep();
-    if (pg === 'tracker') return st === 'align' ? 'end' : '';   // sent here to open alignment
+    if (pg === 'align') return st === 'align' ? 'end' : '';     // sent here to see alignment
     if (pg === 'home' || pg === 'reps') {
       // On the homepage step 2 is a trip to /reps, taken only when asked.
       if (asked || (pg === 'reps' && (st === 'loc' || st === 'see'))) return 'see';
@@ -778,11 +778,9 @@
     } catch (e) {}
   }
 
-  // The last step's surface: the homepage's alignment panel, opened and in view.
+  // The last step's surface: the Alignment hub (/align), in view.
   function toAlign() {
     try {
-      openTool(ALIGN_ID);
-      if (fn(window.alignTogglePanel)) window.alignTogglePanel(true);
       var panel = document.getElementById(ALIGN_ID);
       if (!panel || !fn(panel.scrollIntoView)) return;
       var still = fn(window.matchMedia) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

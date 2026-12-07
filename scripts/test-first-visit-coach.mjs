@@ -102,10 +102,10 @@ function visit({ page = "home", located, local, session, extra, dialogOpen = fal
   const logs = [];
   const head = el("head"), body = el("body");
   // The homepage is the document with the destinations grid; the band itself
-  // is /reps now, and the alignment panel is /tracker (v624).
+  // is /reps now, and alignment is its own page, /align (Dec 2026).
   if (page === "home") body.appendChild(el("section", "pdx-home-destinations"));
   if (page === "reps") body.appendChild(el("section", "who-represents-me"));
-  if (page === "tracker") body.appendChild(el("div", "alignment-panel"));
+  if (page === "align") body.appendChild(el("main", "align-page"));
   const title = el("h2", "pdxfc-title");
   const docListeners = {};
   const events = [];
@@ -145,6 +145,7 @@ function visit({ page = "home", located, local, session, extra, dialogOpen = fal
   if (page === "voice") win.__PDX_VOICE_DOC = true;
   if (page === "reps") win.__PDX_REPS_DOC = true;
   if (page === "tracker") win.__PDX_TRACKER_DOC = true;
+  if (page === "align") win.__PDX_ALIGN_DOC = true;
   Object.assign(win, extra || {});
   win.window = win;
   vm.runInContext(SRC, vm.createContext(win), { filename: "first-visit-coach.js" });
@@ -784,15 +785,21 @@ section("9 · the path follows the tools to their rooms (/reps, /tracker)");
     v.tick(5000);
     eq(v.C.step(), "see", "reps: step 2 did not continue on the band's own page");
   }
-  // The alignment step's door is the tracker, and the tracker shows the end.
+  // The alignment step's door is /align, and /align shows the end. The
+  // Politician Tracker no longer carries alignment, so it shows nothing.
   {
     const v = visit({ page: "voice", located: true });
-    has(v.C._stepHtml("align"), 'href="/tracker#alignment-panel"', "align: the door does not open the tracker's alignment panel");
+    has(v.C._stepHtml("align"), 'href="/align"', "align: the door does not open the Alignment page");
     const session = memStore();
     session.setItem("pdx_path_v1", JSON.stringify({ step: "align", at: 1 }));
-    const t = visit({ page: "tracker", located: true, session });
+    const t = visit({ page: "align", located: true, session });
     t.tick(5000);
-    eq(t.C.step(), "end", "tracker: the last card did not show where the alignment panel is");
+    eq(t.C.step(), "end", "align: the last card did not show on the Alignment page");
+    const session2 = memStore();
+    session2.setItem("pdx_path_v1", JSON.stringify({ step: "align", at: 1 }));
+    const tr = visit({ page: "tracker", located: true, session: session2 });
+    tr.tick(5000);
+    ok(tr.C.step() !== "end", "tracker: the end card still shows on the Politician Tracker");
   }
   no(R("first-visit-coach.js"), "Your seats are on the front page", "end: the last line still says the seats are on the front page");
 }

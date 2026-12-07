@@ -38147,7 +38147,7 @@
   to = "/crawler.html"
   status = 200
 
-# /reps and /tracker — WHO REPRESENTS ME AND THE PROMISE TRACKER, the last two
+# /reps and /tracker — WHO REPRESENTS ME AND THE POLITICIAN TRACKER, the last two
 # tools the front page held closed in its own document because their scripts
 # ran only there. Each is its own document now, with its own scripts: reps.html
 # carries the band and who-represents-me.js, tracker.html the browse grid, the
@@ -38168,6 +38168,27 @@
   to = "/reps.html"
   status = 200
 
+# A SHARED SLATE IS A BALLOT. /tracker?team=<token> was the share address while
+# the import banner lived on the tracker; the banner is on /ballot now, so the
+# old links forward there with the token. Placed BEFORE the /tracker rewrite
+# because the first matching rule wins, and forced because /tracker also
+# resolves to a file. Only a request carrying ?team= matches; every other
+# /tracker request falls through to the rewrite below. tracker.html's <head>
+# does the same hop for anything that slips past.
+[[redirects]]
+  from = "/tracker"
+  to = "/ballot?team=:team"
+  status = 302
+  force = true
+  query = {team = ":team"}
+
+[[redirects]]
+  from = "/tracker/"
+  to = "/ballot?team=:team"
+  status = 302
+  force = true
+  query = {team = ":team"}
+
 [[redirects]]
   from = "/tracker"
   to = "/tracker.html"
@@ -38176,6 +38197,21 @@
 [[redirects]]
   from = "/tracker/"
   to = "/tracker.html"
+  status = 200
+
+# /align — THE ALIGNMENT HUB. Set your stances, see who lines up with you, who
+# is least aligned, and which topics to set next. Its own document (align.html)
+# since Dec 2026; /tracker#alignment-panel and /#alignment-panel forward here
+# from each document's <head>. Same shape as /tracker: an exact path and its
+# trailing-slash form, 200 rewrites, disjoint from every rule above.
+[[redirects]]
+  from = "/align"
+  to = "/align.html"
+  status = 200
+
+[[redirects]]
+  from = "/align/"
+  to = "/align.html"
   status = 200
 
 # THE OLD LOCKER ADDRESS, NOW AN ALIAS. /locker was a 200 rewrite to index.html

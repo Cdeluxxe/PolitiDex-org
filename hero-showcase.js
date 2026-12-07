@@ -63,7 +63,7 @@
   // dot to the rail and nothing to the argument.
   var WARM_MAX = 8;
   var SHOW_MAX = 6;
-  var AUTO_MS = 9000;
+  var AUTO_MS = 18000;
 
   var warmSet = pool.slice(0, WARM_MAX);
 
@@ -139,7 +139,7 @@
     });
   }
   function visible() {
-    return pool.filter(function (c) { return c.state !== 'ruled-out' && inWarm(c); }).slice(0, SHOW_MAX);
+    return pool.filter(function (c) { return c.state !== 'ruled-out' && c.state !== 'held' && inWarm(c); }).slice(0, SHOW_MAX);
   }
 
   // Cached per pid, dropped whenever a record warms — the only thing that can
@@ -827,6 +827,7 @@
     // that stalled: an unlimited excuse is what held a spinner for a whole visit.
     // A late arrival can still promote it; warm events keep running settle().
     if (!final && b && b.coverage && b.coverage.warming) return;
+    if (final && b && b.coverage && b.coverage.warming) { c.state = 'held'; return; }
     c.state = 'ruled-out';
   }
 

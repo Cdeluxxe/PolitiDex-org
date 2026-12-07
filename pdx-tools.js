@@ -1,8 +1,8 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    pdx-tools.js — THE THREE TOOLS, BY ADDRESS
    ───────────────────────────────────────────────────────────────────────────
-   Who Represents Me, the Promise Tracker (browse every politician, the
-   alignment tool and the saved slate) and Submit Evidence used to be closed
+   Who Represents Me, the Politician Tracker (browse every politician; it was
+   called the Promise Tracker) and Submit Evidence used to be closed
    sections of the homepage document. Their scripts ran only there, so every
    link to one of them — the ~2,500 district boards' "Who Represents Me", the
    nav, the destinations grid, the first-visit coach's guided path and a shared
@@ -12,7 +12,8 @@
    Each tool now lives in a document that carries its own scripts:
 
        Who Represents Me   /reps                 reps.html
-       Promise Tracker     /tracker              tracker.html
+       Politician Tracker  /tracker              tracker.html
+       Alignment Tool      /align                align.html (its own page since Dec 2026)
        Submit Evidence     /evidence#submit      evidence.html (the receipts room)
 
    This file is the one table of those addresses and the one opener. It is
@@ -26,7 +27,7 @@
    THE OLD FRAGMENTS STILL LAND. index.html forwards /#who-represents-me,
    /#tracker, /#alignment-panel, /#submit (and the rest of the ids below) from
    the top of its <head>, before anything else parses, and a ?team= share link
-   is forwarded to /tracker with its query intact. Bookmarks and messages sent
+   is forwarded to /ballot (where its import banner is) with its query intact. Bookmarks and messages sent
    before the split keep working.
    ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
@@ -43,8 +44,9 @@
     'compare-hub': '/tracker',
     'tracker': '/tracker',
     'myteam-browse-panel': '/tracker#myteam-browse-panel',
-    'alignment-panel': '/tracker#alignment-panel',
-    'myteam-import-banner': '/tracker',
+    'alignment-panel': '/align',
+    'align-board': '/align',
+    'myteam-import-banner': '/ballot',
     'submit': '/evidence#submit'
   };
 

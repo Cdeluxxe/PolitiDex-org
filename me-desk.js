@@ -1906,8 +1906,8 @@
     return '<section class="me-region me-sec me-sec--tools" id="me-jumps" aria-labelledby="me-jumps-t">' +
       '<div class="me-rhead"><h2 class="me-rtitle" id="me-jumps-t">The tools</h2></div>' +
       '<p class="me-jump">' +
-        'Compare a field against your positions with the <a href="/tracker#alignment-panel">alignment tool</a>. ' +
-        'Look up what someone actually did with <a href="/tracker">Find the Record</a>. ' +
+        'See who lines up with your positions on the <a href="/align">Alignment page</a>. ' +
+        'Look up what someone actually did in the <a href="/tracker">Politician Tracker</a>. ' +
         'Work your seats one at a time in the <a href="/ballot">ballot workspace</a>.' +
       '</p>' +
     '</section>';

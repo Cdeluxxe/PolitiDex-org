@@ -774,7 +774,7 @@ for (const c of seed) {
   // Checked BEFORE the manual nav below, which cancels it on purpose.
   ok(h.intervals.filter(Boolean).length > 0,
     "rotation: auto-advance is armed when there is more than one card");
-  eq(h.intervals.filter(Boolean)[0].ms, 9000, "rotation: auto-advance is a readable 9s, not a flicker");
+  eq(h.intervals.filter(Boolean)[0].ms, 18000, "rotation: auto-advance dwells about 18s, long enough to read the card");
 
   const before = h.html;
   h.click(".pdx-hs-next");
@@ -1036,7 +1036,11 @@ for (const c of seed) {
   // BUDGET NOTE · combined raised to 19 KB when the seed started carrying the
   // public "most talked about" ranking (a rank and a 90-day view count on each
   // invited card, plus a source label). The renderer itself stayed inside 16.5 KB.
-  ok(rendGz < 17 * 1024, `payload: renderer is ${rendGz} B gzipped (budget 17 KB)`);
+  // BUDGET NOTE · raised to 17.5 KB for the 18s auto-advance (was 9s) and for
+  // holding a still-warming card out of the "X of N" count at the last sweep
+  // instead of ruling it out. A few lines; the rest is so a slow load no longer
+  // shrinks the deck a cached load had already filled.
+  ok(rendGz < 17.5 * 1024, `payload: renderer is ${rendGz} B gzipped (budget 17.5 KB)`);
   ok(dataGz + rendGz < 19 * 1024,
     `payload: ${dataGz + rendGz} B gzipped on the parser-blocking critical path (budget 19 KB)`);
   console.log(`  critical path: ${dataGz} B + ${rendGz} B = ${dataGz + rendGz} B gzipped`);
