@@ -14087,6 +14087,10 @@
       why: 'A yea pulls United States forces out of an engagement already under way, which this chip reads as its opposed direction. The weight stays at 55 because the resolution reaches one deployment and takes no position on force levels, budgets or posture.',
       more: 'The opposed reading is deliberately narrow: the resolution reaches one class of engagement and says nothing about force levels, procurement or posture, so a member read as opposed here can be recorded as advancing the chip elsewhere in the same file. Six other withdrawal resolutions in this wave carry the same three-chip face, and seven more were ingested with none, because the same text voted again is one subject rather than seven. Roll 119/1/555, rejected 48-51.'
     },
+    'S.J.Res. 83|119|cartel_strikes': {
+      did: 'Directed the President to end the use of United States Armed Forces for hostilities against designated terrorist organizations and drug-trafficking groups, the basis for the September 2025 strikes on vessels, unless Congress declares war or authorizes force. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 48-51 on 2025-10-08.',
+      why: 'A yea ordered the strikes on drug cartels to stop unless Congress authorized them, and this chip reads that as its opposed direction, since it asks to use military force against cartels. The row is secondary at weight 70 because cartels are one of three targets in a general withdrawal order.'
+    },
     'S.J.Res. 90|119|restraint': {
       did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-51 on 2025-11-06.',
       why: 'A yea ordered forces out of Venezuela absent a vote of Congress, and that is the restrained side of this chip on the instrument’s own face. The discharge motion fell 49-51, so this ballot is the only recorded position on the question.',
@@ -20004,6 +20008,8 @@
       'Would have ordered U.S. forces out of hostilities against Venezuela Congress had not authorized; the Senate refused to discharge it 49-51.',
     'S.J.Res. 98|119|venezuela_policy':
       'Would order U.S. forces out of hostilities against Venezuela that Congress has not authorized; the Senate voted 52-47 to discharge it.',
+    'S.J.Res. 83|119|cartel_strikes':
+      "Would have ended U.S. force against drug cartels that Congress had not authorized; the Senate refused to discharge it 48-51.",
     // BLANK ROWS SLICE 6 (v366). The next highest-volume pairs that printed
     // nothing: the 2026 farm bill, the Gulf of America and MEGOBARI acts, two
     // FY2026 defense amendments, the GENIUS Act, the Rescissions Act and the
