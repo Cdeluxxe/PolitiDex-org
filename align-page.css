@@ -5,14 +5,15 @@
    colours (supported teal / opposed orange / mixed amber), never party hues. */
 .ap-wrap{max-width:46rem;margin:0 auto;padding:1rem 0.85rem 4rem;color:#e5ecf6;font-family:'Barlow',system-ui,sans-serif;}
 .ap-hero{padding:0.4rem 0 0.9rem;}
-.ap-eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:#f5c842;}
+.ap-eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--pdx-align-ink,#c4b5fd);}
 .ap-title{font-family:'Bebas Neue','Barlow Condensed',sans-serif;font-size:2.1rem;line-height:1;letter-spacing:0.02em;color:#fff;margin:0.2rem 0 0.35rem;}
 .ap-lede{font-size:0.92rem;line-height:1.45;color:#b8c7dc;margin:0;}
 .ap-links{display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.75rem;}
 .ap-link{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.78rem;letter-spacing:0.03em;color:#cbd9ec;text-decoration:none;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:0.4rem 0.75rem;}
 .ap-link:hover{background:rgba(255,255,255,0.1);color:#fff;}
-.ap-card{background:linear-gradient(160deg,rgba(20,30,56,0.85),rgba(10,15,30,0.9));border:1px solid rgba(255,255,255,0.09);border-radius:1rem;padding:0.95rem 0.9rem;margin:0 0 0.9rem;}
-.ap-h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.12rem;letter-spacing:0.02em;color:#fff;margin:0;}
+.ap-link-align{color:var(--pdx-align-ink,#c4b5fd);border-color:var(--pdx-align-line,rgba(124,58,237,0.4));background:var(--pdx-align-soft,rgba(124,58,237,0.16));}
+.ap-card{background:linear-gradient(160deg,rgba(20,30,56,0.85),rgba(10,15,30,0.9));border:1px solid var(--pdx-align-line,rgba(124,58,237,0.4));border-radius:1rem;padding:0.95rem 0.9rem;margin:0 0 0.9rem;}
+.ap-h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.12rem;letter-spacing:0.02em;color:#fff;margin:0;border-left:3px solid var(--pdx-align,#7c3aed);padding-left:0.55rem;}
 .ap-sub{font-size:0.82rem;color:#9fb4d4;margin:0.2rem 0 0.7rem;line-height:1.4;}
 .ap-head-row{display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;}
 .ap-glance-head{display:flex;align-items:center;justify-content:space-between;gap:0.5rem;}
@@ -38,7 +39,7 @@
 .ap-empty-acts{display:flex;flex-direction:column;align-items:center;gap:0.5rem;}
 .ap-empty-note{font-size:0.76rem;color:#8aa0bf;max-width:26rem;}
 .ap-btn{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.86rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;border-radius:0.65rem;padding:0.7rem 1.2rem;cursor:pointer;border:none;}
-.ap-btn-primary{color:#fff;background:linear-gradient(135deg,#7c3aed,#6d28d9);box-shadow:0 4px 14px rgba(109,40,217,0.3);}
+.ap-btn-primary{color:#fff;background:linear-gradient(135deg,var(--pdx-align,#7c3aed),var(--pdx-align-deep,#6d28d9));box-shadow:0 4px 14px rgba(109,40,217,0.3);}
 .ap-btn-ghost{color:#cbd9ec;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);}
 .ap-reco-list{display:flex;flex-direction:column;gap:0.55rem;}
 .ap-reco{display:flex;flex-direction:column;gap:0.5rem;border:1px solid rgba(255,255,255,0.08);border-left:4px solid var(--ap-c,#64748B);border-radius:0.7rem;padding:0.6rem 0.65rem;background:rgba(255,255,255,0.025);}
@@ -46,7 +47,10 @@
 .ap-reco-s,.ap-row-s{font-size:0.8rem;color:#b8c7dc;line-height:1.35;margin-top:0.15rem;}
 .ap-reco-why,.ap-row-meta{font-size:0.72rem;color:var(--ap-ink,#9fb4d4);margin-top:0.2rem;font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:0.02em;}
 .ap-pos-row{display:flex;gap:0.35rem;}
-.ap-pos{flex:1;min-width:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.82rem;color:#cbd9ec;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.16);border-radius:0.55rem;padding:0.45rem 0.3rem;cursor:pointer;min-height:2.3rem;}
+.ap-pos{flex:1;min-width:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.82rem;border-radius:0.55rem;padding:0.45rem 0.3rem;cursor:pointer;min-height:2.3rem;}
+.ap-pos-support{color:#4fd6b3;background:rgba(79,214,179,0.12);border:1px solid #4fd6b3;}
+.ap-pos-oppose{color:#ff9d84;background:rgba(255,157,132,0.12);border:1px solid #ff9d84;}
+.ap-pos-mixed{color:#f3cb5c;background:rgba(243,203,92,0.12);border:1px solid #f3cb5c;}
 .ap-pos-support.is-on{color:#062a22;background:#4fd6b3;border-color:#4fd6b3;}
 .ap-pos-oppose.is-on{color:#3a1208;background:#ff9d84;border-color:#ff9d84;}
 .ap-pos-mixed.is-on{color:#2e2205;background:#f3cb5c;border-color:#f3cb5c;}
@@ -95,4 +99,4 @@
 /* The engine's match-mode toggle is purple elsewhere; here the lit lane is the
    same neutral blue as the scope switch, so purple stays on primary buttons. */
 .ap-mode .align-mode-seg.is-on[data-align-mode="stated"],
-.ap-mode .align-mode-seg.is-on[data-align-mode="record"]{color:#fff;background:rgba(59,130,246,0.22);border-color:rgba(147,197,253,0.6);box-shadow:none;}
+.ap-mode .align-mode-seg.is-on[data-align-mode="record"]{color:#120a24;background:var(--pdx-align-ink,#c4b5fd);border-color:var(--pdx-align-ink,#c4b5fd);box-shadow:none;}

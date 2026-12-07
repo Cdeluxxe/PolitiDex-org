@@ -4287,7 +4287,7 @@ window.PDXLazy = (function () {
               <a href="/me" role="menuitem" class="pdx-navmenu__item pdx-navmenu__item--locker" title="Your workspace — the receipts, issues and politicians you have saved"><span class="pdx-navmenu__ico" aria-hidden="true">🔖</span><span class="pdx-navmenu__lb">My Workspace</span><span class="pdx-saved-count" style="display:none;min-width:1.05rem;height:1.05rem;padding:0 0.3rem;border-radius:9999px;background:#f5c842;color:#0a0f1e;font-size:0.62rem;line-height:1.05rem;text-align:center;font-weight:800;"></span></a>
               <!-- No "Evidence for My Vote" row. That panel and My Saved are one
                    region of /me now, and the row above is this menu's one way there. -->
-              <a href="/align" role="menuitem" class="pdx-navmenu__item" title="Who matches what you stand for — and whether their record backs it up"><span class="pdx-navmenu__ico" aria-hidden="true">🧭</span><span class="pdx-navmenu__lb">Alignment Tool</span></a>
+              <a href="/align" role="menuitem" class="pdx-navmenu__item pdx-align-entry" title="Who matches what you stand for — and whether their record backs it up"><span class="pdx-navmenu__ico" aria-hidden="true">🧭</span><span class="pdx-navmenu__lb">Alignment Tool</span></a>
               <a href="#issue-compare" role="menuitem" class="pdx-navmenu__item" title="The Alignment Tool on one issue: who lines up, and whether their votes back it up"><span class="pdx-navmenu__ico" aria-hidden="true">⚖️</span><span class="pdx-navmenu__lb">Issue Comparison</span></a>
             </div>
           </div>
@@ -5031,7 +5031,7 @@ window.PDXLazy = (function () {
         <a href="/tracker#myteam-browse-panel" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">👥 All Politicians</a>
         <a href="#say-vs-do" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🧾 Say vs. Do</a>
         <a href="/evidence" title="Evidence locker — every receipt in one place" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📂 Evidence Locker</a>
-        <a href="/align" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🧭 Alignment Tool</a>
+        <a href="/align" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile pdx-align-entry">🧭 Alignment Tool</a>
         <a href="#issue-compare" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">↔️ Issue Comparison</a>
       </div>
       </div>
@@ -7792,7 +7792,7 @@ window.PDXLazy = (function () {
               <div class="flex flex-col gap-2.5 text-steel-400">
                 <a href="#say-vs-do" class="hover:text-white transition-colors">Say vs. Do · Receipts</a>
                 <a href="/tracker" class="hover:text-white transition-colors">Politician Tracker</a>
-                <a href="/align" class="hover:text-white transition-colors">Alignment Tool</a>
+                <a href="/align" class="hover:text-white transition-colors pdx-align-entry">Alignment Tool</a>
                 <a href="/tracker#myteam-browse-panel" class="hover:text-white transition-colors">Browse Politicians</a>
                 <a href="/evidence#submit" class="hover:text-white transition-colors">Submit Evidence</a>
                 <a href="/mandate" class="hover:text-white transition-colors">People's Mandate</a>

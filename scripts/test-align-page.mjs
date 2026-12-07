@@ -287,6 +287,44 @@ function runHead(html, marker, loc) {
   ok((BOARD_JS.match(/office=cleanOffice\(d\.office\)/g) || []).length >= 2, "the board rows do not clean the office title");
 }
 
+
+// ── 8 · the Alignment purple accent, and stance button colours ──────────────
+{
+  const toolCss = R("alignment-tool.css");
+  const pageCss = R("align-page.css");
+  const defs = toolCss.match(/--pdx-align:\s*#[0-9a-fA-F]+/g) || [];
+  eq(defs.length, 1, "the Alignment accent is not defined exactly once in alignment-tool.css");
+  ok(toolCss.includes(":root") && toolCss.includes("--pdx-align:"), "alignment-tool.css does not declare --pdx-align on :root");
+  ok(!pageCss.includes("--pdx-align:"), "align-page.css redeclares --pdx-align instead of using the one token");
+  for (const [sel, why] of [
+    [".ap-eyebrow", "the /align eyebrow"],
+    [".ap-card", "the /align cards"],
+    [".ap-h2", "the /align section headers"],
+    [".ap-btn-primary", "the primary buttons"],
+    [".ap-mode .align-mode-seg.is-on", "the match-on toggle"],
+    [".ap-link-align", "the Manage in My Stances chip"],
+  ]) {
+    ok(pageCss.includes(sel) && (pageCss.includes("var(--pdx-align") || sel.includes("ap-link-align") && pageCss.includes("var(--pdx-align")),
+      `${why} does not use the --pdx-align accent`);
+  }
+  ok(ALIGN.includes('class="ap-link ap-link-align"') && ALIGN.includes("/my-stances"),
+    "Manage in My Stances is not marked as an Alignment entry chip");
+  const ix = R("index.html");
+  ok((ix.match(/pdx-align-entry/g) || []).length >= 3, "homepage Alignment entry points are not marked pdx-align-entry");
+  ok(/href="\/align"[^>]*pdx-align-entry|pdx-align-entry[^>]*href="\/align"/.test(ix),
+    "the homepage Alignment Tool link is not a pdx-align-entry");
+  // Stance buttons: unselected sides use the same colours as the glance bar.
+  ok(pageCss.includes(".ap-meter-s{background:#4fd6b3;}") || pageCss.includes(".ap-meter-s{background:#4fd6b3}"),
+    "the glance bar's support colour is not the expected teal");
+  for (const [cls, col] of [[".ap-pos-support", "#4fd6b3"], [".ap-pos-oppose", "#ff9d84"], [".ap-pos-mixed", "#f3cb5c"]]) {
+    ok(pageCss.includes(cls + "{") && pageCss.includes(col), `${cls} is not coloured ${col} when unselected`);
+    ok(pageCss.includes(cls + ".is-on") && pageCss.includes(col), `${cls} selected state is missing or off-palette`);
+  }
+  // Topic chips still carry their own family colour, not the accent.
+  ok(pageCss.includes("var(--ap-c") && pageCss.includes(".ap-fchip"),
+    "topic chips no longer use the family colour token");
+}
+
 if (failures.length) {
   console.error(`\n✗ align page: ${failures.length} failure(s), ${passed} passed`);
   for (const f of failures) console.error("   · " + f);
