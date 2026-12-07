@@ -39,6 +39,12 @@ export const BILL_PAGES_STORE_NAME = "bill-pages";
 export const PAGE_VERSION = "va-page-v1";
 export const PAGES_PER_RUN = 12;            // page builds per run (each may fetch the action list)
 export const PAGE_REFRESH_DAYS = 7;         // a sitting Congress's pages are rebuilt this often (status moves)
+// A page whose status is "passed both chambers" (or that has no status on file
+// yet) is waiting on a step with no roll call — sent to the President, signed,
+// vetoed — so nothing else would rebuild it for a week. Those are rebuilt after
+// a day instead, and first, from the official actions (no status is guessed).
+export const PAGE_REFRESH_MOVING_DAYS = 1;
+export const PAGE_MOVING_STATUS = new Set(["passed_both"]);
 export const PAGE_MAX_ATTEMPTS = 6;
 
 // The fields of a stored bill row the page reads.

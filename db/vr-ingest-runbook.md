@@ -61,6 +61,34 @@ node scripts/test-vr-pack-rebuild-on-flip.mjs   # needs no DB; runs the read pat
 node scripts/test-vr-mapping-migration-pack-step.mjs   # the migration declared the step
 ```
 
+## After every tagger batch: rebuild the bill-derived files (REQUIRED)
+
+A batch adds bills and sides. The files generated from them — `db/bill-docs.json`,
+`bill-official.json`, `bill-search-index.js`, `bill-pages.js` (the in-site bill
+door), `person-bills.json`, `person-directional-keys.json`, the share index,
+`db/cosponsorships.json`, `db/congress-changes.json` and `sitemap.xml` — go stale
+unless they are rebuilt **in the same PR**. Before committing a batch, run:
+
+```bash
+node scripts/regen-bill-derived.mjs          # rebuilds, then verifies (exit 0 = current)
+node scripts/regen-bill-derived.mjs --check  # verify only
+```
+
+and commit what it changed. It is offline (no key, no database, no Blobs) and
+runs the registered generators in their normal order. The daily
+generator-freshness workflow runs the same script, so a batch that merged
+without it is caught up by the next freshness PR — but the batch PR is where it
+belongs. `scripts/test-bill-pages-client-generated.mjs`,
+`scripts/test-person-directional-keys.mjs` and `scripts/test-coverage-phase5.mjs`
+fail when it was skipped.
+
+The official record for a new bill (`db/bill-record.json`: status, sponsors,
+key actions) comes from Congress.gov, not from the batch: the nightly
+`congress-sync-bill-record` pass reads every bill with a page, and a published
+pass is merged into the committed file by measure — it can add and refresh
+records, never drop one. New bills get their record on the next nightly pass
+after the batch deploys. Never hand-write a record.
+
 ## Every mapping/promote migration ends with: **pack key must change.**
 
 Say it out loud at the end of every wave that writes, updates, retracts or promotes

@@ -36,6 +36,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { STORE_NAME, JOBS, fileKey, stateKey, lastKey } from "../netlify/lib/congress-sync-core.mjs";
+import { renderBillRecord } from "../netlify/lib/bill-record-federal.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -44,6 +45,21 @@ export const SOURCE_FILES = {
   cosponsorships: "db/cosponsorship-source.json",
   committees: "db/committee-source.json",
 };
+
+// NEVER FEWER RECORDS (bill-record). A published bill record is laid over the
+// committed one, keyed by measure: the snapshot's record wins where it has
+// one, and every committed record it lacks is kept. A pass that started before
+// a batch added bills (or that read fewer measures for any reason) can then
+// only add and refresh records, never drop them. Returns the merged text in
+// the same rendering (renderBillRecord), dated by the snapshot.
+export function mergeBillRecord(prevText, snapText) {
+  const snap = JSON.parse(snapText);
+  let prev = {};
+  try { prev = prevText ? JSON.parse(prevText).records || {} : {}; } catch { prev = {}; }
+  const records = { ...prev, ...(snap.records || {}) };
+  const kept = Object.keys(prev).filter((k) => !(k in (snap.records || {}))).length;
+  return { text: renderBillRecord(records, String(snap.fetchedOn || "")), kept };
+}
 
 const fetchedOnOf = (text) => { try { return String(JSON.parse(text).fetchedOn || ""); } catch { return null; } };
 
@@ -61,10 +77,16 @@ export async function planJob(store, job, root = ROOT) {
   if (day === null) return { job, path, action: "skip", reason: "file does not parse" };
   const p = join(root, path);
   const prev = existsSync(p) ? readFileSync(p, "utf8") : "";
-  if (prev === got.data) return { job, path, action: "current", reason: `already current (${day})` };
+  let text = got.data, note = "";
+  if (job === "bill-record") {
+    const m = mergeBillRecord(prev, got.data);
+    text = m.text;
+    if (m.kept) note = `; kept ${m.kept} committed record(s) the snapshot lacks`;
+  }
+  if (prev === text) return { job, path, action: "current", reason: `already current (${day})` };
   const prevDay = prev ? fetchedOnOf(prev) || "" : "";
   if (prevDay && day < prevDay) return { job, path, action: "skip", reason: `published copy (${day}) is older than db/ (${prevDay})` };
-  return { job, path, action: "write", reason: `${prevDay || "none"} → ${day}`, text: got.data };
+  return { job, path, action: "write", reason: `${prevDay || "none"} → ${day}${note}`, text };
 }
 
 async function main() {

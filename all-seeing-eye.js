@@ -1306,6 +1306,9 @@
               topicKeys: namedKeys.slice(),
               icon: '🏛️', issueKey: b.primaryIssue || (ikeys[0] || ''), issueKeys: ikeys,
               status: b.status || '',
+              // The curated card's own keywords (hand-written: the plain terms a
+              // reader types for the bill's headline provisions). See billBoost.
+              kwLc: ' ' + norm(b.keywords || inlineKw[natKey] || '').replace(/[^\p{L}\p{N}]+/gu, ' ') + ' ',
               hay: parts.filter(Boolean).join(' ').toLowerCase()
             };
             foldBillWords(billEntry, b);
@@ -1687,10 +1690,40 @@
       if (q.length <= 2 && !nameHit && idxName !== 0) return 0;
       return s;
     }
+    // BILL ORDER, TWO RULES ON TOP OF score(). (1) A query that IS a bill
+    // number ("H.R. 1", "HR1", "hr 1", "S. 45") puts that bill first — every
+    // sitting's bill of that number, the newest Congress first — so a growing
+    // archive of H.R. 1xxx bills can never bury H.R. 1. (2) A query that is
+    // exactly one of a bill's topic labels, or a whole phrase in its curated
+    // keywords (the plain terms an editor wrote for its headline provisions),
+    // counts as a title-side hit (+70, score()'s mid-title whole-query weight):
+    // the bill is about that by its own record, not by a passing word, so a
+    // pile of newer bills with the word in their titles cannot bury it.
+    // Ranking only: what is shown, and every score, stance or count, is unchanged.
+    function billNumKey(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+    function billBoost(e, q) {
+      if (!e || e.kind !== 'bill') return 0;
+      var qk = billNumKey(q);
+      if (/^[a-z]+\d+$/.test(qk) && qk === billNumKey(e.number)) {
+        var cg = /^\d+$/.test(e.sitting || '') ? Number(e.sitting) : 0;
+        return 1000 + (cg > 0 && cg < 300 ? cg / 1000 : 0);
+      }
+      var ql = String(q || '').trim().toLowerCase();
+      if (ql.length < 3) return 0;
+      var qa = ql.replace(/[^\p{L}\p{N}]+/gu, '');
+      for (var i = 0; i < (e.topics || []).length; i++) if (String(e.topics[i]).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '') === qa) return 70;
+      var qw = ' ' + ql.replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' ';
+      if (qw.trim() && e.kwLc && e.kwLc.indexOf(qw) !== -1) return 70;
+      return 0;
+    }
     function rank(list, q, terms, limit, ctx) {
       var out = [];
       for (var i = 0; i < list.length; i++) {
         var sc = score(list[i], q, terms);
+        var bb = billBoost(list[i], q);
+        if (bb >= 1000) sc = Math.max(sc, 1) + bb;
+        else if (bb < 0) sc = Math.max(sc, -bb);
+        else if (sc > 0) sc += bb;
         if (sc > 0) {
           // Personal nudge: only ever added on top of a genuine match, so the
           // gate above still decides *what* shows — this just reorders within it.
