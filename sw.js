@@ -13050,7 +13050,25 @@
 //   the changed client files are already in SHELL_ASSETS. This bump does not
 //   change scoring, mapping, locker, or promotion rules.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v658';
+// v659 - BATCH PICKUP FOR THE NO-BUMP MERGES SINCE v658. Promises fold into
+//   Word vs Action as "Statements checked against the record," with crossed
+//   swords in the stage (#1488). The Bills jump lands once and stays, and the
+//   outcome line becomes All / Failed / Passed / Enacted / Pending tabs
+//   (#1489). Party labels are dropped from live promise titles and details
+//   (#1490). Every stated position weighs the same; percentages and verdicts
+//   did not change (#1491). Also ships earlier no-bump work since v658: the
+//   profile recap's game-HUD look (#1482), person-page cleanup and promise
+//   polish (#1478, #1485), the /align hub (#1475), tighter homepage hero and
+//   POWERED BY THE TRUTH in the phone top bar (#1477, #1467), search type
+//   tabs (#1450), issue and Android share fixes (#1451, #1479), Write Your
+//   Rep letter help (#1473), the boot-mark wash and About/copy fixes (#1462,
+//   #1461, #1463), Sunlight ledgers and People's Mandate cards (#1449, #1445,
+//   #1446, #1444), topic bill fills and tagger batches, and the bill-record
+//   pull and search fixes (#1486). No new files are precached; the changed
+//   client files are already in SHELL_ASSETS. This bump does not change
+//   mapping, locker, or promotion rules.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v659';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
