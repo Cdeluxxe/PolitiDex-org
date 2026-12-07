@@ -19038,6 +19038,90 @@
       'Would require members of Congress, their spouses and dependent children to place certain assets into blind trusts.',
     'S. 4134|119|stock_trading_ban':
       'Would bar members of Congress, spouses and dependent children from buying individual stocks.',
+    // Tagger audit batch 5 (119th). Lines are from each bill's official title or CRS
+    // summary (GovInfo BILLSTATUS).
+    'H.R. 1908|119|stock_trading_ban':
+      "Would bar members of Congress, spouses and dependent children from trading or owning stocks.",
+    'H.R. 1908|119|gov_transparency':
+      "Would bar members of Congress, spouses and dependent children from trading or owning stocks.",
+    'H.R. 4890|119|stock_trading_ban':
+      "Would bar members of Congress, spouses and dependent children from trading or owning stocks.",
+    'H.R. 4890|119|gov_transparency':
+      "Would bar members of Congress, spouses and dependent children from trading or owning stocks.",
+    'S. 1498|119|stock_trading_ban':
+      "Would bar the President, Vice President, members of Congress and their families from buying or selling individual stocks.",
+    'S. 1498|119|gov_transparency':
+      "Would bar the President, Vice President, members of Congress and their families from buying or selling individual stocks.",
+    'H.R. 24|119|audit_spending':
+      "Would require a full GAO audit of the Federal Reserve Board and Federal Reserve banks within 12 months.",
+    'H.R. 24|119|gov_transparency':
+      "Would require a full GAO audit of the Federal Reserve Board and Federal Reserve banks within 12 months.",
+    'S. 2327|119|audit_spending':
+      "Would require a full GAO audit of the Federal Reserve Board and Federal Reserve banks within 12 months.",
+    'S. 2327|119|gov_transparency':
+      "Would require a full GAO audit of the Federal Reserve Board and Federal Reserve banks within 12 months.",
+    'H.R. 7555|119|audit_spending':
+      "Would push the Department of Defense to pass a clean audit of its financial statements.",
+    'S. 5185|119|audit_spending':
+      "Would cut 2% from any Defense Department unit that does not pass a clean audit.",
+    'S. 5185|119|cut_spending':
+      "Would cut 2% from any Defense Department unit that does not pass a clean audit.",
+    'S. 485|119|gov_regulation':
+      "Would let a major federal rule take effect only if Congress passes a resolution approving it.",
+    'H.R. 3375|119|health_drug_prices':
+      "Would cap the U.S. list price of certain drugs at their average list price in certain other nations.",
+    'H.R. 3546|119|health_drug_prices':
+      "Would end exclusive rights for brand-name drugs priced higher than in other countries so cheaper versions can be sold.",
+    'H.R. 267|119|healthcare_market':
+      "Would require hospitals and health plans to publish their negotiated rates and prices.",
+    'H.R. 5582|119|healthcare_market':
+      "Would require hospitals and insurers to make their prices public.",
+    'S. 2355|119|healthcare_market':
+      "Would require hospitals and insurers to make their prices public.",
+    'H.R. 9393|119|healthcare_market':
+      "Would promote price transparency in health care.",
+    'H.R. 9519|119|social_security':
+      "Would protect the Social Security system and improve benefits for current and future generations.",
+    'H.R. 9519|119|gov_services':
+      "Would protect the Social Security system and improve benefits for current and future generations.",
+    'H.R. 833|119|school_choice':
+      "Would give a tax credit for donations to nonprofits that give K-12 education scholarships.",
+    'H.R. 3519|119|school_choice':
+      "Would give a tax credit for donations to nonprofits that give K-12 education scholarships.",
+    'H.R. 6860|119|edu_parental':
+      "Would let parents and eligible students sue to protect certain education-related rights.",
+    'H.R. 1416|119|edu_parental':
+      "Would require schools to get written parent consent before certain student surveys and screenings.",
+    'H.R. 1416|119|privacy_rights':
+      "Would require schools to get written parent consent before certain student surveys and screenings.",
+    'H.R. 3089|119|paid_leave':
+      "Would give grants to states to run paid family leave programs.",
+    'H.R. 7802|119|campaign_finance':
+      "Would require more disclosure of election spending and widen the ban on foreign money in elections.",
+    'H.R. 7802|119|foreign_election_interference':
+      "Would require more disclosure of election spending and widen the ban on foreign money in elections.",
+    'H.R. 7802|119|gov_transparency':
+      "Would require more disclosure of election spending and widen the ban on foreign money in elections.",
+    'S. 3991|119|campaign_finance':
+      "Would require more disclosure of election spending and widen the ban on foreign money in elections.",
+    'S. 3991|119|foreign_election_interference':
+      "Would require more disclosure of election spending and widen the ban on foreign money in elections.",
+    'S. 3991|119|gov_transparency':
+      "Would require more disclosure of election spending and widen the ban on foreign money in elections.",
+    'S. 154|119|water':
+      "Would extend pilot projects to raise water levels in the Upper Colorado River Basin and Lake Mead.",
+    'H.R. 3125|119|broadband':
+      "Would fund technical help and training to expand broadband in rural communities.",
+    'H.R. 3125|119|rural_ag':
+      "Would fund technical help and training to expand broadband in rural communities.",
+    'H.R. 8147|119|broadband':
+      "Would require rural broadband grants to consider whether the service is affordable.",
+    'H.R. 8147|119|rural_ag':
+      "Would require rural broadband grants to consider whether the service is affordable.",
+    'S. 2809|119|gov_transparency':
+      "Would require reporting of price increases on federal contracts awarded without competition.",
+    'S.Res. 526|119|government_shutdowns':
+      "Would hold senators' pay during a shutdown until it ends; the Senate adopted it by voice vote on May 14, 2026.",
     // Tagger audit batch 3 (119th). Lines are from each bill's official title or CRS
     // summary (GovInfo BILLSTATUS). H.R. 2069 is law; the rest open "Would".
     'H.J.Res. 10|119|cut_spending':
