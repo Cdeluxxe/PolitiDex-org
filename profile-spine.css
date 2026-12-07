@@ -269,6 +269,9 @@
   color: #ffffff;
   line-height: 1.25;
 }
+/* "What defines them": each signature issue's name takes its topic's text colour
+   (issue-colors.js --pdx-ic-ink) once the button carries the topic tint. */
+.pdxbr-sig[data-ic="on"] .pdxbr-sig-lbl { color: var(--pdx-ic-ink, #ffffff); }
 
 .pdxbr-sig-why {
   font-size: 0.66rem;

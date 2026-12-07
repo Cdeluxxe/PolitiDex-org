@@ -55,6 +55,12 @@
 }
 .pdxtree-branch[data-pdxtree-open="1"] .pdxtree-caret { transform: rotate(90deg); }
 .pdxtree-btitle { flex: 1 1 auto; font-size: .92rem; font-weight: 750; }
+/* THE TOPIC'S NAME IN THE TOPIC'S OWN COLOUR. The branch already carries the
+   topic's --pdx-ic* properties (issue-colors.js skin), and --pdx-ic-ink is the
+   text shade the rest of the site uses for topic words on navy. A branch that is
+   no core topic ("Other tracked issues") has no pdxtree-ic and stays as it was.
+   The Support / Oppose chips keep their own green / red. */
+.pdxtree-branch.pdxtree-ic .pdxtree-btitle { color: var(--pdx-ic-ink, #eaf2ff); }
 .pdxtree-bn {
   flex: 0 0 auto; font-size: .7rem; font-weight: 700; color: #9fb4d4;
   padding: .1rem .42rem; border-radius: 999px;
@@ -287,6 +293,12 @@
    counts, and the dashed border and dot .is-patternonly already draws. */
 .pdxtree-leaf.is-quiet { opacity: 1; }
 .pdxtree-leaf.is-quiet .pdxtree-name { font-weight: 600; }
+/* The issue rows inside a topic wear that topic's text colour too, the way the
+   stated list's rows do (.pdxwa-stated-row[data-ic] .pdx-stance-iss). Listed after
+   the pattern-only rule above so it wins on specificity for those rows as well. */
+.pdxtree-leaf.pdxtree-ic .pdxtree-name,
+.pdxtree-leaf.is-patternonly.pdxtree-ic .pdxtree-name,
+.pdxtree-leaf.is-quiet.pdxtree-ic .pdxtree-name { color: var(--pdx-ic-ink, #eaf2ff); }
 
 /* ── FIND A TOPIC ──────────────────────────────────────────────────────────
    One field above the tree. It sits outside the re-rendered block, so it keeps
