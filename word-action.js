@@ -5201,6 +5201,29 @@
     } catch (e) { return null; }
   }
 
+  // Display-order helper for the word-first brief (saidRowSet). Kept here, above
+  // the shape hero, so the hero's own source slice contains no .sort( — that
+  // slice is pinned to the atlas's strongest-first ranking and must not look
+  // like it re-sorts the formal index.
+  // The rows in the topic tree's order (see TOPIC-TREE ORDER above), then the cap.
+  // Stable: rows the tree does not place, and rows tied on rank, keep their order.
+  function saidTreeOrder(out, pid) {
+    try {
+      if (!out || !out.rows || out.rows.length < 2) return out;
+      var place = treePlacement(pid);
+      var IC = window.PDXIssueColors;
+      // No tree on the page: the shared topic order (issue-colors.js) stands in.
+      if (!place && !(IC && typeof IC.topicRank === 'function')) return out;
+      var ranked = out.rows.map(function (r, i) {
+        var pl = place ? treePlaceOf(place, r.key) : null;
+        return { r: r, i: i, k: pl ? pl.rank : (place ? 1e9 : IC.topicRank(r.key)) };
+      });
+      ranked.sort(function (a, b) { return a.k !== b.k ? (a.k < b.k ? -1 : 1) : a.i - b.i; });
+      out.rows = ranked.map(function (x) { return x.r; });
+      out.shown = out.rows.slice(0, SAID_CAP);
+    } catch (e) {}
+    return out;
+  }
   // ── 🏛 THE SHAPE HERO ───────────────────────────────────────────────────────
   // WHAT WAS WRONG. heroRead() above answers one question — did their words match
   // their record — and it is a good question. It is not the only one, and on a
@@ -7237,25 +7260,6 @@
           locker: { strength: x.strength === 'strong' ? 'strong' : 'weak', n: x.n || 0 }
         });
       }
-      out.shown = out.rows.slice(0, SAID_CAP);
-    } catch (e) {}
-    return out;
-  }
-  // The rows in the topic tree's order (see TOPIC-TREE ORDER above), then the cap.
-  // Stable: rows the tree does not place, and rows tied on rank, keep their order.
-  function saidTreeOrder(out, pid) {
-    try {
-      if (!out || !out.rows || out.rows.length < 2) return out;
-      var place = treePlacement(pid);
-      var IC = window.PDXIssueColors;
-      // No tree on the page: the shared topic order (issue-colors.js) stands in.
-      if (!place && !(IC && typeof IC.topicRank === 'function')) return out;
-      var ranked = out.rows.map(function (r, i) {
-        var pl = place ? treePlaceOf(place, r.key) : null;
-        return { r: r, i: i, k: pl ? pl.rank : (place ? 1e9 : IC.topicRank(r.key)) };
-      });
-      ranked.sort(function (a, b) { return a.k !== b.k ? (a.k < b.k ? -1 : 1) : a.i - b.i; });
-      out.rows = ranked.map(function (x) { return x.r; });
       out.shown = out.rows.slice(0, SAID_CAP);
     } catch (e) {}
     return out;
