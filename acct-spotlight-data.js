@@ -2365,7 +2365,7 @@ Object.assign((window.ACCT_SPOTLIGHT = window.ACCT_SPOTLIGHT || {}),
           why:'A pledge repeated dozens of times, then recharacterized as a joke once the deadline passed, is exactly the words-vs-outcome gap this lane exists to show.',
           source:{ label:'CNN', url:'https://www.cnn.com/2025/03/26/europe/timeline-trumps-pledge-to-end-ukraine-war' } },
 
-        // Cut Federal Spending & Reduce Debt
+        // Cut Federal Spending & Waste
         { impact:'negative', category:'transparency', date:'August 6, 2026', tags:['Accountability','Rhetoric vs Reality'], issueKey:'cut_spending',
           headline:'GAO could not verify most of DOGE’s claimed savings',
           facts:'GAO-26-108615 (Aug. 6, 2026) found DOGE’s public "Wall of Receipts" listed $110.34B in savings as of July 7, 2026 against roughly $215B claimed overall, and that "some savings estimates are incorrect or lack supporting evidence." GAO could replicate the math for only about 4% of reported grant savings; 3,751 of 13,476 contracts (27.8%) carried no contract number, including all 3,506 USAID entries; lease savings were overstated by $81.1M against $31.8M actually saved; and a Defense Health Agency IT contract was credited with over $1.7B although DOD confirmed no termination or deobligation occurred. DOGE did not respond to GAO.',

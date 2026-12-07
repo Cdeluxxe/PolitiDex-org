@@ -149,7 +149,7 @@ section("1 · the issue key exists, and no key was added");
     const keysOf = (src) => { const w = makeSandbox(); const c = vm.createContext(w); try { vm.runInContext(src, c); } catch { /* partial */ } return withoutAccountabilityKeyList(Object.keys(w.ISSUE_MAP || {})).sort().join(","); };
     eq(keysOf(R(v)), keysOf(b), `${v}: the issue-key set changed`);
   }
-  ok(/Cut Federal Spending & Reduce Debt was considered and not used/.test(REC._note || "") && /No new key and no related-issues pair is added/.test(REC._note || ""), "the record does not say why the key was chosen");
+  ok(/Cut Federal Spending & Waste was considered and not used/.test(REC._note || "") && /No new key and no related-issues pair is added/.test(REC._note || ""), "the record does not say why the key was chosen");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

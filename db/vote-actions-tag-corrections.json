@@ -173,6 +173,9 @@
     "us-119-s-485": {"drop":["tech_innovation","healthcare_market","tech_balance"],"why":"REINS Act: CRS describes congressional review of agency rules; innovation appears only in the major-rule definition."},
     "us-119-hr-1416": {"add":["edu_parental"],"drop":["congress_oversight","gov_transparency"],"why":"Requires schools to notify parents and get written consent for surveys and screenings (CRS); not congressional oversight."},
     "us-119-hr-10786": {"drop":["edu_college_cost"],"why":"Official title: requires students to pass the naturalization civics test to graduate; not college cost."},
-    "us-119-hr-1188": {"drop":["tough_on_crime"],"why":"Police CAMERA Act: CRS says grants for body-worn cameras; no criminal penalties."}
+    "us-119-hr-1188": {"drop":["tough_on_crime"],"why":"Police CAMERA Act: CRS says grants for body-worn cameras; no criminal penalties."},
+    "us-119-hr-4324": {"drop":["power_of_purse"],"why":"Batch 4: One Subject at a Time Act: CRS says it limits bills to one subject; it does not touch whether the executive spends what Congress appropriated."},
+    "us-119-hr-5582": {"drop":["gov_regulation"],"why":"Batch 4: Patients Deserve Price Tags Act: requires hospital and insurer price disclosure; it adds rules rather than cutting red tape."},
+    "us-119-s-2355": {"drop":["gov_regulation"],"why":"Batch 4: Patients Deserve Price Tags Act: requires hospital and insurer price disclosure; it adds rules rather than cutting red tape."}
   }
 }

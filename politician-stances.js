@@ -3195,7 +3195,7 @@
           { type:"official House issues page (section)", label:"massie.house.gov — official House issues page", date:null, link:"https://massie.house.gov/issues/issue/?IssueID=112049", excerpt:"\"To learn more about my views on the Federal Reserve, please contact my office.\"", weight:"mention" },
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2025-03-05", date:"2025-03-05", link:"https://x.com/RepThomasMassie/status/1897400794946920547", excerpt:"\"Americans would be better off if the Federal Reserve did not exist. The Fed devalues our currency by monetizing the debt, causing inflation.\"", weight:"strong" },
         ] },
-      { topic:"Cut Federal Spending & Reduce Debt", icon:"✂️", pos:"support", issueKey:"cut_spending", issueStance:"support", claim:'campaign',
+      { topic:"Cut Federal Spending & Waste", icon:"✂️", pos:"support", issueKey:"cut_spending", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"massie|cut_spending|gt-086",
         text:"Campaign site: “Fix the Broken Appropriations Process … Congress has recklessly given up its Constitutionally delegated “power of the purse.”",
         detail:"Campaign claim, not a vote — thomasmassie.com — campaign site.",
