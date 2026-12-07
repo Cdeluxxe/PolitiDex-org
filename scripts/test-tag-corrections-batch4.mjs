@@ -44,6 +44,24 @@ for (const [s, n, k, d] of SIDES) {
   ok(!VOTES.includes(`"${n}"`), `${n}: no roll call on file, so no member score moves`);
 }
 ok(!/INSERT INTO vr_(positions|roll_calls|votes)/i.test(SQL), "no positions or roll calls are added");
+const NOTE_SQL = R("netlify/database/migrations/20270101000002_vr_batch4_tax_note_wording.sql");
+const TAX_NOTES = {
+  "H.R. 5427": "Official title: ends tax-deferral loopholes and changes over 30 tax provisions so billionaires pay more income tax. These bills raise taxes, the opposite of a cut.",
+  "S. 2845": "Official title: ends tax-deferral loopholes and changes over 30 tax provisions so billionaires pay more income tax. These bills raise taxes, the opposite of a cut.",
+  "H.R. 5298": "Official title: raises the corporate tax rate on companies whose top pay is more than 50 times median worker pay. These bills raise taxes, the opposite of a cut.",
+  "S. 2818": "Official title: raises the corporate tax rate on companies whose top pay is more than 50 times median worker pay. These bills raise taxes, the opposite of a cut.",
+};
+for (const [n, note] of Object.entries(TAX_NOTES)) {
+  const m = SEED.find((y) => String(y.congress) === "119" && y.number === n);
+  const i = m && m.issues.find((y) => y.issueKey === "lower_taxes");
+  ok(i && i.rationale === note, `${n} lower_taxes: seed note uses the approved wording`);
+  ok(NOTE_SQL.includes(note), `${n} lower_taxes: follow-up migration writes the approved note`);
+}
+ok(!/this key cuts income taxes/.test(JSON.stringify(SEED)), "seed no longer says 'this key cuts income taxes'");
+ok(!/INSERT INTO vr_(positions|roll_calls|votes)/i.test(NOTE_SQL), "follow-up migration writes no positions or roll calls");
+ok(!/SET\s+(weight|is_primary|support_meaning)\s*=/i.test(NOTE_SQL)
+  && (NOTE_SQL.match(/\bSET\s+rationale\s*=/g) || []).length === 4,
+  "follow-up migration changes only the four note texts");
 ok(!/\b(Democrat|Republican|bipartisan)/i.test(SQL), "no party labels in the migration");
 for (const [bk, keys] of Object.entries(GONE)) for (const k of keys) ok(!(DOCS[bk].m || []).some((y) => y.k === k), `${bk} no longer lists ${k}`);
 const bills = JSON.parse(R("db/vote-actions-tag-corrections.json")).bills;
