@@ -112,7 +112,7 @@ t('second-pass people: each on their record key, bills where the source names on
     frank_lucas: [['H.R. 2811→cut_spending'], ['cut_spending:support']],
     mariannette_miller_meeks: [['H.J.Res. 139→cut_spending'], ['cut_spending:support']],
     bennie_thompson: [['H.R. 1→healthcare', 'Affordable Care Act→healthcare'], ['healthcare:support']],
-    cruz: [['Educational Choice for Children Act→school_choice', 'Tax Cuts and Jobs Act→school_choice'], ['school_choice:no clear position']],
+    cruz: [['H.R. 833→school_choice', 'Tax Cuts and Jobs Act→school_choice'], ['school_choice:no clear position']],
     aoc: [['Affordable Care Act→healthcare'], ['healthcare:no clear position']],
     // Under phase9 the "Democrats have called on … to protect health care" sentence is
     // attributed to another voice (zero weight), so the read moved from mixed to oppose. The
@@ -125,7 +125,8 @@ t('second-pass people: each on their record key, bills where the source names on
     maxine_waters: [[], ['healthcare:no clear position']],
     jason_smith: [['H.R. 3746→cut_spending'], ['cut_spending:support']],
   });
-  for (const m of P.cruz.mappings) assert.ok(!m.bill && m.name, 'a bill named only by title keeps its title');
+  for (const m of P.cruz.mappings.filter(m => !m.bill)) assert.ok(m.name, 'a bill named only by title keeps its title');
+  assert.ok(P.cruz.mappings.some(m => !m.bill), 'Cruz still has a title-only bill (the 2017 Tax Cuts and Jobs Act)');
 });
 t('expansion people: each on their record key, with bill matches where the source names a bill and the scorer read as it is', () => {
   const P = data.people;
@@ -671,7 +672,7 @@ at('the heading counts and names the twenty-five keys from the table; Guest’s 
   for (const s of ['H.R. 2', 'Strong Border &amp; Enforcement</span>', 'High confidence', 'Official press release (with floor speech transcript), 2023-05-12', 'Supports']) assert.ok(h.includes(s), s);
   const t2 = boot('cruz'); await tick(); await tick();
   const c = find(t2.body, '#pdx-dirkeys').innerHTML;
-  assert.ok(c.includes('Educational Choice for Children Act</span> <span class="pdx-dk-note">(named by title; no bill number in the source)</span>'));
+  assert.ok(c.includes('Tax Cuts and Jobs Act</span> <span class="pdx-dk-note">(named by title; no bill number in the source)</span>'));
   assert.ok(!c.includes('One of </'), 'a title-only bill is not shown as an empty "One of"');
   for (const pid of ['owens', 'rick_crawford', 'tlaib', 'cotton', ...SECOND, ...THIRD, ...FOURTH]) {
     const r = boot(pid); await tick(); await tick();
