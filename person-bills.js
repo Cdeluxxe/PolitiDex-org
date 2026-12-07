@@ -225,17 +225,34 @@
       ' <a href="' + esc(a.u) + '" rel="noopener" target="_blank" data-pdx-sponsored-source>' + esc(a.n || 'Official record') + '</a></div>';
   }
 
+  // THE LIST STARTS SHORT. The first SHOW_FIRST bill cards show (in the same
+  // group order); the rest are in the markup but hidden until "Show N more bills"
+  // is tapped. Nothing is dropped and the tally still counts every row.
+  var SHOW_FIRST = 5;
+  function more(btn) {
+    try {
+      var sec = btn && btn.closest ? btn.closest('#pdx-sponsored') : document.getElementById('pdx-sponsored');
+      if (!sec) return;
+      var hid = sec.querySelectorAll('[data-pdx-spb-extra]');
+      for (var i = 0; i < hid.length; i++) { hid[i].hidden = false; hid[i].removeAttribute('data-pdx-spb-extra'); }
+      if (btn && btn.parentNode) btn.parentNode.removeChild(btn);
+    } catch (e) {}
+  }
   function html(rows) {
     var parts = [];
+    var shown = 0, extra = 0;
     for (var g = 0; g < GROUPS.length; g++) {
       var grp = GROUPS[g];
       var list = rows.filter(function (x) { return x.g === grp.key; });
       if (!list.length) continue;
+      var grpHidden = shown >= SHOW_FIRST;
       parts.push(
-        '<div class="pdx-spb-group" data-pdx-sponsored-group="' + grp.key + '">' +
+        '<div class="pdx-spb-group" data-pdx-sponsored-group="' + grp.key + '"' + (grpHidden ? ' hidden data-pdx-spb-extra' : '') + '>' +
         '<div class="pdx-spb-gh">' + esc(grp.title) + ' <span>' + list.length + '</span></div>' +
         '<ul>' + list.map(function (x) {
-          return '<li data-pdx-sponsored-row data-status="' + esc(x.st) + '">' +
+          var hide = shown >= SHOW_FIRST;
+          if (hide) extra++; else shown++;
+          return '<li data-pdx-sponsored-row data-status="' + esc(x.st) + '"' + (hide && !grpHidden ? ' hidden data-pdx-spb-extra' : '') + '>' +
             '<div class="pdx-spb-line">' +
             '<a href="' + esc(billHref(x.s, x.n)) + '" data-pdx-sponsored-bill="' + esc(x.s + '|' + x.n) + '">' + esc(x.n) + '</a>' +
             ' <span class="pdx-spb-sit" data-pdx-sponsored-sitting="' + esc(x.s) + '">' + esc(sittingLabel(x.s)) + '</span>' +
@@ -254,7 +271,8 @@
       tallyHtml(rows) +
       '</div>' +
       '<p class="modal-section-sub">The bills on file that name this person as a sponsor or co-sponsor on the official record, by what happened to them. Each opens the bill’s page, which links back here.</p>' +
-      parts.join('');
+      parts.join('') +
+      (extra ? '<button type="button" class="pdx-spb-more" data-pdx-spb-more onclick="window.PDXPersonBills&&window.PDXPersonBills.more(this)">Show ' + extra + ' more bill' + (extra === 1 ? '' : 's') + '</button>' : '');
   }
 
   var STYLE_ID = 'pdx-spb-style';
@@ -264,6 +282,9 @@
     st.id = STYLE_ID;
     st.textContent =
       '#pdx-sponsored .pdx-spb-group{margin:0 0 0.8rem;}' +
+      '#pdx-sponsored [hidden]{display:none !important;}' +
+      '#pdx-sponsored .pdx-spb-more{display:block;width:100%;margin:0.2rem 0 0.4rem;padding:0.7rem 1rem;border:1px dashed rgba(159,180,212,0.3);border-radius:0.7rem;background:rgba(10,15,30,0.35);color:#9fb4d4;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:0.74rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;}' +
+      '#pdx-sponsored .pdx-spb-more:hover{background:rgba(96,165,250,0.08);}' +
       '#pdx-sponsored .pdx-spb-gh{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:#9fb4d4;margin:0 0 0.35rem;}' +
       '#pdx-sponsored .pdx-spb-gh span{color:#7596c0;margin-left:0.25rem;}' +
       '#pdx-sponsored ul{margin:0;padding:0;list-style:none;}' +
@@ -461,7 +482,7 @@
     placeJump(pid);
   }
 
-  window.PDXPersonBills = { scan: scan, rowsFor: rowsFor, html: html, load: load, jumpHtml: jumpHtml, roleCounts: roleCounts, LABEL: LABEL, jump: jump, mergeKeys: mergeKeys, issueTags: issueTags };
+  window.PDXPersonBills = { more: more, SHOW_FIRST: SHOW_FIRST, scan: scan, rowsFor: rowsFor, html: html, load: load, jumpHtml: jumpHtml, roleCounts: roleCounts, LABEL: LABEL, jump: jump, mergeKeys: mergeKeys, issueTags: issueTags };
 
   // ── companion: directional-key bill matches and scorer reads (v554) ────────
   // person-directional-keys.js mounts its own #pdx-dirkeys section (see that

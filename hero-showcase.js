@@ -463,10 +463,8 @@
           '<h2 class="pdx-hs-name">' + nameHtml(c, d) + '</h2>' +
           '<p class="pdx-hs-office">' + esc((d && d.office) || c.office) + '</p>' +
         '</div>' +
-        (party
-          ? '<span class="pdx-hs-party" style="--p:' + esc(party.color) + '">' +
-              esc(String(party.label || '').charAt(0)) + '</span>'
-          : '') +
+        // No party letter on the card (site rule); party stays in the data.
+        '' +
       '</div>';
   }
 

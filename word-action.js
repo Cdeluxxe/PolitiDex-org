@@ -5803,7 +5803,7 @@
       var depth = '<b>' + dp.issues + '</b> issue' + (dp.issues === 1 ? '' : 's') + ' on the formal record' +
         ' · <b>' + dp.acts + '</b> vote' + (dp.acts === 1 ? '' : 's') + ' and formal action' +
           (dp.acts === 1 ? '' : 's') + ' read' +
-        ' · <b>' + sh.characterised + '</b> deep enough to characterise';
+        ' · <b>' + sh.characterised + '</b> deep enough to characterize';
       var tops = sh.tops.length
         ? '<div class="pdxwa-shape-grp">' +
             '<div class="pdxwa-shape-grp-h">Strongest patterns</div>' +
@@ -5817,7 +5817,7 @@
         // record and nothing one-sided enough to characterise is a finding, and
         // it is not the same finding as "no record".
         : '<div class="pdxwa-shape-grp"><div class="pdxwa-shape-grp-h">Strongest patterns</div>' +
-            '<p class="pdxwa-shape-none">No issue yet has a record one-sided enough to characterise.</p>' +
+            '<p class="pdxwa-shape-none">No issue yet has a record one-sided enough to characterize.</p>' +
           '</div>';
       // NOT BURIED. The splits are the least flattering thing in the block and
       // they get the same heading treatment as the tops, immediately after them,
@@ -6630,7 +6630,7 @@
         : '';
     } else {
       none = '<p class="pdxwa-shape-none">No issue yet has a record one-sided enough to ' +
-        'characterise' + (tailN
+        'characterize' + (tailN
           ? ' — <b>' + tailN + '</b> ' + (tailN === 1 ? 'has' : 'have') +
             ' a thin or unread formal file.'
           : '.') + '</p>';
@@ -6891,7 +6891,7 @@
       }
       if (issues) {
         out.text = 'No formal pattern yet — ' + issues + ' issue' + (issues === 1 ? '' : 's') +
-          ' on the formal record, none deep enough to characterise.';
+          ' on the formal record, none deep enough to characterize.';
         return out;
       }
       // Nothing in either lane. A person who has never held the office has no
@@ -7741,7 +7741,7 @@
           '<b>' + dpb.issues + '</b> issue' + (dpb.issues === 1 ? '' : 's') + ' on the formal record' +
           ' · <b>' + dpb.acts + '</b> vote' + (dpb.acts === 1 ? '' : 's') + ' and formal action' +
             (dpb.acts === 1 ? '' : 's') + ' read' +
-          ' · <b>' + sh.characterised + '</b> deep enough to characterise' +
+          ' · <b>' + sh.characterised + '</b> deep enough to characterize' +
         '</p>' + depthNoteHtml(pid);
       return briefBodyHtml(pid, p, sh, { census: depth, total: total, cls: '' });
     } catch (e) { return ''; }

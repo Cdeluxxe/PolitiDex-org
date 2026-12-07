@@ -2113,6 +2113,7 @@
     .profile-hero-id > .profile-running { grid-row: 7; margin-top: 0.45rem; }
     .profile-hero-id > .profile-meta { grid-row: 8; margin-top: 0.45rem; }
     .profile-hero-id > .pdx-atk { grid-row: 9; }
+    .profile-hero-id > .pdx-onpage { grid-column: 1 / -1; grid-row: 9; }
     .profile-hero-score { grid-column: 3; grid-row: 1 / span 4; }
     .profile-hero-score:has(.pdxwa-shape),
     .profile-hero-score:has(.pdxwa-brief) { grid-column: 1 / -1; grid-row: 10; }
@@ -20657,3 +20658,47 @@ button[data-issue], a[data-issue], [data-issue].chip, .issue-chip { -webkit-user
   --pdx-delta-loss-bg: rgba(180, 35, 24, 0.1);
   --pdx-delta-loss-line: rgba(180, 35, 24, 0.4);
 }
+
+/* ── Person page cleanup (display only) ──────────────────────────────────────
+   1. A bigger, clearer letterhead and the "On this page" guide under it.
+   4. The promise ledger as cards that match the newer profile sections.
+   7. The Stance pill's own rules, so "Stance" and its value never run together
+      on /p/ pages that do not load the homepage's inline copy. */
+.profile-hero .profile-name { font-size: clamp(2.1rem, 8.6vw, 2.9rem); line-height: 0.95; }
+.profile-hero .profile-eyebrow { font-size: 0.72rem; }
+.profile-hero .profile-office { font-size: 1rem; color: #cbd9ec; }
+.profile-meta { min-height: 1.9rem; }
+.pdx-onpage { margin: 0.9rem 0 1.1rem; padding: 0.7rem 0.75rem 0.75rem; border: 1px solid rgba(159,180,212,0.16); border-radius: 0.85rem; background: rgba(10,15,30,0.5); }
+.pdx-onpage-h { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: #9fb4d4; margin: 0 0 0.5rem; }
+.pdx-onpage-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr)); gap: 0.4rem; }
+.pdx-onpage-a { display: flex; flex-direction: column; align-items: flex-start; gap: 0.12rem; min-height: 2.75rem; padding: 0.45rem 0.6rem; text-align: left; cursor: pointer; border: 1px solid rgba(159,180,212,0.2); border-radius: 0.6rem; background: rgba(96,165,250,0.05); color: #e6eefb; }
+.pdx-onpage-a:hover, .pdx-onpage-a:focus-visible { background: rgba(96,165,250,0.12); border-color: rgba(159,180,212,0.4); outline: none; }
+.pdx-onpage-k { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.86rem; letter-spacing: 0.03em; line-height: 1.15; }
+.pdx-onpage-w { font-size: 0.7rem; line-height: 1.3; color: #9fb4d4; }
+.pdx-sl-what { font-size: 0.82rem; color: #c4d3ea; }
+#pdx-promise-section .pdx-pl-box { background: transparent; border: 0; padding: 0; }
+#pdx-promise-section .pdx-pl-group { margin: 0 0 0.85rem; }
+#pdx-promise-section .pdx-pl-gh { display: flex; align-items: center; gap: 0.45rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pl); margin: 0 0 0.4rem; }
+#pdx-promise-section .pdx-pl-n { margin-left: auto; min-width: 1.6rem; text-align: center; border-radius: 999px; padding: 0.06rem 0.55rem; color: var(--pl); background: color-mix(in srgb, var(--pl) 12%, transparent); border: 1px solid color-mix(in srgb, var(--pl) 35%, transparent); }
+#pdx-promise-section .pdx-pl-row { margin: 0 0 0.45rem; padding: 0.65rem 0.75rem; border: 1px solid rgba(159,180,212,0.14); border-left: 3px solid var(--pl); border-radius: 0.7rem; background: rgba(10,15,30,0.55); }
+#pdx-promise-section .pdx-pl-top { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.2rem; }
+#pdx-promise-section .pdx-pl-title { font-family: 'Barlow', sans-serif; font-weight: 700; font-size: 0.92rem; line-height: 1.3; color: #fff; }
+#pdx-promise-section .pdx-pl-detail { font-size: 0.82rem; line-height: 1.5; color: #b9cae3; }
+.pdxis-stance { display: inline-flex; align-items: center; gap: 0.42rem; }
+.pdxis-stance-k { margin-right: 0.1rem; }
+/* On this page = the chip stack and the guide in one recap panel. The chips stay
+   in the DOM (their repaints keep writing to them and a tile tap clicks them); the
+   panel shows them. Only applied once the panel mounted (.pdx-hybrid-on). */
+.profile-hero.pdx-hybrid-on #pdx-profile-nav,
+.profile-hero.pdx-hybrid-on .profile-meta .pdx-mchip-host,
+.profile-hero.pdx-hybrid-on .profile-meta .pdx-spj,
+.profile-hero.pdx-hybrid-on .profile-meta .pdxwa-cbadge { display: none !important; }
+.profile-hero.pdx-hybrid-on .profile-meta { min-height: 0; }
+.pdx-onpage.pdx-hybrid { margin-top: 0.7rem; }
+.pdx-onpage-status { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 0.5rem; }
+.pdx-onpage-fact { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: #c9d8f2; border: 1px solid rgba(159,180,212,0.22); border-radius: 999px; padding: 0.12rem 0.55rem; }
+.pdx-hybrid .pdx-onpage-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 760px) { .pdx-hybrid .pdx-onpage-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pdx-hybrid .pdx-onpage-a { min-height: 4.1rem; justify-content: flex-start; }
+.pdx-onpage-v { display: block; min-height: 1.05rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.95rem; line-height: 1.1; color: #e6eefb; overflow-wrap: anywhere; }
+.pdx-onpage-v:empty { min-height: 0; }
