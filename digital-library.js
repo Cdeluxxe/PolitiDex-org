@@ -1131,7 +1131,16 @@
       .filter(Boolean).join(' · ');
     return '<li class="dlib-tbill' + (d ? ' is-' + d.id : '') + '"' + (d ? ' data-dir="' + d.id + '"' : '') + '>' +
       (d ? '<span class="dlib-tdir is-' + d.id + '">' + esc(d.word) + '</span>' : '') +
-      '<a href="' + escAttr(topicBillHref(h)) + '"><b>' + esc(h.number) + '</b>' + (h.title ? ' — ' + esc(h.title) : '') + '</a>' +
+      '<a href="' + escAttr(topicBillHref(h)) + '">' + (function () {
+        var line = h.number ? (h.number + (h.title ? ' — ' + h.title : '')) : (h.title || '');
+        try {
+          var T = G('PDXBillTitle');
+          if (T && typeof T.line === 'function') line = T.line(h.number, h.title);
+        } catch (e) {}
+        var n = String(h.number || '');
+        if (n && line.indexOf(n) === 0) return '<b>' + esc(n) + '</b>' + esc(line.slice(n.length));
+        return esc(line);
+      }()) + '</a>' +
       (meta ? '<span class="dlib-tmeta">' + esc(meta) + '</span>' : '') +
     '</li>';
   }
@@ -1381,10 +1390,15 @@
         '<span class="dlib-bill-expand-ic" aria-hidden="true">▾</span></button>';
     var catStyle = cat ? tintAttr(cat.key) : '';
 
-    return '<div class="dlib-card dlib-billcard' + (tier ? ' dlib-billcard--' + tier : '') + '" data-bill="' + escAttr(String(ref)) + '"' + catStyle + ' role="button" tabindex="0" aria-label="Open bill: ' + escAttr(b.title) + '">' +
+    var shownTitle = (function () {
+      var raw = b.shortTitle || b.title || '';
+      try { var T = G('PDXBillTitle'); if (T && typeof T.title === 'function') return T.title(b.number, raw) || raw; } catch (e) {}
+      return raw;
+    }());
+    return '<div class="dlib-card dlib-billcard' + (tier ? ' dlib-billcard--' + tier : '') + '" data-bill="' + escAttr(String(ref)) + '"' + catStyle + ' role="button" tabindex="0" aria-label="Open bill: ' + escAttr(shownTitle || b.title) + '">' +
       '<span class="dlib-card-top"><span class="dlib-badge dlib-b-bill">🏛️ ' + esc(b.number || 'Bill') + '</span>' + status + star + '</span>' +
       tagrow +
-      '<span class="dlib-card-title">' + esc(b.shortTitle || b.title) + '</span>' +
+      '<span class="dlib-card-title">' + esc(shownTitle) + '</span>' +
       glance +
       timeline +
       stats +

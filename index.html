@@ -247,6 +247,7 @@
      hash by the time those modules boot and read location.hash. Existing hash
      links bypass it entirely. -->
 <script defer src="/share-links.js"></script>
+<script defer src="/bill-title-display.js"></script>
 <script defer src="/cmp-data.js"></script>
 <script defer src="/spotlight-cards-data.js"></script>
 <!-- ^ Run 2 perf: large curated data (roster, Spotlights, accountability) extracted from index.html; deferred + cached.
@@ -3725,10 +3726,15 @@ window.PDXLazy = (function () {
          — a different class name, so every rule below silently stopped matching
          and the phone hero kept its full-size stack. They are anchored to the
          hero's own class names now, which responsive variants cannot rename. */
-      #hero > .hero-stack-top { margin-bottom: .75rem; }
+      /* Trim the empty band above the lockup on a phone. The unscoped rule is
+         margin-top: auto, which splits leftover viewport space above the logo
+         and leaves a tall black gap under the nav. Clearance still comes from
+         padding-top: var(--pdx-hero-top). Desktop keeps the auto margins.
+         The logo and headline stay centered in the column. */
+      #hero > .hero-stack-top { margin-top: 0; margin-bottom: .75rem; width: 100%; text-align: center; }
       #hero > .hero-stack-top > div:first-child { width: 4rem; height: 4rem; border-radius: .9rem; }
       #hero > .hero-stack-top .font-display { font-size: 1.6rem; }
-      #hero > .hero-brand { margin-bottom: .75rem; }
+      #hero > .hero-brand { margin-bottom: .75rem; width: 100%; text-align: center; }
       #hero > .hero-brand > .font-display { font-size: 1.6rem; }
       #hero > .hero-brand > div:last-child { margin-top: .4rem; }
       #hero h1 { margin-bottom: .75rem; }

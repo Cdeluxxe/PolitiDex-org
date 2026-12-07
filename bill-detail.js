@@ -2290,7 +2290,13 @@
         '<p class="bd-card-kick"><span class="bd-card-mark" aria-hidden="true"></span>' + kick + '</p>' +
         '<p class="bd-card-short" data-bd-short hidden></p>' +
         '<div class="bd-head-top"><span class="bd-num">' + esc(number || 'Measure') + '</span>' + status + omni + '</div>' +
-        '<h2 class="bd-title">' + esc(title || '') + '</h2>' +
+        '<h2 class="bd-title">' + esc((function () {
+          try {
+            var T = window.PDXBillTitle;
+            if (T && typeof T.title === 'function') return T.title(number, title) || title || '';
+          } catch (e) {}
+          return title || '';
+        }())) + '</h2>' +
       '</div>';
   }
 
@@ -2531,7 +2537,13 @@
   function share(btn) {
     if (!_current) return;
     var url = shareUrl();
-    var title = _current.number ? (_current.number + ' — ' + _current.title) : (_current.title || 'Bill');
+    var title = (function () {
+      try {
+        var T = window.PDXBillTitle;
+        if (T && typeof T.line === 'function') return T.line(_current.number, _current.title) || _current.title || 'Bill';
+      } catch (e) {}
+      return _current.number ? (_current.number + ' — ' + _current.title) : (_current.title || 'Bill');
+    }());
     var coarse = false;
     try { coarse = window.matchMedia && window.matchMedia('(pointer:coarse)').matches; } catch (e) {}
     var copy = function () {

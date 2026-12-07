@@ -679,6 +679,10 @@
     var familyLabel = key ? issueLabelOf(key) : '';
     var ident = clean(b.number || b.ident);
     var title = clean(b.title);
+    try {
+      var T = window.PDXBillTitle;
+      if (T && typeof T.title === 'function') title = clean(T.title(ident, title)) || title;
+    } catch (e) {}
     var wid = whatItDoesOf(b);
     var cites = [];
     if (wid && wid.cite) cites.push('What it does: ' + wid.cite + (wid.host ? ' · ' + wid.host : ''));
@@ -2183,7 +2187,14 @@
     var line = STATUS_LINE[str(m.status)] || (m.status ? clean(str(m.status).replace(/_/g, ' ')).replace(/^./, function (c) { return c.toUpperCase(); }) + '.' : '');
     if (line && /^https?:\/\//i.test(mu)) outcomes.push({ label: 'STATUS', text: line, cite: clean((m.source && m.source.label) || hostOf(mu)) });
     var srcs = [{ label: "What's in it: " + clean(m.number) + ' provisions', url: srcUrl }];
-    return { congress: cong, number: clean(m.number), title: clean(m.title || m.shortTitle), outcomesLabel: 'WHERE IT STANDS',
+    return { congress: cong, number: clean(m.number), title: (function () {
+      var raw = clean(m.title || m.shortTitle);
+      try {
+        var T = window.PDXBillTitle;
+        if (T && typeof T.title === 'function') return clean(T.title(clean(m.number), raw)) || raw;
+      } catch (e) {}
+      return raw;
+    }()), outcomesLabel: 'WHERE IT STANDS',
       rows: rows, lanes: [], sources: srcs, outcomes: outcomes };
   }
   // Which payload a bill gets: the hand-checked one for its key (a card is only ever drawn from what
@@ -2246,7 +2257,13 @@
     var lb = body.querySelector('[data-bc="link"]');
     if (lb) lb.addEventListener('click', function () {
       var L = window.PDXShareLinks, url = L && L.bill ? L.bill(link.sitting, link.number) : '';
-      var title = (link.number ? link.number + ' — ' : '') + (link.title || 'Bill');
+      var title = (function () {
+        try {
+          var T = window.PDXBillTitle;
+          if (T && typeof T.line === 'function') return T.line(link.number, link.title || 'Bill');
+        } catch (e) {}
+        return (link.number ? link.number + ' — ' : '') + (link.title || 'Bill');
+      }());
       var copy = function () { try { navigator.clipboard.writeText(url).then(function () { lb.textContent = '✓ Link copied'; }); } catch (e) { window.prompt('Copy this link', url); } };
       if (L && L.native) L.native({ title: title, text: title, url: url }).then(function (r) { if (r.outcome === 'shared') closePicker(); else if (r.outcome !== 'cancelled') copy(); }); else copy();
     });
