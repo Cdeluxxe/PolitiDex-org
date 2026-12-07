@@ -28,6 +28,8 @@ const win = {};
 vm.runInNewContext(grab(PF, "  window._pdxSeatParts = function", "\n  };") + "\n" +
   grab(PF, "  window._pdxOfficeBar = function", "\n  };") + "\n" +
   grab(PF, "  var _PDX_GUIDE = [", "\n  ];") + "\n" +
+  grab(PF, "  function _pdxHyEsc(v) {", "\n  }") + "\n" +
+  grab(PF, "  window._pdxPromiseTally = function", "\n  };") + "\n" +
   grab(PF, "  window._pdxGuideItems = function", "\n  };") + "\n" +
   grab(PF, "  window._pdxGuideHtml = function", "\n  };"), { window: win });
 
@@ -37,26 +39,43 @@ t("seat line says the district once", () => {
   assert.deepEqual(J(win._pdxSeatParts("At-large", "Wyoming")), ["At-large", "Wyoming"]);
   assert.deepEqual(J(win._pdxSeatParts("", "Utah")), ["Utah"]);
 });
-t("guide lists only sections on the page, in page order, with Promises", () => {
-  const all = win._pdxGuideItems(() => true).map((g) => g.to);
-  assert.equal(all[0], "pdxsec-wordaction");
-  assert.equal(all[all.length - 1], "pdx-promise-section");
-  const some = win._pdxGuideItems((id) => id === "pdxsec-funding" || id === "pdx-promise-section");
-  assert.deepEqual(J(some.map((g) => g.to)), ["pdxsec-funding", "pdx-promise-section"]);
-  assert.equal(win._pdxGuideHtml(some.slice(0, 1)), "", "one link is not a guide");
-  const html = win._pdxGuideHtml(some);
+t("On this page is one recap panel: chip values, plain words, Promises", () => {
+  const vals = {
+    "pdxsec-wordaction": { val: "94% · Mixed", color: "#60a5fa", what: "8 of 9 tested" },
+    "pdxsec-stated": { val: "9 Stated" },
+  };
+  const find = (g) => g.chip === "aipac" ? { val: "$77,628 accepted", what: "AIPAC Tracker · As of Nov 5, 2026" }
+    : g.chip === "bills" ? { val: "3 sponsored + 20 co-sponsored" } : (vals[g.to] || null);
+  const has = (id) => id === "pdxsec-funding" || id === "pdx-promise-section" || id === "spotlight-modal-section";
+  const promises = [{ verdict: "kept" }, { verdict: "kept" }, { verdict: "broken" }, {}];
+  const items = J(win._pdxGuideItems(has, find, promises));
+  const names = items.map((g) => g.name);
+  assert.deepEqual(names, ["Word vs Action", "Positions", "Bills", "Money", "AIPAC Tracker", "Spotlight", "Promises"]);
+  const wva = items[0];
+  assert.equal(wva.val, "94% · Mixed"); assert.equal(wva.color, "#60a5fa"); assert.equal(wva.what, "8 of 9 tested");
+  assert.equal(items.find((g) => g.name === "Money").val, "", "a section with no chip value shows only plain words");
+  assert.equal(items.find((g) => g.name === "Promises").val, "2 kept · 1 broken · 1 pending");
+  assert.equal(win._pdxPromiseTally([]), "");
+  const html = win._pdxGuideHtml(items, ["Term ends 2027"]);
   assert.match(html, /On this page/);
-  assert.match(html, /_pdxNavJump\('pdx-promise-section'\)/);
-  assert.match(html, /kept, broken, pending/);
-  assert.doesNotMatch(html, /undefined/, "every link must show its name, never undefined");
-  for (const g of some) {
-    assert.match(html, new RegExp(g.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-  }
-  const full = win._pdxGuideHtml(win._pdxGuideItems(() => true));
-  assert.doesNotMatch(full, /undefined/);
-  for (const g of win._pdxGuideItems(() => true)) {
-    assert.match(full, new RegExp(g.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), "missing name: " + g.name);
-  }
+  assert.match(html, /class="pdx-onpage-fact">Term ends 2027</);
+  assert.match(html, /style="color:#60a5fa;">94% · Mixed</);
+  assert.match(html, /data-pdx-guide="pdx-promise-section"/);
+  assert.doesNotMatch(html, /undefined/, "every tile must show its name, never undefined");
+  for (const g of items) assert.ok(html.includes(">" + g.name + "</span>") || html.includes(" " + g.name + "</span>"), "missing name: " + g.name);
+  assert.equal(win._pdxGuideHtml(items.slice(0, 1)), "", "one tile is not a guide");
+  // Every spec has a name, an icon and plain words — nothing renders as undefined.
+  const all = J(win._pdxGuideItems(() => true, () => null, []));
+  assert.ok(all.length >= 10);
+  assert.doesNotMatch(win._pdxGuideHtml(all), /undefined/);
+});
+t("tiles mirror the chips (no recompute) and the chip stack hides only once the panel mounts", () => {
+  assert.match(PF, /if \(g\.src && g\.src\.isConnected && typeof g\.src\.click === 'function'\) \{ g\.src\.click\(\); return; \}/);
+  assert.match(PF, /if \(b\.getAttribute\('data-pdxnav-pending'\)\) val = '';/);
+  assert.match(PF, /heroEl\.classList\.add\('pdx-hybrid-on'\)/);
+  assert.match(CSS, /\.profile-hero\.pdx-hybrid-on #pdx-profile-nav,/);
+  assert.match(CSS, /\.pdx-hybrid \.pdx-onpage-row \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}/);
+  assert.match(PF, /<nav id="pdx-profile-nav" class="pdx-pnav"/, "the chip row stays in the DOM for its repaints");
 });
 t("sticky office bar drops a repeated state when a seat code is enough", () => {
   assert.equal(win._pdxOfficeBar("U.S. Representative", "Kentucky's 4th Congressional District (KY-04)", "Kentucky · KY-04"),
@@ -65,7 +84,7 @@ t("sticky office bar drops a repeated state when a seat code is enough", () => {
   assert.equal(win._pdxOfficeBar("Governor", "", "Utah"), "Governor · Utah");
 });
 t("guide mounts in the letterhead and the Promise section is not moved or renamed", () => {
-  assert.match(PF, /window\._pdxGuideMount\(_mc\)/);
+  assert.match(PF, /window\._pdxGuideMount\(_mc, /);
   assert.match(PF, /<div class="modal-section-title">📊 Promise Tracker<\/div>/);
   assert.match(PF, /\{ id: 'promises', stage: 'drawers', ico: '🤝', title: 'Every tracked promise',/);
   assert.match(CSS, /\.profile-hero-id > \.pdx-onpage \{ grid-column: 1 \/ -1; grid-row: 9; \}/);

@@ -3565,51 +3565,208 @@
 
 
 
-  // ── ON THIS PAGE ────────────────────────────────────────────────────────────
-  // A short guide under the letterhead: one row of jump links, each with a few
-  // plain words, in the order the sections appear. It moves nothing — every link
-  // goes through _pdxNavJump, which opens a closed drawer first (that is how the
-  // Promises link reaches the promise ledger where it already sits). A link is
-  // printed only when its section is on this profile.
+  // ── ON THIS PAGE — ONE RECAP AND GATEWAY ─────────────────────────────────────
+  // The header used to carry two navigation strips: the jump-chip stack (Activity,
+  // Word vs Action, Positions, By topic, Evidence, Record, Flashpoints, Votes, the
+  // 💰 money chips, Bills) and, under it, an "On this page" list of plain-word
+  // links. They did one job twice. This panel is both: one tile per chip, each with
+  // its icon and name, the chip's own live value in the chip's own colour, and a few
+  // plain words — plus tiles for sections that never had a chip (Spotlight,
+  // Promises).
+  //
+  // IT MIRRORS, IT DOES NOT RECOMPUTE. Every value is read back off the chip that
+  // already computed it (the warm repaints keep writing to those nodes, which stay
+  // in the DOM, hidden), and a tap on a tile clicks that chip, so it does exactly
+  // what the chip did — jump, open Money at a glance, open the AIPAC Tracker page.
+  // A tile whose chip has no value yet shows only its plain words. The only figure
+  // built here is the promise tally, counted straight off p.promises, the same list
+  // the ledger prints. Fails open: if anything throws, the chips stay as they were.
   var _PDX_GUIDE = [
+    { to: 'pdxsec-activity',        ico: '🕑', name: 'Activity',       what: 'what is on file and when' },
     { to: 'pdxsec-wordaction',      ico: '⚖️', name: 'Word vs Action', what: 'do their votes match their words?' },
+    { to: 'pdxsec-stated',          ico: '🎯', name: 'Positions',      what: 'what they say they stand for' },
     { to: 'pdxsec-stancetree',      ico: '🌳', name: 'By topic',       what: 'where they land, issue by issue' },
     { to: 'pdxsec-evidence',        ico: '🧩', name: 'Evidence',       what: 'the sources behind it' },
-    { to: 'pdxsec-official-record', ico: '🏛️', name: 'Votes',          what: 'what they actually did' },
-    { to: 'pdx-sponsored',          ico: '📜', name: 'Bills',          what: 'what they sponsored' },
+    { to: 'pdxsec-official-record', ico: '🏛️', name: 'Record',         what: 'what they actually did' },
+    { to: 'pdxsec-voting',          ico: '🗳️', name: 'All votes',      what: 'every vote on file' },
+    { to: 'pdx-sponsored',          ico: '📜', name: 'Bills',          what: 'bills they sponsored or co-sponsored', chip: 'bills' },
     { to: 'pdxsec-funding',         ico: '💰', name: 'Money',          what: 'who funds them' },
+    { to: '',                       ico: '💰', name: 'Raised',         what: 'federal campaign filings', chip: 'fec' },
+    { to: '',                       ico: '💰', name: 'AIPAC Tracker',  what: 'an outside tracker’s figure', chip: 'aipac' },
     { to: 'pdxsec-controversies',   ico: '🔥', name: 'Flashpoints',    what: 'what drew attention' },
     { to: 'spotlight-modal-section', ico: '🔦', name: 'Spotlight',     what: 'statements in the news' },
-    { to: 'pdx-promise-section',    ico: '🤝', name: 'Promises',       what: 'kept, broken, pending' }
+    { to: 'pdx-promise-section',    ico: '🤝', name: 'Promises',       what: 'kept, broken, pending', promises: true }
   ];
-  window._pdxGuideItems = function (has) {
-    return _PDX_GUIDE.filter(function (g) { try { return !!has(g.to); } catch (e) { return false; } });
+  function _pdxHyText(el) { return el ? String(el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+  function _pdxHyEsc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+    });
+  }
+  // The promise tally, off the same list the ledger prints. '' when there is none.
+  window._pdxPromiseTally = function (promises) {
+    if (!Array.isArray(promises) || !promises.length) return '';
+    var n = { kept: 0, broken: 0, partial: 0, pending: 0 };
+    promises.forEach(function (r) { var v = (r && r.verdict) || 'pending'; if (n.hasOwnProperty(v)) n[v]++; });
+    var out = [];
+    if (n.kept) out.push(n.kept + ' kept');
+    if (n.broken) out.push(n.broken + ' broken');
+    if (n.partial) out.push(n.partial + ' partial');
+    if (n.pending) out.push(n.pending + ' pending');
+    return out.join(' · ');
   };
-  window._pdxGuideHtml = function (items) {
+  // Pure: the guide specs that make it onto this profile, with their values.
+  //   find(spec) → { val, color, src } | null  (a chip for this spec, if any)
+  //   has(id)    → is that section on the page?
+  window._pdxGuideItems = function (has, find, promises) {
+    var out = [];
+    _PDX_GUIDE.forEach(function (g) {
+      var hit = null;
+      try { hit = find ? find(g) : null; } catch (e) { hit = null; }
+      var on = false;
+      try { on = !!(hit || (g.to && has(g.to))); } catch (e) { on = false; }
+      if (!on) return;
+      var val = hit && hit.val ? String(hit.val) : '';
+      if (!val && g.promises) val = window._pdxPromiseTally(promises);
+      out.push({ to: g.to, ico: g.ico, name: g.name, what: (hit && hit.what) || g.what, val: val,
+        color: (hit && hit.color) || '', src: (hit && hit.src) || null });
+    });
+    return out;
+  };
+  window._pdxGuideHtml = function (items, status) {
     if (!items || items.length < 2) return '';
-    return '<nav class="pdx-onpage" aria-label="On this page">' +
+    return '<nav class="pdx-onpage pdx-hybrid" aria-label="On this page">' +
       '<div class="pdx-onpage-h">On this page</div>' +
-      '<div class="pdx-onpage-row">' + items.map(function (g) {
-        return '<button type="button" class="pdx-onpage-a" data-pdx-guide="' + g.to + '"' +
-          ' onclick="window._pdxNavJump&&window._pdxNavJump(\'' + g.to + '\')">' +
-          '<span class="pdx-onpage-k"><span aria-hidden="true">' + g.ico + '</span> ' + g.name + '</span>' +
-          '<span class="pdx-onpage-w">' + g.what + '</span></button>';
+      (status && status.length
+        ? '<div class="pdx-onpage-status">' + status.map(function (t) {
+            return '<span class="pdx-onpage-fact">' + _pdxHyEsc(t) + '</span>';
+          }).join('') + '</div>'
+        : '') +
+      '<div class="pdx-onpage-row">' + items.map(function (g, i) {
+        return '<button type="button" class="pdx-onpage-a" data-pdx-guide="' + _pdxHyEsc(g.to || g.name) + '" data-pdx-guide-i="' + i + '"' +
+          ' aria-label="' + _pdxHyEsc(g.name + (g.val ? ': ' + g.val : '') + ' — ' + g.what) + '">' +
+          '<span class="pdx-onpage-k"><span aria-hidden="true">' + g.ico + '</span> ' + _pdxHyEsc(g.name) + '</span>' +
+          '<span class="pdx-onpage-v"' + (g.color ? ' style="color:' + _pdxHyEsc(g.color) + ';"' : '') + '>' + _pdxHyEsc(g.val) + '</span>' +
+          '<span class="pdx-onpage-w">' + _pdxHyEsc(g.what) + '</span></button>';
       }).join('') + '</div></nav>';
   };
-  window._pdxGuideMount = function (mc) {
+  // Live read of the chips this profile rendered. Each answer names its source node,
+  // so a tap can click it.
+  function _pdxHyFinder(mc) {
+    var nav = mc.querySelector('#pdx-profile-nav');
+    var pills = nav ? Array.prototype.slice.call(nav.querySelectorAll('.pdx-pnav-pill[data-target]')) : [];
+    var byTo = {};
+    pills.forEach(function (b) { var t = b.getAttribute('data-target'); if (t && !byTo[t]) byTo[t] = b; });
+    // The Record pill and the Votes pill both exist; Votes is the full voting record.
+    var votesPill = null;
+    pills.forEach(function (b) { if (/^\s*Votes\b/i.test(_hyLbl(b)) && !votesPill) votesPill = b; });
+    function _hyLbl(b) { return _pdxHyText(b.querySelector('.pdx-pnav-label')); }
+    function fromPill(b) {
+      if (!b) return null;
+      var v = b.querySelector('.pdx-pnav-val');
+      var val = _pdxHyText(v);
+      if (b.getAttribute('data-pdxnav-pending')) val = '';
+      return { val: val, color: v && v.style ? v.style.color : '', src: b };
+    }
+    return function (g) {
+      if (g.chip === 'bills') {
+        var bj = mc.querySelector('.pdx-spj');
+        if (!bj) return null;
+        var t = _pdxHyText(bj).replace(/^Bills Sponsored\s*&\s*Co-Sponsored\s*·?\s*/i, '');
+        return { val: bj.disabled ? '' : t, src: bj.disabled ? null : bj };
+      }
+      if (g.chip === 'fec') {
+        var fc = mc.querySelector('.profile-meta button.pdx-mchip');
+        if (fc) {
+          var hi = _pdxHyText(fc.querySelector('.pdx-mchip-hi'));
+          return { val: _pdxHyText(fc.querySelector('.pdx-mchip-fig')), what: 'federal campaign filings' + (hi ? ' (' + hi + ')' : ''), src: fc };
+        }
+        return null;
+      }
+      if (g.chip === 'aipac') {
+        var ac = mc.querySelector('.profile-meta a.pdx-mchip');
+        if (!ac) return null;
+        var his = Array.prototype.map.call(ac.querySelectorAll('.pdx-mchip-hi'), _pdxHyText).filter(Boolean);
+        return { val: _pdxHyText(ac.querySelector('.pdx-mchip-fig')), what: his.join(' · ') || g.what, src: ac };
+      }
+      if (g.to === 'pdxsec-voting') return votesPill && votesPill !== byTo['pdxsec-official-record'] ? fromPill(votesPill) : null;
+      var pill = byTo[g.to];
+      if (pill && pill === votesPill && g.to !== 'pdxsec-voting') pill = null;
+      var hit = fromPill(pill);
+      if (g.to === 'pdxsec-wordaction') {
+        var cb = mc.querySelector('.profile-meta .pdxwa-cbadge');
+        var cbt = _pdxHyText(cb);
+        var mid = cbt.split('·').map(function (x) { return x.trim(); }).filter(function (x) { return /tested/i.test(x); })[0];
+        if (hit && mid) hit.what = mid;
+        if (!hit && cb) hit = { val: '', src: cb, what: mid || g.what };
+      }
+      return hit;
+    };
+  }
+  function _pdxHyStatus(mc) {
+    var nav = mc.querySelector('#pdx-profile-nav');
+    var facts = nav ? Array.prototype.map.call(nav.querySelectorAll('.pdx-pnav-fact'), _pdxHyText) : [];
+    return facts.filter(Boolean);
+  }
+  window._pdxGuideMount = function (mc, p) {
     try {
-      if (!mc || mc.querySelector('.pdx-onpage')) return;
-      // Directly under the chip row, inside the letterhead, so it is on the first
-      // screen; the hero itself when the row is missing.
-      var hero = mc.querySelector('.profile-hero .profile-meta') || mc.querySelector('.profile-hero');
-      if (!hero || !hero.parentNode) return;
+      if (!mc) return;
+      var heroEl = mc.querySelector('.profile-hero');
+      var meta = mc.querySelector('.profile-hero .profile-meta');
+      var anchor = meta || heroEl;
+      if (!anchor || !anchor.parentNode) return;
       var SP = window.PDXProfileSpine;
       var has = function (tid) {
         if (document.getElementById(tid)) return true;
         return !!(SP && typeof SP.hasTarget === 'function' && SP.hasTarget(tid));
       };
-      var html = window._pdxGuideHtml(window._pdxGuideItems(has));
-      if (html) hero.insertAdjacentHTML('afterend', html);
+      var promises = (p && p.promises) || [];
+      var panel = mc.querySelector('.pdx-onpage');
+      var items = [];
+      var paint = function () {
+        var find = _pdxHyFinder(mc);
+        items = window._pdxGuideItems(has, find, promises);
+        var html = window._pdxGuideHtml(items, _pdxHyStatus(mc));
+        if (!html) return;
+        var wrap = document.createElement('div');
+        wrap.innerHTML = html;
+        var fresh = wrap.firstChild;
+        if (panel && panel.parentNode) {
+          // Same node, new contents: no remount, no jump in the scroll.
+          panel.innerHTML = fresh.innerHTML;
+        } else {
+          anchor.insertAdjacentElement('afterend', fresh);
+          panel = fresh;
+          panel.addEventListener('click', function (ev) {
+            var b = ev.target && ev.target.closest ? ev.target.closest('[data-pdx-guide-i]') : null;
+            if (!b) return;
+            var g = items[+b.getAttribute('data-pdx-guide-i')];
+            if (!g) return;
+            if (g.src && g.src.isConnected && typeof g.src.click === 'function') { g.src.click(); return; }
+            if (g.to && window._pdxNavJump) window._pdxNavJump(g.to);
+          });
+          if (heroEl) heroEl.classList.add('pdx-hybrid-on');
+        }
+      };
+      paint();
+      if (!panel) return;
+      // Keep the tiles in step with the chips as their values arrive.
+      if (typeof MutationObserver === 'function' && heroEl) {
+        var t = 0;
+        var mo = new MutationObserver(function (list) {
+          if (!panel.isConnected) { mo.disconnect(); return; }
+          for (var i = 0; i < list.length; i++) {
+            if (!panel.contains(list[i].target)) {
+              clearTimeout(t); t = setTimeout(function () { try { paint(); } catch (e) {} }, 60);
+              return;
+            }
+          }
+        });
+        mo.observe(heroEl, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['data-pdxnav-pending', 'disabled', 'style'] });
+        // Sections mounted after first paint (Bills, Money) can add tiles too.
+        setTimeout(function () { try { if (panel.isConnected) paint(); } catch (e) {} }, 2500);
+        setTimeout(function () { try { if (panel.isConnected) paint(); } catch (e) {} }, 9000);
+      }
     } catch (e) {}
   };
 
@@ -7922,7 +8079,7 @@
     }
     // On this page guide, same task as the write (no visible shift), then let the
     // boot mark go: the letterhead is on screen.
-    try { window._pdxGuideMount(_mc); } catch (e) {}
+    try { window._pdxGuideMount(_mc, (typeof p !== 'undefined') ? p : null); } catch (e) {}
     try { if (window.PDXBoot && typeof window.PDXBoot.ready === 'function') window.PDXBoot.ready(); } catch (e) {}
 
     // Related Issue Spotlight callout — a calm, light cross-link surfaced near the

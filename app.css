@@ -20686,3 +20686,19 @@ button[data-issue], a[data-issue], [data-issue].chip, .issue-chip { -webkit-user
 #pdx-promise-section .pdx-pl-detail { font-size: 0.82rem; line-height: 1.5; color: #b9cae3; }
 .pdxis-stance { display: inline-flex; align-items: center; gap: 0.42rem; }
 .pdxis-stance-k { margin-right: 0.1rem; }
+/* On this page = the chip stack and the guide in one recap panel. The chips stay
+   in the DOM (their repaints keep writing to them and a tile tap clicks them); the
+   panel shows them. Only applied once the panel mounted (.pdx-hybrid-on). */
+.profile-hero.pdx-hybrid-on #pdx-profile-nav,
+.profile-hero.pdx-hybrid-on .profile-meta .pdx-mchip-host,
+.profile-hero.pdx-hybrid-on .profile-meta .pdx-spj,
+.profile-hero.pdx-hybrid-on .profile-meta .pdxwa-cbadge { display: none !important; }
+.profile-hero.pdx-hybrid-on .profile-meta { min-height: 0; }
+.pdx-onpage.pdx-hybrid { margin-top: 0.7rem; }
+.pdx-onpage-status { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 0.5rem; }
+.pdx-onpage-fact { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: #c9d8f2; border: 1px solid rgba(159,180,212,0.22); border-radius: 999px; padding: 0.12rem 0.55rem; }
+.pdx-hybrid .pdx-onpage-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 760px) { .pdx-hybrid .pdx-onpage-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pdx-hybrid .pdx-onpage-a { min-height: 4.1rem; justify-content: flex-start; }
+.pdx-onpage-v { display: block; min-height: 1.05rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.95rem; line-height: 1.1; color: #e6eefb; overflow-wrap: anywhere; }
+.pdx-onpage-v:empty { min-height: 0; }
