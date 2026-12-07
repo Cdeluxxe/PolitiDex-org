@@ -3942,6 +3942,10 @@ window.PDXLazy = (function () {
     var BG = '#0a0f1e'; // issue-colors.js DARK_BG — the site navy
     var DELAY = 300;
     var LIMIT = 8000;
+    // A shell that renders its real content after DOMContentLoaded (person.html,
+    // marked <html data-pdx-boot-hold>) keeps the mark up until that content
+    // calls PDXBoot.ready() — but never longer than HOLD. Fails open.
+    var HOLD = 3500;
     var FADE = 280;
     var CYCLE = 2.1; // seconds — all three colors show clearly in the 4s demo
     var COLS = 6;
@@ -4125,6 +4129,9 @@ window.PDXLazy = (function () {
 
     function armReady() {
       if (demo) return; // stay up so the fade can be shown on purpose; LIMIT still wins
+      var hold = false;
+      try { hold = document.documentElement.hasAttribute('data-pdx-boot-hold'); } catch (e) {}
+      if (hold) { setTimeout(ready, HOLD); return; }
       if (document.readyState === 'interactive' || document.readyState === 'complete') {
         frames(ready);
       } else {
@@ -4132,7 +4139,7 @@ window.PDXLazy = (function () {
       }
     }
 
-    window.PDXBoot = { ready: ready, colors: COLORS, mark: MARK, delay: DELAY, limit: LIMIT };
+    window.PDXBoot = { ready: ready, colors: COLORS, mark: MARK, delay: DELAY, limit: LIMIT, hold: HOLD };
 
     showT = setTimeout(show, demo ? 0 : DELAY);
     killT = setTimeout(ready, LIMIT);
@@ -10814,7 +10821,8 @@ window.PDXLazy = (function () {
       var photo = r.photoUrl
         ? '<img loading="lazy" decoding="async" src="' + esc(r.photoUrl) + '" alt="' + esc(r.name) + '" onerror="this.style.display=\'none\';this.parentElement.innerHTML=\'<span class=&quot;pdx-ob-rep-fallback&quot;>' + (r.icon || '🏛') + '</span>\'">'
         : '<span class="pdx-ob-rep-fallback">' + (r.icon || '🏛') + '</span>';
-      var meta = [esc(r.office || r.seat), partyLabel(r.party)].filter(Boolean).join(' · ');
+      // No party label on a rep card (site rule); r.party stays in the data.
+      var meta = [esc(r.office || r.seat)].filter(Boolean).join(' · ');
       // The figure and its caption both come from _homePreview, which reads the
       // live all-time Direction Match through _pdxLedgerSlot — the same number and
       // the same fail-closed floor the profile uses. This card used to print
@@ -11038,8 +11046,8 @@ window.PDXLazy = (function () {
     }
 
     function _rfPartyTag(person) {
-      if (!person.party) return null;
-      return { cls: 'blue', label: person.party };
+      // No party tag on a race card (site rule); person.party stays in the data.
+      return null;
     }
 
     window.pdxRaceFocusShow = function (idx) {

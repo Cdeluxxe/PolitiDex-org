@@ -37,6 +37,10 @@
     var BG = '#0a0f1e'; // issue-colors.js DARK_BG — the site navy
     var DELAY = 300;
     var LIMIT = 8000;
+    // A shell that renders its real content after DOMContentLoaded (person.html,
+    // marked <html data-pdx-boot-hold>) keeps the mark up until that content
+    // calls PDXBoot.ready() — but never longer than HOLD. Fails open.
+    var HOLD = 3500;
     var FADE = 280;
     var CYCLE = 2.1; // seconds — all three colors show clearly in the 4s demo
     var COLS = 6;
@@ -220,6 +224,9 @@
 
     function armReady() {
       if (demo) return; // stay up so the fade can be shown on purpose; LIMIT still wins
+      var hold = false;
+      try { hold = document.documentElement.hasAttribute('data-pdx-boot-hold'); } catch (e) {}
+      if (hold) { setTimeout(ready, HOLD); return; }
       if (document.readyState === 'interactive' || document.readyState === 'complete') {
         frames(ready);
       } else {
@@ -227,7 +234,7 @@
       }
     }
 
-    window.PDXBoot = { ready: ready, colors: COLORS, mark: MARK, delay: DELAY, limit: LIMIT };
+    window.PDXBoot = { ready: ready, colors: COLORS, mark: MARK, delay: DELAY, limit: LIMIT, hold: HOLD };
 
     showT = setTimeout(show, demo ? 0 : DELAY);
     killT = setTimeout(ready, LIMIT);

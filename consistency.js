@@ -6437,7 +6437,7 @@
 
     var bodyParts = catKeys.map(function (ck) {
       var grp = byCat[ck];
-      var rows = grp.items.map(function (s) {
+      var rowArr = grp.items.map(function (s) {
         var v = s.ov.verdict;
         var pct = (typeof s.ov.score === 'number') ? '<span class="pdxor-pct" style="color:' + v.color + '">' + s.ov.score + '%</span>' : '';
         // Depth/composition of the record behind that %, immediately after it.
@@ -6479,8 +6479,9 @@
               '<div class="pdxor-share">' + _rcShareHtml(pid, s.key) + '</div>' +
             '</div>' +
           '</details>';
-      }).join('');
-      return '<div class="pdxor-cat"><div class="pdxor-cat-h">' + esc(grp.label) + '</div>' + rows + '</div>';
+      });
+      grp.rowArr = rowArr;
+      return '<div class="pdxor-cat"><div class="pdxor-cat-h">' + esc(grp.label) + '</div>' + rowArr.join('') + '</div>';
     });
 
     // The ranking put the sharpest tested issue first, and the category that owns it
@@ -6492,6 +6493,18 @@
     var lead = bodyParts.length ? bodyParts[0] : '';
     var restHtml = bodyParts.slice(1).join('');
     var leadCount = (byCat[catKeys[0]] && byCat[catKeys[0]].items.length) || 0;
+    // THE OPEN PART IS SHORT. A deep member's leading category alone could run to a
+    // dozen issue rows before the lid. Only the first OR_LEAD_MAX rows stay open; the
+    // rest of that category moves under the same lid, under its own heading, in the
+    // same ranked order. Display only: no row is dropped, re-ranked or re-scored.
+    var OR_LEAD_MAX = 5;
+    var leadGrp = byCat[catKeys[0]];
+    if (leadGrp && leadGrp.rowArr && leadGrp.rowArr.length > OR_LEAD_MAX) {
+      var catHead = '<div class="pdxor-cat-h">' + esc(leadGrp.label) + '</div>';
+      lead = '<div class="pdxor-cat">' + catHead + leadGrp.rowArr.slice(0, OR_LEAD_MAX).join('') + '</div>';
+      restHtml = '<div class="pdxor-cat">' + catHead + leadGrp.rowArr.slice(OR_LEAD_MAX).join('') + '</div>' + restHtml;
+      leadCount = OR_LEAD_MAX;
+    }
     var restCount = scored.length - leadCount;
     var body = lead;
     if (restHtml) {
@@ -10411,7 +10424,7 @@
   var _VRU_NAME_CAP = 3;
   // The tail sentence, and the reason it is not optional: a bare "7 of 31" is a
   // statistic, and a statistic with no frame is read as a mark out of ten.
-  var _VRU_WALL = 'This describes how the record travelled, not how good it is. ' +
+  var _VRU_WALL = 'This describes how the record traveled, not how good it is. ' +
     'The votes are real, they are counted in full above, and each of these issues ' +
     'carries the same note on its own row. Which measures carry which policy is ' +
     'set by what reaches the floor, not by the member.';
@@ -12657,7 +12670,7 @@
         (alignedRows.length === 1 ? '' : 's') + ' where both records agree" defer-->' +
         '<div class="pdxdv-rows">' + alignedRows.join('') + '</div><!--PDXSP:/lid-->';
     }
-    var covDv = '<div class="pdxcov" title="Only issues with a real score on BOTH sides can be compared head-to-head. The rest are one-sided so far and are summarised below.">' +
+    var covDv = '<div class="pdxcov" title="Only issues with a real score on BOTH sides can be compared head-to-head. The rest are one-sided so far and are summarized below.">' +
       '📊 Comparable on <b>' + d.both.length + '</b> of ~' + (d.both.length + d.oneSide) + ' issue' + ((d.both.length + d.oneSide) === 1 ? '' : 's') + ' with a score on either side.</div>';
     var note = d.oneSide > 0
       ? '<div class="pdxdv-note">➕ ' + d.oneSide + ' more issue' + (d.oneSide === 1 ? '' : 's') + ' ' + (d.oneSide === 1 ? 'has' : 'have') + ' a score on only one side — kept in their own feeds, not compared here.</div>'
@@ -12761,9 +12774,8 @@
     if (id.office) bits.push(esc(id.office));
     if (id.district) bits.push(esc(id.district));
     if (id.state) bits.push(esc(id.state));
-    var party = id.party
-      ? '<span class="pdxgap-party" style="--c:' + _gapPartyColor(id.party) + '">' + esc(id.party) + '</span>'
-      : '';
+    // No party chip (site rule); id.party stays in the data.
+    var party = '';
     if (!bits.length && !party) return '';
     return '<div class="pdxgap-who-sub">' +
       (bits.length ? '<span>' + bits.join(' · ') + '</span>' : '') + party + '</div>';
@@ -13038,7 +13050,7 @@
     },
     'H.R. 1319|117|econ_workers': {
       did: 'Extended the pandemic unemployment compensation programs — the federal weekly supplement, Pandemic Unemployment Assistance and Pandemic Emergency Unemployment Compensation — through September 2021, and exempted a portion of 2020 unemployment benefits from income tax.',
-      why: 'Both provisions put money in the hands of people who had lost work, which is what this chip measures, so a yea counts as support here. Narrow link: one title of a $1.9 trillion relief act, extending programmes already running rather than changing anything about wages, bargaining or job protection.'
+      why: 'Both provisions put money in the hands of people who had lost work, which is what this chip measures, so a yea counts as support here. Narrow link: one title of a $1.9 trillion relief act, extending programs already running rather than changing anything about wages, bargaining or job protection.'
     },
     'H.R. 1319|117|national_debt': {
       did: 'Roughly $1.9 trillion of pandemic relief, moved through budget reconciliation as emergency spending with no offsetting revenue or cuts.',
@@ -13063,7 +13075,7 @@
       why: 'Those three raise revenue against the act’s spending, so a yea counts as support here — the opposite reading from the unoffset packages elsewhere on this list. Narrow link, weighted 45: the act’s net fiscal effect is contested and only that subtitle is read here.'
     },
     'H.R. 3684|117|infrastructure': {
-      did: 'The Infrastructure Investment and Jobs Act authorised and appropriated funds for roads and bridges, rail, transit, ports, airports, the electric grid, drinking water and wastewater systems, and broadband. Division A is the surface transportation reauthorisation.',
+      did: 'The Infrastructure Investment and Jobs Act authorized and appropriated funds for roads and bridges, rail, transit, ports, airports, the electric grid, drinking water and wastewater systems, and broadband. Division A is the surface transportation reauthorization.',
       why: 'Funding the physical networks is the whole subject of the act and of this chip, so a yea counts as support.'
     },
     'H.R. 3684|117|national_debt': {
@@ -13077,41 +13089,41 @@
       why: 'This chip measures how long a federal review takes before a project can proceed, and every one of those changes shortens it — so a yea counts as support.'
     },
     'H.R. 3746|118|energy_production': {
-      did: 'Sec. 324 ratified every existing federal authorisation for the Mountain Valley Pipeline, directed the issuance of any that remained, and removed them from judicial review.',
+      did: 'Sec. 324 ratified every existing federal authorization for the Mountain Valley Pipeline, directed the issuance of any that remained, and removed them from judicial review.',
       why: 'Clearing a named pipeline to be built is a vote for production on this chip. The confound is real and on the face: Sec. 324 is one section of a debt-limit deal, so a nay may be about the spending caps, the IRS rescission or the SNAP work requirements rather than about the pipeline.'
     },
 
     // ── CHIPS, 117th ───────────────────────────────────────────────────────────
     'H.R. 4346|117|tech_innovation': {
-      did: 'The CHIPS and Science Act: Division A created the CHIPS for America Fund and its financial assistance for semiconductor fabrication, assembly, testing and packaging, and Division B authorised research and innovation programs across NSF, NIST, DOE and NASA.',
+      did: 'The CHIPS and Science Act: Division A created the CHIPS for America Fund and its financial assistance for semiconductor fabrication, assembly, testing and packaging, and Division B authorized research and innovation programs across NSF, NIST, DOE and NASA.',
       why: 'Paying to build domestic chip capacity and to fund the federal science agencies is the act’s named subject and this chip’s, so a yea counts as support.'
     },
     'H.R. 4346|117|national_debt': {
       did: 'The CHIPS funds were appropriated as new spending without offsetting revenue or cuts.',
-      why: 'A yea increases federal borrowing, which this chip counts against. Narrow link, named rather than smoothed: the deficit effect is a by-product of the semiconductor programme rather than its purpose, and the act changes no fiscal rule.'
+      why: 'A yea increases federal borrowing, which this chip counts against. Narrow link, named rather than smoothed: the deficit effect is a by-product of the semiconductor program rather than its purpose, and the act changes no fiscal rule.'
     },
 
-    // ── Two defence authorisations, two congresses ─────────────────────────────
+    // ── Two defense authorizations, two congresses ─────────────────────────────
     'H.R. 2670|118|strong_defense': {
-      did: 'The annual defence authorisation for fiscal year 2024: the topline, and the procurement, research, operation and maintenance, military personnel, military construction and Department of Energy national-security programs under it.',
-      why: 'Authorising and equipping the armed forces for the year is what this chip measures, so a yea counts as support.'
+      did: 'The annual defense authorization for fiscal year 2024: the topline, and the procurement, research, operation and maintenance, military personnel, military construction and Department of Energy national-security programs under it.',
+      why: 'Authorizing and equipping the armed forces for the year is what this chip measures, so a yea counts as support.'
     },
     'H.R. 2670|118|privacy_rights': {
       did: 'Section 7902 of the enacted act extended Title VII of the Foreign Intelligence Surveillance Act — the authority section 702 collection against targets outside the United States runs under — through April 19, 2024.',
-      why: 'Extending warrantless collection cuts against this chip, so a yea counts against it. The confound is on the face: this is one section of a whole defence authorisation, which is why it is weighted as a provision-level slice and not as the bill’s headline.'
+      why: 'Extending warrantless collection cuts against this chip, so a yea counts against it. The confound is on the face: this is one section of a whole defense authorization, which is why it is weighted as a provision-level slice and not as the bill’s headline.'
     },
     'S. 1071|119|strong_defense': {
-      did: 'The annual defence authorisation for fiscal year 2026: Divisions A through H authorise Department of Defense activities, military construction, Department of Energy national security programs, personnel strengths, and the Intelligence Authorization Act for the same year.',
-      why: 'Authorising and equipping the armed forces for the year is what this chip measures, so a yea counts as support. The confound is on the face: the enacted text folds in fourteen separately titled Acts, several unrelated to defence posture, which is why the mapping is weighted 80 rather than 100.'
+      did: 'The annual defense authorization for fiscal year 2026: Divisions A through H authorize Department of Defense activities, military construction, Department of Energy national security programs, personnel strengths, and the Intelligence Authorization Act for the same year.',
+      why: 'Authorizing and equipping the armed forces for the year is what this chip measures, so a yea counts as support. The confound is on the face: the enacted text folds in fourteen separately titled Acts, several unrelated to defense posture, which is why the mapping is weighted 80 rather than 100.'
     },
     'S. 1071|119|israel_support': {
       did: 'Title XII, Subtitle D — headed "Matters Relating to Israel" — extended anti-tunnel and counter-unmanned-systems cooperation and required a report on joint exercises, and Sec. 1657 made available up to $60,000,000 for Iron Dome components, $40,000,000 for David’s Sling and $100,000,000 for Arrow 3, each through co-production in the United States.',
-      why: 'Money and joint programs for Israeli missile defence are what this chip measures, so a yea enacts them. The confound: that subtitle is a small share of an eight-division omnibus, so a nay may be about the rest of the bill — which is why the mapping is weighted 35.'
+      why: 'Money and joint programs for Israeli missile defense are what this chip measures, so a yea enacts them. The confound: that subtitle is a small share of an eight-division omnibus, so a nay may be about the rest of the bill — which is why the mapping is weighted 35.'
     },
 
     // ── Firearms, 117th: one yea, two chips, opposite directions ───────────────
     'S. 2938|117|gun_safety': {
-      did: 'Required an enhanced background check review for buyers aged 18 to 20, created federal straw purchasing and firearms trafficking offences, and extended the domestic violence possession prohibitor to dating partners. It also funded state crisis intervention programmes.',
+      did: 'Required an enhanced background check review for buyers aged 18 to 20, created federal straw purchasing and firearms trafficking offences, and extended the domestic violence possession prohibitor to dating partners. It also funded state crisis intervention programs.',
       why: 'Each of those narrows who may acquire or keep a firearm, which is what this chip measures, so a yea counts as support.'
     },
     'S. 2938|117|gun_rights': {
@@ -13121,11 +13133,11 @@
 
     // ── Surveillance, 118th ────────────────────────────────────────────────────
     'H.R. 7888|118|privacy_rights': {
-      did: 'Reauthorised Title VII of the Foreign Intelligence Surveillance Act, including section 702, for two years and widened the definition of an electronic communications service provider. The same act repealed "abouts" collection authority, required FBI supervisory and attorney approval for U.S.-person queries, and added penalties and 180-day Justice Department audits.',
+      did: 'Reauthorized Title VII of the Foreign Intelligence Surveillance Act, including section 702, for two years and widened the definition of an electronic communications service provider. The same act repealed "abouts" collection authority, required FBI supervisory and attorney approval for U.S.-person queries, and added penalties and 180-day Justice Department audits.',
       why: 'The net effect is an extension of warrantless collection, so a yea counts against this chip. The countervailing reforms in the second sentence are why the mapping is held at 85 rather than 100 — calling this one unmixed would misstate the text.'
     },
     'H.R. 7888|118|congress_oversight': {
-      did: 'Revoked the FBI’s statutory reporting exemption and added mandatory annual and quarterly reports to the intelligence and judiciary committees, required a Justice Department Inspector General report on querying practices, and required the Director of National Intelligence to notify the intelligence committees within seven days of any significant unauthorised disclosure of section 702 information.',
+      did: 'Revoked the FBI’s statutory reporting exemption and added mandatory annual and quarterly reports to the intelligence and judiciary committees, required a Justice Department Inspector General report on querying practices, and required the Director of National Intelligence to notify the intelligence committees within seven days of any significant unauthorized disclosure of section 702 information.',
       why: 'Every one of those creates a reporting duty running to Congress where none existed, and nothing in the act reduces one, so a yea counts as support on this chip. Weighted 45 because the act’s operative purpose is the two-year section 702 extension, not the oversight machinery built around it.'
     },
 
@@ -13135,7 +13147,7 @@
       why: 'Federal recognition and interstate recognition of same-sex marriage are what this chip measures, so a yea counts as support. No religious-liberty contradiction is scored against the same vote, because the enacted text expressly states it does not affect religious liberties and does not require a religious organisation to serve a marriage.'
     },
     'H.R. 8404|117|states_federal_power': {
-      did: 'Barred anyone acting under colour of state law from refusing to honour another state’s marriage record, or from denying a right that arises from such a marriage, enforceable by the Attorney General and by the couple themselves.',
+      did: 'Barred anyone acting under color of state law from refusing to honor another state’s marriage record, or from denying a right that arises from such a marriage, enforceable by the Attorney General and by the couple themselves.',
       why: 'That rule replaces a state’s own recognition law with a federal one, so on the preemption question a yea counts against state authority. This row is coded on preemption alone — the merits of the marriage question are the LGBTQ rights row on the same vote.',
       more: 'The provision is section 4 of the act, which adds a new 28 U.S.C. 1738C. The private right of action runs to the person harmed by the refusal, alongside the Attorney General’s.'
     },
@@ -13162,7 +13174,7 @@
     'H.R. 8595|119|voter_id': {
       did: 'Sec. 103 of the same Division B adds a new section 303A to the Help America Vote Act: an election official may not hand an in-person voter a federal ballot without a valid physical photo identification, and a mail voter must enclose a copy of one, or the last four digits of a Social Security number with an affidavit.',
       why: 'This chip tracks identity documents demanded of the voter, and this is the first instrument in the record to demand one at the casting step rather than at registration — so a yea counts as support.',
-      more: 'Section 303A(c) fixes what counts: a state driver’s licence or motor-vehicle identification card bearing a photo and an expiration date, a United States passport, a military identification, or a Tribal photo identification with an expiration date. Section 303A(d) requires every state to notify a registrant of the requirement when they apply, and online registration systems to do so before the application is completed.'
+      more: 'Section 303A(c) fixes what counts: a state driver’s license or motor-vehicle identification card bearing a photo and an expiration date, a United States passport, a military identification, or a Tribal photo identification with an expiration date. Section 303A(d) requires every state to notify a registrant of the requirement when they apply, and online registration systems to do so before the application is completed.'
     },
     'H.R. 8595|119|voting_access': {
       did: 'Both steps of casting a federal ballot are gated by Division B: documentary proof of citizenship before a state may put an applicant on the roll under Sec. 102, and photo identification before an official may issue or count a ballot under Sec. 103.',
@@ -13195,7 +13207,7 @@
     // ── S. 1071 · 119th Congress ──
     'S. 1071|119|immig_fentanyl': {
       did: 'A subtitle inside the FY2026 defense authorization — the BUST Fentanyl Act — extended the Fentanyl Sanctions Act, added fentanyl trafficking to the annual international narcotics-control report, and ordered a study of trafficking originating in China.',
-      why: 'This chip tracks measures aimed at the fentanyl supply, and a yea enacts new sanctions authority and reporting directed at traffickers. Narrow link: one named subtitle inside a defence omnibus, working through sanctions and reporting rather than a change to enforcement on the ground.'
+      why: 'This chip tracks measures aimed at the fentanyl supply, and a yea enacts new sanctions authority and reporting directed at traffickers. Narrow link: one named subtitle inside a defense omnibus, working through sanctions and reporting rather than a change to enforcement on the ground.'
     },
     'S. 1071|119|guard_authority': {
       did: 'One section of the FY2026 defense authorization let the governor of a state that has declared a disaster emergency order that state’s full-time National Guard members onto state disaster-response duty.',
@@ -13225,16 +13237,16 @@
     // ── H.R. 8800 · 119th Congress ──
     'H.R. 8800|119|strong_defense': {
       did: 'The FY2027 defense authorization: procurement including aircraft and ships, active-duty and reserve strength levels, military pay and health care, and the Energy Department’s nuclear-security programs. Passed the House 216-212 and was not enacted.',
-      why: 'Authorising what the armed forces may buy and field is this chip’s core question, so a yea authorises them. The same bill also carried unrelated social-policy riders, so passage is not a pure defence-posture signal.'
+      why: 'Authorizing what the armed forces may buy and field is this chip’s core question, so a yea authorizes them. The same bill also carried unrelated social-policy riders, so passage is not a pure defense-posture signal.'
     },
     'H.R. 8800|119|israel_support': {
       did: 'A subtitle headed "Matters relating to Israel" extended the U.S. war reserve stockpile there, anti-tunnel cooperation and joint work against drones, and set up a U.S.–Israel defense technology initiative.',
-      why: 'This chip tracks U.S. security cooperation with Israel and a yea enacts all four. Narrow link: one subtitle inside a defence authorisation, not the bill’s purpose.'
+      why: 'This chip tracks U.S. security cooperation with Israel and a yea enacts all four. Narrow link: one subtitle inside a defense authorization, not the bill’s purpose.'
     },
     // ── H.R. 8595 · 119th Congress ──
     'H.R. 8595|119|strong_defense': {
       did: 'Made the FY2027 appropriations for national security and State Department programs — the money behind those accounts for the year.',
-      why: 'This chip measures whether security programs get funded, and a yea funds them. Supporting link: an appropriations bill for State and related programs decides amounts, not defence posture.'
+      why: 'This chip measures whether security programs get funded, and a yea funds them. Supporting link: an appropriations bill for State and related programs decides amounts, not defense posture.'
     },
     'H.R. 8595|119|israel_support': {
       did: 'Directed not less than $3.3 billion in Foreign Military Financing grants to Israel alone and barred moving the U.S. embassy out of Jerusalem, while cutting off funds to UNRWA and to the U.N. human-rights bodies investigating Israel.',
@@ -13245,7 +13257,7 @@
       why: 'Restricting federal money for abortion is what this chip reads as a pro-life provision, so a yea keeps that restriction in force. Narrow link, recorded neutrally: a long-standing rider carried forward, not a new position taken on this vote.'
     },
     'H.R. 8595|119|gov_services': {
-      did: 'A full-year appropriations act funding the State Department, international organisations and commissions, related programs and independent agencies through FY2027.',
+      did: 'A full-year appropriations act funding the State Department, international organizations and commissions, related programs and independent agencies through FY2027.',
       why: 'Keeping federal operations and programs funded is what this chip measures, and a yea is the appropriation that does it.'
     },
     // ── H.R. 7008 · 119th Congress ──
@@ -13315,13 +13327,13 @@
     },
     // ── H.R. 7888 · 118th Congress ──
     'H.R. 7888|118|strong_defense': {
-      did: 'Reauthorised section 702 of the Foreign Intelligence Surveillance Act for two years — the warrantless collection of foreign targets’ communications — while repealing "abouts" collection and adding FBI approval requirements, penalties and audits for U.S.-person queries.',
+      did: 'Reauthorized section 702 of the Foreign Intelligence Surveillance Act for two years — the warrantless collection of foreign targets’ communications — while repealing "abouts" collection and adding FBI approval requirements, penalties and audits for U.S.-person queries.',
       why: 'This chip counts votes that sustain the tools the national-security agencies rely on, and a yea keeps a core collection authority alive. Supporting link: it is an intelligence authority, not a force-structure or funding vote — and the same bill is read on the privacy chip from the other side.'
     },
     // ── H.R. 5009 · 118th Congress ──
     'H.R. 5009|118|strong_defense': {
       did: 'The FY2025 defense authorization: Pentagon programs and military construction, Energy Department nuclear-security programs, and a servicemember quality-of-life title covering pay, housing, health care and family support.',
-      why: 'Authorising what the armed forces may field and what they pay their people is this chip’s core question, so a yea is a vote for it.'
+      why: 'Authorizing what the armed forces may field and what they pay their people is this chip’s core question, so a yea is a vote for it.'
     },
     'H.R. 5009|118|lgbtq_rights': {
       did: 'Barred TRICARE from covering treatment for gender dysphoria that could result in sterilisation for a military dependent under 18.',
@@ -13330,7 +13342,7 @@
     // ── H.R. 2670 · 118th Congress ──
     'H.R. 2670|118|israel_support': {
       did: 'A subtitle headed "Matters Relating to Israel" ran eight sections — anti-tunnel and counter-drone cooperation, directed-energy work, aerial refuelling assistance and tanker transfer rules — and a further section made up to $200 million available for co-production of Iron Dome, David’s Sling and Arrow 3 components in the United States.',
-      why: 'Joint weapons programs and security aid are what this chip reads, and a yea enacts all of them. Narrow link: it is one subtitle inside a defence authorisation — the widest of the three NDAAs on file, but still not the bill’s purpose.'
+      why: 'Joint weapons programs and security aid are what this chip reads, and a yea enacts all of them. Narrow link: it is one subtitle inside a defense authorization — the widest of the three NDAAs on file, but still not the bill’s purpose.'
     },
     // ── H.R. 3746 · 118th Congress ──
     'H.R. 3746|118|gov_services': {
@@ -13353,7 +13365,7 @@
     // ── H.R. 4346 · 117th Congress ──
     'H.R. 4346|117|strong_defense': {
       did: 'Set up the CHIPS for America Defense Fund for the national microelectronics research network, and an International Technology Security and Innovation Fund aimed at securing semiconductor supply chains.',
-      why: 'Supply of the chips defence systems are built from is what those two funds address, so a yea backs it. Narrow link: this is an industrial-policy act, and the defence funds are two of its four.'
+      why: 'Supply of the chips defense systems are built from is what those two funds address, so a yea backs it. Narrow link: this is an industrial-policy act, and the defense funds are two of its four.'
     },
     'H.R. 4346|117|econ_growth': {
       did: 'Expanded federal financial assistance for building and equipping semiconductor plants in the United States, including a dedicated program for mature technology nodes.',
@@ -13384,15 +13396,15 @@
     // ── S. 1605 · 117th Congress ──
     'S. 1605|117|strong_defense': {
       did: 'The FY2022 defense authorization: personnel end strengths, procurement, military construction, Energy Department nuclear-security programs and intelligence activities.',
-      why: 'Authorising what the armed forces may field is this chip’s core question, so a yea is a vote for it.'
+      why: 'Authorizing what the armed forces may field is this chip’s core question, so a yea is a vote for it.'
     },
     'S. 1605|117|israel_support': {
       did: 'Made up to $200 million available for U.S. co-production of Iron Dome, David’s Sling and Arrow 3 components, set up a joint U.S.–Israel cybersecurity grant program at Homeland Security, and created the Cyprus–Greece–Israel–U.S. interparliamentary group.',
-      why: 'Missile-defence co-production and joint security programs are what this chip reads, and a yea funds and continues them. Narrow link: the same act also carries a State Department authorisation and a division of unrelated matters.'
+      why: 'Missile-defense co-production and joint security programs are what this chip reads, and a yea funds and continues them. Narrow link: the same act also carries a State Department authorization and a division of unrelated matters.'
     },
     'S. 1605|117|immig_fentanyl': {
       did: 'One section — the Blocking Deadly Fentanyl Imports Act — added synthetic-opioid source countries to the narcotics "majors list" and required the annual narcotics report to name the biggest fentanyl source countries and say how far each is cooperating.',
-      why: 'This chip tracks pressure on the fentanyl supply, and a yea enacts a listing authority and a reporting duty aimed at it. Narrow link: one section working through a designation and a report, inside a defence authorisation.'
+      why: 'This chip tracks pressure on the fentanyl supply, and a yea enacts a listing authority and a reporting duty aimed at it. Narrow link: one section working through a designation and a report, inside a defense authorization.'
     },
     // ── H.R. 3076 · 117th Congress ──
     'H.R. 3076|117|gov_transparency': {
@@ -13418,7 +13430,7 @@
       why: 'Paying to cut emissions and clean up pollution is what this chip measures, so a yea counts as support. Narrow link: these are components of an infrastructure package rather than its organising purpose.'
     },
     'H.R. 3684|117|transit': {
-      did: 'Reauthorised the federal public transportation programs and funded passenger and freight rail, including the largest single investment in Amtrak since it was created.',
+      did: 'Reauthorized the federal public transportation programs and funded passenger and freight rail, including the largest single investment in Amtrak since it was created.',
       why: 'Whether buses and trains get federal money is this chip’s question, and a yea provides it.'
     },
     'H.R. 3684|117|broadband': {
@@ -13504,12 +13516,12 @@
     },
     // ── H.R. 8034 · 118th Congress ──
     'H.R. 8034|118|strong_defense': {
-      did: 'Appropriated roughly $7.8 billion to U.S. accounts rather than to Israel: replacing defence articles drawn from American stocks, Army ammunition procurement, Defense Production Act purchases, and U.S. force protection and operations in the Central Command region.',
+      did: 'Appropriated roughly $7.8 billion to U.S. accounts rather than to Israel: replacing defense articles drawn from American stocks, Army ammunition procurement, Defense Production Act purchases, and U.S. force protection and operations in the Central Command region.',
       why: 'Refilling American stocks and funding American forces is what this chip measures, so a yea counts as support. Supporting link: about $7.8 billion of a $26.4 billion act, with the aid itself read on the Israel chip.'
     },
     'H.R. 8034|118|israel_support': {
       did: 'A $26.4 billion emergency supplemental: Iron Dome and David’s Sling, Iron Beam procurement, Foreign Military Financing for Israel, replacement of U.S. articles already transferred, and humanitarian assistance for Gaza. Enacted as a division of Public Law 118-50.',
-      why: 'This is the most direct enacted test of the issue in this record — the 58 nays declined to fund Israel’s defence on a bill that asked nothing else of them — so a yea funds it.'
+      why: 'This is the most direct enacted test of the issue in this record — the 58 nays declined to fund Israel’s defense on a bill that asked nothing else of them — so a yea funds it.'
     },
     'H.R. 8034|118|america_first_fp': {
       did: 'Appropriated about $9.2 billion of foreign assistance that is not aid to Israel: international disaster assistance and migration and refugee assistance for humanitarian needs, narcotics enforcement in the Middle East, and the Sinai peacekeeping mission — all designated emergency spending and unoffset.',
@@ -13517,7 +13529,7 @@
     },
     // ── H.R. 8035 · 118th Congress ──
     'H.R. 8035|118|foreign_balance': {
-      did: 'A FY2024 emergency supplemental for Ukraine: Defense Department accounts, the Ukraine Security Assistance Initiative, replacement of defence articles already transferred, and State and USAID programs in the region.',
+      did: 'A FY2024 emergency supplemental for Ukraine: Defense Department accounts, the Ukraine Security Assistance Initiative, replacement of defense articles already transferred, and State and USAID programs in the region.',
       why: 'Sustaining an alliance commitment under fire is what this chip measures, so a yea funds it. It passed the House 311-112 and reached law only as a division of the combined package.'
     },
     'H.R. 8035|118|america_first_fp': {
@@ -13526,12 +13538,12 @@
     },
     'H.R. 8035|118|restraint': {
       did: 'Funded current U.S. military operations in the region and sustained American military support to an active war.',
-      why: 'This chip measures whether the United States steps back from military engagement, and the appropriation sustains one — so a yea counts against restraint. Supporting link: the bill funds an ally’s defence rather than committing U.S. forces to combat.'
+      why: 'This chip measures whether the United States steps back from military engagement, and the appropriation sustains one — so a yea counts against restraint. Supporting link: the bill funds an ally’s defense rather than committing U.S. forces to combat.'
     },
     // ── H.R. 7217 · 118th Congress ──
     'H.R. 7217|118|strong_defense': {
-      did: 'Appropriated across the U.S. military accounts — personnel, operations and maintenance, procurement, research, and revolving funds — to replace defence articles drawn from Pentagon stocks and sustain American forces in the region.',
-      why: 'Funding and refilling the U.S. force is this chip’s question, so a yea counts as support. Supporting link: the defence title is the bulk of the $17.6 billion bill, and the aid itself is read on the Israel chip.'
+      did: 'Appropriated across the U.S. military accounts — personnel, operations and maintenance, procurement, research, and revolving funds — to replace defense articles drawn from Pentagon stocks and sustain American forces in the region.',
+      why: 'Funding and refilling the U.S. force is this chip’s question, so a yea counts as support. Supporting link: the defense title is the bulk of the $17.6 billion bill, and the aid itself is read on the Israel chip.'
     },
     'H.R. 7217|118|israel_support': {
       did: 'A $17.6 billion emergency supplemental for Israel and for U.S. Central Command operations, with no offset, offered as a standalone alternative to the combined Ukraine–Israel–Indo-Pacific package. It was brought up under suspension and failed 250-180, short of two-thirds.',
@@ -13539,7 +13551,7 @@
     },
     // ── H.R. 6126 · 118th Congress ──
     'H.R. 6126|118|israel_support': {
-      did: 'A $14.3 billion emergency supplemental for Israel: cooperative missile-defence programs, Foreign Military Financing, and replacement of U.S. defence articles transferred after October 7.',
+      did: 'A $14.3 billion emergency supplemental for Israel: cooperative missile-defense programs, Foreign Military Financing, and replacement of U.S. defense articles transferred after October 7.',
       why: 'A yea appropriates the aid, which is this chip’s subject.'
     },
     'H.R. 6126|118|cut_spending': {
@@ -13567,11 +13579,11 @@
     // ── H.R. 7148 · 119th Congress ──
     'H.R. 7148|119|strong_defense': {
       did: 'Carried the whole FY2026 Department of Defense appropriation as Division A — the act’s largest division by dollars — including $1 billion in Defense-Wide operation and maintenance for the Taiwan Security Cooperation Initiative.',
-      why: 'A yea enacts those defence levels and a nay blocks the package carrying them, which is what this chip reads.'
+      why: 'A yea enacts those defense levels and a nay blocks the package carrying them, which is what this chip reads.'
     },
     'H.R. 7148|119|israel_support': {
-      did: 'Appropriated $500 million for Israeli cooperative missile-defence programs — Iron Dome, Short-Range Ballistic Missile Defense, Arrow 3 and the Arrow System Improvement Program — and directed not less than $3.3 billion in Foreign Military Financing grants for Israel, to be disbursed within 30 days of enactment.',
-      why: 'Funding Israel’s defence is this chip’s subject, so a yea funds it. Supporting link: those lines sit inside a five-bill consolidated appropriations act whose controlling subject is federal spending.'
+      did: 'Appropriated $500 million for Israeli cooperative missile-defense programs — Iron Dome, Short-Range Ballistic Missile Defense, Arrow 3 and the Arrow System Improvement Program — and directed not less than $3.3 billion in Foreign Military Financing grants for Israel, to be disbursed within 30 days of enactment.',
+      why: 'Funding Israel’s defense is this chip’s subject, so a yea funds it. Supporting link: those lines sit inside a five-bill consolidated appropriations act whose controlling subject is federal spending.'
     },
     'H.R. 7148|119|health_rural': {
       did: 'Extended the rural and safety-net health authorities that were about to lapse: eliminated the scheduled Medicaid disproportionate share hospital cuts, continued the low-volume hospital adjustment and the Medicare-Dependent Hospital program, extended ground ambulance add-on payments and telehealth flexibilities, and funded community health centers and the National Health Service Corps.',
@@ -13592,7 +13604,7 @@
     // ── H.Con.Res. 113 · 119th Congress ──
     'H.Con.Res. 113|119|national_debt': {
       did: 'Adopted the FY2027 congressional budget blueprint and instructed four House committees to report reconciliation legislation increasing the deficit over FY2027-FY2036 by up to stated amounts — $60 billion for Armed Services, $13 billion for Intelligence, $12 billion for Agriculture, and a further amount for House Administration.',
-      why: 'This chip measures the deficit, and the resolution’s own reconciliation instructions authorise increases to it, so a yea is coded against the chip. A budget resolution is not presented to the President and appropriates nothing; it sets the levels that later appropriations and reconciliation bills are enforced against.'
+      why: 'This chip measures the deficit, and the resolution’s own reconciliation instructions authorize increases to it, so a yea is coded against the chip. A budget resolution is not presented to the President and appropriates nothing; it sets the levels that later appropriations and reconciliation bills are enforced against.'
     },
     // ── H.R. 6644 · 119th Congress ──
     'H.R. 6644|119|housing_build': {
@@ -13610,7 +13622,7 @@
     },
     // ── H.Con.Res. 89 · 119th Congress ──
     'H.Con.Res. 89|119|restraint': {
-      did: 'Directed the President under the War Powers Resolution to remove U.S. Armed Forces from hostilities against Iran unless Congress declares war or specifically authorises force — while expressly preserving self-defence, a defensive presence in the region, and intelligence collection and sharing.',
+      did: 'Directed the President under the War Powers Resolution to remove U.S. Armed Forces from hostilities against Iran unless Congress declares war or specifically authorizes force — while expressly preserving self-defense, a defensive presence in the region, and intelligence collection and sharing.',
       why: 'Ending U.S. participation in an undeclared conflict is exactly what this chip measures, so a yea is a vote for restraint. The House agreed to it 214-208 and it went to the Senate Foreign Relations Committee; a concurrent resolution is not presented to the President.'
     },
     // ── H.Con.Res. 108 · 119th Congress ──
@@ -13651,13 +13663,13 @@
     },
     // ── H.R. 7776 · 117th Congress ──
     'H.R. 7776|117|strong_defense': {
-      did: 'Carried the FY2023 National Defense Authorization Act: end strengths for the Armed Forces and authorisations for procurement, operation and maintenance, military personnel and other defense programs.',
-      why: 'Authorising the force is this chip’s subject, so the enacted content is read as support. Identity note: the roll call attached to this vehicle is the earlier suspension vote on the rivers-and-harbors bill whose text the NDAA later replaced, so the mapping is read off the enacted content and no House margin is claimed for it.'
+      did: 'Carried the FY2023 National Defense Authorization Act: end strengths for the Armed Forces and authorizations for procurement, operation and maintenance, military personnel and other defense programs.',
+      why: 'Authorizing the force is this chip’s subject, so the enacted content is read as support. Identity note: the roll call attached to this vehicle is the earlier suspension vote on the rivers-and-harbors bill whose text the NDAA later replaced, so the mapping is read off the enacted content and no House margin is claimed for it.'
     },
     // ── S. 2296 · 119th Congress ──
     'S. 2296|119|israel_support': {
       did: 'Extended U.S.-Israel anti-tunnel cooperation through 2028 and raised its annual ceiling from $50 million to $80 million, extended counter-drone cooperation from $55 million to $75 million, and made up to $60 million of Missile Defense Agency procurement available for Iron Dome co-production in the United States and $40 million for David’s Sling.',
-      why: 'Keeping joint missile-defence and tunnel-detection work funded is this chip’s subject, so a yea enacts it. Narrow link: two sections in one subtitle plus one missile-defence section inside a ten-division authorization.'
+      why: 'Keeping joint missile-defense and tunnel-detection work funded is this chip’s subject, so a yea enacts it. Narrow link: two sections in one subtitle plus one missile-defense section inside a ten-division authorization.'
     },
     'S. 2296|119|immig_fentanyl': {
       did: 'Carried the BUST FENTANYL Act, widening the Fentanyl Sanctions Act to reach any foreign person who knowingly made a significant financial or material contribution to opioid trafficking, extending sanctions to foreign state agencies, and prioritising identification of traffickers in China.',
@@ -13665,10 +13677,10 @@
     },
     'S. 2296|119|strong_defense': {
       did: 'The Senate’s FY2026 National Defense Authorization Act: aircraft, ship and missile procurement, active and reserve personnel strengths, military construction, Energy Department defense programs, an extension of the Pacific Deterrence Initiative, and repeal of the department’s diversity, equity and inclusion provisions including the Chief Diversity Officer post.',
-      why: 'Authorising and shaping the armed forces is this chip’s subject, so a yea is support. The Senate passed it 77-20; it was held at the desk in the House and never enacted — S. 1071 is the vehicle that became law.'
+      why: 'Authorizing and shaping the armed forces is this chip’s subject, so a yea is support. The Senate passed it 77-20; it was held at the desk in the House and never enacted — S. 1071 is the vehicle that became law.'
     },
     'S. 2296|119|back_police': {
-      did: 'Carried the Law Enforcement and Crime Victims Support Package: protections against first-responder fentanyl exposure, reauthorised support and treatment for officers in crisis, death benefits for certain retired officers, trauma-kit standards, and a new COPS Strong Communities Program funding local and university-run police training.',
+      did: 'Carried the Law Enforcement and Crime Victims Support Package: protections against first-responder fentanyl exposure, reauthorized support and treatment for officers in crisis, death benefits for certain retired officers, trauma-kit standards, and a new COPS Strong Communities Program funding local and university-run police training.',
       why: 'Funding and supporting police is this chip’s subject, so a yea enacts it. Narrow link: one subtitle of one title inside a ten-division bill.'
     },
     'S. 2296|119|housing_build': {
@@ -13728,7 +13740,7 @@
     'H.J.Res. 131|119|lands_preserve': {
       did: 'Removed the conservation withdrawal from roughly 1.2 million acres inside the Arctic National Wildlife Refuge — acreage the 2024 Record of Decision had held back specifically to protect and conserve resources and certain uses.',
       why: 'The chip measures protection kept in place for wild country, and the resolution takes a protection away, so a yea is coded against it. Supporting link: the same acres are read as resource development on the domestic-energy chip.',
-      more: 'Weight and direction follow the H.J.Res. 78 precedent, including its written note that this conservation chip is the one used because the vocabulary carries no dedicated wildlife or endangered-species key. The row is secondary because the instrument acts on a leasing programme — the conservation loss is that same act read from the other side.'
+      more: 'Weight and direction follow the H.J.Res. 78 precedent, including its written note that this conservation chip is the one used because the vocabulary carries no dedicated wildlife or endangered-species key. The row is secondary because the instrument acts on a leasing program — the conservation loss is that same act read from the other side.'
     },
     'H.J.Res. 131|119|gov_regulation': {
       did: 'Used the Congressional Review Act to nullify an agency decision outright and bar a substantially similar one, which is the only thing a chapter 8 resolution of disapproval does.',
@@ -13738,7 +13750,7 @@
     'S.Amdt. 3535|119|congress_oversight': {
       did: 'Would have required Presidential appointment and Senate confirmation of the inspector general of the Federal Reserve Board of Governors and of the Consumer Financial Protection Bureau — an officer the Fed Chair designates under current law.',
       why: 'The chip is about the hold Congress has on officials who answer for the executive branch, and the amendment hands the Senate a confirmation vote over a watchdog it has no say in today — so a yea counts as support for that hold.',
-      more: 'Rejected 53-43 against a three-fifths threshold on 2025-10-09, so a majority of senators voting were recorded in favour and the amendment still fell. The counter-argument is real and was made on the floor: the 36 Democratic nays said confirmation politicises the auditor of an independent central bank. That is a dispute about how much political control the post should carry, which is this axis — the separation-of-powers half of it is refused on scope, since the general-posture chip takes no roll-call mappings at all.'
+      more: 'Rejected 53-43 against a three-fifths threshold on 2025-10-09, so a majority of senators voting were recorded in favor and the amendment still fell. The counter-argument is real and was made on the floor: the 36 Democratic nays said confirmation politicises the auditor of an independent central bank. That is a dispute about how much political control the post should carry, which is this axis — the separation-of-powers half of it is refused on scope, since the general-posture chip takes no roll-call mappings at all.'
     },
     'S.Amdt. 3535|119|audit_spending': {
       did: 'Changed how the internal auditor of the Federal Reserve and the CFPB is installed — Senate confirmation instead of designation by the Fed Chair — without changing what that auditor is allowed to examine.',
@@ -13754,7 +13766,7 @@
     // derived restatement reads worst: the reader sees an energy chip on a wildlife-refuge
     // resolution and needs the provision, not the category.
     'H.J.Res. 131|119|energy_production': {
-      did: 'Struck the Bureau of Land Management’s December 2024 Record of Decision for the Arctic National Wildlife Refuge coastal plain, which had made roughly 1.2 million of the programme area’s 1.6 million acres unavailable for leasing or exploration — restoring the 2020 position that the whole area is open.',
+      did: 'Struck the Bureau of Land Management’s December 2024 Record of Decision for the Arctic National Wildlife Refuge coastal plain, which had made roughly 1.2 million of the program area’s 1.6 million acres unavailable for leasing or exploration — restoring the 2020 position that the whole area is open.',
       why: 'Acreage reopened to oil and gas leasing is supply the chip counts directly, so a yea reads as a vote for more domestic production. Supporting link: the withdrawn acres are read as conservation on the public-lands chips, where the same yea runs the other way.',
       more: 'The statutory floor was never in doubt — current law requires at least 400,000 acres to be offered in a specified lease sale, sited in the areas of highest hydrocarbon potential — so what the 2024 Record of Decision changed, and what striking it changes back, is everything above that floor. This is a secondary row for that reason: the resolution’s controlling subject is the disapproval power itself, read on the red-tape chip, and its land effect is read on the public-lands chips. Passed the House 217-209 on 2025-11-18 (roll 119/1/295) and the Senate 49-45 on 2025-12-04 (roll 119/1/632); became Public Law 119-52 on 2025-12-11.'
     },
@@ -13766,7 +13778,7 @@
     'H.R. 5408|119|econ_workers': {
       did: 'Put a clock on a first union contract: bargaining must begin within 10 days of a written request from a newly certified representative, either side may call in Federal Mediation and Conciliation Service mediation after 90 days without agreement, and if mediation produces nothing in 30 more the dispute goes to an arbitration panel whose decision settles it for two years.',
       why: 'This chip is about the leverage employees have at the bargaining table, and the bill’s whole mechanism is to stop a first contract being defeated by delay rather than by disagreement — so a yea counts as support for that leverage.',
-      more: 'The bill also requires an employer to hold existing wages, hours and conditions in place while negotiations run, and keeps the duty to bargain alive where a representative has been decertified. The arbitration panel is directed to weigh the employer’s financial prospects alongside the employees’ cost of living, so the deadline does not by itself decide the terms. Passed the House 230-193 on 2026-06-09 (roll 119/2/216) with the parties inverted from the usual pattern — Democrats 210-0 in favour, Republicans 192-20 against — and was received in the Senate the next day with no further action: this is a House-passed bill, not law.'
+      more: 'The bill also requires an employer to hold existing wages, hours and conditions in place while negotiations run, and keeps the duty to bargain alive where a representative has been decertified. The arbitration panel is directed to weigh the employer’s financial prospects alongside the employees’ cost of living, so the deadline does not by itself decide the terms. Passed the House 230-193 on 2026-06-09 (roll 119/2/216) with the parties inverted from the usual pattern — Democrats 210-0 in favor, Republicans 192-20 against — and was received in the Senate the next day with no further action: this is a House-passed bill, not law.'
     },
     // ── Wave F2 · 119th Congress ── the two National Emergencies Act resolutions that
     // gave energy_production its first PRIMARY act a senator could vote on. Both are one
@@ -13791,14 +13803,14 @@
     // did, and which way a yea runs. The mirror secondary is written out too, because a
     // mirror row is the one a reader is most likely to think is a mistake.
     'S.J.Res. 7|119|broadband': {
-      did: 'A one-sentence Congressional Review Act resolution striking the Federal Communications Commission rule that let the E-Rate programme pay for Wi-Fi hotspots and service lent out by schools and libraries for use OFF the premises — at home, in other words, rather than in the building. Passed the Senate 50-38 on 2025-05-08.',
+      did: 'A one-sentence Congressional Review Act resolution striking the Federal Communications Commission rule that let the E-Rate program pay for Wi-Fi hotspots and service lent out by schools and libraries for use OFF the premises — at home, in other words, rather than in the building. Passed the Senate 50-38 on 2025-05-08.',
       why: 'This chip reads household internet access, and the rule the resolution strikes is a subsidy for exactly that: connectivity where the student is rather than where the school is. So a yea withdraws the support and reads against the chip, and a nay leaves it in place.',
       more: 'The rule was published at 89 Fed. Reg. 67303 and states its own reach — hotspots and services for “students, school staff, and library patrons for off-premises use”. Weighted 100 as the resolution’s entire subject, matching every other Congressional Review Act resolution in this record, and filed on the subject axis only: the process reading every other CRA here carries was drafted and then refused on a measurement, because adding it would have cost two senators a characterised row without gaining one. This is the record’s first broadband PRIMARY in either chamber; the only other federal row on the chip is a division-level secondary on the 2021 infrastructure act, which is why the formal index had been reading the axis as incidental for 88 of 99 senators.'
     },
     'H.J.Res. 140|119|lands_preserve': {
       did: 'A one-sentence Congressional Review Act resolution nullifying Public Land Order No. 7917, the Bureau of Land Management order that had withdrawn about 225,504 acres of National Forest System land in Cook, Lake and Saint Louis counties, Minnesota — the Rainy River watershed above the Boundary Waters — from mineral and geothermal leasing for twenty years. Passed the House 214-208 and the Senate 50-49; became Public Law 119-85 on 2026-04-27.',
       why: 'The order this resolution strikes was issued to protect that watershed from mining, and this chip’s support direction is keeping federal land protections in place — so a yea, which removes one, is coded against it. Supporting link: the acreage returned to leasing is read on the resource-development chip, where the same yea runs the other way.',
-      more: 'Filed as the primary row rather than as the mirror, and the discriminator is one the record already wrote down for itself. H.J.Res. 131, the other Bureau of Land Management resolution here, files resource development as primary and conservation as the mirror, and its rationale says why: the instrument it nullified was a LEASING programme decision. This one nullified a WITHDRAWAL order whose stated purpose is protection, so the two keys trade places. Mapped here at 90 — the weight the chip carries everywhere in this record — because the issue vocabulary has no dedicated wilderness or watershed chip.'
+      more: 'Filed as the primary row rather than as the mirror, and the discriminator is one the record already wrote down for itself. H.J.Res. 131, the other Bureau of Land Management resolution here, files resource development as primary and conservation as the mirror, and its rationale says why: the instrument it nullified was a LEASING program decision. This one nullified a WITHDRAWAL order whose stated purpose is protection, so the two keys trade places. Mapped here at 90 — the weight the chip carries everywhere in this record — because the issue vocabulary has no dedicated wilderness or watershed chip.'
     },
     'H.J.Res. 140|119|lands_energy': {
       did: 'The same resolution, read for what it returns rather than what it removes: the 225,504 acres come back into disposition specifically under the federal mineral and geothermal leasing laws, and the order it strikes had been imposed against “the potential adverse effects of mineral and geothermal exploration and development”.',
@@ -13849,20 +13861,20 @@
       why: 'Two appropriated accounts come down by the amount withheld, which is the spending effect this chip reads, so a yea cuts spending. It moves those two accounts in one bill and changes no spending rule.'
     },
     'H.Amdt. 242|119|gov_transparency': {
-      did: 'Struck section 1213 of the fiscal 2027 defence authorisation, which would have moved the Afghanistan War Commission’s final-report deadline from three years to four; striking it leaves the original three-year deadline standing.',
+      did: 'Struck section 1213 of the fiscal 2027 defense authorization, which would have moved the Afghanistan War Commission’s final-report deadline from three years to four; striking it leaves the original three-year deadline standing.',
       why: 'The commission’s report is the public accounting of that war, and a yea holds it to the schedule Congress first set instead of letting it slip a year. What the amendment reaches is when the report is delivered, not what has to be disclosed.'
     },
     'H.Amdt. 243|119|america_first_fp': {
-      did: 'Struck the fiscal 2027 defence authorisation’s section on foreign cadets and replaced it with a prohibition on foreign nationals attending the United States Military Academies.',
+      did: 'Struck the fiscal 2027 defense authorization’s section on foreign cadets and replaced it with a prohibition on foreign nationals attending the United States Military Academies.',
       why: 'Training partner-nation officers at U.S. expense is one of the standing commitments this chip measures, and the amendment ends it, so a yea counts as support for narrowing them.'
     },
     'H.Amdt. 248|119|energy_production': {
-      did: 'Kept the Santa Ynez production unit off the California coast operating rather than letting it shut down, as an amendment to the fiscal 2027 defence authorisation.',
+      did: 'Kept the Santa Ynez production unit off the California coast operating rather than letting it shut down, as an amendment to the fiscal 2027 defense authorization.',
       why: 'Whether domestic oil keeps flowing is what this chip measures, and the amendment holds one producing asset online, so a yea counts as support.'
     },
     'H.Amdt. 248|119|strong_defense': {
       did: 'The amendment’s stated purpose is protecting a critical component of the military’s fuel supply chain — the Santa Ynez unit — by keeping it in production.',
-      why: 'The link here is the fuel the armed forces buy: holding a domestic source open is read as backing supply-chain security, so a yea counts as support. It changes no force structure, procurement programme or readiness authority, which is why it is weighted below a full defence mapping.'
+      why: 'The link here is the fuel the armed forces buy: holding a domestic source open is read as backing supply-chain security, so a yea counts as support. It changes no force structure, procurement program or readiness authority, which is why it is weighted below a full defense mapping.'
     },
     'H.Amdt. 261|119|privacy_rights': {
       did: 'Barred federal funds from buying, installing, operating or maintaining an automated speed-enforcement camera system on a military installation, and required any already running to be decommissioned and removed within 180 days.',
@@ -13878,7 +13890,7 @@
     },
     'S.Amdt. 5813|119|immigration_reform': {
       did: 'An amendment to the border and immigration enforcement bill making funds available for the timely adjudication of DACA renewal applications. Rejected 47-52, so no renewal funding is in the enacted law.',
-      why: 'A DACA recipient loses work authorisation and protection from removal when a renewal lapses in the backlog, so a yea funds keeping long-settled recipients in status. The amendment pays to process an existing policy and creates no pathway of its own.'
+      why: 'A DACA recipient loses work authorization and protection from removal when a renewal lapses in the backlog, so a yea funds keeping long-settled recipients in status. The amendment pays to process an existing policy and creates no pathway of its own.'
     },
 
     // ── Arms Export Control Act disapprovals. Eight near-identical vehicles whose
@@ -13917,15 +13929,15 @@
       why: 'Guidance kits and small-diameter bombs are the precision half of the same air campaign, and a yea withholds them, so a yea reads against support and a nay for it.'
     },
     'S.J.Res. 115|118|israel_support': {
-      did: 'A resolution of disapproval under the Arms Export Control Act that would have blocked an export-licence amendment covering defense articles, services and technical data for Israel. The Senate refused to discharge it from the Foreign Relations Committee 17-80 on 2024-11-20, and the sale proceeded.',
-      why: 'This one reaches the licence rather than a single munition, but the effect is the same: a yea closes the channel the articles move through, so a yea is coded against support.'
+      did: 'A resolution of disapproval under the Arms Export Control Act that would have blocked an export-license amendment covering defense articles, services and technical data for Israel. The Senate refused to discharge it from the Foreign Relations Committee 17-80 on 2024-11-20, and the sale proceeded.',
+      why: 'This one reaches the license rather than a single munition, but the effect is the same: a yea closes the channel the articles move through, so a yea is coded against support.'
     },
 
     // ── The rest of the judged debt: standalone bills and resolutions whose faces
     // carried the roll-call question and nothing about the issue they were scored on.
     'H.R. 5323|117|israel_support': {
       did: 'Appropriated $1 billion to replace the Iron Dome interceptors and components Israel expended in the May 2021 conflict and for Israeli cooperative missile-defense procurement, designated as an emergency requirement.',
-      why: 'The bill was introduced as a standalone after the same money was stripped from a continuing resolution, so this vote is about Israeli missile defence and nothing else — a yea funds it.'
+      why: 'The bill was introduced as a standalone after the same money was stripped from a continuing resolution, so this vote is about Israeli missile defense and nothing else — a yea funds it.'
     },
     'H.R. 8369|118|israel_support': {
       did: 'Required the President to deliver to Israel the defense articles and services Congress had already authorized and appropriated, and froze salaries-and-expenses money at the Defense and State secretariats and the National Security Council until the withheld shipments went out.',
@@ -13987,7 +13999,7 @@
     },
     'H.R. 3062|119|permitting_reform': {
       did: 'Replaced the presidential-permit practice for oil, gas and electricity facilities that cross the national border with a statutory certificate of crossing, carrying its own decision deadline and its own deciding agency.',
-      why: 'Which agency issues a federal authorisation and by when is this chip’s subject, and the bill moves a border crossing off executive discretion onto a deadline, so a yea counts as support. Weighted below full because the long title also names an aim beyond process, the import and export of oil and natural gas.',
+      why: 'Which agency issues a federal authorization and by when is this chip’s subject, and the bill moves a border crossing off executive discretion onto a deadline, so a yea counts as support. Weighted below full because the long title also names an aim beyond process, the import and export of oil and natural gas.',
       more: 'Passed the House 224-203 on 2025-09-18 (roll 119/1/277). The certificate reaches the crossing itself; the pipeline or line on either side of the border is permitted under the statutes that already govern it.'
     },
     'H.R. 1366|119|lands_energy': {
@@ -14001,7 +14013,7 @@
       more: 'The judicial-review title is the operative half for anyone building: a document that can no longer be challenged after a fixed period is a different asset from one that can be challenged at any time, whatever the review itself required. Passed the House 221-196 on 2025-12-18 (roll 119/1/356).'
     },
     'H.R. 3616|119|energy_production': {
-      did: 'Required the grid reliability organisation to notify the Commission publicly when the bulk-power system is short of generation, and required every federal agency then notified to send the Commission any rule affecting reliability for review and comment before it reaches the Federal Register.',
+      did: 'Required the grid reliability organization to notify the Commission publicly when the bulk-power system is short of generation, and required every federal agency then notified to send the Commission any rule affecting reliability for review and comment before it reaches the Federal Register.',
       why: 'Keeping generation online is what this chip measures, and the bill interposes a reliability comment step into other agencies’ rulemakings once a shortage has been declared, so a yea counts as support. Weighted below full: the long title names the reliable operation of the whole system, which is broader than the chip.',
       more: 'Read for whether it was a study and admitted because it is not: the annual assessment ends in a determination, the determination triggers a public notification, and the notification triggers a duty on other agencies. Three sibling bills swept in the same census were refused precisely because they stop at a report. Passed the House 225-203 on 2025-12-17 (roll 119/1/347).'
     },
@@ -14011,13 +14023,13 @@
       more: 'Notice is not a veto: nothing here stops a retirement, it makes one visible in advance to the regulator that would have to replace the capacity. Passed the House 222-202 on 2025-12-16 (roll 119/1/342).'
     },
     'H.R. 3668|119|permitting_reform': {
-      did: 'Made the Federal Energy Regulatory Commission the lead agency for natural-gas import and export facility authorisations and bound every other agency whose sign-off a project needs to the Commission’s schedule.',
+      did: 'Made the Federal Energy Regulatory Commission the lead agency for natural-gas import and export facility authorizations and bound every other agency whose sign-off a project needs to the Commission’s schedule.',
       why: 'Lead-agency consolidation — one federal decision on one timetable — is named in this chip’s scope in those words, and the bill applies it to one statute, so a yea counts as support.',
       more: 'What changes is sequence and deadline rather than standard: each agency still applies its own law, and none of the substantive tests a crossing or terminal has to meet is altered. Passed the House 213-184 on 2025-12-12 (roll 119/1/334), the widest absence count in this wave at 36 members not voting.'
     },
     'H.R. 3898|119|permitting_reform': {
       did: 'Narrowed the state water-quality certification a project must obtain, widened what a general permit may cover in place of individual review, fixed the terms and finality of a discharge permit, and exempted agricultural stormwater discharge.',
-      why: 'Project-review scope, a general authorisation standing in for an individual one, and the ground on which a finished permit can be attacked are three of this chip’s own clauses, so a yea counts as support. Weighted 80, not 100, and the reason is on the record below.',
+      why: 'Project-review scope, a general authorization standing in for an individual one, and the ground on which a finished permit can be attacked are three of this chip’s own clauses, so a yea counts as support. Weighted 80, not 100, and the reason is on the record below.',
       more: 'DISCLOSED PARTIAL COVERAGE. Five of the act’s ten sections are the permit-process sections read above. Three more rewrite the substantive water-quality standard-setting rules and one concerns forest roads and firefighter safety, and no key on the live topic tree covers substantive water-quality standards — the water chip is conservation, whose pole is reduced or measured use, and the balance key is structurally unread. Those four sections are recorded as uncovered rather than folded into this row. Passed the House 221-205 on 2025-12-11 (roll 119/1/330).'
     },
     'H.R. 3628|119|energy_production': {
@@ -14061,107 +14073,107 @@
     //     what the instrument does NOT reach — the last of which is where a weight
     //     below 100 is actually argued.
     'S.J.Res. 83|119|restraint': {
-      did: 'Directed the President to remove United States Armed Forces from any hostilities that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 48-51 on 2025-10-08.',
+      did: 'Directed the President to remove United States Armed Forces from any hostilities that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 48-51 on 2025-10-08.',
       why: 'A yea ordered forces out of hostilities Congress never authorized absent a vote of Congress, and that is the restrained side of this chip on the instrument’s own face. The resolution named no single theatre, which makes it the widest withdrawal question in the wave.',
-      more: 'The only resolution in this wave that names no theatre: it reaches any hostilities Congress has not authorized, wherever they are, which makes it the widest withdrawal question on file here. The saving clause preserves defence against an attack under way or imminent, so a yea was not a vote to leave forces exposed. The discharge motion was rejected 48-51 on 2025-10-08 (roll 119/1/555) with one senator not recorded, and a rejected discharge ends the measure — no vote on passage ever came.'
+      more: 'The only resolution in this wave that names no theatre: it reaches any hostilities Congress has not authorized, wherever they are, which makes it the widest withdrawal question on file here. The saving clause preserves defense against an attack under way or imminent, so a yea was not a vote to leave forces exposed. The discharge motion was rejected 48-51 on 2025-10-08 (roll 119/1/555) with one senator not recorded, and a rejected discharge ends the measure — no vote on passage ever came.'
     },
     'S.J.Res. 83|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from any hostilities that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 48-51 on 2025-10-08.',
+      did: 'Directed the President to remove United States Armed Forces from any hostilities that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 48-51 on 2025-10-08.',
       why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
       more: 'What this row adds to a member’s file is that they were present on a question of authorization, not where they stood on it. The instrument reached a vote at all only through the privileged track the War Powers Resolution creates, which is why the committee’s refusal to report it did not settle the matter. Roll 119/1/555, rejected 48-51 on 2025-10-08.'
     },
     'S.J.Res. 83|119|strong_defense': {
-      did: 'Directed the President to remove United States Armed Forces from any hostilities that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 48-51 on 2025-10-08.',
+      did: 'Directed the President to remove United States Armed Forces from any hostilities that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 48-51 on 2025-10-08.',
       why: 'A yea pulls United States forces out of an engagement already under way, which this chip reads as its opposed direction. The weight stays at 55 because the resolution reaches one deployment and takes no position on force levels, budgets or posture.',
       more: 'The opposed reading is deliberately narrow: the resolution reaches one class of engagement and says nothing about force levels, procurement or posture, so a member read as opposed here can be recorded as advancing the chip elsewhere in the same file. Six other withdrawal resolutions in this wave carry the same three-chip face, and seven more were ingested with none, because the same text voted again is one subject rather than seven. Roll 119/1/555, rejected 48-51.'
     },
     'S.J.Res. 90|119|restraint': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-51 on 2025-11-06.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-51 on 2025-11-06.',
       why: 'A yea ordered forces out of Venezuela absent a vote of Congress, and that is the restrained side of this chip on the instrument’s own face. The discharge motion fell 49-51, so this ballot is the only recorded position on the question.',
       more: 'The first of two Venezuela resolutions here. The discharge motion fell 49-51 on 2025-11-06 (roll 119/1/608) with the full chamber recorded, and because a rejected discharge ends the measure this ballot is the only record of where a senator stood on this text. The second Venezuela resolution reached the floor two months later and its motion carried, so both are mapped: the two rolls do not hold the same set of positions.'
     },
     'S.J.Res. 90|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-51 on 2025-11-06.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-51 on 2025-11-06.',
       why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Venezuela, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
       more: 'Inventory on the widest reading of the wave’s subject: fourteen of these instruments were voted in this Congress and every one of them arrived by discharge, so what the chip records is participation in that pattern. The theatre named in the operative section is Venezuela. Roll 119/1/608, rejected 49-51 on 2025-11-06, with every senator recorded.'
     },
     'S.J.Res. 90|119|strong_defense': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-51 on 2025-11-06.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-51 on 2025-11-06.',
       why: 'A yea pulls United States forces out of an engagement already under way in or against Venezuela, which this chip reads as its opposed direction. The weight stays at 55 because the resolution reaches one deployment and takes no position on force levels, budgets or posture.',
-      more: 'Held at 55 because the resolution reaches the Venezuela deployment and stops: it takes no position on the fleet, the budget or the posture behind it, and a file that scored it higher would be reading a defence posture off a single engagement. Roll 119/1/608, rejected 49-51.'
+      more: 'Held at 55 because the resolution reaches the Venezuela deployment and stops: it takes no position on the fleet, the budget or the posture behind it, and a file that scored it higher would be reading a defense posture off a single engagement. Roll 119/1/608, rejected 49-51.'
     },
     'S.J.Res. 98|119|restraint': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 52-47 on 2026-01-08.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 52-47 on 2026-01-08.',
       why: 'A yea ordered forces out of Venezuela absent a vote of Congress, and that is the restrained side of this chip on the instrument’s own face. The discharge motion carried 52-47, so the recorded majority here sits on the withdrawal side.',
       more: 'The discharge motion carried 52-47 on 2026-01-08 (roll 119/2/5), one of only two in the wave to do so, so the recorded majority on this row sits on the withdrawal side. Nothing became law: no vote on passage followed, and the resolution fell later that month when a point of order against it was sustained. A point of order is a form this ledger does not admit, so the discharge motion stays the only recorded position on the merits.'
     },
     'S.J.Res. 98|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 52-47 on 2026-01-08.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 52-47 on 2026-01-08.',
       why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Venezuela, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
       more: 'That the motion carried changes nothing about what this row prints, because it prints no direction at all — the chip is inventory whichever way the tally fell. What it does record is the second Venezuela vote of the Congress, taken two months after the first. Roll 119/2/5, agreed to 52-47 on 2026-01-08.'
     },
     'S.J.Res. 98|119|strong_defense': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 52-47 on 2026-01-08.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 52-47 on 2026-01-08.',
       why: 'A yea pulls United States forces out of an engagement already under way in or against Venezuela, which this chip reads as its opposed direction. The weight stays at 55 because the resolution reaches one deployment and takes no position on force levels, budgets or posture.',
       more: 'One of two rolls in the wave where the side this chip reads as opposed was the winning side, which is worth knowing before reading the direction on any single row as a minority position. The reach is still one engagement: no force level, procurement line or posture question is touched. Roll 119/2/5, agreed to 52-47.'
     },
     'S.J.Res. 104|119|restraint': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-53 on 2026-03-04.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-53 on 2026-03-04.',
       why: 'A yea ordered forces out of Iran absent a vote of Congress, and that is the restrained side of this chip on the instrument’s own face. Rejected 47-53, and because the committee was never discharged no vote on passage followed.',
       more: 'The first Iran resolution in this Congress to reach a vote, rejected 47-53 on 2026-03-04 (roll 119/2/46) with every senator recorded. Ten more Iran resolutions were voted after it. Four Iran texts in all are mapped and seven are ingested with no mapping, because the same question asked again is not a second subject — runbook rule 34 admits a repeat only where the roll is the only record of somebody’s position.'
     },
     'S.J.Res. 104|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-53 on 2026-03-04.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-53 on 2026-03-04.',
       why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Iran, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
       more: 'Inventory, and on this measure the inventory is the point: the committee was never discharged, so there is no passage roll anywhere in the record and this motion is the whole documentary trace of the question. The theatre named in the operative section is Iran. Roll 119/2/46, rejected 47-53 on 2026-03-04.'
     },
     'S.J.Res. 104|119|strong_defense': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-53 on 2026-03-04.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-53 on 2026-03-04.',
       why: 'A yea pulls United States forces out of an engagement already under way in or against Iran, which this chip reads as its opposed direction. The weight stays at 55 because the resolution reaches one deployment and takes no position on force levels, budgets or posture.',
-      more: 'Filed at 55 on the same reasoning every withdrawal resolution in this wave gets, which is why the eleven Iran rolls could not each be read as an escalating defence-posture judgment. The resolution reaches the Iran engagement and takes no view of force levels or budgets. Roll 119/2/46, rejected 47-53.'
+      more: 'Filed at 55 on the same reasoning every withdrawal resolution in this wave gets, which is why the eleven Iran rolls could not each be read as an escalating defense-posture judgment. The resolution reaches the Iran engagement and takes no view of force levels or budgets. Roll 119/2/46, rejected 47-53.'
     },
     'S.J.Res. 184|119|restraint': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-50 on 2026-04-30.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-50 on 2026-04-30.',
       why: 'A yea ordered forces out of Iran absent a vote of Congress, and that is the restrained side of this chip on the instrument’s own face. Rejected 47-50 with three senators absent, and the discharge motion is the whole of the record here.',
       more: 'Rejected 47-50 on 2026-04-30 (roll 119/2/113) with three senators not recorded — an absence is not a position, so those three files gain nothing from this roll rather than gaining a nay. The operative section names Iran, and the saving clause for an attack under way or imminent is the same one every resolution in the wave carries. A rejected discharge ended the measure.'
     },
     'S.J.Res. 184|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-50 on 2026-04-30.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-50 on 2026-04-30.',
       why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Iran, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
       more: 'Inventory, so the row is a record of attendance on the authorization question and prints no stance. This is the third Iran text of the wave to be mapped, and the reason it is mapped rather than withheld is that the set of senators recorded on it is not the set recorded on the others. Roll 119/2/113, rejected 47-50 on 2026-04-30.'
     },
     'S.J.Res. 184|119|strong_defense': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-50 on 2026-04-30.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-50 on 2026-04-30.',
       why: 'A yea pulls United States forces out of an engagement already under way in or against Iran, which this chip reads as its opposed direction. The weight stays at 55 because the resolution reaches one deployment and takes no position on force levels, budgets or posture.',
       more: 'The narrow opposed reading again, at the same 55 the rest of the wave carries: one engagement, no posture. Three senators were not recorded and are absent from this row entirely. Roll 119/2/113, rejected 47-50.'
     },
     'S.J.Res. 163|119|restraint': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-50 on 2026-05-13.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-50 on 2026-05-13.',
       why: 'A yea ordered forces out of Iran absent a vote of Congress, and that is the restrained side of this chip on the instrument’s own face. Rejected 49-50, one vote short of discharge, and the ballot on file is that motion rather than passage.',
       more: 'Rejected 49-50 on 2026-05-13 (roll 119/2/118), one vote short of discharge and the closest this question came to the floor before it got there. One senator was not recorded. Because the motion failed, the resolution never reached a vote on passage, and this ballot is the only place a senator’s position on the text appears.'
     },
     'S.J.Res. 163|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-50 on 2026-05-13.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-50 on 2026-05-13.',
       why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Iran, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
       more: 'Inventory. What it records is that the member was on the floor for the closest of the Iran discharge votes, decided by a single vote with one senator unrecorded. Roll 119/2/118, rejected 49-50 on 2026-05-13.'
     },
     'S.J.Res. 163|119|strong_defense': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-50 on 2026-05-13.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-50 on 2026-05-13.',
       why: 'A yea pulls United States forces out of an engagement already under way in or against Iran, which this chip reads as its opposed direction. The weight stays at 55 because the resolution reaches one deployment and takes no position on force levels, budgets or posture.',
       more: 'Held at 55 like the rest: the resolution reaches the Iran engagement and no more, so a member read as opposed on this row has said nothing here about force levels, procurement or posture. Roll 119/2/118, rejected 49-50.'
     },
     'S.J.Res. 185|119|restraint': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 50-47 on 2026-05-19.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 50-47 on 2026-05-19.',
       why: 'A yea ordered forces out of Iran absent a vote of Congress, and that is the restrained side of this chip on the instrument’s own face. Carried 50-47; the motion to proceed that followed was rejected, so this is where positions are recorded.',
       more: 'The second and last discharge motion in the wave to carry, agreed to 50-47 on 2026-05-19 (roll 119/2/129) with three senators not recorded. Discharge did not put the resolution on the floor: the Senate then rejected the motion to proceed to it, 47-50, and a motion to proceed is a form this ledger does not admit. So this roll is where the positions live, and the resolution did not pass.'
     },
     'S.J.Res. 185|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 50-47 on 2026-05-19.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 50-47 on 2026-05-19.',
       why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Iran, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
       more: 'Inventory, and unaffected by the fact that the motion carried — the chip prints no direction either way. It records participation in the last of the eleven Iran votes of the Congress. Roll 119/2/129, agreed to 50-47 on 2026-05-19.'
     },
     'S.J.Res. 185|119|strong_defense': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defence against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 50-47 on 2026-05-19.',
+      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 50-47 on 2026-05-19.',
       why: 'A yea pulls United States forces out of an engagement already under way in or against Iran, which this chip reads as its opposed direction. The weight stays at 55 because the resolution reaches one deployment and takes no position on force levels, budgets or posture.',
       more: 'The second of the two rolls in this wave where the side this chip reads as opposed prevailed. The reach is unchanged: one engagement, and nothing about force levels or budgets, which is why the weight is the same 55 the losing rolls carry. Roll 119/2/129, agreed to 50-47.'
     },
@@ -14317,11 +14329,11 @@
     // Six annual defence authorisations are on this list. They are different bills with
     // different contents, and only the fiscal year tells them apart.
     'H.R. 2670|118': 'This is the National Defense Authorization Act for fiscal year 2024. Five ' +
-      'other annual defence authorisations can appear on this list — S. 1605 (FY2022), H.R. 7776 ' +
+      'other annual defense authorizations can appear on this list — S. 1605 (FY2022), H.R. 7776 ' +
       '(FY2023), H.R. 5009 (FY2025), S. 1071 (FY2026) and H.R. 8800 (FY2027) — and each ' +
-      'authorises a different year and carries different provisions.',
+      'authorizes a different year and carries different provisions.',
     'S. 1071|119': 'This is the National Defense Authorization Act for fiscal year 2026, a Senate ' +
-      'bill. It is not the FY2027 authorisation (H.R. 8800), which may be its own row on this ' +
+      'bill. It is not the FY2027 authorization (H.R. 8800), which may be its own row on this ' +
       'list, and not the FY2024 or FY2025 acts from the 118th Congress.',
 
     // The fourth SAVE instrument, and the only one whose own title says nothing about
@@ -18803,7 +18815,7 @@
     'S.J.Res. 113|118|israel_support':
       'Would have blocked the sale to Israel of JDAM guidance kits and small-diameter bombs; the Senate refused to discharge it 19-78.',
     'S.J.Res. 115|118|israel_support':
-      'Would have blocked an export-licence amendment for defense articles and data for Israel; the Senate refused to discharge it 17-80.',
+      'Would have blocked an export-license amendment for defense articles and data for Israel; the Senate refused to discharge it 17-80.',
     'S. 1071|119|israel_support':
       'Funded U.S. co-production of Iron Dome, David’s Sling and Arrow 3 parts for Israel; the House cleared it 312-112, the Senate 77-20.',
     'S. 2296|119|israel_support':

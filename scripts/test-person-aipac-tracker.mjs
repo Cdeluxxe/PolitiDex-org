@@ -65,8 +65,8 @@ section("1 · the letterhead mounts the AIPAC Tracker chip next to the FEC chip"
   ok(PFF.includes("PDXAipac.trackerChipMount(id)"), "the letterhead does not mount trackerChipMount");
   const fec = PFF.indexOf("PDXMoneyGlance.chipMount(id)");
   const atk = PFF.indexOf("PDXAipac.trackerChipMount(id)");
-  const party = PFF.indexOf('<span class="profile-party">', fec);
-  ok(fec > 0 && atk > fec && party > atk, "the AIPAC Tracker chip is not between the FEC chip and the party pill");
+  // The party pill is gone from person pages (no party labels on the site).
+  ok(fec > 0 && atk > fec, "the AIPAC Tracker chip does not follow the FEC chip");
   const LANE = R("finance-lane.js");
   ok(/A\.trackerRead\(pid\)/.test(LANE) && /Third-party readings, not FEC filings/.test(LANE), "the glance's Trackers line does not read trackerRead() as third-party");
 }

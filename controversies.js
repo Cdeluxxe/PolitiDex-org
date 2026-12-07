@@ -428,9 +428,9 @@
           '<span class="pdx-ctv-count">' + items.length + ' flashpoint' + (plural ? 's' : '') + '</span>' +
         '</div>' +
         '<p class="modal-section-sub pdx-ctv-note">' +
-          'The sharpest ' + (plural ? 'items' : 'item') + ' on ' + esc(first) +
-          '’s public record. Inclusion reflects a documented gap or public attention, not a judgment — ' +
-          'nothing here is scored, and every card links to the record and the evidence behind it.' +
+          '<b>What this is:</b> the ' + (plural ? 'items' : 'item') + ' on ' + esc(first) +
+          '’s public record that drew the most attention or ' + (plural ? 'show' : 'shows') + ' a gap between words and actions. ' +
+          'Nothing here is scored, and each card links to its sources.' +
         '</p>' +
         '<div class="pdx-ctv-list">' + cards + '</div>' +
       '</section>';

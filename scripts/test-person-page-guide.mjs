@@ -1,0 +1,105 @@
+// Person page guide + cleanup (display only): the "On this page" guide and its
+// Promises link, the short Official Record and bills lists, the plain Spotlight /
+// Flashpoints intros, the refreshed promise ledger, the boot-mark hold on /p/,
+// no party labels on person pages or homepage people cards, the deduped seat
+// line, US spelling, and the Stance pill's own spacing rules.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const read = (p) => readFileSync(join(ROOT, p), "utf8");
+let passed = 0;
+const J = (x) => JSON.parse(JSON.stringify(x));
+const t = (name, fn) => { fn(); passed++; console.log("  ✓ " + name); };
+
+const PF = read("profiles-full.js"), CS = read("consistency.js"), PB = read("person-bills.js");
+const WA = read("word-action.js"), CT = read("controversies.js"), CSS = read("app.css");
+const BS = read("boot-splash.js"), PERSON = read("person.html");
+
+function grab(src, start, endMark) {
+  const i = src.indexOf(start); assert.ok(i !== -1, "missing " + start);
+  const j = src.indexOf(endMark, i); assert.ok(j !== -1, "missing end for " + start);
+  return src.slice(i, j + endMark.length);
+}
+const win = {};
+vm.runInNewContext(grab(PF, "  window._pdxSeatParts = function", "\n  };") + "\n" +
+  grab(PF, "  var _PDX_GUIDE = [", "\n  ];") + "\n" +
+  grab(PF, "  window._pdxGuideItems = function", "\n  };") + "\n" +
+  grab(PF, "  window._pdxGuideHtml = function", "\n  };"), { window: win });
+
+t("seat line says the district once", () => {
+  assert.deepEqual(J(win._pdxSeatParts("Kentucky's 4th Congressional District (KY-04)", "Kentucky · KY-04")),
+    ["Kentucky's 4th Congressional District (KY-04)"]);
+  assert.deepEqual(J(win._pdxSeatParts("At-large", "Wyoming")), ["At-large", "Wyoming"]);
+  assert.deepEqual(J(win._pdxSeatParts("", "Utah")), ["Utah"]);
+});
+t("guide lists only sections on the page, in page order, with Promises", () => {
+  const all = win._pdxGuideItems(() => true).map((g) => g.to);
+  assert.equal(all[0], "pdxsec-wordaction");
+  assert.equal(all[all.length - 1], "pdx-promise-section");
+  const some = win._pdxGuideItems((id) => id === "pdxsec-funding" || id === "pdx-promise-section");
+  assert.deepEqual(J(some.map((g) => g.to)), ["pdxsec-funding", "pdx-promise-section"]);
+  assert.equal(win._pdxGuideHtml(some.slice(0, 1)), "", "one link is not a guide");
+  const html = win._pdxGuideHtml(some);
+  assert.match(html, /On this page/);
+  assert.match(html, /_pdxNavJump\('pdx-promise-section'\)/);
+  assert.match(html, /kept, broken, pending/);
+});
+t("guide mounts in the letterhead and the Promise section is not moved or renamed", () => {
+  assert.match(PF, /window\._pdxGuideMount\(_mc\)/);
+  assert.match(PF, /<div class="modal-section-title">📊 Promise Tracker<\/div>/);
+  assert.match(PF, /\{ id: 'promises', stage: 'drawers', ico: '🤝', title: 'Every tracked promise',/);
+  assert.match(CSS, /\.profile-hero-id > \.pdx-onpage \{ grid-column: 1 \/ -1; grid-row: 9; \}/);
+});
+t("Official Record opens on at most 5 rows; the rest stay under the lid", () => {
+  assert.match(CS, /var OR_LEAD_MAX = 5;/);
+  assert.match(CS, /leadGrp\.rowArr\.slice\(OR_LEAD_MAX\)/);
+});
+t("bills list shows 5 and a Show N more bills button", () => {
+  const w = { ISSUE_MAP: {} };
+  const doc = { getElementById: () => null, createElement: () => ({}), head: { appendChild() {} } };
+  vm.runInNewContext(PB, { window: w, document: doc, fetch: () => Promise.reject(new Error("x")), console, setTimeout, clearTimeout });
+  const B = w.PDXPersonBills; assert.equal(B.SHOW_FIRST, 5);
+  const rows = Array.from({ length: 8 }, (_, i) => ({ s: "119", n: "H.R. " + (i + 1), t: "T", st: "x", g: i < 6 ? "passed" : "failed", sl: "Passed", r: "s", a: null, k: [] }));
+  const h = B.html(rows);
+  assert.equal((h.match(/<li data-pdx-sponsored-row/g) || []).length, 8, "every row is still in the markup");
+  assert.equal((h.match(/<li data-pdx-sponsored-row[^>]*hidden/g) || []).length, 1);
+  assert.match(h, /data-pdx-sponsored-group="failed" hidden data-pdx-spb-extra/);
+  assert.match(h, />Show 3 more bills</);
+  assert.match(h, /data-passed="6"/);
+  assert.doesNotMatch(B.html(rows.slice(0, 5)), /pdx-spb-more/);
+});
+t("Spotlight and Flashpoints open with one plain line", () => {
+  assert.match(PF, /<b>What this is:<\/b> the moments when/);
+  assert.match(PF, /function _slIntro\(\) \{\n\s*return '';/);
+  assert.doesNotMatch(PF, /The integrity read — public statements, conduct and rhetoric vs\. reality/);
+  assert.match(CT, /<b>What this is:<\/b> the /);
+});
+t("promise ledger uses the card look and keeps its counts", () => {
+  assert.match(PF, /class="pdx-pl-group" style="--pl:\$\{g\.color\};"/);
+  assert.match(PF, /<span class="pdx-pl-n">\$\{rows\.length\}<\/span>/);
+  assert.match(CSS, /#pdx-promise-section \.pdx-pl-row \{/);
+});
+t("boot mark holds on /p/ until the header is ready, capped", () => {
+  assert.match(BS, /var HOLD = 3500;/);
+  assert.match(BS, /hasAttribute\('data-pdx-boot-hold'\)/);
+  assert.match(PERSON, /<html [^>]*data-pdx-boot-hold>/);
+  assert.match(PF, /window\.PDXBoot\.ready\(\)/);
+  assert.match(BS, /prefers-reduced-motion/);
+});
+t("no party labels on person pages or homepage people cards", () => {
+  assert.doesNotMatch(PF, /<span class="profile-party">/);
+  assert.doesNotMatch(read("hero-showcase.js"), /'<span class="pdx-hs-party"/);
+  assert.doesNotMatch(read("hero-receipt.js"), /'<span class="pdx-hr-party"/);
+  assert.doesNotMatch(read("index.html"), /partyLabel\(r\.party\)\]/);
+  assert.doesNotMatch(CS, /'<span class="pdxgap-party"/);
+});
+t("US spelling in the copy and the Stance pill has its own rules", () => {
+  assert.doesNotMatch(WA.split('\n').filter((l) => !/^\s*\/\//.test(l)).join('\n'), /enough to characterise/);
+  assert.match(WA, /sh\.characterised \+ '<\/b> deep enough to characterize/);
+  assert.match(CSS, /\.pdxis-stance-k \{ margin-right/);
+});
+console.log(`\n✓ person-page-guide: ${passed} checks passed`);
