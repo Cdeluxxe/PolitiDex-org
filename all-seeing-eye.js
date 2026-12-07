@@ -2764,10 +2764,15 @@
       var st = billStatusLabel(e.status);
       var badge = st ? '<span class="pdx-eye-tag pdx-eye-tag--src">' + esc(st) + '</span>' : '';
       var meta = billTopicChips(e) + badge + personalBadge(e);
+      var shown = e.title;
+      try {
+        var T = window.PDXBillTitle;
+        if (T && typeof T.title === 'function') shown = T.title(e.number, e.title) || e.title;
+      } catch (err) {}
       var attrs = ' role="option" class="pdx-eye-item pdx-eye-item--bill" data-i="' + idx + '" data-kind="bill" data-number="' + esc(e.number) + '"' +
         (e.sitting ? ' data-sitting="' + esc(e.sitting) + '"' : '');
       var body = '<span class="pdx-eye-thumb pdx-eye-thumb--issue">' + esc(e.icon) + '</span>' +
-        '<span class="pdx-eye-body"><span class="pdx-eye-name">' + highlight(e.title, q, terms) + '</span>' +
+        '<span class="pdx-eye-body"><span class="pdx-eye-name">' + highlight(shown, q, terms) + '</span>' +
         '<span class="pdx-eye-sub">' + esc(e.sub) + '</span>' +
         (meta ? '<span class="pdx-eye-meta">' + meta + '</span>' : '') +
         '</span>';
