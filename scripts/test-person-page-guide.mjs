@@ -85,7 +85,7 @@ t("sticky office bar drops a repeated state when a seat code is enough", () => {
 });
 t("guide mounts in the letterhead and the Promise section is not moved or renamed", () => {
   assert.match(PF, /window\._pdxGuideMount\(_mc, /);
-  assert.match(PF, /<div class="modal-section-title">📊 Promise Tracker<\/div>/);
+  assert.match(PF, /<div class="modal-section-title">📊 Promises<\/div>/);
   assert.match(PF, /\{ id: 'promises', stage: 'drawers', ico: '🤝', title: 'Every tracked promise',/);
   assert.match(CSS, /\.profile-hero-id > \.pdx-onpage \{ grid-column: 1 \/ -1; grid-row: 9; \}/);
 });

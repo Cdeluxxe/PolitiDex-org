@@ -3119,7 +3119,24 @@ window.PDXLazy = (function () {
   <script>
   (function () {
     'use strict';
+    // The same PDX boot mark person-file.js raises on the front page, so the
+    // tap is covered until /p/<pid> paints. boot-splash.js is not inlined on
+    // this document; it is fetched once after load (below) and PDXBoot.cover()
+    // is a guarded no-op until it is here, so a tap never waits for it.
+    function coverNav() {
+      try { if (window.PDXBoot && typeof window.PDXBoot.cover === 'function') window.PDXBoot.cover(); } catch (e) {}
+    }
+    window.addEventListener('load', function () {
+      try {
+        if (window.PDXBoot) return;
+        var s = document.createElement('script');
+        s.src = '/boot-splash.js';
+        s.async = true;
+        document.head.appendChild(s);
+      } catch (e) {}
+    });
     function away(to) {
+      coverNav();
       try { location.assign(to); return true; } catch (e) {}
       try { location.href = to; return true; } catch (e2) {}
       return false;
