@@ -210,13 +210,13 @@
           id: 'p:' + ik + ':' + String(pr.title || '').slice(0, 24),
           kind: v === 'broken' ? 'promise-broken' : (v === 'kept' ? 'promise-kept' : 'promise-pending'),
           rank: v === 'broken' ? 0 : (v === 'pending' || !v ? 1 : 3),
-          topic: topic, label: pr.title || topic, detail: pr.detail || ''
+          topic: topic, issueKey: ik, label: pr.title || topic, detail: pr.detail || ''
         });
       });
       if (b.position && b.position.text) {
         stances.push({
           id: 's:' + ik, kind: 'stance', rank: 2,
-          topic: topic, label: topic, detail: b.position.text
+          topic: topic, issueKey: ik, label: topic, detail: b.position.text
         });
       }
     }
@@ -298,8 +298,47 @@
       email: (typeof direct.email === 'string' && direct.email) ? direct.email : '',
       phone: (typeof direct.phone === 'string' && direct.phone) ? direct.phone : '',
       contactUrl: (typeof direct.contactUrl === 'string' && direct.contactUrl) ? direct.contactUrl : '',
+      site: (typeof direct.site === 'string' && direct.site) ? direct.site : '',
+      kind: (typeof direct.kind === 'string' && direct.kind) ? direct.kind : '',
       lookup: officialLookup(rep)
     };
+  }
+
+  /* ── THE OFFICIAL DOOR ("Use this letter") ────────────────────────────────
+     window.PDX_REP_CONTACTS comes from /rep-contacts.js, built OFFLINE by
+     scripts/gen-rep-contacts.mjs from congress-legislators (public domain) and
+     Open States (CC0). It is loaded only when a composer opens. The door is
+     where the reader sends the letter THEMSELVES — PolitiDex sends nothing:
+       · state legislators with an email on file → their own email app;
+       · U.S. senators → the official web contact form;
+       · U.S. House members → the member's own site, plus house.gov's
+         Find Your Representative (House forms check the ZIP code);
+       · anyone else → the official lookup directory, as before. */
+  var HOUSE_FIND = 'https://www.house.gov/representatives/find-your-representative';
+  var _contactsAsked = false;
+  function ensureContacts() {
+    if (_contactsAsked || (window.PDX_REP_CONTACTS && window.PDX_REP_CONTACTS.__generated)) return;
+    _contactsAsked = true;
+    try {
+      var sc = document.createElement('script');
+      sc.src = '/rep-contacts.js';
+      sc.async = true;
+      sc.onerror = function () { _contactsAsked = false; };
+      (document.head || document.documentElement).appendChild(sc);
+    } catch (e) { _contactsAsked = false; }
+  }
+  function doorFor(rep) {
+    var c = resolveContact(rep);
+    if (c.email) return { mode: 'mailto', url: 'mailto:' + c.email, label: 'your email app, addressed to ' + c.email, contact: c };
+    if (c.contactUrl) return { mode: 'link', url: c.contactUrl, label: 'their official contact form', contact: c };
+    if (c.site && c.kind === 'us-house') return { mode: 'link', url: c.site, label: 'their official website', extra: { url: HOUSE_FIND, label: 'house.gov · Find Your Representative' }, contact: c };
+    if (c.site) return { mode: 'link', url: c.site, label: 'their official website', contact: c };
+    return { mode: 'link', url: c.lookup.url, label: 'the official directory (' + c.lookup.label + ')', contact: c };
+  }
+  function doorNoteHtml(rep) {
+    var d = doorFor(rep);
+    var extra = d.extra ? ' If their site asks, <a href="' + esc(d.extra.url) + '" target="_blank" rel="noopener" data-pdx-contact>' + esc(d.extra.label) + ' ↗</a> finds the right form by ZIP code.' : '';
+    return '<b>Use this letter</b> copies it and opens ' + esc(d.label) + '. Paste it in and press send yourself.' + extra;
   }
 
   /* ── the contact composer drawer ──────────────────────────────────────── */
@@ -315,6 +354,113 @@
     o.setAttribute('hidden', '');
     (document.body || document.documentElement).appendChild(o);
     return o;
+  }
+
+  /* ── AI HELP (verified residents, their own reps) ─────────────────────────
+     /api/district-letter answers whether THIS reader may get an AI draft for
+     this rep: signed in, verified for a seat this rep holds, and a draft left
+     today (1 a day free, a quiet daily limit for members). Everyone else keeps
+     the template letter above, which never needs the server. The draft is
+     built only from the site's own record and is fact-checked on the server
+     before it is shown; nothing the reader writes is stored. */
+  var LETTER_API = '/api/district-letter';
+  function fbUser() {
+    try {
+      var a = window.auth, cu = a && a.currentUser;
+      if (cu && cu.isAnonymous !== true && typeof cu.getIdToken === 'function') return cu;
+    } catch (e) {}
+    return null;
+  }
+  function letterCall(method, query, body) {
+    var u = fbUser();
+    if (!u) return Promise.resolve({ ok: false, status: 0, data: {} });
+    return Promise.resolve(u.getIdToken()).then(function (t) {
+      var headers = { 'Accept': 'application/json' };
+      if (body) headers['Content-Type'] = 'application/json';
+      if (t) headers['Authorization'] = 'Bearer ' + t;
+      return fetch(LETTER_API + (query || ''), { method: method, headers: headers, body: body ? JSON.stringify(body) : undefined, keepalive: method === 'POST' && body && body.action === 'record' })
+        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok, status: res.status, data: d || {} }; }); });
+    }).catch(function () { return { ok: false, status: 0, data: {} }; });
+  }
+  var AI_SIGNED_OUT = 'Sign in and verify where you live to get AI help writing to your own reps. The letter below works for everyone.';
+  function loadAiStatus() {
+    if (!_composer) return;
+    var c = _composer;
+    if (!fbUser()) { c.ai = { state: 'off', note: AI_SIGNED_OUT }; paintAi(); return; }
+    c.ai = { state: 'checking', note: '' };
+    paintAi();
+    letterCall('GET', '?pid=' + encodeURIComponent(c.rep.pid)).then(function (r) {
+      if (_composer !== c) return;
+      var d = r.data || {};
+      c.ai = d.ai === true ? { state: 'ready', note: d.note || '' } : { state: 'off', note: d.note || '', reason: d.reason || '' };
+      paintAi();
+    });
+  }
+  function aiBlockHtml() {
+    var c = _composer, ref = c.ref, ai = c.ai || { state: 'off', note: '' };
+    if (!ref || !ref.issueKey) {
+      return ai.state === 'ready' ? '<p class="pdx-act-ai-note">Pick an issue above to get AI help with this letter.</p>' : '';
+    }
+    if (ai.state === 'checking') return '<p class="pdx-act-ai-note">Checking AI help…</p>';
+    if (ai.state === 'working') return '<p class="pdx-act-ai-note" role="status">✨ Writing from the official record and checking every fact…</p>';
+    if (ai.state !== 'ready') return ai.note ? '<p class="pdx-act-ai-note">' + esc(ai.note) + '</p>' : '';
+    var ask = c.ask || 'stand';
+    function opt(v, l) { return '<option value="' + v + '"' + (ask === v ? ' selected' : '') + '>' + l + '</option>'; }
+    return '<div class="pdx-act-ai-card">' +
+        '<div class="pdx-act-ai-h">✨ Write it with AI help</div>' +
+        '<label class="pdx-act-ai-lbl" for="pdx-act-ask">What do you want to ask?</label>' +
+        '<select class="pdx-act-input pdx-act-ai-select" id="pdx-act-ask">' +
+          opt('stand', 'Ask where they stand') + opt('support', 'Ask them to support it') + opt('oppose', 'Ask them to oppose it') +
+        '</select>' +
+        '<label class="pdx-act-ai-lbl" for="pdx-act-story">Your own words (optional)</label>' +
+        '<textarea class="pdx-act-textarea pdx-act-ai-story" id="pdx-act-story" maxlength="300" placeholder="One or two sentences on why this matters to you. Personal, local stories help most.">' + esc(c.story || '') + '</textarea>' +
+        '<button type="button" class="pdx-act-btn pdx-act-btn--gold pdx-act-ai-go" data-act-ai="draft">✨ Write my draft</button>' +
+        '<p class="pdx-act-ai-note">' + esc(ai.note || '') + ' It uses only bills and votes on file, each with its source. You choose the position. Review and edit before you send.</p>' +
+      '</div>';
+  }
+  function factsHtml() {
+    var f = (_composer && _composer.aiFacts) || [];
+    if (!f.length) return '';
+    return '<div class="pdx-act-sect">Facts used in this draft</div><ul class="pdx-act-facts">' + f.map(function (x) {
+      return '<li><a href="' + esc(x.sourceUrl) + '" target="_blank" rel="noopener">' + esc(x.label) + ' ↗</a> <span>' + esc(x.sourceLabel || '') + '</span></li>';
+    }).join('') + '</ul>';
+  }
+  function paintAi() {
+    var n = document.getElementById('pdx-act-ai');
+    if (n) n.innerHTML = aiBlockHtml();
+    var f = document.getElementById('pdx-act-facts');
+    if (f) f.innerHTML = factsHtml();
+  }
+  function paintDoor() {
+    var n = document.getElementById('pdx-act-door');
+    if (n && _composer) n.innerHTML = doorNoteHtml(_composer.rep);
+  }
+  function requestDraft() {
+    var c = _composer;
+    if (!c || !c.ref || !c.ref.issueKey) return;
+    var askEl = document.getElementById('pdx-act-ask'), storyEl = document.getElementById('pdx-act-story');
+    c.ask = askEl ? askEl.value : 'stand';
+    c.story = storyEl ? String(storyEl.value || '').slice(0, 300) : '';
+    var refAtAsk = c.ref;
+    c.ai = { state: 'working', note: '' };
+    paintAi();
+    letterCall('POST', '', { action: 'draft', pid: c.rep.pid, issueKey: refAtAsk.issueKey, ask: c.ask, story: c.story }).then(function (r) {
+      if (_composer !== c) return;
+      var d = r.data || {};
+      if (d.ai === true && d.body && c.ref === refAtAsk) {
+        var subEl = document.getElementById('pdx-act-subject'), msgEl = document.getElementById('pdx-act-message');
+        if (subEl) subEl.value = d.subject || subEl.value;
+        if (msgEl) msgEl.value = d.body;
+        c.aiFacts = Array.isArray(d.facts) ? d.facts : [];
+        c.ai = { state: 'off', done: true, note: 'Here is your AI draft. Fill in your name and address, read it over, and change anything you like.' };
+        toast('Your draft is ready — read it over before you send.');
+      } else if (r.status === 400 && d.error && d.code !== 'unknown_issue') {
+        c.ai = { state: 'ready', note: d.error };
+      } else {
+        c.ai = { state: 'off', note: d.note || d.error || 'AI help isn\'t available right now. The letter below still works.' };
+      }
+      paintAi();
+    });
   }
 
   function renderComposer() {
@@ -338,15 +484,11 @@
     var contact = resolveContact(rep);
 
     var sendRow = '';
-    sendRow += '<button type="button" class="pdx-act-btn pdx-act-btn--gold" data-act-send="email">✉️ ' + (contact.email ? 'Email' : 'Open email') + '</button>';
+    sendRow += '<button type="button" class="pdx-act-btn pdx-act-btn--gold" data-act-send="use">✉️ Use this letter</button>';
     if (contact.phone) sendRow += '<a class="pdx-act-btn" data-pdx-contact href="tel:' + esc(contact.phone.replace(/[^0-9+]/g, '')) + '">📞 Call</a>';
     sendRow += '<button type="button" class="pdx-act-btn" data-act-send="copy">📋 Copy</button>';
 
-    var routeNote = contact.email
-      ? 'Sending to <b>' + esc(contact.email) + '</b>.'
-      : (contact.contactUrl
-          ? 'We don\'t have a direct email on file — <b>Open email</b> starts a draft you can address, or <a href="' + esc(contact.contactUrl) + '" target="_blank" rel="noopener" data-pdx-contact>use their contact form ↗</a>.'
-          : 'We don\'t have a direct email on file — <b>Open email</b> starts a draft, or <a href="' + esc(contact.lookup.url) + '" target="_blank" rel="noopener" data-pdx-contact>find their office via ' + esc(contact.lookup.label) + ' ↗</a> and paste your message.');
+    var routeNote = '<span id="pdx-act-door">' + doorNoteHtml(rep) + '</span>';
 
     o.innerHTML =
       '<div class="pdx-act-sheet" role="dialog" aria-modal="true" aria-label="Contact ' + esc(rep.name) + '">' +
@@ -359,13 +501,15 @@
           '<button type="button" class="pdx-act-x" data-act-close="1" aria-label="Close">✕</button>' +
         '</div>' +
         (refs.length > 1 ? '<div class="pdx-act-sect">What to write about</div><div class="pdx-act-refs">' + chips + '</div>' : '') +
+        '<div id="pdx-act-ai" class="pdx-act-ai">' + aiBlockHtml() + '</div>' +
         '<div class="pdx-act-sect">Your message · edit freely before sending</div>' +
         '<div class="pdx-act-field">' +
           '<input type="text" class="pdx-act-input" id="pdx-act-subject" aria-label="Subject" value="' + esc(subject) + '">' +
           '<textarea class="pdx-act-textarea" id="pdx-act-message" aria-label="Message">' + esc(draft) + '</textarea>' +
         '</div>' +
+        '<div id="pdx-act-facts">' + factsHtml() + '</div>' +
         '<div class="pdx-act-sheet-actions">' + sendRow + '</div>' +
-        '<p class="pdx-act-sheet-note">' + routeNote + ' Nothing is sent by PolitiDex — this opens your own email or phone. Be respectful and factual; you\'re writing as yourself.</p>' +
+        '<p class="pdx-act-sheet-note">' + routeNote + ' Nothing is sent by PolitiDex. Be respectful and factual; you\'re writing as yourself.</p>' +
       '</div>';
   }
 
@@ -374,7 +518,8 @@
     if (!rec) { toast('No record on file for this official yet.'); return; }
     var rep = { pid: pid, name: rec.name || String(pid).replace(/_/g, ' '), office: rec.office || '', rec: rec };
     var refs = refsFor(pid, rec);
-    _composer = { rep: rep, refs: refs, ref: refs[0] };
+    _composer = { rep: rep, refs: refs, ref: refs[0], ai: { state: 'checking', note: '' }, ask: 'stand', story: '', aiFacts: [] };
+    ensureContacts();
     var o = ensureOverlay();
     _lastFocus = document.activeElement;
     renderComposer();
@@ -383,6 +528,7 @@
     document.documentElement.classList.add('pdx-act-modal-open');
     var x = o.querySelector('[data-act-close]');
     if (x && x.focus) { try { x.focus(); } catch (e) {} }
+    loadAiStatus();
   }
   function closeComposer() {
     var o = document.getElementById(OVERLAY_ID);
@@ -409,6 +555,26 @@
     var rep = _composer.rep;
     var d = currentDraft();
     var contact = resolveContact(rep);
+    if (mode === 'use') {
+      // ONE TAP: copy the letter, open the rep's official door, and — for a
+      // verified resident writing about an issue — count one "letter written"
+      // (once per person, seat, issue and month; the server decides). The
+      // window opens inside the tap so a phone does not block it.
+      var door = doorFor(rep);
+      var text = d.subject + '\n\n' + d.body;
+      if (door.mode === 'mailto') {
+        try { window.location.href = door.url + '?subject=' + encodeURIComponent(d.subject) + '&body=' + encodeURIComponent(d.body); } catch (e) {}
+      } else {
+        try { window.open(door.url, '_blank', 'noopener'); } catch (e) {}
+      }
+      copyText(text).then(function (ok) {
+        toast(ok ? 'Letter copied. Paste it into the page that just opened, then press send.' : 'Opened their contact page. Select the letter text to copy it.');
+      });
+      recordContact(rep.pid);
+      var ref = _composer.ref;
+      if (ref && ref.issueKey && fbUser()) letterCall('POST', '', { action: 'record', pid: rep.pid, issueKey: ref.issueKey });
+      return;
+    }
     if (mode === 'email') {
       var to = contact.email || '';
       var href = 'mailto:' + encodeURIComponent(to) +
@@ -676,9 +842,19 @@
       var id = refBtn.getAttribute('data-act-ref');
       var found = null;
       _composer.refs.forEach(function (r) { if (r.id === id) found = r; });
-      if (found) { _composer.ref = found; renderComposer(); }
+      if (found) {
+        var st = document.getElementById('pdx-act-story');
+        if (st) _composer.story = String(st.value || '').slice(0, 300);
+        _composer.ref = found; _composer.aiFacts = [];
+        var after = !!(_composer.ai && _composer.ai.done);
+        renderComposer();
+        if (after) loadAiStatus(); // a draft was just used; ask again whether one is left
+
+      }
       return;
     }
+    var aiBtn = t.closest('[data-act-ai]');
+    if (aiBtn && _composer) { e.preventDefault(); requestDraft(); return; }
     var closeBtn = t.closest('[data-act-close]');
     if (closeBtn) { e.preventDefault(); closeComposer(); return; }
     var overlay = document.getElementById(OVERLAY_ID);
@@ -726,6 +902,7 @@
     // Re-render on the signals that change what's actionable.
     window.addEventListener('pdx-actions-change', render);
     window.addEventListener('pdx-team-change', render);
+    window.addEventListener('pdx-rep-contacts-ready', function () { try { paintDoor(); } catch (e) {} });
     // The app re-runs its location reaction when the address changes; chain on it.
     var _orig = window._triggerLocationReaction;
     window._triggerLocationReaction = function () {
