@@ -1860,6 +1860,13 @@
 }
 .pdxwa-shape-lbl:hover,
 .pdxwa-shape-lbl:focus-visible { color: #9fdbff; }
+/* The brief's stated-position cards: the issue name takes its topic's text
+   colour (issue-colors.js --pdx-ic-ink), matching the card's topic rail. The
+   Supports / Opposes chip keeps its own colour. */
+.pdxwa-shape-row[data-ic] .pdxwa-shape-iss,
+.pdxwa-shape-row[data-ic] .pdxwa-shape-lbl,
+.pdxwa-shape-row[data-ic] .pdxwa-shape-lbl:hover,
+.pdxwa-shape-row[data-ic] .pdxwa-shape-lbl:focus-visible { color: var(--pdx-ic-ink, #dbe6f5); }
 .pdxwa-shape-go { color: #7fb4ff; font-size: 0.86rem; line-height: 1; }
 .pdxwa-shape-bar {
   display: inline-flex;
@@ -3041,6 +3048,10 @@
   padding-left: 0.45rem;
   background: linear-gradient(90deg, var(--pdx-ic-soft, transparent), transparent 66%);
 }
+/* The "Related to <issue>:" / "On <issue>:" label on those lines takes the
+   issue's topic text colour. Pledge evidence cards (.pdxwa-pev) are left alone:
+   their rail is the Supports / Opposes side. */
+.pdxwa-locker .pdxwa-line[data-ic]:not(.pdxwa-pev) > b { color: var(--pdx-ic-ink, #9fb4d4); }
 
 /* ── 🧾 SEE PROOF ───────────────────────────────────────────────────────────
    One short control on each ✒️ stated-position row and each formal-record bar
