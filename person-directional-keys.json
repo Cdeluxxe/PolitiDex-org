@@ -907,7 +907,10 @@
       "mappings": [
         {
           "key": "lands_preserve",
-          "name": "Public Lands in Public Hands Act",
+          "bill": "H.R. 718",
+          "congress": 119,
+          "title": "Public Lands in Public Hands Act",
+          "page": "/b/119/H.R.%20718",
           "confidence": "medium",
           "basis": "short title + subject words in the text",
           "justification": "“Let me be absolutely clear—our public lands are not for sale. … New Mexicans cherish our open spaces, our national parks, and the public lands that fuel our outdoor economy and define us as Americans. … “I’ve worked across the aisle with…",

@@ -1,6 +1,6 @@
 // Scheduled · Phase 7 — the bill record, from Congress.gov.
 //
-// Daily pass, 05:00–05:50 UTC in 10-minute slices: re-reads every federal
+// Daily pass, 05:00–05:55 UTC in 5-minute slices (12 a day): re-reads every federal
 // measure that has a bill page (db/bill-docs.json) from the Congress.gov API —
 // sponsors, co-sponsors and the key actions — and publishes the file
 // scripts/fetch-bill-record.mjs writes (db/bill-record.json, Utah entries
@@ -33,5 +33,5 @@ export default async (): Promise<Response> => {
 };
 
 export const config: Config = {
-  schedule: "*/10 5 * * *",
+  schedule: "*/5 5 * * *",
 };

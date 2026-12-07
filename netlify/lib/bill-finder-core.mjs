@@ -410,6 +410,50 @@ function docIdeasFor(mentions, sentences, html, spans, { own, scope }) {
   }
 }
 
+// v4.1 — a short title read inside a longer name. The words just before the match
+// are a capitalised word plus a joining word ("Invest to", "Protecting Our Kids from"):
+// the match is the tail of that longer name, so it names a different bill.
+const JOINERS = "to|of|for|and|on|in|with|from|against";
+const CONTINUES_NAME = new RegExp(`([A-Z][\\w'’-]*)\\s+(?:${JOINERS})\\s+$`);
+export function continuesLongerName(text, index) {
+  const m = CONTINUES_NAME.exec(text.slice(0, index));
+  return !!m && !LEAD_STOP.test(`${m[1]} `);
+}
+function firstWholeName(g, text, continuedTitles) {
+  const re = new RegExp(g.re.source, "gi");
+  for (const m of text.matchAll(re)) {
+    if (!continuesLongerName(text, m.index)) return m;
+    continuedTitles.add(g.base.toLowerCase());
+  }
+  return null;
+}
+
+// v4.1 — which catalog bills a short title can name, given the statement it was read in.
+//  · The bill must exist by the statement's date (introduced on or before it).
+//  · Its Congress is the statement's, or an earlier one only if it became law.
+//  · A member who says "my vote for the X Act" voted on a bill their own chamber took up,
+//    so a bill still waiting in the other chamber is not that bill. The member's chamber
+//    comes from the page's own host (house.gov or senate.gov).
+const VOTE_CLAIM = /\b(?:my (?:vote|yes|no|aye|nay)|I (?:voted|vote)|voted (?:for|against|yes|no|to))\b/i;
+export function titleRowsForStatement(rows, page, sentenceText, voteTitles = null, match = "") {
+  const date = /^\d{4}-\d{2}-\d{2}/.test(String(page?.date || "")) ? String(page.date).slice(0, 10) : null;
+  const stmtCongress = date ? congressForDate(date) : null;
+  let host = "";
+  try { host = new URL(page?.url).hostname.toLowerCase(); } catch { /* no host */ }
+  const speaker = /(?:^|\.)house\.gov$/.test(host) ? "house" : /(?:^|\.)senate\.gov$/.test(host) ? "senate" : null;
+  // A title named in a "my vote for…" sentence is that vote's bill everywhere on the page.
+  const voteClaim = VOTE_CLAIM.test(sentenceText || "") || !!voteTitles?.has(String(match).toLowerCase());
+  return rows.filter((r) => {
+    if (stmtCongress) {
+      if (r.congress > stmtCongress) return false;
+      if (r.congress < stmtCongress && r.status !== "enacted") return false;
+      if (r.introduced && r.introduced > date) return false;
+    }
+    if (speaker && voteClaim && r.chamber && r.chamber !== speaker && (r.status === "pending" || r.status === "failed")) return false;
+    return true;
+  });
+}
+
 /**
  * findBills(page, { catalog }) → { candidates, sentences, scope }
  *   page: { body (HTML) | text, url, date (YYYY-MM-DD), politician_id, source_type }
@@ -429,6 +473,7 @@ export function findBills(page, { catalog = null } = {}) {
   const hintFrom = urlCongress ? "url" : hint ? "date" : null;
   const congressIn = (text) => { const m = /\b(\d{3})(?:st|nd|rd|th) Congress\b/i.exec(text); return m ? Number(m[1]) : null; };
   const mentions = [];
+  const continuedTitles = new Set();
   const push = (m) => mentions.push(m);
 
   // The page's own URL: a bill-text or bill page names its bill.
@@ -460,7 +505,11 @@ export function findBills(page, { catalog = null } = {}) {
       const low = text.toLowerCase();
       for (const g of catalog.shortTitles) {
         if (!low.includes(g.base.toLowerCase().split(/\s+/)[0])) continue;
-        const m = g.re.exec(text);
+        // v4.1: the title must be a whole name, not the tail of a longer one
+        // ("Invest to Protect Act" is not the "Protect Act"). A title rejected in the
+        // page's own words stays rejected in its URL slug.
+        if (origin === "url_slug" && continuedTitles.has(g.base.toLowerCase())) continue;
+        const m = firstWholeName(g, text, continuedTitles);
         if (!m) continue;
         const rows = m[1] ? g.rows.filter((r) => r.year === m[1]) : g.rows;
         if (!rows.length) continue;
@@ -519,10 +568,11 @@ function groupMentions(mentions, page, catalog, own) {
   for (const m of mentions.filter((x) => x.kind === "number" || x.kind === "state_number"))
     add(m.kind === "state_number" ? `state|${m.bill}` : keyOf(m.congress, m.bill), m.kind === "state_number"
       ? { id: `state|${m.bill}`, bill: m.bill, congress: null, kind: "state_number", in_catalog: false, catalog: null } : seedFor(m.congress, m.bill, "number"), m);
+  const voteTitles = new Set(mentions.filter((x) => x.kind === "short_title" && VOTE_CLAIM.test(x.span.text || "")).map((x) => x.match.toLowerCase()));
   // 2. Short titles: one catalog row → that bill; several → ambiguous; none → unresolved name.
   for (const m of mentions.filter((x) => x.kind === "short_title")) {
     if (m.alias_of) { add(keyOf(m.alias_of.congress, m.alias_of.bill), seedFor(m.alias_of.congress, m.alias_of.bill, "number"), m); continue; }
-    const rows = (m.title_rows || []).map((id) => catalog.byId.get(id));
+    const rows = titleRowsForStatement((m.title_rows || []).map((id) => catalog.byId.get(id)), page, m.span.text, voteTitles, m.match);
     const sameNumber = rows.find((r) => byKey.has(r.id));
     if (sameNumber || rows.length === 1) { const r = sameNumber || rows[0]; add(r.id, seedFor(r.congress, r.bill, "short_title"), m); continue; }
     // An uncatalogued title in the same sentence as exactly one federal number

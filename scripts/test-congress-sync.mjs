@@ -84,7 +84,8 @@ const hours = C.JOBS.map((j) => C.SCHEDULES[j].split(" ")[1]);
 eq(new Set(hours).size, 3, "each job has its own hour (staggered)");
 ok(hours.every((h) => /^\d+$/.test(h) && Number(h) < 7), "every window closes before the 07:00 voting-record ingest");
 const perDay = (cron) => { const [m] = cron.split(" "); return /^\*\/(\d+)$/.test(m) ? 60 / Number(m.slice(2)) : 1; };
-ok(C.JOBS.reduce((n, j) => n + perDay(C.SCHEDULES[j]), 0) <= 15, "≤15 invocations a day for the three jobs");
+ok(C.JOBS.reduce((n, j) => n + perDay(C.SCHEDULES[j]), 0) <= 21, "≤21 invocations a day for the three jobs");
+eq(perDay(C.SCHEDULES["bill-record"]), 12, "bill-record: twelve slices in its hour (a ~465-measure pass did not fit in six)");
 eq(C.apiKey({ CONGRESS_GOV_API_KEY: "a" }), "a", "reads CONGRESS_GOV_API_KEY");
 eq(C.apiKey({ CONGRESS_API_KEY: "b" }), "b", "accepts CONGRESS_API_KEY as an alias");
 eq(C.apiKey({ CONGRESS_GOV_API_KEY: "a", CONGRESS_API_KEY: "b" }), "a", "CONGRESS_GOV_API_KEY wins");
@@ -382,7 +383,7 @@ const billApi = (over) => async (url) => {
   const store = memStore();
   const r = await FN["bill-record"].run({ store, inputs: brInputs, env: { CONGRESS_GOV_API_KEY: "k" }, fetch: billApi(), now: clock("2026-11-19T05:00:00Z"), log: quiet });
   eq(r.status, 200, "bill-record: the pass publishes (200)");
-  ok(/^congress-sync bill-record OK — published db\/bill-record\.json: 2 federal records \(\+1 Utah carried over\)/.test(r.line), "bill-record: logs an OK line with the counts");
+  ok(/^congress-sync bill-record OK — published db\/bill-record\.json: 2 federal records \(\+1 new\), 1 more kept from the committed file/.test(r.line), "bill-record: logs an OK line with the counts");
   const files = store.files();
   eq(Object.keys(files), ["files/db/bill-record.json"], "bill-record: publishes only db/bill-record.json");
   const text = files["files/db/bill-record.json"];
@@ -401,21 +402,64 @@ const billApi = (over) => async (url) => {
   ok(text.startsWith('{\n "_comment"') && text.endsWith("}\n"), "bill-record: rendered as the CLI renders it");
 }
 for (const [label, over, want] of [
-  ["HTTP 500 on an actions page", async (u) => (/actions$/.test(u.pathname) ? res(500, "") : null), /HTTP 500/],
+  ["HTTP 500 on an actions page", async (u) => (/9999\/actions$/.test(u.pathname) ? res(500, "") : null), /HTTP 500/],
   ["actions answer missing its list", async (u) => (/9999\/actions$/.test(u.pathname) ? res(200, { pagination: {} }) : null), /no actions list/],
-  ["a measure on file vanishes (404)", async (u) => (/hr\/9999$/.test(u.pathname) ? res(404, {}) : null), /no record for 1 measure/],
 ]) {
+  // One measure that errors no longer drops the pass: it is read again by the
+  // next slices, and after three failed reads its committed record is kept.
   const store = memStore();
   await store.set("files/db/bill-record.json", "PRIOR", { metadata: { passId: "old" } });
   const lines = [];
-  const r = await FN["bill-record"].run({ store, inputs: brInputs, env: { CONGRESS_GOV_API_KEY: "k" }, fetch: billApi(over), now: clock("2026-11-19T05:00:00Z"), retries: 0, log: (l) => lines.push(l) });
-  ok(r.status === 502 && lines.length === 1 && /^congress-sync bill-record FAIL — /.test(lines[0]) && want.test(lines[0]), `bill-record ${label}: 502 with one FAIL line (${lines[0]})`);
-  eq(store.files(), { "files/db/bill-record.json": "PRIOR" }, `bill-record ${label}: files/ untouched`);
+  const run = (min) => FN["bill-record"].run({ store, inputs: brInputs, env: { CONGRESS_GOV_API_KEY: "k" }, fetch: billApi(over), now: clock(`2026-11-19T05:${min}:00Z`), retries: 0, log: (l) => lines.push(l) });
+  const r1 = await run("00");
+  ok(r1.status === 202 && lines.some((l) => /SKIP — 119\|H\.R\. 9999: /.test(l) && want.test(l) && /error 1\/3/.test(l)), `bill-record ${label}: the first failed read is a SKIP, the pass goes on (${lines[0]})`);
+  eq(store.files(), { "files/db/bill-record.json": "PRIOR" }, `bill-record ${label}: nothing published while the measure is retried`);
+  await run("05");
+  const r3 = await run("10");
+  eq(r3.status, 200, `bill-record ${label}: after three failed reads the pass publishes`);
+  const out = JSON.parse(store.files()["files/db/bill-record.json"]);
+  eq(out.records["119|H.R. 9999"], brInputs.billRecord.records["119|H.R. 9999"], `bill-record ${label}: the measure keeps its committed record (nothing invented)`);
+  ok(out.records["119|S.J.Res. 9998"] && out.records[utahKey], `bill-record ${label}: the other records are all there`);
+  ok(/1 measure carried over after failed reads \(119\|H\.R\. 9999\)/.test(r3.line), `bill-record ${label}: the summary names the carried-over measure`);
+}
+{
+  // A measure on file that Congress.gov no longer returns (404) keeps its record.
+  const store = memStore();
+  const r = await FN["bill-record"].run({ store, inputs: brInputs, env: { CONGRESS_GOV_API_KEY: "k" }, fetch: billApi(async (u) => (/hr\/9999$/.test(u.pathname) ? res(404, {}) : null)), now: clock("2026-11-19T05:00:00Z"), retries: 0, log: quiet });
+  eq(r.status, 200, "bill-record a measure on file vanishes (404): the pass still publishes");
+  const out = JSON.parse(store.files()["files/db/bill-record.json"]);
+  eq(out.records["119|H.R. 9999"], brInputs.billRecord.records["119|H.R. 9999"], "bill-record a measure on file vanishes (404): its committed record is kept");
+  ok(/1 Congress\.gov returned no record for/.test(r.line), "bill-record a measure on file vanishes (404): the summary says so");
+}
+{
+  // Never fewer records: committed records the pass did not read are kept.
+  const store = memStore();
+  const extra = { src: "y", ch: "senate", in: "2025-02-02", sp: [], a: [] };
+  const inputs = { billDocs: brInputs.billDocs, billRecord: { records: { ...brInputs.billRecord.records, "119|S. 1234": extra } } };
+  const r = await FN["bill-record"].run({ store, inputs, env: { CONGRESS_GOV_API_KEY: "k" }, fetch: billApi(), now: clock("2026-11-19T05:00:00Z"), log: quiet });
+  const out = JSON.parse(store.files()["files/db/bill-record.json"]);
+  ok(r.status === 200 && Object.keys(out.records).length === 4 && out.records["119|S. 1234"]?.src === "y", "bill-record: a committed record the pass did not read is kept (never fewer records)");
+}
+{
+  // An outage (every measure failing) is still a FAIL, not a quiet copy.
+  const many = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`119|H.R. ${8000 + i}`, {}]));
+  const inputs = { billDocs: { docs: many }, billRecord: brInputs.billRecord };
+  const store = memStore();
+  await store.set("files/db/bill-record.json", "PRIOR", { metadata: { passId: "old" } });
+  const lines = [];
+  let r;
+  for (const min of ["00", "05", "10"]) r = await FN["bill-record"].run({ store, inputs, env: { CONGRESS_GOV_API_KEY: "k" }, fetch: async () => res(500, ""), now: clock(`2026-11-19T05:${min}:00Z`), retries: 0, log: (l) => lines.push(l) });
+  ok(r.status === 502 && /FAIL — 12 of 12 units failed every read/.test(lines.at(-1)), `bill-record outage: more than the carry-over cap fails the pass (${lines.at(-1)})`);
+  eq(store.files(), { "files/db/bill-record.json": "PRIOR" }, "bill-record outage: files/ untouched");
 }
 {
   // The real target list: every federal bill page, nothing from Utah.
   const units = C.JOB_DEFS["bill-record"].units({ billDocs: J("db/bill-docs.json") });
-  eq(units.length, Object.keys(BR.records).filter((k) => !/GS\|/.test(k)).length, "bill-record: the pass reads every federal measure with a page");
+  const docs = J("db/bill-docs.json").docs;
+  const federalPages = Object.entries(docs).filter(([k, d]) => !(d && d.ld) && !/GS\|/.test(k) && /^\d+\|/.test(k)).map(([k]) => k);
+  eq(units.length, federalPages.length, "bill-record: the pass reads every federal measure with a page");
+  const unrecorded = units.filter((k) => !BR.records[k]);
+  ok(unrecorded.every((k) => units.includes(k)), `bill-record: the ${unrecorded.length} measure(s) with a page and no record yet are in the next pass`);
   ok(units.every((k) => !/GS\|/.test(k)), "bill-record: no Utah unit");
 }
 {
@@ -491,6 +535,20 @@ section("6 · sync script");
   ok(/older than db/.test((await S.planJob(store, "cosponsorships", root)).reason), "sync: a published copy older than db/ is never written back");
   await store.setJSON(C.stateKey("bill-record"), { status: "failed", error: "HTTP 500" });
   ok(/failed: HTTP 500/.test((await S.planJob(store, "bill-record", root)).reason), "sync: a failed pass is reported, not copied");
+  {
+    // Never fewer records: a published bill record is merged over db/ by measure.
+    const rec = (src) => ({ src, ch: "house", in: "2025-01-01", sp: [], a: [] });
+    writeFileSync(join(root, "db/bill-record.json"), JSON.stringify({ _comment: "c", fetchedOn: "2026-12-02", records: { "119|H.R. 1": rec("old-1"), "119|H.R. 2": rec("old-2"), "2025GS|H.B. 1": rec("utah") } }));
+    await store.setJSON(C.stateKey("bill-record"), { status: "done", passId: "p3" });
+    await store.set("files/db/bill-record.json", JSON.stringify({ _comment: "c", fetchedOn: "2026-12-05", records: { "119|H.R. 1": rec("new-1"), "119|H.R. 3": rec("new-3") } }), { metadata: { passId: "p3" } });
+    const b = await S.planJob(store, "bill-record", root);
+    const out = JSON.parse(b.text);
+    ok(b.action === "write" && /kept 2 committed record/.test(b.reason), `sync bill-record: a smaller snapshot is merged, not copied (${b.reason})`);
+    eq(Object.keys(out.records).sort(), ["119|H.R. 1", "119|H.R. 2", "119|H.R. 3", "2025GS|H.B. 1"].sort(), "sync bill-record: every committed record is kept and the new one added");
+    eq([out.records["119|H.R. 1"].src, out.records["119|H.R. 2"].src, out.fetchedOn], ["new-1", "old-2", "2026-12-05"], "sync bill-record: the snapshot's record wins where it has one; dated by the snapshot");
+    await store.setJSON(C.stateKey("bill-record"), { status: "failed", error: "HTTP 500" });
+    await store.setJSON(C.lastKey("bill-record"), null);
+  }
   eq(S.SOURCE_FILES, { "bill-record": "db/bill-record.json", cosponsorships: "db/cosponsorship-source.json", committees: "db/committee-source.json" }, "sync: copies the three source files the generators read");
 }
 

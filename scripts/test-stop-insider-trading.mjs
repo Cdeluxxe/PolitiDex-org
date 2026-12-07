@@ -374,9 +374,24 @@ const QUERIES = [
   ["page + curated index", bootEye(ROWS, INLINE), [
     "H.R. 7008", "7008", TITLE, "insider trading", "stock trading", "stock trading ban", "congressional stock trading",
     "Ban Congressional Stock Trading", "stock ban", "stocks", "congress stocks", "members of Congress", "ethics",
-    "congressional ethics", "financial disclosure", "STOCK Act", "Transparency & Anti-Corruption",
+    "congressional ethics", "financial disclosure", "STOCK Act",
   ]],
 ];
+// The topic label alone is a wide query: many bills carry Transparency & Anti-Corruption,
+// so H.R. 7008 is not owed a top-6 spot there. What must hold: the top results all
+// carry that topic, and a direct query (its number, or "insider trading") puts it first.
+{
+  const search = bootEye(ROWS, INLINE);
+  const byPage = new Map(ROWS.map((r) => [`/b/${r[0]}/${encodeURIComponent(r[1])}`, r]));
+  const top = hrefs(search("Transparency & Anti-Corruption")).slice(0, 6);
+  ok(top.length > 0, '"Transparency & Anti-Corruption" returns bills');
+  console.log(`      "Transparency & Anti-Corruption" → top ${top.length}: ${top.map((h) => decodeURIComponent(h.split("/").pop())).join(", ")}`);
+  for (const h of top) ok(byPage.get(h) && [...byPage.get(h)[5]].includes("gov_transparency"), `"Transparency & Anti-Corruption": ${h} carries that topic`);
+  for (const q of ["H.R. 7008", "insider trading"]) {
+    const got = hrefs(search(q));
+    eq(got[0], PAGE, `"${q}" puts ${NUM} first`);
+  }
+}
 for (const [label, search, qs] of QUERIES) {
   for (const q of qs) {
     const got = hrefs(search(q));

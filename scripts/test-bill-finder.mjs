@@ -110,7 +110,7 @@ const V8_WANT = {
   'josh_gottheimer|back_police|gt-070': [['Invest to Protect Act', 'back_police', 'medium']],
   'susie_lee|back_police|gt-071': [['Invest to Protect Act', 'back_police', 'medium']],
   'summer_lee|edu_college_cost|gt-077': [['H.J.Res. 45', 'edu_college_cost', 'high']],
-  'gabe_vasquez|lands_preserve|gt-080': [['Public Lands in Public Hands Act', 'lands_preserve', 'medium']],
+  'gabe_vasquez|lands_preserve|gt-080': [['H.R. 718', 'lands_preserve', 'medium']],
   'jared_huffman|lands_preserve|gt-081': [['Great American Outdoors Act', 'lands_preserve', 'medium']],
   'russ_fulcher|lands_preserve|gt-083': [['H.R. 803', 'lands_preserve', 'high']],
 };
@@ -376,7 +376,7 @@ t('expansion records (second pass): the bills found map to the record key at the
   assert.deepEqual(got('frank_lucas|cut_spending|gt-014'), [['H.R. 2811', 'cut_spending', 'high']]);
   assert.deepEqual(got('mariannette_miller_meeks|cut_spending|gt-015'), [['H.J.Res. 139', 'cut_spending', 'high']]);
   assert.deepEqual(got('bennie_thompson|healthcare|gt-016'), [['H.R. 1', 'healthcare', 'high'], ['Affordable Care Act', 'healthcare', 'medium']]);
-  assert.deepEqual(got('cruz|school_choice|gt-017'), [['Educational Choice for Children Act', 'school_choice', 'medium'], ['Tax Cuts and Jobs Act', 'school_choice', 'medium']]);
+  assert.deepEqual(got('cruz|school_choice|gt-017'), [['H.R. 833', 'school_choice', 'medium'], ['Tax Cuts and Jobs Act', 'school_choice', 'medium']]);
   assert.deepEqual(got('jason_smith|cut_spending|gt-024'), [['H.R. 3746', 'cut_spending', 'medium']]);
 });
 
@@ -617,6 +617,33 @@ t('the committed report ground-truth section is current', () => {
     for (const r of report.routine_sweep.rows.filter((x) => x.ok)) for (const m of r.mappings) assert.equal(sweepVerdict(review, r.url, m), 'correct', `${r.url} ${m.bill ?? m.matched} → ${m.key}`);
     assert.ok(review.reviewed.every((x) => x.verdict === 'correct'), 'no reviewed-false mapping remains');
   }
+});
+
+// v4.1 — two rules for a short title read in a statement (the PR #1486 wrong-link fix).
+t('a short title must be a whole name, not the tail of a longer one', () => {
+  const d = { date: '2026-03-01' };
+  assert.deepEqual(bills('Today the bipartisan Invest to Protect Act was introduced to fund local police.', d), [], '"Invest to Protect Act" is not the PROTECT Act');
+  assert.deepEqual(bills('He cosponsored the Invest to Protect Act.', { ...d, url: 'https://x.example/news/lee-announces-invest-to-protect-act' }), [], 'its URL slug does not bring the PROTECT Act back either');
+  assert.deepEqual(bills('He backs the PROTECT Act.', d), ['H.R. 7045'], 'the whole title still reads');
+  assert.equal(F.continuesLongerName('the bipartisan Invest to ', 'the bipartisan Invest to '.length), true);
+  assert.equal(F.continuesLongerName('Congress passed the ', 'Congress passed the '.length), false);
+  assert.equal(F.continuesLongerName('Biden signed the ', 'Biden signed the '.length), false);
+  assert.equal(F.continuesLongerName('Voted to ', 'Voted to '.length), false, 'a sentence-opening verb is not part of a name');
+});
+t('a statement links only to a bill that exists by its date, in its Congress (or an earlier one if it became law)', () => {
+  assert.deepEqual(bills('Her Social Security 2100 Act would raise benefits.', { date: '2024-08-14' }), [], 'a 2024 statement cannot name a bill introduced in 2026');
+  assert.deepEqual(bills('Her Social Security 2100 Act would raise benefits.', { date: '2026-07-01' }), ['H.R. 9519']);
+  assert.deepEqual(bills('He backs the PROTECT Act.', { date: '2025-05-06' }), [], 'not yet introduced on that date');
+  assert.deepEqual(bills('He passed the Social Security Fairness Act.', { date: '2025-02-28' }), ['H.R. 82'], 'a law of the 118th Congress can be named after it ended');
+  assert.deepEqual(bills('He voted for the Inflation Reduction Act.', { date: '2023-08-30' }), ['H.R. 5376']);
+  assert.deepEqual(bills('He backs the PROTECT Act.', {}), ['H.R. 7045'], 'with no date, nothing is filtered');
+});
+t('a member\'s "my vote for…" is not a bill still waiting in the other chamber', () => {
+  const house = { date: '2025-04-10', url: 'https://x.house.gov/posts/statement' };
+  assert.deepEqual(bills('My vote for the SAVE Act reflects that principle. The SAVE Act stands no chance in the Senate.', house), [], 'S. 128 never reached the House floor');
+  assert.deepEqual(bills('I support the SAVE Act.', house), ['S. 128'], 'without a vote claim the title still reads');
+  assert.deepEqual(bills('My vote for the SAVE Act reflects that principle.', { date: '2025-04-10', url: 'https://x.senate.gov/posts/statement' }), ['S. 128'], 'a senator voting on a Senate bill');
+  assert.deepEqual(bills('My vote for the SAVE Act reflects that principle.', { date: '2025-04-10', url: 'https://example.com/post' }), ['S. 128'], 'no known chamber, no filter');
 });
 
 if (failures) { console.error(`\n${failures} failing`); process.exit(1); }

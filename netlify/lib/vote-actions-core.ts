@@ -67,7 +67,7 @@ import { ISSUE_KEYS, ISSUE_KEYWORDS, mapActionType, canonicalMeasureNumber } fro
 import { ISSUE_TOPIC_VOCAB, DIRECTIONAL_TOPIC_VOCAB, buildTopicRules, buildDirectionalTopicRules } from "./stance-topic-vocab.mjs";
 import { RELATED_ISSUE_KEYS } from "./related-issue-keys.mjs";
 import { runQuality, pctText } from "./vote-actions-quality.js";
-import { type PageBill, PAGES_PER_RUN, PAGE_REFRESH_DAYS, PAGE_MAX_ATTEMPTS, buildBillPage, pageSignature, pageStoreKey, billPageUrl, docKey, wantsPage, pageTags, effectLineOk } from "./vote-actions-pages.js";
+import { type PageBill, PAGES_PER_RUN, PAGE_REFRESH_DAYS, PAGE_REFRESH_MOVING_DAYS, PAGE_MOVING_STATUS, PAGE_MAX_ATTEMPTS, buildBillPage, pageSignature, pageStoreKey, billPageUrl, docKey, wantsPage, pageTags, effectLineOk } from "./vote-actions-pages.js";
 import coreCategories from "../../db/issue-core-categories.json" with { type: "json" };
 import tagCorrectionsFile from "../../db/vote-actions-tag-corrections.json" with { type: "json" };
 
@@ -1182,7 +1182,7 @@ export type CongressProgress = {
   checkedAt: string; completedAt?: string | null;
   rollsFinal?: number;                   // kept after the ledger rows of a complete Congress are dropped
 };
-export type PageEntry = { sig: string; at: string; url: string; attempts?: number; failed?: boolean; note?: string };
+export type PageEntry = { sig: string; at: string; url: string; st?: string; attempts?: number; failed?: boolean; note?: string };
 export type RunState = {
   ledger: Record<string, LedgerEntry>;
   lis?: { at: string; map: Record<string, string> } | null;
@@ -1580,8 +1580,12 @@ export async function runVoteActions(deps: RunDeps): Promise<{ report: RunReport
     if (!e || e.sig !== sig) return "pending";
     if (e.failed) return (e.attempts || 0) >= PAGE_MAX_ATTEMPTS ? "done" : "pending";
     const age = now.getTime() - new Date(e.at).getTime();
-    return b.congress === current && age > PAGE_REFRESH_DAYS * DAY ? "stale" : "done";
+    const days = movingPage(e) ? PAGE_REFRESH_MOVING_DAYS : PAGE_REFRESH_DAYS;
+    return b.congress === current && age > days * DAY ? "stale" : "done";
   };
+  // Waiting on a step with no roll call (or no status recorded yet; a keyed
+  // rebuild records it). See PAGE_REFRESH_MOVING_DAYS.
+  const movingPage = (e: PageEntry) => keyed && (e.st === undefined || PAGE_MOVING_STATUS.has(e.st));
   async function generatePage(b: PageBill, refresh = false): Promise<boolean> {
     const at = (deps.now || (() => new Date()))().toISOString();
     const sig = pageSignature(b, keyed);
@@ -1596,7 +1600,7 @@ export async function runVoteActions(deps: RunDeps): Promise<{ report: RunReport
       } catch { lines = {}; }
       const page = buildBillPage(b, { ...src, lines }, deps.memberMap, new Date(at));
       await deps.pageStore!.setJSON(pageStoreKey(b.congress, b.number!), page);
-      state.pages[b.billKey] = { sig, at, url: page.url };
+      state.pages[b.billKey] = { sig, at, url: page.url, st: page.doc.st || "" };
       refresh ? report.pagesRefreshed++ : report.pagesGenerated++;
       log(`vote-actions: PAGE ${page.url} — ${b.billKey} · issues [${(page.doc.m || []).map((x) => x.k).join(", ")}] · ${(page.doc.m || []).filter((x) => x.l).length} effect line(s)${page.doc.sl ? ` · ${page.doc.sl}` : ""}`);
       return true;
@@ -1805,8 +1809,15 @@ export async function runVoteActions(deps: RunDeps): Promise<{ report: RunReport
     // 8. Leftover page budget: rebuild the sitting Congress's oldest pages, whose
     //    status and history move while it sits. Never blocks moving on.
     if (deps.repo.billsForPages && deps.pageStore && pagesUsed() < maxPages && !overBudget()) {
+      // Pages waiting on the President first, newest first (the likeliest to
+      // have just moved); then pages with no status on file yet, newest first;
+      // then the rest, oldest first.
+      const rank = (e: PageEntry) => (PAGE_MOVING_STATUS.has(e.st || "-") ? 0 : e.st === undefined ? 1 : 2);
       const stale = (await deps.repo.billsForPages(current)).filter((b) => pageState(b) === "stale")
-        .sort((a, b) => state.pages[a.billKey].at.localeCompare(state.pages[b.billKey].at));
+        .sort((a, b) => {
+          const x = state.pages[a.billKey], y = state.pages[b.billKey];
+          return rank(x) - rank(y) || (rank(x) < 2 ? y.at.localeCompare(x.at) : x.at.localeCompare(y.at));
+        });
       for (const b of stale) {
         if (pagesUsed() >= maxPages || overBudget()) break;
         await generatePage(b, true);

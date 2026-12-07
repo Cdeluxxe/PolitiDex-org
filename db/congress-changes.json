@@ -9805,6 +9805,3198 @@
  "status": [
   {
    "date": "2026-12-02",
+   "key": "119|H.J.Res. 218",
+   "sitting": "119",
+   "number": "H.J.Res. 218",
+   "title": "Proposing an amendment to the Constitution of the United States to abolish the electoral college and to provide for the direct election of the President and Vice President of the United States.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/218"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.J.Res. 81",
+   "sitting": "119",
+   "number": "H.J.Res. 81",
+   "title": "Authorizing the use of military force against certain Mexican cartels.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/81"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 10144",
+   "sitting": "119",
+   "number": "H.R. 10144",
+   "title": "Pesticide Harm Accountability Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10144"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 10586",
+   "sitting": "119",
+   "number": "H.R. 10586",
+   "title": "NATO Shield Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10586"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 12",
+   "sitting": "119",
+   "number": "H.R. 12",
+   "title": "Women’s Health Protection Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/12"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1232",
+   "sitting": "119",
+   "number": "H.R. 1232",
+   "title": "National Right-to-Work Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1232"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 196",
+   "sitting": "119",
+   "number": "H.R. 196",
+   "title": "Family and Small Business Taxpayer Protection Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/196"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 2010",
+   "sitting": "119",
+   "number": "H.R. 2010",
+   "title": "NATO Edge Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2010"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 2304",
+   "sitting": "119",
+   "number": "H.R. 2304",
+   "title": "Ensuring Access to Affordable and Quality Home Care for Seniors and People with Disabilities Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2304"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 25",
+   "sitting": "119",
+   "number": "H.R. 25",
+   "title": "FairTax Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/25"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 2848",
+   "sitting": "119",
+   "number": "H.R. 2848",
+   "title": "Stop Arctic Ocean Drilling Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2848"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 2881",
+   "sitting": "119",
+   "number": "H.R. 2881",
+   "title": "COAST Anti-Drilling Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2881"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3499",
+   "sitting": "119",
+   "number": "H.R. 3499",
+   "title": "Outdoor Recreational Outfitting and Guiding Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3499"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3602",
+   "sitting": "119",
+   "number": "H.R. 3602",
+   "title": "Ending Qualified Immunity Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3602"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 374",
+   "sitting": "119",
+   "number": "H.R. 374",
+   "title": "DIRECT Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/374"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 391",
+   "sitting": "119",
+   "number": "H.R. 391",
+   "title": "Extend the TikTok Deadline Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/391"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 4611",
+   "sitting": "119",
+   "number": "H.R. 4611",
+   "title": "EACH Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/4611"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 503",
+   "sitting": "119",
+   "number": "H.R. 503",
+   "title": "Qualified Immunity Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/503"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 564",
+   "sitting": "119",
+   "number": "H.R. 564",
+   "title": "Repeal the TikTok Ban Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/564"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 6068",
+   "sitting": "119",
+   "number": "H.R. 6068",
+   "title": "PROTECT Florida Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/6068"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 6508",
+   "sitting": "119",
+   "number": "H.R. 6508",
+   "title": "NATO Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/6508"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7046",
+   "sitting": "119",
+   "number": "H.R. 7046",
+   "title": "Qualified Immunity Abolition Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7046"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 718",
+   "sitting": "119",
+   "number": "H.R. 718",
+   "title": "Public Lands in Public Hands Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/718"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7608",
+   "sitting": "119",
+   "number": "H.R. 7608",
+   "title": "Southeast Asian Deportation Relief Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7608"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 8605",
+   "sitting": "119",
+   "number": "H.R. 8605",
+   "title": "Honor Our Commitment Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8605"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 9528",
+   "sitting": "119",
+   "number": "H.R. 9528",
+   "title": "People Over Poison Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9528"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 9807",
+   "sitting": "119",
+   "number": "H.R. 9807",
+   "title": "Americans vs. Poisonous Pesticides Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9807"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 103",
+   "sitting": "119",
+   "number": "S. 103",
+   "title": "Extend the TikTok Deadline Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/103"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 122",
+   "sitting": "119",
+   "number": "S. 122",
+   "title": "Qualified Immunity Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/122"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1445",
+   "sitting": "119",
+   "number": "S. 1445",
+   "title": "Stop Arctic Ocean Drilling Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1445"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1486",
+   "sitting": "119",
+   "number": "S. 1486",
+   "title": "COAST Anti-Drilling Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1486"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 153",
+   "sitting": "119",
+   "number": "S. 153",
+   "title": "Repeal the TikTok Ban Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/153"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1745",
+   "sitting": "119",
+   "number": "S. 1745",
+   "title": "Dismantling Ideological Policies for Semiconductors and Science Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1745"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 175",
+   "sitting": "119",
+   "number": "S. 175",
+   "title": "A bill to rescind the unobligated balances of amounts appropriated for Internal Revenue Service enhancements and use such funding for an External Revenue Service.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/175"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1913",
+   "sitting": "119",
+   "number": "S. 1913",
+   "title": "Ending Qualified Immunity Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1913"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2150",
+   "sitting": "119",
+   "number": "S. 2150",
+   "title": "Women’s Health Protection Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2150"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2174",
+   "sitting": "119",
+   "number": "S. 2174",
+   "title": "NATO Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2174"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2324",
+   "sitting": "119",
+   "number": "S. 2324",
+   "title": "Pesticide Injury Accountability Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2324"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2377",
+   "sitting": "119",
+   "number": "S. 2377",
+   "title": "EACH Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2377"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 3625",
+   "sitting": "119",
+   "number": "S. 3625",
+   "title": "Qualified Immunity Abolition Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3625"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 4838",
+   "sitting": "119",
+   "number": "S. 4838",
+   "title": "Outdoor Recreational Outfitting and Guiding Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4838"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 533",
+   "sitting": "119",
+   "number": "S. 533",
+   "title": "National Right-to-Work Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/533"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S.J.Res. 218",
+   "sitting": "119",
+   "number": "S.J.Res. 218",
+   "title": "A joint resolution proposing an amendment to the Constitution of the United States to abolish the electoral college and to provide for the direct election of the President and Vice President of the United States.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/218"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 10032",
+   "sitting": "119",
+   "number": "H.R. 10032",
+   "title": "No Payoffs for Pardons Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10032"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 10044",
+   "sitting": "119",
+   "number": "H.R. 10044",
+   "title": "AI Tax and Work Protection Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10044"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 10215",
+   "sitting": "119",
+   "number": "H.R. 10215",
+   "title": "Workforce Mobility Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10215"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 10380",
+   "sitting": "119",
+   "number": "H.R. 10380",
+   "title": "Problem Solvers Independent Commissions Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10380"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 10455",
+   "sitting": "119",
+   "number": "H.R. 10455",
+   "title": "Debt-Free College Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10455"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1059",
+   "sitting": "119",
+   "number": "H.R. 1059",
+   "title": "Jobs and Opportunities for Medicaid Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1059"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 10597",
+   "sitting": "119",
+   "number": "H.R. 10597",
+   "title": "Affordability is Access Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10597"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 10879",
+   "sitting": "119",
+   "number": "H.R. 10879",
+   "title": "Workers’ Right to Compete Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10879"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 11003",
+   "sitting": "119",
+   "number": "H.R. 11003",
+   "title": "Abuse of the Pardon Prevention Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11003"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1108",
+   "sitting": "119",
+   "number": "H.R. 1108",
+   "title": "Diagnostics Testing Preparedness Plan Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1108"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 11143",
+   "sitting": "119",
+   "number": "H.R. 11143",
+   "title": "Voter ID Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11143"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 11194",
+   "sitting": "119",
+   "number": "H.R. 11194",
+   "title": "KEEP Medicaid Coverage Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11194"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1188",
+   "sitting": "119",
+   "number": "H.R. 1188",
+   "title": "Police CAMERA Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1188"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1229",
+   "sitting": "119",
+   "number": "H.R. 1229",
+   "title": "United States-Israel Defense Partnership Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1229"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1279",
+   "sitting": "119",
+   "number": "H.R. 1279",
+   "title": "To amend title XIX of the Social Security Act to establish a community engagement requirement for certain individuals under the Medicaid program.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1279"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1301",
+   "sitting": "119",
+   "number": "H.R. 1301",
+   "title": "Death Tax Repeal Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1301"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1312",
+   "sitting": "119",
+   "number": "H.R. 1312",
+   "title": "No Asylum for Criminals Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1312"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1438",
+   "sitting": "119",
+   "number": "H.R. 1438",
+   "title": "Protecting America’s Agricultural Land from Foreign Harm Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1438"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1504",
+   "sitting": "119",
+   "number": "H.R. 1504",
+   "title": "China Trade Relations Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1504"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1511",
+   "sitting": "119",
+   "number": "H.R. 1511",
+   "title": "REDUCE Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1511"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1528",
+   "sitting": "119",
+   "number": "H.R. 1528",
+   "title": "America Works Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1528"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 154",
+   "sitting": "119",
+   "number": "H.R. 154",
+   "title": "Election Day Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/154"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1566",
+   "sitting": "119",
+   "number": "H.R. 1566",
+   "title": "REPAIR Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1566"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1575",
+   "sitting": "119",
+   "number": "H.R. 1575",
+   "title": "No American Land for Communist China Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1575"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 158",
+   "sitting": "119",
+   "number": "H.R. 158",
+   "title": "CLEAN Elections Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/158"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1589",
+   "sitting": "119",
+   "number": "H.R. 1589",
+   "title": "American Dream and Promise Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1589"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1637",
+   "sitting": "119",
+   "number": "H.R. 1637",
+   "title": "Protect Veteran Jobs Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1637"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1772",
+   "sitting": "119",
+   "number": "H.R. 1772",
+   "title": "Designation of English as the Official Language of the United States Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1772"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1846",
+   "sitting": "119",
+   "number": "H.R. 1846",
+   "title": "Federal Reserve Board Abolition Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1846"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1862",
+   "sitting": "119",
+   "number": "H.R. 1862",
+   "title": "English Language Unity Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1862"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1920",
+   "sitting": "119",
+   "number": "H.R. 1920",
+   "title": "FARMLAND Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1920"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 1973",
+   "sitting": "119",
+   "number": "H.R. 1973",
+   "title": "No Pay for Congress During Default or Shutdown Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1973"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 2049",
+   "sitting": "119",
+   "number": "H.R. 2049",
+   "title": "Access to Family Building Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2049"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 2069",
+   "sitting": "119",
+   "number": "H.R. 2069",
+   "title": "Stop Secret Spending Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "enacted",
+    "sl": "Enacted — became law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2069"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 2317",
+   "sitting": "119",
+   "number": "H.R. 2317",
+   "title": "Northern Nevada Economic Development and Conservation Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_both",
+    "sl": "Passed the Senate with changes — back to the House"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2317"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 251",
+   "sitting": "119",
+   "number": "H.R. 251",
+   "title": "Legal Workforce Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/251"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 2561",
+   "sitting": "119",
+   "number": "H.R. 2561",
+   "title": "One Vote One Choice Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2561"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 2622",
+   "sitting": "119",
+   "number": "H.R. 2622",
+   "title": "Russia-North Korea Cooperation Sanctions Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2622"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 2696",
+   "sitting": "119",
+   "number": "H.R. 2696",
+   "title": "Retirement Savings for Americans Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2696"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 2743",
+   "sitting": "119",
+   "number": "H.R. 2743",
+   "title": "Raise the Wage Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2743"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 2880",
+   "sitting": "119",
+   "number": "H.R. 2880",
+   "title": "To provide employment protections for, and reinstatement of, certain probationary Federal career employees, and for other purposes.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2880"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3040",
+   "sitting": "119",
+   "number": "H.R. 3040",
+   "title": "Preventing Ranked Choice Corruption Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3040"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3089",
+   "sitting": "119",
+   "number": "H.R. 3089",
+   "title": "More Paid Leave for More Americans Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3089"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3209",
+   "sitting": "119",
+   "number": "H.R. 3209",
+   "title": "App Store Freedom Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3209"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3375",
+   "sitting": "119",
+   "number": "H.R. 3375",
+   "title": "Fair Prescription Drug Prices for Americans Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3375"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3493",
+   "sitting": "119",
+   "number": "H.R. 3493",
+   "title": "Global Fairness in Drug Pricing Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3493"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3513",
+   "sitting": "119",
+   "number": "H.R. 3513",
+   "title": "Supreme Court Ethics, Recusal, and Transparency Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3513"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3535",
+   "sitting": "119",
+   "number": "H.R. 3535",
+   "title": "Stop Foreign Funds in Elections Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_house",
+    "sl": "Passed the House — not law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3535"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3546",
+   "sitting": "119",
+   "number": "H.R. 3546",
+   "title": "Prescription Drug Price Relief Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3546"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3565",
+   "sitting": "119",
+   "number": "H.R. 3565",
+   "title": "To provide for a limitation on the transfer of defense articles and defense services to Israel.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3565"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3612",
+   "sitting": "119",
+   "number": "H.R. 3612",
+   "title": "End For-Profit Prisons Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3612"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3667",
+   "sitting": "119",
+   "number": "H.R. 3667",
+   "title": "Strengthening American Nuclear Energy Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3667"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3745",
+   "sitting": "119",
+   "number": "H.R. 3745",
+   "title": "American Neighborhoods Protection Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3745"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 3764",
+   "sitting": "119",
+   "number": "H.R. 3764",
+   "title": "Death Penalty for Dealing Fentanyl Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3764"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 378",
+   "sitting": "119",
+   "number": "H.R. 378",
+   "title": "Thin Blue Line Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/378"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 4084",
+   "sitting": "119",
+   "number": "H.R. 4084",
+   "title": "Access to Birth Control Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/4084"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 4418",
+   "sitting": "119",
+   "number": "H.R. 4418",
+   "title": "Child Care for Working Families Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/4418"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 4444",
+   "sitting": "119",
+   "number": "H.R. 4444",
+   "title": "Student Loan Bankruptcy Improvement Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/4444"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 4706",
+   "sitting": "119",
+   "number": "H.R. 4706",
+   "title": "Protecting Our Farms and Homes from China Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/4706"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 4827",
+   "sitting": "119",
+   "number": "H.R. 4827",
+   "title": "Medical Debt Relief Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/4827"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 4975",
+   "sitting": "119",
+   "number": "H.R. 4975",
+   "title": "TOO LATE Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/4975"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 5070",
+   "sitting": "119",
+   "number": "H.R. 5070",
+   "title": "Federal Police Camera and Accountability Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5070"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 51",
+   "sitting": "119",
+   "number": "H.R. 51",
+   "title": "Washington, D.C. Admission Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/51"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 5272",
+   "sitting": "119",
+   "number": "H.R. 5272",
+   "title": "Protect Elections from Deceptive AI Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5272"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 5283",
+   "sitting": "119",
+   "number": "H.R. 5283",
+   "title": "Healthcare Workforce Resilience Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5283"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 5298",
+   "sitting": "119",
+   "number": "H.R. 5298",
+   "title": "Tax Excessive CEO Pay Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5298"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 5361",
+   "sitting": "119",
+   "number": "H.R. 5361",
+   "title": "George Floyd Justice in Policing Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5361"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 5390",
+   "sitting": "119",
+   "number": "H.R. 5390",
+   "title": "FAMILY Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5390"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 5427",
+   "sitting": "119",
+   "number": "H.R. 5427",
+   "title": "Billionaires Income Tax Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5427"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 5449",
+   "sitting": "119",
+   "number": "H.R. 5449",
+   "title": "Redistricting Reform Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5449"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 5552",
+   "sitting": "119",
+   "number": "H.R. 5552",
+   "title": "Eliminate Shutdowns Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5552"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 5646",
+   "sitting": "119",
+   "number": "H.R. 5646",
+   "title": "Restoring Safeguards for Dangerous Abortion Drugs Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5646"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 569",
+   "sitting": "119",
+   "number": "H.R. 569",
+   "title": "Birthright Citizenship Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/569"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 5870",
+   "sitting": "119",
+   "number": "H.R. 5870",
+   "title": "Prevent Government Shutdowns Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5870"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 5891",
+   "sitting": "119",
+   "number": "H.R. 5891",
+   "title": "Withhold Member Pay During Shutdowns Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5891"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 6266",
+   "sitting": "119",
+   "number": "H.R. 6266",
+   "title": "Algorithm Accountability Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/6266"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 6305",
+   "sitting": "119",
+   "number": "H.R. 6305",
+   "title": "High-skilled Immigration Reform for Employment Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/6305"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 6571",
+   "sitting": "119",
+   "number": "H.R. 6571",
+   "title": "REAL Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/6571"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 6738",
+   "sitting": "119",
+   "number": "H.R. 6738",
+   "title": "Protecting Ballot Measures From Foreign Influence Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/6738"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 6937",
+   "sitting": "119",
+   "number": "H.R. 6937",
+   "title": "End H-1B Now Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/6937"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 694",
+   "sitting": "119",
+   "number": "H.R. 694",
+   "title": "Restoring Trade Fairness Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/694"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7045",
+   "sitting": "119",
+   "number": "H.R. 7045",
+   "title": "PROTECT Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7045"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7138",
+   "sitting": "119",
+   "number": "H.R. 7138",
+   "title": "Stop Wall Street Landlords Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7138"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7221",
+   "sitting": "119",
+   "number": "H.R. 7221",
+   "title": "Stopping Wall Street From Competing With Main Street Homebuyers Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7221"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7256",
+   "sitting": "119",
+   "number": "H.R. 7256",
+   "title": "Federal Workforce Early Separation Incentives Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7256"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7300",
+   "sitting": "119",
+   "number": "H.R. 7300",
+   "title": "Make Elections Great Again Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7300"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7404",
+   "sitting": "119",
+   "number": "H.R. 7404",
+   "title": "Fair Repair Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7404"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7478",
+   "sitting": "119",
+   "number": "H.R. 7478",
+   "title": "Patient Debt Relief Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7478"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7522",
+   "sitting": "119",
+   "number": "H.R. 7522",
+   "title": "Improving Access to Nutrition Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7522"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7691",
+   "sitting": "119",
+   "number": "H.R. 7691",
+   "title": "Fight Book Bans Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7691"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7692",
+   "sitting": "119",
+   "number": "H.R. 7692",
+   "title": "Supreme Court Ethics and Investigations Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7692"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7767",
+   "sitting": "119",
+   "number": "H.R. 7767",
+   "title": "Make Billionaires Pay Their Fair Share Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7767"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7852",
+   "sitting": "119",
+   "number": "H.R. 7852",
+   "title": "No Getting Rich in Congress Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7852"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7902",
+   "sitting": "119",
+   "number": "H.R. 7902",
+   "title": "Safeguarding Women from Chemical Abortion Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7902"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7909",
+   "sitting": "119",
+   "number": "H.R. 7909",
+   "title": "Medicare Expansion and Lowering Costs Now Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7909"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7961",
+   "sitting": "119",
+   "number": "H.R. 7961",
+   "title": "H–1Bs for Physicians and the Healthcare Workforce Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7961"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 7974",
+   "sitting": "119",
+   "number": "H.R. 7974",
+   "title": "To amend the Federal Funding Accountability and Transparency Act of 2006 to ensure real-time public access to Federal award information.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7974"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 809",
+   "sitting": "119",
+   "number": "H.R. 809",
+   "title": "Securing America’s Land from Foreign Interference Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/809"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 8443",
+   "sitting": "119",
+   "number": "H.R. 8443",
+   "title": "End H–1B Visa Abuse Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8443"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 8447",
+   "sitting": "119",
+   "number": "H.R. 8447",
+   "title": "Protecting America from Seasonal and Pandemic Influenza Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8447"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 8707",
+   "sitting": "119",
+   "number": "H.R. 8707",
+   "title": "No Funds for Iran War Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8707"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 871",
+   "sitting": "119",
+   "number": "H.R. 871",
+   "title": "RULES Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/871"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 8721",
+   "sitting": "119",
+   "number": "H.R. 8721",
+   "title": "Preventing Foreign Interference in American Elections Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8721"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 8734",
+   "sitting": "119",
+   "number": "H.R. 8734",
+   "title": "To express the Sense of Congress with respect to safety of medication abortion and Federal preemption of State restrictions on dispensing medication abortion, and for other purposes.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8734"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 8940",
+   "sitting": "119",
+   "number": "H.R. 8940",
+   "title": "Federal Death Penalty Prohibition Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8940"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 8947",
+   "sitting": "119",
+   "number": "H.R. 8947",
+   "title": "Utility Hikes Transparency Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8947"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 9414",
+   "sitting": "119",
+   "number": "H.R. 9414",
+   "title": "Pell Grant Preservation and Expansion Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9414"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 9421",
+   "sitting": "119",
+   "number": "H.R. 9421",
+   "title": "Ban Abortion by Mail Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9421"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 9519",
+   "sitting": "119",
+   "number": "H.R. 9519",
+   "title": "Social Security 2100 Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9519"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 9578",
+   "sitting": "119",
+   "number": "H.R. 9578",
+   "title": "Spot the Fakes Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9578"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 9634",
+   "sitting": "119",
+   "number": "H.R. 9634",
+   "title": "Voter Choice Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9634"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 9657",
+   "sitting": "119",
+   "number": "H.R. 9657",
+   "title": "Protecting American Homes from Hedge Funds Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9657"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 9860",
+   "sitting": "119",
+   "number": "H.R. 9860",
+   "title": "Pardon Transparency and Accountability Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9860"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 9874",
+   "sitting": "119",
+   "number": "H.R. 9874",
+   "title": "Get Foreign Money Out of United States Elections Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9874"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 9925",
+   "sitting": "119",
+   "number": "H.R. 9925",
+   "title": "FRONTIER Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9925"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 9941",
+   "sitting": "119",
+   "number": "H.R. 9941",
+   "title": "Right to IVF Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9941"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 9963",
+   "sitting": "119",
+   "number": "H.R. 9963",
+   "title": "North Korean FAKER Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9963"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|H.R. 999",
+   "sitting": "119",
+   "number": "H.R. 999",
+   "title": "Right to Contraception Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/999"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1096",
+   "sitting": "119",
+   "number": "S. 1096",
+   "title": "Preserve Access to Affordable Generics and Biosimilars Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1096"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1151",
+   "sitting": "119",
+   "number": "S. 1151",
+   "title": "Accountability Through Electronic Verification Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1151"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1213",
+   "sitting": "119",
+   "number": "S. 1213",
+   "title": "Protect Elections from Deceptive AI Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1213"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 128",
+   "sitting": "119",
+   "number": "S. 128",
+   "title": "SAVE Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/128"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1332",
+   "sitting": "119",
+   "number": "S. 1332",
+   "title": "Raise the Wage Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1332"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1379",
+   "sitting": "119",
+   "number": "S. 1379",
+   "title": "REPAIR Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1379"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1526",
+   "sitting": "119",
+   "number": "S. 1526",
+   "title": "Retirement Savings for Americans Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1526"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 179",
+   "sitting": "119",
+   "number": "S. 179",
+   "title": "FARM Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/179"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 1792",
+   "sitting": "119",
+   "number": "S. 1792",
+   "title": "AI Whistleblower Protection Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1792"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 200",
+   "sitting": "119",
+   "number": "S. 200",
+   "title": "RULES Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/200"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2031",
+   "sitting": "119",
+   "number": "S. 2031",
+   "title": "Workforce Mobility Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2031"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2035",
+   "sitting": "119",
+   "number": "S. 2035",
+   "title": "Protect IVF Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2035"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 206",
+   "sitting": "119",
+   "number": "S. 206",
+   "title": "Restoring Trade Fairness Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/206"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2087",
+   "sitting": "119",
+   "number": "S. 2087",
+   "title": "No War Against Iran Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2087"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2168",
+   "sitting": "119",
+   "number": "S. 2168",
+   "title": "Drones for America Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2168"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2302",
+   "sitting": "119",
+   "number": "S. 2302",
+   "title": "Access to Birth Control Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2302"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2519",
+   "sitting": "119",
+   "number": "S. 2519",
+   "title": "Medical Debt Relief Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2519"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2557",
+   "sitting": "119",
+   "number": "S. 2557",
+   "title": "Epstein Files Transparency Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2557"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2721",
+   "sitting": "119",
+   "number": "S. 2721",
+   "title": "Prevent Government Shutdowns Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2721"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2759",
+   "sitting": "119",
+   "number": "S. 2759",
+   "title": "Healthcare Workforce Resilience Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2759"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2818",
+   "sitting": "119",
+   "number": "S. 2818",
+   "title": "Tax Excessive CEO Pay Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2818"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2845",
+   "sitting": "119",
+   "number": "S. 2845",
+   "title": "Billionaires Income Tax Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2845"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2885",
+   "sitting": "119",
+   "number": "S. 2885",
+   "title": "Redistricting Reform Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2885"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 295",
+   "sitting": "119",
+   "number": "S. 295",
+   "title": "Reducing the Federal Workforce Through Attrition Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/295"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 2960",
+   "sitting": "119",
+   "number": "S. 2960",
+   "title": "Deter PRC Aggression Against Taiwan Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/2960"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 304",
+   "sitting": "119",
+   "number": "S. 304",
+   "title": "Birthright Citizenship Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/304"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 3062",
+   "sitting": "119",
+   "number": "S. 3062",
+   "title": "GUARD Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3062"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 3129",
+   "sitting": "119",
+   "number": "S. 3129",
+   "title": "Preventing Foreign Interference in American Elections Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3129"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 3193",
+   "sitting": "119",
+   "number": "S. 3193",
+   "title": "Algorithm Accountability Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3193"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 3546",
+   "sitting": "119",
+   "number": "S. 3546",
+   "title": "Sunset Section 230 Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3546"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 3752",
+   "sitting": "119",
+   "number": "S. 3752",
+   "title": "SAVE America Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3752"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 3814",
+   "sitting": "119",
+   "number": "S. 3814",
+   "title": "ARC Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3814"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 3821",
+   "sitting": "119",
+   "number": "S. 3821",
+   "title": "Fair Repair Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3821"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 3956",
+   "sitting": "119",
+   "number": "S. 3956",
+   "title": "Make Billionaires Pay Their Fair Share Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3956"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 4066",
+   "sitting": "119",
+   "number": "S. 4066",
+   "title": "Safeguarding Women from Chemical Abortion Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4066"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 422",
+   "sitting": "119",
+   "number": "S. 422",
+   "title": "Right to Contraception Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/422"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 4267",
+   "sitting": "119",
+   "number": "S. 4267",
+   "title": "Strengthening American Nuclear Energy Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4267"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 447",
+   "sitting": "119",
+   "number": "S. 447",
+   "title": "Jobs and Opportunities for Medicaid Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/447"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 4537",
+   "sitting": "119",
+   "number": "S. 4537",
+   "title": "A bill to repeal the Military Selective Service Act.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4537"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 4608",
+   "sitting": "119",
+   "number": "S. 4608",
+   "title": "Federal Death Penalty Prohibition Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4608"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 4620",
+   "sitting": "119",
+   "number": "S. 4620",
+   "title": "Mandatory E-Verify Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4620"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 4746",
+   "sitting": "119",
+   "number": "S. 4746",
+   "title": "American Innovation and Choice Online Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4746"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 4859",
+   "sitting": "119",
+   "number": "S. 4859",
+   "title": "Pell Grant Preservation and Expansion Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4859"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 4954",
+   "sitting": "119",
+   "number": "S. 4954",
+   "title": "Citizenship Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4954"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 499",
+   "sitting": "119",
+   "number": "S. 499",
+   "title": "Government Shutdown Prevention Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/499"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 5007",
+   "sitting": "119",
+   "number": "S. 5007",
+   "title": "SEARCH Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5007"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 5055",
+   "sitting": "119",
+   "number": "S. 5055",
+   "title": "National Workforce Transition Fund Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5055"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 5075",
+   "sitting": "119",
+   "number": "S. 5075",
+   "title": "Get Foreign Money Out of U.S. Elections Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5075"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 5097",
+   "sitting": "119",
+   "number": "S. 5097",
+   "title": "End H–1B Visa Abuse Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5097"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 51",
+   "sitting": "119",
+   "number": "S. 51",
+   "title": "Washington, D.C. Admission Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/51"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 5108",
+   "sitting": "119",
+   "number": "S. 5108",
+   "title": "Right to IVF Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5108"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 5121",
+   "sitting": "119",
+   "number": "S. 5121",
+   "title": "Supreme Court Ethics Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5121"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 5256",
+   "sitting": "119",
+   "number": "S. 5256",
+   "title": "Abuse of the Pardon Prevention Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5256"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 5403",
+   "sitting": "119",
+   "number": "S. 5403",
+   "title": "Debt-Free College Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5403"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 542",
+   "sitting": "119",
+   "number": "S. 542",
+   "title": "English Language Unity Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/542"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 5507",
+   "sitting": "119",
+   "number": "S. 5507",
+   "title": "Saver's Match Enhancement Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5507"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 5539",
+   "sitting": "119",
+   "number": "S. 5539",
+   "title": "Affordability is Access Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5539"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 554",
+   "sitting": "119",
+   "number": "S. 554",
+   "title": "United States-Israel Defense Partnership Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/554"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 5664",
+   "sitting": "119",
+   "number": "S. 5664",
+   "title": "FUTURE of Workers Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5664"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 5671",
+   "sitting": "119",
+   "number": "S. 5671",
+   "title": "State Strategic Stockpile Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5671"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 5700",
+   "sitting": "119",
+   "number": "S. 5700",
+   "title": "Medicare at 50 Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5700"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 587",
+   "sitting": "119",
+   "number": "S. 587",
+   "title": "Death Tax Repeal Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/587"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 788",
+   "sitting": "119",
+   "number": "S. 788",
+   "title": "HOPE (Humans over Private Equity) for Homeownership Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/788"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 86",
+   "sitting": "119",
+   "number": "S. 86",
+   "title": "A bill to repeal the provision of law that provides automatic pay adjustments for Members of Congress.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/86"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 869",
+   "sitting": "119",
+   "number": "S. 869",
+   "title": "Federal Reserve Board Abolition Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/869"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S. 88",
+   "sitting": "119",
+   "number": "S. 88",
+   "title": "No Budget, No Pay Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/88"
+  },
+  {
+   "date": "2026-12-02",
+   "key": "119|S.Res. 526",
+   "sitting": "119",
+   "number": "S.Res. 526",
+   "title": "A resolution withholding the pay of Senators if a Government shutdown occurs.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "adopted",
+    "sl": "Adopted"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-resolution/526"
+  },
+  {
+   "date": "2026-12-02",
    "key": "119|H.J.Res. 10",
    "sitting": "119",
    "number": "H.J.Res. 10",
