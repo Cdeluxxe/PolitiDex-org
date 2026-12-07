@@ -4493,15 +4493,6 @@
    "t": "Health Care PRICE Transparency Act",
    "m": [
     {
-     "k": "gov_transparency"
-    },
-    {
-     "k": "health_drug_prices"
-    },
-    {
-     "k": "healthcare"
-    },
-    {
      "k": "healthcare_market"
     }
    ],
@@ -6986,6 +6977,9 @@
    "m": [
     {
      "k": "gov_transparency"
+    },
+    {
+     "k": "stock_trading_ban"
     }
    ],
    "tx": {
@@ -10396,6 +10390,9 @@
    "m": [
     {
      "k": "gov_transparency"
+    },
+    {
+     "k": "stock_trading_ban"
     }
    ],
    "tx": {
@@ -14062,7 +14059,7 @@
    "t": "Patients Deserve Price Tags Act",
    "m": [
     {
-     "k": "healthcare"
+     "k": "healthcare_market"
     }
    ],
    "tx": {
@@ -18440,7 +18437,7 @@
    "t": "Lower Costs, More Transparency Act of 2026",
    "m": [
     {
-     "k": "healthcare"
+     "k": "healthcare_market"
     }
    ],
    "tx": {
@@ -19275,9 +19272,6 @@
    "t": "Colorado River Basin System Conservation Extension Act",
    "m": [
     {
-     "k": "lands_preserve"
-    },
-    {
      "k": "water"
     }
    ],
@@ -19849,9 +19843,6 @@
     {
      "k": "health_drug_prices",
      "l": "Violators are subject to penalties including the forfeiture of the 180-day marketing exclusivity period for a generic drug."
-    },
-    {
-     "k": "tariffs_growth"
     }
    ],
    "tx": {
@@ -20206,6 +20197,9 @@
    "m": [
     {
      "k": "gov_transparency"
+    },
+    {
+     "k": "stock_trading_ban"
     }
    ],
    "tx": {
@@ -20690,7 +20684,7 @@
    "t": "Patients Deserve Price Tags Act",
    "m": [
     {
-     "k": "healthcare"
+     "k": "healthcare_market"
     }
    ],
    "tx": {

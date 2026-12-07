@@ -100,9 +100,9 @@
     "us-119-hres-377": {"drop":["edu_college_cost"],"why":"A rule (procedure) for the Gulf of America Act; rules are not policy votes and the college cost key does not fit."},
     "us-119-sres-690": {"drop":["back_police"],"why":"En bloc nominations resolution (procedure); the key came from nominee names, not policy."},
     "us-119-sres-817": {"drop":["econ_workers"],"why":"En bloc nominations resolution (procedure); the key came from nominee names, not policy."},
-    "us-119-hr-1908": {"add":["stock_trading_ban"],"why":"End Congressional Stock Trading Act: the stock trading ban topic already exists."},
-    "us-119-hr-4890": {"add":["stock_trading_ban"],"why":"Ending Trading and Holdings in Congressional Stocks (ETHICS) Act: the stock trading ban topic already exists."},
-    "us-119-s-1498": {"add":["stock_trading_ban"],"why":"HONEST Act: halts stock transactions by Members of Congress; the stock trading ban topic already exists."},
+    "us-119-hr-1908": {"add":["stock_trading_ban"],"drop":[],"why":"End Congressional Stock Trading Act: the stock trading ban topic already exists. Batch 5: H.R. 1908: Official title: prohibits stock trading and ownership by Members of Congress and their spouses and dependent children."},
+    "us-119-hr-4890": {"add":["stock_trading_ban"],"drop":[],"why":"Ending Trading and Holdings in Congressional Stocks (ETHICS) Act: the stock trading ban topic already exists. Batch 5: H.R. 4890: Official title: prevents Members of Congress and their spouses and dependent children from trading stocks and owning stocks."},
+    "us-119-s-1498": {"add":["stock_trading_ban"],"drop":[],"why":"HONEST Act: halts stock transactions by Members of Congress; the stock trading ban topic already exists. Batch 5: S. 1498: CRS summary: bars the President, Vice President and Members of Congress, and their spouses and dependents, from buying or selling individual stocks."},
     "us-119-hr-7138": {"add":["institutional_homebuyers"],"why":"Stop Wall Street Landlords Act of 2026: large investors owning single-family homes."},
     "us-119-hr-9657": {"add":["institutional_homebuyers"],"why":"Protecting American Homes from Hedge Funds Act: large investors owning single-family homes."},
     "us-118-hr-4366": {"add":["snap_benefits","rural_ag","food_safety","pro_life","gun_rights","broadband","veterans","health_mental","child_care","strong_defense","nato_commitment","homeless","housing_support","cannabis_reform","nuclear_power","energy_production","russia_sanctions","china_policy","healthcare","medicaid","medicare","opioid_crisis"],"why":"Consolidated Appropriations Act, 2024 (six spending bills plus health extensions). Official summary names: SNAP and WIC funding, Agriculture and food-safety inspection, an abortion-funding limit, gun background-check and ATF funding, a broadband loan rescission, VA care and suicide hotline, a VA child care pilot, NATO security investment, homeless assistance grants, rental assistance, a marijuana state-law rider, nuclear and energy programs, a ban on Russian uranium imports, a school-lunch ban on China-sourced poultry and seafood, health program extensions and permanent Medicaid MAT coverage."},
@@ -142,7 +142,7 @@
     "us-118-hr-3208": {"drop":["edu_parental"],"why":"DHS Cybersecurity On-the-Job Training Program Act: federal cyber workforce."},
     "us-118-hr-3838": {"drop":["pro_choice","privacy_rights"],"why":"Preventing Maternal Deaths Reauthorization Act: maternal health data and review."},
     "us-118-hr-8289": {"drop":["housing","privacy_rights"],"why":"Airport and Airway Extension Act of 2024, Part II: FAA funding extension."},
-    "us-119-s-1096": {"drop":["tariffs_growth"],"why":"Preserve Access to Affordable Generics and Biosimilars Act: drug patent settlements, not tariffs."},
+    "us-119-s-1096": {"drop":["tariffs_growth"],"why":"Preserve Access to Affordable Generics and Biosimilars Act: drug patent settlements, not tariffs. Batch 5: Preserve Access to Affordable Generics and Biosimilars Act: CRS says it bars pay-for-delay patent deals; nothing on tariffs."},
     "us-119-s-1244": {"drop":["edu_college_cost"],"why":"Education Savings Accounts for Military Families Act: K-12 savings accounts, not college cost."},
     "us-119-hjres-142": {"drop":["econ_workers"],"why":"Disapproves a D.C. Council income and franchise tax law: not about workers."},
     "us-119-sres-852": {"drop":["justice_reform"],"why":"Resolution asking for information on Israel's human-rights practices: not criminal-justice reform."},
@@ -175,7 +175,10 @@
     "us-119-hr-10786": {"drop":["edu_college_cost"],"why":"Official title: requires students to pass the naturalization civics test to graduate; not college cost."},
     "us-119-hr-1188": {"drop":["tough_on_crime"],"why":"Police CAMERA Act: CRS says grants for body-worn cameras; no criminal penalties."},
     "us-119-hr-4324": {"drop":["power_of_purse"],"why":"Batch 4: One Subject at a Time Act: CRS says it limits bills to one subject; it does not touch whether the executive spends what Congress appropriated."},
-    "us-119-hr-5582": {"drop":["gov_regulation"],"why":"Batch 4: Patients Deserve Price Tags Act: requires hospital and insurer price disclosure; it adds rules rather than cutting red tape."},
-    "us-119-s-2355": {"drop":["gov_regulation"],"why":"Batch 4: Patients Deserve Price Tags Act: requires hospital and insurer price disclosure; it adds rules rather than cutting red tape."}
+    "us-119-hr-5582": {"add":["healthcare_market"],"drop":["gov_regulation","healthcare"],"why":"Batch 4: Patients Deserve Price Tags Act: requires hospital and insurer price disclosure; it adds rules rather than cutting red tape. Batch 5: H.R. 5582: Official title: provides for hospital and insurer price transparency."},
+    "us-119-s-2355": {"add":["healthcare_market"],"drop":["gov_regulation","healthcare"],"why":"Batch 4: Patients Deserve Price Tags Act: requires hospital and insurer price disclosure; it adds rules rather than cutting red tape. Batch 5: S. 2355: Official title: provides for hospital and insurer price transparency."},
+    "us-119-hr-267": {"drop":["healthcare","health_drug_prices","gov_transparency"],"why":"Batch 5: H.R. 267: CRS summary: hospitals and health plans must publish their negotiated rates, cash prices and costs for services."},
+    "us-119-hr-9393": {"add":["healthcare_market"],"drop":["healthcare"],"why":"Batch 5: H.R. 9393: Official title: promotes price transparency in the health care sector."},
+    "us-119-s-154": {"drop":["lands_preserve"],"why":"Batch 5: S. 154: CRS summary: extends pilot projects to raise water levels in the Upper Colorado River Basin and Lake Mead during drought."}
   }
 }

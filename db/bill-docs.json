@@ -4628,7 +4628,7 @@
     {
      "i": "Support for Israel",
      "k": "israel_support",
-     "l": "Would have blocked an export-licence amendment for defense articles and data for Israel; the Senate refused to discharge it 17-80.",
+     "l": "Would have blocked an export-license amendment for defense articles and data for Israel; the Senate refused to discharge it 17-80.",
      "d": "o"
     }
    ],
@@ -8341,6 +8341,101 @@
     "a": "2025-01-03"
    }
   },
+  "119|H.R. 24": {
+   "s": "119",
+   "n": "H.R. 24",
+   "c": "house",
+   "t": "Federal Reserve Transparency Act of 2025",
+   "m": [
+    {
+     "i": "Audit Spending & the Fed",
+     "k": "audit_spending",
+     "l": "Would require a full GAO audit of the Federal Reserve Board and Federal Reserve banks within 12 months.",
+     "d": "s"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would require a full GAO audit of the Federal Reserve Board and Federal Reserve banks within 12 months.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "massie"
+    ],
+    "c": [
+     "andy_biggs",
+     "boebert",
+     "mike_bost",
+     "josh_brecheen",
+     "tim_burchett",
+     "eric_burlison",
+     "kat_cammack",
+     "ben_cline",
+     "michael_cloud",
+     "mike_collins",
+     "eli_crane",
+     "rick_crawford",
+     "warren_davidson",
+     "ron_estes",
+     "brad_finstad",
+     "fitzpatrick",
+     "paul_gosar",
+     "mtg",
+     "h_griffith",
+     "harriet_hageman",
+     "luna",
+     "nancy_mace",
+     "tom_mcclintock",
+     "rich_mccormick",
+     "mary_miller",
+     "john_moolenaar",
+     "barry_moore",
+     "ralph_norman",
+     "andrew_ogles",
+     "gary_palmer",
+     "scott_perry",
+     "chip_roy",
+     "john_rutherford",
+     "victoria_spartz",
+     "w_steube",
+     "claudia_tenney",
+     "randy_weber",
+     "daniel_webster",
+     "gus_bilirakis",
+     "guthrie",
+     "andy_harris",
+     "tony_wied",
+     "abraham_hamadeh",
+     "michael_rulli",
+     "sheri_biggs"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/24",
+   "crs": {
+    "b": "This bill directs the Government Accountability Office (GAO) to complete, within 12 months, an audit of the Federal Reserve Board and Federal Reserve banks. In addition, the bill allows the GAO to audit the Federal Reserve Board and Federal Reserve banks with respect to (1) international financial transactions; (2) deliberations, decisions, or actions on monetary policy matters; (3) transactions made under the…",
+    "x": "direction of the Federal Open Market Committee; and (4) discussions or communications among Federal Reserve officers, board members, and employees regarding any of these matters.",
+    "d": "Introduced in House",
+    "a": "2025-01-03"
+   }
+  },
   "119|H.R. 26": {
    "s": "119",
    "n": "H.R. 26",
@@ -9192,6 +9287,45 @@
     "a": "2025-01-03"
    }
   },
+  "119|H.R. 267": {
+   "s": "119",
+   "n": "H.R. 267",
+   "c": "house",
+   "t": "Health Care PRICE Transparency Act",
+   "m": [
+    {
+     "i": "Market-Based Healthcare",
+     "k": "healthcare_market",
+     "l": "Would require hospitals and health plans to publish their negotiated rates and prices.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-09"
+   },
+   "sp": {
+    "s": [
+     "warren_davidson"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/267",
+   "crs": {
+    "b": "Health Care Prices Revealed and Information to Consumers Explained Transparency Act or the Health Care PRICE Transparency Act This bill provides statutory authority for requirements for hospitals and health insurance plans to disclose certain information about the costs for items and services.",
+    "x": "Specifically, hospitals must publish in their list of standard charges certain rates negotiated with insurers, discounts for cash payments, and billing codes. Further, hospitals generally must publish the standard charges for the services provided by the hospital that may be scheduled in advance. Additionally, insurance plans must publish the in-network and out-of-network charges for covered items and services and the negotiated prices for covered prescription drugs. Plans must provide a tool for consumers to search for this cost information. Consumers also may request additional information about the costs of specific items or services under their plans.",
+    "d": "Introduced in House",
+    "a": "2025-01-09"
+   }
+  },
   "119|H.R. 276": {
    "s": "119",
    "n": "H.R. 276",
@@ -9672,6 +9806,132 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/809"
+  },
+  "119|H.R. 833": {
+   "s": "119",
+   "n": "H.R. 833",
+   "c": "house",
+   "t": "Educational Choice for Children Act of 2025",
+   "m": [
+    {
+     "i": "School Choice & Education Freedom",
+     "k": "school_choice",
+     "l": "Would give a tax credit for donations to nonprofits that give K-12 education scholarships.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-31"
+   },
+   "sp": {
+    "s": [
+     "adrian_smith"
+    ],
+    "c": [
+     "owens",
+     "walberg",
+     "mike_kelly",
+     "rudy_yakym",
+     "darin_lahood",
+     "julia_letlow",
+     "mariannette_miller_meeks",
+     "donalds",
+     "claudia_tenney",
+     "bmoore",
+     "randy_feenstra",
+     "nicole_malliotakis",
+     "kevin_hern",
+     "mike_lawler",
+     "vince_fong",
+     "mike_carey",
+     "hudson",
+     "maria_salazar",
+     "c_franklin",
+     "dan_crenshaw",
+     "joe_wilson",
+     "john_rose",
+     "randy_weber",
+     "juan_ciscomani",
+     "john_moolenaar",
+     "rick_allen",
+     "neal_dunn",
+     "gregory_murphy",
+     "ben_cline",
+     "daniel_meuser",
+     "william_timmons",
+     "jack_bergman",
+     "john_joyce",
+     "ashley_hinson",
+     "michael_turner",
+     "david_kustoff",
+     "brad_finstad",
+     "ryan_mackenzie",
+     "tracey_mann",
+     "john_james",
+     "bryan_steil",
+     "mike_haridopolos",
+     "pete_stauber",
+     "nancy_mace",
+     "lloyd_smucker",
+     "bill_huizenga",
+     "michael_baumgartner",
+     "ken_calvert",
+     "michael_rulli",
+     "laurel_lee",
+     "pat_harrigan",
+     "john_rutherford",
+     "sheri_biggs",
+     "mark_messmer",
+     "rich_mccormick",
+     "david_rouzer",
+     "jeff_hurd",
+     "mary_miller",
+     "young_kim",
+     "mike_bost",
+     "kevin_kiley",
+     "john_mcguire",
+     "guthrie",
+     "stephanie_bice",
+     "chris_smith",
+     "tim_moore",
+     "mike_collins",
+     "max_miller",
+     "troy_balderson",
+     "stefanik",
+     "nicholas_langworthy",
+     "nicolas_lalota",
+     "pete_sessions",
+     "tom_barrett",
+     "jeff_crank",
+     "brian_babin",
+     "thomas_tiffany",
+     "troy_downing",
+     "abraham_hamadeh",
+     "nathaniel_moran",
+     "andy_barr",
+     "eric_burlison",
+     "jim_jordan",
+     "daniel_webster",
+     "robert_onder",
+     "erin_houchin",
+     "french_hill",
+     "vern_buchanan",
+     "gary_palmer",
+     "ann_wagner",
+     "gabe_evans"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-31",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/833"
   },
   "119|H.R. 871": {
    "s": "119",
@@ -11269,6 +11529,54 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1366"
   },
+  "119|H.R. 1416": {
+   "s": "119",
+   "n": "H.R. 1416",
+   "c": "house",
+   "t": "Parental Oversight and Educational Transparency Act",
+   "m": [
+    {
+     "i": "Parental Rights in Schools",
+     "k": "edu_parental",
+     "l": "Would require schools to get written parent consent before certain student surveys and screenings.",
+     "d": "s"
+    },
+    {
+     "i": "Privacy & Big-Tech Accountability",
+     "k": "privacy_rights",
+     "l": "Would require schools to get written parent consent before certain student surveys and screenings.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-18"
+   },
+   "sp": {
+    "s": [
+     "harriet_hageman"
+    ],
+    "c": [
+     "mary_miller"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-18",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1416",
+   "crs": {
+    "b": "This bill requires local educational agencies (LEAs) to provide additional notification to, and receive written consent from, parents of students regarding certain school activities that relate to students' privacy. Under current law, an LEA must annually notify parents of the specific or approximate dates during the school year when specified activities involving information collection, surveys, and screenings are…",
+    "x": "scheduled or expected to be scheduled. In addition to this required notification, the bill requires an LEA to directly notify a student's parent 14 days before the scheduled activity and receive written consent from the parent in order for the student to participate in the activity.",
+    "d": "Introduced in House",
+    "a": "2025-02-18"
+   }
+  },
   "119|H.R. 1438": {
    "s": "119",
    "n": "H.R. 1438",
@@ -12214,6 +12522,52 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1862"
+  },
+  "119|H.R. 1908": {
+   "s": "119",
+   "n": "H.R. 1908",
+   "c": "house",
+   "t": "End Congressional Stock Trading Act",
+   "m": [
+    {
+     "i": "Ban Congressional Stock Trading",
+     "k": "stock_trading_ban",
+     "l": "Would bar members of Congress, spouses and dependent children from trading or owning stocks.",
+     "d": "s"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would bar members of Congress, spouses and dependent children from trading or owning stocks.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-06"
+   },
+   "sp": {
+    "s": [
+     "tim_burchett"
+    ],
+    "c": [
+     "wesley_hunt",
+     "jefferson_van_drew",
+     "john_joyce",
+     "abraham_hamadeh",
+     "chris_smith"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-06",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1908"
   },
   "119|H.R. 1919": {
    "s": "119",
@@ -13670,6 +14024,50 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3062"
   },
+  "119|H.R. 3089": {
+   "s": "119",
+   "n": "H.R. 3089",
+   "c": "house",
+   "t": "More Paid Leave for More Americans Act",
+   "m": [
+    {
+     "i": "Paid Family & Medical Leave",
+     "k": "paid_leave",
+     "l": "Would give grants to states to run paid family leave programs.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-04-30"
+   },
+   "sp": {
+    "s": [
+     "stephanie_bice"
+    ],
+    "c": [
+     "chrissy_houlahan",
+     "mariannette_miller_meeks",
+     "haley_stevens",
+     "julia_letlow",
+     "donald_beyer",
+     "randy_feenstra",
+     "jimmy_gomez",
+     "ryan_mackenzie",
+     "gilbert_cisneros"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-30",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3089"
+  },
   "119|H.R. 3106": {
    "s": "119",
    "n": "H.R. 3106",
@@ -13707,6 +14105,55 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3106"
+  },
+  "119|H.R. 3125": {
+   "s": "119",
+   "n": "H.R. 3125",
+   "c": "house",
+   "t": "Rural Broadband Assistance Act",
+   "m": [
+    {
+     "i": "Farmers & Rural Communities",
+     "k": "rural_ag",
+     "l": "Would fund technical help and training to expand broadband in rural communities.",
+     "d": "s"
+    },
+    {
+     "i": "Universal Broadband",
+     "k": "broadband",
+     "l": "Would fund technical help and training to expand broadband in rural communities.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-04-30"
+   },
+   "sp": {
+    "s": [
+     "david_taylor"
+    ],
+    "c": [
+     "eric_sorensen",
+     "eugene_vindman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-30",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3125",
+   "crs": {
+    "b": "This bill provides statutory authority for a grant program that supports the provision of technical assistance and training to facilitate rural broadband expansion. This program is administered by the Department of Agriculture (USDA) and is known as the Broadband Technical Assistance program.",
+    "x": "Under the program, USDA makes grants to organizations that will provide or receive broadband-related technical assistance and training. This assistance and training must support expanded broadband access in rural communities. Grantees may provide or receive assistance and training related to (1) identifying broadband funding sources; (2) preparing applications for broadband funding; and (3) improving operations of existing broadband facilities, among other topics. The bill requires USDA to prioritize applicants that have experience providing technical assistance and training to rural entities. Separately, the bill repeals a requirement related to the use of certain funds for a database of rural broadband projects, reporting requirements, and oversight of related USDA broadband programs.",
+    "d": "Introduced in House",
+    "a": "2025-04-30"
+   }
   },
   "119|H.R. 3209": {
    "s": "119",
@@ -13748,6 +14195,39 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3209"
+  },
+  "119|H.R. 3375": {
+   "s": "119",
+   "n": "H.R. 3375",
+   "c": "house",
+   "t": "Fair Prescription Drug Prices for Americans Act",
+   "m": [
+    {
+     "i": "Lower Prescription Drug Prices",
+     "k": "health_drug_prices",
+     "l": "Would cap the U.S. list price of certain drugs at their average list price in certain other nations.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-05-13"
+   },
+   "sp": {
+    "s": [
+     "jefferson_van_drew"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-13",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3375"
   },
   "119|H.R. 3486": {
    "s": "119",
@@ -13956,6 +14436,43 @@
     "a": "2025-05-20"
    }
   },
+  "119|H.R. 3519": {
+   "s": "119",
+   "n": "H.R. 3519",
+   "c": "house",
+   "t": "Universal School Choice Act",
+   "m": [
+    {
+     "i": "School Choice & Education Freedom",
+     "k": "school_choice",
+     "l": "Would give a tax credit for donations to nonprofits that give K-12 education scholarships.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-05-20"
+   },
+   "sp": {
+    "s": [
+     "owens"
+    ],
+    "c": [
+     "donalds",
+     "rfine"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-20",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3519"
+  },
   "119|H.R. 3535": {
    "s": "119",
    "n": "H.R. 3535",
@@ -14002,6 +14519,51 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3535"
+  },
+  "119|H.R. 3546": {
+   "s": "119",
+   "n": "H.R. 3546",
+   "c": "house",
+   "t": "Prescription Drug Price Relief Act of 2025",
+   "m": [
+    {
+     "i": "Lower Prescription Drug Prices",
+     "k": "health_drug_prices",
+     "l": "Would end exclusive rights for brand-name drugs priced higher than in other countries so cheaper versions can be sold.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-05-21"
+   },
+   "sp": {
+    "s": [
+     "khanna"
+    ],
+    "c": [
+     "jan_schakowsky",
+     "jayapal",
+     "omar",
+     "yassamin_ansari"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-21",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3546",
+   "crs": {
+    "b": "This bill requires the Department of Health and Human Services (HHS) to review brand-name drugs annually for excessive pricing and, if a drug is found to be priced excessively, to void any exclusivity granted to its sponsor. Specifically, HHS must review all brand-name drug prices at least annually and upon petition.",
+    "x": "If any such drugs are found to be excessively priced, HHS must (1) void any government-granted exclusivity; (2) issue open, nonexclusive licenses for the drugs; and (3) expedite the review of corresponding applications for generic drugs and biosimilar biological products. HHS must also create a public database with its determinations for each drug. An entity accepting an open, nonexclusive license under these provisions must pay a reasonable royalty to the holder of the relevant patent or approved new drug application, and must price the generic drug or biosimilar below the excessive rate. Under the bill, a price is considered excessive if the domestic average manufacturing price exceeds the median price for the drug in Canada, the United Kingdom, Germany, France, and Japan. If a price does not meet this criteria, or if pricing information is unavailable in at least three of these countries, the price is still considered excessive if it is higher than reasonable in light of specified factors, including development cost, revenue, and the size of the affected patient population. The bill also requires drug manufacturers to report specified financial information for brand-name drugs, including research and advertising expenditures.",
+    "d": "Introduced in House",
+    "a": "2025-05-21"
+   }
   },
   "119|H.R. 3554": {
    "s": "119",
@@ -15397,6 +15959,63 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4827"
   },
+  "119|H.R. 4890": {
+   "s": "119",
+   "n": "H.R. 4890",
+   "c": "house",
+   "t": "Ending Trading and Holdings in Congressional Stocks (ETHICS) Act",
+   "m": [
+    {
+     "i": "Ban Congressional Stock Trading",
+     "k": "stock_trading_ban",
+     "l": "Would bar members of Congress, spouses and dependent children from trading or owning stocks.",
+     "d": "s"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would bar members of Congress, spouses and dependent children from trading or owning stocks.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-08-05"
+   },
+   "sp": {
+    "s": [
+     "raja_krishnamoorthi"
+    ],
+    "c": [
+     "michael_cloud",
+     "aoc",
+     "neguse",
+     "josh_riley",
+     "jennifer_kiggans",
+     "seth_magaziner",
+     "mary_scanlon",
+     "paul_tonko",
+     "mike_levin",
+     "mike_lawler",
+     "khanna",
+     "chris_deluzio",
+     "keith_self",
+     "fitzpatrick",
+     "seth_moulton",
+     "john_joyce"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-08-05",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4890"
+  },
   "119|H.R. 4922": {
    "s": "119",
    "n": "H.R. 4922",
@@ -16435,6 +17054,53 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5552"
   },
+  "119|H.R. 5582": {
+   "s": "119",
+   "n": "H.R. 5582",
+   "c": "house",
+   "t": "Patients Deserve Price Tags Act",
+   "m": [
+    {
+     "i": "Market-Based Healthcare",
+     "k": "healthcare_market",
+     "l": "Would require hospitals and insurers to make their prices public.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-09-26"
+   },
+   "sp": {
+    "s": [
+     "john_james"
+    ],
+    "c": [
+     "maggie_goodlander",
+     "jennifer_kiggans",
+     "don_davis",
+     "owens",
+     "eugene_vindman",
+     "ken_calvert",
+     "gabe_vasquez",
+     "russ_fulcher",
+     "randy_weber",
+     "victoria_spartz",
+     "cleo_fields",
+     "andre_carson"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-26",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5582"
+  },
   "119|H.R. 5646": {
    "s": "119",
    "n": "H.R. 5646",
@@ -16937,6 +17603,42 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6738"
+  },
+  "119|H.R. 6860": {
+   "s": "119",
+   "n": "H.R. 6860",
+   "c": "house",
+   "t": "Parental Rights Relief Act",
+   "m": [
+    {
+     "i": "Parental Rights in Schools",
+     "k": "edu_parental",
+     "l": "Would let parents and eligible students sue to protect certain education-related rights.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-12-18"
+   },
+   "sp": {
+    "s": [
+     "harriet_hageman"
+    ],
+    "c": [
+     "glenn_grothman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-12-18",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6860"
   },
   "119|H.R. 6937": {
    "s": "119",
@@ -17661,6 +18363,66 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7522"
   },
+  "119|H.R. 7555": {
+   "s": "119",
+   "n": "H.R. 7555",
+   "c": "house",
+   "t": "Audit the Pentagon Act of 2026",
+   "m": [
+    {
+     "i": "Audit Spending & the Fed",
+     "k": "audit_spending",
+     "l": "Would push the Department of Defense to pass a clean audit of its financial statements.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-02-12"
+   },
+   "sp": {
+    "s": [
+     "mark_pocan"
+    ],
+    "c": [
+     "andy_biggs",
+     "omar",
+     "lateefah_simon",
+     "jim_mcgovern",
+     "delia_ramirez",
+     "jan_schakowsky",
+     "mark_desaulnier",
+     "melanie_stansbury",
+     "nadler",
+     "summer_lee",
+     "gwen_moore",
+     "tlaib",
+     "valerie_foushee",
+     "bonnie_watson_coleman",
+     "chuy_garcia",
+     "danny_davis",
+     "jayapal",
+     "glenn_grothman",
+     "harriet_hageman",
+     "kweisi_mfume",
+     "shri_thanedar",
+     "lloyd_doggett"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-02-12",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7555"
+  },
   "119|H.R. 7567": {
    "s": "119",
    "n": "H.R. 7567",
@@ -17908,6 +18670,247 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7767"
   },
+  "119|H.R. 7802": {
+   "s": "119",
+   "n": "H.R. 7802",
+   "c": "house",
+   "t": "DISCLOSE Act of 2026",
+   "m": [
+    {
+     "i": "Foreign Election Interference",
+     "k": "foreign_election_interference",
+     "l": "Would require more disclosure of election spending and widen the ban on foreign money in elections.",
+     "d": "s"
+    },
+    {
+     "i": "Get Money Out of Politics",
+     "k": "campaign_finance",
+     "l": "Would require more disclosure of election spending and widen the ban on foreign money in elections.",
+     "d": "s"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would require more disclosure of election spending and widen the ban on foreign money in elections.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-03-04"
+   },
+   "sp": {
+    "s": [
+     "chris_pappas"
+    ],
+    "c": [
+     "raskin",
+     "joseph_morelle",
+     "gabe_amo",
+     "becca_balint",
+     "nanette_barragan",
+     "joyce_beatty",
+     "ami_bera",
+     "sanford_bishop",
+     "julia_brownley",
+     "nicole_nikki_budzinski",
+     "salud_carbajal",
+     "andre_carson",
+     "troy_carter",
+     "casar",
+     "ed_case",
+     "sean_casten",
+     "kathy_castor",
+     "joaquin_castro",
+     "emanuel_cleaver",
+     "steve_cohen",
+     "angie_craig",
+     "crockett",
+     "jason_crow",
+     "sharice_davids",
+     "danny_davis",
+     "madeleine_dean",
+     "diana_degette",
+     "delauro",
+     "delbene",
+     "chris_deluzio",
+     "mark_desaulnier",
+     "maxine_dexter",
+     "debbie_dingell",
+     "lloyd_doggett",
+     "sarah_elfreth",
+     "veronica_escobar",
+     "dwight_evans",
+     "lizzie_fletcher",
+     "valerie_foushee",
+     "lois_frankel",
+     "maxwell_frost",
+     "john_garamendi",
+     "robert_garcia",
+     "sylvia_garcia",
+     "jared_golden",
+     "dan_goldman",
+     "jimmy_gomez",
+     "maggie_goodlander",
+     "josh_gottheimer",
+     "al_green",
+     "josh_harder",
+     "jim_himes",
+     "chrissy_houlahan",
+     "steny_hoyer",
+     "valerie_hoyle",
+     "jared_huffman",
+     "glenn_ivey",
+     "jonathan_jackson",
+     "hank_johnson",
+     "sydney_kamlager_dove",
+     "william_keating",
+     "robin_kelly",
+     "timothy_kennedy",
+     "khanna",
+     "raja_krishnamoorthi",
+     "greg_landsman",
+     "rick_larsen",
+     "john_larson",
+     "susie_lee",
+     "summer_lee",
+     "teresa_leger_fernandez",
+     "mike_levin",
+     "ted_lieu",
+     "zoe_lofgren",
+     "stephen_lynch",
+     "seth_magaziner",
+     "john_mannion",
+     "doris_matsui",
+     "sarah_mcbride",
+     "april_mcclain_delaney",
+     "jennifer_mcclellan",
+     "betty_mccollum",
+     "jim_mcgovern",
+     "lamonica_mciver",
+     "grace_meng",
+     "dave_min",
+     "jared_moskowitz",
+     "seth_moulton",
+     "kevin_mullin",
+     "nadler",
+     "neguse",
+     "johnny_olszewski",
+     "jimmy_panetta",
+     "nancy_pelosi",
+     "scott_peters",
+     "brittany_pettersen",
+     "mark_pocan",
+     "mike_quigley",
+     "delia_ramirez",
+     "emily_randall",
+     "deborah_ross",
+     "andrea_salinas",
+     "mary_scanlon",
+     "jan_schakowsky",
+     "brad_schneider",
+     "hillary_scholten",
+     "bobby_scott",
+     "terri_sewell",
+     "brad_sherman",
+     "lateefah_simon",
+     "adam_smith",
+     "melanie_stansbury",
+     "greg_stanton",
+     "haley_stevens",
+     "marilyn_strickland",
+     "tom_suozzi",
+     "takano",
+     "shri_thanedar",
+     "dina_titus",
+     "tlaib",
+     "jill_tokuda",
+     "paul_tonko",
+     "norma_torres",
+     "lori_trahan",
+     "lauren_underwood",
+     "juan_vargas",
+     "marc_veasey",
+     "james_walkinshaw",
+     "bonnie_watson_coleman",
+     "frederica_wilson",
+     "lucy_mcbath",
+     "jim_costa",
+     "torres",
+     "suzanne_bonamici",
+     "debbie_wasserman_schultz",
+     "joe_courtney",
+     "george_latimer",
+     "donald_norcross",
+     "kweisi_mfume",
+     "eugene_vindman",
+     "jahana_hayes",
+     "eric_sorensen",
+     "aguilar",
+     "kelly_morrison",
+     "julie_johnson",
+     "vicente_gonzalez",
+     "suhas_subramanyam",
+     "robert_menendez",
+     "jake_auchincloss",
+     "chellie_pingree",
+     "adriano_espaillat",
+     "judy_chu",
+     "cleo_fields",
+     "bill_foster",
+     "linda_sanchez",
+     "janelle_bynum",
+     "brendan_boyle",
+     "gabe_vasquez",
+     "pallone",
+     "ayanna_pressley",
+     "yassamin_ansari",
+     "chuy_garcia",
+     "laura_friedman",
+     "omar",
+     "herbert_conaway",
+     "nellie_pou",
+     "nikema_williams",
+     "frank_mrvan",
+     "derek_tran",
+     "patrick_ryan",
+     "shontel_brown",
+     "kristen_mcdonald_rivet",
+     "donald_beyer",
+     "marie_gluesenkamp_perez",
+     "don_davis",
+     "analilia_mejia",
+     "josh_riley",
+     "maxine_waters",
+     "adelita_grijalva",
+     "steven_horsford",
+     "wesley_bell",
+     "morgan_mcgarvey",
+     "kclark",
+     "luz_rivas",
+     "jayapal"
+    ]
+   },
+   "su": {
+    "c": 4
+   },
+   "h": [
+    {
+     "d": "2026-03-04",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7802",
+   "crs": {
+    "b": "Democracy Is Strengthened by Casting Light On Spending in Elections Act of 2026 or the DISCLOSE Act of 2026 This bill addresses campaign finance, including by expanding the prohibition on campaign spending by foreign nationals, requiring additional disclosures of campaign expenditures, and requiring additional disclosures regarding certain political advertisements.",
+    "x": "Specifically, the bill expands existing foreign money prohibitions to include disbursements for paid web-based or digital communications and federal judicial nomination communications. It also prohibits foreign nationals from contributing to campaigns related to ballot initiatives and referenda. The Government Accountability Office must, for each four-year election cycle, study and report on the incidence of illicit foreign money in federal elections. Next, the bill makes it unlawful to establish or use a corporation, company, or other entity with the intent to conceal an election contribution or donation by a foreign national. A violator is subject to criminal penalties—a fine, a prison term of up to five years, or both. Covered organizations (e.g., corporations, labor organizations, and political organizations) must, within 24 hours, file reports with the Federal Election Commission to disclose campaign expenditures of more than $10,000 during an election cycle. The bill also requires organizations to provide additional disclosures regarding political advertisements, including the donors who contributed the most money to that organization in the last year.",
+    "d": "Introduced in House",
+    "a": "2026-03-04"
+   }
+  },
   "119|H.R. 7902": {
    "s": "119",
    "n": "H.R. 7902",
@@ -18113,6 +19116,50 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7974"
+  },
+  "119|H.R. 8147": {
+   "s": "119",
+   "n": "H.R. 8147",
+   "c": "house",
+   "t": "Prioritizing Rural Broadband Affordability Act",
+   "m": [
+    {
+     "i": "Farmers & Rural Communities",
+     "k": "rural_ag",
+     "l": "Would require rural broadband grants to consider whether the service is affordable.",
+     "d": "s"
+    },
+    {
+     "i": "Universal Broadband",
+     "k": "broadband",
+     "l": "Would require rural broadband grants to consider whether the service is affordable.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-03-27"
+   },
+   "sp": {
+    "s": [
+     "april_mcclain_delaney"
+    ],
+    "c": [
+     "rob_bresnahan",
+     "josh_riley",
+     "fitzpatrick"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-03-27",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8147"
   },
   "119|H.R. 8352": {
    "s": "119",
@@ -18894,6 +19941,42 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9237"
   },
+  "119|H.R. 9393": {
+   "s": "119",
+   "n": "H.R. 9393",
+   "c": "house",
+   "t": "Lower Costs, More Transparency Act of 2026",
+   "m": [
+    {
+     "i": "Market-Based Healthcare",
+     "k": "healthcare_market",
+     "l": "Would promote price transparency in health care.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-06-23"
+   },
+   "sp": {
+    "s": [
+     "guthrie"
+    ],
+    "c": [
+     "pallone"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-23",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9393"
+  },
   "119|H.R. 9414": {
    "s": "119",
    "n": "H.R. 9414",
@@ -19035,6 +20118,53 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9421"
+  },
+  "119|H.R. 9519": {
+   "s": "119",
+   "n": "H.R. 9519",
+   "c": "house",
+   "t": "Social Security 2100 Act",
+   "m": [
+    {
+     "i": "Invest in Public Services",
+     "k": "gov_services",
+     "l": "Would protect the Social Security system and improve benefits for current and future generations.",
+     "d": "s"
+    },
+    {
+     "i": "Protect Social Security & Medicare",
+     "k": "social_security",
+     "l": "Would protect the Social Security system and improve benefits for current and future generations.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-06-29"
+   },
+   "sp": {
+    "s": [
+     "john_larson"
+    ],
+    "c": [
+     "timothy_kennedy",
+     "delbene",
+     "jahana_hayes",
+     "joe_courtney",
+     "gabe_amo",
+     "salud_carbajal"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-29",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9519"
   },
   "119|H.R. 9634": {
    "s": "119",
@@ -20610,6 +21740,12 @@
      "l": "Would withhold pay from Members of Congress in a chamber that has not adopted a balanced budget resolution."
     },
     {
+     "i": "Congressional Pay",
+     "k": "congress_pay",
+     "l": "Would withhold pay from Members of Congress in a chamber that has not adopted a balanced budget.",
+     "d": "s"
+    },
+    {
      "i": "Cut Federal Spending & Waste",
      "k": "cut_spending",
      "l": "Would withhold pay from Members of Congress in a chamber that has not adopted a balanced budget resolution.",
@@ -21069,6 +22205,60 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/146"
+  },
+  "119|S. 154": {
+   "s": "119",
+   "n": "S. 154",
+   "c": "senate",
+   "t": "Colorado River Basin System Conservation Extension Act",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Would extend pilot projects to raise water levels in the Upper Colorado River Basin and Lake Mead.",
+     "d": "s"
+    }
+   ],
+   "st": "passed_senate",
+   "sl": "Passed the Senate — not law",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-21"
+   },
+   "sp": {
+    "s": [
+     "hickenlooper"
+    ],
+    "c": [
+     "barrasso",
+     "curtis",
+     "lummis",
+     "bennet"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-21",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2025-06-18",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Energy and Natural Resources discharged by Unanimous Consent."
+    },
+    {
+     "d": "2025-06-18",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Voice Vote."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/154",
+   "crs": {
+    "b": "This bill extends through FY2026 the Bureau of Reclamation's pilot projects to increase water levels in the Upper Colorado River Basin and Lake Mead due to drought conditions.",
+    "d": "Introduced in Senate",
+    "a": "2025-01-21"
+   }
   },
   "119|S. 179": {
    "s": "119",
@@ -21716,6 +22906,70 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/447"
   },
+  "119|S. 485": {
+   "s": "119",
+   "n": "S. 485",
+   "c": "senate",
+   "t": "Regulations from the Executive in Need of Scrutiny Act of 2025",
+   "m": [
+    {
+     "i": "Cut Federal Red Tape",
+     "k": "gov_regulation",
+     "l": "Would let a major federal rule take effect only if Congress passes a resolution approving it.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-02-06"
+   },
+   "sp": {
+    "s": [
+     "rand_paul"
+    ],
+    "c": [
+     "blackburn",
+     "britt",
+     "ted_budd",
+     "kevin_cramer",
+     "crapo",
+     "lankford",
+     "lee",
+     "lummis",
+     "roger_marshall",
+     "moreno",
+     "risch",
+     "rick_scott",
+     "mike_rounds",
+     "schmitt",
+     "sheehy",
+     "tommy_tuberville",
+     "grassley",
+     "daines",
+     "curtis",
+     "todd_young",
+     "jon_husted",
+     "barrasso",
+     "dan_sullivan"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-06",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/485",
+   "crs": {
+    "b": "This bill expands congressional review of federal agency rules and establishes additional procedures for major rules and agency guidance. Specifically, the bill requires the enactment of a joint resolution for a major rule to take effect.",
+    "x": "A major rule is a rule that has resulted in or is likely to result in (1) an annual economic effect of at least $100 million; (2) a major increase in costs or prices for consumers, individual industries, government agencies, or geographic regions; or (3) significant adverse effects on competition, employment, investment, productivity, or innovation. Additionally, major rules approved by a joint resolution under the bill expire, and are no longer effective, 10 years after the enactment of such joint resolution. Further, each agency must annually designate at least 10% of the agency’s major rules that are currently in effect for review and approval by a joint resolution of Congress. Such rules that are not approved shall no longer be in effect. Under the bill, agency guidance documents are considered rules and certain significant guidance documents are considered major rules. Significant guidance documents include guidance anticipated to lead to an annual effect of at least $100 million, or adversely affect in a material way the economy, the environment, public health, or state or local government. The Office of Management and Budget must establish an federal regulatory budget specifying the net amount of incremental regulatory costs allowed by the federal government for the next fiscal year.",
+    "d": "Introduced in Senate",
+    "a": "2025-02-06"
+   }
+  },
   "119|S. 499": {
    "s": "119",
    "n": "S. 499",
@@ -22359,6 +23613,63 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1383"
   },
+  "119|S. 1498": {
+   "s": "119",
+   "n": "S. 1498",
+   "c": "senate",
+   "t": "Halting Ownership and Non-Ethical Stock Transactions (HONEST) Act",
+   "m": [
+    {
+     "i": "Ban Congressional Stock Trading",
+     "k": "stock_trading_ban",
+     "l": "Would bar the President, Vice President, members of Congress and their families from buying or selling individual stocks.",
+     "d": "s"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would bar the President, Vice President, members of Congress and their families from buying or selling individual stocks.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-04-28"
+   },
+   "sp": {
+    "s": [
+     "hawley"
+    ],
+    "c": [
+     "moreno",
+     "jon_ossoff",
+     "peters",
+     "merkley",
+     "cortez_masto"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-28",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2025-12-10",
+     "a": "Reported from Senate committee",
+     "x": "Committee on Homeland Security and Governmental Affairs. Reported by Senator Paul with an amendment in the nature of a substitute. Without written report."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1498",
+   "crs": {
+    "b": "This bill generally prohibits the President, Vice President, and Members of Congress (and their spouses and dependents) from owning, acquiring, or selling certain investments, including individual stocks and digital assets. Violations are subject to specified civil penalties.",
+    "x": "Under the bill, covered officials and their spouses and dependents may not purchase or sell individual stocks, digital assets, or related financial instruments that are not diversified investment funds, Treasury securities, or certain other holdings. The bill also prohibits covered officials, their spouses, or their dependents from maintaining a qualified blind trust. The bill requires covered officials to divest from prohibited investments they, their spouse, or their dependent owns or controls. The bill establishes processes for divestment from qualified blind trusts and disposition of certain inherited investments. Violations are subject to specified civil penalties. Covered officials, their spouses, and their dependents are prohibited from controlling or purchasing prohibited investments until 90 days after the covered official ceases to serve in office. Each applicable supervising ethics office must make related information (e.g., certain notices of divestiture; descriptions of assets held in trusts; and federal loans, grants, or related benefits that the official received) available online in a searchable format. Further, the bill imposes penalties on Members of and candidates for Congress and congressional employees for failing to comply with existing financial disclosure requirements.",
+    "d": "Reported to Senate",
+    "a": "2025-12-10"
+   }
+  },
   "119|S. 1526": {
    "s": "119",
    "n": "S. 1526",
@@ -22939,6 +24250,124 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2302"
   },
+  "119|S. 2327": {
+   "s": "119",
+   "n": "S. 2327",
+   "c": "senate",
+   "t": "Federal Reserve Transparency Act of 2025",
+   "m": [
+    {
+     "i": "Audit Spending & the Fed",
+     "k": "audit_spending",
+     "l": "Would require a full GAO audit of the Federal Reserve Board and Federal Reserve banks within 12 months.",
+     "d": "s"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would require a full GAO audit of the Federal Reserve Board and Federal Reserve banks within 12 months.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-07-17"
+   },
+   "sp": {
+    "s": [
+     "rand_paul"
+    ],
+    "c": [
+     "rick_scott",
+     "blackburn",
+     "risch",
+     "cruz",
+     "todd_young",
+     "barrasso"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-07-17",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2327",
+   "crs": {
+    "b": "This bill directs the Government Accountability Office (GAO) to complete an audit of the Federal Reserve Board and Federal Reserve banks not later than 12 months after enactment. In addition, the bill allows the GAO to audit the Federal Reserve Board and Federal Reserve banks with respect to (1) international financial transactions; (2) deliberations, decisions, or actions on monetary policy matters; (3)…",
+    "x": "transactions made under the direction of the Federal Open Market Committee; and (4) discussions or communications among Federal Reserve officers, board members, and employees regarding any of these matters.",
+    "d": "Introduced in Senate",
+    "a": "2025-07-17"
+   }
+  },
+  "119|S. 2355": {
+   "s": "119",
+   "n": "S. 2355",
+   "c": "senate",
+   "t": "Patients Deserve Price Tags Act",
+   "m": [
+    {
+     "i": "Market-Based Healthcare",
+     "k": "healthcare_market",
+     "l": "Would require hospitals and insurers to make their prices public.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-07-17"
+   },
+   "sp": {
+    "s": [
+     "roger_marshall"
+    ],
+    "c": [
+     "hickenlooper",
+     "grassley",
+     "maggie_hassan",
+     "sheehy",
+     "ernst",
+     "tammy_baldwin",
+     "moreno",
+     "rick_scott",
+     "andy_kim",
+     "jon_husted",
+     "blunt_rochester",
+     "tommy_tuberville",
+     "lummis",
+     "coons",
+     "mullin",
+     "booker",
+     "welch",
+     "peters",
+     "warren",
+     "alan_armstrong",
+     "mark_kelly",
+     "schmitt",
+     "fetterman",
+     "gallego",
+     "shaheen"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-07-17",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-07-27",
+     "a": "Reported from Senate committee",
+     "x": "Committee on Health, Education, Labor, and Pensions. Reported by Senator Cassidy with an amendment in the nature of a substitute. Without written report."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2355"
+  },
   "119|S. 2403": {
    "s": "119",
    "n": "S. 2403",
@@ -23196,6 +24625,44 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2759"
+  },
+  "119|S. 2809": {
+   "s": "119",
+   "n": "S. 2809",
+   "c": "senate",
+   "t": "Transparency in Contracting Act of 2025",
+   "m": [
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would require reporting of price increases on federal contracts awarded without competition.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-09-16"
+   },
+   "sp": {
+    "s": [
+     "warren"
+    ],
+    "c": [
+     "grassley",
+     "ernst",
+     "slotkin"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-09-16",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2809"
   },
   "119|S. 2818": {
    "s": "119",
@@ -23760,6 +25227,105 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3956"
+  },
+  "119|S. 3991": {
+   "s": "119",
+   "n": "S. 3991",
+   "c": "senate",
+   "t": "DISCLOSE Act of 2026",
+   "m": [
+    {
+     "i": "Foreign Election Interference",
+     "k": "foreign_election_interference",
+     "l": "Would require more disclosure of election spending and widen the ban on foreign money in elections.",
+     "d": "s"
+    },
+    {
+     "i": "Get Money Out of Politics",
+     "k": "campaign_finance",
+     "l": "Would require more disclosure of election spending and widen the ban on foreign money in elections.",
+     "d": "s"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would require more disclosure of election spending and widen the ban on foreign money in elections.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-03-04"
+   },
+   "sp": {
+    "s": [
+     "whitehouse"
+    ],
+    "c": [
+     "wyden",
+     "schumer",
+     "van_hollen",
+     "klobuchar",
+     "padilla",
+     "murray",
+     "durbin",
+     "reed",
+     "cantwell",
+     "sanders",
+     "shaheen",
+     "warner",
+     "merkley",
+     "bennet",
+     "gillibrand",
+     "coons",
+     "blumenthal",
+     "schatz",
+     "tammy_baldwin",
+     "chris_murphy",
+     "hirono",
+     "heinrich",
+     "angus_king",
+     "kaine",
+     "warren",
+     "markey",
+     "booker",
+     "peters",
+     "duckworth",
+     "maggie_hassan",
+     "cortez_masto",
+     "tina_smith",
+     "rosen",
+     "mark_kelly",
+     "lujan",
+     "hickenlooper",
+     "jon_ossoff",
+     "warnock",
+     "welch",
+     "fetterman",
+     "schiff",
+     "andy_kim",
+     "gallego",
+     "blunt_rochester",
+     "slotkin",
+     "alsobrooks"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-03-04",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3991",
+   "crs": {
+    "b": "Democracy Is Strengthened by Casting Light On Spending in Elections Act of 2026 or the DISCLOSE Act of 2026 This bill addresses campaign finance, including by expanding the prohibition on campaign spending by foreign nationals, requiring additional disclosures of campaign expenditures, and requiring additional disclosures regarding certain political advertisements.",
+    "x": "Specifically, the bill expands existing foreign money prohibitions to include disbursements for paid web-based or digital communications and federal judicial nomination communications. It also prohibits foreign nationals from contributing to campaigns related to ballot initiatives and referenda. The Government Accountability Office must, for each four-year election cycle, study and report on the incidence of illicit foreign money in federal elections. Next, the bill makes it unlawful to establish or use a corporation, company, or other entity with the intent to conceal an election contribution or donation by a foreign national. A violator is subject to criminal penalties—a fine, a prison term of up to five years, or both. Covered organizations (e.g., corporations, labor organizations, and political organizations) must, within 24 hours, file reports with the Federal Election Commission to disclose campaign expenditures of more than $10,000 during an election cycle. The bill also requires organizations to provide additional disclosures regarding political advertisements, including the donors who contributed the most money to that organization in the last year.",
+    "d": "Introduced in Senate",
+    "a": "2026-03-04"
+   }
   },
   "119|S. 4066": {
    "s": "119",
@@ -24618,6 +26184,66 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5121"
+  },
+  "119|S. 5185": {
+   "s": "119",
+   "n": "S. 5185",
+   "c": "senate",
+   "t": "Audit the Pentagon Act",
+   "m": [
+    {
+     "i": "Audit Spending & the Fed",
+     "k": "audit_spending",
+     "l": "Would cut 2% from any Defense Department unit that does not pass a clean audit.",
+     "d": "s"
+    },
+    {
+     "i": "Cut Federal Spending & Waste",
+     "k": "cut_spending",
+     "l": "Would cut 2% from any Defense Department unit that does not pass a clean audit.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-07-30"
+   },
+   "sp": {
+    "s": [
+     "sanders"
+    ],
+    "c": [
+     "grassley",
+     "wyden",
+     "van_hollen",
+     "warren",
+     "booker",
+     "tina_smith",
+     "markey",
+     "lee",
+     "merkley",
+     "rand_paul",
+     "chris_murphy",
+     "tammy_baldwin",
+     "mark_kelly"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-30",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5185",
+   "crs": {
+    "b": "This bill requires the Department of Defense (DOD) to reduce spending for any department, agency, or other DOD element that DOD determines has not achieved an unqualified opinion on its full financial statements for the calendar year ending during that fiscal year.",
+    "x": "(An unqualified opinio n or clean audit means an auditor has determined the financial statements are presented fairly and provide a true view of an entity’s financial position.) Specifically, the amount available to such department, agency, or element for the fiscal year when the determination is made must be reduced by 2%. Amounts unavailable to such department, agency, or element must be applied on a pro rata basis against each program, project, and activity. DOD must deposit such unavailable amounts in the general fund of the Department of the Treasury for purposes of deficit reduction.",
+    "d": "Introduced in Senate",
+    "a": "2026-07-30"
+   }
   },
   "119|S. 5256": {
    "s": "119",
@@ -27340,6 +28966,55 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/185"
+  },
+  "119|S.Res. 526": {
+   "s": "119",
+   "n": "S.Res. 526",
+   "c": "senate",
+   "t": "A resolution withholding the pay of Senators if a Government shutdown occurs.",
+   "m": [
+    {
+     "i": "Congressional Pay",
+     "k": "congress_pay",
+     "l": "Would hold senators' pay during a shutdown until it ends; the Senate adopted it by voice vote on May 14, 2026.",
+     "d": "s"
+    }
+   ],
+   "st": "adopted",
+   "sl": "Adopted",
+   "o": {
+    "c": "senate",
+    "d": "2025-12-03"
+   },
+   "sp": {
+    "s": [
+     "kennedy_john"
+    ],
+    "c": [
+     "john_cornyn",
+     "ashley_moody",
+     "britt",
+     "collins"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-12-03",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2025-12-17",
+     "a": "Reported from Senate committee",
+     "x": "Committee on Rules and Administration. Reported by Senator McConnell without amendment. Without written report."
+    },
+    {
+     "d": "2026-05-14",
+     "a": "Passed the Senate",
+     "x": "Resolution agreed to in Senate without amendment by Voice Vote."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-resolution/526"
   },
   "119|Vought — OMB": {
    "s": "119",
@@ -51099,101 +52774,6 @@
     "d": "2025-09-19"
    }
   },
-  "119|H.R. 24": {
-   "s": "119",
-   "n": "H.R. 24",
-   "c": "house",
-   "t": "Federal Reserve Transparency Act of 2025",
-   "m": [
-    {
-     "i": "Audit Spending & the Fed",
-     "k": "audit_spending"
-    },
-    {
-     "i": "Transparency & Anti-Corruption",
-     "k": "gov_transparency"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-01-03"
-   },
-   "sp": {
-    "s": [
-     "massie"
-    ],
-    "c": [
-     "andy_biggs",
-     "boebert",
-     "mike_bost",
-     "josh_brecheen",
-     "tim_burchett",
-     "eric_burlison",
-     "kat_cammack",
-     "ben_cline",
-     "michael_cloud",
-     "mike_collins",
-     "eli_crane",
-     "rick_crawford",
-     "warren_davidson",
-     "ron_estes",
-     "brad_finstad",
-     "fitzpatrick",
-     "paul_gosar",
-     "mtg",
-     "h_griffith",
-     "harriet_hageman",
-     "luna",
-     "nancy_mace",
-     "tom_mcclintock",
-     "rich_mccormick",
-     "mary_miller",
-     "john_moolenaar",
-     "barry_moore",
-     "ralph_norman",
-     "andrew_ogles",
-     "gary_palmer",
-     "scott_perry",
-     "chip_roy",
-     "john_rutherford",
-     "victoria_spartz",
-     "w_steube",
-     "claudia_tenney",
-     "randy_weber",
-     "daniel_webster",
-     "gus_bilirakis",
-     "guthrie",
-     "andy_harris",
-     "tony_wied",
-     "abraham_hamadeh",
-     "michael_rulli",
-     "sheri_biggs"
-    ]
-   },
-   "su": {
-    "c": 1
-   },
-   "h": [
-    {
-     "d": "2025-01-03",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/24",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-01-03"
-   },
-   "crs": {
-    "b": "This bill directs the Government Accountability Office (GAO) to complete, within 12 months, an audit of the Federal Reserve Board and Federal Reserve banks. In addition, the bill allows the GAO to audit the Federal Reserve Board and Federal Reserve banks with respect to (1) international financial transactions; (2) deliberations, decisions, or actions on monetary policy matters; (3) transactions made under the…",
-    "x": "direction of the Federal Open Market Committee; and (4) discussions or communications among Federal Reserve officers, board members, and employees regarding any of these matters.",
-    "d": "Introduced in House",
-    "a": "2025-01-03"
-   }
-  },
   "119|H.R. 67": {
    "s": "119",
    "n": "H.R. 67",
@@ -51495,59 +53075,6 @@
     "a": "2025-01-09"
    }
   },
-  "119|H.R. 267": {
-   "s": "119",
-   "n": "H.R. 267",
-   "c": "house",
-   "t": "Health Care PRICE Transparency Act",
-   "m": [
-    {
-     "i": "Expand Healthcare Access",
-     "k": "healthcare"
-    },
-    {
-     "i": "Lower Prescription Drug Prices",
-     "k": "health_drug_prices"
-    },
-    {
-     "i": "Market-Based Healthcare",
-     "k": "healthcare_market"
-    },
-    {
-     "i": "Transparency & Anti-Corruption",
-     "k": "gov_transparency"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-01-09"
-   },
-   "sp": {
-    "s": [
-     "warren_davidson"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-01-09",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/267",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-01-09"
-   },
-   "crs": {
-    "b": "Health Care Prices Revealed and Information to Consumers Explained Transparency Act or the Health Care PRICE Transparency Act This bill provides statutory authority for requirements for hospitals and health insurance plans to disclose certain information about the costs for items and services.",
-    "x": "Specifically, hospitals must publish in their list of standard charges certain rates negotiated with insurers, discounts for cash payments, and billing codes. Further, hospitals generally must publish the standard charges for the services provided by the hospital that may be scheduled in advance. Additionally, insurance plans must publish the in-network and out-of-network charges for covered items and services and the negotiated prices for covered prescription drugs. Plans must provide a tool for consumers to search for this cost information. Consumers also may request additional information about the costs of specific items or services under their plans.",
-    "d": "Introduced in House",
-    "a": "2025-01-09"
-   }
-  },
   "119|H.R. 302": {
    "s": "119",
    "n": "H.R. 302",
@@ -51668,134 +53195,6 @@
     "a": "2025-01-16"
    }
   },
-  "119|H.R. 833": {
-   "s": "119",
-   "n": "H.R. 833",
-   "c": "house",
-   "t": "Educational Choice for Children Act of 2025",
-   "m": [
-    {
-     "i": "School Choice & Education Freedom",
-     "k": "school_choice"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-01-31"
-   },
-   "sp": {
-    "s": [
-     "adrian_smith"
-    ],
-    "c": [
-     "owens",
-     "walberg",
-     "mike_kelly",
-     "rudy_yakym",
-     "darin_lahood",
-     "julia_letlow",
-     "mariannette_miller_meeks",
-     "donalds",
-     "claudia_tenney",
-     "bmoore",
-     "randy_feenstra",
-     "nicole_malliotakis",
-     "kevin_hern",
-     "mike_lawler",
-     "vince_fong",
-     "mike_carey",
-     "hudson",
-     "maria_salazar",
-     "c_franklin",
-     "dan_crenshaw",
-     "joe_wilson",
-     "john_rose",
-     "randy_weber",
-     "juan_ciscomani",
-     "john_moolenaar",
-     "rick_allen",
-     "neal_dunn",
-     "gregory_murphy",
-     "ben_cline",
-     "daniel_meuser",
-     "william_timmons",
-     "jack_bergman",
-     "john_joyce",
-     "ashley_hinson",
-     "michael_turner",
-     "david_kustoff",
-     "brad_finstad",
-     "ryan_mackenzie",
-     "tracey_mann",
-     "john_james",
-     "bryan_steil",
-     "mike_haridopolos",
-     "pete_stauber",
-     "nancy_mace",
-     "lloyd_smucker",
-     "bill_huizenga",
-     "michael_baumgartner",
-     "ken_calvert",
-     "michael_rulli",
-     "laurel_lee",
-     "pat_harrigan",
-     "john_rutherford",
-     "sheri_biggs",
-     "mark_messmer",
-     "rich_mccormick",
-     "david_rouzer",
-     "jeff_hurd",
-     "mary_miller",
-     "young_kim",
-     "mike_bost",
-     "kevin_kiley",
-     "john_mcguire",
-     "guthrie",
-     "stephanie_bice",
-     "chris_smith",
-     "tim_moore",
-     "mike_collins",
-     "max_miller",
-     "troy_balderson",
-     "stefanik",
-     "nicholas_langworthy",
-     "nicolas_lalota",
-     "pete_sessions",
-     "tom_barrett",
-     "jeff_crank",
-     "brian_babin",
-     "thomas_tiffany",
-     "troy_downing",
-     "abraham_hamadeh",
-     "nathaniel_moran",
-     "andy_barr",
-     "eric_burlison",
-     "jim_jordan",
-     "daniel_webster",
-     "robert_onder",
-     "erin_houchin",
-     "french_hill",
-     "vern_buchanan",
-     "gary_palmer",
-     "ann_wagner",
-     "gabe_evans"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-01-31",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/833",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-01-31"
-   }
-  },
   "119|H.R. 1188": {
    "s": "119",
    "n": "H.R. 1188",
@@ -51834,54 +53233,6 @@
     "b": "Police Creating Accountability by Making Effective Recording Available Act of 2025 or the Police CAMERA Act of 2025 This bill authorizes the Bureau of Justice Assistance within the Department of Justice to make grants for states, local governments, and Indian tribes to purchase or lease body-worn cameras for use by law enforcement officers and to implement body-worn camera programs.",
     "d": "Introduced in House",
     "a": "2025-02-11"
-   }
-  },
-  "119|H.R. 1416": {
-   "s": "119",
-   "n": "H.R. 1416",
-   "c": "house",
-   "t": "Parental Oversight and Educational Transparency Act",
-   "m": [
-    {
-     "i": "Parental Rights in Schools",
-     "k": "edu_parental"
-    },
-    {
-     "i": "Privacy & Big-Tech Accountability",
-     "k": "privacy_rights"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-02-18"
-   },
-   "sp": {
-    "s": [
-     "harriet_hageman"
-    ],
-    "c": [
-     "mary_miller"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-02-18",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1416",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-02-18"
-   },
-   "crs": {
-    "b": "This bill requires local educational agencies (LEAs) to provide additional notification to, and receive written consent from, parents of students regarding certain school activities that relate to students' privacy. Under current law, an LEA must annually notify parents of the specific or approximate dates during the school year when specified activities involving information collection, surveys, and screenings are…",
-    "x": "scheduled or expected to be scheduled. In addition to this required notification, the bill requires an LEA to directly notify a student's parent 14 days before the scheduled activity and receive written consent from the parent in order for the student to participate in the activity.",
-    "d": "Introduced in House",
-    "a": "2025-02-18"
    }
   },
   "119|H.R. 1579": {
@@ -51929,48 +53280,6 @@
     "b": "This bill makes actions or decisions of the National Telecommunications and Information Administration concerning the Broadband Equity, Access, and Deployment Program subject to the Freedom of Information Act, which governs the release of federal documents.",
     "d": "Introduced in House",
     "a": "2025-02-25"
-   }
-  },
-  "119|H.R. 1908": {
-   "s": "119",
-   "n": "H.R. 1908",
-   "c": "house",
-   "t": "End Congressional Stock Trading Act",
-   "m": [
-    {
-     "i": "Transparency & Anti-Corruption",
-     "k": "gov_transparency"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-03-06"
-   },
-   "sp": {
-    "s": [
-     "tim_burchett"
-    ],
-    "c": [
-     "wesley_hunt",
-     "jefferson_van_drew",
-     "john_joyce",
-     "abraham_hamadeh",
-     "chris_smith"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-03-06",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1908",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-03-06"
    }
   },
   "119|H.R. 1979": {
@@ -52109,138 +53418,6 @@
     "d": "2026-12-03"
    }
   },
-  "119|H.R. 3089": {
-   "s": "119",
-   "n": "H.R. 3089",
-   "c": "house",
-   "t": "More Paid Leave for More Americans Act",
-   "m": [
-    {
-     "i": "Paid Family & Medical Leave",
-     "k": "paid_leave"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-04-30"
-   },
-   "sp": {
-    "s": [
-     "stephanie_bice"
-    ],
-    "c": [
-     "chrissy_houlahan",
-     "mariannette_miller_meeks",
-     "haley_stevens",
-     "julia_letlow",
-     "donald_beyer",
-     "randy_feenstra",
-     "jimmy_gomez",
-     "ryan_mackenzie",
-     "gilbert_cisneros"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-04-30",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3089",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-04-30"
-   }
-  },
-  "119|H.R. 3125": {
-   "s": "119",
-   "n": "H.R. 3125",
-   "c": "house",
-   "t": "Rural Broadband Assistance Act",
-   "m": [
-    {
-     "i": "Farmers & Rural Communities",
-     "k": "rural_ag",
-     "l": "This program is administered by the Department of Agriculture (USDA) and is known as the Broadband Technical Assistance program."
-    },
-    {
-     "i": "Universal Broadband",
-     "k": "broadband",
-     "l": "This program is administered by the Department of Agriculture (USDA) and is known as the Broadband Technical Assistance program."
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-04-30"
-   },
-   "sp": {
-    "s": [
-     "david_taylor"
-    ],
-    "c": [
-     "eric_sorensen",
-     "eugene_vindman"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-04-30",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3125",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-04-30"
-   },
-   "crs": {
-    "b": "This bill provides statutory authority for a grant program that supports the provision of technical assistance and training to facilitate rural broadband expansion. This program is administered by the Department of Agriculture (USDA) and is known as the Broadband Technical Assistance program.",
-    "x": "Under the program, USDA makes grants to organizations that will provide or receive broadband-related technical assistance and training. This assistance and training must support expanded broadband access in rural communities. Grantees may provide or receive assistance and training related to (1) identifying broadband funding sources; (2) preparing applications for broadband funding; and (3) improving operations of existing broadband facilities, among other topics. The bill requires USDA to prioritize applicants that have experience providing technical assistance and training to rural entities. Separately, the bill repeals a requirement related to the use of certain funds for a database of rural broadband projects, reporting requirements, and oversight of related USDA broadband programs.",
-    "d": "Introduced in House",
-    "a": "2025-04-30"
-   }
-  },
-  "119|H.R. 3375": {
-   "s": "119",
-   "n": "H.R. 3375",
-   "c": "house",
-   "t": "Fair Prescription Drug Prices for Americans Act",
-   "m": [
-    {
-     "i": "Lower Prescription Drug Prices",
-     "k": "health_drug_prices"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-05-13"
-   },
-   "sp": {
-    "s": [
-     "jefferson_van_drew"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-05-13",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3375",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-05-13"
-   }
-  },
   "119|H.R. 3493": {
    "s": "119",
    "n": "H.R. 3493",
@@ -52277,93 +53454,6 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2025-05-19"
-   }
-  },
-  "119|H.R. 3519": {
-   "s": "119",
-   "n": "H.R. 3519",
-   "c": "house",
-   "t": "Universal School Choice Act",
-   "m": [
-    {
-     "i": "School Choice & Education Freedom",
-     "k": "school_choice"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-05-20"
-   },
-   "sp": {
-    "s": [
-     "owens"
-    ],
-    "c": [
-     "donalds",
-     "rfine"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-05-20",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3519",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-05-20"
-   }
-  },
-  "119|H.R. 3546": {
-   "s": "119",
-   "n": "H.R. 3546",
-   "c": "house",
-   "t": "Prescription Drug Price Relief Act of 2025",
-   "m": [
-    {
-     "i": "Lower Prescription Drug Prices",
-     "k": "health_drug_prices",
-     "l": "Specifically, HHS must review all brand-name drug prices at least annually and upon petition."
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-05-21"
-   },
-   "sp": {
-    "s": [
-     "khanna"
-    ],
-    "c": [
-     "jan_schakowsky",
-     "jayapal",
-     "omar",
-     "yassamin_ansari"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-05-21",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3546",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-05-21"
-   },
-   "crs": {
-    "b": "This bill requires the Department of Health and Human Services (HHS) to review brand-name drugs annually for excessive pricing and, if a drug is found to be priced excessively, to void any exclusivity granted to its sponsor. Specifically, HHS must review all brand-name drug prices at least annually and upon petition.",
-    "x": "If any such drugs are found to be excessively priced, HHS must (1) void any government-granted exclusivity; (2) issue open, nonexclusive licenses for the drugs; and (3) expedite the review of corresponding applications for generic drugs and biosimilar biological products. HHS must also create a public database with its determinations for each drug. An entity accepting an open, nonexclusive license under these provisions must pay a reasonable royalty to the holder of the relevant patent or approved new drug application, and must price the generic drug or biosimilar below the excessive rate. Under the bill, a price is considered excessive if the domestic average manufacturing price exceeds the median price for the drug in Canada, the United Kingdom, Germany, France, and Japan. If a price does not meet this criteria, or if pricing information is unavailable in at least three of these countries, the price is still considered excessive if it is higher than reasonable in light of specified factors, including development cost, revenue, and the size of the affected patient population. The bill also requires drug manufacturers to report specified financial information for brand-name drugs, including research and advertising expenditures.",
-    "d": "Introduced in House",
-    "a": "2025-05-21"
    }
   },
   "119|H.R. 4324": {
@@ -52549,59 +53639,6 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2025-07-15"
-   }
-  },
-  "119|H.R. 4890": {
-   "s": "119",
-   "n": "H.R. 4890",
-   "c": "house",
-   "t": "Ending Trading and Holdings in Congressional Stocks (ETHICS) Act",
-   "m": [
-    {
-     "i": "Transparency & Anti-Corruption",
-     "k": "gov_transparency"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-08-05"
-   },
-   "sp": {
-    "s": [
-     "raja_krishnamoorthi"
-    ],
-    "c": [
-     "michael_cloud",
-     "aoc",
-     "neguse",
-     "josh_riley",
-     "jennifer_kiggans",
-     "seth_magaziner",
-     "mary_scanlon",
-     "paul_tonko",
-     "mike_levin",
-     "mike_lawler",
-     "khanna",
-     "chris_deluzio",
-     "keith_self",
-     "fitzpatrick",
-     "seth_moulton",
-     "john_joyce"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-08-05",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4890",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-08-05"
    }
   },
   "119|H.R. 4963": {
@@ -53527,55 +54564,6 @@
     "d": "2025-09-16"
    }
   },
-  "119|H.R. 5582": {
-   "s": "119",
-   "n": "H.R. 5582",
-   "c": "house",
-   "t": "Patients Deserve Price Tags Act",
-   "m": [
-    {
-     "i": "Expand Healthcare Access",
-     "k": "healthcare"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-09-26"
-   },
-   "sp": {
-    "s": [
-     "john_james"
-    ],
-    "c": [
-     "maggie_goodlander",
-     "jennifer_kiggans",
-     "don_davis",
-     "owens",
-     "eugene_vindman",
-     "ken_calvert",
-     "gabe_vasquez",
-     "russ_fulcher",
-     "randy_weber",
-     "victoria_spartz",
-     "cleo_fields",
-     "andre_carson"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-09-26",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5582",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-09-26"
-   }
-  },
   "119|H.R. 6571": {
    "s": "119",
    "n": "H.R. 6571",
@@ -53737,44 +54725,6 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2025-12-16"
-   }
-  },
-  "119|H.R. 6860": {
-   "s": "119",
-   "n": "H.R. 6860",
-   "c": "house",
-   "t": "Parental Rights Relief Act",
-   "m": [
-    {
-     "i": "Parental Rights in Schools",
-     "k": "edu_parental"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2025-12-18"
-   },
-   "sp": {
-    "s": [
-     "harriet_hageman"
-    ],
-    "c": [
-     "glenn_grothman"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-12-18",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6860",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2025-12-18"
    }
   },
   "119|H.R. 7138": {
@@ -53973,68 +54923,6 @@
     "d": "2026-01-30"
    }
   },
-  "119|H.R. 7555": {
-   "s": "119",
-   "n": "H.R. 7555",
-   "c": "house",
-   "t": "Audit the Pentagon Act of 2026",
-   "m": [
-    {
-     "i": "Audit Spending & the Fed",
-     "k": "audit_spending"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-02-12"
-   },
-   "sp": {
-    "s": [
-     "mark_pocan"
-    ],
-    "c": [
-     "andy_biggs",
-     "omar",
-     "lateefah_simon",
-     "jim_mcgovern",
-     "delia_ramirez",
-     "jan_schakowsky",
-     "mark_desaulnier",
-     "melanie_stansbury",
-     "nadler",
-     "summer_lee",
-     "gwen_moore",
-     "tlaib",
-     "valerie_foushee",
-     "bonnie_watson_coleman",
-     "chuy_garcia",
-     "danny_davis",
-     "jayapal",
-     "glenn_grothman",
-     "harriet_hageman",
-     "kweisi_mfume",
-     "shri_thanedar",
-     "lloyd_doggett"
-    ]
-   },
-   "su": {
-    "c": 1
-   },
-   "h": [
-    {
-     "d": "2026-02-12",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7555",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2026-02-12"
-   }
-  },
   "119|H.R. 7641": {
    "s": "119",
    "n": "H.R. 7641",
@@ -54072,245 +54960,6 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2026-02-23"
-   }
-  },
-  "119|H.R. 7802": {
-   "s": "119",
-   "n": "H.R. 7802",
-   "c": "house",
-   "t": "DISCLOSE Act of 2026",
-   "m": [
-    {
-     "i": "Foreign Election Interference",
-     "k": "foreign_election_interference"
-    },
-    {
-     "i": "Get Money Out of Politics",
-     "k": "campaign_finance"
-    },
-    {
-     "i": "Transparency & Anti-Corruption",
-     "k": "gov_transparency"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-03-04"
-   },
-   "sp": {
-    "s": [
-     "chris_pappas"
-    ],
-    "c": [
-     "raskin",
-     "joseph_morelle",
-     "gabe_amo",
-     "becca_balint",
-     "nanette_barragan",
-     "joyce_beatty",
-     "ami_bera",
-     "sanford_bishop",
-     "julia_brownley",
-     "nicole_nikki_budzinski",
-     "salud_carbajal",
-     "andre_carson",
-     "troy_carter",
-     "casar",
-     "ed_case",
-     "sean_casten",
-     "kathy_castor",
-     "joaquin_castro",
-     "emanuel_cleaver",
-     "steve_cohen",
-     "angie_craig",
-     "crockett",
-     "jason_crow",
-     "sharice_davids",
-     "danny_davis",
-     "madeleine_dean",
-     "diana_degette",
-     "delauro",
-     "delbene",
-     "chris_deluzio",
-     "mark_desaulnier",
-     "maxine_dexter",
-     "debbie_dingell",
-     "lloyd_doggett",
-     "sarah_elfreth",
-     "veronica_escobar",
-     "dwight_evans",
-     "lizzie_fletcher",
-     "valerie_foushee",
-     "lois_frankel",
-     "maxwell_frost",
-     "john_garamendi",
-     "robert_garcia",
-     "sylvia_garcia",
-     "jared_golden",
-     "dan_goldman",
-     "jimmy_gomez",
-     "maggie_goodlander",
-     "josh_gottheimer",
-     "al_green",
-     "josh_harder",
-     "jim_himes",
-     "chrissy_houlahan",
-     "steny_hoyer",
-     "valerie_hoyle",
-     "jared_huffman",
-     "glenn_ivey",
-     "jonathan_jackson",
-     "hank_johnson",
-     "sydney_kamlager_dove",
-     "william_keating",
-     "robin_kelly",
-     "timothy_kennedy",
-     "khanna",
-     "raja_krishnamoorthi",
-     "greg_landsman",
-     "rick_larsen",
-     "john_larson",
-     "susie_lee",
-     "summer_lee",
-     "teresa_leger_fernandez",
-     "mike_levin",
-     "ted_lieu",
-     "zoe_lofgren",
-     "stephen_lynch",
-     "seth_magaziner",
-     "john_mannion",
-     "doris_matsui",
-     "sarah_mcbride",
-     "april_mcclain_delaney",
-     "jennifer_mcclellan",
-     "betty_mccollum",
-     "jim_mcgovern",
-     "lamonica_mciver",
-     "grace_meng",
-     "dave_min",
-     "jared_moskowitz",
-     "seth_moulton",
-     "kevin_mullin",
-     "nadler",
-     "neguse",
-     "johnny_olszewski",
-     "jimmy_panetta",
-     "nancy_pelosi",
-     "scott_peters",
-     "brittany_pettersen",
-     "mark_pocan",
-     "mike_quigley",
-     "delia_ramirez",
-     "emily_randall",
-     "deborah_ross",
-     "andrea_salinas",
-     "mary_scanlon",
-     "jan_schakowsky",
-     "brad_schneider",
-     "hillary_scholten",
-     "bobby_scott",
-     "terri_sewell",
-     "brad_sherman",
-     "lateefah_simon",
-     "adam_smith",
-     "melanie_stansbury",
-     "greg_stanton",
-     "haley_stevens",
-     "marilyn_strickland",
-     "tom_suozzi",
-     "takano",
-     "shri_thanedar",
-     "dina_titus",
-     "tlaib",
-     "jill_tokuda",
-     "paul_tonko",
-     "norma_torres",
-     "lori_trahan",
-     "lauren_underwood",
-     "juan_vargas",
-     "marc_veasey",
-     "james_walkinshaw",
-     "bonnie_watson_coleman",
-     "frederica_wilson",
-     "lucy_mcbath",
-     "jim_costa",
-     "torres",
-     "suzanne_bonamici",
-     "debbie_wasserman_schultz",
-     "joe_courtney",
-     "george_latimer",
-     "donald_norcross",
-     "kweisi_mfume",
-     "eugene_vindman",
-     "jahana_hayes",
-     "eric_sorensen",
-     "aguilar",
-     "kelly_morrison",
-     "julie_johnson",
-     "vicente_gonzalez",
-     "suhas_subramanyam",
-     "robert_menendez",
-     "jake_auchincloss",
-     "chellie_pingree",
-     "adriano_espaillat",
-     "judy_chu",
-     "cleo_fields",
-     "bill_foster",
-     "linda_sanchez",
-     "janelle_bynum",
-     "brendan_boyle",
-     "gabe_vasquez",
-     "pallone",
-     "ayanna_pressley",
-     "yassamin_ansari",
-     "chuy_garcia",
-     "laura_friedman",
-     "omar",
-     "herbert_conaway",
-     "nellie_pou",
-     "nikema_williams",
-     "frank_mrvan",
-     "derek_tran",
-     "patrick_ryan",
-     "shontel_brown",
-     "kristen_mcdonald_rivet",
-     "donald_beyer",
-     "marie_gluesenkamp_perez",
-     "don_davis",
-     "analilia_mejia",
-     "josh_riley",
-     "maxine_waters",
-     "adelita_grijalva",
-     "steven_horsford",
-     "wesley_bell",
-     "morgan_mcgarvey",
-     "kclark",
-     "luz_rivas",
-     "jayapal"
-    ]
-   },
-   "su": {
-    "c": 4
-   },
-   "h": [
-    {
-     "d": "2026-03-04",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7802",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2026-03-04"
-   },
-   "crs": {
-    "b": "Democracy Is Strengthened by Casting Light On Spending in Elections Act of 2026 or the DISCLOSE Act of 2026 This bill addresses campaign finance, including by expanding the prohibition on campaign spending by foreign nationals, requiring additional disclosures of campaign expenditures, and requiring additional disclosures regarding certain political advertisements.",
-    "x": "Specifically, the bill expands existing foreign money prohibitions to include disbursements for paid web-based or digital communications and federal judicial nomination communications. It also prohibits foreign nationals from contributing to campaigns related to ballot initiatives and referenda. The Government Accountability Office must, for each four-year election cycle, study and report on the incidence of illicit foreign money in federal elections. Next, the bill makes it unlawful to establish or use a corporation, company, or other entity with the intent to conceal an election contribution or donation by a foreign national. A violator is subject to criminal penalties—a fine, a prison term of up to five years, or both. Covered organizations (e.g., corporations, labor organizations, and political organizations) must, within 24 hours, file reports with the Federal Election Commission to disclose campaign expenditures of more than $10,000 during an election cycle. The bill also requires organizations to provide additional disclosures regarding political advertisements, including the donors who contributed the most money to that organization in the last year.",
-    "d": "Introduced in House",
-    "a": "2026-03-04"
    }
   },
   "119|H.R. 7852": {
@@ -54396,50 +55045,6 @@
     "x": "Specifically, the bill allows individuals aged 50 to 64 to enroll in Medicare if such individuals would otherwise qualify for Medicare at the age of 65. The Centers for Medicare & Medicaid Services (CMS) must determine enrollment periods and set premiums for the buy-in option established under the bill, in accordance with specified requirements. The CMS must also award grants to states and nonprofit organizations for outreach and enrollment activities relating to the buy-in option. Additionally, the bill repeals the health provisions that were enacted under what is commonly known as the One Big Beautiful Bill Act. Among other provisions, the act required individuals who are eligible for Medicaid as part of the Medicaid expansion population to engage in community service, work, or other activities in order to qualify for Medicaid. (For more information about these and other health provisions in the act, see CRS Report R48633 .) The bill also (1) establishes a supplemental option under Medicare to cover cost-sharing for beneficiaries; (2) establishes an individual market reinsurance program relating to coverage of high-cost individuals, as specified; and (3) expands eligibility for the premium tax credit.",
     "d": "Introduced in House",
     "a": "2026-03-12"
-   }
-  },
-  "119|H.R. 8147": {
-   "s": "119",
-   "n": "H.R. 8147",
-   "c": "house",
-   "t": "Prioritizing Rural Broadband Affordability Act",
-   "m": [
-    {
-     "i": "Farmers & Rural Communities",
-     "k": "rural_ag"
-    },
-    {
-     "i": "Universal Broadband",
-     "k": "broadband"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-03-27"
-   },
-   "sp": {
-    "s": [
-     "april_mcclain_delaney"
-    ],
-    "c": [
-     "rob_bresnahan",
-     "josh_riley",
-     "fitzpatrick"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-03-27",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8147",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2026-03-27"
    }
   },
   "119|H.R. 8402": {
@@ -54667,91 +55272,6 @@
    "tx": {
     "v": "Introduced in House",
     "d": "2026-05-20"
-   }
-  },
-  "119|H.R. 9393": {
-   "s": "119",
-   "n": "H.R. 9393",
-   "c": "house",
-   "t": "Lower Costs, More Transparency Act of 2026",
-   "m": [
-    {
-     "i": "Expand Healthcare Access",
-     "k": "healthcare"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-06-23"
-   },
-   "sp": {
-    "s": [
-     "guthrie"
-    ],
-    "c": [
-     "pallone"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-06-23",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9393",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2026-06-23"
-   }
-  },
-  "119|H.R. 9519": {
-   "s": "119",
-   "n": "H.R. 9519",
-   "c": "house",
-   "t": "Social Security 2100 Act",
-   "m": [
-    {
-     "i": "Invest in Public Services",
-     "k": "gov_services"
-    },
-    {
-     "i": "Protect Social Security & Medicare",
-     "k": "social_security"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-06-29"
-   },
-   "sp": {
-    "s": [
-     "john_larson"
-    ],
-    "c": [
-     "timothy_kennedy",
-     "delbene",
-     "jahana_hayes",
-     "joe_courtney",
-     "gabe_amo",
-     "salud_carbajal"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-06-29",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9519",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2026-06-29"
    }
   },
   "119|H.R. 9578": {
@@ -55015,132 +55535,6 @@
     "a": "2026-05-11"
    }
   },
-  "119|S. 154": {
-   "s": "119",
-   "n": "S. 154",
-   "c": "senate",
-   "t": "Colorado River Basin System Conservation Extension Act",
-   "m": [
-    {
-     "i": "Protect Public Lands",
-     "k": "lands_preserve"
-    },
-    {
-     "i": "Water Conservation",
-     "k": "water"
-    }
-   ],
-   "st": "passed_senate",
-   "sl": "Passed the Senate — not law",
-   "o": {
-    "c": "senate",
-    "d": "2025-01-21"
-   },
-   "sp": {
-    "s": [
-     "hickenlooper"
-    ],
-    "c": [
-     "barrasso",
-     "curtis",
-     "lummis",
-     "bennet"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-01-21",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    },
-    {
-     "d": "2025-06-18",
-     "a": "Discharged from Senate committee",
-     "x": "Senate Committee on Energy and Natural Resources discharged by Unanimous Consent."
-    },
-    {
-     "d": "2025-06-18",
-     "a": "Passed the Senate",
-     "x": "Passed Senate without amendment by Voice Vote."
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/154",
-   "tx": {
-    "v": "Engrossed in Senate",
-    "d": "2025-06-18"
-   },
-   "crs": {
-    "b": "This bill extends through FY2026 the Bureau of Reclamation's pilot projects to increase water levels in the Upper Colorado River Basin and Lake Mead due to drought conditions.",
-    "d": "Introduced in Senate",
-    "a": "2025-01-21"
-   }
-  },
-  "119|S. 485": {
-   "s": "119",
-   "n": "S. 485",
-   "c": "senate",
-   "t": "Regulations from the Executive in Need of Scrutiny Act of 2025",
-   "m": [
-    {
-     "i": "Cut Federal Red Tape",
-     "k": "gov_regulation"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2025-02-06"
-   },
-   "sp": {
-    "s": [
-     "rand_paul"
-    ],
-    "c": [
-     "blackburn",
-     "britt",
-     "ted_budd",
-     "kevin_cramer",
-     "crapo",
-     "lankford",
-     "lee",
-     "lummis",
-     "roger_marshall",
-     "moreno",
-     "risch",
-     "rick_scott",
-     "mike_rounds",
-     "schmitt",
-     "sheehy",
-     "tommy_tuberville",
-     "grassley",
-     "daines",
-     "curtis",
-     "todd_young",
-     "jon_husted",
-     "barrasso",
-     "dan_sullivan"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-02-06",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/485",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2025-02-06"
-   },
-   "crs": {
-    "b": "This bill expands congressional review of federal agency rules and establishes additional procedures for major rules and agency guidance. Specifically, the bill requires the enactment of a joint resolution for a major rule to take effect.",
-    "x": "A major rule is a rule that has resulted in or is likely to result in (1) an annual economic effect of at least $100 million; (2) a major increase in costs or prices for consumers, individual industries, government agencies, or geographic regions; or (3) significant adverse effects on competition, employment, investment, productivity, or innovation. Additionally, major rules approved by a joint resolution under the bill expire, and are no longer effective, 10 years after the enactment of such joint resolution. Further, each agency must annually designate at least 10% of the agency’s major rules that are currently in effect for review and approval by a joint resolution of Congress. Such rules that are not approved shall no longer be in effect. Under the bill, agency guidance documents are considered rules and certain significant guidance documents are considered major rules. Significant guidance documents include guidance anticipated to lead to an annual effect of at least $100 million, or adversely affect in a material way the economy, the environment, public health, or state or local government. The Office of Management and Budget must establish an federal regulatory budget specifying the net amount of incremental regulatory costs allowed by the federal government for the next fiscal year.",
-    "d": "Introduced in Senate",
-    "a": "2025-02-06"
-   }
-  },
   "119|S. 491": {
    "s": "119",
    "n": "S. 491",
@@ -55289,10 +55683,6 @@
      "i": "Lower Prescription Drug Prices",
      "k": "health_drug_prices",
      "l": "Violators are subject to penalties including the forfeiture of the 180-day marketing exclusivity period for a generic drug."
-    },
-    {
-     "i": "Tariffs & American Industry",
-     "k": "tariffs_growth"
     }
    ],
    "st": "pending",
@@ -55393,59 +55783,6 @@
     "a": "2025-04-01"
    }
   },
-  "119|S. 1498": {
-   "s": "119",
-   "n": "S. 1498",
-   "c": "senate",
-   "t": "Halting Ownership and Non-Ethical Stock Transactions (HONEST) Act",
-   "m": [
-    {
-     "i": "Transparency & Anti-Corruption",
-     "k": "gov_transparency"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2025-04-28"
-   },
-   "sp": {
-    "s": [
-     "hawley"
-    ],
-    "c": [
-     "moreno",
-     "jon_ossoff",
-     "peters",
-     "merkley",
-     "cortez_masto"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-04-28",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    },
-    {
-     "d": "2025-12-10",
-     "a": "Reported from Senate committee",
-     "x": "Committee on Homeland Security and Governmental Affairs. Reported by Senator Paul with an amendment in the nature of a substitute. Without written report."
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1498",
-   "tx": {
-    "v": "Reported to Senate",
-    "d": "2025-12-10"
-   },
-   "crs": {
-    "b": "This bill generally prohibits the President, Vice President, and Members of Congress (and their spouses and dependents) from owning, acquiring, or selling certain investments, including individual stocks and digital assets. Violations are subject to specified civil penalties.",
-    "x": "Under the bill, covered officials and their spouses and dependents may not purchase or sell individual stocks, digital assets, or related financial instruments that are not diversified investment funds, Treasury securities, or certain other holdings. The bill also prohibits covered officials, their spouses, or their dependents from maintaining a qualified blind trust. The bill requires covered officials to divest from prohibited investments they, their spouse, or their dependent owns or controls. The bill establishes processes for divestment from qualified blind trusts and disposition of certain inherited investments. Violations are subject to specified civil penalties. Covered officials, their spouses, and their dependents are prohibited from controlling or purchasing prohibited investments until 90 days after the covered official ceases to serve in office. Each applicable supervising ethics office must make related information (e.g., certain notices of divestiture; descriptions of assets held in trusts; and federal loans, grants, or related benefits that the official received) available online in a searchable format. Further, the bill imposes penalties on Members of and candidates for Congress and congressional employees for failing to comply with existing financial disclosure requirements.",
-    "d": "Reported to Senate",
-    "a": "2025-12-10"
-   }
-  },
   "119|S. 1627": {
    "s": "119",
    "n": "S. 1627",
@@ -55487,166 +55824,6 @@
    "tx": {
     "v": "Introduced in Senate",
     "d": "2025-05-06"
-   }
-  },
-  "119|S. 2327": {
-   "s": "119",
-   "n": "S. 2327",
-   "c": "senate",
-   "t": "Federal Reserve Transparency Act of 2025",
-   "m": [
-    {
-     "i": "Audit Spending & the Fed",
-     "k": "audit_spending"
-    },
-    {
-     "i": "Transparency & Anti-Corruption",
-     "k": "gov_transparency"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2025-07-17"
-   },
-   "sp": {
-    "s": [
-     "rand_paul"
-    ],
-    "c": [
-     "rick_scott",
-     "blackburn",
-     "risch",
-     "cruz",
-     "todd_young",
-     "barrasso"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-07-17",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2327",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2025-07-17"
-   },
-   "crs": {
-    "b": "This bill directs the Government Accountability Office (GAO) to complete an audit of the Federal Reserve Board and Federal Reserve banks not later than 12 months after enactment. In addition, the bill allows the GAO to audit the Federal Reserve Board and Federal Reserve banks with respect to (1) international financial transactions; (2) deliberations, decisions, or actions on monetary policy matters; (3)…",
-    "x": "transactions made under the direction of the Federal Open Market Committee; and (4) discussions or communications among Federal Reserve officers, board members, and employees regarding any of these matters.",
-    "d": "Introduced in Senate",
-    "a": "2025-07-17"
-   }
-  },
-  "119|S. 2355": {
-   "s": "119",
-   "n": "S. 2355",
-   "c": "senate",
-   "t": "Patients Deserve Price Tags Act",
-   "m": [
-    {
-     "i": "Expand Healthcare Access",
-     "k": "healthcare"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2025-07-17"
-   },
-   "sp": {
-    "s": [
-     "roger_marshall"
-    ],
-    "c": [
-     "hickenlooper",
-     "grassley",
-     "maggie_hassan",
-     "sheehy",
-     "ernst",
-     "tammy_baldwin",
-     "moreno",
-     "rick_scott",
-     "andy_kim",
-     "jon_husted",
-     "blunt_rochester",
-     "tommy_tuberville",
-     "lummis",
-     "coons",
-     "mullin",
-     "booker",
-     "welch",
-     "peters",
-     "warren",
-     "alan_armstrong",
-     "mark_kelly",
-     "schmitt",
-     "fetterman",
-     "gallego",
-     "shaheen"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-07-17",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    },
-    {
-     "d": "2026-07-27",
-     "a": "Reported from Senate committee",
-     "x": "Committee on Health, Education, Labor, and Pensions. Reported by Senator Cassidy with an amendment in the nature of a substitute. Without written report."
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2355",
-   "tx": {
-    "v": "Reported to Senate",
-    "d": "2026-07-27"
-   }
-  },
-  "119|S. 2809": {
-   "s": "119",
-   "n": "S. 2809",
-   "c": "senate",
-   "t": "Transparency in Contracting Act of 2025",
-   "m": [
-    {
-     "i": "Transparency & Anti-Corruption",
-     "k": "gov_transparency"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2025-09-16"
-   },
-   "sp": {
-    "s": [
-     "warren"
-    ],
-    "c": [
-     "grassley",
-     "ernst",
-     "slotkin"
-    ]
-   },
-   "h": [
-    {
-     "d": "2025-09-16",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2809",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2025-09-16"
    }
   },
   "119|S. 2841": {
@@ -55731,103 +55908,6 @@
     "d": "2025-09-18"
    }
   },
-  "119|S. 3991": {
-   "s": "119",
-   "n": "S. 3991",
-   "c": "senate",
-   "t": "DISCLOSE Act of 2026",
-   "m": [
-    {
-     "i": "Foreign Election Interference",
-     "k": "foreign_election_interference"
-    },
-    {
-     "i": "Get Money Out of Politics",
-     "k": "campaign_finance"
-    },
-    {
-     "i": "Transparency & Anti-Corruption",
-     "k": "gov_transparency"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2026-03-04"
-   },
-   "sp": {
-    "s": [
-     "whitehouse"
-    ],
-    "c": [
-     "wyden",
-     "schumer",
-     "van_hollen",
-     "klobuchar",
-     "padilla",
-     "murray",
-     "durbin",
-     "reed",
-     "cantwell",
-     "sanders",
-     "shaheen",
-     "warner",
-     "merkley",
-     "bennet",
-     "gillibrand",
-     "coons",
-     "blumenthal",
-     "schatz",
-     "tammy_baldwin",
-     "chris_murphy",
-     "hirono",
-     "heinrich",
-     "angus_king",
-     "kaine",
-     "warren",
-     "markey",
-     "booker",
-     "peters",
-     "duckworth",
-     "maggie_hassan",
-     "cortez_masto",
-     "tina_smith",
-     "rosen",
-     "mark_kelly",
-     "lujan",
-     "hickenlooper",
-     "jon_ossoff",
-     "warnock",
-     "welch",
-     "fetterman",
-     "schiff",
-     "andy_kim",
-     "gallego",
-     "blunt_rochester",
-     "slotkin",
-     "alsobrooks"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-03-04",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3991",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2026-03-04"
-   },
-   "crs": {
-    "b": "Democracy Is Strengthened by Casting Light On Spending in Elections Act of 2026 or the DISCLOSE Act of 2026 This bill addresses campaign finance, including by expanding the prohibition on campaign spending by foreign nationals, requiring additional disclosures of campaign expenditures, and requiring additional disclosures regarding certain political advertisements.",
-    "x": "Specifically, the bill expands existing foreign money prohibitions to include disbursements for paid web-based or digital communications and federal judicial nomination communications. It also prohibits foreign nationals from contributing to campaigns related to ballot initiatives and referenda. The Government Accountability Office must, for each four-year election cycle, study and report on the incidence of illicit foreign money in federal elections. Next, the bill makes it unlawful to establish or use a corporation, company, or other entity with the intent to conceal an election contribution or donation by a foreign national. A violator is subject to criminal penalties—a fine, a prison term of up to five years, or both. Covered organizations (e.g., corporations, labor organizations, and political organizations) must, within 24 hours, file reports with the Federal Election Commission to disclose campaign expenditures of more than $10,000 during an election cycle. The bill also requires organizations to provide additional disclosures regarding political advertisements, including the donors who contributed the most money to that organization in the last year.",
-    "d": "Introduced in Senate",
-    "a": "2026-03-04"
-   }
-  },
   "119|S. 4890": {
    "s": "119",
    "n": "S. 4890",
@@ -55858,67 +55938,6 @@
    "tx": {
     "v": "Introduced in Senate",
     "d": "2026-06-24"
-   }
-  },
-  "119|S. 5185": {
-   "s": "119",
-   "n": "S. 5185",
-   "c": "senate",
-   "t": "Audit the Pentagon Act",
-   "m": [
-    {
-     "i": "Audit Spending & the Fed",
-     "k": "audit_spending"
-    },
-    {
-     "i": "Cut Federal Spending & Waste",
-     "k": "cut_spending",
-     "l": "DOD must deposit such unavailable amounts in the general fund of the Department of the Treasury for purposes of deficit reduction."
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2026-07-30"
-   },
-   "sp": {
-    "s": [
-     "sanders"
-    ],
-    "c": [
-     "grassley",
-     "wyden",
-     "van_hollen",
-     "warren",
-     "booker",
-     "tina_smith",
-     "markey",
-     "lee",
-     "merkley",
-     "rand_paul",
-     "chris_murphy",
-     "tammy_baldwin",
-     "mark_kelly"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-07-30",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5185",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2026-07-30"
-   },
-   "crs": {
-    "b": "This bill requires the Department of Defense (DOD) to reduce spending for any department, agency, or other DOD element that DOD determines has not achieved an unqualified opinion on its full financial statements for the calendar year ending during that fiscal year.",
-    "x": "(An unqualified opinio n or clean audit means an auditor has determined the financial statements are presented fairly and provide a true view of an entity’s financial position.) Specifically, the amount available to such department, agency, or element for the fiscal year when the determination is made must be reduced by 2%. Amounts unavailable to such department, agency, or element must be applied on a pro rata basis against each program, project, and activity. DOD must deposit such unavailable amounts in the general fund of the Department of the Treasury for purposes of deficit reduction.",
-    "d": "Introduced in Senate",
-    "a": "2026-07-30"
    }
   },
   "119|S. 5700": {

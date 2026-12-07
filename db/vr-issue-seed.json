@@ -6948,6 +6948,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Balance key (stored, never shown as a side): the bill pushes Congress to adopt a balanced budget.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s45is/html/BILLS-119s45is.htm"
+        },
+        {
+          "issueKey": "congress_pay",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: withholds Members of Congress's salaries in a chamber unless the Office of Management and Budget certifies it adopted a balanced budget.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s45is/html/BILLS-119s45is.htm"
         }
       ]
     },
@@ -7594,6 +7602,577 @@
           "supportMeaning": "yea_supports",
           "rationale": "CRS summary: establishes Election Day as a federal holiday.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr154ih/html/BILLS-119hr154ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1908",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1908",
+      "issues": [
+        {
+          "issueKey": "stock_trading_ban",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: prohibits stock trading and ownership by Members of Congress and their spouses and dependent children.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1908ih/html/BILLS-119hr1908ih.htm"
+        },
+        {
+          "issueKey": "gov_transparency",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: prohibits stock trading and ownership by Members of Congress and their spouses and dependent children.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1908ih/html/BILLS-119hr1908ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 4890",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4890",
+      "issues": [
+        {
+          "issueKey": "stock_trading_ban",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: prevents Members of Congress and their spouses and dependent children from trading stocks and owning stocks.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4890ih/html/BILLS-119hr4890ih.htm"
+        },
+        {
+          "issueKey": "gov_transparency",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: prevents Members of Congress and their spouses and dependent children from trading stocks and owning stocks.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4890ih/html/BILLS-119hr4890ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 1498",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1498",
+      "issues": [
+        {
+          "issueKey": "stock_trading_ban",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: bars the President, Vice President and Members of Congress, and their spouses and dependents, from buying or selling individual stocks.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1498rs/html/BILLS-119s1498rs.htm"
+        },
+        {
+          "issueKey": "gov_transparency",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: bars the President, Vice President and Members of Congress, and their spouses and dependents, from buying or selling individual stocks.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1498rs/html/BILLS-119s1498rs.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 24",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/24",
+      "issues": [
+        {
+          "issueKey": "audit_spending",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: directs GAO to complete a full audit of the Federal Reserve Board and Federal Reserve banks within 12 months.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr24ih/html/BILLS-119hr24ih.htm"
+        },
+        {
+          "issueKey": "gov_transparency",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: lets GAO audit Federal Reserve monetary policy decisions and actions, opening them to outside review.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr24ih/html/BILLS-119hr24ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2327",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2327",
+      "issues": [
+        {
+          "issueKey": "audit_spending",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: directs GAO to complete a full audit of the Federal Reserve Board and Federal Reserve banks within 12 months.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2327is/html/BILLS-119s2327is.htm"
+        },
+        {
+          "issueKey": "gov_transparency",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: lets GAO audit Federal Reserve monetary policy decisions and actions, opening them to outside review.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2327is/html/BILLS-119s2327is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7555",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7555",
+      "issues": [
+        {
+          "issueKey": "audit_spending",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: ensures the Department of Defense achieves a clean audit opinion on its financial statements.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7555ih/html/BILLS-119hr7555ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5185",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5185",
+      "issues": [
+        {
+          "issueKey": "audit_spending",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: cuts 2% from any Defense Department unit that does not get a clean audit opinion.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5185is/html/BILLS-119s5185is.htm"
+        },
+        {
+          "issueKey": "cut_spending",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: cuts 2% from any Defense Department unit that does not get a clean audit opinion.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5185is/html/BILLS-119s5185is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 485",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/485",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: a major rule may take effect only if Congress enacts a joint resolution approving it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s485is/html/BILLS-119s485is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3375",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3375",
+      "issues": [
+        {
+          "issueKey": "health_drug_prices",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: the retail list price of certain drugs may not exceed their average retail list price in certain other nations.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3375ih/html/BILLS-119hr3375ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3546",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3546",
+      "issues": [
+        {
+          "issueKey": "health_drug_prices",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: HHS must review brand-name drug prices yearly and void exclusivity for drugs priced too high, so cheaper versions can be sold.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3546ih/html/BILLS-119hr3546ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 267",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/267",
+      "issues": [
+        {
+          "issueKey": "healthcare_market",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: hospitals and health plans must publish their negotiated rates, cash prices and costs for services.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr267ih/html/BILLS-119hr267ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 5582",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5582",
+      "issues": [
+        {
+          "issueKey": "healthcare_market",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: provides for hospital and insurer price transparency.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5582ih/html/BILLS-119hr5582ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2355",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2355",
+      "issues": [
+        {
+          "issueKey": "healthcare_market",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: provides for hospital and insurer price transparency.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2355rs/html/BILLS-119s2355rs.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9393",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9393",
+      "issues": [
+        {
+          "issueKey": "healthcare_market",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: promotes price transparency in the health care sector.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9393ih/html/BILLS-119hr9393ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9519",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9519",
+      "issues": [
+        {
+          "issueKey": "social_security",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: protects the Social Security system and improves benefits for current and future generations.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9519ih/html/BILLS-119hr9519ih.htm"
+        },
+        {
+          "issueKey": "gov_services",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: protects the Social Security system and improves benefits for current and future generations.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9519ih/html/BILLS-119hr9519ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 833",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/833",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: allows a tax credit for donations to nonprofits that give education scholarships to K-12 students.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr833ih/html/BILLS-119hr833ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3519",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3519",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: allows a tax credit for donations to nonprofits that give education scholarships to K-12 students.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3519ih/html/BILLS-119hr3519ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 6860",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6860",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: gives parents a right to sue to protect certain education-related rights.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6860ih/html/BILLS-119hr6860ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1416",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1416",
+      "issues": [
+        {
+          "issueKey": "edu_parental",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: schools must notify parents 14 days ahead and get written consent before certain surveys and screenings.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1416ih/html/BILLS-119hr1416ih.htm"
+        },
+        {
+          "issueKey": "privacy_rights",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: requires written parent consent for school activities that relate to students' privacy.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1416ih/html/BILLS-119hr1416ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3089",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3089",
+      "issues": [
+        {
+          "issueKey": "paid_leave",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: grants to states to carry out a paid family leave program.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3089ih/html/BILLS-119hr3089ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7802",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7802",
+      "issues": [
+        {
+          "issueKey": "campaign_finance",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: requires more disclosure of campaign spending and political ads by corporations, unions and super PACs.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7802ih/html/BILLS-119hr7802ih.htm"
+        },
+        {
+          "issueKey": "foreign_election_interference",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: widens the ban on foreign money in elections, including online ads and ballot measures.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7802ih/html/BILLS-119hr7802ih.htm"
+        },
+        {
+          "issueKey": "gov_transparency",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: groups must report campaign spending over $10,000 to the FEC within 24 hours.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7802ih/html/BILLS-119hr7802ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 3991",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3991",
+      "issues": [
+        {
+          "issueKey": "campaign_finance",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: requires more disclosure of campaign spending and political ads by corporations, unions and super PACs.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3991is/html/BILLS-119s3991is.htm"
+        },
+        {
+          "issueKey": "foreign_election_interference",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: widens the ban on foreign money in elections, including online ads and ballot measures.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3991is/html/BILLS-119s3991is.htm"
+        },
+        {
+          "issueKey": "gov_transparency",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: groups must report campaign spending over $10,000 to the FEC within 24 hours.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3991is/html/BILLS-119s3991is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 154",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/154",
+      "issues": [
+        {
+          "issueKey": "water",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: extends pilot projects to raise water levels in the Upper Colorado River Basin and Lake Mead during drought.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s154es/html/BILLS-119s154es.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3125",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3125",
+      "issues": [
+        {
+          "issueKey": "broadband",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: grants for technical help and training to expand broadband in rural communities.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3125ih/html/BILLS-119hr3125ih.htm"
+        },
+        {
+          "issueKey": "rural_ag",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: grants for technical help and training to expand broadband in rural communities.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3125ih/html/BILLS-119hr3125ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 8147",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8147",
+      "issues": [
+        {
+          "issueKey": "broadband",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: requires service affordability to be considered in awarding rural broadband grants.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8147ih/html/BILLS-119hr8147ih.htm"
+        },
+        {
+          "issueKey": "rural_ag",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: requires service affordability to be considered in awarding rural broadband grants.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8147ih/html/BILLS-119hr8147ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2809",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2809",
+      "issues": [
+        {
+          "issueKey": "gov_transparency",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: requires reporting of price increases on noncompetitive federal contracts.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2809is/html/BILLS-119s2809is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S.Res. 526",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-resolution/526",
+      "issues": [
+        {
+          "issueKey": "congress_pay",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: withholds senators' pay during any government shutdown and pays it once the shutdown ends; this key is about docking Members' pay. Final adoption was a voice vote, so no member vote is recorded.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119sres526ats/html/BILLS-119sres526ats.htm"
         }
       ]
     }
