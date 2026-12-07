@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Voting Record — derive member votes on mapped measures (every 15 minutes)
+// Voting Record — derive member votes on mapped measures (:01 and :31)
 // ─────────────────────────────────────────────────────────────────────────────
-// Joins pdx_vote_actions (how every member voted, written hourly at :23 by
+// Joins pdx_vote_actions (how every member voted, written at :23 by
 // vote-actions-cron) with vr_measure_issues (which side of a measure supports an
 // issue) and writes the missing vr_rollcalls / vr_member_votes rows for every
 // measure that already has a human-set mapping. A new roll call on a mapped bill
@@ -98,8 +98,10 @@ export default async (): Promise<Response> => {
   return new Response(JSON.stringify(summary), { status: 200, headers: { "content-type": "application/json" } });
 };
 
-// Every 15 minutes: at most a quarter hour after vote-actions (hourly, :23)
-// stores a roll call, it is on the voting record — well inside the hour.
+// Twice an hour, :01 and :31 (was every 15 min): vote-actions stores roll calls
+// at :23, the mapping catch-up runs at :28 and :58, and this runs 3 minutes
+// after each — a new roll call is on the voting record within ~8 minutes, and
+// a mapping that arrives with a deploy within half an hour. See SCHEDULES.md.
 export const config: Config = {
-  schedule: "*/15 * * * *",
+  schedule: "1,31 * * * *",
 };

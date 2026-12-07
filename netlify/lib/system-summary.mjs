@@ -544,7 +544,8 @@ export function dailyCoverageSeries(snapshots, now = new Date()) {
 // lobbying job's runs with "nothing due" are normal. "Last good" comes from the
 // per-person as_of column (the last good read), never from the attempt time.
 const MIN = 60_000;
-const SCHEDULE_MS = { fec: 6 * MIN, ptr: 60 * MIN, lda: 15 * MIN, bills: 30 * MIN, stateVotes: 10 * MIN, aipac: 24 * 60 * MIN };
+// Each job's cron interval (see SCHEDULES.md); a run is "late" past twice this.
+const SCHEDULE_MS = { fec: 10 * MIN, ptr: 120 * MIN, lda: 30 * MIN, bills: 60 * MIN, stateVotes: 20 * MIN, aipac: 24 * 60 * MIN };
 const staleYellowMs = (sched) => Math.max(2 * sched, 10 * MIN);
 const staleRedMs = (sched) => Math.max(6 * sched, 60 * MIN);
 const tsOf = (v) => { const t = Date.parse(v || ""); return Number.isFinite(t) ? t : null; };

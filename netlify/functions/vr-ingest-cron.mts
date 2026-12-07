@@ -128,7 +128,9 @@ export default async (): Promise<Response> => {
   });
 };
 
-// Daily at 07:00 UTC — after the previous day's roll calls have posted.
+// Daily at 07:39 UTC — after the previous day's roll calls have posted, after
+// the nightly Congress.gov pulls (05:00–06:56 UTC) and after vote-actions'
+// 07:23 run, so the reconcile compares against the newest vote rows.
 export const config: Config = {
-  schedule: "0 7 * * *",
+  schedule: "39 7 * * *",
 };

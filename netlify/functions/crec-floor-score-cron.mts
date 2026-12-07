@@ -1,8 +1,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Congressional Record floor remarks — stance scoring + Evidence Locker promotion
 // ─────────────────────────────────────────────────────────────────────────────
-// Every 20 minutes, offset 10 minutes from the floor-speech ingest
-// (crec-floor-cron). Reads remarks stored since its cursor (Blobs
+// Every 30 minutes, :16 and :46, 10 minutes after the floor-speech ingest
+// (crec-floor-cron, :06/:36), off raw-ingest's 5-minute marks (both write the Locker). Reads remarks stored since its cursor (Blobs
 // "crec-floor-score-state"), runs the existing stance scorer on each linked
 // remark's raw text and logs the candidates (netlify/lib/crec-floor-score.mjs).
 //
@@ -59,5 +59,5 @@ export default async (): Promise<void> => {
 };
 
 export const config: Config = {
-  schedule: "10,30,50 * * * *",
+  schedule: "16,46 * * * *",
 };

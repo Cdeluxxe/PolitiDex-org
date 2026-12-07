@@ -558,10 +558,10 @@ function simulated({ callMs, segments = () => CLEAR }) {
   };
 }
 
-await t("the new rate: 3 videos per run, woken every 3 minutes; a normal 3-video run fits inside one 3-minute wake", async () => {
+await t("the rate: 3 videos per run; the cron wake every 10 minutes restarts the self-wake chain; a normal 3-video run fits inside 3 minutes", async () => {
   assert.equal(vt.TRANSCRIBE_PER_RUN, 3);
   const cronSrc = fs.readFileSync(path.join(root, "netlify/functions/video-transcribe-cron.mts"), "utf8");
-  assert.match(cronSrc, /schedule: "\*\/3 \* \* \* \*"/);
+  assert.match(cronSrc, /schedule: "9-59\/10 \* \* \* \*"/);
   const ts = memStore(); await queueN(ts, 5);
   const sim = simulated({ callMs: 40_000 });
   const { value } = await quiet(() => vt.processTranscriptQueue({ store: ts, rawStore: memStore(), generate: sim.generate, sleep: sim.sleep, clock: sim.clock, log: () => {} }));

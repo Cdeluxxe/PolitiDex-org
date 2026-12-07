@@ -1,7 +1,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Congressional Record floor-speech engine — scheduled pull (v1: ingest only)
 // ─────────────────────────────────────────────────────────────────────────────
-// Every 20 minutes. Finds the most recent daily Congressional Record issue on
+// Every 30 minutes, :06 and :36 (was every 20). The Record posts once a day,
+// the morning after a session day. Finds the most recent daily Congressional Record issue on
 // govinfo (CREC), reads its House + Senate floor granules, splits each into
 // speaker turns and stores every turn as its own row in crec_floor_remarks
 // (speaker, date, chamber, raw text, source URL). Speakers are linked to the
@@ -63,5 +64,5 @@ export default async (): Promise<void> => {
 };
 
 export const config: Config = {
-  schedule: "*/20 * * * *",
+  schedule: "6,36 * * * *",
 };

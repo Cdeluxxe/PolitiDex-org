@@ -2055,15 +2055,43 @@
     var el = document.getElementById('pdx-shr-sheet');
     if (el && el.parentNode) el.parentNode.removeChild(el);
   }
-  function download(url, name) {
+  // Android Brave and some in-app browsers ignore <a download> on blob: links, so
+  // "Save image" can silently do nothing. The preview carries a data: URL (press and
+  // hold works in every browser), and on those browsers Save also opens the picture
+  // on its own page. Detection only; nothing is spoofed.
+  function needsTabFallback() {
+    try {
+      if (navigator.brave) return true;
+      var ua = String(navigator.userAgent || '');
+      return /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|Snapchat|musical_ly|TikTok|Twitter|; wv\)/i.test(ua);
+    } catch (e) { return false; }
+  }
+  // A blank tab we write ourselves: data: URLs can't be navigated to, but they load fine as an <img> here.
+  function openImageTab(dataUrl) {
+    try {
+      var w = window.open('', '_blank');
+      if (!w || !w.document) return false;
+      w.document.write('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>PolitiDex image</title>' +
+        '<body style="margin:0;background:#0f1d36;color:#dbe6f5;font:500 15px/1.4 Arial,sans-serif;text-align:center">' +
+        '<p style="margin:12px">Press and hold the picture, then choose Download image.</p>' +
+        '<img alt="Share image" style="width:100%;height:auto" src="' + dataUrl + '"></body>');
+      w.document.close();
+      return true;
+    } catch (e) { return false; }
+  }
+  function download(url, name, dataUrl) {
     var a = document.createElement('a');
-    a.href = url; a.download = name; a.rel = 'noopener';
+    a.href = dataUrl || url; a.download = name; a.rel = 'noopener';
     document.body.appendChild(a); a.click();
     setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 0);
+    // Where blob/data downloads are unreliable, also show the picture on its own page.
+    if (dataUrl && needsTabFallback()) return openImageTab(dataUrl) ? 'tab' : 'hint';
+    return 'hint';
   }
   function openSheet(blob, rec, msg) {
     closeSheet();
     var url = URL.createObjectURL(blob);
+    var dataUrl = '';
     var name = fileName(rec);
     var el = document.createElement('div');
     el.id = 'pdx-shr-sheet';
@@ -2076,24 +2104,44 @@
       '<div style="background:#0f1d36;border:1px solid rgba(159,180,212,.25);border-radius:14px;max-width:420px;width:100%;max-height:100%;overflow:auto;padding:14px;color:#dbe6f5;font:500 14px/1.4 Inter,Arial,sans-serif;">' +
         '<img alt="Share image preview" style="display:block;width:100%;height:auto;border-radius:8px;" src="' + url + '">' +
         (msg ? '<p style="margin:.6rem 0 0;color:#9fb4d4;font-size:13px;">' + msg + '</p>' : '') +
+        '<p data-shr="hint" style="margin:.5rem 0 0;padding:4px 6px;border-radius:6px;color:#9fb4d4;font-size:13px;font-weight:600;">Tip: press and hold the picture to save it.</p>' +
         '<div style="display:flex;gap:8px;margin-top:12px;">' +
           (canFiles ? '<button type="button" data-shr="share" style="flex:1;min-height:44px;border-radius:10px;border:0;background:#f5c842;color:#111;font-weight:700;">Share image</button>' : '') +
           '<button type="button" data-shr="save" style="flex:1;min-height:44px;border-radius:10px;border:1px solid rgba(159,180,212,.35);background:rgba(159,180,212,.1);color:#dbe6f5;font-weight:700;">Save image</button>' +
           '<button type="button" data-shr="close" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(159,180,212,.25);background:transparent;color:#9fb4d4;">Close</button>' +
         '</div>' +
       '</div>';
+    // Swap the preview to a data: URL so press-and-hold "Download image" works everywhere.
+    try {
+      if (typeof FileReader === 'function') {
+        var fr = new FileReader();
+        fr.onload = function () {
+          var r = String(fr.result || '');
+          if (r.slice(0, 5) !== 'data:' || r.length < 100) return;
+          dataUrl = r;
+          var im = el.querySelector && el.querySelector('img');
+          if (im) im.src = dataUrl;
+        };
+        fr.readAsDataURL(blob);
+      }
+    } catch (e) {}
+    function flashHint() {
+      var h = el.querySelector && el.querySelector('[data-shr="hint"]');
+      if (h) { h.style.background = '#f5c842'; h.style.color = '#111'; h.textContent = 'Nothing downloaded? Press and hold the picture, then choose Download image.'; }
+    }
     el.addEventListener('click', function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest('[data-shr]') : null;
       if (!b) { if (ev.target === el) closeSheet(); return; }
       var a = b.getAttribute('data-shr');
       if (a === 'close') closeSheet();
-      else if (a === 'save') download(url, name);
+      else if (a === 'hint') return;
+      else if (a === 'save') { download(url, name, dataUrl); flashHint(); }
       else if (a === 'share') {
         var f = new File([blob], name, { type: 'image/png' });
         var L = window.PDXShareLinks;
         var go = L && L.native ? L.native({ files: [f] })
           : Promise.resolve({ outcome: 'unsupported' });
-        go.then(function (r) { if (r.outcome === 'shared') closeSheet(); else if (r.outcome !== 'cancelled') download(url, name); });
+        go.then(function (r) { if (r.outcome === 'shared') closeSheet(); else if (r.outcome !== 'cancelled') { download(url, name, dataUrl); flashHint(); } });
       }
     });
     document.body.appendChild(el);
@@ -2410,6 +2458,8 @@
     render: render,
     toBlob: toBlob,
     offerBlob: offerBlob,
+    _needsTabFallback: needsTabFallback,
+    _download: download,
     share: share,
     caption: caption,
     fileName: fileName,

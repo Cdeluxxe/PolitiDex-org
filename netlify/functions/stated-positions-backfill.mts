@@ -64,8 +64,10 @@ export default async (): Promise<Response> => {
   }
 };
 
-// Every 10 minutes until the marker says complete (then each run is a single
-// Blobs read). Runs only on the published production deploy.
+// Hourly at :41 (was every 10 minutes): the pass is one-time, and once the
+// marker says complete each run is a single Blobs read. If the pass is still
+// going, hourly keeps it moving. Runs only on the published production deploy.
+// Delete this function once the "already complete" log line is confirmed.
 export const config: Config = {
-  schedule: "*/10 * * * *",
+  schedule: "41 * * * *",
 };
