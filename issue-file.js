@@ -775,7 +775,14 @@
     // or *_balance key: it is a fact about the mapping, not a stance-engine side.
     // Nothing is printed when the direction is unknown. Display only.
     function item(h) {
-      var label = esc(h.number) + (h.title ? ' — ' + esc(h.title) : '');
+      var line = h.number ? (function () {
+        try {
+          var T = window.PDXBillTitle;
+          if (T && typeof T.line === 'function') return T.line(h.number, h.title);
+        } catch (e) {}
+        return String(h.number) + (h.title ? ' — ' + h.title : '');
+      }()) : (h.title || '');
+      var label = esc(line);
       var dl = dirLabel(h.dir);
       // Pill first, then the title, so the direction is the first thing on the card.
       // The card itself is tinted from the same reading; a bill with no direction

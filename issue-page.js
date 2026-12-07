@@ -59,6 +59,28 @@
   function escAttr(s) { return esc(s); }
   function G(n) { try { return window[n]; } catch (e) { return null; } }
 
+  // Display only: drop a doubled amendment number and, when the official
+  // title names a sponsor, rewrite it as "Rep./Sen. X's amendment to …".
+  function billTitle(number, raw) {
+    try {
+      var T = G('PDXBillTitle');
+      if (T && typeof T.title === 'function') return T.title(number, raw);
+    } catch (e) {}
+    return String(raw == null ? '' : raw);
+  }
+  function billLine(number, raw) {
+    try {
+      var T = G('PDXBillTitle');
+      if (T && typeof T.line === 'function') return T.line(number, raw);
+    } catch (e) {}
+    var n = String(number == null ? '' : number), t = String(raw == null ? '' : raw);
+    return n && t && t !== n ? n + ' — ' + t : (n || t);
+  }
+  // Reader note for one topic only. Does not change the label, chip, key or score.
+  var TOPIC_NOTES = {
+    cut_spending: 'These bills cut or cap federal spending. Whether a cut targets waste is your call.'
+  };
+
   // The copy this page owns. Everything else it prints is read from the module
   // that owns it, so a sentence can only be changed in one place.
   var EMPTY = 'No mapped measure on file yet';
@@ -402,11 +424,11 @@
           ' data-pdxip-sitting="' + escAttr(r.sitting) + '"' : '') +
         (away ? ' target="_blank" rel="noopener"' : '') +
         (r.id != null ? ' data-pdxip-id="' + escAttr(r.id) + '"' : '') +
-        ' aria-label="' + escAttr((r.number ? r.number + ' — ' : '') + r.title + '. ' +
+        ' aria-label="' + escAttr((r.number ? billLine(r.number, r.title) : r.title) + '. ' +
           cap(r.subject ? SUBJECT : RODE) + '. ' + cap(rollLine(r)) + '. ' +
           (r.number ? 'Open this bill.' : away ? 'Open the official record.' : 'Open the issue file.')) + '">' +
         '<span class="pdxip-num">' + esc(r.number) + '</span>' +
-        '<span class="pdxip-ttl">' + esc(r.title) + '</span>' +
+        '<span class="pdxip-ttl">' + esc(r.number ? billTitle(r.number, r.title) : r.title) + '</span>' +
         // The lane and the roll line share one strip under the loud line, in that
         // order, so a row is two lines rather than four stacked fragments. Both
         // used to sit in their own grid cell at fine-print size, which is what made
@@ -728,6 +750,7 @@
       '</div>' +
       (s.chip ? '<p class="pdxip-chipline">' + esc(s.chip) + '</p>' : '') +
       '<p class="pdxip-scope">' + esc(s.defined ? s.inn : (s.def || noDef())) + '</p>' +
+      (TOPIC_NOTES[key] ? '<p class="pdxip-topicnote">' + esc(TOPIC_NOTES[key]) + '</p>' : '') +
       (c ? '<p class="pdxip-counts">' + esc(countsLine(c)) + '</p>' : '') +
     '</header>';
   }
@@ -1175,6 +1198,7 @@
         'border-left:3px solid var(--pdx-ic,rgba(159,180,212,0.5));border-radius:10px;padding:0.3rem 0.6rem;}',
       '.pdxip-chipline{margin:0.5rem 0 0;font-size:0.86rem;line-height:1.5;color:#c9d8ee;}',
       '.pdxip-scope{margin:0.4rem 0 0;font-size:0.78rem;line-height:1.55;color:#b9cae3;}',
+      '.pdxip-topicnote{margin:0.45rem 0 0;font-size:0.78rem;line-height:1.55;color:#d5e0f0;}',
       '.pdxip-counts{margin:0.6rem 0 0;font-family:\'Barlow Condensed\',sans-serif;font-weight:700;',
         'font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:#7596c0;}',
       '.pdxip-load{margin:1rem 0 0;font-size:0.82rem;color:#7596c0;}',
@@ -1306,7 +1330,7 @@
     load: load,
     // The copy, as data.
     EMPTY: EMPTY, SUBJECT: SUBJECT, RODE: RODE, BUCKETS: BUCKETS,
-    PKG_NOTE: PKG_NOTE, PEOPLE_TITLE: PEOPLE_TITLE, PEOPLE_WALL: PEOPLE_WALL,
+    PKG_NOTE: PKG_NOTE, TOPIC_NOTES: TOPIC_NOTES, PEOPLE_TITLE: PEOPLE_TITLE, PEOPLE_WALL: PEOPLE_WALL,
     NO_PEOPLE: NO_PEOPLE, NO_READS: NO_READS, NO_FORMAL: NO_FORMAL, LANE_WARM: LANE_WARM
   };
 })();
