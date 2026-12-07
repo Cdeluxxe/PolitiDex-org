@@ -4533,7 +4533,20 @@
     if (!html) return '';
     var m = /data-pdxwa="([^"]+)"/.exec(html);
     if (m) { try { setTimeout(function () { bind(m[1], pid, p); }, 0); } catch (e) {} }
-    return html + statedListHtml(pid);
+    return html + statementsHtml(pid) + statedListHtml(pid);
+  }
+
+  // ── STATEMENTS CHECKED AGAINST THE RECORD ──────────────────────────────────
+  // The hand-entered kept / broken / pending items, formerly their own Promises
+  // section. They are read here, right under the score card, as one closed fold
+  // inside Word vs Action. DISPLAY ONLY: profiles-full.js builds the block from the
+  // same list as before and hands it over by id; nothing here reads, weights or
+  // changes a score, and a page without the block is unchanged.
+  function statementsHtml(pid) {
+    try {
+      var s = window._pdxStatements;
+      return (s && String(s.pid) === String(pid) && s.html) ? s.html : '';
+    } catch (e) { return ''; }
   }
 
   // ── ✒️ STATED POSITIONS, FROM THE ONE STANCE STORE ─────────────────────────

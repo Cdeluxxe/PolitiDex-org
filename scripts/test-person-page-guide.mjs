@@ -39,28 +39,28 @@ t("seat line says the district once", () => {
   assert.deepEqual(J(win._pdxSeatParts("At-large", "Wyoming")), ["At-large", "Wyoming"]);
   assert.deepEqual(J(win._pdxSeatParts("", "Utah")), ["Utah"]);
 });
-t("On this page is one recap panel: chip values, plain words, Promises", () => {
+t("On this page is one recap panel: chip values and plain words, with no Promises tile", () => {
   const vals = {
     "pdxsec-wordaction": { val: "94% · Mixed", color: "#60a5fa", what: "8 of 9 tested" },
     "pdxsec-stated": { val: "9 Stated" },
   };
   const find = (g) => g.chip === "aipac" ? { val: "$77,628 accepted", what: "AIPAC Tracker · As of Nov 5, 2026" }
     : g.chip === "bills" ? { val: "3 sponsored + 20 co-sponsored" } : (vals[g.to] || null);
-  const has = (id) => id === "pdxsec-funding" || id === "pdx-promise-section" || id === "spotlight-modal-section";
+  const has = (id) => id === "pdxsec-funding" || id === "pdx-promise-section" || id === "spotlight-modal-section";   // the old id is ignored now
   const promises = [{ verdict: "kept" }, { verdict: "kept" }, { verdict: "broken" }, {}];
   const items = J(win._pdxGuideItems(has, find, promises));
   const names = items.map((g) => g.name);
-  assert.deepEqual(names, ["Word vs Action", "Positions", "Bills", "Money", "AIPAC Tracker", "Spotlight", "Promises"]);
+  assert.deepEqual(names, ["Word vs Action", "Positions", "Bills", "Money", "AIPAC Tracker", "Spotlight"]);
   const wva = items[0];
   assert.equal(wva.val, "94% · Mixed"); assert.equal(wva.color, "#60a5fa"); assert.equal(wva.what, "8 of 9 tested");
   assert.equal(items.find((g) => g.name === "Money").val, "", "a section with no chip value shows only plain words");
-  assert.equal(items.find((g) => g.name === "Promises").val, "2 kept · 1 broken · 1 pending");
+  assert.ok(!items.find((g) => g.name === "Promises"), "no separate Promises tile any more");
   assert.equal(win._pdxPromiseTally([]), "");
   const html = win._pdxGuideHtml(items, ["Term ends 2027"]);
   assert.match(html, /On this page/);
   assert.match(html, /class="pdx-onpage-fact">Term ends 2027</);
   assert.match(html, /style="color:#60a5fa;">94% · Mixed</);
-  assert.match(html, /data-pdx-guide="pdx-promise-section"/);
+  assert.doesNotMatch(html, /pdx-promise-section|Promises/, "the recap links nowhere near a Promises section");
   assert.doesNotMatch(html, /undefined/, "every tile must show its name, never undefined");
   for (const g of items) assert.ok(html.includes(">" + g.name + "</span>") || html.includes(" " + g.name + "</span>"), "missing name: " + g.name);
   assert.equal(win._pdxGuideHtml(items.slice(0, 1)), "", "one tile is not a guide");
@@ -83,10 +83,11 @@ t("sticky office bar drops a repeated state when a seat code is enough", () => {
   assert.equal(win._pdxOfficeBar("U.S. Senator", "", "Kentucky"), "U.S. Senator · Kentucky");
   assert.equal(win._pdxOfficeBar("Governor", "", "Utah"), "Governor · Utah");
 });
-t("guide mounts in the letterhead and the Promise section is not moved or renamed", () => {
+t("guide mounts in the letterhead and the separate Promises section and drawer are gone", () => {
   assert.match(PF, /window\._pdxGuideMount\(_mc, /);
-  assert.match(PF, /<div class="modal-section-title">📊 Promises<\/div>/);
-  assert.match(PF, /\{ id: 'promises', stage: 'drawers', ico: '🤝', title: 'Every tracked promise',/);
+  assert.doesNotMatch(PF, /<div class="modal-section-title">📊 Promises<\/div>/);
+  assert.doesNotMatch(PF, /id="pdx-promise-section"/);
+  assert.doesNotMatch(PF, /\{ id: 'promises', stage: 'drawers'/);
   assert.match(CSS, /\.profile-hero-id > \.pdx-onpage \{ grid-column: 1 \/ -1; grid-row: 9; \}/);
 });
 t("Official Record opens on at most 5 rows; the rest stay under the lid", () => {
@@ -113,10 +114,10 @@ t("Spotlight and Flashpoints open with one plain line", () => {
   assert.doesNotMatch(PF, /The integrity read — public statements, conduct and rhetoric vs\. reality/);
   assert.match(CT, /<b>What this is:<\/b> the /);
 });
-t("promise ledger uses the card look and keeps its counts", () => {
+t("statements ledger (inside Word vs Action) uses the card look and keeps its counts", () => {
   assert.match(PF, /class="pdx-pl-group" style="--pl:\$\{g\.color\};"/);
   assert.match(PF, /<span class="pdx-pl-n">\$\{rows\.length\}<\/span>/);
-  assert.match(CSS, /#pdx-promise-section \.pdx-pl-row \{/);
+  assert.match(CSS, /\.pdxwa-stmts \.pdx-pl-row \{/);
 });
 t("boot mark holds on /p/ until the header is ready, capped", () => {
   assert.match(BS, /var HOLD = 3500;/);

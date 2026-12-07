@@ -510,9 +510,10 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
   // fabricated transparency card and the wealth chart, and both are deleted, so
   // there is nothing left to tag — the person file's money surface is the two
   // letterhead pills and the two blocks they open, neither of which is a drawer.
-  ["positions", "votes", "promises", "activity"].forEach((k) => {
+  ["positions", "votes", "activity"].forEach((k) => {
     ok(dwTags.has(k), `sentinels: the '${k}' drawer has content tagged into it`);
   });
+  ok(!dwTags.has("promises"), "sentinels: the promises drawer is back — the ledger now lives inside Word vs Action");
   ok(!dwTags.has("money"),
      "sentinels: a money drawer is being tagged again — the deep money card was removed, and a\n" +
      "    drawer is the one place its content could come back without passing either pill");
@@ -650,8 +651,8 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
      "wiring: a jump to a target inside a closed drawer opens the drawer first");
   ok(jump.indexOf("toggleDD") < jump.indexOf("getBoundingClientRect"),
      "wiring: and it opens it BEFORE measuring, so the scroll offset reflects the expanded layout");
-  ok(/window\._pdxNavJump\('pdx-promise-section'\)/.test(PF),
-     "wiring: filtering promises from a hero badge routes through the drawer-aware jump, not a bare scrollIntoView");
+  ok(/window\._pdxNavJump\('pdx-promise-filter'\)/.test(PF),
+     "wiring: filtering statements routes through the fold-aware jump, not a bare scrollIntoView");
 
   // 6g. No control was buried by the restaging. The slot at #pdxsec-verify is the
   //     profile's one "how do I know this is real?" action, and it used to be the
@@ -823,7 +824,7 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
   // The money drawer used to be the fourth deferred drawer, and the heaviest of
   // them: two charts, a donor table and a score card. Its spec is gone with its
   // content, so the list is three.
-  ["positions", "votes", "promises"].forEach((k) => {
+  ["positions", "votes"].forEach((k) => {
     ok(/defer: true/.test(spec(k)), `defer: the '${k}' drawer is deferred — it is heavy and nothing outside it needs its nodes before it opens`);
   });
   ok(spec("money") === "",
@@ -1366,11 +1367,11 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
   //      drawer spec and every deferral flag must be exactly as Phase 2 left them.
   const specs = [...PFL.matchAll(/\{ id: '([a-z]+)', stage: '([a-z]+)',/g)].map((m) => m[1] + ":" + m[2]);
   ok(JSON.stringify(specs) === JSON.stringify([
-    "behind:behind", "positions:drawers", "votes:drawers", "promises:drawers", "activity:drawers",
-  ]), "keep: the four remaining drawers are untouched and still land in the full-record stage —\n" +
+    "behind:behind", "positions:drawers", "votes:drawers", "activity:drawers",
+  ]), "keep: the remaining drawers are untouched and still land in the full-record stage —\n" +
       "    money left this list when its content was deleted, not when the order changed");
-  ok((PFL.match(/^\s+defer: true,$/gm) || []).length === 3,
-     "keep: the same three drawers are still deferred — the reorder did not un-defer a heavy inner");
+  ok((PFL.match(/^\s+defer: true,$/gm) || []).length === 2,
+     "keep: the same two drawers are still deferred — the reorder did not un-defer a heavy inner");
 }
 
 
@@ -1458,8 +1459,8 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
   });
   ok(wrong.length === 0,
      "rail: every registered anchor names the stage it really sits in — " + (wrong.join("; ") || "all agree"));
-  ok(SP.targetStage("pdxsec-record") === "drawers",
-     "rail: the Record pill is registered against the full-record stage, because its destination is inside the promises drawer — the pill goes where it sends you");
+  ok(SP.targetStage("pdxsec-record") === "verdict",
+     "rail: the Record anchor is registered with the verdict stage, because it now sits in the statements fold inside Word vs Action");
   ok(SP.targetStage("pdxsec-wordaction") === "verdict",
      "rail: and the primary read is registered against the verdict stage, so it leads the rail by derivation rather than by push position");
 

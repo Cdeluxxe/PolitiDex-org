@@ -222,6 +222,11 @@
     // verdict — the one primary score, and the only integrity section. Anchor
     // emitted by word-action.js.
     'pdxsec-wordaction': 'verdict',
+    // The statements fold inside Word vs Action, and the two old pledge anchors it
+    // carries so older jumps still land there.
+    'pdxsec-statements': 'verdict',
+    'pdxsec-score': 'verdict',
+    'pdxsec-record': 'verdict',
     // The stated-positions list (word-action.js), which the 🎯 Positions pill opens.
     'pdxsec-stated': 'verdict',
     // explore — 🌳 All Issues by Topic, the browse gateway, now mounted ABOVE the
@@ -295,11 +300,8 @@
     // drawers — destinations that really do sit inside the full-record drawers, and
     // are therefore reached through a reveal rather than a plain scroll. Anchor for
     // the voting record is emitted by voting-record.js into the votes drawer. The
-    // two pledge anchors joined them when the promise ledger stopped being a
-    // section: promises feed the one score, so they are raw material, not a stage.
-    'pdxsec-score': 'drawers',
-    'pdxsec-promise-tracker': 'drawers',
-    'pdxsec-record': 'drawers',
+    // pledge anchors used to sit here; the ledger is now a fold inside Word vs
+    // Action, so they are registered with the verdict stage instead.
     'pdxsec-voting': 'drawers',
     'pdxsec-activity': 'drawers'
   };

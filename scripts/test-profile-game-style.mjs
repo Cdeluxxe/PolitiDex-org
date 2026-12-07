@@ -68,11 +68,10 @@ t("level badge keeps the tile text exactly and adds no number", () => {
   }
   assert.match(win._pdxGmVal("45 Stated"), /^<span class="pdx-gm-lv">45<\/span> Stated$/);
 });
-t("XP meter width and promise segments come from the tile's own text", () => {
+t("XP meter width comes from the tile's own text (no Promises bar any more)", () => {
   assert.match(win._pdxGmMeter({ to: "pdxsec-wordaction", val: "72% · Mixed" }), /<i style="width:72%;"><\/i>/);
   assert.equal(win._pdxGmMeter({ to: "pdxsec-wordaction", val: "Mixed" }), "");
-  const m = win._pdxGmMeter({ to: "pdx-promise-section", val: "6 kept · 3 broken · 2 pending" });
-  assert.deepEqual([...m.matchAll(/class="is-(\w+)" style="flex-grow:(\d+);/g)].map((x) => x[1] + "=" + x[2]), ["kept=6", "broken=3", "pending=2"]);
+  assert.equal(win._pdxGmMeter({ to: "pdx-promise-section", val: "6 kept · 3 broken · 2 pending" }), "", "no segment bar for the retired Promises tile");
 });
 t("Positions is one line beside the portrait, with the real count, or none", () => {
   assert.match(pos, /PolitiDex has <b>45<\/b> stated positions/);
@@ -95,12 +94,17 @@ t("Bills is a tappable line beside the portrait, in the chip's own words", () =>
   assert.match(win._pdxGuideHtml(noVal, []), /data-pdx-guide="pdx-sponsored"/, "no figure → Bills stays a part");
   assert.match(PF, /var ph = window\._pdxGmPosLine\(items\) \+ \(typeof window\._pdxGmBillsLine === 'function' \? window\._pdxGmBillsLine\(items\) : ''\);/);
 });
-t("Word vs Action has its own stage with a scale, before the board", () => {
+t("Word vs Action has its own stage with crossed swords between WORD and ACTION, before the board", () => {
   const s = html.indexOf('class="pdx-gm-stagebox"'), b = html.indexOf("pdx-gm-board");
   assert.ok(s !== -1 && s < b);
   const stage = html.slice(s, b);
   assert.match(stage, /pdx-gm-scale-svg/);
   assert.match(stage, />WORD</); assert.match(stage, />ACTION</);
+  assert.match(stage, /pdx-gm-spark/, "the swords clash at one point");
+  const svg = stage.slice(stage.indexOf("<svg"), stage.indexOf("</svg>"));
+  assert.doesNotMatch(svg, /#f87171|#ef4444|#dc2626|#60a5fa|#3b82f6|#2563eb|#a78bfa|#c4b5fd|#93c5fd/i, "swords and labels use neutral steel only, no team colours");
+  assert.equal((svg.match(/fill="#cbd9ec">(WORD|ACTION)</g) || []).length, 2, "WORD and ACTION share one colour");
+  assert.doesNotMatch(svg, /balance|M16 18h88/, "the scale is gone");
   assert.match(stage, /style="color:#60a5fa;">72% · Mixed</);
   assert.match(stage, /width:72%;/);
   assert.match(stage, /16 of 33 tested/);
@@ -128,17 +132,13 @@ t("combined parts keep both destinations", () => {
   assert.match(solo, /data-pdx-guide="pdxsec-funding"/);
 });
 t("parts vary by section", () => {
-  for (const k of ["dip", "cap", "led", "ram", "psu", "lamp"]) assert.match(html, new RegExp("pdx-gm-k-" + k + "\\b"), k);
+  for (const k of ["dip", "cap", "ram", "psu", "lamp"]) assert.match(html, new RegExp("pdx-gm-k-" + k + "\\b"), k);
 });
-t("Promises: tally + bar, no repeated plain line; label untouched", () => {
-  const i = html.indexOf('data-pdx-guide="pdx-promise-section"');
-  const tile = html.slice(i, html.indexOf("</button>", i));
-  assert.match(tile, />6 kept · 3 broken · 2 pending</);
-  assert.match(tile, /pdx-gm-seg/);
-  assert.doesNotMatch(tile, /class="pdx-onpage-w"/);
-  const empty = win._pdxGuideHtml(win._pdxGuideItems(has, find, []), []);
-  assert.match(empty.slice(empty.indexOf('data-pdx-guide="pdx-promise-section"')), /class="pdx-onpage-w">kept, broken, pending</, "no tally → plain words stay");
-  assert.match(PF, /\{ to: 'pdx-promise-section',    ico: '🤝', name: 'Promises',       what: 'kept, broken, pending', promises: true \}/);
+t("Promises tile and LED bar are gone from the recap panel", () => {
+  assert.doesNotMatch(html, /pdx-promise-section|Promises|pdx-gm-seg|pdx-gm-k-led/);
+  assert.ok(!items.some((g) => g.name === "Promises"));
+  assert.doesNotMatch(PF, /name: 'Promises'/);
+  assert.doesNotMatch(CSS, /\.pdx-gm-k-led|\.pdx-gm-seg/);
 });
 t("no invented number anywhere in the panel or the Positions line", () => {
   const allowed = new Set(items.flatMap((g) => [...nums(g.val), ...nums(g.what)]).concat(nums("Term ends 2027")));
@@ -165,10 +165,10 @@ t("reduced motion: same look, every animation off, tap jumps at once", () => {
   const rm = CSS.slice(CSS.lastIndexOf("@media (prefers-reduced-motion: reduce) {"));
   assert.ok(CSS.lastIndexOf("Game-style recap v2") < CSS.lastIndexOf("@media (prefers-reduced-motion: reduce) {"));
   const off = rm.slice(0, rm.indexOf("animation: none !important"));
-  for (const sel of [".pdx-gm-th::after", ".pdx-gm-tv::after", ".pdx-gm-boot .pdx-gm-mod", ".pdx-gm-boot .pdx-gm-stagebox", ".pdx-gm-boot .pdx-onpage-a::after", '[data-gm-led="wait"] > .pdx-gm-led', ".profile-hero.pdx-gm-hero .profile-hero-photo::before"])
+  for (const sel of [".pdx-gm-th::after", ".pdx-gm-tv::after", ".pdx-gm-boot .pdx-gm-mod", ".pdx-gm-boot .pdx-gm-stagebox", ".pdx-gm-boot .pdx-onpage-a::after", '[data-gm-led="wait"] > .pdx-gm-led', ".profile-hero.pdx-gm-hero .profile-hero-photo::before", ".pdx-gm-spark"])
     assert.ok(off.includes(sel), "reduced motion misses " + sel);
   const used = [...CSS.slice(CSS.indexOf("Game-style recap v2")).matchAll(/@keyframes (pdx-gm-[\w-]+)/g)].map((m) => m[1]);
-  assert.deepEqual(used.sort(), ["pdx-gm-blink", "pdx-gm-on", "pdx-gm-ring", "pdx-gm-run-x", "pdx-gm-run-y", "pdx-gm-scan"]);
+  assert.deepEqual(used.sort(), ["pdx-gm-blink", "pdx-gm-clash", "pdx-gm-on", "pdx-gm-ring", "pdx-gm-run-x", "pdx-gm-run-y", "pdx-gm-scan"]);
   assert.match(PF, /if \(_pdxGmReduced\(\)\) \{ go\(\); return; \}/);
 });
 t("tap presses the part and lights its wires, then does what the chip did", () => {

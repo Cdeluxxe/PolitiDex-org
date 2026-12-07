@@ -543,27 +543,16 @@ ok(!/pledge:\s*pledgeLedger/.test(PF),
 //     the score and a reader must be able to audit it — but it lives in the collapsed
 //     drawers, reached from the score's own feeds list, not mounted as a peer lane.
 {
-  const ftAt = BODY.indexOf("_renderFollowThrough(");
-  must(ftAt !== -1, "the pledge ledger is not mounted anywhere — it is an input, not a deletion");
-  eq((BODY.match(/_renderFollowThrough\(/g) || []).length, 1,
-    "the pledge ledger is mounted more than once");
-  // Stage membership is decided by the nearest preceding sentinel, and a `dw:<id>`
-  // sentinel routes its chunk into that drawer wherever the drawer's spec puts it.
-  const tag = (BODY.slice(0, ftAt).match(/<!--PDXSP:([a-z0-9:_-]+)-->/g) || []).pop();
-  eq(tag, "<!--PDXSP:dw:promises-->",
-    "the pledge ledger is mounted outside the promises drawer — an open promise section is a peer\n" +
-    "    lane no matter what it is called");
-  const spec = PF.slice(PF.indexOf("{ id: 'promises', stage: 'drawers'"), PF.indexOf("{ id: 'promises', stage: 'drawers'") + 900);
-  must(spec.length > 100, "the promises drawer spec moved");
-  ok(/defer:\s*true/.test(spec),
-    "the promises drawer is no longer deferred, so the ledger is parsed into the document on the\n" +
-    "    tap that opens the profile even though nobody asked to see it");
-  // #pdxsec-score rode down with the ledger, so every existing jump still resolves.
-  ok(BODY.indexOf('id="pdxsec-score"') > ftAt - 400 && BODY.indexOf('id="pdxsec-score"') < ftAt,
-    "the #pdxsec-score anchor did not travel with the ledger it names — the score's feeds list and\n" +
+  // The ledger is no longer a drawer or a section. Its items read as "Statements
+  // checked against the record", one closed fold inside Word vs Action, built once.
+  eq((PF.match(/const statementsHtml =/g) || []).length, 1, "the statements fold is built more than once");
+  ok(!/\{ id: 'promises', stage: 'drawers'/.test(PF), "the promises drawer is back");
+  ok(!/id="pdx-promise-section"/.test(PF), "the separate Promises section is back");
+  ok(!/_renderFollowThrough\(/.test(BODY), "the pledge-ledger panel is mounted in the profile body again");
+  ok(/id="pdxsec-statements"[\s\S]{0,400}id="pdxsec-score"/.test(PF),
+    "the #pdxsec-score anchor did not travel into the statements fold — the score's feeds list and\n" +
     "    the controversies jump would both land nowhere");
-  ok(/PROMISE RECEIPTS NO LONGER MOUNTS HERE/.test(PF),
-    "the note recording where Promise Receipts went is gone, so it will be remounted");
+  ok(/Statements checked against the record/.test(PF), "the fold lost its name");
   // The score still names the lane as an input, and still routes to it — but by what
   // the lane IS, not by the name of the retired peer product. "Promise receipts" in a
   // methodology list is the product coming back through the back door of an input row.

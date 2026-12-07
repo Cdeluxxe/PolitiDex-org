@@ -28,9 +28,9 @@ const ok = (c, m) => { if (c) passed++; else failures.push(m); };
 const section = (t) => console.log("   ── " + t);
 
 // ── 1. The label ────────────────────────────────────────────────────────────
-section("the profile section is 'Promises'");
+section("the separate Promises section is folded into Word vs Action");
 const FULL = read("profiles-full.js");
-ok(/<div class="modal-section-title">📊 Promises<\/div>/.test(FULL), "profiles-full.js: the promise section title is not 'Promises'");
+ok(!/<div class="modal-section-title">📊 Promises<\/div>/.test(FULL) && /Statements checked against the record/.test(FULL), "profiles-full.js: the Promises section is back, or the statements fold lost its name");
 ok(!/modal-section-title">📊 Promise Tracker/.test(FULL), "profiles-full.js still titles the section 'Promise Tracker'");
 ok(!/<div class="pdxc-gate-h">[^`]*Promise Tracker/.test(read("consistency.js")), "consistency.js gateway still reads 'Promise Tracker'");
 ok(!/eyebrow: '⚖️ Promise tracker'/.test(read("pdx-learn.js")), "pdx-learn.js eyebrow still reads 'Promise tracker'");
