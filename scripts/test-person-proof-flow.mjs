@@ -112,7 +112,7 @@ const WA = win.PDXWordAction, CS = win.PDXConsistency, SPINE = win.PDXProfileSpi
   ok(BODY.split("window.PDXRelatedIssues.sectionHtml(id, p)").length === 2, "related issues is mounted exactly once");
   const between = BODY.slice(M.tree, M.related).replace(/<!--[\s\S]*?-->/g, "");
   ok((between.match(/\$\{/g) || []).length === 1, "nothing is mounted between the topic tree and related issues");
-  ok(/return html \+ statedListHtml\(pid\);/.test(R("word-action.js")), "Word vs Action's section still ends with the stated-positions list");
+  ok(/return html \+ statementsHtml\(pid\) \+ statedListHtml\(pid\);/.test(R("word-action.js")), "Word vs Action's section still ends with the stated-positions list");
   // The spine's registry agrees: gaps ride at the foot of record.
   ok(SPINE.stageOfTarget ? SPINE.stageOfTarget("pdxsec-gaps") === "behind" : /'pdxsec-gaps': 'behind'/.test(R("profile-spine.js")),
     "the gaps anchor is registered in the behind stage");
