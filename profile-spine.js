@@ -712,6 +712,14 @@
   // discarding the curated answer it says it prefers. _pdxKeyIssues() is the one
   // accessor for both spellings; the inline fallback keeps this module readable
   // on its own if profiles-full.js has not run yet.
+  // The chosen few are shown in the topic tree's order (issue-colors.js); which
+  // ones are chosen is unchanged.
+  function topicOrdered(list) {
+    try {
+      var IC = window.PDXIssueColors;
+      return (IC && typeof IC.sortByTopic === 'function') ? IC.sortByTopic(list, function (x) { return x.key; }) : list;
+    } catch (e) { return list; }
+  }
   function signatureIssues(pid, p, max) {
     max = max || 3;
     var out = [];
@@ -731,7 +739,7 @@
         } catch (e) {}
         out.push({ key: k, label: String(lbl), why: '' });
       });
-      return out;
+      return topicOrdered(out);
     }
     var stances = [];
     try {
@@ -760,7 +768,7 @@
         why: r.tied ? (r.tied + ' linked item' + (r.tied === 1 ? '' : 's')) : 'position on file'
       });
     });
-    return out;
+    return topicOrdered(out);
   }
 
   // The single sharpest tension: the top-ranked 🔥 Flashpoint, which is the
@@ -1257,7 +1265,7 @@
     var sigHtml = sigs.length
       ? '<div class="pdxbr-sigs">' + sigs.map(function (s) {
           var tap = s.key ? ' onclick="' + sigTapJs(s.key, pid) + '"' : '';
-          return '<button type="button" class="pdxbr-sig"' + tap +
+          return '<button type="button" class="pdxbr-sig"' + (s.key ? issueTint(s.key) : '') + tap +
               ' title="' + escAttr('Where ' + name + ' stands on ' + s.label) + '">' +
               '<span class="pdxbr-sig-lbl">' + esc(s.label) + '</span>' +
               (s.why ? '<span class="pdxbr-sig-why">' + esc(s.why) + '</span>' : '') +

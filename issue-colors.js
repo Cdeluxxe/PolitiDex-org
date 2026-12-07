@@ -461,6 +461,60 @@
     return out;
   }
 
+  // ── ONE TOPIC ORDER, ONE TINT — the shared reads for every topic list ──────
+  // The topic tree's order is CORE_NATIONAL_ISSUES' order (PDXStanceTree.TOPICS()
+  // reads the same array), and ORDER here is declared in that same sequence. A
+  // surface that lists topics or stances sorts through topicRank / sortByTopic and
+  // paints through tintAttr, so none of them keeps a taxonomy of its own.
+  //   topicRank(key)  → the core topic's place (0 first); a leaf key resolves
+  //                      through its core. A key no core owns ranks last.
+  //   sortByTopic(list, keyFn) → a new array in topic order. STABLE: items of one
+  //                      topic, and items no topic owns, keep the order they came in.
+  //   tintAttr(key)   → ` data-ic="on" style="--pdx-ic…"` for a core issue, '' for
+  //                      anything else (an unresolved key gets no attribute).
+  //   topicLabel(key) → the core topic's label without its emoji ('' if none).
+  // Display only: nothing here reads a record, a score or a verdict.
+  var TOPIC_LAST = 1000000;
+  function topicList() {
+    var l = null;
+    try { l = window.CORE_NATIONAL_ISSUES; } catch (e) { l = null; }
+    if (l && l.length) {
+      var out = [];
+      for (var i = 0; i < l.length; i++) if (l[i] && l[i].key) out.push(l[i].key);
+      if (out.length) return out;
+    }
+    return ORDER.slice();
+  }
+  function topicRank(key, coreLookup) {
+    var c = coreKeyFor(key, coreLookup);
+    if (!c) return TOPIC_LAST;
+    var l = topicList();
+    for (var i = 0; i < l.length; i++) if (l[i] === c) return i;
+    return TOPIC_LAST;
+  }
+  function sortByTopic(list, keyFn) {
+    var f = (typeof keyFn === 'function') ? keyFn : function (x) { return x; };
+    return (list || []).map(function (x, i) {
+      var k = '';
+      try { k = f(x); } catch (e) { k = ''; }
+      return { x: x, i: i, r: topicRank(k) };
+    }).sort(function (a, b) { return a.r !== b.r ? a.r - b.r : a.i - b.i; })
+      .map(function (o) { return o.x; });
+  }
+  function tintAttr(key) {
+    try { return skin(key).attr || ''; } catch (e) { return ''; }
+  }
+  function topicLabel(key) {
+    var c = coreKeyFor(key);
+    if (!c) return '';
+    var l = null;
+    try { l = window.CORE_NATIONAL_ISSUES; } catch (e) { l = null; }
+    var raw = '';
+    for (var i = 0; l && i < l.length; i++) if (l[i] && l[i].key === c) raw = String(l[i].label || '');
+    raw = raw.replace(/^[^A-Za-z0-9]+/, '').trim();
+    return raw || (CORE_ISSUE_COLORS[c] ? CORE_ISSUE_COLORS[c].label : '');
+  }
+
   window.PDXIssueColors = {
     CORE_ISSUE_COLORS: CORE_ISSUE_COLORS,
     FALLBACK: FALLBACK,
@@ -477,7 +531,11 @@
     all: all,
     coreOrder: coreOrder,
     groupByFamily: groupByFamily,
-    sortByFamily: sortByFamily
+    sortByFamily: sortByFamily,
+    topicRank: topicRank,
+    sortByTopic: sortByTopic,
+    tintAttr: tintAttr,
+    topicLabel: topicLabel
   };
   // Convenience alias — short enough to use inline in a template string.
   window._pdxIssueColor = getIssueColor;

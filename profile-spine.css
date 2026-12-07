@@ -250,6 +250,11 @@
   transition: border-color 0.18s, background 0.18s;
 }
 
+.pdxbr-sig[data-ic="on"] {
+  border-left-color: var(--pdx-ic);
+  background: linear-gradient(90deg, var(--pdx-ic-wash, transparent), rgba(10, 15, 30, 0.5) 70%);
+}
+
 .pdxbr-sig:hover,
 .pdxbr-sig:focus-visible {
   border-color: rgba(245, 200, 66, 0.4);
