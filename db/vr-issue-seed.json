@@ -4851,6 +4851,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Official title as introduced: \"To amend the Immigration and Nationality Act to expand availability of H-1B nonimmigrant visas, and for other purposes.\" The introduced text in Sec. 2 changes the H-1B numerical limit in INA 214(g)(1)(A)(vii) from 65,000 to 130,000. A yea keeps and expands H-1B visas.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6305ih/html/BILLS-119hr6305ih.htm"
+        },
+        {
+          "issueKey": "immig_legal",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: expands the availability of H-1B nonimmigrant visas.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6305ih/html/BILLS-119hr6305ih.htm"
         }
       ]
     },
@@ -4867,6 +4875,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Official title as introduced: \"To exempt H-1B health care workers from the restriction under the Presidential Proclamation entitled \"Restriction on Entry of Certain Nonimmigrant Workers\", and for other purposes.\" The introduced text in Sec. 2, \"Exemption from additional fee for H-1B health care workers,\" exempts H-1B health care workers from the restriction in the September 19, 2025 proclamation, which lets H-1B workers in only if their petitions carry a $100,000 payment. A yea keeps H-1B visas open to these skilled workers.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7961ih/html/BILLS-119hr7961ih.htm"
+        },
+        {
+          "issueKey": "immig_legal",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: exempts H-1B health care workers from the restriction in the Presidential Proclamation titled Restriction on Entry of Certain Nonimmigrant Workers.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7961ih/html/BILLS-119hr7961ih.htm"
         }
       ]
@@ -5205,6 +5221,22 @@
           "isPrimary": true,
           "supportMeaning": "yea_opposes",
           "rationale": "Official title as introduced: \"To require the Secretary of Health and Human Services to approve a risk evaluation and mitigation strategy for mifepristone that is identical to the strategy previously approved, and for other purposes.\" The introduced text in Sec. 3 directs the Secretary of Health and Human Services to withdraw approval of the current mifepristone REMS and approve one identical to the REMS approved in June 2011. This key keeps mifepristone available, including by telehealth and mail, so a yea opposes it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5646ih/html/BILLS-119hr5646ih.htm"
+        },
+        {
+          "issueKey": "pro_choice",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: requires HHS to approve a mifepristone safety plan identical to the June 2011 one; the text withdraws the current plan and bans importing the drug.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5646ih/html/BILLS-119hr5646ih.htm"
+        },
+        {
+          "issueKey": "pro_life",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: requires HHS to approve a mifepristone safety plan identical to the June 2011 one; the text withdraws the current plan and bans importing the drug.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5646ih/html/BILLS-119hr5646ih.htm"
         }
       ]
@@ -8173,6 +8205,777 @@
           "supportMeaning": "yea_supports",
           "rationale": "CRS summary: withholds senators' pay during any government shutdown and pays it once the shutdown ends; this key is about docking Members' pay. Final adoption was a voice vote, so no member vote is recorded.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119sres526ats/html/BILLS-119sres526ats.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 12",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/12",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: bars governments from restricting the provision of, or access to, abortion services.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr12ih/html/BILLS-119hr12ih.htm"
+        },
+        {
+          "issueKey": "pro_life",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: bars governments from restricting the provision of, or access to, abortion services.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr12ih/html/BILLS-119hr12ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2150",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2150",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: bars governments from restricting the provision of, or access to, abortion services.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2150is/html/BILLS-119s2150is.htm"
+        },
+        {
+          "issueKey": "pro_life",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: bars governments from restricting the provision of, or access to, abortion services.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2150is/html/BILLS-119s2150is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 4611",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4611",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: ensures affordable abortion coverage and care for every person.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4611ih/html/BILLS-119hr4611ih.htm"
+        },
+        {
+          "issueKey": "pro_life",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: ensures affordable abortion coverage and care for every person.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4611ih/html/BILLS-119hr4611ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2377",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2377",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: ensures affordable abortion coverage and care for every person.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2377is/html/BILLS-119s2377is.htm"
+        },
+        {
+          "issueKey": "pro_life",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: ensures affordable abortion coverage and care for every person.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2377is/html/BILLS-119s2377is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1232",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1232",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: protects employees' free choice to join or refrain from unions; the text strikes the union-security rules in the National Labor Relations Act (right-to-work).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1232ih/html/BILLS-119hr1232ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 533",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/533",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: protects employees' free choice to join or refrain from unions; the text strikes the union-security rules in the National Labor Relations Act (right-to-work).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s533is/html/BILLS-119s533is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 6508",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6508",
+      "issues": [
+        {
+          "issueKey": "nato_commitment",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: requires the President to give notice of denunciation of the North Atlantic Treaty to withdraw the United States from NATO.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6508ih/html/BILLS-119hr6508ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2174",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2174",
+      "issues": [
+        {
+          "issueKey": "nato_commitment",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: requires the President to give notice of denunciation of the North Atlantic Treaty to withdraw the United States from NATO.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2174is/html/BILLS-119s2174is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.J.Res. 218",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/218",
+      "issues": [
+        {
+          "issueKey": "electoral_college",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: proposes a constitutional amendment to abolish the Electoral College and elect the President and Vice President directly.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres218ih/html/BILLS-119hjres218ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S.J.Res. 218",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/218",
+      "issues": [
+        {
+          "issueKey": "electoral_college",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: proposes a constitutional amendment to abolish the Electoral College and elect the President and Vice President directly.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119sjres218is/html/BILLS-119sjres218is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 564",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/564",
+      "issues": [
+        {
+          "issueKey": "tiktok_ban",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: repeals the ban on distributing or hosting foreign adversary controlled apps such as TikTok and cancels existing designations.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr564ih/html/BILLS-119hr564ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 153",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/153",
+      "issues": [
+        {
+          "issueKey": "tiktok_ban",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: repeals the ban on distributing or hosting foreign adversary controlled apps such as TikTok and cancels existing designations.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s153is/html/BILLS-119s153is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 391",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/391",
+      "issues": [
+        {
+          "issueKey": "tiktok_ban",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: extends the deadline by which TikTok must be sold to avoid being banned.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr391ih/html/BILLS-119hr391ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 103",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/103",
+      "issues": [
+        {
+          "issueKey": "tiktok_ban",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: extends the deadline by which TikTok must be sold to avoid being banned.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s103is/html/BILLS-119s103is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 503",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/503",
+      "issues": [
+        {
+          "issueKey": "police_reform",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: provides statutory authority for qualified immunity for law enforcement officers in civil cases over constitutional violations.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr503ih/html/BILLS-119hr503ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 122",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/122",
+      "issues": [
+        {
+          "issueKey": "police_reform",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: provides statutory authority for qualified immunity for law enforcement officers in civil cases over constitutional violations.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s122is/html/BILLS-119s122is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 196",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/196",
+      "issues": [
+        {
+          "issueKey": "irs_funding",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: rescinds unobligated Inflation Reduction Act funds for IRS enforcement, taxpayer services and a free e-filing task force.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr196ih/html/BILLS-119hr196ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 175",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/175",
+      "issues": [
+        {
+          "issueKey": "irs_funding",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: rescinds unobligated Inflation Reduction Act funds for IRS enforcement, taxpayer services, operations and system modernization.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s175is/html/BILLS-119s175is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 374",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/374",
+      "issues": [
+        {
+          "issueKey": "irs_funding",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: rescinds unobligated Inflation Reduction Act funds for IRS enforcement and moves them to Customs and Border Protection for new border agents.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr374ih/html/BILLS-119hr374ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 25",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/25",
+      "issues": [
+        {
+          "issueKey": "irs_funding",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: replaces federal income, payroll, estate and gift taxes with a federal sales tax and eliminates the Internal Revenue Service.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr25ih/html/BILLS-119hr25ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 2881",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2881",
+      "issues": [
+        {
+          "issueKey": "lands_energy",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: permanently prohibits offshore drilling on the outer Continental Shelf in the Mid-Atlantic, South Atlantic, North Atlantic and Straits of Florida planning areas.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2881ih/html/BILLS-119hr2881ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 1486",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1486",
+      "issues": [
+        {
+          "issueKey": "lands_energy",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: permanently prohibits offshore drilling on the outer Continental Shelf in the Mid-Atlantic, South Atlantic, North Atlantic and Straits of Florida planning areas.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1486is/html/BILLS-119s1486is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 2848",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2848",
+      "issues": [
+        {
+          "issueKey": "lands_energy",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: prohibits drilling in the Arctic Ocean.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2848ih/html/BILLS-119hr2848ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 1445",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1445",
+      "issues": [
+        {
+          "issueKey": "lands_energy",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: prohibits drilling in the Arctic Ocean.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1445is/html/BILLS-119s1445is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 6068",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6068",
+      "issues": [
+        {
+          "issueKey": "lands_energy",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: puts a moratorium on oil and gas leasing and exploration off the coast of Florida until 2032.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6068ih/html/BILLS-119hr6068ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 718",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/718",
+      "issues": [
+        {
+          "issueKey": "lands_keep_public",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: prohibits the Secretaries of the Interior and Agriculture from transferring certain federal land.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr718ih/html/BILLS-119hr718ih.htm"
+        },
+        {
+          "issueKey": "lands_local",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: prohibits the Secretaries of the Interior and Agriculture from transferring certain federal land.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr718ih/html/BILLS-119hr718ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7608",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7608",
+      "issues": [
+        {
+          "issueKey": "deportations",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: halts removal of certain nationals of Cambodia, Laos and Vietnam.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7608ih/html/BILLS-119hr7608ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 8605",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8605",
+      "issues": [
+        {
+          "issueKey": "deportations",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: halts removal of certain nationals of Vietnam.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8605ih/html/BILLS-119hr8605ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 2304",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2304",
+      "issues": [
+        {
+          "issueKey": "minimum_wage",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: preserves the companionship services exemption from minimum wage and overtime pay under the Fair Labor Standards Act.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2304ih/html/BILLS-119hr2304ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3499",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3499",
+      "issues": [
+        {
+          "issueKey": "minimum_wage",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: exempts certain outdoor recreational outfitting and guiding employees from minimum wage and maximum hours requirements.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3499ih/html/BILLS-119hr3499ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 4838",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4838",
+      "issues": [
+        {
+          "issueKey": "minimum_wage",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: exempts certain outdoor recreational outfitting and guiding employees from minimum wage and maximum hours requirements.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4838is/html/BILLS-119s4838is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 2010",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2010",
+      "issues": [
+        {
+          "issueKey": "nato_commitment",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: prevents the President from withdrawing the United States from NATO.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2010ih/html/BILLS-119hr2010ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10586",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10586",
+      "issues": [
+        {
+          "issueKey": "nato_commitment",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: requires the President to consult Congress on leaving NATO and sets procedures to end a withdrawal; the text ends it after 30 days unless Congress approves.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10586ih/html/BILLS-119hr10586ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3602",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3602",
+      "issues": [
+        {
+          "issueKey": "police_reform",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: removes the qualified immunity defense in actions under section 1979 of the Revised Statutes.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3602ih/html/BILLS-119hr3602ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 1913",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1913",
+      "issues": [
+        {
+          "issueKey": "police_reform",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: removes the qualified immunity defense in actions under section 1979 of the Revised Statutes.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1913is/html/BILLS-119s1913is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7046",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7046",
+      "issues": [
+        {
+          "issueKey": "police_reform",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: removes the qualified immunity defense in actions under section 1979 of the Revised Statutes.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7046ih/html/BILLS-119hr7046ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 3625",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3625",
+      "issues": [
+        {
+          "issueKey": "police_reform",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: removes the qualified immunity defense in actions under section 1979 of the Revised Statutes.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3625is/html/BILLS-119s3625is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9528",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9528",
+      "issues": [
+        {
+          "issueKey": "public_health_vs_chemical_liability",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: protects state-law tort claims related to the labeling or packaging of pesticides.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9528ih/html/BILLS-119hr9528ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10144",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10144",
+      "issues": [
+        {
+          "issueKey": "public_health_vs_chemical_liability",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: protects certain state tort claims from federal preemption under the federal pesticide law.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10144ih/html/BILLS-119hr10144ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9807",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9807",
+      "issues": [
+        {
+          "issueKey": "public_health_vs_chemical_liability",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: prevents preemption of state law claims that are consistent with the misbranding standards of the federal pesticide law.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9807ih/html/BILLS-119hr9807ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 2324",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2324",
+      "issues": [
+        {
+          "issueKey": "public_health_vs_chemical_liability",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: creates a private right of action for injuries caused by pesticides.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2324is/html/BILLS-119s2324is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 1745",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1745",
+      "issues": [
+        {
+          "issueKey": "end_dei",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: repeals diversity, equity and inclusion requirements and eliminates DEI positions in programs created by the CHIPS and Science Act.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1745is/html/BILLS-119s1745is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.J.Res. 81",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/81",
+      "issues": [
+        {
+          "issueKey": "cartel_strikes",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: authorizes the use of military force against certain Mexican cartels.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres81ih/html/BILLS-119hjres81ih.htm"
         }
       ]
     }

@@ -19038,6 +19038,104 @@
       'Would require members of Congress, their spouses and dependent children to place certain assets into blind trusts.',
     'S. 4134|119|stock_trading_ban':
       'Would bar members of Congress, spouses and dependent children from buying individual stocks.',
+    // Tagger audit batch 6 (119th). Lines are from each bill's official title or CRS
+    // summary (GovInfo BILLSTATUS).
+    'H.R. 12|119|pro_choice':
+      "Would bar government limits on providing or getting abortion services.",
+    'H.R. 12|119|pro_life':
+      "Would bar government limits on providing or getting abortion services.",
+    'S. 2150|119|pro_choice':
+      "Would bar government limits on providing or getting abortion services.",
+    'S. 2150|119|pro_life':
+      "Would bar government limits on providing or getting abortion services.",
+    'H.R. 4611|119|pro_choice':
+      "Would ensure affordable abortion coverage and care.",
+    'H.R. 4611|119|pro_life':
+      "Would ensure affordable abortion coverage and care.",
+    'S. 2377|119|pro_choice':
+      "Would ensure affordable abortion coverage and care.",
+    'S. 2377|119|pro_life':
+      "Would ensure affordable abortion coverage and care.",
+    'H.R. 1232|119|union_rights':
+      "Would bar making union membership or dues a condition of a job (right-to-work).",
+    'S. 533|119|union_rights':
+      "Would bar making union membership or dues a condition of a job (right-to-work).",
+    'H.R. 6508|119|nato_commitment':
+      "Would require the President to give notice that the U.S. is leaving NATO.",
+    'S. 2174|119|nato_commitment':
+      "Would require the President to give notice that the U.S. is leaving NATO.",
+    'H.J.Res. 218|119|electoral_college':
+      "Would propose an amendment to end the Electoral College and elect the President directly.",
+    'S.J.Res. 218|119|electoral_college':
+      "Would propose an amendment to end the Electoral College and elect the President directly.",
+    'H.R. 564|119|tiktok_ban':
+      "Would repeal the law that requires TikTok to be sold or banned.",
+    'S. 153|119|tiktok_ban':
+      "Would repeal the law that requires TikTok to be sold or banned.",
+    'H.R. 391|119|tiktok_ban':
+      "Would give TikTok more time to be sold before the ban takes effect.",
+    'S. 103|119|tiktok_ban':
+      "Would give TikTok more time to be sold before the ban takes effect.",
+    'H.R. 503|119|police_reform':
+      "Would write qualified immunity for law enforcement officers into federal law.",
+    'S. 122|119|police_reform':
+      "Would write qualified immunity for law enforcement officers into federal law.",
+    'H.R. 196|119|irs_funding':
+      "Would take back unspent Inflation Reduction Act money given to the IRS.",
+    'S. 175|119|irs_funding':
+      "Would take back unspent Inflation Reduction Act money given to the IRS.",
+    'H.R. 374|119|irs_funding':
+      "Would take back unspent IRS enforcement money and give it to CBP border agents.",
+    'H.R. 25|119|irs_funding':
+      "Would replace federal income and other taxes with a sales tax and end the IRS.",
+    'H.R. 2881|119|lands_energy':
+      "Would permanently ban offshore drilling off the Atlantic coast and the Straits of Florida.",
+    'S. 1486|119|lands_energy':
+      "Would permanently ban offshore drilling off the Atlantic coast and the Straits of Florida.",
+    'H.R. 2848|119|lands_energy':
+      "Would ban drilling in the Arctic Ocean.",
+    'S. 1445|119|lands_energy':
+      "Would ban drilling in the Arctic Ocean.",
+    'H.R. 6068|119|lands_energy':
+      "Would pause offshore oil and gas leasing and exploration off Florida until 2032.",
+    'H.R. 718|119|lands_keep_public':
+      "Would bar the Interior and Agriculture Departments from transferring certain federal land.",
+    'H.R. 718|119|lands_local':
+      "Would bar the Interior and Agriculture Departments from transferring certain federal land.",
+    'H.R. 7608|119|deportations':
+      "Would halt removal of certain nationals of Cambodia, Laos and Vietnam.",
+    'H.R. 8605|119|deportations':
+      "Would halt removal of certain nationals of Vietnam.",
+    'H.R. 2304|119|minimum_wage':
+      "Would keep the exemption from minimum wage and overtime for companionship services.",
+    'H.R. 3499|119|minimum_wage':
+      "Would exempt certain outdoor outfitting and guiding workers from minimum wage and overtime rules.",
+    'S. 4838|119|minimum_wage':
+      "Would exempt certain outdoor outfitting and guiding workers from minimum wage and overtime rules.",
+    'H.R. 2010|119|nato_commitment':
+      "Would stop the President from withdrawing the U.S. from NATO.",
+    'H.R. 10586|119|nato_commitment':
+      "Would end a NATO withdrawal after 30 days unless Congress approves it.",
+    'H.R. 3602|119|police_reform':
+      "Would end the qualified immunity defense in civil rights suits against officers.",
+    'S. 1913|119|police_reform':
+      "Would end the qualified immunity defense in civil rights suits against officers.",
+    'H.R. 7046|119|police_reform':
+      "Would end the qualified immunity defense in civil rights suits against officers.",
+    'S. 3625|119|police_reform':
+      "Would end the qualified immunity defense in civil rights suits against officers.",
+    'H.R. 9528|119|public_health_vs_chemical_liability':
+      "Would protect state-law lawsuits over pesticide labels and packaging.",
+    'H.R. 10144|119|public_health_vs_chemical_liability':
+      "Would protect certain state-law pesticide injury claims from federal preemption.",
+    'H.R. 9807|119|public_health_vs_chemical_liability':
+      "Would stop federal law from blocking state claims that match pesticide misbranding rules.",
+    'S. 2324|119|public_health_vs_chemical_liability':
+      "Would let people sue over injuries caused by pesticides.",
+    'S. 1745|119|end_dei':
+      "Would repeal DEI requirements and positions in CHIPS and Science Act programs.",
+    'H.J.Res. 81|119|cartel_strikes':
+      "Would authorize military force against certain Mexican cartels.",
     // Tagger audit batch 5 (119th). Lines are from each bill's official title or CRS
     // summary (GovInfo BILLSTATUS).
     'H.R. 1908|119|stock_trading_ban':

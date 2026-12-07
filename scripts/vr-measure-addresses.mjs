@@ -356,7 +356,35 @@ function measureFilter(clause) {
 //   { kind: "delete"|"rekey", from, to, scope }        — scope: "all" | { var } | { filter }
 //   { kind: "unresolved", why }
 // `local` maps a plpgsql variable bound inside a VALUES loop to its filter.
+// A direction-only UPDATE (SET support_meaning = '…' WHERE issue_key = '…' [AND
+// support_meaning = '…'] AND measure_id …) moves no key, but it flips the side the
+// bill page shows. It is read by handing its WHERE clause to readKeyCorrection as
+// a same-key move, which resolves the measure scope the same way; a scope this
+// reader cannot resolve is skipped (display only), not reported as unresolved.
+//   { kind: "setdir", key, to, guard, scope }
 function readCorrection(stmt, local) {
+  const mk = masked(stmt);
+  if (/^\s*UPDATE\b/i.test(mk)) {
+    const dep = depths(mk);
+    const whereAt = topLevel(stmt, mk, dep, /\bWHERE\b/, 0, mk.length, 0);
+    const wFrom = whereAt ? whereAt.index : mk.length;
+    const hasKey = topLevel(stmt, mk, dep, /\b(?:\w+\.)?issue_key\s*=/, 0, wFrom, 0);
+    const sm = topLevel(stmt, mk, dep, /\bsupport_meaning\s*=\s*('(?:[^']|'')*')/, 0, wFrom, 0);
+    if (!hasKey && sm && whereAt) {
+      const to = literal(sm[1]);
+      const key0 = topLevel(stmt, mk, dep, /\b(?:\w+\.)?issue_key\s*=\s*('(?:[^']|'')*')/, wFrom, mk.length, 0);
+      const key = key0 ? literal(key0[1]) : null;
+      const g0 = topLevel(stmt, mk, dep, /\bsupport_meaning\s*=\s*('(?:[^']|'')*')/, wFrom, mk.length, 0);
+      const guard = g0 ? literal(g0[1]) : null;
+      if (!to || !key) return { kind: "skip" };
+      const probe = readKeyCorrection(`UPDATE vr_measure_issues SET issue_key = '${key.replace(/'/g, "''")}' ${stmt.slice(wFrom)}`, local);
+      return probe.kind === "rekey" ? { kind: "setdir", key, to, guard, scope: probe.scope } : { kind: "skip" };
+    }
+  }
+  return readKeyCorrection(stmt, local);
+}
+
+function readKeyCorrection(stmt, local) {
   const mk = masked(stmt);
   const dep = depths(mk);
   const isDelete = /^\s*DELETE\b/i.test(mk);
@@ -617,6 +645,12 @@ export function measureAddresses(ROOT, opts = {}) {
           targets = rows.has(k) ? [rows.get(k)] : [];
         } else targets = [...rows.values()].filter(op.scope.filter);
         for (const r of targets) {
+          if (op.kind === "setdir") {
+            // Only the side changes, and only when the row still holds the one the
+            // statement's guard names.
+            if (r.issues.has(op.key) && (!op.guard || r.dirs.get(op.key) === op.guard)) { r.dirs.set(op.key, op.to); stats.corrections++; }
+            continue;
+          }
           if (op.kind === "delete") {
             if (op.from ? r.issues.delete(op.from) : (r.issues.size && (r.issues.clear(), true))) stats.corrections++;
           } else if (r.issues.has(op.from) && !r.issues.has(op.to)) {

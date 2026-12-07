@@ -6882,6 +6882,44 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/25"
   },
+  "119|H.J.Res. 81": {
+   "s": "119",
+   "n": "H.J.Res. 81",
+   "c": "house",
+   "t": "Authorizing the use of military force against certain Mexican cartels.",
+   "m": [
+    {
+     "i": "Military Strikes on Cartels",
+     "k": "cartel_strikes",
+     "l": "Would authorize military force against certain Mexican cartels.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-24"
+   },
+   "sp": {
+    "s": [
+     "w_steube"
+    ],
+    "c": [
+     "troy_nehls",
+     "derrick_van_orden",
+     "barry_moore"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/81"
+  },
   "119|H.J.Res. 88": {
    "s": "119",
    "n": "H.J.Res. 88",
@@ -7586,6 +7624,39 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/140"
   },
+  "119|H.J.Res. 218": {
+   "s": "119",
+   "n": "H.J.Res. 218",
+   "c": "house",
+   "t": "Proposing an amendment to the Constitution of the United States to abolish the electoral college and to provide for the direct election of the President and Vice President of the United States.",
+   "m": [
+    {
+     "i": "Electoral College",
+     "k": "electoral_college",
+     "l": "Would propose an amendment to end the Electoral College and elect the President directly.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-10-01"
+   },
+   "sp": {
+    "s": [
+     "steve_cohen"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-10-01",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/218"
+  },
   "119|H.R. 1": {
    "s": "119",
    "n": "H.R. 1",
@@ -7945,6 +8016,254 @@
     "d": "Public Law",
     "a": "2025-07-24"
    }
+  },
+  "119|H.R. 12": {
+   "s": "119",
+   "n": "H.R. 12",
+   "c": "house",
+   "t": "Women’s Health Protection Act of 2025",
+   "m": [
+    {
+     "i": "Pro-Life Protections",
+     "k": "pro_life",
+     "l": "Would bar government limits on providing or getting abortion services.",
+     "d": "o"
+    },
+    {
+     "i": "Protect Reproductive Rights",
+     "k": "pro_choice",
+     "l": "Would bar government limits on providing or getting abortion services.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-06-24"
+   },
+   "sp": {
+    "s": [
+     "judy_chu"
+    ],
+    "c": [
+     "lois_frankel",
+     "ayanna_pressley",
+     "veronica_escobar",
+     "alma_adams",
+     "aguilar",
+     "gabe_amo",
+     "yassamin_ansari",
+     "jake_auchincloss",
+     "becca_balint",
+     "nanette_barragan",
+     "joyce_beatty",
+     "wesley_bell",
+     "ami_bera",
+     "donald_beyer",
+     "sanford_bishop",
+     "suzanne_bonamici",
+     "brendan_boyle",
+     "shontel_brown",
+     "julia_brownley",
+     "nicole_nikki_budzinski",
+     "janelle_bynum",
+     "salud_carbajal",
+     "troy_carter",
+     "casar",
+     "ed_case",
+     "sean_casten",
+     "kathy_castor",
+     "joaquin_castro",
+     "kclark",
+     "yvette_clarke",
+     "emanuel_cleaver",
+     "steve_cohen",
+     "herbert_conaway",
+     "jim_costa",
+     "angie_craig",
+     "crockett",
+     "jason_crow",
+     "sharice_davids",
+     "danny_davis",
+     "madeleine_dean",
+     "diana_degette",
+     "delauro",
+     "delbene",
+     "chris_deluzio",
+     "mark_desaulnier",
+     "maxine_dexter",
+     "debbie_dingell",
+     "lloyd_doggett",
+     "sarah_elfreth",
+     "dwight_evans",
+     "cleo_fields",
+     "lizzie_fletcher",
+     "bill_foster",
+     "valerie_foushee",
+     "laura_friedman",
+     "maxwell_frost",
+     "john_garamendi",
+     "sylvia_garcia",
+     "robert_garcia",
+     "chuy_garcia",
+     "marie_gluesenkamp_perez",
+     "jared_golden",
+     "dan_goldman",
+     "jimmy_gomez",
+     "maggie_goodlander",
+     "josh_gottheimer",
+     "al_green",
+     "jahana_hayes",
+     "jim_himes",
+     "steven_horsford",
+     "chrissy_houlahan",
+     "valerie_hoyle",
+     "jared_huffman",
+     "glenn_ivey",
+     "sara_jacobs",
+     "jayapal",
+     "jeffries",
+     "julie_johnson",
+     "hank_johnson",
+     "sydney_kamlager_dove",
+     "marcy_kaptur",
+     "william_keating",
+     "robin_kelly",
+     "timothy_kennedy",
+     "khanna",
+     "raja_krishnamoorthi",
+     "greg_landsman",
+     "rick_larsen",
+     "john_larson",
+     "george_latimer",
+     "summer_lee",
+     "susie_lee",
+     "teresa_leger_fernandez",
+     "mike_levin",
+     "sam_liccardo",
+     "ted_lieu",
+     "zoe_lofgren",
+     "stephen_lynch",
+     "seth_magaziner",
+     "john_mannion",
+     "doris_matsui",
+     "lucy_mcbath",
+     "sarah_mcbride",
+     "april_mcclain_delaney",
+     "jennifer_mcclellan",
+     "kristen_mcdonald_rivet",
+     "morgan_mcgarvey",
+     "jim_mcgovern",
+     "lamonica_mciver",
+     "meeks",
+     "robert_menendez",
+     "grace_meng",
+     "kweisi_mfume",
+     "gwen_moore",
+     "joseph_morelle",
+     "kelly_morrison",
+     "jared_moskowitz",
+     "seth_moulton",
+     "frank_mrvan",
+     "kevin_mullin",
+     "nadler",
+     "donald_norcross",
+     "aoc",
+     "johnny_olszewski",
+     "omar",
+     "pallone",
+     "jimmy_panetta",
+     "chris_pappas",
+     "nancy_pelosi",
+     "scott_peters",
+     "brittany_pettersen",
+     "chellie_pingree",
+     "mark_pocan",
+     "nellie_pou",
+     "mike_quigley",
+     "delia_ramirez",
+     "raskin",
+     "josh_riley",
+     "luz_rivas",
+     "deborah_ross",
+     "raul_ruiz",
+     "patrick_ryan",
+     "andrea_salinas",
+     "mary_scanlon",
+     "jan_schakowsky",
+     "brad_schneider",
+     "hillary_scholten",
+     "kim_schrier",
+     "bobby_scott",
+     "terri_sewell",
+     "brad_sherman",
+     "lateefah_simon",
+     "adam_smith",
+     "eric_sorensen",
+     "darren_soto",
+     "melanie_stansbury",
+     "greg_stanton",
+     "haley_stevens",
+     "marilyn_strickland",
+     "suhas_subramanyam",
+     "emilia_sykes",
+     "takano",
+     "shri_thanedar",
+     "mike_thompson",
+     "bennie_thompson",
+     "dina_titus",
+     "tlaib",
+     "jill_tokuda",
+     "paul_tonko",
+     "norma_torres",
+     "lori_trahan",
+     "derek_tran",
+     "lauren_underwood",
+     "juan_vargas",
+     "gabe_vasquez",
+     "marc_veasey",
+     "nydia_velazquez",
+     "eugene_vindman",
+     "debbie_wasserman_schultz",
+     "bonnie_watson_coleman",
+     "george_whitesides",
+     "nikema_williams",
+     "frederica_wilson",
+     "torres",
+     "j_correa",
+     "adriano_espaillat",
+     "laura_gillen",
+     "dave_min",
+     "joe_courtney",
+     "gilbert_cisneros",
+     "linda_sanchez",
+     "neguse",
+     "maxine_waters",
+     "betty_mccollum",
+     "tom_suozzi",
+     "emily_randall",
+     "steny_hoyer",
+     "neal",
+     "josh_harder",
+     "james_walkinshaw",
+     "adelita_grijalva",
+     "andre_carson",
+     "analilia_mejia",
+     "shomari_figures"
+    ]
+   },
+   "su": {
+    "c": 6
+   },
+   "h": [
+    {
+     "d": "2025-06-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/12"
   },
   "119|H.R. 21": {
    "s": "119",
@@ -8435,6 +8754,55 @@
     "d": "Introduced in House",
     "a": "2025-01-03"
    }
+  },
+  "119|H.R. 25": {
+   "s": "119",
+   "n": "H.R. 25",
+   "c": "house",
+   "t": "FairTax Act of 2025",
+   "m": [
+    {
+     "i": "IRS Funding",
+     "k": "irs_funding",
+     "l": "Would replace federal income and other taxes with a sales tax and end the IRS.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "buddy_carter"
+    ],
+    "c": [
+     "andrew_clyde",
+     "john_carter",
+     "scott_perry",
+     "eric_burlison",
+     "john_rutherford",
+     "warren_davidson",
+     "andy_biggs",
+     "dale_strong",
+     "rich_mccormick",
+     "barry_loudermilk",
+     "andy_harris",
+     "mark_harris",
+     "mike_collins",
+     "barry_moore"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/25"
   },
   "119|H.R. 26": {
    "s": "119",
@@ -9287,6 +9655,77 @@
     "a": "2025-01-03"
    }
   },
+  "119|H.R. 196": {
+   "s": "119",
+   "n": "H.R. 196",
+   "c": "house",
+   "t": "Family and Small Business Taxpayer Protection Act",
+   "m": [
+    {
+     "i": "IRS Funding",
+     "k": "irs_funding",
+     "l": "Would take back unspent Inflation Reduction Act money given to the IRS.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "adrian_smith"
+    ],
+    "c": [
+     "nathaniel_moran",
+     "mike_kelly",
+     "claudia_tenney",
+     "hudson",
+     "nicole_malliotakis",
+     "carol_miller",
+     "dan_crenshaw",
+     "vern_buchanan",
+     "daniel_meuser",
+     "brad_finstad",
+     "maria_salazar",
+     "glenn_grothman",
+     "kat_cammack",
+     "michael_guest",
+     "clay_higgins",
+     "beth_van_duyne",
+     "don_bacon",
+     "guy_reschenthaler",
+     "h_griffith",
+     "ron_estes",
+     "mike_bost",
+     "john_moolenaar",
+     "randy_feenstra",
+     "pete_stauber",
+     "diana_harshbarger",
+     "gregory_murphy",
+     "nicholas_langworthy",
+     "russ_fulcher",
+     "ben_cline",
+     "julia_letlow",
+     "jake_ellzey",
+     "zach_nunn",
+     "darin_lahood",
+     "garbarino",
+     "stefanik",
+     "ashley_hinson"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/196"
+  },
   "119|H.R. 267": {
    "s": "119",
    "n": "H.R. 267",
@@ -9388,6 +9827,42 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/276"
   },
+  "119|H.R. 374": {
+   "s": "119",
+   "n": "H.R. 374",
+   "c": "house",
+   "t": "DIRECT Act",
+   "m": [
+    {
+     "i": "IRS Funding",
+     "k": "irs_funding",
+     "l": "Would take back unspent IRS enforcement money and give it to CBP border agents.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-13"
+   },
+   "sp": {
+    "s": [
+     "claudia_tenney"
+    ],
+    "c": [
+     "brian_babin"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-13",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/374"
+  },
   "119|H.R. 378": {
    "s": "119",
    "n": "H.R. 378",
@@ -9472,6 +9947,42 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/378"
+  },
+  "119|H.R. 391": {
+   "s": "119",
+   "n": "H.R. 391",
+   "c": "house",
+   "t": "Extend the TikTok Deadline Act",
+   "m": [
+    {
+     "i": "TikTok Sell-or-Ban Law",
+     "k": "tiktok_ban",
+     "l": "Would give TikTok more time to be sold before the ban takes effect.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-14"
+   },
+   "sp": {
+    "s": [
+     "khanna"
+    ],
+    "c": [
+     "emily_randall"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-14",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/391"
   },
   "119|H.R. 471": {
    "s": "119",
@@ -9586,6 +10097,103 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/471"
+  },
+  "119|H.R. 503": {
+   "s": "119",
+   "n": "H.R. 503",
+   "c": "house",
+   "t": "Qualified Immunity Act of 2025",
+   "m": [
+    {
+     "i": "Police Accountability Rules",
+     "k": "police_reform",
+     "l": "Would write qualified immunity for law enforcement officers into federal law.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-16"
+   },
+   "sp": {
+    "s": [
+     "foxx"
+    ],
+    "c": [
+     "derrick_van_orden",
+     "claudia_tenney",
+     "daniel_meuser",
+     "beth_van_duyne",
+     "don_bacon",
+     "brad_finstad",
+     "andy_harris",
+     "mike_lawler",
+     "garbarino",
+     "nicole_malliotakis",
+     "austin_scott",
+     "clay_higgins",
+     "brian_jack",
+     "troy_nehls",
+     "jefferson_shreve",
+     "jefferson_van_drew",
+     "ashley_hinson",
+     "paul_gosar",
+     "mike_ezell",
+     "mike_bost",
+     "ken_calvert",
+     "jay_obernolte",
+     "mike_kelly"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-01-16",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/503"
+  },
+  "119|H.R. 564": {
+   "s": "119",
+   "n": "H.R. 564",
+   "c": "house",
+   "t": "Repeal the TikTok Ban Act",
+   "m": [
+    {
+     "i": "TikTok Sell-or-Ban Law",
+     "k": "tiktok_ban",
+     "l": "Would repeal the law that requires TikTok to be sold or banned.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-20"
+   },
+   "sp": {
+    "s": [
+     "khanna"
+    ],
+    "c": [
+     "massie"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-20",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/564"
   },
   "119|H.R. 569": {
    "s": "119",
@@ -9755,6 +10363,65 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/694"
+  },
+  "119|H.R. 718": {
+   "s": "119",
+   "n": "H.R. 718",
+   "c": "house",
+   "t": "Public Lands in Public Hands Act",
+   "m": [
+    {
+     "i": "Keep Public Lands Public",
+     "k": "lands_keep_public",
+     "l": "Would bar the Interior and Agriculture Departments from transferring certain federal land.",
+     "d": "s"
+    },
+    {
+     "i": "Local Land Control",
+     "k": "lands_local",
+     "l": "Would bar the Interior and Agriculture Departments from transferring certain federal land.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-23"
+   },
+   "sp": {
+    "s": [
+     "ryan_zinke"
+    ],
+    "c": [
+     "gabe_vasquez",
+     "mike_simpson",
+     "troy_downing",
+     "janelle_bynum",
+     "young_kim",
+     "maggie_goodlander",
+     "kim_schrier",
+     "thomas_kean",
+     "eugene_vindman",
+     "juan_ciscomani",
+     "neguse",
+     "bonnie_watson_coleman",
+     "debbie_dingell",
+     "valerie_hoyle",
+     "greg_stanton",
+     "kevin_kiley",
+     "jimmy_panetta",
+     "zoe_lofgren"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-23",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/718"
   },
   "119|H.R. 809": {
    "s": "119",
@@ -11169,6 +11836,171 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1229"
+  },
+  "119|H.R. 1232": {
+   "s": "119",
+   "n": "H.R. 1232",
+   "c": "house",
+   "t": "National Right-to-Work Act",
+   "m": [
+    {
+     "i": "Union & Bargaining Rights",
+     "k": "union_rights",
+     "l": "Would bar making union membership or dues a condition of a job (right-to-work).",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-12"
+   },
+   "sp": {
+    "s": [
+     "joe_wilson"
+    ],
+    "c": [
+     "ben_cline",
+     "daniel_webster",
+     "scott_perry",
+     "darrell_issa",
+     "russ_fulcher",
+     "gary_palmer",
+     "john_moolenaar",
+     "buddy_carter",
+     "randy_weber",
+     "harriet_hageman",
+     "kat_cammack",
+     "scott_fitzgerald",
+     "thomas_tiffany",
+     "kevin_hern",
+     "michael_guest",
+     "brian_babin",
+     "ashley_hinson",
+     "gus_bilirakis",
+     "mark_alford",
+     "scott_desjarlais",
+     "mariannette_miller_meeks",
+     "c_franklin",
+     "aaron_bean",
+     "troy_nehls",
+     "juan_ciscomani",
+     "jay_obernolte",
+     "keith_self",
+     "dale_strong",
+     "chuck_fleischmann",
+     "austin_scott",
+     "mike_collins",
+     "jake_ellzey",
+     "nancy_mace",
+     "mike_kelly",
+     "andy_barr",
+     "john_rutherford",
+     "guthrie",
+     "w_steube",
+     "barry_loudermilk",
+     "robert_aderholt",
+     "tracey_mann",
+     "mike_ezell",
+     "james_baird",
+     "hudson",
+     "tim_moore",
+     "sheri_biggs",
+     "charles_chuck_edwards",
+     "julia_letlow",
+     "adrian_smith",
+     "derek_schmidt",
+     "dan_crenshaw",
+     "rich_mccormick",
+     "neal_dunn",
+     "stephanie_bice",
+     "mike_rogers_al",
+     "andrew_ogles",
+     "john_carter",
+     "mike_haridopolos",
+     "john_joyce",
+     "robert_onder",
+     "carol_miller",
+     "william_timmons",
+     "addison_mcdowell",
+     "john_mcguire",
+     "owens",
+     "ken_calvert",
+     "pete_sessions",
+     "maloy",
+     "french_hill",
+     "laurel_lee",
+     "rick_allen",
+     "rudy_yakym",
+     "eric_burlison",
+     "cory_mills",
+     "h_griffith",
+     "michael_baumgartner",
+     "marlin_stutzman",
+     "nathaniel_moran",
+     "ralph_norman",
+     "mark_harris",
+     "david_rouzer",
+     "chip_roy",
+     "roger_williams",
+     "bruce_westerman",
+     "eli_crane",
+     "cliff_bentz",
+     "kennedy",
+     "barry_moore",
+     "randy_feenstra",
+     "glenn_thompson",
+     "steve_womack",
+     "brandon_gill",
+     "jennifer_kiggans",
+     "paul_gosar",
+     "john_james",
+     "pfluger",
+     "nicholas_begich",
+     "craig_goldman",
+     "brad_knott",
+     "donalds",
+     "michael_cloud",
+     "lloyd_smucker",
+     "andrew_clyde",
+     "josh_brecheen",
+     "jim_jordan",
+     "mary_miller",
+     "rick_crawford",
+     "ronny_jackson",
+     "diana_harshbarger",
+     "pat_harrigan",
+     "brian_jack",
+     "wesley_hunt",
+     "john_rose",
+     "jeff_crank",
+     "tony_wied",
+     "massie",
+     "beth_van_duyne",
+     "troy_downing",
+     "erin_houchin",
+     "luna",
+     "rfine",
+     "tom_barrett",
+     "monica_de_la_cruz",
+     "bmoore",
+     "robert_wittman",
+     "matt_van_epps",
+     "andy_harris"
+    ]
+   },
+   "su": {
+    "c": 2
+   },
+   "h": [
+    {
+     "d": "2025-02-12",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1232"
   },
   "119|H.R. 1279": {
    "s": "119",
@@ -13063,6 +13895,44 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1973"
   },
+  "119|H.R. 2010": {
+   "s": "119",
+   "n": "H.R. 2010",
+   "c": "house",
+   "t": "NATO Edge Act",
+   "m": [
+    {
+     "i": "NATO Commitment",
+     "k": "nato_commitment",
+     "l": "Would stop the President from withdrawing the U.S. from NATO.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-10"
+   },
+   "sp": {
+    "s": [
+     "jimmy_panetta"
+    ],
+    "c": [
+     "don_bacon",
+     "joe_wilson",
+     "tom_suozzi"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2010"
+  },
   "119|H.R. 2049": {
    "s": "119",
    "n": "H.R. 2049",
@@ -13301,6 +14171,39 @@
     "d": "Introduced in House",
     "a": "2025-03-11"
    }
+  },
+  "119|H.R. 2304": {
+   "s": "119",
+   "n": "H.R. 2304",
+   "c": "house",
+   "t": "Ensuring Access to Affordable and Quality Home Care for Seniors and People with Disabilities Act",
+   "m": [
+    {
+     "i": "Raise the Minimum Wage",
+     "k": "minimum_wage",
+     "l": "Would keep the exemption from minimum wage and overtime for companionship services.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-24"
+   },
+   "sp": {
+    "s": [
+     "mary_miller"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2304"
   },
   "119|H.R. 2352": {
    "s": "119",
@@ -13870,6 +14773,58 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2743"
   },
+  "119|H.R. 2848": {
+   "s": "119",
+   "n": "H.R. 2848",
+   "c": "house",
+   "t": "Stop Arctic Ocean Drilling Act of 2025",
+   "m": [
+    {
+     "i": "Energy & Resource Development",
+     "k": "lands_energy",
+     "l": "Would ban drilling in the Arctic Ocean.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-04-10"
+   },
+   "sp": {
+    "s": [
+     "jared_huffman"
+    ],
+    "c": [
+     "mike_levin",
+     "suzanne_bonamici",
+     "nanette_barragan",
+     "donald_beyer",
+     "julia_brownley",
+     "jayapal",
+     "nadler",
+     "kathy_castor",
+     "scott_peters",
+     "steve_cohen",
+     "nydia_velazquez",
+     "john_larson",
+     "ted_lieu",
+     "andrea_salinas"
+    ]
+   },
+   "su": {
+    "c": 2
+   },
+   "h": [
+    {
+     "d": "2025-04-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2848"
+  },
   "119|H.R. 2880": {
    "s": "119",
    "n": "H.R. 2880",
@@ -13938,6 +14893,83 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2880"
+  },
+  "119|H.R. 2881": {
+   "s": "119",
+   "n": "H.R. 2881",
+   "c": "house",
+   "t": "COAST Anti-Drilling Act of 2025",
+   "m": [
+    {
+     "i": "Energy & Resource Development",
+     "k": "lands_energy",
+     "l": "Would permanently ban offshore drilling off the Atlantic coast and the Straits of Florida.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-04-10"
+   },
+   "sp": {
+    "s": [
+     "pallone"
+    ],
+    "c": [
+     "jared_huffman",
+     "jill_tokuda",
+     "robert_menendez",
+     "bonnie_watson_coleman",
+     "tlaib",
+     "chellie_pingree",
+     "jimmy_panetta",
+     "kathy_castor",
+     "fitzpatrick",
+     "bobby_scott",
+     "suzanne_bonamici",
+     "ed_case",
+     "diana_degette",
+     "jim_mcgovern",
+     "mike_levin",
+     "thomas_kean",
+     "lamonica_mciver",
+     "nadler",
+     "deborah_ross",
+     "nellie_pou",
+     "seth_magaziner",
+     "john_larson",
+     "nydia_velazquez",
+     "josh_gottheimer",
+     "neguse",
+     "donald_norcross",
+     "aoc",
+     "donald_beyer",
+     "dwight_evans",
+     "summer_lee",
+     "andrea_salinas",
+     "jayapal",
+     "dan_goldman",
+     "sarah_mcbride",
+     "george_latimer",
+     "jefferson_van_drew",
+     "herbert_conaway",
+     "analilia_mejia",
+     "zoe_lofgren"
+    ]
+   },
+   "su": {
+    "c": 2
+   },
+   "h": [
+    {
+     "d": "2025-04-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2881"
   },
   "119|H.R. 3040": {
    "s": "119",
@@ -14284,6 +15316,46 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3486"
+  },
+  "119|H.R. 3499": {
+   "s": "119",
+   "n": "H.R. 3499",
+   "c": "house",
+   "t": "Outdoor Recreational Outfitting and Guiding Act",
+   "m": [
+    {
+     "i": "Raise the Minimum Wage",
+     "k": "minimum_wage",
+     "l": "Would exempt certain outdoor outfitting and guiding workers from minimum wage and overtime rules.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-05-19"
+   },
+   "sp": {
+    "s": [
+     "owens"
+    ],
+    "c": [
+     "bmoore",
+     "ryan_zinke",
+     "eli_crane",
+     "maloy",
+     "mike_simpson"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-19",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3499"
   },
   "119|H.R. 3513": {
    "s": "119",
@@ -14729,6 +15801,61 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3565"
+  },
+  "119|H.R. 3602": {
+   "s": "119",
+   "n": "H.R. 3602",
+   "c": "house",
+   "t": "Ending Qualified Immunity Act",
+   "m": [
+    {
+     "i": "Police Accountability Rules",
+     "k": "police_reform",
+     "l": "Would end the qualified immunity defense in civil rights suits against officers.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-05-23"
+   },
+   "sp": {
+    "s": [
+     "ayanna_pressley"
+    ],
+    "c": [
+     "joyce_beatty",
+     "andre_carson",
+     "maxwell_frost",
+     "jayapal",
+     "hank_johnson",
+     "robin_kelly",
+     "summer_lee",
+     "aoc",
+     "chellie_pingree",
+     "delia_ramirez",
+     "jan_schakowsky",
+     "tlaib",
+     "nikema_williams",
+     "omar",
+     "al_green",
+     "jim_mcgovern",
+     "shri_thanedar"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-05-23",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3602"
   },
   "119|H.R. 3612": {
    "s": "119",
@@ -15685,6 +16812,247 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4541"
+  },
+  "119|H.R. 4611": {
+   "s": "119",
+   "n": "H.R. 4611",
+   "c": "house",
+   "t": "EACH Act of 2025",
+   "m": [
+    {
+     "i": "Pro-Life Protections",
+     "k": "pro_life",
+     "l": "Would ensure affordable abortion coverage and care.",
+     "d": "o"
+    },
+    {
+     "i": "Protect Reproductive Rights",
+     "k": "pro_choice",
+     "l": "Would ensure affordable abortion coverage and care.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-07-22"
+   },
+   "sp": {
+    "s": [
+     "ayanna_pressley"
+    ],
+    "c": [
+     "diana_degette",
+     "maxwell_frost",
+     "jan_schakowsky",
+     "alma_adams",
+     "aguilar",
+     "gabe_amo",
+     "yassamin_ansari",
+     "jake_auchincloss",
+     "becca_balint",
+     "nanette_barragan",
+     "joyce_beatty",
+     "wesley_bell",
+     "ami_bera",
+     "donald_beyer",
+     "suzanne_bonamici",
+     "shontel_brown",
+     "julia_brownley",
+     "nicole_nikki_budzinski",
+     "janelle_bynum",
+     "salud_carbajal",
+     "andre_carson",
+     "troy_carter",
+     "casar",
+     "ed_case",
+     "sean_casten",
+     "kathy_castor",
+     "joaquin_castro",
+     "judy_chu",
+     "gilbert_cisneros",
+     "kclark",
+     "yvette_clarke",
+     "emanuel_cleaver",
+     "steve_cohen",
+     "j_correa",
+     "angie_craig",
+     "crockett",
+     "jason_crow",
+     "sharice_davids",
+     "danny_davis",
+     "madeleine_dean",
+     "delauro",
+     "delbene",
+     "chris_deluzio",
+     "mark_desaulnier",
+     "maxine_dexter",
+     "lloyd_doggett",
+     "sarah_elfreth",
+     "veronica_escobar",
+     "adriano_espaillat",
+     "dwight_evans",
+     "shomari_figures",
+     "lizzie_fletcher",
+     "bill_foster",
+     "valerie_foushee",
+     "lois_frankel",
+     "john_garamendi",
+     "robert_garcia",
+     "sylvia_garcia",
+     "chuy_garcia",
+     "jared_golden",
+     "dan_goldman",
+     "maggie_goodlander",
+     "josh_gottheimer",
+     "al_green",
+     "jahana_hayes",
+     "jim_himes",
+     "steven_horsford",
+     "valerie_hoyle",
+     "jared_huffman",
+     "glenn_ivey",
+     "sara_jacobs",
+     "jayapal",
+     "hank_johnson",
+     "sydney_kamlager_dove",
+     "william_keating",
+     "robin_kelly",
+     "timothy_kennedy",
+     "khanna",
+     "raja_krishnamoorthi",
+     "greg_landsman",
+     "rick_larsen",
+     "john_larson",
+     "george_latimer",
+     "susie_lee",
+     "summer_lee",
+     "teresa_leger_fernandez",
+     "mike_levin",
+     "ted_lieu",
+     "seth_magaziner",
+     "john_mannion",
+     "doris_matsui",
+     "lucy_mcbath",
+     "sarah_mcbride",
+     "april_mcclain_delaney",
+     "jennifer_mcclellan",
+     "betty_mccollum",
+     "morgan_mcgarvey",
+     "jim_mcgovern",
+     "meeks",
+     "robert_menendez",
+     "grace_meng",
+     "kweisi_mfume",
+     "dave_min",
+     "gwen_moore",
+     "joseph_morelle",
+     "kelly_morrison",
+     "jared_moskowitz",
+     "seth_moulton",
+     "kevin_mullin",
+     "nadler",
+     "aoc",
+     "omar",
+     "pallone",
+     "jimmy_panetta",
+     "chris_pappas",
+     "nancy_pelosi",
+     "scott_peters",
+     "brittany_pettersen",
+     "chellie_pingree",
+     "mark_pocan",
+     "mike_quigley",
+     "delia_ramirez",
+     "emily_randall",
+     "raskin",
+     "luz_rivas",
+     "deborah_ross",
+     "raul_ruiz",
+     "patrick_ryan",
+     "andrea_salinas",
+     "linda_sanchez",
+     "mary_scanlon",
+     "brad_schneider",
+     "hillary_scholten",
+     "kim_schrier",
+     "brad_sherman",
+     "lateefah_simon",
+     "adam_smith",
+     "eric_sorensen",
+     "darren_soto",
+     "melanie_stansbury",
+     "greg_stanton",
+     "haley_stevens",
+     "marilyn_strickland",
+     "suhas_subramanyam",
+     "emilia_sykes",
+     "takano",
+     "shri_thanedar",
+     "mike_thompson",
+     "dina_titus",
+     "tlaib",
+     "jill_tokuda",
+     "paul_tonko",
+     "norma_torres",
+     "torres",
+     "lori_trahan",
+     "derek_tran",
+     "lauren_underwood",
+     "juan_vargas",
+     "gabe_vasquez",
+     "marc_veasey",
+     "nydia_velazquez",
+     "debbie_wasserman_schultz",
+     "george_whitesides",
+     "nikema_williams",
+     "frederica_wilson",
+     "julie_johnson",
+     "neguse",
+     "johnny_olszewski",
+     "joe_courtney",
+     "nellie_pou",
+     "maxine_waters",
+     "bobby_scott",
+     "jimmy_gomez",
+     "donald_norcross",
+     "laura_friedman",
+     "bonnie_watson_coleman",
+     "lamonica_mciver",
+     "james_walkinshaw",
+     "eugene_vindman",
+     "christian_menefee",
+     "adelita_grijalva",
+     "jonathan_jackson",
+     "josh_riley",
+     "analilia_mejia",
+     "sam_liccardo",
+     "chrissy_houlahan",
+     "debbie_dingell",
+     "herbert_conaway",
+     "marcy_kaptur",
+     "josh_harder",
+     "steny_hoyer",
+     "adam_gray",
+     "zoe_lofgren",
+     "kristen_mcdonald_rivet",
+     "neal",
+     "terri_sewell",
+     "frank_mrvan"
+    ]
+   },
+   "su": {
+    "c": 6
+   },
+   "h": [
+    {
+     "d": "2025-07-22",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4611"
   },
   "119|H.R. 4690": {
    "s": "119",
@@ -17112,6 +18480,16 @@
      "k": "mifepristone",
      "l": "Would withdraw the current mifepristone safety plan and restore the version approved in June 2011.",
      "d": "o"
+    },
+    {
+     "i": "Pro-Life Protections",
+     "k": "pro_life",
+     "d": "s"
+    },
+    {
+     "i": "Protect Reproductive Rights",
+     "k": "pro_choice",
+     "d": "o"
     }
    ],
    "st": "pending",
@@ -17250,6 +18628,57 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5891"
   },
+  "119|H.R. 6068": {
+   "s": "119",
+   "n": "H.R. 6068",
+   "c": "house",
+   "t": "PROTECT Florida Act",
+   "m": [
+    {
+     "i": "Energy & Resource Development",
+     "k": "lands_energy",
+     "l": "Would pause offshore oil and gas leasing and exploration off Florida until 2032.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-11-17"
+   },
+   "sp": {
+    "s": [
+     "john_rutherford"
+    ],
+    "c": [
+     "jimmy_patronis",
+     "mario_diaz_balart",
+     "carlos_gimenez",
+     "daniel_webster",
+     "lois_frankel",
+     "gus_bilirakis",
+     "donalds",
+     "maria_salazar",
+     "luna",
+     "mike_haridopolos",
+     "c_franklin",
+     "darren_soto",
+     "laurel_lee",
+     "neal_dunn",
+     "vern_buchanan",
+     "jared_moskowitz"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-11-17",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6068"
+  },
   "119|H.R. 6266": {
    "s": "119",
    "n": "H.R. 6266",
@@ -17296,6 +18725,11 @@
      "i": "H-1B Skilled-Worker Visas",
      "k": "h1b_visas",
      "l": "Would double the yearly H-1B visa cap from 65,000 to 130,000.",
+     "d": "s"
+    },
+    {
+     "i": "Modernize Legal Immigration",
+     "k": "immig_legal",
      "d": "s"
     }
    ],
@@ -17369,6 +18803,42 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6329"
+  },
+  "119|H.R. 6508": {
+   "s": "119",
+   "n": "H.R. 6508",
+   "c": "house",
+   "t": "NATO Act",
+   "m": [
+    {
+     "i": "NATO Commitment",
+     "k": "nato_commitment",
+     "l": "Would require the President to give notice that the U.S. is leaving NATO.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-12-09"
+   },
+   "sp": {
+    "s": [
+     "massie"
+    ],
+    "c": [
+     "luna"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-12-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6508"
   },
   "119|H.R. 6644": {
    "s": "119",
@@ -17960,6 +19430,55 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7045"
   },
+  "119|H.R. 7046": {
+   "s": "119",
+   "n": "H.R. 7046",
+   "c": "house",
+   "t": "Qualified Immunity Abolition Act of 2026",
+   "m": [
+    {
+     "i": "Police Accountability Rules",
+     "k": "police_reform",
+     "l": "Would end the qualified immunity defense in civil rights suits against officers.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-01-13"
+   },
+   "sp": {
+    "s": [
+     "ayanna_pressley"
+    ],
+    "c": [
+     "omar",
+     "lateefah_simon",
+     "tlaib",
+     "jim_mcgovern",
+     "al_green",
+     "maxwell_frost",
+     "chuy_garcia",
+     "robin_kelly",
+     "chellie_pingree",
+     "hank_johnson",
+     "bonnie_watson_coleman",
+     "nikema_williams",
+     "delia_ramirez",
+     "shri_thanedar"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-13",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7046"
+  },
   "119|H.R. 7128": {
    "s": "119",
    "n": "H.R. 7128",
@@ -18477,6 +19996,81 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7567"
   },
+  "119|H.R. 7608": {
+   "s": "119",
+   "n": "H.R. 7608",
+   "c": "house",
+   "t": "Southeast Asian Deportation Relief Act of 2026",
+   "m": [
+    {
+     "i": "Mass Deportations & Border Security",
+     "k": "deportations",
+     "l": "Would halt removal of certain nationals of Cambodia, Laos and Vietnam.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-02-20"
+   },
+   "sp": {
+    "s": [
+     "judy_chu"
+    ],
+    "c": [
+     "jayapal",
+     "zoe_lofgren",
+     "ayanna_pressley",
+     "gabe_amo",
+     "wesley_bell",
+     "yvette_clarke",
+     "robert_garcia",
+     "sylvia_garcia",
+     "dan_goldman",
+     "jimmy_gomez",
+     "hank_johnson",
+     "khanna",
+     "raja_krishnamoorthi",
+     "ted_lieu",
+     "betty_mccollum",
+     "jim_mcgovern",
+     "grace_meng",
+     "gwen_moore",
+     "omar",
+     "delia_ramirez",
+     "mary_scanlon",
+     "lateefah_simon",
+     "adam_smith",
+     "shri_thanedar",
+     "tlaib",
+     "lori_trahan",
+     "juan_vargas",
+     "nydia_velazquez",
+     "nikema_williams",
+     "j_correa",
+     "dave_min",
+     "brad_sherman",
+     "maxine_dexter",
+     "chuy_garcia",
+     "seth_moulton",
+     "casar",
+     "maxine_waters"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-02-20",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7608"
+  },
   "119|H.R. 7691": {
    "s": "119",
    "n": "H.R. 7691",
@@ -18973,6 +20567,11 @@
      "k": "h1b_visas",
      "l": "Would exempt H-1B health care workers from the $100,000 payment set by a 2025 presidential proclamation.",
      "d": "s"
+    },
+    {
+     "i": "Modernize Legal Immigration",
+     "k": "immig_legal",
+     "d": "s"
     }
    ],
    "st": "pending",
@@ -19406,6 +21005,44 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8595"
+  },
+  "119|H.R. 8605": {
+   "s": "119",
+   "n": "H.R. 8605",
+   "c": "house",
+   "t": "Honor Our Commitment Act of 2026",
+   "m": [
+    {
+     "i": "Mass Deportations & Border Security",
+     "k": "deportations",
+     "l": "Would halt removal of certain nationals of Vietnam.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-04-30"
+   },
+   "sp": {
+    "s": [
+     "j_correa"
+    ],
+    "c": [
+     "derek_tran",
+     "hank_johnson",
+     "dave_min"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-04-30",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8605"
   },
   "119|H.R. 8707": {
    "s": "119",
@@ -20166,6 +21803,42 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9519"
   },
+  "119|H.R. 9528": {
+   "s": "119",
+   "n": "H.R. 9528",
+   "c": "house",
+   "t": "People Over Poison Act",
+   "m": [
+    {
+     "i": "Public Health vs. Chemical Company Liability",
+     "k": "public_health_vs_chemical_liability",
+     "l": "Would protect state-law lawsuits over pesticide labels and packaging.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-06-29"
+   },
+   "sp": {
+    "s": [
+     "chellie_pingree"
+    ],
+    "c": [
+     "massie"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-29",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9528"
+  },
   "119|H.R. 9634": {
    "s": "119",
    "n": "H.R. 9634",
@@ -20303,6 +21976,46 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9770"
+  },
+  "119|H.R. 9807": {
+   "s": "119",
+   "n": "H.R. 9807",
+   "c": "house",
+   "t": "Americans vs. Poisonous Pesticides Act",
+   "m": [
+    {
+     "i": "Public Health vs. Chemical Company Liability",
+     "k": "public_health_vs_chemical_liability",
+     "l": "Would stop federal law from blocking state claims that match pesticide misbranding rules.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-21"
+   },
+   "sp": {
+    "s": [
+     "luna"
+    ],
+    "c": [
+     "delauro",
+     "massie",
+     "chellie_pingree",
+     "suhas_subramanyam",
+     "zoe_lofgren"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-21",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9807"
   },
   "119|H.R. 9860": {
    "s": "119",
@@ -20797,6 +22510,39 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10044"
   },
+  "119|H.R. 10144": {
+   "s": "119",
+   "n": "H.R. 10144",
+   "c": "house",
+   "t": "Pesticide Harm Accountability Act",
+   "m": [
+    {
+     "i": "Public Health vs. Chemical Company Liability",
+     "k": "public_health_vs_chemical_liability",
+     "l": "Would protect certain state-law pesticide injury claims from federal preemption.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-08-24"
+   },
+   "sp": {
+    "s": [
+     "nancy_mace"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-08-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10144"
+  },
   "119|H.R. 10215": {
    "s": "119",
    "n": "H.R. 10215",
@@ -20929,6 +22675,43 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10455"
+  },
+  "119|H.R. 10586": {
+   "s": "119",
+   "n": "H.R. 10586",
+   "c": "house",
+   "t": "NATO Shield Act",
+   "m": [
+    {
+     "i": "NATO Commitment",
+     "k": "nato_commitment",
+     "l": "Would end a NATO withdrawal after 30 days unless Congress approves it.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-09-24"
+   },
+   "sp": {
+    "s": [
+     "jimmy_panetta"
+    ],
+    "c": [
+     "joe_wilson",
+     "eugene_vindman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10586"
   },
   "119|H.R. 10597": {
    "s": "119",
@@ -21940,6 +23723,89 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/88"
   },
+  "119|S. 103": {
+   "s": "119",
+   "n": "S. 103",
+   "c": "senate",
+   "t": "Extend the TikTok Deadline Act",
+   "m": [
+    {
+     "i": "TikTok Sell-or-Ban Law",
+     "k": "tiktok_ban",
+     "l": "Would give TikTok more time to be sold before the ban takes effect.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-15"
+   },
+   "sp": {
+    "s": [
+     "markey"
+    ],
+    "c": [
+     "wyden",
+     "booker",
+     "van_hollen"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-15",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/103"
+  },
+  "119|S. 122": {
+   "s": "119",
+   "n": "S. 122",
+   "c": "senate",
+   "t": "Qualified Immunity Act of 2025",
+   "m": [
+    {
+     "i": "Police Accountability Rules",
+     "k": "police_reform",
+     "l": "Would write qualified immunity for law enforcement officers into federal law.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-16"
+   },
+   "sp": {
+    "s": [
+     "banks"
+    ],
+    "c": [
+     "ted_budd",
+     "rick_scott",
+     "blackburn",
+     "sheehy",
+     "crapo",
+     "hyde_smith",
+     "mullin",
+     "risch",
+     "cassidy",
+     "moreno"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-16",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/122"
+  },
   "119|S. 128": {
    "s": "119",
    "n": "S. 128",
@@ -22206,6 +24072,39 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/146"
   },
+  "119|S. 153": {
+   "s": "119",
+   "n": "S. 153",
+   "c": "senate",
+   "t": "Repeal the TikTok Ban Act",
+   "m": [
+    {
+     "i": "TikTok Sell-or-Ban Law",
+     "k": "tiktok_ban",
+     "l": "Would repeal the law that requires TikTok to be sold or banned.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-20"
+   },
+   "sp": {
+    "s": [
+     "rand_paul"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-20",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/153"
+  },
   "119|S. 154": {
    "s": "119",
    "n": "S. 154",
@@ -22259,6 +24158,39 @@
     "d": "Introduced in Senate",
     "a": "2025-01-21"
    }
+  },
+  "119|S. 175": {
+   "s": "119",
+   "n": "S. 175",
+   "c": "senate",
+   "t": "A bill to rescind the unobligated balances of amounts appropriated for Internal Revenue Service enhancements and use such funding for an External Revenue Service.",
+   "m": [
+    {
+     "i": "IRS Funding",
+     "k": "irs_funding",
+     "l": "Would take back unspent Inflation Reduction Act money given to the IRS.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-21"
+   },
+   "sp": {
+    "s": [
+     "moreno"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-21",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/175"
   },
   "119|S. 179": {
    "s": "119",
@@ -23003,6 +24935,64 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/499"
   },
+  "119|S. 533": {
+   "s": "119",
+   "n": "S. 533",
+   "c": "senate",
+   "t": "National Right-to-Work Act",
+   "m": [
+    {
+     "i": "Union & Bargaining Rights",
+     "k": "union_rights",
+     "l": "Would bar making union membership or dues a condition of a job (right-to-work).",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-02-12"
+   },
+   "sp": {
+    "s": [
+     "rand_paul"
+    ],
+    "c": [
+     "tommy_tuberville",
+     "wicker",
+     "britt",
+     "tillis",
+     "cruz",
+     "grassley",
+     "lummis",
+     "mike_rounds",
+     "lankford",
+     "tim_scott",
+     "hyde_smith",
+     "rick_scott",
+     "ricketts",
+     "barrasso",
+     "crapo",
+     "ted_budd",
+     "lee",
+     "risch",
+     "cassidy",
+     "john_cornyn",
+     "boozman",
+     "ernst",
+     "mullin"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-12",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/533"
+  },
   "119|S. 542": {
    "s": "119",
    "n": "S. 542",
@@ -23613,6 +25603,98 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1383"
   },
+  "119|S. 1445": {
+   "s": "119",
+   "n": "S. 1445",
+   "c": "senate",
+   "t": "Stop Arctic Ocean Drilling Act of 2025",
+   "m": [
+    {
+     "i": "Energy & Resource Development",
+     "k": "lands_energy",
+     "l": "Would ban drilling in the Arctic Ocean.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-04-10"
+   },
+   "sp": {
+    "s": [
+     "merkley"
+    ],
+    "c": [
+     "markey",
+     "blumenthal",
+     "wyden",
+     "sanders",
+     "warren",
+     "welch"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-10",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1445"
+  },
+  "119|S. 1486": {
+   "s": "119",
+   "n": "S. 1486",
+   "c": "senate",
+   "t": "COAST Anti-Drilling Act of 2025",
+   "m": [
+    {
+     "i": "Energy & Resource Development",
+     "k": "lands_energy",
+     "l": "Would permanently ban offshore drilling off the Atlantic coast and the Straits of Florida.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-04-10"
+   },
+   "sp": {
+    "s": [
+     "booker"
+    ],
+    "c": [
+     "reed",
+     "padilla",
+     "shaheen",
+     "angus_king",
+     "markey",
+     "merkley",
+     "blumenthal",
+     "whitehouse",
+     "sanders",
+     "van_hollen",
+     "coons",
+     "warren",
+     "wyden",
+     "andy_kim",
+     "gillibrand",
+     "blunt_rochester"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-10",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1486"
+  },
   "119|S. 1498": {
    "s": "119",
    "n": "S. 1498",
@@ -23793,6 +25875,46 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1582"
   },
+  "119|S. 1745": {
+   "s": "119",
+   "n": "S. 1745",
+   "c": "senate",
+   "t": "Dismantling Ideological Policies for Semiconductors and Science Act",
+   "m": [
+    {
+     "i": "End DEI Programs",
+     "k": "end_dei",
+     "l": "Would repeal DEI requirements and positions in CHIPS and Science Act programs.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-05-13"
+   },
+   "sp": {
+    "s": [
+     "cotton"
+    ],
+    "c": [
+     "blackburn",
+     "ricketts",
+     "todd_young",
+     "schmitt",
+     "john_cornyn"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-13",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1745"
+  },
   "119|S. 1792": {
    "s": "119",
    "n": "S. 1792",
@@ -23928,6 +26050,43 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1879"
+  },
+  "119|S. 1913": {
+   "s": "119",
+   "n": "S. 1913",
+   "c": "senate",
+   "t": "Ending Qualified Immunity Act",
+   "m": [
+    {
+     "i": "Police Accountability Rules",
+     "k": "police_reform",
+     "l": "Would end the qualified immunity defense in civil rights suits against officers.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-05-22"
+   },
+   "sp": {
+    "s": [
+     "markey"
+    ],
+    "c": [
+     "warren",
+     "sanders"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-22",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1913"
   },
   "119|S. 2031": {
    "s": "119",
@@ -24084,6 +26243,93 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2087"
   },
+  "119|S. 2150": {
+   "s": "119",
+   "n": "S. 2150",
+   "c": "senate",
+   "t": "Women’s Health Protection Act of 2025",
+   "m": [
+    {
+     "i": "Pro-Life Protections",
+     "k": "pro_life",
+     "l": "Would bar government limits on providing or getting abortion services.",
+     "d": "o"
+    },
+    {
+     "i": "Protect Reproductive Rights",
+     "k": "pro_choice",
+     "l": "Would bar government limits on providing or getting abortion services.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-06-24"
+   },
+   "sp": {
+    "s": [
+     "tammy_baldwin"
+    ],
+    "c": [
+     "blumenthal",
+     "schumer",
+     "murray",
+     "durbin",
+     "alsobrooks",
+     "bennet",
+     "blunt_rochester",
+     "booker",
+     "cantwell",
+     "coons",
+     "cortez_masto",
+     "duckworth",
+     "fetterman",
+     "gallego",
+     "gillibrand",
+     "maggie_hassan",
+     "heinrich",
+     "hickenlooper",
+     "hirono",
+     "kaine",
+     "mark_kelly",
+     "andy_kim",
+     "angus_king",
+     "klobuchar",
+     "lujan",
+     "markey",
+     "merkley",
+     "chris_murphy",
+     "jon_ossoff",
+     "padilla",
+     "peters",
+     "reed",
+     "rosen",
+     "sanders",
+     "schatz",
+     "schiff",
+     "shaheen",
+     "slotkin",
+     "tina_smith",
+     "van_hollen",
+     "warner",
+     "warnock",
+     "warren",
+     "welch",
+     "whitehouse",
+     "wyden"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-06-24",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2150"
+  },
   "119|S. 2168": {
    "s": "119",
    "n": "S. 2168",
@@ -24116,6 +26362,39 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2168"
+  },
+  "119|S. 2174": {
+   "s": "119",
+   "n": "S. 2174",
+   "c": "senate",
+   "t": "NATO Act",
+   "m": [
+    {
+     "i": "NATO Commitment",
+     "k": "nato_commitment",
+     "l": "Would require the President to give notice that the U.S. is leaving NATO.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-06-25"
+   },
+   "sp": {
+    "s": [
+     "lee"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-06-25",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2174"
   },
   "119|S. 2296": {
    "s": "119",
@@ -24250,6 +26529,42 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2302"
   },
+  "119|S. 2324": {
+   "s": "119",
+   "n": "S. 2324",
+   "c": "senate",
+   "t": "Pesticide Injury Accountability Act of 2025",
+   "m": [
+    {
+     "i": "Public Health vs. Chemical Company Liability",
+     "k": "public_health_vs_chemical_liability",
+     "l": "Would let people sue over injuries caused by pesticides.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-07-17"
+   },
+   "sp": {
+    "s": [
+     "booker"
+    ],
+    "c": [
+     "markey"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-07-17",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2324"
+  },
   "119|S. 2327": {
    "s": "119",
    "n": "S. 2327",
@@ -24367,6 +26682,83 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2355"
+  },
+  "119|S. 2377": {
+   "s": "119",
+   "n": "S. 2377",
+   "c": "senate",
+   "t": "EACH Act of 2025",
+   "m": [
+    {
+     "i": "Pro-Life Protections",
+     "k": "pro_life",
+     "l": "Would ensure affordable abortion coverage and care.",
+     "d": "o"
+    },
+    {
+     "i": "Protect Reproductive Rights",
+     "k": "pro_choice",
+     "l": "Would ensure affordable abortion coverage and care.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-07-22"
+   },
+   "sp": {
+    "s": [
+     "duckworth"
+    ],
+    "c": [
+     "murray",
+     "hirono",
+     "klobuchar",
+     "warren",
+     "padilla",
+     "merkley",
+     "blumenthal",
+     "rosen",
+     "shaheen",
+     "schiff",
+     "heinrich",
+     "gillibrand",
+     "coons",
+     "cantwell",
+     "van_hollen",
+     "blunt_rochester",
+     "sanders",
+     "gallego",
+     "booker",
+     "tina_smith",
+     "tammy_baldwin",
+     "wyden",
+     "welch",
+     "markey",
+     "chris_murphy",
+     "andy_kim",
+     "whitehouse",
+     "fetterman",
+     "cortez_masto",
+     "mark_kelly",
+     "lujan",
+     "maggie_hassan",
+     "bennet",
+     "alsobrooks",
+     "schatz",
+     "angus_king"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-07-22",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2377"
   },
   "119|S. 2403": {
    "s": "119",
@@ -25006,6 +27398,42 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3546"
+  },
+  "119|S. 3625": {
+   "s": "119",
+   "n": "S. 3625",
+   "c": "senate",
+   "t": "Qualified Immunity Abolition Act of 2026",
+   "m": [
+    {
+     "i": "Police Accountability Rules",
+     "k": "police_reform",
+     "l": "Would end the qualified immunity defense in civil rights suits against officers.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-01-13"
+   },
+   "sp": {
+    "s": [
+     "markey"
+    ],
+    "c": [
+     "warren"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-13",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3625"
   },
   "119|S. 3752": {
    "s": "119",
@@ -25684,6 +28112,42 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4746"
+  },
+  "119|S. 4838": {
+   "s": "119",
+   "n": "S. 4838",
+   "c": "senate",
+   "t": "Outdoor Recreational Outfitting and Guiding Act",
+   "m": [
+    {
+     "i": "Raise the Minimum Wage",
+     "k": "minimum_wage",
+     "l": "Would exempt certain outdoor outfitting and guiding workers from minimum wage and overtime rules.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-06-18"
+   },
+   "sp": {
+    "s": [
+     "daines"
+    ],
+    "c": [
+     "risch"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-18",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4838"
   },
   "119|S. 4859": {
    "s": "119",
@@ -27638,7 +30102,7 @@
     {
      "i": "Protect American Jobs",
      "k": "econ_trade",
-     "d": "s"
+     "d": "o"
     },
     {
      "i": "Tackle the Cost of Living",
@@ -28966,6 +31430,43 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/185"
+  },
+  "119|S.J.Res. 218": {
+   "s": "119",
+   "n": "S.J.Res. 218",
+   "c": "senate",
+   "t": "A joint resolution proposing an amendment to the Constitution of the United States to abolish the electoral college and to provide for the direct election of the President and Vice President of the United States.",
+   "m": [
+    {
+     "i": "Electoral College",
+     "k": "electoral_college",
+     "l": "Would propose an amendment to end the Electoral College and elect the President directly.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-09-29"
+   },
+   "sp": {
+    "s": [
+     "schatz"
+    ],
+    "c": [
+     "durbin",
+     "welch"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-29",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/218"
   },
   "119|S.Res. 526": {
    "s": "119",
