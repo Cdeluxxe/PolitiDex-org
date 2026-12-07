@@ -20702,3 +20702,118 @@ button[data-issue], a[data-issue], [data-issue].chip, .issue-chip { -webkit-user
 .pdx-hybrid .pdx-onpage-a { min-height: 4.1rem; justify-content: flex-start; }
 .pdx-onpage-v { display: block; min-height: 1.05rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.95rem; line-height: 1.1; color: #e6eefb; overflow-wrap: anywhere; }
 .pdx-onpage-v:empty { min-height: 0; }
+
+/* ── Game-style recap (display only) ─────────────────────────────────────────
+   The "On this page" panel as a game HUD: chamfered module tiles with bracket
+   corners and a status light, an XP meter (Word vs Action) and a segmented
+   promise bar read off the tile's own text, level badges on counts, circuit
+   traces from the portrait to each tile, a once-per-visit power-on, a press on
+   tap, and the portrait in a hex frame with a slow glowing ring. Navy, red /
+   white / blue and the stance purple. Reduced motion: same look, no motion. */
+.pdx-onpage.pdx-gm {
+  position: relative; isolation: isolate;
+  --gm-wire: rgba(96,165,250,0.42); --gm-purple: var(--pdx-align, #7c3aed);
+  border-color: rgba(96,165,250,0.26);
+  background:
+    linear-gradient(rgba(96,165,250,0.035) 1px, transparent 1px) 0 0 / 100% 14px,
+    linear-gradient(160deg, rgba(14,24,48,0.9), rgba(8,12,26,0.92));
+  border-radius: 4px;  /* no clip-path here: the trace from the portrait runs in from above */
+}
+.pdx-onpage.pdx-gm::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, #f87171 0 18px, transparent 18px) 0 0 / 100% 2px no-repeat,
+    linear-gradient(90deg, transparent calc(100% - 18px), #60a5fa calc(100% - 18px)) 0 100% / 100% 2px no-repeat;
+  opacity: 0.85;
+}
+.pdx-gm .pdx-onpage-h { position: relative; z-index: 1; display: flex; align-items: center; gap: 0.45rem; color: #c4b5fd; }
+.pdx-gm .pdx-onpage-h::before { content: ''; width: 6px; height: 6px; border-radius: 1px; background: #a78bfa; box-shadow: 0 0 6px #a78bfa; transform: rotate(45deg); }
+.pdx-gm .pdx-onpage-h::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(167,139,250,0.55), transparent); }
+.pdx-gm .pdx-onpage-status { position: relative; z-index: 1; }
+.pdx-gm.pdx-hybrid .pdx-onpage-row { position: relative; z-index: 1; column-gap: 1.05rem; row-gap: 0.5rem; }
+
+/* Traces. Behind the tiles; their own box, so they never move the layout. */
+.pdx-gm-wires { position: absolute; left: 0; top: 0; z-index: 0; overflow: visible; pointer-events: none; }
+.pdx-gm-wires path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pdx-gm-base path { stroke: var(--gm-wire); stroke-width: 1.4; transition: stroke 0.15s, stroke-width 0.15s; }
+.pdx-gm-base path.is-hot { stroke: #e6eefb; stroke-width: 2.2; filter: drop-shadow(0 0 3px #60a5fa); }
+.pdx-gm-dots circle { fill: #0a0f1e; stroke: #93c5fd; stroke-width: 1.3; }
+.pdx-gm-pulse path {
+  stroke: #dbeafe; stroke-width: 2; stroke-dasharray: 7 93; stroke-dashoffset: 100; opacity: 0;
+  animation: pdx-gm-pulse 5.5s linear infinite; animation-delay: calc(var(--gm-i, 0) * 0.12s + 1.2s);
+}
+@keyframes pdx-gm-pulse { 0% { stroke-dashoffset: 100; opacity: 0; } 4% { opacity: 0.95; } 36% { stroke-dashoffset: 0; opacity: 0.95; } 40%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+.pdx-gm.pdx-gm-idle .pdx-gm-pulse path { animation-play-state: paused; }
+
+/* Module tiles: cut corners, bracket marks, a status light. */
+.pdx-gm .pdx-gm-tile {
+  --gm-c: #93c5fd; position: relative; border-radius: 0; padding-right: 1.3rem;
+  border: 1px solid color-mix(in srgb, var(--gm-c) 30%, rgba(159,180,212,0.18));
+  background:
+    linear-gradient(var(--gm-c), var(--gm-c)) 0 0 / 9px 1.5px no-repeat,
+    linear-gradient(var(--gm-c), var(--gm-c)) 0 0 / 1.5px 9px no-repeat,
+    linear-gradient(var(--gm-c), var(--gm-c)) 100% 100% / 9px 1.5px no-repeat,
+    linear-gradient(var(--gm-c), var(--gm-c)) 100% 100% / 1.5px 9px no-repeat,
+    linear-gradient(165deg, color-mix(in srgb, var(--gm-c) 9%, #0d1630), #0a1022);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+.pdx-gm .pdx-gm-tile:hover, .pdx-gm .pdx-gm-tile:focus-visible { filter: brightness(1.18); }
+.pdx-gm .pdx-gm-tile:focus-visible { box-shadow: inset 0 0 0 2px #e6eefb; }
+.pdx-gm .pdx-gm-tile.is-press { transform: scale(0.965) translateY(1px); filter: brightness(1.3); box-shadow: inset 0 0 14px color-mix(in srgb, var(--gm-c) 45%, transparent); }
+.pdx-gm-led { position: absolute; top: 0.5rem; right: 0.55rem; width: 7px; height: 7px; border-radius: 50%; background: #334155; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12); }
+.pdx-gm-tile[data-gm-led="on"] .pdx-gm-led { background: var(--gm-c); box-shadow: 0 0 6px var(--gm-c), 0 0 2px var(--gm-c); }
+.pdx-gm-tile[data-gm-led="wait"] .pdx-gm-led { background: #f5c842; box-shadow: 0 0 6px #f5c842; animation: pdx-gm-blink 0.9s steps(2, jump-none) infinite; }
+@keyframes pdx-gm-blink { 0% { opacity: 1; } 100% { opacity: 0.25; } }
+
+/* Meters and level badges, drawn only from the tile's own text. */
+.pdx-gm-lv {
+  display: inline-block; min-width: 1.3rem; margin-right: 0.05rem; padding: 0 0.3rem; text-align: center;
+  font-variant-numeric: tabular-nums; border-radius: 2px;
+  background: color-mix(in srgb, currentColor 22%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 55%, transparent);
+}
+.pdx-gm-xp, .pdx-gm-seg { display: flex; width: 100%; height: 6px; margin: 0.18rem 0 0.08rem; background: rgba(148,163,184,0.16); box-shadow: inset 0 0 0 1px rgba(148,163,184,0.2); overflow: hidden; }
+.pdx-gm-xp i { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--gm-c) 0 7px, color-mix(in srgb, var(--gm-c) 70%, #0a0f1e) 7px 8px); box-shadow: 0 0 6px var(--gm-c); }
+.pdx-gm-seg { gap: 2px; background: transparent; box-shadow: none; }
+.pdx-gm-seg i { display: block; height: 100%; flex-basis: 0; min-width: 4px; }
+
+/* Power-on, once per visit: each tile flickers on with a scanline. */
+.pdx-gm-boot .pdx-gm-tile { animation: pdx-gm-on 0.42s steps(6, end) both; animation-delay: calc(0.3s + var(--gm-i, 0) * 0.075s + var(--gm-el, 0ms)); }
+.pdx-gm-boot .pdx-gm-tile::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 30%; pointer-events: none;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--gm-c) 45%, transparent), transparent);
+  transform: translateY(-110%); animation: pdx-gm-scan 0.5s linear both; animation-delay: inherit;
+}
+.pdx-gm-boot .pdx-gm-wires { animation: pdx-gm-fadein 0.6s ease both; animation-delay: calc(0.2s + var(--gm-el, 0ms)); }
+@keyframes pdx-gm-on { 0% { opacity: 0; } 30% { opacity: 0.7; } 45% { opacity: 0.15; } 70% { opacity: 0.9; } 85% { opacity: 0.5; } 100% { opacity: 1; } }
+@keyframes pdx-gm-scan { 0% { transform: translateY(-110%); } 100% { transform: translateY(360%); } }
+@keyframes pdx-gm-fadein { from { opacity: 0; } to { opacity: 1; } }
+
+/* Player card: the portrait in a hex frame with a slow glowing ring. */
+.profile-hero.pdx-gm-hero .profile-hero-face { filter: drop-shadow(0 0 7px rgba(96,165,250,0.45)); }
+.profile-hero.pdx-gm-hero .profile-hero-photo {
+  position: relative; padding: 3px; border: 0; border-radius: 0; box-shadow: none;
+  background: #0a0f1e;
+  clip-path: polygon(50% 0, 100% 22%, 100% 78%, 50% 100%, 0 78%, 0 22%);
+}
+.profile-hero.pdx-gm-hero .profile-hero-photo::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(160deg, #60a5fa, #a78bfa 45%, #f87171 80%, #e6eefb);
+  animation: pdx-gm-ring 4.5s ease-in-out infinite alternate;
+}
+.profile-hero.pdx-gm-hero .profile-hero-photo > img,
+.profile-hero.pdx-gm-hero .profile-hero-photo > .ph-fallback {
+  position: relative; z-index: 1; background: #0a0f1e;
+  clip-path: polygon(50% 0, 100% 22%, 100% 78%, 50% 100%, 0 78%, 0 22%);
+}
+@keyframes pdx-gm-ring { from { opacity: 0.45; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pdx-gm-pulse { display: none; }
+  .pdx-gm-pulse path, .pdx-gm-boot .pdx-gm-tile, .pdx-gm-boot .pdx-gm-tile::after, .pdx-gm-boot .pdx-gm-wires,
+  .pdx-gm-tile[data-gm-led="wait"] .pdx-gm-led,
+  .profile-hero.pdx-gm-hero .profile-hero-photo::before { animation: none !important; }
+  .pdx-gm-boot .pdx-gm-tile::after { display: none; }
+  .profile-hero.pdx-gm-hero .profile-hero-photo::before { opacity: 0.85; }
+  .pdx-gm .pdx-gm-tile { transition: none; }
+}

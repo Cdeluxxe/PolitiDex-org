@@ -3636,7 +3636,7 @@
       var val = hit && hit.val ? String(hit.val) : '';
       if (!val && g.promises) val = window._pdxPromiseTally(promises);
       out.push({ to: g.to, ico: g.ico, name: g.name, what: (hit && hit.what) || g.what, val: val,
-        color: (hit && hit.color) || '', src: (hit && hit.src) || null });
+        color: (hit && hit.color) || '', src: (hit && hit.src) || null, pending: !!(hit && hit.pending) });
     });
     return out;
   };
@@ -3650,10 +3650,15 @@
           }).join('') + '</div>'
         : '') +
       '<div class="pdx-onpage-row">' + items.map(function (g, i) {
-        return '<button type="button" class="pdx-onpage-a" data-pdx-guide="' + _pdxHyEsc(g.to || g.name) + '" data-pdx-guide-i="' + i + '"' +
+        var led = window._pdxGmLed ? window._pdxGmLed(g) : 'off';
+        return '<button type="button" class="pdx-onpage-a pdx-gm-tile" data-pdx-guide="' + _pdxHyEsc(g.to || g.name) + '" data-pdx-guide-i="' + i + '"' +
+          ' data-gm-led="' + led + '" style="--gm-i:' + i + ';' + (g.color ? '--gm-c:' + _pdxHyEsc(g.color) + ';' : '') + '"' +
           ' aria-label="' + _pdxHyEsc(g.name + (g.val ? ': ' + g.val : '') + ' — ' + g.what) + '">' +
+          '<span class="pdx-gm-led" aria-hidden="true"></span>' +
           '<span class="pdx-onpage-k"><span aria-hidden="true">' + g.ico + '</span> ' + _pdxHyEsc(g.name) + '</span>' +
-          '<span class="pdx-onpage-v"' + (g.color ? ' style="color:' + _pdxHyEsc(g.color) + ';"' : '') + '>' + _pdxHyEsc(g.val) + '</span>' +
+          '<span class="pdx-onpage-v"' + (g.color ? ' style="color:' + _pdxHyEsc(g.color) + ';"' : '') + '>' +
+            (window._pdxGmVal ? window._pdxGmVal(g.val) : _pdxHyEsc(g.val)) + '</span>' +
+          (window._pdxGmMeter ? window._pdxGmMeter(g) : '') +
           '<span class="pdx-onpage-w">' + _pdxHyEsc(g.what) + '</span></button>';
       }).join('') + '</div></nav>';
   };
@@ -3672,8 +3677,9 @@
       if (!b) return null;
       var v = b.querySelector('.pdx-pnav-val');
       var val = _pdxHyText(v);
+      var pend = !!b.getAttribute('data-pdxnav-pending');
       if (b.getAttribute('data-pdxnav-pending')) val = '';
-      return { val: val, color: v && v.style ? v.style.color : '', src: b };
+      return { val: val, color: v && v.style ? v.style.color : '', src: b, pending: pend };
     }
     return function (g) {
       if (g.chip === 'bills') {
@@ -3715,6 +3721,132 @@
     var facts = nav ? Array.prototype.map.call(nav.querySelectorAll('.pdx-pnav-fact'), _pdxHyText) : [];
     return facts.filter(Boolean);
   }
+  // ── GAME-STYLE RECAP (display only) ─────────────────────────────────────────
+  // The panel above, dressed as a game HUD: a status light per tile, meters and
+  // level badges drawn ONLY from the text already on the tile (nothing is counted
+  // or computed here), circuit traces from the portrait to each tile, a one-time
+  // power-on per visit, and a press + lit wire on tap. CSS/SVG only; reduced
+  // motion keeps the look and drops every animation. Fails open to the plain panel.
+  //
+  // Status light: steady in the tile's colour once its value is in, blinking
+  // amber while its chip is still loading, dim when the tile carries no figure.
+  window._pdxGmLed = function (g) {
+    if (!g) return 'off';
+    // A chip still saying "Checking the FEC file…" is loading, not loaded.
+    if (g.val) return /(\.\.\.|…)\s*$/.test(String(g.val)) ? 'wait' : 'on';
+    return g.pending ? 'wait' : 'off';
+  };
+  // A count ("11 tracked", "45 Stated") gets its number set as a level badge.
+  // The visible text is unchanged; anything else is printed as it is.
+  window._pdxGmVal = function (val) {
+    var v = String(val == null ? '' : val);
+    var m = /^(\d[\d,]*)(\s+)([A-Za-z][A-Za-z -]*)$/.exec(v);
+    if (!m) return _pdxHyEsc(v);
+    return '<span class="pdx-gm-lv">' + _pdxHyEsc(m[1]) + '</span>' + m[2] + _pdxHyEsc(m[3]);
+  };
+  // Meters read straight off the tile's value: Word vs Action fills to the
+  // percentage the tile prints; Promises splits by the counts the tile prints.
+  var _PDX_GM_PL = { kept: '#4ade80', broken: '#f87171', partial: '#60a5fa', pending: '#f5c842' };
+  window._pdxGmMeter = function (g) {
+    if (!g || !g.val) return '';
+    var v = String(g.val);
+    if (g.to === 'pdxsec-wordaction') {
+      var m = /(\d{1,3}(?:\.\d+)?)%/.exec(v);
+      if (!m) return '';
+      var pct = Math.max(0, Math.min(100, parseFloat(m[1])));
+      return '<span class="pdx-gm-xp" aria-hidden="true"><i style="width:' + pct + '%;"></i></span>';
+    }
+    if (g.promises || g.to === 'pdx-promise-section') {
+      var re = /(\d+)\s+(kept|broken|partial|pending)/g, seg = [], r;
+      while ((r = re.exec(v))) { if (+r[1] > 0) seg.push('<i class="is-' + r[2] + '" style="flex-grow:' + (+r[1]) + ';background:' + _PDX_GM_PL[r[2]] + ';"></i>'); }
+      return seg.length ? '<span class="pdx-gm-seg" aria-hidden="true">' + seg.join('') + '</span>' : '';
+    }
+    return '';
+  };
+  // Power-on runs once per visit (this tab's session), never with reduced motion.
+  var _PDX_GM_BOOT_KEY = 'pdx_gm_boot_v1';
+  window._pdxGmBootOnce = function (store, reduced) {
+    if (reduced) return false;
+    try {
+      if (!store || store.getItem(_PDX_GM_BOOT_KEY)) return false;
+      store.setItem(_PDX_GM_BOOT_KEY, '1');
+      return true;
+    } catch (e) { return false; }
+  };
+  function _pdxGmReduced() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+  }
+  // Traces: one route per tile, portrait → panel header bus → the nearest column
+  // gutter → the tile's edge, a solder dot at each join. Drawn behind the tiles
+  // in an absolutely placed SVG, so it never moves the layout.
+  function _pdxGmWire(panel, heroEl) {
+    var old = panel.querySelector('.pdx-gm-wires');
+    if (old) old.parentNode.removeChild(old);
+    var row = panel.querySelector('.pdx-onpage-row');
+    var tiles = row ? Array.prototype.slice.call(row.querySelectorAll('.pdx-gm-tile')) : [];
+    if (!tiles.length) return;
+    var pr = panel.getBoundingClientRect();
+    if (!pr.width) return;
+    var W = Math.round(pr.width), H = Math.round(pr.height);
+    var rr = row.getBoundingClientRect();
+    var busY = Math.round(rr.top - pr.top - 7);
+    // Column gutters (x of each gap between columns).
+    var cols = [];
+    tiles.forEach(function (t) {
+      var r = t.getBoundingClientRect();
+      var L = Math.round(r.left - pr.left), R = Math.round(r.right - pr.left);
+      if (!cols.some(function (c) { return Math.abs(c.L - L) < 3; })) cols.push({ L: L, R: R });
+    });
+    cols.sort(function (a, b) { return a.L - b.L; });
+    var gut = [];
+    for (var i = 0; i + 1 < cols.length; i++) gut.push(Math.round((cols[i].R + cols[i + 1].L) / 2));
+    var edgeL = Math.max(3, cols.length ? Math.round(cols[0].L / 2) : 4);
+    // Entry point: under the portrait, when it sits close above the panel.
+    var entryX = Math.round(W * 0.22), startY = -2;
+    var photo = heroEl && heroEl.querySelector('.profile-hero-photo');
+    if (photo) {
+      var ph = photo.getBoundingClientRect();
+      var gap = pr.top - ph.bottom;
+      if (ph.width && gap >= 0 && gap < 140) {
+        entryX = Math.round(ph.left + ph.width / 2 - pr.left);
+        startY = Math.round(ph.bottom - pr.top + 2);
+        // Never draw over a line in between (e.g. "Running for Governor"): the
+        // trace then starts just under the lowest one.
+        var ax = ph.left + ph.width / 2;
+        Array.prototype.forEach.call((panel.parentNode && panel.parentNode.children) || [], function (el) {
+          if (el === panel || el.contains(photo)) return;
+          var r = el.getBoundingClientRect();
+          if (!r.height || r.bottom <= ph.bottom || r.top >= pr.top || ax < r.left || ax > r.right) return;
+          startY = Math.max(startY, Math.round(r.bottom - pr.top + 2));
+        });
+      }
+    }
+    entryX = Math.max(6, Math.min(W - 6, entryX));
+    var paths = [], dots = {};
+    function dot(x, y) { dots[x + ',' + y] = [x, y]; }
+    dot(entryX, busY);
+    tiles.forEach(function (t, k) {
+      var r = t.getBoundingClientRect();
+      var L = Math.round(r.left - pr.left), R = Math.round(r.right - pr.left);
+      var my = Math.round(r.top - pr.top + Math.min(18, r.height / 2));
+      // Nearest gutter to the tile's right, else to its left, else the panel edge.
+      var gx = null, side = 'L';
+      for (var j = 0; j < gut.length; j++) { if (gut[j] > R - 2) { gx = gut[j]; side = 'R'; break; } }
+      if (gx === null && gut.length) { gx = gut[gut.length - 1]; side = 'L'; }
+      if (gx === null) { gx = edgeL; side = 'L'; }
+      var tx = side === 'R' ? R : L;
+      var d = 'M' + entryX + ' ' + startY + 'V' + busY + 'H' + gx + 'V' + my + 'H' + tx;
+      paths.push('<path data-gm-w="' + k + '" d="' + d + '"/>');
+      dot(gx, busY); dot(gx, my);
+    });
+    var dotSvg = Object.keys(dots).map(function (key) { var p = dots[key]; return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.2"/>'; }).join('');
+    var svg = '<svg class="pdx-gm-wires" aria-hidden="true" focusable="false" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
+      '<g class="pdx-gm-base">' + paths.join('') + '</g>' +
+      '<g class="pdx-gm-pulse">' + paths.map(function (pth, k) { return pth.replace('<path ', '<path pathLength="100" style="--gm-i:' + k + ';" '); }).join('') + '</g>' +
+      '<g class="pdx-gm-dots">' + dotSvg + '</g></svg>';
+    panel.insertAdjacentHTML('afterbegin', svg);
+  }
+  window._pdxGmWire = _pdxGmWire;
   window._pdxGuideMount = function (mc, p) {
     try {
       if (!mc) return;
@@ -3730,6 +3862,7 @@
       var promises = (p && p.promises) || [];
       var panel = mc.querySelector('.pdx-onpage');
       var items = [];
+      var bootT0 = 0;
       var paint = function () {
         var find = _pdxHyFinder(mc);
         items = window._pdxGuideItems(has, find, promises);
@@ -3741,19 +3874,57 @@
         if (panel && panel.parentNode) {
           // Same node, new contents: no remount, no jump in the scroll.
           panel.innerHTML = fresh.innerHTML;
+          // A repaint mid power-on keeps each tile's place in the sequence.
+          if (bootT0) panel.style.setProperty('--gm-el', -(Date.now() - bootT0) + 'ms');
         } else {
           anchor.insertAdjacentElement('afterend', fresh);
           panel = fresh;
+          panel.classList.add('pdx-gm');
+          if (heroEl) heroEl.classList.add('pdx-gm-hero');
+          // Power-on, once per visit; starts as the boot mark fades.
+          var ss = null; try { ss = window.sessionStorage; } catch (e) {}
+          if (window._pdxGmBootOnce(ss, _pdxGmReduced())) {
+            bootT0 = Date.now();
+            panel.classList.add('pdx-gm-boot');
+            setTimeout(function () { bootT0 = 0; panel.classList.remove('pdx-gm-boot'); panel.style.removeProperty('--gm-el'); }, 2600);
+          }
           panel.addEventListener('click', function (ev) {
             var b = ev.target && ev.target.closest ? ev.target.closest('[data-pdx-guide-i]') : null;
             if (!b) return;
             var g = items[+b.getAttribute('data-pdx-guide-i')];
             if (!g) return;
-            if (g.src && g.src.isConnected && typeof g.src.click === 'function') { g.src.click(); return; }
-            if (g.to && window._pdxNavJump) window._pdxNavJump(g.to);
+            var go = function () {
+              if (g.src && g.src.isConnected && typeof g.src.click === 'function') { g.src.click(); return; }
+              if (g.to && window._pdxNavJump) window._pdxNavJump(g.to);
+            };
+            // Tap feedback: the tile presses in and its trace lights, then the jump.
+            var w = panel.querySelector('.pdx-gm-base [data-gm-w="' + b.getAttribute('data-pdx-guide-i') + '"]');
+            b.classList.add('is-press'); if (w) w.classList.add('is-hot');
+            setTimeout(function () { b.classList.remove('is-press'); if (w) w.classList.remove('is-hot'); }, 650);
+            if (_pdxGmReduced()) { go(); return; }
+            setTimeout(go, 170);
           });
           if (heroEl) heroEl.classList.add('pdx-hybrid-on');
+          // Pause the trace pulse while the panel is off screen.
+          if (typeof IntersectionObserver === 'function') {
+            try {
+              new IntersectionObserver(function (es) {
+                es.forEach(function (e) { panel.classList.toggle('pdx-gm-idle', !e.isIntersecting); });
+              }).observe(panel);
+            } catch (e) {}
+          }
+          if (typeof ResizeObserver === 'function') {
+            var rw = 0, lastW = 0;
+            try {
+              new ResizeObserver(function () {
+                var wNow = panel.offsetWidth + 'x' + panel.offsetHeight;
+                if (wNow === lastW) return; lastW = wNow;
+                cancelAnimationFrame(rw); rw = requestAnimationFrame(function () { try { _pdxGmWire(panel, heroEl); } catch (e) {} });
+              }).observe(panel);
+            } catch (e) {}
+          }
         }
+        try { _pdxGmWire(panel, heroEl); } catch (e) {}
       };
       paint();
       if (!panel) return;
