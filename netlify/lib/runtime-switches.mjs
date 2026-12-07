@@ -90,18 +90,18 @@ export const SWITCH_NAMES = SWITCHES.map((s) => s.name);
 export const ENGINES = [
   { key: "raw-ingest", label: "Raw ingest (evidence crawler)", schedule: "*/5 * * * *", what: "Pulls politicians' pages every 5 minutes, scores them and writes evidence to the Locker." },
   { key: "stances", label: "Stance scoring & publishing", schedule: null, what: "Turns Locker evidence into the stances shown on profiles." },
-  { key: "locker", label: "Evidence Locker", schedule: "* * * * *", what: "Holds every piece of evidence; re-checked every minute." },
+  { key: "locker", label: "Evidence Locker", schedule: "2-59/5 * * * *", what: "Holds every piece of evidence; re-checked every 5 minutes after a scoring-rules update." },
   { key: "campaign", label: "Official & campaign pages lane", schedule: "*/5 * * * *", what: "Reads official government pages and campaign sites already found in Discovery Blobs, inside each raw-ingest run." },
   { key: "discovery", label: "Campaign-site discovery", schedule: "0 */6 * * *", what: "Searches the web for politicians' campaign websites every 6 hours." },
   { key: "video", label: "Video & YouTube", schedule: "*/5 * * * *", what: "Finds floor-speech and channel videos and queues them for transcripts." },
   { key: "exec-fr", label: "Executive orders", schedule: "41 14 * * *", what: "Pulls new executive orders from the Federal Register once a day." },
-  { key: "voting-record", label: "Roll-call voting record", schedule: "0 7 * * *", what: "Pulls House and Senate roll-call votes daily and maps them to issues." },
-  { key: "vote-actions", label: "Bill & vote actions", schedule: "23 * * * *", what: "Pulls bill actions from Congress.gov every hour." },
-  { key: "floor", label: "Floor remarks", schedule: "*/20 * * * *", what: "Reads the Congressional Record and scores floor speeches." },
+  { key: "voting-record", label: "Roll-call voting record", schedule: "39 7 * * *", what: "Pulls House and Senate roll-call votes daily and maps them to issues." },
+  { key: "vote-actions", label: "Bill & vote actions", schedule: "23 0-4,7-23 * * *", what: "Pulls bill actions from Congress.gov every hour, except during the nightly bill-record pull." },
+  { key: "floor", label: "Floor remarks", schedule: "6,36 * * * *", what: "Reads the Congressional Record and scores floor speeches." },
   { key: "money", label: "Money (FEC, trades, lobbying)", schedule: null, what: "Campaign finance, stock trades and lobbying filings." },
-  { key: "bills", label: "Bill provisions", schedule: "*/30 * * * *", what: "Plain-language breakdowns of bill text." },
+  { key: "bills", label: "Bill provisions", schedule: "48 * * * *", what: "Plain-language breakdowns of bill text." },
   { key: "health", label: "Engine health check", schedule: "23 8 * * *", what: "Daily check that the voting-record and executive-order jobs are running." },
-  { key: "state-votes", label: "State legislature votes", schedule: "*/10 * * * *", what: "Pulls state floor roll calls from Open States every 10 minutes and stores each legislator's vote (not shown on public pages yet)." },
+  { key: "state-votes", label: "State legislature votes", schedule: "13,33,53 * * * *", what: "Pulls state floor roll calls from Open States every 20 minutes and stores each legislator's vote (not shown on public pages yet)." },
 ];
 export const ENGINE_KEYS = ENGINES.map((e) => e.key);
 

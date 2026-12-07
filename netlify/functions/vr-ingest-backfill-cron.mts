@@ -45,7 +45,8 @@ export default async (): Promise<Response> => {
   return new Response(JSON.stringify(summary), { status: 200, headers: { "content-type": "application/json" } });
 };
 
-// Every 15 minutes, offset from the daily 07:00 run. A no-op unless enabled.
+// Hourly at :43, skipping 05:00–06:59 UTC (the nightly Congress.gov pulls) and
+// clear of the daily 07:39 run. A no-op unless enabled (was every 15 minutes).
 export const config: Config = {
-  schedule: "7,22,37,52 * * * *",
+  schedule: "43 0-4,7-23 * * *",
 };

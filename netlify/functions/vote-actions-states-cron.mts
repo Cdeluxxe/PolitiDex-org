@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// State legislature roll calls (Open States) — scheduled, every 10 minutes
+// State legislature roll calls (Open States) — scheduled, every 20 minutes (:13/:33/:53)
 // ─────────────────────────────────────────────────────────────────────────────
 // The state lane of the action layer: netlify/lib/vote-actions-states.ts reads
 // floor roll calls from the Open States API v3 and writes raw member votes into
@@ -89,6 +89,9 @@ export default async (): Promise<void> => {
   });
 };
 
+// Every 20 minutes (was 10): 72 runs × 3 requests = 216 a day, enough for the
+// 200-a-day default budget (free keys allow 250). Off by default, so most runs
+// are a logged no-op.
 export const config: Config = {
-  schedule: "*/10 * * * *",
+  schedule: "13,33,53 * * * *",
 };

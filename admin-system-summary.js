@@ -161,7 +161,7 @@
       if (!last) add('floor', 'Floor remarks', 'red', 'no pull recorded');
       else if (runs.slice(0, 3).length >= 3 && runs.slice(0, 3).every(errd)) add('floor', 'Floor remarks', 'red', 'last 3 pulls had errors');
       else if (errd(last)) add('floor', 'Floor remarks', 'yellow', 'latest pull had errors (partial)');
-      else if (age(last.ranAt) > CREC_PULL_WINDOW_MS) add('floor', 'Floor remarks', 'yellow', 'last pull ' + Math.round(age(last.ranAt) / 60000) + ' min ago (runs every 20 min)');
+      else if (age(last.ranAt) > CREC_PULL_WINDOW_MS) add('floor', 'Floor remarks', 'yellow', 'last pull ' + Math.round(age(last.ranAt) / 60000) + ' min ago (runs every 30 min)');
       else add('floor', 'Floor remarks', 'green', 'pulled ' + Math.round(age(last.ranAt) / 60000) + ' min ago');
 
       var sc = c.scoring;

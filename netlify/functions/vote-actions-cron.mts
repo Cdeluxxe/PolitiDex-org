@@ -1,8 +1,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Action layer v1 — scheduled bill topic sorter + raw vote mapping generator
 // ─────────────────────────────────────────────────────────────────────────────
-// Hourly, at :23. Runs PARALLEL to the stance generator (raw-ingest-cron, every
-// minute) and shares none of its caps, rotation, Locker or promotion: the cost
+// Hourly at :23, except 05:23 and 06:23 UTC, the nightly Congress.gov bill-record
+// and co-sponsor pulls (the 07:23 run catches up). Runs PARALLEL to the stance
+// generator (raw-ingest-cron, every 5 minutes) and shares none of its caps, rotation, Locker or promotion: the cost
 // here is per roll call (one member list covers every politician on it), so the
 // limit is roll calls per run (MAX_ROLLS_PER_RUN) and pages per run
 // (PAGES_PER_RUN) inside a time budget, not politicians per run.
@@ -102,5 +103,5 @@ export default async (): Promise<void> => {
 };
 
 export const config: Config = {
-  schedule: "23 * * * *",
+  schedule: "23 0-4,7-23 * * *",
 };
