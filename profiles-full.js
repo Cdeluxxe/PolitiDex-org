@@ -3732,8 +3732,10 @@
   //     transistor, memory stick, power module, lamp, LED bar) wired part to part.
   //     Wires live ONLY in the gaps between parts (CSS boxes placed in the gutters,
   //     no measured overlay), so they can never cross a part's text.
-  //   · Money + Raised, Record + All votes, and Flashpoints + Spotlight are each
-  //     one bigger part with two tap targets — every destination still reachable.
+  //   · Money + Raised + AIPAC Tracker (green Funding), Record + All votes, and
+  //     Flashpoints + Spotlight are each one bigger part with a tap target per row.
+  //   · Bills moves up beside the portrait as a line too; Activity is left off
+  //     (it only repeats Promises, Evidence and the issue counts).
   // One-time power-on per session, a press + lit wires on tap, a hex portrait.
   // Reduced motion keeps the look and drops every animation. Fails open to the
   // plain tiles.
@@ -3807,13 +3809,35 @@
       '<span class="pdx-gm-postxt">PolitiDex has <b>' + _pdxHyEsc(pc.n) + '</b> stated position' + (pc.n === '1' ? '' : 's') + '</span>' +
       '<span class="pdx-gm-poschev" aria-hidden="true">›</span></button>';
   };
+  // Bills, said once beside the portrait too: the chip's own wording, tappable.
+  // No figure yet → no line, and Bills stays a part on the board.
+  window._pdxGmBillsIdx = function (items) {
+    for (var i = 0; i < (items || []).length; i++) {
+      var g = items[i];
+      if (g && g.to === 'pdx-sponsored') return g.val ? i : -1;
+    }
+    return -1;
+  };
+  window._pdxGmBillsLine = function (items) {
+    var i = window._pdxGmBillsIdx(items);
+    if (i < 0) return '';
+    var g = items[i];
+    return '<button type="button" class="pdx-gm-posline pdx-gm-billsline" data-pdx-guide="pdx-sponsored" data-pdx-guide-i="' + i + '"' +
+      ' aria-label="' + _pdxHyEsc('Bills: ' + g.val + ' — ' + g.what) + '">' +
+      '<span class="pdx-gm-posdot" aria-hidden="true"></span>' +
+      '<span class="pdx-gm-postxt"><b>Bills</b> · ' + _pdxHyEsc(g.val) + '</span>' +
+      '<span class="pdx-gm-poschev" aria-hidden="true">›</span></button>';
+  };
+  // Activity (the tracking counts) only repeats Promises, Evidence and the issue
+  // counts, so it is left off the board. Its section is still on the page.
+  var _PDX_GM_SKIP = { 'pdxsec-activity': 1 };
   // Each section's part. Anything unlisted is an IC.
   var _PDX_GM_KIND = { 'pdxsec-activity': 'xtal', 'pdxsec-stancetree': 'dip', 'pdxsec-evidence': 'cap',
     'pdx-sponsored': 'qfp', 'pdxsec-stated': 'dip', aipac: 'tr', 'pdx-promise-section': 'led' };
   function _pdxGmKey(g) { return g.to || (g.name === 'Raised' ? 'fec' : g.name === 'AIPAC Tracker' ? 'aipac' : g.name); }
   var _PDX_GM_GROUPS = [
     { kind: 'ram',  title: 'Voting record', c: '#9fdbd0', members: ['pdxsec-official-record', 'pdxsec-voting'] },
-    { kind: 'psu',  title: 'Funding',       c: '#f5c842', members: ['pdxsec-funding', 'fec'] },
+    { kind: 'psu',  title: 'Funding',       c: '#4ade80', members: ['pdxsec-funding', 'fec', 'aipac'] },
     { kind: 'lamp', title: 'In the news',   c: '#f87171', members: ['pdxsec-controversies', 'spotlight-modal-section'] }
   ];
   var _PDX_GM_ICO = {
@@ -3867,6 +3891,9 @@
     if (wi != null) { stage = '<div class="pdx-gm-stagebox">' + _pdxGmStage(items[wi], wi) + '</div>'; used[wi] = 1; }
     var pc = window._pdxGmPosCount(items);
     if (pc) used[pc.i] = 1;
+    var bl = window._pdxGmBillsIdx(items);
+    if (bl >= 0) used[bl] = 1;
+    items.forEach(function (g, i) { if (_PDX_GM_SKIP[_pdxGmKey(g)]) used[i] = 1; });
     var bigs = [];
     _PDX_GM_GROUPS.forEach(function (G) {
       var mem = G.members.map(function (k) { return idx[k]; }).filter(function (i) { return i != null && !used[i]; });
@@ -3951,7 +3978,7 @@
       };
       var paintPos = function () {
         if (typeof window._pdxGmPosLine !== 'function' || !heroEl) return;
-        var ph = window._pdxGmPosLine(items);
+        var ph = window._pdxGmPosLine(items) + (typeof window._pdxGmBillsLine === 'function' ? window._pdxGmBillsLine(items) : '');
         if (ph === lastPos) return;
         lastPos = ph;
         if (!ph) { if (posEl && posEl.parentNode) posEl.parentNode.removeChild(posEl); posEl = null; return; }

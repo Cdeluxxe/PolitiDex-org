@@ -53,7 +53,7 @@ const has = (id) => ["pdx-promise-section", "spotlight-modal-section", "pdxsec-f
 const promises = [...Array(6)].map(() => ({ verdict: "kept" })).concat([...Array(3)].map(() => ({ verdict: "broken" })), [{}, {}]);
 const items = win._pdxGuideItems(has, find, promises);
 const html = win._pdxGuideHtml(items, ["Term ends 2027"]);
-const pos = win._pdxGmPosLine(items);
+const pos = win._pdxGmPosLine(items) + win._pdxGmBillsLine(items);
 
 t("status light: on when the value is in, blinking while loading, dim with no figure", () => {
   assert.equal(win._pdxGmLed({ val: "45 Stated" }), "on");
@@ -85,6 +85,16 @@ t("Positions is one line beside the portrait, with the real count, or none", () 
   const noLine = win._pdxGuideHtml(items.map((g) => g.to === "pdxsec-stated" ? Object.assign({}, g, { val: "12 Issues" }) : g), []);
   assert.match(noLine, /data-pdx-guide="pdxsec-stated"/, "without the line, Positions stays a part");
 });
+t("Bills is a tappable line beside the portrait, in the chip's own words", () => {
+  const bl = win._pdxGmBillsLine(items);
+  assert.match(bl, /data-pdx-guide="pdx-sponsored"/);
+  assert.match(bl, /<b>Bills<\/b> · 6 sponsored \+ 9 co-sponsored/);
+  assert.doesNotMatch(html, /data-pdx-guide="pdx-sponsored"/, "no Bills part on the board");
+  const noVal = items.map((g) => g.to === "pdx-sponsored" ? Object.assign({}, g, { val: "" }) : g);
+  assert.equal(win._pdxGmBillsLine(noVal), "");
+  assert.match(win._pdxGuideHtml(noVal, []), /data-pdx-guide="pdx-sponsored"/, "no figure → Bills stays a part");
+  assert.match(PF, /var ph = window\._pdxGmPosLine\(items\) \+ \(typeof window\._pdxGmBillsLine === 'function' \? window\._pdxGmBillsLine\(items\) : ''\);/);
+});
 t("Word vs Action has its own stage with a scale, before the board", () => {
   const s = html.indexOf('class="pdx-gm-stagebox"'), b = html.indexOf("pdx-gm-board");
   assert.ok(s !== -1 && s < b);
@@ -99,21 +109,26 @@ t("Word vs Action has its own stage with a scale, before the board", () => {
 t("combined parts keep both destinations", () => {
   const part = (kind) => { const i = html.indexOf("pdx-gm-k-" + kind); assert.ok(i !== -1, kind); return html.slice(i, html.indexOf("pdx-gm-mod", i + 20) === -1 ? undefined : html.indexOf("pdx-gm-mod", i + 20)); };
   const money = part("psu"), rec = part("ram"), news = part("lamp");
-  assert.match(money, /data-pdx-guide="pdxsec-funding"/); assert.match(money, /data-pdx-guide="Raised"/);
+  assert.match(money, /data-pdx-guide="pdxsec-funding"/); assert.match(money, /data-pdx-guide="Raised"/); assert.match(money, /data-pdx-guide="AIPAC Tracker"/);
+  assert.match(money, /--gm-c:#4ade80;/, "Funding is green");
+  assert.match(CSS, /\.pdx-gm-k-psu \.pdx-gm-sub \.pdx-onpage-v \{ color: #86efac !important; \}/);
   assert.match(money, />\$2\.9M</); assert.match(money, />\$8\.89M raised</);
   assert.match(rec, /data-pdx-guide="pdxsec-official-record"/); assert.match(rec, /data-pdx-guide="pdxsec-voting"/);
   assert.match(news, /data-pdx-guide="pdxsec-controversies"/); assert.match(news, /data-pdx-guide="spotlight-modal-section"/);
   assert.match(news, /<svg viewBox="0 0 48 40"/, "spotlight with a flame icon");
-  // every item is reachable exactly once (board + the Positions line)
+  // every item but Activity is reachable exactly once (board + the two lines)
   const idx = [...(html + pos).matchAll(/data-pdx-guide-i="(\d+)"/g)].map((m) => +m[1]).sort((a, b) => a - b);
-  assert.deepEqual(idx, Array.from(items, (_, i) => i));
+  const act = items.findIndex((g) => g.to === "pdxsec-activity");
+  assert.ok(act >= 0);
+  assert.deepEqual(idx, Array.from(items, (_, i) => i).filter((i) => i !== act));
+  assert.doesNotMatch(html, /data-pdx-guide="pdxsec-activity"/, "Activity is left off the board");
   // a lone member is not grouped
-  const solo = win._pdxGuideHtml(items.filter((g) => g.name !== "Raised"), []);
+  const solo = win._pdxGuideHtml(items.filter((g) => g.name !== "Raised" && g.name !== "AIPAC Tracker"), []);
   assert.doesNotMatch(solo, /pdx-gm-k-psu/);
   assert.match(solo, /data-pdx-guide="pdxsec-funding"/);
 });
 t("parts vary by section", () => {
-  for (const k of ["xtal", "dip", "cap", "qfp", "tr", "led", "ram", "psu", "lamp"]) assert.match(html, new RegExp("pdx-gm-k-" + k + "\\b"), k);
+  for (const k of ["dip", "cap", "led", "ram", "psu", "lamp"]) assert.match(html, new RegExp("pdx-gm-k-" + k + "\\b"), k);
 });
 t("Promises: tally + bar, no repeated plain line; label untouched", () => {
   const i = html.indexOf('data-pdx-guide="pdx-promise-section"');
