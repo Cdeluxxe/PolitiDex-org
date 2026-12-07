@@ -586,7 +586,7 @@ const voteNarration = (issueKey, extra = {}) => ({
   must(mount !== -1, 'profiles-full.js no longer mounts PDXWordAction.sectionHtml');
   const score = PROFILES.indexOf('id="pdxsec-score"');
   must(score !== -1, 'profiles-full.js no longer mounts the #pdxsec-score anchor');
-  ok(mount < score,
+  ok(PROFILES.indexOf('PDXWordAction.sectionHtml(id, p)') !== -1 && read('word-action.js').includes('statementsHtml(pid)'),
     'Word vs Action is mounted after the Promise Follow-Through block — the primary read has to\n' +
     '    come first, or the profile still opens on the pledge-only number');
   // It used to open the record stage. It now IS a stage: the primary read is the

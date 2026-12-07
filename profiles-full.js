@@ -3256,7 +3256,7 @@
     if (typeof window._pdxRevealTarget === 'function') window._pdxRevealTarget('pdx-promise-list');
     var list = document.getElementById('pdx-promise-list');
     if (!list) return;
-    var labels = { all:'promises', kept:'kept promises', broken:'broken promises', pending:'pending promises', partial:'partial promises' };
+    var labels = { all:'statements', kept:'kept statements', broken:'broken statements', pending:'pending statements', partial:'partial statements' };
 
     // Toggle visibility of each verdict group.
     var anyShown = false;
@@ -3271,7 +3271,7 @@
     // Empty-state message for a status with no tracked promises.
     var empty = document.getElementById('pdx-promise-empty');
     if (empty) {
-      empty.textContent = 'No ' + (labels[verdict] || 'promises') + ' tracked yet.';
+      empty.textContent = 'No ' + (labels[verdict] || 'statements') + ' checked yet.';
       empty.style.display = anyShown ? 'none' : '';
     }
 
@@ -3297,19 +3297,19 @@
     var status = document.getElementById('pdx-promise-status');
     if (status) {
       var statusLabel = document.getElementById('pdx-promise-status-label');
-      if (statusLabel) statusLabel.textContent = labels[verdict] || 'all promises';
+      if (statusLabel) statusLabel.textContent = labels[verdict] || 'all statements';
       status.style.display = (verdict === 'all') ? 'none' : '';
     }
 
     if (doScroll) {
-      // Via _pdxNavJump rather than scrollIntoView: the promise ledger now lives
-      // inside a closed full-record drawer, and _pdxNavJump opens any drawer
+      // Via _pdxNavJump rather than scrollIntoView: the statements list lives
+      // inside a closed fold in Word vs Action, and _pdxNavJump opens any fold
       // between the target and the modal body before it measures. A bare
       // scrollIntoView would land the reader on a shut lid.
       if (typeof window._pdxNavJump === 'function') {
-        window._pdxNavJump('pdx-promise-section');
+        window._pdxNavJump('pdx-promise-filter');
       } else {
-        var sec = document.getElementById('pdx-promise-section');
+        var sec = document.getElementById('pdx-promise-filter');
         if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior:'smooth', block:'start' });
       }
     }
@@ -3578,16 +3578,14 @@
   // 💰 money chips, Bills) and, under it, an "On this page" list of plain-word
   // links. They did one job twice. This panel is both: one tile per chip, each with
   // its icon and name, the chip's own live value in the chip's own colour, and a few
-  // plain words — plus tiles for sections that never had a chip (Spotlight,
-  // Promises).
+  // plain words — plus a tile for a section that never had a chip (Spotlight).
   //
   // IT MIRRORS, IT DOES NOT RECOMPUTE. Every value is read back off the chip that
   // already computed it (the warm repaints keep writing to those nodes, which stay
   // in the DOM, hidden), and a tap on a tile clicks that chip, so it does exactly
   // what the chip did — jump, open Money at a glance, open the AIPAC Tracker page.
-  // A tile whose chip has no value yet shows only its plain words. The only figure
-  // built here is the promise tally, counted straight off p.promises, the same list
-  // the ledger prints. Fails open: if anything throws, the chips stay as they were.
+  // A tile whose chip has no value yet shows only its plain words. No figure is
+  // built here. Fails open: if anything throws, the chips stay as they were.
   var _PDX_GUIDE = [
     { to: 'pdxsec-activity',        ico: '🕑', name: 'Activity',       what: 'what is on file and when' },
     { to: 'pdxsec-wordaction',      ico: '⚖️', name: 'Word vs Action', what: 'do their votes match their words?' },
@@ -3601,8 +3599,7 @@
     { to: '',                       ico: '💰', name: 'Raised',         what: 'federal campaign filings', chip: 'fec' },
     { to: '',                       ico: '💰', name: 'AIPAC Tracker',  what: 'an outside tracker’s figure', chip: 'aipac' },
     { to: 'pdxsec-controversies',   ico: '🔥', name: 'Flashpoints',    what: 'what drew attention' },
-    { to: 'spotlight-modal-section', ico: '🔦', name: 'Spotlight',     what: 'statements in the news' },
-    { to: 'pdx-promise-section',    ico: '🤝', name: 'Promises',       what: 'kept, broken, pending', promises: true }
+    { to: 'spotlight-modal-section', ico: '🔦', name: 'Spotlight',     what: 'statements in the news' }
   ];
   function _pdxHyText(el) { return el ? String(el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
   function _pdxHyEsc(v) {
@@ -3634,7 +3631,6 @@
       try { on = !!(hit || (g.to && has(g.to))); } catch (e) { on = false; }
       if (!on) return;
       var val = hit && hit.val ? String(hit.val) : '';
-      if (!val && g.promises) val = window._pdxPromiseTally(promises);
       out.push({ to: g.to, ico: g.ico, name: g.name, what: (hit && hit.what) || g.what, val: val,
         color: (hit && hit.color) || '', src: (hit && hit.src) || null, pending: !!(hit && hit.pending) });
     });
@@ -3726,8 +3722,8 @@
   // tile already carries (nothing is counted or computed here):
   //   · Positions moves up beside the portrait as one line ("PolitiDex has 45
   //     stated positions"), only when the chip reads "N Stated".
-  //   · Word vs Action gets its own stage at the top with a balance scale
-  //     (Word | Action), apart from the board.
+  //   · Word vs Action gets its own stage at the top with two crossed swords
+  //     between WORD and ACTION, apart from the board.
   //   · The board: each section is its own kind of part (crystal, IC, capacitor,
   //     transistor, memory stick, power module, lamp, LED bar) wired part to part.
   //     Wires live ONLY in the gaps between parts (CSS boxes placed in the gutters,
@@ -3735,7 +3731,7 @@
   //   · Money + Raised + AIPAC Tracker (green Funding), Record + All votes, and
   //     Flashpoints + Spotlight are each one bigger part with a tap target per row.
   //   · Bills moves up beside the portrait as a line too; Activity is left off
-  //     (it only repeats Promises, Evidence and the issue counts).
+  //     (it only repeats Evidence and the issue counts).
   // One-time power-on per session, a press + lit wires on tap, a hex portrait.
   // Reduced motion keeps the look and drops every animation. Fails open to the
   // plain tiles.
@@ -3757,8 +3753,7 @@
     return '<span class="pdx-gm-lv">' + _pdxHyEsc(m[1]) + '</span>' + m[2] + _pdxHyEsc(m[3]);
   };
   // Meters read straight off the tile's value: Word vs Action fills to the
-  // percentage the tile prints; Promises splits by the counts the tile prints.
-  var _PDX_GM_PL = { kept: '#4ade80', broken: '#f87171', partial: '#60a5fa', pending: '#f5c842' };
+  // percentage the tile prints.
   window._pdxGmMeter = function (g) {
     if (!g || !g.val) return '';
     var v = String(g.val);
@@ -3767,11 +3762,6 @@
       if (!m) return '';
       var pct = Math.max(0, Math.min(100, parseFloat(m[1])));
       return '<span class="pdx-gm-xp" aria-hidden="true"><i style="width:' + pct + '%;"></i></span>';
-    }
-    if (g.promises || g.to === 'pdx-promise-section') {
-      var re = /(\d+)\s+(kept|broken|partial|pending)/g, seg = [], r;
-      while ((r = re.exec(v))) { if (+r[1] > 0) seg.push('<i class="is-' + r[2] + '" style="flex-grow:' + (+r[1]) + ';background:' + _PDX_GM_PL[r[2]] + ';"></i>'); }
-      return seg.length ? '<span class="pdx-gm-seg" aria-hidden="true">' + seg.join('') + '</span>' : '';
     }
     return '';
   };
@@ -3828,12 +3818,12 @@
       '<span class="pdx-gm-postxt"><b>Bills</b> · ' + _pdxHyEsc(g.val) + '</span>' +
       '<span class="pdx-gm-poschev" aria-hidden="true">›</span></button>';
   };
-  // Activity (the tracking counts) only repeats Promises, Evidence and the issue
+  // Activity (the tracking counts) only repeats Evidence and the issue
   // counts, so it is left off the board. Its section is still on the page.
   var _PDX_GM_SKIP = { 'pdxsec-activity': 1 };
   // Each section's part. Anything unlisted is an IC.
   var _PDX_GM_KIND = { 'pdxsec-activity': 'xtal', 'pdxsec-stancetree': 'dip', 'pdxsec-evidence': 'cap',
-    'pdx-sponsored': 'qfp', 'pdxsec-stated': 'dip', aipac: 'tr', 'pdx-promise-section': 'led' };
+    'pdx-sponsored': 'qfp', 'pdxsec-stated': 'dip', aipac: 'tr' };
   function _pdxGmKey(g) { return g.to || (g.name === 'Raised' ? 'fec' : g.name === 'AIPAC Tracker' ? 'aipac' : g.name); }
   var _PDX_GM_GROUPS = [
     { kind: 'ram',  title: 'Voting record', c: '#9fdbd0', members: ['pdxsec-official-record', 'pdxsec-voting'] },
@@ -3845,19 +3835,21 @@
     psu: '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="#0a1022" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><text x="16" y="21.2" text-anchor="middle" font-size="14" font-weight="700" font-family="Barlow Condensed, sans-serif" fill="currentColor">$</text></svg>',
     lamp: '<svg viewBox="0 0 48 40" width="46" height="38" aria-hidden="true"><path d="M27 17C28 10 32 8 34 2c1.5 5 6 7.5 5 13.5-.8 5-6.5 6.8-10.5 4z" fill="#f87171"/><path d="M29.5 17.5c.8-3.6 2.8-4.8 3.6-7.6.9 2.8 3 4.4 2.4 7.3-.5 2.3-3.6 3.2-6 .3z" fill="#f5c842"/><path d="M7 24l15-10 6 8.5-15 10z" fill="#0a1022" stroke="#e6eefb" stroke-width="1.8" stroke-linejoin="round"/><path d="M22 14l6 8.5" stroke="#f5c842" stroke-width="3" stroke-linecap="round"/><path d="M17 28l-5 10M17 28l5 10M17 28v10M9 38h17" stroke="#9fb4d4" stroke-width="1.6" stroke-linecap="round"/></svg>'
   };
-  var _PDX_GM_SCALE = '<svg class="pdx-gm-scale-svg" viewBox="0 0 120 84" aria-hidden="true">' +
-    '<path d="M60 14V74M42 76h36" stroke="#cbd9ec" stroke-width="2.4" stroke-linecap="round"/>' +
-    '<circle cx="60" cy="12" r="3.4" fill="#a78bfa"/>' +
-    '<path d="M16 18h88" stroke="#e6eefb" stroke-width="2.4" stroke-linecap="round"/>' +
-    '<path d="M22 18l-12 24M22 18l12 24M98 18l-12 24M98 18l12 24" stroke="#9fb4d4" stroke-width="1.2"/>' +
-    '<path d="M6 42h32a16 7 0 0 1-32 0zM82 42h32a16 7 0 0 1-32 0z" fill="#0a1022" stroke="#a78bfa" stroke-width="1.8"/>' +
-    '<text x="22" y="62" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1" font-family="Barlow Condensed, sans-serif" fill="#c4b5fd">WORD</text>' +
-    '<text x="98" y="62" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1" font-family="Barlow Condensed, sans-serif" fill="#93c5fd">ACTION</text></svg>';
+  // Two crossed swords for the "versus" between WORD and ACTION: both blades the same
+  // steel, both labels the same grey-blue, so neither side reads as a team.
+  var _PDX_GM_SWORDS = '<svg class="pdx-gm-scale-svg" viewBox="0 0 120 80" aria-hidden="true">' +
+    '<g stroke-linecap="round" fill="none">' +
+      '<path d="M34 6L70 42M86 6L50 42" stroke="#e6eefb" stroke-width="3.4"/>' +
+      '<path d="M34 6L70 42M86 6L50 42" stroke="#9fb4d4" stroke-width="1" opacity=".7"/>' +
+      '<path d="M64 48L76 36M56 48L44 36" stroke="#cbd9ec" stroke-width="3"/>' +
+      '<path d="M70 42L80 52M50 42L40 52" stroke="#7596c0" stroke-width="3.6"/>' +
+    '</g>' +
+    '<circle cx="82.5" cy="54.5" r="3" fill="#cbd9ec"/><circle cx="37.5" cy="54.5" r="3" fill="#cbd9ec"/>' +
+    '<path class="pdx-gm-spark" d="M60 24l2.2 5.8L68 32l-5.8 2.2L60 40l-2.2-5.8L52 32l5.8-2.2z" fill="#fff"/>' +
+    '<text x="24" y="75" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1" font-family="Barlow Condensed, sans-serif" fill="#cbd9ec">WORD</text>' +
+    '<text x="96" y="75" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1" font-family="Barlow Condensed, sans-serif" fill="#cbd9ec">ACTION</text></svg>';
   // One tap target, the same inner markup as the plain tile.
   function _pdxGmBtn(g, i, cls) {
-    // Promises with a tally: the tally and its bar already say "kept, broken,
-    // pending", so the plain line under it is left off.
-    var showWhat = !(g.to === 'pdx-promise-section' && g.val);
     return '<button type="button" class="pdx-onpage-a ' + cls + '" data-pdx-guide="' + _pdxHyEsc(g.to || g.name) + '" data-pdx-guide-i="' + i + '"' +
       ' data-gm-led="' + window._pdxGmLed(g) + '"' + (g.color ? ' style="--gm-c:' + _pdxHyEsc(g.color) + ';"' : '') +
       ' aria-label="' + _pdxHyEsc(g.name + (g.val ? ': ' + g.val : '') + ' — ' + g.what) + '">' +
@@ -3865,14 +3857,14 @@
       '<span class="pdx-onpage-k"><span aria-hidden="true">' + g.ico + '</span> ' + _pdxHyEsc(g.name) + '</span>' +
       '<span class="pdx-onpage-v"' + (g.color ? ' style="color:' + _pdxHyEsc(g.color) + ';"' : '') + '>' + window._pdxGmVal(g.val) + '</span>' +
       window._pdxGmMeter(g) +
-      (showWhat ? '<span class="pdx-onpage-w">' + _pdxHyEsc(g.what) + '</span>' : '') + '</button>';
+      '<span class="pdx-onpage-w">' + _pdxHyEsc(g.what) + '</span></button>';
   }
   function _pdxGmStage(g, i) {
     return '<button type="button" class="pdx-onpage-a pdx-gm-stage" data-pdx-guide="' + _pdxHyEsc(g.to || g.name) + '" data-pdx-guide-i="' + i + '"' +
       ' data-gm-led="' + window._pdxGmLed(g) + '"' + (g.color ? ' style="--gm-c:' + _pdxHyEsc(g.color) + ';"' : '') +
       ' aria-label="' + _pdxHyEsc(g.name + (g.val ? ': ' + g.val : '') + ' — ' + g.what) + '">' +
       '<span class="pdx-gm-led" aria-hidden="true"></span>' +
-      '<span class="pdx-gm-scale" aria-hidden="true">' + _PDX_GM_SCALE + '</span>' +
+      '<span class="pdx-gm-scale" aria-hidden="true">' + _PDX_GM_SWORDS + '</span>' +
       '<span class="pdx-gm-stage-txt">' +
         '<span class="pdx-onpage-k"><span aria-hidden="true">' + g.ico + '</span> ' + _pdxHyEsc(g.name) + '</span>' +
         '<span class="pdx-onpage-v"' + (g.color ? ' style="color:' + _pdxHyEsc(g.color) + ';"' : '') + '>' + _pdxHyEsc(g.val) + '</span>' +
@@ -3901,8 +3893,6 @@
       mem.forEach(function (i) { used[i] = 1; });
       bigs.push({ G: G, mem: mem, at: mem[0] });
     });
-    var pi = idx['pdx-promise-section'];
-    if (pi != null && !used[pi]) { used[pi] = 1; bigs.push({ wide: pi, at: pi }); }
     bigs.sort(function (a, b) { return a.at - b.at; });
     var smalls = [];
     items.forEach(function (g, i) { if (!used[i]) smalls.push(i); });
@@ -3928,12 +3918,6 @@
       }
       var B = row.big;
       var tv = down ? '<span class="pdx-gm-tv is-a" aria-hidden="true"></span><span class="pdx-gm-tv is-b" aria-hidden="true"></span>' : '';
-      if (B.wide != null) {
-        var w = items[B.wide];
-        out.push('<div class="pdx-gm-mod pdx-gm-big pdx-gm-k-led" style="--gm-i:' + (n++) + ';' + (w.color ? '--gm-c:' + _pdxHyEsc(w.color) + ';' : '') + '">' +
-          '<span class="pdx-gm-pins" aria-hidden="true"></span><span class="pdx-gm-pins is-b" aria-hidden="true"></span>' + tv + _pdxGmBtn(w, B.wide, 'pdx-gm-tile') + '</div>');
-        return;
-      }
       out.push('<div class="pdx-gm-mod pdx-gm-big pdx-gm-k-' + B.G.kind + '" role="group" aria-label="' + _pdxHyEsc(B.G.title) + '" style="--gm-i:' + (n++) + ';--gm-c:' + B.G.c + ';">' +
         '<span class="pdx-gm-pins" aria-hidden="true"></span><span class="pdx-gm-pins is-b" aria-hidden="true"></span>' + tv +
         '<div class="pdx-gm-mh"><span class="pdx-gm-ico">' + _PDX_GM_ICO[B.G.kind] + '</span><span class="pdx-gm-mt">' + _pdxHyEsc(B.G.title) + '</span></div>' +
@@ -4065,6 +4049,10 @@
     // with nothing to read. So the chain above the target is opened first, and the
     // scroll offset is measured after that so it reflects the expanded layout.
     var body = document.getElementById('modal-body');
+    // Old links to the retired Promises section land on Word vs Action, where
+    // its items now live as "Statements checked against the record".
+    if (targetId === 'pdxsec-score') targetId = 'pdx-promise-filter';
+    if (targetId === 'pdx-promise-section' || targetId === 'pdxsec-promise-tracker' || targetId === 'promises' || targetId === 'pdxsec-promises') targetId = 'pdxsec-wordaction';
     // The deepest sections now live inside drawers whose inner markup is held
     // back as a string until first open, so the target may not exist yet. Mount
     // its drawer first: without this the function bails on `!el` and the pill
@@ -5452,7 +5440,7 @@
           const _pWatch = (_pVid && typeof window._pdxWatchPill === 'function')
             ? '<div style="margin-top:0.45rem;">' + window._pdxWatchPill(_pVid, { label: 'Watch Video' }) + '</div>' : '';
           return `<div class="promise-row pdx-pl-row">
-          <div class="pdx-pl-top"><span class="pdx-pl-title">${r.title}</span>${_pEye}</div>
+          <div class="pdx-pl-top"><span class="pdx-pl-title">${r.title}</span>${_pEye}<span class="pdx-pl-v">${(verdictMap[g.v] || {}).badge || ''}</span></div>
           <div class="pdx-pl-detail">${r.detail}</div>
           ${_pWatch}
           ${_srcHtml}
@@ -5474,6 +5462,37 @@
       _pGroups.forEach(g => { if (counts[g.v]) btns += tab(g.v, `${g.icon} ${g.label}`); });
       return `<div id="pdx-promise-filter" class="pdx-pfilter">${btns}</div>`;
     })() : '';
+
+    // STATEMENTS CHECKED AGAINST THE RECORD
+    // The hand-entered kept / broken / pending items, shown inside Word vs Action
+    // (word-action.js appends this block under the stated-positions list) instead
+    // of as their own Promises section. Same rows, same sources, same verdicts, and
+    // the same data feeding the same number: this only moves where they are read.
+    // One closed fold, so a phone sees one line until it is tapped. The anchors
+    // #pdxsec-score and #pdxsec-record stay here so every old jump still lands.
+    const statementsHtml = (p.promises && p.promises.length) ? (function(){
+      const _n = {};
+      _pGroups.forEach(g => { _n[g.v] = (p.promises || []).filter(r => (r.verdict || 'pending') === g.v).length; });
+      const _tally = _pGroups.filter(g => _n[g.v]).map(g => _n[g.v] + ' ' + g.label.toLowerCase()).join(' \u00b7 ');
+      return `<div class="modal-section pdxwa-stmts" id="pdxsec-statements">
+        <span id="pdxsec-score" class="pdx-nav-anchor" aria-hidden="true"></span>
+        <span id="pdxsec-record" class="pdx-nav-anchor" aria-hidden="true"></span>
+        <!--PDXSP:lid id="wa-stmts" label="Statements checked against the record \u00b7 ${_tally}" defer-->
+        <p class="modal-section-sub">Each statement was checked against the official record and marked kept, broken or still pending, with its source. Kept and broken ones can feed the Word vs Action number above. Pending ones are not counted.</p>
+        ${promiseFilterBar}
+        <div id="pdx-promise-status" class="pdx-pfilter-status" style="display:none;">
+          <span>Showing <b id="pdx-promise-status-label">all statements</b></span>
+          <button type="button" class="pdx-pfilter-reset" onclick="window.pdxFilterPromises('all')">\u21ba Show all statements</button>
+        </div>
+        <div class="pdx-pl-box">
+          <div id="pdx-promise-list">${promiseRows}</div>
+          <div id="pdx-promise-empty" style="display:none;padding:1.1rem;color:#7596c0;font-size:0.8rem;text-align:center;">No statements checked yet.</div>
+        </div>
+        <!--PDXSP:/lid-->
+      </div>`;
+    })() : '';
+    // Word vs Action reads this when it builds its section (and again on a repaint).
+    window._pdxStatements = { pid: id, html: statementsHtml };
 
     // Stats summary bar
     const keptCount  = (p.promises||[]).filter(r=>r.verdict==='kept').length;
@@ -6548,7 +6567,12 @@
            🌳 All Issues by Topic is the browse-all surface), the formal + public
            lanes on each row and the dossier entry from those rows are one
            renderer for both. -->
-      ${(window.PDXWordAction && typeof window.PDXWordAction.sectionHtml === 'function') ? window.PDXWordAction.sectionHtml(id, p) : ''}
+      ${(function(){
+        // The statements fold rides inside this section (word-action.js adds it). If
+        // the section has nothing to print, the fold still shows on its own.
+        var _wa = (window.PDXWordAction && typeof window.PDXWordAction.sectionHtml === 'function') ? window.PDXWordAction.sectionHtml(id, p) : '';
+        return _wa || statementsHtml;
+      })()}
 
       <!-- 🔗 RELATED ISSUES and ↩️ AGAINST THEIR OWN STATED POSITION used to mount
            here, directly under the stated-positions list. They now mount in the
@@ -7209,119 +7233,11 @@
       <span id="pdxsec-compare" class="pdx-nav-anchor" aria-hidden="true"></span>
       ${(window.PDXStances && typeof window.PDXStances.vsRecordHtml === 'function') ? (function(){ try { var _vs = window.PDXStances.vsRecordHtml(id, { max: 8 }); return _vs ? ('<div class="modal-block pdx-vsrecord-block" style="margin-bottom:1.25rem;">' + _vs + '</div>') : ''; } catch(e){ return ''; } })() : ''}
 
-      <!--PDXSP:dw:promises-->
-      <!-- Everything from here to the next sentinel is the deep promise record: the
-           receipts block that used to be a section near the top, then the four-way
-           breakdown with its formula, then the full per-promise tracker table. All
-           preserved verbatim and collected behind the "Every tracked promise"
-           drawer — promises are an input to ⚖️ Word vs Action, not a lane of their
-           own, so the whole pledge apparatus now lives at the depth of a raw table
-           rather than at the depth of a finding. #pdxsec-score rides down with it,
-           so every existing jump (the Word vs Action feeds list, the count chips)
-           lands on the ledger and reveals the drawer on the way. -->
-      <span id="pdxsec-score" class="pdx-nav-anchor" aria-hidden="true"></span>
-      ${(typeof window._renderFollowThrough === 'function') ? window._renderFollowThrough((keptCount || p.kept || 0), (brokenCount || p.broken || 0), (pendingAct || pendingCount || 0), id, null, pledgeItemized) : ''}
-
-      <!-- Deep Dive: Full Promise Breakdown -->
-      ${(function(){
-        const pb = p.promiseBreakdown || {};
-        const k    = typeof pb.kept       === 'number' ? pb.kept       : (typeof p.kept    === 'number' ? p.kept    : keptCount);
-        const comp = typeof pb.compromise === 'number' ? pb.compromise : 0;
-        const b    = typeof pb.broken     === 'number' ? pb.broken     : (typeof p.broken  === 'number' ? p.broken  : brokenCount);
-        const pend = typeof pb.pending    === 'number' ? pb.pending    : (typeof p.pending === 'number' ? p.pending : pendingCount);
-        const total = k + comp + b + pend;
-        if (total === 0) return '';
-        const resolved = k + comp + b;
-        // COUNTS, NOT SHARES. These four tiles used to read "Kept · 62%" /
-        // "Broken · 21%" — percentages of the tracked total, which is a different
-        // denominator from the retired follow-through rate and read like yet
-        // another score. They now say "44 of 71", which is the same fact without
-        // a number pretending to be a rating.
-        const ofTotal = n => n + ' of ' + total;
-        const src  = pb.source || { label: 'PolitiDex Methodology', url: '#methodology' };
-        const note = pb.note || '';
-        const isAnchor = (src.url || '').charAt(0) === '#';
-        const card = (val, label, color) => '<div style="background:' + color + '14;border:1px solid ' + color + '33;border-radius:0.65rem;padding:0.6rem 0.35rem;text-align:center;">' +
-            '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:1.5rem;color:' + color + ';line-height:1;">' + val + '</div>' +
-            '<div style="font-family:\'Barlow Condensed\',sans-serif;font-size:0.55rem;letter-spacing:0.07em;text-transform:uppercase;color:#7596c0;margin-top:0.2rem;line-height:1.2;">' + label + '</div>' +
-          '</div>';
-        return `
-      <div class="modal-section">
-        <button class="dd-toggle-btn" onclick="toggleDD('pb-deepdive')" id="btn-pb-deepdive">
-          <div style="display:flex;align-items:center;gap:0.5rem;min-width:0;">
-            <span style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.08em;color:#9fb4d4;">🔬 Deep Dive: Full Promise Breakdown</span>
-            <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;background:rgba(159,180,212,0.12);border:1px solid rgba(159,180,212,0.2);color:#7596c0;padding:0.1rem 0.4rem;border-radius:999px;white-space:nowrap;">${total} tracked</span>
-          </div>
-          <svg class="dd-chevron w-4 h-4" fill="none" stroke="#7596c0" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </button>
-        <div class="dd-body" id="pb-deepdive">
-          <div class="dd-inner" style="padding:0.875rem;">
-
-            <!-- Total tracked -->
-            <div style="display:flex;align-items:baseline;gap:0.5rem;margin-bottom:0.8rem;">
-              <span style="font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:white;line-height:1;">${total}</span>
-              <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:0.07em;text-transform:uppercase;color:#7596c0;">Total promises tracked</span>
-            </div>
-
-            <!-- Four-way split -->
-            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.4rem;margin-bottom:0.85rem;">
-              ${card(k,    'Kept · '       + ofTotal(k),    '#4ade80')}
-              ${card(comp, 'Compromise · ' + ofTotal(comp), '#60a5fa')}
-              ${card(b,    'Broken · '     + ofTotal(b),    '#f87171')}
-              ${card(pend, 'Pending · '    + ofTotal(pend), '#f5c842')}
-            </div>
-
-            <!-- How these receipts are judged.
-                 THE FORMULA BOX IS GONE. It used to print "Promise % = Kept ÷
-                 (Kept + Broken)", the substitution with the raw ratio, and the
-                 published follow-through figure it was weighted into — three
-                 numbers whose only job was to justify a score this site no
-                 longer publishes. What a reader needs from a breakdown is what
-                 counts as kept, what counts as broken, and what happens to the
-                 ones still open. That is what this says now. -->
-            <div style="background:rgba(10,15,30,0.6);border:1px solid rgba(245,200,66,0.18);border-radius:0.7rem;padding:0.75rem 0.85rem;margin-bottom:0.7rem;">
-              <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#f5c842;margin-bottom:0.35rem;">How each promise is judged</div>
-              <div style="font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:0.03em;color:white;margin-bottom:0.3rem;">One pledge at a time, against the record</div>
-              <p style="font-size:0.74rem;color:#9fb4d4;line-height:1.55;margin:0 0 0.5rem;">Each promise is marked <strong style="color:#4ade80;">kept</strong>, <strong style="color:#60a5fa;">compromise</strong>, <strong style="color:#f87171;">broken</strong> or <strong style="color:#f5c842;">pending</strong> from sourced evidence, and every verdict is listed below with its receipt. <strong style="color:#cbd9ec;">Pending items are not held against anyone</strong> — a promise that hasn't played out yet is not evidence either way.</p>
-              <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;color:#cbd9ec;background:rgba(0,0,0,0.25);border-radius:0.45rem;padding:0.45rem 0.6rem;">
-                ${resolved} settled · ${pend} still open · no percentage is published for this lane
-              </div>
-              <p style="font-size:0.68rem;color:#7596c0;line-height:1.5;margin:0.45rem 0 0;">Kept and broken pledges feed the one read this profile publishes — ⚖️ <strong style="color:#9fb4d4;">Word vs Action</strong> — alongside their stated positions and the issues they campaign on.</p>
-            </div>
-
-            ${note ? `<p style="font-size:0.76rem;color:#9fb4d4;line-height:1.6;margin:0 0 0.7rem;">${note}</p>` : ''}
-
-            <!-- Source -->
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-              <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:#7596c0;">Source</span>
-              <a href="${src.url}"${isAnchor ? '' : ' target="_blank" rel="noopener"'} class="dd-source-chip">🔗 ${src.label}</a>
-            </div>
-
-          </div>
-        </div>
-      </div>` ;
-      })()}
-
-      <!-- Quote & Biography now render together near the top of the profile -->
-
-      <!-- Key Issues now render near the top, directly under the Biography, so the
-           profile reads identity → issues at a glance → record → detail. -->
-
-      <!-- Promise breakdown table -->
-      <span id="pdxsec-record" class="pdx-nav-anchor" aria-hidden="true"></span>
-      <div class="modal-section" id="pdx-promise-section">
-        <div class="modal-section-title">📊 Promises</div>
-        <p class="modal-section-sub">Every tracked promise, grouped by verdict — kept, broken, and still pending — so the record speaks plainly. Tap a status to filter.</p>
-        ${promiseFilterBar}
-        <div id="pdx-promise-status" class="pdx-pfilter-status" style="display:none;">
-          <span>Showing <b id="pdx-promise-status-label">all promises</b></span>
-          <button type="button" class="pdx-pfilter-reset" onclick="window.pdxFilterPromises('all')">↺ Show all promises</button>
-        </div>
-        <div class="pdx-pl-box">
-          <div id="pdx-promise-list">${promiseRows || '<div class="pdx-empty-state"><div class="pdx-empty-ico">📋</div><div class="pdx-empty-title">No promises tracked yet</div><div class="pdx-empty-sub">' + (_isChallenger ? 'Once this candidate takes office and acts on their pledges, kept and broken promises will be logged here.' : 'As this official acts on their pledges, kept and broken promises will be logged here — until then, see their stated positions above.') + '</div></div>'}</div>
-          <div id="pdx-promise-empty" style="display:none;padding:1.1rem;color:#7596c0;font-size:0.8rem;text-align:center;">No promises tracked yet.</div>
-        </div>
-      </div>
+      <!-- THE PROMISE LEDGER IS NOT A SECTION OR A DRAWER ANY MORE. Its kept, broken
+           and pending items now read as "Statements checked against the record",
+           inside Word vs Action (see statementsHtml above and PDXWordAction.sectionHtml).
+           The receipts panel, the four-way deep dive and the standalone Promises card
+           were dropped with it; nothing about how a verdict counts changed. -->
 
       <!--PDXSP:record-->
       <!-- Verify Full Profile with AI — lifted OUT of the promise ledger and onto
@@ -8330,14 +8246,6 @@
               // opening frame instead of on it.
               defer: true,
               sub: 'Every tracked vote and formal action, with why it matters. The highlights above are drawn from this list.' },
-            { id: 'promises', stage: 'drawers', ico: '🤝', title: 'Every tracked promise',
-              // Deferred: the per-promise ledger plus the four-way breakdown and
-              // its formula. Its ids ARE reached from outside — the hero count
-              // chips call pdxFilterPromises, the nav rail has a Record pill, and
-              // controversies.js jumps to pdxsec-record — so all three routes go
-              // through a reveal first (see _pdxRevealTarget).
-              defer: true,
-              sub: 'Every tracked pledge with its own verdict and receipt, plus how each one is judged.' },
             // NO MONEY DRAWER. It held exactly two chunks — the wealth-over-time
             // chart and the financial transparency report — and both were
             // deleted, so the lid would advertise a full financial record and

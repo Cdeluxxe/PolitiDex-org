@@ -331,7 +331,11 @@ const EMPTY = { name: "Empty", score: null };
   // to legacy behaviour and prints the rate again.
   ok(/_pdxHasItemizedPledges/.test(PROFILES),
     "profiles-full.js never consults the itemized guard");
-  ok(/_renderFollowThrough\([\s\S]{0,220}?pledgeItemized/.test(PROFILES),
+  // The pledge-ledger panel is no longer mounted on the profile (the items fold into
+  // Word vs Action as "Statements checked against the record"). If it comes back, it
+  // must pass the itemized flag.
+  ok(!/_renderFollowThrough\(/.test(PROFILES.slice(PROFILES.indexOf("const statementsHtml"))) ||
+     /_renderFollowThrough\([\s\S]{0,220}?pledgeItemized/.test(PROFILES),
     "the profile calls _renderFollowThrough without the itemized flag, so the pledge\n" +
     "    lane silently reverts to publishing the rate");
   // This used to pin the People's Mandate scorecard's "Keeps Promises" tile to
