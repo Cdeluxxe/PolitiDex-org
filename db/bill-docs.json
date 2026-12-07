@@ -21740,6 +21740,12 @@
      "l": "Would withhold pay from Members of Congress in a chamber that has not adopted a balanced budget resolution."
     },
     {
+     "i": "Congressional Pay",
+     "k": "congress_pay",
+     "l": "Would withhold pay from Members of Congress in a chamber that has not adopted a balanced budget.",
+     "d": "s"
+    },
+    {
      "i": "Cut Federal Spending & Waste",
      "k": "cut_spending",
      "l": "Would withhold pay from Members of Congress in a chamber that has not adopted a balanced budget resolution.",
@@ -28968,8 +28974,8 @@
    "t": "A resolution withholding the pay of Senators if a Government shutdown occurs.",
    "m": [
     {
-     "i": "Government Shutdowns",
-     "k": "government_shutdowns",
+     "i": "Congressional Pay",
+     "k": "congress_pay",
      "l": "Would hold senators' pay during a shutdown until it ends; the Senate adopted it by voice vote on May 14, 2026.",
      "d": "s"
     }

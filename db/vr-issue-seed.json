@@ -6948,6 +6948,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Balance key (stored, never shown as a side): the bill pushes Congress to adopt a balanced budget.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s45is/html/BILLS-119s45is.htm"
+        },
+        {
+          "issueKey": "congress_pay",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: withholds Members of Congress's salaries in a chamber unless the Office of Management and Budget certifies it adopted a balanced budget.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s45is/html/BILLS-119s45is.htm"
         }
       ]
     },
@@ -8159,11 +8167,11 @@
       "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-resolution/526",
       "issues": [
         {
-          "issueKey": "government_shutdowns",
+          "issueKey": "congress_pay",
           "weight": 100,
           "isPrimary": true,
           "supportMeaning": "yea_supports",
-          "rationale": "CRS summary: withholds senators' pay during any government shutdown and pays it once the shutdown ends. Read as pressure to avoid shutdowns. Final adoption was a voice vote, so no member vote is recorded.",
+          "rationale": "CRS summary: withholds senators' pay during any government shutdown and pays it once the shutdown ends; this key is about docking Members' pay. Final adoption was a voice vote, so no member vote is recorded.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119sres526ats/html/BILLS-119sres526ats.htm"
         }
       ]

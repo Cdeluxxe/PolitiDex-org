@@ -19120,7 +19120,7 @@
       "Would require rural broadband grants to consider whether the service is affordable.",
     'S. 2809|119|gov_transparency':
       "Would require reporting of price increases on federal contracts awarded without competition.",
-    'S.Res. 526|119|government_shutdowns':
+    'S.Res. 526|119|congress_pay':
       "Would hold senators' pay during a shutdown until it ends; the Senate adopted it by voice vote on May 14, 2026.",
     // Tagger audit batch 3 (119th). Lines are from each bill's official title or CRS
     // summary (GovInfo BILLSTATUS). H.R. 2069 is law; the rest open "Would".
@@ -19142,6 +19142,8 @@
       'Would withhold pay from Members of Congress in a chamber that has not adopted a balanced budget resolution.',
     'S. 45|119|gov_balance':
       'Would withhold pay from Members of Congress in a chamber that has not adopted a balanced budget resolution.',
+    'S. 45|119|congress_pay':
+      "Would withhold pay from Members of Congress in a chamber that has not adopted a balanced budget.",
     'H.J.Res. 121|119|campaign_finance':
       'Would amend the Constitution to let Congress and the states limit raising and spending money to influence elections.',
     'H.J.Res. 122|119|campaign_finance':
