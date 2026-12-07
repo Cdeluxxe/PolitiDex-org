@@ -250,6 +250,41 @@ const LBL = (k) => String(IM[k].label).replace(/^[^A-Za-z0-9]+/, "").trim();
   ok(/s-support">supports</.test(h) && /s-oppose">opposes</.test(h), "position words lost their green / red class");
 }
 
+// 3c. one block is one lead and its DIRECT map neighbours; headers are the topic tree's
+{
+  // Cost of Living is a hub: it and Cut Federal Red Tape touch dozens of issues. A
+  // neighbour's neighbours must not be pulled into the Energy block with them.
+  const FX = { hub: { energy_production: st("support"), cost_living: st("support"), healthcare_costs: st("support"), gov_regulation: st("support") } };
+  const w = makeSandbox();
+  w._polPositionMap = (pid) => FX[pid] || {};
+  const ctx = vm.createContext(w);
+  for (const f of ["issue-map.js", "alignment-tool.js", "pdx-issue-family.js", "issue-colors.js", "related-issues.js"]) {
+    try { vm.runInContext(R(f), ctx, { filename: f }); } catch (e) { failures.push(`3c load ${f}: ${e.message}`); }
+  }
+  const R3 = w.PDXRelatedIssues;
+  const gs = R3 ? R3.groupsFor("hub", {}) : [];
+  const en = gs.find((g) => g.issue.key === "energy_production");
+  ok(!!en, "3c: the Energy block is missing");
+  if (en) {
+    eq(JSON.stringify(en.related.map((i) => i.key)), JSON.stringify(R3.MAP.energy_production.filter((k) => ["cost_living", "gov_regulation"].includes(k))),
+       "3c: the Energy block lists something other than Energy's own direct neighbours");
+    ok(!en.related.some((i) => i.key === "healthcare_costs"), "3c: the Energy block was widened with a neighbour's neighbour");
+  }
+  ok(gs.every((g) => g.related.every((it) => R3.MAP[g.issue.key].includes(it.key))), "3c: a block lists a key its lead does not directly relate to");
+  // Headers: the topic tree's own labels, in its order, wearing the topic colour.
+  const h = R3.sectionHtml("hub", {});
+  const topics = (w.CORE_NATIONAL_ISSUES || []).map((c) => c.label);
+  const heads = [...h.matchAll(/<div class="pdxri-sub"[^>]*data-pdxri-family="([^"]+)"[^>]*>([^<]*)<\/div>/g)];
+  ok(heads.length > 0, "3c: no topic headers in the section");
+  for (const [, id, label] of heads) {
+    ok(id === "other" || topics.includes(label.replace(/&amp;/g, "&")), `3c: header "${label}" is not a topic tree label`);
+  }
+  const order = heads.map((m) => topics.indexOf(m[2].replace(/&amp;/g, "&")));
+  ok(order.every((v, i) => i === 0 || v >= order[i - 1]), "3c: headers are not in topic tree order");
+  ok(/class="pdxri-sub"[^>]*data-pdxri-family="[a-z_]+" style="--pdxri-c:#[0-9a-fA-F]{6};color:#[0-9a-fA-F]{6};"/.test(h), "3c: a topic header does not wear its topic colour");
+  ok(!/Crime &amp; Justice|Gun Policy|Taxes &amp; Government/.test(h), "3c: an old family header is still printed");
+}
+
 // 4. no verdict
 {
   const h = RI.sectionHtml("lands", {});
@@ -277,6 +312,8 @@ const LBL = (k) => String(IM[k].label).replace(/^[^A-Za-z0-9]+/, "").trim();
       for (const g of gs) {
         const ks = g.related.map((it) => it.key);
         if (new Set(ks).size !== ks.length || ks.includes(g.issue.key)) bad++;
+        // One block is a lead and its direct map neighbours — nothing chained in.
+        if (!ks.every((k) => w.PDXRelatedIssues.MAP[g.issue.key].includes(k))) bad++;
       }
       // Rendered: every line element carries exactly one stated and one record part.
       for (const m of h.matchAll(/<(li|div) class="pdxri-(item|anchor)"[\s\S]*?<\/\1>/g)) {

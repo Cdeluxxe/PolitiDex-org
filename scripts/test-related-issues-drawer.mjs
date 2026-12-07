@@ -107,7 +107,7 @@ function wantLine(win, pid, k) {
   }
   return rec == null ? null : `${lbl(win, k)}: ${d ? WORD[d] : "no stated position"} · ${rec}`;
 }
-// The drawer's print order (tension → families → record only) over a list of
+// The drawer's print order (tension → topics → record only) over a list of
 // related-issue items, as the two-part line texts. The lines themselves are the
 // map-order lines; only their order moves.
 function triLines(win, pid, items) {
@@ -115,7 +115,7 @@ function triLines(win, pid, items) {
   const tense = items.filter((it) => RI.tensionOf(pid, it.key, { dir: it.dir, item: it }));
   const ro = items.filter((it) => !tense.includes(it) && !it.dir);
   const rest = items.filter((it) => !tense.includes(it) && !ro.includes(it));
-  const fam = RI.FAMILIES.concat([RI.OTHER_FAMILY]).flatMap((f) => rest.filter((it) => RI.familyOf(it.key).id === f.id));
+  const fam = RI.families().concat([RI.OTHER_FAMILY]).flatMap((f) => rest.filter((it) => RI.familyOf(it.key).id === f.id));
   return tense.concat(fam, ro).flatMap(RI.lineTexts);
 }
 const PART_RE = /^.+?: (supports|opposes|no stated position) · (voting record runs with|voting record runs against|no record|\d+ for · \d+ against( · \d+ took no side)?|\d+ formal acts?|\d+ votes? on file)$/;
@@ -631,13 +631,13 @@ const FIX = {
   // Related issues: find a real drawer with five or more lines outside the
   // tension block and the Record only disclosure (the lines "Show N more"
   // folds), and one with four or fewer lines.
-  // The drawer's print order: tension lines, then each family's lines in
-  // FAMILIES order, then the Record only lines.
+  // The drawer's print order: tension lines, then each topic's lines in
+  // topic-tree order, then the Record only lines.
   const triOrder = (pid, key) => {
     const its = RI.itemsFor(pid, win.CMP_DATA[pid], key);
     const tense = its.filter((it) => RI.tensionOf(pid, it.key, { dir: it.dir, item: it }));
     const ro = its.filter((it) => !tense.includes(it) && !it.dir);
-    const fams = RI.FAMILIES.concat([RI.OTHER_FAMILY]);
+    const fams = RI.families().concat([RI.OTHER_FAMILY]);
     const rest = its.filter((it) => !tense.includes(it) && !ro.includes(it));
     const fam = fams.flatMap((f) => rest.filter((it) => RI.familyOf(it.key).id === f.id));
     return { tense, fam, ro, all: tense.concat(fam, ro) };

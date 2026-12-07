@@ -3132,7 +3132,17 @@
 .pdxwa-stated-row .pdxwa-proof { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
 .pdxwa-stated-row:focus { outline: none; }
 .pdxwa-stated-row:focus-visible { outline: 2px solid #f5c842; outline-offset: 1px; }
-.pdxwa-stated-row.pdxwa-flash { box-shadow: 0 0 0 2px #f5c842; transition: box-shadow 0.3s ease; }
+.pdxwa-stated-row.pdxwa-flash,
+.pdxtree-leaf.pdxwa-flash { box-shadow: 0 0 0 2px #f5c842; transition: box-shadow 0.3s ease; }
+/* The topic accordion, folded into one closed disclosure (the tree below is the gateway). */
+.pdxwa-sg-fold { margin: 0.2rem 0 0; }
+.pdxwa-sg-fold-sum {
+  cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; gap: 0.25rem;
+  font-size: 0.78rem; font-weight: 600; color: #8fb4e8; padding: 0.2rem 0;
+}
+.pdxwa-sg-fold-sum:hover, .pdxwa-sg-fold-sum:focus-visible { color: #c9d6ea; }
+.pdxwa-sg-fold-n { font-weight: 400; color: #7f95b8; }
+.pdxwa-sg-fold[open] > .pdxwa-sg-fold-sum { margin-bottom: 0.3rem; }
 
 /* ── FIND A SPECIFIC STANCE ────────────────────────────────────────────────── */
 .pdxwa-find { margin: 0.5rem 0 0.6rem; }
@@ -3176,7 +3186,7 @@
 }
 .pdxwa-topfind-x:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
 @media (prefers-reduced-motion: reduce) {
-  .pdxwa-sg-caret, .pdxwa-stated-row.pdxwa-flash { transition: none; }
+  .pdxwa-sg-caret, .pdxwa-stated-row.pdxwa-flash, .pdxtree-leaf.pdxwa-flash { transition: none; }
 }
 
 /* ── STATED ROWS: ONE LINE UNTIL TAPPED ───────────────────────────────────────

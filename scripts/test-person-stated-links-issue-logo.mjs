@@ -55,7 +55,7 @@ const ok = (cond, msg) => { if (cond) passed++; else failures.push(msg); };
   const between = pf.slice(tree, ri).replace(/<!--[\s\S]*?-->/g, "");
   ok((between.match(/\$\{/g) || []).length === 1, "no other section is mounted between the tree and related issues");
   const w = R("word-action.js");
-  ok(/return html \+ statedListHtml\(pid\);/.test(w), "Word vs Action's section ends with the full stated-positions list");
+  ok(/return html \+ statementsHtml\(pid\) \+ statedListHtml\(pid\);/.test(w), "Word vs Action's section ends with the full stated-positions list");
 }
 
 // 2 + 3. row links, on real data

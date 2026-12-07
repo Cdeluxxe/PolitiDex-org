@@ -156,8 +156,9 @@ section("2 · every old way in still lands on the tree");
   const keys = SP.STAGE_KEYS;
   // v598: the gateway follows Word vs Action's stated positions directly — still
   // one browse path, one stage, read against the stated list just above it.
-  ok(keys.indexOf("explore") === keys.indexOf("verdict") + 1,
-    "the gateway stage no longer follows Word vs Action directly");
+  // (The money-at-a-glance strip now sits between them; nothing else may.)
+  ok(keys.indexOf("moneyglance") === keys.indexOf("verdict") + 1 && keys.indexOf("explore") === keys.indexOf("moneyglance") + 1,
+    "the gateway stage no longer follows Word vs Action directly (money at a glance aside)");
   eq(SP.targetStage("pdxsec-stances"), SP.targetStage("pdxsec-stancetree"),
     "#pdxsec-stances resolves to a different stage than the surface that now emits it");
   eq(SP.targetStage("pdxsec-glance"), SP.targetStage("pdxsec-stancetree"),
@@ -365,6 +366,58 @@ section("6 · an arrangement, not a second scoreboard");
   must(c, `${PRES} has no shared counts object`);
   eq(T.counts(PRES).tested, CS.profileCounts(PRES).tested,
     "the tree's tested count drifted from the shared counts object");
+}
+
+// ── 7 · ONE TOPIC GATEWAY ───────────────────────────────────────────────────
+// The stated list used to carry its own topic accordion — the same stances filed
+// under the same topics as the tree. It is folded into ONE closed disclosure now, and
+// the tree's closed faces carry the Support / Oppose / Mixed split, so a reader
+// browses topics in one place and the wording is still one tap away.
+section("7 · one topic gateway — the stated accordion is folded, the tree faces carry the split");
+{
+  const WA = win.PDXWordAction;
+  must(WA && typeof WA.statedListHtml === "function", "PDXWordAction.statedListHtml is gone");
+  let withGroups = 0;
+  for (const pid of [PRES, THIN, "lee"]) {
+    const h = WA.statedListHtml(pid);
+    if (!h) continue;
+    if (!h.includes("data-pdxwa-sg-list")) continue;
+    withGroups++;
+    const folds = h.match(/<details class="pdxwa-sg-fold"[^>]*>/g) || [];
+    eq(folds.length, 1, `${pid}: the topic accordion is not inside exactly one fold`);
+    ok(folds[0] && !/\sopen[\s>=]/.test(folds[0]), `${pid}: the fold is not closed by default`);
+    const fold = h.slice(h.indexOf('<details class="pdxwa-sg-fold"'), h.indexOf("</details>") + 10);
+    has(fold, "data-pdxwa-sg-list", `${pid}: the topic groups are not inside the fold`);
+    has(fold, "pdxwa-sg-all", `${pid}: Expand all topics left the fold`);
+    // What stays above the fold: the heading, the waiting note and the find field.
+    const above = h.slice(0, h.indexOf('<details class="pdxwa-sg-fold"'));
+    has(above, "Stated positions on file", `${pid}: the heading left the stated section`);
+    has(above, "pdxwa-stated-note", `${pid}: the note left the stated section`);
+    has(above, "data-pdxwa-find-bar", `${pid}: Find a specific stance left the stated section`);
+    ok(!above.includes("pdxwa-sg-list"), `${pid}: a topic list still stands open above the fold`);
+    // Every stance row is still there, once.
+    const rowsIn = (h.match(/data-pdxwa-stated="/g) || []).length;
+    eq((fold.match(/data-pdxwa-stated="/g) || []).length, rowsIn, `${pid}: a stated row fell outside the fold`);
+  }
+  must(withGroups > 0, "no fixture person has a grouped stated list any more");
+  // The tree's faces: Support / Oppose / Mixed chips from the leaves' stated side.
+  for (const pid of [PRES, THIN]) {
+    const faces = T.groups(pid, T.leaves(pid));
+    const html = T.html(pid, { uid: "t" });
+    let chipFaces = 0;
+    for (const g of faces) {
+      const want = ["support", "oppose", "mixed"].map((k) => g.leaves.filter((lf) => lf.said.stated && lf.said.key === k).length);
+      const i = html.indexOf(`data-pdxtree-toggle="${g.key}"`);
+      const face = html.slice(i, html.indexOf("</button>", i));
+      const got = ["Support", "Oppose", "Mixed"].map((w) => +((face.match(new RegExp(`is-${w.toLowerCase()}">(\\d+) ${w}<`)) || [])[1] || 0));
+      eq(got.join(","), want.join(","), `${pid} · ${g.key}: the face's Support / Oppose / Mixed chips are not the stated split of its leaves`);
+      if (want.some(Boolean)) chipFaces++;
+    }
+    ok(chipFaces > 0, `${pid}: no topic face carries a stated split`);
+  }
+  const css = R("stance-tree.css");
+  const phone = css.slice(css.indexOf("@media (max-width: 639px)"));
+  lacks(phone, ".pdxtree-bsumbit.is-extra { display: none; }", "a phone still hides the extra summary bits");
 }
 
 // ── REPORT ──────────────────────────────────────────────────────────────────

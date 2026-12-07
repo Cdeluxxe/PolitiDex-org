@@ -568,41 +568,52 @@
   }
 
   // Person file: every issue with a stated or record direction and at least
-  // one related issue with one, in map order — collapsed so each issue is
-  // printed once. Walking the map in order, an issue's related issues that
-  // are already on the list are not printed again. When the issue itself is
-  // not on the list yet, it leads a new block; when it is already printed
-  // (as a lead or as a related line), its new related issues join that same
-  // block, right after it, instead of opening a repeat block under the same
-  // name. An issue whose related issues are all printed adds nothing. Because
-  // the map is symmetric, every issue with a line and a related line still
-  // appears exactly once, and every related line sits in the block of an issue
-  // the map relates it to (its lead, or the line it follows).
+  // one related issue with one, in map order. A block is ONE ISSUE AND ITS DIRECT
+  // MAP NEIGHBOURS — exactly the lines that issue's own drawer lists, and no
+  // more. It is never widened with what a neighbour relates to: the old walk
+  // spliced a printed line's own neighbours into the block it sat in, so one
+  // hub issue (Cost of Living, Cut Federal Red Tape) pulled taxes, health care,
+  // the border and foreign policy into the Domestic Energy Production block.
+  // To keep each issue printed once, a line already shown under an earlier
+  // block is not shown again, and an issue that is already printed does not lead
+  // a second block. An issue left with no unprinted neighbours is added to the
+  // block of a neighbour that LEADS one (so it still sits under an issue the map
+  // relates it to directly); if every neighbour it has is itself only a related
+  // line elsewhere, it is not repeated here — it is still on All Issues by Topic
+  // and in each neighbour's drawer.
   function groupsFor(pid, p) { return groupsVia(pid, p).groups; }
   // The same walk, also naming for each related line the issue whose related
-  // list brought it in (`via`): the lead of its block, or the printed line it
-  // follows. That issue's drawer is the one that lists the pair.
+  // list brought it in (`via`): the lead of its block. That issue's drawer is
+  // the one that lists the pair.
   function groupsVia(pid, p) {
     var pm = positionMap(pid, p);
-    var out = [], blockOf = {}, via = {};
+    var out = [], blockOf = {}, via = {}, orphans = [];
     Object.keys(MAP).forEach(function (k) {
+      if (blockOf[k]) return;
       var anchor = itemOf(pid, pm, k);
       if (!anchor) return;
-      var items = itemsFor(pid, p, k, pm).filter(function (it) { return !blockOf[it.key]; });
-      if (!items.length) return;
-      var g = blockOf[k];
-      if (!g) {
-        g = { issue: anchor, related: [] };
-        out.push(g);
-        blockOf[k] = g;
-        g.related = g.related.concat(items);
-      } else {
-        // After the printed line of k (the top of the block when k leads it).
-        var at = 0;
-        for (var i = 0; i < g.related.length; i++) if (g.related[i].key === k) { at = i + 1; break; }
-        Array.prototype.splice.apply(g.related, [at, 0].concat(items));
-      }
+      var direct = itemsFor(pid, p, k, pm);
+      if (!direct.length) return;
+      var items = direct.filter(function (it) { return !blockOf[it.key]; });
+      if (!items.length) { orphans.push({ item: anchor, direct: direct }); return; }
+      var g = { issue: anchor, related: items };
+      out.push(g);
+      blockOf[k] = g;
       items.forEach(function (it) { blockOf[it.key] = g; via[it.key] = k; });
+    });
+    // An issue that was visited before its neighbours were printed and still
+    // has none of its own to lead with: file it under a neighbour that leads.
+    orphans.forEach(function (o) {
+      if (blockOf[o.item.key]) return;
+      for (var i = 0; i < o.direct.length; i++) {
+        var g = blockOf[o.direct[i].key];
+        if (g && g.issue.key === o.direct[i].key) {
+          g.related.push(o.item);
+          blockOf[o.item.key] = g;
+          via[o.item.key] = g.issue.key;
+          return;
+        }
+      }
     });
     return { groups: out, via: via };
   }
@@ -672,39 +683,63 @@
   //      against, a stated oppose with a record that runs with, or a stated
   //      position over a tally that went both ways. No rows like that: no
   //      block, no heading.
-  //   2. FAMILIES. Every other row with a stated position sits under its topic
-  //      family's header, in FAMILIES order. A family is a set of keys of MAP,
-  //      read from MAP's own blocks — no key is added to MAP or the register by
-  //      it. A row whose key is not in MAP goes to a final "Other".
+  //   2. TOPICS. Every other row with a stated position sits under its topic's
+  //      header, in the topic tree's order (PDXStanceTree.TOPICS). The topic is
+  //      the one the tree files the issue under — no key is added to MAP or the
+  //      register by it. A row whose issue is in no topic goes to a final "Other".
   //   3. RECORD ONLY. A row with formal acts and no stated position sits behind
   //      a closed disclosure, RECORD_ONLY_HD. Opening it shows the very same
   //      rows. The open state is the browser's own <details>, not stored.
   var TENSION_HD = 'Where the record runs against the stated position';
   var RECORD_ONLY_HD = 'Record only';
-  var OTHER_FAMILY = { id: 'other', label: 'Other', icon: '🎯', keys: [] };
-  var FAMILIES = [
-    { id: 'taxes_gov', label: 'Taxes & Government', icon: '💰', keys: ['lower_taxes', 'tax_middle_class', 'prop_tax', 'property_tax', 'national_debt', 'gov_balance', 'gov_services', 'cut_spending', 'gov_waste', 'audit_spending', 'power_of_purse', 'sound_money', 'crypto_cbdc', 'fed_independence', 'end_fed', 'gov_regulation', 'dev_district_finance', 'wealth_inequality_tax_fairness', 'debt_ceiling', 'snap_benefits', 'postal_service', 'retirement_savings', 'federal_workforce_cuts', 'no_tax_on_tips', 'estate_tax', 'corporate_tax_rate', 'irs_funding', 'government_shutdowns'] },
-    { id: 'econ_jobs', label: 'Economy & Jobs', icon: '📈', keys: ['econ_growth', 'econ_smallbiz', 'econ_balance', 'econ_workers', 'econ_corp_account', 'econ_trade', 'tariffs_china', 'tariffs_growth', 'tariffs_prices', 'tariffs_authority', 'rural_ag', 'cost_living', 'minimum_wage', 'union_rights', 'antitrust_big_tech', 'ai_jobs_automation', 'right_to_repair', 'noncompete_agreements', 'gig_worker_rights'] },
-    { id: 'family_work', label: 'Family & Work', icon: '🧸', keys: ['child_care', 'paid_leave', 'family_support', 'safety_net_work_requirements', 'child_tax_credit'] },
-    { id: 'housing_infra', label: 'Housing & Infrastructure', icon: '🏠', keys: ['housing', 'housing_build', 'housing_support', 'housing_first_time', 'homeless', 'infrastructure', 'transit', 'broadband', 'institutional_homebuyers'] },
-    { id: 'energy', label: 'Energy', icon: '⚡', keys: ['energy_production', 'enviro_energy', 'enviro_balance', 'climate_action', 'datacenter_power', 'permitting_reform', 'nuclear_power', 'ev_mandates'] },
-    { id: 'lands_water', label: 'Public Lands & Water', icon: '🏔', keys: ['lands_preserve', 'lands_keep_public', 'lands_local', 'lands_balance', 'lands_energy', 'property_rights', 'water', 'great_salt_lake', 'water_storage', 'datacenter_water', 'disaster_resilience', 'tribal_consultation', 'mine_cleanup'] },
-    { id: 'tech', label: 'Technology & Privacy', icon: '🚀', keys: ['tech_innovation', 'tech_balance', 'datacenter_growth', 'privacy_rights', 'ai_regulation', 'kids_online_safety', 'section_230', 'chips_manufacturing', 'net_neutrality'] },
-    { id: 'immigration', label: 'Immigration & Border', icon: '🛡', keys: ['border_security', 'deportations', 'immig_fentanyl', 'immig_balance', 'immig_legal', 'immigration_reform', 'birthright_citizenship', 'daca_dreamers', 'asylum_rules', 'h1b_visas', 'border_wall', 'sanctuary_cities', 'e_verify'] },
-    { id: 'health', label: 'Healthcare', icon: '🏥', keys: ['healthcare', 'healthcare_market', 'healthcare_costs', 'health_balance', 'health_drug_prices', 'health_rural', 'medical_freedom', 'health_mental', 'social_security', 'tobacco_nicotine', 'public_health_vs_chemical_liability', 'medicare', 'medicaid', 'aca_subsidies', 'insulin_costs', 'opioid_crisis', 'food_safety', 'medical_debt', 'long_term_care', 'pandemic_preparedness'] },
-    { id: 'justice', label: 'Crime & Justice', icon: '👮', keys: ['back_police', 'tough_on_crime', 'justice_balance', 'justice_reform', 'cannabis_reform', 'death_penalty', 'police_reform', 'bail_reform', 'civil_asset_forfeiture', 'private_prisons'] },
-    { id: 'guns', label: 'Gun Policy', icon: '🔫', keys: ['gun_rights', 'gun_balance', 'gun_safety'] },
-    { id: 'education', label: 'Education', icon: '🎓', keys: ['school_choice', 'public_schools', 'edu_parental', 'edu_balance', 'edu_college_cost', 'student_debt_college_access', 'school_library_books', 'school_safety'] },
-    { id: 'repro', label: 'Abortion & Reproductive Rights', icon: '🕊', keys: ['pro_life', 'repro_balance', 'pro_choice', 'ivf_access', 'mifepristone', 'contraception_access'] },
-    { id: 'rights', label: 'Civil Rights & Speech', icon: '🗽', keys: ['religious_liberty', 'rights_balance', 'lgbtq_rights', 'free_speech', 'end_dei', 'trans_athletes', 'same_sex_marriage', 'english_official_language', 'flag_burning'] },
-    { id: 'foreign', label: 'Foreign Policy & Defense', icon: '🦅', keys: ['strong_defense', 'foreign_balance', 'restraint', 'america_first', 'america_first_fp', 'israel_support', 'iran_policy', 'ukraine_policy', 'yemen_policy', 'venezuela_policy', 'war_powers', 'no_new_wars', 'veterans', 'ukraine_aid', 'iran_hostilities', 'israel_military_aid', 'china_policy', 'taiwan_support', 'tiktok_ban', 'russia_sanctions', 'nato_commitment', 'usaid_foreign_aid', 'cartel_strikes', 'cybersecurity', 'north_korea_policy', 'military_draft', 'foreign_farmland_ownership'] },
-    { id: 'elections', label: 'Elections & Democracy', icon: '🗳', keys: ['election_security', 'election_integrity', 'voter_id', 'democracy_balance', 'voting_access', 'redistricting_gerrymandering', 'senate_filibuster', 'proof_of_citizenship', 'mail_voting', 'electoral_college', 'dc_statehood', 'puerto_rico_status', 'ranked_choice_voting', 'foreign_election_interference', 'ai_deepfakes_elections'] },
-    { id: 'reform', label: 'Government Reform & Checks', icon: '⚖️', keys: ['term_limits', 'campaign_finance', 'stock_trading_ban', 'reform_balance', 'congress_oversight', 'gov_transparency', 'epstein_files_transparency', 'checks_balances', 'judicial_check', 'civil_service_control', 'scotus_reform', 'states_federal_power', 'state_standing', 'guard_authority', 'congress_pay', 'scotus_ethics', 'lobbying_revolving_door', 'pardon_power'] }
-  ];
-  var FAMILY_OF = {};
-  FAMILIES.forEach(function (f) { f.keys.forEach(function (k) { if (MAP.hasOwnProperty(k) && !FAMILY_OF[k]) FAMILY_OF[k] = f; }); });
+  var OTHER_FAMILY = { id: 'other', label: 'Other', icon: '', keys: [], style: '' };
+  // THE HEADERS ARE THE TOPIC TREE'S OWN TOPICS. They used to be a fifteen-group
+  // list kept in this file (Crime & Justice, Gun Policy…) that matched no other
+  // surface on the profile. Now a header is one of the core topics All Issues by
+  // Topic files under — PDXStanceTree.TOPICS() (CORE_NATIONAL_ISSUES, in its own
+  // order), the same label, and the same colour PDXIssueColors gives that topic
+  // everywhere else. An issue's topic is read the way the tree reads it
+  // (PDXIssueFamily, then the colour module, then coreIssueForKey). Nothing is
+  // added to MAP; an issue outside every topic goes to a last "Other". Display
+  // only: it moves a header, never a line.
+  function topicList() {
+    var T = window.PDXStanceTree, list = [];
+    try { if (T && typeof T.TOPICS === 'function') list = T.TOPICS() || []; } catch (e) { list = []; }
+    if (!list.length) { try { list = window.CORE_NATIONAL_ISSUES || []; } catch (e2) { list = []; } }
+    var IC = window.PDXIssueColors, out = [];
+    list.forEach(function (t) {
+      if (!t || !t.key) return;
+      var style = '';
+      try {
+        var c = IC && typeof IC.getIssueColor === 'function' ? IC.getIssueColor(t.key) : null;
+        if (c && c.color) style = '--pdxri-c:' + c.color + ';color:' + (c.ink || c.color) + ';';
+      } catch (e3) { style = ''; }
+      out.push({ id: t.key, label: t.label || t.key, icon: '', keys: [], style: style });
+    });
+    return out;
+  }
+  function coreKeyOf(key) {
+    var F = window.PDXIssueFamily, IC = window.PDXIssueColors;
+    try { if (F && typeof F.coreOf === 'function') { var id = F.coreOf(key); if (id) return id; } } catch (e) {}
+    try { if (IC && typeof IC.coreKeyFor === 'function') { var k = IC.coreKeyFor(key); if (k) return k; } } catch (e2) {}
+    try {
+      var c = typeof window.coreIssueForKey === 'function' ? window.coreIssueForKey(key) : null;
+      if (c && c.key) return c.key;
+    } catch (e3) {}
+    return '';
+  }
+  // The topics in tree order, with the final "Other" last.
+  function families() { return topicList(); }
   function familyOf(key) {
-    return (key && Object.prototype.hasOwnProperty.call(FAMILY_OF, key)) ? FAMILY_OF[key] : OTHER_FAMILY;
+    var core = key ? coreKeyOf(key) : '';
+    if (core) {
+      var all = topicList();
+      for (var i = 0; i < all.length; i++) if (all[i].id === core) return all[i];
+    }
+    return OTHER_FAMILY;
+  }
+  function familyAttrs(f) {
+    return ' data-pdxri-family="' + esc(f.id) + '"' + (f.style ? ' style="' + esc(f.style) + '"' : '');
   }
 
   // Word vs Action's filed bucket per issue for this person — key → token —
@@ -762,7 +797,7 @@
       var f = familyOf(e.key);
       (byFam[f.id] = byFam[f.id] || []).push(e);
     });
-    FAMILIES.concat([OTHER_FAMILY]).forEach(function (f) {
+    families().concat([OTHER_FAMILY]).forEach(function (f) {
       if (byFam[f.id]) out.families.push({ family: f, entries: byFam[f.id] });
     });
     return out;
@@ -819,7 +854,7 @@
         : '') +
       t.families.map(function (f) {
         return '<div class="pdxri-block" data-pdxri-family="' + esc(f.family.id) + '">' +
-          '<div class="pdxri-sub">' + esc(f.family.label) + '</div>' + list(f.entries) + '</div>';
+          '<div class="pdxri-sub"' + familyAttrs(f.family) + '>' + esc(f.family.label) + '</div>' + list(f.entries) + '</div>';
       }).join('') +
       (t.recordOnly.length
         ? '<details class="pdxri-ro" data-pdxri-collapsed="record-only">' + roSummary(t.recordOnly.length) + list(t.recordOnly) + '</details>'
@@ -853,7 +888,7 @@
       });
       // A header whose every line is folded away folds with them.
       var allHidden = rows.every(function (r) { return r.indexOf(' data-pdxri-extra="1"') >= 0; });
-      html += '<li class="pdxri-sub" data-pdxri-family="' + esc(f.family.id) + '"' + (allHidden ? EXTRA_ATTR : '') + '>' +
+      html += '<li class="pdxri-sub"' + familyAttrs(f.family) + (allHidden ? EXTRA_ATTR : '') + '>' +
         esc(f.family.label) + '</li>' + rows.join('');
     });
     html += hidden ? moreHtml(shown + hidden, shown) : '';
@@ -912,6 +947,7 @@
     // Tension block, family headers and the Record only disclosure.
     '.pdxri .pdxri-sub{list-style:none;display:block;margin:0.55rem 0 0.1rem;font-size:0.62rem;font-weight:700;' +
       'letter-spacing:0.08em;text-transform:uppercase;color:#7f95b8;}' +
+    '.pdxri .pdxri-sub[data-pdxri-family][style]{border-left:3px solid var(--pdxri-c,#7f95b8);padding-left:0.45rem;}' +
     '.pdxri .pdxri-sub-tension{color:#f8a5a5;}' +
     '.pdxri-block.pdxri-tension,.pdxri-drawer .pdxri-sub-tension{border-left:2px solid rgba(248,113,113,0.55);padding-left:0.5rem;}' +
     '.pdxri .pdxri-ro{margin:0.55rem 0 0;}' +
@@ -1258,7 +1294,7 @@
     drawerHtml: drawerHtml,
     TENSION_HD: TENSION_HD,
     RECORD_ONLY_HD: RECORD_ONLY_HD,
-    FAMILIES: FAMILIES,
+    families: families,
     OTHER_FAMILY: OTHER_FAMILY,
     familyOf: familyOf,
     tensionOf: tensionOf,
