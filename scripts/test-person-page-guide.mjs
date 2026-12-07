@@ -26,6 +26,7 @@ function grab(src, start, endMark) {
 }
 const win = {};
 vm.runInNewContext(grab(PF, "  window._pdxSeatParts = function", "\n  };") + "\n" +
+  grab(PF, "  window._pdxOfficeBar = function", "\n  };") + "\n" +
   grab(PF, "  var _PDX_GUIDE = [", "\n  ];") + "\n" +
   grab(PF, "  window._pdxGuideItems = function", "\n  };") + "\n" +
   grab(PF, "  window._pdxGuideHtml = function", "\n  };"), { window: win });
@@ -47,6 +48,21 @@ t("guide lists only sections on the page, in page order, with Promises", () => {
   assert.match(html, /On this page/);
   assert.match(html, /_pdxNavJump\('pdx-promise-section'\)/);
   assert.match(html, /kept, broken, pending/);
+  assert.doesNotMatch(html, /undefined/, "every link must show its name, never undefined");
+  for (const g of some) {
+    assert.match(html, new RegExp(g.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  }
+  const full = win._pdxGuideHtml(win._pdxGuideItems(() => true));
+  assert.doesNotMatch(full, /undefined/);
+  for (const g of win._pdxGuideItems(() => true)) {
+    assert.match(full, new RegExp(g.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), "missing name: " + g.name);
+  }
+});
+t("sticky office bar drops a repeated state when a seat code is enough", () => {
+  assert.equal(win._pdxOfficeBar("U.S. Representative", "Kentucky's 4th Congressional District (KY-04)", "Kentucky · KY-04"),
+    "U.S. Representative · KY-04");
+  assert.equal(win._pdxOfficeBar("U.S. Senator", "", "Kentucky"), "U.S. Senator · Kentucky");
+  assert.equal(win._pdxOfficeBar("Governor", "", "Utah"), "Governor · Utah");
 });
 t("guide mounts in the letterhead and the Promise section is not moved or renamed", () => {
   assert.match(PF, /window\._pdxGuideMount\(_mc\)/);

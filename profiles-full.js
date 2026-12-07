@@ -3537,6 +3537,34 @@
     return out;
   };
 
+  // The sticky top bar is only office + a short seat tag. When the district
+  // already names the state ("Kentucky's 4th Congressional District (KY-04)"),
+  // printing "Kentucky · KY-04" under the name says the state twice. Keep the
+  // office and any compact code (KY-04); drop a part the district already
+  // contains, unless it is a short seat code. Display only.
+  window._pdxOfficeBar = function (office, district, state) {
+    var bits = [];
+    var o = String(office == null ? '' : office).trim();
+    if (o) bits.push(o);
+    var dist = String(district == null ? '' : district).trim();
+    var distLow = dist.toLowerCase();
+    var raw = String(state == null ? '' : state).split('·').map(function (p) { return p.trim(); }).filter(Boolean);
+    var codeRe = /^[A-Z]{2}(?:-\d{1,2}|-AL)?$/;
+    var hasCode = raw.some(function (t) { return codeRe.test(t); });
+    raw.forEach(function (t) {
+      for (var i = 0; i < bits.length; i++) { if (bits[i].toLowerCase() === t.toLowerCase()) return; }
+      if (codeRe.test(t)) { bits.push(t); return; }
+      // Only drop a spelled-out state when a compact seat code is also on the
+      // line and the district already names that state. A senator or judge
+      // with just "Kentucky" or "Utah" keeps the state.
+      if (hasCode && distLow && distLow.indexOf(t.toLowerCase()) !== -1) return;
+      bits.push(t);
+    });
+    return bits.join(' · ');
+  };
+
+
+
   // ── ON THIS PAGE ────────────────────────────────────────────────────────────
   // A short guide under the letterhead: one row of jump links, each with a few
   // plain words, in the order the sections appear. It moves nothing — every link
@@ -3564,7 +3592,7 @@
       '<div class="pdx-onpage-row">' + items.map(function (g) {
         return '<button type="button" class="pdx-onpage-a" data-pdx-guide="' + g.to + '"' +
           ' onclick="window._pdxNavJump&&window._pdxNavJump(\'' + g.to + '\')">' +
-          '<span class="pdx-onpage-k"><span aria-hidden="true">' + g.ico + '</span> ' + g.label + '</span>' +
+          '<span class="pdx-onpage-k"><span aria-hidden="true">' + g.ico + '</span> ' + g.name + '</span>' +
           '<span class="pdx-onpage-w">' + g.what + '</span></button>';
       }).join('') + '</div></nav>';
   };
@@ -4892,7 +4920,7 @@
     // office emoji: overwriting it with p.icon / p.iconBg made every profile
     // look like a boxed Capitol building. Name and office still fill here.
     document.getElementById('modal-name-small').textContent = p.name;
-    document.getElementById('modal-office-small').textContent = p.office + ' · ' + p.state;
+    document.getElementById('modal-office-small').textContent = (typeof window._pdxOfficeBar === 'function') ? window._pdxOfficeBar(p.office, p.district, p.state) : ([p.office, p.state].filter(Boolean).join(' · '));
 
     // Score ring SVG — the PRIMARY read (⚖️ Word vs Action).
     // ONE headline percentage per profile. This ring used to print the pledge-only
