@@ -369,37 +369,31 @@ section("6 · an arrangement, not a second scoreboard");
 }
 
 // ── 7 · ONE TOPIC GATEWAY ───────────────────────────────────────────────────
-// The stated list used to carry its own topic accordion — the same stances filed
-// under the same topics as the tree. It is folded into ONE closed disclosure now, and
-// the tree's closed faces carry the Support / Oppose / Mixed split, so a reader
-// browses topics in one place and the wording is still one tap away.
-section("7 · one topic gateway — the stated accordion is folded, the tree faces carry the split");
+// The stated list used to carry its own topic accordion (and then one closed fold)
+// — the same stances filed under the same topics as the tree. It is GONE now: the
+// tree is the one list. Its closed faces carry the Support / Oppose / Mixed split
+// (zeros included), the waiting-on-a-record line and the word-only note moved to the
+// tree's notes, the stance search reads the tree, and #pdxsec-stated is an alias
+// anchor on the tree.
+section("7 · one topic gateway — the stated list is gone, the tree faces carry the split");
 {
   const WA = win.PDXWordAction;
   must(WA && typeof WA.statedListHtml === "function", "PDXWordAction.statedListHtml is gone");
-  let withGroups = 0;
+  let withNotes = 0;
   for (const pid of [PRES, THIN, "lee"]) {
-    const h = WA.statedListHtml(pid);
-    if (!h) continue;
-    if (!h.includes("data-pdxwa-sg-list")) continue;
-    withGroups++;
-    const folds = h.match(/<details class="pdxwa-sg-fold"[^>]*>/g) || [];
-    eq(folds.length, 1, `${pid}: the topic accordion is not inside exactly one fold`);
-    ok(folds[0] && !/\sopen[\s>=]/.test(folds[0]), `${pid}: the fold is not closed by default`);
-    const fold = h.slice(h.indexOf('<details class="pdxwa-sg-fold"'), h.indexOf("</details>") + 10);
-    has(fold, "data-pdxwa-sg-list", `${pid}: the topic groups are not inside the fold`);
-    has(fold, "pdxwa-sg-all", `${pid}: Expand all topics left the fold`);
-    // What stays above the fold: the heading, the waiting note and the find field.
-    const above = h.slice(0, h.indexOf('<details class="pdxwa-sg-fold"'));
-    has(above, "Stated positions on file", `${pid}: the heading left the stated section`);
-    has(above, "pdxwa-stated-note", `${pid}: the note left the stated section`);
-    has(above, "data-pdxwa-find-bar", `${pid}: Find a specific stance left the stated section`);
-    ok(!above.includes("pdxwa-sg-list"), `${pid}: a topic list still stands open above the fold`);
-    // Every stance row is still there, once.
-    const rowsIn = (h.match(/data-pdxwa-stated="/g) || []).length;
-    eq((fold.match(/data-pdxwa-stated="/g) || []).length, rowsIn, `${pid}: a stated row fell outside the fold`);
+    eq(WA.statedListHtml(pid), "", `${pid}: the retired stated list still prints`);
+    if (!WA.statedCount(pid)) continue;
+    const html = T.html(pid, { uid: "t" });
+    ok(!/pdxwa-sg|Stated positions on file|Read each stated position in full/.test(html), `${pid}: a copy of the retired list is in the tree`);
+    const note = WA.statedNoteHtml(pid);
+    has(note, "Word only", `${pid}: the word-only note is missing from statedNoteHtml`);
+    has(html, "Word only", `${pid}: the word-only note did not move into the tree`);
+    withNotes++;
+    const sec = T.sectionHtml(pid) || "";
+    eq((sec.match(/id="pdxsec-stated"/g) || []).length, 1, `${pid}: #pdxsec-stated is not exactly one alias anchor on the tree`);
+    has(sec, 'id="pdxsec-stancetree"', `${pid}: the tree's own anchor is gone`);
   }
-  must(withGroups > 0, "no fixture person has a grouped stated list any more");
+  must(withNotes > 0, "no fixture person has stated positions any more");
   // The tree's faces: Support / Oppose / Mixed chips from the leaves' stated side.
   for (const pid of [PRES, THIN]) {
     const faces = T.groups(pid, T.leaves(pid));
@@ -409,8 +403,9 @@ section("7 · one topic gateway — the stated accordion is folded, the tree fac
       const want = ["support", "oppose", "mixed"].map((k) => g.leaves.filter((lf) => lf.said.stated && lf.said.key === k).length);
       const i = html.indexOf(`data-pdxtree-toggle="${g.key}"`);
       const face = html.slice(i, html.indexOf("</button>", i));
-      const got = ["Support", "Oppose", "Mixed"].map((w) => +((face.match(new RegExp(`is-${w.toLowerCase()}">(\\d+) ${w}<`)) || [])[1] || 0));
+      const got = ["Support", "Oppose", "Mixed"].map((w) => +((face.match(new RegExp(`is-${w.toLowerCase()}(?: is-zero)?">(\\d+) ${w}<`)) || [])[1] || 0));
       eq(got.join(","), want.join(","), `${pid} · ${g.key}: the face's Support / Oppose / Mixed chips are not the stated split of its leaves`);
+      eq((face.match(/pdxtree-sidechip is-/g) || []).length, 3, `${pid} · ${g.key}: the face does not always print all three side chips`);
       if (want.some(Boolean)) chipFaces++;
     }
     ok(chipFaces > 0, `${pid}: no topic face carries a stated split`);

@@ -3,14 +3,17 @@
 // test-positions-chip-stated.mjs — the 🎯 Positions chip counts every stated
 // position, and Word vs Action says how many are waiting on a formal record
 // ─────────────────────────────────────────────────────────────────────────────
+//   (The "✒️ Stated positions on file" list is retired: its rows are now the stated
+//   positions the topic tree files as leaves, counted by PDXWordAction.statedCount /
+//   statedKeys, and the waiting line prints from statedNoteHtml in All Issues by Topic.)
 //   1. On a profile with curated AND pipeline stances, the Positions chip value
-//      equals the number of rows in "✒️ Stated positions on file".
+//      equals the number of stated positions (statedCount / statedKeys).
 //   2. Pipeline stances raise the chip; the curated-only chip was smaller.
 //   3. Word vs Action still only tests issues on the formal record index: no
 //      tested issue is outside it, and the scored set is unchanged by the line.
 //   4. The section prints "N of M stated positions … waiting on a formal record"
 //      where N counts stated rows whose issue has no formal record.
-//   5. Sweep: chip == list rows on every profile with a stated list.
+//   5. Sweep: chip == stated positions on every profile that has any.
 //   6. MUTATIONS: the chip back on tagged key issues, the line dropped, and the
 //      line counting formal-record issues must each fail.
 //
@@ -49,7 +52,7 @@ function boot(over = {}) {
 const card = (k, side) => ({ topic: "Pipeline " + k, icon: "", pos: side, issueKey: k, issueStance: side,
   text: "“I will vote to change " + k.replace(/_/g, " ") + " policy.”", source: { label: "Source: campaign page", url: "https://pipe.example/" + k },
   provenance: "pipeline", pipeline: { strength: "strong", confidence: 0.9, strong: 1, weak: 0, items: 1 } });
-const listRows = (h) => (String(h).match(/<li class="pdxwa-stated-row"/g) || []).length;
+const listRows = (WA, pid) => WA.statedKeys(pid).length;
 const chipNum = (c) => { const m = /^(\d+)\b/.exec((c && c.value) || ""); return m ? Number(m[1]) : null; };
 
 function check(over = {}, sweep = true) {
@@ -60,7 +63,7 @@ function check(over = {}, sweep = true) {
   if (W.__err) return { faults: [`boot: ${W.__err}`], pass };
   const WA = W.PDXWordAction, CS = W.PDXConsistency;
   const chip0 = (W._pdxNavChips(PID, W.CMP_DATA[PID]) || {}).positions;
-  const curatedN = listRows(WA.statedListHtml(PID));
+  const curatedN = listRows(WA, PID);
 
   // Pipeline cards on gap issues: two with no curated card.
   const PM0 = W._polPositionMap(PID, W.CMP_DATA[PID]);
@@ -72,10 +75,11 @@ function check(over = {}, sweep = true) {
   ok(gapNoRec, "fixture: a gap issue with no formal record");
   W.PDXPipelineStances.ingest({ count: 2, cards: { [PID]: [card(gapNoRec, "support"), gapRec && card(gapRec, "oppose")].filter(Boolean) } });
 
-  const list = WA.statedListHtml(PID);
-  const rows = listRows(list);
-  const pipeRows = (list.match(/data-pdx-stance-signal="pipeline"/g) || []).length;
-  ok(pipeRows >= 1 && rows > pipeRows, `fixture: list holds curated and pipeline rows (${rows} rows, ${pipeRows} pipeline)`);
+  ok(WA.statedListHtml(PID) === "", "the retired stated list prints nothing");
+  const listedKeys = WA.statedKeys(PID);
+  const rows = listedKeys.length;
+  const pipeRows = [gapNoRec, gapRec].filter((k) => k && listedKeys.includes(k)).length;
+  ok(pipeRows >= 1 && rows > pipeRows, `fixture: stated positions hold curated and pipeline entries (${rows} rows, ${pipeRows} pipeline)`);
   const chip = (W._pdxNavChips(PID, W.CMP_DATA[PID]) || {}).positions;
   // 1 · chip equals the list
   ok(chipNum(chip) === rows, `Positions chip reads "${chip && chip.value}" but the list has ${rows} rows`);
@@ -94,12 +98,13 @@ function check(over = {}, sweep = true) {
 
   // 4 · the waiting line
   const pd = WA.statedPending(PID);
-  const listedKeys = [...list.matchAll(/data-pdxwa-stated="([^"]+)"/g)].map((m) => m[1]);
   const want = listedKeys.filter((k) => !FK[k]).length;
   ok(pd && pd.stated === rows && pd.waiting === want, `statedPending ${JSON.stringify(pd && { s: pd.stated, w: pd.waiting })}, want ${rows}/${want}`);
   ok(pd && pd.keys.includes(gapNoRec) && !pd.keys.includes(gapRec), "the waiting set holds the no-record issue and not the recorded one");
-  const sec = WA.sectionHtml(PID, W.CMP_DATA[PID]) || "";
-  const lm = /data-pdxwa-pending="(\d+)"[^>]*>([^<]*)</.exec(sec);
+  // The waiting line now prints in All Issues by Topic, from statedNoteHtml.
+  const sec = WA.statedNoteHtml(PID) || "";
+  ok(!/data-pdxwa-pending/.test(WA.sectionHtml(PID, W.CMP_DATA[PID]) || ""), "the Word vs Action section no longer prints the waiting line itself");
+  const lm = /data-pdxtree-pending="(\d+)"[^>]*>([^<]*)</.exec(sec);
   ok(lm && Number(lm[1]) === want, `the section's waiting line is ${lm ? lm[1] : "missing"}, want ${want}`);
   ok(lm && new RegExp(`^⏳ ${want} of ${rows} stated positions? (?:is|are) waiting on a formal record`).test(lm[2]), `waiting line wording: "${lm && lm[2]}"`);
 
@@ -107,7 +112,7 @@ function check(over = {}, sweep = true) {
   if (sweep) {
     let n = 0;
     for (const pid of Object.keys(W.CMP_DATA)) {
-      const r = listRows(WA.statedListHtml(pid));
+      const r = listRows(WA, pid);
       if (!r) continue;
       n++;
       const c = (W._pdxNavChips(pid, W.CMP_DATA[pid]) || {}).positions;
@@ -124,7 +129,7 @@ const MUTANTS = [
   { name: "chip back on tagged key issues", f: "profiles-full.js",
     edit: (s) => s.replace("if (stN >= 0 && (stN || sig)) {", "if (false) {"), expect: /Positions chip reads/ },
   { name: "waiting line dropped", f: "word-action.js",
-    edit: (s) => s.replace("      pendingLineHtml(pid, rows) +\n", ""), expect: /waiting line is missing/ },
+    edit: (s) => s.replace("    return pendingLineHtml(pid, rows) + '<p class=\"pdxtree-note pdxtree-stated-note\">'", "    return '<p class=\"pdxtree-note pdxtree-stated-note\">'"), expect: /waiting line is missing/ },
   { name: "waiting line counts formal-record issues", f: "word-action.js",
     edit: (s) => s.replace("if (!keys[rows[i].key]) waiting.push", "if (keys[rows[i].key]) waiting.push"), expect: /statedPending|waiting set/ },
 ];

@@ -68,75 +68,76 @@ try {
   await send("Page.enable"); await send("Runtime.enable");
   await send("Emulation.setDeviceMetricsOverride", { width: 470, height: 900, deviceScaleFactor: 1, mobile: true });
   await send("Page.navigate", { url: `${base}/p/james_talarico` });
-  for (let i = 0; i < 40; i++) { await sleep(500); if (await ev(`!!document.querySelector('.pdxwa-sg') && !!document.getElementById('pdxwa-topfind-btn') && !!document.querySelector('.pdxwa-pev')`)) break; }
+  for (let i = 0; i < 40; i++) { await sleep(500); if (await ev(`!!document.querySelector('.pdxtree-bface') && !!document.getElementById('pdxwa-topfind-btn') && !!document.querySelector('.pdxwa-pev')`)) break; }
 
-  const s0 = await q(`({groups:document.querySelectorAll('.pdxwa-sg').length, open:[...document.querySelectorAll('.pdxwa-sg')].filter(g=>g.dataset.pdxwaSgOpen==='1').length,
-    rows:document.querySelectorAll('.pdxwa-stated-row').length, vis:[...document.querySelectorAll('.pdxwa-stated-row')].filter(r=>r.offsetParent!==null).length,
-    brief:!!document.querySelector('[data-pdxwa-find-bar="brief"]'), listBar:document.querySelector('[data-pdxwa-find-bar="list"]').hidden,
+  // THE STATED-POSITIONS LIST IS RETIRED: the tree is the one list. Checked here in
+  // a real browser: nothing of the old block is on the page, the tree faces always
+  // print Support / Oppose / Mixed (zeros muted), the waiting line moved onto the
+  // tree, #pdxsec-stated is an alias anchor, and one search drives the brief field,
+  // the header magnifier and the tree's "Find a topic" (which now reads stance wording).
+  const s0 = await q(`({old:document.querySelectorAll('[data-pdxwa-stated-list],.pdxwa-sg,.pdxwa-stated-row,[data-pdxwa-sg-fold]').length,
+    anchor:!!document.getElementById('pdxsec-stated') && !!document.getElementById('pdxsec-stancetree'),
+    anchorInTree:!!document.getElementById('pdxsec-stated') && !!document.getElementById('pdxsec-stated').nextElementSibling,
+    brief:!!document.querySelector('[data-pdxwa-find-bar="brief"]'), listBar:!!document.querySelector('[data-pdxwa-find-bar="list"]'),
     top:!!document.getElementById('pdxwa-topfind-btn'), topPanelHidden:document.getElementById('pdxwa-topfind').hidden,
     overflowX:document.documentElement.scrollWidth>window.innerWidth+1, pev:document.querySelectorAll('.pdxwa-pev').length,
-    pevVisibleBodies:[...document.querySelectorAll('.pdxwa-pev-body')].filter(b=>b.offsetParent!==null).length})`);
-  ok(s0.groups >= 3 && s0.open === 0, `groups render collapsed (groups ${s0.groups}, open ${s0.open})`);
-  // ONE TOPIC GATEWAY: the topic accordion is folded into one closed disclosure and the
-  // topic tree's faces carry the Support / Oppose split on a phone.
-  const gw0 = await q(`({fold:document.querySelectorAll('[data-pdxwa-sg-fold]').length, foldOpen:!!document.querySelector('[data-pdxwa-sg-fold]').open,
-    foldSumVisible:document.querySelector('.pdxwa-sg-fold-sum').offsetParent!==null, sumH:document.querySelector('.pdxwa-sg-fold-sum').getBoundingClientRect().height,
-    groupsVisible:[...document.querySelectorAll('.pdxwa-sg')].filter(g=>g.checkVisibility?g.checkVisibility({contentVisibilityAuto:true,visibilityProperty:true}):g.offsetParent!==null).length,
-    faces:document.querySelectorAll('.pdxtree-bface').length, chipFaces:document.querySelectorAll('.pdxtree-bface .pdxtree-bside').length,
-    chipsVisible:[...document.querySelectorAll('.pdxtree-bface .pdxtree-sidechip')].filter(c=>c.offsetParent!==null).length,
-    extraVisible:[...document.querySelectorAll('.pdxtree-bsumbit.is-extra')].filter(c=>c.offsetParent!==null).length,
-    extras:document.querySelectorAll('.pdxtree-bsumbit.is-extra').length,
-    findField:!!document.querySelector('[data-pdxwa-find-bar]'), note:!!document.querySelector('.pdxwa-stated-note')})`);
-  ok(gw0.fold === 1 && !gw0.foldOpen && gw0.foldSumVisible && gw0.sumH >= 44, `the stated topic accordion is one closed disclosure with a 44px tap target (${JSON.stringify(gw0)})`);
-  ok(gw0.groupsVisible === 0, "no stated-topic group is on screen until the fold is opened");
-  ok(gw0.faces >= 3 && gw0.chipFaces >= 1 && gw0.chipsVisible >= 1, `topic faces carry the Support / Oppose chips on a phone (${gw0.chipFaces}/${gw0.faces})`);
-  ok(gw0.extras === 0 || gw0.extraVisible === gw0.extras, `no summary bit is hidden on a phone (${gw0.extraVisible}/${gw0.extras})`);
-  ok(gw0.findField && gw0.note, "Find a specific stance and the waiting note stay");
-  ok(s0.rows >= 10 && s0.vis === 0, `no stance row is on screen while the groups are closed (${s0.vis} visible of ${s0.rows})`);
-  ok(s0.brief && s0.listBar, "the brief's field shows and the list-head field steps aside");
+    pevVisibleBodies:[...document.querySelectorAll('.pdxwa-pev-body')].filter(b=>b.offsetParent!==null).length,
+    faces:document.querySelectorAll('.pdxtree-bface').length,
+    sideChips:[...document.querySelectorAll('.pdxtree-bface')].map(f=>f.querySelectorAll('.pdxtree-sidechip').length),
+    bandBits:[...document.querySelectorAll('.pdxtree-bface')].map(f=>f.querySelectorAll('.pdxtree-bsumbit').length),
+    zeroChips:document.querySelectorAll('.pdxtree-sidechip.is-zero').length,
+    pending:!!document.querySelector('[data-pdxtree-pending]'), note:!!document.querySelector('.pdxtree-stated-note')})`);
+  ok(s0.old === 0, `no stated-positions list, topic group, row or fold is on the page (${s0.old})`);
+  ok(s0.anchor && s0.anchorInTree, "#pdxsec-stated is an alias anchor beside the tree's own");
+  ok(s0.faces >= 3 && s0.sideChips.every((n) => n === 3), `every topic face prints all three side chips, zeros included (${s0.sideChips.join(",")})`);
+  ok(s0.bandBits.every((n) => n === 6), `every topic face prints all six band counts (${s0.bandBits.join(",")})`);
+  ok(s0.zeroChips >= 1, "zero chips are present and marked muted");
+  ok(s0.pending && s0.note, "the waiting-on-a-record line and the word-only note moved onto the tree");
+  ok(s0.brief && !s0.listBar, "the brief's field shows; there is no list-head field any more");
   ok(s0.top && s0.topPanelHidden, "the header magnifier is mounted and its bar is closed");
   ok(!s0.overflowX, "nothing overflows sideways at 470px");
   ok(s0.pev >= 2 && s0.pevVisibleBodies === 0, "pledge evidence is one line each with its quote hidden");
   ok(await ev(`document.getElementById('pdxwa-topfind-btn').getAttribute('aria-expanded')==='false'`), "the magnifier starts aria-expanded=false");
+  // zero chips stay readable: 4.5:1 against a deliberately light topic-tinted face
+  // (the lightest face measured on the Massie profile was about rgb(18,45,58), 5.9:1).
+  const zc = await q(`[...document.querySelectorAll('.pdxtree-sidechip.is-zero, .pdxtree-bsumbit.is-zero')].map(c=>{const cs=getComputedStyle(c);return {color:cs.color, op:cs.opacity}})`);
+  const lum = (r, g, b) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const FACE = [30, 60, 80];
+  const worstZ = Math.min(...zc.map((c) => { const m = c.color.match(/[\d.]+/g).map(Number); const op = Number(c.op); const fg = m.slice(0, 3).map((v, k) => v * op + FACE[k] * (1 - op)); const x = lum(...fg), y = lum(...FACE); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }));
+  ok(zc.length >= 6 && worstZ >= 4.5, `muted zero chips keep 4.5:1 on a light topic face (worst ${worstZ.toFixed(2)}, ${zc.length} chips)`);
 
-  // open one group, then one row
-  await click("[data-pdxwa-sg-toggle]");
-  const g1 = await q(`({open:document.querySelector('.pdxwa-sg').dataset.pdxwaSgOpen, exp:document.querySelector('[data-pdxwa-sg-toggle]').getAttribute('aria-expanded'), vis:[...document.querySelectorAll('.pdxwa-sg:first-child .pdxwa-stated-row')].every(r=>r.offsetParent!==null), h:document.querySelector('.pdxwa-sg .pdxwa-stated-row').getBoundingClientRect().height})`);
-  ok(g1.open === "1" && g1.exp === "true" && g1.vis, "tapping a group opens it and says so");
-  ok(g1.h < 70, `a closed row is one compact line (${Math.round(g1.h)}px)`);
-  await click(".pdxwa-sg .pdxwa-stated-row [data-pdxwa-sr-toggle]");
-  const r1 = await q(`({o:document.querySelector('.pdxwa-sg .pdxwa-stated-row').dataset.pdxwaSrOpen, exp:document.querySelector('.pdxwa-sg [data-pdxwa-sr-toggle]').getAttribute('aria-expanded'), proof:document.querySelector('.pdxwa-sg .pdxwa-stated-row .pdxwa-proof').offsetParent!==null})`);
-  ok(r1.o === "1" && r1.exp === "true" && r1.proof, "tapping a row opens its full card");
-  await click("[data-pdxwa-sg-toggle]");
-
-  // search from the brief field: filters, expands, mirrors, shares one state
+  // search from the brief field: mirrors, narrows the tree through its own field, shares one state
   await type('input[data-pdxwa-find="brief"]', "child");
   const f1 = await q(`({vals:[...document.querySelectorAll('input[data-pdxwa-find]')].map(i=>i.value), tree:document.querySelector('input[data-pdxtree-find]').value,
     msg:document.querySelector('[data-pdxwa-find-bar="brief"] .pdxwa-find-msg').textContent, hits:document.querySelectorAll('[data-pdxwa-find-bar="brief"] .pdxwa-find-hit').length,
-    shown:[...document.querySelectorAll('.pdxwa-stated-row')].filter(r=>!r.hidden).map(r=>r.dataset.pdxwaStated), groups:[...document.querySelectorAll('.pdxwa-sg:not([hidden])')].map(g=>g.dataset.pdxwaSgOpen)})`);
-  ok(f1.vals.every((v) => v === "child"), "the three fields share one query");
+    leaves:[...document.querySelectorAll('.pdxtree-leaf')].length, total:0})`);
+  ok(f1.vals.every((v) => v === "child"), "the fields share one query");
   ok(f1.tree === "child", "the topic tree's own Find a topic field narrows with it");
   ok(f1.hits >= 1 && /match/.test(f1.msg), `matches are announced and listed (“${f1.msg}”)`);
-  ok(f1.shown.length >= 1 && f1.shown.length <= 4 && f1.groups.length >= 1 && f1.groups.every((o) => o === "1"), "only the matching stances show, in groups that opened");
-  ok(await ev(`!!document.querySelector('[data-pdxwa-sg-fold]').open`), "a search with matches opens the folded list");
+  ok(f1.leaves >= 1 && f1.leaves <= 8, `the tree narrows to the matching stances (${f1.leaves} leaves)`);
   const hk = await ev(`document.querySelector('.pdxwa-find-hit').getAttribute('data-pdxwa-find-go')`);
-  const hasLeaf = await ev(`!!document.querySelector('.pdxtree-leaf[data-pdxtree-issue="' + ${JSON.stringify(hk)} + '"]')`);
+  ok(await ev(`!!document.querySelector('.pdxtree-leaf[data-pdxtree-issue="' + ${JSON.stringify(hk)} + '"]')`), "the first hit's leaf is on the narrowed tree");
   await click(".pdxwa-find-hit");
   await sleep(600);
-  const j1 = await q(`({focus:document.activeElement && document.activeElement.dataset.pdxwaStated, open:document.activeElement && document.activeElement.dataset.pdxwaSrOpen,
-    leafFlash:!!document.querySelector('.pdxtree-leaf.pdxwa-flash'), leafBranchOpen:(()=>{const l=document.querySelector('.pdxtree-leaf.pdxwa-flash');const b=l&&l.closest('.pdxtree-branch');return !!b&&b.dataset.pdxtreeOpen==='1'})()})`);
-  // ONE GATEWAY: a hit lands in the tree (branch open, leaf flashed) when the tree holds that issue; otherwise on its full-wording card.
-  if (hasLeaf) ok(j1.leafFlash && j1.leafBranchOpen, "a match button jumps into the topic tree: its branch opens and the leaf flashes");
-  else ok(j1.focus && j1.open === "1", "a match button with no leaf on the tree falls back to that stance's card, open and focused");
-  // clear puts the groups back
+  const j1 = await q(`({leafFlash:!!document.querySelector('.pdxtree-leaf.pdxwa-flash'), leafBranchOpen:(()=>{const l=document.querySelector('.pdxtree-leaf.pdxwa-flash');const b=l&&l.closest('.pdxtree-branch');return !b||b.dataset.pdxtreeOpen==='1'})()})`);
+  ok(j1.leafFlash && j1.leafBranchOpen, "a match button jumps into the topic tree: the leaf flashes and its branch (if the tree is not flat) is open");
+  // clear puts the tree back
   await ev(`(()=>{const e=document.querySelector('input[data-pdxwa-find="brief"]');e.value='';e.dispatchEvent(new Event('input',{bubbles:true}))})()`);
   await sleep(300);
-  const c1 = await q(`({all:[...document.querySelectorAll('.pdxwa-sg')].every(g=>!g.hidden), rows:[...document.querySelectorAll('.pdxwa-stated-row')].every(r=>!r.hidden), tree:document.querySelector('input[data-pdxtree-find]').value})`);
-  ok(c1.all && c1.rows && c1.tree === "", "clearing the field restores every group, row and the tree");
+  const c1 = await q(`({tree:document.querySelector('input[data-pdxtree-find]').value, faces:document.querySelectorAll('.pdxtree-bface').length})`);
+  ok(c1.tree === "" && c1.faces >= 3, "clearing the field restores the tree");
   // nothing found
   await type('input[data-pdxwa-find="brief"]', "zzzzqq");
   ok(/No stated position matches/.test(await ev(`document.querySelector('[data-pdxwa-find-bar="brief"] .pdxwa-find-msg').textContent`)), "a query with no match says so");
   await ev(`(()=>{const e=document.querySelector('input[data-pdxwa-find="brief"]');e.value='';e.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+
+  // typing in the tree's own field reads a stance's wording too (the search the old list carried)
+  await type('input[data-pdxtree-find]', "vouchers");
+  const w1 = await q(`({leaves:[...document.querySelectorAll('.pdxtree-leaf')].map(l=>({k:l.dataset.pdxtreeIssue,name:l.querySelector('.pdxtree-name').textContent})), brief:document.querySelector('input[data-pdxwa-find="brief"]').value})`);
+  ok(w1.leaves.length >= 1 && w1.leaves.length <= 5 && w1.leaves.every((l) => !/voucher/i.test(l.name)) && w1.brief === "vouchers",
+    `the tree's field finds a stance by its wording (not its label) and mirrors to the brief (${w1.leaves.map((l) => l.k).join(",")})`);
+  await ev(`(()=>{const e=document.querySelector('input[data-pdxwa-find="brief"]');e.value='';e.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+  await sleep(300);
 
   // the header control
   await click("#pdxwa-topfind-btn");
@@ -144,7 +145,7 @@ try {
   ok(t1.exp === "true" && !t1.hidden && t1.focus === "top", "the header magnifier opens its bar and focuses the field");
   await type("#pdxwa-topfind input", "health");
   const t2 = await q(`({brief:document.querySelector('input[data-pdxwa-find="brief"]').value, hits:document.querySelectorAll('#pdxwa-topfind .pdxwa-find-hit').length, w:document.getElementById('pdxwa-topfind').getBoundingClientRect().width})`);
-  ok(t2.brief === "health" && t2.hits >= 1, "typing at the very top filters the same list");
+  ok(t2.brief === "health" && t2.hits >= 1, "typing at the very top filters the same tree");
   ok(t2.w <= 471, "the top bar fits a 470px phone");
   await click("[data-pdxwa-topfind-close]");
   const t3 = await q(`({hidden:document.getElementById('pdxwa-topfind').hidden, v:document.querySelector('input[data-pdxwa-find]').value, exp:document.getElementById('pdxwa-topfind-btn').getAttribute('aria-expanded')})`);
@@ -156,7 +157,7 @@ try {
   ok(e1.exp === "true" && !e1.hidden && e1.label === "Hide evidence", "Show evidence opens the quote and flips its label");
   await click(".pdxwa-pev-jump");
   await sleep(600);
-  ok(await ev(`!!(document.activeElement && document.activeElement.dataset.pdxwaStated)`), "View this stance lands on the stance card");
+  ok(await ev(`!!document.querySelector('.pdxtree-leaf.pdxwa-flash')`), "View this stance lands on the stance's leaf in All Issues by Topic");
   await click(".pdxwa-pev-btn");
   ok(await ev(`document.querySelector('.pdxwa-pev-body').hidden`), "Hide evidence closes it again");
 } catch (e) {

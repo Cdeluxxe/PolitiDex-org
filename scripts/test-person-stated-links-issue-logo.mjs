@@ -3,10 +3,12 @@
 // test-person-stated-links-issue-logo.mjs — stated rows open their issue file,
 // related issues follow the stated list, and /i/ shows the PolitiDex mark
 // ─────────────────────────────────────────────────────────────────────────────
-//   1. ORDER: Word vs Action ends with the full ✒️ stated-positions list, and
+//   (The ✒️ stated-positions list is retired: its issue-file links now live on the
+//   tree leaves of 🌳 All Issues by Topic — <a class="pdxtree-file">.)
+//   1. ORDER: Word vs Action no longer ends with a stated list, and
 //      🔗 related issues mount once, in the explore stage, directly under the
 //      topic tree (v598; the full reading order is test-person-proof-flow's).
-//   2. ROW LINKS: every stated-position row carries one link to its own issue
+//   2. LEAF LINKS: every stated-position leaf carries one link to its own issue
 //      file — /i/<that row's key>, built by PDXIssueFamily.profileUrl with the
 //      person as ?pid= — and the overlay link itself still adds no text. The
 //      evidence block may add a visible "Issue file" link when the address
@@ -55,15 +57,15 @@ const ok = (cond, msg) => { if (cond) passed++; else failures.push(msg); };
   const between = pf.slice(tree, ri).replace(/<!--[\s\S]*?-->/g, "");
   ok((between.match(/\$\{/g) || []).length === 1, "no other section is mounted between the tree and related issues");
   const w = R("word-action.js");
-  ok(/return html \+ statementsHtml\(pid\) \+ statedListHtml\(pid\);/.test(w), "Word vs Action's section ends with the full stated-positions list");
+  ok(/function statedListHtml\(pid\) \{\s*return '';/.test(w), "the stated-positions list is retired (statedListHtml prints nothing)");
 }
 
 // 2 + 3. row links, on real data
 const FILES = [
   "cmp-data.js", "politician-stances-core.js", "politician-stances-ext.js", "state-senate-stances.js",
   "stance-helpers.js", "alignment-tool.js", "acct-spotlight-data.js", "say-vs-do.js", "exec-action-data.js",
-  "exec-record.js", "exec-record-ui.js", "consistency.js", "voting-record.js", "word-action.js",
-  "profile-spine.js", "profiles-full.js",
+  "exec-record.js", "exec-record-ui.js", "issue-colors.js", "consistency.js", "voting-record.js", "word-action.js",
+  "profile-spine.js", "stance-tree.js", "profiles-full.js",
 ];
 const corpus = buildCorpus(ROOT);
 function boot(withFamily) {
@@ -80,50 +82,49 @@ function boot(withFamily) {
   }
   return win;
 }
-const rowsOf = (h) => [...String(h).matchAll(/<li class="pdxwa-stated-row"[^>]*>([\s\S]*?)<\/li>/g)];
+const leavesOf = (h) => [...String(h).matchAll(/<div class="pdxtree-leaf[^"]*"[^>]*data-pdxtree-issue="([^"]+)"[\s\S]*?(?=<div class="pdxtree-leaf|<\/div><\/div>|$)/g)];
 const textOf = (h) => String(h).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 {
   const W = boot(true);
   ok(!W.__err, `boot: ${W.__err}`);
-  const WA = W.PDXWordAction;
+  const WA = W.PDXWordAction, T = W.PDXStanceTree;
   const F = W.PDXIssueFamily;
-  ok(WA && typeof WA.statedListHtml === "function", "statedListHtml is published");
+  ok(WA && WA.statedListHtml(Object.keys(W.CMP_DATA)[0]) === "", "statedListHtml is published and prints nothing");
+  ok(T && typeof T.html === "function", "the topic tree is on the page");
   ok(F && typeof F.profileUrl === "function", "PDXIssueFamily.profileUrl is on the page");
   const bare = boot(false);
   let swept = 0, rowsSeen = 0;
   for (const pid of Object.keys(W.CMP_DATA || {})) {
+    const keys = WA.statedKeys(pid);
+    if (!keys.length) continue;
     let html = "";
-    try { html = WA.statedListHtml(pid) || ""; } catch { html = ""; }
+    try { html = T.html(pid, { uid: "x" }) || ""; } catch { html = ""; }
     if (!html) continue;
     swept++;
-    const plain = bare.PDXWordAction.statedListHtml(pid) || "";
-    ok(!/pdxwa-stated-go/.test(plain), `${pid}: rows render unlinked when the address module is absent`);
-    // The overlay link adds no text. A visible "Issue file" link in the
-    // evidence block is present only when the address module can build it.
-    const stripFile = (s) => String(s).replace(/\s*·\s*Issue file\s*›?/g, "").replace(/\s+/g, " ").trim();
-    ok(stripFile(textOf(html)) === stripFile(textOf(plain)), `${pid}: the stated list's wording changed`);
-    for (const m of rowsOf(html)) {
+    const leaves = new Map(leavesOf(html).map((m) => [m[1], m[0]]));
+    for (const key of keys) {
+      const li = leaves.get(key);
+      if (!li) continue;
       rowsSeen++;
-      const li = m[0];
-      const key = (/data-pdxwa-stated="([^"]+)"/.exec(li) || [])[1];
-      const links = [...li.matchAll(/<a class="pdxwa-stated-go" href="([^"]+)" data-pdxwa-stated-file="([^"]+)"/g)];
-      ok(links.length === 1, `${pid}/${key}: row carries exactly one issue-file link`);
+      const links = [...li.matchAll(/<a class="pdxtree-file" href="([^"]+)"\s+data-pdxtree-file="([^"]+)"/g)];
+      ok(links.length === 1, `${pid}/${key}: leaf carries exactly one issue-file link`);
       if (!links.length) continue;
       const href = links[0][1].replace(/&amp;/g, "&");
-      ok(href === F.profileUrl(key, pid), `${pid}/${key}: row opens ${href}, not its own issue file ${F.profileUrl(key, pid)}`);
+      ok(href === F.profileUrl(key, pid), `${pid}/${key}: leaf opens ${href}, not its own issue file ${F.profileUrl(key, pid)}`);
       ok(href.startsWith("/i/" + encodeURIComponent(key)), `${pid}/${key}: link is not the /i/ issue file`);
       ok(links[0][2] === key, `${pid}/${key}: link names a different key`);
-      ok(/data-pdxwa-stated-go="1"/.test(li), `${pid}/${key}: linked row is not marked clickable`);
-      // 3. the overlay anchor is closed before anything else in the row opens.
-      ok(/<a class="pdxwa-stated-go"[^>]*><\/a>/.test(li), `${pid}/${key}: overlay link wraps row content (nested anchors)`);
+      // 3. the file link is a sibling of the face button, never nested in an <a>.
+      ok(!/<a [^>]*>[^<]*<a /.test(li), `${pid}/${key}: nested anchors in the leaf`);
     }
-    if (swept >= 60) break;
+    // Without the address module, leaves render unlinked rather than guessing.
+    let plainTree = "";
+    try { plainTree = bare.PDXStanceTree.html(pid, { uid: "x" }) || ""; } catch { plainTree = ""; }
+    ok(!/pdxtree-file/.test(plainTree), `${pid}: leaves render unlinked when the address module is absent`);
+    if (swept >= 40) break;
   }
-  ok(swept > 5 && rowsSeen > 20, `sweep too thin: ${swept} profiles, ${rowsSeen} rows`);
-  const css = R("word-action.css");
-  ok(/\.pdxwa-stated-go\s*\{[^}]*position:\s*absolute[^}]*inset:\s*0/.test(css), "overlay link covers the whole row");
-  ok(/\.pdxwa-stated-row\[data-pdxwa-stated-go\][^{]*a:not\(\.pdxwa-stated-go\)[^{]*\{[^}]*z-index:\s*2/.test(css),
-    "inner source links stay above the overlay");
+  ok(swept > 5 && rowsSeen > 20, `sweep too thin: ${swept} profiles, ${rowsSeen} leaves`);
+  const css = R("stance-tree.css");
+  ok(/\.pdxtree-file\b/.test(css), "the leaf's issue-file link is styled");
 }
 
 // 4. issue file logo

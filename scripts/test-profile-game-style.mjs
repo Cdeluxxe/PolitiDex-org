@@ -94,17 +94,17 @@ t("Bills is a tappable line beside the portrait, in the chip's own words", () =>
   assert.match(win._pdxGuideHtml(noVal, []), /data-pdx-guide="pdx-sponsored"/, "no figure → Bills stays a part");
   assert.match(PF, /var ph = window\._pdxGmPosLine\(items\) \+ \(typeof window\._pdxGmBillsLine === 'function' \? window\._pdxGmBillsLine\(items\) : ''\);/);
 });
-t("Word vs Action has its own stage with crossed swords between WORD and ACTION, before the board", () => {
+t("Word vs Action has its own stage with a scale for WORD and ACTION (small crossed swords beside the title), before the board", () => {
   const s = html.indexOf('class="pdx-gm-stagebox"'), b = html.indexOf("pdx-gm-board");
   assert.ok(s !== -1 && s < b);
   const stage = html.slice(s, b);
   assert.match(stage, /pdx-gm-scale-svg/);
   assert.match(stage, />WORD</); assert.match(stage, />ACTION</);
-  assert.match(stage, /pdx-gm-spark/, "the swords clash at one point");
+  assert.match(stage, /\u2694/, "small crossed swords sit beside the title");
   const svg = stage.slice(stage.indexOf("<svg"), stage.indexOf("</svg>"));
-  assert.doesNotMatch(svg, /#f87171|#ef4444|#dc2626|#60a5fa|#3b82f6|#2563eb|#a78bfa|#c4b5fd|#93c5fd/i, "swords and labels use neutral steel only, no team colours");
+  assert.doesNotMatch(svg, /#f87171|#ef4444|#dc2626|#60a5fa|#3b82f6|#2563eb|#a78bfa|#c4b5fd|#93c5fd/i, "scale and labels use neutral steel only, no team colours");
   assert.equal((svg.match(/fill="#cbd9ec">(WORD|ACTION)</g) || []).length, 2, "WORD and ACTION share one colour");
-  assert.doesNotMatch(svg, /balance|M16 18h88/, "the scale is gone");
+  assert.match(svg, /M22 18H98/, "the scale beam is drawn");
   assert.match(stage, /style="color:#60a5fa;">72% · Mixed</);
   assert.match(stage, /width:72%;/);
   assert.match(stage, /16 of 33 tested/);

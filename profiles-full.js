@@ -3848,19 +3848,19 @@
     psu: '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="#0a1022" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><text x="16" y="21.2" text-anchor="middle" font-size="14" font-weight="700" font-family="Barlow Condensed, sans-serif" fill="currentColor">$</text></svg>',
     lamp: '<svg viewBox="0 0 48 40" width="46" height="38" aria-hidden="true"><path d="M27 17C28 10 32 8 34 2c1.5 5 6 7.5 5 13.5-.8 5-6.5 6.8-10.5 4z" fill="#f87171"/><path d="M29.5 17.5c.8-3.6 2.8-4.8 3.6-7.6.9 2.8 3 4.4 2.4 7.3-.5 2.3-3.6 3.2-6 .3z" fill="#f5c842"/><path d="M7 24l15-10 6 8.5-15 10z" fill="#0a1022" stroke="#e6eefb" stroke-width="1.8" stroke-linejoin="round"/><path d="M22 14l6 8.5" stroke="#f5c842" stroke-width="3" stroke-linecap="round"/><path d="M17 28l-5 10M17 28l5 10M17 28v10M9 38h17" stroke="#9fb4d4" stroke-width="1.6" stroke-linecap="round"/></svg>'
   };
-  // Two crossed swords for the "versus" between WORD and ACTION: both blades the same
-  // steel, both labels the same grey-blue, so neither side reads as a team.
-  var _PDX_GM_SWORDS = '<svg class="pdx-gm-scale-svg" viewBox="0 0 120 80" aria-hidden="true">' +
-    '<g stroke-linecap="round" fill="none">' +
-      '<path d="M34 6L70 42M86 6L50 42" stroke="#e6eefb" stroke-width="3.4"/>' +
-      '<path d="M34 6L70 42M86 6L50 42" stroke="#9fb4d4" stroke-width="1" opacity=".7"/>' +
-      '<path d="M64 48L76 36M56 48L44 36" stroke="#cbd9ec" stroke-width="3"/>' +
-      '<path d="M70 42L80 52M50 42L40 52" stroke="#7596c0" stroke-width="3.6"/>' +
+  // A level scale for WORD and ACTION: one pan each, both the same steel, both labels
+  // the same grey-blue, so neither side reads as a team. (Weighing words against
+  // actions is what the card does; the small crossed swords sit beside the title.)
+  var _PDX_GM_WEIGH = '<svg class="pdx-gm-scale-svg" viewBox="0 0 120 80" aria-hidden="true">' +
+    '<g stroke-linecap="round" stroke-linejoin="round" fill="none">' +
+      '<path d="M60 14V64M44 66H76" stroke="#e6eefb" stroke-width="3.4"/>' +
+      '<path d="M22 18H98" stroke="#e6eefb" stroke-width="3.4"/>' +
+      '<path d="M22 18L8 48M22 18L36 48M98 18L84 48M98 18L112 48" stroke="#9fb4d4" stroke-width="1.4"/>' +
+      '<path d="M6 48H38Q36 60 22 60Q8 60 6 48ZM82 48H114Q112 60 98 60Q84 60 82 48Z" stroke="#cbd9ec" stroke-width="2.4" fill="#0b1328"/>' +
     '</g>' +
-    '<circle cx="82.5" cy="54.5" r="3" fill="#cbd9ec"/><circle cx="37.5" cy="54.5" r="3" fill="#cbd9ec"/>' +
-    '<path class="pdx-gm-spark" d="M60 24l2.2 5.8L68 32l-5.8 2.2L60 40l-2.2-5.8L52 32l5.8-2.2z" fill="#fff"/>' +
-    '<text x="24" y="75" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1" font-family="Barlow Condensed, sans-serif" fill="#cbd9ec">WORD</text>' +
-    '<text x="96" y="75" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1" font-family="Barlow Condensed, sans-serif" fill="#cbd9ec">ACTION</text></svg>';
+    '<circle cx="60" cy="14" r="4" fill="#cbd9ec"/>' +
+    '<text x="22" y="76" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1" font-family="Barlow Condensed, sans-serif" fill="#cbd9ec">WORD</text>' +
+    '<text x="98" y="76" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1" font-family="Barlow Condensed, sans-serif" fill="#cbd9ec">ACTION</text></svg>';
   // One tap target, the same inner markup as the plain tile.
   function _pdxGmBtn(g, i, cls) {
     return '<button type="button" class="pdx-onpage-a ' + cls + '" data-pdx-guide="' + _pdxHyEsc(g.to || g.name) + '" data-pdx-guide-i="' + i + '"' +
@@ -3877,9 +3877,9 @@
       ' data-gm-led="' + window._pdxGmLed(g) + '"' + (g.color ? ' style="--gm-c:' + _pdxHyEsc(g.color) + ';"' : '') +
       ' aria-label="' + _pdxHyEsc(g.name + (g.val ? ': ' + g.val : '') + ' — ' + g.what) + '">' +
       '<span class="pdx-gm-led" aria-hidden="true"></span>' +
-      '<span class="pdx-gm-scale" aria-hidden="true">' + _PDX_GM_SWORDS + '</span>' +
+      '<span class="pdx-gm-scale" aria-hidden="true">' + _PDX_GM_WEIGH + '</span>' +
       '<span class="pdx-gm-stage-txt">' +
-        '<span class="pdx-onpage-k"><span aria-hidden="true">' + g.ico + '</span> ' + _pdxHyEsc(g.name) + '</span>' +
+        '<span class="pdx-onpage-k"><span aria-hidden="true">' + '\u2694\uFE0F' + '</span> ' + _pdxHyEsc(g.name) + '</span>' +
         '<span class="pdx-onpage-v"' + (g.color ? ' style="color:' + _pdxHyEsc(g.color) + ';"' : '') + '>' + _pdxHyEsc(g.val) + '</span>' +
         window._pdxGmMeter(g) +
         '<span class="pdx-onpage-w">' + _pdxHyEsc(g.what) + '</span></span></button>';

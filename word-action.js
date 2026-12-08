@@ -4537,12 +4537,15 @@
   // a promoted Locker entry prints profile-locker.js's shared "Said:" line. An
   // issue with no entry is simply not here: nothing is defaulted or inferred,
   // and nothing in this list is a vote, a formal act or a score input.
-  var STATED_HEAD = '✒️ Stated positions on file';
-  var STATED_FOLD = 'Read each stated position in full';
-  var STATED_NOTE = 'What they have said, issue by issue — curated stances and stances read from the Evidence Locker. Word only: none of these is a formal act, and Locker-read stances are not counted in the figure above unless the claim names a measure their own formal record on that issue answers.';
-  // The rows of that list, built once. The list, the 🎯 Positions chip
-  // (statedCount) and the waiting-on-a-record line (statedPending) all count
-  // this array, so the chip number and the rows under the heading cannot differ.
+  // The one note this list used to carry under its heading. It moved with the
+  // pending line into All Issues by Topic (statedNoteHtml), the one place the
+  // stances are listed now.
+  var STATED_NOTE = 'What they have said, issue by issue — curated stances and stances read from the Evidence Locker. Word only: none of these is a formal act, and Locker-read stances are not counted in the Word vs Action figure unless the claim names a measure their own formal record on that issue answers.';
+  // The stated positions, one per issue, in the topic tree's order. The 🎯 Positions
+  // chip (statedCount), the waiting-on-a-record line (statedPending) and the stance
+  // search all count this array, so the numbers cannot differ. There is no list
+  // markup any more: each stance's wording, side, sources and proof open from its
+  // leaf in 🌳 All Issues by Topic (the issue drawer), which reads the same store.
   function statedRows(pid) {
     var CS = window.PDXConsistency;
     if (!pid || !CS || typeof CS.statedStances !== 'function') return [];
@@ -4562,42 +4565,15 @@
           : '';
       } catch (e) { line = ''; }
       if (!line) continue;
-      var lockerAttrs = pipe
-        ? ' data-pdx-locker-said="' + esc(se.key) + '" data-pdx-locker-said-side="' + esc(se.side) + '"' +
-          ' data-pdx-locker-said-strength="' + esc(se.strength) + '" data-pdx-stance-source="pipeline"'
-        : '';
-      // THE ROW IS A DOOR TO ITS ISSUE FILE. The wording is untouched: the
-      // link is a full-row overlay anchor rather than a wrapper, because a row
-      // can already carry its own source links and an <a> inside an <a> is
-      // closed early by the parser. Inner links sit above the overlay (CSS),
-      // so a source still opens its source and every other tap opens /i/<key>.
-      // The address is PDXIssueFamily's to build, with this person riding as
-      // ?pid= — no '/i/' literal here, and no page-without-the-module guess.
-      var fileHref = statedFileHref(se.key, pid);
-      var fileLink = fileHref
-        ? '<a class="pdxwa-stated-go" href="' + esc(fileHref) + '" data-pdxwa-stated-file="' + esc(se.key) + '"' +
-            ' aria-label="' + esc('Open the issue file for ' + (issueLabelOf(se.key) || se.key)) + '"></a>'
-        : '';
       var pl = treePlaceOf(place, se.key);
       var rowTopic = (pl && pl.topic) ? pl.topic : '';
       rows.push({ key: se.key, side: se.side, topic: rowTopic, skin: pl ? pl.skin : null,
         pipeline: !!(pipe || se.provenance === 'pipeline'), order: pl ? pl.rank : null, i: i,
-        html: '<li class="pdxwa-stated-row" data-pdxwa-stated="' + esc(se.key) + '"' + (fileHref ? ' data-pdxwa-stated-go="1"' : '') +
-          (pl && pl.topic ? ' data-pdxwa-stated-topic="' + esc(pl.topic) + '"' : '') +
-          ' data-pdxwa-stated-find="' + esc(findTextOf(se, rowTopic)) + '" tabindex="-1" data-pdxwa-sr-open="0"' +
-          lockerAttrs + storeAttrs(se) + (pl ? treeTintAttr(pl.skin) : issueTintAttr(se.key)) + '>' + fileLink +
-          // A row is one line until it is tapped: this button is the whole collapsed row
-          // and, once open, the corner caret. The card's wording is untouched below it.
-          '<button type="button" class="pdxwa-sr-toggle" data-pdxwa-sr-toggle="' + esc(se.key) + '" aria-expanded="false"' +
-            ' aria-label="' + esc('Show details: ' + (issueLabelOf(se.key) || se.key)) + '">' +
-            '<span class="pdxwa-sr-caret" aria-hidden="true">▾</span></button>' + line +
-          proofControlsHtml(se.key, pid, issueLabelOf(se.key) || se.key, 'stated') +
-          stanceEvidenceHtml(pid, se, se.key) + '</li>' });
+        hay: findTextOf(se, rowTopic) });
     }
-    // THE TREE'S ORDER. The topic tree below files these same issues by topic
-    // (the taxonomy's branch order, each branch's own leaf order); the list
-    // reads in that order too, so a row and its leaf are found in the same
-    // place. Without the tree on the page the store's own order stands.
+    // THE TREE'S ORDER. The topic tree files these same issues by topic (the
+    // taxonomy's branch order, each branch's own leaf order); the rows read in that
+    // order too. Without the tree on the page the store's own order stands.
     if (place) {
       rows.sort(function (a, b) {
         if (a.order !== b.order) return a.order < b.order ? -1 : 1;
@@ -4623,13 +4599,6 @@
     try { q = typeof place.T.placeOf === 'function' ? place.T.placeOf(key) : null; } catch (e) { q = null; }
     if (!q) return null;
     return { rank: 100000 + (q.topicAt || 0), topic: q.topic, skin: q.skin };
-  }
-  // The tree's own skin on a row: its four colour properties always (an
-  // off-register issue gets the colour system's neutral, as its leaf does), and
-  // the [data-ic] topic treatment only where the issue lands on a core topic.
-  function treeTintAttr(skin) {
-    if (!skin || !skin.style) return '';
-    return (skin.on ? ' data-ic="on"' : ' data-pdxwa-ic-neutral="1"') + ' style="' + esc(skin.style) + '"';
   }
   // ── 🧾 SEE PROOF — the claim's own door to its backing ──────────────────────
   // Every ✒️ stated-position row and every formal-record bar carries one short
@@ -4691,30 +4660,39 @@
     try { pd = statedPending(pid, rows); } catch (e) { pd = null; }
     if (!pd || !pd.waiting) return '';
     var n = pd.waiting;
-    return '<p class="pdxwa-pending" data-pdxwa-pending="' + n + '"' +
+    return '<p class="pdxtree-note pdxtree-pending" data-pdxtree-pending="' + n + '"' +
       ' style="font-size:0.74rem;line-height:1.45;color:#f5c842;margin:0.2rem 0 0.45rem;">' +
       '⏳ ' + n + ' of ' + pd.stated + ' stated position' + (pd.stated === 1 ? '' : 's') +
       (n === 1 ? ' is' : ' are') + ' waiting on a formal record, so ' + (n === 1 ? 'it is' : 'they are') +
       ' not in the score yet.</p>';
   }
+  // The waiting-on-a-record line and the word-only note that headed the old
+  // stated-positions list, for the one list of stances that remains — 🌳 All Issues
+  // by Topic prints them with its own notes. '' for a person with no stated
+  // positions.
+  function statedNoteHtml(pid) {
+    var rows = statedRows(pid);
+    if (!rows.length) return '';
+    return pendingLineHtml(pid, rows) + '<p class="pdxtree-note pdxtree-stated-note">' + esc(STATED_NOTE) + '</p>';
+  }
   // ── 🔎 FIND A SPECIFIC STANCE — ONE SEARCH, THREE PLACES ────────────────────
-  // The same field is printed in three places and they are ONE search: above the
-  // "See all N positions" button in the said-brief, in the head of the stated
-  // list, and — as a small magnifier in the sticky header, opening a one-line bar
-  // under it — at the very top of the profile. Typing in any of them fills the
-  // others, filters the topic groups below to the stances that match (a topic with
-  // no match is hidden, one with a match opens), lists the first few matches as
-  // buttons that jump straight to the card, and drives the "Find a topic" field of
-  // the topic tree too, so the tree narrows with it. Typing in the tree's own field
-  // is mirrored back the same way. Clearing the field puts every topic back the way
-  // the reader had it.
+  // The same field is printed in two places and they are ONE search: above the
+  // "See all N positions" button in the said-brief, and — as a small magnifier in
+  // the sticky header, opening a one-line bar under it — at the very top of the
+  // profile. Typing in either fills the other, lists the first few matches as
+  // buttons that jump straight to the issue's leaf in 🌳 All Issues by Topic, and
+  // drives the "Find a topic" field of the topic tree, so the tree narrows with it
+  // (the tree reads a stance's wording through PDXWordAction.stanceFindText). The
+  // stated-positions list that used to carry a third copy is gone: the tree is the
+  // one list. Typing in the tree's own field is mirrored back the same way.
+  // Clearing the field puts every topic back the way the reader had it.
   //
   // WHAT IT READS. A stance's issue label, its key and the aliases the tree already
   // keeps for it ("kyiv" → Ukraine), its topic's name and the first 300 characters
   // of its own text. Every typed word has to appear in that text (the tree's own
   // word rule, "&" read as "and"). Nothing is scraped, scored or fetched, and no
-  // stance is added, hidden for good or recounted: filtering sets the `hidden`
-  // attribute on rows already in the page.
+  // stance is added, hidden for good or recounted: filtering narrows the tree's
+  // own leaves, which are already in the page.
   var FIND_STANCE_LABEL = 'Find a specific stance';
   var FIND_STANCE_HINT = 'Find a specific stance, e.g. child care';
   var FIND_STANCE_NONE = 'No stated position matches';
@@ -4735,7 +4713,15 @@
     for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) === -1) return false;
     return true;
   }
-  // The text one stated position is found by. Written once, onto the row.
+  function topicLabelOf(key) {
+    var T = window.PDXStanceTree;
+    try {
+      var ts = (T && typeof T.TOPICS === 'function') ? T.TOPICS() : [];
+      for (var i = 0; i < ts.length; i++) if (ts[i].key === key) return ts[i].label || key;
+    } catch (e) {}
+    return '';
+  }
+  // The text one stated position is found by.
   function findTextOf(se, topic) {
     var T = window.PDXStanceTree, al = [];
     try {
@@ -4759,31 +4745,28 @@
       '</div>' +
     '</div>';
   }
-  function setGroupOpen(g, open) {
-    if (!g) return;
-    var btn = g.querySelector('[data-pdxwa-sg-toggle]');
-    var ul = g.querySelector('.pdxwa-stated-list');
-    g.setAttribute('data-pdxwa-sg-open', open ? '1' : '0');
-    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (ul) { if (open) ul.removeAttribute('hidden'); else ul.setAttribute('hidden', ''); }
-  }
-  function setRowOpen(li, open) {
-    if (!li) return;
-    li.setAttribute('data-pdxwa-sr-open', open ? '1' : '0');
-    var b = li.querySelector('[data-pdxwa-sr-toggle]');
-    if (b) {
-      var key = li.getAttribute('data-pdxwa-stated') || '';
-      var nm = issueLabelOf(key) || key;
-      b.setAttribute('aria-expanded', open ? 'true' : 'false');
-      b.setAttribute('aria-label', (open ? 'Hide details: ' : 'Show details: ') + nm);
-    }
-  }
-  function groupOpen(g) { return !!g && g.getAttribute('data-pdxwa-sg-open') === '1'; }
-  function statedListEl() { return document.querySelector('[data-pdxwa-stated-list]'); }
   function sideWord(side) { return side === 'support' ? 'Supports' : side === 'oppose' ? 'Opposes' : 'Mixed'; }
-  function hitHtml(li) {
-    var key = li.getAttribute('data-pdxwa-stated') || '';
-    var side = li.getAttribute('data-pdx-stance-side') || 'mixed';
+  // The stances a search reads: one entry per stated position — key, side, topic
+  // and the text it is found by. Built from the store (statedRows), and kept for
+  // as long as the data epoch holds so a keystroke does not rebuild forty rows.
+  var _fidx = { pid: '', ep: -1, rows: [] };
+  function statedFindIndex(pid) {
+    var ep = 0;
+    try { ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0; } catch (e) { ep = 0; }
+    if (_fidx.pid === pid && _fidx.ep === ep && _fidx.rows.length) return _fidx.rows;
+    var rows = [];
+    try { rows = statedRows(pid); } catch (e2) { rows = []; }
+    _fidx = { pid: pid, ep: ep, rows: rows };
+    return rows;
+  }
+  function statedFindMatches(pid, q) {
+    var words = findWords(q);
+    if (!words.length) return [];
+    return statedFindIndex(pid).filter(function (r) { return findHit(r.hay, words); });
+  }
+  function hitHtml(r) {
+    var key = r.key || '';
+    var side = r.side || 'mixed';
     var CS = window.PDXConsistency, chip = '';
     try { if (CS && typeof CS.sideChipHtml === 'function') chip = CS.sideChipHtml(side, sideWord(side)); } catch (e) { chip = ''; }
     if (!chip) chip = '<span class="pdxwa-said-pat is-' + esc(side) + '">' + esc(sideWord(side)) + '</span>';
@@ -4805,7 +4788,7 @@
           (groupsHit > 1 ? ' in ' + groupsHit + ' topics' : '')
         : FIND_STANCE_NONE + ' “' + q.trim() + '”.';
       var html = matches.slice(0, FIND_HITS_MAX).map(hitHtml).join('');
-      if (n > FIND_HITS_MAX) html += '<li class="pdxwa-find-more">+ ' + (n - FIND_HITS_MAX) + ' more, open in the list below</li>';
+      if (n > FIND_HITS_MAX) html += '<li class="pdxwa-find-more">+ ' + (n - FIND_HITS_MAX) + ' more, shown in All Issues by Topic below</li>';
       ul.innerHTML = html;
     }
   }
@@ -4815,54 +4798,12 @@
     opts = opts || {};
     q = findClean(q);
     _find.q = q;
-    var words = findWords(q), on = words.length > 0;
+    var on = findWords(q).length > 0;
     var ins = document.querySelectorAll('input[data-pdxwa-find]');
     for (var a = 0; a < ins.length; a++) if (ins[a] !== src && ins[a].value !== q) ins[a].value = q;
-    var matches = [], groupsHit = 0;
-    var list = statedListEl();
-    if (list) {
-      var groups = list.querySelectorAll('.pdxwa-sg');
-      var saved = list.getAttribute('data-pdxwa-find-on') === '1';
-      if (on && !saved) {
-        for (var s = 0; s < groups.length; s++) groups[s].setAttribute('data-pdxwa-sg-pre', groupOpen(groups[s]) ? '1' : '0');
-        list.setAttribute('data-pdxwa-find-on', '1');
-      }
-      var rows = list.querySelectorAll('.pdxwa-stated-row');
-      for (var r = 0; r < rows.length; r++) {
-        var m = !on || findHit(rows[r].getAttribute('data-pdxwa-stated-find'), words);
-        rows[r].hidden = !m;
-        if (on && m) matches.push(rows[r]);
-      }
-      // The folded list opens while a search has matches in it, and goes back to the
-      // way the reader had it when the field is cleared.
-      var fold = list.querySelector('[data-pdxwa-sg-fold]');
-      if (fold) {
-        if (on && !saved) fold.setAttribute('data-pdxwa-sg-fold-pre', fold.open ? '1' : '0');
-        if (on) { if (matches.length) fold.open = true; }
-        else if (saved) fold.open = fold.getAttribute('data-pdxwa-sg-fold-pre') === '1';
-      }
-      for (var g = 0; g < groups.length; g++) {
-        var grp = groups[g];
-        var total = parseInt(grp.getAttribute('data-pdxwa-sg-n'), 10) || 0;
-        var shown = grp.querySelectorAll('.pdxwa-stated-row:not([hidden])').length;
-        var cnt = grp.querySelector('.pdxwa-sg-n');
-        if (on) {
-          grp.hidden = shown === 0;
-          grp.setAttribute('data-pdxwa-sg-filtered', '1');
-          if (cnt) cnt.textContent = shown + ' of ' + total;
-          if (shown) { setGroupOpen(grp, true); groupsHit++; }
-        } else {
-          grp.hidden = false;
-          grp.removeAttribute('data-pdxwa-sg-filtered');
-          if (cnt) cnt.textContent = String(total);
-          if (saved) setGroupOpen(grp, grp.getAttribute('data-pdxwa-sg-pre') === '1');
-          grp.removeAttribute('data-pdxwa-sg-pre');
-        }
-      }
-      if (!on) list.removeAttribute('data-pdxwa-find-on');
-      if (!groups.length && on) groupsHit = matches.length ? 1 : 0;
-      syncAllToggle(list);
-    }
+    var matches = on ? statedFindMatches(_find.pid, q) : [];
+    var topics = {}, groupsHit = 0;
+    matches.forEach(function (r) { var k = r.topic || ''; if (!topics[k]) { topics[k] = 1; groupsHit++; } });
     paintFindOut(q, matches, groupsHit);
     // The topic tree narrows with it, through its own field and its own rule.
     if (!opts.noTree) {
@@ -4876,18 +4817,9 @@
     }
     return matches.length;
   }
-  function syncAllToggle(list) {
-    var btn = list && list.querySelector('[data-pdxwa-sg-all]');
-    if (!btn) return;
-    var gs = list.querySelectorAll('.pdxwa-sg:not([hidden])'), all = gs.length > 0;
-    for (var i = 0; i < gs.length; i++) if (!groupOpen(gs[i])) { all = false; break; }
-    btn.setAttribute('aria-pressed', all ? 'true' : 'false');
-    btn.textContent = all ? 'Collapse all topics' : 'Expand all topics';
-  }
   // ONE GATEWAY: a search hit goes to its leaf in 🌳 All Issues by Topic — the
-  // branch opens, the leaf scrolls into view and flashes. Only when the tree has
-  // no such leaf on screen (a search the tree does not read the same way) does it
-  // fall back to the stance's own full-wording row in the folded list.
+  // branch opens, the leaf scrolls into view and flashes. Tapping the leaf opens
+  // the issue drawer with the stance's wording, sources and proof.
   function goToTreeLeaf(key) {
     if (!key || typeof document === 'undefined') return false;
     var leaves = document.querySelectorAll('.pdxtree-leaf[data-pdxtree-issue]'), leaf = null;
@@ -4909,45 +4841,15 @@
     return true;
   }
   function goToStance(key) {
-    return goToTreeLeaf(key) || goToStanceRow(key);
-  }
-  // The stance's own full-wording row (inside the folded list, which it opens).
-  function goToStanceRow(key) {
-    var list = statedListEl();
-    if (!list || !key) return false;
-    var fold = list.querySelector('[data-pdxwa-sg-fold]');
-    if (fold) fold.open = true;
-    var li = null, rows = list.querySelectorAll('.pdxwa-stated-row');
-    for (var i = 0; i < rows.length; i++) if (rows[i].getAttribute('data-pdxwa-stated') === key) { li = rows[i]; break; }
-    if (!li) return false;
-    li.hidden = false;
-    setRowOpen(li, true);
-    var g = li.closest ? li.closest('.pdxwa-sg') : null;
-    if (g) { g.hidden = false; setGroupOpen(g, true); syncAllToggle(list); }
-    try {
-      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      li.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
-    } catch (e) { try { li.scrollIntoView(); } catch (e2) {} }
-    try { li.focus({ preventScroll: true }); } catch (e3) {}
-    try {
-      li.classList.add('pdxwa-flash');
-      setTimeout(function () { li.classList.remove('pdxwa-flash'); }, 1800);
-    } catch (e4) {}
-    return true;
+    return goToTreeLeaf(key);
   }
   function goToFirstMatch() {
-    var list = statedListEl();
-    var li = list && list.querySelector('.pdxwa-stated-row:not([hidden])');
-    return li ? goToStance(li.getAttribute('data-pdxwa-stated')) : false;
+    var m = statedFindMatches(_find.pid, _find.q);
+    return m.length ? goToStance(m[0].key) : false;
   }
   // A repaint of the brief (the record warming) replaces its field with a blank
-  // one; this puts the reader's query back and hides the list-head field while a
-  // brief carries one, so there is never a second field right under the first.
-  function syncInlineBars() {
-    var brief = document.querySelector('[data-pdxwa-find-bar="brief"]');
-    var head = document.querySelector('[data-pdxwa-find-bar="list"]');
-    if (head) head.hidden = !!brief;
-  }
+  // one; this puts the reader's query back.
+  function syncInlineBars() {}
   function reapplyFind() {
     try {
       syncInlineBars();
@@ -4955,16 +4857,16 @@
     } catch (e) {}
   }
   // The header's own control: a magnifier beside Share and Close, opening a bar
-  // directly under the sticky header. Mounted from sectionHtml once the list is
-  // in the page; removed again for a person with no stated positions.
+  // directly under the sticky header. Mounted from sectionHtml once the person's
+  // stated positions are readable; removed again for a person with none.
   function mountTopFind(pid) {
     try {
       var bar = document.getElementById('modal-top-bar');
       if (!bar || !bar.parentNode || !pid) return;
       var oldBtn = document.getElementById('pdxwa-topfind-btn');
       var oldPanel = document.getElementById('pdxwa-topfind');
-      var list = statedListEl();
-      var live = !!(list && list.getAttribute('data-pdxwa-stated-pid') === pid);
+      var live = false;
+      try { live = statedCount(pid) > 0; } catch (e0) { live = false; }
       if (_find.pid && _find.pid !== pid) _find.q = '';
       _find.pid = pid;
       if (!live || (oldPanel && oldPanel.getAttribute('data-pdxwa-pid') !== pid)) {
@@ -5032,34 +4934,11 @@
     document.addEventListener('click', function (e) {
       var el = e.target && e.target.closest ? e.target : null;
       if (!el) return;
-      var sr = el.closest('[data-pdxwa-sr-toggle]');
-      if (sr) {
-        var rowEl = sr.closest('.pdxwa-stated-row');
-        setRowOpen(rowEl, !(rowEl && rowEl.getAttribute('data-pdxwa-sr-open') === '1'));
-        return;
-      }
-      var tg = el.closest('[data-pdxwa-sg-toggle]');
-      if (tg) {
-        var g = tg.closest('.pdxwa-sg');
-        setGroupOpen(g, !groupOpen(g));
-        syncAllToggle(statedListEl());
-        return;
-      }
-      var all = el.closest('[data-pdxwa-sg-all]');
-      if (all) {
-        var list = statedListEl();
-        var want = all.getAttribute('aria-pressed') !== 'true';
-        var gs = list ? list.querySelectorAll('.pdxwa-sg:not([hidden])') : [];
-        for (var i = 0; i < gs.length; i++) setGroupOpen(gs[i], want);
-        syncAllToggle(list);
-        return;
-      }
       var go = el.closest('[data-pdxwa-find-go]');
       if (go) {
-        // A search hit goes to the tree; "View this stance" (the evidence card's own
-        // jump) goes to the stance's full-wording row.
-        var gk = go.getAttribute('data-pdxwa-find-go');
-        if (go.classList && go.classList.contains('pdxwa-find-hit')) goToStance(gk); else goToStanceRow(gk);
+        // A search hit, and "View this stance" (the evidence card's own jump), both
+        // go to the issue's leaf in All Issues by Topic.
+        goToStance(go.getAttribute('data-pdxwa-find-go'));
         return;
       }
       var tb = el.closest('[data-pdxwa-topfind-toggle]');
@@ -5070,108 +4949,17 @@
   }
   try { bindFindOnce(); } catch (e) {}
 
-  // ── ✒️ THE LIST, FILED BY TOPIC ────────────────────────────────────────────
-  // The long list is cut into the tree's own core topics (the taxonomy and the
-  // placement are PDXStanceTree's — nothing is mapped here). Each topic is one
-  // button-headed group, closed until a reader opens it, that says the topic, how
-  // many stances it holds and how they split (Support / Oppose / Mixed, the same
-  // green / red chips the cards wear). A closed list is a dozen short lines, so
-  // the topic tree below is no longer pushed a page and a half down. The rows
-  // inside are exactly the rows the flat list printed, in the same order.
-  // Display only: nothing is added, dropped or recounted.
-  function topicLabelOf(key) {
-    var T = window.PDXStanceTree;
-    try {
-      var ts = (T && typeof T.TOPICS === 'function') ? T.TOPICS() : [];
-      for (var i = 0; i < ts.length; i++) if (ts[i].key === key) return ts[i].label || key;
-    } catch (e) {}
-    return '';
-  }
-  function groupRows(rows) {
-    // Without the tree on the page there is no taxonomy to file by: one flat list.
-    if (!rows.length || !rows.some(function (r) { return r.topic; })) return null;
-    var T = window.PDXStanceTree, other = (T && T.OTHER && T.OTHER.key) || 'other';
-    var by = {}, order = [];
-    rows.forEach(function (r) {
-      var k = r.topic || other;
-      if (!by[k]) { by[k] = []; order.push(k); }
-      by[k].push(r);
-    });
-    // The taxonomy's own order (PDXStanceTree.TOPICS()), with "Other" last. The
-    // rows arrive in the tree's order already; this keeps the groups there even
-    // if they ever do not. Stable: unknown keys keep their first-seen place.
-    var tix = {};
-    try { ((T && typeof T.TOPICS === 'function') ? T.TOPICS() : []).forEach(function (t, i) { tix[t.key] = i; }); } catch (e) {}
-    var rankOf = function (k) { return (k === other || k === '' || tix[k] == null) ? 1e6 : tix[k]; };
-    var ranked = order.map(function (k, i) { return { k: k, i: i, n: rankOf(k) }; });
-    ranked.sort(function (a, b) { return a.n !== b.n ? a.n - b.n : a.i - b.i; });
-    return ranked.map(function (x) {
-      var k = x.k;
-      return { key: k, label: topicLabelOf(k) || (T && T.OTHER && T.OTHER.label) || 'Other', rows: by[k] };
-    });
-  }
-  function sideTally(rows) {
-    var t = { support: 0, oppose: 0, mixed: 0 };
-    rows.forEach(function (r) { if (r.side === 'support') t.support++; else if (r.side === 'oppose') t.oppose++; else t.mixed++; });
-    return t;
-  }
-  function sumChipsHtml(t) {
-    var CS = window.PDXConsistency;
-    function chip(side, n, word) {
-      if (!n) return '';
-      var txt = n + ' ' + word;
-      try { if (CS && typeof CS.sideChipHtml === 'function') return CS.sideChipHtml(side, txt, 'pdxwa-sg-chip'); } catch (e) {}
-      return '<span class="pdxwa-said-pat pdxwa-sg-chip is-' + side + '">' + esc(txt) + '</span>';
-    }
-    return chip('support', t.support, 'Support') + chip('oppose', t.oppose, 'Oppose') + chip('mixed', t.mixed, 'Mixed');
-  }
-  function groupHtml(pid, g) {
-    var id = 'pdxwa-sg-' + String(pid).replace(/[^A-Za-z0-9_-]/g, '') + '-' + String(g.key).replace(/[^A-Za-z0-9_-]/g, '');
-    var n = g.rows.length;
-    // The topic's own colour, from the same system the rows and the tree use. A
-    // group that is no core topic ("Other") gets no attribute and stays plain.
-    var tint = '';
-    try { tint = g.key ? issueTintAttr(g.key) : ''; } catch (e) { tint = ''; }
-    return '<div class="pdxwa-sg" data-pdxwa-sg="' + esc(g.key) + '" data-pdxwa-sg-n="' + n + '" data-pdxwa-sg-open="0"' + tint + '>' +
-      '<h4 class="pdxwa-sg-h"><button type="button" class="pdxwa-sg-btn" data-pdxwa-sg-toggle="' + esc(g.key) + '"' +
-        ' aria-expanded="false" aria-controls="' + esc(id) + '">' +
-        '<span class="pdxwa-sg-name">' + esc(g.label) + '</span>' +
-        '<span class="pdxwa-sg-count" data-pdxwa-sg-count="' + n + '"><span class="pdxwa-sg-n">' + n + '</span>' +
-          '<span class="pdxwa-sg-vh"> stated position' + (n === 1 ? '' : 's') + '</span></span>' +
-        '<span class="pdxwa-sg-sum">' + sumChipsHtml(sideTally(g.rows)) + '</span>' +
-        '<span class="pdxwa-sg-caret" aria-hidden="true">▾</span>' +
-      '</button></h4>' +
-      '<ul class="pdxwa-stated-list" id="' + esc(id) + '" hidden>' + g.rows.map(function (r) { return r.html; }).join('') + '</ul>' +
-    '</div>';
-  }
+  // ── ✒️ THE STATED-POSITIONS LIST IS GONE: ONE LIST, ONE PLACE ───────────────
+  // "✒️ Stated positions on file" (a search field, the waiting-on-a-record line and
+  // a closed "Read each stated position in full" fold) listed the same stances the
+  // topic tree files under the same topics. 🌳 All Issues by Topic is the one list
+  // now: each stance's side is on its leaf, and tapping the leaf opens the issue
+  // drawer with the wording, the source link and the proof. The waiting-on-a-record
+  // line and the word-only note moved there (statedNoteHtml), and the stance search
+  // reads the tree. This stays exported, and empty, so a shell that asks whether
+  // the store-backed list exists (profile-locker.js) keeps getting a yes.
   function statedListHtml(pid) {
-    var rows = statedRows(pid);
-    if (!rows.length) return '';
-    var groups = groupRows(rows);
-    // ONE TOPIC GATEWAY. The topic accordion that used to stand open here filed the
-    // same stances under the same topics as 🌳 All Issues by Topic just below, so the
-    // page carried two lists of one thing. The tree is the gateway now (its faces carry
-    // the Support / Oppose split); this accordion is FOLDED into one closed disclosure
-    // that keeps every stance's own wording and sources one tap away. Nothing is
-    // dropped or recounted — the rows, their order and their groups are unchanged.
-    var body = groups
-      ? '<details class="pdxwa-sg-fold" data-pdxwa-sg-fold="1" data-pdxwa-sg-fold-pre="0">' +
-          '<summary class="pdxwa-sg-fold-sum">' + esc(STATED_FOLD) +
-            '<span class="pdxwa-sg-fold-n"> · ' + rows.length + '</span></summary>' +
-          '<div class="pdxwa-sg-tools"><button type="button" class="pdxwa-sg-all" data-pdxwa-sg-all="1" aria-pressed="false">' +
-            'Expand all topics</button></div>' +
-          '<div class="pdxwa-sg-list" data-pdxwa-sg-list="1">' + groups.map(function (g) { return groupHtml(pid, g); }).join('') + '</div>' +
-        '</details>'
-      : '<ul class="pdxwa-stated-list">' + rows.map(function (r) { return r.html; }).join('') + '</ul>';
-    // The list-head field: hidden (syncInlineBars) while a brief above carries one.
-    var find = findBarHtml(pid, 'list');
-    return '<div class="modal-section pdxwa-stated" id="pdxsec-stated" data-pdxwa-stated-list="1" data-pdxwa-stated-pid="' + esc(pid) + '"' +
-      ' data-pdxwa-stated-n="' + rows.length + '">' +
-      '<div class="pdxwa-stated-h">' + esc(STATED_HEAD) + '</div>' +
-      pendingLineHtml(pid, rows) +
-      '<p class="pdxwa-stated-note">' + esc(STATED_NOTE) + '</p>' +
-      find + body +
-    '</div>';
+    return '';
   }
 
   // ── THE PROFILE HERO ───────────────────────────────────────────────────────
@@ -8215,6 +8003,14 @@
     SAID_NOTE: SAID_NOTE,
     saidRowSet: saidRowSet,
     statedListHtml: statedListHtml,
+    statedNoteHtml: statedNoteHtml,
+    stanceFindText: function (pid, key) {
+      try {
+        var r = statedFindIndex(pid);
+        for (var i = 0; i < r.length; i++) if (r[i].key === key) return r[i].hay;
+      } catch (e) {}
+      return '';
+    },
     statedKeys: function (pid) { try { return statedRows(pid).map(function (r) { return r.key; }); } catch (e) { return []; } },
     // Whether this person has a stated position on the issue (for a control that
     // points at its card). Cheap: one store read, no markup.

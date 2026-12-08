@@ -37,10 +37,11 @@ t("old promise anchors land on Word vs Action", () => {
   assert.match(j, /targetId = 'pdxsec-wordaction'/);
   assert.match(SP, /'pdxsec-statements': 'verdict'/);
 });
-t("crossed swords sit between WORD and ACTION in one neutral colour", () => {
-  assert.match(PF, /_PDX_GM_SWORDS/);
+t("a scale (WORD / ACTION pans) is the big Word vs Action icon; the old swords art is gone and small crossed swords sit by the title", () => {
+  assert.match(PF, /_PDX_GM_WEIGH/);
+  assert.doesNotMatch(PF, /_PDX_GM_SWORDS\b/);
   assert.doesNotMatch(PF, /_PDX_GM_SCALE\b/);
-  assert.match(CSS, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.pdx-gm-spark/);
+  assert.match(PF, /'\\u2694\\uFE0F'/, "the small icon is the crossed swords emoji");
 });
 t("the fold copy names no party and no split", () => {
   const b = PF.slice(PF.indexOf("const statementsHtml ="), PF.indexOf("window._pdxStatements = "));
