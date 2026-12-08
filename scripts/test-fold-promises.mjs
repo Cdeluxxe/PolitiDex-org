@@ -38,8 +38,8 @@ t("old promise anchors land on Word vs Action", () => {
   assert.match(SP, /'pdxsec-statements': 'verdict'/);
 });
 t("crossed swords sit between WORD and ACTION in one neutral colour", () => {
-  assert.match(PF, /_PDX_GM_SCALE/);
-  assert.doesNotMatch(PF, /_PDX_GM_SCALE\b/);
+  assert.match(PF, /_PDX_GM_WEIGH/);
+  assert.doesNotMatch(PF, /_PDX_GM_WEIGH\b/);
   assert.match(CSS, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.pdx-gm-spark/);
 });
 t("the fold copy names no party and no split", () => {

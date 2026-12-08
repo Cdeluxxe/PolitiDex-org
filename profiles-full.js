@@ -3851,7 +3851,7 @@
   // A level scale for WORD and ACTION: one pan each, both the same steel, both labels
   // the same grey-blue, so neither side reads as a team. (Weighing words against
   // actions is what the card does; the small crossed swords sit beside the title.)
-  var _PDX_GM_SCALE = '<svg class="pdx-gm-scale-svg" viewBox="0 0 120 80" aria-hidden="true">' +
+  var _PDX_GM_WEIGH = '<svg class="pdx-gm-scale-svg" viewBox="0 0 120 80" aria-hidden="true">' +
     '<g stroke-linecap="round" stroke-linejoin="round" fill="none">' +
       '<path d="M60 14V64M44 66H76" stroke="#e6eefb" stroke-width="3.4"/>' +
       '<path d="M22 18H98" stroke="#e6eefb" stroke-width="3.4"/>' +
@@ -3877,7 +3877,7 @@
       ' data-gm-led="' + window._pdxGmLed(g) + '"' + (g.color ? ' style="--gm-c:' + _pdxHyEsc(g.color) + ';"' : '') +
       ' aria-label="' + _pdxHyEsc(g.name + (g.val ? ': ' + g.val : '') + ' — ' + g.what) + '">' +
       '<span class="pdx-gm-led" aria-hidden="true"></span>' +
-      '<span class="pdx-gm-scale" aria-hidden="true">' + _PDX_GM_SCALE + '</span>' +
+      '<span class="pdx-gm-scale" aria-hidden="true">' + _PDX_GM_WEIGH + '</span>' +
       '<span class="pdx-gm-stage-txt">' +
         '<span class="pdx-onpage-k"><span aria-hidden="true">' + '\u2694\uFE0F' + '</span> ' + _pdxHyEsc(g.name) + '</span>' +
         '<span class="pdx-onpage-v"' + (g.color ? ' style="color:' + _pdxHyEsc(g.color) + ';"' : '') + '>' + _pdxHyEsc(g.val) + '</span>' +
