@@ -9601,6 +9601,209 @@
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1631is/html/BILLS-119s1631is.htm"
         }
       ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 2601",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2601",
+      "issues": [
+        {
+          "issueKey": "doge",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: no Federal funds may be used for the United States DOGE Service, the DOGE Service Temporary Organization or DOGE teams, or to carry out Executive Orders 14158, 14210 and 14222, and unobligated funds for them are rescinded.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2601ih/html/BILLS-119hr2601ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1535",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1535",
+      "issues": [
+        {
+          "issueKey": "doge",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: provides that Executive Order 14158 (relating to establishing and implementing the President's Department of Government Efficiency) shall have no force or effect.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1535ih/html/BILLS-119hr1535ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1847",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1847",
+      "issues": [
+        {
+          "issueKey": "doge",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: Executive Order 14158, relating to establishing and implementing the President's Department of Government Efficiency, shall have the force and effect of law.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1847ih/html/BILLS-119hr1847ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3072",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3072",
+      "issues": [
+        {
+          "issueKey": "doge",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: all rules, policies, guidance and procedures issued or carried out by the Department of Government Efficiency, and the savings it found, are authorized and shall have the full force and effect of law.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3072ih/html/BILLS-119hr3072ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 2006",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2006",
+      "issues": [
+        {
+          "issueKey": "doge",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: Executive Order 14210, relating to implementing the President's Department of Government Efficiency workforce optimization initiative, shall have the force and effect of law.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2006ih/html/BILLS-119hr2006ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 4216",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4216",
+      "issues": [
+        {
+          "issueKey": "ai_regulation",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: the Executive order \"Ensuring a National Policy Framework for Artificial Intelligence,\" issued on December 11, 2025, shall have no force or effect, and no Federal funds may be used to carry it out. That order is Executive Order 14365, which sets up a Justice Department task force to challenge State AI laws (90 FR 58499, sec. 3).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4216is/html/BILLS-119s4216is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 8031",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8031",
+      "issues": [
+        {
+          "issueKey": "ai_regulation",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: the Executive order \"Ensuring a National Policy Framework for Artificial Intelligence,\" issued on December 11, 2025, shall have no force or effect, and no Federal funds may be used to carry it out. That order is Executive Order 14365, which sets up a Justice Department task force to challenge State AI laws (90 FR 58499, sec. 3).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8031ih/html/BILLS-119hr8031ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 3557",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3557",
+      "issues": [
+        {
+          "issueKey": "ai_regulation",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: no Federal funds may be used to implement, administer or enforce the Executive order \"Ensuring a National Policy Framework for Artificial Intelligence,\" issued on December 11, 2025 (Executive Order 14365, which sets up a Justice Department task force to challenge State AI laws; 90 FR 58499, sec. 3).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3557is/html/BILLS-119s3557is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10974",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10974",
+      "issues": [
+        {
+          "issueKey": "border_wall",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: rescinds unobligated funds and repeals sec. 90001 of Public Law 119-21, which appropriates $46,550,000,000 for the border infrastructure and wall system (barriers, access roads and barrier technology).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10974ih/html/BILLS-119hr10974ih.htm"
+        },
+        {
+          "issueKey": "deportations",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: rescinds unobligated funds and repeals secs. 90003 and 100052 of Public Law 119-21, which fund ICE detention capacity and ICE immigration enforcement.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10974ih/html/BILLS-119hr10974ih.htm"
+        },
+        {
+          "issueKey": "border_security",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: rescinds unobligated funds and repeals secs. 90002 and 90004 of Public Law 119-21, which fund Border Patrol personnel, vehicles, facilities and border screening technology.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10974ih/html/BILLS-119hr10974ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 440",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/440",
+      "issues": [
+        {
+          "issueKey": "dc_statehood",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: the District of Columbia Home Rule Act (Public Law 93-198) is repealed, effective one year after enactment.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s440is/html/BILLS-119s440is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1089",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1089",
+      "issues": [
+        {
+          "issueKey": "dc_statehood",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: the District of Columbia Home Rule Act (Public Law 93-198) is repealed, effective one year after enactment.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1089ih/html/BILLS-119hr1089ih.htm"
+        }
+      ]
     }
   ],
   "_phase12_overlap_priority": {

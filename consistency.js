@@ -19128,6 +19128,34 @@
       "Would restore the June 2011 mifepristone safety plan and withdraw the current one.",
     'S. 1631|119|pro_life':
       "Would restore the June 2011 mifepristone safety plan and withdraw the current one.",
+    // Tagger audit batch 9 (119th). Lines are from each bill's official title or CRS
+    // summary (GovInfo BILLSTATUS).
+    'H.R. 2601|119|doge':
+      "Would cut off and take back federal funds for the Department of Government Efficiency (DOGE) and its executive orders.",
+    'H.R. 1535|119|doge':
+      "Would cancel the executive order that set up the Department of Government Efficiency (DOGE).",
+    'H.R. 1847|119|doge':
+      "Would write the executive order that set up the Department of Government Efficiency (DOGE) into law.",
+    'H.R. 3072|119|doge':
+      "Would write the actions and savings of the Department of Government Efficiency (DOGE) into law.",
+    'H.R. 2006|119|doge':
+      "Would write the Department of Government Efficiency (DOGE) workforce executive order into law.",
+    'S. 4216|119|ai_regulation':
+      "Would cancel the December 2025 executive order that challenges state AI laws.",
+    'H.R. 8031|119|ai_regulation':
+      "Would cancel the December 2025 executive order that challenges state AI laws.",
+    'S. 3557|119|ai_regulation':
+      "Would bar federal funds for the December 2025 executive order that challenges state AI laws.",
+    'H.R. 10974|119|border_wall':
+      "Would take back unspent border wall, border agent and immigration detention money from the 2025 reconciliation law.",
+    'H.R. 10974|119|deportations':
+      "Would take back unspent border wall, border agent and immigration detention money from the 2025 reconciliation law.",
+    'H.R. 10974|119|border_security':
+      "Would take back unspent border wall, border agent and immigration detention money from the 2025 reconciliation law.",
+    'S. 440|119|dc_statehood':
+      "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+    'H.R. 1089|119|dc_statehood':
+      "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
     // Tagger audit batch 6 (119th). Lines are from each bill's official title or CRS
     // summary (GovInfo BILLSTATUS).
     'H.R. 12|119|pro_choice':
