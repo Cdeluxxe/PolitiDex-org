@@ -18955,7 +18955,7 @@
     'H.Amdt. 79|119|climate_action':
       'Wrote repeal of the Pentagon’s electric and hybrid fleet-vehicle preference into the defense bill; the House agreed to it 224-208.',
     'H.R. 5376|117|climate_action':
-      'Extended and expanded wind, solar, geothermal and hydropower tax credits; the House cleared it 220-207, the Senate 50-50.',
+      'Extended and expanded wind, solar, geothermal and hydropower tax credits; the House cleared it 220-207, the Senate 51-50.',
     // Water.
     'H.R. 3684|117|water':
       'Funded drinking-water and wastewater systems, lead pipe removal and Western water storage; the House cleared it 228-206, the Senate 69-30.',
@@ -19013,9 +19013,9 @@
     'S. 1071|119|guard_authority':
       'Let a governor in a declared disaster put full-time National Guard members on state duty; the House cleared it 312-112, the Senate 77-20.',
     'H.R. 1|119|lower_taxes':
-      'Made the 2017 tax cuts permanent and raised the child tax credit to $2,200, indexed; the House cleared it 218-214, the Senate 50-50.',
+      'Made the 2017 tax cuts permanent and raised the child tax credit to $2,200, indexed; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|cut_spending':
-      'Reduced federal Medicaid spending and raised the SNAP work-requirement age from 55 to 65; the House cleared it 218-214, the Senate 50-50.',
+      'Reduced federal Medicaid spending and raised the SNAP work-requirement age from 55 to 65; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 6955|119|gov_regulation':
       'Would have financial regulators tailor their actions to a bank’s size and risk profile; the House passed it 270-155.',
     'H.R. 8595|119|gov_services':
@@ -19769,13 +19769,13 @@
     'H.R. 4346|117|tech_innovation':
       'Created the CHIPS for America Fund and authorized NSF, NIST, DOE and NASA research; the House cleared it 243-187, the Senate 64-33.',
     'H.R. 5376|117|econ_corp_account':
-      'Imposed a 15% minimum tax on corporations above $1 billion and a 1% buyback tax; the House cleared it 220-207, the Senate 50-50.',
+      'Imposed a 15% minimum tax on corporations above $1 billion and a 1% buyback tax; the House cleared it 220-207, the Senate 51-50.',
     'H.R. 5376|117|health_drug_prices':
-      'Required Medicare to negotiate high-spend drug prices and capped insulin cost sharing; the House cleared it 220-207, the Senate 50-50.',
+      'Required Medicare to negotiate high-spend drug prices and capped insulin cost sharing; the House cleared it 220-207, the Senate 51-50.',
     'H.R. 5376|117|healthcare_costs':
-      'Extended the enlarged Affordable Care Act premium tax credits through 2025; the House cleared it 220-207, the Senate 50-50.',
+      'Extended the enlarged Affordable Care Act premium tax credits through 2025; the House cleared it 220-207, the Senate 51-50.',
     'H.R. 5376|117|national_debt':
-      'Carried a Deficit Reduction subtitle with a corporate minimum tax and IRS enforcement; the House cleared it 220-207, the Senate 50-50.',
+      'Carried a Deficit Reduction subtitle with a corporate minimum tax and IRS enforcement; the House cleared it 220-207, the Senate 51-50.',
     'H.R. 8404|117|lgbtq_rights':
       'Repealed the Defense of Marriage Act’s definitions of marriage and spouse; the House cleared it 258-169, the Senate 61-36.',
     'H.R. 8404|117|states_federal_power':
@@ -20043,21 +20043,21 @@
     'H.R. 1968|119|immig_fentanyl':
       'Extended the order placing fentanyl-related substances in schedule I as a class to September 30, 2025; the House passed it 217-213.',
     'H.R. 1|119|climate_action':
-      'Phased out and repealed the 2022 clean-energy and electric-vehicle tax credits; the House cleared it 218-214, the Senate 50-50.',
+      'Phased out and repealed the 2022 clean-energy and electric-vehicle tax credits; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|deportations':
-      'Appropriated tens of billions of dollars for immigration detention and removal; the House cleared it 218-214, the Senate 50-50.',
+      'Appropriated tens of billions of dollars for immigration detention and removal; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|edu_college_cost':
       'Eliminated several income-driven student-loan repayment plans and capped graduate borrowing; the House cleared it 218-214.',
     'H.R. 1|119|energy_production':
       'Required quarterly onshore oil and gas lease sales, at least 30 Gulf lease sales and lease sales on pending coal lease applications.',
     'H.R. 1|119|family_support':
-      'Raised the child tax credit to $2,200 per child and made it permanent; the House cleared it 218-214, the Senate 50-50.',
+      'Raised the child tax credit to $2,200 per child and made it permanent; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|national_debt':
-      'Raised the statutory debt ceiling by $5 trillion; the House cleared it 218-214, the Senate 50-50.',
+      'Raised the statutory debt ceiling by $5 trillion; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|school_choice':
-      'Created a federal tax credit for donations to K-12 private-school scholarship organizations; the House cleared it 218-214, the Senate 50-50.',
+      'Created a federal tax credit for donations to K-12 private-school scholarship organizations; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|strong_defense':
-      'Added a large increase in defense and military spending; the House cleared it 218-214, the Senate 50-50.',
+      'Added a large increase in defense and military spending; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|tax_middle_class':
       'Made the 2017 individual income-tax rates permanent and added temporary deductions for tips and overtime pay; the House cleared it 218-214.',
     // LONG-DID OVERRIDES SLICE 3 (v362). The three pairs on H.R. 8595 of the
@@ -21110,7 +21110,7 @@
     // each written from the section its provision row names, in its siblings'
     // tense and tally. Its fourteen other lines are unchanged.
     'H.R. 1|119|gov_services':
-      'Cut Medicaid through work rules and provider-tax limits and shifted SNAP costs to states; the House cleared it 218-214, the Senate 50-50.',
+      'Cut Medicaid through work rules and provider-tax limits and shifted SNAP costs to states; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|rural_ag':
       'Raised farm reference prices, added up to 30 million base acres and lifted crop-insurance premium support; the House cleared it 218-214.',
     'H.R. 1|119|lands_preserve':
@@ -21120,7 +21120,7 @@
     'H.R. 1|119|health_drug_prices':
       'Exempted more orphan drugs from Medicare drug price negotiation, including those for several rare diseases; the House cleared it 218-214.',
     'H.R. 1|119|pro_life':
-      'Barred federal Medicaid payments for one year to large nonprofit abortion providers; the House cleared it 218-214, the Senate 50-50.',
+      'Barred federal Medicaid payments for one year to large nonprofit abortion providers; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|housing_support':
       'Permanently raised state low-income housing tax credit allocations by 12% and eased the bond-financing test; the House cleared it 218-214.',
     'H.R. 1|119|econ_corp_account':
@@ -21128,9 +21128,9 @@
     'H.R. 1|119|econ_smallbiz':
       'Raised the 1099 reporting threshold from $600 to $2,000 and restored the $20,000 payment-app reporting floor; the House cleared it 218-214.',
     'H.R. 1|119|permitting_reform':
-      'Let project sponsors pay for environmental reviews due within 180 days or one year; the House cleared it 218-214, the Senate 50-50.',
+      'Let project sponsors pay for environmental reviews due within 180 days or one year; the House cleared it 218-214, the Senate 51-50.',
     'H.R. 1|119|water_storage':
-      'Appropriated $1 billion to expand Bureau of Reclamation canal and reservoir capacity; the House cleared it 218-214, the Senate 50-50.',
+      'Appropriated $1 billion to expand Bureau of Reclamation canal and reservoir capacity; the House cleared it 218-214, the Senate 51-50.',
     // PROTECTING PRIVACY IN PURCHASES ACT SLICE 25 (v404). H.R. 1181 (119th),
     // passed by the House and not law, so it opens "Would". Written from Sec.
     // 2(a)-(b) as its mapping row reads them, in its siblings' tally. Its three
