@@ -146,10 +146,16 @@ ok(/\.pdxwa-said-pat\.is-support\s*\{[^}]*#4ade80/.test(CSS),
   "the support chip does not use the #4ade80 token");
 ok(/\.pdxwa-said-pat\.is-oppose\s*\{[^}]*#f87171/.test(CSS),
   "the oppose chip does not use the #f87171 token");
-ok(/\.pdxwa-shape-row\.pdxwa-said-row\[data-pdx-stance-side="support"\][^}]*#4ade80/.test(CSS),
-  "the support card's left rail is not the support green");
-ok(/\.pdxwa-shape-row\.pdxwa-said-row\[data-pdx-stance-side="oppose"\][^}]*#f87171/.test(CSS),
-  "the oppose card's left rail is not the oppose red");
+// The rail is the TOPIC colour, not the stance colour: no stance-side rule paints
+// a rail, and the [data-ic] rules carry var(--pdx-ic). The chips above keep the side.
+ok(!/\.pdxwa-(?:shape-row\.pdxwa-said-row|stated-row)(?:\[data-ic\])?\[data-pdx-stance-side="(?:support|oppose|mixed)"\][^{]*\{[^}]*border-left/.test(CSS),
+  "a stance-side rule still paints the card's left rail instead of the topic colour");
+ok(/\.pdxwa-shape-row\[data-ic\]\s*\{[^}]*border-left:\s*4px solid var\(--pdx-ic\)/.test(CSS),
+  "the said card's rail is not the topic colour");
+ok(/\.pdxwa-stated-row\[data-ic\]\s*\{[^}]*border-left:\s*4px solid var\(--pdx-ic\)/.test(CSS),
+  "the stated row's rail is not the topic colour");
+ok(/\.pdxwa-sg\[data-ic\]\s*\{[^}]*border-left:\s*4px solid var\(--pdx-ic\)/.test(CSS),
+  "the topic group header does not wear its topic colour");
 // Formal-record brief rows keep the issue-colour rail.
 ok(/\.pdxwa-shape-row\[data-ic\]\s*\{[^}]*var\(--pdx-ic\)/.test(CSS),
   "the formal-record brief row rail no longer uses the issue colour");

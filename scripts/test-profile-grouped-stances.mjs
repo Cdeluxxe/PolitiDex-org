@@ -88,7 +88,7 @@ const total = WA.statedCount(PID);
 ok(total >= 10, `fixture: Talarico has a long stated list (got ${total})`);
 const rowTags = [...list.matchAll(/<li class="pdxwa-stated-row"[^>]*>/g)].map((m) => m[0]);
 ok(rowTags.length === total, `every stated position is still a row (${rowTags.length} of ${total})`);
-const groups = [...list.matchAll(/<div class="pdxwa-sg" data-pdxwa-sg="([^"]+)" data-pdxwa-sg-n="(\d+)" data-pdxwa-sg-open="(\d)">/g)];
+const groups = [...list.matchAll(/<div class="pdxwa-sg" data-pdxwa-sg="([^"]+)" data-pdxwa-sg-n="(\d+)" data-pdxwa-sg-open="(\d)"[^>]*>/g)];
 ok(groups.length >= 3, `the list is cut into topic groups (got ${groups.length})`);
 ok(groups.length < rowTags.length, "grouping makes fewer headings than rows");
 ok(groups.reduce((n, g) => n + Number(g[2]), 0) === total, "the group counts add up to the stated list");

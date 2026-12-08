@@ -1667,16 +1667,29 @@
       // come first, in the stated list's own order (the order the rows above the
       // tree print in), so the evidence reads as the proof of those rows, one
       // group per row; every other issue follows, richest first as before.
+      // THE STATED LIST'S OWN ORDER IS THE TOPIC TREE'S (word-action.js statedKeys),
+      // so the groups read in the tree's order too. Every other issue follows in the
+      // shared topic order (issue-colors.js), richest first inside one topic.
       var statedAt = {};
       try {
-        var _CSx = window.PDXConsistency;
-        var _sl = (_CSx && typeof _CSx.statedStances === 'function') ? (_CSx.statedStances(id) || []) : [];
-        _sl.forEach(function(se, i){ if (se && se.key && !(se.key in statedAt)) statedAt[se.key] = i; });
+        var _WAx = window.PDXWordAction;
+        var _sk = (_WAx && typeof _WAx.statedKeys === 'function') ? (_WAx.statedKeys(id) || []) : null;
+        if (_sk && _sk.length) {
+          _sk.forEach(function(k, i){ if (k && !(k in statedAt)) statedAt[k] = i; });
+        } else {
+          var _CSx = window.PDXConsistency;
+          var _sl = (_CSx && typeof _CSx.statedStances === 'function') ? (_CSx.statedStances(id) || []) : [];
+          _sl.forEach(function(se, i){ if (se && se.key && !(se.key in statedAt)) statedAt[se.key] = i; });
+        }
       } catch (er) { statedAt = {}; }
+      var _ICx = window.PDXIssueColors;
+      var _tr = function(k){ try { return (_ICx && typeof _ICx.topicRank === 'function') ? _ICx.topicRank(k) : 0; } catch (er) { return 0; } };
       entries.sort(function(a,b){
         var sa = (a.issueKey in statedAt) ? statedAt[a.issueKey] : Infinity;
         var sb = (b.issueKey in statedAt) ? statedAt[b.issueKey] : Infinity;
         if (sa !== sb) return sa < sb ? -1 : 1;
+        var ta = _tr(a.issueKey), tb = _tr(b.issueKey);
+        if (ta !== tb) return ta - tb;
         return richness(b) - richness(a);
       });
 
@@ -5001,11 +5014,19 @@
       return (typeof window._issueLabel === 'function') ? (window._issueLabel(k) || k) : k;
     };
     var topics = (it.issues || []).filter(function (is) { return is && is.issueKey; });
+    // THE TOPIC TREE'S ORDER (issue-colors.js sortByTopic), each chip in its topic
+    // colour. Within one topic the shared Big Picture order (label, then key) stands.
     if (typeof window._pdxBigPictureOrder === 'function') {
       topics = window._pdxBigPictureOrder(topics, { labelFn: _lbl });
     }
+    try {
+      var _ICv = window.PDXIssueColors;
+      if (_ICv && typeof _ICv.sortByTopic === 'function') topics = _ICv.sortByTopic(topics, function (is) { return is.issueKey; });
+    } catch (e) {}
     var issue = topics.map(function (is) {
-      return '<span class="pdx-vrhi-issue">' + _pdxEyeEsc(_lbl(is.issueKey)) + '</span>';
+      var _tv = '';
+      try { _tv = (window.PDXIssueColors && window.PDXIssueColors.tintAttr) ? window.PDXIssueColors.tintAttr(is.issueKey) : ''; } catch (e) { _tv = ''; }
+      return '<span class="pdx-vrhi-issue"' + _tv + '>' + _pdxEyeEsc(_lbl(is.issueKey)) + '</span>';
     }).join('');
     // Per-vote stance verdict, from the SAME shared engine the full record card
     // uses — so a highlight never disagrees with the row it links to. Absent when
@@ -5454,7 +5475,10 @@
             ? window._pdxVideoEye(_pVid, {}) : '';
           const _pWatch = (_pVid && typeof window._pdxWatchPill === 'function')
             ? '<div style="margin-top:0.45rem;">' + window._pdxWatchPill(_pVid, { label: 'Watch Video' }) + '</div>' : '';
-          return `<div class="promise-row pdx-pl-row">
+          // A statement filed under a tracked issue wears that issue's topic colour.
+          let _pTint = '';
+          try { _pTint = (r.issueKey && window.PDXIssueColors && window.PDXIssueColors.tintAttr) ? window.PDXIssueColors.tintAttr(r.issueKey) : ''; } catch (e) { _pTint = ''; }
+          return `<div class="promise-row pdx-pl-row"${_pTint}>
           <div class="pdx-pl-top"><span class="pdx-pl-title">${r.title}</span>${_pEye}<span class="pdx-pl-v">${(verdictMap[g.v] || {}).badge || ''}</span></div>
           <div class="pdx-pl-detail">${r.detail}</div>
           ${_pWatch}

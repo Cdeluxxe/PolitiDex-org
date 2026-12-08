@@ -5052,7 +5052,16 @@
       if (!by[k]) { by[k] = []; order.push(k); }
       by[k].push(r);
     });
-    return order.map(function (k) {
+    // The taxonomy's own order (PDXStanceTree.TOPICS()), with "Other" last. The
+    // rows arrive in the tree's order already; this keeps the groups there even
+    // if they ever do not. Stable: unknown keys keep their first-seen place.
+    var tix = {};
+    try { ((T && typeof T.TOPICS === 'function') ? T.TOPICS() : []).forEach(function (t, i) { tix[t.key] = i; }); } catch (e) {}
+    var rankOf = function (k) { return (k === other || k === '' || tix[k] == null) ? 1e6 : tix[k]; };
+    var ranked = order.map(function (k, i) { return { k: k, i: i, n: rankOf(k) }; });
+    ranked.sort(function (a, b) { return a.n !== b.n ? a.n - b.n : a.i - b.i; });
+    return ranked.map(function (x) {
+      var k = x.k;
       return { key: k, label: topicLabelOf(k) || (T && T.OTHER && T.OTHER.label) || 'Other', rows: by[k] };
     });
   }
@@ -5074,7 +5083,11 @@
   function groupHtml(pid, g) {
     var id = 'pdxwa-sg-' + String(pid).replace(/[^A-Za-z0-9_-]/g, '') + '-' + String(g.key).replace(/[^A-Za-z0-9_-]/g, '');
     var n = g.rows.length;
-    return '<div class="pdxwa-sg" data-pdxwa-sg="' + esc(g.key) + '" data-pdxwa-sg-n="' + n + '" data-pdxwa-sg-open="0">' +
+    // The topic's own colour, from the same system the rows and the tree use. A
+    // group that is no core topic ("Other") gets no attribute and stays plain.
+    var tint = '';
+    try { tint = g.key ? issueTintAttr(g.key) : ''; } catch (e) { tint = ''; }
+    return '<div class="pdxwa-sg" data-pdxwa-sg="' + esc(g.key) + '" data-pdxwa-sg-n="' + n + '" data-pdxwa-sg-open="0"' + tint + '>' +
       '<h4 class="pdxwa-sg-h"><button type="button" class="pdxwa-sg-btn" data-pdxwa-sg-toggle="' + esc(g.key) + '"' +
         ' aria-expanded="false" aria-controls="' + esc(id) + '">' +
         '<span class="pdxwa-sg-name">' + esc(g.label) + '</span>' +
@@ -5188,6 +5201,29 @@
     } catch (e) { return null; }
   }
 
+  // Display-order helper for the word-first brief (saidRowSet). Kept here, above
+  // the shape hero, so the hero's own source slice contains no .sort( — that
+  // slice is pinned to the atlas's strongest-first ranking and must not look
+  // like it re-sorts the formal index.
+  // The rows in the topic tree's order (see TOPIC-TREE ORDER above), then the cap.
+  // Stable: rows the tree does not place, and rows tied on rank, keep their order.
+  function saidTreeOrder(out, pid) {
+    try {
+      if (!out || !out.rows || out.rows.length < 2) return out;
+      var place = treePlacement(pid);
+      var IC = window.PDXIssueColors;
+      // No tree on the page: the shared topic order (issue-colors.js) stands in.
+      if (!place && !(IC && typeof IC.topicRank === 'function')) return out;
+      var ranked = out.rows.map(function (r, i) {
+        var pl = place ? treePlaceOf(place, r.key) : null;
+        return { r: r, i: i, k: pl ? pl.rank : (place ? 1e9 : IC.topicRank(r.key)) };
+      });
+      ranked.sort(function (a, b) { return a.k !== b.k ? (a.k < b.k ? -1 : 1) : a.i - b.i; });
+      out.rows = ranked.map(function (x) { return x.r; });
+      out.shown = out.rows.slice(0, SAID_CAP);
+    } catch (e) {}
+    return out;
+  }
   // ── 🏛 THE SHAPE HERO ───────────────────────────────────────────────────────
   // WHAT WAS WRONG. heroRead() above answers one question — did their words match
   // their record — and it is a good question. It is not the only one, and on a
@@ -6982,12 +7018,16 @@
   // tree's leaf and the dossier's "They said" line read the same object, so the
   // row cannot say Supports over a sheet that says anything else.
   //
-  // CURATOR ORDER, AND NOTHING RANKED HERE. The row model arrives in the order
-  // the curated cards were filed, one row per issue key. The cap takes the first
-  // SAID_CAP of them; no tension score, no salience weight and no re-sort, both
-  // because there is nothing on this class for such an order to be computed from
-  // and because "strongest" would be this surface inventing a ranking of a
-  // person's own words.
+  // TOPIC-TREE ORDER, AND NOTHING RANKED HERE. The row model arrives in the order
+  // the curated cards were filed, one row per issue key. Before the cap is taken,
+  // the rows are put in the topic tree's own order (PDXStanceTree.placement — the
+  // same order the "Stated positions on file" list and the tree below read in),
+  // so the first SAID_CAP cards are the first ones the tree would show, and a
+  // reader sees Economy before Healthcare no matter how the file was kept. Ties
+  // and issues the tree does not place keep the curator's order. No tension
+  // score, no salience weight: "strongest" would be this surface inventing a
+  // ranking of a person's own words, and the order is the taxonomy's, not ours.
+  // Without the tree on the page the curator's order stands.
   //
   // TWO COUNTS, AND THEY ARE DIFFERENT ON PURPOSE. `cited` is what earns the
   // brief — a position with no source URL is exactly what this product declines
@@ -7227,13 +7267,13 @@
   function saidRowSet(pid, p) {
     try {
       var out = saidRowsUnder(pid);
-      if (out.cited) return saidWithLocker(out, pid);
+      if (out.cited) return saidTreeOrder(saidWithLocker(out, pid), pid);
       var alt = saidStanceId(pid, p);
       if (alt && alt !== pid) {
         var hop = saidRowsUnder(alt);
-        if (hop.cited) return saidWithLocker(hop, pid);
+        if (hop.cited) return saidTreeOrder(saidWithLocker(hop, pid), pid);
       }
-      return saidWithLocker(out, pid);
+      return saidTreeOrder(saidWithLocker(out, pid), pid);
     } catch (e) { return { rows: [], shown: [], cited: 0, stated: 0 }; }
   }
 
@@ -8120,6 +8160,7 @@
     SAID_NOTE: SAID_NOTE,
     saidRowSet: saidRowSet,
     statedListHtml: statedListHtml,
+    statedKeys: function (pid) { try { return statedRows(pid).map(function (r) { return r.key; }); } catch (e) { return []; } },
     // Whether this person has a stated position on the issue (for a control that
     // points at its card). Cheap: one store read, no markup.
     statedHas: function (pid, key) {

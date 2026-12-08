@@ -177,7 +177,12 @@
       var l = issueLabel(keys[i]);
       if (l) out.push({ k: keys[i], l: l });
     }
+    // The topic tree's order (issue-colors.js), then the label inside one topic.
     out.sort(function (a, b) { return a.l.localeCompare(b.l); });
+    try {
+      var IC = window.PDXIssueColors;
+      if (IC && typeof IC.sortByTopic === 'function') out = IC.sortByTopic(out, function (t) { return t.k; });
+    } catch (e) {}
     return out;
   }
 
@@ -288,7 +293,9 @@
     var tags = issueTags(keys);
     if (!tags.length) return '';
     return '<div class="pdx-spb-iss" data-pdx-sponsored-issues>' + tags.map(function (t) {
-      return '<a href="/i/' + encodeURIComponent(t.k) + '" data-pdx-sponsored-issue="' + esc(t.k) + '">' + esc(t.l) + '</a>';
+      var tint = '';
+      try { tint = (window.PDXIssueColors && window.PDXIssueColors.tintAttr) ? window.PDXIssueColors.tintAttr(t.k) : ''; } catch (e) { tint = ''; }
+      return '<a href="/i/' + encodeURIComponent(t.k) + '" data-pdx-sponsored-issue="' + esc(t.k) + '"' + tint + '>' + esc(t.l) + '</a>';
     }).join('') + '</div>';
   }
 
@@ -393,6 +400,7 @@
       '#pdx-sponsored .pdx-spb-st[data-group="enacted"]{color:#86efac;}' +
       // The issue tags: the sitting capsule's shape, in a quieter ink.
       '#pdx-sponsored .pdx-spb-iss{display:flex;flex-wrap:wrap;gap:0.25rem 0.3rem;margin-top:0.3rem;}' +
+      '#pdx-sponsored .pdx-spb-iss a[data-ic="on"]{background:var(--pdx-ic-wash);border-color:color-mix(in srgb,var(--pdx-ic) 52%,transparent);color:var(--pdx-ic-ink);}' +
       '#pdx-sponsored .pdx-spb-iss a{display:inline-flex;align-items:center;font-size:0.68rem;font-weight:600;line-height:1.2;color:#c9d8f2;border:1px solid rgba(159,180,212,0.22);border-radius:999px;padding:0.1rem 0.5rem;background:rgba(96,165,250,0.06);}' +
       // The letterhead jump: the money chip's metrics (size, case, padding,
       // radius) so it sits at the same weight in the row, in the neutral ink.

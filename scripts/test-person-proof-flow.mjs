@@ -22,7 +22,7 @@
 //      control for its own key and person.
 //   4. EVIDENCE GROUPED BY THE SAME ISSUES. One card per issue, id = the jump's
 //      anchor, tinted with the issue's own colour, stated-position issues first
-//      in the stated list's order.
+//      in the stated list's topic-tree order (word-action.js statedKeys).
 //   5. THE DRAWER. Its 🧾 Quick proof sits directly under the Formal record head,
 //      above the vote table; its vote lines are acts from that table (no bill
 //      door, no ledger row classes) and its evidence links are links the drawer's
@@ -112,7 +112,7 @@ const WA = win.PDXWordAction, CS = win.PDXConsistency, SPINE = win.PDXProfileSpi
   ok(BODY.split("window.PDXRelatedIssues.sectionHtml(id, p)").length === 2, "related issues is mounted exactly once");
   const between = BODY.slice(M.tree, M.related).replace(/<!--[\s\S]*?-->/g, "");
   ok((between.match(/\$\{/g) || []).length === 1, "nothing is mounted between the topic tree and related issues");
-  ok(/return html \+ statedListHtml\(pid\);/.test(R("word-action.js")), "Word vs Action's section still ends with the stated-positions list");
+  ok(/return html \+ statementsHtml\(pid\) \+ statedListHtml\(pid\);/.test(R("word-action.js")), "Word vs Action's section still ends with the stated-positions list");
   // The spine's registry agrees: gaps ride at the foot of record.
   ok(SPINE.stageOfTarget ? SPINE.stageOfTarget("pdxsec-gaps") === "behind" : /'pdxsec-gaps': 'behind'/.test(R("profile-spine.js")),
     "the gaps anchor is registered in the behind stage");
@@ -212,7 +212,7 @@ for (const pid of Object.keys(win.CMP_DATA)) {
   try { h = win._renderEvidenceConnections(pid, win.CMP_DATA[pid]) || ""; } catch { h = ""; }
   if (!h) continue;
   const list = [...h.matchAll(/<div id="([^"]+)" class="evd-card [^"]*" data-pdx-ev-issue="([^"]+)"([^>]*)>/g)];
-  const stated = (CS.statedStances(pid) || []).map((s) => s.key);
+  const stated = (typeof WA.statedKeys === "function" ? WA.statedKeys(pid) : null) || (CS.statedStances(pid) || []).map((s) => s.key);
   const seen = new Set();
   for (const [, id, key, rest] of list) {
     cards++;
@@ -224,7 +224,8 @@ for (const pid of Object.keys(win.CMP_DATA)) {
       ok(rest.includes(`data-ic="on"`) && rest.includes(win.PDXIssueColors.styleFor(key)), `${pid}/${key}: card is not in its issue colour`);
     }
   }
-  // Inside the open lead (before any lid) the stated issues come first, in order.
+  // Inside the open lead (before any lid) the stated issues come first, in the
+  // same topic-tree order the stated list prints (word-action.js statedKeys).
   const lead = h.split("<!--PDXSP:lid")[0];
   const leadKeys = [...lead.matchAll(/data-pdx-ev-issue="([^"]+)"/g)].map((m) => m[1]);
   const pos = leadKeys.map((k) => (stated.indexOf(k) < 0 ? Infinity : stated.indexOf(k)));

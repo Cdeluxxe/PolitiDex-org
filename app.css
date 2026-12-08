@@ -20326,6 +20326,11 @@ button, [role="button"], a, .btn, summary, label[for] { touch-action: manipulati
   border-radius: 999px; padding: 0.16rem 0.45rem; white-space: nowrap;
 }
 .pdx-vrhi-issue.is-more { color: #8ea4c6; letter-spacing: 0.06em; }
+/* The topic's own colour (issue-colors.js), the same chip treatment as the topic tree. */
+.pdx-vrhi-issue[data-ic="on"] {
+  color: var(--pdx-ic-ink); background: var(--pdx-ic-wash);
+  border-color: color-mix(in srgb, var(--pdx-ic) 52%, transparent);
+}
 .pdx-vrhi-open {
   display: flex; align-items: center; justify-content: center; gap: 0.35rem;
   width: 100%; min-height: 42px; margin-top: 0.6rem; cursor: pointer;

@@ -1860,6 +1860,13 @@
 }
 .pdxwa-shape-lbl:hover,
 .pdxwa-shape-lbl:focus-visible { color: #9fdbff; }
+/* The brief's stated-position cards: the issue name takes its topic's text
+   colour (issue-colors.js --pdx-ic-ink), matching the card's topic rail. The
+   Supports / Opposes chip keeps its own colour. */
+.pdxwa-shape-row[data-ic] .pdxwa-shape-iss,
+.pdxwa-shape-row[data-ic] .pdxwa-shape-lbl,
+.pdxwa-shape-row[data-ic] .pdxwa-shape-lbl:hover,
+.pdxwa-shape-row[data-ic] .pdxwa-shape-lbl:focus-visible { color: var(--pdx-ic-ink, #dbe6f5); }
 .pdxwa-shape-go { color: #7fb4ff; font-size: 0.86rem; line-height: 1; }
 .pdxwa-shape-bar {
   display: inline-flex;
@@ -2055,8 +2062,7 @@
    and the thin left rail now use the same green / red tokens the rest of the
    site uses for support and oppose (#4ade80 / #f87171), so the stance is clear
    at a glance. Mixed and unclear stay the house grey this chip started with.
-   The formal-record brief's pattern rows keep the issue-colour rail; only
-   .pdxwa-said-row and .pdxwa-stated-row override it with the stance colour. */
+   The rail is the issue's topic colour on every row; the chip carries the side. */
 .pdxwa-said-pat {
   font-family: 'Barlow Condensed', sans-serif;
   font-weight: 700;
@@ -2945,32 +2951,12 @@
   border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
-/* Stance-coloured rail + wash on SAID cards and the Word vs Action stated
-   list. Higher specificity than .pdxwa-shape-row[data-ic] / .pdxwa-stated-row[data-ic]
-   so the issue-colour variables can stay on the row (tests and topic ink)
-   while the left edge reads support / oppose. Formal-record pattern rows are
-   not selected here and keep the issue rail. */
-.pdxwa-shape-row.pdxwa-said-row[data-pdx-stance-side="support"],
-.pdxwa-stated-row[data-ic][data-pdx-stance-side="support"],
-.pdxwa-stated-row[data-pdx-stance-side="support"] {
-  border-left: 3px solid #4ade80;
-  padding-left: 0.5rem;
-  background: linear-gradient(90deg, rgba(74, 222, 128, 0.14), transparent 70%);
-}
-.pdxwa-shape-row.pdxwa-said-row[data-pdx-stance-side="oppose"],
-.pdxwa-stated-row[data-ic][data-pdx-stance-side="oppose"],
-.pdxwa-stated-row[data-pdx-stance-side="oppose"] {
-  border-left: 3px solid #f87171;
-  padding-left: 0.5rem;
-  background: linear-gradient(90deg, rgba(248, 113, 113, 0.14), transparent 70%);
-}
-.pdxwa-shape-row.pdxwa-said-row[data-pdx-stance-side="mixed"],
-.pdxwa-stated-row[data-ic][data-pdx-stance-side="mixed"],
-.pdxwa-stated-row[data-pdx-stance-side="mixed"] {
-  border-left: 3px solid rgba(159, 180, 212, 0.45);
-  padding-left: 0.5rem;
-  background: linear-gradient(90deg, rgba(159, 180, 212, 0.08), transparent 70%);
-}
+/* The rail and wash on SAID cards and the Word vs Action stated list are the
+   ISSUE's topic colour (.pdxwa-shape-row[data-ic] / .pdxwa-stated-row[data-ic]),
+   so Healthcare reads blue, Immigration teal, and so on, the same as the tree.
+   The side — Supports / Opposes / Mixed — is the chip (.pdxwa-said-pat.is-*,
+   .pdx-stance-pos.is-*): green, red, grey. The data-pdx-stance-side attribute
+   stays on the row for readers and tests; it no longer paints the rail. */
 
 /* One evidence item under a stance card: quote, source + date, View source,
    Issue file. Full-width on the flex row so it sits cleanly on a phone. */
@@ -3041,6 +3027,10 @@
   padding-left: 0.45rem;
   background: linear-gradient(90deg, var(--pdx-ic-soft, transparent), transparent 66%);
 }
+/* The "Related to <issue>:" / "On <issue>:" label on those lines takes the
+   issue's topic text colour. Pledge evidence cards (.pdxwa-pev) are left alone:
+   their rail is the Supports / Opposes side. */
+.pdxwa-locker .pdxwa-line[data-ic]:not(.pdxwa-pev) > b { color: var(--pdx-ic-ink, #9fb4d4); }
 
 /* ── 🧾 SEE PROOF ───────────────────────────────────────────────────────────
    One short control on each ✒️ stated-position row and each formal-record bar
@@ -3105,6 +3095,13 @@
   background: rgba(255, 255, 255, 0.025);
 }
 .pdxwa-sg[data-pdxwa-sg-open="1"] { border-color: rgba(159, 180, 212, 0.34); }
+/* Each topic group wears its topic colour: a 4px spine and the wash fading out,
+   the same treatment as the rows. A group with no core topic stays plain. */
+.pdxwa-sg[data-ic] {
+  border-left: 4px solid var(--pdx-ic);
+  background: linear-gradient(90deg, var(--pdx-ic-wash, var(--pdx-ic-soft, transparent)), transparent 66%);
+}
+.pdxwa-sg[data-ic] .pdxwa-sg-name { color: var(--pdx-ic-ink, #dbe6f5); }
 .pdxwa-sg-h { margin: 0; font: inherit; }
 .pdxwa-sg-btn {
   width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem;
