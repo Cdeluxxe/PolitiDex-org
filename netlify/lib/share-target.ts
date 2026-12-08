@@ -1286,8 +1286,9 @@ export async function resolveTarget(
     // The live mapping table, laid over whichever document was found.
     // Lobbying filings that name this bill are read beside it (federal pages
     // only; no record → no section).
-    const [live, lobbying] = await Promise.all([liveBillIssues(origin), billLobbyingFor(doc.sitting, doc.number)]);
-    doc = withLiveIssues(doc, live);
+    const lobbyingRead = billLobbyingFor(doc.sitting, doc.number);
+    doc = withLiveIssues(doc, await liveBillIssues(origin));
+    const lobbying = await lobbyingRead;
     if (lobbying) doc = { ...doc, lobbying };
     const head = measureHeadline({ number: doc.number, title: doc.title });
     return {
