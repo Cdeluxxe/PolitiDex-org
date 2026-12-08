@@ -16335,6 +16335,34 @@
   },
   {
    "date": "2026-12-05",
+   "key": "119|H.R. 1980",
+   "sitting": "119",
+   "number": "H.R. 1980",
+   "title": "State Strategic Stockpile Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1980"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 2111",
+   "sitting": "119",
+   "number": "H.R. 2111",
+   "title": "To amend the Federal Food, Drug, and Cosmetic Act to exempt the premium cigar industry from certain regulations.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2111"
+  },
+  {
+   "date": "2026-12-05",
    "key": "119|H.R. 3388",
    "sitting": "119",
    "number": "H.R. 3388",
@@ -16433,6 +16461,20 @@
   },
   {
    "date": "2026-12-05",
+   "key": "119|S. 1631",
+   "sitting": "119",
+   "number": "S. 1631",
+   "title": "Restoring Safeguards for Dangerous Abortion Drugs Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1631"
+  },
+  {
+   "date": "2026-12-05",
    "key": "119|S. 1814",
    "sitting": "119",
    "number": "S. 1814",
@@ -16514,6 +16556,20 @@
     "sl": "Pending — no final action yet"
    },
    "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3914"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 3922",
+   "sitting": "119",
+   "number": "S. 3922",
+   "title": "Traditional Cigar Manufacturing and Small Business Jobs Preservation Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3922"
   },
   {
    "date": "2026-12-05",

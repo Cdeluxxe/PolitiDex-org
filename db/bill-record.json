@@ -103076,6 +103076,222 @@
      "x": "Introduced in Senate"
     }
    ]
+  },
+  "119|H.R. 2111": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2111",
+   "ch": "house",
+   "in": "2025-03-14",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "D000032",
+     "n": "Rep. Donalds, Byron [R-FL-19]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000600",
+     "n": "Rep. Langworthy, Nicholas A. [R-NY-23]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000468",
+     "n": "Rep. Titus, Dina [D-NV-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000613",
+     "n": "Rep. Panetta, Jimmy [D-CA-19]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000600",
+     "n": "Rep. Diaz-Balart, Mario [R-FL-26]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C000059",
+     "n": "Rep. Calvert, Ken [R-CA-41]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001066",
+     "n": "Rep. Horsford, Steven [D-NV-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000478",
+     "n": "Rep. Tenney, Claudia [R-NY-24]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000472",
+     "n": "Rep. Franklin, Scott [R-FL-18]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001063",
+     "n": "Rep. Cuellar, Henry [D-TX-28]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001296",
+     "n": "Rep. Boyle, Brendan F. [D-PA-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000481",
+     "n": "Rep. Figures, Shomari [D-AL-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "E000297",
+     "n": "Rep. Espaillat, Adriano [D-NY-13]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "J000304",
+     "n": "Rep. Jackson, Ronny [R-TX-13]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "V000136",
+     "n": "Rep. Vasquez, Gabe [D-NM-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "J000309",
+     "n": "Rep. Jackson, Jonathan L. [D-IL-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "I000056",
+     "n": "Rep. Issa, Darrell [R-CA-48]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000622",
+     "n": "Rep. Patronis, Jimmy [R-FL-1]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-03-14",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|S. 3922": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3922",
+   "ch": "senate",
+   "in": "2026-02-25",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001244",
+     "n": "Sen. Moody, Ashley [R-FL]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001217",
+     "n": "Sen. Scott, Rick [R-FL]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-02-25",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
+  },
+  "119|H.R. 1980": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1980",
+   "ch": "house",
+   "in": "2025-03-10",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "C001103",
+     "n": "Rep. Carter, Earl L. \"Buddy\" [R-GA-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "V000131",
+     "n": "Rep. Veasey, Marc A. [D-TX-33]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001215",
+     "n": "Rep. Miller-Meeks, Mariannette [R-IA-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001085",
+     "n": "Rep. Houlahan, Chrissy [D-PA-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001230",
+     "n": "Rep. Mackenzie, Ryan [R-PA-7]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-03-10",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|S. 1631": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1631",
+   "ch": "senate",
+   "in": "2025-05-06",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "H001089",
+     "n": "Sen. Hawley, Josh [R-MO]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-05-06",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    }
+   ]
   }
  }
 }

@@ -9517,6 +9517,90 @@
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3914is/html/BILLS-119s3914is.htm"
         }
       ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 2111",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2111",
+      "issues": [
+        {
+          "issueKey": "tobacco_nicotine",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: exempts the premium cigar industry from certain regulations; the text says a premium cigar is not a \"tobacco product\" under the Federal Food, Drug, and Cosmetic Act.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2111ih/html/BILLS-119hr2111ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 3922",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3922",
+      "issues": [
+        {
+          "issueKey": "tobacco_nicotine",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: exempts traditional large and premium cigars from Food and Drug Administration regulation and FDA-assessed user fees.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3922is/html/BILLS-119s3922is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1980",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1980",
+      "issues": [
+        {
+          "issueKey": "pandemic_preparedness",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: reauthorizes and makes improvements to the State medical stockpile pilot program through fiscal year 2030.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1980ih/html/BILLS-119hr1980ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 1631",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1631",
+      "issues": [
+        {
+          "issueKey": "mifepristone",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: requires HHS to approve a mifepristone safety plan (REMS) identical to the June 2011 one; the text withdraws the current plan. Same text as its House companion, H.R. 5646.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1631is/html/BILLS-119s1631is.htm"
+        },
+        {
+          "issueKey": "pro_choice",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: requires HHS to approve a mifepristone safety plan (REMS) identical to the June 2011 one; the text withdraws the current plan. Same text as its House companion, H.R. 5646.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1631is/html/BILLS-119s1631is.htm"
+        },
+        {
+          "issueKey": "pro_life",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: requires HHS to approve a mifepristone safety plan (REMS) identical to the June 2011 one; the text withdraws the current plan. Same text as its House companion, H.R. 5646.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1631is/html/BILLS-119s1631is.htm"
+        }
+      ]
     }
   ],
   "_phase12_overlap_priority": {

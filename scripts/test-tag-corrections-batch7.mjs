@@ -19,7 +19,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const R = (f) => readFileSync(join(ROOT, f), "utf8");
 let passed = 0; const failures = [];
 const ok = (c, m) => { if (c) passed++; else failures.push(m); };
-const SIDES = [["119", "H.R. 9854", "birthright_citizenship", "o"], ["119", "S. 333", "climate_action", "o"], ["119", "S. 333", "cut_spending", "s"], ["119", "S. 914", "federal_workforce_cuts", "o"], ["119", "S. 515", "power_of_purse", "o"], ["119", "H.R. 10332", "section_230", "o"], ["119", "S. 1628", "safety_net_work_requirements", "o"], ["119", "S. 1628", "snap_benefits", "s"], ["119", "H.J.Res. 33", "broadband", "o"], ["119", "S. 83", "death_penalty", "s"], ["119", "S. 83", "tough_on_crime", "s"], ["119", "S. 3104", "death_penalty", "s"], ["119", "H.R. 8766", "death_penalty", "s"], ["119", "H.R. 8766", "immig_fentanyl", "s"], ["119", "H.R. 7702", "death_penalty", "s"], ["119", "S. 256", "pardon_power", "s"], ["119", "S. 5212", "pardon_power", "s"], ["119", "H.J.Res. 13", "pardon_power", "s"], ["119", "H.J.Res. 135", "pardon_power", "s"], ["119", "S. 4622", "medical_debt", "s"], ["119", "S. 5017", "paid_leave", "s"], ["119", "H.J.Res. 94", "term_limits", "s"], ["119", "S. 3028", "foreign_election_interference", "s"], ["119", "S. 5747", "pandemic_preparedness", "s"], ["119", "H.R. 1745", "institutional_homebuyers", "s"], ["119", "S. 3930", "institutional_homebuyers", "s"], ["119", "H.R. 8623", "ai_regulation", "s"], ["119", "H.R. 3460", "ai_regulation", "s"], ["119", "H.R. 3388", "stock_trading_ban", "s"], ["119", "H.R. 3388", "gov_transparency", "s"], ["119", "S. 1814", "scotus_ethics", "s"], ["119", "S. 1814", "scotus_reform", "s"], ["119", "S. 1814", "gov_transparency", "s"], ["119", "S. 3914", "scotus_ethics", "s"], ["119", "S. 3914", "scotus_reform", "s"], ["119", "S. 3914", "gov_transparency", "s"]];
+const SIDES = [["119", "H.R. 9854", "birthright_citizenship", "o"], ["119", "S. 333", "climate_action", "o"], ["119", "S. 333", "cut_spending", "s"], ["119", "S. 914", "federal_workforce_cuts", "o"], ["119", "S. 515", "power_of_purse", "o"], ["119", "H.R. 10332", "section_230", "o"], ["119", "S. 1628", "safety_net_work_requirements", "o"], ["119", "S. 1628", "snap_benefits", "s"], ["119", "H.J.Res. 33", "broadband", "o"], ["119", "S. 83", "death_penalty", "s"], ["119", "S. 83", "tough_on_crime", "s"], ["119", "S. 3104", "death_penalty", "s"], ["119", "H.R. 8766", "death_penalty", "s"], ["119", "H.R. 8766", "immig_fentanyl", "s"], ["119", "H.R. 7702", "death_penalty", "s"], ["119", "S. 256", "pardon_power", "s"], ["119", "S. 5212", "pardon_power", "s"], ["119", "H.J.Res. 13", "pardon_power", "s"], ["119", "H.J.Res. 135", "pardon_power", "s"], ["119", "S. 4622", "medical_debt", "s"], ["119", "S. 5017", "paid_leave", "s"], ["119", "H.J.Res. 94", "term_limits", "s"], ["119", "S. 3028", "foreign_election_interference", "s"], ["119", "S. 5747", "pandemic_preparedness", "s"], ["119", "H.R. 1745", "institutional_homebuyers", "s"], ["119", "S. 3930", "institutional_homebuyers", "s"], ["119", "H.R. 8623", "ai_regulation", "s"], ["119", "H.R. 3460", "ai_regulation", "s"], ["119", "H.R. 3388", "stock_trading_ban", "s"], ["119", "H.R. 3388", "gov_transparency", "s"], ["119", "S. 1814", "scotus_ethics", "s"], ["119", "S. 1814", "scotus_reform", "s"], ["119", "S. 1814", "gov_transparency", "s"], ["119", "S. 3914", "scotus_ethics", "s"], ["119", "S. 3914", "scotus_reform", "s"], ["119", "S. 3914", "gov_transparency", "s"], ["119", "H.R. 2111", "tobacco_nicotine", "o"], ["119", "S. 3922", "tobacco_nicotine", "o"], ["119", "H.R. 1980", "pandemic_preparedness", "s"], ["119", "S. 1631", "mifepristone", "o"], ["119", "S. 1631", "pro_choice", "o"], ["119", "S. 1631", "pro_life", "s"]];
 const EXISTING = [];
 const DOCS = JSON.parse(R("db/bill-docs.json")).docs;
 const SQL = R("netlify/database/migrations/20270101000400_vr_tagger_batch7_sides.sql");
@@ -31,10 +31,23 @@ const row = (s, n) => ROWS.find((r) => r[0] === s && r[1] === n);
 const pub = new Map(measureAddresses(ROOT).published.map((a) => [`${a.sitting}|${a.number}`, a]));
 const VOTES = readdirSync(join(ROOT, "db")).filter((f) => /vote.*seed.*\.json$/.test(f)).map((f) => R("db/" + f)).join("\n");
 const CONS = R("consistency.js");
-ok(SIDES.filter((x) => x[3] === "s").length === 29, "29 new Supports readings");
-ok(SIDES.filter((x) => x[3] === "o").length === 7, "7 new Opposes readings");
-const NUMS = new Set(SIDES.map((x) => x[1])); ok(NUMS.size === 27, "27 new measures");
-for (const n of ["H.R. 2111", "S. 3922", "S. 1631", "H.R. 7909", "S. 5700", "H.R. 1980"]) ok(!SIDES.some((x) => x[1] === n), `${n} is held for review, not added`);
+ok(SIDES.filter((x) => x[3] === "s").length === 31, "31 new Supports readings");
+ok(SIDES.filter((x) => x[3] === "o").length === 11, "11 new Opposes readings");
+const NUMS = new Set(SIDES.map((x) => x[1])); ok(NUMS.size === 31, "31 new measures");
+for (const n of ["H.R. 7909", "S. 5700"]) ok(!SIDES.some((x) => x[1] === n), `${n} gets no side in this batch (Medicare and Healthcare sides stay undecided)`);
+// H.R. 7909 and S. 5700: "title XVIII of the Social Security Act" is Medicare, not Social Security.
+{
+  const CORR = JSON.parse(R("db/vote-actions-tag-corrections.json")).bills;
+  const MREC = JSON.parse(R("db/mandate-bill-record.json")).records;
+  for (const [n, ck, keep] of [["H.R. 7909", "us-119-hr-7909", ["medicare", "healthcare"]], ["S. 5700", "us-119-s-5700", ["medicare"]]]) {
+    ok(CORR[ck] && CORR[ck].drop.length === 1 && CORR[ck].drop[0] === "social_security", `${n}: tagger correction drops social_security`);
+    const keys = ((MREC["119|" + n] || {}).m || []).map((y) => y.k);
+    ok(!keys.includes("social_security") && keep.every((k) => keys.includes(k)), `${n}: record drops social_security and keeps ${keep.join(" and ")}`);
+    const doc = DOCS["119|" + n]; const dk = doc ? (doc.m || []).map((y) => y.k) : [];
+    ok(doc && !dk.includes("social_security") && keep.every((k) => dk.includes(k)), `${n}: bill page lists no social_security, keeps ${keep.join(" and ")}`);
+    ok(doc && (doc.m || []).every((y) => !y.d), `${n}: its topics stay without a side`);
+  }
+}
 for (const [s, n, k, d] of SIDES) {
   const doc = DOCS[`${s}|${n}`]; const x = doc && (doc.m || []).find((y) => y.k === k);
   ok(x && x.d === d, `${n} ${k}: bill-docs direction is ${d}`);

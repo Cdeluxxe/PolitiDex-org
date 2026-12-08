@@ -17891,9 +17891,6 @@
     },
     {
      "k": "medicare"
-    },
-    {
-     "k": "social_security"
     }
    ],
    "tx": {
@@ -22161,9 +22158,6 @@
    "m": [
     {
      "k": "medicare"
-    },
-    {
-     "k": "social_security"
     }
    ],
    "tx": {

@@ -14095,6 +14095,45 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1973"
   },
+  "119|H.R. 1980": {
+   "s": "119",
+   "n": "H.R. 1980",
+   "c": "house",
+   "t": "State Strategic Stockpile Act of 2025",
+   "m": [
+    {
+     "i": "Pandemic Preparedness",
+     "k": "pandemic_preparedness",
+     "l": "Would renew the state medical stockpile pilot program through 2030.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-10"
+   },
+   "sp": {
+    "s": [
+     "buddy_carter"
+    ],
+    "c": [
+     "marc_veasey",
+     "mariannette_miller_meeks",
+     "chrissy_houlahan",
+     "ryan_mackenzie"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1980"
+  },
   "119|H.R. 2010": {
    "s": "119",
    "n": "H.R. 2010",
@@ -14371,6 +14410,58 @@
     "d": "Introduced in House",
     "a": "2025-03-11"
    }
+  },
+  "119|H.R. 2111": {
+   "s": "119",
+   "n": "H.R. 2111",
+   "c": "house",
+   "t": "To amend the Federal Food, Drug, and Cosmetic Act to exempt the premium cigar industry from certain regulations.",
+   "m": [
+    {
+     "i": "Tobacco & Vaping Rules",
+     "k": "tobacco_nicotine",
+     "l": "Would take premium cigars out of the federal tobacco product definition and FDA rules.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-14"
+   },
+   "sp": {
+    "s": [
+     "donalds"
+    ],
+    "c": [
+     "nicholas_langworthy",
+     "dina_titus",
+     "jimmy_panetta",
+     "mario_diaz_balart",
+     "ken_calvert",
+     "steven_horsford",
+     "claudia_tenney",
+     "c_franklin",
+     "henry_cuellar",
+     "brendan_boyle",
+     "shomari_figures",
+     "adriano_espaillat",
+     "ronny_jackson",
+     "gabe_vasquez",
+     "jonathan_jackson",
+     "darrell_issa",
+     "jimmy_patronis"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-14",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2111"
   },
   "119|H.R. 2304": {
    "s": "119",
@@ -26629,6 +26720,51 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1628"
   },
+  "119|S. 1631": {
+   "s": "119",
+   "n": "S. 1631",
+   "c": "senate",
+   "t": "Restoring Safeguards for Dangerous Abortion Drugs Act",
+   "m": [
+    {
+     "i": "Abortion Pill Access",
+     "k": "mifepristone",
+     "l": "Would restore the June 2011 mifepristone safety plan and withdraw the current one.",
+     "d": "o"
+    },
+    {
+     "i": "Pro-Life Protections",
+     "k": "pro_life",
+     "l": "Would restore the June 2011 mifepristone safety plan and withdraw the current one.",
+     "d": "s"
+    },
+    {
+     "i": "Protect Reproductive Rights",
+     "k": "pro_choice",
+     "l": "Would restore the June 2011 mifepristone safety plan and withdraw the current one.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-05-06"
+   },
+   "sp": {
+    "s": [
+     "hawley"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-06",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1631"
+  },
   "119|S. 1745": {
    "s": "119",
    "n": "S. 1745",
@@ -28575,6 +28711,42 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3914"
+  },
+  "119|S. 3922": {
+   "s": "119",
+   "n": "S. 3922",
+   "c": "senate",
+   "t": "Traditional Cigar Manufacturing and Small Business Jobs Preservation Act of 2026",
+   "m": [
+    {
+     "i": "Tobacco & Vaping Rules",
+     "k": "tobacco_nicotine",
+     "l": "Would exempt traditional and premium cigars from FDA rules and user fees.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-02-25"
+   },
+   "sp": {
+    "s": [
+     "ashley_moody"
+    ],
+    "c": [
+     "rick_scott"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-02-25",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3922"
   },
   "119|S. 3930": {
    "s": "119",
@@ -58653,10 +58825,6 @@
     {
      "i": "Protect Medicare",
      "k": "medicare"
-    },
-    {
-     "i": "Protect Social Security & Medicare",
-     "k": "social_security"
     }
    ],
    "st": "pending",
@@ -59591,10 +59759,6 @@
     {
      "i": "Protect Medicare",
      "k": "medicare"
-    },
-    {
-     "i": "Protect Social Security & Medicare",
-     "k": "social_security"
     }
    ],
    "st": "pending",

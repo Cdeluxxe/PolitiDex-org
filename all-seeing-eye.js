@@ -1716,6 +1716,28 @@
       if (qw.trim() && e.kwLc && e.kwLc.indexOf(qw) !== -1) return 70;
       return 0;
     }
+    // A FINISHED WORD IN A BILL SEARCH IS A WHOLE WORD. "STOCK Act" matched every
+    // "Stockpile Act" bill, because "stock" is the start of "stockpile", and the
+    // stockpile bills crowded the stock-trading bills out of the first rows. Only
+    // the LAST term may still be a half-typed word (typing "stock" on the way to
+    // "stockpile" still finds it); an earlier all-letter term has been finished,
+    // so a bill must hold it as a whole word (or its plural). This only trims the
+    // pool handed to rank(): score() and rank() are untouched, and a citation
+    // ("H.R. 7008") or any term with a digit or a dot is never filtered.
+    var wholeWordRe = {};
+    function wholeWord(hay, t) {
+      var re = wholeWordRe[t] || (wholeWordRe[t] = new RegExp('(^|[^\\p{L}\\p{N}])' + t + '(s|es)?($|[^\\p{L}\\p{N}])', 'u'));
+      return re.test(hay);
+    }
+    function finishedWordBills(list, terms) {
+      var done = [];
+      for (var i = 0; i < terms.length - 1; i++) if (/^\p{L}{3,}$/u.test(terms[i])) done.push(terms[i]);
+      if (!done.length) return list;
+      return list.filter(function (b) {
+        for (var j = 0; j < done.length; j++) if (!wholeWord(b.hay, done[j])) return false;
+        return true;
+      });
+    }
     function rank(list, q, terms, limit, ctx) {
       var out = [];
       for (var i = 0; i < list.length; i++) {
@@ -4083,7 +4105,7 @@
       var LIM = 30; // rank deep enough to power "See more"; the cap of 6 is applied per category
       var pols = rank(data.people, q, terms, LIM, curCtx);
       var sts  = rank(data.stances || [], q, terms, LIM, curCtx);
-      var bls  = rank(data.bills || [], q, terms, LIM, curCtx);
+      var bls  = rank(finishedWordBills(data.bills || [], terms), q, terms, LIM, curCtx);
       // Three lists where there was one. Both modes are ranked on every paint,
       // because the toggle prints the OTHER lane's count and a number nobody
       // computed is a number that would be wrong.

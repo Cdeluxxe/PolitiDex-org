@@ -19116,6 +19116,18 @@
       "Would set up ethics and investigative counsel offices within the Supreme Court.",
     'S. 3914|119|gov_transparency':
       "Would set up ethics and investigative counsel offices within the Supreme Court.",
+    'H.R. 2111|119|tobacco_nicotine':
+      "Would take premium cigars out of the federal tobacco product definition and FDA rules.",
+    'S. 3922|119|tobacco_nicotine':
+      "Would exempt traditional and premium cigars from FDA rules and user fees.",
+    'H.R. 1980|119|pandemic_preparedness':
+      "Would renew the state medical stockpile pilot program through 2030.",
+    'S. 1631|119|mifepristone':
+      "Would restore the June 2011 mifepristone safety plan and withdraw the current one.",
+    'S. 1631|119|pro_choice':
+      "Would restore the June 2011 mifepristone safety plan and withdraw the current one.",
+    'S. 1631|119|pro_life':
+      "Would restore the June 2011 mifepristone safety plan and withdraw the current one.",
     // Tagger audit batch 6 (119th). Lines are from each bill's official title or CRS
     // summary (GovInfo BILLSTATUS).
     'H.R. 12|119|pro_choice':
