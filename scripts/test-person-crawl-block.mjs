@@ -548,10 +548,11 @@ section("6 · the copy walls the block ships under");
   }
   ok(!/\d+\s*(%|percent)/i.test(block), "the block prints no percentage");
   ok(!/\b\d+\s*(of|\/)\s*\d+\b/.test(block), "…and no tally");
-  // A party letter is office identity in a card headline and reads as a grade in
-  // body prose, so the card keeps "(R)" and the block does not get it.
+  // No party letter anywhere: not in the block, and not in the title, the card
+  // headline or the meta tags either.
   ok(!/\((R|D|I|L|G)\)/.test(block), "the block carries no party letter");
-  has(LEE.html, "· (R) ·", "…while the card headline still carries party as office identity");
+  ok(!/\((R|D|I|L|G)\)/.test(LEE.html.slice(0, LEE.html.indexOf("</head>"))), "…and the head (title, og, twitter, description) carries none");
+  has(LEE.html, "<title>Mike Lee — U.S. Senator · Utah · PolitiDex</title>", "…the title is office and state only");
 
   // ORDER IS AN ARGUMENT. The formal record is named before Word vs Action,
   // because that is what the file leads with — and Word vs Action is described as

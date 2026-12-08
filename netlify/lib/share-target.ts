@@ -880,8 +880,11 @@ function stripEmoji(s: string): string {
   return String(s || "").replace(/^[^\p{L}\p{N}]+/u, "").trim();
 }
 
+// Office and state only. A party letter is not part of the title, the share
+// description, or the card subtitle: the roster keeps party as data, and the
+// preview does not repeat it.
 function personLine(rec: PersonRec): string {
-  return [rec.o, rec.s, rec.p ? `(${rec.p})` : ""].filter(Boolean).join(" · ");
+  return [rec.o, rec.s].filter(Boolean).join(" · ");
 }
 
 // ── The Voting Record API (the half that lives in the database) ──────────────
@@ -1102,9 +1105,8 @@ export async function resolveTarget(
       ogQuery: `kind=profile&id=${encodeURIComponent(t.id)}`,
       // t.id is already the canonical roster id — parseTarget resolved it — so the
       // crawl header, the canonical and the card all name the same person by the
-      // same id. Office and state are passed through as themselves; the "(R)" the
-      // title carries is office identity in a card headline and is deliberately
-      // NOT part of this, because the body block must not read as a grade.
+      // same id. Office and state are passed through as themselves. No party
+      // letter is in the title, the card or this block.
       person: {
         pid: t.id,
         name: rec.n,
