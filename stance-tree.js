@@ -1285,10 +1285,41 @@
   // tier word, no direction of the branch's own — see wall 2. The summary is built
   // from the leaves this branch actually holds under the active filter, so a closed
   // header and its open panel can never disagree.
+  // ── THE STATED SPLIT ON THE FACE ──────────────────────────────────────────
+  // How the stated positions under this branch split — Support / Oppose / Mixed —
+  // as the same green / red / grey chips the stated list wore (it is folded into
+  // this tree now; the colours are the same tokens, kept in stance-tree.css). A count of leaves with a stated position, by the side they
+  // state; nothing averaged, no percentage, no verdict. A leaf with no stated
+  // position adds to none of the three.
+  function sideTally(list) {
+    var t = { support: 0, oppose: 0, mixed: 0 };
+    (list || []).forEach(function (lf) {
+      if (!lf || !lf.said || !lf.said.stated) return;
+      if (lf.said.key === 'support') t.support++;
+      else if (lf.said.key === 'oppose') t.oppose++;
+      else if (lf.said.key === 'mixed') t.mixed++;
+    });
+    return t;
+  }
+  function sideText(t) {
+    var bits = [];
+    if (t.support) bits.push(t.support + ' support');
+    if (t.oppose) bits.push(t.oppose + ' oppose');
+    if (t.mixed) bits.push(t.mixed + ' mixed');
+    return bits.join(' \u00b7 ');
+  }
+  function sideChipsHtml(t) {
+    function chip(side, n, word) {
+      return n ? '<span class="pdxtree-sidechip is-' + side + '">' + esc(n + ' ' + word) + '</span>' : '';
+    }
+    var h = chip('support', t.support, 'Support') + chip('oppose', t.oppose, 'Oppose') + chip('mixed', t.mixed, 'Mixed');
+    return h ? '<span class="pdxtree-bside" data-pdxtree-bside="1">' + h + '</span>' : '';
+  }
   function bsumHtml(g) {
     var sm = g.summary || summaryOf(g.leaves);
-    if (!sm.bits.length) return '';
-    return '<span class="pdxtree-bsum">' + sm.bits.slice(0, SUMMARY_MAX).map(function (b, i) {
+    var side = sideChipsHtml(sideTally(g.leaves));
+    if (!sm.bits.length && !side) return '';
+    return '<span class="pdxtree-bsum">' + side + sm.bits.slice(0, SUMMARY_MAX).map(function (b, i) {
       return '<span class="pdxtree-bsumbit b-' + escAttr(b.key) + (i ? ' is-extra' : '') + '">' +
         esc(b.label) + '</span>';
     }).join('') + '</span>';
@@ -1324,7 +1355,8 @@
     // The whole sentence, on the face's own title: the visible bits are capped at
     // three so the header stays scannable, and nothing is only in the markup a
     // phone hides.
-    var ttl = g.label + ' \u00b7 ' + n + (sm.text ? ' \u00b7 ' + sm.text : '');
+    var sideTxt = sideText(sideTally(g.leaves));
+    var ttl = g.label + ' \u00b7 ' + n + (sideTxt ? ' \u00b7 ' + sideTxt : '') + (sm.text ? ' \u00b7 ' + sm.text : '');
     return '<div class="pdxtree-branch' + (g.skin.on ? ' pdxtree-ic' : '') + '"' +
         ' style="' + escAttr(g.skin.style) + '"' +
         ' data-pdxtree-branch="' + escAttr(g.key) + '"' +

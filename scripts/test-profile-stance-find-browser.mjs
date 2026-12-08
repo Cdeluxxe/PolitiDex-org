@@ -77,6 +77,21 @@ try {
     overflowX:document.documentElement.scrollWidth>window.innerWidth+1, pev:document.querySelectorAll('.pdxwa-pev').length,
     pevVisibleBodies:[...document.querySelectorAll('.pdxwa-pev-body')].filter(b=>b.offsetParent!==null).length})`);
   ok(s0.groups >= 3 && s0.open === 0, `groups render collapsed (groups ${s0.groups}, open ${s0.open})`);
+  // ONE TOPIC GATEWAY: the topic accordion is folded into one closed disclosure and the
+  // topic tree's faces carry the Support / Oppose split on a phone.
+  const gw0 = await q(`({fold:document.querySelectorAll('[data-pdxwa-sg-fold]').length, foldOpen:!!document.querySelector('[data-pdxwa-sg-fold]').open,
+    foldSumVisible:document.querySelector('.pdxwa-sg-fold-sum').offsetParent!==null, sumH:document.querySelector('.pdxwa-sg-fold-sum').getBoundingClientRect().height,
+    groupsVisible:[...document.querySelectorAll('.pdxwa-sg')].filter(g=>g.checkVisibility?g.checkVisibility({contentVisibilityAuto:true,visibilityProperty:true}):g.offsetParent!==null).length,
+    faces:document.querySelectorAll('.pdxtree-bface').length, chipFaces:document.querySelectorAll('.pdxtree-bface .pdxtree-bside').length,
+    chipsVisible:[...document.querySelectorAll('.pdxtree-bface .pdxtree-sidechip')].filter(c=>c.offsetParent!==null).length,
+    extraVisible:[...document.querySelectorAll('.pdxtree-bsumbit.is-extra')].filter(c=>c.offsetParent!==null).length,
+    extras:document.querySelectorAll('.pdxtree-bsumbit.is-extra').length,
+    findField:!!document.querySelector('[data-pdxwa-find-bar]'), note:!!document.querySelector('.pdxwa-stated-note')})`);
+  ok(gw0.fold === 1 && !gw0.foldOpen && gw0.foldSumVisible && gw0.sumH >= 44, `the stated topic accordion is one closed disclosure with a 44px tap target (${JSON.stringify(gw0)})`);
+  ok(gw0.groupsVisible === 0, "no stated-topic group is on screen until the fold is opened");
+  ok(gw0.faces >= 3 && gw0.chipFaces >= 1 && gw0.chipsVisible >= 1, `topic faces carry the Support / Oppose chips on a phone (${gw0.chipFaces}/${gw0.faces})`);
+  ok(gw0.extras === 0 || gw0.extraVisible === gw0.extras, `no summary bit is hidden on a phone (${gw0.extraVisible}/${gw0.extras})`);
+  ok(gw0.findField && gw0.note, "Find a specific stance and the waiting note stay");
   ok(s0.rows >= 10 && s0.vis === 0, `no stance row is on screen while the groups are closed (${s0.vis} visible of ${s0.rows})`);
   ok(s0.brief && s0.listBar, "the brief's field shows and the list-head field steps aside");
   ok(s0.top && s0.topPanelHidden, "the header magnifier is mounted and its bar is closed");
@@ -103,10 +118,16 @@ try {
   ok(f1.tree === "child", "the topic tree's own Find a topic field narrows with it");
   ok(f1.hits >= 1 && /match/.test(f1.msg), `matches are announced and listed (“${f1.msg}”)`);
   ok(f1.shown.length >= 1 && f1.shown.length <= 4 && f1.groups.length >= 1 && f1.groups.every((o) => o === "1"), "only the matching stances show, in groups that opened");
+  ok(await ev(`!!document.querySelector('[data-pdxwa-sg-fold]').open`), "a search with matches opens the folded list");
+  const hk = await ev(`document.querySelector('.pdxwa-find-hit').getAttribute('data-pdxwa-find-go')`);
+  const hasLeaf = await ev(`!!document.querySelector('.pdxtree-leaf[data-pdxtree-issue="' + ${JSON.stringify(hk)} + '"]')`);
   await click(".pdxwa-find-hit");
   await sleep(600);
-  const j1 = await q(`({focus:document.activeElement && document.activeElement.dataset.pdxwaStated, open:document.activeElement && document.activeElement.dataset.pdxwaSrOpen})`);
-  ok(j1.focus && j1.open === "1", "a match button jumps to that stance's card, open and focused");
+  const j1 = await q(`({focus:document.activeElement && document.activeElement.dataset.pdxwaStated, open:document.activeElement && document.activeElement.dataset.pdxwaSrOpen,
+    leafFlash:!!document.querySelector('.pdxtree-leaf.pdxwa-flash'), leafBranchOpen:(()=>{const l=document.querySelector('.pdxtree-leaf.pdxwa-flash');const b=l&&l.closest('.pdxtree-branch');return !!b&&b.dataset.pdxtreeOpen==='1'})()})`);
+  // ONE GATEWAY: a hit lands in the tree (branch open, leaf flashed) when the tree holds that issue; otherwise on its full-wording card.
+  if (hasLeaf) ok(j1.leafFlash && j1.leafBranchOpen, "a match button jumps into the topic tree: its branch opens and the leaf flashes");
+  else ok(j1.focus && j1.open === "1", "a match button with no leaf on the tree falls back to that stance's card, open and focused");
   // clear puts the groups back
   await ev(`(()=>{const e=document.querySelector('input[data-pdxwa-find="brief"]');e.value='';e.dispatchEvent(new Event('input',{bubbles:true}))})()`);
   await sleep(300);

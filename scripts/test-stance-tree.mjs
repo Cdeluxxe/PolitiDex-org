@@ -593,8 +593,17 @@ section("4 · broad nodes are navigation — no score, no verdict");
   // exhaustively in section 12); what stays banned is the grade — a percentage, a
   // ratio, a tier word, and the verdict or stance vocabulary a leaf prints for a
   // person, which on a topic would read as a score of the topic.
-  FACES.forEach((f, i) => {
+  // THE ONE ALLOWED STANCE WORD (Colt, "one topic gateway"): the stated list that used
+  // to sit above this tree is folded into it, so a face carries the stated split — a
+  // count of the stated positions under it by the side they state, in the stated
+  // list's own green / red chips. It is a count of rows, never a grade of the topic.
+  // It is checked on its own below; the rest of the face is checked without it.
+  const SIDE_RE = /<span class="pdxtree-bside"[^>]*>(?:<span class="pdxtree-sidechip is-(?:support|oppose|mixed)">\d+ (?:Support|Oppose|Mixed)<\/span>)+<\/span>/;
+  FACES.forEach((full, i) => {
     const label = `branch face ${i}`;
+    const sideBlock = (full.match(SIDE_RE) || [""])[0];
+    const f = full.replace(SIDE_RE, "");
+    const sideNums = [...sideBlock.matchAll(/>(\d+) (Support|Oppose|Mixed)</g)];
     lacks(f, "%", `${label}: no percentage`);
     ok(!/\b\d+\s*(of|\/)\s*\d+\b/.test(f), `${label}: no ratio either`);
     ["Supports", "Opposes", "Mixed", "Strongly", "Mostly", "Split", "Thin",
@@ -611,7 +620,17 @@ section("4 · broad nodes are navigation — no score, no verdict");
     eq(nums.length, bandNums.length + 1,
       `${label}: the only numbers on it are the issue count and its band counts`);
     ok(/^[^·]+ · \d+ issues? ?(· \d+ [a-z ]+)*$/.test(ttl),
-      `${label}: the title is the topic, the count and band counts — nothing else (${ttl})`);
+      `${label}: the title is the topic, the count, the stated split and band counts — nothing else (${ttl})`);
+    // The stated split: counts of stated positions by side, and nothing else.
+    ok(sideNums.every((m) => +m[1] > 0), `${label}: a stated-split chip prints a zero`);
+    ok(sideNums.length <= 3 && new Set(sideNums.map((m) => m[2])).size === sideNums.length, `${label}: a stated-split chip repeats a side`);
+    const want = [["support", "Support"], ["oppose", "Oppose"], ["mixed", "Mixed"]]
+      .map(([k, w]) => ({ k, w, n: (GROUPS[i].leaves || []).filter((lf) => lf.said.stated && lf.said.key === k).length }))
+      .filter((x) => x.n);
+    eq(sideNums.map((m) => m[1] + " " + m[2]).join(","), want.map((x) => x.n + " " + x.w).join(","),
+      `${label}: the stated split is not the count of its stated leaves by side`);
+    if (want.length) ok(/^[^·]+ · \d+ issues? · \d+ (support|oppose|mixed)/.test(ttl), `${label}: the title does not carry the stated split`);
+    lacks(sideBlock, "%", `${label}: the stated split carries a percentage`);
   });
   // The branch shape itself offers nothing to score on.
   GROUPS.forEach((g) => {
@@ -1231,11 +1250,13 @@ section("12 · a closed branch summarises the state under it");
     eq(g.leaves.every((lf) => lf.band === "aligns"), true, `${g.key}: …and holds only those rows`);
   });
 
-  // A narrow screen keeps the count and the worst signal; the rest is in the title.
+  // A narrow screen keeps the whole breakdown — the stated-split chips and every
+  // summary bit wrap onto their own line instead of being cut to the first bit.
   const css = R("stance-tree.css");
   const phone = css.slice(css.indexOf("@media (max-width: 639px)"));
-  has(phone, ".pdxtree-bsumbit.is-extra { display: none; }",
-    "on a phone only the leading (worst) bit survives beside the count");
+  lacks(phone, ".pdxtree-bsumbit.is-extra { display: none; }",
+    "on a phone the extra summary bits are still hidden");
+  has(phone, ".pdxtree-bsum { flex: 1 1 100%;", "on a phone the breakdown wraps onto its own line");
   lacks(css, "content: \"%\"", "the stylesheet adds no percentage to a branch either");
 }
 

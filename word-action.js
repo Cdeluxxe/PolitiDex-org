@@ -4538,6 +4538,7 @@
   // issue with no entry is simply not here: nothing is defaulted or inferred,
   // and nothing in this list is a vote, a formal act or a score input.
   var STATED_HEAD = '✒️ Stated positions on file';
+  var STATED_FOLD = 'Read each stated position in full';
   var STATED_NOTE = 'What they have said, issue by issue — curated stances and stances read from the Evidence Locker. Word only: none of these is a formal act, and Locker-read stances are not counted in the figure above unless the claim names a measure their own formal record on that issue answers.';
   // The rows of that list, built once. The list, the 🎯 Positions chip
   // (statedCount) and the waiting-on-a-record line (statedPending) all count
@@ -4832,6 +4833,14 @@
         rows[r].hidden = !m;
         if (on && m) matches.push(rows[r]);
       }
+      // The folded list opens while a search has matches in it, and goes back to the
+      // way the reader had it when the field is cleared.
+      var fold = list.querySelector('[data-pdxwa-sg-fold]');
+      if (fold) {
+        if (on && !saved) fold.setAttribute('data-pdxwa-sg-fold-pre', fold.open ? '1' : '0');
+        if (on) { if (matches.length) fold.open = true; }
+        else if (saved) fold.open = fold.getAttribute('data-pdxwa-sg-fold-pre') === '1';
+      }
       for (var g = 0; g < groups.length; g++) {
         var grp = groups[g];
         var total = parseInt(grp.getAttribute('data-pdxwa-sg-n'), 10) || 0;
@@ -4875,9 +4884,39 @@
     btn.setAttribute('aria-pressed', all ? 'true' : 'false');
     btn.textContent = all ? 'Collapse all topics' : 'Expand all topics';
   }
+  // ONE GATEWAY: a search hit goes to its leaf in 🌳 All Issues by Topic — the
+  // branch opens, the leaf scrolls into view and flashes. Only when the tree has
+  // no such leaf on screen (a search the tree does not read the same way) does it
+  // fall back to the stance's own full-wording row in the folded list.
+  function goToTreeLeaf(key) {
+    if (!key || typeof document === 'undefined') return false;
+    var leaves = document.querySelectorAll('.pdxtree-leaf[data-pdxtree-issue]'), leaf = null;
+    for (var i = 0; i < leaves.length; i++) if (leaves[i].getAttribute('data-pdxtree-issue') === key) { leaf = leaves[i]; break; }
+    if (!leaf) return false;
+    var branch = leaf.closest ? leaf.closest('.pdxtree-branch') : null;
+    if (branch && branch.getAttribute('data-pdxtree-open') !== '1') {
+      var tg = branch.querySelector('[data-pdxtree-toggle]');
+      if (tg) tg.click();
+    }
+    try {
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      leaf.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    } catch (e) { try { leaf.scrollIntoView(); } catch (e2) {} }
+    try {
+      leaf.classList.add('pdxwa-flash');
+      setTimeout(function () { leaf.classList.remove('pdxwa-flash'); }, 1800);
+    } catch (e3) {}
+    return true;
+  }
   function goToStance(key) {
+    return goToTreeLeaf(key) || goToStanceRow(key);
+  }
+  // The stance's own full-wording row (inside the folded list, which it opens).
+  function goToStanceRow(key) {
     var list = statedListEl();
     if (!list || !key) return false;
+    var fold = list.querySelector('[data-pdxwa-sg-fold]');
+    if (fold) fold.open = true;
     var li = null, rows = list.querySelectorAll('.pdxwa-stated-row');
     for (var i = 0; i < rows.length; i++) if (rows[i].getAttribute('data-pdxwa-stated') === key) { li = rows[i]; break; }
     if (!li) return false;
@@ -5016,7 +5055,13 @@
         return;
       }
       var go = el.closest('[data-pdxwa-find-go]');
-      if (go) { goToStance(go.getAttribute('data-pdxwa-find-go')); return; }
+      if (go) {
+        // A search hit goes to the tree; "View this stance" (the evidence card's own
+        // jump) goes to the stance's full-wording row.
+        var gk = go.getAttribute('data-pdxwa-find-go');
+        if (go.classList && go.classList.contains('pdxwa-find-hit')) goToStance(gk); else goToStanceRow(gk);
+        return;
+      }
       var tb = el.closest('[data-pdxwa-topfind-toggle]');
       if (tb) { var p = document.getElementById('pdxwa-topfind'); setTopFind(!!(p && p.hidden), true); return; }
       var cl = el.closest('[data-pdxwa-topfind-close]');
@@ -5103,10 +5148,20 @@
     var rows = statedRows(pid);
     if (!rows.length) return '';
     var groups = groupRows(rows);
+    // ONE TOPIC GATEWAY. The topic accordion that used to stand open here filed the
+    // same stances under the same topics as 🌳 All Issues by Topic just below, so the
+    // page carried two lists of one thing. The tree is the gateway now (its faces carry
+    // the Support / Oppose split); this accordion is FOLDED into one closed disclosure
+    // that keeps every stance's own wording and sources one tap away. Nothing is
+    // dropped or recounted — the rows, their order and their groups are unchanged.
     var body = groups
-      ? '<div class="pdxwa-sg-tools"><button type="button" class="pdxwa-sg-all" data-pdxwa-sg-all="1" aria-pressed="false">' +
-          'Expand all topics</button></div>' +
-        '<div class="pdxwa-sg-list" data-pdxwa-sg-list="1">' + groups.map(function (g) { return groupHtml(pid, g); }).join('') + '</div>'
+      ? '<details class="pdxwa-sg-fold" data-pdxwa-sg-fold="1" data-pdxwa-sg-fold-pre="0">' +
+          '<summary class="pdxwa-sg-fold-sum">' + esc(STATED_FOLD) +
+            '<span class="pdxwa-sg-fold-n"> · ' + rows.length + '</span></summary>' +
+          '<div class="pdxwa-sg-tools"><button type="button" class="pdxwa-sg-all" data-pdxwa-sg-all="1" aria-pressed="false">' +
+            'Expand all topics</button></div>' +
+          '<div class="pdxwa-sg-list" data-pdxwa-sg-list="1">' + groups.map(function (g) { return groupHtml(pid, g); }).join('') + '</div>' +
+        '</details>'
       : '<ul class="pdxwa-stated-list">' + rows.map(function (r) { return r.html; }).join('') + '</ul>';
     // The list-head field: hidden (syncInlineBars) while a brief above carries one.
     var find = findBarHtml(pid, 'list');
