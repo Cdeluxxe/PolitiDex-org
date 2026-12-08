@@ -13081,7 +13081,16 @@
 //   stale-while-revalidate runtime entries. This bump does not change
 //   mapping, locker, or promotion rules.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v660';
+// v661 - BATCH PICKUP FOR THE NO-BUMP MERGES SINCE v660. Profile shows the
+//   scale icon, one stance list, and always prints zero counts (#1502). The
+//   BAAJA share card's Where it stands now reads signed into law, Public Law
+//   119-155 (#1504). Bot refreshes for rankings, trending coverage, money data,
+//   mandate suggestions, and generator output also ride along (#1495-#1499,
+//   #1503). No new files are precached; the changed client files are already
+//   in SHELL_ASSETS or are stale-while-revalidate runtime entries. This bump
+//   does not change mapping, locker, or promotion rules.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v661';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
