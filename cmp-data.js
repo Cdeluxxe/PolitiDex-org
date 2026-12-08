@@ -5956,12 +5956,32 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Big Tech"
   ]
  },
+ // ══ Identity-only office correction — Alaska governor changeover, Dec 2026 ═══
+ // Mike Dunleavy's term as Governor of Alaska ended at noon on Dec. 7, 2026,
+ // when Jonathan Kreiss-Tomkins took office (Alaska Constitution art. III § 4:
+ // the governor's term begins "at noon on the first Monday in December
+ // following his election"; Alaska Division of Elections upcoming events,
+ // "12.07 2026 Governor and Lieutenant Governor sworn into office", 2026
+ // General Election Certified; Office of the Governor, gov.alaska.gov, now
+ // headed "Governor Jonathan Kreiss-Tomkins"). He took the oath Dec. 3, 2018
+ // (gov.alaska.gov, "Governor Dunleavy Takes the Oath of Office to Become
+ // Alaska's 12th Governor", Dec 3, 2018).
+ //
+ // Same move as mullin, graham and gomez: THIS IS NOT A MERGE AND NOT A
+ // DELETION. Only the identity fields below move: `office` gains "Former",
+ // which is what _pdxOfficeStatusFromText() reads to drop the incumbent chip,
+ // and termStart/termEnd give the tenure pill its dates and make
+ // _homeIsOfficeholder() false. The score, the issue chips, every stance row
+ // and every attributed vote are untouched. seat-holders keeps him as the
+ // previous holder of ak-gov so existing general-room threads stay reachable.
  "dunleavy": {
   "name": "Mike Dunleavy",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Governor_Mike_J._Dunleavy_-_Official_Portrait.jpg/500px-Governor_Mike_J._Dunleavy_-_Official_Portrait.jpg",
-  "office": "Governor",
+  "office": "Former Governor",
   "state": "Alaska",
   "party": "R",
+  "termStart": "2018-12-03",
+  "termEnd": "2026-12-07",
   "score": 54,
   "kept": 0,
   "broken": 0,
@@ -60159,10 +60179,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // Governor · Registered Democrat / Nonpartisan
+ // ══ Identity-only office correction — Alaska governor changeover, Dec 2026 ═══
+ // Jonathan Kreiss-Tomkins took office as Governor of Alaska at noon on
+ // Dec. 7, 2026 (Alaska Constitution art. III § 4; Alaska Division of Elections
+ // upcoming events, "12.07 2026 Governor and Lieutenant Governor sworn into
+ // office"; Office of the Governor, gov.alaska.gov: "Office of Governor
+ // JONATHAN KREISS-TOMKINS", "In 2026, Alaskans elected him as their 13th
+ // governor"). This row is no longer a candidate row: candidate /
+ // candidacyStatus / nextElection come off and office is the sitting title,
+ // as for Aisha Wahab and Mark Tedford in the already-seated catch-up. One pid
+ // (jonathan_tomkins). He represented Southeast island communities for ten
+ // years in the Alaska House; this roster has no separate Alaska House row for
+ // him, so nothing is merged and no House record is relabeled here.
  "jonathan_tomkins": {
-  "name": "Jonathan S. “JKT” Kreiss-Tomkins", "office": "Governor Candidate",
+  "name": "Jonathan S. “JKT” Kreiss-Tomkins", "office": "Governor",
   "state": "Alaska",
-  "party": "Registered Democrat / Nonpartisan", "partyFiled": "Registered Democrat / Nonpartisan", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "party": "Registered Democrat / Nonpartisan", "partyFiled": "Registered Democrat / Nonpartisan",
+  "termStart": "2026-12-07",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },

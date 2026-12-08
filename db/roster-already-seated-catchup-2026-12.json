@@ -31,6 +31,15 @@
       "termBegan": "2026-07-13",
       "oath": "2026-07-14",
       "source": "https://www.senate.gov/states/SC/senators.htm"
+    },
+    {
+      "pid": "jonathan_tomkins",
+      "name": "Jonathan S. “JKT” Kreiss-Tomkins",
+      "holds": "Governor",
+      "office": "Governor Candidate",
+      "state": "AK",
+      "termBegan": "2026-12-07",
+      "source": "https://gov.alaska.gov/"
     }
   ]
 }
