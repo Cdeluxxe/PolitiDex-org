@@ -24,5 +24,21 @@ ok(/Bill Sides/.test(visible) && /One side per bill per topic/.test(visible), "b
 ok(/Lobbying reports that name this bill/.test(visible), "lobbying section names the live bill-page heading");
 ok(!/bipartisan/i.test(mandate), "mandate.html has no Bipartisan tag or word");
 ok(!/both parties|not a partisan issue/i.test(mandate), "mandate.html has no both-parties / partisan line");
+
+// Word vs Action tiers (Dec 7, #1491): every stated position weighs the same,
+// however it is worded; only a tracked promise in the promise list sits in the
+// pledge tier. The About page must not bring back the old "Pledge ×3 = explicit
+// commitment" claim.
+const wa = readFileSync(new URL("../word-action.js", import.meta.url), "utf8");
+const learn = readFileSync(new URL("../pdx-learn.js", import.meta.url), "utf8");
+ok(!/Pledge <span[^>]*>×3<\/span>/.test(about), "About: no 'Pledge ×3' tier card");
+ok(!/An explicit commitment in their own words/.test(about + wa), "no 'explicit commitment in their own words' pledge gloss");
+ok(!/promoted to the pledge tier/.test(about), "About: no 'promise promoted to the pledge tier'");
+ok(!/formal commitment outranks/.test(about), "About: no 'formal commitment outranks' line");
+ok(/Every stated position counts the same, however it is worded/.test(visible), "About: says every stated position counts the same");
+ok(!/weighted by how firmly/.test(wa + learn), "profile help text no longer says 'weighted by how firmly it was said'");
+const w = (k) => { const m = wa.match(new RegExp(k + ":\\s*\\{[^}]*weight:\\s*(\\d+)")); return m ? Number(m[1]) : NaN; };
+ok(w("pledge") === 3 && w("position") === 2 && w("branding") === 1, "word-action.js weights are tracked promise 3, stated position 2, branding 1");
+ok(/tier = 'position';/.test(wa) && !/promoted \? 'pledge'/.test(wa), "stated positions are never moved up to the pledge tier");
 console.log(fail ? `✗ about methodology: ${fail} failed, ${pass} passed` : `✓ about methodology: all ${pass} assertions passed`);
 process.exit(fail ? 1 : 0);
