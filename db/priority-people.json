@@ -17,7 +17,7 @@
   "skipped": 19,
   "groupBBelowCutoff": 225,
   "houseRankingMembers": 21,
-  "T": 4
+  "T": 1
  },
  "groups": {
   "A": {
@@ -2489,35 +2489,11 @@
    "label": "Trending: thin or no stances, named in this week's sourced news (scripts/gen-trending-coverage.mjs). Read first by the focus lane; refreshed with the report.",
    "people": [
     {
-     "pid": "duffy",
-     "name": "Sean Duffy",
-     "office": "U.S. Secretary of Transportation",
-     "why": "trending_thin",
-     "bestDailyRank": 165,
-     "mentions": 0
-    },
-    {
      "pid": "abdul_el_sayed",
      "name": "Abdul El-Sayed",
      "office": "U.S. Senate Candidate",
      "why": "trending_thin",
-     "bestDailyRank": 250,
-     "mentions": 0
-    },
-    {
-     "pid": "blunt_rochester",
-     "name": "Lisa Blunt Rochester",
-     "office": "U.S. Senator",
-     "why": "trending_thin",
-     "bestDailyRank": 368,
-     "mentions": 0
-    },
-    {
-     "pid": "jon_ossoff",
-     "name": "Jon Ossoff",
-     "office": "U.S. Senator",
-     "why": "trending_thin",
-     "bestDailyRank": 390,
+     "bestDailyRank": 459,
      "mentions": 0
     }
    ]
