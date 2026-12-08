@@ -344,6 +344,7 @@
       <nav class="bg-navy-800/60 border border-white/8 rounded-2xl p-4 sm:p-5 mb-6" style="transition-delay:0.05s;" aria-label="Methodology contents">
         <div class="font-condensed text-xs tracking-widest uppercase text-steel-400 mb-3">On this page</div>
         <div class="flex flex-wrap gap-2">
+          <a href="#how-we-score" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">📖 How We Score <span class="text-gold-400/80">· plain words</span></a>
           <a href="#m-wordaction" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">⚖️ Word vs Action <span class="text-gold-400/80">· the one read</span></a>
           <a href="#m-promise" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">🤝 Pledge Receipts</a>
           <a href="#m-sources" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">📚 Source Tiers</a>
@@ -358,6 +359,72 @@
           <a href="#m-disclaimer" class="text-xs font-condensed tracking-wider text-steel-300 hover:text-white bg-navy-900/60 hover:bg-navy-700 border border-white/8 rounded-lg px-3 py-1.5 transition-all">📋 Disclaimer</a>
         </div>
       </nav>
+
+      <!-- ⓪  HOW WE SCORE, IN PLAIN WORDS — a short, 8th-grade summary of the pages below.
+           Description only: it changes no scoring rule, floor or publish rule. Facts mirror
+           netlify/lib/stance-score-core.mjs (R1–R5, R8), stated-positions-core.mjs (a program-found
+           stance is served only with a source URL and accepted evidence; 822 of 6,388 hand-written
+           cards in politician-stances-*.js / state-senate-stances*.js had no source URL on 2026-12-05), word-action.js
+           (MIN_TESTED_ITEMS = 3), scripts/test-stance-heldout-benchmark.mjs (held-out numbers,
+           rules phase9-v3) and ISSUE_KEYS.md (about every 2.5 days for the full roster).
+           Update the numbers here when that benchmark's numbers change. -->
+      <div id="how-we-score" class="bg-navy-800/70 border border-gold-400/20 rounded-2xl overflow-hidden mb-5" style="transition-delay:0.06s;">
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-white/6" style="background:rgba(245,200,66,0.10);">
+          <div class="w-9 h-9 rounded-xl bg-gold-400/15 border border-gold-400/25 flex items-center justify-center text-lg flex-shrink-0">📖</div>
+          <div>
+            <h3 class="font-display text-xl sm:text-2xl tracking-wider text-white">How We Score, in Plain Words</h3>
+            <div class="font-condensed text-xs tracking-widest uppercase text-gold-400/80">The short version of everything below</div>
+          </div>
+        </div>
+        <div class="p-5 sm:p-6">
+          <p class="text-sm text-steel-300 leading-relaxed mb-5">PolitiDex does not tell you what to think of a politician. It shows what they said, what they did, and where we found it. Here is how that works.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5 text-gold-400 font-700">1</div>
+              <div><div class="font-condensed font-700 text-sm text-white mb-1">Where a stance comes from</div><p class="text-sm text-steel-300 leading-relaxed">We read what a politician says in their own voice: their official and campaign websites, press releases, speeches, floor remarks and the videos they post. Votes and bills come from official records, such as Congress.gov and state legislature websites. News stories and other people&rsquo;s summaries do not set a stance.</p></div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5 text-gold-400 font-700">2</div>
+              <div><div class="font-condensed font-700 text-sm text-white mb-1">What the program looks for</div><p class="text-sm text-steel-300 leading-relaxed">A computer program reads each page and looks for a clear statement of support or opposition on an issue. A clear statement counts. A passing mention counts for nothing. One odd line does not flip a stance. It only changes if the politician clearly says they changed their mind.</p></div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5 text-gold-400 font-700">3</div>
+              <div><div class="font-condensed font-700 text-sm text-white mb-1">Every stance links to its source</div><p class="text-sm text-steel-300 leading-relaxed">When the program finds a stance, the profile shows it with a link to the page it came from. No source link, no stance. You can click through and read it yourself. Some older stances written by hand still have no link yet. That is a gap we want to close.</p></div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5 text-gold-400 font-700">4</div>
+              <div><div class="font-condensed font-700 text-sm text-white mb-1">It stays quiet when it does not know</div><p class="text-sm text-steel-300 leading-relaxed">If the evidence is thin, PolitiDex says &ldquo;no clear position&rdquo; instead of guessing. The Word vs Action percentage needs at least 3 tested items before any number shows. Below that, the profile says there is not enough yet.</p></div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5 text-gold-400 font-700">5</div>
+              <div><div class="font-condensed font-700 text-sm text-white mb-1">Word vs Action</div><p class="text-sm text-steel-300 leading-relaxed">This compares what a politician says with how they vote. Only the official record counts as action: roll-call votes, bills they sponsor and official acts. Interviews and social posts never count as action.</p></div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-8 h-8 rounded-lg bg-gold-400/10 border border-gold-400/20 flex items-center justify-center text-sm flex-shrink-0 mt-0.5 text-gold-400 font-700">6</div>
+              <div><div class="font-condensed font-700 text-sm text-white mb-1">How often pages are re-read</div><p class="text-sm text-steel-300 leading-relaxed">The program re-reads pages all day on a rotation. Getting around to everyone takes about 2.5 days. People we are focusing on are checked sooner.</p></div>
+            </div>
+          </div>
+
+          <div class="bg-navy-900/70 border border-gold-400/20 rounded-xl p-4 sm:p-5 mb-5">
+            <div class="font-condensed text-xs tracking-widest uppercase text-gold-400 mb-2">How we check ourselves</div>
+            <p class="text-sm text-steel-300 leading-relaxed mb-3">A person wrote down the right answer for a set of 77 real cases. We kept 24 of them back as a <strong class="text-white">private test</strong>. The program is never allowed to study those 24, so it cannot be tuned to pass them. Our tests fail if one of them shows up in the program&rsquo;s rules.</p>
+            <p class="text-sm text-steel-300 leading-relaxed mb-3"><strong class="text-white">On the 24 private cases:</strong> the program matched the person&rsquo;s answer on 12, said &ldquo;no clear position&rdquo; on the other 12, and got <strong class="text-white">0 wrong</strong>.</p>
+            <p class="text-sm text-steel-300 leading-relaxed mb-3"><strong class="text-white">On all 77 cases:</strong> it matched 42, said &ldquo;no clear position&rdquo; on 29, and got 6 wrong. Those 6 are the ones we study to make the program better.</p>
+            <p class="text-xs text-steel-400 leading-relaxed">That is a small test, and the program is careful. It often says nothing instead of guessing, and we would rather it stay quiet than be wrong. These are the numbers from our latest check, December 2026.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-navy-900/50 border border-white/5 rounded-xl p-4">
+              <div class="font-condensed text-xs tracking-widest uppercase text-steel-400 mb-2">Found a mistake?</div>
+              <p class="text-xs text-steel-300 leading-relaxed">Tell us. <a href="/evidence#submit" class="text-gold-400 hover:text-gold-300 underline">Submit Evidence</a> with a source link. A correction has to meet the same source standard as the claim it fixes. See <a href="#m-corrections" class="text-gold-400 hover:text-gold-300 underline">our corrections policy</a>.</p>
+            </div>
+            <div class="bg-navy-900/50 border border-white/5 rounded-xl p-4">
+              <div class="font-condensed text-xs tracking-widest uppercase text-steel-400 mb-2">What is open, and what is not</div>
+              <p class="text-xs text-steel-300 leading-relaxed">Our data and written summaries are free to reuse with credit under <a href="/terms#data-license" class="text-gold-400 hover:text-gold-300 underline">CC BY 4.0</a>. The site&rsquo;s code and the private test stay private, so nobody can copy the engine or game the test.</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <!-- ⓞ  ⚖️ Word vs Action — THE one graded read, documented first because it
            is the one the profile leads with. Everything in the sections below it
@@ -1043,7 +1110,7 @@
 
           <div class="border-t border-white/5 pt-4">
             <div class="bg-navy-900/60 border border-white/5 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <p class="text-xs text-steel-400 font-condensed tracking-wider">© 2026 Colt Reber / PolitiDex · Methodology <a href="#m-changelog" class="text-gold-400 hover:text-gold-300 underline">v1.3</a> · Updated July 2026 · politidex.fyi</p>
+              <p class="text-xs text-steel-400 font-condensed tracking-wider">© 2026 Colt Reber / PolitiDex · Methodology <a href="#m-changelog" class="text-gold-400 hover:text-gold-300 underline">v1.3</a> · Updated July 2026 · politidex.fyi · Data: <a href="/terms#data-license" class="text-gold-400 hover:text-gold-300 underline">CC BY 4.0</a></p>
               <a href="/evidence#submit" class="btn-tap bg-navy-700 hover:bg-navy-600 border border-white/10 text-steel-300 hover:text-white font-condensed font-700 text-xs tracking-widest uppercase px-4 py-2 rounded-lg transition-all text-center">Submit a Correction →</a>
             </div>
           </div>
