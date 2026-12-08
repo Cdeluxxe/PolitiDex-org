@@ -20767,7 +20767,7 @@ button[data-issue], a[data-issue], [data-issue].chip, .issue-chip { -webkit-user
 /* Word vs Action: its own stage, apart from the board. */
 .pdx-gm-stagebox { margin: 0 0 0.6rem; }
 .pdx-gm .pdx-gm-stage {
-  display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); align-items: center; gap: 0.6rem;
+  display: grid; grid-template-columns: 7.6rem minmax(0, 1fr); align-items: center; gap: 0.6rem;
   padding: 0.45rem 1.4rem 0.45rem 0.5rem; border: 1px solid rgba(159,180,212,0.4); border-radius: 8px;
   background: linear-gradient(120deg, rgba(159,180,212,0.12), rgba(100,116,139,0.08)), #0b1328;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03), 0 0 16px rgba(159,180,212,0.1);
