@@ -15,7 +15,7 @@
 
 /** The rotation store's name (same value as ROTATION_STORE_NAME in raw-ingest-core.mjs; a test keeps them equal). */
 export const HEARTBEAT_STORE_NAME = "raw-ingest-rotation";
-export const HEARTBEAT_JOBS = ["ptr-trades", "lda-lobbying", "bill-provisions", "state-votes", "aipac-fec"];
+export const HEARTBEAT_JOBS = ["ptr-trades", "lda-lobbying", "lda-bill-lobbying", "bill-provisions", "state-votes", "aipac-fec"];
 
 export const heartbeatKey = (job) => `engine-heartbeat/${job}.json`;
 

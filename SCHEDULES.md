@@ -34,6 +34,7 @@ freshness (which copies the window's snapshots into the repo).
 | aipac-fec-cron | daily 4:37 AM | 1 | AIPAC PAC / UDP filings; ~30 calls, same FEC key | — |
 | ptr-trades-cron (STOCK Act trades) | every 2 hours at :18 | 12 | House Clerk + Senate eFD filings; a new filing shows within ~2 h. Was hourly | money-refresh (roster) |
 | lda-lobbying-cron | :08 and :38 | 48 | LD-2 reports are quarterly; records refresh ~daily with a key, every ~2 days without. Idle runs skip before opening the DB. Was every 15 min | money-refresh (names) |
+| lda-bill-lobbying-cron | :26 and :56 | 48 | Lobbying filings that name each federal bill, for the bill pages. 5 calls a run without a key (25 with LDA_API_KEY); first pass takes a few days, then each bill refreshes every 2 days for ~7 weeks after a quarter ends, weekly otherwise, monthly once its Congress is done. Writes only Blobs bill-lobbying | vote-actions (bill pages) |
 | vote-actions-cron (bill & vote actions) | hourly at :23, except 10 PM and 11 PM | 22 | New roll calls and bill pages, 12 roll calls a run; Congress votes in the daytime | — |
 | vr-mapping-catchup-cron | :28 and :58 | 48 | Maps newly stored bills; runs 3 min before each derive. Was every 15 min | vote-actions (:23) |
 | vr-derive-cron | :01 and :31 | 48 | Writes member votes for mapped bills; a new roll call is on the record ~8 min after vote-actions stores it. Was every 15 min | vote-actions, mapping catch-up |
