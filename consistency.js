@@ -19042,6 +19042,92 @@
       'Would require members of Congress, their spouses and dependent children to place certain assets into blind trusts.',
     'S. 4134|119|stock_trading_ban':
       'Would bar members of Congress, spouses and dependent children from buying individual stocks.',
+    // Tagger audit batch 7 (119th). Lines are from each bill's official title or CRS
+    // summary (GovInfo BILLSTATUS).
+    'H.R. 9854|119|birthright_citizenship':
+      "Would exclude the children of people who enter without authorization, or for birth tourism, from birthright citizenship.",
+    'S. 333|119|climate_action':
+      "Would repeal Inflation Reduction Act home electrification subsidies and take back unspent funds.",
+    'S. 333|119|cut_spending':
+      "Would repeal Inflation Reduction Act home electrification subsidies and take back unspent funds.",
+    'S. 914|119|federal_workforce_cuts':
+      "Would make veteran federal employees fired without cause eligible to get their jobs back.",
+    'S. 515|119|power_of_purse':
+      "Would repeal the Impoundment Control Act, which limits the President's power to withhold appropriated funds.",
+    'H.R. 10332|119|section_230':
+      "Would repeal Section 230 of the Communications Act.",
+    'S. 1628|119|safety_net_work_requirements':
+      "Would repeal the SNAP work requirement for able-bodied adults.",
+    'S. 1628|119|snap_benefits':
+      "Would repeal the SNAP work requirement for able-bodied adults.",
+    'H.J.Res. 33|119|broadband':
+      "Would cancel the FCC rule letting E-Rate schools and libraries buy Wi-Fi hotspots for off-site use.",
+    'S. 83|119|death_penalty':
+      "Would add killing or targeting a first responder as a death penalty factor.",
+    'S. 83|119|tough_on_crime':
+      "Would add killing or targeting a first responder as a death penalty factor.",
+    'S. 3104|119|death_penalty':
+      "Would make ideologically motivated crimes eligible for the death penalty.",
+    'H.R. 8766|119|death_penalty':
+      "Would provide the death penalty for dealing fentanyl to a person who dies from it.",
+    'H.R. 8766|119|immig_fentanyl':
+      "Would provide the death penalty for dealing fentanyl to a person who dies from it.",
+    'H.R. 7702|119|death_penalty':
+      "Would authorize the death penalty for certain sexual abuse offenses against children.",
+    'S. 256|119|pardon_power':
+      "Would require the President to publish a statement of reasons for pardons.",
+    'S. 5212|119|pardon_power':
+      "Would require pardon recipients to file disclosure reports and treat pardons as a thing of value under the bribery law.",
+    'H.J.Res. 13|119|pardon_power':
+      "Would propose an amendment limiting the President's pardon power.",
+    'H.J.Res. 135|119|pardon_power':
+      "Would propose an amendment limiting the President's pardon power.",
+    'S. 4622|119|medical_debt':
+      "Would bar medical debt from consumer credit reports.",
+    'S. 5017|119|paid_leave':
+      "Would fund state paid leave programs through Labor Department grants.",
+    'H.J.Res. 94|119|term_limits':
+      "Would propose an amendment limiting how many terms Members of Congress may serve.",
+    'S. 3028|119|foreign_election_interference':
+      "Would bar foreign money in ballot measure campaigns.",
+    'S. 5747|119|pandemic_preparedness':
+      "Would fund flu vaccine, treatment and stockpile programs against seasonal and pandemic influenza.",
+    'H.R. 1745|119|institutional_homebuyers':
+      "Would tax certain hedge funds that keep too many single-family homes.",
+    'S. 3930|119|institutional_homebuyers':
+      "Would tax hedge funds that buy single-family homes.",
+    'H.R. 8623|119|ai_regulation':
+      "Would require AI chatbots to verify ages and make certain disclosures.",
+    'H.R. 3460|119|ai_regulation':
+      "Would protect workers who report AI security problems or violations.",
+    'H.R. 3388|119|stock_trading_ban':
+      "Would bar Members of Congress from certain financial transactions.",
+    'H.R. 3388|119|gov_transparency':
+      "Would bar Members of Congress from certain financial transactions.",
+    'S. 1814|119|scotus_ethics':
+      "Would require the Supreme Court to adopt a code of conduct and gift and income disclosure rules.",
+    'S. 1814|119|scotus_reform':
+      "Would require the Supreme Court to adopt a code of conduct and gift and income disclosure rules.",
+    'S. 1814|119|gov_transparency':
+      "Would require the Supreme Court to adopt a code of conduct and gift and income disclosure rules.",
+    'S. 3914|119|scotus_ethics':
+      "Would set up ethics and investigative counsel offices within the Supreme Court.",
+    'S. 3914|119|scotus_reform':
+      "Would set up ethics and investigative counsel offices within the Supreme Court.",
+    'S. 3914|119|gov_transparency':
+      "Would set up ethics and investigative counsel offices within the Supreme Court.",
+    'H.R. 2111|119|tobacco_nicotine':
+      "Would take premium cigars out of the federal tobacco product definition and FDA rules.",
+    'S. 3922|119|tobacco_nicotine':
+      "Would exempt traditional and premium cigars from FDA rules and user fees.",
+    'H.R. 1980|119|pandemic_preparedness':
+      "Would renew the state medical stockpile pilot program through 2030.",
+    'S. 1631|119|mifepristone':
+      "Would restore the June 2011 mifepristone safety plan and withdraw the current one.",
+    'S. 1631|119|pro_choice':
+      "Would restore the June 2011 mifepristone safety plan and withdraw the current one.",
+    'S. 1631|119|pro_life':
+      "Would restore the June 2011 mifepristone safety plan and withdraw the current one.",
     // Tagger audit batch 6 (119th). Lines are from each bill's official title or CRS
     // summary (GovInfo BILLSTATUS).
     'H.R. 12|119|pro_choice':

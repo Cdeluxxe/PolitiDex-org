@@ -6749,6 +6749,48 @@
     "a": "2025-01-06"
    }
   },
+  "119|H.J.Res. 13": {
+   "s": "119",
+   "n": "H.J.Res. 13",
+   "c": "house",
+   "t": "Proposing an amendment to the Constitution of the United States limiting the pardon power of the President.",
+   "m": [
+    {
+     "i": "Presidential Pardon Power",
+     "k": "pardon_power",
+     "l": "Would propose an amendment limiting the President's pardon power.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-09"
+   },
+   "sp": {
+    "s": [
+     "steve_cohen"
+    ],
+    "c": [
+     "hank_johnson",
+     "mike_levin",
+     "ted_lieu",
+     "suzanne_bonamici"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-01-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/13"
+  },
   "119|H.J.Res. 17": {
    "s": "119",
    "n": "H.J.Res. 17",
@@ -6881,6 +6923,43 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/25"
+  },
+  "119|H.J.Res. 33": {
+   "s": "119",
+   "n": "H.J.Res. 33",
+   "c": "house",
+   "t": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Federal Communications Commission relating to \"Addressing the Homework Gap Through the E-Rate Program\".",
+   "m": [
+    {
+     "i": "Universal Broadband",
+     "k": "broadband",
+     "l": "Would cancel the FCC rule letting E-Rate schools and libraries buy Wi-Fi hotspots for off-site use.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-04"
+   },
+   "sp": {
+    "s": [
+     "russ_fulcher"
+    ],
+    "c": [
+     "pfluger",
+     "craig_goldman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-04",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/33"
   },
   "119|H.J.Res. 81": {
    "s": "119",
@@ -7167,6 +7246,39 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/89"
+  },
+  "119|H.J.Res. 94": {
+   "s": "119",
+   "n": "H.J.Res. 94",
+   "c": "house",
+   "t": "Proposing an amendment to the Constitution of the United States to limit the number of terms that a Member of Congress may serve.",
+   "m": [
+    {
+     "i": "Term Limits for Congress",
+     "k": "term_limits",
+     "l": "Would propose an amendment limiting how many terms Members of Congress may serve.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-04-29"
+   },
+   "sp": {
+    "s": [
+     "tim_burchett"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-29",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/94"
   },
   "119|H.J.Res. 121": {
    "s": "119",
@@ -7495,6 +7607,51 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/131"
+  },
+  "119|H.J.Res. 135": {
+   "s": "119",
+   "n": "H.J.Res. 135",
+   "c": "house",
+   "t": "Proposing an amendment to the Constitution of the United States to limit the pardon power of the President.",
+   "m": [
+    {
+     "i": "Presidential Pardon Power",
+     "k": "pardon_power",
+     "l": "Would propose an amendment limiting the President's pardon power.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-12-18"
+   },
+   "sp": {
+    "s": [
+     "johnny_olszewski"
+    ],
+    "c": [
+     "don_bacon",
+     "james_walkinshaw",
+     "mike_levin",
+     "shri_thanedar",
+     "julie_johnson",
+     "sarah_elfreth",
+     "george_whitesides",
+     "donald_beyer",
+     "veronica_escobar",
+     "greg_landsman"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-12-18",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/135"
   },
   "119|H.J.Res. 139": {
    "s": "119",
@@ -13212,6 +13369,49 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1637"
   },
+  "119|H.R. 1745": {
+   "s": "119",
+   "n": "H.R. 1745",
+   "c": "house",
+   "t": "HOPE for Homeownership Act",
+   "m": [
+    {
+     "i": "Big Investors Buying Homes",
+     "k": "institutional_homebuyers",
+     "l": "Would tax certain hedge funds that keep too many single-family homes.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-27"
+   },
+   "sp": {
+    "s": [
+     "adam_smith"
+    ],
+    "c": [
+     "linda_sanchez",
+     "george_latimer",
+     "darren_soto",
+     "zoe_lofgren",
+     "suzanne_bonamici",
+     "mike_thompson",
+     "maggie_goodlander",
+     "mike_levin"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-27",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1745"
+  },
   "119|H.R. 1772": {
    "s": "119",
    "n": "H.R. 1772",
@@ -13895,6 +14095,45 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1973"
   },
+  "119|H.R. 1980": {
+   "s": "119",
+   "n": "H.R. 1980",
+   "c": "house",
+   "t": "State Strategic Stockpile Act of 2025",
+   "m": [
+    {
+     "i": "Pandemic Preparedness",
+     "k": "pandemic_preparedness",
+     "l": "Would renew the state medical stockpile pilot program through 2030.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-10"
+   },
+   "sp": {
+    "s": [
+     "buddy_carter"
+    ],
+    "c": [
+     "marc_veasey",
+     "mariannette_miller_meeks",
+     "chrissy_houlahan",
+     "ryan_mackenzie"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1980"
+  },
   "119|H.R. 2010": {
    "s": "119",
    "n": "H.R. 2010",
@@ -14171,6 +14410,58 @@
     "d": "Introduced in House",
     "a": "2025-03-11"
    }
+  },
+  "119|H.R. 2111": {
+   "s": "119",
+   "n": "H.R. 2111",
+   "c": "house",
+   "t": "To amend the Federal Food, Drug, and Cosmetic Act to exempt the premium cigar industry from certain regulations.",
+   "m": [
+    {
+     "i": "Tobacco & Vaping Rules",
+     "k": "tobacco_nicotine",
+     "l": "Would take premium cigars out of the federal tobacco product definition and FDA rules.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-14"
+   },
+   "sp": {
+    "s": [
+     "donalds"
+    ],
+    "c": [
+     "nicholas_langworthy",
+     "dina_titus",
+     "jimmy_panetta",
+     "mario_diaz_balart",
+     "ken_calvert",
+     "steven_horsford",
+     "claudia_tenney",
+     "c_franklin",
+     "henry_cuellar",
+     "brendan_boyle",
+     "shomari_figures",
+     "adriano_espaillat",
+     "ronny_jackson",
+     "gabe_vasquez",
+     "jonathan_jackson",
+     "darrell_issa",
+     "jimmy_patronis"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-14",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2111"
   },
   "119|H.R. 2304": {
    "s": "119",
@@ -15265,6 +15556,93 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3375"
+  },
+  "119|H.R. 3388": {
+   "s": "119",
+   "n": "H.R. 3388",
+   "c": "house",
+   "t": "Preventing Elected Leaders from Owning Securities and Investments (PELOSI) Act",
+   "m": [
+    {
+     "i": "Ban Congressional Stock Trading",
+     "k": "stock_trading_ban",
+     "l": "Would bar Members of Congress from certain financial transactions.",
+     "d": "s"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would bar Members of Congress from certain financial transactions.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-05-14"
+   },
+   "sp": {
+    "s": [
+     "mark_alford"
+    ],
+    "c": [
+     "w_steube"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-14",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3388"
+  },
+  "119|H.R. 3460": {
+   "s": "119",
+   "n": "H.R. 3460",
+   "c": "house",
+   "t": "AI Whistleblower Protection Act",
+   "m": [
+    {
+     "i": "AI Safety Rules",
+     "k": "ai_regulation",
+     "l": "Would protect workers who report AI security problems or violations.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-05-15"
+   },
+   "sp": {
+    "s": [
+     "jay_obernolte"
+    ],
+    "c": [
+     "ted_lieu",
+     "john_moolenaar",
+     "josh_gottheimer",
+     "eugene_vindman",
+     "josh_harder",
+     "valerie_foushee",
+     "mike_levin",
+     "mark_pocan",
+     "chris_pappas",
+     "robert_latta"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-15",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3460"
   },
   "119|H.R. 3486": {
    "s": "119",
@@ -20173,6 +20551,42 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7692"
   },
+  "119|H.R. 7702": {
+   "s": "119",
+   "n": "H.R. 7702",
+   "c": "house",
+   "t": "Death Penalty for Child Rapists Act",
+   "m": [
+    {
+     "i": "Death Penalty",
+     "k": "death_penalty",
+     "l": "Would authorize the death penalty for certain sexual abuse offenses against children.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-02-25"
+   },
+   "sp": {
+    "s": [
+     "nancy_mace"
+    ],
+    "c": [
+     "rfine"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-02-25",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7702"
+  },
   "119|H.R. 7757": {
    "s": "119",
    "n": "H.R. 7757",
@@ -21049,6 +21463,48 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8605"
   },
+  "119|H.R. 8623": {
+   "s": "119",
+   "n": "H.R. 8623",
+   "c": "house",
+   "t": "GUARD Act",
+   "m": [
+    {
+     "i": "AI Safety Rules",
+     "k": "ai_regulation",
+     "l": "Would require AI chatbots to verify ages and make certain disclosures.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-04-30"
+   },
+   "sp": {
+    "s": [
+     "bmoore"
+    ],
+    "c": [
+     "valerie_foushee",
+     "angie_craig",
+     "mike_lawler",
+     "charles_chuck_edwards",
+     "owens",
+     "jimmy_patronis",
+     "brendan_boyle"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-04-30",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8623"
+  },
   "119|H.R. 8707": {
    "s": "119",
    "n": "H.R. 8707",
@@ -21252,6 +21708,45 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8734"
+  },
+  "119|H.R. 8766": {
+   "s": "119",
+   "n": "H.R. 8766",
+   "c": "house",
+   "t": "Deal Death, Face Death Act",
+   "m": [
+    {
+     "i": "Death Penalty",
+     "k": "death_penalty",
+     "l": "Would provide the death penalty for dealing fentanyl to a person who dies from it.",
+     "d": "s"
+    },
+    {
+     "i": "Stop Fentanyl & Cartels",
+     "k": "immig_fentanyl",
+     "l": "Would provide the death penalty for dealing fentanyl to a person who dies from it.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-05-12"
+   },
+   "sp": {
+    "s": [
+     "chip_roy"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-05-12",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8766"
   },
   "119|H.R. 8800": {
    "s": "119",
@@ -22022,6 +22517,46 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9807"
   },
+  "119|H.R. 9854": {
+   "s": "119",
+   "n": "H.R. 9854",
+   "c": "house",
+   "t": "Citizenship Act of 2026",
+   "m": [
+    {
+     "i": "Birthright Citizenship",
+     "k": "birthright_citizenship",
+     "l": "Would exclude the children of people who enter without authorization, or for birth tourism, from birthright citizenship.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-07-22"
+   },
+   "sp": {
+    "s": [
+     "brandon_gill"
+    ],
+    "c": [
+     "boebert",
+     "buddy_carter",
+     "randy_weber",
+     "mary_miller",
+     "wesley_hunt"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-22",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9854"
+  },
   "119|H.R. 9860": {
    "s": "119",
    "n": "H.R. 9860",
@@ -22583,6 +23118,42 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10215"
+  },
+  "119|H.R. 10332": {
+   "s": "119",
+   "n": "H.R. 10332",
+   "c": "house",
+   "t": "Sunset Section 230 Act",
+   "m": [
+    {
+     "i": "Section 230",
+     "k": "section_230",
+     "l": "Would repeal Section 230 of the Communications Act.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-09-10"
+   },
+   "sp": {
+    "s": [
+     "mark_desaulnier"
+    ],
+    "c": [
+     "jimmy_patronis"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10332"
   },
   "119|H.R. 10380": {
    "s": "119",
@@ -23647,6 +24218,63 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/51"
   },
+  "119|S. 83": {
+   "s": "119",
+   "n": "S. 83",
+   "c": "senate",
+   "t": "Thin Blue Line Act",
+   "m": [
+    {
+     "i": "Death Penalty",
+     "k": "death_penalty",
+     "l": "Would add killing or targeting a first responder as a death penalty factor.",
+     "d": "s"
+    },
+    {
+     "i": "Tough on Crime",
+     "k": "tough_on_crime",
+     "l": "Would add killing or targeting a first responder as a death penalty factor.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-14"
+   },
+   "sp": {
+    "s": [
+     "cruz"
+    ],
+    "c": [
+     "kennedy_john",
+     "hagerty",
+     "rick_scott",
+     "boozman",
+     "hoeven",
+     "blackburn",
+     "ted_budd",
+     "ron_johnson",
+     "lankford",
+     "schmitt",
+     "britt",
+     "jim_justice",
+     "banks",
+     "ricketts",
+     "roger_marshall",
+     "ashley_moody"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-14",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/83"
+  },
   "119|S. 86": {
    "s": "119",
    "n": "S. 86",
@@ -24470,6 +25098,39 @@
     "a": "2025-01-24"
    }
   },
+  "119|S. 256": {
+   "s": "119",
+   "n": "S. 256",
+   "c": "senate",
+   "t": "Pardon Transparency and Accountability Act of 2025",
+   "m": [
+    {
+     "i": "Presidential Pardon Power",
+     "k": "pardon_power",
+     "l": "Would require the President to publish a statement of reasons for pardons.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-25"
+   },
+   "sp": {
+    "s": [
+     "blumenthal"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-25",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/256"
+  },
   "119|S. 283": {
    "s": "119",
    "n": "S. 283",
@@ -24726,6 +25387,55 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/331"
   },
+  "119|S. 333": {
+   "s": "119",
+   "n": "S. 333",
+   "c": "senate",
+   "t": "Homeowner Energy Freedom Act",
+   "m": [
+    {
+     "i": "Climate Action & Clean Energy",
+     "k": "climate_action",
+     "l": "Would repeal Inflation Reduction Act home electrification subsidies and take back unspent funds.",
+     "d": "o"
+    },
+    {
+     "i": "Cut Federal Spending & Waste",
+     "k": "cut_spending",
+     "l": "Would repeal Inflation Reduction Act home electrification subsidies and take back unspent funds.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-30"
+   },
+   "sp": {
+    "s": [
+     "sheehy"
+    ],
+    "c": [
+     "roger_marshall",
+     "ricketts",
+     "barrasso",
+     "lankford",
+     "schmitt",
+     "deb_fischer",
+     "jim_justice",
+     "ernst"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-30",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/333"
+  },
   "119|S. 422": {
    "s": "119",
    "n": "S. 422",
@@ -24939,6 +25649,42 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/499"
+  },
+  "119|S. 515": {
+   "s": "119",
+   "n": "S. 515",
+   "c": "senate",
+   "t": "A bill to repeal the Impoundment Control Act of 1974.",
+   "m": [
+    {
+     "i": "Power of the Purse",
+     "k": "power_of_purse",
+     "l": "Would repeal the Impoundment Control Act, which limits the President's power to withhold appropriated funds.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-02-11"
+   },
+   "sp": {
+    "s": [
+     "lee"
+    ],
+    "c": [
+     "rick_scott"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-11",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/515"
   },
   "119|S. 533": {
    "s": "119",
@@ -25339,6 +26085,51 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/869"
+  },
+  "119|S. 914": {
+   "s": "119",
+   "n": "S. 914",
+   "c": "senate",
+   "t": "Protect Veteran Jobs Act",
+   "m": [
+    {
+     "i": "Federal Workforce Cuts",
+     "k": "federal_workforce_cuts",
+     "l": "Would make veteran federal employees fired without cause eligible to get their jobs back.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-03-10"
+   },
+   "sp": {
+    "s": [
+     "duckworth"
+    ],
+    "c": [
+     "andy_kim",
+     "mark_kelly",
+     "gallego",
+     "blumenthal",
+     "kaine",
+     "klobuchar",
+     "rosen",
+     "booker",
+     "durbin",
+     "warner"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-10",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/914"
   },
   "119|S. 1151": {
    "s": "119",
@@ -25880,6 +26671,100 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1582"
   },
+  "119|S. 1628": {
+   "s": "119",
+   "n": "S. 1628",
+   "c": "senate",
+   "t": "Improving Access to Nutrition Act of 2025",
+   "m": [
+    {
+     "i": "Medicaid & SNAP Work Requirements",
+     "k": "safety_net_work_requirements",
+     "l": "Would repeal the SNAP work requirement for able-bodied adults.",
+     "d": "o"
+    },
+    {
+     "i": "SNAP Food Assistance",
+     "k": "snap_benefits",
+     "l": "Would repeal the SNAP work requirement for able-bodied adults.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-05-06"
+   },
+   "sp": {
+    "s": [
+     "welch"
+    ],
+    "c": [
+     "gillibrand",
+     "fetterman",
+     "padilla",
+     "merkley",
+     "blumenthal",
+     "sanders",
+     "warren",
+     "wyden"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-06",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1628"
+  },
+  "119|S. 1631": {
+   "s": "119",
+   "n": "S. 1631",
+   "c": "senate",
+   "t": "Restoring Safeguards for Dangerous Abortion Drugs Act",
+   "m": [
+    {
+     "i": "Abortion Pill Access",
+     "k": "mifepristone",
+     "l": "Would restore the June 2011 mifepristone safety plan and withdraw the current one.",
+     "d": "o"
+    },
+    {
+     "i": "Pro-Life Protections",
+     "k": "pro_life",
+     "l": "Would restore the June 2011 mifepristone safety plan and withdraw the current one.",
+     "d": "s"
+    },
+    {
+     "i": "Protect Reproductive Rights",
+     "k": "pro_choice",
+     "l": "Would restore the June 2011 mifepristone safety plan and withdraw the current one.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-05-06"
+   },
+   "sp": {
+    "s": [
+     "hawley"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-06",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1631"
+  },
   "119|S. 1745": {
    "s": "119",
    "n": "S. 1745",
@@ -25967,6 +26852,88 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1792"
+  },
+  "119|S. 1814": {
+   "s": "119",
+   "n": "S. 1814",
+   "c": "senate",
+   "t": "Supreme Court Ethics, Recusal, and Transparency Act of 2025",
+   "m": [
+    {
+     "i": "Supreme Court Ethics Code",
+     "k": "scotus_ethics",
+     "l": "Would require the Supreme Court to adopt a code of conduct and gift and income disclosure rules.",
+     "d": "s"
+    },
+    {
+     "i": "Supreme Court Reform",
+     "k": "scotus_reform",
+     "l": "Would require the Supreme Court to adopt a code of conduct and gift and income disclosure rules.",
+     "d": "s"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would require the Supreme Court to adopt a code of conduct and gift and income disclosure rules.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-05-20"
+   },
+   "sp": {
+    "s": [
+     "whitehouse"
+    ],
+    "c": [
+     "blumenthal",
+     "tammy_baldwin",
+     "booker",
+     "coons",
+     "durbin",
+     "fetterman",
+     "gallego",
+     "gillibrand",
+     "heinrich",
+     "hickenlooper",
+     "hirono",
+     "kaine",
+     "mark_kelly",
+     "klobuchar",
+     "markey",
+     "merkley",
+     "murray",
+     "padilla",
+     "reed",
+     "sanders",
+     "schatz",
+     "schiff",
+     "tina_smith",
+     "van_hollen",
+     "welch",
+     "wyden",
+     "rosen",
+     "shaheen",
+     "cortez_masto",
+     "slotkin",
+     "andy_kim",
+     "warnock",
+     "duckworth",
+     "lujan",
+     "jon_ossoff"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-05-20",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1814"
   },
   "119|S. 1850": {
    "s": "119",
@@ -27222,6 +28189,42 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/2960"
   },
+  "119|S. 3028": {
+   "s": "119",
+   "n": "S. 3028",
+   "c": "senate",
+   "t": "Protecting Ballot Measures From Foreign Influence Act of 2025",
+   "m": [
+    {
+     "i": "Foreign Election Interference",
+     "k": "foreign_election_interference",
+     "l": "Would bar foreign money in ballot measure campaigns.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-10-22"
+   },
+   "sp": {
+    "s": [
+     "banks"
+    ],
+    "c": [
+     "cassidy"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-10-22",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3028"
+  },
   "119|S. 3062": {
    "s": "119",
    "n": "S. 3062",
@@ -27281,6 +28284,39 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3062"
+  },
+  "119|S. 3104": {
+   "s": "119",
+   "n": "S. 3104",
+   "c": "senate",
+   "t": "Ideologically Motivated Violence Accountability Act",
+   "m": [
+    {
+     "i": "Death Penalty",
+     "k": "death_penalty",
+     "l": "Would make ideologically motivated crimes eligible for the death penalty.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-11-05"
+   },
+   "sp": {
+    "s": [
+     "kennedy_john"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-11-05",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3104"
   },
   "119|S. 3129": {
    "s": "119",
@@ -27623,6 +28659,130 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3821"
+  },
+  "119|S. 3914": {
+   "s": "119",
+   "n": "S. 3914",
+   "c": "senate",
+   "t": "Supreme Court Ethics and Investigations Act",
+   "m": [
+    {
+     "i": "Supreme Court Ethics Code",
+     "k": "scotus_ethics",
+     "l": "Would set up ethics and investigative counsel offices within the Supreme Court.",
+     "d": "s"
+    },
+    {
+     "i": "Supreme Court Reform",
+     "k": "scotus_reform",
+     "l": "Would set up ethics and investigative counsel offices within the Supreme Court.",
+     "d": "s"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would set up ethics and investigative counsel offices within the Supreme Court.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-02-25"
+   },
+   "sp": {
+    "s": [
+     "booker"
+    ],
+    "c": [
+     "blumenthal",
+     "hirono",
+     "padilla",
+     "schiff",
+     "welch"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-02-25",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3914"
+  },
+  "119|S. 3922": {
+   "s": "119",
+   "n": "S. 3922",
+   "c": "senate",
+   "t": "Traditional Cigar Manufacturing and Small Business Jobs Preservation Act of 2026",
+   "m": [
+    {
+     "i": "Tobacco & Vaping Rules",
+     "k": "tobacco_nicotine",
+     "l": "Would exempt traditional and premium cigars from FDA rules and user fees.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-02-25"
+   },
+   "sp": {
+    "s": [
+     "ashley_moody"
+    ],
+    "c": [
+     "rick_scott"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-02-25",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3922"
+  },
+  "119|S. 3930": {
+   "s": "119",
+   "n": "S. 3930",
+   "c": "senate",
+   "t": "HOPE (Humans over Private Equity) for Homeownership Act",
+   "m": [
+    {
+     "i": "Big Investors Buying Homes",
+     "k": "institutional_homebuyers",
+     "l": "Would tax hedge funds that buy single-family homes.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-02-26"
+   },
+   "sp": {
+    "s": [
+     "merkley"
+    ],
+    "c": [
+     "hawley"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-02-26",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3930"
   },
   "119|S. 3956": {
    "s": "119",
@@ -28078,6 +29238,39 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4620"
   },
+  "119|S. 4622": {
+   "s": "119",
+   "n": "S. 4622",
+   "c": "senate",
+   "t": "PATCH Act",
+   "m": [
+    {
+     "i": "Medical Debt",
+     "k": "medical_debt",
+     "l": "Would bar medical debt from consumer credit reports.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-05-21"
+   },
+   "sp": {
+    "s": [
+     "kennedy_john"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-05-21",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4622"
+  },
   "119|S. 4746": {
    "s": "119",
    "n": "S. 4746",
@@ -28335,6 +29528,42 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5007"
+  },
+  "119|S. 5017": {
+   "s": "119",
+   "n": "S. 5017",
+   "c": "senate",
+   "t": "More Paid Leave for More Americans Act",
+   "m": [
+    {
+     "i": "Paid Family & Medical Leave",
+     "k": "paid_leave",
+     "l": "Would fund state paid leave programs through Labor Department grants.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-07-16"
+   },
+   "sp": {
+    "s": [
+     "boozman"
+    ],
+    "c": [
+     "gillibrand"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-07-16",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5017"
   },
   "119|S. 5022": {
    "s": "119",
@@ -28713,6 +29942,46 @@
     "d": "Introduced in Senate",
     "a": "2026-07-30"
    }
+  },
+  "119|S. 5212": {
+   "s": "119",
+   "n": "S. 5212",
+   "c": "senate",
+   "t": "No Payoffs for Pardons Act",
+   "m": [
+    {
+     "i": "Presidential Pardon Power",
+     "k": "pardon_power",
+     "l": "Would require pardon recipients to file disclosure reports and treat pardons as a thing of value under the bribery law.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-08-03"
+   },
+   "sp": {
+    "s": [
+     "schumer"
+    ],
+    "c": [
+     "blumenthal",
+     "cortez_masto",
+     "hirono",
+     "schiff",
+     "welch"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-08-03",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5212"
   },
   "119|S. 5256": {
    "s": "119",
@@ -29458,6 +30727,39 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5671"
+  },
+  "119|S. 5747": {
+   "s": "119",
+   "n": "S. 5747",
+   "c": "senate",
+   "t": "Protecting America from Seasonal and Pandemic Influenza Act of 2026",
+   "m": [
+    {
+     "i": "Pandemic Preparedness",
+     "k": "pandemic_preparedness",
+     "l": "Would fund flu vaccine, treatment and stockpile programs against seasonal and pandemic influenza.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-11-18"
+   },
+   "sp": {
+    "s": [
+     "tammy_baldwin"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-11-18",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5747"
   },
   "119|S.Amdt. 8": {
    "s": "119",
@@ -57523,10 +58825,6 @@
     {
      "i": "Protect Medicare",
      "k": "medicare"
-    },
-    {
-     "i": "Protect Social Security & Medicare",
-     "k": "social_security"
     }
    ],
    "st": "pending",
@@ -58461,10 +59759,6 @@
     {
      "i": "Protect Medicare",
      "k": "medicare"
-    },
-    {
-     "i": "Protect Social Security & Medicare",
-     "k": "social_security"
     }
    ],
    "st": "pending",

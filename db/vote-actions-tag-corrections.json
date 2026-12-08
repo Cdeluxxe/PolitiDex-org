@@ -179,6 +179,8 @@
     "us-119-s-2355": {"add":["healthcare_market"],"drop":["gov_regulation","healthcare"],"why":"Batch 4: Patients Deserve Price Tags Act: requires hospital and insurer price disclosure; it adds rules rather than cutting red tape. Batch 5: S. 2355: Official title: provides for hospital and insurer price transparency."},
     "us-119-hr-267": {"drop":["healthcare","health_drug_prices","gov_transparency"],"why":"Batch 5: H.R. 267: CRS summary: hospitals and health plans must publish their negotiated rates, cash prices and costs for services."},
     "us-119-hr-9393": {"add":["healthcare_market"],"drop":["healthcare"],"why":"Batch 5: H.R. 9393: Official title: promotes price transparency in the health care sector."},
-    "us-119-s-154": {"drop":["lands_preserve"],"why":"Batch 5: S. 154: CRS summary: extends pilot projects to raise water levels in the Upper Colorado River Basin and Lake Mead during drought."}
+    "us-119-s-154": {"drop":["lands_preserve"],"why":"Batch 5: S. 154: CRS summary: extends pilot projects to raise water levels in the Upper Colorado River Basin and Lake Mead during drought."},
+    "us-119-hr-7909": {"drop":["social_security"],"why":"Batch 7: H.R. 7909: the tagger read \"title XVIII of the Social Security Act\" in the official title (the Medicare title) as Social Security. The bill changes Medicare, not Social Security benefits."},
+    "us-119-s-5700": {"drop":["social_security"],"why":"Batch 7: S. 5700: the tagger read \"title XVIII of the Social Security Act\" in the official title (the Medicare title) as Social Security. The bill changes Medicare, not Social Security benefits."}
   }
 }

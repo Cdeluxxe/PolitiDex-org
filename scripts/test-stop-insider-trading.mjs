@@ -399,6 +399,20 @@ for (const [label, search, qs] of QUERIES) {
     console.log(`      ${label}: "${q}" → ${NUM} at row ${got.indexOf(PAGE) + 1} of ${got.length}`);
   }
 }
+// A finished word is a whole word: "STOCK Act" must not rank "Stockpile Act" bills
+// (H.R. 1980, S. 5671) among its first rows, while a half-typed "stock" / "stockpile"
+// still finds them, and the STOCK Act bills themselves still come first.
+{
+  const search = bootEye(ROWS, INLINE);
+  const top = hrefs(search("STOCK Act"));
+  const pg = (n) => `/b/119/${encodeURIComponent(n)}`;
+  ok(top.includes(PAGE), '"STOCK Act" still finds H.R. 7008');
+  ok(top.includes(pg("H.R. 1908")) && top.includes(pg("S. 1498")), '"STOCK Act" still finds the stock-trading ban bills');
+  ok(!top.includes(pg("H.R. 1980")) && !top.includes(pg("S. 5671")), '"STOCK Act" does not rank the Stockpile Act bills');
+  ok(hrefs(search("stockpile")).includes(pg("H.R. 1980")), '"stockpile" finds H.R. 1980');
+  ok(hrefs(search("stockpile act")).includes(pg("H.R. 1980")), '"stockpile act" finds H.R. 1980');
+  ok(hrefs(search("stock")).some((h) => h === pg("H.R. 1980") || h === pg("S. 5671") || h === PAGE), '"stock" (half-typed) still finds bills that start with it');
+}
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("7 · mutations are caught");
