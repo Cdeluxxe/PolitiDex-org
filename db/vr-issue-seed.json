@@ -8986,6 +8986,537 @@
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres81ih/html/BILLS-119hjres81ih.htm"
         }
       ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 9854",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9854",
+      "issues": [
+        {
+          "issueKey": "birthright_citizenship",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: declares that a person who enters the United States \"without authorization or for the purpose of engaging in birth tourism is considered an invader\" and amends the Immigration and Nationality Act \"to exclude the children of invaders from birthright citizenship.\"",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9854ih/html/BILLS-119hr9854ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 333",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/333",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: repeals sections 50122, 50123 and 50131 of the Inflation Reduction Act (home electrification subsidies) and rescinds their unobligated balances.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s333is/html/BILLS-119s333is.htm"
+        },
+        {
+          "issueKey": "cut_spending",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: rescinds the unobligated balances of the repealed home electrification funds.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s333is/html/BILLS-119s333is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 914",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/914",
+      "issues": [
+        {
+          "issueKey": "federal_workforce_cuts",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: makes veteran Federal employees who were involuntarily dismissed without cause eligible for reinstatement.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s914is/html/BILLS-119s914is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 515",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/515",
+      "issues": [
+        {
+          "issueKey": "power_of_purse",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: repeals the Impoundment Control Act of 1974, which limits the President's authority to withhold funds Congress appropriated.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s515is/html/BILLS-119s515is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10332",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10332",
+      "issues": [
+        {
+          "issueKey": "section_230",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: repeals section 230 of the Communications Act of 1934.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10332ih/html/BILLS-119hr10332ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 1628",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1628",
+      "issues": [
+        {
+          "issueKey": "safety_net_work_requirements",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: repeals the work requirement that disqualifies able-bodied adults from the Supplemental Nutrition Assistance Program.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1628is/html/BILLS-119s1628is.htm"
+        },
+        {
+          "issueKey": "snap_benefits",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: repeals the SNAP work requirement that disqualifies able-bodied adults.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1628is/html/BILLS-119s1628is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.J.Res. 33",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/33",
+      "issues": [
+        {
+          "issueKey": "broadband",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "CRS summary: nullifies the FCC rule that lets E-Rate schools and libraries buy discounted Wi-Fi hotspots and mobile service for off-premises use by students, staff and patrons.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres33ih/html/BILLS-119hjres33ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 83",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/83",
+      "issues": [
+        {
+          "issueKey": "death_penalty",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: adds killing or targeting a law enforcement officer, firefighter or other first responder to the death penalty aggravating factors.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s83is/html/BILLS-119s83is.htm"
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: adds killing or targeting a law enforcement officer, firefighter or other first responder to the death penalty aggravating factors.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s83is/html/BILLS-119s83is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 3104",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3104",
+      "issues": [
+        {
+          "issueKey": "death_penalty",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: makes ideologically motivated crimes eligible for the death penalty.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3104is/html/BILLS-119s3104is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 8766",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8766",
+      "issues": [
+        {
+          "issueKey": "death_penalty",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: provides for the death penalty for anyone who knowingly deals fentanyl to a person who dies from using it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8766ih/html/BILLS-119hr8766ih.htm"
+        },
+        {
+          "issueKey": "immig_fentanyl",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: provides for the death penalty for anyone who knowingly deals fentanyl to a person who dies from using it.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8766ih/html/BILLS-119hr8766ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7702",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7702",
+      "issues": [
+        {
+          "issueKey": "death_penalty",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: authorizes capital punishment for certain sexual abuse offenses against children.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7702ih/html/BILLS-119hr7702ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 256",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/256",
+      "issues": [
+        {
+          "issueKey": "pardon_power",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: requires the President to publish a statement of reasons for pardons.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s256is/html/BILLS-119s256is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5212",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5212",
+      "issues": [
+        {
+          "issueKey": "pardon_power",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: reforms executive clemency; the text requires clemency recipients to file disclosure reports and counts a pardon as a thing of value under the federal bribery law.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5212is/html/BILLS-119s5212is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.J.Res. 13",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/13",
+      "issues": [
+        {
+          "issueKey": "pardon_power",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: proposes a constitutional amendment that bars the President from pardoning himself or herself, relatives, administration members or paid campaign employees, and voids pardons issued for a corrupt purpose.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres13ih/html/BILLS-119hjres13ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.J.Res. 135",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/135",
+      "issues": [
+        {
+          "issueKey": "pardon_power",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: proposes a constitutional amendment to limit the pardon power of the President.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres135ih/html/BILLS-119hjres135ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 4622",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4622",
+      "issues": [
+        {
+          "issueKey": "medical_debt",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: prohibits the inclusion of medical debt on a consumer report.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4622is/html/BILLS-119s4622is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5017",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5017",
+      "issues": [
+        {
+          "issueKey": "paid_leave",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: directs the Secretary of Labor to award grants to States to carry out a paid leave program.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5017is/html/BILLS-119s5017is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "resolution",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.J.Res. 94",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/94",
+      "issues": [
+        {
+          "issueKey": "term_limits",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: proposes a constitutional amendment to limit the number of terms a Member of Congress may serve.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hjres94ih/html/BILLS-119hjres94ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 3028",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3028",
+      "issues": [
+        {
+          "issueKey": "foreign_election_interference",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: prohibits contributions or donations by foreign nationals in connection with state or local ballot initiatives or referenda.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3028is/html/BILLS-119s3028is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 5747",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5747",
+      "issues": [
+        {
+          "issueKey": "pandemic_preparedness",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: protects against seasonal and pandemic influenza; the text funds flu vaccine, therapeutics and stockpile programs.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s5747is/html/BILLS-119s5747is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 1745",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1745",
+      "issues": [
+        {
+          "issueKey": "institutional_homebuyers",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: imposes an excise tax on certain hedge funds that fail to dispose of excess single-family residences.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1745ih/html/BILLS-119hr1745ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 3930",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3930",
+      "issues": [
+        {
+          "issueKey": "institutional_homebuyers",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: imposes an excise tax on the acquisition of single-family residences by hedge fund taxpayers.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3930is/html/BILLS-119s3930is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 8623",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8623",
+      "issues": [
+        {
+          "issueKey": "ai_regulation",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: requires artificial intelligence chatbots to implement age verification measures and make certain disclosures.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8623ih/html/BILLS-119hr8623ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3460",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3460",
+      "issues": [
+        {
+          "issueKey": "ai_regulation",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: prohibits employment discrimination against whistleblowers reporting AI security vulnerabilities or AI violations.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3460ih/html/BILLS-119hr3460ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3388",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3388",
+      "issues": [
+        {
+          "issueKey": "stock_trading_ban",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: prohibits transactions involving certain financial instruments by Members of Congress.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3388ih/html/BILLS-119hr3388ih.htm"
+        },
+        {
+          "issueKey": "gov_transparency",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: prohibits transactions involving certain financial instruments by Members of Congress.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3388ih/html/BILLS-119hr3388ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 1814",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1814",
+      "issues": [
+        {
+          "issueKey": "scotus_ethics",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: requires the Supreme Court to adopt a code of conduct, misconduct complaint procedures and gift and income disclosure rules.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1814is/html/BILLS-119s1814is.htm"
+        },
+        {
+          "issueKey": "scotus_reform",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: requires the Supreme Court to adopt a code of conduct, misconduct complaint procedures and gift and income disclosure rules.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1814is/html/BILLS-119s1814is.htm"
+        },
+        {
+          "issueKey": "gov_transparency",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: requires the Supreme Court to adopt a code of conduct, misconduct complaint procedures and gift and income disclosure rules.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s1814is/html/BILLS-119s1814is.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "senate",
+      "number": "S. 3914",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3914",
+      "issues": [
+        {
+          "issueKey": "scotus_ethics",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: establishes an Office of Ethics Counsel and an Office of Investigative Counsel within the Supreme Court.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3914is/html/BILLS-119s3914is.htm"
+        },
+        {
+          "issueKey": "scotus_reform",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: establishes an Office of Ethics Counsel and an Office of Investigative Counsel within the Supreme Court.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3914is/html/BILLS-119s3914is.htm"
+        },
+        {
+          "issueKey": "gov_transparency",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: establishes an Office of Ethics Counsel and an Office of Investigative Counsel within the Supreme Court.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s3914is/html/BILLS-119s3914is.htm"
+        }
+      ]
     }
   ],
   "_phase12_overlap_priority": {

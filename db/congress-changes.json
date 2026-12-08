@@ -16250,6 +16250,384 @@
  ],
  "status": [
   {
+   "date": "2026-12-05",
+   "key": "119|H.J.Res. 13",
+   "sitting": "119",
+   "number": "H.J.Res. 13",
+   "title": "Proposing an amendment to the Constitution of the United States limiting the pardon power of the President.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/13"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.J.Res. 135",
+   "sitting": "119",
+   "number": "H.J.Res. 135",
+   "title": "Proposing an amendment to the Constitution of the United States to limit the pardon power of the President.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/135"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.J.Res. 33",
+   "sitting": "119",
+   "number": "H.J.Res. 33",
+   "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Federal Communications Commission relating to \"Addressing the Homework Gap Through the E-Rate Program\".",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/33"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.J.Res. 94",
+   "sitting": "119",
+   "number": "H.J.Res. 94",
+   "title": "Proposing an amendment to the Constitution of the United States to limit the number of terms that a Member of Congress may serve.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/94"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 10332",
+   "sitting": "119",
+   "number": "H.R. 10332",
+   "title": "Sunset Section 230 Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10332"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 1745",
+   "sitting": "119",
+   "number": "H.R. 1745",
+   "title": "HOPE for Homeownership Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1745"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 3388",
+   "sitting": "119",
+   "number": "H.R. 3388",
+   "title": "Preventing Elected Leaders from Owning Securities and Investments (PELOSI) Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3388"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 3460",
+   "sitting": "119",
+   "number": "H.R. 3460",
+   "title": "AI Whistleblower Protection Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3460"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 7702",
+   "sitting": "119",
+   "number": "H.R. 7702",
+   "title": "Death Penalty for Child Rapists Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7702"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 8623",
+   "sitting": "119",
+   "number": "H.R. 8623",
+   "title": "GUARD Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8623"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 8766",
+   "sitting": "119",
+   "number": "H.R. 8766",
+   "title": "Deal Death, Face Death Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8766"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 9854",
+   "sitting": "119",
+   "number": "H.R. 9854",
+   "title": "Citizenship Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9854"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 1628",
+   "sitting": "119",
+   "number": "S. 1628",
+   "title": "Improving Access to Nutrition Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1628"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 1814",
+   "sitting": "119",
+   "number": "S. 1814",
+   "title": "Supreme Court Ethics, Recusal, and Transparency Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1814"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 256",
+   "sitting": "119",
+   "number": "S. 256",
+   "title": "Pardon Transparency and Accountability Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/256"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 3028",
+   "sitting": "119",
+   "number": "S. 3028",
+   "title": "Protecting Ballot Measures From Foreign Influence Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3028"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 3104",
+   "sitting": "119",
+   "number": "S. 3104",
+   "title": "Ideologically Motivated Violence Accountability Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3104"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 333",
+   "sitting": "119",
+   "number": "S. 333",
+   "title": "Homeowner Energy Freedom Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/333"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 3914",
+   "sitting": "119",
+   "number": "S. 3914",
+   "title": "Supreme Court Ethics and Investigations Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3914"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 3930",
+   "sitting": "119",
+   "number": "S. 3930",
+   "title": "HOPE (Humans over Private Equity) for Homeownership Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3930"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 4622",
+   "sitting": "119",
+   "number": "S. 4622",
+   "title": "PATCH Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4622"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 5017",
+   "sitting": "119",
+   "number": "S. 5017",
+   "title": "More Paid Leave for More Americans Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5017"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 515",
+   "sitting": "119",
+   "number": "S. 515",
+   "title": "A bill to repeal the Impoundment Control Act of 1974.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/515"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 5212",
+   "sitting": "119",
+   "number": "S. 5212",
+   "title": "No Payoffs for Pardons Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5212"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 5747",
+   "sitting": "119",
+   "number": "S. 5747",
+   "title": "Protecting America from Seasonal and Pandemic Influenza Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5747"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 83",
+   "sitting": "119",
+   "number": "S. 83",
+   "title": "Thin Blue Line Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/83"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 914",
+   "sitting": "119",
+   "number": "S. 914",
+   "title": "Protect Veteran Jobs Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/914"
+  },
+  {
    "date": "2026-12-02",
    "key": "119|H.J.Res. 218",
    "sitting": "119",
