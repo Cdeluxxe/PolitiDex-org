@@ -218,9 +218,7 @@ function placeText(s: string): string {
 //
 // WHAT IT DELIBERATELY DOES NOT SAY. No Direction Match figure, no percentage, no
 // "Accountability Score", no "complete ballot", no with/against-party tally, no
-// party letter — the card headline may carry "(R)" as office identity, but a
-// paragraph of body prose about a person reads as a grade the moment a party
-// letter sits in it.
+// party letter — not in the body block, and not in the title or card either.
 //
 // A PERSON WE CANNOT NAME IS NEVER NAMED. An unknown pid gets the GENERIC block
 // instead (genericCrawlBlock below) — a person file with no name, no office, no
