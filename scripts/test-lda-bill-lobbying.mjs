@@ -270,7 +270,7 @@ export { setGeneratedBillPageReader, setBillProvisionsReader, setBillLobbyingRea
   const sec = (body.match(/<section class="pdx-bill-issues pdx-bill-lobby" data-pdx-bill-lobbying>[\s\S]*?<\/section>/) || [""])[0];
   ok(sec.includes("<h2>Lobbying reports that name this bill</h2>"), "the section prints on a hand-built federal page");
   ok(sec.includes("84 clients filed 84 lobbying reports that name S. 5653 (2026 Q3)."), "the count line");
-  ok(/<details class="pdx-bill-lobby-all" data-pdx-bill-lobbying-list><summary>See the 60 clients and firms<\/summary>/.test(sec) && !/<details[^>]* open/.test(sec), "the list is a closed <details> (phone-first)");
+  ok(/<details class="pdx-bill-lobby-all" data-pdx-bill-lobbying-list><summary>See the 84 clients and firms<\/summary>/.test(sec) && !/<details[^>]* open/.test(sec), "the list is a closed <details> (phone-first)");
   ok(sec.includes("DUKE ENERGY CORPORATION") && /\$2,190,000 in the client(&#39;|')s own lobbying costs/.test(sec), "an organisation's own expenses, as filed, labelled");
   ok(sec.includes("AMERICAN FOREST RESOURCE COUNCIL") && sec.includes("CASCADE PUBLIC AFFAIRS") && sec.includes("$30,000 paid to the firm"), "a firm's income from its client, as filed, labelled");
   ok(sec.includes("no amount listed"), "a report with no figure says so");
@@ -278,7 +278,7 @@ export { setGeneratedBillPageReader, setBillProvisionsReader, setBillLobbyingRea
   ok(sec.includes("Past government job, as the filing lists it"), "covered positions carry the neutral label");
   ok(sec.includes("whole quarter on all issues") && sec.includes("not added up") && sec.includes("same issue entry") && sec.includes("Informal or unregistered lobbying") && sec.includes("Most filings do not say whether the client supports or opposes"), "every caveat prints");
   ok(/In the filing(&#39;|')s own words, 2026 Q3 report/.test(sec), "a quote is attributed to its filing");
-  ok(sec.includes("See every filing on lda.gov") && sec.includes("And 24 more clients and firms."), "the rows past the cap are counted and linked");
+  ok(sec.includes("See every filing on lda.gov") && sec.includes("24 more clients and firms are not shown here."), "the rows past the cap are counted and linked");
   ok(/data-pdx-bill-lobbying-src><span class="pdx-bill-k">Source<\/span> Lobbying Disclosure Act quarterly reports/.test(sec) && sec.includes("as of Dec. 7, 2026"), "the source and date");
   ok(!BANNED.test(sec.replace(/<[^>]+>/g, " ")), "no banned wording anywhere in the section");
   ok(!/\$[\d,]+ (?:total|in all)|spent on this bill:/i.test(sec), "no summed spending line");

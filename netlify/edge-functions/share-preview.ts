@@ -827,9 +827,9 @@ function billLobbyingBlock(d: BillDoc): string {
       `</ul>` + quotes + lob + `</li>`;
   }).join("");
   const list =
-    `<details class="pdx-bill-lobby-all" data-pdx-bill-lobbying-list><summary>See the ${text(plural(L.rows.length, "client and firm", "clients and firms"))}</summary>` +
+    `<details class="pdx-bill-lobby-all" data-pdx-bill-lobbying-list><summary>See the ${text(plural(L.rows.length + (L.moreRows || 0), "client and firm", "clients and firms"))}</summary>` +
     `<ul class="pdx-bill-lobby-rows">${rows}</ul>` +
-    (L.moreRows ? `<p class="pdx-bill-lobby-note" data-pdx-bill-lobbying-more>And ${text(plural(L.moreRows, "more client or firm", "more clients and firms"))}. <a href="${attr(L.search)}" rel="noopener" target="_blank">See every filing on lda.gov</a>.</p>` : "") +
+    (L.moreRows ? `<p class="pdx-bill-lobby-note" data-pdx-bill-lobbying-more>${text(plural(L.moreRows, "more client or firm is", "more clients and firms are"))} not shown here. <a href="${attr(L.search)}" rel="noopener" target="_blank">See every filing on lda.gov</a>.</p>` : "") +
     `</details>`;
   const notes = [
     "Most filings do not say whether the client supports or opposes the bill. Where one does, its own words are quoted, and PolitiDex adds no label.",
