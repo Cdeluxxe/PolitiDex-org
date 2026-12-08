@@ -771,6 +771,78 @@ function billProvisionsBlock(d: BillDoc): string {
   );
 }
 
+// LOBBYING REPORTS THAT NAME THIS BILL — any federal page whose address has a
+// record in Blobs "bill-lobbying" (netlify/lib/lda-bill-core.mjs): how many
+// clients filed how many LD-2 reports naming the bill, and in which quarters;
+// then, one tap away, each client and the firm it hired, each report's amount
+// exactly as filed, the lobbyists listed on the issue entries that name the
+// bill with any past government job as the filing lists it, and — only where
+// the filing's own words state a side — that short clause, quoted. PolitiDex
+// never labels a side, never adds the amounts up and never ranks by money.
+// No record → no section. A record with no reports prints the honest empty.
+const LOBBY_MONEY = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const plural = (n: number, one: string, many: string) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
+function lobbyAmount(f: { amount: number | null; kind: string }): string {
+  if (f.amount == null || !Number.isFinite(f.amount)) return "no amount listed";
+  const v = LOBBY_MONEY.format(f.amount);
+  return f.kind === "income" ? `${v} paid to the firm` : `${v} in the client's own lobbying costs`;
+}
+function billLobbyingBlock(d: BillDoc): string {
+  const L = d.lobbying;
+  if (!L || L.s !== d.sitting || L.n !== d.number) return "";
+  const asOf = isoOk(String(L.asOf || "").slice(0, 10)) ? dayText(String(L.asOf).slice(0, 10)) : "";
+  const span = L.years && L.years.length === 2 ? `${L.years[0]}–${String(L.years[1]).slice(2)}` : "";
+  const src =
+    `<p class="pdx-bill-src" data-pdx-bill-lobbying-src><span class="pdx-bill-k">Source</span> Lobbying Disclosure Act quarterly reports (LD-2), U.S. Senate Office of Public Records` +
+    ` · <a href="${attr(L.search)}" rel="noopener" target="_blank">lda.gov</a>${asOf ? ` · as of ${text(asOf)}` : ""}</p>`;
+  const head = `<section class="pdx-bill-issues pdx-bill-lobby" data-pdx-bill-lobbying><h2>Lobbying reports that name this bill</h2>`;
+  if (!L.reports) {
+    return head +
+      `<p class="pdx-bill-lobby-sum" data-pdx-bill-lobbying-empty>No lobbying reports naming ${text(d.number)} were found in the ${text(span)} filings${asOf ? `, as of ${text(asOf)}` : ""}.</p>` +
+      src + `</section>`;
+  }
+  const quarters = L.quarters.length > 3 ? `${L.quarters[0]} to ${L.quarters[L.quarters.length - 1]}` : L.quarters.join(", ");
+  const sum =
+    `<p class="pdx-bill-lobby-sum" data-pdx-bill-lobbying-sum>${text(plural(L.clients, "client", "clients"))} filed ${text(plural(L.reports, "lobbying report", "lobbying reports"))} that name ${text(d.number)} (${text(quarters)}).` +
+    (L.withPast ? ` ${text(plural(L.withPast, "report lists", "reports list"))} a lobbyist with a past government job.` : "") + `</p>`;
+  const rows = L.rows.map((r) => {
+    const lob = r.lobbyists.length
+      ? `<details class="pdx-bill-lobby-who" data-pdx-bill-lobbying-lobbyists><summary>Lobbyists on this issue (${r.lobbyists.length + r.moreLobbyists})</summary><ul>` +
+        r.lobbyists.map((l) =>
+          `<li data-pdx-bill-lobbyist><span class="pdx-bill-lobby-n">${text(l.name)}</span>` +
+          (l.cp ? `<span class="pdx-bill-lobby-cp" data-pdx-bill-lobbying-covered><span class="pdx-bill-k">Past government job, as the filing lists it</span> ${text(l.cp)}</span>` : "") +
+          `</li>`).join("") +
+        (r.moreLobbyists ? `<li class="pdx-bill-lobby-more">and ${text(plural(r.moreLobbyists, "more lobbyist", "more lobbyists"))} in the filings</li>` : "") +
+        `</ul></details>`
+      : "";
+    const quotes = r.quotes.map((q) =>
+      `<blockquote class="pdx-bill-lobby-q" data-pdx-bill-lobbying-quote${q.url ? ` cite="${attr(q.url)}"` : ""}>“${text(q.t)}”` +
+      `<span class="pdx-bill-lobby-qs">In the filing's own words, ${text(q.q)} report</span></blockquote>`).join("");
+    return `<li data-pdx-bill-lobbying-row>` +
+      `<p class="pdx-bill-lobby-c">${text(r.client)}</p>` +
+      `<p class="pdx-bill-lobby-f"><span class="pdx-bill-k">${r.firm ? "Firm" : "Filed by"}</span> ${r.firm ? text(r.firm) : "the client itself"}</p>` +
+      `<ul class="pdx-bill-lobby-fl">` + r.filings.map((f) =>
+        `<li data-pdx-bill-lobbying-filing><span class="pdx-bill-lobby-qt">${text(f.q)}</span> ${text(lobbyAmount(f))}` +
+        (f.url ? ` · <a href="${attr(f.url)}" rel="noopener" target="_blank">Filing</a>` : "") + `</li>`).join("") +
+      `</ul>` + quotes + lob + `</li>`;
+  }).join("");
+  const list =
+    `<details class="pdx-bill-lobby-all" data-pdx-bill-lobbying-list><summary>See the ${text(plural(L.rows.length + (L.moreRows || 0), "client and firm", "clients and firms"))}</summary>` +
+    `<ul class="pdx-bill-lobby-rows">${rows}</ul>` +
+    (L.moreRows ? `<p class="pdx-bill-lobby-note" data-pdx-bill-lobbying-more>${text(plural(L.moreRows, "more client or firm is", "more clients and firms are"))} not shown here. <a href="${attr(L.search)}" rel="noopener" target="_blank">See every filing on lda.gov</a>.</p>` : "") +
+    `</details>`;
+  const notes = [
+    "Most filings do not say whether the client supports or opposes the bill. Where one does, its own words are quoted, and PolitiDex adds no label.",
+    "Each amount is what the filing reported for the client's whole quarter on all issues. It is not spending on this bill alone, so the amounts are not added up.",
+    "Only lobbying that federal law requires to be reported is shown. Informal or unregistered lobbying is not in this data.",
+    "A past government job is shown for lobbyists listed on the same issue entry as this bill. That entry can name other bills too, so it does not mean they worked only on this one.",
+    ...(L.partial ? ["This bill is named in more filings than PolitiDex reads at once, so this list shows the newest ones. lda.gov has them all."] : []),
+  ];
+  return head + sum + list +
+    `<ul class="pdx-bill-lobby-notes" data-pdx-bill-lobbying-notes>${notes.map((n) => `<li>${text(n)}</li>`).join("")}</ul>` +
+    src + `</section>`;
+}
+
 // WHAT THIS BILL DOES ON A TOPIC: the ledger's distinct concrete provision
 // plains (bill-topic-line.ts), one row per unique topic. Several different
 // lines become bullets in that row; identical ones are dropped. A long line
@@ -852,6 +924,7 @@ function billDocBlock(d: BillDoc, forPath: string): string {
     issues +
     billProvisionsBlock(d) +
     billLedgerBlock(d) +
+    billLobbyingBlock(d) +
     // The document's ONE control. The seam is the page; this opens the panel over
     // it — roll calls, members, the bundle — and closing the panel returns here.
     // The empty below has none: there is no measure to open. Neither does a

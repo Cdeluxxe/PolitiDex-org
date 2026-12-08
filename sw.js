@@ -13068,7 +13068,20 @@
 //   client files are already in SHELL_ASSETS. This bump does not change
 //   mapping, locker, or promotion rules.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v659';
+// v660 - BATCH PICKUP FOR THE NO-BUMP MERGES SINCE v659. Profile topics and
+//   stances follow the topic tree order and wear their topic color: stated
+//   cards, stated position groups, Connected Evidence cards, vote and
+//   sponsored-bill chips, and "What defines them" (#1493). One topic gateway:
+//   All Issues by Topic is the browse surface, each closed topic card carries
+//   the green/red/grey Support / Oppose / Mixed chips, and the topic accordion
+//   in Stated positions on file folds into one closed "Read each stated
+//   position in full" disclosure. Related issues lists only the lead issue's
+//   direct neighbors, under topic-tree headers (#1494). No new files are
+//   precached; the changed client files are already in SHELL_ASSETS or are
+//   stale-while-revalidate runtime entries. This bump does not change
+//   mapping, locker, or promotion rules.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v660';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
