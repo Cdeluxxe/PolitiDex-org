@@ -167,32 +167,30 @@ ok(/Pipeline-sourced stance/.test(plain(h)), "the drawer lost the pipeline stanc
 }
 ok(st && st.note === "Source: official House page", `the store note is “${st && st.note}”, not just its source`);
 const WA = win.PDXWordAction;
-const list = WA && typeof WA.sectionHtml === "function" ? (WA.sectionHtml(PID, win.CMP_DATA[PID]) || "") : "";
-// The list is filed by topic now: one <ul> per topic group. `stated` is all of them, in page order.
-const statedLists = [...list.matchAll(/<ul class="pdxwa-stated-list"[^>]*>[\s\S]*?<\/ul>/g)].map((m) => m[0]);
-const stated = statedLists.join("");
-ok(!/Pipeline-sourced stance · Pipeline-sourced/.test(plain(stated)), "the stated-positions list still repeats the pipeline label");
-ok(!/Source: Source:/.test(plain(stated)) && !/Source: Source:/.test(plain(h)), "a source label prints “Source:” twice");
-
-// ── 4 · the stated list follows the tree's order and colours ───────────────
+// The ✒️ stated-positions list is retired: its stances read as leaves of 🌳 All Issues
+// by Topic (the same store), so the label / source / order / colour checks below run
+// against the tree. `stated` is the tree's markup.
+ok(WA && WA.statedListHtml(PID) === "", "the retired stated list prints nothing");
 const T = win.PDXStanceTree;
 ok(T && typeof T.placement === "function", "stance-tree.js exposes no placement");
+const stated = T && typeof T.html === "function" ? (T.html(PID, { uid: "d" }) || "") : "";
+ok(stated.length > 0, "fixture: the tree renders for Massie");
+ok(!/Pipeline-sourced stance · Pipeline-sourced/.test(plain(stated)), "the tree still repeats the pipeline label");
+ok(!/Source: Source:/.test(plain(stated)) && !/Source: Source:/.test(plain(h)), "a source label prints “Source:” twice");
+
+// ── 4 · the stated positions follow the tree's order and colours ───────────
 if (T && stated) {
   const place = T.placement(PID);
-  const keys = [...stated.matchAll(/<li class="pdxwa-stated-row" data-pdxwa-stated="([^"]+)"/g)].map((m) => m[1]);
-  ok(keys.length > 1, "fixture: Massie's stated list has fewer than two rows");
-  // Within each topic group the rows keep the tree's own order.
-  for (const grp of statedLists) {
-    const gk = [...grp.matchAll(/<li class="pdxwa-stated-row" data-pdxwa-stated="([^"]+)"/g)].map((m) => m[1]);
-    const ranks = gk.map((k) => (place[k] ? place[k].at : Infinity));
-    ok(ranks.every((r, i) => i === 0 || ranks[i - 1] <= r), `a stated topic group is not in the tree's order (${gk.join(", ")})`);
-  }
+  const keys = WA.statedKeys(PID);
+  ok(keys.length > 1, "fixture: Massie has fewer than two stated positions");
+  const ranks = keys.map((k) => (place[k] ? place[k].at : Infinity));
+  ok(ranks.every((r, i) => i === 0 || ranks[i - 1] <= r), `the stated positions are not in the tree's order (${keys.join(", ")})`);
   for (const k of keys) {
     const p = place[k];
     if (!p || !p.skin || !p.skin.style) continue;
-    const row = (new RegExp(`<li class="pdxwa-stated-row" data-pdxwa-stated="${k}"[^>]*>`).exec(stated) || [""])[0];
-    ok(row.indexOf(p.skin.style) >= 0, `${k}: the stated row does not wear its tree leaf's colour`);
-    ok(p.skin.on ? /data-ic="on"/.test(row) : !/data-ic="on"/.test(row), `${k}: the stated row's topic treatment differs from its leaf's`);
+    const leaf = (new RegExp(`<div class="pdxtree-leaf[^"]*"[^>]*data-pdxtree-issue="${k}"[^>]*>`).exec(stated) || [""])[0];
+    ok(leaf.indexOf(p.skin.style.replace(/"/g, "&quot;")) >= 0 || leaf.indexOf(p.skin.style) >= 0, `${k}: the tree leaf does not wear its colour`);
+    ok(p.skin.on ? /class="pdxtree-leaf[^"]*pdxtree-ic/.test(leaf) : !/pdxtree-ic/.test(leaf), `${k}: the leaf's topic treatment differs from the placement's`);
   }
 }
 

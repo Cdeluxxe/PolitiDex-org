@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // ═══════════════════════════════════════════════════════════════════════════
-// test-profile-grouped-stances.mjs — the stated-positions list filed by topic,
-// one-line rows, the find-a-stance field, and one-line pledge evidence.
+// test-profile-grouped-stances.mjs — the stated positions filed by topic on the
+// tree (the old stated-positions list is retired), the find-a-stance field, and
+// one-line pledge evidence.
 //
 // Display only. Booted in the same sandbox over the real engines that
 // test-person-locker-pledge boots. Checks, for James Talarico's file:
@@ -35,6 +36,7 @@ const read = (p) => readFileSync(join(ROOT, p), "utf8");
 const failures = [];
 let passed = 0;
 const ok = (c, m) => { if (c) passed++; else failures.push(m); };
+const eq0 = (a, b, m) => ok(a === b, `${m} (got ${JSON.stringify(a)})`);
 const section = (t) => console.log(`\n   ── ${t}`);
 const plain = (x) => String(x || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
@@ -81,74 +83,61 @@ const win = boot();
 const CS = win.PDXConsistency, WA = win.PDXWordAction, T = win.PDXStanceTree;
 ok(CS && WA && T && win.PDXProfileLocker, "the engines did not boot");
 
-// ── 1 · grouped list ──────────────────────────────────────────────────────
-section("1. the stated list is filed by core topic");
-const list = WA.statedListHtml(PID) || "";
+// ── 1 · the one list: 🌳 All Issues by Topic ──────────────────────────────
+// The "✒️ Stated positions on file" list (groups, fold, rows) is retired. Its intent
+// — every stated position is listed, filed by core topic, with its side and its
+// way to the proof — is now checked against the tree's branches and leaves.
+section("1. the stated positions are filed by core topic on the tree");
+eq0(WA.statedListHtml(PID), "", "the retired stated list prints nothing");
 const total = WA.statedCount(PID);
 ok(total >= 10, `fixture: Talarico has a long stated list (got ${total})`);
-const rowTags = [...list.matchAll(/<li class="pdxwa-stated-row"[^>]*>/g)].map((m) => m[0]);
-ok(rowTags.length === total, `every stated position is still a row (${rowTags.length} of ${total})`);
-const groups = [...list.matchAll(/<div class="pdxwa-sg" data-pdxwa-sg="([^"]+)" data-pdxwa-sg-n="(\d+)" data-pdxwa-sg-open="(\d)"[^>]*>/g)];
-ok(groups.length >= 3, `the list is cut into topic groups (got ${groups.length})`);
-ok(groups.length < rowTags.length, "grouping makes fewer headings than rows");
-ok(groups.reduce((n, g) => n + Number(g[2]), 0) === total, "the group counts add up to the stated list");
-ok(groups.every((g) => g[3] === "0"), "every group is closed by default");
-ok(new RegExp(`data-pdxwa-stated-n="${total}"`).test(list), "the list still publishes its own total");
-const topicOrder = T.TOPICS().map((t) => t.key);
-const idx = groups.map((g) => topicOrder.indexOf(g[1]));
-ok(idx.every((i) => i !== -1) && idx.every((v, i) => i === 0 || idx[i - 1] <= v),
-  "the groups run in the topic tree's own taxonomy order");
-const btns = [...list.matchAll(/<button type="button" class="pdxwa-sg-btn"[^>]*>/g)].map((m) => m[0]);
-ok(btns.length === groups.length, "each group has one header button");
-ok(btns.every((b) => /aria-expanded="false"/.test(b) && /aria-controls="pdxwa-sg-[^"]+"/.test(b)),
-  "every header button is aria-expanded=false and names the list it controls");
-const ids = [...btns.map((b) => /aria-controls="([^"]+)"/.exec(b)[1])];
-ok(ids.every((id) => new RegExp(`<ul class="pdxwa-stated-list" id="${id}" hidden>`).test(list)), "each controlled list exists and is hidden");
-ok(new Set(ids).size === ids.length, "group ids are unique");
-// count + summary per group, in the card chip colours
-for (const g of groups) {
-  const at = list.indexOf(`data-pdxwa-sg="${g[1]}"`);
-  const end = list.indexOf("</ul>", at);
-  const chunk = list.slice(at, end);
-  const rows = (chunk.match(/<li class="pdxwa-stated-row"/g) || []).length;
-  ok(rows === Number(g[2]), `${g[1]}: the count (${g[2]}) is the number of rows (${rows})`);
-  const sup = (chunk.match(/data-pdx-stance-side="support"/g) || []).length;
-  const opp = (chunk.match(/data-pdx-stance-side="oppose"/g) || []).length;
-  const head = chunk.slice(0, chunk.indexOf("<ul"));
-  ok(sup ? new RegExp(`pdxwa-said-pat pdxwa-sg-chip is-support">${sup} Support<`).test(head) : !/is-support/.test(head),
-    `${g[1]}: the Support chip says ${sup}`);
-  ok(opp ? new RegExp(`pdxwa-said-pat pdxwa-sg-chip is-oppose">${opp} Oppose<`).test(head) : !/is-oppose/.test(head),
-    `${g[1]}: the Oppose chip says ${opp}`);
-}
-ok(/is-support/.test(list) && /pdxwa-sg-sum/.test(list), "the summary uses the green support chip");
-// one-line rows
-ok(rowTags.every((t) => /data-pdxwa-sr-open="0"/.test(t)), "every row starts as one line");
-const toggles = [...list.matchAll(/<button type="button" class="pdxwa-sr-toggle"[^>]*>/g)].map((m) => m[0]);
-ok(toggles.length === total && toggles.every((b) => /aria-expanded="false"/.test(b) && /aria-label="Show details: [^"]+"/.test(b)),
-  "every row has a toggle button that is aria-expanded=false and names the issue");
-ok(rowTags.every((t) => /data-pdxwa-stated-find="[^"]+"/.test(t)), "every row carries the text it is found by");
-// the rows are the rows: same keys as the store lists
-const keys = [...list.matchAll(/data-pdxwa-stated="([^"]+)"/g)].map((m) => m[1]);
+const keys = WA.statedKeys(PID);
 const stored = CS.statedStances(PID).map((s) => s.key).filter(Boolean);
 ok(keys.length === total && keys.every((k) => stored.includes(k)), "no stance was added, dropped or renamed");
-ok(/Expand all topics/.test(list) && /data-pdxwa-sg-all="1"/.test(list) && /aria-pressed="false"/.test(list), "an Expand all control sits above the groups");
-ok(/data-pdxwa-stated-go="1"/.test(list) && /<a class="pdxwa-stated-go"/.test(list), "the row's issue-file overlay link is unchanged");
-ok(/pdxwa-proof/.test(list), "See proof is still on every row");
+const topicOrder = T.TOPICS().map((t) => t.key);
+const treeHtml = T.html(PID, { uid: "g" });
+const branches = [...treeHtml.matchAll(/data-pdxtree-branch="([^"]*)"/g)].map((m) => m[1]);
+ok(branches.length >= 3 && branches.length < total, `the tree cuts the stances into topic branches (got ${branches.length})`);
+const bi = branches.map((k) => (topicOrder.indexOf(k) === -1 ? 1e6 : topicOrder.indexOf(k)));
+ok(bi.every((v, i) => i === 0 || bi[i - 1] <= v), "the branches run in the topic tree's own taxonomy order");
+ok(!/pdxwa-sg|pdxsec-stated" data-pdxwa|Read each stated position in full/.test(treeHtml), "no copy of the retired list is in the tree");
+const leafTags = [...treeHtml.matchAll(/<div class="pdxtree-leaf[^"]*"[^>]*data-pdxtree-issue="([^"]+)"[^>]*data-pdxtree-said="([^"]+)"[^>]*>/g)];
+const bySide = {};
+for (const k of keys) {
+  const lf = leafTags.find((m) => m[1] === k);
+  ok(!!lf, `${k}: the stated position has a leaf on the tree`);
+  const st = CS.statedStance(PID, k);
+  if (lf && st) ok(lf[2] === st.side, `${k}: the leaf carries the stated side (${st.side})`);
+  if (st) bySide[st.side] = (bySide[st.side] || 0) + 1;
+}
+ok(/data-pdxtree-dos="/.test(treeHtml) && /pdxtree-file/.test(treeHtml), "each leaf still opens the issue drawer (proof) and has its issue-file link");
+// the branch face always prints Support / Oppose / Mixed, zeros included
+const faces = [...treeHtml.matchAll(/<span class="pdxtree-bside"[^>]*>([\s\S]*?)<\/span><span class="pdxtree-bsumbit/g)].map((m) => m[1]);
+ok(faces.length === branches.length && faces.every((f) => /Support[\s\S]*Oppose[\s\S]*Mixed/.test(f)), "every topic row lists Support, Oppose and Mixed, zeros included");
+const sum = (side, word) => faces.reduce((n, f) => n + Number((new RegExp(`is-${side}[^"]*">(\\d+) ${word}<`).exec(f) || [0, 0])[1]), 0);
+ok(sum("support", "Support") === (bySide.support || 0) && sum("oppose", "Oppose") === (bySide.oppose || 0), "the topic-row split adds up to the stated positions by side");
+ok(/pdxtree-sidechip is-support/.test(treeHtml), "the summary uses the green support chip");
+// the waiting line and the word-only note moved onto the tree
+const note = WA.statedNoteHtml(PID);
+ok(/data-pdxtree-pending="\d+"/.test(note) && /Word only/.test(note), "the waiting line and the word-only note come from statedNoteHtml");
+ok(/data-pdxtree-pending|Word only/.test(treeHtml), "…and print with the tree's notes");
+// the legacy anchor lands on the tree
+const sec = T.sectionHtml(PID) || "";
+ok(/id="pdxsec-stated"/.test(sec) && /id="pdxsec-stancetree"/.test(sec), "#pdxsec-stated is an alias anchor on the tree");
 // find text
-const hc = rowTags.find((t) => /data-pdxwa-stated="healthcare"/.test(t));
-ok(hc && /data-pdxwa-stated-find="[^"]*health[^"]*"/.test(hc), "a row is found by its issue and topic words");
+const hay = WA.stanceFindText(PID, "healthcare");
+ok(/health/.test(hay), "a stance is found by its issue and topic words");
 
 // ── 2 · find a specific stance ────────────────────────────────────────────
-section("2. one find field, above See all and in the list head");
-ok(/data-pdxwa-find-bar="list"/.test(list), "the list head carries the find field");
-ok(/<input type="search"[^>]*data-pdxwa-find="list"/.test(list) && /maxlength="80"/.test(list), "the field is a search input with a length cap");
-ok(/<label class="pdxwa-find-lbl" for="pdxwa-find-list-/.test(list), "the field has a visible label tied to the input");
-ok(/role="status" aria-live="polite"/.test(list), "the result line is a polite live region");
-ok(/Find a specific stance/.test(plain(list)), "the label reads Find a specific stance");
+section("2. one find field: in the brief, the header magnifier, and the tree");
 const set = WA.saidRowSet(PID, win.CMP_DATA[PID]);
 let brief = "";
 try { brief = WA.saidBriefHtml(PID, win.CMP_DATA[PID], set) || ""; } catch { brief = ""; }
 if (brief) {
+  ok(/<input type="search"[^>]*data-pdxwa-find="brief"/.test(brief) && /maxlength="80"/.test(brief), "the brief's field is a search input with a length cap");
+  ok(/<label class="pdxwa-find-lbl" for="pdxwa-find-brief-/.test(brief), "the field has a visible label tied to the input");
+  ok(/role="status" aria-live="polite"/.test(brief), "the result line is a polite live region");
+  ok(/Find a specific stance/.test(plain(brief)), "the label reads Find a specific stance");
   const f = brief.indexOf('data-pdxwa-find-bar="brief"'), all = brief.indexOf("pdxwa-said-all");
   ok(f !== -1 && all !== -1 && f < all, "in the said-brief the find field sits directly above See all positions");
   ok(brief.indexOf("</ul>") < f, "…and below the visible stance cards");
@@ -156,8 +145,18 @@ if (brief) {
   ok(false, "fixture: the said-brief did not render for Talarico");
 }
 ok(typeof WA.findStance === "function", "the one search is exported for the pages that drive it");
-// A query matching nothing is said, not guessed. (No DOM here: the browser test types.)
 ok(/No stated position matches/.test(read("word-action.js")), "an empty result is announced");
+// The tree's "Find a topic" now also reads a stance's own wording.
+const kk = keys.find((k) => { const st = CS.statedStance(PID, k); return st && String(st.text || "").length > 40; });
+const st0 = kk && CS.statedStance(PID, kk);
+const label0 = ((win.ISSUE_MAP || {})[kk] || {}).label || kk;
+const word = st0 && String(st0.text).toLowerCase().match(/[a-z]{8,}/g).find((w) => !label0.toLowerCase().includes(w) && !String(kk).includes(w));
+ok(!!word, "fixture: a stance has a word its label does not carry");
+if (word) {
+  const narrowed = T.html(PID, { uid: "q", query: word });
+  ok(new RegExp(`data-pdxtree-issue="${kk}"`).test(narrowed), `Find a topic "${word}" finds ${kk} by its wording`);
+  ok((narrowed.match(/data-pdxtree-issue=/g) || []).length < (treeHtml.match(/data-pdxtree-issue=/g) || []).length, "…and narrows the tree");
+}
 
 // ── 3 · the one chip spelling ────────────────────────────────────────────
 section("3. PDXConsistency.sideChipHtml");
@@ -202,13 +201,13 @@ ok(/Pledge:/.test(plain(blk)) && /Fully fund every public school/.test(plain(blk
 // ── 5 · stylesheet ───────────────────────────────────────────────────────
 section("5. stylesheet");
 const CSS = read("word-action.css");
-for (const sel of [".pdxwa-stated-list[hidden]", ".pdxwa-sg[hidden]", ".pdxwa-stated-row[hidden]", ".pdxwa-pev-body[hidden]"]) {
+for (const sel of [".pdxwa-pev-body[hidden]"]) {
   ok(CSS.includes(sel), `${sel} is hidden explicitly (an author display rule would otherwise win)`);
 }
 ok(/\.pdxwa-locker \.pdxwa-pev\[data-pdx-stance-side="support"\][^}]*#4ade80/.test(CSS), "a Supports item's rail is the support green");
 ok(/\.pdxwa-locker \.pdxwa-pev\[data-pdx-stance-side="oppose"\][^}]*#f87171/.test(CSS), "an Opposes item's rail is the oppose red");
 ok(/\.pdxwa-find-in\s*\{[^}]*font-size:\s*1rem/.test(CSS), "the field is 16px, so a phone does not zoom on focus");
-ok(/\.pdxwa-find-in\s*\{[^}]*min-height:\s*2\.75rem/.test(CSS) && /\.pdxwa-sg-btn\s*\{[^}]*min-height:\s*2\.75rem/.test(CSS), "tap targets are 44px");
+ok(/\.pdxwa-find-in\s*\{[^}]*min-height:\s*2\.75rem/.test(CSS), "the find field tap target is 44px");
 ok(/prefers-reduced-motion/.test(CSS), "motion respects the reader's setting");
 const code = read("word-action.js") + read("profile-locker.js") + CSS;
 ok(!/utah-first|\bequity\b/i.test(code.replace(/EQUITY/g, "")), "no banned wording in the new code");

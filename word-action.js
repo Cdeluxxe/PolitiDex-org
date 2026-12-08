@@ -4660,7 +4660,7 @@
     try { pd = statedPending(pid, rows); } catch (e) { pd = null; }
     if (!pd || !pd.waiting) return '';
     var n = pd.waiting;
-    return '<p class="pdxwa-pending" data-pdxwa-pending="' + n + '"' +
+    return '<p class="pdxtree-note pdxtree-pending" data-pdxtree-pending="' + n + '"' +
       ' style="font-size:0.74rem;line-height:1.45;color:#f5c842;margin:0.2rem 0 0.45rem;">' +
       '⏳ ' + n + ' of ' + pd.stated + ' stated position' + (pd.stated === 1 ? '' : 's') +
       (n === 1 ? ' is' : ' are') + ' waiting on a formal record, so ' + (n === 1 ? 'it is' : 'they are') +
@@ -4673,7 +4673,7 @@
   function statedNoteHtml(pid) {
     var rows = statedRows(pid);
     if (!rows.length) return '';
-    return pendingLineHtml(pid, rows) + '<p class="pdxwa-stated-note">' + esc(STATED_NOTE) + '</p>';
+    return pendingLineHtml(pid, rows) + '<p class="pdxtree-note pdxtree-stated-note">' + esc(STATED_NOTE) + '</p>';
   }
   // ── 🔎 FIND A SPECIFIC STANCE — ONE SEARCH, THREE PLACES ────────────────────
   // The same field is printed in two places and they are ONE search: above the

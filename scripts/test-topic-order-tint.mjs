@@ -96,18 +96,22 @@ section("2. brief cards and stated groups follow the tree and wear topic colour"
 const set = WA.saidRowSet(PID);
 const ranks = set.shown.map((x) => IC.topicRank(x.key));
 ok(ranks.length > 1 && ranks.every((r, i) => i === 0 || ranks[i - 1] <= r), `brief cards run in topic order (${ranks.join(",")})`);
-const list = WA.statedListHtml(PID) || "";
-const groups = [...list.matchAll(/<div class="pdxwa-sg" data-pdxwa-sg="([^"]*)"([^>]*)>/g)];
-ok(groups.length >= 3, `grouped list has groups (${groups.length})`);
-const gi = groups.map((g) => order.indexOf(g[1]));
-ok(gi.every((v, i) => i === 0 || gi[i - 1] <= v || v === -1), "groups run in TOPICS() order, Other last");
-ok(groups.filter((g) => order.includes(g[1])).every((g) => /data-ic="on"/.test(g[2])), "every core-topic group header wears its topic tint");
-const rows = [...list.matchAll(/<li class="pdxwa-stated-row"[^>]*>/g)].map((m) => m[0]);
-ok(rows.filter((r) => /data-ic="on"/.test(r)).length > 0, "stated rows wear the topic tint");
+// The stated-positions list is retired; its order and tint now live on the tree.
+eq(WA.statedListHtml(PID), "", "the retired stated list prints nothing");
+const skeys = WA.statedKeys(PID);
+ok(skeys.length > 3, `the stated positions are still counted (${skeys.length})`);
+const tix = skeys.map((k) => { const pl = T.placeOf(k); return pl && order.includes(pl.topic) ? order.indexOf(pl.topic) : 1e6; });
+ok(tix.every((v, i) => i === 0 || tix[i - 1] <= v), "stated positions run in TOPICS() order, Other last");
+const treeHtml = T.html(PID, { uid: "t" });
+const branches = [...treeHtml.matchAll(/<div class="pdxtree-branch( pdxtree-ic)?"[^>]*data-pdxtree-branch="([^"]*)"/g)];
+ok(branches.length >= 3, `the tree has topic branches (${branches.length})`);
+ok(branches.filter((m) => order.includes(m[2])).every((m) => m[1]), "every core-topic branch header wears its topic tint");
+const leaves = [...treeHtml.matchAll(/<div class="pdxtree-leaf( pdxtree-ic)?"[^>]*data-pdxtree-issue="([^"]*)"/g)];
+ok(leaves.filter((m) => m[1]).length > 0, "tree leaves wear the topic tint");
 
 section("3. stylesheet: topic rail, chip keeps the side");
 const CSS = read("word-action.css");
-ok(/\.pdxwa-sg\[data-ic\]\s*\{[^}]*var\(--pdx-ic\)/.test(CSS), "group header rule uses the topic colour");
+ok(/\.pdxtree-branch\.pdxtree-ic|\.pdxtree-ic/.test(read("stance-tree.css")), "the tree topic rule uses the topic colour");
 ok(!/\.pdxwa-(?:shape-row\.pdxwa-said-row|stated-row)(?:\[data-ic\])?\[data-pdx-stance-side="(?:support|oppose|mixed)"\][^{]*\{[^}]*border-left/.test(CSS), "no stance-side rule paints a rail");
 ok(/\.pdx-stance-pos\.is-support\s*\{[^}]*#4ade80/.test(CSS), "the support chip stays green");
 ok(/\.pdx-stance-pos\.is-oppose\s*\{[^}]*#f87171/.test(CSS), "the oppose chip stays red");

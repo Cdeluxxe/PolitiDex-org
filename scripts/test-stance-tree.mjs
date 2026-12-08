@@ -598,7 +598,7 @@ section("4 · broad nodes are navigation — no score, no verdict");
   // count of the stated positions under it by the side they state, in the stated
   // list's own green / red chips. It is a count of rows, never a grade of the topic.
   // It is checked on its own below; the rest of the face is checked without it.
-  const SIDE_RE = /<span class="pdxtree-bside"[^>]*>(?:<span class="pdxtree-sidechip is-(?:support|oppose|mixed)">\d+ (?:Support|Oppose|Mixed)<\/span>)+<\/span>/;
+  const SIDE_RE = /<span class="pdxtree-bside"[^>]*>(?:<span class="pdxtree-sidechip is-(?:support|oppose|mixed)(?: is-zero)?">\d+ (?:Support|Oppose|Mixed)<\/span>)+<\/span>/;
   FACES.forEach((full, i) => {
     const label = `branch face ${i}`;
     const sideBlock = (full.match(SIDE_RE) || [""])[0];
@@ -622,14 +622,16 @@ section("4 · broad nodes are navigation — no score, no verdict");
     ok(/^[^·]+ · \d+ issues? ?(· \d+ [a-z ]+)*$/.test(ttl),
       `${label}: the title is the topic, the count, the stated split and band counts — nothing else (${ttl})`);
     // The stated split: counts of stated positions by side, and nothing else.
-    ok(sideNums.every((m) => +m[1] > 0), `${label}: a stated-split chip prints a zero`);
-    ok(sideNums.length <= 3 && new Set(sideNums.map((m) => m[2])).size === sideNums.length, `${label}: a stated-split chip repeats a side`);
+    // ZEROS ARE SHOWN NOW: all three sides, always, in one fixed order, so nothing
+    // is ever in doubt. A zero chip is marked is-zero (muted), a real one is not.
+    eq(sideNums.map((m) => m[2]).join(","), "Support,Oppose,Mixed", `${label}: the stated split always lists Support, Oppose, Mixed in that order`);
     const want = [["support", "Support"], ["oppose", "Oppose"], ["mixed", "Mixed"]]
-      .map(([k, w]) => ({ k, w, n: (GROUPS[i].leaves || []).filter((lf) => lf.said.stated && lf.said.key === k).length }))
-      .filter((x) => x.n);
+      .map(([k, w]) => ({ k, w, n: (GROUPS[i].leaves || []).filter((lf) => lf.said.stated && lf.said.key === k).length }));
     eq(sideNums.map((m) => m[1] + " " + m[2]).join(","), want.map((x) => x.n + " " + x.w).join(","),
       `${label}: the stated split is not the count of its stated leaves by side`);
-    if (want.length) ok(/^[^·]+ · \d+ issues? · \d+ (support|oppose|mixed)/.test(ttl), `${label}: the title does not carry the stated split`);
+    const chipCls = [...sideBlock.matchAll(/pdxtree-sidechip is-[a-z]+( is-zero)?"/g)].map((m) => !!m[1]);
+    eq(chipCls.join(","), want.map((x) => x.n === 0).join(","), `${label}: exactly the zero chips are muted`);
+    if (want.some((x) => x.n)) ok(/^[^·]+ · \d+ issues? · \d+ (support|oppose|mixed)/.test(ttl), `${label}: the title does not carry the stated split`);
     lacks(sideBlock, "%", `${label}: the stated split carries a percentage`);
   });
   // The branch shape itself offers nothing to score on.
@@ -1205,15 +1207,16 @@ section("12 · a closed branch summarises the state under it");
     const face = faceOf(HTML, g.key);
     must(!!face, `${g.key}: the branch face is missing from the markup`);
     has(face, "pdxtree-bsum", `${g.key}: the face carries the summary`);
-    const shown = [...face.matchAll(/class="pdxtree-bsumbit b-([a-z_]+)( is-extra)?"/g)];
-    eq(shown.length, Math.min(sm.bits.length, T.SUMMARY_MAX),
-      `${g.key}: at most ${T.SUMMARY_MAX} bits are printed on the face`);
-    eq(shown.map((m) => m[1]).join(","),
-       sm.bits.slice(0, T.SUMMARY_MAX).map((b) => b.key).join(","),
-      `${g.key}: …and they are the worst ones, in band order`);
-    eq(!!shown[0][2], false, `${g.key}: the first bit is the one a narrow screen keeps`);
-    shown.slice(1).forEach((m, i) => ok(!!m[2],
-      `${g.key}: bit ${i + 1} is marked as an extra a narrow screen may drop`));
+    // EVERY BAND IS PRINTED, zeros included (muted), in band order — no 3-bit cap.
+    const shown = [...face.matchAll(/class="pdxtree-bsumbit b-([a-z_]+)( is-zero)?">(\d+) /g)];
+    eq(shown.map((m) => m[1]).join(","), Object.keys(T.RANK).sort((a, b) => T.RANK[a] - T.RANK[b]).join(","),
+      `${g.key}: all six bands are printed on the face, in band order`);
+    shown.forEach((m) => {
+      const real = (sm.bits.find((b) => b.key === m[1]) || { n: 0 }).n;
+      eq(+m[3], real, `${g.key}/${m[1]}: the printed count is the band's count`);
+      eq(!!m[2], real === 0, `${g.key}/${m[1]}: only a zero band is muted`);
+    });
+    eq(shown.reduce((n, m) => n + +m[3], 0), g.count, `${g.key}: the printed bands add up to the issue count`);
     has(face, sm.text.replace(/&/g, "&amp;"), `${g.key}: the whole sentence rides the face's title`);
     lacks(face, "%", `${g.key}: and no percentage anywhere on it`);
   });
@@ -1241,7 +1244,7 @@ section("12 · a closed branch summarises the state under it");
     .map((m) => m[0]);
   must(afaces.length > 0, "the aligned view of the deep fixture no longer renders branches");
   afaces.forEach((f, i) => {
-    const bits = [...f.matchAll(/pdxtree-bsumbit b-([a-z_]+)/g)].map((m) => m[1]);
+    const bits = [...f.matchAll(/pdxtree-bsumbit b-([a-z_]+)(?! is-zero)( is-zero)?"/g)].filter((m) => !m[2]).map((m) => m[1]);
     eq(bits.join(","), "aligns",
       `filtered branch ${i}: the summary counts only the rows still visible under it`);
   });

@@ -177,14 +177,22 @@ hasNot(plain(brief), "Source: Source:", "the brief prints Source: twice");
 ok(!CS.statedStanceEvidence(PID, { key: "healthcare", side: "support", source: "curated" }),
   "an issue with no sources still produced an evidence preview");
 
-section("4. the Word vs Action stated list stays consistent");
-const list = WA.statedListHtml(PID) || "";
-has(list, "pdx-stance-pos is-support", "the stated list support chip is not marked is-support");
-has(list, "pdx-stance-pos is-oppose", "the stated list oppose chip is not marked is-oppose");
-has(list, "pdxwa-said-ev", "the stated list has no evidence block");
-has(list, "View source", "the stated list evidence has no View source link");
-hasNot(plain(list), "Source: Source:", "the stated list prints Source: twice");
-has(list, 'data-pdx-stance-side="support"', "the stated list support row has no stance-side attribute");
+section("4. the retired Word vs Action stated list: its stances now read from the tree leaves");
+eq(WA.statedListHtml(PID) || "", "", "the retired stated list still prints");
+const skeys = WA.statedKeys(PID);
+ok(skeys.length > 0, "the stated positions are still counted");
+const TREE = win.PDXStanceTree;
+const th = TREE ? TREE.html(PID, { uid: "c" }) : "";
+ok(th.length > 0, "fixture: the tree renders for this person");
+const saidSides = [...th.matchAll(/data-pdxtree-said="(support|oppose|mixed|none)"/g)].map((m) => m[1]);
+ok(saidSides.includes("support"), "a tree leaf carries the support side");
+has(th, "pdxtree-said s-support", "the tree leaf Said chip for support is marked s-support");
+if (saidSides.includes("oppose")) has(th, "pdxtree-said s-oppose", "the tree leaf Said chip for oppose is marked s-oppose");
+const leafOf = (k) => (th.match(new RegExp('<div class="pdxtree-leaf[^"]*"[^>]*data-pdxtree-issue="' + k + '"[^>]*>')) || [""])[0];
+ok(skeys.every((k) => /data-pdxtree-said="(support|oppose|mixed)"/.test(leafOf(k))), "every stated position's leaf carries its stated side");
+// The wording and source open from the leaf's drawer, which reads the same evidence (section 3).
+ok(/data-pdxtree-dos="/.test(th), "each leaf still opens the issue drawer that shows the quote and its source");
+hasNot(plain(th), "Source: Source:", "the tree prints Source: twice");
 
 section("5. James Talarico's healthcare card does not double Source:");
 const JT = "james_talarico";
