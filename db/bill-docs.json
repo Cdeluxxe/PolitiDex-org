@@ -9647,6 +9647,43 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/51"
   },
+  "119|H.R. 114": {
+   "s": "119",
+   "n": "H.R. 114",
+   "c": "house",
+   "t": "Responsible Path to Full Obamacare Repeal Act",
+   "m": [
+    {
+     "i": "ACA Premium Tax Credits",
+     "k": "aca_subsidies",
+     "l": "Would repeal the Affordable Care Act.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "andy_biggs"
+    ],
+    "c": [
+     "rfine",
+     "chip_roy"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/114"
+  },
   "119|H.R. 139": {
    "s": "119",
    "n": "H.R. 139",
@@ -9882,6 +9919,39 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/196"
+  },
+  "119|H.R. 213": {
+   "s": "119",
+   "n": "H.R. 213",
+   "c": "house",
+   "t": "To prohibit the use of Federal financial assistance for a certain high-speed rail development project in the State of California, and for other purposes.",
+   "m": [
+    {
+     "i": "Public Transit & Transportation",
+     "k": "transit",
+     "l": "Would bar federal funds for California's high-speed rail project.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-06"
+   },
+   "sp": {
+    "s": [
+     "kevin_kiley"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-06",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/213"
   },
   "119|H.R. 267": {
    "s": "119",
@@ -13369,6 +13439,45 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1637"
   },
+  "119|H.R. 1654": {
+   "s": "119",
+   "n": "H.R. 1654",
+   "c": "house",
+   "t": "CUTS Act",
+   "m": [
+    {
+     "i": "Cut Federal Spending & Waste",
+     "k": "cut_spending",
+     "l": "Would take back unspent COVID-19 relief and certain highway program funds.",
+     "d": "s"
+    },
+    {
+     "i": "Rebuild Roads & Bridges",
+     "k": "infrastructure",
+     "l": "Would take back unspent COVID-19 relief and certain highway program funds.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-27"
+   },
+   "sp": {
+    "s": [
+     "aaron_bean"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-27",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1654"
+  },
   "119|H.R. 1745": {
    "s": "119",
    "n": "H.R. 1745",
@@ -13951,6 +14060,165 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1949"
+  },
+  "119|H.R. 1954": {
+   "s": "119",
+   "n": "H.R. 1954",
+   "c": "house",
+   "t": "Do No Harm Act",
+   "m": [
+    {
+     "i": "Religious Liberty Focus",
+     "k": "religious_liberty",
+     "l": "Would bar use of the Religious Freedom Restoration Act against civil rights, wage and certain other laws.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-06"
+   },
+   "sp": {
+    "s": [
+     "bobby_scott"
+    ],
+    "c": [
+     "raskin",
+     "steve_cohen",
+     "mary_scanlon",
+     "scott_peters",
+     "jill_tokuda",
+     "raja_krishnamoorthi",
+     "linda_sanchez",
+     "jan_schakowsky",
+     "mark_pocan",
+     "marilyn_strickland",
+     "dina_titus",
+     "nikema_williams",
+     "chris_deluzio",
+     "laura_friedman",
+     "kweisi_mfume",
+     "jared_huffman",
+     "sara_jacobs",
+     "neal",
+     "judy_chu",
+     "emanuel_cleaver",
+     "seth_moulton",
+     "sylvia_garcia",
+     "chellie_pingree",
+     "danny_davis",
+     "mike_quigley",
+     "norma_torres",
+     "bill_foster",
+     "takano",
+     "delbene",
+     "steny_hoyer",
+     "debbie_dingell",
+     "omar",
+     "delauro",
+     "frank_mrvan",
+     "suzanne_bonamici",
+     "brad_schneider",
+     "jim_costa",
+     "jimmy_gomez",
+     "andre_carson",
+     "jared_moskowitz",
+     "frederica_wilson",
+     "maxine_waters",
+     "seth_magaziner",
+     "cleo_fields",
+     "salud_carbajal",
+     "robert_garcia",
+     "robin_kelly",
+     "bennie_thompson",
+     "madeleine_dean",
+     "paul_tonko",
+     "jimmy_panetta",
+     "yassamin_ansari",
+     "mark_desaulnier",
+     "dwight_evans",
+     "shri_thanedar",
+     "brad_sherman",
+     "pallone",
+     "greg_stanton",
+     "khanna",
+     "betty_mccollum",
+     "julia_brownley",
+     "melanie_stansbury",
+     "lloyd_doggett",
+     "joe_courtney",
+     "diana_degette",
+     "marc_veasey",
+     "jennifer_mcclellan",
+     "doris_matsui",
+     "torres",
+     "nanette_barragan",
+     "debbie_wasserman_schultz",
+     "nadler",
+     "morgan_mcgarvey",
+     "gabe_amo",
+     "summer_lee",
+     "hank_johnson",
+     "aoc",
+     "andrea_salinas",
+     "becca_balint",
+     "casar",
+     "lori_trahan",
+     "sharice_davids",
+     "neguse",
+     "joseph_morelle",
+     "lizzie_fletcher",
+     "dan_goldman",
+     "adam_smith",
+     "jayapal",
+     "jim_mcgovern",
+     "julie_johnson",
+     "robert_menendez",
+     "delia_ramirez",
+     "angie_craig",
+     "gilbert_cisneros",
+     "wesley_bell",
+     "darren_soto",
+     "jake_auchincloss",
+     "tom_suozzi",
+     "josh_gottheimer",
+     "george_latimer",
+     "ted_lieu",
+     "teresa_leger_fernandez",
+     "emily_randall",
+     "lauren_underwood",
+     "lois_frankel",
+     "mike_levin",
+     "james_walkinshaw",
+     "brendan_boyle",
+     "lateefah_simon",
+     "josh_harder",
+     "jim_himes",
+     "joyce_beatty",
+     "maxwell_frost",
+     "sarah_mcbride",
+     "haley_stevens",
+     "adelita_grijalva",
+     "donald_beyer",
+     "stephen_lynch",
+     "kevin_mullin",
+     "chuy_garcia",
+     "rick_larsen"
+    ]
+   },
+   "su": {
+    "c": 4
+   },
+   "h": [
+    {
+     "d": "2025-03-06",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1954"
   },
   "119|H.R. 1968": {
    "s": "119",
@@ -16755,6 +17023,70 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3838"
+  },
+  "119|H.R. 3850": {
+   "s": "119",
+   "n": "H.R. 3850",
+   "c": "house",
+   "t": "District of Columbia Non-Discrimination Home Rule Act of 2025",
+   "m": [
+    {
+     "i": "Religious Liberty Focus",
+     "k": "religious_liberty",
+     "l": "Would end the Religious Freedom Restoration Act's protections in the District of Columbia.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-06-09"
+   },
+   "su": {
+    "s": 1
+   },
+   "h": [
+    {
+     "d": "2025-06-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3850"
+  },
+  "119|H.R. 3877": {
+   "s": "119",
+   "n": "H.R. 3877",
+   "c": "house",
+   "t": "Washington, D.C. Residents Voting Act",
+   "m": [
+    {
+     "i": "D.C. Statehood",
+     "k": "dc_statehood",
+     "l": "Would return the District of Columbia's residential areas to Maryland instead of making it a state.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-06-10"
+   },
+   "sp": {
+    "s": [
+     "h_griffith"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-06-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3877"
   },
   "119|H.R. 3898": {
    "s": "119",
@@ -20045,6 +20377,52 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7221"
   },
+  "119|H.R. 7252": {
+   "s": "119",
+   "n": "H.R. 7252",
+   "c": "house",
+   "t": "Restoring Community Trust Act of 2026",
+   "m": [
+    {
+     "i": "End Sanctuary Cities",
+     "k": "sanctuary_cities",
+     "l": "Would repeal the federal law that bars local limits on sharing information with immigration officials.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-01-27"
+   },
+   "sp": {
+    "s": [
+     "sylvia_garcia"
+    ],
+    "c": [
+     "adriano_espaillat",
+     "yvette_clarke",
+     "jonathan_jackson",
+     "frederica_wilson",
+     "dina_titus",
+     "troy_carter",
+     "andrea_salinas",
+     "chuy_garcia",
+     "chellie_pingree",
+     "jahana_hayes",
+     "diana_degette"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-27",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7252"
+  },
   "119|H.R. 7256": {
    "s": "119",
    "n": "H.R. 7256",
@@ -20974,6 +21352,51 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7902"
+  },
+  "119|H.R. 7909": {
+   "s": "119",
+   "n": "H.R. 7909",
+   "c": "house",
+   "t": "Medicare Expansion and Lowering Costs Now Act",
+   "m": [
+    {
+     "i": "Expand Healthcare Access",
+     "k": "healthcare",
+     "l": "Would let people aged 50 to 64 buy into Medicare.",
+     "d": "s"
+    },
+    {
+     "i": "Protect Medicare",
+     "k": "medicare",
+     "l": "Would let people aged 50 to 64 buy into Medicare.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-03-12"
+   },
+   "sp": {
+    "s": [
+     "raja_krishnamoorthi"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-03-12",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7909",
+   "crs": {
+    "b": "This bill establishes a Medicare buy-in option for certain qualifying individuals and makes a series of other changes relating to health care costs. It also repeals the health provisions that were enacted under what is commonly known as the One Big Beautiful Bill Act.",
+    "x": "Specifically, the bill allows individuals aged 50 to 64 to enroll in Medicare if such individuals would otherwise qualify for Medicare at the age of 65. The Centers for Medicare & Medicaid Services (CMS) must determine enrollment periods and set premiums for the buy-in option established under the bill, in accordance with specified requirements. The CMS must also award grants to states and nonprofit organizations for outreach and enrollment activities relating to the buy-in option. Additionally, the bill repeals the health provisions that were enacted under what is commonly known as the One Big Beautiful Bill Act. Among other provisions, the act required individuals who are eligible for Medicaid as part of the Medicaid expansion population to engage in community service, work, or other activities in order to qualify for Medicaid. (For more information about these and other health provisions in the act, see CRS Report R48633 .) The bill also (1) establishes a supplemental option under Medicare to cover cost-sharing for beneficiaries; (2) establishes an individual market reinsurance program relating to coverage of high-cost individuals, as specified; and (3) expands eligibility for the premium tax credit.",
+    "d": "Introduced in House",
+    "a": "2026-03-12"
+   }
   },
   "119|H.R. 7961": {
    "s": "119",
@@ -22078,6 +22501,216 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9237"
   },
+  "119|H.R. 9289": {
+   "s": "119",
+   "n": "H.R. 9289",
+   "c": "house",
+   "t": "Keep Public Funds in Public Schools Act of 2026",
+   "m": [
+    {
+     "i": "School Choice & Education Freedom",
+     "k": "school_choice",
+     "l": "Would repeal the federal tax credit for gifts to private school scholarship groups.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-06-11"
+   },
+   "sp": {
+    "s": [
+     "gwen_moore"
+    ],
+    "c": [
+     "suzanne_bonamici",
+     "maxwell_frost",
+     "adelita_grijalva",
+     "mark_pocan",
+     "mike_thompson",
+     "lloyd_doggett",
+     "john_larson",
+     "danny_davis",
+     "terri_sewell",
+     "delbene",
+     "judy_chu",
+     "donald_beyer",
+     "bobby_scott",
+     "yassamin_ansari",
+     "julia_brownley",
+     "nicole_nikki_budzinski",
+     "janelle_bynum",
+     "andre_carson",
+     "casar",
+     "kathy_castor",
+     "yvette_clarke",
+     "emanuel_cleaver",
+     "clyburn",
+     "steve_cohen",
+     "angie_craig",
+     "diana_degette",
+     "delauro",
+     "mark_desaulnier",
+     "maxine_dexter",
+     "debbie_dingell",
+     "veronica_escobar",
+     "shomari_figures",
+     "valerie_foushee",
+     "john_garamendi",
+     "chuy_garcia",
+     "sylvia_garcia",
+     "jahana_hayes",
+     "jared_huffman",
+     "glenn_ivey",
+     "jonathan_jackson",
+     "jayapal",
+     "hank_johnson",
+     "robin_kelly",
+     "khanna",
+     "raja_krishnamoorthi",
+     "summer_lee",
+     "john_mannion",
+     "doris_matsui",
+     "lucy_mcbath",
+     "sarah_mcbride",
+     "betty_mccollum",
+     "jim_mcgovern",
+     "lamonica_mciver",
+     "christian_menefee",
+     "omar",
+     "chellie_pingree",
+     "mike_quigley",
+     "raskin",
+     "andrea_salinas",
+     "mary_scanlon",
+     "jan_schakowsky",
+     "lateefah_simon",
+     "greg_stanton",
+     "takano",
+     "bennie_thompson",
+     "tlaib",
+     "jill_tokuda",
+     "paul_tonko",
+     "lauren_underwood",
+     "debbie_wasserman_schultz",
+     "nikema_williams",
+     "frederica_wilson",
+     "linda_sanchez",
+     "seth_moulton",
+     "dave_min",
+     "kweisi_mfume",
+     "haley_stevens",
+     "donald_norcross",
+     "alma_adams",
+     "crockett",
+     "sarah_elfreth",
+     "robert_garcia",
+     "valerie_hoyle",
+     "adriano_espaillat",
+     "chris_deluzio",
+     "laura_friedman",
+     "lori_trahan",
+     "analilia_mejia",
+     "sharice_davids",
+     "lois_frankel",
+     "salud_carbajal",
+     "melanie_stansbury",
+     "becca_balint",
+     "eugene_vindman",
+     "scott_peters",
+     "delia_ramirez",
+     "rick_larsen",
+     "wesley_bell",
+     "madeleine_dean",
+     "bill_foster",
+     "april_mcclain_delaney",
+     "bonnie_watson_coleman",
+     "robert_menendez",
+     "ed_case",
+     "sean_casten",
+     "zoe_lofgren",
+     "jennifer_mcclellan",
+     "joe_courtney",
+     "suhas_subramanyam",
+     "johnny_olszewski",
+     "ayanna_pressley",
+     "james_walkinshaw",
+     "morgan_mcgarvey",
+     "deborah_ross",
+     "shri_thanedar",
+     "eric_sorensen",
+     "stephen_lynch",
+     "ted_lieu",
+     "shontel_brown"
+    ]
+   },
+   "su": {
+    "c": 2
+   },
+   "h": [
+    {
+     "d": "2026-06-11",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9289"
+  },
+  "119|H.R. 9309": {
+   "s": "119",
+   "n": "H.R. 9309",
+   "c": "house",
+   "t": "PRIDE Act of 2026",
+   "m": [
+    {
+     "i": "End DEI Programs",
+     "k": "end_dei",
+     "l": "Would expand federal financial agencies' inclusion offices to cover LGBTQI+ inclusion.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-06-11"
+   },
+   "sp": {
+    "s": [
+     "nikema_williams"
+    ],
+    "c": [
+     "takano",
+     "tlaib",
+     "dina_titus",
+     "adriano_espaillat",
+     "hank_johnson",
+     "chuy_garcia",
+     "raja_krishnamoorthi",
+     "dan_goldman",
+     "robin_kelly",
+     "salud_carbajal",
+     "torres",
+     "stephen_lynch",
+     "sydney_kamlager_dove",
+     "andre_carson",
+     "adelita_grijalva"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-06-11",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9309"
+  },
   "119|H.R. 9393": {
    "s": "119",
    "n": "H.R. 9393",
@@ -23118,6 +23751,42 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10215"
+  },
+  "119|H.R. 10261": {
+   "s": "119",
+   "n": "H.R. 10261",
+   "c": "house",
+   "t": "Edgely Community Protection and Transparency Act",
+   "m": [
+    {
+     "i": "Faster Permits & Reviews",
+     "k": "permitting_reform",
+     "l": "Would require more analysis in environmental reviews of projects that take private property.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-09-03"
+   },
+   "sp": {
+    "s": [
+     "fitzpatrick"
+    ],
+    "c": [
+     "don_davis"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10261"
   },
   "119|H.R. 10332": {
    "s": "119",
@@ -26086,6 +26755,66 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/869"
   },
+  "119|S. 894": {
+   "s": "119",
+   "n": "S. 894",
+   "c": "senate",
+   "t": "Do No Harm Act",
+   "m": [
+    {
+     "i": "Religious Liberty Focus",
+     "k": "religious_liberty",
+     "l": "Would bar use of the Religious Freedom Restoration Act against civil rights, wage and certain other laws.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-03-06"
+   },
+   "sp": {
+    "s": [
+     "booker"
+    ],
+    "c": [
+     "van_hollen",
+     "shaheen",
+     "hickenlooper",
+     "blumenthal",
+     "cortez_masto",
+     "welch",
+     "tammy_baldwin",
+     "wyden",
+     "schiff",
+     "tina_smith",
+     "hirono",
+     "sanders",
+     "duckworth",
+     "markey",
+     "murray",
+     "padilla",
+     "heinrich",
+     "reed",
+     "klobuchar",
+     "fetterman",
+     "warren",
+     "whitehouse",
+     "merkley",
+     "rosen",
+     "gillibrand"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-06",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/894"
+  },
   "119|S. 914": {
    "s": "119",
    "n": "S. 914",
@@ -26216,6 +26945,59 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1213"
+  },
+  "119|S. 1240": {
+   "s": "119",
+   "n": "S. 1240",
+   "c": "senate",
+   "t": "Defending America’s Future Elections Act",
+   "m": [
+    {
+     "i": "Election Security & Ballot Safeguards",
+     "k": "election_security",
+     "l": "Would cancel the executive order requiring proof of citizenship on the federal voter registration form.",
+     "d": "o"
+    },
+    {
+     "i": "Proof of Citizenship to Register",
+     "k": "proof_of_citizenship",
+     "l": "Would cancel the executive order requiring proof of citizenship on the federal voter registration form.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-04-01"
+   },
+   "sp": {
+    "s": [
+     "padilla"
+    ],
+    "c": [
+     "wyden",
+     "angus_king",
+     "schiff",
+     "reed",
+     "booker",
+     "klobuchar",
+     "welch",
+     "slotkin",
+     "merkley",
+     "whitehouse",
+     "hirono",
+     "schatz"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-01",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1240"
   },
   "119|S. 1332": {
    "s": "119",
@@ -29061,6 +29843,151 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4267"
   },
+  "119|S. 4297": {
+   "s": "119",
+   "n": "S. 4297",
+   "c": "senate",
+   "t": "Keep Public Funds in Public Schools Act",
+   "m": [
+    {
+     "i": "School Choice & Education Freedom",
+     "k": "school_choice",
+     "l": "Would repeal the federal tax credit for gifts to private school scholarship groups.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-04-15"
+   },
+   "sp": {
+    "s": [
+     "mark_kelly"
+    ],
+    "c": [
+     "hirono",
+     "sanders",
+     "reed",
+     "lujan",
+     "duckworth",
+     "van_hollen",
+     "schiff",
+     "chris_murphy",
+     "warren",
+     "tina_smith",
+     "blumenthal",
+     "merkley",
+     "coons",
+     "shaheen",
+     "markey",
+     "welch",
+     "blunt_rochester",
+     "angus_king",
+     "wyden",
+     "fetterman",
+     "schumer",
+     "andy_kim",
+     "bennet",
+     "gillibrand",
+     "kaine",
+     "durbin",
+     "heinrich",
+     "padilla",
+     "booker",
+     "gallego",
+     "hickenlooper",
+     "whitehouse",
+     "schatz",
+     "tammy_baldwin",
+     "peters"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-04-15",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4297"
+  },
+  "119|S. 4369": {
+   "s": "119",
+   "n": "S. 4369",
+   "c": "senate",
+   "t": "Absentee and Mail Voter Protection Act",
+   "m": [
+    {
+     "i": "Election Security & Ballot Safeguards",
+     "k": "election_security",
+     "l": "Would cancel the executive order on state citizenship lists and mail ballot delivery.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-04-22"
+   },
+   "sp": {
+    "s": [
+     "padilla"
+    ],
+    "c": [
+     "peters",
+     "durbin",
+     "schumer",
+     "merkley",
+     "alsobrooks",
+     "tammy_baldwin",
+     "bennet",
+     "blumenthal",
+     "blunt_rochester",
+     "booker",
+     "cantwell",
+     "coons",
+     "cortez_masto",
+     "duckworth",
+     "gallego",
+     "gillibrand",
+     "heinrich",
+     "hickenlooper",
+     "hirono",
+     "kaine",
+     "mark_kelly",
+     "andy_kim",
+     "angus_king",
+     "klobuchar",
+     "lujan",
+     "markey",
+     "chris_murphy",
+     "murray",
+     "rosen",
+     "sanders",
+     "schiff",
+     "shaheen",
+     "van_hollen",
+     "warner",
+     "warren",
+     "welch",
+     "whitehouse",
+     "wyden",
+     "slotkin",
+     "reed"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-04-22",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4369"
+  },
   "119|S. 4537": {
    "s": "119",
    "n": "S. 4537",
@@ -30727,6 +31654,57 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5671"
+  },
+  "119|S. 5700": {
+   "s": "119",
+   "n": "S. 5700",
+   "c": "senate",
+   "t": "Medicare at 50 Act",
+   "m": [
+    {
+     "i": "Expand Healthcare Access",
+     "k": "healthcare",
+     "l": "Would let citizens and permanent residents aged 50 to 64 buy into Medicare.",
+     "d": "s"
+    },
+    {
+     "i": "Protect Medicare",
+     "k": "medicare",
+     "l": "Would let citizens and permanent residents aged 50 to 64 buy into Medicare.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-11-10"
+   },
+   "sp": {
+    "s": [
+     "tammy_baldwin"
+    ],
+    "c": [
+     "blumenthal",
+     "merkley",
+     "van_hollen",
+     "reed",
+     "duckworth",
+     "andy_kim",
+     "booker",
+     "markey",
+     "gillibrand",
+     "klobuchar"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-11-10",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5700"
   },
   "119|S. 5747": {
    "s": "119",
@@ -58812,51 +59790,6 @@
     "d": "2026-03-05"
    }
   },
-  "119|H.R. 7909": {
-   "s": "119",
-   "n": "H.R. 7909",
-   "c": "house",
-   "t": "Medicare Expansion and Lowering Costs Now Act",
-   "m": [
-    {
-     "i": "Expand Healthcare Access",
-     "k": "healthcare"
-    },
-    {
-     "i": "Protect Medicare",
-     "k": "medicare"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "house",
-    "d": "2026-03-12"
-   },
-   "sp": {
-    "s": [
-     "raja_krishnamoorthi"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-03-12",
-     "a": "Introduced in the House",
-     "x": "Introduced in House"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7909",
-   "tx": {
-    "v": "Introduced in House",
-    "d": "2026-03-12"
-   },
-   "crs": {
-    "b": "This bill establishes a Medicare buy-in option for certain qualifying individuals and makes a series of other changes relating to health care costs. It also repeals the health provisions that were enacted under what is commonly known as the One Big Beautiful Bill Act.",
-    "x": "Specifically, the bill allows individuals aged 50 to 64 to enroll in Medicare if such individuals would otherwise qualify for Medicare at the age of 65. The Centers for Medicare & Medicaid Services (CMS) must determine enrollment periods and set premiums for the buy-in option established under the bill, in accordance with specified requirements. The CMS must also award grants to states and nonprofit organizations for outreach and enrollment activities relating to the buy-in option. Additionally, the bill repeals the health provisions that were enacted under what is commonly known as the One Big Beautiful Bill Act. Among other provisions, the act required individuals who are eligible for Medicaid as part of the Medicaid expansion population to engage in community service, work, or other activities in order to qualify for Medicaid. (For more information about these and other health provisions in the act, see CRS Report R48633 .) The bill also (1) establishes a supplemental option under Medicare to cover cost-sharing for beneficiaries; (2) establishes an individual market reinsurance program relating to coverage of high-cost individuals, as specified; and (3) expands eligibility for the premium tax credit.",
-    "d": "Introduced in House",
-    "a": "2026-03-12"
-   }
-  },
   "119|H.R. 8402": {
    "s": "119",
    "n": "H.R. 8402",
@@ -59748,53 +60681,6 @@
    "tx": {
     "v": "Introduced in Senate",
     "d": "2026-06-24"
-   }
-  },
-  "119|S. 5700": {
-   "s": "119",
-   "n": "S. 5700",
-   "c": "senate",
-   "t": "Medicare at 50 Act",
-   "m": [
-    {
-     "i": "Protect Medicare",
-     "k": "medicare"
-    }
-   ],
-   "st": "pending",
-   "sl": "Pending — no final action yet",
-   "o": {
-    "c": "senate",
-    "d": "2026-11-10"
-   },
-   "sp": {
-    "s": [
-     "tammy_baldwin"
-    ],
-    "c": [
-     "blumenthal",
-     "merkley",
-     "van_hollen",
-     "reed",
-     "duckworth",
-     "andy_kim",
-     "booker",
-     "markey",
-     "gillibrand",
-     "klobuchar"
-    ]
-   },
-   "h": [
-    {
-     "d": "2026-11-10",
-     "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
-    }
-   ],
-   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5700",
-   "tx": {
-    "v": "Introduced in Senate",
-    "d": "2026-11-10"
    }
   },
   "119|S.J.Res. 48": {
