@@ -279,7 +279,7 @@ export const CARDS = {
     subjects: [], areas: [],
   },
   "agenda-birthcontrol": {
-    main: [R("(?:long-acting reversible )?contracepti"), R("family planning"), R("title x")],
+    main: [R("(?:long-acting reversible )?contracepti"), R("family planning"), R("\\btitle x\\b")],
     side: [R("reproductive health")], direct: R("(?:fund|grant)[^.]{0,80}contracepti"),
     subjects: [], areas: [],
   },
@@ -294,7 +294,7 @@ export const CARDS = {
     subjects: [], areas: [],
   },
   "agenda-corporatehomes": {
-    main: [R("wall street"), R("hedge funds?"), R("road to housing"), R("(?:institutional|corporate|hedge fund|wall street)[^.]{0,60}(?:investors?|landlords?|owners?)[^.]{0,80}(?:single-family|homes)"), R("single-family homes?[^.]{0,80}(?:institutional|large) investors?"), R("homes are for people")],
+    main: [R("(?<!black )wall street"), R("hedge funds?"), R("road to housing"), R("(?:institutional|corporate|hedge fund|wall street)[^.]{0,60}(?:investors?|landlords?|owners?)[^.]{0,80}(?:single-family|homes)"), R("single-family homes?[^.]{0,80}(?:institutional|large) investors?"), R("homes are for people")],
     side: [R("single-family homes?"), R("homebuyers?")], direct: R("(?:prohibit|bar|ban)[^.]{0,80}(?:investors?|funds?|corporations?)[^.]{0,80}single-family"),
     subjects: [], areas: [],
   },
@@ -304,7 +304,7 @@ export const CARDS = {
     subjects: [], areas: [],
   },
   "agenda-socsec400k": {
-    main: [R("social security"), R("\\$400,000"), R("payroll tax cap")],
+    main: [R("social security(?! act\\b)(?! administration)"), R("\\$400,000"), R("payroll tax cap"), R("contribution and benefit base")],
     side: [R("social security trust fund"), R("solvency")], direct: R("(?:social security|payroll)[^.]{0,120}\\$400,000"),
     subjects: [], areas: [],
   },
