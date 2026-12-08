@@ -3448,17 +3448,6 @@
   function compactBadgeHtml(pid, p) {
     try {
       var f = figure(pid, p);
-      if (!f.shows && f.limited) {
-        // LIMITED RECORD: the result, the count it rests on, and no verdict word.
-        return '<button type="button" class="pdxwa-cbadge pdxwa-cbadge-lim" data-pdxwa-cbadge="' + esc(String(pid)) + '"' +
-          jumpAttr('pdxsec-wordaction') +
-          ' data-pdxwa-fig="' + esc(f.stamp) + '"' +
-          ' aria-label="' + esc(f.limited.pct + '% ' + FRAME.metric + '. ' + f.limited.label + '. Open ' + FRAME.label + '.') + '">' +
-            '<span class="pdxwa-cbadge-pct" style="color:' + LIMITED_COLOR + ';">' + f.limited.pct + '%</span>' +
-            '<span class="pdxwa-cbadge-sep" aria-hidden="true">·</span>' +
-            '<span class="pdxwa-cbadge-den">' + esc(f.limited.label) + '</span>' +
-          '</button>';
-      }
       if (!f.shows) return '';
       var v = f.verdict;
       var label = (v && v.label) ? v.label : FRAME.metric;
@@ -3481,6 +3470,25 @@
     } catch (e) { return ''; }
   }
 
+  // LIMITED RECORD CHIP: the result, the count it rests on, and no verdict word.
+  // Its own builder, so compactBadgeHtml above stays the full read's chip exactly
+  // as it was: a face that asks for that one still gets nothing below the floors.
+  function limitedChipHtml(pid, p) {
+    try {
+      var lf = figure(pid, p);
+      if (lf.shows || !lf.limited) return '';
+      return '<button type="button" class="pdxwa-cbadge pdxwa-cbadge-lim" data-pdxwa-cbadge="' + esc(String(pid)) + '"' +
+        jumpAttr('pdxsec-wordaction') +
+        ' data-pdxwa-fig="' + esc(lf.stamp) + '"' +
+        ' aria-label="' + esc(lf.limited.pct + '% ' + FRAME.metric + '. ' + lf.limited.label + '. Open ' + FRAME.label + '.') + '">' +
+          '<span class="pdxwa-cbadge-pct" style="color:' + LIMITED_COLOR + ';">' + lf.limited.pct + '%</span>' +
+          '<span class="pdxwa-cbadge-sep" aria-hidden="true">·</span>' +
+          '<span class="pdxwa-cbadge-den">' + esc(lf.limited.label) + '</span>' +
+        '</button>';
+    } catch (e) { return ''; }
+  }
+  function chipOrLimitedHtml(pid, p) { return compactBadgeHtml(pid, p) || limitedChipHtml(pid, p); }
+
   // Same host discipline as the two strips above, and for the same reason: the
   // letterhead is built from the synchronous word ledger while the roll-call
   // record is still in flight, so on a member profile read() has no percentage yet
@@ -3499,14 +3507,14 @@
     armFigureRepaint(function () {
       return document.querySelector('[data-pdxwa-cbadge-host="' + uid + '"]');
     }, pid, function (host) {
-      host.innerHTML = compactBadgeHtml(pid, p);
+      host.innerHTML = chipOrLimitedHtml(pid, p);
     });
   }
 
   function compactBadgeMount(pid, p) {
     try {
       var uid = ('cbadge-' + String(pid) + '-' + (++_seq)).replace(/[^A-Za-z0-9_-]/g, '');
-      var inner = compactBadgeHtml(pid, p);
+      var inner = chipOrLimitedHtml(pid, p);
       try { setTimeout(function () { bindCompactBadge(uid, pid, p); }, 0); } catch (e) {}
       return '<span class="pdxwa-cbadge-host" data-pdxwa-cbadge-host="' + esc(uid) + '">' + inner + '</span>';
     } catch (e) { return ''; }
@@ -8179,6 +8187,7 @@
     // percentage + verdict word, sized like the status pills it sits among, and a
     // scroll down to the full section. See compactBadgeHtml().
     compactBadgeHtml: compactBadgeHtml,
+    limitedChipHtml: limitedChipHtml,
     compactBadgeMount: compactBadgeMount,
     // WHAT THE GENERATED INDEX ALREADY KNOWS, PUBLISHED FOR THE CHIPS BESIDE IT.
     // formalKnown() is the four-valued read the brief above uses to tell "the

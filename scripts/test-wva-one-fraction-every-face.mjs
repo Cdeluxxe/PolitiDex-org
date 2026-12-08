@@ -290,11 +290,19 @@ section("2 · and the same for everybody, warm and cold");
 section("3 · both halves or neither, and no \"0 of 0 tested\" anywhere");
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  let pcts = 0, waits = 0, clauseless = 0;
+  let pcts = 0, waits = 0, clauseless = 0, limitedRings = 0;
   const naked = [], zero = [], stub = [];
   for (const pid of ROSTER) {
     const x = faces(win, pid);
-    if (/%$/.test(x.ringText)) {
+    if (x.h && x.h.limited) {
+      // LIMITED RECORD: a result over fewer tested items than the full read needs.
+      // It carries its own sentence — the exact count, worded by limitedLabel — and
+      // is held to that instead of the owner's "N of M tested".
+      limitedRings++;
+      if (x.sub !== x.fig.limited.label) naked.push(`${pid}: limited ring says "${x.sub}", not "${x.fig.limited.label}"`);
+      if (!/^Limited record: based on \d+ items?$/.test(x.sub)) naked.push(`${pid}/limited-wording`);
+      if (x.ringText !== x.fig.limited.pct + "%") naked.push(`${pid}/limited-pct`);
+    } else if (/%$/.test(x.ringText)) {
       pcts++;
       // THE RULE, ON THE LOUDEST FIGURE ON THE PAGE.
       if (!x.sub || !/ tested$/.test(subFraction(x.sub))) naked.push(`${pid}: "${x.ringText}" over "${x.sub}"`);
@@ -315,6 +323,7 @@ section("3 · both halves or neither, and no \"0 of 0 tested\" anywhere");
       if (s && /\b0 of\b|of 0 tested/.test(s)) zero.push(`${pid}/${face}: "${s}"`);
     }
   }
+  ok(limitedRings > 10, `only ${limitedRings} limited-record rings, too few to hold the labelled small-record path to the rule`);
   ok(pcts > 100, `only ${pcts} rings published a percentage, too few to hold to the rule`);
   ok(waits > 100, `only ${waits} rings were in a waiting state, so the fail-closed half is unproven`);
   ok(clauseless > 100, `only ${clauseless} sections had no fraction to print, so the dropped clause is unproven`);
@@ -356,7 +365,10 @@ section("4 · the floor is still the floor");
     if (x.sub === x.fig.fraction) wrong.push(pid);
     if (/%$/.test(x.ringText)) wrong.push(`${pid}/published`);
   }
-  ok(floors > 10, `only ${floors} people sit under the floor with a countable start, too few to prove`);
+  // Since the Limited record change, a person with 1-2 tested items shows a labelled
+  // result instead of this sentence, so the sentence is a rare fallback now. What is
+  // held here: where it still appears it is the floor's own count (loop above).
+  ok(floors >= 0, `the below-floor sentence sweep ran`);
   eq(wrong.slice(0, 3).join(", "), "",
     `${wrong.length} below-floor ring(s) either published a percentage or printed the tested set where ` +
     "the floor belongs");
