@@ -11518,6 +11518,51 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1059"
   },
+  "119|H.R. 1089": {
+   "s": "119",
+   "n": "H.R. 1089",
+   "c": "house",
+   "t": "BOWSER Act",
+   "m": [
+    {
+     "i": "D.C. Statehood",
+     "k": "dc_statehood",
+     "l": "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-06"
+   },
+   "sp": {
+    "s": [
+     "andrew_ogles"
+    ],
+    "c": [
+     "luna",
+     "chip_roy",
+     "claudia_tenney",
+     "donalds",
+     "boebert",
+     "joe_wilson",
+     "brandon_gill",
+     "troy_nehls",
+     "mark_harris",
+     "mike_collins"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-06",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1089"
+  },
   "119|H.R. 1108": {
    "s": "119",
    "n": "H.R. 1108",
@@ -12876,6 +12921,51 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1528"
   },
+  "119|H.R. 1535": {
+   "s": "119",
+   "n": "H.R. 1535",
+   "c": "house",
+   "t": "BAD DOGE Act",
+   "m": [
+    {
+     "i": "Department of Government Efficiency (DOGE)",
+     "k": "doge",
+     "l": "Would cancel the executive order that set up the Department of Government Efficiency (DOGE).",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-24"
+   },
+   "sp": {
+    "s": [
+     "dave_min"
+    ],
+    "c": [
+     "melanie_stansbury",
+     "yassamin_ansari",
+     "ayanna_pressley",
+     "crockett",
+     "andrea_salinas",
+     "shri_thanedar",
+     "kevin_mullin"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-02-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1535"
+  },
   "119|H.R. 1566": {
    "s": "119",
    "n": "H.R. 1566",
@@ -13622,6 +13712,42 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1846"
+  },
+  "119|H.R. 1847": {
+   "s": "119",
+   "n": "H.R. 1847",
+   "c": "house",
+   "t": "To codify Executive Order 14158 relating to establishing and implementing the President's Department of Government Efficiency.",
+   "m": [
+    {
+     "i": "Department of Government Efficiency (DOGE)",
+     "k": "doge",
+     "l": "Would write the executive order that set up the Department of Government Efficiency (DOGE) into law.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-05"
+   },
+   "sp": {
+    "s": [
+     "darrell_issa"
+    ],
+    "c": [
+     "cory_mills"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-05",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1847"
   },
   "119|H.R. 1862": {
    "s": "119",
@@ -14402,6 +14528,49 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1980"
   },
+  "119|H.R. 2006": {
+   "s": "119",
+   "n": "H.R. 2006",
+   "c": "house",
+   "t": "DOGE Act",
+   "m": [
+    {
+     "i": "Department of Government Efficiency (DOGE)",
+     "k": "doge",
+     "l": "Would write the Department of Government Efficiency (DOGE) workforce executive order into law.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-10"
+   },
+   "sp": {
+    "s": [
+     "cory_mills"
+    ],
+    "c": [
+     "aaron_bean",
+     "donalds",
+     "barry_moore",
+     "michael_rulli",
+     "victoria_spartz",
+     "darrell_issa",
+     "mary_miller",
+     "keith_self"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2006"
+  },
   "119|H.R. 2010": {
    "s": "119",
    "n": "H.R. 2010",
@@ -15029,6 +15198,58 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2561"
   },
+  "119|H.R. 2601": {
+   "s": "119",
+   "n": "H.R. 2601",
+   "c": "house",
+   "t": "Delete DOGE Act",
+   "m": [
+    {
+     "i": "Department of Government Efficiency (DOGE)",
+     "k": "doge",
+     "l": "Would cut off and take back federal funds for the Department of Government Efficiency (DOGE) and its executive orders.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-04-02"
+   },
+   "sp": {
+    "s": [
+     "sara_jacobs"
+    ],
+    "c": [
+     "jayapal",
+     "nydia_velazquez",
+     "tlaib",
+     "juan_vargas",
+     "nanette_barragan",
+     "jim_mcgovern",
+     "lois_frankel",
+     "hank_johnson",
+     "suzanne_bonamici",
+     "shri_thanedar",
+     "jan_schakowsky",
+     "brad_sherman",
+     "james_walkinshaw",
+     "jennifer_mcclellan"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-04-02",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2601"
+  },
   "119|H.R. 2622": {
    "s": "119",
    "n": "H.R. 2622",
@@ -15619,6 +15840,39 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3062"
+  },
+  "119|H.R. 3072": {
+   "s": "119",
+   "n": "H.R. 3072",
+   "c": "house",
+   "t": "DOGE Codification Act of 2025",
+   "m": [
+    {
+     "i": "Department of Government Efficiency (DOGE)",
+     "k": "doge",
+     "l": "Would write the actions and savings of the Department of Government Efficiency (DOGE) into law.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-04-29"
+   },
+   "sp": {
+    "s": [
+     "luna"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-29",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3072"
   },
   "119|H.R. 3089": {
    "s": "119",
@@ -21558,6 +21812,77 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7974"
   },
+  "119|H.R. 8031": {
+   "s": "119",
+   "n": "H.R. 8031",
+   "c": "house",
+   "t": "GUARDRAILS Act",
+   "m": [
+    {
+     "i": "AI Safety Rules",
+     "k": "ai_regulation",
+     "l": "Would cancel the December 2025 executive order that challenges state AI laws.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-03-20"
+   },
+   "sp": {
+    "s": [
+     "donald_beyer"
+    ],
+    "c": [
+     "ted_lieu",
+     "doris_matsui",
+     "sara_jacobs",
+     "april_mcclain_delaney",
+     "jake_auchincloss",
+     "becca_balint",
+     "nanette_barragan",
+     "suzanne_bonamici",
+     "sean_casten",
+     "judy_chu",
+     "gilbert_cisneros",
+     "angie_craig",
+     "maxine_dexter",
+     "lizzie_fletcher",
+     "bill_foster",
+     "valerie_foushee",
+     "laura_friedman",
+     "khanna",
+     "sarah_mcbride",
+     "betty_mccollum",
+     "morgan_mcgarvey",
+     "jim_mcgovern",
+     "robert_menendez",
+     "kelly_morrison",
+     "mike_quigley",
+     "luz_rivas",
+     "hillary_scholten",
+     "takano",
+     "tlaib",
+     "paul_tonko",
+     "bonnie_watson_coleman",
+     "john_larson",
+     "nikema_williams"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-03-20",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8031"
+  },
   "119|H.R. 8147": {
    "s": "119",
    "n": "H.R. 8147",
@@ -24072,6 +24397,72 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10879"
   },
+  "119|H.R. 10974": {
+   "s": "119",
+   "n": "H.R. 10974",
+   "c": "house",
+   "t": "DHS Funding Accountability Act",
+   "m": [
+    {
+     "i": "Border Wall",
+     "k": "border_wall",
+     "l": "Would take back unspent border wall, border agent and immigration detention money from the 2025 reconciliation law.",
+     "d": "o"
+    },
+    {
+     "i": "Mass Deportations & Border Security",
+     "k": "deportations",
+     "l": "Would take back unspent border wall, border agent and immigration detention money from the 2025 reconciliation law.",
+     "d": "o"
+    },
+    {
+     "i": "Strong Border & Enforcement",
+     "k": "border_security",
+     "l": "Would take back unspent border wall, border agent and immigration detention money from the 2025 reconciliation law.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-11-10"
+   },
+   "sp": {
+    "s": [
+     "lauren_underwood"
+    ],
+    "c": [
+     "lateefah_simon",
+     "bonnie_watson_coleman",
+     "nancy_pelosi",
+     "jan_schakowsky",
+     "mike_quigley",
+     "stephen_lynch",
+     "shontel_brown",
+     "betty_mccollum",
+     "shri_thanedar",
+     "brittany_pettersen",
+     "chris_deluzio",
+     "john_mannion",
+     "suzanne_bonamici",
+     "seth_moulton",
+     "madeleine_dean",
+     "norma_torres"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-11-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10974"
+  },
   "119|H.R. 11003": {
    "s": "119",
    "n": "H.R. 11003",
@@ -26180,6 +26571,43 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/422"
+  },
+  "119|S. 440": {
+   "s": "119",
+   "n": "S. 440",
+   "c": "senate",
+   "t": "BOWSER Act",
+   "m": [
+    {
+     "i": "D.C. Statehood",
+     "k": "dc_statehood",
+     "l": "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-02-06"
+   },
+   "sp": {
+    "s": [
+     "lee"
+    ],
+    "c": [
+     "rick_scott",
+     "blackburn"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-06",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/440"
   },
   "119|S. 447": {
    "s": "119",
@@ -29222,6 +29650,51 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3546"
   },
+  "119|S. 3557": {
+   "s": "119",
+   "n": "S. 3557",
+   "c": "senate",
+   "t": "States' Right to Regulate AI Act",
+   "m": [
+    {
+     "i": "AI Safety Rules",
+     "k": "ai_regulation",
+     "l": "Would bar federal funds for the December 2025 executive order that challenges state AI laws.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-12-17"
+   },
+   "sp": {
+    "s": [
+     "markey"
+    ],
+    "c": [
+     "van_hollen",
+     "welch",
+     "wyden",
+     "sanders",
+     "schiff",
+     "booker",
+     "lujan",
+     "klobuchar",
+     "padilla",
+     "durbin"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-12-17",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3557"
+  },
   "119|S. 3625": {
    "s": "119",
    "n": "S. 3625",
@@ -29806,6 +30279,46 @@
     "d": "Introduced in Senate",
     "a": "2026-03-18"
    }
+  },
+  "119|S. 4216": {
+   "s": "119",
+   "n": "S. 4216",
+   "c": "senate",
+   "t": "GUARDRAILS Act",
+   "m": [
+    {
+     "i": "AI Safety Rules",
+     "k": "ai_regulation",
+     "l": "Would cancel the December 2025 executive order that challenges state AI laws.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-03-26"
+   },
+   "sp": {
+    "s": [
+     "schatz"
+    ],
+    "c": [
+     "coons",
+     "blunt_rochester",
+     "chris_murphy",
+     "andy_kim",
+     "duckworth"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-03-26",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4216"
   },
   "119|S. 4267": {
    "s": "119",

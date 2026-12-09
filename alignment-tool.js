@@ -199,6 +199,16 @@
       // POLARITY: 'support' = more IRS funding or staff. 'oppose' = cut or defund the IRS. No `lean`.
       irs_funding: { label: '🧾 IRS Funding', chip: 'Fund the IRS, including more staff to collect taxes owed and help filers', cat: 'gov', stanceKeys: [], keywords: ['irs funding','internal revenue service','irs budget','irs enforcement','irs staffing'] },
       gov_waste:          { label: '🧹 Cut Waste, Not Services', chip: 'Cut duplicate programs and improper payments before raising any taxes', cat: 'gov', stanceKeys: ['debt'], keywords: ['waste','wasteful spending','government efficiency','fraud','accountability','audit','streamline','reform','spending cut','improper payments','duplicate programs'] },
+      // Tagger batch 9 (Dec 2026); key only, no position seeded.
+      // SCOPE (doge): the Department of Government Efficiency itself — the U.S. DOGE Service, its
+      // temporary organization and teams, and the executive orders that set it up. Creating,
+      // funding, keeping or writing it into law; defunding, repealing or ending it. A narrower key
+      // under Cut Waste, Not Services, same family. Bills that only ask DOGE for reports, audits or
+      // disclosure, or limit its data access, are neither side. Layoffs stay on
+      // federal_workforce_cuts and across-the-board cuts on cut_spending.
+      // POLARITY: 'support' = create, fund, keep or codify DOGE or its orders. 'oppose' = defund,
+      // repeal or end DOGE or its orders. No `lean`.
+      doge: { label: '🏛 Department of Government Efficiency (DOGE)', chip: 'Keep the Department of Government Efficiency (DOGE) and write it into law', cat: 'gov', parent: 'gov_waste', stanceKeys: [], keywords: ['department of government efficiency','u.s. doge service','us doge service','doge service','doge codification'] },
       // SCOPE, narrowed August 2026. This key used to absorb anything with the word
       // "regulation" in it, and both of its directions meant two opposite things at
       // once: 'support' held both "fewer federal rules" (CRA disapprovals, REINS,
@@ -1981,7 +1991,7 @@
         keys: ['healthcare_market','health_drug_prices','health_balance','healthcare','health_mental','health_rural','medical_freedom','social_security','healthcare_costs','tobacco_nicotine','public_health_vs_chemical_liability','safety_net_work_requirements','medicare','medicaid','aca_subsidies','insulin_costs','opioid_crisis','food_safety','medical_debt','long_term_care','pandemic_preparedness'] },
       { key: 'spending_debt_waste', label: '🧾 Government Spending, Debt & Waste',
         blurb: 'Federal spending, the national debt, balanced budgets, rooting out waste, and the case for funding public services instead.',
-        keys: ['lower_taxes','gov_waste','gov_balance','national_debt','audit_spending','end_fed','gov_regulation','cut_spending','gov_services','wealth_inequality_tax_fairness','debt_ceiling','snap_benefits','postal_service','federal_workforce_cuts','estate_tax','corporate_tax_rate','irs_funding','government_shutdowns'] },
+        keys: ['lower_taxes','gov_waste','gov_balance','national_debt','audit_spending','end_fed','gov_regulation','cut_spending','gov_services','wealth_inequality_tax_fairness','debt_ceiling','snap_benefits','postal_service','federal_workforce_cuts','estate_tax','corporate_tax_rate','irs_funding','government_shutdowns','doge'] },
       { key: 'abortion_repro', label: '🕊 Abortion / Reproductive Rights',
         blurb: 'Abortion access, limits and exceptions, and reproductive freedom.',
         keys: ['pro_life','repro_balance','pro_choice','ivf_access','mifepristone','contraception_access'] },

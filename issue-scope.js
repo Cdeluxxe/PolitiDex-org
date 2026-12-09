@@ -480,6 +480,7 @@
     tax_middle_class: "Tax cuts aimed at middle-income households, such as credits or a larger standard deduction.",
     wealth_inequality_tax_fairness: "Whether the highest-earning households and largest corporations should pay a larger share of taxes.",
     gov_waste: "Cutting duplicate programs and improper payments before any tax increase.",
+    doge: "Whether to keep, fund and write into law the Department of Government Efficiency (DOGE).",
     gov_balance: "A middle-ground view on the federal budget: balance it over time using both spending cuts and closing tax loopholes.",
     gov_services: "Protecting Social Security, Medicaid and other public services, including by raising taxes on top earners if needed.",
     social_security: "Protecting Social Security and Medicare benefits from cuts or privatization.",
