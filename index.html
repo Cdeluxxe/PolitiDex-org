@@ -3835,6 +3835,86 @@ window.PDXLazy = (function () {
        failed stylesheet or a stale shell to open a door that is not in the
        building. The three locks moved with the room. -->
 
+  <!-- ── SLIM HOMEPAGE ──────────────────────────────────────────────────────
+       The homepage is a front door, not a table of contents. This block is the
+       whole of the slimming that CSS can do: the "Read a record" strip becomes one
+       scrolling line, the tiles get short on a phone, the live-proof strip shows
+       one card with a "See more" link, the empty issue-compare mount and the
+       empty take-action card stop taking room, and the footer is tighter. No link
+       was removed by any rule here — a hidden description is still in the markup. -->
+  <style id="pdx-slim-home">
+    /* The work layer starts closed. It is revealed by a link or opener that names one
+       of the surfaces inside it, never by scrolling past. (These two rules lived in
+       the <style> of the "Start where you already are" chooser, which is gone.) */
+    #pdx-door-work { display: none; }
+    #pdx-door-work.is-open { display: block; }
+
+    /* "Read a record" — one line, scrolls sideways. All 17 links stay real anchors. */
+    .pdx-hs-crawl { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; width: 100%; max-width: 100%;
+      margin: 0 0 .75rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .pdx-hs-crawl::-webkit-scrollbar { display: none; }
+    .pdx-hs-crawl > * { flex: 0 0 auto; }
+    .pdx-hs-crawl-a { padding: .2rem 0; }
+
+    /* The promise line and the claim line: one short line each. */
+    #hero .hero-body { margin-bottom: .9rem; font-size: 1.05rem; line-height: 1.4; }
+    @media (min-width: 640px) { #hero .hero-body { font-size: 1.25rem; } }
+
+    /* The three rows. On a phone the tiles are one compact line each (icon + name);
+       the longer description stays in the markup for screen readers and shows from
+       481px up. */
+    @media (max-width: 480px) {
+      #pdx-home-destinations { margin-top: 1.1rem; }
+      #pdx-home-destinations p.pdxdest-row-h { margin: .7rem 0 .4rem; font-size: .85rem; }
+      #pdx-home-destinations .pdxdest-grid .pdxdest { flex-direction: row; align-items: center; gap: .45rem; min-height: 0; padding: .55rem .6rem; }
+      #pdx-home-destinations .pdxdest-grid .pdxdest-ico { font-size: 1.15rem; flex: 0 0 auto; }
+      #pdx-home-destinations .pdxdest-grid .pdxdest-lb { font-size: 1.05rem; }
+      #pdx-home-destinations .pdxdest-grid .pdxdest-sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      #pdx-home-destinations .pdxdest-grid .pdxdest--talk { flex-direction: column; align-items: flex-start; justify-content: center; gap: .2rem; text-align: left; }
+      #pdx-home-destinations .pdxdest-grid .pdxdest--talk .pdxdest-main { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: .45rem; text-decoration: none; text-align: left; width: 100%; }
+      #pdx-home-destinations .pdxdest-grid .pdxdest--talk .pdxdest-subs { display: flex; justify-content: flex-start; gap: .7rem; width: 100%; padding-left: 1.6rem; font-size: .72rem; }
+    }
+
+    /* Live from the record: one card and a "See more" link. */
+    #live-proof { margin-top: 1.25rem; }
+    #live-proof .pdxlp-sub { display: none; }
+    #live-proof .pdxlp-head { margin-bottom: .5rem; }
+    #live-proof .pdxlp-row { grid-template-columns: 1fr; max-width: 26rem; margin: 0 auto; }
+    #live-proof .pdxlp-row > .pdxlp-chip:nth-child(n+2) { display: none; }
+    #live-proof .pdxlp-more { text-align: center; margin: .5rem 0 0; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+    #live-proof .pdxlp-more a { color: #9ec8ff; text-decoration: none; }
+    #live-proof .pdxlp-more a:hover, #live-proof .pdxlp-more a:focus-visible { text-decoration: underline; }
+
+    /* Issue comparison is a mount that only the tool fills; empty, it takes no room. */
+    #issue-compare:not(:has(#ic-body:not(:empty))) { display: none; }
+
+    /* Take action: the civic footprint lives on /me now, so here it is one line. */
+    #pdx-take-action { padding-top: .75rem; padding-bottom: .25rem; }
+    #pdx-take-action #pdx-impact { display: none; }
+    .pdx-fp-link { margin: 0 0 .6rem; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
+    .pdx-fp-link a { color: #9ec8ff; text-decoration: none; }
+    .pdx-fp-link a:hover, .pdx-fp-link a:focus-visible { text-decoration: underline; }
+    #pdx-take-action #pdx-actions { padding: 0 0 .75rem; }
+    #pdx-take-action .pdx-act-card:not(:has(.pdx-act-group)) { padding: .75rem .9rem; }
+    #pdx-take-action .pdx-act-card:not(:has(.pdx-act-group)) .pdx-act-ico { width: 34px; height: 34px; font-size: 17px; }
+    #pdx-take-action .pdx-act-card:not(:has(.pdx-act-group)) .pdx-act-h { font-size: 1.1rem; }
+    #pdx-take-action .pdx-act-card:not(:has(.pdx-act-group)) .pdx-act-sub { font-size: .8rem; margin-top: .2rem; }
+
+    /* Footer: same links, less air. */
+    #pdx-home-footer { padding-top: 1.5rem; padding-bottom: 1.25rem; }
+    @media (max-width: 767px) {
+      #pdx-home-footer .pdx-ft-brand img { height: 3rem !important; }
+      #pdx-home-footer .pdx-ft-brand > div { margin-bottom: .6rem !important; }
+      #pdx-home-footer .pdx-ft-brand > p { margin-top: .5rem !important; }
+      #pdx-home-footer .pdx-ft-brand > div:last-child { display: none; }
+      #pdx-home-footer .pdx-ft-cols { gap: 1rem !important; }
+      #pdx-home-footer .pdx-ft-cols .flex-col { gap: .35rem !important; }
+      #pdx-home-footer .pdx-ft-cols > div > div:first-child { margin-bottom: .45rem !important; }
+    }
+  </style>
+
       </head>
 <body class="bg-navy-900 text-white font-body">
 
@@ -5828,7 +5908,6 @@ window.PDXLazy = (function () {
            file, not a record of everything. -->
       <p class="hero-body max-w-2xl mx-auto mb-6 px-4 text-steel-100 text-base sm:text-xl leading-relaxed font-body filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
         <strong class="text-white font-extrabold">A free, nonpartisan record of what politicians say and how they actually vote.</strong>
-        Start with the people who already hold power over you.
       </p>
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
         <!-- The fallback chain matters: this button is in the first frame, and
@@ -5863,9 +5942,8 @@ window.PDXLazy = (function () {
            two labelled eye entries in the chrome are the ones the copy suite
            counts. -->
       <p class="mt-4 px-2 text-steel-300 text-sm sm:text-base leading-relaxed font-body">
-        Or paste something a politician said and PolitiDex looks for the vote behind it — the receipt, or the contradiction.
+        Paste a claim and we find the vote behind it.
         <button type="button" onclick="if(window.pdxOpenEye){window.pdxOpenEye();}" class="underline decoration-dotted underline-offset-4 text-gold-300 hover:text-gold-200 font-700">Search the record →</button>
-        <span class="block mt-1 text-steel-500 text-xs sm:text-sm italic">e.g. “They voted to protect Social Security.”</span>
       </p>
     </div>
 
@@ -6132,27 +6210,10 @@ window.PDXLazy = (function () {
        which is the whole reason they were relocated in the first place: a section
        that paints at the top and then jumps somewhere else is worse than either
        position. Nothing observes or re-parents them at runtime. -->
-  <div id="pdx-door-truth" class="pdx-chapter-bridge" role="separator" style="display:none;"
-       aria-label="Door 1 — the record: what they said against what they did">
-    <style>
-      .pdx-chapter-bridge{max-width:64rem;margin:0 auto;padding:2.4rem 1.25rem 0.4rem;text-align:center;}
-      .pdx-chapter-bridge .pcb-eyebrow{display:flex;align-items:center;gap:0.9rem;justify-content:center;margin-bottom:0.9rem;}
-      .pdx-chapter-bridge .pcb-eyebrow span.pcb-line{flex:1 1 auto;height:1px;max-width:6rem;}
-      .pdx-chapter-bridge .pcb-eyebrow span.pcb-line.l{background:linear-gradient(90deg,transparent,rgba(148,163,184,0.35));}
-      .pdx-chapter-bridge .pcb-eyebrow span.pcb-line.r{background:linear-gradient(90deg,rgba(148,163,184,0.35),transparent);}
-      .pdx-chapter-bridge .pcb-kicker{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;font-size:0.68rem;color:#8aa0c4;white-space:nowrap;}
-      .pdx-chapter-bridge .pcb-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.55rem,4vw,2.35rem);letter-spacing:0.03em;color:#fff;line-height:1.06;margin:0 0 0.5rem;}
-      .pdx-chapter-bridge .pcb-title .pcb-accent{background:linear-gradient(90deg,#f87171,#fbbf24);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
-      .pdx-chapter-bridge .pcb-title .pcb-accent-cool{background:linear-gradient(90deg,#60a5fa,#f5c842);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
-      .pdx-chapter-bridge .pcb-sub{font-family:'Barlow',sans-serif;font-size:0.95rem;line-height:1.55;color:#9fb4d4;max-width:40rem;margin:0 auto;}
-      .pdx-chapter-bridge .pcb-sub strong{color:#e6eefb;font-weight:700;}
-      @media (max-width:480px){.pdx-chapter-bridge{padding-top:1.9rem;}.pdx-chapter-bridge .pcb-eyebrow span.pcb-line{max-width:2.5rem;}}
-    </style>
-    <div class="pcb-eyebrow"><span class="pcb-line l"></span><span class="pcb-kicker">Door 1 · The Record</span><span class="pcb-line r"></span></div>
-    <h2 class="pcb-title">Work inside the <span class="pcb-accent">record</span>.</h2>
-    <p class="pcb-sub">Pick a direction. Each one opens a working surface, not another explainer.</p>
-  </div>
-
+  <!-- The "DOOR 1 · THE RECORD" bridge (#pdx-door-truth) was cut from the
+       homepage: it only repeated the hero's own promise before the chooser it
+       headed, and the chooser is gone too (see below). The script near the end
+       of this block that fades the bridge in guards for its absence. -->
 
   <!-- ══════════════════ DOOR 1'S FIVE DOORS · the entry system ══════════════
        WHAT THIS REPLACED, AND WHY.
@@ -6192,64 +6253,12 @@ window.PDXLazy = (function () {
        is a fair question to ask before committing to a direction; it is one strip
        of three chips rather than three sections, so it is proof rather than
        another chapter. -->
-  <nav id="pdx-door-modes" aria-label="Door 1 — pick a direction into the record">
-    <style>
-      #pdx-door-modes{max-width:64rem;margin:0 auto;padding:0.9rem 1.25rem 0.2rem;}
-      #pdx-door-modes .pdm-grid{display:grid;gap:0.55rem;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));}
-      #pdx-door-modes .pdm{display:flex;flex-direction:column;align-items:flex-start;gap:0.18rem;
-        text-align:left;cursor:pointer;min-height:5.1rem;padding:0.6rem 0.7rem;border-radius:0.75rem;
-        background:linear-gradient(160deg,rgba(30,45,80,0.5),rgba(10,15,30,0.42));
-        border:1px solid rgba(148,163,184,0.24);border-left:3px solid var(--pdm-c,#60a5fa);
-        transition:transform .12s ease,border-color .15s ease,background .15s ease;}
-      #pdx-door-modes .pdm:hover,#pdx-door-modes .pdm:focus-visible{transform:translateY(-2px);
-        border-color:var(--pdm-c,#60a5fa);background:linear-gradient(160deg,rgba(40,60,105,0.6),rgba(12,18,36,0.5));}
-      #pdx-door-modes .pdm-ico{font-size:1.05rem;line-height:1;}
-      #pdx-door-modes .pdm-lb{font-family:'Bebas Neue',sans-serif;font-size:1.02rem;letter-spacing:0.035em;
-        color:#fff;line-height:1.05;}
-      #pdx-door-modes .pdm-sub{font-family:'Barlow',sans-serif;font-size:0.7rem;line-height:1.3;color:#9db1d0;}
-      #pdx-door-modes .pdm-hint{font-family:'Barlow Condensed',sans-serif;font-size:0.63rem;font-weight:800;
-        letter-spacing:0.13em;text-transform:uppercase;color:#7f93b4;margin:0.55rem 0 0.35rem;}
-      /* The work layer starts closed. It is revealed by a door, or by a hash
-         that names one of the surfaces inside it — never by scrolling past. */
-      #pdx-door-work{display:none;}
-      #pdx-door-work.is-open{display:block;}
-      @media (max-width:480px){
-        #pdx-door-modes{padding:0.7rem 0.9rem 0.2rem;}
-        #pdx-door-modes .pdm-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0.45rem;}
-        #pdx-door-modes .pdm{min-height:4.6rem;padding:0.55rem 0.6rem;}
-        #pdx-door-modes .pdm-lb{font-size:0.94rem;}
-        #pdx-door-modes .pdm-sub{font-size:0.66rem;}
-      }
-    </style>
-    <div class="pdm-hint">Start where you already are</div>
-    <div class="pdm-grid">
-      <button type="button" class="pdm" style="--pdm-c:#60a5fa;" onclick="window.pdxDoor&&window.pdxDoor('person')">
-        <span class="pdm-ico" aria-hidden="true">🧑‍⚖️</span>
-        <span class="pdm-lb">A person</span>
-        <span class="pdm-sub">Look anyone up. Formal record first.</span>
-      </button>
-      <button type="button" class="pdm" style="--pdm-c:#f5c842;" onclick="window.pdxDoor&&window.pdxDoor('claim')">
-        <span class="pdm-ico" aria-hidden="true">👁️</span>
-        <span class="pdm-lb">A claim</span>
-        <span class="pdm-sub">Paste it. We check it against the receipts.</span>
-      </button>
-      <button type="button" class="pdm" style="--pdm-c:#4ade80;" onclick="window.pdxDoor&&window.pdxDoor('issue')">
-        <span class="pdm-ico" aria-hidden="true">🧭</span>
-        <span class="pdm-lb">An issue</span>
-        <span class="pdm-sub">Where everyone stands, on one issue.</span>
-      </button>
-      <button type="button" class="pdm" style="--pdm-c:#c084fc;" onclick="window.pdxDoor&&window.pdxDoor('bill')">
-        <span class="pdm-ico" aria-hidden="true">🏛️</span>
-        <span class="pdm-lb">A bill or vote</span>
-        <span class="pdm-sub">One measure, split by what it touches.</span>
-      </button>
-      <button type="button" class="pdm" style="--pdm-c:#fb923c;" onclick="window.pdxDoor&&window.pdxDoor('mine')">
-        <span class="pdm-ico" aria-hidden="true">📍</span>
-        <span class="pdm-lb">My people</span>
-        <span class="pdm-sub">Your resolved seats, and their records.</span>
-      </button>
-    </div>
-  </nav>
+  <!-- "Start where you already are" (#pdx-door-modes) was merged into the
+       three-row tiles in the hero. Its five buttons opened things the tiles
+       already name: a person / a claim → Find the Record (the search), an issue →
+       Issues & Stances, a bill or vote → The Library, my people → Who Represents
+       Me. The desk they scrolled to is still here, collapsed until something
+       opens it (a search result, a menu item or a link with a #hash). -->
 
 
   <!-- ── LIVE PROOF · the record as this browser actually has it ──────────────
@@ -6292,6 +6301,45 @@ window.PDXLazy = (function () {
   <section id="pdx-door1-workspace" hidden>
     <div id="pdx-d1-body"></div>
   </section>
+  <!-- THE DESK STARTS FOLDED ON THE HOMEPAGE. It used to be a 0.95-screen block
+       in the middle of the page that most visitors scrolled past. It is not gone:
+       the All-Seeing Eye, the menu items, the #say-vs-do / #issue-front-door /
+       #hr1-showcase links and every pdxDoor* opener still land on it, and each of
+       those unfolds it first. Nothing in door1-workspace.js changed. -->
+  <style>#pdx-door1-workspace:not(.pdx-d1-on){display:none!important;}</style>
+  <script>
+  (function () {
+    var sec = document.getElementById('pdx-door1-workspace');
+    if (!sec) return;
+    function on() { try { sec.classList.add('pdx-d1-on'); } catch (e) {} }
+    var WORK = /^#(hero-receipt|say-vs-do|issue-front-door|hr1-showcase|pdx-door1-workspace|pdx-d1-body)$/;
+    function chk() { if (WORK.test(location.hash || '')) on(); }
+    chk();
+    window.addEventListener('hashchange', chk);
+    function wrap(o, k) {
+      var f = o && o[k];
+      if (typeof f !== 'function' || f.__pdxD1) return;
+      var g = function () { on(); return f.apply(this, arguments); };
+      g.__pdxD1 = 1;
+      try { o[k] = g; } catch (e) {}
+    }
+    function wrapAll() {
+      try {
+        Object.keys(window).forEach(function (k) { if (/^pdxDoor/.test(k)) wrap(window, k); });
+        var D = window.PDXDoor1;
+        if (D) ['open', 'next', 'toDesk', 'arrive'].forEach(function (k) { wrap(D, k); });
+        var w = document.getElementById('pdx-door-work');
+        if (w && !wrapAll.obs && window.MutationObserver) {
+          wrapAll.obs = new MutationObserver(function () { if (w.classList.contains('is-open')) on(); });
+          wrapAll.obs.observe(w, { attributes: true, attributeFilter: ['class'] });
+          if (w.classList.contains('is-open')) on();
+        }
+      } catch (e) {}
+    }
+    document.addEventListener('DOMContentLoaded', wrapAll);
+    window.addEventListener('load', wrapAll);
+  })();
+  </script>
 
   <!-- ── THE WORK LAYER · what the doors open ─────────────────────────────────
        The four surfaces below were the mandatory middle of Door 1. They are byte
@@ -7811,11 +7859,14 @@ window.PDXLazy = (function () {
        adopt these nodes by id instead of creating their own. The "Contact your
        rep" tile and menu rows link here. -->
   <div id="pdx-take-action" class="max-w-5xl mx-auto px-4">
+    <!-- The civic-footprint card moved to /me (PersonalDex). #pdx-impact stays here,
+         hidden, because impact-tracker.js and ballot-actions.js adopt it by id. -->
+    <p class="pdx-fp-link"><a href="/me">📊 See your civic footprint →</a></p>
     <section id="pdx-impact" class="pdx-impact" aria-label="Your personal impact"></section>
     <section id="pdx-actions" aria-label="Take action on your ballot"></section>
   </div>
 
-  <footer class="relative border-t border-white/5 py-10 md:py-14 px-4 overflow-hidden" style="background:linear-gradient(180deg,rgba(10,15,30,1) 0%,rgba(5,8,18,1) 100%);">
+  <footer id="pdx-home-footer" class="relative border-t border-white/5 py-10 md:py-14 px-4 overflow-hidden" style="background:linear-gradient(180deg,rgba(10,15,30,1) 0%,rgba(5,8,18,1) 100%);">
     <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-crimson-600 via-white/80 to-blue-700"></div>
     <div class="absolute inset-0 pointer-events-none" style="opacity:0.03;">
       <div class="absolute top-12 left-[10%] text-5xl">&#9733;</div>
@@ -7827,7 +7878,7 @@ window.PDXLazy = (function () {
 
     <div class="relative max-w-6xl mx-auto">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 mb-6">
-        <div class="md:col-span-4 text-center md:text-left">
+        <div class="md:col-span-4 text-center md:text-left pdx-ft-brand">
           <div class="flex items-center justify-center md:justify-start gap-2.5 mb-4">
             <img src="/assets/politidex-wordmark.png" alt="PolitiDex — Bound by Truth" width="720" height="393" loading="lazy" decoding="async" style="height:5.5rem;width:auto;max-width:100%;" />
             <sup class="font-display" style="font-size:0.75rem;opacity:0.7;align-self:flex-start;">™</sup>
@@ -7841,7 +7892,7 @@ window.PDXLazy = (function () {
         </div>
 
         <div class="md:col-span-8">
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 md:gap-5 text-sm font-condensed tracking-widest uppercase">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 md:gap-5 text-sm font-condensed tracking-widest uppercase pdx-ft-cols">
             <div>
               <div class="text-white font-700 mb-3 text-xs flex items-center gap-1.5"><span class="text-crimson-400">&#9670;</span> Platform</div>
               <div class="flex flex-col gap-2.5 text-steel-400">
