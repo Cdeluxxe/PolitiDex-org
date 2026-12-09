@@ -3307,6 +3307,49 @@ window.PDXLazy = (function () {
       .pdx-hs-intro { font-size: .8rem; }
     }
 
+    /* Stated-positions card (no voting record yet): same frame, portrait, issue
+       colours and Word vs Action box as the record cards, given more weight with a
+       tinted ground, a top accent line and a set-off header. Look only: no score,
+       count, bar or verdict is added. Scoped with :has() to the card that holds the
+       .pdx-hs-stated wrapper hero-showcase.js prints. */
+    .pdx-hs-card:has(.pdx-hs-stated) {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(120% 70% at 0% 0%, rgba(96,165,250,.22), rgba(96,165,250,0) 58%),
+        radial-gradient(90% 60% at 100% 100%, rgba(245,200,66,.10), rgba(245,200,66,0) 60%),
+        linear-gradient(180deg, rgba(17,26,52,.94), rgba(10,15,30,.86));
+      border-color: rgba(147,197,253,.32);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .pdx-hs-card:has(.pdx-hs-stated)::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+      background: linear-gradient(90deg, #60a5fa, #93c5fd 45%, #f5c842);
+    }
+    .pdx-hs-stated .pdx-hs-head {
+      margin: -.2rem -.3rem 0; padding: .45rem .4rem .7rem;
+      border-bottom: 1px solid rgba(147,197,253,.20);
+    }
+    .pdx-hs-stated .pdx-hs-face {
+      border-color: rgba(147,197,253,.5);
+      box-shadow: 0 0 0 3px rgba(96,165,250,.16), 0 6px 16px rgba(0,0,0,.35);
+    }
+    .pdx-hs-stated .pdx-hs-face-mono {
+      background: linear-gradient(145deg, rgba(96,165,250,.38), rgba(30,58,110,.6));
+      color: #dbeafe;
+    }
+    .pdx-hs-stated .pdx-hs-fm { margin-top: .75rem; }
+    .pdx-hs-stated .pdx-hs-fm-chip { padding-top: .42rem; padding-bottom: .42rem; }
+    .pdx-hs-stated .pdx-hs-fm-chip[data-ic] {
+      border-color: rgba(255,255,255,.10); border-left-color: var(--pdx-ic);
+      background: linear-gradient(90deg, var(--pdx-ic-soft, var(--pdx-ic-wash, transparent)), rgba(255,255,255,.035) 80%);
+    }
+    .pdx-hs-stated .pdx-hs-signal {
+      margin-top: .75rem; padding: .55rem .7rem;
+      border: 1px dashed rgba(147,197,253,.40);
+      background: linear-gradient(90deg, rgba(96,165,250,.12), rgba(255,255,255,.02));
+    }
+    .pdx-hs-stated .pdx-hs-sig-read { color: #dbeafe; }
+
     /* Motion is opt-out, and the opt-out is total: no transition anywhere. The
        renderer independently refuses to auto-advance under this preference, so
        the carousel only ever moves when a person moves it. */

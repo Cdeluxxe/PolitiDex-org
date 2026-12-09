@@ -531,7 +531,7 @@
         esc(x.label) + '</span></span>';
     }).join('');
     var more = all.length - shown.length;
-    return headHtml(c, d) +
+    return '<div class="pdx-hs-stated">' + headHtml(c, d) +
       (chips
         ? '<div class="pdx-hs-fm"><p class="pdx-hs-fm-h"><span class="pdx-hs-fm-t">Stated positions</span>' +
             '<span class="pdx-hs-fm-n">' + all.length + ' on file</span></p>' +
@@ -542,7 +542,8 @@
       // The engine's own signal block, handed a plain "not tested" verdict and no
       // figure, so no percentage and no breakdown can print.
       signalHtml({ verdict: { ico: '\u2014', label: 'Not tested yet' },
-        signal: 'No voting record on file yet, so nothing they have said can be checked against a vote.' }, null);
+        signal: 'No voting record on file yet, so nothing they have said can be checked against a vote.' }, null) +
+      '</div>';
   }
 
   // THE FORMAL RECORD LEADS, as it does on every other surface in the app: the
