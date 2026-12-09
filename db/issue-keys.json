@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 220,
+  "count": 221,
   "keys": [
     "aca_subsidies",
     "ai_deepfakes_elections",
@@ -47,6 +47,7 @@
     "deportations",
     "dev_district_finance",
     "disaster_resilience",
+    "doge",
     "e_verify",
     "econ_balance",
     "econ_corp_account",
@@ -731,6 +732,13 @@
       "recovery",
       "natural disaster",
       "preparedness"
+    ],
+    "doge": [
+      "department of government efficiency",
+      "u.s. doge service",
+      "us doge service",
+      "doge service",
+      "doge codification"
     ],
     "e_verify": [
       "e-verify",
