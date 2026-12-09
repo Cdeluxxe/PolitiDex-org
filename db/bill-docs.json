@@ -3140,6 +3140,12 @@
    "t": "To prohibit individuals who are not citizens of the United States from voting in elections in the District of Columbia",
    "m": [
     {
+     "i": "D.C. Self-Rule (Home Rule)",
+     "k": "dc_home_rule",
+     "l": "Would bar non-citizens from voting in D.C. elections and repeal a D.C. voting law.",
+     "d": "o"
+    },
+    {
      "i": "Election Security & Ballot Safeguards",
      "k": "election_security",
      "l": "Would have barred non-citizens from voting in District of Columbia elections; the House passed it 262-143.",
@@ -5091,6 +5097,12 @@
    "c": "house",
    "t": "An amendment numbered 28 printed in Part B of House Report 119-628 to strike section 10205 (relating to uniformity of pesticide labeling), section 10206 (relating to authority of States), and section 10207 (relating to lawful use of authorized pesticides).",
    "m": [
+    {
+     "i": "Pesticide Review & Safety Rules",
+     "k": "pesticide_rules",
+     "l": "Would strike the farm bill sections limiting state and local pesticide rules and lawsuits.",
+     "d": "s"
+    },
     {
      "i": "Whose Rule Governs: State or Federal",
      "k": "states_federal_power",
@@ -7883,6 +7895,12 @@
      "k": "healthcare",
      "l": "Reduced federal Medicaid spending and tightened Medicaid enrolment and eligibility processes.",
      "d": "o"
+    },
+    {
+     "i": "Farm Bill & Farm Programs",
+     "k": "farm_programs",
+     "l": "Raised farm reference prices and crop insurance support, and extended Dairy Margin Coverage.",
+     "d": "s"
     },
     {
      "i": "Farmers & Rural Communities",
@@ -10875,6 +10893,12 @@
    "t": "To prohibit individuals who are not citizens of the United States from voting in elections in the District of Columbia",
    "m": [
     {
+     "i": "D.C. Self-Rule (Home Rule)",
+     "k": "dc_home_rule",
+     "l": "Would bar non-citizens from voting in D.C. elections and repeal a D.C. voting law.",
+     "d": "o"
+    },
+    {
      "i": "Election Security & Ballot Safeguards",
      "k": "election_security",
      "l": "Would bar anyone who is not a U.S. citizen from voting in a District of Columbia election; the House passed it 266-148.",
@@ -11517,6 +11541,57 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1059"
+  },
+  "119|H.R. 1089": {
+   "s": "119",
+   "n": "H.R. 1089",
+   "c": "house",
+   "t": "BOWSER Act",
+   "m": [
+    {
+     "i": "D.C. Self-Rule (Home Rule)",
+     "k": "dc_home_rule",
+     "l": "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+     "d": "o"
+    },
+    {
+     "i": "D.C. Statehood",
+     "k": "dc_statehood",
+     "l": "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-06"
+   },
+   "sp": {
+    "s": [
+     "andrew_ogles"
+    ],
+    "c": [
+     "luna",
+     "chip_roy",
+     "claudia_tenney",
+     "donalds",
+     "boebert",
+     "joe_wilson",
+     "brandon_gill",
+     "troy_nehls",
+     "mark_harris",
+     "mike_collins"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-06",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1089"
   },
   "119|H.R. 1108": {
    "s": "119",
@@ -12876,6 +12951,51 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1528"
   },
+  "119|H.R. 1535": {
+   "s": "119",
+   "n": "H.R. 1535",
+   "c": "house",
+   "t": "BAD DOGE Act",
+   "m": [
+    {
+     "i": "Department of Government Efficiency (DOGE)",
+     "k": "doge",
+     "l": "Would cancel the executive order that set up the Department of Government Efficiency (DOGE).",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-02-24"
+   },
+   "sp": {
+    "s": [
+     "dave_min"
+    ],
+    "c": [
+     "melanie_stansbury",
+     "yassamin_ansari",
+     "ayanna_pressley",
+     "crockett",
+     "andrea_salinas",
+     "shri_thanedar",
+     "kevin_mullin"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-02-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1535"
+  },
   "119|H.R. 1566": {
    "s": "119",
    "n": "H.R. 1566",
@@ -13622,6 +13742,42 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1846"
+  },
+  "119|H.R. 1847": {
+   "s": "119",
+   "n": "H.R. 1847",
+   "c": "house",
+   "t": "To codify Executive Order 14158 relating to establishing and implementing the President's Department of Government Efficiency.",
+   "m": [
+    {
+     "i": "Department of Government Efficiency (DOGE)",
+     "k": "doge",
+     "l": "Would write the executive order that set up the Department of Government Efficiency (DOGE) into law.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-05"
+   },
+   "sp": {
+    "s": [
+     "darrell_issa"
+    ],
+    "c": [
+     "cory_mills"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-05",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1847"
   },
   "119|H.R. 1862": {
    "s": "119",
@@ -14402,6 +14558,49 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1980"
   },
+  "119|H.R. 2006": {
+   "s": "119",
+   "n": "H.R. 2006",
+   "c": "house",
+   "t": "DOGE Act",
+   "m": [
+    {
+     "i": "Department of Government Efficiency (DOGE)",
+     "k": "doge",
+     "l": "Would write the Department of Government Efficiency (DOGE) workforce executive order into law.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-03-10"
+   },
+   "sp": {
+    "s": [
+     "cory_mills"
+    ],
+    "c": [
+     "aaron_bean",
+     "donalds",
+     "barry_moore",
+     "michael_rulli",
+     "victoria_spartz",
+     "darrell_issa",
+     "mary_miller",
+     "keith_self"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2006"
+  },
   "119|H.R. 2010": {
    "s": "119",
    "n": "H.R. 2010",
@@ -14559,6 +14758,12 @@
    "c": "house",
    "t": "To require the District of Columbia to comply with federal immigration laws.",
    "m": [
+    {
+     "i": "D.C. Self-Rule (Home Rule)",
+     "k": "dc_home_rule",
+     "l": "Would bar D.C. from limiting how its officials share immigration status or honor DHS detainers.",
+     "d": "o"
+    },
     {
      "i": "End Sanctuary Cities",
      "k": "sanctuary_cities",
@@ -15028,6 +15233,58 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2561"
+  },
+  "119|H.R. 2601": {
+   "s": "119",
+   "n": "H.R. 2601",
+   "c": "house",
+   "t": "Delete DOGE Act",
+   "m": [
+    {
+     "i": "Department of Government Efficiency (DOGE)",
+     "k": "doge",
+     "l": "Would cut off and take back federal funds for the Department of Government Efficiency (DOGE) and its executive orders.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-04-02"
+   },
+   "sp": {
+    "s": [
+     "sara_jacobs"
+    ],
+    "c": [
+     "jayapal",
+     "nydia_velazquez",
+     "tlaib",
+     "juan_vargas",
+     "nanette_barragan",
+     "jim_mcgovern",
+     "lois_frankel",
+     "hank_johnson",
+     "suzanne_bonamici",
+     "shri_thanedar",
+     "jan_schakowsky",
+     "brad_sherman",
+     "james_walkinshaw",
+     "jennifer_mcclellan"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2025-04-02",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2601"
   },
   "119|H.R. 2622": {
    "s": "119",
@@ -15619,6 +15876,39 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3062"
+  },
+  "119|H.R. 3072": {
+   "s": "119",
+   "n": "H.R. 3072",
+   "c": "house",
+   "t": "DOGE Codification Act of 2025",
+   "m": [
+    {
+     "i": "Department of Government Efficiency (DOGE)",
+     "k": "doge",
+     "l": "Would write the actions and savings of the Department of Government Efficiency (DOGE) into law.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-04-29"
+   },
+   "sp": {
+    "s": [
+     "luna"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-04-29",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3072"
   },
   "119|H.R. 3089": {
    "s": "119",
@@ -18106,6 +18396,12 @@
    "t": "To limit youth offender status in the District of Columbia to individuals 18 years of age or younger, to direct the Attorney General of the District of Columbia to establish and operate a publicly accessible website containing updated statistics on juvenile crime in the District of Columbia, to amend the District of Columbia Home Rule Act to prohibit the Council of the District of Columbia from enacting changes to existing criminal liability sentences, and for other purposes.",
    "m": [
     {
+     "i": "D.C. Self-Rule (Home Rule)",
+     "k": "dc_home_rule",
+     "l": "Would change D.C.'s juvenile sentencing law and stop its council from changing criminal sentences.",
+     "d": "o"
+    },
+    {
      "i": "Tough on Crime",
      "k": "tough_on_crime",
      "l": "Would cut the District’s youth offender ceiling from 24 to 18 and end sentences below mandatory minimums; the House passed it 240-179.",
@@ -18311,6 +18607,12 @@
    "t": "To lower the age at which a minor may be tried as an adult for certain criminal offenses in the District of Columbia to 14 years of age.",
    "m": [
     {
+     "i": "D.C. Self-Rule (Home Rule)",
+     "k": "dc_home_rule",
+     "l": "Would let D.C. minors aged 14 and up be tried as adults, changing D.C.'s own law.",
+     "d": "o"
+    },
+    {
      "i": "Tough on Crime",
      "k": "tough_on_crime",
      "l": "Would send District minors 14 and older charged with listed violent offences to adult court; the House passed it 225-203.",
@@ -18365,6 +18667,12 @@
      "i": "Criminal Justice Reform",
      "k": "justice_reform",
      "l": "Would require mandatory cash bail in the District for certain offenses that threaten public safety; the House passed it 237-179.",
+     "d": "o"
+    },
+    {
+     "i": "D.C. Self-Rule (Home Rule)",
+     "k": "dc_home_rule",
+     "l": "Would require jail before trial and after conviction for violent crimes in D.C.",
      "d": "o"
     },
     {
@@ -20710,6 +21018,12 @@
    "t": "Farm, Food, and National Security Act (2026 Farm Bill, House)",
    "m": [
     {
+     "i": "Farm Bill & Farm Programs",
+     "k": "farm_programs",
+     "l": "Would renew farm commodity programs, dairy support and crop insurance through fiscal year 2031.",
+     "d": "s"
+    },
+    {
      "i": "Farmers & Rural Communities",
      "k": "rural_ag",
      "l": "Would reauthorize farm commodity programs, crop insurance and reference prices for producers; the House passed it 224-200.",
@@ -20720,6 +21034,10 @@
      "k": "family_support",
      "l": "Would reauthorize SNAP and nutrition programs, the largest share of farm-bill spending; the House passed it 224-200.",
      "d": "s"
+    },
+    {
+     "i": "Pesticide Review & Safety Rules",
+     "k": "pesticide_rules"
     },
     {
      "i": "Practical Stewardship",
@@ -21557,6 +21875,77 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7974"
+  },
+  "119|H.R. 8031": {
+   "s": "119",
+   "n": "H.R. 8031",
+   "c": "house",
+   "t": "GUARDRAILS Act",
+   "m": [
+    {
+     "i": "AI Safety Rules",
+     "k": "ai_regulation",
+     "l": "Would cancel the December 2025 executive order that challenges state AI laws.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-03-20"
+   },
+   "sp": {
+    "s": [
+     "donald_beyer"
+    ],
+    "c": [
+     "ted_lieu",
+     "doris_matsui",
+     "sara_jacobs",
+     "april_mcclain_delaney",
+     "jake_auchincloss",
+     "becca_balint",
+     "nanette_barragan",
+     "suzanne_bonamici",
+     "sean_casten",
+     "judy_chu",
+     "gilbert_cisneros",
+     "angie_craig",
+     "maxine_dexter",
+     "lizzie_fletcher",
+     "bill_foster",
+     "valerie_foushee",
+     "laura_friedman",
+     "khanna",
+     "sarah_mcbride",
+     "betty_mccollum",
+     "morgan_mcgarvey",
+     "jim_mcgovern",
+     "robert_menendez",
+     "kelly_morrison",
+     "mike_quigley",
+     "luz_rivas",
+     "hillary_scholten",
+     "takano",
+     "tlaib",
+     "paul_tonko",
+     "bonnie_watson_coleman",
+     "john_larson",
+     "nikema_williams"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-03-20",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8031"
   },
   "119|H.R. 8147": {
    "s": "119",
@@ -22943,8 +23332,14 @@
    "t": "People Over Poison Act",
    "m": [
     {
-     "i": "Public Health vs. Chemical Company Liability",
+     "i": "Chemical & Pesticide Maker Liability",
      "k": "public_health_vs_chemical_liability",
+     "l": "Would protect state-law lawsuits over pesticide labels and packaging.",
+     "d": "s"
+    },
+    {
+     "i": "Pesticide Review & Safety Rules",
+     "k": "pesticide_rules",
      "l": "Would protect state-law lawsuits over pesticide labels and packaging.",
      "d": "s"
     }
@@ -23117,8 +23512,14 @@
    "t": "Americans vs. Poisonous Pesticides Act",
    "m": [
     {
-     "i": "Public Health vs. Chemical Company Liability",
+     "i": "Chemical & Pesticide Maker Liability",
      "k": "public_health_vs_chemical_liability",
+     "l": "Would stop federal law from blocking state claims that match pesticide misbranding rules.",
+     "d": "s"
+    },
+    {
+     "i": "Pesticide Review & Safety Rules",
+     "k": "pesticide_rules",
      "l": "Would stop federal law from blocking state claims that match pesticide misbranding rules.",
      "d": "s"
     }
@@ -23690,8 +24091,14 @@
    "t": "Pesticide Harm Accountability Act",
    "m": [
     {
-     "i": "Public Health vs. Chemical Company Liability",
+     "i": "Chemical & Pesticide Maker Liability",
      "k": "public_health_vs_chemical_liability",
+     "l": "Would protect certain state-law pesticide injury claims from federal preemption.",
+     "d": "s"
+    },
+    {
+     "i": "Pesticide Review & Safety Rules",
+     "k": "pesticide_rules",
      "l": "Would protect certain state-law pesticide injury claims from federal preemption.",
      "d": "s"
     }
@@ -24071,6 +24478,72 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10879"
+  },
+  "119|H.R. 10974": {
+   "s": "119",
+   "n": "H.R. 10974",
+   "c": "house",
+   "t": "DHS Funding Accountability Act",
+   "m": [
+    {
+     "i": "Border Wall",
+     "k": "border_wall",
+     "l": "Would take back unspent border wall, border agent and immigration detention money from the 2025 reconciliation law.",
+     "d": "o"
+    },
+    {
+     "i": "Mass Deportations & Border Security",
+     "k": "deportations",
+     "l": "Would take back unspent border wall, border agent and immigration detention money from the 2025 reconciliation law.",
+     "d": "o"
+    },
+    {
+     "i": "Strong Border & Enforcement",
+     "k": "border_security",
+     "l": "Would take back unspent border wall, border agent and immigration detention money from the 2025 reconciliation law.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-11-10"
+   },
+   "sp": {
+    "s": [
+     "lauren_underwood"
+    ],
+    "c": [
+     "lateefah_simon",
+     "bonnie_watson_coleman",
+     "nancy_pelosi",
+     "jan_schakowsky",
+     "mike_quigley",
+     "stephen_lynch",
+     "shontel_brown",
+     "betty_mccollum",
+     "shri_thanedar",
+     "brittany_pettersen",
+     "chris_deluzio",
+     "john_mannion",
+     "suzanne_bonamici",
+     "seth_moulton",
+     "madeleine_dean",
+     "norma_torres"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-11-10",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10974"
   },
   "119|H.R. 11003": {
    "s": "119",
@@ -26181,6 +26654,49 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/422"
   },
+  "119|S. 440": {
+   "s": "119",
+   "n": "S. 440",
+   "c": "senate",
+   "t": "BOWSER Act",
+   "m": [
+    {
+     "i": "D.C. Self-Rule (Home Rule)",
+     "k": "dc_home_rule",
+     "l": "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+     "d": "o"
+    },
+    {
+     "i": "D.C. Statehood",
+     "k": "dc_statehood",
+     "l": "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-02-06"
+   },
+   "sp": {
+    "s": [
+     "lee"
+    ],
+    "c": [
+     "rick_scott",
+     "blackburn"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-06",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/440"
+  },
   "119|S. 447": {
    "s": "119",
    "n": "S. 447",
@@ -28290,8 +28806,14 @@
    "t": "Pesticide Injury Accountability Act of 2025",
    "m": [
     {
-     "i": "Public Health vs. Chemical Company Liability",
+     "i": "Chemical & Pesticide Maker Liability",
      "k": "public_health_vs_chemical_liability",
+     "l": "Would let people sue over injuries caused by pesticides.",
+     "d": "s"
+    },
+    {
+     "i": "Pesticide Review & Safety Rules",
+     "k": "pesticide_rules",
      "l": "Would let people sue over injuries caused by pesticides.",
      "d": "s"
     }
@@ -29222,6 +29744,51 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3546"
   },
+  "119|S. 3557": {
+   "s": "119",
+   "n": "S. 3557",
+   "c": "senate",
+   "t": "States' Right to Regulate AI Act",
+   "m": [
+    {
+     "i": "AI Safety Rules",
+     "k": "ai_regulation",
+     "l": "Would bar federal funds for the December 2025 executive order that challenges state AI laws.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2025-12-17"
+   },
+   "sp": {
+    "s": [
+     "markey"
+    ],
+    "c": [
+     "van_hollen",
+     "welch",
+     "wyden",
+     "sanders",
+     "schiff",
+     "booker",
+     "lujan",
+     "klobuchar",
+     "padilla",
+     "durbin"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-12-17",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3557"
+  },
   "119|S. 3625": {
    "s": "119",
    "n": "S. 3625",
@@ -29806,6 +30373,46 @@
     "d": "Introduced in Senate",
     "a": "2026-03-18"
    }
+  },
+  "119|S. 4216": {
+   "s": "119",
+   "n": "S. 4216",
+   "c": "senate",
+   "t": "GUARDRAILS Act",
+   "m": [
+    {
+     "i": "AI Safety Rules",
+     "k": "ai_regulation",
+     "l": "Would cancel the December 2025 executive order that challenges state AI laws.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "senate",
+    "d": "2026-03-26"
+   },
+   "sp": {
+    "s": [
+     "schatz"
+    ],
+    "c": [
+     "coons",
+     "blunt_rochester",
+     "chris_murphy",
+     "andy_kim",
+     "duckworth"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-03-26",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4216"
   },
   "119|S. 4267": {
    "s": "119",
@@ -58750,8 +59357,8 @@
      "k": "rural_ag"
     },
     {
-     "i": "Food Dyes & Additives",
-     "k": "food_safety"
+     "i": "Food Safety & FDA Oversight",
+     "k": "food_drug_safety"
     },
     {
      "i": "Homelessness Policy",
@@ -58866,8 +59473,8 @@
        "k": "rural_ag"
       },
       {
-       "i": "Food Dyes & Additives",
-       "k": "food_safety"
+       "i": "Food Safety & FDA Oversight",
+       "k": "food_drug_safety"
       },
       {
        "i": "Housing Affordability",

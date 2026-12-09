@@ -895,3 +895,13 @@ Searched 2026-10-11 for the 101 roster rows still painting the building after wa
 - `dballard` — Derek Ballard, U.S. House Candidate — Cannot identify person: no 'Derek Ballard' among Utah 2026 congressional candidates (only an unrelated SLC designer); no own campaign site or Facebook Page found.
 - `jjohnson` — Jen Johnson, U.S. House Candidate — Cannot identify person: no 'Jen Johnson' in UT-4 2026 field (Ballotpedia/Deseret list Kennedy, Larsen, Wright, Burt and convention candidates); no own campaign site or Facebook Page found.
 <!-- /person-photos-wave-1d -->
+
+<!-- person-photos-congress-alumni -->
+## Person photos, former members of Congress on the roster
+
+Checked 2026-12-08: every current member of Congress on the roster already has a portrait (529 of 539 names in the unitedstates/congress-legislators current file are matched by Bioguide ID on a roster photo; the other 10 are either on the roster under a Wikimedia Commons official portrait or have no roster row). This pass looked at roster rows with no portrait whose name and state match exactly one person in the current or historical congress-legislators files. Ten are the same person as a former member of Congress, so they get the official Bioguide portrait from unitedstates/images (U.S. government work, public domain):
+
+`ben_mcadams`, `mcnerney_ca`, `jerry_carl`, `doug_jones_al`, `mary_peltola`, `xavier_becerra`, `hilda_solis`, `david_jolly`, `colin_allred`, `elaine_luria` — all at `https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/<BIOGUIDE>.jpg`, each URL checked for HTTP 200 image/jpeg.
+
+Not stored: same-name matches that are a different person (for example state legislators who share a name with a former member), `greg_lopez` (no image in the project), and `john_conyers` (the roster row is John Conyers III, not the former member).
+<!-- /person-photos-congress-alumni -->

@@ -23,7 +23,7 @@ const ok = (c, m) => { if (!c) { console.error("FAIL:", m); rmSync(dir, { recurs
 const PIN = {
   "us-118-hr-4366": { title: "Consolidated Appropriations Act, 2024", now: ["snap_benefits", "veterans", "pro_life", "nato_commitment", "russia_sanctions", "medicaid", "opioid_crisis"], gone: [] },
   "us-118-hr-4665": { title: "Department of State, Foreign Operations, and Related Programs Appropriations Act, 2024", now: ["usaid_foreign_aid", "israel_military_aid", "taiwan_support", "religious_liberty"], gone: [] },
-  "us-119-hr-3944": { title: "Military Construction, Veterans Affairs, and Related Agencies Appropriations Act, 2026", now: ["veterans", "rural_ag", "food_safety"], gone: [] },
+  "us-119-hr-3944": { title: "Military Construction, Veterans Affairs, and Related Agencies Appropriations Act, 2026", now: ["veterans", "rural_ag", "food_drug_safety"], gone: [] },
   "us-117-hr-7776": { title: "James M. Inhofe National Defense Authorization Act for Fiscal Year 2023", now: ["taiwan_support", "ukraine_aid", "israel_military_aid", "nato_commitment", "cybersecurity", "water"], gone: [] },
   "us-117-hr-5323": { title: "Iron Dome Supplemental Appropriations Act, 2022", now: ["israel_military_aid"], gone: [] },
   "us-119-hr-1528": { title: "America Works Act of 2025", now: ["snap_benefits"], gone: [] },

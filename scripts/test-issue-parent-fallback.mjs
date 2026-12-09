@@ -52,6 +52,10 @@ const EXPECT = {
   e_verify: "border_security", bail_reform: "justice_reform", civil_asset_forfeiture: "justice_reform",
   private_prisons: "justice_reform", lobbying_revolving_door: "gov_transparency", pardon_power: "checks_balances",
   school_library_books: "edu_parental", foreign_farmland_ownership: "china_policy",
+  // tagger batch 9
+  doge: "gov_waste",
+  // key sweep batch 1
+  dc_home_rule: "dc_statehood", pesticide_rules: "public_health_vs_chemical_liability", farm_programs: "rural_ag", food_safety: "food_drug_safety",
 };
 const parents = Object.keys(W.ISSUE_MAP).filter((k) => W.ISSUE_MAP[k].parent);
 eq(parents.sort().join(","), Object.keys(EXPECT).sort().join(","), "exactly the reviewed pairs declare a parent");

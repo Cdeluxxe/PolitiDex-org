@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 220,
+  "count": 225,
   "keys": [
     "aca_subsidies",
     "ai_deepfakes_elections",
@@ -40,6 +40,7 @@
     "datacenter_growth",
     "datacenter_power",
     "datacenter_water",
+    "dc_home_rule",
     "dc_statehood",
     "death_penalty",
     "debt_ceiling",
@@ -47,6 +48,7 @@
     "deportations",
     "dev_district_finance",
     "disaster_resilience",
+    "doge",
     "e_verify",
     "econ_balance",
     "econ_corp_account",
@@ -70,9 +72,11 @@
     "estate_tax",
     "ev_mandates",
     "family_support",
+    "farm_programs",
     "fed_independence",
     "federal_workforce_cuts",
     "flag_burning",
+    "food_drug_safety",
     "food_safety",
     "foreign_balance",
     "foreign_election_interference",
@@ -151,6 +155,7 @@
     "pandemic_preparedness",
     "pardon_power",
     "permitting_reform",
+    "pesticide_rules",
     "police_reform",
     "postal_service",
     "power_of_purse",
@@ -651,6 +656,12 @@
       "conservation",
       "stratos"
     ],
+    "dc_home_rule": [
+      "dc home rule",
+      "d.c. home rule",
+      "home rule act",
+      "district of columbia home rule"
+    ],
     "dc_statehood": [
       "dc statehood",
       "d.c. statehood",
@@ -731,6 +742,13 @@
       "recovery",
       "natural disaster",
       "preparedness"
+    ],
+    "doge": [
+      "department of government efficiency",
+      "u.s. doge service",
+      "us doge service",
+      "doge service",
+      "doge codification"
     ],
     "e_verify": [
       "e-verify",
@@ -1003,6 +1021,17 @@
       "adoption",
       "parents"
     ],
+    "farm_programs": [
+      "farm bill",
+      "farm programs",
+      "commodity programs",
+      "crop insurance",
+      "reference prices",
+      "agriculture improvement act",
+      "price loss coverage",
+      "agriculture risk coverage",
+      "farm safety net"
+    ],
     "fed_independence": [
       "fed independence",
       "federal reserve independence",
@@ -1025,14 +1054,22 @@
       "flag protection amendment",
       "burning the american flag"
     ],
+    "food_drug_safety": [
+      "food safety",
+      "food safety inspection",
+      "foodborne illness",
+      "food recall",
+      "food and drug safety",
+      "fda funding",
+      "fda oversight"
+    ],
     "food_safety": [
       "food dyes",
       "artificial dyes",
       "food additives",
       "ultra-processed",
       "gras loophole",
-      "red 3",
-      "food safety"
+      "red 3"
     ],
     "foreign_balance": [
       "foreign policy",
@@ -1906,6 +1943,17 @@
       "ferc",
       "project delay",
       "litigation window"
+    ],
+    "pesticide_rules": [
+      "pesticide",
+      "pesticides",
+      "pesticide registration",
+      "pesticide review",
+      "registration review",
+      "fifra",
+      "federal insecticide, fungicide",
+      "pesticide labeling",
+      "pesticide preemption"
     ],
     "police_reform": [
       "police accountability",

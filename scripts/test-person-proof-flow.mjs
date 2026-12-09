@@ -75,8 +75,8 @@ const WA = win.PDXWordAction, CS = win.PDXConsistency, SPINE = win.PDXProfileSpi
   const K = SPINE.STAGE_KEYS;
   const at = (k) => K.indexOf(k);
   ok(at("standout") + 1 === at("verdict"), "Word vs Action's stage sits directly under the formal-record summary");
-  ok(at("verdict") + 2 === at("explore") && at("verdict") + 1 === at("moneyglance"), "the topic tree's stage follows Word vs Action (Money at a glance sits between them since the profile trim)");
-  ok(at("explore") + 1 === at("receipts"), "the Evidence stage follows the topic tree's stage");
+  ok(at("verdict") + 1 === at("explore") && at("explore") + 1 === at("moneyglance"), "the topic tree's stage follows Word vs Action directly (Money at a glance sits under the tree since the compact profile pass)");
+  ok(at("moneyglance") + 1 === at("receipts"), "the Evidence stage follows Money at a glance, which follows the topic tree's stage");
   ok(at("receipts") + 1 === at("record"), "voting highlights and bills (record stage) follow the Evidence stage");
   for (const later of ["signature", "tension", "money", "you", "drawers"]) {
     ok(at(later) > at("record"), `${later} stays lower than the voting highlights and bills`);

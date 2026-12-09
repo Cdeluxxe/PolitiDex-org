@@ -112,15 +112,11 @@ const noteCount = (html) =>
   let html = ctx.window._vrTeachHtml([omni, proc]);
   ok(noteCount(html) === 1, `3: still exactly one note (got ${noteCount(html)})`);
   ok(!html.includes("vr-orientation"), "3: orientation retired after a definition was opened");
-  ok(html.includes("vr-teach"), "3: the omnibus note takes the slot next");
-  ok(!html.includes('data-pdxl-note="vr-procedural"'), "3: procedural still waits its turn");
+  // The omnibus note came off the profile (owner's call, Dec 2026), so the slot
+  // passes straight from orientation to the procedural note.
+  ok(!html.includes("vr-teach"), "3: the omnibus note no longer takes the slot");
+  ok(html.includes('data-pdxl-note="vr-procedural"'), "3: procedural takes the slot after orientation");
 
-  // Dismiss the omnibus note the way the surface persists it.
-  store.slots.pdx_voting_prefs = Object.assign({}, store.slots.pdx_voting_prefs, { omniNoteHidden: 1 });
-  ctx = load(store);
-  html = ctx.window._vrTeachHtml([omni, proc]);
-  ok(noteCount(html) === 1, `3: still exactly one note (got ${noteCount(html)})`);
-  ok(html.includes('data-pdxl-note="vr-procedural"'), "3: procedural takes the slot last");
 
   // And once everything is dismissed the surface is quiet.
   ctx.window.PDXLearn.dismissNote("vr-procedural");
@@ -140,8 +136,8 @@ const noteCount = (html) =>
     "4: a record with no multi-issue and no procedural votes gets no topical note");
   ok(ctx.window._vrTeachHtml([plain, proc]).includes("vr-procedural"),
     "4: the procedural note appears only once a procedural vote is present");
-  ok(ctx.window._vrTeachHtml([plain, omni]).includes("vr-teach"),
-    "4: the omnibus note appears only once a multi-issue measure is present");
+  ok(!ctx.window._vrTeachHtml([plain, omni]).includes("vr-teach"),
+    "4: a multi-issue measure no longer brings up the omnibus note");
 }
 
 // ── 5. Without the education layer the surface is unchanged ──────────────────
@@ -152,8 +148,8 @@ const noteCount = (html) =>
   const ctx = load(newStore(), false); // pdx-learn.js never loads
   ok(ctx.window.PDXLearn === undefined, "5: the education layer really is absent");
   const html = ctx.window._vrTeachHtml([omni, proc]);
-  ok(noteCount(html) === 1, `5: no PDXLearn → still exactly one note (got ${noteCount(html)})`);
-  ok(html.includes("vr-teach"), "5: the pre-existing omnibus note is unaffected");
+  ok(noteCount(html) === 0, `5: no PDXLearn → no note at all now that the omnibus note is gone (got ${noteCount(html)})`);
+  ok(!html.includes("vr-teach"), "5: the omnibus note is gone");
   ok(!html.includes("pdxl-note"), "5: the education-backed notes degrade to nothing");
   ok(ctx.window._vrTeachHtml([proc]) === "",
     "5: no PDXLearn and nothing else eligible → no note, no throw");

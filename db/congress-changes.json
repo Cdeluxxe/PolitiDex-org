@@ -16251,6 +16251,160 @@
  "status": [
   {
    "date": "2026-12-05",
+   "key": "119|H.R. 1089",
+   "sitting": "119",
+   "number": "H.R. 1089",
+   "title": "BOWSER Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1089"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 10974",
+   "sitting": "119",
+   "number": "H.R. 10974",
+   "title": "DHS Funding Accountability Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10974"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 1535",
+   "sitting": "119",
+   "number": "H.R. 1535",
+   "title": "BAD DOGE Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1535"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 1847",
+   "sitting": "119",
+   "number": "H.R. 1847",
+   "title": "To codify Executive Order 14158 relating to establishing and implementing the President's Department of Government Efficiency.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1847"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 2006",
+   "sitting": "119",
+   "number": "H.R. 2006",
+   "title": "DOGE Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2006"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 2601",
+   "sitting": "119",
+   "number": "H.R. 2601",
+   "title": "Delete DOGE Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2601"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 3072",
+   "sitting": "119",
+   "number": "H.R. 3072",
+   "title": "DOGE Codification Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3072"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 8031",
+   "sitting": "119",
+   "number": "H.R. 8031",
+   "title": "GUARDRAILS Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8031"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 3557",
+   "sitting": "119",
+   "number": "S. 3557",
+   "title": "States' Right to Regulate AI Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/3557"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 4216",
+   "sitting": "119",
+   "number": "S. 4216",
+   "title": "GUARDRAILS Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4216"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 440",
+   "sitting": "119",
+   "number": "S. 440",
+   "title": "BOWSER Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/440"
+  },
+  {
+   "date": "2026-12-05",
    "key": "119|H.R. 10261",
    "sitting": "119",
    "number": "H.R. 10261",

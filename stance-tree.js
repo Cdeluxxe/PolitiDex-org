@@ -1087,10 +1087,8 @@
     if (rc && rc.why && rc.why.note) s += rc.why.note + ' ';
     if (lf.cue && lf.said.stated && rc && rc.onRecord) s += lf.cue.label + ' — ' + lf.cue.note + ' ';
     if (lf.patternOnly) s += PATTERN_ONLY_NOTE + ' ';
-    // The vehicle, in full, after the record it qualifies — a screen reader that
-    // heard "Thin opposes, 3 on file" and nothing else has been told the same
-    // half-truth the printed tag exists to end.
-    if (lf.vehicle) s += lf.vehicle.line + '. ';
+    // The package tag and its spoken sentence are no longer printed on the profile page
+    // (owner's call, Dec 2026). lf.vehicle is still read; only the display came off.
     return s + 'Opens the issue dossier.';
   }
 
@@ -1214,8 +1212,6 @@
             (lf.cue ? '<span class="pdxtree-cue c-' + escAttr(lf.cue.key) + '">' +
                         esc(lf.cue.label) + '</span>' : '') +
             (lf.patternOnly ? '<span class="pdxtree-tag">' + esc(PATTERN_ONLY_TAG) + '</span>' : '') +
-            (lf.vehicle ? '<span class="pdxtree-veh" title="' + escAttr(lf.vehicle.note) + '">' +
-                            '\uD83D\uDE82 ' + esc(VEHICLE_TAG) + '</span>' : '') +
           '</span>' +
           '<span class="pdxtree-go" aria-hidden="true">›</span>' +
         '</button>' +

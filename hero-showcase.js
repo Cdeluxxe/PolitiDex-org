@@ -84,6 +84,7 @@
   // "Has this member's record lane finished asking?" Owned by consistency.js, which
   // runs the fetch; absent means nothing is being waited on.
   function recordSettled(pid) {
+    if (answered[pid]) return true;
     try {
       var CS = window.PDXConsistency;
       if (!CS || typeof CS.recordSettled !== 'function') return true;
@@ -111,6 +112,30 @@
     for (var n = 0, i = 0; i < warmSet.length; i++) if (warmSet[i].state === st) n++;
     return n;
   }
+  // Cards that can be shown: a publishable read, or stated positions with no
+  // formal record to test them yet.
+  function filled() { return countState('publishable') + countState('stated'); }
+  function stalled() {
+    for (var n = 0, i = 0; i < warmSet.length; i++) {
+      if (warmSet[i].state === 'held' || (warmSet[i].failed && warmSet[i].state === 'unknown')) n++;
+    }
+    return n;
+  }
+  // Same memoised request the warm waits on, so no second fetch. Its arrival means
+  // the lane finished asking (an empty answer too); a failed request does not.
+  var answered = {};
+  function watch(pid) {
+    try {
+      var VR = window.PDXVotingRecord;
+      if (!VR || typeof VR.fetchMember !== 'function') return;
+      VR.fetchMember(pid, { pageSize: 100 }).then(function (d) {
+        var c = byPid(warmSet, pid);
+        if (!c) return;
+        if (d) { answered[pid] = true; settleOne(pid); }
+        else { c.failed = true; askNext(); draw(); }
+      }, function () {});
+    } catch (e) {}
+  }
   function hasUnasked() {
     for (var i = 0; i < pool.length; i++) {
       if (!inWarm(pool[i]) && pool[i].state === 'unknown') return true;
@@ -119,8 +144,9 @@
   }
   function askNext() {
     var i, c, pc;
-    if (countState('publishable') >= SHOW_MAX) return;
-    while (warmSet.length - countState('ruled-out') < WARM_MAX) {
+    if (filled() >= SHOW_MAX) return;
+    // A stalled or failed ask frees its slot: refill it, or the rail ends short.
+    while (warmSet.length - countState('ruled-out') - stalled() < WARM_MAX) {
       c = null;
       for (i = 0; i < pool.length; i++) {
         if (!inWarm(pool[i]) && pool[i].state === 'unknown') { c = pool[i]; break; }
@@ -129,11 +155,12 @@
       warmSet.push(c);
       if (started) {
         try { pc = PC(); if (pc && typeof pc.warm === 'function') pc.warm(c.pid); } catch (e) {}
+        watch(c.pid);
       }
     }
   }
   function retireUnasked(final) {
-    if (!final && countState('publishable') < SHOW_MAX && hasUnasked()) return;
+    if (!final && filled() < SHOW_MAX && hasUnasked()) return;
     pool.forEach(function (c) {
       if (!inWarm(c) && c.state === 'unknown') c.state = 'ruled-out';
     });
@@ -482,6 +509,42 @@
       '<p class="pdx-hs-cov pdx-hs-cov-wait">Reading their formal record to test what they have said.</p>';
   }
 
+  // ── STATED POSITIONS, NO FORMAL RECORD YET ────────────────────────────────
+  // Stated positions but no votes still gets a card: it shows who they are and
+  // what they stand for. ⚖️ Word vs Action says "Not tested yet". No score.
+  var STATED_MAX = 6;
+  function statedPositions(d) {
+    var out = [], seen = {};
+    (((d && d._r) || {}).items || []).forEach(function (it) {
+      var label = String((it && it.label) || '').trim();
+      if (!label || seen[label.toLowerCase()]) return;
+      seen[label.toLowerCase()] = 1;
+      out.push({ label: label, key: it.issueKey || '' });
+    });
+    return out;
+  }
+  function statedCard(c, d) {
+    var all = statedPositions(d);
+    var shown = all.slice(0, STATED_MAX);
+    var chips = shown.map(function (x) {
+      return '<span class="pdx-hs-fm-chip"' + icAttr(x.key) + '><span class="pdx-hs-fm-iss">' +
+        esc(x.label) + '</span></span>';
+    }).join('');
+    var more = all.length - shown.length;
+    return headHtml(c, d) +
+      (chips
+        ? '<div class="pdx-hs-fm"><p class="pdx-hs-fm-h"><span class="pdx-hs-fm-t">Stated positions</span>' +
+            '<span class="pdx-hs-fm-n">' + all.length + ' on file</span></p>' +
+            '<div class="pdx-hs-fm-row">' + chips + '</div>' +
+            (more > 0 ? '<p class="pdx-hs-fm-inv">+' + more + ' more on their profile</p>' : '') +
+          '</div>'
+        : '') +
+      // The engine's own signal block, handed a plain "not tested" verdict and no
+      // figure, so no percentage and no breakdown can print.
+      signalHtml({ verdict: { ico: '\u2014', label: 'Not tested yet' },
+        signal: 'No voting record on file yet, so nothing they have said can be checked against a vote.' }, null);
+  }
+
   // THE FORMAL RECORD LEADS, as it does on every other surface in the app: the
   // strip, the named acts that prove it, then ⚖️ Word vs Action as the secondary
   // check on all of it, then the coverage the whole card rests on. Reversed — as
@@ -578,8 +641,8 @@
       if (idx >= list.length) idx = 0;
       if (idx < 0) idx = list.length - 1;
       c = list[idx];
-      d = (c.state === 'publishable') ? liveRead(c.pid) : null;
-      if (d || c.state !== 'publishable') break;
+      d = (c.state === 'publishable' || c.state === 'stated') ? liveRead(c.pid) : null;
+      if (d || (c.state !== 'publishable' && c.state !== 'stated')) break;
       holdPlace(function () { c.state = 'ruled-out'; });
       c = null;
       list = visible();
@@ -592,7 +655,7 @@
       stopAuto();
       return;
     }
-    host.innerHTML = frame(c, d ? fullCard(c, d) : pendingCard(c), idx + 1, list.length);
+    host.innerHTML = frame(c, !d ? pendingCard(c) : (c.state === 'stated' ? statedCard(c, d) : fullCard(c, d)), idx + 1, list.length);
     host.hidden = false;
 
     // Rotating swaps the whole card and a screen-reader user otherwise hears
@@ -629,7 +692,7 @@
     // half-warmed set shows loaded and unloaded cards in turn. The sweep that
     // publishes a card calls startAuto() again.
     for (var i = 0; i < list.length; i++) {
-      if (list[i].state !== 'publishable') return;
+      if (list[i].state !== 'publishable' && list[i].state !== 'stated') return;
     }
     autoTimer = setInterval(function () {
       if (paused || document.hidden) return;
@@ -792,6 +855,8 @@
   // EVERY candidate looks empty — ruling out there would hide the hero one tick
   // before the data arrived. Hence allowRuleOut, set only once the grace period has
   // elapsed: until then a candidate can be promoted but never eliminated.
+  function statedWord(b) { return !!(b && b.coverage && b.coverage.word > 0); }
+
   function settle(c, allowRuleOut, final) {
     // Already answered. brief() is a full PDXWordAction.read(), and a candidate
     // that cleared the publishing floor cannot be argued back below it by a later
@@ -816,7 +881,11 @@
     // ends with no rows, yet brief() keeps saying `warming`, which the rule below
     // held on "Loading the record…" until the 20s sweep. Reversible: a later
     // arrival re-runs settle().
-    if (b && recordSettled(c.pid) && recordHasNoRows(c.pid)) { c.state = 'ruled-out'; return; }
+    if (b && recordSettled(c.pid) && recordHasNoRows(c.pid)) {
+      // Stated positions but no formal record: still a card, shown as not tested yet.
+      c.state = statedWord(b) ? 'stated' : 'ruled-out';
+      return;
+    }
     if (!allowRuleOut) return;
     // Still fetching is not a verdict. Leave it unknown so a later event can
     // publish it, rather than burning a candidate on a slow request — but only
@@ -847,7 +916,7 @@
     for (var i = 0; i < warmSet.length; i++) {
       if (warmSet[i].state === 'unknown') return false;
     }
-    return countState('publishable') >= SHOW_MAX || !hasUnasked();
+    return filled() >= SHOW_MAX || !hasUnasked();
   }
 
   // Hold the reader's place: stay on their card, or if it leaves, go to the next one.
@@ -933,6 +1002,7 @@
         var pc = PC();
         if (pc && typeof pc.warm === 'function') pc.warm(c.pid);
       } catch (e) {}
+      watch(c.pid);
     });
 
     // Records land one at a time; re-settling per event fills the hero in
