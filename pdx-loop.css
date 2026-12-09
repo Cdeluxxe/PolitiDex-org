@@ -97,3 +97,20 @@
   color: #0a0f1e; background: linear-gradient(135deg, #fad96a, #e6b800);
   border-color: rgba(245, 200, 66, 0.9);
 }
+
+/* ── Where the strip sits on a phone topic page ──────────────────────────────
+   Under 480px the issue file's scroller (.pdxif-body, issue-file.css) is a
+   column flex box that sorts its pieces with `order` (1 to 4). The strip is
+   appended last in the DOM, but with the default order 0 it sorted ahead of
+   the letterhead, near the top. Order 5 puts it after the tail. It is also the
+   only flex item there without `flex: 0 0 auto`, so the scroller squeezed it.
+   And because it is a <section>, app.css's phone rule `section { overflow-x:
+   hidden }` makes its overflow-y compute to auto, which gave the squeezed box
+   its own inner scrollbar. flex: 0 0 auto keeps it at its natural height, and
+   overflow: visible (both axes, since overflow-y: visible alone would compute
+   back to auto) means it can never scroll on its own. */
+.pdxif-body > .pdx-loop {
+  order: 5;
+  flex: 0 0 auto;
+  overflow: visible;
+}
