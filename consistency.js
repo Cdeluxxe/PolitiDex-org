@@ -6466,7 +6466,6 @@
                 _orRecordChipHtml(s.ov) + pct + comp +
                 _orOneMeasureChip(pid, s.key, s.ov) +
                 _orOmniChip(pid, s.key) +
-                _orVehChip(pid, s.key) +
                 '<span class="pdxor-caret" aria-hidden="true">▾</span>' +
               '</div>' +
               _orProofHtml(pid, s.key, s.ov, inline) +
@@ -8348,7 +8347,7 @@
       : '';
     var tLead = _stLeadHtml(r, res);
     return (tLead ? '<div class="pdxst-leadwrap">' + tLead + '</div>' : '') +
-      _stVehHtml(r) +
+      // The dossier package line (pdxst-veh) is no longer printed (owner's call, Dec 2026).
       '<div class="pdxst-result pdxst-r-' + res.cls + (tLead ? ' pdxst-r-demoted' : '') +
         '" title="' + escAttr(tip) + '" aria-label="' + escAttr(tip) + '">' +
         lane +
@@ -10336,6 +10335,10 @@
   function _menuContextHtml(pid, issueKey, opts) {
     var c = _menuContext(pid, issueKey, opts);
     if (!c) return '';
+    // The package wording ("Only tested as a provision inside larger packages", and
+    // "Rode inside a package") is no longer printed (owner's call, Dec 2026). The
+    // procedural-gate wording and the read itself are unchanged.
+    if (c.state === 'provision_only' || c.state === 'provision_mostly') return '';
     var o = opts || {};
     var body = (c.facts ? c.facts + ' ' : '') + c.note;
     if (o.mode === 'flat') {
@@ -11597,10 +11600,6 @@
         '</button>' +
         '<span class="pdxfpi-chips">' + chip + says + '</span>' +
         (meta ? '<span class="pdxfpi-meta">' + esc(meta) + '</span>' : '') +
-        (veh
-          ? '<span class="pdxfpi-veh" title="' + escAttr(_vehNote(x.vehicle)) + '">' +
-              '<b aria-hidden="true">\uD83D\uDE82</b> ' + esc(veh) + '</span>'
-          : '') +
       '</div>';
   }
   // A ROW WITH A RECORD AND NO VERB FOR IT. The executive lane is the population

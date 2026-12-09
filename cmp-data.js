@@ -17090,6 +17090,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
 // withdrawn, disqualified or write-in.
  // UT-1 · Democratic
  "ben_mcadams": {
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001209.jpg",
   "name": "Ben McAdams", "office": "U.S. House Candidate (UT-1)",
   "state": "Utah", "district": "1",
   "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
@@ -18297,6 +18298,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "mcnerney_ca": {
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001166.jpg",
   "name": "Jerry McNerney", "office": "California State Senator",
   "state": "California", "district": "SD 5", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -59248,6 +59250,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // Alabama — https://www.sos.alabama.gov/sites/default/files/election-2026/2026GeneralElectionStateCertificationofRepublicanCandidates.pdf
  // U.S. House (AL-1) · Republican
  "jerry_carl": {
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001054.jpg",
   "name": "Jerry Carl", "office": "U.S. House Candidate (AL-1)",
   "state": "Alabama", "district": "1",
   "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
@@ -59344,6 +59347,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // Governor · Democratic
  "doug_jones_al": {
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/J000300.jpg",
   "name": "Doug Jones", "office": "Governor Candidate",
   "state": "Alabama",
   "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
@@ -60156,6 +60160,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // U.S. Senate · Registered Democrat
  "mary_peltola": {
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/P000619.jpg",
   "name": "Mary Peltola", "office": "U.S. Senate Candidate",
   "state": "Alaska",
   "party": "Registered Democrat", "partyFiled": "Registered Democrat", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
@@ -60292,6 +60297,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // Governor · Democratic
  "xavier_becerra": {
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/B000287.jpg",
   "name": "Xavier Becerra", "office": "Governor Candidate",
   "state": "California",
   "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
@@ -60648,6 +60654,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // CA-38 · Democratic
  "hilda_solis": {
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S001153.jpg",
   "name": "Hilda Solis", "office": "U.S. House Candidate (CA-38)",
   "state": "California", "district": "38",
   "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
@@ -61220,6 +61227,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // Governor · Florida Democratic Party
  "david_jolly": {
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/J000296.jpg",
   "name": "David Jolly", "office": "Governor Candidate",
   "state": "Florida",
   "party": "D", "partyFiled": "Florida Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
@@ -66541,6 +66549,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // TX-33 · Democratic
  "colin_allred": {
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/A000376.jpg",
   "name": "Colin Allred", "office": "U.S. House Candidate (TX-33)",
   "state": "Texas", "district": "33",
   "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
@@ -66727,6 +66736,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // VA-2 · Democratic
  "elaine_luria": {
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/L000591.jpg",
   "name": "Elaine G. Luria", "office": "U.S. House Candidate (VA-2)",
   "state": "Virginia", "district": "2",
   "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",

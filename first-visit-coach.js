@@ -533,6 +533,12 @@
     '#' + ROOT_ID + '.pdxfc--dock .pdxfc-card{pointer-events:auto;max-width:28rem;}',
     '#' + NEXT_ID + '{position:fixed;left:0.75rem;bottom:0.75rem;z-index:45;min-height:44px;padding:0 1rem;border:1px solid rgba(255,255,255,0.12);border-radius:0.75rem;background:#0d1526;box-shadow:0 8px 24px rgba(0,0,0,0.4);font:700 0.82rem/1 \'Barlow Condensed\',\'Barlow\',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#fad96a;cursor:pointer;}',
     '#' + NEXT_ID + '[hidden]{display:none;}',
+    // It floats over the page, so it steps aside over the take-action block and the
+    // footer (see watchAway) and the page keeps room for it at the very end.
+    '#' + NEXT_ID + '{transition:opacity .15s ease,visibility .15s;}',
+    '#' + NEXT_ID + '.pdxfc-ask--away{opacity:0;visibility:hidden;pointer-events:none;}',
+    'body.pdxfc-has-ask{padding-bottom:calc(44px + 1.5rem + env(safe-area-inset-bottom,0px));}',
+    '@media (prefers-reduced-motion:reduce){#' + NEXT_ID + '{transition:none;}}',
     '#' + NEXT_ID + ':hover,#' + NEXT_ID + ':focus-visible{border-color:rgba(245,200,66,0.7);}',
     '#' + NEXT_ID + ':focus-visible{outline:2px solid #fad96a;outline-offset:3px;}',
     '@media (max-width:480px){#' + ROOT_ID + '{align-items:flex-end;padding:0.5rem;}}',
@@ -883,6 +889,22 @@
     return open(step === 'loc' ? 'loc' : step);
   }
 
+  // The control floats at the bottom-left, over whatever is scrolled under it. Over
+  // the take-action block and the footer that is the thing the reader came to tap,
+  // so it hides while either one reaches the band it sits in, and comes back above
+  // them. The 56px is its own height plus its gap from the edge.
+  function watchAway(btn) {
+    var els = [document.getElementById('pdx-take-action'), (document.getElementsByTagName && document.getElementsByTagName('footer')[0])]
+      .filter(function (e) { return !!e; });
+    if (!els.length || typeof window.IntersectionObserver !== 'function') return;
+    var hit = [];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { hit[els.indexOf(en.target)] = en.isIntersecting; });
+      btn.classList.toggle('pdxfc-ask--away', hit.some(Boolean));
+    }, { rootMargin: '0px 0px -56px 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
   function mountNext() {
     var pg = page();
     if (pg !== 'home' && pg !== 'voice' && pg !== 'reps') return;
@@ -896,6 +918,8 @@
     nextBtn.addEventListener('click', function () { showNext(); });
     if (root) nextBtn.hidden = true;
     document.body.appendChild(nextBtn);
+    if (document.body.classList) document.body.classList.add('pdxfc-has-ask');
+    watchAway(nextBtn);
   }
 
   // THE CLOCK STARTS WHEN THE DOCUMENT IS PARSED, not at window 'load'. This
