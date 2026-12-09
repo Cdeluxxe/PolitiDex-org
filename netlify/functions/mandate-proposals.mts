@@ -36,8 +36,18 @@
 //                                        submitterName?, submitterKey?,
 //                                        linkedPoliticianIds?: string[],
 //                                        linkedRaceIds?: string[] }
+//   GET  /?stats=1             headline stats only (no rows): the same proposalCount
+//                                and supportTotal, summed over EVERY live proposal.
+//                                The Mandate page's top "Total Votes Cast" reads this.
 //   POST /:id/support          toggle support for a proposal
 //                                body: { voterKey }  → { supported, supportCount }
+//   GET  /:id/hide?t=<token>   moderation: a confirm page (changes nothing)
+//   POST /:id/hide             moderation: form body t=<token>&action=hide|show.
+//                                Sets status "removed" / "active". The token is an HMAC
+//                                of the id (netlify/lib/mandate-moderation.mjs) sent only
+//                                in the new-idea email to the curator. Hidden ideas drop
+//                                out of the board, politician profiles and seat boards,
+//                                because every read here filters status = "active".
 
 // WHAT SUPPORT IS, AND IS NOT
 //
@@ -59,6 +69,7 @@ import { and, desc, eq, sql } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { pdxProposals, pdxProposalVotes } from "../../db/schema.js";
 import { checkLimits, clientIp, tooManyRequests, type Limit } from "../lib/rate-limit.js";
+import { moderationPage, notifyNewProposal, verifyHideToken } from "../lib/mandate-moderation.mjs";
 
 // ── Validation limits (defense in depth; the client validates too) ───────────
 const TITLE_MIN = 4;
@@ -163,6 +174,20 @@ function seatSpellings(raw: unknown): string[] {
 
 // ── GET / — list proposals + live stats ──────────────────────────────────────
 async function listProposals(url: URL): Promise<Response> {
+  // Headline numbers only — one aggregate over every live proposal, no rows. Lets
+  // the top of the page show the community total without downloading the board.
+  if (url.searchParams.get("stats") === "1") {
+    const [agg] = await db
+      .select({
+        n: sql<number>`count(*)::int`,
+        total: sql<number>`COALESCE(sum(${pdxProposals.supportCount}), 0)::int`,
+      })
+      .from(pdxProposals)
+      .where(eq(pdxProposals.status, "active"));
+    return json({
+      stats: { proposalCount: agg?.n ?? 0, supportTotal: agg?.total ?? 0, kind: "momentum" },
+    });
+  }
   const sort = url.searchParams.get("sort") === "new" ? "new" : "top";
   const viewerKey = clean(url.searchParams.get("key"), KEY_MAX);
   // Optional: restrict to proposals linked to one politician (their profile id).
@@ -302,6 +327,20 @@ async function createProposal(req: Request): Promise<Response> {
 
   console.log(`mandate-proposals: new proposal #${row.id} "${title}"`);
 
+  // Tell the curator. The idea is already live; this is only a heads-up with a
+  // hide link. notifyNewProposal never throws and gives up after a few seconds,
+  // so an email problem can never fail or slow-roll a submission.
+  const notice = await notifyNewProposal({
+    id: row.id,
+    title: row.title,
+    description: row.description,
+    category: row.category,
+    submitterName: row.submitterName,
+    linkedPoliticianIds: row.linkedPoliticianIds ?? [],
+    linkedRaceIds: row.linkedRaceIds ?? [],
+  });
+  if (!notice.sent) console.log(`mandate-proposals: no notice email for #${row.id} (${notice.reason})`);
+
   const dto: ProposalDTO = {
     id: row.id,
     title: row.title,
@@ -394,6 +433,49 @@ async function toggleSupport(id: number, req: Request): Promise<Response> {
   return json({ ok: true, id, supported, supportCount: fresh?.supportCount ?? 0 });
 }
 
+// ── GET|POST /:id/hide — curator moderation via the signed email link ────────
+// GET only shows a confirm page, so a mail scanner that opens the link cannot
+// hide anything. POST (the button) flips status between "active" and "removed".
+function html(body: string, status = 200): Response {
+  return new Response(body, {
+    status,
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+  });
+}
+
+async function moderate(id: number, req: Request, url: URL, method: string): Promise<Response> {
+  let token = clean(url.searchParams.get("t"), 64);
+  let action = "";
+  if (method === "POST") {
+    let form: FormData;
+    try {
+      form = await req.formData();
+    } catch {
+      return html("<p>Bad request.</p>", 400);
+    }
+    token = clean(form.get("t"), 64);
+    action = clean(form.get("action"), 8);
+  }
+  if (!verifyHideToken(id, token)) return html("<p>This link is not valid.</p>", 403);
+
+  const [row] = await db
+    .select({ id: pdxProposals.id, title: pdxProposals.title, status: pdxProposals.status })
+    .from(pdxProposals)
+    .where(eq(pdxProposals.id, id))
+    .limit(1);
+  if (!row) return html("<p>That idea was not found.</p>", 404);
+
+  let status = row.status;
+  let done = false;
+  if (method === "POST" && (action === "hide" || action === "show")) {
+    status = action === "hide" ? "removed" : "active";
+    await db.update(pdxProposals).set({ status }).where(eq(pdxProposals.id, id));
+    console.log(`mandate-proposals: #${id} ${action === "hide" ? "hidden" : "shown again"} by curator link`);
+    done = true;
+  }
+  return html(moderationPage({ id, title: row.title, status, token, done }));
+}
+
 // ── Router ───────────────────────────────────────────────────────────────────
 export default async (req: Request): Promise<Response> => {
   const url = new URL(req.url);
@@ -406,6 +488,13 @@ export default async (req: Request): Promise<Response> => {
     if (supportMatch) {
       if (method !== "POST") return json({ error: "Method not allowed" }, 405);
       return await toggleSupport(parseInt(supportMatch[1], 10), req);
+    }
+
+    // /:id/hide  (GET confirm page, POST act)
+    const hideMatch = path.match(/^\/(\d+)\/hide$/);
+    if (hideMatch) {
+      if (method !== "GET" && method !== "POST") return json({ error: "Method not allowed" }, 405);
+      return await moderate(parseInt(hideMatch[1], 10), req, url, method);
     }
 
     // /  (GET list, POST create)
