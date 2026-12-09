@@ -5911,19 +5911,31 @@ window.PDXLazy = (function () {
           #pdx-home-destinations .pdxdest-lb{font-size:1.15rem;}
           #pdx-home-destinations .pdxdest-sub{font-size:0.74rem;}
         }
+        #pdx-home-destinations .pdxdest-row-h{margin:1.1rem 0 0.5rem;display:flex;align-items:center;gap:0.5rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.12em;text-transform:uppercase;color:#e7eefb;}
+        #pdx-home-destinations .pdxdest-row-h:first-of-type{margin-top:0;}
+        #pdx-home-destinations .pdxdest-step{display:inline-flex;align-items:center;justify-content:center;width:1.45rem;height:1.45rem;border-radius:9999px;background:#f5c842;color:#0a0f1e;font-size:0.85rem;}
         @media (prefers-reduced-motion:reduce){#pdx-home-destinations .pdxdest{transition:none;}#pdx-home-destinations .pdxdest:hover{transform:none;}}
       </style>
-      <div class="pdxdest-grid">
+      <!-- THE LOOP, in three rows: see the problem (the record), see the solution
+           (the reforms), take action (your reps, your ballot, talk). Same tiles,
+           same addresses; grouped so the next step is always the next row. -->
+      <p class="pdxdest-row-h"><span class="pdxdest-step" aria-hidden="true">1</span> See the problem</p>
+      <div class="pdxdest-grid" data-pdxdest-row="problem">
         <a class="pdxdest" href="#say-vs-do" style="--pdxdest-c:#f5c842;" onclick="if(window.pdxOpenEye){event.preventDefault();window.pdxOpenEye();}"><span class="pdxdest-ico" aria-hidden="true">👁️</span><span class="pdxdest-lb">Find the Record</span><span class="pdxdest-sub">Search the archive by name, bill number or issue, or paste a claim</span></a>
-        <a class="pdxdest" href="/reps" style="--pdxdest-c:#60a5fa;" onclick="if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}"><span class="pdxdest-ico" aria-hidden="true">🏛️</span><span class="pdxdest-lb">Who Represents Me</span><span class="pdxdest-sub">Your seats &amp; races — who holds power over you</span></a>
-        <a class="pdxdest" href="/ballot" style="--pdxdest-c:#fbbf24;"><span class="pdxdest-ico" aria-hidden="true">⭐</span><span class="pdxdest-lb">Your Ballot</span><span class="pdxdest-sub">The picks you are working and finalizing</span></a>
-        <!-- District Voice tile folded into the Talk door below. -->
-        <!-- USA Voice tile folded into the Talk door; /usa stays a page. -->
         <a class="pdxdest" href="/stances" style="--pdxdest-c:#f472b6;"><span class="pdxdest-ico" aria-hidden="true">🎯</span><span class="pdxdest-lb">Issues &amp; Stances</span><span class="pdxdest-sub">Browse by issue: who stands where, the receipts, and every Issue Spotlight</span></a>
         <a class="pdxdest" href="/evidence" style="--pdxdest-c:#9ec8ff;"><span class="pdxdest-ico" aria-hidden="true">📂</span><span class="pdxdest-lb">Evidence Locker</span><span class="pdxdest-sub">Every receipt in one place</span></a>
-        <a class="pdxdest" href="/mandate" style="--pdxdest-c:#c084fc;"><span class="pdxdest-ico" aria-hidden="true">✊</span><span class="pdxdest-lb">Mandate</span><span class="pdxdest-sub">Reforms the public put forward, and the support behind each one</span></a>
         <a class="pdxdest" href="/money" style="--pdxdest-c:#c9992f;"><span class="pdxdest-ico" aria-hidden="true">💰</span><span class="pdxdest-lb">Follow the Money</span><span class="pdxdest-sub">Who funds them</span></a>
         <a class="pdxdest" href="/library" style="--pdxdest-c:#5eead4;"><span class="pdxdest-ico" aria-hidden="true">📜</span><span class="pdxdest-lb">The Library</span><span class="pdxdest-sub">Bills and measures, sorted by topic</span></a>
+      </div>
+      <p class="pdxdest-row-h"><span class="pdxdest-step" aria-hidden="true">2</span> See the solution</p>
+      <div class="pdxdest-grid" data-pdxdest-row="solution">
+        <a class="pdxdest" href="/mandate" style="--pdxdest-c:#c084fc;"><span class="pdxdest-ico" aria-hidden="true">✊</span><span class="pdxdest-lb">People's Mandate</span><span class="pdxdest-sub">Changes people are asking for, the bills tied to each one, and the support behind them</span></a>
+      </div>
+      <p class="pdxdest-row-h"><span class="pdxdest-step" aria-hidden="true">3</span> Take action</p>
+      <div class="pdxdest-grid" data-pdxdest-row="action">
+        <a class="pdxdest" href="/reps" style="--pdxdest-c:#60a5fa;" onclick="if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}"><span class="pdxdest-ico" aria-hidden="true">🏛️</span><span class="pdxdest-lb">Who Represents Me</span><span class="pdxdest-sub">Your seats &amp; races — who holds power over you</span></a>
+        <a class="pdxdest" href="#pdx-take-action" style="--pdxdest-c:#4ade80;"><span class="pdxdest-ico" aria-hidden="true">✉️</span><span class="pdxdest-lb">Contact Your Rep</span><span class="pdxdest-sub">Write to the people who represent you. You send it yourself.</span></a>
+        <a class="pdxdest" href="/ballot" style="--pdxdest-c:#fbbf24;"><span class="pdxdest-ico" aria-hidden="true">⭐</span><span class="pdxdest-lb">Your Ballot</span><span class="pdxdest-sub">The picks you are working and finalizing</span></a>
         <div class="pdxdest pdxdest--talk" data-pdx-talk-door="1" style="--pdxdest-c:#fca5a5;"><a class="pdxdest-main" href="/voice"><span class="pdxdest-ico" aria-hidden="true">💬</span><span class="pdxdest-lb">Talk</span><span class="pdxdest-sub">Every room in one place: district, USA, forum, leads</span></a><span class="pdxdest-subs"><a href="/voice">My District</a><a href="/voice?room=usa">USA Voice</a></span></div>
         <a class="pdxdest" href="/me" style="--pdxdest-c:#e6c96a;"><span class="pdxdest-ico" aria-hidden="true">🗂️</span><span class="pdxdest-lb">PersonalDex</span><span class="pdxdest-sub">The receipts, issues and politicians you have saved</span></a>
       </div>
