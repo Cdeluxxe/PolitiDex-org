@@ -27,7 +27,7 @@
 import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { LOCKER_STORE_NAME, toSpotlightEntry, loadReviewFlags, reviewFor, regradeStatedPosition, collapseRestatedItems, readableWeakerItem, ownEvidenceRows } from "../lib/evidence-locker-core.mjs";
-import { readLockerDocs } from "../lib/locker-read.mjs";
+import { readLockerDocs, listKeysBefore, readLockerDocsBefore } from "../lib/locker-read.mjs";
 import reviewFile from "../../db/evidence-locker-review.json" with { type: "json" };
 import { recordFlag, FLAG_STORE_NAME } from "../lib/dirkey-flag-core.mjs";
 import { LOCKED_GROUND_TRUTH_INDEX, contradictsLockedLabel } from "../lib/locked-ground-truth.mjs";
@@ -69,11 +69,25 @@ async function listKeys(store: any, pids: string[] | null): Promise<string[]> {
 // (locked-ground-truth.mjs) is not served — the profile promotes stances from
 // these items, and the ingest job no longer writes such reads. Counted as
 // `contradicts_ground_truth`.
-export async function listLockerEntries(store: any, flagsDoc: any = reviewFile, { pids = null, groundTruth = LOCKED_GROUND_TRUTH_INDEX }: { pids?: string[] | null; groundTruth?: any } = {}) {
+// `deadlineAt` (epoch ms, whole-store reads only): stop listing and reading when
+// time is up and serve what was read, marked `partial: true`. Without it every
+// key is read, exactly as before. The whole store is past 30,000 blobs and no
+// longer fits in one request; the 504 came from waiting for all of it.
+export const LOCKER_LIST_BUDGET_MS = 7000;
+export async function listLockerEntries(store: any, flagsDoc: any = reviewFile, { pids = null, groundTruth = LOCKED_GROUND_TRUTH_INDEX, deadlineAt = null }: { pids?: string[] | null; groundTruth?: any; deadlineAt?: number | null } = {}) {
   const flags = loadReviewFlags(flagsDoc);
   const items: Record<string, any[]> = {};
   let count = 0, hidden = 0, unreadable = 0, contradicted = 0;
-  const docs: any[] = await readLockerDocs(store, await listKeys(store, pids));
+  let partial = false;
+  let docs: any[];
+  if (!pids && deadlineAt) {
+    const listed = await listKeysBefore(store, deadlineAt);
+    const read = await readLockerDocsBefore(store, listed.keys, deadlineAt);
+    docs = read.docs;
+    partial = !listed.complete || !read.complete;
+  } else {
+    docs = await readLockerDocs(store, await listKeys(store, pids));
+  }
   const rows: any[] = [];
   for (const { key, doc } of docs) {
     if (!doc || !doc.politician_id || !doc.link) continue;
@@ -95,7 +109,7 @@ export async function listLockerEntries(store: any, flagsDoc: any = reviewFile, 
     count++;
   }
   return {
-    items, count, hidden, ...(restated ? { restated } : {}), ...(unreadable ? { unreadable } : {}), ...(contradicted ? { contradicts_ground_truth: contradicted } : {}),
+    items, count, hidden, ...(partial ? { partial: true } : {}), ...(restated ? { restated } : {}), ...(unreadable ? { unreadable } : {}), ...(contradicted ? { contradicts_ground_truth: contradicted } : {}),
     ...(dropped.foreign ? { not_own_page: dropped.foreign } : {}), ...(dropped.menu ? { site_menu: dropped.menu } : {}), ...(dropped.repeated ? { repeated: dropped.repeated } : {}),
   };
 }
@@ -132,8 +146,9 @@ export default async (req: Request): Promise<Response> => {
   }
   try {
     const pids = pidsFromUrl(req.url);
-    const body = await listLockerEntries(getStore(LOCKER_STORE_NAME), reviewFile, { pids: pids.length ? pids : null });
-    return Response.json(body, { headers: { "cache-control": "public, max-age=300" } });
+    const body = await listLockerEntries(getStore(LOCKER_STORE_NAME), reviewFile, { pids: pids.length ? pids : null, deadlineAt: pids.length ? null : Date.now() + LOCKER_LIST_BUDGET_MS });
+    // A cut-off read is cached briefly so the next visitor gets a fresh try.
+    return Response.json(body, { headers: { "cache-control": body.partial ? "public, max-age=60" : "public, max-age=300" } });
   } catch (e: any) {
     console.log(`evidence-locker-items: ERROR ${e?.message || e}`);
     return Response.json({ items: {}, count: 0, error: "unavailable" }, { status: 503 });
