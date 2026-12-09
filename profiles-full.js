@@ -6296,7 +6296,7 @@
         <span class="pdx-hdr-mark profile-hero-mark"><img src="/assets/pdx-mark-192.png" alt="PolitiDex" width="26" height="26" decoding="async"></span>
         <div class="profile-hero-face">
         <div class="profile-hero-photo">
-          ${(function(){ var _hp = ((typeof window.pdxPortrait === 'function') ? window.pdxPortrait(id) : '') || ((typeof window._getPhotoUrl === 'function') ? window._getPhotoUrl(id) : '') || (p.photo || ''); return _hp ? `<img loading="lazy" decoding="async" src="${_hp}" alt="${p.name}" onerror="this.parentElement.innerHTML='<div class=&quot;ph-fallback&quot;>${p.icon}</div>'">` : `<div class="ph-fallback">${p.icon}</div>`; })()}
+          ${(function(){ var _hp = ((typeof window.pdxPortrait === 'function') ? window.pdxPortrait(id) : '') || ((typeof window._getPhotoUrl === 'function') ? window._getPhotoUrl(id) : '') || (p.photo || ''); return _hp ? `<img loading="eager" decoding="async" src="${_hp}" alt="${p.name}" onerror="this.parentElement.innerHTML='<div class=&quot;ph-fallback&quot;>${p.icon}</div>'">` : `<div class="ph-fallback">${p.icon}</div>`; })()}
         </div>
           ${(function(){ var _hn = (typeof window.pdxPortraitDisclosure === 'function') ? window.pdxPortraitDisclosure(id) : ''; return _hn ? '<p class="profile-hero-photo-note">' + _hn + '</p>' : ''; })()}
         </div>
