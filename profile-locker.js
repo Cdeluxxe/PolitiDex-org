@@ -1447,7 +1447,8 @@
   // One politician's items, through the endpoint's ?pid= read (a prefix list
   // of that person's blobs). The full list has outgrown the time the CDN waits
   // for it, so a person file asks for its own politician first; the items fold
-  // in through the same ingest and repaint, and the full list still follows.
+  // in through the same ingest and repaint. The full list is read only when the
+  // page's politician cannot be told (load() below).
   var loadingFor = {};
   function pidIds(pid) {
     var out = [];
@@ -1481,7 +1482,13 @@
 
   function load() {
     if (loading) return loading;
-    try { var pp = pagePid(); if (pp) loadFor(pp); } catch (e) {}
+    // A person page reads only its own politician (?pid=, a prefix read of that
+    // person's blobs). The whole-store list is 30,000+ blobs and is served cut
+    // off, so it added nothing a person page could rely on; it is read only when
+    // the page's politician cannot be told.
+    var pp = '';
+    try { pp = pagePid(); } catch (e) { pp = ''; }
+    if (pp) return (loading = loadFor(pp));
     if (typeof fetch !== 'function') return (loading = Promise.resolve(null));
     loading = fetch(ENDPOINT, { headers: { accept: 'application/json' } })
       .then(function (res) { return res && res.ok ? res.json() : null; })

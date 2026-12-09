@@ -31,6 +31,7 @@ import { readLockerDocs, listKeysBefore, readLockerDocsBefore } from "../lib/loc
 import reviewFile from "../../db/evidence-locker-review.json" with { type: "json" };
 import { recordFlag, FLAG_STORE_NAME } from "../lib/dirkey-flag-core.mjs";
 import { LOCKED_GROUND_TRUTH_INDEX, contradictsLockedLabel } from "../lib/locked-ground-truth.mjs";
+import { publicCdnHeaders, CDN_DEFAULT } from "../lib/public-cdn-cache.mjs";
 
 // ?pid=<id>[,<id>…] — one politician's items only. Every key is stored as
 // "<politician_id>/<issue>/<hash>.json", so a prefix list reads that person's
@@ -147,8 +148,12 @@ export default async (req: Request): Promise<Response> => {
   try {
     const pids = pidsFromUrl(req.url);
     const body = await listLockerEntries(getStore(LOCKER_STORE_NAME), reviewFile, { pids: pids.length ? pids : null, deadlineAt: pids.length ? null : Date.now() + LOCKER_LIST_BUDGET_MS });
-    // A cut-off read is cached briefly so the next visitor gets a fresh try.
-    return Response.json(body, { headers: { "cache-control": body.partial ? "public, max-age=60" : "public, max-age=300" } });
+    // Browser: a cut-off read is cached briefly so the next visitor gets a fresh try.
+    // CDN: s-maxage=300 with stale-while-revalidate (and a durable copy), for the
+    // whole feed and for ?pid= alike (Netlify-Vary: query keeps each ?pid= apart),
+    // so a visitor is not the one who waits for the whole-store read.
+    const headers = publicCdnHeaders({ status: 200, cacheControl: body.partial ? "public, max-age=60" : "public, max-age=300", cdn: CDN_DEFAULT, varyQuery: true });
+    return Response.json(body, { headers });
   } catch (e: any) {
     console.log(`evidence-locker-items: ERROR ${e?.message || e}`);
     return Response.json({ items: {}, count: 0, error: "unavailable" }, { status: 503 });
