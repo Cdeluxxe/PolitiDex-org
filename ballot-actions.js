@@ -698,6 +698,9 @@
   function ensureMount() {
     var node = document.getElementById(MOUNT_ID);
     if (node) return node;
+    // A page that only wants the composer (a profile, /reps) says so with
+    // <meta name="pdx-act-panel" content="off">: no panel is added to it.
+    try { if (document.querySelector('meta[name="pdx-act-panel"][content="off"]')) return null; } catch (e) {}
     node = document.createElement('section');
     node.id = MOUNT_ID;
     node.setAttribute('aria-label', 'Take action on your ballot');
