@@ -140,6 +140,7 @@
        seat by the desk) is read with a literal fallback, so there is no app.css
        cascade to inherit here. -->
   <link rel="stylesheet" href="/ballot-workspace.css" />
+  <link rel="stylesheet" href="/pdx-loop.css">
   <!-- The race sheet is one overlay behind one button, so its 47 KB loads the
        same non-blocking way it does on the homepage and never blocks the desk.
        Also self-sufficient: every var() in it carries a literal fallback. -->
@@ -238,6 +239,16 @@
        ══════════════════════════════════════════════════════════════════════ -->
   <header class="pdx-bal-bar">
     <a href="/" class="pdx-bal-wordmark" aria-label="PolitiDex home"><img src="/assets/pdx-mark-192.png" alt="PolitiDex" width="32" height="32" decoding="async" style="display:block;width:2rem;height:2rem;max-width:none" /></a>
+    <!-- THE ROOM LINKS (pdx-loop.css): the same six rooms, in the same order, as the
+         shared bar on /mandate, /reps and /voice, so this page is not a dead end. -->
+    <nav class="pdx-loop-nav" aria-label="PolitiDex">
+      <a class="pdx-loop-navlink" href="/reps"><span class="pdx-loop-full">🏛️ Who Represents Me</span><span class="pdx-loop-short">Reps</span></a>
+      <a class="pdx-loop-navlink" href="/#say-vs-do"><span class="pdx-loop-full">👁️ Find the Record</span><span class="pdx-loop-short">Record</span></a>
+      <a class="pdx-loop-navlink" href="/ballot" aria-current="page"><span class="pdx-loop-full">⭐ Your Ballot</span><span class="pdx-loop-short">Ballot</span></a>
+      <a class="pdx-loop-navlink" href="/mandate"><span class="pdx-loop-full">✊ Mandate</span><span class="pdx-loop-short">Mandate</span></a>
+      <a class="pdx-loop-navlink" href="/voice"><span class="pdx-loop-full">📣 District Voice</span><span class="pdx-loop-short">Voice</span></a>
+      <a class="pdx-loop-navlink" href="/money"><span class="pdx-loop-full">💰 Follow the Money</span><span class="pdx-loop-short">Money</span></a>
+    </nav>
     <span class="pdx-bal-links">
       <a href="/" class="pdx-bal-home" id="pdx-bal-home">← Home</a>
     </span>
