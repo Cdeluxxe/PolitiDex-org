@@ -1,6 +1,4 @@
-// ─────────────────────────────────────────────────────────────────────────────
 // 🎴 Homepage record card — the shareable summary, in the hero
-// ─────────────────────────────────────────────────────────────────────────────
 // Paints a politician summary card into #hero-showcase: photo, the one ⚖️ Word vs
 // Action read, coverage, the backed-up/mixed/contradicted breakdown, proof in both
 // directions, branding — rotating through the best-covered profiles. Replaced a
@@ -31,7 +29,6 @@
 // the body and "Full record →" open the profile and jump to its record section; an
 // issue chip opens that issue's dossier at #record=<pid>~<issue>. Both addresses
 // are the app's own, not invented here.
-// ─────────────────────────────────────────────────────────────────────────────
 (function () {
   'use strict';
 
@@ -195,7 +192,7 @@
     return d;
   }
 
-  // ── THE FIGURE, FROM THE ONE OWNER OF IT ───────────────────────────────────
+  // ── THE FIGURE, FROM THE ONE OWNER OF IT ──
   // Composing the ⚖️ pair here painted Mike Lee at 88% over five tested and then
   // settled to 72% over fifteen: the publication floor clears while the roll-call
   // record is still landing. figure() is the object the letterhead chip and the
@@ -226,7 +223,7 @@
     delete figCache[pid];
   }
 
-  // ── CARD · PDXProfileCard's output, in HTML instead of on a canvas ──────────
+  // ── CARD · PDXProfileCard's output, in HTML instead of on a canvas ──
 
   // Through the same-origin proxy at the displayed size, so the hero never
   // downloads a 1000px headshot to paint it at 72px. A missing address is not a
@@ -339,13 +336,13 @@
       '</div>';
   }
 
-  // ── THE FORMAL RECORD, IN ITS OWN LANE'S WORDS · THE CARD'S LEAD ───────────
+  // ── THE FORMAL RECORD, IN ITS OWN LANE'S WORDS · THE CARD'S LEAD ──
   // Headed and worded by the lane doing the testing: roll calls for a member,
   // signed and ordered instruments for a president. Neither can print the other's
   // nouns because neither is composed here — PDXProfileCard.read() hands over
   // `formal`, which IS the profile's own recordStandout / execRecordSummary pick,
   // under the profile's own floors. Empty exactly when the profile's strip is.
-  // ── THE ROW'S ISSUE COLOUR, FROM THE ONE PLACE THAT OWNS THEM ─────────────
+  // ── THE ROW'S ISSUE COLOUR, FROM THE ONE PLACE THAT OWNS THEM ──
   // The same ` data-ic="on" style="…"` fragment the profile brief's pattern rows
   // and the topic tree carry for the same key, out of PDXIssueColors.skin() rather
   // than retyped here: that shared helper is why a card row and a tree row for one
@@ -360,7 +357,7 @@
     } catch (e) { return ''; }
   }
 
-  // ── THE 🏛 RECORD BADGE ────────────────────────────────────────────────────
+  // ── THE 🏛 RECORD BADGE ──
   // Every word, every count and both colours arrive on `x.badge`, composed by
   // PDXProfileCard out of the engine's published tier and recordPattern.paint().
   // This decides nothing: it is markup for a badge the person file already prints in
@@ -509,7 +506,7 @@
       '<p class="pdx-hs-cov pdx-hs-cov-wait">Reading their formal record to test what they have said.</p>';
   }
 
-  // ── STATED POSITIONS, NO FORMAL RECORD YET ────────────────────────────────
+  // ── STATED POSITIONS, NO FORMAL RECORD YET ──
   // Stated positions but no votes still gets a card: it shows who they are and
   // what they stand for. ⚖️ Word vs Action says "Not tested yet". No score.
   var STATED_MAX = 6;
@@ -563,7 +560,7 @@
            signalHtml(d, fig) + coverageHtml(d, fig);
   }
 
-  // ── FRAME · chrome that does not change between slides ─────────────────────
+  // ── FRAME · chrome that does not change between slides ──
   function talkedHtml(c) {
     var src = window.PDX_HERO_ATTENTION;
     return (c && c.attention && src && src.label)
@@ -623,7 +620,7 @@
     return out;
   }
 
-  // ── PAINT ──────────────────────────────────────────────────────────────────
+  // ── PAINT ──
   var rafPending = false;
   function draw() {
     if (rafPending) return;
@@ -672,7 +669,7 @@
     try { host.setAttribute('aria-live', 'polite'); } catch (e) {}
   }
 
-  // ── ROTATION ───────────────────────────────────────────────────────────────
+  // ── ROTATION ──
   function go(n) {
     var list = visible();
     if (!list.length) return;
@@ -714,7 +711,7 @@
   host.addEventListener('focusout', function () { if (!paused) startAuto(); });
   host.addEventListener('touchstart', pause, { passive: true });
 
-  // ── LANDING · a card about the record opens on the record ──────────────────
+  // ── LANDING · a card about the record opens on the record ──
   // showProfile() lands at the top of the profile, which is the bio: a reader who
   // tapped a Direction Match figure arrives two screens above the thing that
   // produced it, and a card that agrees with the profile still reads as a different
@@ -745,7 +742,7 @@
     location.hash = '#compare-hub';
   }
 
-  // ── AN ISSUE CHIP GOES TO THE DOSSIER'S DOCUMENT ──────────────────────────
+  // ── AN ISSUE CHIP GOES TO THE DOSSIER'S DOCUMENT ──
   // This wrote `#record=<pid>~<issue>` into location.hash, which receipt-cards.js
   // painted as a sheet over the front page: no navigation, no history entry, '/'
   // still in the bar, and a Back that left the site instead of the card. The
@@ -843,7 +840,7 @@
     }, { passive: true });
   })();
 
-  // ── ENGINE PHASE · warm, read, rule out ────────────────────────────────────
+  // ── ENGINE PHASE · warm, read, rule out ──
 
   var engineStart = 0;
   // How long a candidate is given to start looking before silence counts against
@@ -1026,7 +1023,7 @@
       if (!ids.length) { settleAll(); return; }
       ids.forEach(function (id) { settleOne(id); });
     };
-    // ── THE SAME ARRIVAL LIST THE FIGURE'S OWN SURFACES ARM ON ────────────────
+    // ── THE SAME ARRIVAL LIST THE FIGURE'S OWN SURFACES ARM ON ──
     // Printing the letterhead's object means hearing about arrivals at the
     // letterhead's moments, or holding an older age of it. Two of the four were
     // missing here: 'pdx-record-noted' is the arrival itself (anything that puts
@@ -1063,7 +1060,7 @@
     try { setTimeout(function () { settleAll(true); }, FINAL_MS); } catch (e) {}
   }
 
-  // ── Phase 1 · identity, now. No engine, no data file, no network ────────────
+  // ── Phase 1 · identity, now. No engine, no data file, no network ──
   if (pool[0] && pool[0].attention) {
     idx = 0;
   } else {
@@ -1072,7 +1069,7 @@
   }
   paint();
 
-  // ── Phase 2 · the read, when the engine warms ──────────────────────────────
+  // ── Phase 2 · the read, when the engine warms ──
   // THIS WAITS AND NEVER ASKS — the other footgun. acct-spotlight-data.js is
   // ~154 KB gzipped and stays exactly as lazy as it was; pulling it forward for the
   // hero would move all of it onto the critical path to buy a card that is one
