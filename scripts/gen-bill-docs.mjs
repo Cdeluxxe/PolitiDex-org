@@ -313,12 +313,43 @@ export function billDocs(root, opts = {}) {
   // Official CRS blurbs, last of all, on any document we have a summary for
   // (mandate bills, including ones the migrations already hold). A bill with
   // no CRS summary is left alone. Display only: this does not map or score.
+  // Tag-only topics, after direction so a tagged topic never picks up a side.
+  if (!opts.noTopicTags) applyTopicTags(docs, root || ROOT, labels);
   if (!opts.noCrs) attachCrsSummaries(docs, root || ROOT);
   return docs;
 }
 
 
 // Fold official CRS summaries onto documents we already built. Display only.
+// ── Tag-only topics (db/bill-topic-tags.json, hand-kept) ────────────────────
+// A topic a bill touches but is not scored under (e.g. a bill that cuts both
+// ways on it). The entry joins the bill's topic list `m` with the topic's label
+// only: no `d` (no supports/opposes side) and no `l` (no effect line). Nothing
+// is written to vr_measure_issues, so scoring never sees it. A topic the bill
+// already lists is skipped. A bill with no document, or a key with no label in
+// issue-map.js, throws.
+export function applyTopicTags(docs, root, labels) {
+  const f = path.join(root || ROOT, "db", "bill-topic-tags.json");
+  if (!fs.existsSync(f)) return 0;
+  const bills = JSON.parse(fs.readFileSync(f, "utf8")).bills || {};
+  let added = 0;
+  for (const [key, tags] of Object.entries(bills)) {
+    const doc = docs[key];
+    if (!doc) throw new Error(`db/bill-topic-tags.json: ${key} has no bill document`);
+    for (const t of Array.isArray(tags) ? tags : []) {
+      const k = t && t.k;
+      const label = stripEmoji((k && labels[k]) || "");
+      if (!label) throw new Error(`db/bill-topic-tags.json: ${key} names unknown topic key ${JSON.stringify(k)}`);
+      const m = doc.m || (doc.m = []);
+      if (m.some((x) => x.k === k)) continue;
+      m.push({ i: label, k });
+      m.sort((p, q) => p.i.localeCompare(q.i));
+      added++;
+    }
+  }
+  return added;
+}
+
 export function attachCrsSummaries(docs, root) {
   const f = path.join(root || ROOT, "db", "crs-bill-summaries.json");
   if (!fs.existsSync(f)) return docs;

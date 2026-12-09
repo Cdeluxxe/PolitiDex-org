@@ -3140,6 +3140,12 @@
    "t": "To prohibit individuals who are not citizens of the United States from voting in elections in the District of Columbia",
    "m": [
     {
+     "i": "D.C. Self-Rule (Home Rule)",
+     "k": "dc_home_rule",
+     "l": "Would bar non-citizens from voting in D.C. elections and repeal a D.C. voting law.",
+     "d": "o"
+    },
+    {
      "i": "Election Security & Ballot Safeguards",
      "k": "election_security",
      "l": "Would have barred non-citizens from voting in District of Columbia elections; the House passed it 262-143.",
@@ -5091,6 +5097,12 @@
    "c": "house",
    "t": "An amendment numbered 28 printed in Part B of House Report 119-628 to strike section 10205 (relating to uniformity of pesticide labeling), section 10206 (relating to authority of States), and section 10207 (relating to lawful use of authorized pesticides).",
    "m": [
+    {
+     "i": "Pesticide Review & Safety Rules",
+     "k": "pesticide_rules",
+     "l": "Would strike the farm bill sections limiting state and local pesticide rules and lawsuits.",
+     "d": "s"
+    },
     {
      "i": "Whose Rule Governs: State or Federal",
      "k": "states_federal_power",
@@ -7883,6 +7895,12 @@
      "k": "healthcare",
      "l": "Reduced federal Medicaid spending and tightened Medicaid enrolment and eligibility processes.",
      "d": "o"
+    },
+    {
+     "i": "Farm Bill & Farm Programs",
+     "k": "farm_programs",
+     "l": "Raised farm reference prices and crop insurance support, and extended Dairy Margin Coverage.",
+     "d": "s"
     },
     {
      "i": "Farmers & Rural Communities",
@@ -10875,6 +10893,12 @@
    "t": "To prohibit individuals who are not citizens of the United States from voting in elections in the District of Columbia",
    "m": [
     {
+     "i": "D.C. Self-Rule (Home Rule)",
+     "k": "dc_home_rule",
+     "l": "Would bar non-citizens from voting in D.C. elections and repeal a D.C. voting law.",
+     "d": "o"
+    },
+    {
      "i": "Election Security & Ballot Safeguards",
      "k": "election_security",
      "l": "Would bar anyone who is not a U.S. citizen from voting in a District of Columbia election; the House passed it 266-148.",
@@ -11524,6 +11548,12 @@
    "c": "house",
    "t": "BOWSER Act",
    "m": [
+    {
+     "i": "D.C. Self-Rule (Home Rule)",
+     "k": "dc_home_rule",
+     "l": "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+     "d": "o"
+    },
     {
      "i": "D.C. Statehood",
      "k": "dc_statehood",
@@ -14728,6 +14758,12 @@
    "c": "house",
    "t": "To require the District of Columbia to comply with federal immigration laws.",
    "m": [
+    {
+     "i": "D.C. Self-Rule (Home Rule)",
+     "k": "dc_home_rule",
+     "l": "Would bar D.C. from limiting how its officials share immigration status or honor DHS detainers.",
+     "d": "o"
+    },
     {
      "i": "End Sanctuary Cities",
      "k": "sanctuary_cities",
@@ -18360,6 +18396,12 @@
    "t": "To limit youth offender status in the District of Columbia to individuals 18 years of age or younger, to direct the Attorney General of the District of Columbia to establish and operate a publicly accessible website containing updated statistics on juvenile crime in the District of Columbia, to amend the District of Columbia Home Rule Act to prohibit the Council of the District of Columbia from enacting changes to existing criminal liability sentences, and for other purposes.",
    "m": [
     {
+     "i": "D.C. Self-Rule (Home Rule)",
+     "k": "dc_home_rule",
+     "l": "Would change D.C.'s juvenile sentencing law and stop its council from changing criminal sentences.",
+     "d": "o"
+    },
+    {
      "i": "Tough on Crime",
      "k": "tough_on_crime",
      "l": "Would cut the District’s youth offender ceiling from 24 to 18 and end sentences below mandatory minimums; the House passed it 240-179.",
@@ -18565,6 +18607,12 @@
    "t": "To lower the age at which a minor may be tried as an adult for certain criminal offenses in the District of Columbia to 14 years of age.",
    "m": [
     {
+     "i": "D.C. Self-Rule (Home Rule)",
+     "k": "dc_home_rule",
+     "l": "Would let D.C. minors aged 14 and up be tried as adults, changing D.C.'s own law.",
+     "d": "o"
+    },
+    {
      "i": "Tough on Crime",
      "k": "tough_on_crime",
      "l": "Would send District minors 14 and older charged with listed violent offences to adult court; the House passed it 225-203.",
@@ -18619,6 +18667,12 @@
      "i": "Criminal Justice Reform",
      "k": "justice_reform",
      "l": "Would require mandatory cash bail in the District for certain offenses that threaten public safety; the House passed it 237-179.",
+     "d": "o"
+    },
+    {
+     "i": "D.C. Self-Rule (Home Rule)",
+     "k": "dc_home_rule",
+     "l": "Would require jail before trial and after conviction for violent crimes in D.C.",
      "d": "o"
     },
     {
@@ -20964,6 +21018,12 @@
    "t": "Farm, Food, and National Security Act (2026 Farm Bill, House)",
    "m": [
     {
+     "i": "Farm Bill & Farm Programs",
+     "k": "farm_programs",
+     "l": "Would renew farm commodity programs, dairy support and crop insurance through fiscal year 2031.",
+     "d": "s"
+    },
+    {
      "i": "Farmers & Rural Communities",
      "k": "rural_ag",
      "l": "Would reauthorize farm commodity programs, crop insurance and reference prices for producers; the House passed it 224-200.",
@@ -20974,6 +21034,10 @@
      "k": "family_support",
      "l": "Would reauthorize SNAP and nutrition programs, the largest share of farm-bill spending; the House passed it 224-200.",
      "d": "s"
+    },
+    {
+     "i": "Pesticide Review & Safety Rules",
+     "k": "pesticide_rules"
     },
     {
      "i": "Practical Stewardship",
@@ -23268,8 +23332,14 @@
    "t": "People Over Poison Act",
    "m": [
     {
-     "i": "Public Health vs. Chemical Company Liability",
+     "i": "Chemical & Pesticide Maker Liability",
      "k": "public_health_vs_chemical_liability",
+     "l": "Would protect state-law lawsuits over pesticide labels and packaging.",
+     "d": "s"
+    },
+    {
+     "i": "Pesticide Review & Safety Rules",
+     "k": "pesticide_rules",
      "l": "Would protect state-law lawsuits over pesticide labels and packaging.",
      "d": "s"
     }
@@ -23442,8 +23512,14 @@
    "t": "Americans vs. Poisonous Pesticides Act",
    "m": [
     {
-     "i": "Public Health vs. Chemical Company Liability",
+     "i": "Chemical & Pesticide Maker Liability",
      "k": "public_health_vs_chemical_liability",
+     "l": "Would stop federal law from blocking state claims that match pesticide misbranding rules.",
+     "d": "s"
+    },
+    {
+     "i": "Pesticide Review & Safety Rules",
+     "k": "pesticide_rules",
      "l": "Would stop federal law from blocking state claims that match pesticide misbranding rules.",
      "d": "s"
     }
@@ -24015,8 +24091,14 @@
    "t": "Pesticide Harm Accountability Act",
    "m": [
     {
-     "i": "Public Health vs. Chemical Company Liability",
+     "i": "Chemical & Pesticide Maker Liability",
      "k": "public_health_vs_chemical_liability",
+     "l": "Would protect certain state-law pesticide injury claims from federal preemption.",
+     "d": "s"
+    },
+    {
+     "i": "Pesticide Review & Safety Rules",
+     "k": "pesticide_rules",
      "l": "Would protect certain state-law pesticide injury claims from federal preemption.",
      "d": "s"
     }
@@ -26579,6 +26661,12 @@
    "t": "BOWSER Act",
    "m": [
     {
+     "i": "D.C. Self-Rule (Home Rule)",
+     "k": "dc_home_rule",
+     "l": "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+     "d": "o"
+    },
+    {
      "i": "D.C. Statehood",
      "k": "dc_statehood",
      "l": "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
@@ -28718,8 +28806,14 @@
    "t": "Pesticide Injury Accountability Act of 2025",
    "m": [
     {
-     "i": "Public Health vs. Chemical Company Liability",
+     "i": "Chemical & Pesticide Maker Liability",
      "k": "public_health_vs_chemical_liability",
+     "l": "Would let people sue over injuries caused by pesticides.",
+     "d": "s"
+    },
+    {
+     "i": "Pesticide Review & Safety Rules",
+     "k": "pesticide_rules",
      "l": "Would let people sue over injuries caused by pesticides.",
      "d": "s"
     }
@@ -59288,8 +59382,8 @@
      "k": "rural_ag"
     },
     {
-     "i": "Food Dyes & Additives",
-     "k": "food_safety"
+     "i": "Food Safety & FDA Oversight",
+     "k": "food_drug_safety"
     },
     {
      "i": "Homelessness Policy",
@@ -59404,8 +59498,8 @@
        "k": "rural_ag"
       },
       {
-       "i": "Food Dyes & Additives",
-       "k": "food_safety"
+       "i": "Food Safety & FDA Oversight",
+       "k": "food_drug_safety"
       },
       {
        "i": "Housing Affordability",

@@ -110,7 +110,7 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
   // voting highlights and bills (record), then everything else.
   // Profile trim part 1: Money at a glance follows the verdict; Money & Funding sits before the
   // Spotlight/Flashpoints stage; "Behind the file" follows it; stances & connections come after.
-  const want = ["identity", "brief", "standout", "verdict", "moneyglance", "explore", "receipts", "record", "money", "tension", "behind", "signature", "you", "drawers"];
+  const want = ["identity", "brief", "standout", "verdict", "explore", "moneyglance", "receipts", "record", "money", "tension", "behind", "signature", "you", "drawers"];
   ok(JSON.stringify(SP.STAGES.map((s) => s.key)) === JSON.stringify(want),
      "order: STAGES is exactly the promised spine — identity, short version, the record, Word vs Action, explore by topic, evidence, official record, stances, flashpoints, money, you, full record");
   ok(SP.STAGES.every((s) => s.label && s.ask && /\?|\./.test(s.ask)),
@@ -139,9 +139,11 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
      "path: the formal record leads the judgment built on top of it");
   ok(kAt("verdict") === kAt("standout") + 1,
      "path: Word vs Action and the stated positions follow the record summary immediately");
-  ok(kAt("moneyglance") === kAt("verdict") + 1 && kAt("explore") === kAt("moneyglance") + 1,
+  // Compact profile (Dec 2026): the topic tree now follows Word vs Action directly,
+  // and Money at a glance sits under the tree.
+  ok(kAt("explore") === kAt("verdict") + 1 && kAt("moneyglance") === kAt("explore") + 1,
      "path: and the topic tree follows the stated positions immediately");
-  ok(kAt("receipts") === kAt("explore") + 1 && kAt("record") === kAt("receipts") + 1,
+  ok(kAt("receipts") === kAt("moneyglance") + 1 && kAt("record") === kAt("receipts") + 1,
      "path: then the evidence, then the voting highlights and bills — the proof the controls above point into");
   // What they stand for now sits between the score and the record: the stances
   // layer is what the Official Record is a test OF, so it has to be read first,
@@ -1635,7 +1637,7 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
   //      order; it must not have quietly restated it.
   ok(!/var RAIL_ORDER|railSequence|PILL_ORDER/.test(SPS),
      "keep: there is no second ordered list of pills anywhere in the spine — STAGES plus the anchor registry is the whole declaration");
-  ok(SP.STAGE_KEYS.join(">") === "identity>brief>standout>verdict>moneyglance>explore>receipts>record>money>tension>behind>signature>you>drawers",
+  ok(SP.STAGE_KEYS.join(">") === "identity>brief>standout>verdict>explore>moneyglance>receipts>record>money>tension>behind>signature>you>drawers",
      "keep: and the stage order is the locked spine — the record summary, Word vs Action and the stated\n" +
      "    positions, the tree, the evidence, the voting highlights and bills, then everything else, and\n" +
      "    money stays a lens of its own at the tail");

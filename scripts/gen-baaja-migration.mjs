@@ -25,7 +25,7 @@ export const MIGRATION_FILE = "netlify/database/migrations/20261214000000_vr_see
 // This migration is applied and frozen at the ledger as it stood on 2026-11-19. Timeline
 // rows dated after the last one it seeded (2026-11-18) — H.R. 2347's Senate passage,
 // House agreement and signing — are carried by a later migration
-// (20270101000700_vr_baaja_enacted_via_hr2347.sql), so they are left out here and --check
+// (20270101001000_vr_baaja_enacted_via_hr2347.sql), so they are left out here and --check
 // keeps proving the applied file still matches the ledger it was written from.
 export const SEEDED_TIMELINE_THROUGH = "2026-11-18";
 

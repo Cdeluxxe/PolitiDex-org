@@ -6466,7 +6466,6 @@
                 _orRecordChipHtml(s.ov) + pct + comp +
                 _orOneMeasureChip(pid, s.key, s.ov) +
                 _orOmniChip(pid, s.key) +
-                _orVehChip(pid, s.key) +
                 '<span class="pdxor-caret" aria-hidden="true">▾</span>' +
               '</div>' +
               _orProofHtml(pid, s.key, s.ov, inline) +
@@ -8348,7 +8347,7 @@
       : '';
     var tLead = _stLeadHtml(r, res);
     return (tLead ? '<div class="pdxst-leadwrap">' + tLead + '</div>' : '') +
-      _stVehHtml(r) +
+      // The dossier package line (pdxst-veh) is no longer printed (owner's call, Dec 2026).
       '<div class="pdxst-result pdxst-r-' + res.cls + (tLead ? ' pdxst-r-demoted' : '') +
         '" title="' + escAttr(tip) + '" aria-label="' + escAttr(tip) + '">' +
         lane +
@@ -10336,6 +10335,10 @@
   function _menuContextHtml(pid, issueKey, opts) {
     var c = _menuContext(pid, issueKey, opts);
     if (!c) return '';
+    // The package wording ("Only tested as a provision inside larger packages", and
+    // "Rode inside a package") is no longer printed (owner's call, Dec 2026). The
+    // procedural-gate wording and the read itself are unchanged.
+    if (c.state === 'provision_only' || c.state === 'provision_mostly') return '';
     var o = opts || {};
     var body = (c.facts ? c.facts + ' ' : '') + c.note;
     if (o.mode === 'flat') {
@@ -11597,10 +11600,6 @@
         '</button>' +
         '<span class="pdxfpi-chips">' + chip + says + '</span>' +
         (meta ? '<span class="pdxfpi-meta">' + esc(meta) + '</span>' : '') +
-        (veh
-          ? '<span class="pdxfpi-veh" title="' + escAttr(_vehNote(x.vehicle)) + '">' +
-              '<b aria-hidden="true">\uD83D\uDE82</b> ' + esc(veh) + '</span>'
-          : '') +
       '</div>';
   }
   // A ROW WITH A RECORD AND NO VERB FOR IT. The executive lane is the population
@@ -19156,6 +19155,38 @@
       "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
     'H.R. 1089|119|dc_statehood':
       "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+    // Key sweep, batch 1 (119th, plus H.R. 192 of the 118th). Lines are from each bill's official
+    // title or CRS summary (GovInfo BILLSTATUS).
+    'H.R. 192|118|dc_home_rule':
+      "Would bar non-citizens from voting in D.C. elections and repeal a D.C. voting law.",
+    'H.R. 884|119|dc_home_rule':
+      "Would bar non-citizens from voting in D.C. elections and repeal a D.C. voting law.",
+    'H.R. 2056|119|dc_home_rule':
+      "Would bar D.C. from limiting how its officials share immigration status or honor DHS detainers.",
+    'H.R. 4922|119|dc_home_rule':
+      "Would change D.C.'s juvenile sentencing law and stop its council from changing criminal sentences.",
+    'H.R. 5140|119|dc_home_rule':
+      "Would let D.C. minors aged 14 and up be tried as adults, changing D.C.'s own law.",
+    'H.R. 5214|119|dc_home_rule':
+      "Would require jail before trial and after conviction for violent crimes in D.C.",
+    'S. 440|119|dc_home_rule':
+      "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+    'H.R. 1089|119|dc_home_rule':
+      "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+    'H.R. 9528|119|pesticide_rules':
+      "Would protect state-law lawsuits over pesticide labels and packaging.",
+    'H.R. 9807|119|pesticide_rules':
+      "Would stop federal law from blocking state claims that match pesticide misbranding rules.",
+    'H.R. 10144|119|pesticide_rules':
+      "Would protect certain state-law pesticide injury claims from federal preemption.",
+    'S. 2324|119|pesticide_rules':
+      "Would let people sue over injuries caused by pesticides.",
+    'H.Amdt. 196|119|pesticide_rules':
+      "Would strike the farm bill sections limiting state and local pesticide rules and lawsuits.",
+    'H.R. 7567|119|farm_programs':
+      "Would renew farm commodity programs, dairy support and crop insurance through fiscal year 2031.",
+    'H.R. 1|119|farm_programs':
+      "Raised farm reference prices and crop insurance support, and extended Dairy Margin Coverage.",
     // Tagger audit batch 8 (119th). Lines are from each bill's official title or CRS
     // summary (GovInfo BILLSTATUS).
     'H.R. 7909|119|medicare':

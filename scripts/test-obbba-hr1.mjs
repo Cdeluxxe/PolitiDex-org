@@ -36,7 +36,7 @@ import { ENGINE_FILES, makeSandbox } from "./gen-hero-showcase.mjs";
 import { buildCorpus } from "./vr-record-corpus.mjs";
 import { measureAddresses } from "./vr-measure-addresses.mjs";
 import { hr1CorpusCitations } from "./vr-audit-hr1-citations.mjs";
-import { withoutAccountabilityRegisterBlock, withoutAccountabilityIssueKeys } from "./v103-chrome-seams.mjs";
+import { withoutAccountabilityRegisterBlock, withoutAccountabilityIssueKeys, withoutKeySweepBatch1RegisterBlock, withoutKeySweepBatch1IssueKeys } from "./v103-chrome-seams.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const R = (f) => readFileSync(join(ROOT, f), "utf8");
@@ -100,6 +100,8 @@ const HOOKUP = {
   no_tax_on_tips: [60, "yea_supports"], snap_benefits: [50, "yea_opposes"],
   border_wall: [55, "yea_supports"], ev_mandates: [55, "yea_opposes"],
   medicaid: [60, "yea_opposes"],
+  // Key sweep, batch 1 (Dec 2026): H.R. 1's farm provisions, non-primary.
+  farm_programs: [45, "yea_supports"],
 };
 const KEYS = [...Object.keys(WAS), ...Object.keys(NEW)];
 const ALL_KEYS = [...KEYS, ...Object.keys(HOOKUP)];
@@ -127,7 +129,7 @@ for (const [k, [w, p, s]] of Object.entries(WAS)) {
 ok(/WHERE measure_id = m_id AND is_primary;\s*IF n <> 1/.test(BODY), "the migration verifies lower_taxes is still the one primary label");
 {
   const seedNow = SEED.find((m) => m.number === NUM && m.congress === 119);
-  eq(seedNow.issues.map((i) => i.issueKey).join(","), "lower_taxes,cut_spending,healthcare,border_security,lands_energy,medicaid,no_tax_on_tips,snap_benefits,border_wall,ev_mandates", "the seed still carries H.R. 1's original five rows, plus the five hookup keys");
+  eq(seedNow.issues.map((i) => i.issueKey).join(","), "lower_taxes,cut_spending,healthcare,border_security,lands_energy,medicaid,no_tax_on_tips,snap_benefits,border_wall,ev_mandates,farm_programs", "the seed still carries H.R. 1's original five rows, plus the five hookup keys");
   eq(seedNow.issues.filter((i) => i.isPrimary).map((i) => i.issueKey).join(","), "lower_taxes", "lower_taxes is the seed's one primary label");
   const head = gitShow("db/vr-issue-seed.json"), headCons = gitShow("consistency.js");
   if (head === null) console.log("      (no git baseline)");
@@ -142,7 +144,7 @@ ok(/WHERE measure_id = m_id AND is_primary;\s*IF n <> 1/.test(BODY), "the migrat
     for (const k of Object.keys(NEW)) ok(!(`${NUM}|119|${k}` in PE), `${k}: no line was stored before this pass`);
     ok(JSON.stringify(MECH) === JSON.stringify(tableOf(headCons, "_DOS_MECH")), "_DOS_MECH is unchanged");
     for (const k of Object.keys(NEW)) ok(!(`${NUM}|119|${k}` in MECH), `${k}: no did is stored for it — its line is in _DOS_EFFECT`);
-    ok(withoutAccountabilityRegisterBlock(gitShow("issue-map.js")) === withoutAccountabilityRegisterBlock(R("issue-map.js")) /* both sides: HEAD may carry a declared pass */ /* the accountability pass's declared keys aside */, "issue-map.js is unchanged: no new issue key");
+    ok(withoutAccountabilityRegisterBlock(withoutKeySweepBatch1RegisterBlock(gitShow("issue-map.js"))) === withoutAccountabilityRegisterBlock(withoutKeySweepBatch1RegisterBlock(R("issue-map.js"))) /* both sides: HEAD may carry a declared pass */ /* the accountability pass's declared keys aside */, "issue-map.js is unchanged: no new issue key");
   }
   const addr = measureAddresses(ROOT).published.find((a) => a.sitting === "119" && a.number === NUM);
   eq(JSON.stringify([...addr.issues].sort()), JSON.stringify([...ALL_KEYS].sort()), "the migrations map H.R. 1 to its fourteen keys, the eleven lens keys, and the five hookup keys");
@@ -325,7 +327,7 @@ for (const [label, search, qs] of QUERIES) {
     ok(got.includes(PAGE), `${label}: "${q}" finds ${NUM}`);
     console.log(`      ${label}: "${q}" → ${NUM} at row ${got.indexOf(PAGE) + 1} of ${got.length}`);
     const a = String(html).split('<a role="option"').find((x) => x.includes(`href="${PAGE}"`)) || "";
-    ok(/\+\d+ of 30 topics/.test(a), `${label}: "${q}" — the result counts the bill's thirty topics`);
+    ok(/\+\d+ of 31 topics/.test(a), `${label}: "${q}" — the result counts the bill's thirty topics`);
   }
 }
 

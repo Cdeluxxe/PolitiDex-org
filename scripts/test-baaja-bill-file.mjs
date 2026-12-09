@@ -375,7 +375,7 @@ section("9 · the text became law through H.R. 2347; S. 5653 did not pass");
   eq(DOC.h.filter((x) => x.d > "2026-11-18").length, 5, "doc: five history rows after the seed");
 
   // the new migration
-  const NEW = "netlify/database/migrations/20270101000700_vr_baaja_enacted_via_hr2347.sql";
+  const NEW = "netlify/database/migrations/20270101001000_vr_baaja_enacted_via_hr2347.sql";
   const NMIG = R(NEW);
   const all = readdirSync(join(ROOT, "netlify/database/migrations")).filter((f) => /^\d{14}_/.test(f)).sort();
   eq(all[all.length - 1], NEW.split("/").pop(), "the new migration sorts after every other migration");
