@@ -911,7 +911,7 @@ Not stored: same-name matches that are a different person (for example state leg
 
 Official portraits from each state legislature's own site, stored as the `photo` URL on the roster row in `cmp-data.js`, the same field every other portrait uses. A row was given a portrait only when the official roster listed exactly one person in the same chamber and district whose name fits our row (same last name, first name the same or a short form). Rows that already had a portrait were not changed. Placeholder images ("vacant") were dropped. Every image URL was downloaded with an honest user agent (robots.txt respected, polite rate limit) and checked to be a real image; no two images were byte-identical, so no shared placeholder.
 
-Photos added: Massachusetts 192, North Carolina 163, New York (Assembly) 146, Minnesota (House) 130, Missouri 128, Maine (House) 71. Total 830. Pennsylvania (219 matched) was held back: Chrome blocks images served from palegis.us (ORB), which already breaks the Pennsylvania photo on main, so it will be fixed separately.
+Photos added: Massachusetts 192, North Carolina 163, New York (Assembly) 146, Minnesota (House) 130, Missouri 128, Maine (House) 71. Total 830. Pennsylvania (219 matched) is permanently excluded from this batch: Chrome blocks images served from palegis.us (ORB), which already breaks the Pennsylvania photo on main, so Pennsylvania gets its own follow-up PR.
 
 Name differs between our row and the official roster (nickname or middle name; chamber and district match):
 
