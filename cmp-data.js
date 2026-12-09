@@ -21642,30 +21642,35 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // Pennsylvania — https://www.palegis.us/senate/members · https://www.palegis.us/house/members
  "argall_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/69.jpg",
   "name": "David G. Argall", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 29", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "baker_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1077.jpg",
   "name": "Lisa Baker", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 20", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bartolotta_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1698.jpg",
   "name": "Camera Bartolotta", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 46", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "boscola_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/179.jpg",
   "name": "Lisa M. Boscola", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 18", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "brooks_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1087.jpg",
   "name": "Michele Brooks", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 50", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -21678,6 +21683,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "cappelletti_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1923.jpg",
   "name": "Amanda M. Cappelletti", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 17", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -21690,24 +21696,28 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "collett_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1799.jpg",
   "name": "Maria Collett", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 12", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "comitta_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1790.jpg",
   "name": "Carolyn T. Comitta", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 19", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "culver_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1202.jpg",
   "name": "Lynda Schlegel Culver", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 27", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "dush_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1687.jpg",
   "name": "Cris Dush", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 25", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -21720,72 +21730,84 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "flynn_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1626.jpg",
   "name": "Marty Flynn", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 22", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "fontana_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1041.jpg",
   "name": "Wayne D. Fontana", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 42", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gebhard_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1928.jpg",
   "name": "Chris Gebhard", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 48", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "haywood_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1689.jpg",
   "name": "Art Haywood", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 4", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hughes_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/152.jpg",
   "name": "Vincent J. Hughes", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 7", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hutchinson_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1629.jpg",
   "name": "Scott E. Hutchinson", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 21", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kane_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1925.jpg",
   "name": "John I. Kane", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 9", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kearney_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1800.jpg",
   "name": "Timothy P. Kearney", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 26", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "keefer_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1748.jpg",
   "name": "Dawn W. Keefer", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 31", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kim_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1636.jpg",
   "name": "Patty Kim", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 15", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "langerholc_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1764.jpg",
   "name": "Wayne Langerholc", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 35", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "laughlin_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1766.jpg",
   "name": "Daniel Laughlin", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 49", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -21798,18 +21820,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "martin_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1763.jpg",
   "name": "Scott Martin", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 13", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "nick_miller_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2009.jpg",
   "name": "Nick Miller", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 14", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "muth_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1802.jpg",
   "name": "Katie J. Muth", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 44", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -21822,270 +21847,315 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "phillips_hill_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1801.jpg",
   "name": "Kristin Phillips-Hill", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 28", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "picozzi_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2036.jpg",
   "name": "Joe Picozzi", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 5", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "pisciottano_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1900.jpg",
   "name": "Nick Pisciottano", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 45", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "robinson_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1924.jpg",
   "name": "Devlin J. Robinson", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 37", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rothman_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1733.jpg",
   "name": "Greg Rothman", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 34", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "santarsiero_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1179.jpg",
   "name": "Steven J. Santarsiero", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 10", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "saval_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1921.jpg",
   "name": "Nikil Saval", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 1", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "schwank_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1234.jpg",
   "name": "Judith L. Schwank", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 11", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "stefano_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1697.jpg",
   "name": "Patrick J. Stefano", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 32", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "tartaglione_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/277.jpg",
   "name": "Christine M. Tartaglione", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 2", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "vogel_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1189.jpg",
   "name": "Elder A. Vogel", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 47", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "judy_ward_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1683.jpg",
   "name": "Judy Ward", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 30", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "anthony_williams_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/153.jpg",
   "name": "Anthony H. Williams", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 8", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "lindsey_williams_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1803.jpg",
   "name": "Lindsey M. Williams", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 38", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "yaw_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1186.jpg",
   "name": "Gene Yaw", "office": "Pennsylvania State Senator",
   "state": "Pennsylvania", "district": "SD 23", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "abney_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1933.jpg",
   "name": "Aerion Abney", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 19", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "anderson_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2029.jpg",
   "name": "Marc S. Anderson", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 92", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "armanini_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1903.jpg",
   "name": "Mike Armanini", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 75", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "banta_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1937.jpg",
   "name": "Jacob D. Banta", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 4", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "barger_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2027.jpg",
   "name": "Scott Barger", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 80", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "barton_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1968.jpg",
   "name": "Jamie Barton", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 124", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bashline_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2026.jpg",
   "name": "Josh Bashline", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 63", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bellmon_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1984.jpg",
   "name": "Anthony A. Bellmon", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 203", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "benham_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1899.jpg",
   "name": "Jessica Benham", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 36", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "benninghoff_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/215.jpg",
   "name": "Kerry A. Benninghoff", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 171", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bernstine_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1742.jpg",
   "name": "Aaron Bernstine", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 8", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bizzarro_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1619.jpg",
   "name": "Ryan A. Bizzarro", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 3", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bonner_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1877.jpg",
   "name": "Timothy R. Bonner", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 17", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "borowicz_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1838.jpg",
   "name": "Stephanie Borowicz", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 76", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "borowski_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1977.jpg",
   "name": "Lisa A. Borowski", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 168", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "boyd_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2015.jpg",
   "name": "Heather Boyd", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 163", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "bradford_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1161.jpg",
   "name": "Matthew D. Bradford", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 70", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "brennan_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1943.jpg",
   "name": "Tim Brennan", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 29", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "briggs_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1159.jpg",
   "name": "Tim Briggs", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 149", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "amen_brown_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1919.jpg",
   "name": "Amen Brown", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 10", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "marla_brown_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1938.jpg",
   "name": "Marla Brown", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 9", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "burgos_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1863.jpg",
   "name": "Danilo Burgos", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 197", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "burns_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1163.jpg",
   "name": "Frank Burns", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 72", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "carroll_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2019.jpg",
   "name": "Andre D. Carroll", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 201", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "causer_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/982.jpg",
   "name": "Martin T. Causer", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 67", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cepeda_freytiz_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1969.jpg",
   "name": "Johanny Cepeda-Freytiz", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 129", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cephas_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1759.jpg",
   "name": "Morgan Cephas", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 192", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "cerrato_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1974.jpg",
   "name": "Melissa Cerrato", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 151", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ciresi_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1847.jpg",
   "name": "Joe Ciresi", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 146", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "conklin_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1096.jpg",
   "name": "Scott Conklin", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 77", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -22098,12 +22168,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "cooper_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1951.jpg",
   "name": "Jill N. Cooper", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 55", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "curry_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1932.jpg",
   "name": "Gina H. Curry", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 164", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -22116,6 +22188,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "dorsie_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1947.jpg",
   "name": "Joseph D'Orsie", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 47", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -22128,24 +22201,28 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "davanzo_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1875.jpg",
   "name": "Eric Davanzo", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 58", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "davidson_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2031.jpg",
   "name": "Nathan Davidson", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 103", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "davis_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1204.jpg",
   "name": "Tina M. Davis", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 141", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "dawkins_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1685.jpg",
   "name": "Jason Dawkins", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 179", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -22158,12 +22235,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "deasy_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1166.jpg",
   "name": "Daniel J. Deasy", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 27", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "delloso_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1853.jpg",
   "name": "David M. Delloso", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 162", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -22176,18 +22255,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "diamond_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1686.jpg",
   "name": "Russ Diamond", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 102", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "donahue_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1963.jpg",
   "name": "Kyle Donahue", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 113", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "dougherty_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2035.jpg",
   "name": "Sean Dougherty", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 172", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -22206,66 +22288,77 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "fee_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1625.jpg",
   "name": "Mindy Fee", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 37", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "fiedler_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1861.jpg",
   "name": "Elizabeth Fiedler", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 184", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "fink_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1956.jpg",
   "name": "Wendy Fink", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 94", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "fleming_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1960.jpg",
   "name": "Justin C. Fleming", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 105", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "flick_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1954.jpg",
   "name": "Jamie L. Flick", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 83", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "flood_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1910.jpg",
   "name": "Ann Flood", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 138", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "frankel_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/84.jpg",
   "name": "Dan Frankel", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 23", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "freeman_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/136.jpg",
   "name": "Robert Freeman", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 136", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "friel_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1942.jpg",
   "name": "Paul Friel", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 26", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "fritz_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1752.jpg",
   "name": "Jonathan Fritz", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 111", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gallagher_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1978.jpg",
   "name": "Pat Gallagher", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 173", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -22278,78 +22371,91 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "gillen_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1209.jpg",
   "name": "Mark M. Gillen", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 128", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "giral_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1980.jpg",
   "name": "Jose Giral", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 180", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "gleim_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1864.jpg",
   "name": "Barbara Gleim", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 199", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "goughnour_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2060.jpg",
   "name": "Dan Goughnour", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 35", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "green_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1874.jpg",
   "name": "G. Roni Green", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 190", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "greiner_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1632.jpg",
   "name": "Keith J. Greiner", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 43", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "guenst_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1913.jpg",
   "name": "Nancy Guenst", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 152", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "guzman_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1908.jpg",
   "name": "Manuel Guzman", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 127", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "haddock_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1966.jpg",
   "name": "Jim Haddock", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 118", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hamm_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1904.jpg",
   "name": "Joe Hamm", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 84", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hanbidge_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1834.jpg",
   "name": "Liz Hanbidge", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 61", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "harkins_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1081.jpg",
   "name": "Patrick J. Harkins", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 1", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "jordan_harris_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1633.jpg",
   "name": "Jordan A. Harris", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 186", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -22362,12 +22468,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "heffley_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1211.jpg",
   "name": "Doyle Heffley", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 122", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hill_evans_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1749.jpg",
   "name": "Carol Hill-Evans", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 95", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -22380,42 +22488,49 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "hohenstein_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1858.jpg",
   "name": "Joseph C. Hohenstein", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 177", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "howard_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1856.jpg",
   "name": "Kristine C. Howard", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 167", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "inglis_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2024.jpg",
   "name": "John C. Inglis III", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 38", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "irvin_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1691.jpg",
   "name": "Rich Irvin", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 81", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "isaacson_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1857.jpg",
   "name": "MaryLouise Isaacson", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 175", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "james_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1634.jpg",
   "name": "R. Lee James", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 64", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mike_jones_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1842.jpg",
   "name": "Mike Jones", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 93", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -22428,84 +22543,98 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "kail_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1823.jpg",
   "name": "Joshua D. Kail", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 15", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kauffman_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1022.jpg",
   "name": "Rob W. Kauffman", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 89", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kazeem_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1976.jpg",
   "name": "Carol Kazeem", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 159", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kenyatta_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1860.jpg",
   "name": "Malcolm Kenyatta", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 181", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kephart_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1952.jpg",
   "name": "Dallas Kephart", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 73", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kerwin_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1907.jpg",
   "name": "Joe Kerwin", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 125", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "khan_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1983.jpg",
   "name": "Tarik Khan", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 194", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kinkead_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1896.jpg",
   "name": "Emily Kinkead", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 20", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "klunk_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1694.jpg",
   "name": "Kate A. Klunk", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 169", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kosierowski_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1866.jpg",
   "name": "Bridget M. Kosierowski", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 114", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kozak_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2022.jpg",
   "name": "Roman Kozak", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 14", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "krajewski_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1918.jpg",
   "name": "Rick Krajewski", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 188", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "krueger_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1735.jpg",
   "name": "Leanne Krueger", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 161", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "krupa_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1949.jpg",
   "name": "Charity Grimm Krupa", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 51", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -22518,12 +22647,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "kutz_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1955.jpg",
   "name": "Thomas H. Kutz", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 87", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "kuzma_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1946.jpg",
   "name": "Andrew Kuzma", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 39", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -22542,6 +22673,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "leadbeter_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1962.jpg",
   "name": "Robert Leadbeter", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 109", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -22554,30 +22686,35 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "madden_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1753.jpg",
   "name": "Maureen E. Madden", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 115", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "madsen_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1959.jpg",
   "name": "Dave Madsen", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 104", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "major_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1926.jpg",
   "name": "Abby Major", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 60", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mako_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1758.jpg",
   "name": "Zachary Mako", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 183", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "malagari_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1832.jpg",
   "name": "Steven R. Malagari", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 53", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -22590,78 +22727,91 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "marcell_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1979.jpg",
   "name": "Kristin Marcell", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 178", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "margetas_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2066.jpg",
   "name": "George H Margetas", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 196", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "markosek_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1825.jpg",
   "name": "Brandon J. Markosek", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 25", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "matzie_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1173.jpg",
   "name": "Robert F. Matzie", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 16", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mayes_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1941.jpg",
   "name": "La'Tasha D. Mayes", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 24", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mazzocco_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2063.jpg",
   "name": "Jen Mazzocco", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 42", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mcandrew_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2011.jpg",
   "name": "Joe McAndrew", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 32", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mcneill_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1793.jpg",
   "name": "Jeanne McNeill", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 133", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mehaffie_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1751.jpg",
   "name": "Thomas L. Mehaffie", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 106", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mentzer_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1642.jpg",
   "name": "Steven C. Mentzer", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 97", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "merski_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1822.jpg",
   "name": "Robert E. Merski", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 2", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "metzgar_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1174.jpg",
   "name": "Carl Walker Metzgar", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 69", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mihalek_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1830.jpg",
   "name": "Natalie Mihalek", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 40", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -22674,84 +22824,98 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "moul_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1101.jpg",
   "name": "Dan Moul", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 91", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mullins_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1844.jpg",
   "name": "Kyle J. Mullins", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 112", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "munroe_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1972.jpg",
   "name": "Brian Munroe", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 144", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "mustello_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1868.jpg",
   "name": "Marci Mustello", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 11", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "neilson_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1615.jpg",
   "name": "Ed Neilson", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 174", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "eric_nelson_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1738.jpg",
   "name": "Eric R. Nelson", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 57", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "napoleon_nelson_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1914.jpg",
   "name": "Napoleon J. Nelson", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 154", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "omara_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1855.jpg",
   "name": "Jennifer O'Mara", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 165", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "oneal_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1797.jpg",
   "name": "Timothy J. O'Neal", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 48", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "olsommer_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2018.jpg",
   "name": "Jeff Olsommer", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 139", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ortitay_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1701.jpg",
   "name": "Jason Ortitay", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 46", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "otten_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1850.jpg",
   "name": "Danielle Friel Otten", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 155", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "owlett_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1796.jpg",
   "name": "Clint Owlett", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 68", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "parker_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1920.jpg",
   "name": "Darisha K. Parker", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 198", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -22764,36 +22928,42 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "pickett_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/97.jpg",
   "name": "Tina Pickett", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 110", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "pielli_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1975.jpg",
   "name": "Chris Pielli", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 156", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "powell_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2016.jpg",
   "name": "Lindsay Powell", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 21", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "probst_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1982.jpg",
   "name": "Tarah Probst", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 189", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "prokopiak_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2017.jpg",
   "name": "Jim Prokopiak", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 140", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "pugh_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2033.jpg",
   "name": "Brenda M. Pugh", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 120", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -22806,90 +22976,105 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "rader_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1703.jpg",
   "name": "Jack Rader", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 176", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rapp_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1028.jpg",
   "name": "Kathy L. Rapp", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 65", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rasel_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2025.jpg",
   "name": "Brian C. Rasel", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 56", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "reichard_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2028.jpg",
   "name": "Chad G. Reichard", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 90", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rigby_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1836.jpg",
   "name": "Jim Rigby", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 71", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rivera_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2030.jpg",
   "name": "Nikki Rivera", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 96", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "roae_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1083.jpg",
   "name": "Brad Roae", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 6", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rossi_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1927.jpg",
   "name": "Leslie Rossi", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 59", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rowe_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1871.jpg",
   "name": "David H. Rowe", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 85", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "rusnock_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2034.jpg",
   "name": "Jacklyn Rusnock", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 126", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "ryncavage_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1967.jpg",
   "name": "Alec J. Ryncavage", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 119", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "salisbury_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2012.jpg",
   "name": "Abigail Salisbury", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 34", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "samuelson_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/80.jpg",
   "name": "Steve Samuelson", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 135", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "sanchez_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1849.jpg",
   "name": "Benjamin V. Sanchez", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 153", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "sappey_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1852.jpg",
   "name": "Christina D. Sappey", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 158", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -22902,96 +23087,112 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "schlegel_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1958.jpg",
   "name": "John A. Schlegel", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 101", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "schlossberg_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1649.jpg",
   "name": "Michael H. Schlossberg", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 132", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "schweyer_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1706.jpg",
   "name": "Peter Schweyer", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 134", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "scott_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1950.jpg",
   "name": "Greg Scott", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 54", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "shaffer_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2023.jpg",
   "name": "Jeremy Shaffer", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 28", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "shusterman_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1851.jpg",
   "name": "Melissa L. Shusterman", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 157", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "smith_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1902.jpg",
   "name": "Brian Smith", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 66", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "smith_wade_el_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1948.jpg",
   "name": "Ismail Smith-Wade-El", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 49", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "solomon_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1761.jpg",
   "name": "Jared G. Solomon", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 202", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "staats_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1707.jpg",
   "name": "Craig T. Staats", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 145", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "stambaugh_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1905.jpg",
   "name": "Perry A. Stambaugh", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 86", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "steele_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1945.jpg",
   "name": "Mandy Steele", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 33", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "stehr_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1961.jpg",
   "name": "Joanne Stehr", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 107", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "stender_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2014.jpg",
   "name": "Michael Stender", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 108", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "struzzi_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1835.jpg",
   "name": "James B. Struzzi", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 62", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "takac_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1953.jpg",
   "name": "Paul Takac", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 82", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -23010,24 +23211,28 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "topper_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1681.jpg",
   "name": "Jesse Topper", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 78", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "twardzik_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1906.jpg",
   "name": "Tim Twardzik", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 123", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "venkat_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1944.jpg",
   "name": "Arvind Venkat", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 30", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "verobish_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2065.jpg",
   "name": "Andrea C. Verobish", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 79", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -23040,60 +23245,70 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "wallen_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2064.jpg",
   "name": "Catherine I Wallen", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 193", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "walsh_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2032.jpg",
   "name": "Jamie Walsh", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 117", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "warner_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1708.jpg",
   "name": "Ryan Warner", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 52", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "warren_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1743.jpg",
   "name": "Perry S. Warren", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 31", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "watro_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1964.jpg",
   "name": "Dane Watro", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 116", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "waxman_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1981.jpg",
   "name": "Ben Waxman", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 182", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "weaknecht_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/2021.jpg",
   "name": "Eric J. Weaknecht", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 5", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "webster_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1848.jpg",
   "name": "Joe Webster", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 150", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "wentling_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1709.jpg",
   "name": "Parke Wentling", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 7", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "white_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1732.jpg",
   "name": "Martina A. White", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 170", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
@@ -23106,18 +23321,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "dan_williams_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1837.jpg",
   "name": "Dan K. Williams", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 74", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "young_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1917.jpg",
   "name": "Regina G. Young", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 185", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "zimmerman_pa": {
+  "photo": "https://www.palegis.us/resources/images/members/200/1711.jpg",
   "name": "David H. Zimmerman", "office": "Pennsylvania State Representative",
   "state": "Pennsylvania", "district": "HD 99", "candidate": false,
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
