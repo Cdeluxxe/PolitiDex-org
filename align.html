@@ -3839,6 +3839,10 @@ window.PDXLazy = (function () {
       try { if (typeof window.closeModal === 'function') window.closeModal(); } catch (e) {}
       try { if (typeof window.homeCompareClose === 'function') window.homeCompareClose(); } catch (e) {}
       var sec = document.getElementById('agenda');
+      // The Mandate lives at /mandate now; with no #agenda on this page, go to
+      // the first matching reform there (or the Mandate itself) instead of no-op.
+      if (!sec) { var _pdxIt = []; try { _pdxIt = window._pdxMandateForIssue(issueKey) || []; } catch (e) {}
+        location.assign(_pdxIt.length ? '/mandate#reform-' + String(_pdxIt[0].agendaId).replace(/^agenda-/, '') : '/mandate'); return; }
       if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(function () {
         var items = window._pdxMandateForIssue(issueKey);
@@ -3923,6 +3927,7 @@ window.PDXLazy = (function () {
       try { if (typeof window.closeMediumModal === 'function') window.closeMediumModal(); } catch (e) {}
       try { if (typeof window.homeCompareClose === 'function') window.homeCompareClose(); } catch (e) {}
       var sec = document.getElementById('agenda');
+      if (!sec) { location.assign('/mandate#reform-' + String(agendaId).replace(/^agenda-/, '')); return; }
       if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(function () {
         var card = document.querySelector('.agenda-card[data-agenda-id="' + agendaId + '"]');

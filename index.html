@@ -7857,7 +7857,6 @@ window.PDXLazy = (function () {
               <div class="text-white font-700 mb-3 text-xs flex items-center gap-1.5"><span class="text-blue-400">&#9670;</span> Features</div>
               <div class="flex flex-col gap-2.5 text-steel-400">
                 <a href="/ballot" class="hover:text-white transition-colors">Voter Hub</a>
-                <a href="/ballot" class="hover:text-white transition-colors">Work Your Ballot</a>
                 <a href="/tracker" class="hover:text-white transition-colors">Compare Tool</a>
                 <a href="/money#wealth-leaderboard" class="hover:text-white transition-colors">Wealth Tracker</a>
                 <a href="/money" class="hover:text-white transition-colors">Follow the Money</a> <a href="/sunlight" data-pdx-sunlight-link class="hover:text-white transition-colors">Sunlight Governance</a>
@@ -7893,15 +7892,13 @@ window.PDXLazy = (function () {
 
       <div class="border-t border-white/5 pt-4 flex flex-col items-center gap-2.5">
         <div class="flex flex-wrap items-center justify-center gap-3 text-steel-400 text-xs font-condensed tracking-widest uppercase">
-          <a href="/ballot" class="hover:text-white transition-colors">Voter Hub</a>
-          <span class="text-steel-600">&#9733;</span>
           <a href="/ballot" class="hover:text-white transition-colors">Your Ballot</a>
           <span class="text-steel-600">&#9733;</span>
           <a href="/money" class="hover:text-white transition-colors">Follow the Money</a>
           <span class="text-steel-600">&#9733;</span>
           <a href="/money#dig-deeper" class="hover:text-white transition-colors">Dig Deeper</a>
           <span class="text-steel-600">&#9733;</span>
-          <a href="/mandate" class="hover:text-white transition-colors">People's Agenda</a>
+          <a href="/mandate" class="hover:text-white transition-colors">People's Mandate</a>
         </div>
         <p class="text-steel-500 text-xs font-condensed tracking-wider text-center">&copy; PolitiDex LLC 2026 &bull; All Rights Reserved &bull; Trademark Pending</p>
         <div class="flex items-center gap-3">
@@ -12554,6 +12551,10 @@ window.PDXLazy = (function () {
       try { if (typeof window.closeModal === 'function') window.closeModal(); } catch (e) {}
       try { if (typeof window.homeCompareClose === 'function') window.homeCompareClose(); } catch (e) {}
       var sec = document.getElementById('agenda');
+      // The Mandate lives at /mandate now; with no #agenda on this page, go to
+      // the first matching reform there (or the Mandate itself) instead of no-op.
+      if (!sec) { var _pdxIt = []; try { _pdxIt = window._pdxMandateForIssue(issueKey) || []; } catch (e) {}
+        location.assign(_pdxIt.length ? '/mandate#reform-' + String(_pdxIt[0].agendaId).replace(/^agenda-/, '') : '/mandate'); return; }
       if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(function () {
         var items = window._pdxMandateForIssue(issueKey);
@@ -12638,6 +12639,7 @@ window.PDXLazy = (function () {
       try { if (typeof window.closeMediumModal === 'function') window.closeMediumModal(); } catch (e) {}
       try { if (typeof window.homeCompareClose === 'function') window.homeCompareClose(); } catch (e) {}
       var sec = document.getElementById('agenda');
+      if (!sec) { location.assign('/mandate#reform-' + String(agendaId).replace(/^agenda-/, '')); return; }
       if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(function () {
         var card = document.querySelector('.agenda-card[data-agenda-id="' + agendaId + '"]');
