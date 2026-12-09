@@ -4345,7 +4345,6 @@ window.PDXLazy = (function () {
             </button>
             <div class="pdx-navmenu__panel" role="menu" aria-label="Track & Compare menu">
               <div class="pdx-navmenu__hd">Track &amp; Compare</div>
-              <a href="#say-vs-do" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🧾</span><span class="pdx-navmenu__lb">Say vs. Do</span></a>
               <a href="/me" role="menuitem" class="pdx-navmenu__item pdx-navmenu__item--locker" title="Your workspace — the receipts, issues and politicians you have saved"><span class="pdx-navmenu__ico" aria-hidden="true">🔖</span><span class="pdx-navmenu__lb">My Workspace</span><span class="pdx-saved-count" style="display:none;min-width:1.05rem;height:1.05rem;padding:0 0.3rem;border-radius:9999px;background:#f5c842;color:#0a0f1e;font-size:0.62rem;line-height:1.05rem;text-align:center;font-weight:800;"></span></a>
               <!-- No "Evidence for My Vote" row. That panel and My Saved are one
                    region of /me now, and the row above is this menu's one way there. -->
@@ -4374,7 +4373,7 @@ window.PDXLazy = (function () {
                    Kept first in the panel, ahead of the discovery rows, because a
                    visitor who came looking for their ballot should not have to read
                    past the archive to find it. -->
-              <div class="pdx-navmenu__hd">Your Vote · Door 2</div>
+              <div class="pdx-navmenu__hd">Take action</div>
               <!-- No "Your Ballot" row here. Door 2 is ONE address now (/ballot, its
                    own document), and the primary bar carries it as the ⭐ Your Ballot
                    pill two items to the left of the control this panel drops out of.
@@ -4383,7 +4382,7 @@ window.PDXLazy = (function () {
                    menu row instead. What stays here are the rooms that are still
                    rooms on this page: the Voter Hub and the local fights. -->
               <a href="/ballot" title="The Voter Hub — your seats, your races and what is on them" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🏛️</span><span class="pdx-navmenu__lb">Voter Hub</span></a>
-              <a href="/stances" title="The fights on your local ballot — set your location to see them" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🔦</span><span class="pdx-navmenu__lb">Local Issues</span></a>
+              <a href="#pdx-take-action" role="menuitem" class="pdx-navmenu__item" title="Write to the people who represent you. You send it yourself."><span class="pdx-navmenu__ico" aria-hidden="true">✉️</span><span class="pdx-navmenu__lb">Contact Your Rep</span></a>
               <a href="/courts" title="Judicial retention — the questions on your ballot, and the full Utah courts archive" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">⚖️</span><span class="pdx-navmenu__lb">Courts</span></a>
               <!-- DISTRICT VOICE GETS ITS FIRST FRONT-PAGE ROW HERE. The board only
                    ever existed inside /d/<seat-key>, which meant the one surface
@@ -4396,8 +4395,7 @@ window.PDXLazy = (function () {
                    at Who Represents Me. -->
               <a href="/voice" title="District Voice — the rooms for the seats you vote in. Anyone can read a board; only verified residents of that seat get a voice that counts. Not a poll of the internet, and not how the member voted." role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🗣️</span><span class="pdx-navmenu__lb">District Voice</span></a>
               <div class="pdx-navmenu__sep"></div>
-              <div class="pdx-navmenu__hd">Explore &amp; Discover</div>
-              <a href="/stances" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🔥</span><span class="pdx-navmenu__lb">Hot Topics / Spotlights</span></a>
+              <div class="pdx-navmenu__hd">See the problem</div>
               <!-- ONE ROW FOR ONE SHELF. "Issues & Stances" and "All Spotlights"
                    were two rows in this panel for one continuous shelf on the front
                    page — the Stance Library and the Spotlight collection directly
@@ -4411,8 +4409,10 @@ window.PDXLazy = (function () {
               <a href="#issue-front-door" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🧭</span><span class="pdx-navmenu__lb">Browse Issues</span></a>
               <a href="/tracker#myteam-browse-panel" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">🏛</span><span class="pdx-navmenu__lb">All Politicians</span></a>
               <a href="/money" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">💰</span><span class="pdx-navmenu__lb">Follow the Money</span></a>
-              <a href="/money" onclick="if(window.PDXContracts&&window.PDXContracts.open){event.preventDefault();window.PDXContracts.open();}" role="menuitem" class="pdx-navmenu__item" title="Federal Spending Tracker — major government contracts"><span class="pdx-navmenu__ico" aria-hidden="true">🏛️</span><span class="pdx-navmenu__lb">Government Contracts</span></a>
               <a href="/money#wealth-leaderboard" role="menuitem" class="pdx-navmenu__item"><span class="pdx-navmenu__ico" aria-hidden="true">📈</span><span class="pdx-navmenu__lb">Wealth Leaderboard</span></a> <a href="/sunlight" role="menuitem" class="pdx-navmenu__item" data-pdx-sunlight-link title="Sunlight Governance — a full public ledger of costs, profits and contracts for regulated monopolies"><span class="pdx-navmenu__ico" aria-hidden="true">☀️</span><span class="pdx-navmenu__lb">Sunlight Governance</span></a>
+              <div class="pdx-navmenu__sep"></div>
+              <div class="pdx-navmenu__hd">See the solution</div>
+              <a href="/mandate" role="menuitem" class="pdx-navmenu__item" title="Changes people are asking for, and the bills tied to each one"><span class="pdx-navmenu__ico" aria-hidden="true">✊</span><span class="pdx-navmenu__lb">People's Mandate</span></a>
               <!-- THE TWO CURATOR ROWS ARE GONE, not hidden. "Expand Database"
                    and "Manage Politicians" sat here behind data-admin-only and an
                    inline display:none, flipped by the front page's admin gate.
@@ -5050,19 +5050,26 @@ window.PDXLazy = (function () {
            the menu behind it — or, for a link that leaves the page, keeps it
            painted until the next page arrives (see the mobile-menu polish
            script), so the page underneath does not flash for a frame. -->
+      <!-- Pick Your Path is the loop: see the problem, see the solution, take action. -->
+      <style>#mobileMenu .mnav-lanes{grid-template-columns:repeat(3,minmax(0,1fr));}#mobileMenu .mnav-lanes a.mnav-tile--door{overflow-wrap:anywhere;}</style>
       <div class="mnav-section mnav-section--start">
       <div class="mnav-group-label">Pick Your Path</div>
       <div class="mnav-lanes">
-        <div class="mnav-lane mnav-lane--vote" role="group" aria-label="Your vote">
-          <div class="mnav-lane-head">Your Vote</div>
-          <a href="/reps" title="Your seats &amp; races — who holds power over you, and who else is running for each seat" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}" class="mnav-tile mnav-tile--door">🏛️ Who Represents Me</a>
-          <a href="/ballot" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">⭐ Your Ballot</a>
-        </div>
-        <div class="mnav-lane mnav-lane--record" role="group" aria-label="The record">
-          <div class="mnav-lane-head">The Record</div>
+        <div class="mnav-lane mnav-lane--record" role="group" aria-label="See the problem">
+          <div class="mnav-lane-head">See the problem</div>
           <a href="/library?mode=legislation" title="Bills &amp; measures — the Legislation library" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">📜 Bills</a>
           <a href="#say-vs-do" title="Find the Record — search the archive by name, bill number or issue, or paste a claim and the Eye finds the voting record behind it" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxOpenEye){event.preventDefault();window.pdxOpenEye();}" class="mnav-tile mnav-tile--door">👁️ Politicians</a>
           <a href="/evidence" title="Evidence Locker — every receipt in one place" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">📂 Evidence</a>
+        </div>
+        <div class="mnav-lane mnav-lane--solution" role="group" aria-label="See the solution">
+          <div class="mnav-lane-head">See the solution</div>
+          <a href="/mandate" title="Changes people are asking for, and the bills tied to each one" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">✊ People's Mandate</a>
+        </div>
+        <div class="mnav-lane mnav-lane--vote" role="group" aria-label="Take action">
+          <div class="mnav-lane-head">Take action</div>
+          <a href="/reps" title="Your seats &amp; races — who holds power over you, and who else is running for each seat" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxFindMyReps){event.preventDefault();window.pdxFindMyReps();}" class="mnav-tile mnav-tile--door">🏛️ Who Represents Me</a>
+          <a href="#pdx-take-action" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">✉️ Contact Your Rep</a>
+          <a href="/ballot" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">⭐ Your Ballot</a>
         </div>
       </div>
       </div>
@@ -5080,8 +5087,6 @@ window.PDXLazy = (function () {
       <div class="mnav-section mnav-section--vote">
       <div class="mnav-group-label">Your Vote</div>
       <div class="mnav-grid">
-        <a href="/ballot" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🗳️ Voter Hub</a>
-        <a href="/stances" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🔦 Local Issues</a>
         <a href="/courts" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">⚖️ Courts</a>
         <a href="/voice" title="District Voice — the rooms for the seats you vote in" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🗣️ District Voice</a>
       </div>
@@ -5091,8 +5096,6 @@ window.PDXLazy = (function () {
       <div class="mnav-group-label">Politicians</div>
       <div class="mnav-grid">
         <a href="/tracker#myteam-browse-panel" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">👥 All Politicians</a>
-        <a href="#say-vs-do" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🧾 Say vs. Do</a>
-        <a href="/evidence" title="Evidence locker — every receipt in one place" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📂 Evidence Locker</a>
         <a href="/align" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile pdx-align-entry">🧭 Alignment Tool</a>
         <a href="#issue-compare" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">↔️ Issue Comparison</a>
       </div>
@@ -5105,7 +5108,6 @@ window.PDXLazy = (function () {
       <div class="mnav-section mnav-section--issues">
       <div class="mnav-group-label">Issues &amp; Bills</div>
       <div class="mnav-grid">
-        <a href="/stances" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--hot">🔥 Hot Topics / Spotlights</a>
         <a href="/stances" title="Browse by issue: who stands where, the receipts, and every Issue Spotlight" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">🎯 Issues &amp; Stances</a>
         <a href="/library" title="The Library — bills and measures by topic" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📜 Bills &amp; Legislation</a>
         <a href="#hr1-showcase" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxOpenSurface)window.pdxOpenSurface('hr1-showcase');" class="mnav-tile">📑 H.R.1 / Omnibus Showcase</a>
@@ -5119,7 +5121,6 @@ window.PDXLazy = (function () {
       <div class="mnav-group-label">Money</div>
       <div class="mnav-grid">
         <a href="/money" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">💰 Follow the Money</a>
-        <a href="/money" title="Federal Spending Tracker — major government contracts by agency, company &amp; state" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.PDXContracts&&window.PDXContracts.open){event.preventDefault();window.PDXContracts.open();}" class="mnav-tile">🏢 Contracts &amp; Spending</a>
         <a href="/money#wealth-leaderboard" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile">📈 Wealth Leaderboard</a>
       </div>
       </div>
@@ -5158,8 +5159,6 @@ window.PDXLazy = (function () {
       <!-- Footer: Mandate and Support as small links. The drawer's curator
            rows stay gone; those tools live at /admin. -->
       <div class="mnav-footer">
-        <a href="/mandate" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-foot">✊ Mandate</a>
-        <span class="mnav-foot-dot" aria-hidden="true">·</span>
         <a href="/about#support-politidex" data-pdx-support onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-foot">💛 Support PolitiDex</a>
       </div>
     </div>

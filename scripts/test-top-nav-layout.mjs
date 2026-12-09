@@ -140,7 +140,9 @@ ok(iLastLeft < iMandate, '⭐ Your Ballot is the left group\'s last item and ✊
    AND its row title (href="/ballot" alone would hit the ⭐ Your Ballot pill). */
 for (const [what, needle] of [
   ['Voter Hub (/ballot)', 'href="/ballot" title="The Voter Hub'],
-  ['Local Issues (/stances)', 'href="/stances" title="The fights on your local ballot'],
+  /* Loop nav 4/7: the Local Issues row was a second label for /stances and was
+     removed; the Issues & Stances row is the one /stances row in the panel. */
+  ['Issues & Stances (/stances)', 'href="/stances" role="menuitem" class="pdx-navmenu__item" title="Browse by issue'],
 ]) {
   const at = NAV.indexOf(needle);
   must(at > 0, `${what} vanished from the nav entirely — it should have been nested, not dropped`);
@@ -272,7 +274,7 @@ for (const [needle, what] of [
      still styled by nav-mandate-btn, still reachable at every width measured
      below — and pinning the old hash would demand the room move back. */
   ['href="/mandate" class="nav-mandate-btn', '✊ Mandate'],
-  ['href="/stances" title="The fights on your local ballot', '🔦 Local Issues'],
+  ['href="/stances" role="menuitem" class="pdx-navmenu__item" title="Browse by issue', '🎯 Issues & Stances'],
   /* Same move as ✊ Mandate, one room later: #community-exchange was a scroll
      position on this document and the Exchange is /community now. The CONTROL
      is what this line pins. */
