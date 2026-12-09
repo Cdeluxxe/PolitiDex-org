@@ -1255,11 +1255,89 @@ nav, #modal-overlay, #comment-overlay, .animate-float, .badge-live, .stars-bg, .
 }
 
 @media (max-width: 640px) {
-.mandate-jump { border-radius: 1rem; margin-bottom: 1.5rem; }
+/* Phones: the pills WRAP onto a second row instead of sliding off the edge. The
+   rail used to be one clipped, sideways-scrolling line with no hint that "Submit"
+   was off screen. Two rows of 44px pills are too tall to pin under the nav, so on
+   phones the rail scrolls with the page (still highlights where you are). */
+.mandate-jump {
+      position: static;
+      flex-wrap: wrap;
+      justify-content: center;
+      overflow: visible;
+      border-radius: 1rem;
+      margin-bottom: 1.5rem;
+    }
 
 .mandate-jump-pill { font-size: 0.66rem; padding: 0.4rem 0.8rem; }
 }
 
+/* ═══════ REFORM HUB: CATEGORY CHIPS + PHONE FILTERS ═══════
+   The Type <select> is replaced by tappable chips (built in mandate-lane.js from
+   the select's own options). The dropdown stays; both set the same filter. */
+.rh-filters-row .rh-type-wrap { flex: 1 1 100%; width: 100%; }
+
+.rh-chips[hidden] { display: none; }
+
+.rh-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.3rem; }
+
+.rh-cat-chip {
+      min-height: 36px;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(159,180,212,0.2);
+      background: rgba(30,53,96,0.5);
+      color: #9fb4d4;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+.rh-cat-chip:hover { border-color: rgba(245,200,66,0.45); color: #fff; }
+
+.rh-cat-chip:focus-visible { outline: 2px solid #f5c842; outline-offset: 2px; }
+
+.rh-cat-chip.is-on {
+      background: rgba(245,200,66,0.18);
+      border-color: rgba(245,200,66,0.8);
+      color: #f5c842;
+    }
+
+@media (max-width: 640px) {
+.rh-chips { gap: 0.3rem; }
+
+.rh-cat-chip { min-height: 34px; padding: 0.25rem 0.65rem; font-size: 0.72rem; }
+}
+
+/* "More filters" only exists on phones. */
+.rh-more-btn { display: none; }
+
+@media (max-width: 640px) {
+.rh-more-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        align-self: flex-end;
+        min-height: 40px;
+        padding: 0.5rem 0.9rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(159,180,212,0.25);
+        background: rgba(30,53,96,0.5);
+        color: #cbd5e1;
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+
+/* Search, category and sort stay. Demand / urgency / affects wait behind the toggle. */
+.rh-filters-row:not(.rh-more-open) .rh-filter-extra { display: none; }
+}
 /* ═══════ END PEOPLE'S MANDATE STYLES ═══════ */
 
     /* Active filter highlight on selects */

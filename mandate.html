@@ -415,10 +415,13 @@
         </button>
       </div>
       <!-- Filter dropdowns -->
-      <div class="rh-filters-row">
-        <div class="rh-filter-wrap">
-        <label class="rh-filter-label">🏷 Type</label>
-        <select id="rh-type" class="rh-select " onchange="filterAgenda()">
+      <div class="rh-filters-row" id="rh-filters-row">
+        <!-- Category: the dropdown AND tappable chips, kept in sync. The chips are
+             built by mandate-lane.js from the options below; both write the same
+             select, which filterAgenda() reads. -->
+        <div class="rh-filter-wrap rh-type-wrap" id="rh-type-wrap">
+        <label class="rh-filter-label">🏷 Category</label>
+                <select id="rh-type" class="rh-select " onchange="filterAgenda()">
           <option value="">All</option>
           <option value="Fiscal Reform">Fiscal Reform</option>
           <option value="Constitutional Rights">Constitutional Rights</option>
@@ -436,8 +439,9 @@
           <option value="Technology">Technology</option>
           <option value="Work &amp; Family">Work &amp; Family</option>
         </select>
+        <div class="rh-chips" id="rh-type-chips" role="group" aria-label="Filter by category" hidden></div>
       </div>
-        <div class="rh-filter-wrap">
+        <div class="rh-filter-wrap rh-filter-extra">
         <label class="rh-filter-label">📊 Demand</label>
         <select id="rh-demand" class="rh-select " onchange="filterAgenda()">
           <option value="">All</option>
@@ -446,7 +450,7 @@
           <option value="Low">Low</option>
         </select>
       </div>
-        <div class="rh-filter-wrap">
+        <div class="rh-filter-wrap rh-filter-extra">
         <label class="rh-filter-label">⚡ Urgency</label>
         <select id="rh-urgency" class="rh-select " onchange="filterAgenda()">
           <option value="">All</option>
@@ -455,7 +459,7 @@
           <option value="Long-term">Long-term</option>
         </select>
       </div>
-        <div class="rh-filter-wrap">
+        <div class="rh-filter-wrap rh-filter-extra">
         <label class="rh-filter-label">👥 Affects</label>
         <select id="rh-affects" class="rh-select " onchange="filterAgenda()">
           <option value="">All</option>
@@ -479,6 +483,7 @@
           <option value="za">Z → A</option>
         </select>
       </div>
+        <button type="button" id="rh-more-btn" class="rh-more-btn" aria-expanded="false" aria-controls="rh-filters-row" onclick="toggleMoreFilters()">More filters</button>
         <button id="rh-reset-btn" onclick="resetAgendaFilters()" class="rh-reset-btn">Reset</button>
       </div>
       <!-- Active filter chips + result count -->
