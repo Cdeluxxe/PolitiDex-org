@@ -87,7 +87,7 @@
   // display is readable and the arithmetic is auditable.
   var TIERS = {
     pledge:   { key: 'pledge',   ico: '🤝', label: 'Pledge',   weight: 3, counts: 'Counts most',
-                gloss: 'They said they would do it — an explicit commitment in their own words.' },
+                gloss: 'A tracked promise in the promise list, marked kept or broken from the record.' },
     position: { key: 'position', ico: '🧭', label: 'Position', weight: 2, counts: 'Counts more',
                 gloss: 'A stated, sourced position on where they stand.' },
     branding: { key: 'branding', ico: '📣', label: 'Branding', weight: 1, counts: 'Counts least',
@@ -1630,8 +1630,9 @@
       '<div class="pdxwa-method">' +
         '<div class="pdxwa-method-h">How this is counted</div>' +
         '<div class="pdxwa-method-body">' +
-          '<p><b>Word</b> is weighted by how firmly it was said: a pledge counts ' + TIERS.pledge.weight +
-            ', a stated position ' + TIERS.position.weight + ', a signature issue they campaign on ' + TIERS.branding.weight +
+          '<p><b>Word</b> is weighted by where it comes from. Every stated position counts ' + TIERS.position.weight +
+            ', however it is worded — a stance phrased as a promise counts no more than one phrased as support. A tracked promise in the promise list counts ' + TIERS.pledge.weight +
+            ', and a signature issue they campaign on counts ' + TIERS.branding.weight +
             '. An issue also earns up to ' + r.floors.evidenceCap + '× for the depth of formal record behind it, ' +
             'so an issue decided by ' + (ex ? 'one action' : 'one vote') + ' does not settle the overall verdict the way one decided by ten can.</p>' +
           '<p><b>Action</b> is the Official Record only — ' +
@@ -1820,7 +1821,7 @@
       var pledgeN = (t.pledge && t.pledge.total) || 0;
       if (pledgeN || (agg && agg.resolved)) {
         rows.push({ ico: TIERS.pledge.ico, name: 'Pledges kept and broken', target: 'pdxsec-score', counted: true,
-          role: 'Explicit pledges kept and broken — the top tier of this score, counting ' + TIERS.pledge.weight + '×',
+          role: 'Tracked promises kept and broken — counting ' + TIERS.pledge.weight + '×',
           n: pledgeN ? (pledgeN + ' itemized') : (agg.resolved + ' resolved') });
       }
       if (t.position && t.position.total) {
