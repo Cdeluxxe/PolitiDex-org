@@ -7794,6 +7794,16 @@ window.PDXLazy = (function () {
 
 
   <!-- ═══════════════════════════════ FOOTER ════════════════ -->
+  <!-- TAKE ACTION — a fixed home for the two panels that used to append
+       themselves after the footer (their old anchors, #your-ballot and
+       #voter-hub, left this page). impact-tracker.js and ballot-actions.js
+       adopt these nodes by id instead of creating their own. The "Contact your
+       rep" tile and menu rows link here. -->
+  <div id="pdx-take-action" class="max-w-5xl mx-auto px-4">
+    <section id="pdx-impact" class="pdx-impact" aria-label="Your personal impact"></section>
+    <section id="pdx-actions" aria-label="Take action on your ballot"></section>
+  </div>
+
   <footer class="relative border-t border-white/5 py-10 md:py-14 px-4 overflow-hidden" style="background:linear-gradient(180deg,rgba(10,15,30,1) 0%,rgba(5,8,18,1) 100%);">
     <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-crimson-600 via-white/80 to-blue-700"></div>
     <div class="absolute inset-0 pointer-events-none" style="opacity:0.03;">

@@ -464,7 +464,7 @@
         '<span class="wrm-rowsub">' + esc((person && person.office) || lv.tierLabel) + '</span>' +
       '</span>' +
       '<span class="wrm-rowgo" style="color:' + color + ';">See their record ›</span>' +
-    (plAttrs ? '</a>' : '</div>') + seatRecord(pid, lv) + seatCompare(lv) + districtRoom(lv, reps);
+    (plAttrs ? '</a>' : '</div>') + seatRecord(pid, lv) + seatContact(pid, name) + seatCompare(lv) + districtRoom(lv, reps);
   }
 
   // ── "District Voice" — the room for this district ──────────────────────────
@@ -530,6 +530,18 @@
       if (h) return h;
     }
     return '';
+  }
+
+  // ── "Contact" — write to the person who holds this seat ──────────────────
+  // A SIBLING of the row, like seatCompare(), because the row is itself a link.
+  // The button opens the existing composer (ballot-actions.js, loaded on /reps)
+  // through its delegated [data-pdx-contact-rep] handler. PolitiDex sends
+  // nothing: the composer opens the reader's own email, phone or the official
+  // contact form. '' when there is no record to write about.
+  function seatContact(pid, name) {
+    if (!pid || !window.CMP_DATA || !window.CMP_DATA[pid]) return '';
+    return '<button type="button" class="wrm-contact" data-pdx-contact-rep="' + esc(pid) + '">' +
+      '\u2709\ufe0f Contact ' + esc(name || 'this official') + '</button>';
   }
 
   function districtRoom(lv, reps) {
