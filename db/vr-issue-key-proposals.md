@@ -449,5 +449,5 @@ eight are standalone. No key was refused.
 
 - **Under a parent:** doge (gov_waste). The owner asked for its own key on Dec 8, 2026, so DOGE bills stop landing on gov_waste: a bill against the DOGE office is not a vote against cutting waste.
 - **Direction note:** 'support' = create, fund, keep or codify DOGE or its orders; 'oppose' = defund, repeal or end them. Report, audit and disclosure bills are neither side.
-- **Re-tagged bills:** H.R. 2601 and H.R. 1535 (Opposes), H.R. 1847, H.R. 3072 and H.R. 2006 (Supports), in 20270101000600_vr_tagger_batch9_sides.sql, which also adds `doge` to dd_issue_keys.
+- **Re-tagged bills:** H.R. 2601 and H.R. 1535 (Opposes), H.R. 1847, H.R. 3072 and H.R. 2006 (Supports), in 20270101000700_vr_tagger_batch9_sides.sql, which also adds `doge` to dd_issue_keys.
 - **Not done here:** a `RULES_VERSION` bump.
