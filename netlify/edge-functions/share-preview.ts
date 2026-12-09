@@ -34,6 +34,7 @@ import {
   parseTarget,
   resolveTarget,
   pageTitle,
+  stripPartyTag,
   canonicalPath,
   billDocPath,
   topicBillsForDoc,
@@ -319,7 +320,7 @@ function personCrawlBlock(r: Resolved, canonical: string, forPath: string): stri
   if (!who || !who.name) return "";
   // office · state · what this page is. Built from the parts that are actually
   // present, so a record with no state does not print a stray separator.
-  const line = [who.office, placeText(who.state), "formal voting record on PolitiDex"]
+  const line = [stripPartyTag(who.office), placeText(who.state), "formal voting record on PolitiDex"]
     .filter(Boolean)
     .map(text)
     .join(" · ");
