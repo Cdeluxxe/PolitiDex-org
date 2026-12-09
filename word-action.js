@@ -55,9 +55,16 @@
       the record ("Voted no on H.R. 8", cited to the House Clerk). Scoring those
       against the same roll call would return 100% for everyone, forever. They are
       kept as positions and excluded from the number — see isIndependentWord().
-   4. IT FAILS CLOSED. Below MIN_TESTED_ITEMS tested items or MIN_TESTED_WEIGHT
-      total weight there is no percentage — an honest "not enough tested word yet",
-      never a 0% or a 100% resting on one vote.
+   4. IT FAILS CLOSED, AND IT SAYS WHEN THE RECORD IS SMALL. Below MIN_TESTED_ITEMS
+      tested items or MIN_TESTED_WEIGHT total weight the full read does not publish
+      (`pct` stays null and `publishable` stays false, for every surface that has
+      not been taught about a small record). A profile with at least one tested item
+      still gets its result on its own page — the chip, the ring and the section —
+      but only as a LIMITED RECORD: read().limited carries the same arithmetic over
+      the same tested set, and every face that prints it prints "Limited record:
+      based on N items" beside it, in a neutral colour and with no verdict word.
+      Nothing tested at all stays ungraded. Never a 0% or a 100% with the count
+      left off.
    5. IT DOUBLE-COUNTS NOTHING. At most one SCORED word item per issue; branding is
       dropped on any issue a scored item already holds.
 
@@ -131,6 +138,19 @@
   // one heavily-voted issue cannot swamp a profile, and floored at 1 so a scored
   // issue is never silently weightless.
   var EVIDENCE_CAP = 3;
+
+  // ── LIMITED RECORD ─────────────────────────────────────────────────────────
+  // Below the floors above the full read does not publish. That used to leave a
+  // profile with one or two tested items showing nothing, which hides a real (if
+  // small) finding. The result is now shown on that profile's own page, and the
+  // thinness is said out loud with the exact count. The floors, the weights, the
+  // percentage formula and every other surface are unchanged. This is the one
+  // sentence every face uses, so no two of them can word it differently.
+  function limitedLabel(n) {
+    n = (typeof n === 'number' && isFinite(n) && n > 0) ? Math.round(n) : 0;
+    return 'Limited record: based on ' + n + ' item' + (n === 1 ? '' : 's');
+  }
+  var LIMITED_COLOR = '#9fb4d4';
 
   function esc(s) {
     if (typeof window._slEsc === 'function') return window._slEsc(String(s == null ? '' : s));
@@ -1010,6 +1030,16 @@
     // exists (the floor above) and which way the verdict word reads (the Mixed
     // gate), never what the number is.
     var pct = publishable ? directionPct(counts, tested.length) : null;
+    // A LIMITED RECORD IS NOT A PUBLISHED READ. Same tested set, same formula —
+    // directionPct over the same counts — but `pct` and `publishable` above stay
+    // exactly what the floors made them, so a surface that was never taught about
+    // a small record still prints nothing here. It exists only when the formal
+    // lane is readable and tested something (the two vetoes above still apply),
+    // at least one item was tested, and the record is not still loading. Nothing
+    // tested means nothing to show.
+    var limited = (!publishable && !laneEmpty && !laneUntested && !warming && tested.length >= 1)
+      ? { pct: directionPct(counts, tested.length), n: tested.length, weight: wN, label: limitedLabel(tested.length) }
+      : null;
     // THE VERDICT WORD FOLLOWS THE PRINTED FIGURE. ≥95% Backed up, 65% to <95%
     // Mixed, <65% Contradicted — so a published read can never print "Backs it
     // up" beside anything under 95%.
@@ -1037,7 +1067,7 @@
     var cs = C();
     var verdict = (cs && cs.VERDICTS && cs.VERDICTS[token]) || null;
 
-    return {
+    var out = {
       frame: FRAME,
       pct: pct, token: token, outcomeToken: outcomeToken, verdict: verdict,
       publishable: publishable,
@@ -1060,6 +1090,11 @@
       },
       floors: { items: MIN_TESTED_ITEMS, weight: MIN_TESTED_WEIGHT, evidenceCap: EVIDENCE_CAP }
     };
+    // Not enumerable on purpose: the read's serialized shape (what a twin-boot or a
+    // JSON copy sees) stays exactly what it was, and only a face that asks for
+    // `.limited` by name can print a limited record.
+    Object.defineProperty(out, 'limited', { value: limited, enumerable: false, writable: true, configurable: true });
+    return out;
   }
 
   // One issue's read, for surfaces that already work issue by issue.
@@ -1226,6 +1261,10 @@
       pct: pct, tested: tested, eligible: eligible,
       token: (r && r.token) || null, verdict: (r && r.verdict) || null,
       fraction: fraction,
+      // The small-record result, for the faces that print it with its label.
+      // `shows` and `ready` below are untouched, so a face that does not know
+      // about it keeps failing closed.
+      limited: (pct === null && r && r.limited) ? r.limited : null,
       shows: pct !== null && !!fraction,
       warming: warming,
       ready: pct !== null && !!fraction && !warming,
@@ -1490,6 +1529,13 @@
       '</div>';
   }
 
+  // The line under a limited-record number. Plain words: how many items, what it is
+  // (an early read), and what it is not (a full grade).
+  function limitedCopy(lim, name) {
+    return 'Only ' + lim.n + ' tested item' + (lim.n === 1 ? ' is' : 's are') + ' on the record so far, so this is an early read for ' +
+      name + ', not a full grade. It updates as more of the record is added.';
+  }
+
   // The honest empty / thin state. It says which of the two things is missing —
   // word or action — because those are different gaps with different fixes, and a
   // single "no data" message hides which one a reader is looking at.
@@ -1600,9 +1646,9 @@
             'something of their own in it — a quotation, a stated view, a platform or campaign claim — is tested.</p>' +
           '<p><b>The percentage</b> is worked out from the counts shown: issues Backed up count in full, Mixed count half, ' +
             'Contradicted count zero, divided by the issues tested. Not enough on file and Record only are not tested and are left out. ' +
-            'The weights above decide whether there is enough to publish a number, not what the number is. It appears only once at least ' +
-            r.floors.items + ' items are tested and their combined weight reaches ' + r.floors.weight +
-            ', so a whole-profile read never rests on ' + (ex ? 'a single action' : 'a single vote') + '. Unresolved pledges and untested positions are excluded ' +
+            'The weights above decide whether the read counts as a full read, not what the number is. A full read needs at least ' +
+            r.floors.items + ' tested items and a combined weight of ' + r.floors.weight +
+            '. With fewer than that, the same math still runs on whatever is on the record, and the result is shown as a <b>Limited record</b> with the exact number of items it rests on and no verdict word. With nothing tested, there is no number at all. Unresolved pledges and untested positions are excluded ' +
             'from the number and reported as coverage instead — they are not counted against anyone.</p>' +
           '<p><b>Nothing is inferred.</b> An issue with ' + (ex ? 'actions' : 'votes') + ' but no documented word produces no item, and an item counts as ' +
             'going against their word only when the Official Record’s own verdict for that issue says so.</p>' +
@@ -3425,6 +3471,25 @@
     } catch (e) { return ''; }
   }
 
+  // LIMITED RECORD CHIP: the result, the count it rests on, and no verdict word.
+  // Its own builder, so compactBadgeHtml above stays the full read's chip exactly
+  // as it was: a face that asks for that one still gets nothing below the floors.
+  function limitedChipHtml(pid, p) {
+    try {
+      var lf = figure(pid, p);
+      if (lf.shows || !lf.limited) return '';
+      return '<button type="button" class="pdxwa-cbadge pdxwa-cbadge-lim" data-pdxwa-cbadge="' + esc(String(pid)) + '"' +
+        jumpAttr('pdxsec-wordaction') +
+        ' data-pdxwa-fig="' + esc(lf.stamp) + '"' +
+        ' aria-label="' + esc(lf.limited.pct + '% ' + FRAME.metric + '. ' + lf.limited.label + '. Open ' + FRAME.label + '.') + '">' +
+          '<span class="pdxwa-cbadge-pct" style="color:' + LIMITED_COLOR + ';">' + lf.limited.pct + '%</span>' +
+          '<span class="pdxwa-cbadge-sep" aria-hidden="true">·</span>' +
+          '<span class="pdxwa-cbadge-den">' + esc(lf.limited.label) + '</span>' +
+        '</button>';
+    } catch (e) { return ''; }
+  }
+  function chipOrLimitedHtml(pid, p) { return compactBadgeHtml(pid, p) || limitedChipHtml(pid, p); }
+
   // Same host discipline as the two strips above, and for the same reason: the
   // letterhead is built from the synchronous word ledger while the roll-call
   // record is still in flight, so on a member profile read() has no percentage yet
@@ -3443,14 +3508,14 @@
     armFigureRepaint(function () {
       return document.querySelector('[data-pdxwa-cbadge-host="' + uid + '"]');
     }, pid, function (host) {
-      host.innerHTML = compactBadgeHtml(pid, p);
+      host.innerHTML = chipOrLimitedHtml(pid, p);
     });
   }
 
   function compactBadgeMount(pid, p) {
     try {
       var uid = ('cbadge-' + String(pid) + '-' + (++_seq)).replace(/[^A-Za-z0-9_-]/g, '');
-      var inner = compactBadgeHtml(pid, p);
+      var inner = chipOrLimitedHtml(pid, p);
       try { setTimeout(function () { bindCompactBadge(uid, pid, p); }, 0); } catch (e) {}
       return '<span class="pdxwa-cbadge-host" data-pdxwa-cbadge-host="' + esc(uid) + '">' + inner + '</span>';
     } catch (e) { return ''; }
@@ -4320,6 +4385,10 @@
       var col = (v && v.color) || '#9fb4d4';
       var cls = (v && v.cls) || 'none';
       var hasPct = r.pct !== null;
+      // LIMITED RECORD: a result over fewer tested items than the full read needs.
+      // Shown, in a neutral colour, with its count and no verdict word.
+      var lim = (!hasPct && r.limited) ? r.limited : null;
+      if (lim) { col = LIMITED_COLOR; cls = 'limited'; }
       // The scope tag under the metric caption. Executive lane only: a member's
       // roll-call record is not term-scoped anywhere in this engine, so tagging it
       // "all time" would name a distinction that does not exist for them.
@@ -4334,12 +4403,18 @@
             ' data-pdxwa-set="' + esc(fig.fraction) + '"' +
             ' data-pdxwa-fig="' + esc(fig.stamp) + '">' +
             esc(depthCaption(testedOf(r))) + '</div>'
-        : '';
+        : (lim
+          ? '<div class="pdxwa-num-n pdxwa-num-lim" data-pdxwa-tested="' + lim.n + '"' +
+              ' data-pdxwa-limited="1"' +
+              ' data-pdxwa-set="' + esc(fig.fraction) + '"' +
+              ' data-pdxwa-fig="' + esc(fig.stamp) + '">' +
+              esc(lim.label) + '</div>'
+          : '');
 
       var body = '' +
         '<div class="pdxwa-top">' +
           '<div class="pdxwa-num pdxwa-num-' + cls + '" style="--pdxwa-col:' + col + ';">' +
-            '<div class="pdxwa-num-v">' + (hasPct ? r.pct + '%' : '—') + '</div>' +
+            '<div class="pdxwa-num-v">' + (hasPct ? r.pct + '%' : (lim ? lim.pct + '%' : '—')) + '</div>' +
             '<div class="pdxwa-num-l">' + esc(FRAME.metric) + '</div>' +
             depthTag +
             scopeTag +
@@ -4356,7 +4431,7 @@
               // as a paragraph instead of a verdict.
               (hasPct
                 ? esc((v && v.short) || '')
-                : esc(thinCopy(r, name, pid, p))) +
+                : (lim ? esc(limitedCopy(lim, name)) : esc(thinCopy(r, name, pid, p)))) +
             '</p>' +
           '</div>' +
         '</div>' +
@@ -4377,7 +4452,7 @@
         invLine(pid) +
         // What the number means and what it does not claim, before anything else
         // has a chance to be read as a second finding.
-        meansHtml(hasPct) +
+        meansHtml(hasPct || !!lim) +
         scopeStripHtml(sr) +
         // The shape behind the average. A single mean cannot say whether it came
         // from a record that agrees with itself everywhere or one pulling apart,
@@ -5015,6 +5090,10 @@
       else if (!c.scorable) sub = 'Nothing said independently on file';
       else if (!c.tested) sub = c.scorable + ' on file, none tested yet';
       else sub = c.tested + ' of ' + r.floors.items + ' tested needed';
+      // A LIMITED RECORD SHOWS ITS RESULT, WITH ITS COUNT, AFTER every named gap
+      // above has been ruled out (those branches carry their own words).
+      var lim = (!hasPct && !c.warming && r.limited) ? r.limited : null;
+      if (lim) sub = lim.label;
       // THE ONE PLACE THE HERO SAYS WHICH RECORD. There is room for two short
       // lines under the ring and no more, so the scope is appended to the count
       // rather than given a line of its own — three words that stop the profile's
@@ -5027,14 +5106,15 @@
       if (hasPct && sr.lane === 'exec' && sr.scope && sr.scope.label) {
         sub += ' · ' + sr.scope.label.toLowerCase();
       }
-      return {
+      var out = {
         read: r,
         scoped: sr,
         word: c.word,
-        pct: r.pct,
+        pct: lim ? lim.pct : r.pct,
         // Fail closed in the hero too: below the floors there is a dash or a
-        // waiting mark, never a number borrowed from a narrower lane.
-        text: hasPct ? (r.pct + '%') : (c.warming ? '⏳' : '—'),
+        // waiting mark, never a number borrowed from a narrower lane. A limited
+        // record shows its own result, in the neutral colour, with its count.
+        text: hasPct ? (r.pct + '%') : (lim ? (lim.pct + '%') : (c.warming ? '⏳' : '—')),
         color: hasPct ? ((v && v.color) || '#9fb4d4') : '#9fb4d4',
         caption: FRAME.caption,
         scopeLabel: (sr.lane === 'exec' && sr.scope) ? sr.scope.label : '',
@@ -5042,6 +5122,8 @@
         tested: c.tested, scorable: c.scorable, warming: c.warming,
         sub: sub
       };
+      if (lim) out.limited = true;
+      return out;
     } catch (e) { return null; }
   }
 
@@ -8106,6 +8188,7 @@
     // percentage + verdict word, sized like the status pills it sits among, and a
     // scroll down to the full section. See compactBadgeHtml().
     compactBadgeHtml: compactBadgeHtml,
+    limitedChipHtml: limitedChipHtml,
     compactBadgeMount: compactBadgeMount,
     // WHAT THE GENERATED INDEX ALREADY KNOWS, PUBLISHED FOR THE CHIPS BESIDE IT.
     // formalKnown() is the four-valued read the brief above uses to tell "the
