@@ -6466,7 +6466,6 @@
                 _orRecordChipHtml(s.ov) + pct + comp +
                 _orOneMeasureChip(pid, s.key, s.ov) +
                 _orOmniChip(pid, s.key) +
-                _orVehChip(pid, s.key) +
                 '<span class="pdxor-caret" aria-hidden="true">▾</span>' +
               '</div>' +
               _orProofHtml(pid, s.key, s.ov, inline) +
@@ -11597,10 +11596,6 @@
         '</button>' +
         '<span class="pdxfpi-chips">' + chip + says + '</span>' +
         (meta ? '<span class="pdxfpi-meta">' + esc(meta) + '</span>' : '') +
-        (veh
-          ? '<span class="pdxfpi-veh" title="' + escAttr(_vehNote(x.vehicle)) + '">' +
-              '<b aria-hidden="true">\uD83D\uDE82</b> ' + esc(veh) + '</span>'
-          : '') +
       '</div>';
   }
   // A ROW WITH A RECORD AND NO VERB FOR IT. The executive lane is the population
