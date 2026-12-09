@@ -82,6 +82,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Secs. 70501, 70502 and 70503 of Public Law 119-21 end the used, new and commercial clean vehicle tax credits. This key covers credits that push new vehicles to be electric, so a yea is read against it. Weighted 55, the same as this act's climate_action row (this key's parent), which reads the same credit terminations.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+        },
+        {
+          "issueKey": "farm_programs",
+          "weight": 45,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: sec. 10301 raises reference prices under the ARC and PLC programs for crop years 2025 through 2030; sec. 10313 extends Dairy Margin Coverage; secs. 10502 and 10504 raise crop insurance coverage and premium subsidies. A yea expands the farm programs. Weight 45 is the weight one title of a large measure carries.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
         }
       ]
     },
@@ -2423,6 +2431,14 @@
           "isPrimary": false,
           "supportMeaning": "yea_opposes",
           "rationale": "Removes a casting pathway created by District law; a yea narrows who may cast a ballot. Same Home Rule Act confound as above."
+        },
+        {
+          "issueKey": "dc_home_rule",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: an individual who is not a U.S. citizen may not vote in a D.C. election, ballot initiative or referendum. The official title as passed also repeals the D.C. Local Resident Voting Rights Amendment Act of 2022. Congress overrides a D.C. law, so a yea works against D.C. self-rule. Weight 60 copies the voting_access row on the same text.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-118hr192ih/html/BILLS-118hr192ih.htm"
         }
       ]
     },
@@ -2485,6 +2501,14 @@
           "isPrimary": false,
           "supportMeaning": "yea_opposes",
           "rationale": "Removes an existing casting pathway: non-citizen District residents who registered under the 2022 local law lose the ability to vote in municipal elections. A yea narrows who may cast a ballot. Same Home Rule Act confound as the election_security row above."
+        },
+        {
+          "issueKey": "dc_home_rule",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: prohibits individuals who are not U.S. citizens from voting in D.C. elections and repeals the Local Resident Voting Rights Amendment Act of 2022. Congress overrides and repeals a D.C. law, so a yea works against D.C. self-rule. Weight 60 copies the voting_access row on the same text.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr884ih/html/BILLS-119hr884ih.htm"
         }
       ]
     },
@@ -3830,6 +3854,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "The District of Columbia Federal Immigration Compliance Act of 2025, Sec. 2, \"Prohibition on District of Columbia serving as sanctuary jurisdiction,\" bars D.C. from any policy that limits sharing immigration-status information or honoring federal detainer requests. That is the whole bill, so a yea votes to end sanctuary policies. Weighted 100 under the stated-purpose rule.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2056eh/html/BILLS-119hr2056eh.htm"
+        },
+        {
+          "issueKey": "dc_home_rule",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: D.C. may not have a statute, policy or practice that restricts its officials from sharing immigration-status information or from honoring DHS detainer requests. Congress bars a type of D.C. law, so a yea works against D.C. self-rule. Weight 60 copies the deportations row on the same text.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2056ih/html/BILLS-119hr2056ih.htm"
         }
       ]
     },
@@ -3849,6 +3881,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Two of the Act's three operative limbs are inside tough_on_crime's written enumeration verbatim. The key is IN for 'how long a person or a case stays in the system: offence elements, offence levels, mandatory minimums, sentencing enhancements, and juvenile adjustment and expungement eligibility'. Cutting the youth offender ceiling from 24 to 18 is juvenile adjustment eligibility; repealing the authority to sentence a youth offender below the mandatory minimum is a mandatory minimum. The key's pole reads 'Advanced = the vote increased exposure to punishment or time in custody', and both limbs do that on their face. Weight 90 rather than 100 because the third operative limb -- the Home Rule Act amendment freezing the Council's sentencing authority -- is a federal-local authority question this wave refuses to file at all, and the weight is where that remainder is recorded rather than in a second row on a key that takes no roll calls.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4922eh/html/BILLS-119hr4922eh.htm"
+        },
+        {
+          "issueKey": "dc_home_rule",
+          "weight": 90,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: amends the D.C. Code to cut the youth-offender age from 24 to 18 and bar sentences below a mandatory minimum, and (official title) amends the D.C. Home Rule Act to stop the D.C. Council from changing existing criminal sentences. Congress rewrites D.C. criminal law, so a yea works against D.C. self-rule. Weight 90 is the weight the measure's existing row carries for the same text.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr4922ih/html/BILLS-119hr4922ih.htm"
         }
       ]
     },
@@ -3868,6 +3908,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "One operative provision and nothing else: the age at which a minor charged with the enumerated violent offences leaves family court for adult court drops to 14. tough_on_crime's written scope is IN for 'juvenile adjustment' eligibility by name, and its pole reads 'Advanced = the vote increased exposure to punishment or time in custody' -- adult court is the greater exposure, which is the entire point of the change. There is no remainder to record in a weight, so the weight is 100.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5140eh/html/BILLS-119hr5140eh.htm"
+        },
+        {
+          "issueKey": "dc_home_rule",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: amends D.C. Official Code secs. 16-2301 and 16-2307 to lower to 14 the age at which a minor may be tried as an adult, for offenses in D.C. Congress rewrites D.C. criminal law, so a yea works against D.C. self-rule. Weight 100: the whole text rewrites D.C. law.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5140ih/html/BILLS-119hr5140ih.htm"
         }
       ]
     },
@@ -3895,6 +3943,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "The District of Columbia Cash Bail Reform Act of 2025 requires \"mandatory cash bail for certain offenses\" in D.C., along with mandatory pretrial detention for violent crimes. This key is ending or limiting cash bail, so a yea is read against it. Weighted 90, the same as this bill's tough_on_crime row, which reads the same text.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5214eh/html/BILLS-119hr5214eh.htm"
+        },
+        {
+          "issueKey": "dc_home_rule",
+          "weight": 90,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Official title: requires mandatory pretrial and post-conviction detention for crimes of violence and dangerous crimes, and mandatory cash bail for certain offenses, in the District of Columbia. Congress rewrites D.C. criminal procedure, so a yea works against D.C. self-rule. Weight 90 is the weight the measure's existing row carries for the same text.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5214ih/html/BILLS-119hr5214ih.htm"
         }
       ]
     },
@@ -4036,6 +4092,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "This amendment strikes text rather than inserting it, so it was read as a set difference: SEC. 10205 (uniformity of pesticide labeling requirements), SEC. 10206 (authority of states) and SEC. 10207 (lawful use of authorized pesticides) are present in the as-reported bill and absent from the engrossed bill. All three are preemption provisions. 10205 would have barred a state, a political subdivision or a court from imposing any pesticide labelling requirement in addition to or different from the EPA-approved label; 10206 would have barred a locality from regulating pesticide sale, distribution, labelling, application or use at all; 10207 would have declared label-consistent use lawful notwithstanding any other provision of law. Striking them leaves state and local authority where it stood. issue-scope.js defines states_federal_power as the preemption question ONLY -- when federal and state authority reach the same subject, whose rule governs -- and that is exactly and only what these three struck sections decided. The weight is 100 and the row is primary. states_federal_power sits in _RD_NO_POLE in stance-helpers.js and carries no pole field in issue-scope.js, so this row is INVENTORY: the reader is told the member voted on a preemption instrument and is told nothing about a direction, which is right, because wanting the state's rule to govern is a position held from both ends of the political field.",
           "sourceUrl": "https://www.congress.gov/amendment/119th-congress/house-amendment/196"
+        },
+        {
+          "issueKey": "pesticide_rules",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "The amendment strikes secs. 10205, 10206 and 10207 of the farm bill (H.R. 7567, as reported). Sec. 10205 barred any State or court from holding a maker liable for pesticide warnings beyond the EPA label, and sec. 10206 barred local pesticide rules. A yea keeps state and local pesticide rules and claims in place.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567rh/xml/BILLS-119hr7567rh.xml"
         }
       ]
     },
@@ -8899,6 +8963,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Official title: protects state-law tort claims related to the labeling or packaging of pesticides.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9528ih/html/BILLS-119hr9528ih.htm"
+        },
+        {
+          "issueKey": "pesticide_rules",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: protects state-law tort claims related to the labeling or packaging of pesticides, so makers stay answerable in court. A yea keeps that liability.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9528ih/html/BILLS-119hr9528ih.htm"
         }
       ]
     },
@@ -8915,6 +8987,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Official title: protects certain state tort claims from federal preemption under the federal pesticide law.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10144ih/html/BILLS-119hr10144ih.htm"
+        },
+        {
+          "issueKey": "pesticide_rules",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: protects certain state tort claims from federal preemption under the federal pesticide law, so makers stay answerable in court. A yea keeps that liability.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10144ih/html/BILLS-119hr10144ih.htm"
         }
       ]
@@ -8933,6 +9013,14 @@
           "supportMeaning": "yea_supports",
           "rationale": "Official title: prevents preemption of state law claims that are consistent with the misbranding standards of the federal pesticide law.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9807ih/html/BILLS-119hr9807ih.htm"
+        },
+        {
+          "issueKey": "pesticide_rules",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: prevents preemption of state-law claims that are consistent with the misbranding standards of the federal pesticide law, so makers stay answerable in court. A yea keeps that liability.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr9807ih/html/BILLS-119hr9807ih.htm"
         }
       ]
     },
@@ -8949,6 +9037,14 @@
           "isPrimary": true,
           "supportMeaning": "yea_supports",
           "rationale": "Official title: creates a private right of action for injuries caused by pesticides.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2324is/html/BILLS-119s2324is.htm"
+        },
+        {
+          "issueKey": "pesticide_rules",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Official title: creates a private right of action for injuries caused by pesticides, so makers stay answerable in court. A yea keeps that liability.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2324is/html/BILLS-119s2324is.htm"
         }
       ]
@@ -10089,6 +10185,14 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Introduced text: the District of Columbia Home Rule Act (Public Law 93-198) is repealed, effective one year after enactment.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s440is/html/BILLS-119s440is.htm"
+        },
+        {
+          "issueKey": "dc_home_rule",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: the District of Columbia Home Rule Act (P.L. 93-198) is repealed one year after enactment. A yea works against D.C. self-rule. Weight 100 is the weight the measure's dc_statehood row carries for the same text.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s440is/html/BILLS-119s440is.htm"
         }
       ]
     },
@@ -10106,6 +10210,31 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Introduced text: the District of Columbia Home Rule Act (Public Law 93-198) is repealed, effective one year after enactment.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1089ih/html/BILLS-119hr1089ih.htm"
+        },
+        {
+          "issueKey": "dc_home_rule",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: the District of Columbia Home Rule Act (P.L. 93-198) is repealed one year after enactment. A yea works against D.C. self-rule. Weight 100 is the weight the measure's dc_statehood row carries for the same text.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr1089ih/html/BILLS-119hr1089ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7567",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7567",
+      "issues": [
+        {
+          "issueKey": "farm_programs",
+          "weight": 100,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "CRS summary: the farm bill reauthorizes through FY2031 and modifies Department of Agriculture programs. The official title is \"to provide for the reform and continuation of agricultural and other programs of the Department of Agriculture through fiscal year 2031.\" Its commodity, dairy and crop insurance titles renew the farm programs. A yea renews them.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/xml/BILLS-119hr7567eh.xml"
         }
       ]
     }

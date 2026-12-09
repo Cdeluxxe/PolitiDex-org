@@ -60,7 +60,7 @@ import vm from "node:vm";
 import { ENGINE_FILES, makeSandbox } from "./gen-hero-showcase.mjs";
 import { buildCorpus } from "./vr-record-corpus.mjs";
 import { measureAddresses } from "./vr-measure-addresses.mjs";
-import { withoutAccountabilityRegisterBlock, withoutAccountabilityIssueKeys } from "./v103-chrome-seams.mjs";
+import { withoutAccountabilityRegisterBlock, withoutAccountabilityIssueKeys, withoutKeySweepBatch1RegisterBlock, withoutKeySweepBatch1IssueKeys } from "./v103-chrome-seams.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const R = (f) => readFileSync(join(ROOT, f), "utf8");
@@ -161,8 +161,8 @@ section("1 · nothing moved");
     eq(JSON.stringify(seedOf()), JSON.stringify(seedOf(JSON.parse(head).measures)), "seed: H.R. 7008 is byte-identical to HEAD");
     const HE = tableOf(headCons, "_DOS_EFFECT");
     for (const k of KEYS) eq(lineOf(k), HE[`${NUM}|119|${k}`], `${k}: its line is the one already shipped`);
-    ok(withoutAccountabilityRegisterBlock(gitShow("issue-map.js")) === withoutAccountabilityRegisterBlock(R("issue-map.js")) /* both sides: HEAD may carry a declared pass */ /* the accountability pass's declared keys aside */, "issue-map.js is unchanged: no new issue key");
-    ok(withoutAccountabilityIssueKeys(gitShow("db/issue-keys.json")) === withoutAccountabilityIssueKeys(R("db/issue-keys.json")), "db/issue-keys.json is unchanged");
+    ok(withoutAccountabilityRegisterBlock(withoutKeySweepBatch1RegisterBlock(gitShow("issue-map.js"))) === withoutAccountabilityRegisterBlock(withoutKeySweepBatch1RegisterBlock(R("issue-map.js"))) /* both sides: HEAD may carry a declared pass */ /* the accountability pass's declared keys aside */, "issue-map.js is unchanged: no new issue key");
+    ok(withoutAccountabilityIssueKeys(withoutKeySweepBatch1IssueKeys(gitShow("db/issue-keys.json"))) === withoutAccountabilityIssueKeys(withoutKeySweepBatch1IssueKeys(R("db/issue-keys.json"))), "db/issue-keys.json is unchanged");
   }
 }
 
