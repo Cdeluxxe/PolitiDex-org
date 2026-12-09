@@ -503,6 +503,7 @@
     safety_net_work_requirements: "Whether adults able to work must work, train or volunteer to keep Medicaid or SNAP benefits.",
     medical_freedom: "Personal choice over vaccines and over government medical mandates.",
     public_health_vs_chemical_liability: "Whether chemical and pesticide makers can be sued over health harm, including state failure-to-warn claims.",
+    pesticide_rules: "How strictly pesticides are reviewed and labeled, and whether makers stay answerable in court for the harm they cause.",
     econ_growth: "Rolling back federal business regulation and keeping taxes low to encourage hiring and investment.",
     econ_trade: "Using tariffs and trade rules to defend American manufacturing and jobs.",
     tariffs_china: "Using tariffs to counter China and unfair trade practices.",
@@ -595,6 +596,7 @@
     insulin_costs: "Whether to cap what patients pay out of pocket for insulin.",
     opioid_crisis: "Whether to fund treatment, overdose-reversal drugs and prevention to fight the opioid crisis.",
     food_safety: "Whether to limit artificial dyes, additives and ultra-processed ingredients in food.",
+    food_drug_safety: "Whether to fund and strengthen federal food and drug safety oversight, including FDA and USDA food inspection.",
     mifepristone: "Whether the abortion pill mifepristone should stay available, including by telehealth and mail.",
     contraception_access: "Whether to protect access to birth control, including over-the-counter sales and insurance coverage.",
     federal_workforce_cuts: "Whether to shrink the federal workforce through layoffs, buyouts and hiring freezes.",
@@ -602,6 +604,7 @@
     congress_pay: "Whether to freeze or limit pay for members of Congress, including docking pay when the budget is late.",
     scotus_ethics: "Whether Supreme Court justices should follow a binding ethics code with gift, disclosure and recusal rules.",
     dc_statehood: "Whether Washington, D.C. should become a state with full representation in Congress.",
+    dc_home_rule: "Whether D.C.'s own laws and its Home Rule Act stay with its elected local government, or Congress can override or repeal them.",
     puerto_rico_status: "Whether Puerto Rico should be admitted as a state if its voters choose that.",
     ranked_choice_voting: "Whether states and cities should be allowed to use ranked-choice voting.",
     foreign_election_interference: "Whether to block foreign money, hacking and influence campaigns aimed at U.S. elections.",
@@ -638,7 +641,8 @@
     school_library_books: "Whether to let parents and school boards review and remove school library books they find inappropriate.",
     school_safety: "Whether to fund school safety, including building security, counselors and threat-assessment teams.",
     net_neutrality: "Whether to require internet providers to treat all lawful web traffic equally.",
-    foreign_farmland_ownership: "Whether to limit foreign governments and adversary-linked buyers from owning U.S. farmland."
+    foreign_farmland_ownership: "Whether to limit foreign governments and adversary-linked buyers from owning U.S. farmland.",
+    farm_programs: "Whether to renew and fund the farm bill's programs: commodity support, crop insurance and farm aid."
   };
 
   // The keys the pattern engine refuses a direction on, read from the engine itself
