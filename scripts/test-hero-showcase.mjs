@@ -864,7 +864,9 @@ for (const c of seed) {
     answer: (pid) => (pid === NONE ? warmingRead({ pid }) : pubRead({ pid })),
   });
   h.runTimers(3000);   // the 2.5s grace sweep only — not the 12s or 20s ones
-  ok(h.pidOf() !== NONE && !!h.pidOf(), "empty record: a member whose record came back empty leaves the deck at the first sweep");
+  // Colt, Dec 8: a person with stated positions and no votes still gets a card.
+  ok(h.pidOf() === NONE && /Not tested yet/.test(h.html),
+    "empty record: a member whose record came back empty but who has stated positions keeps a card, marked not tested yet");
   // A member still being fetched is NOT ruled out: recordSettled is false.
   const h2 = harness({
     seed, dataLoaded: true, settled: (pid) => pid !== NONE,
@@ -872,16 +874,14 @@ for (const c of seed) {
     answer: (pid) => (pid === NONE ? warmingRead({ pid }) : pubRead({ pid })),
   });
   h2.runTimers(3000);
-  ok(h2.pidOf() === NONE || h2.pidOf() === "", "empty record: a member whose request is still outstanding is not ruled out");
+  ok((h2.pidOf() === NONE || h2.pidOf() === "") && !/Not tested yet/.test(h2.html),
+    "empty record: a member whose request is still outstanding is not ruled out, and is not called untested yet");
 }
 {
-  // REPLACEMENTS FILL THE DECK. After the invitation list started leading with
-  // most-talked-about people, the first eight often included candidates with no
-  // formal record (no votes on file). Those were ruled out, and the well-covered
-  // people behind them were never fetched, so the live homepage shrank to Donald
-  // Trump and one or two senators. The seed is already deeper than the rotation
-  // for this: when a warmed candidate is ruled out, the next unused pid is asked,
-  // up to WARM_MAX in flight and SHOW_MAX on the rail.
+  // REPLACEMENTS FILL THE DECK. Candidates with NO formal record and NO stated
+  // positions are ruled out, and the next unused pid is asked, up to WARM_MAX in
+  // flight and SHOW_MAX on the rail. (A candidate with stated positions but no
+  // record is no longer ruled out — see the no-record card case below.)
   const deep = [];
   for (let i = 0; i < 14; i++) {
     deep.push({
@@ -892,13 +892,12 @@ for (const c of seed) {
     });
   }
   const empty = new Set(deep.slice(0, 8).map((c) => c.pid));
+  const noWord = (pid) => warmingRead({ pid, coverage: { ...warmingRead().coverage, word: 0 } });
   const h = harness({
     seed: deep, dataLoaded: true,
     memberRecords: (pid) => (empty.has(pid) ? null : [{}]),
-    answer: (pid) => (empty.has(pid) ? warmingRead({ pid }) : pubRead({ pid, name: pid })),
+    answer: (pid) => (empty.has(pid) ? noWord(pid) : pubRead({ pid, name: pid })),
   });
-  // Empty records are ruled out as soon as they settle, so replacements are
-  // asked on that same pass rather than waiting for a later sweep.
   ok(deep.slice(0, 8).every((c) => h.calls.warm.includes(c.pid)),
     "backfill: the first eight (empty) are still asked");
   const keptWarmed = h.calls.warm.filter((pid) => String(pid).startsWith("kept_"));
@@ -910,7 +909,7 @@ for (const c of seed) {
   ok(!!pos, "backfill: the settled deck prints a count");
   eq(pos && +pos[2], 6, `backfill: the rail fills to six cards, not the two or three that survived the first eight — got ${pos && pos[2]}`);
   ok(!/empty_/.test(h.html) && /kept_/.test(h.html),
-    "backfill: the people with no record stay off the rail, and the later publishable ones appear");
+    "backfill: the people with no record and no stated positions stay off the rail, and the later publishable ones appear");
   const start = h.pidOf();
   ok(String(start).startsWith("kept_"), `backfill: the visible card is one of the replacements — got ${start}`);
   const seen = new Set([start]);
@@ -919,6 +918,48 @@ for (const c of seed) {
     seen.add(h.pidOf());
   }
   eq(seen.size, 6, `backfill: Next walks six distinct replacement cards — got ${[...seen].join(",")}`);
+}
+
+{
+  // NO-RECORD CARD. Colt, Dec 8: the cards showcase the person. Someone with stated
+  // positions but no votes (Abdul El-Sayed: stated positions, 0 votes) still gets a
+  // card with their stated positions, and Word vs Action says plainly "Not tested
+  // yet" — never a score, never "Loading the record…". Rule out only a person with
+  // neither votes nor stated positions.
+  const NONE = seed[0].pid;
+  const h = harness({
+    seed, dataLoaded: true,
+    memberRecords: (pid) => (pid === NONE ? null : [{}]),
+    answer: (pid) => (pid === NONE ? warmingRead({
+      pid,
+      _r: { items: [
+        { label: "Medicare for All", issueKey: "healthcare" },
+        { label: "Workers & Unions", issueKey: "econ_workers" },
+        { label: "Climate & Clean Water", issueKey: "climate_action" },
+      ] },
+    }) : pubRead({ pid })),
+  });
+  h.runTimers(3000);
+  eq(h.pidOf(), NONE, "no-record card: the person with stated positions and no votes is the card on screen");
+  ok(/Stated positions/.test(h.html), "no-record card: the card is headed Stated positions");
+  ok(/Medicare for All/.test(h.html) && /Workers &amp; Unions/.test(h.html) && /Climate &amp; Clean Water/.test(h.html),
+    "no-record card: the stated positions are listed");
+  ok(/Not tested yet/.test(h.html), "no-record card: Word vs Action says Not tested yet");
+  ok(/No voting record on file yet/.test(h.html), "no-record card: it says there is no voting record yet");
+  ok(!/Loading the record/.test(h.html), "no-record card: no loading phrase");
+  ok(!/pdx-hs-sig-score/.test(h.html) && !/\d\s*%/.test(h.html), "no-record card: no percentage");
+  ok(!/pdx-hs-bd\b/.test(h.html), "no-record card: no backed-up / mixed / contradicted breakdown");
+  const pos = /pdx-hs-pos">(\d+) of (\d+)/.exec(h.html);
+  ok(!!pos && +pos[2] >= 2, `no-record card: the deck counts it — got ${pos && pos[0]}`);
+
+  // Neither votes nor stated positions: ruled out, as before.
+  const h2 = harness({
+    seed, dataLoaded: true,
+    memberRecords: (pid) => (pid === NONE ? null : [{}]),
+    answer: (pid) => (pid === NONE ? warmingRead({ pid, coverage: { ...warmingRead().coverage, word: 0 } }) : pubRead({ pid })),
+  });
+  h2.runTimers(3000);
+  ok(h2.pidOf() !== NONE && !!h2.pidOf(), "no-record card: a person with neither votes nor stated positions is ruled out");
 }
 
 {
@@ -1040,9 +1081,18 @@ for (const c of seed) {
   // holding a still-warming card out of the "X of N" count at the last sweep
   // instead of ruling it out. A few lines; the rest is so a slow load no longer
   // shrinks the deck a cached load had already filled.
-  ok(rendGz < 17.5 * 1024, `payload: renderer is ${rendGz} B gzipped (budget 17.5 KB)`);
-  ok(dataGz + rendGz < 19 * 1024,
-    `payload: ${dataGz + rendGz} B gzipped on the parser-blocking critical path (budget 19 KB)`);
+  // BUDGET NOTE · renderer raised to 18 KB (from 17.5) and combined to 19.9 KB (from
+  // 19) for two changes in hero-showcase.js. (1) The answer watch: the hero listens
+  // to each featured member's own memoised record request, so a candidate whose
+  // record came back empty is settled when that request lands instead of at the
+  // 20s backstop, and a stalled or failed ask frees its warm slot. No new fetch.
+  // (2) The no-record card: a person with stated positions but no votes now gets a
+  // card listing their stated positions, with Word vs Action marked "Not tested
+  // yet" instead of being ruled out. It reuses the card's own head, formal-strip
+  // and signal markup. No scoring, floor, publish or verdict changes.
+  ok(rendGz < 18 * 1024, `payload: renderer is ${rendGz} B gzipped (budget 18 KB)`);
+  ok(dataGz + rendGz < 19.9 * 1024,
+    `payload: ${dataGz + rendGz} B gzipped on the parser-blocking critical path (budget 19.9 KB)`);
   console.log(`  critical path: ${dataGz} B + ${rendGz} B = ${dataGz + rendGz} B gzipped`);
 }
 
