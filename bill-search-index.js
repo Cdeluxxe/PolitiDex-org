@@ -312,7 +312,7 @@ window.PDX_BILL_SEARCH = [
   ["119","H.R. 7478","Patient Debt Relief Act","pending","house",["medical_debt"],{"medical_debt":"s"}],
   ["119","H.R. 7522","Improving Access to Nutrition Act of 2026","pending","house",["safety_net_work_requirements","snap_benefits"],{"safety_net_work_requirements":"o","snap_benefits":"s"}],
   ["119","H.R. 7555","Audit the Pentagon Act of 2026","pending","house",["audit_spending"],{"audit_spending":"s"}],
-  ["119","H.R. 7567","Farm, Food, and National Security Act (2026 Farm Bill, House)","passed_house","house",["farm_programs","rural_ag","family_support","enviro_balance"],{"farm_programs":"s","rural_ag":"s","family_support":"s"}],
+  ["119","H.R. 7567","Farm, Food, and National Security Act (2026 Farm Bill, House)","passed_house","house",["farm_programs","rural_ag","family_support","pesticide_rules","enviro_balance"],{"farm_programs":"s","rural_ag":"s","family_support":"s"}],
   ["119","H.R. 7608","Southeast Asian Deportation Relief Act of 2026","pending","house",["deportations"],{"deportations":"o"}],
   ["119","H.R. 7641","Transparency in Foreign Assistance Act","pending","house",["usaid_foreign_aid"]],
   ["119","H.R. 7691","Fight Book Bans Act","pending","house",["school_library_books"],{"school_library_books":"o"}],
