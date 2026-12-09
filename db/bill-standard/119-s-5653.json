@@ -27,12 +27,18 @@
     "label": "Capito substitute amendment to H.R. 2347, as printed in the Congressional Record at S5471-S5520",
     "textUrl": "https://www.congress.gov/119/crec/2026/11/10/172/169/modified/CREC-2026-11-10-pt1-PgS5471-2.htm",
     "amendmentUrl": "https://www.congress.gov/amendment/119th-congress/senate-amendment/6883",
-    "why": "The Senate is moving BAAJA as this full-text substitute on the vehicle H.R. 2347. It was agreed to 69-27 on 2026-11-18 (record vote 267), so it is the text senators are voting on."
+    "why": "The Senate moved BAAJA as this full-text substitute on the vehicle H.R. 2347. It was agreed to 69-27 on 2026-11-18 (record vote 267). H.R. 2347 passed the Senate with this text on 2026-11-19 and became Public Law 119-155 on 2026-12-03."
    }
   ],
   "companions": {
-   "relatedBillsOnRecord": [],
-   "note": "Congress.gov lists no related bills for S. 5653 (read 2026-11-19) and no House companion."
+   "relatedBillsOnRecord": [
+    {
+     "number": "H.R. 2347",
+     "congress": 119,
+     "relationship": "Related bill"
+    }
+   ],
+   "note": "S. 5653 has no House companion. As of 2026-12-08 Congress.gov lists one related bill for it: H.R. 2347, the vehicle the Senate used to pass the BAAJA text (identified by CRS as a related bill). H.R. 2347 became Public Law 119-155 on 2026-12-03; S. 5653 did not."
   },
   "floorVehicle": {
    "number": "H.R. 2347",
@@ -41,7 +47,7 @@
    "congressGovUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2347",
    "billStatusUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2347.xml",
    "substituteAmendment": "S.Amdt. 6883 (Sen. Capito; proposed by Sen. Thune for Sen. Capito on 2026-11-10)",
-   "note": "H.R. 2347 passed the House by voice vote on 2026-04-27 as a one-section tax bill. S.Amdt. 6883 strikes everything after the enacting clause and inserts BAAJA (Divisions A and B) and keeps the tax provision as Division C, Sec. 3001."
+   "note": "H.R. 2347 passed the House by voice vote on 2026-04-27 as a one-section tax bill. S.Amdt. 6883 strikes everything after the enacting clause and inserts BAAJA (Divisions A and B) and keeps the tax provision as Division C, Sec. 3001. The Senate passed H.R. 2347 with that amendment on 2026-11-19 (62-33), the House agreed to it on 2026-12-01 (249-176) and it became Public Law 119-155 on 2026-12-03. Congress.gov now titles H.R. 2347 \"Bipartisan American Affordability and Jobs Act of 2026\" and keeps \"Survivor Justice Tax Prevention Act\" as its title as introduced."
   },
   "sponsor": {
    "politicianId": "capito",
@@ -52,21 +58,22 @@
  },
  "status": {
   "statusWords": "introduced · in_committee · reported · passed_house · passed_senate · passed_both · resolving_differences · to_president · enacted · vetoed · veto_overridden · failed",
-  "statusAsOf": "2026-11-19",
+  "statusAsOf": "2026-12-08",
   "S5653": {
    "status": "in_committee",
    "lastAction": {
     "date": "2026-09-30",
     "text": "Read twice and referred to the Committee on Energy and Natural Resources.",
     "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5653/all-actions"
-   }
+   },
+   "statusNote": "S. 5653 itself has had no action since it was referred to committee on 2026-09-30 (Congress.gov, read 2026-12-08). Its text became law on 2026-12-03 as Public Law 119-155 through H.R. 2347, not through S. 5653."
   },
   "vehicle_HR2347": {
-   "status": "passed_house",
-   "statusNote": "Passed the House on 2026-04-27 in its original tax-only form. In the Senate, the BAAJA substitute was agreed to and cloture on the bill was invoked on 2026-11-18. As of 2026-11-19 the record shows no Senate passage vote.",
+   "status": "enacted",
+   "statusNote": "H.R. 2347 passed the House on 2026-04-27 in its original tax-only form. The Senate passed it with the BAAJA substitute amendment (S.Amdt. 6883) on 2026-11-19, 62-33 (record vote 270). The House agreed to the Senate amendment on 2026-12-01, 249-176 (roll 332). The President signed it on 2026-12-03 and it became Public Law 119-155. The BAAJA text became law through H.R. 2347. S. 5653 itself was not passed by either chamber and stays in committee.",
    "lastAction": {
-    "date": "2026-11-18",
-    "text": "Cloture on the measure invoked in Senate by Yea-Nay Vote. 65 - 31. Record Vote Number: 268. (CR S5736)",
+    "date": "2026-12-03",
+    "text": "Became Public Law No: 119-155.",
     "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
    }
   },
@@ -154,6 +161,41 @@
     "stage": "other",
     "text": "Cloture on the measure invoked, 65-31 (record vote 268).",
     "sourceUrl": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00268.htm"
+   },
+   {
+    "date": "2026-11-19",
+    "measure": "H.R. 2347",
+    "stage": "passed_senate",
+    "text": "Passed/agreed to in Senate: Passed Senate with an amendment by Yea-Nay Vote. 62 - 33. Record Vote Number: 270.",
+    "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+   },
+   {
+    "date": "2026-12-01",
+    "measure": "H.R. 2347",
+    "stage": "resolving_differences",
+    "text": "Resolving differences -- House actions: On motion that the House agree to the Senate amendment Agreed to by the Yeas and Nays: 249 - 176 (Roll no. 332). (text: CR H6379)",
+    "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+   },
+   {
+    "date": "2026-12-03",
+    "measure": "H.R. 2347",
+    "stage": "to_president",
+    "text": "Presented to President.",
+    "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+   },
+   {
+    "date": "2026-12-03",
+    "measure": "H.R. 2347",
+    "stage": "other",
+    "text": "Signed by President.",
+    "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+   },
+   {
+    "date": "2026-12-03",
+    "measure": "H.R. 2347",
+    "stage": "enacted",
+    "text": "Became Public Law No: 119-155.",
+    "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
    }
   ],
   "timelineNote": "\"other\" marks a Senate floor step that is not one of the status stages; no floor step is recorded as a passage stage."
@@ -1348,7 +1390,7 @@
   ]
  },
  "votes": {
-  "onS5653Itself": "None. S. 5653 has had no floor or committee vote (Congress.gov actions, read 2026-11-19).",
+  "onS5653Itself": "None. S. 5653 has had no floor or committee vote (Congress.gov actions, read 2026-12-08).",
   "rollcalls": [
    {
     "chamber": "senate",
@@ -5516,7 +5558,7 @@
   },
   "B_status": {
    "mark": "present",
-   "note": "Official record only; every timeline row is dated; vehicle status shown separately."
+   "note": "Official record only; every timeline row is dated; vehicle status shown separately. Updated 2026-12-08: H.R. 2347 became Public Law 119-155 on 2026-12-03; S. 5653 is still in committee."
   },
   "C_overview": {
    "mark": "present",

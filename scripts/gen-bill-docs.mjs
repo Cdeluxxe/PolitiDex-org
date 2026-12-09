@@ -444,7 +444,20 @@ export function ledgerDocs(root) {
     if (validateLedger(L, ctx).errors.length) continue; // below the publish bar
     const id = L.identity, sitting = String(id.congress), number = String(id.number).trim();
     const own = (L.status && L.status[number.replace(/[^A-Za-z0-9]/g, "")]) || {};
-    const [st, sl] = LEDGER_STATUS[own.status] || ["pending", "Pending — no final action yet"];
+    let [st, sl] = LEDGER_STATUS[own.status] || ["pending", "Pending — no final action yet"];
+    // A bill whose text became law through its floor vehicle (S. 5653 → H.R. 2347, P.L. 119-155).
+    // The bill itself did not pass, so its status key stays its own; only the printed label says
+    // what happened to the text, and that the bill is still where it was. Needs the vehicle's
+    // status to be enacted and the law's number and date to be on its last action.
+    const veh = L.identity.floorVehicle && L.status["vehicle_" + String(L.identity.floorVehicle.number).replace(/[^A-Za-z0-9]/g, "")];
+    const law = veh && /^(enacted|veto_overridden)$/.test(veh.status) && !/^(enacted|veto_overridden)$/.test(own.status || "")
+      ? /Became Public Law No:\s*(\d+-\d+)/i.exec((veh.lastAction && veh.lastAction.text) || "") : null;
+    const stillWord = { introduced: "has had no further action", in_committee: "is still in committee", reported: "was reported from committee and has had no floor vote" }[own.status];
+    if (law && stillWord) {
+      const [y, mo, dy] = veh.lastAction.date.split("-").map(Number);
+      const day = `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][mo - 1]} ${dy}, ${y}`;
+      sl = `Became law ${day} as Public Law ${law[1]} through ${L.identity.floorVehicle.number} — ${number} itself ${stillWord}`;
+    }
     const rows = L.issues.map((x) => ({
       k: x.issueKey, i: stripEmoji(labels[x.issueKey] || ""), d: x.supportMeaning,
       r: x.provisionRefs, qr: x.quoteRef, q: x.quote, w: x.rationale, u: x.sourceUrl,
