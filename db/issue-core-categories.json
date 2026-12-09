@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-core-categories.mjs (from CORE_NATIONAL_ISSUES in issue-map.js)",
-  "count": 220,
+  "count": 221,
   "categoryOf": {
     "aca_subsidies": "healthcare",
     "ai_deepfakes_elections": "election_integrity",
@@ -47,6 +47,7 @@
     "deportations": "immigration_border",
     "dev_district_finance": "economy_cost_of_living",
     "disaster_resilience": "climate_energy",
+    "doge": "spending_debt_waste",
     "e_verify": "immigration_border",
     "econ_balance": "economy_cost_of_living",
     "econ_corp_account": "economy_cost_of_living",

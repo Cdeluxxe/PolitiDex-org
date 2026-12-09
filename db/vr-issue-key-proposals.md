@@ -443,3 +443,11 @@ eight are standalone. No key was refused.
 - **Direction note:** sanctuary_cities and school_library_books point the same way as their parents (end sanctuary policies; more parent and school-board say). The support side is the enforcement or parent-say side.
 - **Re-tagged bills:** none in this PR; vote rows are held back for the same reason as batches 1 and 2.
 - **Not done here:** a `RULES_VERSION` bump.
+
+
+## Tagger batch 9 (1 key)
+
+- **Under a parent:** doge (gov_waste). The owner asked for its own key on Dec 8, 2026, so DOGE bills stop landing on gov_waste: a bill against the DOGE office is not a vote against cutting waste.
+- **Direction note:** 'support' = create, fund, keep or codify DOGE or its orders; 'oppose' = defund, repeal or end them. Report, audit and disclosure bills are neither side.
+- **Re-tagged bills:** H.R. 2601 and H.R. 1535 (Opposes), H.R. 1847, H.R. 3072 and H.R. 2006 (Supports), in 20270101000600_vr_tagger_batch9_sides.sql, which also adds `doge` to dd_issue_keys.
+- **Not done here:** a `RULES_VERSION` bump.
