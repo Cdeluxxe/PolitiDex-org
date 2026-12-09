@@ -110,6 +110,9 @@
   white-space: nowrap;
 }
 
+/* Limited record: the count sentence is longer than "N issues tested", so it may wrap. */
+.pdxwa-num-lim { white-space: normal; max-width: 8rem; }
+
 .pdxwa-say { flex: 1 1 auto; min-width: 0; }
 
 /* Which record the big number is over. Last line of the number block, on its own
@@ -2590,6 +2593,7 @@
    sits beside and much quieter than the numeral, because it is what SIZES the
    percentage rather than a second finding about it. */
 .pdxwa-cbadge-den { opacity: 0.72; font-weight: 600; letter-spacing: 0.05em; }
+.pdxwa-cbadge-lim .pdxwa-cbadge-den { opacity: 0.9; }
 @media (hover: none), (pointer: coarse) {
   .pdxwa-cbadge { min-height: 1.9rem; padding: 0.22rem 0.6rem; }
 }

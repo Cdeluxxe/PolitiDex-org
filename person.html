@@ -2198,6 +2198,10 @@ window.PDXLazy = (function () {
   <noscript><link rel="stylesheet" href="/word-action.css" /></noscript>
   <link rel="stylesheet" href="/person-file.css" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="/person-file.css" /></noscript>
+  <link rel="stylesheet" href="/pdx-loop.css">
+  <link rel="stylesheet" href="/ballot-actions.css" media="print" onload="this.media='all'" />
+  <!-- The contact composer only: no "Take action" panel on this page. -->
+  <meta name="pdx-act-panel" content="off" />
   <link rel="stylesheet" href="/person-outline.css" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="/person-outline.css" /></noscript>
   <link rel="stylesheet" href="/profile-spine.css" media="print" onload="this.media='all'" />
@@ -2670,6 +2674,16 @@ window.PDXLazy = (function () {
        ═══════════════════════════════════════════════════════════════════════ -->
   <header class="pdx-person-bar">
     <a href="/" class="pdx-person-wordmark" aria-label="PolitiDex home"><img src="/assets/pdx-mark-192.png" alt="PolitiDex" width="32" height="32" decoding="async" style="display:block;width:2rem;height:2rem;max-width:none" /></a>
+    <!-- THE ROOM LINKS (pdx-loop.css): the same six rooms, in the same order, as the
+         shared bar on /mandate, /reps and /voice, so this page is not a dead end. -->
+    <nav class="pdx-loop-nav" aria-label="PolitiDex">
+      <a class="pdx-loop-navlink" href="/reps"><span class="pdx-loop-full">🏛️ Who Represents Me</span><span class="pdx-loop-short">Reps</span></a>
+      <a class="pdx-loop-navlink" href="/#say-vs-do"><span class="pdx-loop-full">👁️ Find the Record</span><span class="pdx-loop-short">Record</span></a>
+      <a class="pdx-loop-navlink" href="/ballot"><span class="pdx-loop-full">⭐ Your Ballot</span><span class="pdx-loop-short">Ballot</span></a>
+      <a class="pdx-loop-navlink" href="/mandate"><span class="pdx-loop-full">✊ Mandate</span><span class="pdx-loop-short">Mandate</span></a>
+      <a class="pdx-loop-navlink" href="/voice"><span class="pdx-loop-full">📣 District Voice</span><span class="pdx-loop-short">Voice</span></a>
+      <a class="pdx-loop-navlink" href="/money"><span class="pdx-loop-full">💰 Follow the Money</span><span class="pdx-loop-short">Money</span></a>
+    </nav>
     <a href="/" class="pdx-person-home">← All politicians</a>
   </header>
 
@@ -3331,6 +3345,11 @@ window.PDXLazy = (function () {
        at the end of the file's Official record stage. Below the PWA block so
        the copies issue.html pins by line number do not move. -->
   <script defer src="/person-bills.js"></script>
+  <!-- "What's next": the record, the reforms, your rep (pdx-loop.js), and the
+       composer its "Write to" button opens (ballot-actions.js). -->
+  <script defer src="/mandate-items.js"></script>
+  <script defer src="/ballot-actions.js"></script>
+  <script defer src="/pdx-loop.js"></script>
 
 </body>
 </html>

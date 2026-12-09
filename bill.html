@@ -516,6 +516,7 @@
     /* The panel opens below this document's one-row bar rather than over it. */
     .bd-overlay { top: var(--pdx-chrome); }
   </style>
+  <link rel="stylesheet" href="/pdx-loop.css">
 </head>
 <body>
 
@@ -828,6 +829,16 @@
 
   <header class="pdx-bill-bar">
     <a href="/" class="pdx-bill-wordmark" aria-label="PolitiDex home"><img src="/assets/pdx-mark-192.png" alt="PolitiDex" width="32" height="32" decoding="async" style="display:block;width:2rem;height:2rem;max-width:none" /></a>
+    <!-- THE ROOM LINKS (pdx-loop.css): the same six rooms, in the same order, as the
+         shared bar on /mandate, /reps and /voice, so this page is not a dead end. -->
+    <nav class="pdx-loop-nav" aria-label="PolitiDex">
+      <a class="pdx-loop-navlink" href="/reps"><span class="pdx-loop-full">🏛️ Who Represents Me</span><span class="pdx-loop-short">Reps</span></a>
+      <a class="pdx-loop-navlink" href="/#say-vs-do"><span class="pdx-loop-full">👁️ Find the Record</span><span class="pdx-loop-short">Record</span></a>
+      <a class="pdx-loop-navlink" href="/ballot"><span class="pdx-loop-full">⭐ Your Ballot</span><span class="pdx-loop-short">Ballot</span></a>
+      <a class="pdx-loop-navlink" href="/mandate"><span class="pdx-loop-full">✊ Mandate</span><span class="pdx-loop-short">Mandate</span></a>
+      <a class="pdx-loop-navlink" href="/voice"><span class="pdx-loop-full">📣 District Voice</span><span class="pdx-loop-short">Voice</span></a>
+      <a class="pdx-loop-navlink" href="/money"><span class="pdx-loop-full">💰 Follow the Money</span><span class="pdx-loop-short">Money</span></a>
+    </nav>
     <a href="/" class="pdx-bill-home">← All politicians</a>
   </header>
 
@@ -1012,6 +1023,9 @@
        each, read from /mandate-bills.json when the section nears the viewport
        (bill-mandates.js). Only a bill that file lists gets a section. -->
   <script defer src="/bill-mandates.js"></script>
+  <!-- "What's next": the record, the reforms, your rep (pdx-loop.js). -->
+  <script defer src="/mandate-items.js"></script>
+  <script defer src="/pdx-loop.js"></script>
   <script defer src="/issue-colors.js"></script>
   <script>
   // Tint each "Also touches" chip, and each row of "Every topic this act touches",

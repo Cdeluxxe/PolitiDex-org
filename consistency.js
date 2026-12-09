@@ -19156,6 +19156,48 @@
       "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
     'H.R. 1089|119|dc_statehood':
       "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+    // Tagger audit batch 8 (119th). Lines are from each bill's official title or CRS
+    // summary (GovInfo BILLSTATUS).
+    'H.R. 7909|119|medicare':
+      "Would let people aged 50 to 64 buy into Medicare.",
+    'H.R. 7909|119|healthcare':
+      "Would let people aged 50 to 64 buy into Medicare.",
+    'S. 5700|119|medicare':
+      "Would let citizens and permanent residents aged 50 to 64 buy into Medicare.",
+    'S. 5700|119|healthcare':
+      "Would let citizens and permanent residents aged 50 to 64 buy into Medicare.",
+    'H.R. 213|119|transit':
+      "Would bar federal funds for California's high-speed rail project.",
+    'S. 4297|119|school_choice':
+      "Would repeal the federal tax credit for gifts to private school scholarship groups.",
+    'H.R. 9289|119|school_choice':
+      "Would repeal the federal tax credit for gifts to private school scholarship groups.",
+    'H.R. 10261|119|permitting_reform':
+      "Would require more analysis in environmental reviews of projects that take private property.",
+    'S. 1240|119|proof_of_citizenship':
+      "Would cancel the executive order requiring proof of citizenship on the federal voter registration form.",
+    'S. 1240|119|election_security':
+      "Would cancel the executive order requiring proof of citizenship on the federal voter registration form.",
+    'S. 4369|119|election_security':
+      "Would cancel the executive order on state citizenship lists and mail ballot delivery.",
+    'H.R. 3850|119|religious_liberty':
+      "Would end the Religious Freedom Restoration Act's protections in the District of Columbia.",
+    'S. 894|119|religious_liberty':
+      "Would bar use of the Religious Freedom Restoration Act against civil rights, wage and certain other laws.",
+    'H.R. 1954|119|religious_liberty':
+      "Would bar use of the Religious Freedom Restoration Act against civil rights, wage and certain other laws.",
+    'H.R. 3877|119|dc_statehood':
+      "Would return the District of Columbia's residential areas to Maryland instead of making it a state.",
+    'H.R. 9309|119|end_dei':
+      "Would expand federal financial agencies' inclusion offices to cover LGBTQI+ inclusion.",
+    'H.R. 1654|119|infrastructure':
+      "Would take back unspent COVID-19 relief and certain highway program funds.",
+    'H.R. 1654|119|cut_spending':
+      "Would take back unspent COVID-19 relief and certain highway program funds.",
+    'H.R. 7252|119|sanctuary_cities':
+      "Would repeal the federal law that bars local limits on sharing information with immigration officials.",
+    'H.R. 114|119|aca_subsidies':
+      "Would repeal the Affordable Care Act.",
     // Tagger audit batch 6 (119th). Lines are from each bill's official title or CRS
     // summary (GovInfo BILLSTATUS).
     'H.R. 12|119|pro_choice':

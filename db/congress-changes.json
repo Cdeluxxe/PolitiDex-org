@@ -16405,6 +16405,202 @@
   },
   {
    "date": "2026-12-05",
+   "key": "119|H.R. 10261",
+   "sitting": "119",
+   "number": "H.R. 10261",
+   "title": "Edgely Community Protection and Transparency Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10261"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 114",
+   "sitting": "119",
+   "number": "H.R. 114",
+   "title": "Responsible Path to Full Obamacare Repeal Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/114"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 1654",
+   "sitting": "119",
+   "number": "H.R. 1654",
+   "title": "CUTS Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1654"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 1954",
+   "sitting": "119",
+   "number": "H.R. 1954",
+   "title": "Do No Harm Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/1954"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 213",
+   "sitting": "119",
+   "number": "H.R. 213",
+   "title": "To prohibit the use of Federal financial assistance for a certain high-speed rail development project in the State of California, and for other purposes.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/213"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 3850",
+   "sitting": "119",
+   "number": "H.R. 3850",
+   "title": "District of Columbia Non-Discrimination Home Rule Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3850"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 3877",
+   "sitting": "119",
+   "number": "H.R. 3877",
+   "title": "Washington, D.C. Residents Voting Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3877"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 7252",
+   "sitting": "119",
+   "number": "H.R. 7252",
+   "title": "Restoring Community Trust Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7252"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 9289",
+   "sitting": "119",
+   "number": "H.R. 9289",
+   "title": "Keep Public Funds in Public Schools Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9289"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 9309",
+   "sitting": "119",
+   "number": "H.R. 9309",
+   "title": "PRIDE Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/9309"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 1240",
+   "sitting": "119",
+   "number": "S. 1240",
+   "title": "Defending America’s Future Elections Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1240"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 4297",
+   "sitting": "119",
+   "number": "S. 4297",
+   "title": "Keep Public Funds in Public Schools Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4297"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 4369",
+   "sitting": "119",
+   "number": "S. 4369",
+   "title": "Absentee and Mail Voter Protection Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4369"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 894",
+   "sitting": "119",
+   "number": "S. 894",
+   "title": "Do No Harm Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/894"
+  },
+  {
+   "date": "2026-12-05",
    "key": "119|H.J.Res. 13",
    "sitting": "119",
    "number": "H.J.Res. 13",

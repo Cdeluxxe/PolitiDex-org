@@ -13090,7 +13090,21 @@
 //   in SHELL_ASSETS or are stale-while-revalidate runtime entries. This bump
 //   does not change mapping, locker, or promotion rules.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v661';
+// v662 - BATCH PICKUP FOR THE NO-BUMP MERGES SINCE v661. The homepage no
+//   longer carries the stale Election Day line in its served HTML, and the
+//   H.R. 1 and H.R. 5376 effect lines say the official Senate 51-50 tally
+//   (#1510). Profile titles and share previews drop the party letter from the
+//   office line (#1508). Topic batch 7 adds more Supports and Opposes, and
+//   bill search matches whole words (#1506). Also picks up the later merges:
+//   About page methodology v1.4 and party-framing cleanup (#1512), the Alaska
+//   governor changeover (#1513), Word vs Action limited-record labels (#1514),
+//   Mandate page fixes (#1516) and the problem-solution-action navigation loop
+//   (#1517). No new files are precached; the
+//   changed client files are already in SHELL_ASSETS or are stale-while-
+//   revalidate runtime entries. This bump does not change mapping, locker,
+//   or promotion rules.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v662';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 

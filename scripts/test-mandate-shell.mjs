@@ -419,7 +419,9 @@ const APP = cssBare(R("app.css"));
   const sels = [...LC.matchAll(/^\s*(\.[a-z][\w-]*)[^{]*\{/gm)].map((m) => m[1]);
   const own = [...new Set(sels)].filter((s) => /^\.(?:mandate|agenda|rh|pp|mj)-/.test(s));
   ok(own.length > 20, `css: only ${own.length} of the lane's own classes are in mandate-lane.css`);
-  const invented = own.filter((s) => APP.indexOf(s) < 0 && MD_BARE.indexOf(s.slice(1)) < 0);
+  // A class the lane's own script builds at runtime (the category chips are made
+  // from the Type select's options) is not invented: it is named in mandate-lane.js.
+  const invented = own.filter((s) => APP.indexOf(s) < 0 && MD_BARE.indexOf(s.slice(1)) < 0 && !new RegExp("className = '" + s.slice(1) + "'").test(R("mandate-lane.js")));
   eq(invented.length, 0,
     `css: mandate-lane.css declares classes that are in neither app.css nor this document (${invented.slice(0, 5).join(", ")}) ` +
     "— the sheet was extracted from the front page, not written fresh");
