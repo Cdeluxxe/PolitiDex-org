@@ -526,14 +526,18 @@
   function statedCard(c, d) {
     var all = statedPositions(d);
     var shown = all.slice(0, STATED_MAX);
+    var ico = function (k) {
+      try { var m = /^\S+/.exec(String(window.ISSUE_MAP[k].label)); return m && !/^\w/.test(m[0]) ? m[0] + ' ' : ''; } catch (e) { return ''; }
+    };
     var chips = shown.map(function (x) {
       return '<span class="pdx-hs-fm-chip"' + icAttr(x.key) + '><span class="pdx-hs-fm-iss">' +
-        esc(x.label) + '</span></span>';
+        ico(x.key) + esc(x.label) + '</span>' +
+        '<span class="pdx-hs-fm-d">No record yet</span></span>';
     }).join('');
     var more = all.length - shown.length;
     return '<div class="pdx-hs-stated">' + headHtml(c, d) +
       (chips
-        ? '<div class="pdx-hs-fm"><p class="pdx-hs-fm-h"><span class="pdx-hs-fm-t">Stated positions</span>' +
+        ? '<div class="pdx-hs-fm"><p class="pdx-hs-fm-h"><span aria-hidden="true">🧭</span><span class="pdx-hs-fm-t">Stated positions</span>' +
             '<span class="pdx-hs-fm-n">' + all.length + ' on file</span></p>' +
             '<div class="pdx-hs-fm-row">' + chips + '</div>' +
             (more > 0 ? '<p class="pdx-hs-fm-inv">+' + more + ' more on their profile</p>' : '') +
