@@ -207,6 +207,7 @@ for (const p of ["/b/119/H.R.%20999999", "/b/999/H.J.Res.%20131"]) {
 stubFetch("throw");
 
 // ═════════════════════════════════════════════════════════════════════════════
+const TOPIC_TAGS = JSON.parse(readFileSync(join(ROOT, "db/bill-topic-tags.json"), "utf8")).bills || {};
 section("5 · the snapshot is the stores, corrections honoured");
 // ═════════════════════════════════════════════════════════════════════════════
 {
@@ -227,7 +228,14 @@ section("5 · the snapshot is the stores, corrections honoured");
     // Each entry carries the issue's own key (the page's "Also touches" chips link to it).
     // `d` (a curated direction) is read and held to the migrations by test-topic-bill-sides.mjs.
     const dirOf = (k) => { const x = (d.m || []).find((y) => y.k === k); return x && (x.d === "s" || x.d === "o") ? { d: x.d } : {}; };
-    const want = expected(d.s, d.n).map((w) => (w.l ? { i: w.i, k: w.k, l: w.l, ...dirOf(w.k) } : { i: w.i, k: w.k, ...dirOf(w.k) }));
+    let want = expected(d.s, d.n).map((w) => (w.l ? { i: w.i, k: w.k, l: w.l, ...dirOf(w.k) } : { i: w.i, k: w.k, ...dirOf(w.k) }));
+    // Tag-only topics (db/bill-topic-tags.json, key sweep batch 1): listed with the
+    // label only, no side and no line, unless the stores already map the topic.
+    for (const t of TOPIC_TAGS[mk] || []) {
+      if (want.some((w) => w.k === t.k)) continue;
+      want.push({ i: stripEmoji(LABELS[t.k] || ""), k: t.k });
+    }
+    if ((TOPIC_TAGS[mk] || []).length) want.sort((p, q) => p.i.localeCompare(q.i));
     if (JSON.stringify(d.m || []) !== JSON.stringify(want)) { drift++; if (drift <= 3) ok(false, `${d.s}|${d.n}: db/bill-docs.json's issue list is not the stores'`); }
   }
   eq(drift, 0, "every document's issue list is the projection's issues with each pair's own line");

@@ -19155,6 +19155,38 @@
       "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
     'H.R. 1089|119|dc_statehood':
       "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+    // Key sweep, batch 1 (119th, plus H.R. 192 of the 118th). Lines are from each bill's official
+    // title or CRS summary (GovInfo BILLSTATUS).
+    'H.R. 192|118|dc_home_rule':
+      "Would bar non-citizens from voting in D.C. elections and repeal a D.C. voting law.",
+    'H.R. 884|119|dc_home_rule':
+      "Would bar non-citizens from voting in D.C. elections and repeal a D.C. voting law.",
+    'H.R. 2056|119|dc_home_rule':
+      "Would bar D.C. from limiting how its officials share immigration status or honor DHS detainers.",
+    'H.R. 4922|119|dc_home_rule':
+      "Would change D.C.'s juvenile sentencing law and stop its council from changing criminal sentences.",
+    'H.R. 5140|119|dc_home_rule':
+      "Would let D.C. minors aged 14 and up be tried as adults, changing D.C.'s own law.",
+    'H.R. 5214|119|dc_home_rule':
+      "Would require jail before trial and after conviction for violent crimes in D.C.",
+    'S. 440|119|dc_home_rule':
+      "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+    'H.R. 1089|119|dc_home_rule':
+      "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+    'H.R. 9528|119|pesticide_rules':
+      "Would protect state-law lawsuits over pesticide labels and packaging.",
+    'H.R. 9807|119|pesticide_rules':
+      "Would stop federal law from blocking state claims that match pesticide misbranding rules.",
+    'H.R. 10144|119|pesticide_rules':
+      "Would protect certain state-law pesticide injury claims from federal preemption.",
+    'S. 2324|119|pesticide_rules':
+      "Would let people sue over injuries caused by pesticides.",
+    'H.Amdt. 196|119|pesticide_rules':
+      "Would strike the farm bill sections limiting state and local pesticide rules and lawsuits.",
+    'H.R. 7567|119|farm_programs':
+      "Would renew farm commodity programs, dairy support and crop insurance through fiscal year 2031.",
+    'H.R. 1|119|farm_programs':
+      "Raised farm reference prices and crop insurance support, and extended Dairy Margin Coverage.",
     // Tagger audit batch 8 (119th). Lines are from each bill's official title or CRS
     // summary (GovInfo BILLSTATUS).
     'H.R. 7909|119|medicare':

@@ -684,7 +684,17 @@
       // failure-to-warn suits, federal label preemption, and who pays to clean up
       // forever chemicals. POLARITY: 'support' = keep or widen that liability;
       // 'oppose' = narrow it or shield the industry from it. No `lean`.
-      public_health_vs_chemical_liability: { label: '🧪 Public Health vs. Chemical Company Liability', chip: 'Keep chemical and pesticide makers answerable in court for health harm, including state failure-to-warn suits', cat: 'health', stanceKeys: [], keywords: ['chemical company liability','chemical liability','glyphosate','failure to warn','failure-to-warn','passive receiver'] },
+      public_health_vs_chemical_liability: { label: '🧪 Chemical & Pesticide Maker Liability', chip: 'Keep chemical and pesticide makers answerable in court for health harm, including state failure-to-warn suits', cat: 'health', stanceKeys: [], keywords: ['chemical company liability','chemical liability','glyphosate','failure to warn','failure-to-warn','passive receiver'] },
+      // Key sweep, batch 1 (Dec 2026); key only, no position seeded.
+      // SCOPE (pesticide_rules): how pesticides are reviewed, registered and labeled under the federal
+      // pesticide law (FIFRA), and whether states, local governments and courts may hold a maker
+      // answerable for harm or warnings beyond the federal label. A narrower key under
+      // Chemical & Pesticide Maker Liability, same family. Pesticide use surveys, funding lines and
+      // veterans' herbicide-exposure benefits are out.
+      // POLARITY: 'support' = stricter or timelier federal review, and keeping makers answerable in court
+      // (state failure-to-warn claims preserved). 'oppose' = delay or loosen review, or shield makers
+      // from those claims. No `lean`.
+      pesticide_rules: { label: '🐛 Pesticide Review & Safety Rules', chip: 'Keep strong federal review of pesticides and keep makers answerable in court for the harm they cause', cat: 'health', parent: 'public_health_vs_chemical_liability', stanceKeys: [], keywords: ['pesticide','pesticides','pesticide registration','pesticide review','registration review','fifra','federal insecticide, fungicide','pesticide labeling','pesticide preemption'] },
 
       // SCOPE (tobacco_nicotine): the rules on selling tobacco and nicotine products —
       // what may be sold (flavour bans, nicotine caps, a federal-market-authorization
@@ -710,7 +720,14 @@
       // recognized as safe" loopholes, and school-meal ingredients. Vaccines stay on
       // medical_freedom; nicotine stays on tobacco_nicotine.
       // POLARITY: 'support' = limit or ban them. 'oppose' = keep current rules or block limits. No `lean`.
-      food_safety: { label: '🍽 Food Dyes & Additives', chip: 'Limit artificial dyes, additives and ultra-processed ingredients in the food supply', cat: 'health', stanceKeys: [], keywords: ['food dyes','artificial dyes','food additives','ultra-processed','gras loophole','red 3','food safety'] },
+      food_safety: { label: '🍽 Food Dyes & Additives', chip: 'Limit artificial dyes, additives and ultra-processed ingredients in the food supply', cat: 'health', parent: 'food_drug_safety', stanceKeys: [], keywords: ['food dyes','artificial dyes','food additives','ultra-processed','gras loophole','red 3'] },
+      // Key sweep, batch 1 (Dec 2026); key only, no position seeded.
+      // SCOPE (food_drug_safety): federal oversight of the food and drug supply as a whole: FDA and USDA
+      // food safety funding and inspection, recalls and foodborne illness. Food Dyes & Additives is a
+      // narrower child of this key. Drug prices stay on health_drug_prices and tobacco on tobacco_nicotine.
+      // POLARITY: 'support' = fund or strengthen federal food and drug safety oversight. 'oppose' = cut or
+      // narrow it. No `lean`.
+      food_drug_safety: { label: '🥫 Food Safety & FDA Oversight', chip: 'Fund and strengthen federal food and drug safety oversight, including FDA and USDA food inspection', cat: 'health', stanceKeys: [], keywords: ['food safety','food safety inspection','foodborne illness','food recall','food and drug safety','fda funding','fda oversight'] },
 
       // ── Economy & Jobs ──
       econ_growth:        { label: '📈 Pro-Growth Deregulation', chip: 'Roll back federal business regulations and keep taxes low to spur hiring and investment', cat: 'econ', lean: 'R', stanceKeys: [], keywords: ['economy','economic growth','deregulation','free market','pro-growth','business','investment','industry','jobs','entrepreneur'] },
@@ -844,6 +861,13 @@
       // way. Every instrument on file to date is coded yea_supports; nothing here promises
       // the next one will be.
       rural_ag:           { label: '🌾 Farmers & Rural Communities', chip: 'Support family farms, ranchers and rural communities with fair prices and access', cat: 'econ', stanceKeys: [], keywords: ['agriculture','farm','farmer','farming','ranch','rancher','rural','crop','livestock','farm bill','rural broadband','rural community','grazing','drought','water right'] },
+      // Key sweep, batch 1 (Dec 2026); key only, no position seeded.
+      // SCOPE (farm_programs): the farm bill itself and the federal farm programs it renews: commodity
+      // programs and reference prices, crop insurance, dairy and disaster aid for producers. A narrower
+      // key under Farmers & Rural Communities, same family. Pesticide rules in a farm bill go to
+      // pesticide_rules, SNAP to snap_benefits, and farmland ownership to foreign_farmland_ownership.
+      // POLARITY: 'support' = renew, fund or expand farm programs. 'oppose' = cut or end them. No `lean`.
+      farm_programs: { label: '🌽 Farm Bill & Farm Programs', chip: 'Pass and fund the farm bill: commodity programs, crop insurance and farm support', cat: 'econ', parent: 'rural_ag', stanceKeys: [], keywords: ['farm bill','farm programs','commodity programs','crop insurance','reference prices','agriculture improvement act','price loss coverage','agriculture risk coverage','farm safety net'] },
 
       // SCOPE (dev_district_finance): the special-purpose district and its money. A single
       // recurring instrument — draw a boundary, seat a board, and let it capture sales-tax
@@ -1694,6 +1718,14 @@
       // access in states and still oppose statehood.
       // POLARITY: 'support' = admit D.C. as a state. 'oppose' = keep its current status. No `lean`.
       dc_statehood: { label: '🏛 D.C. Statehood', chip: 'Make Washington, D.C. the 51st state, with full representation in Congress', cat: 'democracy', stanceKeys: [], keywords: ['dc statehood','d.c. statehood','washington, d.c. admission act','51st state','district of columbia statehood'] },
+      // Key sweep, batch 1 (Dec 2026); key only, no position seeded.
+      // SCOPE (dc_home_rule): the District of Columbia's local self-government under the Home Rule Act:
+      // bills where Congress repeals that Act, or overrides or rewrites D.C. laws (criminal, voting,
+      // immigration). A narrower key under D.C. Statehood, same family. Statehood itself and
+      // retrocession stay on dc_statehood.
+      // POLARITY: 'support' = leave D.C.'s own laws and its Home Rule Act to D.C.'s elected government.
+      // 'oppose' = Congress overriding or repealing them. No `lean`.
+      dc_home_rule: { label: '🏛 D.C. Self-Rule (Home Rule)', chip: 'Leave D.C.’s own laws to its elected local government', cat: 'democracy', parent: 'dc_statehood', stanceKeys: [], keywords: ['dc home rule','d.c. home rule','home rule act','district of columbia home rule'] },
       // More keys pass, batch 2 (Dec 2026); keys only, no position seeded.
       // SCOPE (puerto_rico_status): whether Puerto Rico becomes a state — admission bills and status votes that list
       // statehood. Independence-only or no-change positions read as oppose. D.C. stays on dc_statehood.
@@ -1982,13 +2014,13 @@
     var CORE_NATIONAL_ISSUES = [
       { key: 'economy_cost_of_living', label: '💵 Economy, Cost of Living & Infrastructure',
         blurb: 'Jobs, wages, inflation, taxes on households, housing, the cost of raising children, money and digital assets, the rules the tech and AI industries build under, and the public works — roads, transit, broadband — the rest of it runs on.',
-        keys: ['cost_living','tax_middle_class','prop_tax','econ_growth','econ_smallbiz','econ_trade','econ_balance','econ_workers','econ_corp_account','rural_ag','housing','housing_build','housing_support','housing_first_time','homeless','property_tax','tariffs_china','tariffs_growth','tariffs_prices','tariffs_authority','crypto_cbdc','sound_money','dev_district_finance','child_care','paid_leave','family_support','infrastructure','transit','broadband','tech_innovation','tech_balance','minimum_wage','union_rights','ai_regulation','kids_online_safety','section_230','child_tax_credit','antitrust_big_tech','chips_manufacturing','retirement_savings','no_tax_on_tips','ai_jobs_automation','right_to_repair','noncompete_agreements','gig_worker_rights','institutional_homebuyers','net_neutrality'] },
+        keys: ['cost_living','tax_middle_class','prop_tax','econ_growth','econ_smallbiz','econ_trade','econ_balance','econ_workers','econ_corp_account','rural_ag','farm_programs','housing','housing_build','housing_support','housing_first_time','homeless','property_tax','tariffs_china','tariffs_growth','tariffs_prices','tariffs_authority','crypto_cbdc','sound_money','dev_district_finance','child_care','paid_leave','family_support','infrastructure','transit','broadband','tech_innovation','tech_balance','minimum_wage','union_rights','ai_regulation','kids_online_safety','section_230','child_tax_credit','antitrust_big_tech','chips_manufacturing','retirement_savings','no_tax_on_tips','ai_jobs_automation','right_to_repair','noncompete_agreements','gig_worker_rights','institutional_homebuyers','net_neutrality'] },
       { key: 'immigration_border', label: '🛡 Immigration & Border Security',
         blurb: 'Border enforcement, legal immigration, asylum, and fentanyl trafficking.',
         keys: ['border_security','immig_legal','immig_balance','immigration_reform','immig_fentanyl','deportations','birthright_citizenship','daca_dreamers','asylum_rules','h1b_visas','border_wall','sanctuary_cities','e_verify'] },
       { key: 'healthcare', label: '🏥 Healthcare Costs & Access',
         blurb: 'Coverage, premiums, drug prices, rural care, mental health, senior benefits, and the rules on tobacco and nicotine products.',
-        keys: ['healthcare_market','health_drug_prices','health_balance','healthcare','health_mental','health_rural','medical_freedom','social_security','healthcare_costs','tobacco_nicotine','public_health_vs_chemical_liability','safety_net_work_requirements','medicare','medicaid','aca_subsidies','insulin_costs','opioid_crisis','food_safety','medical_debt','long_term_care','pandemic_preparedness'] },
+        keys: ['healthcare_market','health_drug_prices','health_balance','healthcare','health_mental','health_rural','medical_freedom','social_security','healthcare_costs','tobacco_nicotine','public_health_vs_chemical_liability','safety_net_work_requirements','medicare','medicaid','aca_subsidies','insulin_costs','opioid_crisis','food_safety','medical_debt','long_term_care','pandemic_preparedness','pesticide_rules','food_drug_safety'] },
       { key: 'spending_debt_waste', label: '🧾 Government Spending, Debt & Waste',
         blurb: 'Federal spending, the national debt, balanced budgets, rooting out waste, and the case for funding public services instead.',
         keys: ['lower_taxes','gov_waste','gov_balance','national_debt','audit_spending','end_fed','gov_regulation','cut_spending','gov_services','wealth_inequality_tax_fairness','debt_ceiling','snap_benefits','postal_service','federal_workforce_cuts','estate_tax','corporate_tax_rate','irs_funding','government_shutdowns','doge'] },
@@ -2006,7 +2038,7 @@
         keys: ['back_police','justice_balance','justice_reform','cannabis_reform','tough_on_crime','death_penalty','police_reform','bail_reform','civil_asset_forfeiture','private_prisons'] },
       { key: 'election_integrity', label: '🗳 Election Integrity',
         blurb: 'Election security, voter ID, ballot access, and the integrity of the vote.',
-        keys: ['election_integrity','election_security','democracy_balance','voting_access','voter_id','redistricting_gerrymandering','proof_of_citizenship','mail_voting','electoral_college','dc_statehood','puerto_rico_status','ranked_choice_voting','foreign_election_interference','ai_deepfakes_elections'] },
+        keys: ['election_integrity','election_security','democracy_balance','voting_access','voter_id','redistricting_gerrymandering','proof_of_citizenship','mail_voting','electoral_college','dc_statehood','dc_home_rule','puerto_rico_status','ranked_choice_voting','foreign_election_interference','ai_deepfakes_elections'] },
       { key: 'checks_and_balances', label: '⚖️ Checks, Balances & Government Reform',
         blurb: 'War powers, the power of the purse, congressional oversight, court orders and court structure, the line between federal and state authority, control of the career civil service, and the rules that hold officeholders to account — term limits, ethics, disclosure, stock trading and money in politics.',
         keys: ['checks_balances','war_powers','judicial_check','power_of_purse','congress_oversight','states_federal_power','state_standing','guard_authority','civil_service_control','scotus_reform','term_limits','stock_trading_ban','gov_transparency','campaign_finance','reform_balance','epstein_files_transparency','fed_independence','senate_filibuster','congress_pay','scotus_ethics','lobbying_revolving_door','pardon_power'] },

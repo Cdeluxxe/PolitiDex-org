@@ -451,3 +451,14 @@ eight are standalone. No key was refused.
 - **Direction note:** 'support' = create, fund, keep or codify DOGE or its orders; 'oppose' = defund, repeal or end them. Report, audit and disclosure bills are neither side.
 - **Re-tagged bills:** H.R. 2601 and H.R. 1535 (Opposes), H.R. 1847, H.R. 3072 and H.R. 2006 (Supports), in 20270101000600_vr_tagger_batch9_sides.sql, which also adds `doge` to dd_issue_keys.
 - **Not done here:** a `RULES_VERSION` bump.
+
+
+## Key sweep, batch 1 (4 keys)
+
+- **Under a parent:** dc_home_rule (dc_statehood), pesticide_rules (public_health_vs_chemical_liability), farm_programs (rural_ag). **Standalone parent:** food_drug_safety, with the existing food_safety (dyes and additives) now its child. The owner asked on Dec 8, 2026 for every subject bills touch to get a key, and said one-bill keys are fine.
+- **Direction note:** 'support' on dc_home_rule = leave D.C.'s own laws and Home Rule Act to its elected government (so it points the same way as D.C. statehood); on pesticide_rules = stricter or timelier federal review and keeping makers answerable in court; on farm_programs = renew or fund the farm programs.
+- **Label fix:** public_health_vs_chemical_liability is now "Chemical & Pesticide Maker Liability" (all four of its bills are about pesticides).
+- **Food key move:** H.R. 5371's topic tag (USDA's Office of the Under Secretary for Food Safety) and the reviewed correction rows for 118 H.R. 4366 and 119 H.R. 3944 (FDA and food-inspection funding) move from food_safety (dyes) to food_drug_safety. Spending bills have no side.
+- **Re-tagged bills:** dc_home_rule Opposes on 118 H.R. 192, H.R. 884, 2056, 4922, 5140, 5214, S. 440 and H.R. 1089; pesticide_rules Supports on H.R. 9528, 9807, 10144, S. 2324 and H.Amdt. 196; farm_programs Supports on H.R. 7567 and H.R. 1, in 20270101000900_vr_key_sweep_batch1.sql.
+- **Left out on purpose:** H.R. 7567 on pesticide_rules (its passed text delays pesticide registration review to 2031 and adds species-protection steps, so it cuts both ways); H.R. 3850 (takes D.C. out of the federal religious-freedom law, not a D.C. law); H.R. 3877 (return D.C. to Maryland, already on dc_statehood).
+- **Not done here:** a `RULES_VERSION` bump.
