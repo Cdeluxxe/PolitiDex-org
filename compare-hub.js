@@ -2799,7 +2799,7 @@
         ? '<div class="myteam-slot-photo" style="border-color:' + pos.color + '80;"><img loading="lazy" decoding="async" src="' + photoUrl + '" alt="' + d.name + '" onerror="this.style.display=\'none\';this.parentElement.innerHTML=\'<div style=\\\'display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:2.2rem;color:#9fb4d4\\\'>' + (d.icon || '\u{1F3DB}') + '</div>\'"></div>'
         : '<div class="myteam-slot-photo" style="display:flex;align-items:center;justify-content:center;font-size:2.2rem;color:#9fb4d4;border-color:' + pos.color + '80;">' + (d.icon || '\u{1F3DB}') + '</div>';
       var matchBand = typeof _slotMatchBand === 'function' ? _slotMatchBand(pid) : '';
-      var partyLabel = d.party ? (d.party === 'R' ? 'Republican' : d.party === 'D' ? 'Democrat' : d.party === 'I' ? 'Independent' : (d.party === 'F' || d.party === 'Forward') ? 'Forward Party' : '') : '';
+      var partyLabel = ''; // party badge retired (Dec 2026 party-framing cleanup)
       var partyColor = d.party === 'R' ? '#f87171' : d.party === 'D' ? '#60a5fa' : (d.party === 'F' || d.party === 'Forward') ? '#22d3ee' : '#a78bfa';
       var partyBadge = partyLabel ? '<span class="font-condensed" style="font-size:0.52rem;letter-spacing:0.07em;text-transform:uppercase;color:' + partyColor + 'cc;background:' + partyColor + '10;border:1px solid ' + partyColor + '24;padding:0.08rem 0.4rem;border-radius:999px;font-weight:500;opacity:0.8;">' + partyLabel + '</span>' : '';
 

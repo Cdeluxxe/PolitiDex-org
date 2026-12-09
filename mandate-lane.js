@@ -67,19 +67,43 @@
   // ════════════════════════════════════════════════════════
   const _agendaVoted = JSON.parse(localStorage.getItem('pdx_agenda_voted') || '{}');
 
-  // Sum every live up/down vote count currently shown on the agenda cards and
-  // write the honest total into the "Total Votes Cast" stat. Called after each
-  // Firestore snapshot so the figure reflects real data, never a hardcoded one.
-  function _updateMandateVoteTotal() {
+  // The top "Total Votes Cast" figure is ONE number: every thumb on the curated
+  // cards (Firestore) PLUS every support on the community proposals
+  // (/api/mandate-proposals?stats=1, the existing endpoint). It is painted only
+  // once the curated side has landed; if the community read fails it falls back
+  // to the curated figure alone, as before, rather than showing nothing.
+  var _curatedVotes = null;      // null until the Firestore reads finish
+  var _communitySupport = null;  // null until fetched; 0 if the fetch failed
+  function _paintMandateTotal() {
     var el = document.getElementById('rh-total-votes');
-    if (!el) return;
+    if (!el || _curatedVotes === null || _communitySupport === null) return;
+    el.textContent = (_curatedVotes + _communitySupport).toLocaleString();
+  }
+  // Sum every live up/down vote count currently shown on the agenda cards. Called
+  // after each Firestore pass so the figure reflects real data, never a hardcoded one.
+  function _updateMandateVoteTotal() {
+    if (!document.getElementById('rh-total-votes')) return;
     var total = 0;
     document.querySelectorAll('#agenda-grid .vote-count').forEach(function(span) {
       var n = parseInt(span.textContent, 10);
       if (!isNaN(n)) total += n;
     });
-    el.textContent = total.toLocaleString();
+    _curatedVotes = total;
+    _paintMandateTotal();
   }
+  // A single small read of the community total. Never blocks or breaks the page.
+  function _loadCommunitySupport() {
+    if (!document.getElementById('rh-total-votes')) return;
+    var ok = function (n) { _communitySupport = Math.max(0, parseInt(n, 10) || 0); _paintMandateTotal(); };
+    try {
+      fetch('/api/mandate-proposals?stats=1', { headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (j) { ok(j && j.stats && j.stats.supportTotal); })
+        .catch(function (e) { console.warn('community total read error:', e); ok(0); });
+    } catch (e) { ok(0); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _loadCommunitySupport);
+  else _loadCommunitySupport();
 
   function _loadAgendaVotes() {
     var upBtns = document.querySelectorAll('.agenda-vote-up');
@@ -1110,6 +1134,9 @@
       el.classList.toggle('rh-active', !!el.value);
     });
 
+    _syncTypeChips(type);
+    _syncMoreFilters();
+
     // Get all agenda cards (not the CTA card)
     const cards = Array.from(document.querySelectorAll('#agenda-grid .agenda-card'));
     let visible = 0;
@@ -1211,6 +1238,61 @@
     if (window.rebuildMandateNav) window.rebuildMandateNav();
   }
 
+  // ── Category chips + phone "More filters" ────────────────────────────────────
+  // The Type <select> stays the single source of truth for filterAgenda(); the
+  // chips sit beside it as a tappable second way to set it. Built once from the select's own options so
+  // the two can never list different categories.
+  function _buildTypeChips() {
+    const sel = document.getElementById('rh-type');
+    const host = document.getElementById('rh-type-chips');
+    if (!sel || !host || host.dataset.built) return;
+    host.dataset.built = '1';
+    Array.from(sel.options).forEach(function (opt) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'rh-cat-chip';
+      b.dataset.value = opt.value;
+      b.textContent = opt.value ? opt.text : 'All';
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        // Tapping the chip that is already on turns it off (back to All).
+        sel.value = (opt.value && sel.value === opt.value) ? '' : opt.value;
+        filterAgenda();
+      });
+      host.appendChild(b);
+    });
+    host.hidden = false;   // the dropdown stays too; filterAgenda() keeps both in sync
+  }
+  function _syncTypeChips(type) {
+    const host = document.getElementById('rh-type-chips');
+    if (!host) return;
+    host.querySelectorAll('.rh-cat-chip').forEach(function (b) {
+      const on = b.dataset.value === (type || '');
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  // On phones only search, category and sort show; demand/urgency/affects sit
+  // behind this toggle. The button counts how many of the tucked-away filters are
+  // on, so a hidden filter is never silently narrowing the list.
+  function toggleMoreFilters() {
+    const row = document.getElementById('rh-filters-row');
+    if (!row) return;
+    row.classList.toggle('rh-more-open');
+    _syncMoreFilters();
+  }
+  function _syncMoreFilters() {
+    const btn = document.getElementById('rh-more-btn');
+    const row = document.getElementById('rh-filters-row');
+    if (!btn || !row) return;
+    const n = ['rh-demand', 'rh-urgency', 'rh-affects'].filter(function (id) {
+      const el = document.getElementById(id); return el && el.value;
+    }).length;
+    const open = row.classList.contains('rh-more-open');
+    btn.textContent = (open ? 'Fewer filters' : 'More filters') + (n && !open ? ' (' + n + ')' : '');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
   function clearRhSearch() {
     const inp = document.getElementById('rh-search');
     if (inp) { inp.value = ''; inp.focus(); }
@@ -1245,6 +1327,7 @@
   }
   (function initReformHub() {
     const ready = () => {
+      _buildTypeChips();
       const sortEl = document.getElementById('rh-sort');
       if (sortEl) {
         sortEl.value = '';

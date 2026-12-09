@@ -134,7 +134,7 @@ for (const door of ['#say-vs-do', '/ballot']) {
 /* ═══════════════════════════════════════════════════════════════════════════
    2 · THE SECONDARY LIST — nested, reachable, quiet
    ═══════════════════════════════════════════════════════════════════════════ */
-section('2 · the Door 2 views are nested under Explore, not loose in the bar');
+section('2 · the Explore panel is grouped problem → solution → action, duplicates removed');
 
 /* '#your-ballot' is no longer on this list, and its absence is the point. It was
    a view of the ballot workspace WHEN the workspace was a band on this page. The
@@ -147,18 +147,26 @@ section('2 · the Door 2 views are nested under Explore, not loose in the bar');
    /ballot and Local Issues is /stances. The rows keep their labels and their
    rank; they are matched by href AND label, because /ballot is also the Door 2
    pill and a bare href match would find the pill. */
-const DEMOTED = [['#voter-hub', '/ballot', 'Voter Hub'], ['#local-issues', '/stances', 'Local Issues']];
+/* THE LOOP (Loop nav 4/7). The Explore panel and the drawer are grouped the way
+   the site's argument runs: see the problem (the record), see the solution (the
+   People's Mandate), take action (who represents you, your ballot, writing to
+   your rep). Rows that only repeated another row's address under a second label
+   were removed rather than nested: Local Issues and Hot Topics both opened
+   /stances beside "Issues & Stances", Government Contracts opened /money beside
+   "Follow the Money", and "Say vs. Do" repeated the Find the Record pill. */
 const rowOf = (src, href, label) => (src.match(new RegExp(
   '<a href="' + href + '"(?:(?!</a>)[\\s\\S])*?' + label + '[\\s\\S]*?</a>')) || [])[0] || '';
+const DEMOTED = [['#voter-hub', '/ballot', 'Voter Hub']];
 for (const [old, href, label] of DEMOTED) {
   ok(!LEFT.includes('href="' + old + '"'), `${old} is no longer a top-level item in the bar`);
   ok(!rowOf(LEFT, href, label), `${label} is no longer a top-level item in the bar`);
   ok(!HTML.includes('href="' + old + '"'), `nothing links ${old} any more — that section left the page for ${href}`);
 }
-const HD = '<div class="pdx-navmenu__hd">Your Vote · Door 2</div>';
+ok(!HTML.includes('href="#local-issues"'), 'nothing links #local-issues any more');
+const HD = '<div class="pdx-navmenu__hd">Take action</div>';
 const hdAt = ROW.indexOf(HD);
-ok(hdAt > 0, 'they got a "Your Vote · Door 2" heading in the Explore panel to live under');
-must(hdAt > 0, 'the Door 2 group heading is missing — the nesting assertions below cannot run');
+ok(hdAt > 0, 'the Explore panel has a "Take action" group');
+must(hdAt > 0, 'the Take action group heading is missing — the nesting assertions below cannot run');
 const GROUP = ROW.slice(hdAt, ROW.indexOf('pdx-navmenu__sep', hdAt));
 for (const [, href, label] of DEMOTED) {
   const row = rowOf(GROUP, href, label);
@@ -166,10 +174,22 @@ for (const [, href, label] of DEMOTED) {
   ok(/pdx-navmenu__item/.test(row), `${href} is a menu item at menu rank`);
   ok(!/box-shadow|linear-gradient/.test(row), `${href} carries no door paint at its new rank`);
 }
-/* The heading is FIRST in the panel: a visitor who came for their ballot should
-   not have to read past the archive to find it. */
-const exploreHd = ROW.indexOf('<div class="pdx-navmenu__hd">Explore &amp; Discover</div>');
-ok(exploreHd > hdAt, 'and the Door 2 group is listed ahead of the discovery rows');
+ok(!!rowOf(GROUP, '#pdx-take-action', 'Contact Your Rep'), 'Take action carries the Contact Your Rep row');
+/* The action group is FIRST in the panel: a visitor who came for their ballot
+   should not have to read past the archive to find it. */
+const problemHd = ROW.indexOf('<div class="pdx-navmenu__hd">See the problem</div>');
+const solutionHd = ROW.indexOf('<div class="pdx-navmenu__hd">See the solution</div>');
+ok(problemHd > hdAt, 'the Take action group is listed ahead of the record rows');
+ok(solutionHd > problemHd, 'and See the solution follows See the problem');
+const SOL = ROW.slice(solutionHd, ROW.indexOf('</a>', solutionHd) + 4);
+ok(!!rowOf(SOL, '/mandate', "People's Mandate"), "See the solution opens the People's Mandate");
+ok(!/Explore &amp; Discover<\/div>/.test(ROW), 'the old "Explore & Discover" group heading is gone');
+for (const [href, label] of [['/stances', 'Local Issues'], ['/stances', 'Hot Topics'],
+                             ['/money', 'Government Contracts'], ['#say-vs-do', 'Say vs. Do']]) {
+  ok(!rowOf(NAV.slice(0, drawerAt), href, label), `the duplicate "${label}" row is gone from the desktop menus`);
+}
+eq((NAV.slice(0, drawerAt).match(/<a href="\/stances"/g) || []).length, 1,
+  'the desktop menus open /stances from one row, "Issues & Stances"');
 
 /* The demoted rows must not have quietly become a fourth pill somewhere else. */
 const PILL = 'font-condensed font-700 text-xs tracking-widest uppercase px-3 py-1.5 rounded-lg';
@@ -177,40 +197,40 @@ eq((ROW.match(new RegExp(PILL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || [
   'the row still carries exactly three pill-weight controls');
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   3 · THE DRAWER MIRRORS THE SAME HIERARCHY
+   3 · THE DRAWER MIRRORS THE SAME LOOP
    ═══════════════════════════════════════════════════════════════════════════ */
 section('3 · the mobile drawer tells the same story, in the same order');
 
 const labels = [...DRAWER.matchAll(/<div class="mnav-group-label">([^<]+)<\/div>/g)].map(m => m[1].trim());
 ok(labels.length >= 2, `the drawer is grouped (${labels.length} headings)`);
 ok(/^Pick Your Path$/i.test(labels[0]),
-  `the drawer's FIRST heading is "Pick Your Path" (got "${labels[0]}") — it used to read ` +
-  '"Start Here", over three tiles that were really two directions');
+  `the drawer's FIRST heading is "Pick Your Path" (got "${labels[0]}")`);
 
-/* The primary group: two equal lanes, Your Vote (reps, ballot) and The Record
-   (bills, the eye, the evidence locker), ahead of everything else. The bills
-   tile carries a query (?mode=legislation), which this href pattern skips. */
+/* The primary group: three lanes in loop order. See the problem (bills, the eye,
+   the evidence locker), See the solution (the People's Mandate), Take action
+   (reps, contact your rep, ballot). The bills tile carries a query
+   (?mode=legislation), which this href pattern skips. */
 const g1From = DRAWER.indexOf(`<div class="mnav-group-label">${labels[0]}</div>`);
 const g1To = DRAWER.indexOf('<div class="mnav-group-label">', g1From + 10);
 const G1 = DRAWER.slice(g1From, g1To);
 const g1Hrefs = [...G1.matchAll(/<a href="((?:#|\/)[\w/-]*)"/g)].map(m => m[1]).filter(h => h !== '/');
-eq(g1Hrefs.join(' → '), '/reps → /ballot → #say-vs-do → /evidence',
-  'the drawer\'s primary group is Your Vote (reps, ballot) then The Record (eye, evidence)');
-ok(G1.includes('href="/library?mode=legislation"'), 'and The Record lane opens with the bills');
-eq((G1.match(/class="mnav-lane /g) || []).length, 2, 'the primary group is exactly two lanes');
+eq(g1Hrefs.join(' → '), '#say-vs-do → /evidence → /mandate → /reps → #pdx-take-action → /ballot',
+  'the drawer\'s primary group runs problem → solution → action');
+ok(G1.includes('href="/library?mode=legislation"'), 'and the problem lane opens with the bills');
+eq((G1.match(/class="mnav-lane /g) || []).length, 3, 'the primary group is exactly three lanes');
+eq([...G1.matchAll(/<div class="mnav-lane-head">([^<]+)<\/div>/g)].map(m => m[1]).join(' / '),
+  'See the problem / See the solution / Take action', 'the lanes are named for the loop');
 eq(labels.filter(l => /^Pick Your Path$/i.test(l)).length, 1, 'and there is only one primary group');
 
-/* The demoted views are in the drawer too, and below the primary group — the
-   drawer has the vertical room the bar does not, so nesting there means ordering,
-   not hiding. */
-for (const [, href, label] of DEMOTED) {
-  const row = rowOf(DRAWER, href, label);
-  const at = row ? DRAWER.indexOf(row) : -1;
-  ok(at > 0, `${href} (${label}) is still in the drawer`);
-  ok(at > g1To, `${href} is below the primary group, not inside it`);
+/* Duplicates are gone from the drawer, and Mandate moved up out of the footer. */
+for (const [href, label] of [['/ballot', 'Voter Hub'], ['/stances', 'Local Issues'], ['/stances', 'Hot Topics'],
+                             ['#say-vs-do', 'Say vs. Do'], ['/money', 'Contracts &amp; Spending']]) {
+  ok(!rowOf(DRAWER, href, label), `the duplicate "${label}" tile is gone from the drawer`);
 }
-/* The drawer is not the sitemap either: the primary group is small. */
-ok(g1Hrefs.length === 4, `the primary group is five doors in two lanes, not a menu (${g1Hrefs.length} path-only hrefs + bills)`);
+eq((DRAWER.match(/<a href="\/evidence"/g) || []).length, 1, 'the drawer opens the Evidence Locker from one tile');
+const FOOT = DRAWER.slice(DRAWER.indexOf('<div class="mnav-footer">'));
+ok(!FOOT.includes('href="/mandate"'), 'the Mandate link left the drawer footer for the solution lane');
+ok(g1Hrefs.length === 6, `the primary group is small: ${g1Hrefs.length} path-only hrefs + bills`);
 
 /* ═══════════════════════════════════════════════════════════════════════════
    4 · NO THIRD DOOR, IN ANY COPY A READER SEES
@@ -308,5 +328,5 @@ if (fail) {
   console.error(`✗ nav hierarchy: ${fail} of ${pass + fail} assertions failed\n`);
   process.exit(1);
 }
-console.log(`✓ nav hierarchy: all ${pass} assertions passed — two doors plus a front step, the Door 2 ` +
-            `views nested, the drawer mirrors the bar, no third door in any copy\n`);
+console.log(`✓ nav hierarchy: all ${pass} assertions passed — two doors plus a front step, the menus ` +
+            `grouped problem → solution → action, the drawer mirrors the bar, no third door in any copy\n`);

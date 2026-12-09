@@ -849,6 +849,7 @@
   <link rel="stylesheet" href="/app.css">
   <link rel="stylesheet" href="/app-2.css">
   <link rel="stylesheet" href="/issue-file.css">
+  <link rel="stylesheet" href="/pdx-loop.css">
   <link rel="stylesheet" href="/door1-workspace.css">
 
   <!-- Low priority, loaded after first paint: the ranking issue-view.js paints
@@ -1255,6 +1256,16 @@
        ══════════════════════════════════════════════════════════════════════ -->
   <header class="pdx-issue-bar">
     <a href="/" class="pdx-issue-wordmark" aria-label="PolitiDex home"><img src="/assets/pdx-mark-192.png" alt="PolitiDex" width="32" height="32" decoding="async" style="display:block;width:2rem;height:2rem;max-width:none" /></a>
+    <!-- THE ROOM LINKS (pdx-loop.css): the same six rooms, in the same order, as the
+         shared bar on /mandate, /reps and /voice, so this page is not a dead end. -->
+    <nav class="pdx-loop-nav" aria-label="PolitiDex">
+      <a class="pdx-loop-navlink" href="/reps"><span class="pdx-loop-full">🏛️ Who Represents Me</span><span class="pdx-loop-short">Reps</span></a>
+      <a class="pdx-loop-navlink" href="/#say-vs-do"><span class="pdx-loop-full">👁️ Find the Record</span><span class="pdx-loop-short">Record</span></a>
+      <a class="pdx-loop-navlink" href="/ballot"><span class="pdx-loop-full">⭐ Your Ballot</span><span class="pdx-loop-short">Ballot</span></a>
+      <a class="pdx-loop-navlink" href="/mandate"><span class="pdx-loop-full">✊ Mandate</span><span class="pdx-loop-short">Mandate</span></a>
+      <a class="pdx-loop-navlink" href="/voice"><span class="pdx-loop-full">📣 District Voice</span><span class="pdx-loop-short">Voice</span></a>
+      <a class="pdx-loop-navlink" href="/money"><span class="pdx-loop-full">💰 Follow the Money</span><span class="pdx-loop-short">Money</span></a>
+    </nav>
     <span class="pdx-issue-links">
       <a id="pdx-issue-back" class="pdx-issue-back" href="/" hidden>← Person file</a>
       <a href="/" class="pdx-issue-home">← All politicians</a>
@@ -1546,6 +1557,9 @@
        notice, not a guess. LAST in the chain, so every module it asks for has
        already executed. ═══════════════════════════════════════════ -->
   <script defer src="/pdx-issue-profile.js"></script>
+  <!-- "What's next": the record, the reforms, your rep (pdx-loop.js). -->
+  <script defer src="/mandate-items.js"></script>
+  <script defer src="/pdx-loop.js"></script>
 
 
   <!-- The address canonicaliser, at index.html's own position in the document.

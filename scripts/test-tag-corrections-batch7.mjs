@@ -34,7 +34,7 @@ const CONS = R("consistency.js");
 ok(SIDES.filter((x) => x[3] === "s").length === 31, "31 new Supports readings");
 ok(SIDES.filter((x) => x[3] === "o").length === 11, "11 new Opposes readings");
 const NUMS = new Set(SIDES.map((x) => x[1])); ok(NUMS.size === 31, "31 new measures");
-for (const n of ["H.R. 7909", "S. 5700"]) ok(!SIDES.some((x) => x[1] === n), `${n} gets no side in this batch (Medicare and Healthcare sides stay undecided)`);
+for (const n of ["H.R. 7909", "S. 5700"]) ok(!SIDES.some((x) => x[1] === n), `${n} gets no side in batch 7 (batch 8 adds its Medicare and Healthcare Supports)`);
 // H.R. 7909 and S. 5700: "title XVIII of the Social Security Act" is Medicare, not Social Security.
 {
   const CORR = JSON.parse(R("db/vote-actions-tag-corrections.json")).bills;
@@ -45,7 +45,7 @@ for (const n of ["H.R. 7909", "S. 5700"]) ok(!SIDES.some((x) => x[1] === n), `${
     ok(!keys.includes("social_security") && keep.every((k) => keys.includes(k)), `${n}: record drops social_security and keeps ${keep.join(" and ")}`);
     const doc = DOCS["119|" + n]; const dk = doc ? (doc.m || []).map((y) => y.k) : [];
     ok(doc && !dk.includes("social_security") && keep.every((k) => dk.includes(k)), `${n}: bill page lists no social_security, keeps ${keep.join(" and ")}`);
-    ok(doc && (doc.m || []).every((y) => !y.d), `${n}: its topics stay without a side`);
+    ok(doc && (doc.m || []).every((y) => !y.d || (y.d === "s" && ["medicare", "healthcare"].includes(y.k))), `${n}: no side except the batch 8 Medicare and Healthcare Supports`);
   }
 }
 for (const [s, n, k, d] of SIDES) {

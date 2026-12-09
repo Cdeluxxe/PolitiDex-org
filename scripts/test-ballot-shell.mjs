@@ -482,7 +482,10 @@ const visible = (src) => src
   }
   // The "Your Ballot" entrances in the nav and the footer are real links too.
   const ballotAnchors = [...indexBare.matchAll(/<a\b[^>]*href="\/ballot"[^>]*>/g)];
-  ok(ballotAnchors.length >= 8,
+  // Loop nav: duplicate /ballot rows under second labels (phone-menu Voter Hub,
+  // footer "Work Your Ballot", footer-strip Voter Hub) were removed, so seven:
+  // bar pill, Explore row, phone menu, hero CTA, destinations tile, footer x2.
+  ok(ballotAnchors.length >= 7,
     `homepage: the Your Ballot entrances are <a href="/ballot"> navigations (found ${ballotAnchors.length}, expected the nav, mobile nav, hero CTA, destinations tile and footer)`);
   // NO IN-PAGE ANCHOR SURVIVES for the Door 2 CTA: a "#my-politicians" jump
   // would land a reader on the door card instead of taking them through it.

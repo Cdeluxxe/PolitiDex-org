@@ -808,14 +808,19 @@ const voteNarration = (issueKey, extra = {}) => ({
     record: { gun_rights: { score: 100, token: 'consistent', judged: 90 } }
   });
   const ht = thin.WA.heroRead('p1', { name: 'One Item', kept: 27, broken: 8, pending: 2 });
-  eq(ht.text, '—', 'the hero prints a number below the fail-closed floors');
-  eq(ht.color, '#9fb4d4', 'a hero with no publishable number is still coloured by a verdict');
-  ok(/tested needed/.test(ht.sub),
-    `the hero sub-line "${ht.sub}" does not say what is missing, so a dash reads as an accusation`);
+  // LIMITED RECORD (Colt OK'd): one tested item is below the full-read floors, but the
+  // result is now shown on the profile, labelled with the exact count and in the
+  // neutral colour. It is the tested item's own result, never the pledge rate.
+  eq(ht.text, '100%', 'the hero does not show the limited-record result for one tested item');
+  eq(ht.limited, true, 'the one-item hero is not marked as a limited record');
+  eq(ht.color, '#9fb4d4', 'a limited-record hero is not drawn in the neutral colour');
+  eq(ht.sub, 'Limited record: based on 1 item',
+    `the hero sub-line "${ht.sub}" does not say it is a limited record and how many items it rests on`);
   const htHtml = thin.WA.heroHtml('p1', { name: 'One Item', kept: 27, broken: 8, pending: 2 });
-  ok(!/\b\d+%/.test(htHtml),
-    'a below-floor hero rendered a percentage — with 27 kept and 8 broken on the record, the only\n' +
-    '    number it could have found is the pledge rate it is supposed to have stopped showing');
+  ok(htHtml.indexOf('Limited record: based on 1 item') >= 0,
+    'a limited-record hero rendered its percentage with no label saying how small the record is');
+  ok(!/\b77%/.test(htHtml),
+    'a below-floor hero rendered the pledge rate it is supposed to have stopped showing');
 
   // Warming: the ring says the record is loading, not that there is nothing there.
   // The exact phrase is shared with the Voting Record Highlights placeholder in
