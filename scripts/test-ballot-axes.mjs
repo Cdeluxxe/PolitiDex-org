@@ -588,18 +588,12 @@ section("7 · one mount rule, tested on both sides of it");
   if (legacyOnly) eq(LA.profileHtml(legacyOnly, nameOf(legacyOnly)), "",
     "a member carded only on legacy election keys mounts nothing (" + legacyOnly + ")");
 
-  // The mount site: directly under the tree, in the browse stage, not replacing it.
+  // The profile no longer mounts the two-axis card (owner's call, Dec 2026: the
+  // "Split Direction" card came off the profile page). The module itself is
+  // unchanged and still builds the block for its other surfaces.
   const PF = read("profiles-full.js");
-  ok(/PDXBallotAxes\s*&&\s*typeof\s+window\.PDXBallotAxes\.profileHtml/.test(PF),
-    "profiles-full.js mounts the block behind a presence guard");
-  ok(/PDXBallotAxes\.profileHtml\(id,\s*p\)/.test(PF), "…passing the id and the roster record");
-  const iTree = PF.indexOf("PDXStanceTree.sectionHtml(id)");
-  const iAxes = PF.indexOf("PDXBallotAxes.profileHtml(id, p)");
-  ok(iTree > 0 && iAxes > iTree, "the block sits directly under the tree it explains");
-  ok(PF.slice(iTree, iAxes).indexOf("<!--PDXSP:") === -1,
-    "…inside the same profile stage, with no other section between them");
-  eq((PF.match(/PDXBallotAxes\.profileHtml\(id, p\)/g) || []).length, 1,
-    "…and it is called exactly once, so there is only one such block on a profile");
+  eq((PF.match(/PDXBallotAxes\.profileHtml\(id,\s*p\)/g) || []).length, 0,
+    "profiles-full.js no longer mounts the two-axis (Split Direction) card on the profile");
   // The shell takes the pair from data. Elections wording in the component API
   // would make the second pair a rewrite instead of a row in an array.
   ok(Array.isArray(BA.PAIRS) && BA.PAIRS.length >= 1, "PAIRS is a registry the block iterates");

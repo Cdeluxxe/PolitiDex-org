@@ -3884,6 +3884,14 @@
         window._pdxGmMeter(g) +
         '<span class="pdx-onpage-w">' + _pdxHyEsc(g.what) + '</span></span></button>';
   }
+  // The same card, mounted by the letterhead itself (phones): under the portrait, in the
+  // space beside the Positions and Bills lines. Same markup as the panel's own stage, so a
+  // tap, the meter and the label can never disagree. '' when there is no Word vs Action tile.
+  window._pdxGmStageHero = function (items) {
+    var wi = -1;
+    (items || []).forEach(function (g, i) { if (wi < 0 && _pdxGmKey(g) === 'pdxsec-wordaction') wi = i; });
+    return wi < 0 ? '' : '<div class="pdx-gm-stagebox pdx-gm-stagebox--hero">' + _pdxGmStage(items[wi], wi) + '</div>';
+  };
   // Pure: items → the stage and the board. Rows alternate a pair of small parts
   // with one wide part; a lone small part takes the full row. Wires: a pair is
   // joined across its column gap, and every row is joined to the next across the
@@ -3953,6 +3961,7 @@
       var promises = (p && p.promises) || [];
       var panel = mc.querySelector('.pdx-onpage');
       var posEl = null;
+      var stEl = null, lastStage = null, stMq = null;
       var items = [];
       var bootT0 = 0;
       var lastInner = '', lastPos = null;
@@ -3975,6 +3984,29 @@
       };
       var paintPos = function () {
         if (typeof window._pdxGmPosLine !== 'function' || !heroEl) return;
+        var phoneMq = null;
+        try { phoneMq = window.matchMedia ? window.matchMedia('(max-width: 480px)') : null; } catch (e) { phoneMq = null; }
+        if (phoneMq && !stMq) {
+          stMq = phoneMq;
+          try { phoneMq.addEventListener('change', function () { lastStage = null; try { paintPos(); } catch (e) {} }); } catch (e) {}
+        }
+        var sh = (phoneMq && phoneMq.matches && typeof window._pdxGmStageHero === 'function') ? window._pdxGmStageHero(items) : '';
+        if (sh !== lastStage) {
+          lastStage = sh;
+          if (!sh) { if (stEl && stEl.parentNode) stEl.parentNode.removeChild(stEl); stEl = null; }
+          else {
+            if (!stEl) {
+              var seat0 = heroEl.querySelector('.profile-hero-id > .profile-office') || heroEl.querySelector('.profile-hero-id > .profile-name');
+              if (seat0) {
+                stEl = document.createElement('div');
+                stEl.className = 'pdx-gm-stagehost pdx-gm';
+                stEl.addEventListener('click', onTap);
+                seat0.insertAdjacentElement('afterend', stEl);
+              }
+            }
+            if (stEl) stEl.innerHTML = sh;
+          }
+        }
         var ph = window._pdxGmPosLine(items) + (typeof window._pdxGmBillsLine === 'function' ? window._pdxGmBillsLine(items) : '');
         if (ph === lastPos) return;
         lastPos = ph;
@@ -4040,7 +4072,7 @@
           if (!panel.isConnected) { mo.disconnect(); return; }
           for (var i = 0; i < list.length; i++) {
             var tg = list[i].target;
-            if (!panel.contains(tg) && !(posEl && posEl.contains(tg))) {
+            if (!panel.contains(tg) && !(posEl && posEl.contains(tg)) && !(stEl && stEl.contains(tg))) {
               clearTimeout(t); t = setTimeout(function () { try { paint(); } catch (e) {} }, 60);
               return;
             }
@@ -6279,6 +6311,9 @@
     //
     // Blocks tagged dw:<name> are deep-record content: they are preserved in full
     // and collected behind one labelled, closed-by-default drawer per name.
+    // The Evidence Locker lines that ride at the foot of the Word vs Action section are held
+    // here and printed in the explore stage, under All Issues by Topic (see _waLockerHold below).
+    let _waLockerHold = '';
     const _profileBody = `
 
       <!-- Hero header — clean letterhead: photo, identity, status, score.
@@ -6303,7 +6338,7 @@
         <div class="profile-hero-id">
           <div class="profile-eyebrow">${p.office || 'Public Official'}</div>
           <h2 class="profile-name">${p.name}</h2>
-          ${(function(){ var parts=(typeof window._pdxSeatParts === 'function') ? window._pdxSeatParts(p.district, p.state) : [p.district,p.state].filter(Boolean); return parts.length ? '<div class="profile-office">' + parts.join('<span class="po-sep">·</span>') + '</div>' : ''; })()}
+          ${(function(){ var parts=(typeof window._pdxSeatParts === 'function') ? window._pdxSeatParts(p.district, p.state) : [p.district,p.state].filter(Boolean); if (!parts.length) return ''; var _svc = ''; try { var _tn = (typeof window._pdxTenure === 'function') ? window._pdxTenure(p) : null; if (_tn && _tn.start && _tn.start.year) { _svc = _tn.current ? 'In office since ' + _tn.start.year + (_tn.years >= 1 ? ' · ' + _tn.years + ' year' + (_tn.years === 1 ? '' : 's') : '') : 'Served ' + _tn.start.year + '–' + (_tn.end && _tn.end.year ? _tn.end.year : ''); } } catch (e) { _svc = ''; } return '<div class="profile-office">' + parts.join('<span class="po-sep">·</span>') + (_svc ? '<span class="profile-service">' + _svc + '</span>' : '') + '</div>'; })()}
           <!-- THE QUICK-JUMP CHIP ROW, directly under the seat. The same
                #pdx-profile-nav element that used to sit under the letterhead —
                the same jump chips, counts and repaint — led by two fact chips,
@@ -6610,6 +6645,12 @@
         // The statements fold rides inside this section (word-action.js adds it). If
         // the section has nothing to print, the fold still shows on its own.
         var _wa = (window.PDXWordAction && typeof window.PDXWordAction.sectionHtml === 'function') ? window.PDXWordAction.sectionHtml(id, p) : '';
+        // profile-locker.js appends its "From the Evidence Locker" block to this section's
+        // markup. Split it off so the tree can sit directly under the score and the Locker
+        // lines follow the tree. Nothing is dropped: no marker, no split.
+        _waLockerHold = '';
+        var _lk = String(_wa || '').lastIndexOf('<div class="modal-section pdxwa-locker"');
+        if (_lk > 0) { _waLockerHold = _wa.slice(_lk); _wa = _wa.slice(0, _lk); }
         return _wa || statementsHtml;
       })()}
 
@@ -6700,9 +6741,7 @@
            Rendered by ballot-axes.js. Visible only where BOTH halves of a pair are
            on this profile's browse set; the host stays hidden and empty otherwise
            so the post-paint record lane can fill it. -->
-      ${(window.PDXBallotAxes && typeof window.PDXBallotAxes.profileHtml === 'function')
-        ? (function(){ try { return window.PDXBallotAxes.profileHtml(id, p); } catch(e){ return ''; } })()
-        : ''}
+      <!-- The two-axis elections card (ballot-axes.js profileHtml) is no longer mounted on the profile page (owner's call, Dec 2026). The module and its data are unchanged. -->
 
       <!-- 🏛 THE FLAT FORMAL LIST — every issue on the formal record, one row each,
            BEHIND ONE CLOSED CONTROL AND BELOW THE TREE.
@@ -6780,18 +6819,14 @@
           // returns '' unless the file is deep enough to divide into and more than
           // one issue is actually marked — see the three silences over
           // vehicleRollup(). Nothing here forces a line where there is none.
-          var vru = '';
-          try {
-            var V = window.PDXConsistency && window.PDXConsistency.vehicle;
-            if (V && typeof V.rollupHtml === 'function') vru = V.rollupHtml(id) || '';
-          } catch (e) { vru = ''; }
+          // The package roll-up line that rode above this fold is no longer printed
+          // (owner's call, Dec 2026). The read stays in PDXConsistency.vehicle.rollup.
           // THE SUMMARY LINE IS THE WHOLE COST OF THIS BLOCK WHEN CLOSED. It states
           // what is inside and how much of it there is, in the same breath, so a
           // reader deciding whether to open it never has to open it to find out.
           // <details> because it is a native, keyboard-operable disclosure that a
           // screen reader announces as one — no JS, no state, nothing to re-arm.
-          return (vru ? '<div class="modal-block pdxvru-solo">' + vru + '</div>' : '') +
-            '<details id="pdxsec-formalatlas" class="modal-section pdxfpi-flat">' +
+          return '<details id="pdxsec-formalatlas" class="modal-section pdxfpi-flat">' +
               '<summary class="pdxfpi-flat-s">' +
                 '<span class="pdxfpi-flat-t"><span aria-hidden="true">🏛</span> View the flat formal list</span>' +
                 '<span class="pdxfpi-flat-n">Every issue on the formal record · ' + n + '</span>' +
@@ -6800,6 +6835,9 @@
             '</details>';
         } catch (e) { return ''; }
       }, _atlasRender(true))}
+
+      <!-- The Word vs Action section's Evidence Locker lines, now under the tree. -->
+      ${_waLockerHold}
 
       <!--PDXSP:explore-->
       <!-- (Tagged explore since verdict moved ahead of explore in the spine: this

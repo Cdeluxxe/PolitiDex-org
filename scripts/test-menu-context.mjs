@@ -226,32 +226,25 @@ section("4 · where it appears in the dossier, and how much room it takes");
 // ═════════════════════════════════════════════════════════════════════════════
 const sheet = CS.gapViewHtml(PID, ONLY_KEY);
 must(sheet && sheet.length > 400, "the issue dossier rendered nothing to inspect");
+// The package wording ("Only tested as a provision inside larger packages") came off
+// the profile page, dossier included (owner's call, Dec 2026). The read behind it is
+// unchanged (checked above); only the display is gone.
 const mounts = (sheet.match(/data-pdxgap-menu=/g) || []).length;
-eq(mounts, 1, "the dossier carries the institutional note exactly once");
-has(sheet, `data-pdxgap-menu="provision_only"`, "…addressed by the case it is making");
-has(sheet, LOCKED.provision_only, "…and printing the locked phrase where a reader can see it");
-// Position: inside the 🏛️ column, below its sub-header, above the record itself.
+eq(mounts, 0, "the dossier no longer prints the package institutional note");
+lacks(sheet, `data-pdxgap-menu="provision_only"`, "…no package-only note is addressed in it");
+lacks(sheet, LOCKED.provision_only, "…and the locked package phrase is not printed where a reader can see it");
 const iSide = sheet.indexOf("pdxgap-side-h");
-const iMenu = sheet.indexOf("data-pdxgap-menu");
 const iActs = Math.max(sheet.indexOf("pdxgap-acts"), sheet.indexOf("pdxgap-side-empty"));
 const iShare = sheet.indexOf("pdxgap-share");
 must(iSide >= 0 && iActs >= 0 && iShare >= 0, "the 🏛️ column no longer has the landmarks this checks against");
-ok(iMenu > iSide, "the note sits below the Official Record heading, not above it");
-ok(iMenu < iActs, "…and above the record it is context for");
-ok(iMenu < iShare, "…and well inside the column rather than trailing it");
-// Weight: the same collapsed disclosure the multi-issue provenance count uses,
-// closed by default. Context beside the record — never a second verdict.
-has(sheet, `<details class="pdxgap-side-sub pdxgap-omni pdxgap-menu"`,
-  "the note reuses the provenance disclosure's own weight rather than inventing a louder one");
-const frag = sheet.slice(iMenu - 120, iMenu + 60);
-lacks(frag, " open", "the disclosure is closed by default");
-lacks(frag, "pdxgap-pill", "it carries no score pill");
+lacks(sheet, `<details class="pdxgap-side-sub pdxgap-omni pdxgap-menu"`,
+  "no package disclosure is drawn in the 🏛️ column");
 // A dossier the note has nothing to say about is unchanged.
 const quiet = CS.gapViewHtml(PID, CLEAN_KEY);
 lacks(quiet, "data-pdxgap-menu", "a clean record's dossier gets no note bolted on");
 // Both shapes render, and the flat one is for a surface already inside a drawer.
 const flat = MENU.contextHtml(PID, ONLY_KEY, { mode: "flat" });
-has(flat, `data-pdxdos-menu="provision_only"`, "the flat shape is addressable too");
+lacks(flat, `data-pdxdos-menu="provision_only"`, "the flat shape no longer prints the package note either");
 lacks(flat, "<details", "…and does not put a drawer inside a drawer");
 eq(MENU.contextHtml(PID, CLEAN_KEY), "", "no context, no markup — the caller can print unconditionally");
 

@@ -306,14 +306,15 @@ section("4 · three silences, and zero is one of them");
   ok(THIN.v.issues >= MIN_ISSUES,
     `…despite having package-borne material to report (${THIN.v.issues})`);
   ok(THIN.v.read < MIN_READ, `…because the readable file is short (${THIN.v.read} < ${MIN_READ})`);
-  ok((THIN.html.match(/class="pdxfpi-veh"/g) || []).length >= THIN.v.issues,
-    "the per-row tags still carry the same information on a thin file");
+  // The per-row package tags came off the profile page (owner's call, Dec 2026).
+  eq((THIN.html.match(/class="pdxfpi-veh"/g) || []).length, 0,
+    "the per-row package tags are no longer printed on a thin file");
 
   eq(ONE.v.quiet, "one_issue", "a single marked issue reports the `one_issue` silence");
   eq(ONE.at, -1, "…and renders nothing, because one issue is a row and the row says it");
   eq(ONE.v.issues, 1, "…the fixture really does have exactly one");
   ok(ONE.v.read >= MIN_READ, `…on a file deep enough otherwise (${ONE.v.read})`);
-  has(ONE.html, 'class="pdxfpi-veh"', "…and that row still wears its own 🚂 tag");
+  lacks(ONE.html, 'class="pdxfpi-veh"', "…and that row no longer wears a 🚂 tag");
 
   // Every silence still ANSWERS — a surface can ask without knowing the thresholds.
   [NONE, THIN, ONE].forEach((F) => {
@@ -397,8 +398,8 @@ section("6 · nothing moved");
   lacks(WA, "stowaway", "…nor the stowaway condition it counts");
 
   // And the per-row disclosure is exactly as it was.
-  eq((DEEP.html.match(/class="pdxfpi-veh"/g) || []).length, DEEP.v.issues,
-    "every counted issue still wears its own row tag");
+  eq((DEEP.html.match(/class="pdxfpi-veh"/g) || []).length, 0,
+    "no counted issue wears a package row tag any more");
   eq((DEEP.html.match(/data-pdxfpi-vehicle=/g) || []).length, DEEP.v.issues,
     "…and its own row attribute");
   DEEP.v.keys.forEach((k) => {
@@ -428,12 +429,9 @@ section("7 · on the profile face it rides above the fold, and only once");
   must(at > 0, "the formal-atlas face block is no longer where this harness looks");
   const block = PF.slice(Math.max(0, at - 2200), at + 600);
   has(block, "rollup: false", "the face mount switches off the index's own copy");
-  has(block, "V.rollupHtml(id)", "…and asks for the roll-up itself");
-  ok(block.indexOf("V.rollupHtml(id)") < block.indexOf('<details id="pdxsec-formalatlas"'),
-    "…and prints it ABOVE the closed atlas, not inside it");
-  has(block, 'class="modal-block pdxvru-solo"',
-    "…wrapped so the modal's own vertical rhythm places it");
-  has(block, "vru ? ", "…and prints nothing at all when there is no roll-up to print");
+  // The package roll-up line came off the profile page (owner's call, Dec 2026).
+  lacks(block, "V.rollupHtml(id)", "…and the profile face no longer asks for the roll-up");
+  lacks(block, 'class="modal-block pdxvru-solo"', "…so no standalone roll-up block is printed above the closed atlas");
   const CSS = R("profile-spine.css");
   has(CSS, ".pdxvru-solo + .pdxfpi-flat", "the standalone placement has a rule of its own");
   has(CSS, ".pdxvru-solo > .pdxvru { margin-top: 0; }",
