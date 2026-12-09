@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // test-tag-corrections-batch9.mjs — pins batch 9 of the bill topic audit (the batch 8 close calls):
 //   1. every Supports / Opposes reading added by
-//      20270101000700_vr_tagger_batch9_sides.sql reaches db/bill-docs.json, the
+//      20270101000600_vr_tagger_batch9_sides.sql reaches db/bill-docs.json, the
 //      search index, the migration projection and the db/vr-issue-seed.json mirror;
 //   2. no measure it touches has a roll call on file and the migration writes no
 //      position, roll call or vote, so no member score moves;
@@ -23,7 +23,7 @@ const ok = (c, m) => { if (c) passed++; else failures.push(m); };
 const SIDES = [["119", "H.R. 2601", "doge", "o"], ["119", "H.R. 1535", "doge", "o"], ["119", "H.R. 1847", "doge", "s"], ["119", "H.R. 3072", "doge", "s"], ["119", "H.R. 2006", "doge", "s"], ["119", "S. 4216", "ai_regulation", "s"], ["119", "H.R. 8031", "ai_regulation", "s"], ["119", "S. 3557", "ai_regulation", "s"], ["119", "H.R. 10974", "border_wall", "o"], ["119", "H.R. 10974", "deportations", "o"], ["119", "H.R. 10974", "border_security", "o"], ["119", "S. 440", "dc_statehood", "o"], ["119", "H.R. 1089", "dc_statehood", "o"]];
 const EXISTING = [];
 const DOCS = JSON.parse(R("db/bill-docs.json")).docs;
-const SQL = R("netlify/database/migrations/20270101000700_vr_tagger_batch9_sides.sql");
+const SQL = R("netlify/database/migrations/20270101000600_vr_tagger_batch9_sides.sql");
 const SEED = JSON.parse(R("db/vr-issue-seed.json")).measures;
 const BREC = JSON.parse(R("db/bill-record.json")).records;
 const sb = { window: {} }; vm.createContext(sb); vm.runInContext(R("bill-search-index.js"), sb);
