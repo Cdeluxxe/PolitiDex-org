@@ -1106,7 +1106,6 @@
 
     return '<div class="vr-omni">' +
       '<div class="vr-omni-lead">' + lead + '</div>' +
-      '<p class="vr-omni-touch" title="' + escAttr(OMNI_EXPLAINER) + '">This vote touched: ' + touched + '</p>' +
       '<div class="vr-omni-rows">' +
         '<div class="vr-omni-cap">What this one vote did for each:</div>' +
         rows +
@@ -1254,7 +1253,9 @@
   //   2. omnibus     — only when a multi-issue measure is actually on screen
   //   3. procedural  — only when a procedural vote is actually on screen
   function teachHtml(items) {
-    var candidates = [orientTeachHtml, omniTeachHtml, procTeachHtml];
+    // The "What an omnibus vote does" note (omniTeachHtml) is no longer printed
+    // (owner's call, Dec 2026).
+    var candidates = [orientTeachHtml, procTeachHtml];
     for (var i = 0; i < candidates.length; i++) {
       var html = candidates[i](items);
       if (html) return html;

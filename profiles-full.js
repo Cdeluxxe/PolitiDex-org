@@ -6819,18 +6819,14 @@
           // returns '' unless the file is deep enough to divide into and more than
           // one issue is actually marked — see the three silences over
           // vehicleRollup(). Nothing here forces a line where there is none.
-          var vru = '';
-          try {
-            var V = window.PDXConsistency && window.PDXConsistency.vehicle;
-            /* The package roll-up line is no longer printed on the profile page (owner's call). The read stays in PDXConsistency.vehicle.rollup. */
-          } catch (e) { vru = ''; }
+          // The package roll-up line that rode above this fold is no longer printed
+          // (owner's call, Dec 2026). The read stays in PDXConsistency.vehicle.rollup.
           // THE SUMMARY LINE IS THE WHOLE COST OF THIS BLOCK WHEN CLOSED. It states
           // what is inside and how much of it there is, in the same breath, so a
           // reader deciding whether to open it never has to open it to find out.
           // <details> because it is a native, keyboard-operable disclosure that a
           // screen reader announces as one — no JS, no state, nothing to re-arm.
-          return (vru ? '<div class="modal-block pdxvru-solo">' + vru + '</div>' : '') +
-            '<details id="pdxsec-formalatlas" class="modal-section pdxfpi-flat">' +
+          return '<details id="pdxsec-formalatlas" class="modal-section pdxfpi-flat">' +
               '<summary class="pdxfpi-flat-s">' +
                 '<span class="pdxfpi-flat-t"><span aria-hidden="true">🏛</span> View the flat formal list</span>' +
                 '<span class="pdxfpi-flat-n">Every issue on the formal record · ' + n + '</span>' +
