@@ -306,13 +306,22 @@ window.PDX_BILLS_INDEX = [
     source: { url: 'https://www.congress.gov/bill/119th-congress/house-bill/3633', label: 'Congress.gov' }
   },
   {
-    number: 'H.R. 3838', title: 'National Defense Authorization Act for Fiscal Year 2026', shortTitle: 'FY2026 NDAA',
-    measureType: 'bill', chamber: 'house', congress: 119, status: 'enacted',
+    number: 'H.R. 3838', title: 'National Defense Authorization Act for Fiscal Year 2026', shortTitle: 'FY2026 NDAA (House bill)',
+    measureType: 'bill', chamber: 'house', congress: 119, status: 'passed_house',
     primaryIssue: 'strong_defense',
     issueKeys: ['strong_defense', 'veterans', 'national_debt'], isOmnibus: true,
     keywords: 'ndaa national defense authorization act fiscal year 2026 pentagon military pay raise ' +
-      'weapons acquisition defense spending armed services compromise enacted',
+      'weapons acquisition defense spending armed services house passed speed act',
     source: { url: 'https://www.congress.gov/bill/119th-congress/house-bill/3838', label: 'Congress.gov' }
+  },
+  {
+    number: 'S. 1071', title: 'National Defense Authorization Act for Fiscal Year 2026', shortTitle: 'FY2026 NDAA (law)',
+    measureType: 'bill', chamber: 'senate', congress: 119, status: 'enacted',
+    primaryIssue: 'strong_defense',
+    issueKeys: ['strong_defense', 'immig_fentanyl', 'states_federal_power'], isOmnibus: true,
+    keywords: 'ndaa national defense authorization act fiscal year 2026 public law 119-60 pentagon military pay raise ' +
+      'weapons acquisition defense spending armed services final bill enacted signed',
+    source: { url: 'https://www.congress.gov/bill/119th-congress/senate-bill/1071', label: 'Congress.gov' }
   },
   {
     number: 'H.R. 1949', title: 'Unlocking our Domestic LNG Potential Act of 2025', shortTitle: 'Unlocking Domestic LNG Potential Act',
