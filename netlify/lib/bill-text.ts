@@ -144,4 +144,43 @@ export const AMBIGUOUS_TEXT_TERMS = new Set<string>([
   "union", "unions", "special district", "special districts", "defense", "officer", "officers",
   "parent", "parents", "supreme court", "justices", "omnibus", "labor",
   "innovation", "efficiency", "merit", "rural", "manufacturing", "hiring", "disclosure", "disclose",
+  // Pattern subject words that are ordinary drafting language (a pattern match also needs a
+  // second distinct subject term for the same topic).
+  "immigration", "sentence", "sentences", "duties", "duty", "workers", "worker",
 ]);
+
+// A pattern match (subject word + instrument word) counts only when the subject side
+// is not just one ambiguous word: the section must match a second distinct subject term
+// for the same topic, or a subject term that is not on the ambiguous list.
+export function subjectIsAmbiguousOnly(subject: unknown, text: string): boolean {
+  if (!(subject instanceof RegExp)) return false;
+  const g = new RegExp(subject.source, subject.flags.includes("g") ? subject.flags : subject.flags + "g");
+  const terms = new Set<string>();
+  for (const m of String(text || "").matchAll(g)) terms.add(String(m[0]).toLowerCase().replace(/\s+/g, " "));
+  if (!terms.size) return false;
+  return terms.size < 2 && [...terms].every((t) => AMBIGUOUS_TEXT_TERMS.has(t));
+}
+
+// (2b) Subsections labelled Findings / Definitions / Sense of Congress inside an
+//      ordinary section: "(a) Findings Congress makes the following findings: (1) ...".
+//      The labelled subsection runs to the next lettered subsection ("(b) Heading").
+export function stripNonOperativeSubsections(text: string): string {
+  let t = String(text || "");
+  const label = /\(([a-z])\)\s+(?:findings?|definitions?|sense of (?:the )?congress)\b/gi;
+  for (let guard = 0; guard < 20; guard++) {
+    label.lastIndex = 0;
+    const m = label.exec(t);
+    if (!m) break;
+    const next = String.fromCharCode(m[1].toLowerCase().charCodeAt(0) + 1);
+    const rest = t.slice(m.index + m[0].length);
+    const end = rest.search(new RegExp(`\\(${next}\\)\\s+[A-Z]`));
+    // No later lettered subsection: the labelled one runs to the end of the section,
+    // except a trailing heading of the next title / subtitle that the text extraction
+    // glues on ("... ). 3 Prohibiting Use of Deepfakes in Election Campaigns").
+    let keep = "";
+    if (end >= 0) keep = rest.slice(end);
+    else { const h = rest.match(/[.;:]\s+((?:\d{1,3}|[IVXLCD]{1,6}|[A-Z])\s+[A-Z][^.]*)$/); if (h) keep = h[1]; }
+    t = t.slice(0, m.index) + " " + keep;
+  }
+  return t;
+}

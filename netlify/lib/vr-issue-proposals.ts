@@ -57,7 +57,7 @@
 
 import { BILL_KEY_PATTERNS, MAPPED_KEYS, PATTERNS_VERSION } from "./bill-key-patterns.mjs";
 import { ISSUE_KEYS, suggestIssue } from "./vr-normalize.js";
-import { bodySections, sectionsNeeded, stripBoilerplate, stripCitedLaws, isNonOperativeSection } from "./bill-text.js";
+import { bodySections, sectionsNeeded, stripBoilerplate, stripCitedLaws, stripNonOperativeSubsections, subjectIsAmbiguousOnly, isNonOperativeSection } from "./bill-text.js";
 import { REVIEW_STATUS } from "./vr-review-status.js";
 import { AUTO_REVIEWER as SHARED_AUTO_REVIEWER, autoApproveMinConfidence } from "./vr-auto-approve.js";
 
@@ -221,7 +221,7 @@ export function directionFor(text: string): "yea_supports" | "yea_opposes" {
 // Every key whose bill-key-patterns subject AND instrument (and facet, when the
 // key has one) read in the measure's own text, in pattern order — the same order
 // the per-key yields rule uses, so an earlier key leads.
-function patternHits(text: string): string[] {
+function patternHits(text: string, bodyText = false): string[] {
   const hits: string[] = [];
   for (const key of MAPPED_KEYS as string[]) {
     const P: any = (BILL_KEY_PATTERNS as any)[key];
@@ -234,6 +234,7 @@ function patternHits(text: string): string[] {
     if (facet && !facet.test(text)) continue;
     const cedes = stateless(P.cedes);
     if (cedes && cedes.test(text)) continue;
+    if (bodyText && subjectIsAmbiguousOnly(P.subject, text)) continue;
     hits.push(key);
   }
   return hits;
@@ -294,8 +295,8 @@ export function proposeIssueKeys(m: MeasureLite): {
     // counts when at least one section names it (no section-share bar).
     const operativeKeys = new Set<string>();
     for (const raw of sections) {
-      const sec = stripCitedLaws(stripBoilerplate(raw));
-      for (const k of patternHits(sec)) {
+      const sec = stripNonOperativeSubsections(stripCitedLaws(stripBoilerplate(raw)));
+      for (const k of patternHits(sec, true)) {
         perKey.set(k, (perKey.get(k) || 0) + 1);
         (termText[k] ||= []).push(sec);
         if (!isNonOperativeSection(raw)) operativeKeys.add(k);

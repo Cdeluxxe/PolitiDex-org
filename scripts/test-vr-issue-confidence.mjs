@@ -173,6 +173,14 @@ section("1b. text first: one section on topic is enough");
   const t2 = P.proposeIssueKeys({ id: 31, measureType: "bill", title: "Bipartisan Background Checks Act of 2025", summary: "", text: long }).accepted;
   ok(t2.some((c) => c.issueKey === "gun_safety" && c.signals.includes("text-match")), "one section of 40 on gun background checks is a text match");
   ok(t2.filter((c) => c.signals.includes("text-match")).every((c) => !P.shouldAutoApprove(c)), "…text alone stays below the cutoff (summary agreement needed)");
+  // The same three filters for pattern matches on text.
+  const textKeys = (secs, title = "Zzz Act") => P.proposeIssueKeys({ id: 40, measureType: "bill", title, summary: "", text: secs.join(SEP) }).accepted.filter((c) => c.signals.includes("text-match")).map((c) => c.issueKey);
+  ok(!textKeys(["2. Findings Congress finds that a background check for every firearm sale by a licensed dealer is needed."]).includes("gun_safety"), "a findings section alone does not tag a topic");
+  ok(!textKeys(["4. Reports (a) Findings Congress finds that a background check for every firearm sale by a licensed dealer is needed. (b) Reporting The Comptroller shall report annually."]).includes("gun_safety"), "a findings subsection inside an ordinary section does not tag a topic");
+  ok(textKeys(["4. Dealers (a) Findings Congress finds that sales are rising. (b) Requirement Each licensed dealer shall run a background check for every firearm sale."]).includes("gun_safety"), "…but an operative subsection in the same section does");
+  ok(!textKeys(["5. Process The agency shall speed immigration removal timelines for each case."]).includes("border_security"), "one ambiguous subject word (immigration) with an instrument word is not a pattern match");
+  ok(textKeys(["5. Process The agency shall secure the border and speed immigration removal timelines."]).includes("border_security"), "…with a second subject term (border) it is");
+  ok(!textKeys(["6. Authority Section 501 of the Omnibus Crime Control and Safe Streets Act of 1968 ( 34 U.S.C. 10152 ) is amended by adding a new paragraph on reports."]).some((k) => k === "cut_spending"), "words inside a cited law's name do not tag");
   ok(t2.every((c) => !P.shouldAutoApprove(c)), "…and the title fallback never auto-approves");
 }
 
