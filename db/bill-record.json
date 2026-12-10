@@ -69583,6 +69583,75 @@
     }
    ]
   },
+  "119|S. 1071": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1071",
+   "ch": "senate",
+   "in": "2025-03-14",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "C001056",
+     "n": "Sen. Cornyn, John [R-TX]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001098",
+     "n": "Sen. Cruz, Ted [R-TX]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-03-14",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2025-08-01",
+     "s": "discharged",
+     "c": "senate",
+     "x": "Senate Committee on Veterans' Affairs discharged by Unanimous Consent."
+    },
+    {
+     "d": "2025-08-01",
+     "s": "passed",
+     "c": "senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
+    },
+    {
+     "d": "2025-12-10",
+     "s": "passed",
+     "c": "house",
+     "x": "On passage Passed by the Yeas and Nays: 312 - 112 (Roll no. 320). (text of amendment in the nature of a substitute: CR H5136-5510)"
+    },
+    {
+     "d": "2025-12-17",
+     "s": "resolved",
+     "c": "senate",
+     "x": "Senate agreed to the House amendment to S. 1071 by Yea-Nay Vote. 77 - 20. Record Vote Number: 648."
+    },
+    {
+     "d": "2025-12-18",
+     "s": "presented",
+     "c": "",
+     "x": "Presented to President."
+    },
+    {
+     "d": "2025-12-18",
+     "s": "signed",
+     "c": "",
+     "x": "Signed by President."
+    },
+    {
+     "d": "2025-12-18",
+     "s": "law",
+     "c": "",
+     "x": "Became Public Law No: 119-60."
+    }
+   ]
+  },
   "119|S. 1151": {
    "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1151",
    "ch": "senate",
