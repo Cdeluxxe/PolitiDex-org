@@ -176,11 +176,11 @@ eq(C.scaleSignal("$9 million"), null, "under $10 million is not scale");
 eq(C.scaleSignal("reports every 2 years"), null, "'every' in an interval phrase is not scale");
 ok(C.scaleSignal("available nationwide"), "nationwide is scale");
 eq(["Department of Defense Appropriations Act, 2027", "National Defense Authorization Act for Fiscal Year 2027", "Providing for reconciliation pursuant to title II", "Coast Guard Authorization Act of 2025", "Major Richard Star Act"].map(C.majorBillKind), ["appropriations", "ndaa", "reconciliation", "major_authorization", null], "major bill kinds");
-ok([po, inc, buried, scaled, dollars].every((r) => r.detail.every((d) => d.signals.every((x) => /^(pattern|keyword|vocab|subject):/.test(x)))), "tier cases: every tag still comes from the bill's own text");
+ok([po, inc, buried, scaled, dollars].every((r) => r.detail.every((d) => d.signals.every((x) => /^(pattern|keyword|vocab|subject|phrase):/.test(x)))), "tier cases: every tag still comes from the bill's own text");
 // Only the bill's own text: curated keys and policy area are not signals.
 const nocur = C.tagMeasure({ measureType: "bill", title: "To designate a post office", curatedKeys: ["gov_transparency"], policyArea: "Immigration" });
 eq(nocur.tags, [], "curated keys / policy area do not create tags");
-ok(big.detail.every((d) => d.signals.every((s) => /^(pattern|keyword|vocab|subject):/.test(s))), "signals are text-derived only");
+ok(big.detail.every((d) => d.signals.every((s) => /^(pattern|keyword|vocab|subject|phrase):/.test(s))), "signals are text-derived only");
 ok(!("direction" in multi) && multi.detail.every((d) => !("supportMeaning" in d)), "no direction is assigned");
 ok(C.TAG_KEYS.size === reg.size, "tag allow-list = related-issues map ∩ register");
 

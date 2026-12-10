@@ -153,13 +153,19 @@ export const AMBIGUOUS_TEXT_TERMS = new Set<string>([
 // A pattern match (subject word + instrument word) counts only when the subject side
 // is not just one ambiguous word: the section must match a second distinct subject term
 // for the same topic, or a subject term that is not on the ambiguous list.
-export function subjectIsAmbiguousOnly(subject: unknown, text: string): boolean {
+export function subjectIsAmbiguousOnly(subject: unknown, text: string, key?: string): boolean {
   if (!(subject instanceof RegExp)) return false;
   const g = new RegExp(subject.source, subject.flags.includes("g") ? subject.flags : subject.flags + "g");
   const terms = new Set<string>();
   for (const m of String(text || "").matchAll(g)) terms.add(String(m[0]).toLowerCase().replace(/\s+/g, " "));
   if (!terms.size) return false;
-  return terms.size < 2 && [...terms].every((t) => AMBIGUOUS_TEXT_TERMS.has(t));
+  if (terms.size < 2 && [...terms].every((t) => AMBIGUOUS_TEXT_TERMS.has(t))) return true;
+  // Per-key weak words: a pattern match in bill text needs a strong subject word too.
+  const weak = key ? TEXT_KEY_WEAK_TERMS[key] : undefined;
+  if (!weak || [...terms].some((t) => !weak.has(t))) return false;
+  // A precise topic phrase for the same key is strong evidence on its own.
+  const phrase = key ? TOPIC_PHRASES[key] || TOPIC_PHRASES_RAW[key] : undefined;
+  return !(phrase && phrase.test(String(text || "")));
 }
 
 // (2b) Subsections labelled Findings / Definitions / Sense of Congress inside an
@@ -199,7 +205,26 @@ const AGENCY_NAMES: RegExp[] = [
   /\bConsular and Border Security Programs\b/gi,
   /\bMetropolitan Police Department\b/gi,
   /\bSSA\b/g,
-  /\bCenters for Medicare (?:&|and) Medicaid Services\b/gi,
+  /\b(?:Centers? for )?(?:Medicare (?:&|and) Medicaid|Medicaid (?:&|and) Medicare) Services\b/gi,
+  /\bMedicare-Eligible Retiree Health Care Fund\b/gi,
+  /\bMedicare Prescription Drug,? Improvement,?(?: and Modernization Act(?: of 2003)?)?/gi,
+  /\bSocial Security information\b/gi,
+  /\b(?:State )?agency responsible for administering the State (?:Medicaid|Medicare) (?:program|plan)\b/gi,
+  // A court ruling term, not a federal/state power question ("without reversal, vacatur, or preemption").
+  /\b(?:reversal|vacatur),? (?:vacatur,? )?or preemption\b/gi,
+  // Examples of aid in a list ("Government assistance such as Supplemental Security Income and ...").
+  /\b(?:Government|public|Federal) assistance,? such as [^.;]{0,120}/gi,
+  // The legal term for a State's general power to make laws.
+  /\bpolice powers?\b/gi,
+  /\bHousing and Community Development Act(?: of \d{4})?\b/gi,
+  // Identity documents in a list ("a valid Medicare card", "a card issued by Medicaid").
+  /\b(?:valid )?(?:Medicare|Medicaid|Social Security|military) (?:identification )?cards?\b|\bidentification card issued to the individual by Medicaid\b|\bmilitary identification(?: card)?\b/gi,
+  // A program named only as an item in a list ("(ii) the Medicare program under ; or").
+  /\((?:[ivx]{1,5}|[A-Z]|\d{1,2})\)\s+(?:the\s+)?(?:State\s+)?(?:Medicare|Medicaid|Social Security)(?:\s+program)?(?:\s+under\b|(?=\s*(?:[;.,]|or\b|and\b)))/g,
+  // A population named by its coverage ("individuals covered by Medicaid").
+  /\bindividuals? (?:covered|enrolled|eligible) (?:by|under|in|for) (?:the )?(?:Medicaid|Medicare)(?: program)?(?: under)?\b/gi,
+  // Savings clauses that say the bill does NOT preempt.
+  /\b(?:Non-Preemption|No preemption of [^.;]{0,60})\b|\bNothing in this (?:Act|title|section|subsection)[^.;]{0,80}\b(?:preempts?|supersedes?|shall be construed to preempt)\b[^.;]*[.;]/gi,
   // A payment sent to a Federal Reserve Bank is a tax rule, not a Federal Reserve topic.
   /\b(?:deposit\w*|transfer\w*|paid|pay|payment\w*|to)\b[^.;]{0,60}\bFederal Reserve Banks?\b/gi,
   // Named budget law cited only to designate an emergency / set a limit.
@@ -267,11 +292,22 @@ export const TOPIC_PHRASES: Record<string, RegExp> = {
   term_limits: /\bterm limits?\b|\bNo person who has served (?:\w+|\d+) (?:full )?terms? as (?:a )?(?:Representative|Senator)\b|\bNo person (?:shall|may) (?:be elected|serve) as (?:a )?(?:Representative|Senator)s? (?:for )?more than\b/i,
   public_health_vs_chemical_liability: /\bpesticides?\b.{0,150}\b(?:liab\w+|injur\w+|label\w*|failure to warn|harm)\b/i,
   ai_jobs_automation: /\b(?:automation|artificial intelligence)\b[^.;]{0,100}\b(?:displac\w+|layoffs?|job loss\w*|entry-level|affected workers|worker (?:retraining|transition))|\b(?:displac\w+|layoffs?|job loss\w*|entry-level employment|populations affected|workers affected|workforce transition)\b[^.;]{0,100}\b(?:automation|artificial intelligence)\b|\bautomation assets?\b/i,
+  back_police: /\b(?:killing|killed|targeting|murder|assault\w*)(?: or (?:targeting|attempted murder|attempting to kill))? of (?:a |any )?(?:Federal, State, or local )?(?:law enforcement officers?|police officers?)\b/i,
+  irs_funding: /\b(?:enforcement activities|funding|appropriat\w+|amounts? made available)\b[^.;]{0,60}\bInternal Revenue Service\b|\bInternal Revenue Service\b[^.;]{0,30}\b(?:funding|appropriations?|workforce|staffing)\b/i,
+  tech_balance: /\b(?:operators?|providers?) of (?:a |an )?(?:social media|covered) platforms?\b|\bsocial media (?:platforms?|compan\w+)\b[^.;]{0,100}\b(?:shall|may not|requir\w+|prohibit\w*|liab\w+|minors?)\b|\bage verification\b[^.;]{0,80}\b(?:accounts?|users?|platforms?|chatbots?|online|websites?|AI systems?)\b|\b(?:accounts?|users?|platforms?|chatbots?|online|websites?|AI systems?)\b[^.;]{0,80}\bage verification\b|\bkids online\b|\bonline safety\b/i,
+  congress_oversight: /\b(?:congressional|Congress['’]s?) oversight\b|\bcommittees? of (?:the )?(?:Congress|House of Representatives|Senate)\b[^.;]{0,80}\b(?:subpoena\w*|testimony|hearings?|oversight)\b|\b(?:testify|testimony) before (?:Congress|the (?:appropriate )?(?:congressional )?committees?)\b/i,
+  strong_defense: /\bNational Defense \(050\)|\bdefense (?:budget|spending|industrial base|readiness)\b|\bmilitary (?:readiness|modernization|end strength)\b|\bpeace through strength\b|\bProcurement of (?:Aircraft|Missiles|Ammunition|Weapons)\b|\bShipbuilding and Conversion\b|\bdeter\w* (?:military )?aggression\b/i,
+  housing: /\baffordable (?:housing|homes?)\b|\bhousing (?:trust fund|units?|supply|affordability|vouchers?|construction|market)\b|\brental housing\b|\bsingle-family (?:homes?|residences?)\b|\bmortgage (?:interest|loans?|insurance|lenders?)\b|\bhome ?buyers?\b|\bhomeownership\b|\blow-income housing\b|\bpublic housing\b/i,
+  states_federal_power: /\bpreclearance\b[^.;]{0,120}\b(?:voting|elections?)\b|\b(?:voting|elections?)\b[^.;]{0,120}\bpreclearance\b|\bfull faith and credit\b|\b(?:restor\w*|cooperative) federalism\b|(?<!United )\bStates? (?:shall|may) (?:have|retain) (?:the )?(?:sole|exclusive|primary) authority\b/i,
+  audit_spending: /\baudit\w* of [^.;]{0,60}\b(?:Federal Reserve|Board of Governors|financial statements|improper payments|Department of Defense|expenditures|use of (?:the )?funds)\b|\b(?:Federal Reserve|Board of Governors)\b[^.;]{0,80}\baudit\w*\b|\baudit the Fed\b/i,
   immigration_reform: /\bcitizenship test\b|\bcivics test\b|\bnaturalization (?:test|exam\w*|civics)\b/i,
 };
 // The same, for phrases that are themselves a cited law (the cited-law filter
 // would remove them): read on the section before cited laws are stripped.
 export const TOPIC_PHRASES_RAW: Record<string, RegExp> = {
+  // "inserting … after family planning services and supplies" is only where an
+  // amendment goes, not what the bill is about.
+  contraception_access: /\btitle X of the Public Health Service Act\b|(?<!\bafter )\bfamily planning (?:projects?|services|grants?|program)\b/i,
   section_230: /\bsection 230 of the Communications Act\b|\b47 U\.S\.C\. 230\b/i,
   end_fed: /\bFederal Reserve (?:Board|System|Act)\b.{0,80}\b(?:abolish\w*|repeal\w*|terminat\w*)\b|\babolish\w* .{0,40}\bFederal Reserve\b/i,
 };
@@ -284,15 +320,24 @@ export const TEXT_KEY_STOP_TERMS: Record<string, Set<string>> = {
   ai_jobs_automation: new Set(["automation"]),
 };
 export const TEXT_KEY_WEAK_TERMS: Record<string, Set<string>> = {
-  congress_oversight: new Set(["testimony"]),
-  strong_defense: new Set(["national security"]),
+  congress_oversight: new Set(["testimony", "oversight", "subpoena", "subpoenas", "inspector general", "inspectors general"]),
+  strong_defense: new Set(["national security", "military", "defense", "armed forces", "troops"]),
   asylum_rules: new Set(["asylum"]),
-  back_police: new Set(["law enforcement", "officers", "officer"]),
+  back_police: new Set(["law enforcement", "law enforcement agency", "law enforcement agencies", "law enforcement information", "law enforcement officials", "officers", "officer"]),
   energy_production: new Set(["drilling", "drillings"]),
   disaster_resilience: new Set(["natural disaster", "natural disasters"]),
   child_care: new Set(["childcare"]),
-  audit_spending: new Set(["audit", "audits"]),
+  audit_spending: new Set(["audit", "audits", "federal reserve", "the fed"]),
   bail_reform: new Set(["pretrial detention"]),
   civil_service_control: new Set(["civil service"]),
   econ_workers: new Set(["collective bargaining", "collectively bargained"]),
+  // Batch 1 (per-topic loop).
+  gov_services: new Set(["medicaid", "social security", "fair share"]),
+  irs_funding: new Set(["internal revenue service", "the irs"]),
+  social_security: new Set(["medicare"]),
+  tech_balance: new Set(["social media", "age verification", "data privacy"]),
+  states_federal_power: new Set(["federalism"]),
+  housing: new Set(["housing", "rent", "rents", "mortgage", "mortgages", "landlord", "landlords", "tenants"]),
+  child_tax_credit: new Set(["ctc"]),
+  contraception_access: new Set(["title x"]),
 };

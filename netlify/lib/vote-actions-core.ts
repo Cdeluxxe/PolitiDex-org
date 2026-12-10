@@ -510,7 +510,7 @@ export function patternHits(text: string, bodyText = false): string[] {
     const cedes = stateless(P.cedes);
     if (cedes && cedes.test(text)) continue;
     // Body text only: one ambiguous subject word ("immigration", "sentence") is not enough.
-    if (bodyText && subjectIsAmbiguousOnly(P.subject, text)) continue;
+    if (bodyText && subjectIsAmbiguousOnly(P.subject, text, key)) continue;
     hits.push(key);
   }
   return hits;

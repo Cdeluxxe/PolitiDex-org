@@ -235,7 +235,7 @@ function patternHits(text: string, bodyText = false): string[] {
     if (facet && !facet.test(text)) continue;
     const cedes = stateless(P.cedes);
     if (cedes && cedes.test(text)) continue;
-    if (bodyText && subjectIsAmbiguousOnly(P.subject, text)) continue;
+    if (bodyText && subjectIsAmbiguousOnly(P.subject, text, key)) continue;
     hits.push(key);
   }
   return hits;

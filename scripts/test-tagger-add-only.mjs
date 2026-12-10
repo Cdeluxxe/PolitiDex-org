@@ -183,6 +183,69 @@ section("loose text words, second pass");
   ok(C.tagMeasure({ measureType: "bill", title: "Audit the Pentagon Act" }).tags.includes("audit_spending"), "a title with audit still tags audit_spending (v15 reading)");
 }
 
+// ── 8. per-topic loop, batch 1 ──────────────────────────────────────────────
+section("per-topic loop, batch 1");
+{
+  const tags = (sec) => C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: sec }).tags;
+  const t = (sec, k, msg) => { const r = tags(sec); ok(!r.includes(k), `${msg} (got ${r})`); };
+  const y = (sec, k, msg) => { const r = tags(sec); ok(r.includes(k), `${msg} (got ${r})`); };
+  // gov_services: Medicaid / Social Security named in passing
+  t("2. Outreach The Secretary shall help students enroll in benefit programs such as Medicaid and Social Security.", "gov_services", "Medicaid / Social Security in a list do not tag gov_services");
+  y("2. Services The Secretary shall expand public services and the safety net for rural families.", "gov_services", "…but public services / safety net still do");
+  // irs_funding
+  t("2. Records The alien may provide records from the Internal Revenue Service showing earned income.", "irs_funding", "the IRS as a records source does not tag irs_funding");
+  y("2. Funding There is appropriated for necessary expenses for enforcement activities of the Internal Revenue Service $10,000,000,000.", "irs_funding", "…but money for IRS enforcement does");
+  // CMS name variants, ID-card lists, program lists, covered groups
+  for (const k of ["medicaid", "medicare", "social_security"]) {
+    t("2. Prices Not later than 30 days after enactment, the Administrator of the Center for Medicare & Medicaid Services shall publish price targets.", k, `a CMS name variant does not tag ${k}`);
+    t("2. Identification Acceptable documents include: (vi) a valid Medicare card; (vii) a valid Medicaid card; and (viii) a valid military identification card.", k, `ID-card lists do not tag ${k}`);
+  }
+  t("2. Assistance The facility shall assist with applications for: (A) the Medicaid program under ; (B) Social Security; and (C) housing aid.", "medicaid", "a program named only as a list item does not tag medicaid");
+  t("2. Outreach Grants shall reach (C) low-income individuals, individuals covered by Medicaid, and uninsured individuals.", "medicaid", "'individuals covered by Medicaid' (a covered group) does not tag medicaid (sample wrong)");
+  y("2. Coverage States are prohibited from buying their Medicaid beneficiaries ages 50 to 64 into Medicare plans, and the State Medicaid plan shall cover home care.", "medicaid", "…but a real Medicaid rule still does");
+  t("2. Contributions The Secretary shall make payments to the Department of Defense Medicare-Eligible Retiree Health Care Fund.", "medicare", "the Medicare-Eligible Retiree Health Care Fund name does not tag medicare");
+  y("2. Dental Medicare Part B shall cover dental, hearing, and vision services for Medicare beneficiaries.", "medicare", "…but Medicare coverage still does");
+  t("2. Referral The Commissioner may not disclose Social Security information except as provided under this section.", "social_security", "'Social Security information' does not tag social_security");
+  y("2. Benefits The Commissioner shall increase Social Security benefits and protect the trust funds.", "social_security", "…but Social Security benefits still do");
+  t("2. Plans The participant may also receive Medicare.", "social_security", "Medicare alone no longer tags social_security (it has its own key)");
+  // tech_balance
+  t("2. Outreach The agency shall use social media and its website to announce public meetings.", "tech_balance", "outreach by social media does not tag tech_balance");
+  y("2. Duty A provider of a social media platform shall exercise reasonable care in the design of its algorithms.", "tech_balance", "…but a duty on social media platforms does");
+  // congress_oversight
+  t("2. Powers The Commission may issue subpoenas and take testimony, and the Inspector General shall review the program.", "congress_oversight", "subpoenas / testimony / an IG for an agency do not tag congress_oversight");
+  y("2. Congressional oversight The President shall report each pardon to the committees of the House of Representatives and the Senate, which may hold hearings.", "congress_oversight", "…but congressional oversight still does");
+  // strong_defense
+  t("2. Exceptions This section shall not apply to a member of the Armed Forces or to a rifle used by the military, nor to the defense of a claim.", "strong_defense", "passing military / armed forces / defense mentions do not tag strong_defense");
+  y("2. Budget (1) National Defense (050): Fiscal year 2027: (A) New budget authority, $955,085,000,000.", "strong_defense", "…but the National Defense (050) budget line does");
+  // states_federal_power
+  t("2. No preemption of stronger State laws Nothing in this Act shall be construed to preempt any State law that provides greater protection.", "states_federal_power", "a non-preemption savings clause does not tag states_federal_power");
+  t("2. Immunity The court had issued a final decision holding, without reversal, vacatur, or preemption, that the conduct was lawful.", "states_federal_power", "'vacatur, or preemption' (a court term) does not tag states_federal_power");
+  t("2. Venue The district courts of the United States shall have exclusive jurisdiction of civil actions under this subsection.", "states_federal_power", "federal court jurisdiction does not tag states_federal_power");
+  t("2. Facilities The Secretary shall study the costs of a preclearance facility for cross border travelers.", "states_federal_power", "a customs preclearance facility does not tag states_federal_power");
+  y("2. Preemption No State or political subdivision of a State may adopt or enforce any law that conflicts with this Act.", "states_federal_power", "…but real preemption still does");
+  y("2. Voting Each State shall obtain preclearance before any change in voting practices takes effect.", "states_federal_power", "…and voting preclearance does");
+  y("2. Restoring federalism in clean water permitting The Administrator shall defer to State permitting programs.", "states_federal_power", "…and 'restoring federalism' does");
+  // housing
+  t("2. Goods Computer cases of the same housing, and the purchase, lease, or rent of office space are covered.", "housing", "bare housing / rent words do not tag housing");
+  t("2. Support Grantees may help with (A) housing; (B) child care; and (C) transportation.", "housing", "'housing' as one item in a service list does not tag housing");
+  t("2. Loans (a) In general A lender may make a loan secured by a chattel mortgage on farm equipment, and the chattel mortgage shall be recorded under State law.", "housing", "'chattel mortgage' does not tag housing");
+  t("2. Grants Funds shall be used as provided under the Housing and Community Development Act of 1974.", "housing", "the Housing and Community Development Act name does not tag housing");
+  y("2. Funding There is authorized to be appropriated to the Housing Trust Fund $1,000,000,000 to build affordable housing.", "housing", "…but Housing Trust Fund / affordable housing still do");
+  // the 5 sample wrongs
+  t("2. Exemption This section shall not apply to monetary policy deliberations of the Board of Governors of the Federal Reserve System.", "audit_spending", "'Federal Reserve System' in an exemption does not tag audit_spending (sample wrong)");
+  y("2. Audit The Comptroller General shall complete an audit of the Board of Governors of the Federal Reserve System.", "audit_spending", "…but an audit of the Federal Reserve does");
+  t("2. Study The study shall examine law enforcement referrals and outcomes of cases.", "back_police", "'law enforcement referrals' in a study list does not tag back_police (sample wrong)");
+  y("2. Sentencing (17) Killing or targeting of law enforcement officers The defendant killed or attempted to kill a law enforcement officer.", "back_police", "…but killing of law enforcement officers does");
+  t("2. Funding VARLOCS CTC [12,000] Army training [45,000]", "child_tax_credit", "'CTC' in a funding table does not tag child_tax_credit (sample wrong)");
+  y("2. Credit The child tax credit shall be fully refundable.", "child_tax_credit", "…but the child tax credit does");
+  t("2. Procedure (a) In general Any bill under this section shall be considered under the procedures in title X of the Congressional Budget and Impoundment Control Act of 1974, and title X of such Act shall apply to the rescission.", "contraception_access", "'title X' in a Budget Act citation does not tag contraception_access (sample wrong)");
+  y("2. Grants The Secretary shall increase grants for family planning services under title X of the Public Health Service Act.", "contraception_access", "…but Title X family planning does");
+  t("2. Coverage Section 1905(a)(4)(C) is amended by inserting (which shall include assisted reproductive technology) after family planning services and supplies.", "contraception_access", "'after family planning services' (where an amendment goes) does not tag contraception_access");
+  // the auto-approve gate still holds with the new phrases
+  const r = P.proposeIssueKeys({ id: 1, measureType: "bill", title: "Zzz Act", text: "2. Funding There is authorized to be appropriated to the Housing Trust Fund $1,000,000,000 to build affordable housing." }).accepted;
+  ok(r.every((c) => !P.shouldAutoApprove(c)), "a topic phrase in text alone (no summary) never auto-approves");
+}
+
 console.log(failures.length ? `✗ ${failures.length} failed, ${passed} passed` : `✓ tagger add-only: ${passed} checks passed`);
 for (const f of failures) console.log(`  ✗ ${f}`);
 process.exit(failures.length ? 1 : 0);
