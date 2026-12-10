@@ -266,7 +266,11 @@ const consumers = readdirSync(join(ROOT, "netlify", "lib")).filter((f) => /\.(ts
 // vr-provision-weights.ts is the ONE approved scoring reader (provision weights,
 // approved Dec 9, 2026): it sizes an existing mapping and never creates, keys or
 // flips one. Any other new reader still fails here.
-deep(consumers, ["vr-ingest.ts", "vr-provision-weights.ts"], "a new netlify/lib module reads the provisions table — check it is not a scoring path");
+// vr-pack.ts only folds each provision's level and removed flag into the pack's
+// mapping-version fingerprint, so a re-level moves the cache key; it reads nothing else.
+deep(consumers, ["vr-ingest.ts", "vr-pack.ts", "vr-provision-weights.ts"], "a new netlify/lib module reads the provisions table — check it is not a scoring path");
+const packProv = R("netlify/lib/vr-pack.ts").split("\n").filter((l) => /vr_measure_provisions/.test(l) && !/^\s*\/\//.test(l));
+ok(packProv.length === 1 && /from vr_measure_provisions p/.test(packProv[0]), "vr-pack.ts does more than fingerprint the provisions table");
 const pw = R("netlify/lib/vr-provision-weights.ts");
 ok(!/\b(insert|update|delete)\s*\(/i.test(pw), "vr-provision-weights.ts writes to the database");
 const ingest = R("netlify/lib/vr-ingest.ts");
