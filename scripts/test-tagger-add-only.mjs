@@ -412,6 +412,36 @@ section("per-topic loop, batch 6");
   y("2. Legalization A State that has legalized marijuana shall regulate cannabis dispensaries and hemp production.", "cannabis_reform", "…but marijuana legalization and dispensaries do");
 }
 
+// ── 14. per-topic loop, batch 7 ─────────────────────────────────────────────
+section("per-topic loop, batch 7");
+{
+  const tags = (sec) => C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: sec }).tags;
+  const t = (sec, k, msg) => { const r = tags(sec); ok(!r.includes(k), `${msg} (got ${r})`); };
+  const y = (sec, k, msg) => { const r = tags(sec); ok(r.includes(k), `${msg} (got ${r})`); };
+  t("2. Assessment The report shall assess sanctions, export controls, and tariffs available to deter a foreign government.", "tariffs_prices", "tariffs in a list of tools do not tag tariffs_prices");
+  y("2. Duty increase for imports The President shall impose tariffs on imports of unmanned aircraft and may raise tariff rates by 25 percent.", "tariffs_prices", "…but tariffs on imports and tariff rates do");
+  t("2. Outreach Programs may be placed in neighborhood institutions such as churches, housing projects, and community centers, and visit prisoners of conscience.", "religious_liberty", "churches in a list and prisoners of conscience do not tag religious_liberty");
+  t("2. Polling places Polling places located in houses of worship or other facilities may be exempt from accessibility requirements.", "religious_liberty", "polling places in houses of worship do not tag religious_liberty");
+  y("2. Claims The Religious Freedom Restoration Act of 1993 shall apply and the free exercise of religion shall be protected.", "religious_liberty", "…but the Religious Freedom Restoration Act does");
+  t("2. Funds Not less than $2,000,000 shall address economic growth and capacity building activities, and the Economic Growth, Regulatory Relief, and Consumer Protection Act applies.", "econ_growth", "an aid line and an Act name do not tag econ_growth");
+  y("2. Rule Each agency shall pursue pro-growth deregulation that helps job creators and will boost economic growth and jobs.", "econ_growth", "…but pro-growth deregulation does");
+  t("2. Detail An employee may be detailed to the Commission without interruption or loss of civil service status or privileges, and Federal employees may serve.", "civil_service_control", "'civil service status' and Federal employees do not tag civil_service_control");
+  t("2. Staff The Committee may, without regard to the civil service laws, appoint an executive director, consistent with merit system principles.", "civil_service_control", "civil service laws and merit system principles in staffing do not tag civil_service_control");
+  y("2. Schedule F No Federal employee may be fired under Schedule F without cause, and probationary employees shall be reinstated.", "civil_service_control", "…but Schedule F and reinstating probationary employees do");
+  t("2. Leases The new tenant shall receive notice, and each tenant command on the installation shall report; farm tenants may enroll in the program.", "housing_support", "tenants in military and farm leases do not tag housing_support");
+  t("2. Order The pilot is pursuant to Congress' powers under section 8 of article I of the Constitution of the United States.", "housing_support", "'section 8' of the Constitution does not tag housing_support");
+  y("2. Fund There is authorized to be appropriated to the Housing Trust Fund $85,000,000,000, and tenants may not face eviction without notice.", "housing_support", "…but the Housing Trust Fund and evictions do");
+  t("2. Reports The Bureau of Alcohol, Tobacco, Firearms and Explosives shall report, and a person who is shot by a firearm shall be recorded.", "gun_rights", "the ATF name and a person shot by a firearm do not tag gun_rights");
+  t("2. Identification A valid gun license or concealed carry permit may not be used to vote, and security reciprocity applies.", "gun_rights", "a concealed carry permit as an ID and security reciprocity do not tag gun_rights");
+  y("2. Reciprocity A person with a concealed carry permit may carry under national reciprocity, and the right to keep and bear arms shall not be infringed.", "gun_rights", "…but the right to bear arms and national reciprocity do");
+  y("2. Voting A State may not require a person to submit proof of citizenship in order to register to vote.", "proof_of_citizenship", "…proof of citizenship to register to vote tags proof_of_citizenship");
+  t("2. Factors The court shall consider whether the State has used photographic voter identification requirements, documentary proof of citizenship requirements, and documentary proof of residence.", "proof_of_citizenship", "proof of citizenship in a list of past practices does not tag proof_of_citizenship");
+  t("2. Program The grantee shall hire counselors and ensure that all patients are screened, including by an overdose risk score.", "opioid_crisis", "an overdose score alone does not tag opioid_crisis");
+  y("2. Treatment The program shall expand naloxone distribution and treatment for opioid use disorder to prevent overdose deaths.", "opioid_crisis", "…but naloxone distribution and opioid use disorder do");
+  t("2. Activities The Secretary shall describe the exercise with the armed forces of Iran, and work with Iranian students on exchange.", "iran_policy", "Iran named in an exchange or exercise does not tag iran_policy");
+  y("2. Sanctions The President shall impose sanctions on Iran and counter the destabilizing activities of Iran and its proxies.", "iran_policy", "…but Iran sanctions and countering Iran do");
+}
+
 console.log(failures.length ? `✗ ${failures.length} failed, ${passed} passed` : `✓ tagger add-only: ${passed} checks passed`);
 for (const f of failures) console.log(`  ✗ ${f}`);
 process.exit(failures.length ? 1 : 0);

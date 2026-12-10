@@ -223,6 +223,15 @@ const AGENCY_NAMES: RegExp[] = [
   // FOIA-style privacy exemptions and "consistent with privacy laws" lines.
   /\b(?:clearly )?unwarranted invasion of (?:personal )?privacy\b|\bconsistent with (?:applicable )?(?:Federal )?privacy (?:and security )?(?:laws?|regulations?|requirements|protections)\b|\bHIPAA privacy(?: and security)?(?: rules?| regulations?)?\b|\bPrivacy Act of 1974\b/gi,
   /\bElectoral College\b/g,
+  // Batch 7 name and list strips.
+  /\bEconomic Growth, Regulatory Relief,? and Consumer Protection Act\b/gi,
+  /\b(?:without )?(?:interruption or )?loss of civil service (?:status|privileges?)(?: or privileges?)?\b/gi,
+  /\b(?:without regard to|subject to|exempt from|applicable)(?: the)?(?: applicable)? civil service laws\b(?: \(including regulations\))?/gi,
+  /\bBureau of Alcohol, Tobacco,? Firearms,? and Explosives\b/gi,
+  /\bstriking and firearms and inserting firearms, and cannabis products\b/gi,
+  /\bFirearm Control Regulations Act\b/gi,
+  /\bprisoners? of conscience\b/gi,
+  /\b(?:such as|including|and) churches\b[^.;]{0,60}/gi,
   // Batch 6 name and list strips.
   /\bcertification of death penalty counsels?\b/gi,
   /\binapplicability to death penalty\b/gi,
@@ -357,6 +366,16 @@ export const TOPIC_PHRASES: Record<string, RegExp> = {
   housing: /\baffordable (?:housing|homes?)\b|\bhousing (?:trust fund|units?|supply|affordability|vouchers?|construction|market)\b|\brental housing\b|\bsingle-family (?:homes?|residences?)\b|\bmortgage (?:interest|loans?|insurance|lenders?)\b|\bhome ?buyers?\b|\bhomeownership\b|\blow-income housing\b|\bpublic housing\b/i,
   states_federal_power: /\bpreclearance\b[^.;]{0,120}\b(?:voting|elections?)\b|\b(?:voting|elections?)\b[^.;]{0,120}\bpreclearance\b|\bfull faith and credit\b|\b(?:restor\w*|cooperative) federalism\b|(?<!United )\bStates? (?:shall|may) (?:have|retain) (?:the )?(?:sole|exclusive|primary) authority\b/i,
   audit_spending: /\bOffice of (?:the )?Inspector General\b[^.;]{0,30}\b(?:necessary expenses|additional amount)\b|\bInspector General\b[^.;]{0,15}\bFor an additional amount\b|\bInspectors? General(?: Act of 1978)?\b[^.;]{0,40}\baudits?\b|\b(?:funds|costs)\b[^.;]{0,80}\breviewed by the Inspectors? General\b|\baudit\w* of (?:the )?(?:[A-Z][\w,]* ){0,8}(?:Federal Reserve|Board of Governors|Department of Defense)\b|\baudit\w* of (?:the )?(?:financial statements|improper payments|expenditures|use of (?:the )?funds)\b|\b(?:Federal Reserve|Board of Governors)\b[^.;]{0,80}\baudit\w*\b|\baudit the Fed\b/i,
+  // Batch 7 (per-topic loop).
+  tariffs_prices: /\breciprocal tariffs?\b|\btariffs? (?:on|rates?|increases?|hikes?)\b|\b(?:impos\w+|increas\w+|raising) (?:a |the )?tariffs?\b|\bimport taxes?\b|\btrade war\b|\bduty increase\b|\badditional (?:import |ad valorem )?dut(?:y|ies) on\b/i,
+  religious_liberty: /\bReligious Freedom Restoration Act\b|\breligious (?:freedom|liberty)\b|\bfreedom of religion\b|\bfree exercise of religion\b|\b(?:rights? of |protections? of )conscience\b|\bconscience protections?\b|\breligious exemptions?\b/i,
+  econ_growth: /\bpro-growth\b|\bjob creators\b|\bderegulat\w+\b|\b(?:spur|boost|stimulat|accelerat|foster|promot|support|strengthen)\w* (?:long-term )?economic growth\b|\beconomic growth (?:and|,) (?:job|jobs|competitiveness|opportunity|prosperity)\b|\bgrowth of the (?:U\.S\. |American )?economy\b|\bcapital formation\b/i,
+  iran_policy: /\bsanctions? (?:on|against|relating to|with respect to) (?:the )?(?:Islamic Republic of )?Iran\b|\bIran(?:ian)?[^.;]{0,40}\b(?:nuclear|sanctions?|proxies|terroris\w+|missiles?|malign|destabilizing|aggression|regime)\b|\b(?:counter|deter|confront|respond to)\w*\b[^.;]{0,50}\bIran\b|\b(?:threats?|aggression|activities) (?:from|of|by) (?:the )?(?:Islamic Republic of )?Iran\b/i,
+  opioid_crisis: /\bopioid (?:use disorder|overdose|misuse|abuse)\b|\boverdose (?:prevention|deaths?|reversal)\b|\bnaloxone (?:distribution|access|availability)\b|\bmedications? for opioid\b|\bsyringe services? programs?\b/i,
+  proof_of_citizenship: /\b(?:requir(?:e|es|ed|ing)|submit\w*|present\w*|provid(?:e|es|ed|ing)|demonstrat\w+|evidenc\w+|verif\w+)\b[^.;]{0,50}\bproof of (?:U\.S\. )?citizenship\b|\bproof of (?:U\.S\. )?citizenship (?:to|in order to|when|before) (?:register|vote|cast)\b|\bSAVE (?:America )?Act\b|\bSafeguard American Voter Eligibility\b/i,
+  civil_service_control: /\bSchedule (?:F|Policy\/Career)\b|\bcivil service (?:protections?|system|reform|rules|retirement|positions?)\b|\bprobationary (?:Federal )?employees\b|\breductions? in force\b[^.;]{0,60}\bFederal\b|\bFederal (?:employees?|workers?|workforce)\b[^.;]{0,80}\b(?:fired|removal|removed|terminat\w+|reinstat\w+|collective bargaining|unions?|reduction in force)\b|\b(?:remov\w+|reinstat\w+|fir\w+) [^.;]{0,40}\bFederal (?:employees?|workers?)\b|\bprohibited personnel practices?\b|\bdeep state\b/i,
+  housing_support: /\brental assistance\b|\bhousing (?:vouchers?|choice voucher|trust fund|affordability)\b|\baffordable housing (?:units?|development|program|fund|trust|production)\b|\bevictions?\b|\bSection 8 (?:housing|vouchers?|tenants?|rental)\b|\brenters?['’]? (?:rights|protections?)\b|\blow-income housing\b|\bpublic housing (?:units?|residents?|tenants?|program|developments?)\b|\bhomeownership assistance\b|\bFederally assisted rental housing\b/i,
+  gun_rights: /\bright to (?:keep and )?bear arms\b|\bconcealed[- ]carry (?:reciprocity|laws?|weapons?|holders?)\b|\bconcealed handgun\b|\bNational Firearms Act\b|\b(?:possession|ownership|purchase|transportation|carrying) of (?:a )?(?:firearms?|handguns?)\b|\bfirearm (?:owners?|rights|ownership|possession|silencers?|suppressors?)\b|\bnational reciprocity\b/i,
   // Batch 6 (per-topic loop).
   taiwan_support: /\b(?:defend(?:ing)?|support(?:ing)?|arm(?:ing)?|deter(?:ring)?|assist(?:ing)?|security assistance (?:to|for)) Taiwan\b|\bTaiwan Relations Act\b|\bTaiwan (?:Strait|security|defense|self-defense)\b|\bTaiwan\b[^.;]{0,60}\b(?:arms sales?|military (?:aid|assistance)|deterr\w+|invasion|self-defense)\b|\b(?:invasion|attack) (?:of|on) Taiwan\b|\bsovereignty of Taiwan\b/i,
   death_penalty: /\bauthoriz\w+ (?:of )?(?:the )?death penalty\b|\bdeath penalty (?:for|shall|may|is)\b|\b(?:sentenced to|punishable by) death\b|\bcapital punishment\b|\babolish\w* (?:the )?death penalty\b/i,
@@ -397,7 +416,6 @@ export const TEXT_KEY_WEAK_TERMS: Record<string, Set<string>> = {
   child_care: new Set(["childcare"]),
   audit_spending: new Set(["audit", "audits", "federal reserve", "the fed", "inspector general", "inspectors general"]),
   bail_reform: new Set(["pretrial detention"]),
-  civil_service_control: new Set(["civil service"]),
   econ_workers: new Set(["collective bargaining", "collectively bargained"]),
   // Batch 1 (per-topic loop).
   gov_services: new Set(["medicaid", "social security", "fair share"]),
@@ -417,6 +435,16 @@ export const TEXT_KEY_WEAK_TERMS: Record<string, Set<string>> = {
   econ_trade: new Set(["import", "imports", "imported", "export", "exports", "exported", "duties", "trade agreement", "trade agreements", "american manufacturing", "manufacturing", "offshore"]),
   infrastructure: new Set(["infrastructure", "roads", "bridges", "highways"]),
   edu_college_cost: new Set(["higher education", "college", "tuition"]),
+  // Batch 7 (per-topic loop).
+  tariffs_prices: new Set(["tariff", "tariffs"]),
+  religious_liberty: new Set(["conscience", "faith", "churches", "people of faith"]),
+  econ_growth: new Set(["economic growth", "investment", "hiring"]),
+  iran_policy: new Set(["iran", "iranian", "tehran"]),
+  opioid_crisis: new Set(["overdose", "naloxone", "narcan"]),
+  proof_of_citizenship: new Set(["proof of citizenship", "documentary proof of citizenship", "proof of u.s. citizenship", "proof of us citizenship"]),
+  civil_service_control: new Set(["federal employees", "federal workers", "federal workforce", "civil service"]),
+  housing_support: new Set(["renter", "renters", "tenant", "tenants", "public housing", "affordable housing"]),
+  gun_rights: new Set(["firearm", "firearms"]),
   // Batch 6 (per-topic loop).
   taiwan_support: new Set(["taiwan", "taipei"]),
   death_penalty: new Set(["death sentence", "death sentences"]),
