@@ -8,6 +8,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readFileSync } from "node:fs";
 import { interleaveByPolitician } from "../netlify/lib/locker-read.mjs";
+import { publicCdnHeaders, CDN_DEFAULT } from "../netlify/lib/public-cdn-cache.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 let passed = 0; const failures = [];
@@ -88,6 +89,12 @@ const gt = new Map();
   ok(/deadlineAt: pids\.length \? null : Date\.now\(\) \+ LOCKER_LIST_BUDGET_MS/.test(src), "GET sets the budget only when there is no ?pid=");
   ok(/body\.partial \? "public, max-age=60"/.test(src), "a partial body is cached for 60 s, not 300");
   ok(LOCKER_LIST_BUDGET_MS <= 8000, "the budget leaves room inside a 10 s function");
+  ok(/publicCdnHeaders\(\{[^}]*cdn: CDN_DEFAULT[^}]*varyQuery: true/.test(src), "the CDN keeps the feed 300 s with stale-while-revalidate, varying on the query");
+  const h = publicCdnHeaders({ status: 200, cacheControl: "public, max-age=60", cdn: CDN_DEFAULT, varyQuery: true });
+  ok(/s-maxage=300/.test(h["netlify-cdn-cache-control"]) && /stale-while-revalidate/.test(h["netlify-cdn-cache-control"]), "the CDN value is s-maxage=300 with stale-while-revalidate");
+  ok(h["cache-control"] === "public, max-age=60" && h["netlify-vary"] === "query", "the browser value is unchanged and the CDN varies on the query");
+  const pl = readFileSync(join(ROOT, "profile-locker.js"), "utf8");
+  ok(/if \(pp\) return \(loading = loadFor\(pp\)\);/.test(pl), "a person page reads only its own politician (?pid=), not the whole feed");
 }
 if (failures.length) { console.log(`FAIL ${failures.length}\n - ` + failures.join("\n - ")); process.exit(1); }
 console.log(`ok — ${passed} checks passed`);
