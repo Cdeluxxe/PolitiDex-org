@@ -378,7 +378,7 @@ section("9 · the text became law through H.R. 2347; S. 5653 did not pass");
   const NEW = "netlify/database/migrations/20270101001000_vr_baaja_enacted_via_hr2347.sql";
   const NMIG = R(NEW);
   const all = readdirSync(join(ROOT, "netlify/database/migrations")).filter((f) => /^\d{14}_/.test(f)).sort();
-  eq(all[all.length - 1], NEW.split("/").pop(), "the new migration sorts after every other migration");
+  ok(all.indexOf(NEW.split("/").pop()) > all.indexOf("20270101000902_fy26_ndaa_vehicle_fix.sql"), "the new migration sorts after every migration that existed when it was added (later migrations may follow it)");
   ok(!/\bUPDATE\b|\bDELETE\b|\bDROP\b|\bALTER\b/i.test(NMIG.replace(/^--.*$/gm, "")), "the new migration only inserts");
   ok(!/vr_rollcalls|vr_member_votes|vr_measure_issues|vr_measures\b[^\n]*\bSET\b|INSERT INTO vr_measures\b/.test(NMIG.replace(/^--.*$/gm, "")), "it touches no roll call, member vote, mapping, or the measure's status");
   has(NMIG, "INSERT INTO vr_measure_actions", "it adds timeline rows");

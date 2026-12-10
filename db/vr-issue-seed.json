@@ -3121,6 +3121,150 @@
           "isPrimary": false,
           "supportMeaning": "yea_supports",
           "rationale": "The act carries abortion-funding restrictions across four divisions: Division B Secs. 506-507 bar Labor-HHS funds for abortion with the standing life, rape and incest exceptions; Division E Sec. 613 bars abortion coverage in federal employee health plans; Division E Sec. 810 applies the same bar to District of Columbia funds; and Division F Sec. 7018 bars part I Foreign Assistance Act funds for abortion as a method of family planning. Recorded neutrally and weighted low, following the treatment of the same rider class on H.R. 6703 in 20260721160000_seed_legislation_deepdive3.sql: these are continuations of long-standing riders, not a new position taken on this vote."
+        },
+        {
+          "issueKey": "military_pay_families",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title I (Military Personnel). Title I funds military pay, allowances and moves for each service; the Military Personnel, Army account alone is $54,538,366,000. This is the enacted text. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
+        },
+        {
+          "issueKey": "taiwan_support",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 8143. Sec. 8143 sets aside $1,000,000,000 of defense funds for the Taiwan Security Cooperation Initiative. This is the enacted text. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
+        },
+        {
+          "issueKey": "child_care",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. B, Title II (Administration for Children and Families). Div. B provides $8,831,387,000 for the Child Care and Development Block Grant and $12,356,820,000 for Head Start. This is the enacted text. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
+        },
+        {
+          "issueKey": "public_schools",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. B, Title III (Education for the Disadvantaged). Div. B provides $19,127,790,000 under Education for the Disadvantaged, which funds Title I grants to school districts. This is the enacted text. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
+        },
+        {
+          "issueKey": "opioid_crisis",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. B, Title II (Substance Abuse Treatment). Div. B funds substance use treatment programs, including State Opioid Response Grants. This is the enacted text. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
+        },
+        {
+          "issueKey": "homeless",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. D, Title II (Homeless Assistance Grants). Div. D provides $4,417,000,000 for Homeless Assistance Grants under the McKinney-Vento Act. This is the enacted text. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
+        },
+        {
+          "issueKey": "free_speech",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. E, Title I, Secs. 106-107. Sec. 106 bars the IRS from using funds to target citizens for exercising First Amendment rights, and Sec. 107 bars targeting groups for regulatory scrutiny based on ideology. This is the enacted text. Minor-level effect. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
+        },
+        {
+          "issueKey": "israel_military_aid",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. F, Sec. 7041(c). Sec. 7041(c) makes not less than $3,300,000,000 in Foreign Military Financing available for grants to Israel. This is the enacted text. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
+        },
+        {
+          "issueKey": "china_policy",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. F, Sec. 7043(b). Sec. 7043(b) makes not less than $1,800,000,000 available for the Indo-Pacific Strategy and funds a Countering PRC Influence Fund. This is the enacted text. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
+        },
+        {
+          "issueKey": "ukraine_policy",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. F, Sec. 7047(b). Sec. 7047(b) bars aid to governments that take steps to support Russia's annexation of Crimea or other Ukrainian territory, and bars funds for any action that recognizes Russian sovereignty over that territory. This is the enacted text. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
+        },
+        {
+          "issueKey": "disaster_resilience",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. I, Sec. 5004. Sec. 5004 extends the National Flood Insurance Program through September 30, 2026. This is the enacted text. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
+        },
+        {
+          "issueKey": "cybersecurity",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. I, Secs. 5007-5009. Secs. 5007-5009 extend the national cybersecurity protection system, the Cybersecurity Information Sharing Act of 2015 and the state and local cybersecurity grant program through September 30, 2026. This is the enacted text. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
+        },
+        {
+          "issueKey": "e_verify",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. I, Sec. 5014. Sec. 5014 extends the E-Verify program through September 30, 2026. This is the enacted text. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
+        },
+        {
+          "issueKey": "immig_legal",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. I, Secs. 5015-5016. Sec. 5015 extends the non-minister religious worker visa program, and Sec. 5016 lets the Homeland Security Secretary issue more H-2B seasonal work visas in fiscal 2026 when U.S. workers are not available. This is the enacted text. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
+        },
+        {
+          "issueKey": "medicaid",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. J, Title I, Sec. 6102. Sec. 6102 removes the under-65 age limit on Medicaid buy-in groups for working adults with disabilities. This is the enacted text. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
+        },
+        {
+          "issueKey": "medicare",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. J, Title II (Secs. 6201-6228, including Sec. 6209). Title II extends Medicare payment programs, and Sec. 6209 extends Medicare telehealth flexibilities through December 31, 2027. This is the enacted text. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
+        },
+        {
+          "issueKey": "family_support",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. J, Title III, Sec. 6304. Sec. 6304 continues the Temporary Assistance for Needy Families program through December 31, 2026. This is the enacted text. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
+        },
+        {
+          "issueKey": "pandemic_preparedness",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. J, Title IV, Subtitle A, Sec. 6403. Sec. 6403 moves the end date of several Public Health Service Act programs (Secs. 319, 319L, 319L-1 and 2811A-2811C) from January 30, 2026 to December 31, 2026. This is the enacted text. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm"
         }
       ]
     },
@@ -3160,6 +3304,94 @@
           "supportMeaning": "yea_supports",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8595eh/html/BILLS-119hr8595eh.htm",
           "rationale": "Sec. 7018 bars funds made available to carry out part I of the Foreign Assistance Act of 1961 from paying for abortion as a method of family planning or from motivating or coercing any person to practice abortion. Recorded neutrally and weighted low on the H.R. 6703 precedent: a continuation of a long-standing rider rather than a new position taken on this vote."
+        },
+        {
+          "issueKey": "proof_of_citizenship",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. B, Sec. 102 (SAVE America Act). Sec. 102 amends the National Voter Registration Act to require documentary proof of U.S. citizenship to register to vote in federal elections. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8595eh/html/BILLS-119hr8595eh.htm"
+        },
+        {
+          "issueKey": "israel_military_aid",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 7041(c). Sec. 7041(c) makes not less than $3,300,000,000 in Foreign Military Financing available for grants to Israel, to be paid out within 30 days. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8595eh/html/BILLS-119hr8595eh.htm"
+        },
+        {
+          "issueKey": "china_policy",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 7043(b). Sec. 7043(b) makes not less than $1,800,000,000 available for the Indo-Pacific Strategy and not less than $400,000,000 for a Countering PRC Influence Fund. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8595eh/html/BILLS-119hr8595eh.htm"
+        },
+        {
+          "issueKey": "taiwan_support",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title I (American Institute in Taiwan); Sec. 7043. Title I funds the American Institute in Taiwan under the Taiwan Relations Act, and Sec. 7043 bars funds for maps that wrongly show Taiwan's territory. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8595eh/html/BILLS-119hr8595eh.htm"
+        },
+        {
+          "issueKey": "climate_action",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Div. A, Sec. 7061. Sec. 7061 bars funds for the Green Climate Fund, the Clean Technology Fund and the Loss and Damages Fund, and for carrying out the Paris Agreement. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8595eh/html/BILLS-119hr8595eh.htm"
+        },
+        {
+          "issueKey": "end_dei",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 7067(b)-(d). Sec. 7067 bars funds for training that promotes treating people differently by race or sex, and for anything that goes against Executive Order 14151 on ending DEI programs. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8595eh/html/BILLS-119hr8595eh.htm"
+        },
+        {
+          "issueKey": "immig_fentanyl",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 7036(a). Sec. 7036(a) makes not less than $175,000,000 available to counter the flow of fentanyl, its precursors and other synthetic drugs into the United States. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8595eh/html/BILLS-119hr8595eh.htm"
+        },
+        {
+          "issueKey": "america_first_fp",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 7048. Sec. 7048 bars funds for the UN Relief and Works Agency and other UN bodies, and ties some UN contributions to conditions. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8595eh/html/BILLS-119hr8595eh.htm"
+        },
+        {
+          "issueKey": "pandemic_preparedness",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 7058(c). Sec. 7058(c) requires Global Health Programs funds to go to global health security programs that help countries prevent, detect and respond to infectious disease outbreaks, and lets up to $200,000,000 be used in a severe international outbreak. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8595eh/html/BILLS-119hr8595eh.htm"
+        },
+        {
+          "issueKey": "pandemic_preparedness",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Div. A, Sec. 7048. Sec. 7048 bars funds for the World Health Organization Pandemic Prevention, Preparedness and Response Accord until the Senate ratifies it, and bars funds that go against the order withdrawing the United States from the World Health Organization. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8595eh/html/BILLS-119hr8595eh.htm"
+        },
+        {
+          "issueKey": "ukraine_policy",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 7047(b). Sec. 7047(b) bars aid to governments that take steps to support Russia's annexation of Crimea or other Ukrainian territory, and bars funds for any action that recognizes Russian sovereignty over that territory. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8595eh/html/BILLS-119hr8595eh.htm"
         }
       ]
     },
@@ -10235,6 +10467,287 @@
           "supportMeaning": "yea_supports",
           "rationale": "CRS summary: the farm bill reauthorizes through FY2031 and modifies Department of Agriculture programs. The official title is \"to provide for the reform and continuation of agricultural and other programs of the Department of Agriculture through fiscal year 2031.\" Its commodity, dairy and crop insurance titles renew the farm programs. A yea renews them.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/xml/BILLS-119hr7567eh.xml"
+        },
+        {
+          "issueKey": "snap_benefits",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title IV, Subtitle A, Sec. 4111. Sec. 4111 makes the SNAP online purchasing program permanent. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm"
+        },
+        {
+          "issueKey": "broadband",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title VI, Subtitle B (Secs. 6201-6207). Sec. 6201 renames and updates the ReConnect Rural Broadband Program of loans and grants, and Secs. 6202-6204 cover middle-mile lines and community connect grants. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm"
+        },
+        {
+          "issueKey": "child_care",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title VI, Sec. 6305. Sec. 6305 sets up an initiative to expand child care in rural areas. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm"
+        },
+        {
+          "issueKey": "health_rural",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title VI, Secs. 6102, 6417. Sec. 6102 updates distance learning and telemedicine loans and grants, and Sec. 6417 lets rural health care facilities refinance debt with USDA help. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm"
+        },
+        {
+          "issueKey": "infrastructure",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title VI, Subtitle D, Secs. 6401-6407. Sec. 6401 extends water, waste disposal and wastewater facility grants through 2031, with more rural water help in Secs. 6402-6407. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm"
+        },
+        {
+          "issueKey": "permitting_reform",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title VIII, Subtitle D, Secs. 8401, 8406. Sec. 8401 creates a categorical exclusion from environmental review for removing hazard trees, and Sec. 8406 does the same for electric utility line rights-of-way. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm"
+        },
+        {
+          "issueKey": "disaster_resilience",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title VIII, Subtitle B, Secs. 8201-8202. Sec. 8201 extends cross-boundary wildfire mitigation through 2031, and Sec. 8202 authorizes funds for hazardous fuel reduction on federal land. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm"
+        },
+        {
+          "issueKey": "gov_regulation",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title XII, Sec. 12422. Sec. 12422 exempts farm tractors and self-propelled farm equipment from Clean Air Act emission standards. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm"
+        },
+        {
+          "issueKey": "states_federal_power",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Title XII, Sec. 12006. Sec. 12006 bars states and localities from setting production standards on livestock raised in other states. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm"
+        },
+        {
+          "issueKey": "foreign_farmland_ownership",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title XII, Subtitle C (Secs. 12301-12306). Sec. 12306 directs rules to bar foreign adversaries and state sponsors of terrorism from buying U.S. farmland, and Secs. 12301-12305 tighten reporting and CFIUS review of foreign farmland purchases. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm"
+        },
+        {
+          "issueKey": "climate_action",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title IX, Secs. 9007, 9015. Sec. 9007 updates the Rural Energy for America Program, which pays for renewable energy and energy savings on farms, and Sec. 9015 adds waste energy recovery to it. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm"
+        },
+        {
+          "issueKey": "climate_action",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Title IX, Sec. 9012; Title XII, Sec. 12422. Sec. 9012 limits USDA funding for ground-mounted solar systems on farmland, and Sec. 12422 exempts farm tractors and self-propelled farm equipment from Clean Air Act emission standards. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm"
+        },
+        {
+          "issueKey": "cannabis_reform",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Title X, Sec. 10005(a). Sec. 10005(a) changes the hemp THC limit to total THC, counting THCA, and makes growers state whether they grow industrial hemp, which narrows what counts as legal hemp. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm"
+        },
+        {
+          "issueKey": "pesticide_rules",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Title X, Sec. 10204(b). Sec. 10204(b) requires interim pesticide registration review decisions to include measures to reduce harm to endangered species and their critical habitat. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm"
+        },
+        {
+          "issueKey": "pesticide_rules",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Title X, Sec. 10204(a). Sec. 10204(a) pushes the deadline for pesticide registration reviews from 2022 to 2031, giving EPA more time before reviews are due. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 3838",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/xml/BILLS-119hr3838eh.xml",
+      "issues": [
+        {
+          "issueKey": "military_pay_families",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title VI, Subtitle C (Secs. 621-626). Sec. 621 leaves the housing allowance out of income when figuring the basic needs allowance, Sec. 622 sets the family separation allowance at $400 a month, and Secs. 623-626 review food and housing allowances. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm"
+        },
+        {
+          "issueKey": "child_care",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title V, Subtitle H (Secs. 572-574). Secs. 572-573 set up pilot programs to raise child care payments and add infant and toddler slots in high-cost areas, and Sec. 574 extends help for in-home child care. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm"
+        },
+        {
+          "issueKey": "end_dei",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 525, 901. Sec. 525 bars funds in the Act for diversity, equity and inclusion programs, and Sec. 901 ends the Defense Department's DEI programs and reporting rules. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm"
+        },
+        {
+          "issueKey": "lgbtq_rights",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Div. A, Secs. 578, 599A, 713. Sec. 578 bars gender transition procedures for minor dependents through the Exceptional Family Member Program, Sec. 713 bars TRICARE from covering gender-related medical treatment, and Sec. 599A bars Defense Department forms from asking about gender identity. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm"
+        },
+        {
+          "issueKey": "trans_athletes",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Div. A, Sec. 549K. Sec. 549K bars male cadets and midshipmen from women's athletic programs at the service academies. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm"
+        },
+        {
+          "issueKey": "medical_freedom",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 526. Sec. 526 bars the Defense Secretary from issuing a new COVID-19 vaccine mandate for service members. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm"
+        },
+        {
+          "issueKey": "union_rights",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 1110. Sec. 1110 bars fiscal year 2026 defense funds from carrying out Executive Order 14251, which removed many federal workers from union bargaining. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm"
+        },
+        {
+          "issueKey": "ev_mandates",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Div. A, Sec. 324. Sec. 324 removes the Defense Department's preference for buying electric or hybrid vehicles. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm"
+        },
+        {
+          "issueKey": "nuclear_power",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title III, Subtitle B (Secs. 311, 316, 318, 321). Sec. 316 sets up an Advanced Nuclear Technologies Transition Working Group, Sec. 318 starts a Navy pilot program on base nuclear energy, and Sec. 321 studies small modular reactors. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm"
+        },
+        {
+          "issueKey": "border_security",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 1043. Sec. 1043 lets the Defense Secretary sign contracts to help U.S. Customs and Border Protection secure the southern land border. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm"
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 1733G. Sec. 1733G raises penalties for unlawfully entering military property and for breaking national defense area security rules, up to two years in prison. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm"
+        },
+        {
+          "issueKey": "gun_rights",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 1704. Sec. 1704 adds surplus .45 caliber M45 pistols, parts and ammunition to what the Army can transfer for sale to the public through the Civilian Marksmanship Program. A yea enacts it. Minor-level effect. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm"
+        },
+        {
+          "issueKey": "israel_support",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XII, Subtitle B (Secs. 1211-1217). Sec. 1211 extends the war reserve stockpile for Israel to 2029, Secs. 1212-1213 extend joint anti-tunnel and counter-drone work, and Secs. 1216-1217 add defense innovation and industrial base ties. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm"
+        },
+        {
+          "issueKey": "taiwan_support",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 1313, 1320-1324. Sec. 1313 makes up to $1,000,000,000 available in fiscal year 2026 for the Taiwan Security Cooperation Initiative, and Secs. 1321-1324 add defense industry ties and resilience support. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm"
+        },
+        {
+          "issueKey": "ukraine_aid",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 1302. Sec. 1302 authorizes $300,000,000 a year for fiscal years 2026 and 2027 for the Ukraine Security Assistance Initiative, extends it to 2028, and requires a presidential national-interest finding before funds are spent. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm"
+        },
+        {
+          "issueKey": "china_policy",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 821, 870, 1735. Secs. 821 and 870 bar the Defense Department from buying computers, printers and other technology from Chinese-controlled companies, and Sec. 1735 requires a strategy to counter China's arms sales. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm"
+        },
+        {
+          "issueKey": "cybersecurity",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 1502, 1513. Sec. 1502 writes the National Centers of Academic Excellence in Cybersecurity into law, and Sec. 1513 updates cyber security rules for Navy telecom contracts. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm"
+        },
+        {
+          "issueKey": "military_cyber_ai",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XV, Subtitles A and D (Secs. 1503-1506, 1531-1533). Secs. 1503-1506 assess cyber operations support and Joint Task Force-Cyber, and Secs. 1531-1533 set AI security policy and generative AI use for national security. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm"
+        },
+        {
+          "issueKey": "nuclear_weapons",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. C, Secs. 3101, 3112, 3125. Sec. 3101 authorizes funds for the National Nuclear Security Administration, Sec. 3112 covers stockpile responsiveness and rapid capabilities, and Sec. 3125 requires a plan to modernize the nuclear security enterprise. A yea enacts it. Batch 1B section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm"
         }
       ]
     }

@@ -17266,8 +17266,103 @@
    "t": "National Defense Authorization Act for Fiscal Year 2026",
    "m": [
     {
+     "i": "Affordable Child Care",
+     "k": "child_care",
+     "l": "Would raise child care payments in high-cost areas and extend in-home child care help for military families.",
+     "d": "s"
+    },
+    {
+     "i": "Countering China",
+     "k": "china_policy",
+     "l": "Would bar the Defense Department from buying technology from Chinese-controlled companies.",
+     "d": "s"
+    },
+    {
+     "i": "Cybersecurity",
+     "k": "cybersecurity",
+     "l": "Would write cyber education centers into law and tighten telecom contract cyber rules.",
+     "d": "s"
+    },
+    {
+     "i": "Electric-Vehicle Rules & Credits",
+     "k": "ev_mandates",
+     "l": "Would end the Defense Department's preference for electric and hybrid vehicles.",
+     "d": "o"
+    },
+    {
+     "i": "End DEI Programs",
+     "k": "end_dei",
+     "l": "Would end diversity, equity and inclusion programs at the Defense Department.",
+     "d": "s"
+    },
+    {
+     "i": "Further U.S. Aid to Ukraine",
+     "k": "ukraine_aid",
+     "l": "Would authorize $300 million a year for Ukraine security assistance through 2027.",
+     "d": "s"
+    },
+    {
+     "i": "Medical Freedom",
+     "k": "medical_freedom",
+     "l": "Would bar a new COVID-19 vaccine mandate for service members."
+    },
+    {
+     "i": "Military Cyber & AI",
+     "k": "military_cyber_ai",
+     "l": "Would expand military cyber force reviews and set rules for military AI.",
+     "d": "s"
+    },
+    {
+     "i": "Military Pay & Families",
+     "k": "military_pay_families",
+     "l": "Would raise the family separation allowance to $400 a month and widen the basic needs allowance.",
+     "d": "s"
+    },
+    {
+     "i": "Nuclear Power",
+     "k": "nuclear_power",
+     "l": "Would push advanced nuclear power for military bases, including small reactors.",
+     "d": "s"
+    },
+    {
+     "i": "Nuclear Weapons & Deterrence",
+     "k": "nuclear_weapons",
+     "l": "Would fund the nuclear weapons complex and require a plan to modernize it.",
+     "d": "s"
+    },
+    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
+     "d": "s"
+    },
+    {
+     "i": "Protect Gun Rights",
+     "k": "gun_rights",
+     "l": "Would let surplus military pistols be sold to the public through the Civilian Marksmanship Program.",
+     "d": "s"
+    },
+    {
+     "i": "Protect LGBTQ+ Rights",
+     "k": "lgbtq_rights",
+     "l": "Would bar TRICARE coverage of gender transition care and remove gender identity questions from Defense Department forms.",
+     "d": "o"
+    },
+    {
+     "i": "Strong Border & Enforcement",
+     "k": "border_security",
+     "l": "Would let the Defense Department sign contracts to help secure the southern border.",
+     "d": "s"
+    },
+    {
+     "i": "Support for Israel",
+     "k": "israel_support",
+     "l": "Would extend the U.S. war reserve stockpile for Israel and joint defense programs.",
+     "d": "s"
+    },
+    {
+     "i": "Support for Taiwan",
+     "k": "taiwan_support",
+     "l": "Would make up to $1 billion available for Taiwan security cooperation.",
      "d": "s"
     },
     {
@@ -17278,6 +17373,24 @@
     {
      "i": "Take Care of Veterans",
      "k": "veterans",
+     "d": "s"
+    },
+    {
+     "i": "Tough on Crime",
+     "k": "tough_on_crime",
+     "l": "Would raise penalties for unlawfully entering military property.",
+     "d": "s"
+    },
+    {
+     "i": "Transgender Athletes",
+     "k": "trans_athletes",
+     "l": "Would bar male cadets from women's sports at the service academies.",
+     "d": "o"
+    },
+    {
+     "i": "Union & Bargaining Rights",
+     "k": "union_rights",
+     "l": "Would block the Defense Department from carrying out the order that ended union bargaining for many civilian workers.",
      "d": "s"
     }
    ],
@@ -20550,15 +20663,86 @@
    "t": "Consolidated Appropriations Act, 2026",
    "m": [
     {
+     "i": "Affordable Child Care",
+     "k": "child_care",
+     "l": "Funded the child care block grant and Head Start for fiscal year 2026.",
+     "d": "s"
+    },
+    {
+     "i": "Countering China",
+     "k": "china_policy",
+     "l": "Funded the Indo-Pacific Strategy and a fund to counter China's influence.",
+     "d": "s"
+    },
+    {
+     "i": "Cybersecurity",
+     "k": "cybersecurity",
+     "l": "Extended cyber threat information sharing and state and local cybersecurity grants.",
+     "d": "s"
+    },
+    {
+     "i": "E-Verify",
+     "k": "e_verify",
+     "l": "Extended the E-Verify program through September 2026.",
+     "d": "s"
+    },
+    {
      "i": "Expand Healthcare Access",
      "k": "healthcare",
      "l": "Extended community health center funding, special diabetes programs and Medicare telehealth flexibilities; the House concurred 217-214.",
      "d": "s"
     },
     {
+     "i": "Free Speech Protections",
+     "k": "free_speech",
+     "l": "Barred the IRS from targeting people or groups for their speech or beliefs.",
+     "d": "s"
+    },
+    {
+     "i": "Help Families with Kids",
+     "k": "family_support",
+     "l": "Extended Temporary Assistance for Needy Families through 2026.",
+     "d": "s"
+    },
+    {
+     "i": "Homelessness Policy",
+     "k": "homeless",
+     "l": "Funded $4.4 billion in homeless assistance grants."
+    },
+    {
+     "i": "Invest in Public Schools",
+     "k": "public_schools",
+     "l": "Funded Title I grants to public school districts for the 2026-27 school year.",
+     "d": "s"
+    },
+    {
      "i": "Lower Prescription Drug Prices",
      "k": "health_drug_prices",
      "l": "Required pharmacy benefit managers to pass 100 percent of drug rebates through to the health plan; the House concurred 217-214.",
+     "d": "s"
+    },
+    {
+     "i": "Military Pay & Families",
+     "k": "military_pay_families",
+     "l": "Funded military pay, allowances and moves for fiscal year 2026.",
+     "d": "s"
+    },
+    {
+     "i": "Modernize Legal Immigration",
+     "k": "immig_legal",
+     "l": "Extended religious worker visas and allowed extra H-2B seasonal work visas.",
+     "d": "s"
+    },
+    {
+     "i": "Opioid Crisis Response",
+     "k": "opioid_crisis",
+     "l": "Funded substance use treatment, including State Opioid Response grants.",
+     "d": "s"
+    },
+    {
+     "i": "Pandemic Preparedness",
+     "k": "pandemic_preparedness",
+     "l": "Extended national health security programs through December 2026.",
      "d": "s"
     },
     {
@@ -20571,6 +20755,18 @@
      "i": "Pro-Life Protections",
      "k": "pro_life",
      "l": "Carried the standing abortion-funding restrictions, including the Labor-HHS and federal employee plan bars; the House concurred 217-214.",
+     "d": "s"
+    },
+    {
+     "i": "Protect Medicaid",
+     "k": "medicaid",
+     "l": "Let working adults with disabilities 65 and older buy into Medicaid.",
+     "d": "s"
+    },
+    {
+     "i": "Protect Medicare",
+     "k": "medicare",
+     "l": "Extended Medicare telehealth flexibilities through 2027 and other Medicare programs.",
      "d": "s"
     },
     {
@@ -20588,6 +20784,29 @@
      "i": "Support for Israel",
      "k": "israel_support",
      "l": "Appropriated $500 million for Israeli missile defense and $3.3 billion in military financing for Israel; the House concurred 217-214.",
+     "d": "s"
+    },
+    {
+     "i": "Support for Taiwan",
+     "k": "taiwan_support",
+     "l": "Set aside $1 billion for Taiwan security cooperation.",
+     "d": "s"
+    },
+    {
+     "i": "U.S. Military Support for Israel",
+     "k": "israel_military_aid",
+     "l": "Provided $3.3 billion in military financing grants for Israel.",
+     "d": "s"
+    },
+    {
+     "i": "Ukraine",
+     "k": "ukraine_policy",
+     "l": "Barred aid to governments that back the annexation of Crimea and barred recognizing Russian rule there."
+    },
+    {
+     "i": "Wildfire & Disaster Resilience",
+     "k": "disaster_resilience",
+     "l": "Extended the National Flood Insurance Program through September 2026.",
      "d": "s"
     }
    ],
@@ -21018,6 +21237,30 @@
    "t": "Farm, Food, and National Security Act (2026 Farm Bill, House)",
    "m": [
     {
+     "i": "Affordable Child Care",
+     "k": "child_care",
+     "l": "Would set up an initiative to expand child care in rural areas.",
+     "d": "s"
+    },
+    {
+     "i": "Cannabis Reform",
+     "k": "cannabis_reform",
+     "l": "Would tighten the hemp THC limit by counting total THC, including THCA.",
+     "d": "o"
+    },
+    {
+     "i": "Climate Action & Clean Energy",
+     "k": "climate_action",
+     "l": "Would continue farm renewable energy aid but limit USDA farm solar funding and exempt farm equipment from engine rules.",
+     "d": "s"
+    },
+    {
+     "i": "Cut Federal Red Tape",
+     "k": "gov_regulation",
+     "l": "Would exempt farm tractors and equipment from federal engine emission standards.",
+     "d": "s"
+    },
+    {
      "i": "Farm Bill & Farm Programs",
      "k": "farm_programs",
      "l": "Would renew farm commodity programs, dairy support and crop insurance through fiscal year 2031.",
@@ -21030,6 +21273,18 @@
      "d": "s"
     },
     {
+     "i": "Faster Permits & Reviews",
+     "k": "permitting_reform",
+     "l": "Would skip full environmental reviews for hazard tree removal and power line clearing in national forests.",
+     "d": "s"
+    },
+    {
+     "i": "Foreign Farmland Ownership",
+     "k": "foreign_farmland_ownership",
+     "l": "Would bar foreign adversaries from buying U.S. farmland and tighten reporting.",
+     "d": "s"
+    },
+    {
      "i": "Help Families with Kids",
      "k": "family_support",
      "l": "Would reauthorize SNAP and nutrition programs, the largest share of farm-bill spending; the House passed it 224-200.",
@@ -21037,12 +21292,49 @@
     },
     {
      "i": "Pesticide Review & Safety Rules",
-     "k": "pesticide_rules"
+     "k": "pesticide_rules",
+     "l": "Would add endangered species steps to pesticide reviews but push the review deadline to 2031.",
+     "d": "s"
     },
     {
      "i": "Practical Stewardship",
      "k": "enviro_balance",
      "l": "Would continue the farm bill’s working-lands conservation programs; the House passed it 224-200."
+    },
+    {
+     "i": "Protect Rural Hospitals",
+     "k": "health_rural",
+     "l": "Would support rural telemedicine and help rural health facilities refinance debt.",
+     "d": "s"
+    },
+    {
+     "i": "Rebuild Roads & Bridges",
+     "k": "infrastructure",
+     "l": "Would extend rural water and wastewater grants through 2031.",
+     "d": "s"
+    },
+    {
+     "i": "SNAP Food Assistance",
+     "k": "snap_benefits",
+     "l": "Would make SNAP online grocery buying permanent.",
+     "d": "s"
+    },
+    {
+     "i": "Universal Broadband",
+     "k": "broadband",
+     "l": "Would update and continue rural broadband loans and grants.",
+     "d": "s"
+    },
+    {
+     "i": "Whose Rule Governs: State or Federal",
+     "k": "states_federal_power",
+     "l": "Would bar states from setting rules on how livestock raised in other states are kept."
+    },
+    {
+     "i": "Wildfire & Disaster Resilience",
+     "k": "disaster_resilience",
+     "l": "Would extend wildfire mitigation work and fund hazardous fuel reduction.",
+     "d": "s"
     }
    ],
    "st": "passed_house",
@@ -22170,9 +22462,33 @@
    "t": "National Security, Department of State, and Related Programs Appropriations Act, 2027",
    "m": [
     {
+     "i": "America First Foreign Aid & Commitments",
+     "k": "america_first_fp",
+     "l": "Would cut off funds to the UN Relief and Works Agency and put conditions on other UN funding.",
+     "d": "s"
+    },
+    {
+     "i": "Climate Action & Clean Energy",
+     "k": "climate_action",
+     "l": "Would bar funding for international climate funds and the Paris Agreement.",
+     "d": "o"
+    },
+    {
+     "i": "Countering China",
+     "k": "china_policy",
+     "l": "Would fund the Indo-Pacific Strategy and $400 million to counter China's influence.",
+     "d": "s"
+    },
+    {
      "i": "Election Security & Ballot Safeguards",
      "k": "election_security",
      "l": "Would bar states from processing a federal registration application without documentary proof of citizenship; the House passed it 217-209.",
+     "d": "s"
+    },
+    {
+     "i": "End DEI Programs",
+     "k": "end_dei",
+     "l": "Would bar State Department funds for DEI programs.",
      "d": "s"
     },
     {
@@ -22188,6 +22504,12 @@
      "d": "s"
     },
     {
+     "i": "Pandemic Preparedness",
+     "k": "pandemic_preparedness",
+     "l": "Would fund global outbreak response but bar funds for the WHO pandemic accord.",
+     "d": "s"
+    },
+    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Made the FY2027 appropriations for national security and State Department programs — the money behind those accounts for the year.",
@@ -22200,10 +22522,43 @@
      "d": "s"
     },
     {
+     "i": "Proof of Citizenship to Register",
+     "k": "proof_of_citizenship",
+     "l": "Would require documentary proof of U.S. citizenship to register to vote in federal elections.",
+     "d": "s"
+    },
+    {
+     "i": "Sanctions on Russia",
+     "k": "russia_sanctions"
+    },
+    {
+     "i": "Stop Fentanyl & Cartels",
+     "k": "immig_fentanyl",
+     "l": "Would provide at least $175 million to stop fentanyl coming into the U.S.",
+     "d": "s"
+    },
+    {
      "i": "Support for Israel",
      "k": "israel_support",
      "l": "Would direct at least $3.3 billion in military financing to Israel and keep the U.S. embassy in Jerusalem; the House passed it 217-209.",
      "d": "s"
+    },
+    {
+     "i": "Support for Taiwan",
+     "k": "taiwan_support",
+     "l": "Would fund the American Institute in Taiwan and bar maps that wrongly show Taiwan's territory.",
+     "d": "s"
+    },
+    {
+     "i": "U.S. Military Support for Israel",
+     "k": "israel_military_aid",
+     "l": "Would provide $3.3 billion in military financing grants for Israel.",
+     "d": "s"
+    },
+    {
+     "i": "Ukraine",
+     "k": "ukraine_policy",
+     "l": "Would bar aid to governments that back the annexation of Crimea and bar recognizing Russian rule there."
     },
     {
      "i": "Voter ID & Election Integrity",

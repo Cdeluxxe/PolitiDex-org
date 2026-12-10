@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 225,
+  "count": 228,
   "keys": [
     "aca_subsidies",
     "ai_deepfakes_elections",
@@ -139,7 +139,9 @@
     "medical_freedom",
     "medicare",
     "mifepristone",
+    "military_cyber_ai",
     "military_draft",
+    "military_pay_families",
     "mine_cleanup",
     "minimum_wage",
     "national_debt",
@@ -150,6 +152,7 @@
     "noncompete_agreements",
     "north_korea_policy",
     "nuclear_power",
+    "nuclear_weapons",
     "opioid_crisis",
     "paid_leave",
     "pandemic_preparedness",
@@ -1805,6 +1808,16 @@
       "chemical abortion",
       "comstock act"
     ],
+    "military_cyber_ai": [
+      "cyber command",
+      "cybercom",
+      "cyber mission force",
+      "military ai",
+      "defense ai",
+      "artificial intelligence in the military",
+      "autonomous weapons",
+      "pentagon ai"
+    ],
     "military_draft": [
       "selective service",
       "military draft",
@@ -1812,6 +1825,18 @@
       "draft registration",
       "conscription",
       "register for the draft"
+    ],
+    "military_pay_families": [
+      "military pay",
+      "troop pay",
+      "pay raise for troops",
+      "basic allowance for housing",
+      "housing allowance",
+      "military families",
+      "military spouses",
+      "military child care",
+      "basic needs allowance",
+      "service member pay"
     ],
     "mine_cleanup": [
       "abandoned mine",
@@ -1892,6 +1917,20 @@
       "small modular reactors",
       "advanced nuclear",
       "nuclear plant"
+    ],
+    "nuclear_weapons": [
+      "nuclear weapons",
+      "nuclear deterrent",
+      "nuclear deterrence",
+      "nuclear triad",
+      "sentinel icbm",
+      "icbm",
+      "nuclear modernization",
+      "nnsa",
+      "nuclear stockpile",
+      "arms control",
+      "new start",
+      "nuclear arms"
     ],
     "opioid_crisis": [
       "opioid crisis",
