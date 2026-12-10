@@ -6,6 +6,42 @@
         "k": "pesticide_rules",
         "why": "Passed text delays pesticide registration review to 2031 and adds species-protection steps; cuts both ways, so tagged with no side."
       }
+    ],
+    "119|H.R. 8800": [
+      {
+        "k": "proof_of_citizenship",
+        "why": "Div. E (SAVE America Act), Sec. 4802 requires documentary proof of citizenship to register to vote. Tag-only until the owner decides whether a defense bill vote should score on it."
+      },
+      {
+        "k": "voter_id",
+        "why": "Div. E (SAVE America Act), Sec. 4803 requires photo ID to vote. Tag-only until the owner decides whether a defense bill vote should score on it."
+      },
+      {
+        "k": "lgbtq_rights",
+        "why": "Secs. 709 and 579B (from adopted floor amendments) limit transgender health coverage and sports participation. Tag-only until the owner decides whether to score these riders at the bill level."
+      },
+      {
+        "k": "trans_athletes",
+        "why": "Sec. 579B limits school sports at Defense Department schools by sex. Tag-only until the owner decides whether to score this rider at the bill level."
+      },
+      {
+        "k": "gun_rights",
+        "why": "Sec. 1099E sets a process for personnel to carry firearms on base. Tag-only until the owner decides whether to score this rider at the bill level."
+      },
+      {
+        "k": "union_rights",
+        "why": "Sec. 1115 blocks funds for Executive Order 14251, which ended collective bargaining for many defense civilians. Tag-only until the owner decides whether to score this rider at the bill level."
+      },
+      {
+        "k": "ukraine_policy",
+        "why": "Sec. 1252 asks for a report on Russia targeting religious sites in Ukraine. A report with no aid and no clear side, so tagged only."
+      }
+    ],
+    "119|S. 2296": [
+      {
+        "k": "military_pay_families",
+        "why": "Title VI makes small changes to how allowances are figured and explained. No clear raise or cut, so tagged with no side."
+      }
     ]
   }
 }

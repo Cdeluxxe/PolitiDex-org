@@ -496,6 +496,70 @@
           "supportMeaning": "yea_supports",
           "rationale": "Division I, title V: sec. 5505 (Reducing Homelessness Through Program Reform Act) raises the Emergency Solutions Grants administrative cost cap in sec. 418 of the McKinney-Vento Homeless Assistance Act from 7.5 percent to 10 percent and rewrites the Continuum of Care program, and sec. 5506 lets a recipient waive the sec. 415(b) spending cap for fiscal years 2026 through 2029 while requiring the Secretary to deny that waiver to any recipient that relocates people or their property without providing emergency shelter, rapid rehousing, transitional housing or other permanent housing. Title VI, sec. 5603 is the Housing Unhoused Disabled Veterans Act; title VII, sec. 5703 adds oversight of the United States Interagency Council on Homelessness. A yea enacts them. Weighted 20: a handful of sections inside one division.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
+        },
+        {
+          "issueKey": "ukraine_aid",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 1223, 1226-1228. Sec. 1223 extends and changes the Ukraine Security Assistance Initiative, letting its funds carry across fiscal years. Secs. 1226-1228 cover USAI equipment, a policy statement on the initiative and intelligence support for Ukraine. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
+        },
+        {
+          "issueKey": "ukraine_policy",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XII, Subtitle C (Secs. 1221-1230). Subtitle C extends the ban on funds that would recognize Russian control of Ukrainian territory (Sec. 1221), extends USAI (Sec. 1223) and plans weapons depot maintenance for Ukraine (Sec. 1224). A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
+        },
+        {
+          "issueKey": "taiwan_support",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 1236-1238, 1242-1243. Sec. 1236 widens the Taiwan Security Cooperation Initiative, Sec. 1237 sets up a joint drone and counter-drone program with Taiwan, and Secs. 1242-1243 cover a defense industry partnership and inviting Taiwan to RIMPAC. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
+        },
+        {
+          "issueKey": "china_policy",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XVII (FIGHT China Act, Secs. 1701-1741). Title XVII lets the President sanction covered Chinese military-linked companies (Sec. 1711), requires notice of or bars certain U.S. investments in Chinese national security technology (Sec. 1721), and sets rules for a list of Chinese military companies (Sec. 1731). A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
+        },
+        {
+          "issueKey": "nuclear_weapons",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XV, Subtitle B (Secs. 1511-1521); Div. C, Sec. 3101. Sec. 1511 requires the Sentinel intercontinental ballistic missile to reach initial operational capability by September 30, 2033. Sec. 1517 changes the timeline for a nuclear-armed sea-launched cruise missile, and Sec. 3101 authorizes funds for the National Nuclear Security Administration. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
+        },
+        {
+          "issueKey": "military_cyber_ai",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XVI, Subtitles A and C (Secs. 1601-1610D, 1621-1628). Subtitle A sets a cyber workforce strategy, a Cyber Command AI roadmap with industry (Sec. 1602) and budget planning for the cyber mission force. Subtitle C covers AI sandboxes, AI model assessment and security rules for military AI. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
+        },
+        {
+          "issueKey": "cybersecurity",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XVI, Subtitle B (Secs. 1611-1620D). Subtitle B covers Defense Department cybersecurity and information technology, including how its networks are defended. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
+        },
+        {
+          "issueKey": "child_care",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 556, 558-559. Sec. 556 supports more early child care options for military families, Sec. 558 is a pilot to hire and keep child care workers, and Sec. 559 reports on unmet child care need near bases. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
         }
       ]
     },
@@ -633,6 +697,86 @@
           "supportMeaning": "yea_supports",
           "rationale": "Title XII, Subtitle C is headed \"Matters relating to Israel\": Sec. 1221 extends the war reserve stockpile authority for Israel, Sec. 1222 extends United States-Israel anti-tunnel and subterranean warfare cooperation, and Sec. 1223 extends cooperation on countering unmanned aerial systems. Sec. 219 establishes a United States-Israel Defense Technology Cooperation Initiative. A yea enacts all four and keeps U.S. security aid and joint weapons development flowing; a nay blocks the bill that carries them. Weighted 40 for share of the vehicle: this is a subtitle plus one section inside a defense authorization, not the bill's purpose.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800rh/xml/BILLS-119hr8800rh.xml"
+        },
+        {
+          "issueKey": "military_pay_families",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title VI, Subtitles A-D (Secs. 601-632). Sec. 603 gives a one-time increase to special and incentive pays and adjusts them each year after. Secs. 611-614 change the basic needs allowance, the housing allowance and the cost-of-living allowance. Subtitle C changes leave, and Sec. 632 raises the death gratuity. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "child_care",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title V, Subtitle H (Secs. 572-579E). Sec. 572 sets up grants to add infant and toddler child care in high-cost areas. Secs. 573-574 widen in-home child care help, including au pairs, and Sec. 579E supports more early child care options for military families. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "end_dei",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 514. Sec. 514 requires military personnel actions such as promotions and command selection to be based only on merit, fitness and performance, and bars considering race, ethnicity or national origin. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "religious_liberty",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title V, Subtitle K (Secs. 599-599F). Subtitle K writes the duties and protections of Army, Navy and Air Force chaplains into law, including their right to serve by their faith. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "taiwan_support",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 1246, 1249B-1249D. Sec. 1246 makes up to $1,000,000,000 available in fiscal year 2027 for the Taiwan Security Cooperation Initiative. Secs. 1249B-1249D set up a defense industry partnership and joint research with Taiwan and a plan for Taiwan to join the RIMPAC exercise. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "china_policy",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 644, 1243-1245, 1812, 1814, 1848. Secs. 1243-1244 extend and widen public reporting of Chinese military companies in the U.S. Secs. 1812, 1814 and 1848 bar or exclude Chinese military company products, Chinese-made optical fiber and certain Chinese chips, and Sec. 644 bars Chinese seafood in commissaries. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "border_security",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 1099A, 1089R. Sec. 1099A makes Defense Department support to civil authorities at the southwest border a named operation, to plan, budget and report on it as one effort. Sec. 1089R requires a plan for domain awareness at the southern land border. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "cybersecurity",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XV, Subtitle A (Secs. 1501-1511); Sec. 1706. Title XV, Subtitle A covers defense cybersecurity, including incident reporting for critical contractors (Sec. 1508). Sec. 1706 reauthorizes the Cybersecurity Act of 2015, the law on sharing cyber threat information. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "military_cyber_ai",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XV, Subtitle B (Secs. 1521-1526); Secs. 240, 242, 258. Sec. 1523 sets up a framework to deploy AI models on Defense Department platforms within 30 days, and Sec. 1524 updates policy on autonomous and AI-enabled systems. Secs. 240, 242 and 258 cover joint AI research, a secure AI data center demonstration and an AI adoption strategy. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "nuclear_weapons",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XVI, Subtitle C (Secs. 1631-1640); Div. C, Sec. 3101. Title XVI, Subtitle C covers nuclear forces, including a plan for the stockpile and delivery systems (Sec. 1633). Sec. 3101 authorizes funds for the National Nuclear Security Administration, including a new plutonium building at Los Alamos. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
         }
       ]
     },

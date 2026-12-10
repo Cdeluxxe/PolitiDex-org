@@ -19187,6 +19187,44 @@
       "Would renew farm commodity programs, dairy support and crop insurance through fiscal year 2031.",
     'H.R. 1|119|farm_programs':
       "Raised farm reference prices and crop insurance support, and extended Dairy Margin Coverage.",
+    // Big-bill deep mapping, batch 1A (119th). Lines are from each bill's own sections (GovInfo
+    // BILLS-119hr8800eh, BILLS-119s2296es).
+    'H.R. 8800|119|military_pay_families':
+      "Would raise special and incentive pays, change the housing allowance and raise the death gratuity for service members.",
+    'H.R. 8800|119|child_care':
+      "Would add child care grants and in-home child care help for military families.",
+    'H.R. 8800|119|end_dei':
+      "Would require military promotions and assignments to rest only on merit and bar considering race.",
+    'H.R. 8800|119|religious_liberty':
+      "Would write protections for military chaplains into law.",
+    'H.R. 8800|119|taiwan_support':
+      "Would make up to $1 billion available for Taiwan security cooperation and start joint defense work with Taiwan.",
+    'H.R. 8800|119|china_policy':
+      "Would bar the Pentagon from buying certain Chinese-made goods and widen reporting on Chinese military companies.",
+    'H.R. 8800|119|border_security':
+      "Would make military support at the southwest border a named operation.",
+    'H.R. 8800|119|cybersecurity':
+      "Would reauthorize the Cybersecurity Act of 2015 and add cyber incident reporting for key defense contractors.",
+    'H.R. 8800|119|military_cyber_ai':
+      "Would speed up how the military adopts artificial intelligence.",
+    'H.R. 8800|119|nuclear_weapons':
+      "Would authorize funds for the nuclear weapons program and set rules for U.S. nuclear forces.",
+    'S. 2296|119|ukraine_aid':
+      "Would have extended the Ukraine Security Assistance Initiative and intelligence support for Ukraine.",
+    'S. 2296|119|ukraine_policy':
+      "Would have kept U.S. security help for Ukraine going and barred funds that recognize Russian control of Ukrainian land.",
+    'S. 2296|119|taiwan_support':
+      "Would have widened Taiwan security cooperation and started a joint drone program with Taiwan.",
+    'S. 2296|119|china_policy':
+      "Would have allowed sanctions on Chinese military-linked companies and limited some U.S. investment in Chinese technology.",
+    'S. 2296|119|nuclear_weapons':
+      "Would have set a 2033 deadline for the Sentinel missile and authorized funds for the nuclear weapons program.",
+    'S. 2296|119|military_cyber_ai':
+      "Would have built up Cyber Command and set rules for bringing AI into the military.",
+    'S. 2296|119|cybersecurity':
+      "Would have strengthened cybersecurity for Defense Department networks.",
+    'S. 2296|119|child_care':
+      "Would have supported more child care options and child care workers for military families.",
     // Tagger audit batch 8 (119th). Lines are from each bill's official title or CRS
     // summary (GovInfo BILLSTATUS).
     'H.R. 7909|119|medicare':
