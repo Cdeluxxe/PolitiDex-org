@@ -14,7 +14,7 @@
 --        H.R. 6665   Consolidated Interim Storage Facility Restriction Act of 2025: nuclear_waste_storage Opposes.
 --        H.R. 10143  Jobs, Not Waste Act of 2026 (Yucca Mountain): nuclear_waste_storage Opposes.
 --        H.R. 10225  No Federal Taxpayer-Funded Housing for Illegal Aliens Act of 2026: immigrant_benefits Supports,
-                   housing_support Opposes (owner ruling, Dec 10, 2026).
+--                    housing_support Opposes (owner ruling, Dec 10, 2026).
 --   The first key of each bill is primary (weight 100), any other is weight 60.
 -- Every measure here is only introduced: it has NO roll call, no vr_positions and no sponsorship
 -- rows. No vr_positions, roll call or member vote is written, so no member score moves.
