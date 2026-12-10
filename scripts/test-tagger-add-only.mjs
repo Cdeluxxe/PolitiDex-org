@@ -246,6 +246,59 @@ section("per-topic loop, batch 1");
   ok(r.every((c) => !P.shouldAutoApprove(c)), "a topic phrase in text alone (no summary) never auto-approves");
 }
 
+// ── 9. per-topic loop, batch 2 ──────────────────────────────────────────────
+section("per-topic loop, batch 2");
+{
+  const tags = (sec) => C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: sec }).tags;
+  const t = (sec, k, msg) => { const r = tags(sec); ok(!r.includes(k), `${msg} (got ${r})`); };
+  const y = (sec, k, msg) => { const r = tags(sec); ok(r.includes(k), `${msg} (got ${r})`); };
+  // privacy_rights
+  t("2. Records (a) In general Records shall be withheld if disclosure would constitute a clearly unwarranted invasion of personal privacy, and data shall be kept consistent with applicable privacy laws.", "privacy_rights", "FOIA privacy exemption / 'consistent with privacy laws' do not tag privacy_rights");
+  t("2. Monitoring (a) In general The Secretary shall carry out public health surveillance and conduct ongoing surveillance of exposure among veterans.", "privacy_rights", "health surveillance does not tag privacy_rights");
+  t("2. Limitation The manufacturer is not liable for (1) consequential damages; (2) loss of data, privacy, or personal data; or (3) lost profits.", "privacy_rights", "'loss of data, privacy' in a damages list does not tag privacy_rights");
+  y("2. Cameras (a) In general A body camera shall not be equipped with or employ any facial recognition technology.", "privacy_rights", "…but a facial recognition ban does");
+  y("3. Protecting privacy of donors (a) In general An agency may not collect donor information from a tax-exempt organization.", "privacy_rights", "…and protecting the privacy of donors does");
+  // cut_spending
+  t("2. Formula (a) In general The State shall maintain its support for education relative to the State's overall spending.", "cut_spending", "bare 'spending' does not tag cut_spending");
+  t("2. Status (a) Rescission The Secretary may rescind the status of an alien who fails to comply, and such rescission shall be final.", "cut_spending", "rescission of a status does not tag cut_spending");
+  t("2. Location The building is as described under the Omnibus Spending Reduction Act of 1993.", "cut_spending", "the Omnibus Spending Reduction Act name does not tag cut_spending");
+  y("2. Rescission of certain balances The unobligated balances of amounts appropriated to the Internal Revenue Service are hereby rescinded.", "cut_spending", "…but rescinding unobligated balances does");
+  // medical_freedom
+  t("2. Mandates (a) In general This Act does not mandate any action, and nothing in it imposes unfunded mandates on States.", "medical_freedom", "a generic 'mandate' does not tag medical_freedom");
+  t("2. Consent (a) In general Each participant shall provide informed consent before joining the pilot program.", "medical_freedom", "informed consent for a program does not tag medical_freedom");
+  y("2. Study The Secretary shall study separations of members of the Armed Forces due to the mandate to receive the COVID-19 vaccine.", "medical_freedom", "…but the COVID-19 vaccine mandate does");
+  // healthcare
+  t("2. Benefits (a) In general Grantees may provide staff benefits, such as health insurance and retirement, and recruitment bonuses.", "healthcare", "health insurance as a staff benefit does not tag healthcare");
+  t("2. Industrial base (a) In general The Secretary shall assess chip supply chains and protection of advanced chip production.", "healthcare", "'chip' (semiconductors) does not tag healthcare");
+  t("2. Matching (a) In general The recipient shall meet the cost-sharing requirements for the research award.", "healthcare", "research cost-sharing does not tag healthcare");
+  y("2. Coverage (a) In general A group health plan and a health insurance issuer shall provide coverage for contraceptives without cost-sharing.", "healthcare", "…but health plan coverage without cost-sharing does");
+  // public_schools
+  t("2. Outreach (a) In general The Secretary shall award grants for outreach, enrollment, and public education about the program.", "public_schools", "a public education (outreach) campaign does not tag public_schools");
+  t("2. Advisory board The board shall include child care directors, teachers, and parents.", "public_schools", "teachers named in a board list do not tag public_schools");
+  y("2. Funds (a) In general The Federal payment shall provide supplemental funds to the public schools of the District.", "public_schools", "…but funds to the public schools do");
+  // back_police
+  t("2. Exemption Equipment used by an emergency services organization, such as police, fire, or medical and emergency rescue services, is exempt.", "back_police", "police as an example of first responders does not tag back_police");
+  // econ_trade
+  t("2. Records Any person who manufactures, imports, or exports the product shall keep records, and the Commission shall enforce its duties.", "econ_trade", "bare imports / exports / duties do not tag econ_trade");
+  y("3. Duty increase for imports of unmanned aircraft from the People's Republic of China The rate of duty shall be increased to 50 percent.", "econ_trade", "…but a duty increase on imports does");
+  // infrastructure
+  t("2. Grants (a) In general The Secretary shall award cannabis research infrastructure grants and expand information technology infrastructure.", "infrastructure", "research / IT 'infrastructure' does not tag infrastructure");
+  y("2. Grants (a) In general The Secretary shall award grants to build broadband infrastructure in rural areas.", "infrastructure", "…but broadband infrastructure does");
+  // edu_college_cost
+  t("2. Electors The State shall appoint electors to the Electoral College under this section.", "edu_college_cost", "the Electoral College does not tag edu_college_cost");
+  t("2. Partners The Secretary shall collaborate with institutions of higher education and federally funded research centers.", "edu_college_cost", "'higher education' as a research partner does not tag edu_college_cost");
+  y("321. Application of the College Access Act The College Access Act shall apply to residents of the District.", "edu_college_cost", "…but the College Access Act does");
+  // gov_transparency
+  t("2. Records (a) In general Proprietary information of a manufacturer shall not be disclosed, and the plan discloses its assumptions.", "gov_transparency", "bare disclose / disclosed do not tag gov_transparency");
+  t("2. Screening Individuals who apply to the commission are screened for conflicts of interest with contractors.", "gov_transparency", "conflicts of interest with contractors do not tag gov_transparency");
+  t("2. Eligibility (a) In general A nonprofit is eligible for a loan if it does not spend more than 15 percent of its budget on lobbying activities.", "gov_transparency", "lobbying limits in a loan rule do not tag gov_transparency");
+  y("5. Lobbyist revolving door to Congress A former Member of Congress may not lobby for 5 years.", "gov_transparency", "…but the revolving door does");
+  y("7. Financial disclosure reports by pardon recipients (a) In general Each recipient shall file a financial disclosure report.", "gov_transparency", "…and financial disclosure reports do");
+  // audit_spending phrase no longer reaches across sentences of other text
+  t("2. Post-election audits of results (a) Authorizing use of funds Funds may be used for election audits.", "audit_spending", "election audits of results do not tag audit_spending");
+  y("2. Reports Each grantee shall report the results of an audit of the expenditures of the grant funds.", "audit_spending", "…but an audit of the expenditures of grant funds does");
+}
+
 console.log(failures.length ? `✗ ${failures.length} failed, ${passed} passed` : `✓ tagger add-only: ${passed} checks passed`);
 for (const f of failures) console.log(`  ✗ ${f}`);
 process.exit(failures.length ? 1 : 0);
