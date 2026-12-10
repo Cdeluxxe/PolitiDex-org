@@ -64,6 +64,7 @@ const NUM = "S. 5653";
 const KEY = `119|${NUM}`;
 const PAGE = `/b/119/${encodeURIComponent(NUM)}`;
 const LEDGER = JSON.parse(R("db/bill-standard/119-s-5653.json"));
+const SEEDED_ROLLS = LEDGER.votes.rollcalls.filter((r) => r.date <= "2026-11-18");
 const DOCS = JSON.parse(R("db/bill-docs.json")).docs;
 const DOC = DOCS[KEY];
 must(LEDGER && Array.isArray(LEDGER.issues), "the S. 5653 ledger is readable");
@@ -290,7 +291,7 @@ for (const f of ["netlify/lib/vr-ingest.ts", "netlify/lib/vr-issue-proposals-db.
   ok(!/target: \[vrMeasureIssues\.measureId, vrMeasureIssues\.issueKey\]/.test(R(f)), `${f} no longer upserts against the retired two-column index`);
 }
 eq((MIG.match(/INSERT INTO vr_rollcalls/g) || []).length, 6, "six roll calls");
-for (const rc of LEDGER.votes.rollcalls) {
+for (const rc of SEEDED_ROLLS) {
   has(MIG, `'senate', 119, ${rc.session}, ${rc.roll}, TIMESTAMPTZ '${rc.date}T12:00:00-05:00', ${sq(rc.question)}, ${sq(rc.actionType)}`, `roll ${rc.roll} with its own question and type`);
 }
 eq((MIG.match(/^    \(rc, '/gm) || []).length, 600, "600 member votes, all 100 senators on each roll");
@@ -379,6 +380,7 @@ section("9 · the text became law through H.R. 2347; S. 5653 did not pass");
   const NMIG = R(NEW);
   const all = readdirSync(join(ROOT, "netlify/database/migrations")).filter((f) => /^\d{14}_/.test(f)).sort();
   ok(all.indexOf(NEW.split("/").pop()) > all.indexOf("20270101000902_fy26_ndaa_vehicle_fix.sql"), "the new migration sorts after every migration that existed when it was added (later migrations may follow it)");
+  ok(all.indexOf("20270101001004_vr_baaja_final_votes_270_332.sql") > all.indexOf(NEW.split("/").pop()), "the BAAJA final-votes migration (001004) is present and sorts after it; other later migrations (001002, 001003, future ones) may follow");
   ok(!/\bUPDATE\b|\bDELETE\b|\bDROP\b|\bALTER\b/i.test(NMIG.replace(/^--.*$/gm, "")), "the new migration only inserts");
   ok(!/vr_rollcalls|vr_member_votes|vr_measure_issues|vr_measures\b[^\n]*\bSET\b|INSERT INTO vr_measures\b/.test(NMIG.replace(/^--.*$/gm, "")), "it touches no roll call, member vote, mapping, or the measure's status");
   has(NMIG, "INSERT INTO vr_measure_actions", "it adds timeline rows");
@@ -389,6 +391,42 @@ section("9 · the text became law through H.R. 2347; S. 5653 did not pass");
   has(NMIG, "'other', v.chamber, v.action_date, 'H.R. 2347 (floor vehicle) — ' || v.txt", "rows are filed as stage 'other' with the floor-vehicle prefix, like the seed's vehicle rows");
   ok(!/'enacted'/.test(NMIG.replace(/^--.*$/gm, "")), "no row is given the stage 'enacted' (which would say S. 5653 itself was enacted)");
   has(NMIG, "WHERE NOT EXISTS", "it is idempotent");
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+section("10 · the two final votes: Senate roll 270 and House roll 332");
+// ═════════════════════════════════════════════════════════════════════════════
+{
+  const FIN = "netlify/database/migrations/20270101001004_vr_baaja_final_votes_270_332.sql";
+  const FM = R(FIN);
+  const code = FM.replace(/^--.*$/gm, "");
+  const r270 = LEDGER.votes.rollcalls.find((r) => r.roll === 270 && r.chamber === "senate");
+  const r332 = LEDGER.votes.rollcalls.find((r) => r.roll === 332 && r.chamber === "house");
+  ok(!!r270 && !!r332, "ledger: holds Senate roll 270 and House roll 332");
+  must(r270 && r332, "rolls 270 and 332 are in the ledger");
+  eq(`${r270.totals.yea}-${r270.totals.nay}`, "62-33", "roll 270 totals are the official 62-33 (senate.gov)");
+  eq(`${r332.totals.yea}-${r332.totals.nay}`, "249-176", "roll 332 totals are the official 249-176 (Clerk)");
+  eq(r270.totals.notVoting, 5, "roll 270: 5 not voting");
+  eq(r332.totals.notVoting, 8, "roll 332: 8 not voting");
+  eq(r270.members.length, 100, "roll 270: all 100 senators");
+  eq(r332.members.length, 433, "roll 332: 433 recorded voters");
+  eq(r332.rosterLinked, "432 of 433", "roll 332: 432 of 433 linked to the roster");
+  const blair = r332.members.find((m) => m.bioguideId === "B001328");
+  ok(blair && blair.politicianId === null && blair.vote === "Nay", "Rep. Everton Blair (B001328) is kept, voted Nay, politicianId null");
+  eq(r270.actionType, "passage", "roll 270 is typed passage");
+  eq(r332.actionType, "passage", "roll 332 (concurrence) is typed passage, like vr-normalize.ts");
+  ok(["capito", "lee", "whitehouse", "heinrich"].every((p) => r270.members.find((m) => m.politicianId === p).vote === "Yea"), "the four sponsors voted Yea on 270");
+  eq((code.match(/INSERT INTO vr_rollcalls/g) || []).length, 2, "migration: two roll calls");
+  has(FM, "'senate', 119, 2, 270, TIMESTAMPTZ '2026-11-19T12:00:00-05:00', 'On Passage of the Bill H.R. 2347', 'passage'", "migration: roll 270 with its own question and type");
+  has(FM, "'house', 119, 2, 332, TIMESTAMPTZ '2026-12-01T12:00:00-05:00', 'On Motion to Concur in the Senate Amendment H.R. 2347', 'passage'", "migration: roll 332 with its own question and type");
+  eq((code.match(/^    \(rc, '/gm) || []).length, 100 + 432, "migration: 100 senator votes + 432 House votes (Blair has no roster row)");
+  ok(!code.includes("B001328") && !/\(rc, NULL/.test(code), "migration: no row for the unlinked voter");
+  ok(!/\bUPDATE\b|\bDELETE\b|\bDROP\b|\bALTER\b|vr_measure_issues|vr_measures\b[^\n]*SET|INSERT INTO vr_measures\b/.test(code), "migration: only inserts roll calls and member votes; no mapping, status or scoring change");
+  ok((code.match(/ON CONFLICT/g) || []).length === 4, "migration: every insert is ON CONFLICT DO NOTHING");
+  for (const r of [r270, r332]) {
+    const yes = r.members.filter((m) => m.vote === "Yea").length, no = r.members.filter((m) => m.vote === "Nay").length;
+    ok(yes === r.totals.yea && no === r.totals.nay, `roll ${r.roll}: member rows add up to the totals`);
+  }
 }
 
 console.log(`\n   ${failures.length ? "✗" : "✓"} baaja bill file: ${passed} passed, ${failures.length} failed`);
