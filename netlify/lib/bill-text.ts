@@ -223,6 +223,10 @@ const AGENCY_NAMES: RegExp[] = [
   // FOIA-style privacy exemptions and "consistent with privacy laws" lines.
   /\b(?:clearly )?unwarranted invasion of (?:personal )?privacy\b|\bconsistent with (?:applicable )?(?:Federal )?privacy (?:and security )?(?:laws?|regulations?|requirements|protections)\b|\bHIPAA privacy(?: and security)?(?: rules?| regulations?)?\b|\bPrivacy Act of 1974\b/gi,
   /\bElectoral College\b/g,
+  // Batch 3 name and list strips.
+  /\bundocumented (?:orphaned )?(?:oil and gas )?wells?\b/gi,
+  /\blegal status of (?:the )?seat of (?:the )?Government\b/gi,
+  /\b(?:technology|equipment) for use by law enforcement\b[^.;]{0,80}/gi,
   /\bOmnibus Spending Reduction Act(?: of \d{4})?\b/gi,
   // Damages lists ("loss of data, privacy, or ...").
   /\bloss of data, privacy,?(?: or)?[^.;]{0,40}/gi,
@@ -302,7 +306,7 @@ export const TOPIC_PHRASES: Record<string, RegExp> = {
   term_limits: /\bterm limits?\b|\bNo person who has served (?:\w+|\d+) (?:full )?terms? as (?:a )?(?:Representative|Senator)\b|\bNo person (?:shall|may) (?:be elected|serve) as (?:a )?(?:Representative|Senator)s? (?:for )?more than\b/i,
   public_health_vs_chemical_liability: /\bpesticides?\b.{0,150}\b(?:liab\w+|injur\w+|label\w*|failure to warn|harm)\b/i,
   ai_jobs_automation: /\b(?:automation|artificial intelligence)\b[^.;]{0,100}\b(?:displac\w+|layoffs?|job loss\w*|entry-level|affected workers|worker (?:retraining|transition))|\b(?:displac\w+|layoffs?|job loss\w*|entry-level employment|populations affected|workers affected|workforce transition)\b[^.;]{0,100}\b(?:automation|artificial intelligence)\b|\bautomation assets?\b/i,
-  back_police: /\b(?:killing|killed|targeting|murder|assault\w*)(?: or (?:targeting|attempted murder|attempting to kill))? of (?:a |any )?(?:Federal, State, or local )?(?:law enforcement officers?|police officers?)\b|\bbody-worn cameras?\b/i,
+  back_police: /\b(?:killing|killed|targeting|murder|assault\w*)(?: or (?:targeting|attempted murder|attempting to kill))? of (?:a |any )?(?:Federal, State, or local )?(?:law enforcement officers?|police officers?)\b|\bbody(?:-worn)? cameras?\b/i,
   privacy_rights: /\b(?:protect\w*|insulat\w*) (?:the )?privacy (?:of|and security of)\b|\bprivacy (?:rights|protections?|safeguards)\b|\bfacial recognition\b|\b(?:collect\w*|sell\w*|shar\w*|retain\w*|collection of) (?:of )?personal (?:data|information)\b|\bwarrantless\b|\b(?:mass|government|electronic) surveillance\b|\bdata brokers?\b|\blocation data\b/i,
   cut_spending: /\bunobligated balances\b[^.;]{0,200}\b(?:rescind\w*|rescission)\b|\b(?:rescission|rescinded)\b[^.;]{0,80}\bunobligated balances\b|\bspending (?:cuts?|caps?|limits?|reductions?)\b|\breduc\w+ (?:in )?(?:Federal|government) spending\b|\bomnibus (?:budget reconciliation|appropriations?) (?:or appropriation )?(?:bill|measure|act)s?\b/i,
   medical_freedom: /\b(?:vaccin\w+|mask)\b[^.;]{0,40}\bmandates?\b|\bmandates? to receive (?:the )?(?:COVID[-–]19 )?vaccin\w*\b/i,
@@ -312,13 +316,16 @@ export const TOPIC_PHRASES: Record<string, RegExp> = {
   infrastructure: /\b(?:broadband|transportation|water|wastewater|highway|physical|public|energy|surface transportation) infrastructure\b|\broads,? (?:and )?bridges\b/i,
   edu_college_cost: /\bCollege Access Act\b|\btuition[- ]free\b|\bfree (?:community )?college\b|\bcollege (?:affordability|costs?|tuition)\b|\btuition (?:assistance|grants?|payments?)\b|\bstudent (?:loans?|debt|aid)\b|\bPell Grants?\b|\bloan repayment\b/i,
   gov_transparency: /\bfinancial disclosure\b|\bpublic(?:ly)? disclos\w+[^.;]{0,60}\b(?:Members? of Congress|lobby\w+|contributions?|donors?)\b|\bOffice of Government Ethics\b|\b(?:House|Senate) Ethics Committee\b|\bCommittee on Ethics\b|\bLobbying Disclosure\b|\bdisclosures? relating to lobbying\b|\brevolving door\b|\bconflicts? of interest\b[^.;]{0,80}\b(?:Members? of Congress|Federal officials?|senior (?:Federal )?officials?|executive branch|the President)\b|\bFreedom of Information Act\b|\btransparency (?:in|of|to enforce) (?:the )?(?:Federal|government|regulatory|Voting)\b|\bpromoting transparency\b|\btransparency and accountability\b|\bperformance targets and transparency\b|\b(?:increase|greater) transparency\b|\bpublicly available record of each\b|\binform the public of the (?:nature and )?bases? of (?:rules|regulations|guidance)\b/i,
+  lower_taxes: /\b(?:reduc\w+|lower\w*|cut\w*) (?:the )?(?:individual |corporate )?(?:income )?tax rates?\b|\btax (?:cuts?|relief) for\b/i,
+  datacenter_power: /\bdata cent(?:er|re)s?\b[^.;]{0,80}\b(?:energy|electricity|power|grid|ratepayers?)\b|\b(?:energy|electricity|power|grid|ratepayers?)\b[^.;]{0,80}\bdata cent(?:er|re)s?\b/i,
+  farm_programs: /\bfarm programs?\b|\bcrop insurance\b|\bprice loss coverage\b|\bagriculture risk coverage\b/i,
   irs_funding: /\b(?:enforcement activities|funding|appropriat\w+|amounts? made available)\b[^.;]{0,60}\bInternal Revenue Service\b|\bInternal Revenue Service\b[^.;]{0,30}\b(?:funding|appropriations?|workforce|staffing)\b/i,
   tech_balance: /\b(?:operators?|providers?) of (?:a |an )?(?:social media|covered) platforms?\b|\bsocial media (?:platforms?|compan\w+)\b[^.;]{0,100}\b(?:shall|may not|requir\w+|prohibit\w*|liab\w+|minors?)\b|\bage verification\b[^.;]{0,80}\b(?:accounts?|users?|platforms?|chatbots?|online|websites?|AI systems?)\b|\b(?:accounts?|users?|platforms?|chatbots?|online|websites?|AI systems?)\b[^.;]{0,80}\bage verification\b|\bkids online\b|\bonline safety\b/i,
   congress_oversight: /\b(?:congressional|Congress['’]s?) oversight\b|\bcommittees? of (?:the )?(?:Congress|House of Representatives|Senate)\b[^.;]{0,80}\b(?:subpoena\w*|testimony|hearings?|oversight)\b|\b(?:testify|testimony) before (?:Congress|the (?:appropriate )?(?:congressional )?committees?)\b/i,
   strong_defense: /\bNational Defense \(050\)|\bdefense (?:budget|spending|industrial base|readiness)\b|\bmilitary (?:readiness|modernization|end strength)\b|\bpeace through strength\b|\bProcurement of (?:Aircraft|Missiles|Ammunition|Weapons)\b|\bShipbuilding and Conversion\b|\bdeter\w* (?:military )?aggression\b/i,
   housing: /\baffordable (?:housing|homes?)\b|\bhousing (?:trust fund|units?|supply|affordability|vouchers?|construction|market)\b|\brental housing\b|\bsingle-family (?:homes?|residences?)\b|\bmortgage (?:interest|loans?|insurance|lenders?)\b|\bhome ?buyers?\b|\bhomeownership\b|\blow-income housing\b|\bpublic housing\b/i,
   states_federal_power: /\bpreclearance\b[^.;]{0,120}\b(?:voting|elections?)\b|\b(?:voting|elections?)\b[^.;]{0,120}\bpreclearance\b|\bfull faith and credit\b|\b(?:restor\w*|cooperative) federalism\b|(?<!United )\bStates? (?:shall|may) (?:have|retain) (?:the )?(?:sole|exclusive|primary) authority\b/i,
-  audit_spending: /\baudit\w* of (?:the )?(?:[A-Z][\w,]* ){0,8}(?:Federal Reserve|Board of Governors|Department of Defense)\b|\baudit\w* of (?:the )?(?:financial statements|improper payments|expenditures|use of (?:the )?funds)\b|\b(?:Federal Reserve|Board of Governors)\b[^.;]{0,80}\baudit\w*\b|\baudit the Fed\b/i,
+  audit_spending: /\bOffice of (?:the )?Inspector General\b[^.;]{0,30}\b(?:necessary expenses|additional amount)\b|\bInspector General\b[^.;]{0,15}\bFor an additional amount\b|\bInspectors? General(?: Act of 1978)?\b[^.;]{0,40}\baudits?\b|\b(?:funds|costs)\b[^.;]{0,80}\breviewed by the Inspectors? General\b|\baudit\w* of (?:the )?(?:[A-Z][\w,]* ){0,8}(?:Federal Reserve|Board of Governors|Department of Defense)\b|\baudit\w* of (?:the )?(?:financial statements|improper payments|expenditures|use of (?:the )?funds)\b|\b(?:Federal Reserve|Board of Governors)\b[^.;]{0,80}\baudit\w*\b|\baudit the Fed\b/i,
   immigration_reform: /\bcitizenship test\b|\bcivics test\b|\bnaturalization (?:test|exam\w*|civics)\b/i,
 };
 // The same, for phrases that are themselves a cited law (the cited-law filter
@@ -346,7 +353,7 @@ export const TEXT_KEY_WEAK_TERMS: Record<string, Set<string>> = {
   energy_production: new Set(["drilling", "drillings"]),
   disaster_resilience: new Set(["natural disaster", "natural disasters"]),
   child_care: new Set(["childcare"]),
-  audit_spending: new Set(["audit", "audits", "federal reserve", "the fed"]),
+  audit_spending: new Set(["audit", "audits", "federal reserve", "the fed", "inspector general", "inspectors general"]),
   bail_reform: new Set(["pretrial detention"]),
   civil_service_control: new Set(["civil service"]),
   econ_workers: new Set(["collective bargaining", "collectively bargained"]),
@@ -368,5 +375,9 @@ export const TEXT_KEY_WEAK_TERMS: Record<string, Set<string>> = {
   econ_trade: new Set(["import", "imports", "imported", "export", "exports", "exported", "duties", "trade agreement", "trade agreements", "american manufacturing", "manufacturing", "offshore"]),
   infrastructure: new Set(["infrastructure", "roads", "bridges", "highways"]),
   edu_college_cost: new Set(["higher education", "college", "tuition"]),
+  // Batch 3 (per-topic loop).
+  lower_taxes: new Set(["income tax", "income taxes", "tax rate", "tax rates"]),
+  datacenter_power: new Set(["ratepayer", "ratepayers"]),
+  farm_programs: new Set(["commodity program", "commodity programs"]),
   gov_transparency: new Set(["transparency", "ethics", "corruption", "right to know", "disclose", "disclosed", "discloses", "disclosing", "disclosure", "disclosures"]),
 };

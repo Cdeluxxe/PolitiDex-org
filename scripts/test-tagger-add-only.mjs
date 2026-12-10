@@ -299,6 +299,36 @@ section("per-topic loop, batch 2");
   y("2. Reports Each grantee shall report the results of an audit of the expenditures of the grant funds.", "audit_spending", "…but an audit of the expenditures of grant funds does");
 }
 
+// ── 10. per-topic loop, batch 3 ─────────────────────────────────────────────
+section("per-topic loop, batch 3");
+{
+  const tags = (sec) => C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: sec }).tags;
+  const t = (sec, k, msg) => { const r = tags(sec); ok(!r.includes(k), `${msg} (got ${r})`); };
+  const y = (sec, k, msg) => { const r = tags(sec); ok(r.includes(k), `${msg} (got ${r})`); };
+  // audit_spending: a bare Inspector General mention
+  t("4. Congressional oversight (a) In general As soon as practicable after the date of such pardon, the Inspector General shall begin an investigation of the pardon.", "audit_spending", "an Inspector General investigating a pardon does not tag audit_spending");
+  t("7. Report Within 90 days after the date of enactment, the Inspector General shall submit to the Congress a written report on the number of firearm transfers denied.", "audit_spending", "an Inspector General report on firearm denials does not tag audit_spending");
+  y("OFFICE OF INSPECTOR GENERAL For necessary expenses of the Office of Inspector General, $108,165,000, to remain available until expended.", "audit_spending", "…but funding an Office of Inspector General does");
+  y("14. Inspector General audits (a) In general Not later than 1 year after enactment, the Inspector General shall conduct audits of the program.", "audit_spending", "…and Inspector General audits do");
+  // lower_taxes
+  t("2. Income verification The scholarship organization may verify household income using Federal and State income tax returns.", "lower_taxes", "income tax returns used to verify income do not tag lower_taxes");
+  t("2. Study The study shall describe how programs are financed, including the payroll tax rate and benefit amounts.", "lower_taxes", "a payroll tax rate in a study list does not tag lower_taxes");
+  y("2. Rates (a) In general The Secretary shall reduce the individual income tax rates for each bracket by 2 percentage points.", "lower_taxes", "…but cutting income tax rates does");
+  // immigration_reform
+  t("2. Wells (a) Grants may be used to identify and characterize undocumented orphaned wells on State land.", "immigration_reform", "undocumented orphaned wells do not tag immigration_reform");
+  t("116. Termination of legal status of seat of Government of United States as municipal corporation The charter is repealed.", "immigration_reform", "the legal status of the seat of Government does not tag immigration_reform");
+  y("2. Status (a) In general The Secretary shall grant legal status and a path to citizenship to Dreamers who meet the requirements.", "immigration_reform", "…but legal status and a path to citizenship do");
+  // datacenter_power
+  t("K Ratepayer protection (a) In general The Commission shall issue rules to protect ratepayers from rate increases.", "datacenter_power", "ratepayers with no data center do not tag datacenter_power");
+  y("2. Energy efficiency targets for data centers (a) Each covered data center shall reduce its electricity use by 10 percent.", "datacenter_power", "…but data center electricity use does");
+  // farm_programs
+  t("2. Cargo Where containers include mixed merchandise described as general cargo, the Secretary may treat such containers as part of a designated commodity program.", "farm_programs", "a customs commodity program does not tag farm_programs");
+  y("2. Report The report shall include the cost of support for agricultural land owned by covered foreign persons through farm programs and crop insurance.", "farm_programs", "…but farm programs and crop insurance do");
+  // back_police
+  t("2. Data (B) purchasing equipment to improve a process by which crash data are reported to State and local government agencies, including technology for use by law enforcement for near-real time, electronic reporting of crash data.", "back_police", "crash-data technology for use by law enforcement does not tag back_police");
+  y("2. Requirements for Federal law enforcement officers regarding the use of body cameras (b) Requirement Federal law enforcement officers shall wear a body camera.", "back_police", "…but body cameras for law enforcement officers do (H.R. 5070 wording)");
+}
+
 console.log(failures.length ? `✗ ${failures.length} failed, ${passed} passed` : `✓ tagger add-only: ${passed} checks passed`);
 for (const f of failures) console.log(`  ✗ ${f}`);
 process.exit(failures.length ? 1 : 0);
