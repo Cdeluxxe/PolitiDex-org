@@ -880,11 +880,22 @@ function stripEmoji(s: string): string {
   return String(s || "").replace(/^[^\p{L}\p{N}]+/u, "").trim();
 }
 
+// A bracketed party tag written INTO the office text itself, like
+// "U.S. Senator (Independent)" or "Senator (R-UT)". Only a tag whose whole
+// bracket is a party word or letter (optionally a state code) is removed, so
+// district notes such as "(District 18)" and nicknames stay as they are.
+const PARTY_TAG = /\s*[\(\[]\s*(?:R|D|I|L|G|IND|Libertarian|Lib\.?|Democratic|Democrat|Dem\.?|Republican|Rep\.?|Independent|Ind\.?)(?:\s*[-\u2013]\s*[A-Z]{2})?\s*[\)\]]/gi;
+
+export function stripPartyTag(s: string): string {
+  return String(s || "").replace(PARTY_TAG, "").replace(/\s{2,}/g, " ").trim();
+}
+
 // Office and state only. A party letter is not part of the title, the share
 // description, or the card subtitle: the roster keeps party as data, and the
-// preview does not repeat it.
+// preview does not repeat it. A party tag stored inside the office text is
+// dropped here too, at display time only; the data is not changed.
 function personLine(rec: PersonRec): string {
-  return [rec.o, rec.s].filter(Boolean).join(" · ");
+  return [stripPartyTag(rec.o || ""), stripPartyTag(rec.s || "")].filter(Boolean).join(" · ");
 }
 
 // ── The Voting Record API (the half that lives in the database) ──────────────
