@@ -513,8 +513,15 @@ export function findBills(page, { catalog = null } = {}) {
         if (!m) continue;
         const rows = m[1] ? g.rows.filter((r) => r.year === m[1]) : g.rows;
         if (!rows.length) continue;
+        // Batch 10: a title two bills share ("Inflation Reduction Act" is the 2022 law, H.R. 5376 of
+        // the 117th, and H.R. 191 of the 119th, its repeal) names one measure by congress + bill
+        // type + number, by the statement's own context. A bill from a later Congress than the
+        // statement cannot be the one it names, so a newer same-title bill never takes an older
+        // bill's links. When the context leaves nothing, the full list stays and step 2 decides.
+        const ctx = titleRowsForStatement(rows, page, base.span?.text || "", null, m[0]).filter((r) => !urlCongress || r.congress <= urlCongress);
+        const named = ctx.length ? ctx : rows;
         taken.push([m.index, m.index + m[0].length]);
-        push({ ...base, kind: "short_title", match: m[0], title_rows: rows.map((r) => r.id) });
+        push({ ...base, kind: "short_title", match: m[0], title_rows: named.map((r) => r.id) });
       }
     }
     // Other "… Act" names, not in the catalog.

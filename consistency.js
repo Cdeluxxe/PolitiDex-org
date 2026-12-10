@@ -19155,6 +19155,37 @@
       "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
     'H.R. 1089|119|dc_statehood':
       "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+    // Batch 10 (119th). Lines are from each bill's introduced text (GovInfo BILLS-119hr<n>ih).
+    'H.R. 191|119|climate_action':
+      "Would repeal the Inflation Reduction Act of 2022, ending its clean energy tax credits and energy programs.",
+    'H.R. 191|119|health_drug_prices':
+      "Would repeal the 2022 law's Medicare drug price negotiation and its cap on Part D out-of-pocket costs.",
+    'H.R. 191|119|healthcare_costs':
+      "Would repeal the 2022 law's extension of the expanded health plan premium tax credit.",
+    'H.R. 191|119|aca_subsidies':
+      "Would repeal the 2022 law's extension of the expanded Affordable Care Act premium tax credit.",
+    'H.R. 191|119|insulin_costs':
+      "Would repeal the 2022 law's cap on what Medicare patients pay for insulin.",
+    'H.R. 191|119|econ_corp_account':
+      "Would repeal the 15% corporate minimum tax and the 1% stock buyback tax from the 2022 law.",
+    'H.R. 191|119|lower_taxes':
+      "Would repeal the 2022 law's corporate minimum tax and buyback tax, and also its energy and vehicle tax credits.",
+    'H.R. 191|119|energy_production':
+      "Would repeal the 2022 law's required oil and gas lease sales, and also its higher royalty rates.",
+    'H.R. 191|119|national_debt':
+      "Would repeal the 2022 law's \"Deficit Reduction\" subtitle: corporate minimum tax, buyback tax and IRS funding.",
+    'H.R. 191|119|irs_funding':
+      "Would repeal the 2022 law's added IRS funding and take back its unspent balance.",
+    'H.R. 191|119|ev_mandates':
+      "Would repeal the 2022 law's clean vehicle tax credit for electric cars and trucks.",
+    'H.R. 6665|119|nuclear_waste_storage':
+      "Would bar the NRC from licensing private spent-fuel storage away from reactors and cancel current licenses.",
+    'H.R. 10143|119|nuclear_waste_storage':
+      "Would end the Yucca Mountain licensing proceeding and bar the Energy Department from considering the site again.",
+    'H.R. 10225|119|immigrant_benefits':
+      "Would bar federal money for housing help, such as rental aid and vouchers, to people unlawfully present in the U.S.",
+    'H.R. 10225|119|housing_support':
+      "Would bar federal housing aid, such as rental aid and vouchers, for people unlawfully present in the U.S.",
     // Key sweep, batch 1 (119th, plus H.R. 192 of the 118th). Lines are from each bill's official
     // title or CRS summary (GovInfo BILLSTATUS).
     'H.R. 192|118|dc_home_rule':
@@ -23852,6 +23883,9 @@
     // The one stance store, read one way (see statedStance). The person-file
     // "Said" list, Word vs Action and the issue drawer all print these entries.
     statedStance: statedStance,
+    // Home record card: the sources behind a stated position, the same list the
+    // issue drawer's Evidence section lists (see _gapEvidence). Read-only.
+    statedStanceSources: _gapEvidence,
     stanceCoverage: stanceCoverage,
     stanceCoverageChipHtml: stanceCoverageChipHtml,
     stanceCoverageLineHtml: stanceCoverageLineHtml,

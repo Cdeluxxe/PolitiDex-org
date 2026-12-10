@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 228,
+  "count": 230,
   "keys": [
     "aca_subsidies",
     "ai_deepfakes_elections",
@@ -110,6 +110,7 @@
     "immig_balance",
     "immig_fentanyl",
     "immig_legal",
+    "immigrant_benefits",
     "immigration_reform",
     "infrastructure",
     "institutional_homebuyers",
@@ -152,6 +153,7 @@
     "noncompete_agreements",
     "north_korea_policy",
     "nuclear_power",
+    "nuclear_waste_storage",
     "nuclear_weapons",
     "opioid_crisis",
     "paid_leave",
@@ -1498,6 +1500,17 @@
       "employment",
       "agriculture labor"
     ],
+    "immigrant_benefits": [
+      "benefits for illegal immigrants",
+      "benefits for undocumented immigrants",
+      "public benefits for immigrants",
+      "immigrant eligibility",
+      "housing assistance for illegal aliens",
+      "housing assistance for illegal immigrants",
+      "public charge",
+      "welfare for illegal immigrants",
+      "taxpayer-funded benefits"
+    ],
     "immigration_reform": [
       "immigration reform",
       "pathway",
@@ -1917,6 +1930,17 @@
       "small modular reactors",
       "advanced nuclear",
       "nuclear plant"
+    ],
+    "nuclear_waste_storage": [
+      "nuclear waste",
+      "spent nuclear fuel",
+      "spent fuel",
+      "high-level radioactive waste",
+      "yucca mountain",
+      "interim storage",
+      "consolidated interim storage",
+      "nuclear waste repository",
+      "nuclear waste storage"
     ],
     "nuclear_weapons": [
       "nuclear weapons",
