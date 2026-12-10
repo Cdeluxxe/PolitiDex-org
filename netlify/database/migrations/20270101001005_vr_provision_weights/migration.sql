@@ -747,5 +747,194 @@ BEGIN
    WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'S. 331') AND label = 'Alternative Schedule I research registration';
   GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
 
+  -- 119 H.R. 8800 · Israel defense cooperation → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Extends the Israel war reserve stockpile and joint anti-tunnel and counter-drone work.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'H.R. 8800') AND label = 'Israel defense cooperation';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 H.R. 8800 · Military pay, allowances and leave → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Changes military special pays, housing and cost-of-living allowances, leave and the death gratuity.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'H.R. 8800') AND label = 'Military pay, allowances and leave';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 H.R. 8800 · Military child care → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Adds child-care grants and help for military families.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'H.R. 8800') AND label = 'Military child care';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 H.R. 8800 · Merit-only military personnel actions → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Requires military promotions and command picks to use only merit and bars considering race or national origin.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'H.R. 8800') AND label = 'Merit-only military personnel actions';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 H.R. 8800 · Military Chaplains Modernization Act → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Writes the duties and protections of military chaplains into law.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'H.R. 8800') AND label = 'Military Chaplains Modernization Act';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 H.R. 8800 · Taiwan security cooperation → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Makes up to $1 billion available for Taiwan security cooperation, which is not more than $1 billion.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'H.R. 8800') AND label = 'Taiwan security cooperation';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 H.R. 8800 · Limits on Chinese military companies and goods → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Extends reporting on Chinese military companies and bars some Chinese-made goods.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'H.R. 8800') AND label = 'Limits on Chinese military companies and goods';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 H.R. 8800 · Military support at the southwest border → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Names military support at the southwest border as one planned operation.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'H.R. 8800') AND label = 'Military support at the southwest border';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 H.R. 8800 · Defense network security and the Cybersecurity Act → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Covers defense cybersecurity and reauthorizes the Cybersecurity Act of 2015.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'H.R. 8800') AND label = 'Defense network security and the Cybersecurity Act';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 H.R. 8800 · Military AI adoption → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Sets up ways to deploy military AI models and updates AI policy.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'H.R. 8800') AND label = 'Military AI adoption';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 H.R. 8800 · Nuclear forces and the NNSA → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Covers nuclear forces and funds the National Nuclear Security Administration.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'H.R. 8800') AND label = 'Nuclear forces and the NNSA';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 H.R. 8800 · SAVE America Act: proof of citizenship to register → major
+  UPDATE vr_measure_provisions
+     SET weight_level = 4,
+         weight_reason = 'Requires proof of U.S. citizenship to register to vote in federal elections nationwide.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'H.R. 8800') AND label = 'SAVE America Act: proof of citizenship to register';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 H.R. 8800 · SAVE America Act: photo ID to vote → major
+  UPDATE vr_measure_provisions
+     SET weight_level = 4,
+         weight_reason = 'Requires photo ID to vote in federal elections nationwide.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'H.R. 8800') AND label = 'SAVE America Act: photo ID to vote';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 H.R. 8800 · TRICARE gender care ban and DODEA sports rule → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Bars TRICARE coverage of gender-related care and sets a sports-by-sex rule at Defense Department schools.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'H.R. 8800') AND label = 'TRICARE gender care ban and DODEA sports rule';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 H.R. 8800 · DODEA school sports by sex → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Sets a sports-by-sex rule at Defense Department schools.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'H.R. 8800') AND label = 'DODEA school sports by sex';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 H.R. 8800 · Carrying firearms on military installations → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Lets service members and defense civilians carry firearms on installations if the commander permits.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'H.R. 8800') AND label = 'Carrying firearms on military installations';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 H.R. 8800 · Collective bargaining for defense civilians → minor
+  UPDATE vr_measure_provisions
+     SET weight_level = 1,
+         weight_reason = 'One fiscal year only: bars fiscal year 2027 defense funds from carrying out the order that ended union bargaining for many defense civilians.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'H.R. 8800') AND label = 'Collective bargaining for defense civilians';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 S. 2296 · Ukraine Security Assistance Initiative → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Extends and changes the Ukraine Security Assistance Initiative.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'S. 2296') AND label = 'Ukraine Security Assistance Initiative';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 S. 2296 · Ukraine and Russia matters → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Extends the ban on recognizing Russian control of Ukrainian land and plans depot work for Ukraine.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'S. 2296') AND label = 'Ukraine and Russia matters';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 S. 2296 · Taiwan security cooperation → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Widens the Taiwan Security Cooperation Initiative and adds joint drone work.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'S. 2296') AND label = 'Taiwan security cooperation';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 S. 2296 · FIGHT China Act → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Lets the President sanction Chinese military-linked companies and screens some U.S. investment in Chinese national security technology.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'S. 2296') AND label = 'FIGHT China Act';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 S. 2296 · Nuclear forces and the NNSA → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Sets timelines for nuclear missiles and funds the National Nuclear Security Administration.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'S. 2296') AND label = 'Nuclear forces and the NNSA';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 S. 2296 · Cyber Command and military AI → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Sets a cyber workforce strategy and AI rules for military cyber.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'S. 2296') AND label = 'Cyber Command and military AI';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 S. 2296 · Defense cybersecurity and IT → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Covers defense cybersecurity and information technology.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'S. 2296') AND label = 'Defense cybersecurity and IT';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 S. 2296 · Military child care → minor
+  UPDATE vr_measure_provisions
+     SET weight_level = 1,
+         weight_reason = 'More child-care options for military families, plus a pilot to keep child-care workers and a report on unmet need.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'S. 2296') AND label = 'Military child care';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 S. 2296 · Subsistence allowance floor and pay clarity → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Ties the enlisted food allowance to food costs so it cannot go down from the year before.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'S. 2296') AND label = 'Subsistence allowance floor and pay clarity';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
+  -- 119 S. 2296 · Repeal of DoD diversity provisions → standard
+  UPDATE vr_measure_provisions
+     SET weight_level = 2,
+         weight_reason = 'Removes Defense Department diversity provisions from law.'
+   WHERE measure_id IN (SELECT id FROM vr_measures WHERE congress = 119 AND number = 'S. 2296') AND label = 'Repeal of DoD diversity provisions';
+  GET DIAGNOSTICS k = ROW_COUNT; n := n + k;
+
   RAISE NOTICE 'provision weights: % row(s) leveled', n;
 END $$;

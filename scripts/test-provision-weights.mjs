@@ -35,7 +35,7 @@ const section = (t) => console.log(`\n   ── ${t}`);
 // ═════════════════════════════════════════════════════════════════════════════
 section("1 · the data");
 const DATA = JSON.parse(R("db/vr-provision-weights.json"));
-eq(DATA.rows.length, 100, "every provision row on file is leveled");
+eq(DATA.rows.length, 127, "every provision row on file is leveled");
 for (const r of DATA.rows) {
   ok([0, 1, 2, 4].includes(r.level), `${r.number} ${r.label}: level ${r.level} is not 0/1/2/4`);
   ok(typeof r.reason === "string" && r.reason.trim().length > 10, `${r.number} ${r.label}: no reason`);
