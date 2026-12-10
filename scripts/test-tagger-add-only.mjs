@@ -380,6 +380,38 @@ section("per-topic loop, batch 5");
   y("2. Ethics Requirements relating to slowing the revolving door apply to officials who lobby after leaving service.", "lobbying_revolving_door", "…but slowing the revolving door does");
 }
 
+// ── 13. per-topic loop, batch 6 ─────────────────────────────────────────────
+section("per-topic loop, batch 6");
+{
+  const tags = (sec) => C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: sec }).tags;
+  const t = (sec, k, msg) => { const r = tags(sec); ok(!r.includes(k), `${msg} (got ${r})`); };
+  const y = (sec, k, msg) => { const r = tags(sec); ok(r.includes(k), `${msg} (got ${r})`); };
+  t("2. Assessment The assessment shall identify defense systems dependent on displays sourced from the People's Republic of China or Taiwan.", "taiwan_support", "Taiwan as a parts source does not tag taiwan_support");
+  y("2. Munitions The President may transfer munitions as necessary to defend Taiwan and other partners and allies.", "taiwan_support", "…but defending Taiwan does");
+  t("2. Courts Section 1 is amended by striking the certification of death penalty counsels and inserting the certification of counsel.", "death_penalty", "death penalty counsel certification does not tag death_penalty");
+  t("2. Sentences Sentencing parameters under this section have an inapplicability to death penalty cases and other special rules.", "death_penalty", "'inapplicability to death penalty' does not tag death_penalty");
+  y("2. Penalty A person who commits the offense shall be punishable by death or by life imprisonment, and the death penalty shall be available.", "death_penalty", "…but punishable by death does");
+  t("2. Records Cannabis products classifiable under item 9801.00.10 of the Harmonized Tariff Schedule of the United States shall be admitted free of duty.", "tariffs_growth", "an HTS citation does not tag tariffs_growth");
+  t("2. Duties The Inspector shall carry out such additional duties as may be assigned and may impose a duty of care on a provider.", "tariffs_growth", "'additional duties' and 'impose a duty of care' do not tag tariffs_growth");
+  y("2. Duty increase for imports The President shall impose a tariff on imports of unmanned aircraft from the People's Republic of China.", "tariffs_growth", "…but a duty increase on imports does");
+  t("2. Water A community has significant individual water infrastructure deficits, and a care system has deficits in the availability of staff.", "national_debt", "'deficits' in water and care does not tag national_debt");
+  y("2. Savings Amounts saved shall be deposited in the General Fund of the Treasury for purposes of deficit reduction and to reduce the Federal debt.", "national_debt", "…but deficit reduction and the Federal debt do");
+  t("2. Rules This section shall be carried out consistent with the First Amendment to the Constitution of the United States and the free exercise of religion.", "free_speech", "a bare First Amendment mention does not tag free_speech");
+  y("2. Enforcement No agency may enforce this Act based on a viewpoint expressed through any speech protected by the First Amendment, and censorship is prohibited.", "free_speech", "…but protected speech and censorship do");
+  t("2. Reports The report shall compare students in public schools and ensure the program serves all students equally.", "edu_balance", "public schools and all students in a report do not tag edu_balance");
+  t("2. Definitions The term local educational agency includes charter schools that are local educational agencies.", "edu_balance", "charter schools in a definition do not tag edu_balance");
+  y("2. Choice Parents may use an education savings account to choose a private or religious school, as part of school choice.", "edu_balance", "…but school choice and education savings accounts do");
+  t("2. Compliance The grantee shall certify it is not engaging in any waste, fraud, or abuse of grant funds, and shall dispose of mine waste.", "gov_waste", "waste in grant boilerplate and mine waste do not tag gov_waste");
+  y("2. Review The Comptroller shall identify duplicative programs and strengthen improper payments detection.", "gov_waste", "…but duplicative programs and improper payments do");
+  t("2. Staffing Each hire shall pass background checks, and the exercise shall include a Red Flag training mission.", "gun_balance", "employee background checks and Red Flag exercises do not tag gun_balance");
+  y("2. Transfers A licensed dealer shall conduct background checks for transfers of any firearm, including semiautomatic assault weapons.", "gun_balance", "…but firearm background checks do");
+  t("2. Honors The Silver Star and Gold Star families, and a plan in the silver level of coverage, are covered; a rifle model is the Gold Rush.", "sound_money", "Silver Star, Gold Star and silver plans do not tag sound_money");
+  y("2. Currency The Treasury shall return to the gold standard and mint gold coins as legal tender.", "sound_money", "…but the gold standard and gold coins do");
+  t("2. Weeds The Secretary shall fund work to address weed issues on roadsides, and a HEMP-T cartridge shall be tested.", "cannabis_reform", "roadside weeds and HEMP-T cartridges do not tag cannabis_reform");
+  t("2. Minors A provider may not facilitate the advertising of narcotic drugs, cannabis products, tobacco products, gambling, or alcohol to a user.", "cannabis_reform", "cannabis in an advertising list does not tag cannabis_reform");
+  y("2. Legalization A State that has legalized marijuana shall regulate cannabis dispensaries and hemp production.", "cannabis_reform", "…but marijuana legalization and dispensaries do");
+}
+
 console.log(failures.length ? `✗ ${failures.length} failed, ${passed} passed` : `✓ tagger add-only: ${passed} checks passed`);
 for (const f of failures) console.log(`  ✗ ${f}`);
 process.exit(failures.length ? 1 : 0);

@@ -223,6 +223,18 @@ const AGENCY_NAMES: RegExp[] = [
   // FOIA-style privacy exemptions and "consistent with privacy laws" lines.
   /\b(?:clearly )?unwarranted invasion of (?:personal )?privacy\b|\bconsistent with (?:applicable )?(?:Federal )?privacy (?:and security )?(?:laws?|regulations?|requirements|protections)\b|\bHIPAA privacy(?: and security)?(?: rules?| regulations?)?\b|\bPrivacy Act of 1974\b/gi,
   /\bElectoral College\b/g,
+  // Batch 6 name and list strips.
+  /\bcertification of death penalty counsels?\b/gi,
+  /\binapplicability to death penalty\b/gi,
+  /\bHarmonized Tariff Schedule(?: of the United States)?\b/gi,
+  /\bdebt and deficit financing\b/gi,
+  /\bsurplus or deficit\b/gi,
+  /\bConsistent with the First Amendment\b/gi,
+  /\bEnding Radical and Wasteful Government [A-Za-z ]{0,40}Programs\b/gi,
+  /\bmine waste\b|\b(?:domestic )?electronic waste\b/gi,
+  /\bGold Star\b|\bSilver Star\b|\bsilver level of coverage\b/gi,
+  /\btobacco products,? (?:and )?cannabis products\b/gi,
+  /\bnarcotic drugs, cannabis products, tobacco products\b/gi,
   // Batch 5 name and list strips.
   /\b(?:as )?(?:amended by|defined in|under|of|in) (?:of )?(?:the )?CHIPS Act of 2022\b/gi,
   /\b(?:radio )?crypto(?:graphic)? mod(?:ernization)?\b/gi,
@@ -345,6 +357,17 @@ export const TOPIC_PHRASES: Record<string, RegExp> = {
   housing: /\baffordable (?:housing|homes?)\b|\bhousing (?:trust fund|units?|supply|affordability|vouchers?|construction|market)\b|\brental housing\b|\bsingle-family (?:homes?|residences?)\b|\bmortgage (?:interest|loans?|insurance|lenders?)\b|\bhome ?buyers?\b|\bhomeownership\b|\blow-income housing\b|\bpublic housing\b/i,
   states_federal_power: /\bpreclearance\b[^.;]{0,120}\b(?:voting|elections?)\b|\b(?:voting|elections?)\b[^.;]{0,120}\bpreclearance\b|\bfull faith and credit\b|\b(?:restor\w*|cooperative) federalism\b|(?<!United )\bStates? (?:shall|may) (?:have|retain) (?:the )?(?:sole|exclusive|primary) authority\b/i,
   audit_spending: /\bOffice of (?:the )?Inspector General\b[^.;]{0,30}\b(?:necessary expenses|additional amount)\b|\bInspector General\b[^.;]{0,15}\bFor an additional amount\b|\bInspectors? General(?: Act of 1978)?\b[^.;]{0,40}\baudits?\b|\b(?:funds|costs)\b[^.;]{0,80}\breviewed by the Inspectors? General\b|\baudit\w* of (?:the )?(?:[A-Z][\w,]* ){0,8}(?:Federal Reserve|Board of Governors|Department of Defense)\b|\baudit\w* of (?:the )?(?:financial statements|improper payments|expenditures|use of (?:the )?funds)\b|\b(?:Federal Reserve|Board of Governors)\b[^.;]{0,80}\baudit\w*\b|\baudit the Fed\b/i,
+  // Batch 6 (per-topic loop).
+  taiwan_support: /\b(?:defend(?:ing)?|support(?:ing)?|arm(?:ing)?|deter(?:ring)?|assist(?:ing)?|security assistance (?:to|for)) Taiwan\b|\bTaiwan Relations Act\b|\bTaiwan (?:Strait|security|defense|self-defense)\b|\bTaiwan\b[^.;]{0,60}\b(?:arms sales?|military (?:aid|assistance)|deterr\w+|invasion|self-defense)\b|\b(?:invasion|attack) (?:of|on) Taiwan\b|\bsovereignty of Taiwan\b/i,
+  death_penalty: /\bauthoriz\w+ (?:of )?(?:the )?death penalty\b|\bdeath penalty (?:for|shall|may|is)\b|\b(?:sentenced to|punishable by) death\b|\bcapital punishment\b|\babolish\w* (?:the )?death penalty\b/i,
+  tariffs_growth: /\breciprocal (?:tariffs?|trade)\b|\bduty increase\b|\badditional (?:import |ad valorem )?dut(?:y|ies) on\b|\b(?:impos\w+|increas\w+|raising) (?:a |the )?(?:tariffs?|(?:import|customs|antidumping|countervailing) dut(?:y|ies))\b|\btariffs? (?:on|rates?)\b|\bTariff Act\b|\b(?:domestic|American|U\.S\.) manufacturing (?:jobs|industry)\b/i,
+  national_debt: /\bdeficit reduction\b|\b(?:reduc\w+|eliminat\w+) the (?:Federal |budget |national )*deficit\b|\bdebt limit\b|\bbalanced budget\b|\b(?:increase|raise|suspend\w*) the (?:statutory )?debt\b/i,
+  free_speech: /\bfreedom of speech\b|\bfree speech\b|\bcensorship\b|\b(?:violat\w+|infring\w+|abridg\w+|restrict\w+) (?:upon )?(?:the )?(?:rights? (?:protected|guaranteed) (?:by|under) )?(?:the )?First Amendment\b|\bprotected by the First Amendment\b|\bFirst Amendment[- ](?:rights?|protected|activit\w+)\b|\bviewpoint (?:discrimination|neutral\w*)\b/i,
+  edu_balance: /\bschool choice\b|\beducation savings accounts?\b|\bparental choice\b|\bparents?['’]? (?:right|choice)s? [^.;]{0,40}\beducat\w+\b|\bcharter schools?[^.;]{0,40}\b(?:grants?|choice|expansion|funding)\b|\bmagnet schools?\b|\bschool vouchers?\b|\b(?:public|private|religious) (?:or|and) (?:private|religious|home|public) schools\b|\bevery school\b|\bschool options\b/i,
+  gov_waste: /\bduplicat\w+ (?:federal )?programs?\b|\bwasteful (?:spending|programs?|expenditures?)\b|\bgovernment waste\b|\bimproper payments?\b|\bgovernment efficiency\b|\bwaste,? fraud,? and abuse (?:in|of) (?:the )?(?:Federal|government)\b|\beliminat\w+ (?:waste|duplication)\b/i,
+  gun_balance: /\b(?:background checks?|red flag (?:laws?|orders?))\b[^.;]{0,80}\b(?:firearms?|guns?|weapons?|ammunition)\b|\b(?:firearms?|guns?|weapons?)\b[^.;]{0,80}\b(?:background checks?|red flag)\b|\bextreme risk protection orders?\b|\bcommon[- ]sense gun\b|\bresponsible gun owners\b|\bNational Instant Criminal Background Check\b/i,
+  sound_money: /\bgold standard\b|\bsound money\b|\b(?:gold|silver) (?:coins?|bullion|certificates?|-backed)\b|\bGold Reserve Act\b|\bbullion\b|\blegal tender\b|\bbacked by (?:gold|silver)\b|\bprecious metals?\b[^.;]{0,60}\b(?:currency|legal tender|coins?|monetary)\b/i,
+  cannabis_reform: /\b(?:legaliz\w+|decriminaliz\w+|deschedul\w+|reschedul\w+) (?:of )?(?:cannabis|marijuana)\b|\b(?:cannabis|marijuana) (?:legalization|decriminalization|descheduling|rescheduling|reform|dispensar\w+|business\w*|programs?|possession|regulation)\b|\bpossession of (?:cannabis|marijuana)\b|\bhemp (?:production|farm\w*|products?|-derived)\b|\bindustrial hemp\b|\bmedical (?:cannabis|marijuana)\b|\bCannabis Administration\b/i,
   immigration_reform: /\bcitizenship test\b|\bcivics test\b|\bnaturalization (?:test|exam\w*|civics)\b/i,
 };
 // The same, for phrases that are themselves a cited law (the cited-law filter
@@ -394,6 +417,17 @@ export const TEXT_KEY_WEAK_TERMS: Record<string, Set<string>> = {
   econ_trade: new Set(["import", "imports", "imported", "export", "exports", "exported", "duties", "trade agreement", "trade agreements", "american manufacturing", "manufacturing", "offshore"]),
   infrastructure: new Set(["infrastructure", "roads", "bridges", "highways"]),
   edu_college_cost: new Set(["higher education", "college", "tuition"]),
+  // Batch 6 (per-topic loop).
+  taiwan_support: new Set(["taiwan", "taipei"]),
+  death_penalty: new Set(["death sentence", "death sentences"]),
+  tariffs_growth: new Set(["tariff", "tariffs", "reciprocal", "manufacturing"]),
+  national_debt: new Set(["deficit", "deficits"]),
+  free_speech: new Set(["first amendment"]),
+  edu_balance: new Set(["public school", "public schools", "all students"]),
+  gov_waste: new Set(["waste", "wasteful", "fraud"]),
+  gun_balance: new Set(["background checks", "red flag"]),
+  sound_money: new Set(["gold", "silver", "precious metals"]),
+  cannabis_reform: new Set(["weed", "hemp", "thc"]),
   // Batch 5 (per-topic loop).
   gig_worker_rights: new Set(["independent contractor", "independent contractors"]),
   guard_authority: new Set(["national guard"]),
