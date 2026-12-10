@@ -263,7 +263,12 @@ section("7 · no score can drift — the provisions table has no scoring reader"
 // ═════════════════════════════════════════════════════════════════════════════
 const consumers = readdirSync(join(ROOT, "netlify", "lib")).filter((f) => /\.(ts|mts|js)$/.test(f))
   .filter((f) => /vrMeasureProvisions|vr_measure_provisions/.test(R(`netlify/lib/${f}`)));
-deep(consumers, ["vr-ingest.ts"], "a new netlify/lib module reads the provisions table — check it is not a scoring path");
+// vr-provision-weights.ts is the ONE approved scoring reader (provision weights,
+// approved Dec 9, 2026): it sizes an existing mapping and never creates, keys or
+// flips one. Any other new reader still fails here.
+deep(consumers, ["vr-ingest.ts", "vr-provision-weights.ts"], "a new netlify/lib module reads the provisions table — check it is not a scoring path");
+const pw = R("netlify/lib/vr-provision-weights.ts");
+ok(!/\b(insert|update|delete)\s*\(/i.test(pw), "vr-provision-weights.ts writes to the database");
 const ingest = R("netlify/lib/vr-ingest.ts");
 const provLines = ingest.split("\n").filter((l) => /vrMeasureProvisions/.test(l));
 ok(provLines.every((l) => /^import|^\s+vrMeasureProvisions,|count\(/.test(l)),

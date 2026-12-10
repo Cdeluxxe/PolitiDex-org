@@ -1359,18 +1359,35 @@
     }, true);
   }
 
+  // PROVISION WEIGHT (approved Dec 9, 2026): each provision's level and the one-line
+  // reason for it. A bill's weight on a topic is the sum of its provisions there.
+  var PROV_WEIGHT_NAMES = { 0: 'Neutral', 1: 'Minor', 2: 'Standard', 4: 'Major' };
+  function provisionWeightLine(p) {
+    if (!p) return '';
+    if (p.removed) {
+      return '<div class="bd-prov-weight" data-bd-prov-weight="removed">Removed before passage · not scored</div>';
+    }
+    var lv = (typeof p.weightLevel === 'number') ? p.weightLevel : null;
+    if (lv === null || !PROV_WEIGHT_NAMES.hasOwnProperty(lv)) return '';
+    var head = lv === 0 ? 'Weight: Neutral · tag only, not scored' : 'Weight: ' + PROV_WEIGHT_NAMES[lv] + ' (' + lv + ')';
+    return '<div class="bd-prov-weight" data-bd-prov-weight="' + lv + '">' + esc(head) +
+      (p.weightReason ? ' — ' + esc(p.weightReason) : '') + '</div>';
+  }
+
   // Named omnibus provisions (vr_measure_provisions) — one level finer than the
   // component issues, each with which way the act cuts and a source.
   function provisionsSection(m, provisions) {
     if (!provisions || !provisions.length) return '';
     var rows = provisions.map(function (p) {
       var opposes = p.supportMeaning === 'yea_opposes';
-      var eff = effectChip(m, opposes);
+      // A removed provision was struck before passage: no side, never scored.
+      var eff = p.removed ? '' : effectChip(m, opposes);
       var tag = p.issueKey ? '<span class="bd-prov-tag">' + esc(issueLabel(p.issueKey)) + '</span>' : '';
       var src = (p.source && p.source.url) ? '<a class="bd-src" href="' + escAttr(p.source.url) + '" target="_blank" rel="noopener">🔗 source</a>' : '';
       return '<div class="bd-omni-row">' +
         '<div class="bd-omni-head"><span class="bd-omni-issue">' + esc(p.label) + '</span>' + tag + eff + '</div>' +
         (p.description ? '<div class="bd-omni-why">' + esc(p.description) + ' ' + src + '</div>' : (src ? '<div class="bd-omni-why">' + src + '</div>' : '')) +
+        provisionWeightLine(p) +
       '</div>';
     }).join('');
     return '<section class="bd-sec"><h3 class="bd-h">🧩 Key provisions</h3>' +
@@ -2006,7 +2023,7 @@
     var titles = [];
     if (!plains.length && provisions && provisions.length) {
       provisions.forEach(function (p) {
-        if (p && (p.issueKey === it.issueKey || (p.issueKeys && p.issueKeys.indexOf(it.issueKey) !== -1))) {
+        if (p && !p.removed && (p.issueKey === it.issueKey || (p.issueKeys && p.issueKeys.indexOf(it.issueKey) !== -1))) {
           if (p.plain) plains.push({ plain: p.plain, title: p.label || p.title || '' });
           else if (p.label || p.title) titles.push(p.label || p.title);
         }
@@ -2955,6 +2972,7 @@
       '.bd-eff-adv{color:#93c5fd;background:rgba(96,165,250,.14);border:1px solid rgba(96,165,250,.3);}' +
       '.bd-eff-opp{color:#fdba74;background:rgba(251,146,60,.14);border:1px solid rgba(251,146,60,.32);}' +
       '.bd-omni-why{font:500 .78rem/1.45 "Barlow",sans-serif;color:#9fb4d4;margin-top:.35rem;}' +
+      '.bd-prov-weight{font:600 .72rem/1.4 "Barlow",sans-serif;color:#c9d6ea;margin-top:.3rem;}' +
       // The short line is the row's default text; an empty one takes no space.
       '.bd-omni-eff{font:500 .8rem/1.45 "Barlow",sans-serif;color:#c9d6ec;margin-top:.35rem;}' +
       '.bd-omni-eff:empty{display:none;}' +

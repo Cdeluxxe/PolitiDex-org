@@ -971,6 +971,17 @@ export const vrMeasureProvisions = pgTable(
     supportMeaning: text("support_meaning").default("yea_supports"),
     sourceUrl: text("source_url"),
     sortOrder: integer("sort_order").notNull().default(0),
+    // PROVISION WEIGHT (approved Dec 9, 2026). How strongly this provision pushes
+    // on its topic: 0 neutral (tag-only, no side), 1 minor, 2 standard, 4 major.
+    // A bill's weight on a topic is the SUM of its live provisions on that topic
+    // and direction (no per-bill cap). Null = not yet leveled (the mapping then
+    // counts at the standard default). Read by netlify/lib/vr-provision-weights.ts.
+    weightLevel: integer("weight_level"),
+    // One plain line saying why the provision got its level. Shown on bill pages.
+    weightReason: text("weight_reason"),
+    // True when the provision was struck before passage and is not in the final
+    // text. A removed row is shown as removed and never scored.
+    removed: boolean().notNull().default(false),
   },
   (t) => ({
     measureIdx: index("vr_measure_provisions_measure_idx").on(t.measureId),
