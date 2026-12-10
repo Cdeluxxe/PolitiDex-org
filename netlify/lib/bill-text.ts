@@ -147,6 +147,7 @@ export const AMBIGUOUS_TEXT_TERMS = new Set<string>([
   // Pattern subject words that are ordinary drafting language (a pattern match also needs a
   // second distinct subject term for the same topic).
   "immigration", "sentence", "sentences", "duties", "duty", "workers", "worker",
+  "collective bargaining", "collectively bargained",
 ]);
 
 // A pattern match (subject word + instrument word) counts only when the subject side
@@ -189,6 +190,20 @@ export function stripNonOperativeSubsections(text: string): string {
 // Agency / office proper names: the name is a label, not the topic. Only these
 // names are removed; the words around them still count.
 const AGENCY_NAMES: RegExp[] = [
+  // Agencies named as a consult / notify party.
+  /\bSocial Security Administration\b/gi,
+  /\bCommissioner of Social Security\b/gi,
+  /\bSocial Security Act\b/gi,
+  // Account, budget-function and department names that carry a topic word.
+  /\bCommerce and Housing Credit\b/gi,
+  /\bConsular and Border Security Programs\b/gi,
+  /\bMetropolitan Police Department\b/gi,
+  /\bSSA\b/g,
+  /\bCenters for Medicare (?:&|and) Medicaid Services\b/gi,
+  // A payment sent to a Federal Reserve Bank is a tax rule, not a Federal Reserve topic.
+  /\b(?:deposit\w*|transfer\w*|paid|pay|payment\w*|to)\b[^.;]{0,60}\bFederal Reserve Banks?\b/gi,
+  // Named budget law cited only to designate an emergency / set a limit.
+  /\bBalanced Budget and Emergency Deficit Control Act(?: of 1985)?\b/gi,
   /\b(?:U\.?S\.?|United States)?\s*Customs and Border Protection\b/gi,
   /\b(?:U\.?S\.?|United States)?\s*Immigration and Customs Enforcement\b/gi,
   /\b(?:U\.?S\.?|United States)?\s*Citizenship and Immigration Services\b/gi,
@@ -272,8 +287,12 @@ export const TEXT_KEY_WEAK_TERMS: Record<string, Set<string>> = {
   congress_oversight: new Set(["testimony"]),
   strong_defense: new Set(["national security"]),
   asylum_rules: new Set(["asylum"]),
-  back_police: new Set(["law enforcement"]),
+  back_police: new Set(["law enforcement", "officers", "officer"]),
   energy_production: new Set(["drilling", "drillings"]),
   disaster_resilience: new Set(["natural disaster", "natural disasters"]),
   child_care: new Set(["childcare"]),
+  audit_spending: new Set(["audit", "audits"]),
+  bail_reform: new Set(["pretrial detention"]),
+  civil_service_control: new Set(["civil service"]),
+  econ_workers: new Set(["collective bargaining", "collectively bargained"]),
 };

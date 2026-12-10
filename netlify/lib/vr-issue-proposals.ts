@@ -288,12 +288,50 @@ export function proposeIssueKeys(m: MeasureLite): {
     return false;
   });
 
+  // ── The v15 reading (title + summary), scored exactly as v15 scored it ─────
+  // (a title alone is 50 and never auto-approves — the owner-approved change).
+  const allHits = [...new Set([...patternHits(text), ...patternHits([titleRead, summary].filter(Boolean).join(" — "))])];
+  for (const k of patternHits(titleText(m))) titleHits.add(k);
+  const v15Keys = guard(allHits);
+  const v15Cand = new Map<string, ProposalCandidate>();
+  v15Keys.slice(0, PROPOSAL_MAX_PER_MEASURE).forEach((key, rank) => {
+    const P: any = (BILL_KEY_PATTERNS as any)[key];
+    const signals: string[] = [];
+    let c: number;
+    let capped = false;
+    let titleOnly = false;
+    if (summaryHits.has(key)) {
+      c = CONF.summaryMatch; signals.push("summary-match");
+      const unambiguous = v15Keys.length === 1;
+      const clear = distinctPatternTerms(key, summary) >= SUMMARY_CLEAR_TERMS;
+      if (unambiguous) { c += CONF.summaryUnambiguous; signals.push("summary-unambiguous"); }
+      if (clear) { c += CONF.summaryClear; signals.push("summary-clear"); }
+      capped = !(unambiguous && clear);
+    } else if (titleHits.has(key)) { c = CONF.titleMatch; signals.push("title-match", TITLE_ONLY_SIGNAL); titleOnly = true; }
+    else { c = CONF.combinedOnly; signals.push("combined-match"); capped = true; }
+    if (P && P.facet) { c += CONF.facet; signals.push("facet"); }
+    if (titleHits.has(key) && summaryHits.has(key)) { c += CONF.titleAndSummary; signals.push("title+summary-agree"); }
+    if (kw === key) { c += CONF.keywordAgrees; signals.push("keyword-agrees"); }
+    if (v15Keys.length > 1) { c -= CONF.competing; signals.push("competing-keys"); }
+    if (rank > 0) { c -= CONF.secondaryRank; signals.push("secondary-key"); }
+    if (capped && c > WEAK_SUMMARY_CAP) { c = WEAK_SUMMARY_CAP; signals.push("weak-summary-cap"); }
+    if (titleOnly && c > TITLE_ONLY_CAP) { c = TITLE_ONLY_CAP; signals.push("title-only-cap"); }
+    if (!directionClear) signals.push("reversal-cue");
+    v15Cand.set(key, { issueKey: key, weight: rank === 0 ? PROPOSAL_PRIMARY_WEIGHT : PROPOSAL_SECONDARY_WEIGHT, basis: PATTERNS_VERSION, confidence: clamp(c), directionClear, supportMeaning, signals });
+  });
+
+  // ── The bill's own text ADDS: keys the text names, and a text reading that
+  //    can lift a v15 key's score. A text reading reaches the auto-approve
+  //    cutoff only with two readings agreeing: the CRS summary names the same
+  //    key AND (when the bill has more than one operative section) a second
+  //    section names it too; competing keys count over v15 + text together.
+  //    A key the text alone adds (no summary or title reading) is capped below
+  //    the cutoff, so full text never auto-approves a key by itself.
+  const textCand = new Map<string, ProposalCandidate>();
+  const textOrder: string[] = [];
   if (sections.length) {
-    // 1. Text: keys the bill's own sections fit, most sections first.
     const perKey = new Map<string, number>();
     const termText: Record<string, string[]> = {};
-    // Legal boilerplate is ignored. Anything the bill touches counts: a key
-    // counts when at least one section names it (no section-share bar).
     const operativeKeys = new Set<string>();
     for (const raw of sections) {
       const sec = stripForTopics(raw);
@@ -307,70 +345,48 @@ export function proposeIssueKeys(m: MeasureLite): {
     // A key found only in definitions / findings / sense-of-Congress sections does not count.
     for (const [k, n] of perKey) if (n < need || !operativeKeys.has(k)) perKey.delete(k);
     const order = [...perKey.keys()];
-    const known = guard(order.slice().sort((a, b) => (perKey.get(b)! - perKey.get(a)!) || order.indexOf(a) - order.indexOf(b)));
-    known.slice(0, PROPOSAL_MAX_PER_MEASURE).forEach((key, rank) => {
+    const tKnown = guard(order.slice().sort((a, b) => (perKey.get(b)! - perKey.get(a)!) || order.indexOf(a) - order.indexOf(b)));
+    const operativeSections = sections.filter((x) => !isNonOperativeSection(x)).length;
+    const union = [...new Set([...v15Keys, ...tKnown])];
+    for (const key of tKnown) {
       const P: any = (BILL_KEY_PATTERNS as any)[key];
-      const signals: string[] = ["text-match", `text-sections:${perKey.get(key)}`];
+      const n = perKey.get(key)!;
+      const signals: string[] = ["text-match", `text-sections:${n}`];
       let c: number = CONF.textMatch;
-      const unambiguous = known.length === 1;
+      const unambiguous = union.length === 1;
       const clear = distinctPatternTerms(key, termText[key].join(" ")) >= SUMMARY_CLEAR_TERMS;
       if (unambiguous) { c += CONF.textUnambiguous; signals.push("text-unambiguous"); }
       if (clear) { c += CONF.textClear; signals.push("text-clear"); }
-      // Text alone stays below the cutoff (review queue); it can auto-approve only
-      // when the CRS summary names the same key — two separate readings agree.
-      const capped = !summaryHits.has(key);
       if (P && P.facet) { c += CONF.facet; signals.push("facet"); }
       if (summaryHits.has(key)) { c += CONF.textAndSummary; signals.push("text+summary-agree"); }
       if (kw === key) { c += CONF.keywordAgrees; signals.push("keyword-agrees"); }
-      if (known.length > 1) { c -= CONF.competing; signals.push("competing-keys"); }
+      if (union.length > 1) { c -= CONF.competing; signals.push("competing-keys"); }
+      const rank = v15Cand.has(key) ? v15Keys.indexOf(key) : union.indexOf(key);
       if (rank > 0) { c -= CONF.secondaryRank; signals.push("secondary-key"); }
-      if (capped && c > WEAK_SUMMARY_CAP) { c = WEAK_SUMMARY_CAP; signals.push("weak-text-cap"); }
+      const twoSections = n >= Math.min(2, operativeSections);
+      // Two readings must agree, in a bill whose text points at one topic: a bill
+      // that touches several keys never lifts one of them to auto-approve from text.
+      // The side (support_meaning) is a guess when the direction cue is unclear, so
+      // text never lifts such a mapping to auto-approve either.
+      if ((!summaryHits.has(key) || !twoSections || union.length > 1 || !directionClear) && c > WEAK_SUMMARY_CAP) {
+        c = WEAK_SUMMARY_CAP;
+        signals.push(!summaryHits.has(key) ? "weak-text-cap" : union.length > 1 ? "multi-topic-text-cap" : !directionClear ? "unclear-side-text-cap" : "single-section-cap");
+      }
       if (!directionClear) signals.push("reversal-cue");
-      accepted.push({ issueKey: key, weight: rank === 0 ? PROPOSAL_PRIMARY_WEIGHT : PROPOSAL_SECONDARY_WEIGHT, basis: `${PATTERNS_VERSION}+text`, confidence: clamp(c), directionClear, supportMeaning, signals });
-    });
+      textCand.set(key, { issueKey: key, weight: rank === 0 ? PROPOSAL_PRIMARY_WEIGHT : PROPOSAL_SECONDARY_WEIGHT, basis: `${PATTERNS_VERSION}+text`, confidence: clamp(c), directionClear, supportMeaning, signals });
+      textOrder.push(key);
+    }
   }
-
-  // 2. The summary, then 3. the title (display and official). ADD-ONLY: every
-  //    key the v15 reading of title + summary proposes is still proposed (the
-  //    text only adds keys on top); a key already read in the text keeps its
-  //    text score. A title alone still never auto-approves.
-  const fromText = new Set(accepted.map((c) => c.issueKey));
-  const allHits = [...new Set([...patternHits(text), ...patternHits([titleRead, summary].filter(Boolean).join(" — "))])];
-  for (const k of patternHits(titleText(m))) titleHits.add(k);
-  const known = guard(allHits).filter((k) => !fromText.has(k));
-  known.slice(0, PROPOSAL_MAX_PER_MEASURE).forEach((key, rank) => {
-    const P: any = (BILL_KEY_PATTERNS as any)[key];
-    const signals: string[] = [];
-    let c: number;
-    let capped = false;
-    let titleOnly = false;
-    if (summaryHits.has(key)) {
-      c = CONF.summaryMatch; signals.push("summary-match");
-      const unambiguous = known.length === 1;
-      const clear = distinctPatternTerms(key, summary) >= SUMMARY_CLEAR_TERMS;
-      if (unambiguous) { c += CONF.summaryUnambiguous; signals.push("summary-unambiguous"); }
-      if (clear) { c += CONF.summaryClear; signals.push("summary-clear"); }
-      capped = !(unambiguous && clear);
-    } else if (titleHits.has(key)) { c = CONF.titleMatch; signals.push("title-match", TITLE_ONLY_SIGNAL); titleOnly = true; }
-    else { c = CONF.combinedOnly; signals.push("combined-match"); capped = true; }
-    if (P && P.facet) { c += CONF.facet; signals.push("facet"); }
-    if (titleHits.has(key) && summaryHits.has(key)) { c += CONF.titleAndSummary; signals.push("title+summary-agree"); }
-    if (kw === key) { c += CONF.keywordAgrees; signals.push("keyword-agrees"); }
-    if (known.length > 1) { c -= CONF.competing; signals.push("competing-keys"); }
-    if (rank > 0) { c -= CONF.secondaryRank; signals.push("secondary-key"); }
-    if (capped && c > WEAK_SUMMARY_CAP) { c = WEAK_SUMMARY_CAP; signals.push("weak-summary-cap"); }
-    if (titleOnly && c > TITLE_ONLY_CAP) { c = TITLE_ONLY_CAP; signals.push("title-only-cap"); }
-    if (!directionClear) signals.push("reversal-cue");
-    accepted.push({
-      issueKey: key,
-      weight: rank === 0 ? PROPOSAL_PRIMARY_WEIGHT : PROPOSAL_SECONDARY_WEIGHT,
-      basis: PATTERNS_VERSION,
-      confidence: clamp(c),
-      directionClear,
-      supportMeaning,
-      signals,
-    });
-  });
+  // v15 keys first, in v15 order (each at its v15 score, or the text score when
+  // that is higher — never lower), then the keys only the text names.
+  for (const [key, c15] of v15Cand) {
+    const ct = textCand.get(key);
+    accepted.push(ct && ct.confidence > c15.confidence ? { ...ct, weight: c15.weight, basis: `${PATTERNS_VERSION}+text` } : c15);
+  }
+  for (const key of textOrder) {
+    if (v15Cand.has(key) || accepted.length >= PROPOSAL_MAX_PER_MEASURE) continue;
+    accepted.push(textCand.get(key)!);
+  }
 
   // The keyword suggester stands in when title + summary fit no pattern (as in v15), add-only.
   if (!patternHits(text).some((k) => ISSUE_KEYS.has(k)) && kw && ISSUE_KEYS.has(kw) && !accepted.some((c) => c.issueKey === kw)) {

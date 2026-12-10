@@ -37,7 +37,7 @@ section("superset: v16 keeps every v15 topic, over the 502-bill set");
     "3. Notice The Secretary shall notify U.S. Customs and Border Protection; thence along the southern border of said property.",
     "4. Definitions In this Act, the term covered person means an individual who is inadmissible or deportable.",
   ];
-  let tagLosses = 0, propLosses = 0, sideFlips = 0;
+  let tagLosses = 0, propLosses = 0, sideFlips = 0, textLifts = 0;
   const firstLoss = [];
   for (const b of FIX) {
     const v15 = new Set(b.v15);
@@ -48,6 +48,7 @@ section("superset: v16 keeps every v15 topic, over the 502-bill set");
       if (lost.length) { tagLosses++; if (firstLoss.length < 5) firstLoss.push(`${b.billKey}:${lost}`); }
       const props = P.proposeIssueKeys({ id: 1, measureType: b.measureType, title: b.title, summary: b.summary, officialTitle: b.officialTitle, text }).accepted;
       const byKey = new Map(props.map((c) => [c.issueKey, c.supportMeaning]));
+      for (const c of props) if (c.signals.includes("text-match") && c.confidence >= 70 && (c.signals.includes("competing-keys") || c.signals.includes("reversal-cue") || !c.signals.includes("text+summary-agree"))) textLifts++;
       for (const [k, side] of b.v15Proposals) {
         if (!byKey.has(k)) { propLosses++; if (firstLoss.length < 5) firstLoss.push(`${b.billKey}:proposal ${k}`); }
         else if (byKey.get(k) !== side) sideFlips++;
@@ -58,6 +59,7 @@ section("superset: v16 keeps every v15 topic, over the 502-bill set");
   ok(tagLosses === 0, `0 bills lose a v15 tag, with and without text (got ${tagLosses}: ${firstLoss.join("; ")})`);
   ok(propLosses === 0, `0 v15 proposal keys lost (got ${propLosses}: ${firstLoss.join("; ")})`);
   ok(sideFlips === 0, `0 side changes on v15 proposal keys (got ${sideFlips})`);
+  ok(textLifts === 0, `text never reaches the auto-approve score with competing keys, an unclear side, or no summary agreement (got ${textLifts})`);
   // Named cases from the review.
   const named = { "us-119-hr-10586": "nato_commitment", "us-118-hr-8035": "restraint", "us-119-hr-10786": "immigration_reform" };
   for (const [key, k] of Object.entries(named)) {
@@ -136,6 +138,49 @@ section("loose text words");
   t("2. Exceptions Any limits do not apply in extraordinary circumstances, such as asylum.", "asylum_rules", "'asylum' alone does not tag asylum_rules");
   t("2. Rifles Krieghoff Drillings Merkel Drillings Kodiak Double Rifle.", "energy_production", "'Drillings' in a firearm list does not tag energy_production");
   t("2. Incidents A developer shall report such incident to a law enforcement agency with jurisdiction.", "back_police", "reporting to a law enforcement agency does not tag back_police");
+}
+
+
+// ── 6. text and auto-approval ────────────────────────────────────────────────
+section("full text and auto-approval");
+{
+  const gun = "Requires a background check for every firearm sale by a licensed dealer.";
+  const sum = "Requires background checks for firearm sales by licensed dealers.";
+  const run = (m) => P.proposeIssueKeys({ id: 1, measureType: "bill", title: "Zzz Act", ...m }).accepted;
+  const one = run({ summary: sum, text: [gun, gun].join(SEP) });
+  ok(one.length === 1 && one[0].confidence >= 70 && P.shouldAutoApprove(one[0]), "one topic, summary agrees, two sections: reaches the auto-approve score");
+  const noSum = run({ text: [gun, gun].join(SEP) });
+  ok(noSum.length === 1 && noSum[0].confidence < 70 && !P.shouldAutoApprove(noSum[0]), "text alone (no summary or title reading) never auto-approves");
+  const multi = run({ summary: sum + " Funds border security enforcement and detention.", text: [gun, gun, "The Secretary shall secure the border and fund border wall enforcement."].join(SEP) });
+  ok(multi.length >= 2 && multi.every((c) => !P.shouldAutoApprove(c)), "a bill whose text touches several topics: text never lifts one to auto-approve");
+  ok(multi.some((c) => c.signals.includes("multi-topic-text-cap")), "…signalled multi-topic-text-cap");
+}
+
+// ── 7. second pass: more loose words trimmed in bill text only ───────────────
+section("loose text words, second pass");
+{
+  const t = (sec, k, msg) => { const r = C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: sec }); ok(!r.tags.includes(k), `${msg} (got ${r.tags})`); };
+  const y = (sec, k, msg) => { const r = C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: sec }); ok(r.tags.includes(k), `${msg} (got ${r.tags})`); };
+  t("2. Process The Postal Service shall establish a process, in consultation with the Social Security Administration and the Centers for Medicare & Medicaid Services, to share forms.", "social_security", "the Social Security Administration as a consult party does not tag social_security");
+  t("2. Process The Postal Service shall establish a process, in consultation with the Social Security Administration and the Centers for Medicare & Medicaid Services, to share forms.", "gov_services", "…nor gov_services");
+  y("2. Benefits The Secretary shall raise Social Security benefits for retirees each year.", "social_security", "…but Social Security benefits still tag social_security");
+  t("2. Plans Employees who are included in a unit covered under a collective bargaining agreement to which the employer is subject are excluded from the rating area rules.", "econ_workers", "'collective bargaining' inside a health plan rule does not tag econ_workers");
+  y("2. Rights Employers may not interfere with a union or with the right to organize and bargain collectively under a collective bargaining agreement.", "econ_workers", "…but a real labor section still does");
+  t("2. Terms The term covered confinement means confinement that is not pretrial detention and does not include probation.", "bail_reform", "'pretrial detention' alone does not tag bail_reform");
+  y("2. Bail No State may require cash bail for a misdemeanor, and pretrial detention is limited.", "bail_reform", "…but with cash bail it does");
+  t("2. Staff The Director may appoint staff of the Commission, subject to the civil service laws.", "civil_service_control", "'civil service' in a commission-staffing line does not tag civil_service_control");
+  y("2. Workforce The President may not reclassify Federal employees under Schedule F.", "civil_service_control", "…but Federal employees / Schedule F still do");
+  t("2. Taxes A taxpayer shall pay the tax by electronic fund transfer to a Federal Reserve Bank, and an audit of the return may be made.", "audit_spending", "'audit' of a tax return and a Federal Reserve Bank payment do not tag audit_spending");
+  y("2. Audit The Comptroller General shall audit the Department, and the Inspector General shall review waste in the audit.", "audit_spending", "…but an audit with the Inspector General does");
+  t("2. Inspection The employer shall make the form available for inspection by officers of the Department.", "back_police", "bare 'officers' does not tag back_police");
+  y("2. Grants The Attorney General shall award grants to hire police officers and equip each police department.", "back_police", "…but police officers and police departments still do");
+  t("2. Emergency Such amount is designated as an emergency requirement pursuant to section 251 of the Balanced Budget and Emergency Deficit Control Act of 1985.", "cut_spending", "the Balanced Budget and Emergency Deficit Control Act name does not tag cut_spending");
+  t("2. Consultation The Secretary shall consult with the Commissioner of Social Security and the Postmaster General.", "gov_services", "'Commissioner of Social Security' as a consult party does not tag gov_services");
+  t("2. Agreement The State shall enter into an agreement with the Commissioner of Social Security under the Social Security Act.", "social_security", "…nor social_security");
+  t("2. Budget (7) Commerce and Housing Credit (370): Fiscal year 2027: (A) New budget authority, $25,633,000,000.", "housing", "a budget-function name (Commerce and Housing Credit) does not tag housing");
+  t("2. Transfer Up to $250,000,000 of funds deposited in the Consular and Border Security Programs account may be transferred and merged with other funds.", "border_security", "an account name (Consular and Border Security Programs) does not tag border_security");
+  // v15 reading is untouched: a title or summary that names the topic still tags it.
+  ok(C.tagMeasure({ measureType: "bill", title: "Audit the Pentagon Act" }).tags.includes("audit_spending"), "a title with audit still tags audit_spending (v15 reading)");
 }
 
 console.log(failures.length ? `✗ ${failures.length} failed, ${passed} passed` : `✓ tagger add-only: ${passed} checks passed`);

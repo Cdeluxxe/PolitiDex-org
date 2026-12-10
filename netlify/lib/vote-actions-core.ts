@@ -756,7 +756,11 @@ export function textMentionHit(re: RegExp, text: string, key?: string): boolean 
   }
   if (!terms.size) return false;
   // Only ambiguous short words, and only one distinct one: not enough on its own.
-  if (terms.size < 2 && [...terms].every((t) => AMBIGUOUS_TEXT_TERMS.has(t) || !!(key && TEXT_KEY_WEAK_TERMS[key]?.has(t)))) return false;
+  if (terms.size < 2 && [...terms].every((t) => AMBIGUOUS_TEXT_TERMS.has(t))) return false;
+  // Per-key weak words ("audit", "testimony", bare "officers" ...) count only next to
+  // a strong word of the same key; weak words alone do not tag it from bill text.
+  const weak = key ? TEXT_KEY_WEAK_TERMS[key] : undefined;
+  if (weak && ![...terms].some((t) => !weak.has(t))) return false;
   return true;
 }
 // Every key any signal matches becomes a tag; detail lists the signals per key,
