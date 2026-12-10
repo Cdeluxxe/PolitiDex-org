@@ -634,6 +634,30 @@ section("per-topic loop, batch 13");
   y("2. Repeal Executive Order 14248 (90 Fed. Reg. 14005) shall have no force or effect.", "election_security", "repealing the elections order tags election_security");
 }
 
+// ── 21. per-topic loop, batch 14 ────────────────────────────────────────────
+section("per-topic loop, batch 14");
+{
+  const tags = (sec) => C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: sec }).tags;
+  const t = (sec, k, msg) => { const r = tags(sec); ok(!r.includes(k), `${msg} (got ${r})`); };
+  const y = (sec, k, msg) => { const r = tags(sec); ok(r.includes(k), `${msg} (got ${r})`); };
+  t("2. Seats Each limousine seat shall have an occupant restraint system, and officers shall be trained in arrests, searches, and restraint, and in diplomacy with the public.", "restraint", "seat belts, police restraint and a diplomacy list do not tag restraint");
+  y("2. Removal Pursuant to section 5(c) of the War Powers Resolution, the President shall remove United States Armed Forces from hostilities against Iran.", "restraint", "…but removing forces from hostilities does");
+  t("2. Military force Nothing in this Act may be construed to authorize the use of military force under the War Powers Resolution.", "war_powers", "a War Powers savings clause does not tag war_powers");
+  y("2. Removal Pursuant to section 5(c) of the War Powers Resolution, the President shall remove United States Armed Forces from hostilities against Iran.", "war_powers", "…but a War Powers removal does");
+  t("2. Study The study shall cover threats to food security, food safety, biosecurity, and digital biosecurity standards.", "pandemic_preparedness", "biosecurity in a list does not tag pandemic_preparedness");
+  y("2. Extension The special authorization for biosecurity planning and response is extended through 2031.", "pandemic_preparedness", "…but biosecurity planning and response does");
+  t("2. Awards The Director shall make awards through a competitive, merit-based process, and merit-based personnel are not supplanted.", "immig_legal", "merit-based awards do not tag immig_legal");
+  y("2. Visas The Secretary shall recapture unused employment-based immigrant visas.", "immig_legal", "…but employment-based visas do");
+  t("2. Funds Each institution shall ensure the responsible stewardship of funds, and the Commissioner shall flag numbers with unusual multiple use.", "lands_balance", "stewardship of funds and SSN multiple use do not tag lands_balance");
+  y("2. Program The Secretary shall carry out the conservation stewardship program on grazing lands.", "lands_balance", "…but conservation stewardship does");
+  t("2. Reports The report covers cases where the accused receives a pardon or another form of Executive clemency.", "pardon_power", "a court-martial clemency line does not tag pardon_power");
+  y("2. Statement On the date on which any grant of executive clemency is made, the President shall publish the reasons.", "pardon_power", "…but a statement of reasons for clemency does");
+  t("2. Training Research security training shall cover international collaboration, international travel, and foreign interference.", "foreign_election_interference", "research security training does not tag foreign_election_interference");
+  y("2. Report The Director shall report on foreign interference in United States elections.", "foreign_election_interference", "…but foreign interference in elections does");
+  t("2. Claims The report of the Johnny Isakson and David P. Roe, M.D. Veterans Health Care Act shall cover care and services.", "pro_choice", "a law named for David P. Roe does not tag pro_choice");
+  t("2. Arctic The Secretary shall strengthen sea ice analysis and ice-modeling capabilities.", "deportations", "sea ice and ice-modeling do not tag deportations");
+}
+
 console.log(failures.length ? `✗ ${failures.length} failed, ${passed} passed` : `✓ tagger add-only: ${passed} checks passed`);
 for (const f of failures) console.log(`  ✗ ${f}`);
 process.exit(failures.length ? 1 : 0);

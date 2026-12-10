@@ -223,6 +223,8 @@ const AGENCY_NAMES: RegExp[] = [
   // FOIA-style privacy exemptions and "consistent with privacy laws" lines.
   /\b(?:clearly )?unwarranted invasion of (?:personal )?privacy\b|\bconsistent with (?:applicable )?(?:Federal )?privacy (?:and security )?(?:laws?|regulations?|requirements|protections)\b|\bHIPAA privacy(?: and security)?(?: rules?| regulations?)?\b|\bPrivacy Act of 1974\b/gi,
   /\bElectoral College\b/g,
+  // Batch 14 name and list strips.
+  /\bNothing in this Act may be construed to authorize the use of military force under the War Powers Resolution\b|\breceives a pardon or another form of Executive clemency\b|\bDavid P\. Roe(?:, M\.D\.)?|\bice[- ]model\w*|\bsea ice\b|\bunusual multiple use\b/gi,
   // Batch 13 name and list strips.
   /\bVictims of Violent Crime Compensation Act\b|\bfinancial technology companies\b|\(\d+\) Handguns\.|\bmulti-purpose assault weapon rocket\b/gi,
   /\b(?:New|Pax|Patuxent|Savannah) River\b(?= (?:Maintenance|Aircraft|National Laboratory|Risk|Site|Operations|Clinic))|\b(?:any )?Federal or State law relating to antitrust\b|\bREAL PROPERTY TAXES OWED BY FOREIGN GOVERNMENTS\b|\b(?:pay )?real property taxes in any foreign (?:nation|country)\b/gi,
@@ -387,7 +389,7 @@ export const TOPIC_PHRASES: Record<string, RegExp> = {
   institutional_homebuyers: /\b(?:disqualified|large|institutional) (?:single-family )?(?:home )?investors?\b|\bsingle-family (?:residences?|homes?)\b.{0,120}\b(?:investors?|hedge funds?|private equity)\b|\bhedge funds?\b.{0,80}\bsingle-family/i,
   deportations: /\b(?:detain|detention of|remov\w+ of|deport\w*)\b.{0,40}\baliens?\b|\bremoval proceedings\b/i,
   antitrust_big_tech: /\bapp stores?\b|\bself-preferenc\w*|\bsearch engines?\b|\bdominant (?:online )?platforms?\b/i,
-  foreign_election_interference: /\bforeign nationals?\b.{0,100}\b(?:contributions?|donations?|expenditures?|elections?)\b/i,
+  foreign_election_interference: /\bforeign nationals?\b.{0,100}\b(?:contributions?|donations?|expenditures?|elections?)\b|\bforeign interference in (?:\w+ ){0,2}elections?\b/i,
   right_to_repair: /\b(?:diagnostic|repair) (?:and repair )?information\b|\bindependent repair (?:providers?|facilit\w+|shops?)\b|\bright to repair\b|\brepair tools?\b/i,
   scotus_ethics: /\bcode of conduct\b.{0,80}\bJustices?\b|\bJustices?\b.{0,80}\b(?:recus\w+|gifts?|code of conduct|disqualif\w+)\b/i,
   stock_trading_ban: /\bcovered investments?\b|\bstock (?:trading|transactions?)\b|\btrading (?:of )?(?:individual )?stocks?\b/i,
@@ -429,6 +431,9 @@ export const TOPIC_PHRASES: Record<string, RegExp> = {
   housing: /\baffordable (?:housing|homes?)\b|\bhousing (?:trust fund|units?|supply|affordability|vouchers?|construction|market)\b|\brental housing\b|\bsingle-family (?:homes?|residences?)\b|\bmortgage (?:interest|loans?|insurance|lenders?)\b|\bhome ?buyers?\b|\bhomeownership\b|\blow-income housing\b|\bpublic housing\b/i,
   states_federal_power: /\bpreclearance\b[^.;]{0,120}\b(?:voting|elections?)\b|\b(?:voting|elections?)\b[^.;]{0,120}\bpreclearance\b|\bfull faith and credit\b|\b(?:restor\w*|cooperative) federalism\b|(?<!United )\bStates? (?:shall|may) (?:have|retain) (?:the )?(?:sole|exclusive|primary) authority\b/i,
   audit_spending: /\bOffice of (?:the )?Inspector General\b[^.;]{0,30}\b(?:necessary expenses|additional amount)\b|\bInspector General\b[^.;]{0,15}\bFor an additional amount\b|\bInspectors? General(?: Act of 1978)?\b[^.;]{0,40}\baudits?\b|\b(?:funds|costs)\b[^.;]{0,80}\breviewed by the Inspectors? General\b|\baudit\w* of (?:the )?(?:[A-Z][\w,]* ){0,8}(?:Federal Reserve|Board of Governors|Department of Defense)\b|\baudit\w* of (?:the )?(?:financial statements|improper payments|expenditures|use of (?:the )?funds)\b|\b(?:Federal Reserve|Board of Governors)\b[^.;]{0,80}\baudit\w*\b|\baudit the Fed\b/i,
+  // Batch 14 (per-topic loop).
+  pandemic_preparedness: /\bbiosecurity planning and response\b|\b(?:emerging )?infectious diseases? and biosecurity\b/i,
+  lands_balance: /\b(?:conservation|land|forest|rangeland|public lands?) stewardship\b/i,
   // Batch 13 (per-topic loop).
   water: /\brivers? (?:water )?(?:flows?|basin|restoration|maintenance|navigation)\b|\bdrought (?:resilience|relief|mitigation|contingency|plans?)\b|\bFlow Component\b/i,
   military_pay_families: /\b(?:support|services|programs?|resources|assistance|benefits) (?:for|to) military (?:families|spouses)\b|\bmilitary spouse (?:employment|licens\w+|careers?)\b|\bbasic allowance for housing (?:rates?|increases?|calculations?)\b|\b(?:rates? of|increase\w* (?:in|to) (?:the )?)basic allowance for housing\b|\bmilitary (?:family )?(?:pay raises?|child care)\b/i,
@@ -565,6 +570,12 @@ export const TEXT_KEY_WEAK_TERMS: Record<string, Set<string>> = {
   econ_trade: new Set(["import", "imports", "imported", "export", "exports", "exported", "duties", "trade agreement", "trade agreements", "american manufacturing", "manufacturing", "offshore"]),
   infrastructure: new Set(["infrastructure", "roads", "bridges", "highways"]),
   edu_college_cost: new Set(["higher education", "college", "tuition"]),
+  // Batch 14 (per-topic loop).
+  restraint: new Set(["restraint", "diplomacy"]),
+  pandemic_preparedness: new Set(["biosecurity"]),
+  immig_legal: new Set(["merit-based"]),
+  lands_balance: new Set(["stewardship"]),
+  foreign_election_interference: new Set(["foreign interference"]),
   // Batch 13 (per-topic loop).
   water: new Set(["river", "rivers", "drought"]),
   military_pay_families: new Set(["military families", "military spouses", "basic allowance for housing"]),
