@@ -1435,6 +1435,39 @@
       return (CS && typeof CS.statedStance === 'function' && pid && key && CS.statedStance(pid, key)) || null;
     } catch (e) { return null; }
   }
+  function _rcSrcCount(pid, key) {
+    try {
+      var CS = window.PDXConsistency, s = _rcStated(pid, key);
+      if (s && typeof CS.statedStanceSources === 'function') return (CS.statedStanceSources(pid, key, s) || []).length;
+    } catch (e) {}
+    return 0;
+  }
+  var _rcLockerAsked = {};
+  function _rcLockerAsk(pid) {
+    if (!pid || _rcLockerAsked[pid]) return;
+    try {
+      var CS = window.PDXConsistency;
+      if (!CS || typeof CS.gapLockerFor !== 'function') return;
+      _rcLockerAsked[pid] = 1;
+      var p = CS.gapLockerFor(pid);
+      if (p && typeof p.then === 'function') p.then(function () { setTimeout(_rcSrcRepaint, 0); }, function () {});
+    } catch (e) {}
+  }
+  function _rcSrcRepaint() {
+    try {
+      var els = document.querySelectorAll('#hero-showcase [data-rc-src]');
+      for (var i = 0; i < els.length; i++) {
+        var a = String(els[i].getAttribute('data-rc-src') || '').split('|');
+        var n = _rcSrcCount(a[0], a.slice(1).join('|'));
+        var t = n + ' source' + (n === 1 ? '' : 's');
+        if (els[i].textContent !== t) {
+          els[i].textContent = t;
+          els[i].classList.toggle('is-zero', !n);
+        }
+      }
+    } catch (e) {}
+  }
+
   var rowChips = {
     said: function (pid, key) {
       var s = _rcStated(pid, key), lb = s && _rcSide[s.side];
@@ -1443,12 +1476,12 @@
         _rcEsc(s.sideLabel || lb) + '</span>';
     },
     sources: function (pid, key) {
-      var n = 0;
-      try {
-        var CS = window.PDXConsistency, s = _rcStated(pid, key);
-        if (s && typeof CS.statedStanceSources === 'function') n = (CS.statedStanceSources(pid, key, s) || []).length;
-      } catch (e) { n = 0; }
-      return '<span class="pdx-hs-n' + (n ? '' : ' is-zero') + '">' + n + ' source' + (n === 1 ? '' : 's') + '</span>';
+      var n = _rcSrcCount(pid, key);
+      // The home page never reads one politician's Locker items (only the full feed,
+      // which is partial), so ask for them once and repaint this chip when they land.
+      _rcLockerAsk(pid);
+      return '<span class="pdx-hs-n' + (n ? '' : ' is-zero') + '" data-rc-src="' + _rcEsc(pid + '|' + key) + '">' +
+        n + ' source' + (n === 1 ? '' : 's') + '</span>';
     },
     votes: function (x, lane) {
       var n = (x && typeof x.acts === 'number') ? x.acts : 0;
