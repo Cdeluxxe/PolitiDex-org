@@ -23883,6 +23883,9 @@
     // The one stance store, read one way (see statedStance). The person-file
     // "Said" list, Word vs Action and the issue drawer all print these entries.
     statedStance: statedStance,
+    // Home record card: the sources behind a stated position, the same list the
+    // issue drawer's Evidence section lists (see _gapEvidence). Read-only.
+    statedStanceSources: _gapEvidence,
     stanceCoverage: stanceCoverage,
     stanceCoverageChipHtml: stanceCoverageChipHtml,
     stanceCoverageLineHtml: stanceCoverageLineHtml,
