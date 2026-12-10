@@ -57,7 +57,7 @@
 
 import { BILL_KEY_PATTERNS, MAPPED_KEYS, PATTERNS_VERSION } from "./bill-key-patterns.mjs";
 import { ISSUE_KEYS, suggestIssue } from "./vr-normalize.js";
-import { bodySections, sectionsNeeded, stripBoilerplate } from "./bill-text.js";
+import { bodySections, sectionsNeeded, stripBoilerplate, stripCitedLaws, isNonOperativeSection } from "./bill-text.js";
 import { REVIEW_STATUS } from "./vr-review-status.js";
 import { AUTO_REVIEWER as SHARED_AUTO_REVIEWER, autoApproveMinConfidence } from "./vr-auto-approve.js";
 
@@ -292,12 +292,18 @@ export function proposeIssueKeys(m: MeasureLite): {
     const termText: Record<string, string[]> = {};
     // Legal boilerplate is ignored. Anything the bill touches counts: a key
     // counts when at least one section names it (no section-share bar).
-    for (const sec of sections.map(stripBoilerplate)) for (const k of patternHits(sec)) {
-      perKey.set(k, (perKey.get(k) || 0) + 1);
-      (termText[k] ||= []).push(sec);
+    const operativeKeys = new Set<string>();
+    for (const raw of sections) {
+      const sec = stripCitedLaws(stripBoilerplate(raw));
+      for (const k of patternHits(sec)) {
+        perKey.set(k, (perKey.get(k) || 0) + 1);
+        (termText[k] ||= []).push(sec);
+        if (!isNonOperativeSection(raw)) operativeKeys.add(k);
+      }
     }
     const need = sectionsNeeded(sections.length);
-    for (const [k, n] of perKey) if (n < need) perKey.delete(k);
+    // A key found only in definitions / findings / sense-of-Congress sections does not count.
+    for (const [k, n] of perKey) if (n < need || !operativeKeys.has(k)) perKey.delete(k);
     const order = [...perKey.keys()];
     const known = guard(order.slice().sort((a, b) => (perKey.get(b)! - perKey.get(a)!) || order.indexOf(a) - order.indexOf(b)));
     known.slice(0, PROPOSAL_MAX_PER_MEASURE).forEach((key, rank) => {

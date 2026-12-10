@@ -108,3 +108,40 @@ export function sectionsNeeded(_n: number): number {
   return 1;
 }
 
+// ── Reading text for topics: cited laws, non-operative sections, ambiguous words ──
+// (1) Words inside the name of another law the bill cites are that law's label,
+//     not the bill's topic: "section 501(a) of title I of the Omnibus Crime Control
+//     and Safe Streets Act of 1968 ( 34 U.S.C. 10152(a)(1) )".
+const CITE_W = "(?:[A-Z][\\w'’\\-]*|and|of|for|the|to|in|on|&)";
+const CITE_NAME = `(?:${CITE_W}\\s+){0,14}?(?:Act|Acts|Code|Treaty|Convention)\\b(?:,?\\s+(?:of\\s+)?\\d{4}[A-Z]?)?`;
+const CITE_UNIT = "(?:sections?|titles?|subtitles?|chapters?|parts?|paragraphs?|subparagraphs?|subsections?|clauses?|divisions?)";
+const CITED_LAW: RegExp[] = [
+  new RegExp(`\\b${CITE_UNIT}\\s+[\\dIVXLC]+[A-Za-z]?(?:\\([\\w]+\\))*(?:\\s+(?:of|and)\\s+(?:${CITE_UNIT}\\s+)?[\\dIVXLC]*[A-Za-z]?(?:\\([\\w]+\\))*)*\\s+of\\s+(?:the\\s+)?${CITE_NAME}`, "g"),
+  new RegExp(`\\b(?:the\\s+)?${CITE_NAME}\\s*(?=\\(\\s*(?:\\d+\\s+U\\.S\\.C\\.|Public Law|Pub\\. L\\.))`, "g"),
+  /\(\s*(?:\d+\s+U\.S\.C\.(?:\s+App\.)?|Public Law|Pub\. L\.)\s*[\d\w–\-().,\s]*\)/g,
+  /\bPublic Law\s+\d+[–-]\d+/g,
+];
+export function stripCitedLaws(text: string): string {
+  let t = String(text || "");
+  for (const re of CITED_LAW) { re.lastIndex = 0; t = t.replace(re, " "); }
+  return t;
+}
+
+// (2) A definitions section, a findings section or a sense-of-Congress section
+//     does not by itself make a topic one the bill acts on. Judged by the
+//     section's own heading (the words right after its number).
+const NON_OPERATIVE_HEADING = /^\s*(?:(?:SEC(?:TION)?\.?\s*)?[0-9]+[A-Za-z]?\.?\s+|[IVXLC]+\.\s+|[A-Z]\.\s+)?(?:definitions?\b|findings\b|sense of (?:the )?congress\b)/i;
+export function isNonOperativeSection(section: string): boolean {
+  return NON_OPERATIVE_HEADING.test(String(section || ""));
+}
+
+// (3) Short words that mean something else in ordinary legal text. A match on
+//     one of these alone does not tag the topic; the same section must also
+//     match a different term for that topic (e.g. "union" plus "collective
+//     bargaining"). Whole phrases that name the topic ("labor union",
+//     "parental rights", "law enforcement") are not on this list.
+export const AMBIGUOUS_TEXT_TERMS = new Set<string>([
+  "union", "unions", "special district", "special districts", "defense", "officer", "officers",
+  "parent", "parents", "supreme court", "justices", "omnibus", "labor",
+  "innovation", "efficiency", "merit", "rural", "manufacturing", "hiring", "disclosure", "disclose",
+]);
