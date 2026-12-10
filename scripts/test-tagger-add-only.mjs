@@ -655,6 +655,10 @@ section("per-topic loop, batch 14");
   t("2. Training Research security training shall cover international collaboration, international travel, and foreign interference.", "foreign_election_interference", "research security training does not tag foreign_election_interference");
   y("2. Report The Director shall report on foreign interference in United States elections.", "foreign_election_interference", "…but foreign interference in elections does");
   t("2. Claims The report of the Johnny Isakson and David P. Roe, M.D. Veterans Health Care Act shall cover care and services.", "pro_choice", "a law named for David P. Roe does not tag pro_choice");
+  y("2. Plan The Secretary shall develop a diagnostic testing preparedness plan for the rapid development of tests.", "pandemic_preparedness", "a diagnostic testing preparedness plan tags pandemic_preparedness");
+  y("2. Discharge Student loan borrowers may discharge student loan debt in bankruptcy.", "student_debt_college_access", "discharging student loan debt tags student_debt_college_access");
+  y("2. Protection No employer may retaliate against an individual for reporting an AI security vulnerability or AI violation.", "ai_regulation", "AI whistleblower protections tag ai_regulation");
+  y("2. Compliance No official may refuse to comply with a detainer issued for an individual.", "deportations", "complying with detainers tags deportations");
   t("2. Arctic The Secretary shall strengthen sea ice analysis and ice-modeling capabilities.", "deportations", "sea ice and ice-modeling do not tag deportations");
 }
 
