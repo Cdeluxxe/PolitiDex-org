@@ -44,6 +44,7 @@ import {
 import issueKeyData from "../../db/issue-keys.json" with { type: "json" };
 import { loadCorrections, applyCorrections } from "./vr-corrections.js";
 import { isVerdictBearingStatus } from "./vr-review-status.js";
+import { loadProvisionPoints, pointsKey } from "./vr-provision-weights.js";
 
 const ISSUE_KEYS = new Set<string>((issueKeyData as { keys: string[] }).keys);
 
@@ -115,7 +116,16 @@ export async function mappingVersion(): Promise<string> {
                measure_id || ':' || issue_key || ':' || weight || ':' ||
                support_meaning || ':' || coalesce(rationale, '') || ':' ||
                review_status,
-               ',' order by id)), 'empty') as h
+               ',' order by id)
+               -- Provision weights move a member's numbers too (vr-provision-weights.ts),
+               -- so a re-level or a removed flag must move the key.
+               || '#pw#' || coalesce((
+                 select string_agg(
+                          p.measure_id || ':' || coalesce(p.issue_key, '') || ':' ||
+                          coalesce(p.support_meaning, '') || ':' ||
+                          coalesce(p.weight_level::text, '') || ':' || p.removed::text,
+                          ',' order by p.id)
+                   from vr_measure_provisions p), '')), 'empty') as h
         from vr_measure_issues
     `)) as any;
     const row = (Array.isArray(rows) ? rows[0] : rows?.rows?.[0]) || null;
@@ -156,6 +166,8 @@ type PackIssue = {
   weight: number;
   supportMeaning: string;
   rationale: string | null;
+  provisionPoints?: number;
+  provisionCount?: number;
 };
 
 async function loadIssuesByMeasure(measureIds: number[]): Promise<Map<number, PackIssue[]>> {
@@ -165,6 +177,8 @@ async function loadIssuesByMeasure(measureIds: number[]): Promise<Map<number, Pa
     .select()
     .from(vrMeasureIssues)
     .where(inArray(vrMeasureIssues.measureId, measureIds));
+  // Same provision weights as the live read (netlify/lib/vr-provision-weights.ts).
+  const pts = await loadProvisionPoints(measureIds);
   for (const r of rows) {
     if (!ISSUE_KEYS.has(r.issueKey)) continue;
     // An automatic proposal awaiting review (or one rejected) is not a mapping yet:
@@ -177,6 +191,8 @@ async function loadIssuesByMeasure(measureIds: number[]): Promise<Map<number, Pa
       weight: r.weight,
       supportMeaning: r.supportMeaning,
       rationale: r.rationale,
+      ...((pp) => (pp ? { provisionPoints: pp.points, provisionCount: pp.provisions } : {}))(
+        pts.get(pointsKey(r.measureId, r.issueKey, r.supportMeaning))),
     });
     map.set(r.measureId, list);
   }
