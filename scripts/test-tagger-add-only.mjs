@@ -329,6 +329,28 @@ section("per-topic loop, batch 3");
   y("2. Requirements for Federal law enforcement officers regarding the use of body cameras (b) Requirement Federal law enforcement officers shall wear a body camera.", "back_police", "…but body cameras for law enforcement officers do (H.R. 5070 wording)");
 }
 
+// ── 11. per-topic loop, batch 4 ─────────────────────────────────────────────
+section("per-topic loop, batch 4");
+{
+  const tags = (sec) => C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: sec }).tags;
+  const t = (sec, k, msg) => { const r = tags(sec); ok(!r.includes(k), `${msg} (got ${r})`); };
+  const y = (sec, k, msg) => { const r = tags(sec); ok(r.includes(k), `${msg} (got ${r})`); };
+  t("2. Eligibility Modification of eligibility requirements for public financing of Presidential primary campaigns is amended to read as follows.", "dev_district_finance", "'public financing' of campaigns does not tag dev_district_finance");
+  y("2. Financing The city may create a tax increment financing district to pay for the stadium financing.", "dev_district_finance", "…but tax increment financing does");
+  t("2. Jobs Job creation to support public education programs, including tutoring, mentoring, classroom assistance, and school library services.", "school_library_books", "'school library services' in a jobs list does not tag school_library_books");
+  y("2. Books No school library books may be removed through a book ban without a review.", "school_library_books", "…but library books and book bans do");
+  t("2. Findings There are deficits in the availability of care, and water systems with infrastructure deficits.", "gov_balance", "'deficits' in care or water does not tag gov_balance");
+  t("2. Accounts The implementing partner shall present its assets and liabilities, surplus or deficit, with reasonable detail.", "gov_balance", "a surplus or deficit in an audit statement does not tag gov_balance");
+  y("2. Savings Amounts saved shall be deposited in the General Fund of the Treasury for purposes of deficit reduction.", "gov_balance", "…but deficit reduction does");
+  t("2. Research The Secretary shall study forms of intelligence sharing and a Persian Gulf veteran who served in Afghanistan, Israel, Egypt, and Turkey.", "israel_military_aid", "Israel in a list of countries does not tag israel_military_aid");
+  t("2. Agreement Section 1 is amended by striking United States and Israel and inserting United States, Israel, and Egypt, as entered into in 1977.", "israel_military_aid", "a 1977 farm research agreement with Israel does not tag israel_military_aid");
+  y("2. Assistance Nothing in this section prevents the United States from assisting Israel and other nations in taking defensive measures against Iran.", "israel_military_aid", "…but assisting Israel in defense does");
+  y("2. Funds Funds are provided for the Iron Dome missile defense system.", "israel_military_aid", "…and the Iron Dome does");
+  t("2. Provisions The notice shall list eligibility requirements, benefit amounts, notice requirements, nondiscrimination rights, and confidentiality.", "rights_balance", "'nondiscrimination rights' in a notice list does not tag rights_balance");
+  t("2. Savings Nothing in this section affects a statute or ordinance requiring nondiscrimination in goods, services, and housing.", "rights_balance", "a statute requiring nondiscrimination named in a savings clause does not tag rights_balance");
+  y("2. General provisions No individual in the United States may, on the basis of actual or perceived race, color, or religion, be excluded from the program.", "rights_balance", "…but a ban on exclusion on the basis of race does");
+}
+
 console.log(failures.length ? `✗ ${failures.length} failed, ${passed} passed` : `✓ tagger add-only: ${passed} checks passed`);
 for (const f of failures) console.log(`  ✗ ${f}`);
 process.exit(failures.length ? 1 : 0);
