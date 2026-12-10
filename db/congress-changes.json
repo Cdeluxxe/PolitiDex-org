@@ -16251,6 +16251,76 @@
  "status": [
   {
    "date": "2026-12-05",
+   "key": "119|H.R. 10143",
+   "sitting": "119",
+   "number": "H.R. 10143",
+   "title": "Jobs, Not Waste Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10143"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 10225",
+   "sitting": "119",
+   "number": "H.R. 10225",
+   "title": "No Federal Taxpayer-Funded Housing for Illegal Aliens Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10225"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 191",
+   "sitting": "119",
+   "number": "H.R. 191",
+   "title": "Inflation Reduction Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/191"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|H.R. 6665",
+   "sitting": "119",
+   "number": "H.R. 6665",
+   "title": "Consolidated Interim Storage Facility Restriction Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/6665"
+  },
+  {
+   "date": "2026-12-05",
+   "key": "119|S. 1071",
+   "sitting": "119",
+   "number": "S. 1071",
+   "title": "National Defense Authorization Act for Fiscal Year 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "enacted",
+    "sl": "Enacted — became law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/1071"
+  },
+  {
+   "date": "2026-12-05",
    "key": "119|H.R. 1089",
    "sitting": "119",
    "number": "H.R. 1089",

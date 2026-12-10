@@ -9867,6 +9867,116 @@
     "a": "2025-01-03"
    }
   },
+  "119|H.R. 191": {
+   "s": "119",
+   "n": "H.R. 191",
+   "c": "house",
+   "t": "Inflation Reduction Act of 2025",
+   "m": [
+    {
+     "i": "ACA Premium Tax Credits",
+     "k": "aca_subsidies",
+     "l": "Would repeal the 2022 law's extension of the expanded Affordable Care Act premium tax credit.",
+     "d": "o"
+    },
+    {
+     "i": "Climate Action & Clean Energy",
+     "k": "climate_action",
+     "l": "Would repeal the Inflation Reduction Act of 2022, ending its clean energy tax credits and energy programs.",
+     "d": "o"
+    },
+    {
+     "i": "Corporate Accountability",
+     "k": "econ_corp_account",
+     "l": "Would repeal the 15% corporate minimum tax and the 1% stock buyback tax from the 2022 law.",
+     "d": "o"
+    },
+    {
+     "i": "Cut Income & Business Taxes",
+     "k": "lower_taxes",
+     "l": "Would repeal the 2022 law's corporate minimum tax and buyback tax, and also its energy and vehicle tax credits.",
+     "d": "s"
+    },
+    {
+     "i": "Electric-Vehicle Rules & Credits",
+     "k": "ev_mandates",
+     "l": "Would repeal the 2022 law's clean vehicle tax credit for electric cars and trucks.",
+     "d": "o"
+    },
+    {
+     "i": "Expand Domestic Energy Production",
+     "k": "energy_production",
+     "l": "Would repeal the 2022 law's required oil and gas lease sales, and also its higher royalty rates.",
+     "d": "o"
+    },
+    {
+     "i": "Insulin Costs",
+     "k": "insulin_costs",
+     "l": "Would repeal the 2022 law's cap on what Medicare patients pay for insulin.",
+     "d": "o"
+    },
+    {
+     "i": "IRS Funding",
+     "k": "irs_funding",
+     "l": "Would repeal the 2022 law's added IRS funding and take back its unspent balance.",
+     "d": "o"
+    },
+    {
+     "i": "Lower Healthcare Costs",
+     "k": "healthcare_costs",
+     "l": "Would repeal the 2022 law's extension of the expanded health plan premium tax credit.",
+     "d": "o"
+    },
+    {
+     "i": "Lower Prescription Drug Prices",
+     "k": "health_drug_prices",
+     "l": "Would repeal the 2022 law's Medicare drug price negotiation and its cap on Part D out-of-pocket costs.",
+     "d": "o"
+    },
+    {
+     "i": "Tackle the National Debt",
+     "k": "national_debt",
+     "l": "Would repeal the 2022 law's \"Deficit Reduction\" subtitle: corporate minimum tax, buyback tax and IRS funding.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "andrew_ogles"
+    ],
+    "c": [
+     "eric_burlison",
+     "scott_perry",
+     "paul_gosar",
+     "andy_biggs",
+     "michael_cloud",
+     "harriet_hageman",
+     "josh_brecheen",
+     "eli_crane",
+     "mary_miller",
+     "keith_self",
+     "luna",
+     "chip_roy",
+     "barry_moore",
+     "ryan_zinke",
+     "thomas_tiffany"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/191"
+  },
   "119|H.R. 196": {
    "s": "119",
    "n": "H.R. 196",
@@ -19996,6 +20106,42 @@
     "a": "2026-07-11"
    }
   },
+  "119|H.R. 6665": {
+   "s": "119",
+   "n": "H.R. 6665",
+   "c": "house",
+   "t": "Consolidated Interim Storage Facility Restriction Act of 2025",
+   "m": [
+    {
+     "i": "Nuclear Waste Storage",
+     "k": "nuclear_waste_storage",
+     "l": "Would bar the NRC from licensing private spent-fuel storage away from reactors and cancel current licenses.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-12-11"
+   },
+   "sp": {
+    "s": [
+     "troy_nehls"
+    ],
+    "c": [
+     "ronny_jackson"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-12-11",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6665"
+  },
   "119|H.R. 6703": {
    "s": "119",
    "n": "H.R. 6703",
@@ -24084,6 +24230,42 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10044"
   },
+  "119|H.R. 10143": {
+   "s": "119",
+   "n": "H.R. 10143",
+   "c": "house",
+   "t": "Jobs, Not Waste Act of 2026",
+   "m": [
+    {
+     "i": "Nuclear Waste Storage",
+     "k": "nuclear_waste_storage",
+     "l": "Would end the Yucca Mountain licensing proceeding and bar the Energy Department from considering the site again.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-08-24"
+   },
+   "sp": {
+    "s": [
+     "susie_lee"
+    ],
+    "c": [
+     "steven_horsford"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-08-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10143"
+  },
   "119|H.R. 10144": {
    "s": "119",
    "n": "H.R. 10144",
@@ -24158,6 +24340,39 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10215"
+  },
+  "119|H.R. 10225": {
+   "s": "119",
+   "n": "H.R. 10225",
+   "c": "house",
+   "t": "No Federal Taxpayer-Funded Housing for Illegal Aliens Act of 2026",
+   "m": [
+    {
+     "i": "Immigrant Benefit Eligibility",
+     "k": "immigrant_benefits",
+     "l": "Would bar federal money for housing help, such as rental aid and vouchers, to people unlawfully present in the U.S.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-09-02"
+   },
+   "sp": {
+    "s": [
+     "tim_burchett"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-02",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10225"
   },
   "119|H.R. 10261": {
    "s": "119",
