@@ -1,10 +1,10 @@
 // Batch 1A (Dec 2026): H.R. 8800 and S. 2296 section mapping. Pins that the tag-only topics
 // (SAVE America Act and the culture riders on H.R. 8800; weak rows) write NO scored row, and that
-// every scored row in migration 000903 is mirrored in the seed and has an effect line.
+// every scored row in migration 001002 is mirrored in the seed and has an effect line.
 import fs from "node:fs";
 import assert from "node:assert/strict";
 const R = (f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8");
-const sql = R("netlify/database/migrations/20270101000903_vr_batch1a_ndaa_deep_map.sql");
+const sql = R("netlify/database/migrations/20270101001002_vr_batch1a_ndaa_deep_map.sql");
 const keys = JSON.parse(R("db/issue-keys.json")).keys;
 for (const k of ["military_pay_families", "nuclear_weapons", "military_cyber_ai"]) {
   assert.ok(keys.includes(k), k + " is in the register");
