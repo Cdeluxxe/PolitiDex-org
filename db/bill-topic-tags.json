@@ -6,6 +6,12 @@
         "k": "pesticide_rules",
         "why": "Passed text delays pesticide registration review to 2031 and adds species-protection steps; cuts both ways, so tagged with no side."
       }
+    ],
+    "119|H.R. 8800": [
+      {
+        "k": "ukraine_policy",
+        "why": "Sec. 1252 asks for a report on Russia targeting religious sites in Ukraine. A report with no aid and no clear side, so tagged only."
+      }
     ]
   }
 }

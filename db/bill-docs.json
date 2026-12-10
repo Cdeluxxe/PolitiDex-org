@@ -22567,15 +22567,115 @@
    "t": "National Defense Authorization Act for Fiscal Year 2027",
    "m": [
     {
+     "i": "Affordable Child Care",
+     "k": "child_care",
+     "l": "Would add child care grants and in-home child care help for military families.",
+     "d": "s"
+    },
+    {
+     "i": "Countering China",
+     "k": "china_policy",
+     "l": "Would bar the Pentagon from buying certain Chinese-made goods and widen reporting on Chinese military companies.",
+     "d": "s"
+    },
+    {
+     "i": "Cybersecurity",
+     "k": "cybersecurity",
+     "l": "Would reauthorize the Cybersecurity Act of 2015 and add cyber incident reporting for key defense contractors.",
+     "d": "s"
+    },
+    {
+     "i": "End DEI Programs",
+     "k": "end_dei",
+     "l": "Would require military promotions and assignments to rest only on merit and bar considering race.",
+     "d": "s"
+    },
+    {
+     "i": "Military Cyber & AI",
+     "k": "military_cyber_ai",
+     "l": "Would speed up how the military adopts artificial intelligence.",
+     "d": "s"
+    },
+    {
+     "i": "Military Pay & Families",
+     "k": "military_pay_families",
+     "l": "Would raise special and incentive pays, change the housing allowance and raise the death gratuity for service members.",
+     "d": "s"
+    },
+    {
+     "i": "Nuclear Weapons & Deterrence",
+     "k": "nuclear_weapons",
+     "l": "Would authorize funds for the nuclear weapons program and set rules for U.S. nuclear forces.",
+     "d": "s"
+    },
+    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Would authorize FY2027 aircraft and ship procurement, troop strength levels and military pay; the House passed it 216-212.",
      "d": "s"
     },
     {
+     "i": "Proof of Citizenship to Register",
+     "k": "proof_of_citizenship",
+     "l": "Would require documentary proof of U.S. citizenship, such as a passport, to register to vote in federal elections.",
+     "d": "s"
+    },
+    {
+     "i": "Protect Gun Rights",
+     "k": "gun_rights",
+     "l": "Would let service members and defense civilians carry firearms on bases with a commander's permission, denied only for individual reasons.",
+     "d": "s"
+    },
+    {
+     "i": "Protect LGBTQ+ Rights",
+     "k": "lgbtq_rights",
+     "l": "Would bar TRICARE from covering gender-related medical treatment and bar males from female sports at Defense Department schools.",
+     "d": "o"
+    },
+    {
+     "i": "Religious Liberty Focus",
+     "k": "religious_liberty",
+     "l": "Would write protections for military chaplains into law.",
+     "d": "s"
+    },
+    {
+     "i": "Strong Border & Enforcement",
+     "k": "border_security",
+     "l": "Would make military support at the southwest border a named operation.",
+     "d": "s"
+    },
+    {
      "i": "Support for Israel",
      "k": "israel_support",
      "l": "Would extend the U.S. war reserve stockpile in Israel and set up a U.S.–Israel defense technology initiative; the House passed it 216-212.",
+     "d": "s"
+    },
+    {
+     "i": "Support for Taiwan",
+     "k": "taiwan_support",
+     "l": "Would make up to $1 billion available for Taiwan security cooperation and start joint defense work with Taiwan.",
+     "d": "s"
+    },
+    {
+     "i": "Transgender Athletes",
+     "k": "trans_athletes",
+     "l": "Would bar males from taking part in female sports at Defense Department schools.",
+     "d": "o"
+    },
+    {
+     "i": "Ukraine",
+     "k": "ukraine_policy"
+    },
+    {
+     "i": "Union & Bargaining Rights",
+     "k": "union_rights",
+     "l": "Would bar Defense Department funds from carrying out the executive order that ended collective bargaining for many federal workers.",
+     "d": "s"
+    },
+    {
+     "i": "Voter ID & Election Integrity",
+     "k": "voter_id",
+     "l": "Would require photo identification to vote in federal elections.",
      "d": "s"
     }
    ],
@@ -28754,6 +28854,12 @@
    "t": "S. 2296 — National Defense Authorization Act for Fiscal Year 2026",
    "m": [
     {
+     "i": "Affordable Child Care",
+     "k": "child_care",
+     "l": "Would have supported more child care options and child care workers for military families.",
+     "d": "s"
+    },
+    {
      "i": "Back Law Enforcement",
      "k": "back_police",
      "l": "Would have funded the COPS Strong Communities Program and officer fentanyl-exposure protections; the Senate passed it 77-20.",
@@ -28766,15 +28872,51 @@
      "d": "s"
     },
     {
+     "i": "Countering China",
+     "k": "china_policy",
+     "l": "Would have allowed sanctions on Chinese military-linked companies and limited some U.S. investment in Chinese technology.",
+     "d": "s"
+    },
+    {
+     "i": "Cybersecurity",
+     "k": "cybersecurity",
+     "l": "Would have strengthened cybersecurity for Defense Department networks.",
+     "d": "s"
+    },
+    {
      "i": "End DEI Programs",
      "k": "end_dei",
      "l": "Would have repealed DoD provisions on diversity, equity and inclusion, including the Chief Diversity Officer; the Senate passed it 77-20.",
      "d": "s"
     },
     {
+     "i": "Further U.S. Aid to Ukraine",
+     "k": "ukraine_aid",
+     "l": "Would have extended the Ukraine Security Assistance Initiative and intelligence support for Ukraine.",
+     "d": "s"
+    },
+    {
      "i": "Homelessness Policy",
      "k": "homeless",
      "l": "Would have rewritten the Continuum of Care homelessness program and capped waivers for displacing recipients; the Senate passed it 77-20."
+    },
+    {
+     "i": "Military Cyber & AI",
+     "k": "military_cyber_ai",
+     "l": "Would have built up Cyber Command and set rules for bringing AI into the military.",
+     "d": "s"
+    },
+    {
+     "i": "Military Pay & Families",
+     "k": "military_pay_families",
+     "l": "Would have set a floor so the enlisted food allowance cannot go down from one year to the next.",
+     "d": "s"
+    },
+    {
+     "i": "Nuclear Weapons & Deterrence",
+     "k": "nuclear_weapons",
+     "l": "Would have set a 2033 deadline for the Sentinel missile and authorized funds for the nuclear weapons program.",
+     "d": "s"
     },
     {
      "i": "Peace Through Strength",
@@ -28793,6 +28935,17 @@
      "k": "israel_support",
      "l": "Would have raised U.S.-Israel anti-tunnel and counter-drone ceilings and funded Iron Dome co-production; the Senate passed it 77-20.",
      "d": "s"
+    },
+    {
+     "i": "Support for Taiwan",
+     "k": "taiwan_support",
+     "l": "Would have widened Taiwan security cooperation and started a joint drone program with Taiwan.",
+     "d": "s"
+    },
+    {
+     "i": "Ukraine",
+     "k": "ukraine_policy",
+     "l": "Would have kept U.S. security help for Ukraine going and barred funds that recognize Russian control of Ukrainian land."
     }
    ],
    "st": "passed_senate",
