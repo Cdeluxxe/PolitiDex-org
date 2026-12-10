@@ -13104,7 +13104,16 @@
 //   revalidate runtime entries. This bump does not change mapping, locker,
 //   or promotion rules.
 //   MIGRATION COST: none.
-const CACHE_VERSION = 'v662';
+// v663 - BATCH PICKUP FOR THE NO-BUMP MERGES SINCE v662. The slimmer
+//   homepage (#1523) and the stated-positions card polish (#1526) reach
+//   returning visitors. H.R. 1 Senate passage reads 51-50 with the Vice
+//   President breaking the 50-50 tie across stance cards and Spotlight
+//   (#1531, politician-stances-core.js). Also picks up #1515, #1519, #1520,
+//   #1521, #1522, #1524, #1525, #1527, #1528, #1529 and #1530. No new files
+//   are precached. This bump does not change mapping, locker, scoring, or
+//   promotion rules.
+//   MIGRATION COST: none.
+const CACHE_VERSION = 'v663';
 const SHELL_PREFIX = 'politidex-shell-';
 const SHELL_CACHE = `${SHELL_PREFIX}${CACHE_VERSION}`;
 
