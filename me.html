@@ -2378,6 +2378,8 @@
   <!-- The desk's modules are at the end of <body>, NOT here. See the note over
        them there: deferred, they queued behind the Firebase SDK above. -->
   <script defer src="/me-membership.js"></script>
+  <link rel="stylesheet" href="/impact-tracker.css" />
+  <script defer src="/impact-tracker.js"></script>
 
   <!-- pdx:me-voice-door:begin -->
   <style>
@@ -2443,6 +2445,11 @@
       <a href="/">go to PolitiDex</a>.
     </p>
   </main>
+
+  <!-- Your civic footprint. The private, opt-in tally used to sit on the homepage; it
+       lives here now. impact-tracker.js adopts this node by id (it only ever paints
+       a card here, nothing else on the page). -->
+  <section id="pdx-impact" class="pdx-impact" aria-label="Your personal impact" style="max-width:62rem;margin:1rem auto;padding:0 1rem;"></section>
 
   <!-- pdx:me-membership:begin — the two notes are fixed copy; me-membership.js
        paints the lines for the reader's state and the one control. Membership lifts the daily cap. One ID and

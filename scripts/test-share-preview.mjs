@@ -788,6 +788,44 @@ ok(!/to = "\/\.netlify\/functions\/share-og"/.test(TOML),
 ok(/\[functions\."share-og"\][\s\S]{0,200}"!netlify\/lib\/og-raster\/\*\*\/\*\.ts"/.test(TOML),
   "share-og function: included_files excludes og-raster/**/*.ts so no .ts file is transpiled over the function");
 
+// ── Bracketed party tags stored inside the office text ──────────────────────
+// #1508 stopped appending the roster party field. One office string still carries
+// a party word in brackets: Angus King, "U.S. Senator (Independent)". The title,
+// og/twitter tags, descriptions, og:image:alt and the card subtitle all come from
+// personLine(), and the hidden crawl block prints who.office. Both drop the tag.
+{
+  const king = await resolve("/p/angus_king");
+  eq(S.pageTitle(king), "Angus King — U.S. Senator · Maine · PolitiDex",
+    "party tag: Angus King's title is name, office and state, with no (Independent)");
+  ok(!/independent/i.test(king.description), "party tag: …and his share description carries no (Independent)");
+  ok(/U\.S\. Senator · Maine/.test(king.subtitle), "party tag: …and the card subtitle keeps office and state");
+  eq(king.person.office, "U.S. Senator (Independent)",
+    "party tag: the resolved record itself is unchanged (display-only cleanup)");
+
+  const lee = await resolve("/p/lee");
+  eq(S.pageTitle(lee), "Mike Lee — U.S. Senator · Utah · PolitiDex", "party tag: Lee's title is unchanged");
+  const curtis = await resolve("/p/curtis");
+  eq(S.pageTitle(curtis), "John Curtis — U.S. Senator · Utah · PolitiDex", "party tag: Curtis's title is unchanged");
+
+  const strip = S.stripPartyTag;
+  eq(strip("U.S. Senator (Independent)"), "U.S. Senator", "stripPartyTag: spelled-out party in brackets");
+  eq(strip("U.S. Senator (R)"), "U.S. Senator", "stripPartyTag: (R)");
+  eq(strip("State Senator (D-UT)"), "State Senator", "stripPartyTag: (D-UT)");
+  eq(strip("State Senator [I]"), "State Senator", "stripPartyTag: square brackets");
+  eq(strip("Utah State Senate Candidate (District 18)"), "Utah State Senate Candidate (District 18)",
+    "stripPartyTag: a district note in brackets is kept");
+  eq(strip("U.S. House Candidate (GA-1)"), "U.S. House Candidate (GA-1)",
+    "stripPartyTag: a district code in brackets is kept");
+  eq(strip("House Democratic Caucus Chair"), "House Democratic Caucus Chair",
+    "stripPartyTag: a party word that is part of the office name is kept");
+  eq(strip("Donald P. (Don) Wagner"), "Donald P. (Don) Wagner", "stripPartyTag: a nickname is kept");
+
+  // The crawl block is not exported, so pin its source: the office it prints
+  // goes through the same cleanup.
+  ok(/\[stripPartyTag\(who\.office\), placeText\(who\.state\)/.test(PRE_SRC),
+    "crawl block: the hidden person header prints the office through stripPartyTag");
+}
+
 // ── report ───────────────────────────────────────────────────────────────────
 if (failures.length) {
   console.error(`\n✗ share previews: ${failures.length} failure(s), ${passed} passed\n`);

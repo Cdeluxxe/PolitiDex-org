@@ -7457,8 +7457,8 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         communityIssueKeys: ['lower_taxes', 'healthcare', 'national_debt', 'cut_spending', 'border_security'],
         searchKeywords: 'hr1 h.r.1 h.r. 1 one big beautiful bill act obbba reconciliation 2025 tax law trump vance thune jeffries schumer johnson scalise barrasso emmer jason smith cruz aoc crockett khanna sanders rand paul durbin clark medicaid snap tax cuts deficit debt cbo tie-breaking vote 218-214 50-50 signed july 4 roll call 190',
         metaDescription: 'One law, many vantage points: a calm, sourced guide to the One Big Beautiful Bill Act (H.R. 1) — who signed it, who broke the Senate tie, who voted how, and the say-vs-do fault lines between the tax cuts, the deficit, and the Medicaid and SNAP reductions.',
-        blurb: 'One law seen from every seat: Trump signed it, Vance broke the 50–50 Senate tie, Jeffries spoke for 8h44m against it. Here is who stood where — with the recorded votes.',
-        summary: 'The One Big Beautiful Bill Act (H.R. 1) is the signature law of 2025: a budget-reconciliation package that made the 2017 individual tax rates permanent, added new deductions, and funded border enforcement and defense, while offsetting part of the cost with reductions to Medicaid and SNAP and raising the debt limit. It passed on the narrowest possible margins — 50–50 in the Senate on Vice President Vance’s tie-breaking vote, and 218–214 in the House — and President Trump signed it into law on July 4, 2025.',
+        blurb: 'One law seen from every seat: Trump signed it, Vance broke the 50–50 Senate tie for a 51–50 vote, Jeffries spoke for 8h44m against it. Here is who stood where — with the recorded votes.',
+        summary: 'The One Big Beautiful Bill Act (H.R. 1) is the signature law of 2025: a budget-reconciliation package that made the 2017 individual tax rates permanent, added new deductions, and funded border enforcement and defense, while offsetting part of the cost with reductions to Medicaid and SNAP and raising the debt limit. It passed on the narrowest possible margins — 51–50 in the Senate, with Vice President Vance breaking the 50–50 tie, and 218–214 in the House — and President Trump signed it into law on July 4, 2025.',
         controversy: 'The same bill reads as three different stories depending on where you sit. Supporters point to permanent tax relief and border and defense funding; the CBO scored it as adding an estimated $3.4 trillion to deficits through 2034; and its Medicaid and SNAP changes are projected to leave roughly 12 million more people uninsured — which supporters frame as work requirements and program integrity. That tension is the record, not a caveat, and it is why the same vote earns praise and condemnation from people describing the identical law.',
         controversyLabel: 'Why it’s contested:',
         factBox: {
@@ -7548,7 +7548,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
         ],
         timeline: [
           { date: 'May 22, 2025', text: 'The House passes its version of H.R. 1 by a single vote, 215–214, after overnight negotiations with holdouts. The bill moves to the Senate.', src: { label: 'Congress.gov', url: 'https://www.congress.gov/bill/119th-congress/house-bill/1/all-actions' } },
-          { date: 'July 1, 2025', text: 'The Senate passes the bill 50–50, with Vice President J.D. Vance casting the tie-breaking vote — his fifth — after Majority Leader John Thune worked Republican holdouts one by one. Rand Paul is among the Republicans voting no.', src: { label: 'PBS NewsHour', url: 'https://www.pbs.org/newshour/politics/senate-passes-trumps-reconciliation-bill-with-vance-casting-tie-breaking-vote' } },
+          { date: 'July 1, 2025', text: 'The Senate passes the bill 51–50, with Vice President J.D. Vance casting the tie-breaking vote — his fifth — after Majority Leader John Thune worked Republican holdouts one by one. Rand Paul is among the Republicans voting no.', src: { label: 'PBS NewsHour', url: 'https://www.pbs.org/newshour/politics/senate-passes-trumps-reconciliation-bill-with-vance-casting-tie-breaking-vote' } },
           { date: 'July 3, 2025', text: 'House Minority Leader Hakeem Jeffries speaks for 8 hours and 44 minutes — the longest floor speech in House history — reading stories of the bill’s Medicaid and SNAP cuts before the House gives final approval, 218–214 (Roll Call 190).', src: { label: 'CBS News', url: 'https://www.cbsnews.com/news/hakeem-jeffries-speech-house-floor-record/' } },
           { date: 'July 4, 2025', text: 'President Trump signs the One Big Beautiful Bill Act into law, making the 2017 individual tax rates permanent and enacting the Medicaid, SNAP, border, and debt-limit provisions.', src: { label: 'Congress.gov', url: 'https://www.congress.gov/bill/119th-congress/house-bill/1' } }
         ],
@@ -7561,11 +7561,11 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             note: 'The bill’s champions at the top of the ticket.',
             people: [
               { id: 'trump', name: 'Donald Trump', office: 'President of the United States', icon: '🇺🇸', topic: 'H.R.1: Tax Cuts', strength: 'strong', impact: 'Signed July 4, 2025' },
-              { id: 'vance', name: 'J.D. Vance', office: 'Vice President', icon: '🇺🇸', topic: 'Tie-Breaking H.R.1 Vote', strength: 'strong', impact: 'Cast the 50–50 tie-breaker' }
+              { id: 'vance', name: 'J.D. Vance', office: 'Vice President', icon: '🇺🇸', topic: 'Tie-Breaking H.R.1 Vote', strength: 'strong', impact: 'Cast the tie-breaking vote, 51–50' }
             ]
           },
           {
-            label: 'Passed the Senate · 50–50',
+            label: 'Passed the Senate · 51–50',
             people: [
               { id: 'thune', name: 'John Thune', office: 'Senate Majority Leader', icon: '🏛', topic: 'Shepherded H.R.1', strength: 'strong', impact: 'Floor manager' },
               { id: 'barrasso', name: 'John Barrasso', office: 'Senate Majority Whip', icon: '🏛', topic: 'Counted votes for H.R.1', strength: 'strong', impact: 'Whipped the votes' },

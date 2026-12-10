@@ -38460,6 +38460,10 @@
     "https://www\\.oregonlegislature\\.gov/.*",
     "https://www\\.pa\\.gov/.*",
     "https://www\\.palegis\\.us/.*",
+    # State legislator photos, pass 1 (Dec 2026): official legislature portraits
+    "https://nyassembly\\.gov/.*",
+    "https://www\\.house\\.mn\\.gov/.*",
+    "https://legislature\\.maine\\.gov/.*",
     "https://www\\.phila\\.gov/.*",
     "https://www\\.phoenix\\.gov/.*",
     "https://www\\.richcounty\\.gov/.*",
