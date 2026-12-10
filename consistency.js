@@ -14255,7 +14255,16 @@
       did: 'Exempted farm equipment from the Clean Air Act’s nonroad engine emission standards, out of the farm bill. Agreed to 215-213 on 2026-02-11.',
       why: 'The chip covers rules that cut emissions and their repeal, and carving a class of engines out of the standard that limits what they may emit is that repeal for those engines. A yea moves against the chip’s direction.',
       more: 'Read at SEC. 12422 of the engrossed text (BILLS-119hr7567eh), which exempts equipment used in agricultural operations from standards set under section 213 of the Clean Air Act. Two readings were declined. An agriculture reading was declined because that chip carries no argued-out written scope to state a boundary from, and inventing one to take this row is what vocab rule 5 forbids. A regulation reading was declined because a single-sector exemption is not a rule about the size of the regulatory state. The two-vote margin is the narrowest in the wave: 215-213 on roll 119/2/152, which means this act separates members that a wider vote would have merged.'
-    }
+    },
+    // ── Batch 1B (Dec 2026): did entries so the two new effect lines on these pairs are allowed ──
+    'H.R. 8595|119|america_first_fp': {
+      did: 'Would cut off U.S. foreign aid funds to the UN Relief and Works Agency and bar or restrict other UN funding.',
+      why: 'Sec. 7048 bars funds for UNRWA and limits other UN contributions, which is the foreign aid and commitments this chip reads, so a yea counts as support.'
+    },
+    'H.R. 3838|119|israel_support': {
+      did: 'Would extend the U.S. war reserve stockpile for Israel and joint defense programs.',
+      why: 'Secs. 1211-1217 extend U.S.-Israel defense cooperation, which is the backing for Israel this chip reads, so a yea counts as support.'
+    },
   };
   // Fails closed in three places, on purpose: a position (no congress, no ballot), a
   // missing number, and a missing or non-numeric congress all return null and leave
@@ -19240,7 +19249,7 @@
     'H.R. 8595|119|immig_fentanyl':
       "Would provide at least $175 million to stop fentanyl coming into the U.S.",
     'H.R. 8595|119|america_first_fp':
-      "Would cut off funds to the UN Relief and Works Agency and put conditions on other UN funding.",
+      "Would cut off U.S. foreign aid funds to the UN Relief and Works Agency and bar or restrict other UN funding.",
     'H.R. 8595|119|pandemic_preparedness':
       "Would fund global outbreak response but bar funds for the WHO pandemic accord.",
     'H.R. 8595|119|ukraine_policy':
