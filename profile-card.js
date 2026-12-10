@@ -1419,7 +1419,64 @@
     return 'Record card — ' + verdict + counts + ', with coverage and receipts.';
   }
 
+  // ── HOME CARD ROW SUMMARY (moved out of hero-showcase.js for its payload budget) ──
+  // Line one: topic + stated side from the one stance store (PDXConsistency.statedStance);
+  // muted "No stated side" when there is none. Line two chips: sources behind the stated
+  // position (PDXConsistency.statedStanceSources, the issue drawer's Evidence list) and
+  // votes/acts on file. Zeros print, muted. Display only.
+  var _rcEsc = function (v) {
+    return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  };
+  var _rcSide = { support: 'Supports', oppose: 'Opposes', mixed: 'Mixed' };
+  function _rcStated(pid, key) {
+    try {
+      var CS = window.PDXConsistency;
+      return (CS && typeof CS.statedStance === 'function' && pid && key && CS.statedStance(pid, key)) || null;
+    } catch (e) { return null; }
+  }
+  var rowChips = {
+    said: function (pid, key) {
+      var s = _rcStated(pid, key), lb = s && _rcSide[s.side];
+      if (!lb) return '<span class="pdx-hs-said is-none">No stated side</span>';
+      return '<span class="pdx-hs-said is-' + _rcEsc(s.side) + '"><span class="pdx-hs-said-k">Says:</span> ' +
+        _rcEsc(s.sideLabel || lb) + '</span>';
+    },
+    sources: function (pid, key) {
+      var n = 0;
+      try {
+        var CS = window.PDXConsistency, s = _rcStated(pid, key);
+        if (s && typeof CS.statedStanceSources === 'function') n = (CS.statedStanceSources(pid, key, s) || []).length;
+      } catch (e) { n = 0; }
+      return '<span class="pdx-hs-n' + (n ? '' : ' is-zero') + '">' + n + ' source' + (n === 1 ? '' : 's') + '</span>';
+    },
+    votes: function (x, lane) {
+      var n = (x && typeof x.acts === 'number') ? x.acts : 0;
+      var noun = (x && x.noun) || (lane === 'exec' ? { one: 'act', many: 'acts' } : { one: 'vote', many: 'votes' });
+      return '<span class="pdx-hs-n' + (n ? '' : ' is-zero') + '">' + n + ' ' +
+        _rcEsc(n === 1 ? (noun.one || 'vote') : (noun.many || 'votes')) + ' on file</span>';
+    },
+    // The whole inside of one home-card row: line one (topic + stated side),
+    // line two (sources, votes/acts on file, the record word, the RECORD badge).
+    // o: { pid, key, label (escaped html), word, badge (html), lane, stated }
+    // a = [pid, row, lane | 1 for the stated-positions card, badge html, label html]
+    row: function (a) {
+      var R = rowChips, pid = a[0], x = a[1] || {}, k = x.key;
+      var rec = a[2] === 1
+        ? '<span class="pdx-hs-n is-zero">0 votes on file</span><span class="pdx-hs-fm-d pdx-hs-rec-none">No record yet</span>'
+        : R.votes(x, a[2]) + '<span class="pdx-hs-fm-v">' + _rcEsc(x.word) + '</span>' + (a[3] || '');
+      return R.top(a[4], R.said(pid, k)) +
+        '<span class="pdx-hs-sum">' + R.sources(pid, k) + rec + '</span>';
+    },
+    top: function (labelHtml, sideHtml) {
+      return '<span class="pdx-hs-row-top"><span class="pdx-hs-fm-iss">' + labelHtml + '</span>' + sideHtml + '</span>';
+    }
+  };
+
   window.PDXProfileCard = {
+    // rc(name, ...args): one door for the home card's row summary pieces.
+    rowChips: rowChips,
+    rc: function (m) { var f = rowChips[m]; return f ? f.apply(null, [].slice.call(arguments, 1)) : ''; },
     read: read,
     brief: briefCached,
     available: available,

@@ -336,51 +336,6 @@
       '</div>';
   }
 
-  // Each row: topic + stated side, then sources / votes / record chips. Display only.
-  var SAID_SIDE = {
-    support: { lb: 'Supports', cls: 'is-support' },
-    oppose:  { lb: 'Opposes',  cls: 'is-oppose' },
-    mixed:   { lb: 'Mixed',    cls: 'is-mixed' }
-  };
-  function statedEntry(pid, key) {
-    try {
-      var CS = window.PDXConsistency;
-      if (!CS || typeof CS.statedStance !== 'function' || !pid || !key) return null;
-      return CS.statedStance(pid, key) || null;
-    } catch (e) { return null; }
-  }
-  function statedSideHtml(pid, key) {
-    var s = statedEntry(pid, key);
-    var m = s && SAID_SIDE[s.side];
-    if (!m) return '<span class="pdx-hs-said is-none">No stated side</span>';
-    return '<span class="pdx-hs-said ' + m.cls + '" data-pdx-stance-side="' + esc(s.side) + '">' +
-      '<span class="pdx-hs-said-k">Says:</span> ' + esc(s.sideLabel || m.lb) + '</span>';
-  }
-  function sourcesChipHtml(pid, key) {
-    var n = 0;
-    try {
-      var CS = window.PDXConsistency;
-      var s = statedEntry(pid, key);
-      if (s && CS && typeof CS.statedStanceSources === 'function') {
-        n = (CS.statedStanceSources(pid, key, s) || []).length;
-      }
-    } catch (e) { n = 0; }
-    return '<span class="pdx-hs-n' + (n ? '' : ' is-zero') + '">' + n + ' source' + (n === 1 ? '' : 's') + '</span>';
-  }
-  function votesChipHtml(x, lane) {
-    var n = (x && typeof x.acts === 'number') ? x.acts : null;
-    var noun = (x && x.noun) || (lane === 'exec' ? { one: 'act', many: 'acts' } : { one: 'vote', many: 'votes' });
-    if (n === null) {
-      if (x && x.depth) return '<span class="pdx-hs-n">' + esc(x.depth) + '</span>';
-      n = 0;
-    }
-    return '<span class="pdx-hs-n' + (n ? '' : ' is-zero') + '">' + n + ' ' +
-      esc(n === 1 ? (noun.one || 'vote') : (noun.many || 'votes')) + ' on file</span>';
-  }
-  function rowTopHtml(labelHtml, sideHtml) {
-    return '<span class="pdx-hs-row-top"><span class="pdx-hs-fm-iss">' + labelHtml + '</span>' + sideHtml + '</span>';
-  }
-
   // ── THE FORMAL RECORD, IN ITS OWN LANE'S WORDS · THE CARD'S LEAD ──
   // Headed and worded by the lane doing the testing: roll calls for a member,
   // signed and ordered instruments for a president. Neither can print the other's
@@ -419,6 +374,7 @@
       '</span>';
   }
 
+  function rc(m, a) { var p = PC(); return p && p.rc ? p.rc(m, a) : a[4]; }
   function formalHtml(d) {
     var f = d && d.formal;
     if (!f) return '';
@@ -432,13 +388,7 @@
       // Issue-scoped chip, issue-scoped door — see openIssue().
       return '<button type="button" class="pdx-hs-fm-chip" data-pid="' + esc(d.pid) + '" ' +
           'data-iss="' + esc(x.key) + '"' + icAttr(x.key) + ' aria-label="' + esc(say) + '">' +
-          rowTopHtml(esc(x.label), statedSideHtml(d.pid, x.key)) +
-          '<span class="pdx-hs-sum">' +
-            sourcesChipHtml(d.pid, x.key) +
-            votesChipHtml(x, f.lane) +
-            '<span class="pdx-hs-fm-v">' + esc(x.word) + '</span>' +
-            badgeHtml(b) +
-          '</span>' +
+          rc('row', [d.pid, x, f.lane, badgeHtml(b), esc(x.label)]) +
         '</button>';
     }).join('');
     var inv = (f.inventory || []).join(' · ');
@@ -576,12 +526,7 @@
     };
     var chips = shown.map(function (x) {
       return '<span class="pdx-hs-fm-chip"' + icAttr(x.key) + '>' +
-        rowTopHtml(ico(x.key) + esc(x.label), statedSideHtml(d.pid, x.key)) +
-        '<span class="pdx-hs-sum">' +
-          sourcesChipHtml(d.pid, x.key) +
-          '<span class="pdx-hs-n is-zero">0 votes on file</span>' +
-          '<span class="pdx-hs-fm-d pdx-hs-rec-none">No record yet</span>' +
-        '</span></span>';
+        rc('row', [d.pid, x, 1, '', ico(x.key) + esc(x.label)]) + '</span>';
     }).join('');
     var more = all.length - shown.length;
     return '<div class="pdx-hs-stated">' + headHtml(c, d) +
