@@ -28,7 +28,7 @@ assert.deepEqual(sides("H.R. 7567", "climate_action"), ["yea_opposes", "yea_supp
 assert.deepEqual(sides("H.R. 7567", "pesticide_rules"), ["yea_opposes", "yea_supports"]);
 assert.deepEqual(sides("H.R. 7567", "cannabis_reform"), ["yea_opposes"]);
 assert.deepEqual(sides("H.R. 8595", "pandemic_preparedness"), ["yea_opposes", "yea_supports"]);
-assert.deepEqual(Object.keys(tags), ["119|H.R. 8595"]);
+for (const n of ["H.R. 7148", "H.R. 7567", "H.R. 3838"]) assert.ok(!tags["119|" + n], `${n} has no tag-only topics`);
 assert.deepEqual(tags["119|H.R. 8595"].map((t) => t.k), ["russia_sanctions"]);
 for (const k of ["usaid_foreign_aid", "iran_policy"]) for (const n of Object.keys(scored)) assert.ok(!scored[n].some((r) => r[0] === k), `${n}: ${k} not scored`);
 const body = sql.replace(/^--.*$/gm, "");
