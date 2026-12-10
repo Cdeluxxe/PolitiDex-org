@@ -39,7 +39,7 @@ const EXPECT = {
   kids_online_safety: "tech_balance", taiwan_support: "china_policy", tiktok_ban: "china_policy",
   nato_commitment: "foreign_balance", daca_dreamers: "immigration_reform", asylum_rules: "border_security",
   h1b_visas: "immig_legal", proof_of_citizenship: "election_integrity", mail_voting: "voting_access",
-  ev_mandates: "climate_action", death_penalty: "tough_on_crime", trans_athletes: "lgbtq_rights",
+  ev_mandates: "climate_action", nuclear_waste_storage: "nuclear_power", death_penalty: "tough_on_crime", trans_athletes: "lgbtq_rights",
   // more keys pass, batch 2
   child_tax_credit: "family_support", snap_benefits: "gov_services", postal_service: "gov_services",
   antitrust_big_tech: "econ_corp_account", insulin_costs: "healthcare_costs", opioid_crisis: "health_mental",

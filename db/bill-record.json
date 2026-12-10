@@ -106976,6 +106976,192 @@
      "x": "Introduced in House"
     }
    ]
+  },
+  "119|H.R. 191": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/191",
+   "ch": "house",
+   "in": "2025-01-03",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "O000175",
+     "n": "Rep. Ogles, Andrew [R-TN-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001316",
+     "n": "Rep. Burlison, Eric [R-MO-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000605",
+     "n": "Rep. Perry, Scott [R-PA-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000565",
+     "n": "Rep. Gosar, Paul A. [R-AZ-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001302",
+     "n": "Rep. Biggs, Andy [R-AZ-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001115",
+     "n": "Rep. Cloud, Michael [R-TX-27]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001096",
+     "n": "Rep. Hageman, Harriet M. [R-WY-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001317",
+     "n": "Rep. Brecheen, Josh [R-OK-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001132",
+     "n": "Rep. Crane, Elijah [R-AZ-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001211",
+     "n": "Rep. Miller, Mary E. [R-IL-15]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001224",
+     "n": "Rep. Self, Keith [R-TX-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000596",
+     "n": "Rep. Luna, Anna Paulina [R-FL-13]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000614",
+     "n": "Rep. Roy, Chip [R-TX-21]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001212",
+     "n": "Rep. Moore, Barry [R-AL-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "Z000018",
+     "n": "Rep. Zinke, Ryan K. [R-MT-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "T000165",
+     "n": "Rep. Tiffany, Thomas P. [R-WI-7]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-01-03",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 6665": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/6665",
+   "ch": "house",
+   "in": "2025-12-11",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "N000026",
+     "n": "Rep. Nehls, Troy E. [R-TX-22]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "J000304",
+     "n": "Rep. Jackson, Ronny [R-TX-13]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-12-11",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 10143": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10143",
+   "ch": "house",
+   "in": "2026-08-24",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "L000590",
+     "n": "Rep. Lee, Susie [D-NV-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001066",
+     "n": "Rep. Horsford, Steven [D-NV-4]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-08-24",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
+  },
+  "119|H.R. 10225": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10225",
+   "ch": "house",
+   "in": "2026-09-02",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "B001309",
+     "n": "Rep. Burchett, Tim [R-TN-2]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-09-02",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    }
+   ]
   }
  }
 }

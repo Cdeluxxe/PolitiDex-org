@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-core-categories.mjs (from CORE_NATIONAL_ISSUES in issue-map.js)",
-  "count": 228,
+  "count": 230,
   "categoryOf": {
     "aca_subsidies": "healthcare",
     "ai_deepfakes_elections": "election_integrity",
@@ -110,6 +110,7 @@
     "immig_balance": "immigration_border",
     "immig_fentanyl": "immigration_border",
     "immig_legal": "immigration_border",
+    "immigrant_benefits": "immigration_border",
     "immigration_reform": "immigration_border",
     "infrastructure": "economy_cost_of_living",
     "institutional_homebuyers": "economy_cost_of_living",
@@ -152,6 +153,7 @@
     "noncompete_agreements": "economy_cost_of_living",
     "north_korea_policy": "foreign_policy_defense",
     "nuclear_power": "climate_energy",
+    "nuclear_waste_storage": "climate_energy",
     "nuclear_weapons": "foreign_policy_defense",
     "opioid_crisis": "healthcare",
     "paid_leave": "economy_cost_of_living",
