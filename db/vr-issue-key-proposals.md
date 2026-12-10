@@ -462,3 +462,12 @@ eight are standalone. No key was refused.
 - **Re-tagged bills:** dc_home_rule Opposes on 118 H.R. 192, H.R. 884, 2056, 4922, 5140, 5214, S. 440 and H.R. 1089; pesticide_rules Supports on H.R. 9528, 9807, 10144, S. 2324 and H.Amdt. 196; farm_programs Supports on H.R. 7567 and H.R. 1, in 20270101000900_vr_key_sweep_batch1.sql.
 - **Left out on purpose:** H.R. 7567 on pesticide_rules (its passed text delays pesticide registration review to 2031 and adds species-protection steps, so it cuts both ways); H.R. 3850 (takes D.C. out of the federal religious-freedom law, not a D.C. law); H.R. 3877 (return D.C. to Maryland, already on dc_statehood).
 - **Not done here:** a `RULES_VERSION` bump.
+
+
+## Big-bill deep mapping, batch 1A (3 keys)
+
+- **Standalone, no parent:** military_pay_families, nuclear_weapons, military_cyber_ai. Parent borrowing is live, and each can point a different way from strong_defense (a member can back troop pay or arms control and still vote against a defense bill). The owner approved three new keys on Dec 9, 2026.
+- **Direction note:** 'support' on military_pay_families = raise, widen or fund pay, allowances and military family programs; on nuclear_weapons = build, modernize or fund U.S. nuclear forces ('oppose' includes putting arms-control limits first); on military_cyber_ai = build up Cyber Command, cyber forces and military AI.
+- **Reused, not new:** defense network-defense sections go on the existing cybersecurity key, which already covers federal networks and incident reporting. ai_regulation (AI safety rules for the public) does not fit military AI adoption, so military AI sits on military_cyber_ai.
+- **Re-tagged bills:** H.R. 8800 and S. 2296 (119th), in 20270101000903_vr_batch1a_ndaa_deep_map.sql, which also adds the three keys to dd_issue_keys.
+- **Not done here:** stance-vocab entries (ISSUE_KEYS.md step 6, needs the owner's OK) and a `RULES_VERSION` bump.
