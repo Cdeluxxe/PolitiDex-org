@@ -662,6 +662,22 @@ section("per-topic loop, batch 14");
   t("2. Arctic The Secretary shall strengthen sea ice analysis and ice-modeling capabilities.", "deportations", "sea ice and ice-modeling do not tag deportations");
 }
 
+// ── 22. per-topic loop, batch 15 (small keys) ───────────────────────────────
+section("per-topic loop, batch 15");
+{
+  const tags = (sec) => C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: sec }).tags;
+  const t = (sec, k, msg) => { const r = tags(sec); ok(!r.includes(k), `${msg} (got ${r})`); };
+  const y = (sec, k, msg) => { const r = tags(sec); ok(r.includes(k), `${msg} (got ${r})`); };
+  t("2. Telework Each agency shall set when employees may temporarily perform work requirements and duties from an alternative site.", "safety_net_work_requirements", "a telework duties line does not tag safety_net_work_requirements");
+  y("2. Repeal The work requirement under the supplemental nutrition assistance program is eliminated.", "safety_net_work_requirements", "…but ending the SNAP work requirement does");
+  t("2. Cloud The system shall ensure data sovereignty and key sovereignty, and help Ukraine defend its sovereignty.", "america_first", "data sovereignty and a foreign country's sovereignty do not tag america_first");
+  y("2. Policy No treaty shall be ratified that would surrender United States sovereignty.", "america_first", "…but United States sovereignty does");
+  t("2. Grants Compliance with the Foreign Aid Transparency and Accountability Act of 2016 is required, in consultation with USAID.", "america_first_fp", "an aid transparency law name and a USAID mention do not tag america_first_fp");
+  t("2. Study The study shall analyze threats to food security, food safety, biosecurity, or environmental protection from foreign land purchases.", "food_drug_safety", "a food safety list does not tag food_drug_safety");
+  t("2. Duty station The official duty station of the Chief Justice of the United States, the Justices of the Supreme Court is the District, under the District of Columbia Court Reform and Criminal Procedure Act.", "scotus_reform", "a duty-station line and a D.C. court law name do not tag scotus_reform");
+  t("2. Security The program shall secure artificial intelligence models and inference pipelines and training pipelines.", "water_storage", "AI and training pipelines do not tag water_storage");
+}
+
 console.log(failures.length ? `✗ ${failures.length} failed, ${passed} passed` : `✓ tagger add-only: ${passed} checks passed`);
 for (const f of failures) console.log(`  ✗ ${f}`);
 process.exit(failures.length ? 1 : 0);

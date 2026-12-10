@@ -223,6 +223,8 @@ const AGENCY_NAMES: RegExp[] = [
   // FOIA-style privacy exemptions and "consistent with privacy laws" lines.
   /\b(?:clearly )?unwarranted invasion of (?:personal )?privacy\b|\bconsistent with (?:applicable )?(?:Federal )?privacy (?:and security )?(?:laws?|regulations?|requirements|protections)\b|\bHIPAA privacy(?: and security)?(?: rules?| regulations?)?\b|\bPrivacy Act of 1974\b/gi,
   /\bElectoral College\b/g,
+  // Batch 15 name and list strips.
+  /\bperform work requirements and duties\b|\bForeign Aid Transparency and Accountability Act\b|\bfood security, (?:food safety, biosecurity|biosecurity, food safety)\b|\bDistrict of Columbia Court Reform and Criminal Procedure Act\b|\bofficial duty station of the Chief Justice of the United States, the Justices of the Supreme Court\b/gi,
   // Batch 14 name and list strips.
   /\bNothing in this Act may be construed to authorize the use of military force under the War Powers Resolution\b|\breceives a pardon or another form of Executive clemency\b|\bDavid P\. Roe(?:, M\.D\.)?|\bice[- ]model\w*|\bsea ice\b|\bunusual multiple use\b/gi,
   // Batch 13 name and list strips.
@@ -431,6 +433,10 @@ export const TOPIC_PHRASES: Record<string, RegExp> = {
   housing: /\baffordable (?:housing|homes?)\b|\bhousing (?:trust fund|units?|supply|affordability|vouchers?|construction|market)\b|\brental housing\b|\bsingle-family (?:homes?|residences?)\b|\bmortgage (?:interest|loans?|insurance|lenders?)\b|\bhome ?buyers?\b|\bhomeownership\b|\blow-income housing\b|\bpublic housing\b/i,
   states_federal_power: /\bpreclearance\b[^.;]{0,120}\b(?:voting|elections?)\b|\b(?:voting|elections?)\b[^.;]{0,120}\bpreclearance\b|\bfull faith and credit\b|\b(?:restor\w*|cooperative) federalism\b|(?<!United )\bStates? (?:shall|may) (?:have|retain) (?:the )?(?:sole|exclusive|primary) authority\b/i,
   audit_spending: /\bOffice of (?:the )?Inspector General\b[^.;]{0,30}\b(?:necessary expenses|additional amount)\b|\bInspector General\b[^.;]{0,15}\bFor an additional amount\b|\bInspectors? General(?: Act of 1978)?\b[^.;]{0,40}\baudits?\b|\b(?:funds|costs)\b[^.;]{0,80}\breviewed by the Inspectors? General\b|\baudit\w* of (?:the )?(?:[A-Z][\w,]* ){0,8}(?:Federal Reserve|Board of Governors|Department of Defense)\b|\baudit\w* of (?:the )?(?:financial statements|improper payments|expenditures|use of (?:the )?funds)\b|\b(?:Federal Reserve|Board of Governors)\b[^.;]{0,80}\baudit\w*\b|\baudit the Fed\b/i,
+  // Batch 15 (per-topic loop).
+  america_first: /\b(?:American|United States|U\.S\.|national) sovereignty\b/i,
+  america_first_fp: /\b(?:eliminat|abolish|dissolv|clos)\w* (?:the )?(?:United States Agency for International Development|USAID)\b/i,
+  water_storage: /\bwater (?:pipelines?|storage|conveyance)\b/i,
   // Batch 14 (per-topic loop).
   pandemic_preparedness: /\bbiosecurity planning and response\b|\b(?:emerging )?infectious diseases? and biosecurity\b|\bdiagnostic testing preparedness\b/i,
   lands_balance: /\b(?:conservation|land|forest|rangeland|public lands?) stewardship\b/i,
@@ -570,6 +576,10 @@ export const TEXT_KEY_WEAK_TERMS: Record<string, Set<string>> = {
   econ_trade: new Set(["import", "imports", "imported", "export", "exports", "exported", "duties", "trade agreement", "trade agreements", "american manufacturing", "manufacturing", "offshore"]),
   infrastructure: new Set(["infrastructure", "roads", "bridges", "highways"]),
   edu_college_cost: new Set(["higher education", "college", "tuition"]),
+  // Batch 15 (per-topic loop).
+  america_first: new Set(["sovereignty"]),
+  america_first_fp: new Set(["usaid"]),
+  water_storage: new Set(["pipelines", "pipeline"]),
   // Batch 14 (per-topic loop).
   restraint: new Set(["restraint", "diplomacy"]),
   pandemic_preparedness: new Set(["biosecurity"]),
