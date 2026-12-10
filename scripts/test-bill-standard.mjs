@@ -102,7 +102,7 @@ for (const [name, mutate] of Object.entries(MUTATIONS)) {
     .map((r) => ({ actionDate: r.date, text: /^Introduced in House/.test(r.text) ? "Introduced in House" : r.text, sourceSystem: { code: 9, name: "Library of Congress" },
       actionCode: r.stage === "introduced" ? (/House/.test(r.text) ? "1000" : "10000") : r.stage === "reported" ? "5000" : r.stage === "passed_house" ? "8000" : r.stage === "passed_senate" ? "17000" : r.stage === "to_president" ? "28000" : "" }))
     .reverse(); // Congress.gov lists newest first
-  const rc = (r) => ({ ...r, members: r.members.map((m) => ({ lis: m.lis, name: m.name, party: /\(([A-Z]+)-/.exec(m.name)[1], vote: m.vote })) });
+  const rc = (r) => ({ ...r, members: r.members.map((m) => ({ lis: m.lis, bioguideId: m.bioguideId, name: m.name, party: /\(([A-Z]+)-/.exec(m.name)[1], vote: m.vote })) });
   const own = REF.votes.rollcalls.filter((r) => r.measure !== "H.R. 2347");
   const veh = REF.votes.rollcalls.filter((r) => r.measure === "H.R. 2347");
   const record = {
@@ -117,7 +117,7 @@ for (const [name, mutate] of Object.entries(MUTATIONS)) {
   };
   const vehicle = { bill: { congress: 119, type: "HR", number: "2347", title: REF.identity.floorVehicle.title }, actions: actionsFrom("H.R. 2347"), rollcalls: veh.map(rc) };
   const lisMap = Object.fromEntries(REF.votes.rollcalls.flatMap((r) => r.members).map((m) => [m.lis, m.politicianId]));
-  const memberMap = Object.fromEntries(sponsorRows.map((s) => [s.bioguideId, s.politicianId]));
+  const memberMap = Object.fromEntries([...sponsorRows.map((s) => [s.bioguideId, s.politicianId]), ...REF.votes.rollcalls.flatMap((r) => r.members).filter((m) => m.bioguideId && m.politicianId).map((m) => [m.bioguideId, m.politicianId])]);
   const L = S.scaffoldLedger(record, { vehicle, today: "2026-11-19", lisMap, memberMap, people: ctx.people });
 
   const r = S.validateLedger(L, ctx);
