@@ -504,6 +504,35 @@ section("per-topic loop, batch 9");
   y("2. Funds The Secretary shall fund home and community-based services and the long-term care ombudsman and direct care workers.", "long_term_care", "…but home and community-based services do");
 }
 
+// ── 17. per-topic loop, batch 10 ────────────────────────────────────────────
+section("per-topic loop, batch 10");
+{
+  const tags = (sec) => C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: sec }).tags;
+  const t = (sec, k, msg) => { const r = tags(sec); ok(!r.includes(k), `${msg} (got ${r})`); };
+  const y = (sec, k, msg) => { const r = tags(sec); ok(r.includes(k), `${msg} (got ${r})`); };
+  t("2. Training The Secretary shall make grants to develop a hazardous materials response training curriculum for emergency responders.", "edu_parental", "a training curriculum for responders does not tag edu_parental");
+  y("2. Rights Parents shall have the right to review the curriculum and instructional materials used by the school.", "edu_parental", "…but a parent's right to review the curriculum does");
+  t("2. Task force The duties of the council include strategic competition with the People’s Republic of China and other adversaries, and active duty forces shall be counted.", "tariffs_china", "council duties and active duty beside China do not tag tariffs_china");
+  y("2. Duties The President shall impose tariffs on goods from China and antidumping duties on Chinese steel.", "tariffs_china", "…but tariffs on goods from China do");
+  t("2. Taxes The subtitle relating to alcohol, tobacco, and certain other excise taxes is redesignated, and the veteran's cigarette and e-cigarette smoking history is recorded.", "tobacco_nicotine", "an excise-tax list name and a smoking history do not tag tobacco_nicotine");
+  y("2. Cigars The Secretary shall exempt premium cigars from tobacco regulation.", "tobacco_nicotine", "…but premium cigars do");
+  t("2. Review The panel shall judge whether the sentence is otherwise appropriate and report on the appropriateness of the schedule.", "power_of_purse", "appropriate and appropriateness do not tag power_of_purse");
+  y("2. Funds No officer may impound funds, consistent with the Impoundment Control Act of 1974 and the power of the purse.", "power_of_purse", "…but the Impoundment Control Act does");
+  t("2. Report The report shall describe the support provided by a foreign state, including tax relief and direct payment.", "tax_middle_class", "tax relief in a foreign-support list does not tag tax_middle_class");
+  y("2. Relief Tax cuts for middle-class families shall apply to the 2027 taxable year.", "tax_middle_class", "…but tax cuts for middle-class families do");
+  t("2. Authority Congress finds that it has constitutional authority under article I, section 4 to set the terms.", "checks_balances", "a constitutional authority statement does not tag checks_balances");
+  y("2. Rule A court shall weigh the preservation of the separation of powers and checks and balances.", "checks_balances", "…but separation of powers does");
+  t("2. Report The report shall describe the relationship between the Government of China and the Government of Venezuela and Cuba.", "venezuela_policy", "Venezuela in a list of governments does not tag venezuela_policy");
+  y("2. Sanctions The President shall impose sanctions on Venezuela and the Maduro regime.", "venezuela_policy", "…but sanctions on Venezuela do");
+  t("2. Exception Funds are provided pursuant to a declaration in section 614 of the Foreign Assistance Act of 1961.", "usaid_foreign_aid", "a Foreign Assistance Act citation does not tag usaid_foreign_aid");
+  y("2. Report The Administrator of the United States Agency for International Development shall report on foreign assistance programs.", "usaid_foreign_aid", "…but a USAID report does");
+  t("2. Plan The commission shall review rules, including video monitoring technology, youth justice and school safety, and recruitment.", "school_safety", "school safety in a list of review topics does not tag school_safety");
+  y("2. Grants The State shall fund school safety plans and school resource officers.", "school_safety", "…but school safety plans do");
+  t("2. Safety The program includes a completion of a safety training program and de-escalation training for charging staff.", "justice_balance", "de-escalation training in a charger program does not tag justice_balance");
+  y("2. Standards Agencies shall require training in de-escalation tactics and use of deadly force policies.", "justice_balance", "…but de-escalation tactics do");
+  y("2. Care The Secretary shall cover in vitro fertilization and fertility treatment.", "ivf_access", "in vitro fertilization still tags ivf_access");
+}
+
 console.log(failures.length ? `✗ ${failures.length} failed, ${passed} passed` : `✓ tagger add-only: ${passed} checks passed`);
 for (const f of failures) console.log(`  ✗ ${f}`);
 process.exit(failures.length ? 1 : 0);

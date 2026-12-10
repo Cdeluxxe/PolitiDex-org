@@ -223,6 +223,12 @@ const AGENCY_NAMES: RegExp[] = [
   // FOIA-style privacy exemptions and "consistent with privacy laws" lines.
   /\b(?:clearly )?unwarranted invasion of (?:personal )?privacy\b|\bconsistent with (?:applicable )?(?:Federal )?privacy (?:and security )?(?:laws?|regulations?|requirements|protections)\b|\bHIPAA privacy(?: and security)?(?: rules?| regulations?)?\b|\bPrivacy Act of 1974\b/gi,
   /\bElectoral College\b/g,
+  // Batch 10 name and list strips.
+  /\b(?:active|light|heavy|dual) duty\b|\b(?:duty|duties) (?:of|and responsibilities|described|established|assigned|prescribed|under)\b|\b(?:powers|functions|rights|authorities),? (?:and|or) duties\b|\bduties,? (?:powers|functions)\b/gi,
+  /(?<!(?:customs|import|additional|countervailing|antidumping|anti-dumping|trade|ad valorem|tariffs?|taxes|fees|and) )\bduties\b(?! (?:on|imposed|levied|collected|assessed|under (?:section|title|chapter|the Tariff))\b)/gi,
+  /\balcohol,? tobacco,? and certain other excise taxes\b|\bAlcohol and Tobacco Tax and Trade Bureau\b|\bAlcohol,? Tobacco,? and Cannabis\b|\bAlcohol,? Tobacco\b[^.;]{0,30}\bTrade Bureau\b/gi,
+  /\bcigarette and e-cigarette smoking history\b/gi,
+  /\bregister to vote by mail using the mail voter registration application\b/gi,
   // Batch 9 name and list strips.
   /\bintellectual property rights?\b/gi,
   /\binternational fund for agricultural development\b/gi,
@@ -405,6 +411,17 @@ export const TOPIC_PHRASES: Record<string, RegExp> = {
   housing: /\baffordable (?:housing|homes?)\b|\bhousing (?:trust fund|units?|supply|affordability|vouchers?|construction|market)\b|\brental housing\b|\bsingle-family (?:homes?|residences?)\b|\bmortgage (?:interest|loans?|insurance|lenders?)\b|\bhome ?buyers?\b|\bhomeownership\b|\blow-income housing\b|\bpublic housing\b/i,
   states_federal_power: /\bpreclearance\b[^.;]{0,120}\b(?:voting|elections?)\b|\b(?:voting|elections?)\b[^.;]{0,120}\bpreclearance\b|\bfull faith and credit\b|\b(?:restor\w*|cooperative) federalism\b|(?<!United )\bStates? (?:shall|may) (?:have|retain) (?:the )?(?:sole|exclusive|primary) authority\b/i,
   audit_spending: /\bOffice of (?:the )?Inspector General\b[^.;]{0,30}\b(?:necessary expenses|additional amount)\b|\bInspector General\b[^.;]{0,15}\bFor an additional amount\b|\bInspectors? General(?: Act of 1978)?\b[^.;]{0,40}\baudits?\b|\b(?:funds|costs)\b[^.;]{0,80}\breviewed by the Inspectors? General\b|\baudit\w* of (?:the )?(?:[A-Z][\w,]* ){0,8}(?:Federal Reserve|Board of Governors|Department of Defense)\b|\baudit\w* of (?:the )?(?:financial statements|improper payments|expenditures|use of (?:the )?funds)\b|\b(?:Federal Reserve|Board of Governors)\b[^.;]{0,80}\baudit\w*\b|\baudit the Fed\b/i,
+  // Batch 10 (per-topic loop).
+  edu_parental: /\bparents?[’']? (?:right|rights) to (?:know|review|opt|direct|decide|inspect)\w*\b|\bparental (?:consent|notification|choice)\b|\bcurriculum (?:transparency|review|opt[- ]outs?)\b|\b(?:review|inspect|access) (?:the |their |a )?(?:school |instructional )?(?:curriculum|curricula|instructional materials)\b|\binstructional and library materials\b/i,
+  tariffs_china: /\b(?:tariffs?|dut(?:y|ies)|taxes) on (?:goods|imports?|products|articles|steel|aluminum|[\w ]{1,30}) (?:from|of|originating in) (?:the )?(?:People[’']s Republic of )?China\b|\btariffs? on (?:the )?Chin(?:a|ese)\b|\bChinese (?:imports?|goods|products)\b|\bimports? of [\w ,-]{1,60} from (?:the )?People[’']s Republic of China\b|\bsection 301\b[^.;]{0,80}\bChina\b|\b(?:antidumping|countervailing) dut(?:y|ies)\b[^.;]{0,80}\bChin(?:a|ese)\b|\btrade (?:war|deal|agreement|relations?|deficit) with China\b/i,
+  tobacco_nicotine: /\btobacco (?:products?|use|control|regulation|tax(?:es)?|companies|industry|farmers?|leaf)\b|\b(?:regulation|promot\w+|prohibit\w*|ban\w*) (?:of |on )?(?:the )?(?:promotion (?:of )?)?tobacco\b|\bpremium cigars?\b|\be-cigarettes?\b|\bvap(?:e|ing) products?\b|\bnicotine (?:gum|patch(?:es)?|replacement|products?|pouches|levels?)\b|\bsmoking cessation\b|\balternatives to smoking\b|\bFamily Smoking Prevention\b/i,
+  power_of_purse: /\bpower of the purse\b|\bImpoundment Control Act\b|\bAntideficiency Act\b|\blawfully appropriated\b|\bimpound\w*\b[^.;]{0,60}\b(?:funds|appropriat\w+)\b|\bCongress[’']?s? (?:constitutional )?(?:power|authority) (?:over|of) (?:the )?(?:purse|appropriations|spending)\b|\bobligat\w+ (?:of )?(?:the )?appropriated funds\b|\bapportion\w+ of funds\b|\brescission (?:package|proposal|request)s?\b/i,
+  tax_middle_class: /\bmiddle[- ]class (?:tax|families|taxpayers|relief|households?)\b|\btax (?:cuts?|relief|reduction|credits?) for (?:the )?(?:middle[- ]class|middle[- ]income|working (?:families|people)|working-class)\b|\bmiddle[- ]income (?:families|taxpayers|households?|tax)\b|\bworking families tax\b|\bincome tax on (?:qualified )?tips\b/i,
+  venezuela_policy: /\bsanctions? (?:on|against|relating to|with respect to) (?:the )?(?:regime of )?(?:Nicol[aá]s )?(?:Maduro|Venezuela)\b|\bVenezuelan (?:regime|government|oil|people|migrants?|nationals?|opposition|military|dictatorship)\b|\bMaduro regime\b|\bregime (?:in|of) Venezuela\b|\bVenezuela (?:policy|sanctions|crisis|democracy)\b|\bdemocratic transition in Venezuela\b|\bTemporary Protected Status for Venezuela\b/i,
+  usaid_foreign_aid: /\bUnited States Agency for International Development\b|\bUSAID\b|\bforeign (?:assistance|aid) (?:programs?|funding|funds|cuts|reform|activities|spending|accounts?)\b|\bforeign aid\b|\bdevelopment assistance\b|\bforeign assistance (?:to|for) [A-Z]/i,
+  school_safety: /\bschool (?:safety|security) (?:plans?|grants?|programs?|measures|threats?|drills?|officers?|infrastructure|funding)\b|\bschool resource officers?\b|\bschool shootings?\b|\bsafe schools?\b|\bthreat assessment\b[^.;]{0,60}\bschools?\b|\bschools?\b[^.;]{0,60}\bthreat assessment\b|\bactive shooter\b[^.;]{0,60}\bschools?\b|\bschools?\b[^.;]{0,60}\bactive shooter\b|\bsecuring (?:our )?schools\b|\bschool (?:lockdown|violence|bullying)\b/i,
+  justice_balance: /\bde-?escalation (?:tactics|techniques|policies|standards)\b|\buse of (?:deadly |lethal )?force (?:policies|standards|training|reforms?)\b|\bpolice accountability\b|\bpeace officer standards and training\b|\blaw enforcement accreditation\b/i,
+  ivf_access: /\bin vitro fertili[sz]ation\b|\bIVF\b|\bassisted reproductive technolog\w+\b|\bfertility (?:treatment|preservation|benefits?|services|coverage|care)\b|\binfertility (?:treatment|services|coverage|benefits?)\b/i,
   // Batch 9 (per-topic loop).
   snap_benefits: /\b(?:SNAP|supplemental nutrition assistance program|food stamps?) (?:benefits?|eligibility|work requirements?|participants?|recipients?|payments?|households?|retailers?|error rates?|cuts?)\b|\b(?:eligib\w+|participat\w+|enroll\w+) (?:for|in) (?:the )?(?:SNAP|supplemental nutrition assistance program)\b|\bsupplemental nutrition assistance program \(a\)|\bfood stamp program\b/i,
   foreign_balance: /\b(?:strengthen\w*|coordinat\w+|consult\w*|cooperat\w+|work\w*|engag\w+) with (?:our |the )?(?:United States )?(?:allies|partners|alliances)\b|\bcollective defense\b|\bNorth Atlantic Treaty\b|\balliance commitments?\b|\bburden[- ]shar\w+\b/i,
@@ -494,6 +511,17 @@ export const TEXT_KEY_WEAK_TERMS: Record<string, Set<string>> = {
   econ_trade: new Set(["import", "imports", "imported", "export", "exports", "exported", "duties", "trade agreement", "trade agreements", "american manufacturing", "manufacturing", "offshore"]),
   infrastructure: new Set(["infrastructure", "roads", "bridges", "highways"]),
   edu_college_cost: new Set(["higher education", "college", "tuition"]),
+  // Batch 10 (per-topic loop).
+  edu_parental: new Set(["curriculum", "curricula", "library materials"]),
+  tariffs_china: new Set(["china", "chinese", "tariff", "tariffs", "ccp"]),
+  tobacco_nicotine: new Set(["tobacco", "nicotine", "cigarette", "cigarettes", "cigar", "cigars", "menthol", "e-cigarette"]),
+  power_of_purse: new Set(["appropriate", "appropriateness", "appropriately", "appropriating"]),
+  tax_middle_class: new Set(["tax relief", "working families"]),
+  checks_balances: new Set(["constitutional authority", "article i"]),
+  venezuela_policy: new Set(["venezuela", "maduro", "venezuelan"]),
+  usaid_foreign_aid: new Set(["foreign assistance", "agency for international development"]),
+  school_safety: new Set(["school safety", "school resource officers", "school counselors"]),
+  justice_balance: new Set(["de-escalation", "deescalation", "police training"]),
   // Batch 9 (per-topic loop).
   snap_benefits: new Set(["snap", "supplemental nutrition assistance program", "food stamp", "food stamps"]),
   foreign_balance: new Set(["allies", "partners", "alliances", "diplomacy"]),
