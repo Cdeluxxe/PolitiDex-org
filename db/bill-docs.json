@@ -27476,6 +27476,87 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/914"
   },
+  "119|S. 1071": {
+   "s": "119",
+   "n": "S. 1071",
+   "c": "senate",
+   "t": "National Defense Authorization Act for Fiscal Year 2026",
+   "m": [
+    {
+     "i": "Peace Through Strength",
+     "k": "strong_defense",
+     "l": "Authorized FY2026 Defense Department activities, military construction and troop strengths; the House cleared it 312-112, the Senate 77-20.",
+     "d": "s"
+    },
+    {
+     "i": "Stop Fentanyl & Cartels",
+     "k": "immig_fentanyl",
+     "l": "Extended the Fentanyl Sanctions Act and ordered a study of fentanyl trafficking from China; the House cleared it 312-112, the Senate 77-20.",
+     "d": "s"
+    },
+    {
+     "i": "Whose Rule Governs: State or Federal",
+     "k": "states_federal_power"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — became law",
+   "o": {
+    "c": "senate",
+    "d": "2025-03-14"
+   },
+   "sp": {
+    "s": [
+     "john_cornyn"
+    ],
+    "c": [
+     "cruz"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-14",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2025-08-01",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Veterans' Affairs discharged by Unanimous Consent."
+    },
+    {
+     "d": "2025-08-01",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Unanimous Consent."
+    },
+    {
+     "d": "2025-12-10",
+     "a": "Passed the House",
+     "x": "On passage Passed by the Yeas and Nays: 312 - 112 (Roll no. 320). (text of amendment in the nature of a substitute: CR H5136-5510)"
+    },
+    {
+     "d": "2025-12-17",
+     "a": "Both chambers agreed to one text",
+     "x": "Senate agreed to the House amendment to S. 1071 by Yea-Nay Vote. 77 - 20. Record Vote Number: 648."
+    },
+    {
+     "d": "2025-12-18",
+     "a": "Presented to the President",
+     "x": "Presented to President."
+    },
+    {
+     "d": "2025-12-18",
+     "a": "Signed by the President",
+     "x": "Signed by President."
+    },
+    {
+     "d": "2025-12-18",
+     "a": "Became law",
+     "x": "Became Public Law No: 119-60."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/1071"
+  },
   "119|S. 1151": {
    "s": "119",
    "n": "S. 1151",
