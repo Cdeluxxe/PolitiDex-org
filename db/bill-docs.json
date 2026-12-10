@@ -31860,7 +31860,7 @@
     }
    ],
    "st": "pending",
-   "sl": "Pending — in committee",
+   "sl": "Became law Dec 3, 2026 as Public Law 119-155 through H.R. 2347 — S. 5653 itself is still in committee",
    "o": {
     "c": "senate",
     "d": "2026-09-30"
@@ -31935,6 +31935,31 @@
      "d": "2026-11-18",
      "a": "H.R. 2347 — Floor action",
      "x": "Cloture on the measure invoked, 65-31 (record vote 268)."
+    },
+    {
+     "d": "2026-11-19",
+     "a": "H.R. 2347 — Passed the Senate",
+     "x": "Passed/agreed to in Senate: Passed Senate with an amendment by Yea-Nay Vote. 62 - 33. Record Vote Number: 270."
+    },
+    {
+     "d": "2026-12-01",
+     "a": "H.R. 2347 — Resolving differences",
+     "x": "Resolving differences -- House actions: On motion that the House agree to the Senate amendment Agreed to by the Yeas and Nays: 249 - 176 (Roll no. 332). (text: CR H6379)"
+    },
+    {
+     "d": "2026-12-03",
+     "a": "H.R. 2347 — Sent to the President",
+     "x": "Presented to President."
+    },
+    {
+     "d": "2026-12-03",
+     "a": "H.R. 2347 — Floor action",
+     "x": "Signed by President."
+    },
+    {
+     "d": "2026-12-03",
+     "a": "H.R. 2347 — Became law",
+     "x": "Became Public Law No: 119-155."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5653",

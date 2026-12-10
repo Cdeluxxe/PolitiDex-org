@@ -22,6 +22,12 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const LEDGER_FILE = "db/bill-standard/119-s-5653.json";
 export const MIGRATION_FILE = "netlify/database/migrations/20261214000000_vr_seed_baaja_s5653.sql";
+// This migration is applied and frozen at the ledger as it stood on 2026-11-19. Timeline
+// rows dated after the last one it seeded (2026-11-18) — H.R. 2347's Senate passage,
+// House agreement and signing — are carried by a later migration
+// (20270101001000_vr_baaja_enacted_via_hr2347.sql), so they are left out here and --check
+// keeps proving the applied file still matches the ledger it was written from.
+export const SEEDED_TIMELINE_THROUGH = "2026-11-18";
 
 const q = (s) => (s == null ? "NULL" : `'${String(s).replace(/'/g, "''")}'`);
 const POS = { Yea: "yea", Nay: "nay", "Not Voting": "not_voting", Present: "present" };
@@ -54,6 +60,8 @@ function totalsJson(rc) {
   return JSON.stringify({ yea: rc.totals.yea, nay: rc.totals.nay, present: rc.totals.present || 0, notVoting: rc.totals.notVoting || 0, byParty });
 }
 
+const seededTimeline = (L) => L.status.timeline.filter((t) => t.date <= SEEDED_TIMELINE_THROUGH);
+
 export function renderMigration(L) {
   const id = L.identity;
   const own = L.status.S5653;
@@ -81,7 +89,7 @@ export function renderMigration(L) {
   P("--");
   P(`-- 1 measure · ${L.issues.length} issue mappings · ${L.votes.rollcalls.length} roll calls · ` +
     `${L.votes.rollcalls.reduce((n, r) => n + r.members.length, 0)} member votes · ` +
-    `${L.sponsors.length} sponsor rows · ${L.status.timeline.length} timeline rows`);
+    `${L.sponsors.length} sponsor rows · ${seededTimeline(L).length} timeline rows`);
   P("--");
   P("-- WHY THIS EXISTS");
   P("-- BAAJA had a bill page built from its ground-truth ledger but no Voting Record row,");
@@ -151,7 +159,7 @@ export function renderMigration(L) {
   P();
   P("  -- ── timeline ──────────────────────────────────────────────────────────────");
   P("  INSERT INTO vr_measure_actions (measure_id, stage, chamber, action_date, text, source_url, source_label, sort_order) VALUES");
-  P(L.status.timeline.map((t, i) => {
+  P(seededTimeline(L).map((t, i) => {
     const mine = t.measure === "S. 5653";
     const stage = (mine && STAGE[t.stage]) || "other";
     const chamber = /^H\.R\./.test(t.measure) && ["introduced", "reported", "passed_house"].includes(t.stage) ? "house" : "senate";

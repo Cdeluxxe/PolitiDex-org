@@ -100,7 +100,7 @@ for (const [name, mutate] of Object.entries(MUTATIONS)) {
   const sponsorRows = REF.sponsors;
   const actionsFrom = (measure) => REF.status.timeline.filter((r) => r.measure === measure)
     .map((r) => ({ actionDate: r.date, text: /^Introduced in House/.test(r.text) ? "Introduced in House" : r.text, sourceSystem: { code: 9, name: "Library of Congress" },
-      actionCode: r.stage === "introduced" ? (/House/.test(r.text) ? "1000" : "10000") : r.stage === "reported" ? "5000" : r.stage === "passed_house" ? "8000" : "" }))
+      actionCode: r.stage === "introduced" ? (/House/.test(r.text) ? "1000" : "10000") : r.stage === "reported" ? "5000" : r.stage === "passed_house" ? "8000" : r.stage === "passed_senate" ? "17000" : r.stage === "to_president" ? "28000" : "" }))
     .reverse(); // Congress.gov lists newest first
   const rc = (r) => ({ ...r, members: r.members.map((m) => ({ lis: m.lis, name: m.name, party: /\(([A-Z]+)-/.exec(m.name)[1], vote: m.vote })) });
   const own = REF.votes.rollcalls.filter((r) => r.measure !== "H.R. 2347");
