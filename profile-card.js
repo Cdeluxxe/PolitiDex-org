@@ -231,10 +231,14 @@
         c: String(paint.c), bg: String(paint.bg || '')
       };
     };
-    var chip = function (key, label, word, depth, badge) {
+    // `acts` is the integer behind the depth string ("10 votes on file"), passed
+    // through so the card can print "0 votes" where the depth string is empty.
+    var chip = function (key, label, word, depth, badge, acts, noun) {
       if (!label || !word) return null;
       return { key: String(key || ''), label: String(label), word: String(word),
-               depth: String(depth || ''), badge: badge || null };
+               depth: String(depth || ''), badge: badge || null,
+               acts: (typeof acts === 'number' && isFinite(acts)) ? acts : null,
+               noun: noun || null };
     };
     // THREE CHIPS, AND ONE OF THEM IS RESERVED. Straight `oneSided.concat(split)`
     // took the first two, which on anyone with two clean one-sided issues meant a
@@ -268,7 +272,7 @@
         chips: take(xs.oneway, xs.both).map(function (r) {
           return chip(r.key, r.label, r.word,
             (r.acts || 0) + ' act' + (r.acts === 1 ? '' : 's') + ' on file',
-            badgeOf(r));
+            badgeOf(r), (r.acts || 0), { one: 'act', many: 'acts' });
         }).filter(Boolean)
       };
     }
@@ -305,7 +309,7 @@
         var n = x.noun || {};
         return chip(x.key, x.label, x.saysLabel,
           x.held ? (x.held + ' ' + (x.held === 1 ? (n.one || 'vote') : (n.many || 'votes')) + ' on file') : '',
-          badgeOf(x));
+          badgeOf(x), (typeof x.held === 'number' ? x.held : 0), x.noun || null);
       }).filter(Boolean)
     };
   }
@@ -1415,7 +1419,97 @@
     return 'Record card — ' + verdict + counts + ', with coverage and receipts.';
   }
 
+  // ── HOME CARD ROW SUMMARY (moved out of hero-showcase.js for its payload budget) ──
+  // Line one: topic + stated side from the one stance store (PDXConsistency.statedStance);
+  // muted "No stated side" when there is none. Line two chips: sources behind the stated
+  // position (PDXConsistency.statedStanceSources, the issue drawer's Evidence list) and
+  // votes/acts on file. Zeros print, muted. Display only.
+  var _rcEsc = function (v) {
+    return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  };
+  var _rcSide = { support: 'Supports', oppose: 'Opposes', mixed: 'Mixed' };
+  function _rcStated(pid, key) {
+    try {
+      var CS = window.PDXConsistency;
+      return (CS && typeof CS.statedStance === 'function' && pid && key && CS.statedStance(pid, key)) || null;
+    } catch (e) { return null; }
+  }
+  function _rcSrcCount(pid, key) {
+    try {
+      var CS = window.PDXConsistency, s = _rcStated(pid, key);
+      if (s && typeof CS.statedStanceSources === 'function') return (CS.statedStanceSources(pid, key, s) || []).length;
+    } catch (e) {}
+    return 0;
+  }
+  var _rcLockerAsked = {};
+  function _rcLockerAsk(pid) {
+    if (!pid || _rcLockerAsked[pid]) return;
+    try {
+      var CS = window.PDXConsistency;
+      if (!CS || typeof CS.gapLockerFor !== 'function') return;
+      _rcLockerAsked[pid] = 1;
+      var p = CS.gapLockerFor(pid);
+      if (p && typeof p.then === 'function') p.then(function () { setTimeout(_rcSrcRepaint, 0); }, function () {});
+    } catch (e) {}
+  }
+  function _rcSrcRepaint() {
+    try {
+      var els = document.querySelectorAll('#hero-showcase [data-rc-src]');
+      for (var i = 0; i < els.length; i++) {
+        var a = String(els[i].getAttribute('data-rc-src') || '').split('|');
+        var n = _rcSrcCount(a[0], a.slice(1).join('|'));
+        var t = n + ' source' + (n === 1 ? '' : 's');
+        if (els[i].textContent !== t) {
+          els[i].textContent = t;
+          els[i].classList.toggle('is-zero', !n);
+        }
+      }
+    } catch (e) {}
+  }
+
+  var rowChips = {
+    said: function (pid, key) {
+      var s = _rcStated(pid, key), lb = s && _rcSide[s.side];
+      if (!lb) return '<span class="pdx-hs-said is-none">No stated side</span>';
+      return '<span class="pdx-hs-said is-' + _rcEsc(s.side) + '"><span class="pdx-hs-said-k">Says:</span> ' +
+        _rcEsc(s.sideLabel || lb) + '</span>';
+    },
+    sources: function (pid, key) {
+      var n = _rcSrcCount(pid, key);
+      // The home page never reads one politician's Locker items (only the full feed,
+      // which is partial), so ask for them once and repaint this chip when they land.
+      _rcLockerAsk(pid);
+      return '<span class="pdx-hs-n' + (n ? '' : ' is-zero') + '" data-rc-src="' + _rcEsc(pid + '|' + key) + '">' +
+        n + ' source' + (n === 1 ? '' : 's') + '</span>';
+    },
+    votes: function (x, lane) {
+      var n = (x && typeof x.acts === 'number') ? x.acts : 0;
+      var noun = (x && x.noun) || (lane === 'exec' ? { one: 'act', many: 'acts' } : { one: 'vote', many: 'votes' });
+      return '<span class="pdx-hs-n' + (n ? '' : ' is-zero') + '">' + n + ' ' +
+        _rcEsc(n === 1 ? (noun.one || 'vote') : (noun.many || 'votes')) + ' on file</span>';
+    },
+    // The whole inside of one home-card row: line one (topic + stated side),
+    // line two (sources, votes/acts on file, the record word, the RECORD badge).
+    // o: { pid, key, label (escaped html), word, badge (html), lane, stated }
+    // a = [pid, row, lane | 1 for the stated-positions card, badge html, label html]
+    row: function (a) {
+      var R = rowChips, pid = a[0], x = a[1] || {}, k = x.key;
+      var rec = a[2] === 1
+        ? '<span class="pdx-hs-n is-zero">0 votes on file</span><span class="pdx-hs-fm-d pdx-hs-rec-none">No record yet</span>'
+        : R.votes(x, a[2]) + '<span class="pdx-hs-fm-v">' + _rcEsc(x.word) + '</span>' + (a[3] || '');
+      return R.top(a[4], R.said(pid, k)) +
+        '<span class="pdx-hs-sum">' + R.sources(pid, k) + rec + '</span>';
+    },
+    top: function (labelHtml, sideHtml) {
+      return '<span class="pdx-hs-row-top"><span class="pdx-hs-fm-iss">' + labelHtml + '</span>' + sideHtml + '</span>';
+    }
+  };
+
   window.PDXProfileCard = {
+    // rc(name, ...args): one door for the home card's row summary pieces.
+    rowChips: rowChips,
+    rc: function (m) { var f = rowChips[m]; return f ? f.apply(null, [].slice.call(arguments, 1)) : ''; },
     read: read,
     brief: briefCached,
     available: available,

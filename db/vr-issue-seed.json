@@ -496,6 +496,78 @@
           "supportMeaning": "yea_supports",
           "rationale": "Division I, title V: sec. 5505 (Reducing Homelessness Through Program Reform Act) raises the Emergency Solutions Grants administrative cost cap in sec. 418 of the McKinney-Vento Homeless Assistance Act from 7.5 percent to 10 percent and rewrites the Continuum of Care program, and sec. 5506 lets a recipient waive the sec. 415(b) spending cap for fiscal years 2026 through 2029 while requiring the Secretary to deny that waiver to any recipient that relocates people or their property without providing emergency shelter, rapid rehousing, transitional housing or other permanent housing. Title VI, sec. 5603 is the Housing Unhoused Disabled Veterans Act; title VII, sec. 5703 adds oversight of the United States Interagency Council on Homelessness. A yea enacts them. Weighted 20: a handful of sections inside one division.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
+        },
+        {
+          "issueKey": "ukraine_aid",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 1223, 1226-1228. Sec. 1223 extends and changes the Ukraine Security Assistance Initiative, letting its funds carry across fiscal years. Secs. 1226-1228 cover USAI equipment, a policy statement on the initiative and intelligence support for Ukraine. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
+        },
+        {
+          "issueKey": "ukraine_policy",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XII, Subtitle C (Secs. 1221-1230). Subtitle C extends the ban on funds that would recognize Russian control of Ukrainian territory (Sec. 1221), extends USAI (Sec. 1223) and plans weapons depot maintenance for Ukraine (Sec. 1224). A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
+        },
+        {
+          "issueKey": "taiwan_support",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 1236-1238, 1242-1243. Sec. 1236 widens the Taiwan Security Cooperation Initiative, Sec. 1237 sets up a joint drone and counter-drone program with Taiwan, and Secs. 1242-1243 cover a defense industry partnership and inviting Taiwan to RIMPAC. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
+        },
+        {
+          "issueKey": "china_policy",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XVII (FIGHT China Act, Secs. 1701-1741). Title XVII lets the President sanction covered Chinese military-linked companies (Sec. 1711), requires notice of or bars certain U.S. investments in Chinese national security technology (Sec. 1721), and sets rules for a list of Chinese military companies (Sec. 1731). A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
+        },
+        {
+          "issueKey": "nuclear_weapons",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XV, Subtitle B (Secs. 1511-1521); Div. C, Sec. 3101. Sec. 1511 requires the Sentinel intercontinental ballistic missile to reach initial operational capability by September 30, 2033. Sec. 1517 changes the timeline for a nuclear-armed sea-launched cruise missile, and Sec. 3101 authorizes funds for the National Nuclear Security Administration. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
+        },
+        {
+          "issueKey": "military_cyber_ai",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XVI, Subtitles A and C (Secs. 1601-1610D, 1621-1628). Subtitle A sets a cyber workforce strategy, a Cyber Command AI roadmap with industry (Sec. 1602) and budget planning for the cyber mission force. Subtitle C covers AI sandboxes, AI model assessment and security rules for military AI. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
+        },
+        {
+          "issueKey": "cybersecurity",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XVI, Subtitle B (Secs. 1611-1620D). Subtitle B covers Defense Department cybersecurity and information technology, including how its networks are defended. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
+        },
+        {
+          "issueKey": "child_care",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 556, 558-559. Sec. 556 supports more early child care options for military families, Sec. 558 is a pilot to hire and keep child care workers, and Sec. 559 reports on unmet child care need near bases. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
+        },
+        {
+          "issueKey": "military_pay_families",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title VI, Subtitle A (Secs. 601-604). Sec. 601 ties the enlisted basic allowance for subsistence to the cost of a liberal food plan and says the monthly rate may not go down from the year before. Secs. 602-604 add pay statement details, better housing allowance rate figuring and a pay education campaign. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm"
         }
       ]
     },
@@ -633,6 +705,134 @@
           "supportMeaning": "yea_supports",
           "rationale": "Title XII, Subtitle C is headed \"Matters relating to Israel\": Sec. 1221 extends the war reserve stockpile authority for Israel, Sec. 1222 extends United States-Israel anti-tunnel and subterranean warfare cooperation, and Sec. 1223 extends cooperation on countering unmanned aerial systems. Sec. 219 establishes a United States-Israel Defense Technology Cooperation Initiative. A yea enacts all four and keeps U.S. security aid and joint weapons development flowing; a nay blocks the bill that carries them. Weighted 40 for share of the vehicle: this is a subtitle plus one section inside a defense authorization, not the bill's purpose.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800rh/xml/BILLS-119hr8800rh.xml"
+        },
+        {
+          "issueKey": "military_pay_families",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title VI, Subtitles A-D (Secs. 601-632). Sec. 603 gives a one-time increase to special and incentive pays and adjusts them each year after. Secs. 611-614 change the basic needs allowance, the housing allowance and the cost-of-living allowance. Subtitle C changes leave, and Sec. 632 raises the death gratuity. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "child_care",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title V, Subtitle H (Secs. 572-579E). Sec. 572 sets up grants to add infant and toddler child care in high-cost areas. Secs. 573-574 widen in-home child care help, including au pairs, and Sec. 579E supports more early child care options for military families. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "end_dei",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 514. Sec. 514 requires military personnel actions such as promotions and command selection to be based only on merit, fitness and performance, and bars considering race, ethnicity or national origin. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "religious_liberty",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title V, Subtitle K (Secs. 599-599F). Subtitle K writes the duties and protections of Army, Navy and Air Force chaplains into law, including their right to serve by their faith. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "taiwan_support",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 1246, 1249B-1249D. Sec. 1246 makes up to $1,000,000,000 available in fiscal year 2027 for the Taiwan Security Cooperation Initiative. Secs. 1249B-1249D set up a defense industry partnership and joint research with Taiwan and a plan for Taiwan to join the RIMPAC exercise. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "china_policy",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 644, 1243-1245, 1812, 1814, 1848. Secs. 1243-1244 extend and widen public reporting of Chinese military companies in the U.S. Secs. 1812, 1814 and 1848 bar or exclude Chinese military company products, Chinese-made optical fiber and certain Chinese chips, and Sec. 644 bars Chinese seafood in commissaries. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "border_security",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Secs. 1099A, 1089R. Sec. 1099A makes Defense Department support to civil authorities at the southwest border a named operation, to plan, budget and report on it as one effort. Sec. 1089R requires a plan for domain awareness at the southern land border. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "cybersecurity",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XV, Subtitle A (Secs. 1501-1511); Sec. 1706. Title XV, Subtitle A covers defense cybersecurity, including incident reporting for critical contractors (Sec. 1508). Sec. 1706 reauthorizes the Cybersecurity Act of 2015, the law on sharing cyber threat information. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "military_cyber_ai",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XV, Subtitle B (Secs. 1521-1526); Secs. 240, 242, 258. Sec. 1523 sets up a framework to deploy AI models on Defense Department platforms within 30 days, and Sec. 1524 updates policy on autonomous and AI-enabled systems. Secs. 240, 242 and 258 cover joint AI research, a secure AI data center demonstration and an AI adoption strategy. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "nuclear_weapons",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Title XVI, Subtitle C (Secs. 1631-1640); Div. C, Sec. 3101. Title XVI, Subtitle C covers nuclear forces, including a plan for the stockpile and delivery systems (Sec. 1633). Sec. 3101 authorizes funds for the National Nuclear Security Administration, including a new plutonium building at Los Alamos. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "proof_of_citizenship",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. E, Sec. 4802 (SAVE America Act). Sec. 4802 requires documentary proof of U.S. citizenship, such as a passport or REAL ID that shows citizenship, to register to vote in federal elections. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "voter_id",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. E, Sec. 4803 (SAVE America Act). Sec. 4803 requires voters to show photo identification to vote in federal elections. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "lgbtq_rights",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Div. A, Secs. 709, 579B. Sec. 709 bars TRICARE from covering gender-related medical treatment. Sec. 579B bars male participation in female sports at Defense Department schools. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "trans_athletes",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Div. A, Sec. 579B. Sec. 579B bars male participation in female sports at Department of Defense Education Activity schools. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "gun_rights",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 1099E. Sec. 1099E lets members of the Armed Forces and Defense Department civilians assigned to a military installation, reserve center or recruiting center carry a firearm there if the designated commander permits it, and says the commander may deny a request only for objective, individual reasons. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
+        },
+        {
+          "issueKey": "union_rights",
+          "weight": 20,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Div. A, Sec. 1115. Sec. 1115 bars fiscal year 2027 defense funds from being used to carry out Executive Order 14251, which removed many federal workers from union bargaining programs. A yea enacts it. Batch 1A section mapping (Dec 2026); weight 20, the lowest weight this bill's other secondary rows use.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm"
         }
       ]
     },
@@ -10235,6 +10435,162 @@
           "supportMeaning": "yea_supports",
           "rationale": "CRS summary: the farm bill reauthorizes through FY2031 and modifies Department of Agriculture programs. The official title is \"to provide for the reform and continuation of agricultural and other programs of the Department of Agriculture through fiscal year 2031.\" Its commodity, dairy and crop insurance titles renew the farm programs. A yea renews them.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/xml/BILLS-119hr7567eh.xml"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 191",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/191",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: Sec. 2(a) repeals Public Law 117-169 (the Inflation Reduction Act of 2022) in full, and Sec. 2(b) rescinds the unobligated balances of its funds. The repeal ends the clean energy tax credits and energy programs of Title I, Subtitle D (Energy Security), including Sec. 13101 (renewable electricity credit), Sec. 13102 (energy credit) and Sec. 13701 (clean electricity production credit).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr191ih/html/BILLS-119hr191ih.htm"
+        },
+        {
+          "issueKey": "health_drug_prices",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: Sec. 2(a) repeals Public Law 117-169 (the Inflation Reduction Act of 2022) in full, and Sec. 2(b) rescinds the unobligated balances of its funds. The repeal ends Sec. 11001 (Medicare negotiation of prices for high-priced single-source drugs), Sec. 11201 (Part D redesign, with a yearly out-of-pocket cap) and Sec. 11406 (the Part D insulin cost-sharing cap).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr191ih/html/BILLS-119hr191ih.htm"
+        },
+        {
+          "issueKey": "healthcare_costs",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: Sec. 2(a) repeals Public Law 117-169 (the Inflation Reduction Act of 2022) in full, and Sec. 2(b) rescinds the unobligated balances of its funds. The repeal ends Sec. 12001, which extends the expanded premium tax credit for health plan buyers through 2025.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr191ih/html/BILLS-119hr191ih.htm"
+        },
+        {
+          "issueKey": "aca_subsidies",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: Sec. 2(a) repeals Public Law 117-169 (the Inflation Reduction Act of 2022) in full, and Sec. 2(b) rescinds the unobligated balances of its funds. The repeal ends Sec. 12001, which extends the expanded Affordable Care Act premium tax credit through 2025, including for households above 400% of the poverty line.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr191ih/html/BILLS-119hr191ih.htm"
+        },
+        {
+          "issueKey": "insulin_costs",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: Sec. 2(a) repeals Public Law 117-169 (the Inflation Reduction Act of 2022) in full, and Sec. 2(b) rescinds the unobligated balances of its funds. The repeal ends Sec. 11406, which caps what Medicare Part D patients pay for covered insulin.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr191ih/html/BILLS-119hr191ih.htm"
+        },
+        {
+          "issueKey": "econ_corp_account",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: Sec. 2(a) repeals Public Law 117-169 (the Inflation Reduction Act of 2022) in full, and Sec. 2(b) rescinds the unobligated balances of its funds. The repeal ends Sec. 10101 (15% corporate alternative minimum tax on corporations above $1 billion in income) and Sec. 10201 (1% excise tax on stock buybacks).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr191ih/html/BILLS-119hr191ih.htm"
+        },
+        {
+          "issueKey": "lower_taxes",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: Sec. 2(a) repeals Public Law 117-169 (the Inflation Reduction Act of 2022) in full, and Sec. 2(b) rescinds the unobligated balances of its funds. The repeal ends the corporate minimum tax in Sec. 10101 and the buyback excise tax in Sec. 10201. It also ends the act's energy and vehicle tax credits, so the tax effect runs both ways (close call).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr191ih/html/BILLS-119hr191ih.htm"
+        },
+        {
+          "issueKey": "energy_production",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: Sec. 2(a) repeals Public Law 117-169 (the Inflation Reduction Act of 2022) in full, and Sec. 2(b) rescinds the unobligated balances of its funds. The repeal ends Sec. 50264 (requires Gulf of Mexico Lease Sale 257 and later lease sales) and Sec. 50265 (ties new wind and solar rights-of-way to holding oil and gas lease sales). It also ends the higher royalty rates in Secs. 50262 and 50263, so the effect runs both ways (close call).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr191ih/html/BILLS-119hr191ih.htm"
+        },
+        {
+          "issueKey": "national_debt",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: Sec. 2(a) repeals Public Law 117-169 (the Inflation Reduction Act of 2022) in full, and Sec. 2(b) rescinds the unobligated balances of its funds. The repeal ends Title I, Subtitle A, captioned \"Deficit Reduction,\" which holds the corporate minimum tax (Sec. 10101), the buyback excise tax (Sec. 10201) and IRS funding (Sec. 10301). The act's net budget effect is contested (close call).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr191ih/html/BILLS-119hr191ih.htm"
+        },
+        {
+          "issueKey": "irs_funding",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: Sec. 2(a) repeals Public Law 117-169 (the Inflation Reduction Act of 2022) in full, and Sec. 2(b) rescinds the unobligated balances of its funds. The repeal ends Sec. 10301, \"Enhancement of Internal Revenue Service Resources,\" which appropriates money for IRS enforcement, operations, business systems and taxpayer services, and Sec. 2(b) takes back what is unobligated.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr191ih/html/BILLS-119hr191ih.htm"
+        },
+        {
+          "issueKey": "ev_mandates",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: Sec. 2(a) repeals Public Law 117-169 (the Inflation Reduction Act of 2022) in full, and Sec. 2(b) rescinds the unobligated balances of its funds. The repeal ends Sec. 13401, \"Clean vehicle credit,\" the tax credit for buying a new electric car or truck.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr191ih/html/BILLS-119hr191ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 6665",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6665",
+      "issues": [
+        {
+          "issueKey": "nuclear_waste_storage",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: Sec. 2(c) bars the Nuclear Regulatory Commission from licensing interim storage of spent nuclear fuel or high-level waste anywhere except a reactor site or a federally owned facility, and long-term storage or disposal anywhere except a federally owned repository. Sec. 2(d) makes current licenses of that kind null and void.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr6665ih/html/BILLS-119hr6665ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10143",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10143",
+      "issues": [
+        {
+          "issueKey": "nuclear_waste_storage",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: Sec. 3(a) repeals Sec. 160 of the Nuclear Waste Policy Act and Public Law 107-200. Sec. 3(b) withdraws the Energy Department's construction application and ends the Nuclear Regulatory Commission's licensing proceeding for a repository at Yucca Mountain. Sec. 3(c) bars the Department from considering the site again. Sec. 4 asks for a study of other uses of the site and takes no side.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10143ih/html/BILLS-119hr10143ih.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 10225",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10225",
+      "issues": [
+        {
+          "issueKey": "immigrant_benefits",
+          "weight": 100,
+          "isPrimary": true,
+          "supportMeaning": "yea_supports",
+          "rationale": "Introduced text: Sec. 2(a) bars use of Federal funds to give covered housing assistance (rental aid, vouchers, mortgage help, utility help, hotel or motel stays and housing services, listed in Sec. 2(d)) to an alien unlawfully present in the United States. Sec. 2(c) has agencies enforce it with recipient certification, monitoring, civil penalties or periods of ineligibility. Sec. 2(b) excepts immigration and criminal law enforcement.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10225ih/html/BILLS-119hr10225ih.htm"
+        },
+        {
+          "issueKey": "housing_support",
+          "weight": 60,
+          "isPrimary": false,
+          "supportMeaning": "yea_opposes",
+          "rationale": "Introduced text: Sec. 2(a) bars use of Federal funds to provide covered housing assistance, which Sec. 2(d) lists as rental aid, security deposits, housing vouchers, mortgage assistance, utility help, hotel or motel stays and emergency, temporary or permanent housing, to an alien unlawfully present in the United States. This key's support side is funding affordable housing and housing assistance for renters, so narrowing who can get that aid is an Oppose. The bill does not change funding for citizens or lawful residents.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr10225ih/html/BILLS-119hr10225ih.htm"
         }
       ]
     }

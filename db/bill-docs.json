@@ -9867,6 +9867,116 @@
     "a": "2025-01-03"
    }
   },
+  "119|H.R. 191": {
+   "s": "119",
+   "n": "H.R. 191",
+   "c": "house",
+   "t": "Inflation Reduction Act of 2025",
+   "m": [
+    {
+     "i": "ACA Premium Tax Credits",
+     "k": "aca_subsidies",
+     "l": "Would repeal the 2022 law's extension of the expanded Affordable Care Act premium tax credit.",
+     "d": "o"
+    },
+    {
+     "i": "Climate Action & Clean Energy",
+     "k": "climate_action",
+     "l": "Would repeal the Inflation Reduction Act of 2022, ending its clean energy tax credits and energy programs.",
+     "d": "o"
+    },
+    {
+     "i": "Corporate Accountability",
+     "k": "econ_corp_account",
+     "l": "Would repeal the 15% corporate minimum tax and the 1% stock buyback tax from the 2022 law.",
+     "d": "o"
+    },
+    {
+     "i": "Cut Income & Business Taxes",
+     "k": "lower_taxes",
+     "l": "Would repeal the 2022 law's corporate minimum tax and buyback tax, and also its energy and vehicle tax credits.",
+     "d": "s"
+    },
+    {
+     "i": "Electric-Vehicle Rules & Credits",
+     "k": "ev_mandates",
+     "l": "Would repeal the 2022 law's clean vehicle tax credit for electric cars and trucks.",
+     "d": "o"
+    },
+    {
+     "i": "Expand Domestic Energy Production",
+     "k": "energy_production",
+     "l": "Would repeal the 2022 law's required oil and gas lease sales, and also its higher royalty rates.",
+     "d": "o"
+    },
+    {
+     "i": "Insulin Costs",
+     "k": "insulin_costs",
+     "l": "Would repeal the 2022 law's cap on what Medicare patients pay for insulin.",
+     "d": "o"
+    },
+    {
+     "i": "IRS Funding",
+     "k": "irs_funding",
+     "l": "Would repeal the 2022 law's added IRS funding and take back its unspent balance.",
+     "d": "o"
+    },
+    {
+     "i": "Lower Healthcare Costs",
+     "k": "healthcare_costs",
+     "l": "Would repeal the 2022 law's extension of the expanded health plan premium tax credit.",
+     "d": "o"
+    },
+    {
+     "i": "Lower Prescription Drug Prices",
+     "k": "health_drug_prices",
+     "l": "Would repeal the 2022 law's Medicare drug price negotiation and its cap on Part D out-of-pocket costs.",
+     "d": "o"
+    },
+    {
+     "i": "Tackle the National Debt",
+     "k": "national_debt",
+     "l": "Would repeal the 2022 law's \"Deficit Reduction\" subtitle: corporate minimum tax, buyback tax and IRS funding.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-01-03"
+   },
+   "sp": {
+    "s": [
+     "andrew_ogles"
+    ],
+    "c": [
+     "eric_burlison",
+     "scott_perry",
+     "paul_gosar",
+     "andy_biggs",
+     "michael_cloud",
+     "harriet_hageman",
+     "josh_brecheen",
+     "eli_crane",
+     "mary_miller",
+     "keith_self",
+     "luna",
+     "chip_roy",
+     "barry_moore",
+     "ryan_zinke",
+     "thomas_tiffany"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/191"
+  },
   "119|H.R. 196": {
    "s": "119",
    "n": "H.R. 196",
@@ -19996,6 +20106,42 @@
     "a": "2026-07-11"
    }
   },
+  "119|H.R. 6665": {
+   "s": "119",
+   "n": "H.R. 6665",
+   "c": "house",
+   "t": "Consolidated Interim Storage Facility Restriction Act of 2025",
+   "m": [
+    {
+     "i": "Nuclear Waste Storage",
+     "k": "nuclear_waste_storage",
+     "l": "Would bar the NRC from licensing private spent-fuel storage away from reactors and cancel current licenses.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-12-11"
+   },
+   "sp": {
+    "s": [
+     "troy_nehls"
+    ],
+    "c": [
+     "ronny_jackson"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-12-11",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6665"
+  },
   "119|H.R. 6703": {
    "s": "119",
    "n": "H.R. 6703",
@@ -22567,15 +22713,115 @@
    "t": "National Defense Authorization Act for Fiscal Year 2027",
    "m": [
     {
+     "i": "Affordable Child Care",
+     "k": "child_care",
+     "l": "Would add child care grants and in-home child care help for military families.",
+     "d": "s"
+    },
+    {
+     "i": "Countering China",
+     "k": "china_policy",
+     "l": "Would bar the Pentagon from buying certain Chinese-made goods and widen reporting on Chinese military companies.",
+     "d": "s"
+    },
+    {
+     "i": "Cybersecurity",
+     "k": "cybersecurity",
+     "l": "Would reauthorize the Cybersecurity Act of 2015 and add cyber incident reporting for key defense contractors.",
+     "d": "s"
+    },
+    {
+     "i": "End DEI Programs",
+     "k": "end_dei",
+     "l": "Would require military promotions and assignments to rest only on merit and bar considering race.",
+     "d": "s"
+    },
+    {
+     "i": "Military Cyber & AI",
+     "k": "military_cyber_ai",
+     "l": "Would speed up how the military adopts artificial intelligence.",
+     "d": "s"
+    },
+    {
+     "i": "Military Pay & Families",
+     "k": "military_pay_families",
+     "l": "Would raise special and incentive pays, change the housing allowance and raise the death gratuity for service members.",
+     "d": "s"
+    },
+    {
+     "i": "Nuclear Weapons & Deterrence",
+     "k": "nuclear_weapons",
+     "l": "Would authorize funds for the nuclear weapons program and set rules for U.S. nuclear forces.",
+     "d": "s"
+    },
+    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Would authorize FY2027 aircraft and ship procurement, troop strength levels and military pay; the House passed it 216-212.",
      "d": "s"
     },
     {
+     "i": "Proof of Citizenship to Register",
+     "k": "proof_of_citizenship",
+     "l": "Would require documentary proof of U.S. citizenship, such as a passport, to register to vote in federal elections.",
+     "d": "s"
+    },
+    {
+     "i": "Protect Gun Rights",
+     "k": "gun_rights",
+     "l": "Would let service members and defense civilians carry firearms on bases with a commander's permission, denied only for individual reasons.",
+     "d": "s"
+    },
+    {
+     "i": "Protect LGBTQ+ Rights",
+     "k": "lgbtq_rights",
+     "l": "Would bar TRICARE from covering gender-related medical treatment and bar males from female sports at Defense Department schools.",
+     "d": "o"
+    },
+    {
+     "i": "Religious Liberty Focus",
+     "k": "religious_liberty",
+     "l": "Would write protections for military chaplains into law.",
+     "d": "s"
+    },
+    {
+     "i": "Strong Border & Enforcement",
+     "k": "border_security",
+     "l": "Would make military support at the southwest border a named operation.",
+     "d": "s"
+    },
+    {
      "i": "Support for Israel",
      "k": "israel_support",
      "l": "Would extend the U.S. war reserve stockpile in Israel and set up a U.S.–Israel defense technology initiative; the House passed it 216-212.",
+     "d": "s"
+    },
+    {
+     "i": "Support for Taiwan",
+     "k": "taiwan_support",
+     "l": "Would make up to $1 billion available for Taiwan security cooperation and start joint defense work with Taiwan.",
+     "d": "s"
+    },
+    {
+     "i": "Transgender Athletes",
+     "k": "trans_athletes",
+     "l": "Would bar males from taking part in female sports at Defense Department schools.",
+     "d": "o"
+    },
+    {
+     "i": "Ukraine",
+     "k": "ukraine_policy"
+    },
+    {
+     "i": "Union & Bargaining Rights",
+     "k": "union_rights",
+     "l": "Would bar Defense Department funds from carrying out the executive order that ended collective bargaining for many federal workers.",
+     "d": "s"
+    },
+    {
+     "i": "Voter ID & Election Integrity",
+     "k": "voter_id",
+     "l": "Would require photo identification to vote in federal elections.",
      "d": "s"
     }
    ],
@@ -24084,6 +24330,42 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10044"
   },
+  "119|H.R. 10143": {
+   "s": "119",
+   "n": "H.R. 10143",
+   "c": "house",
+   "t": "Jobs, Not Waste Act of 2026",
+   "m": [
+    {
+     "i": "Nuclear Waste Storage",
+     "k": "nuclear_waste_storage",
+     "l": "Would end the Yucca Mountain licensing proceeding and bar the Energy Department from considering the site again.",
+     "d": "o"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-08-24"
+   },
+   "sp": {
+    "s": [
+     "susie_lee"
+    ],
+    "c": [
+     "steven_horsford"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-08-24",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10143"
+  },
   "119|H.R. 10144": {
    "s": "119",
    "n": "H.R. 10144",
@@ -24158,6 +24440,45 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10215"
+  },
+  "119|H.R. 10225": {
+   "s": "119",
+   "n": "H.R. 10225",
+   "c": "house",
+   "t": "No Federal Taxpayer-Funded Housing for Illegal Aliens Act of 2026",
+   "m": [
+    {
+     "i": "Affordable Housing & Renters",
+     "k": "housing_support",
+     "l": "Would bar federal housing aid, such as rental aid and vouchers, for people unlawfully present in the U.S.",
+     "d": "o"
+    },
+    {
+     "i": "Immigrant Benefit Eligibility",
+     "k": "immigrant_benefits",
+     "l": "Would bar federal money for housing help, such as rental aid and vouchers, to people unlawfully present in the U.S.",
+     "d": "s"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-09-02"
+   },
+   "sp": {
+    "s": [
+     "tim_burchett"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-02",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10225"
   },
   "119|H.R. 10261": {
    "s": "119",
@@ -28754,6 +29075,12 @@
    "t": "S. 2296 — National Defense Authorization Act for Fiscal Year 2026",
    "m": [
     {
+     "i": "Affordable Child Care",
+     "k": "child_care",
+     "l": "Would have supported more child care options and child care workers for military families.",
+     "d": "s"
+    },
+    {
      "i": "Back Law Enforcement",
      "k": "back_police",
      "l": "Would have funded the COPS Strong Communities Program and officer fentanyl-exposure protections; the Senate passed it 77-20.",
@@ -28766,15 +29093,51 @@
      "d": "s"
     },
     {
+     "i": "Countering China",
+     "k": "china_policy",
+     "l": "Would have allowed sanctions on Chinese military-linked companies and limited some U.S. investment in Chinese technology.",
+     "d": "s"
+    },
+    {
+     "i": "Cybersecurity",
+     "k": "cybersecurity",
+     "l": "Would have strengthened cybersecurity for Defense Department networks.",
+     "d": "s"
+    },
+    {
      "i": "End DEI Programs",
      "k": "end_dei",
      "l": "Would have repealed DoD provisions on diversity, equity and inclusion, including the Chief Diversity Officer; the Senate passed it 77-20.",
      "d": "s"
     },
     {
+     "i": "Further U.S. Aid to Ukraine",
+     "k": "ukraine_aid",
+     "l": "Would have extended the Ukraine Security Assistance Initiative and intelligence support for Ukraine.",
+     "d": "s"
+    },
+    {
      "i": "Homelessness Policy",
      "k": "homeless",
      "l": "Would have rewritten the Continuum of Care homelessness program and capped waivers for displacing recipients; the Senate passed it 77-20."
+    },
+    {
+     "i": "Military Cyber & AI",
+     "k": "military_cyber_ai",
+     "l": "Would have built up Cyber Command and set rules for bringing AI into the military.",
+     "d": "s"
+    },
+    {
+     "i": "Military Pay & Families",
+     "k": "military_pay_families",
+     "l": "Would have set a floor so the enlisted food allowance cannot go down from one year to the next.",
+     "d": "s"
+    },
+    {
+     "i": "Nuclear Weapons & Deterrence",
+     "k": "nuclear_weapons",
+     "l": "Would have set a 2033 deadline for the Sentinel missile and authorized funds for the nuclear weapons program.",
+     "d": "s"
     },
     {
      "i": "Peace Through Strength",
@@ -28793,6 +29156,17 @@
      "k": "israel_support",
      "l": "Would have raised U.S.-Israel anti-tunnel and counter-drone ceilings and funded Iron Dome co-production; the Senate passed it 77-20.",
      "d": "s"
+    },
+    {
+     "i": "Support for Taiwan",
+     "k": "taiwan_support",
+     "l": "Would have widened Taiwan security cooperation and started a joint drone program with Taiwan.",
+     "d": "s"
+    },
+    {
+     "i": "Ukraine",
+     "k": "ukraine_policy",
+     "l": "Would have kept U.S. security help for Ukraine going and barred funds that recognize Russian control of Ukrainian land."
     }
    ],
    "st": "passed_senate",

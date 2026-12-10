@@ -462,3 +462,21 @@ eight are standalone. No key was refused.
 - **Re-tagged bills:** dc_home_rule Opposes on 118 H.R. 192, H.R. 884, 2056, 4922, 5140, 5214, S. 440 and H.R. 1089; pesticide_rules Supports on H.R. 9528, 9807, 10144, S. 2324 and H.Amdt. 196; farm_programs Supports on H.R. 7567 and H.R. 1, in 20270101000900_vr_key_sweep_batch1.sql.
 - **Left out on purpose:** H.R. 7567 on pesticide_rules (its passed text delays pesticide registration review to 2031 and adds species-protection steps, so it cuts both ways); H.R. 3850 (takes D.C. out of the federal religious-freedom law, not a D.C. law); H.R. 3877 (return D.C. to Maryland, already on dc_statehood).
 - **Not done here:** a `RULES_VERSION` bump.
+
+
+## Batch 10 (2 keys)
+
+- **nuclear_waste_storage (child of nuclear_power):** where spent nuclear fuel and high-level waste is stored or buried, and the licenses that decide it. 'support' = license, fund or build storage and disposal sites, the same direction as backing nuclear power, so the parent fallback reads right. 'oppose' = bar those licenses or end a repository proceeding. The owner approved the child placement and this polarity on Dec 9, 2026. The nuclear_power scope line no longer lists waste storage.
+- **immigrant_benefits (no parent):** who qualifies for federal and state public benefits when immigration status decides it. 'support' = bar or narrow benefits by status; 'oppose' = widen or restore eligibility. No parent: border_security reads enforcement capacity, not who qualifies for aid.
+- **Mapped bills (119th, introduced only, no roll call):** H.R. 6665 and H.R. 10143 nuclear_waste_storage Opposes; H.R. 10225 immigrant_benefits Supports and housing_support Opposes; H.R. 191 (repeal of the Inflation Reduction Act of 2022) 11 topics, the sides of H.R. 5376 turned around. Migration 20270101001003_vr_batch10_hr191_waste_benefits.sql.
+- **Resolved (owner, Dec 10, 2026):** H.R. 10225 is scored on housing_support as Opposes. Sec. 2(a) and (d) bar federal housing aid (rental aid, vouchers, mortgage help) for people unlawfully present, and that key's support side is funding housing assistance.
+- **Open close calls:** H.R. 191 lower_taxes, energy_production and national_debt cut both ways and are scored as mirrors of H.R. 5376.
+- **Not done here:** a `RULES_VERSION` bump. No bills already on file needed a re-tag (none had waste-storage or benefit-eligibility text).
+
+## Big-bill deep mapping, batch 1A (3 keys)
+
+- **Standalone, no parent:** military_pay_families, nuclear_weapons, military_cyber_ai. Parent borrowing is live, and each can point a different way from strong_defense (a member can back troop pay or arms control and still vote against a defense bill). The owner approved three new keys on Dec 9, 2026.
+- **Direction note:** 'support' on military_pay_families = raise, widen or fund pay, allowances and military family programs; on nuclear_weapons = build, modernize or fund U.S. nuclear forces ('oppose' includes putting arms-control limits first); on military_cyber_ai = build up Cyber Command, cyber forces and military AI.
+- **Reused, not new:** defense network-defense sections go on the existing cybersecurity key, which already covers federal networks and incident reporting. ai_regulation (AI safety rules for the public) does not fit military AI adoption, so military AI sits on military_cyber_ai.
+- **Re-tagged bills:** H.R. 8800 and S. 2296 (119th), in 20270101001002_vr_batch1a_ndaa_deep_map.sql, which also adds the three keys to dd_issue_keys.
+- **Not done here:** stance-vocab entries (ISSUE_KEYS.md step 6, needs the owner's OK) and a `RULES_VERSION` bump.

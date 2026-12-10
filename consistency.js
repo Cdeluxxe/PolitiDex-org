@@ -19155,6 +19155,37 @@
       "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
     'H.R. 1089|119|dc_statehood':
       "Would repeal the District of Columbia Home Rule Act, the law that set up D.C.'s elected local government.",
+    // Batch 10 (119th). Lines are from each bill's introduced text (GovInfo BILLS-119hr<n>ih).
+    'H.R. 191|119|climate_action':
+      "Would repeal the Inflation Reduction Act of 2022, ending its clean energy tax credits and energy programs.",
+    'H.R. 191|119|health_drug_prices':
+      "Would repeal the 2022 law's Medicare drug price negotiation and its cap on Part D out-of-pocket costs.",
+    'H.R. 191|119|healthcare_costs':
+      "Would repeal the 2022 law's extension of the expanded health plan premium tax credit.",
+    'H.R. 191|119|aca_subsidies':
+      "Would repeal the 2022 law's extension of the expanded Affordable Care Act premium tax credit.",
+    'H.R. 191|119|insulin_costs':
+      "Would repeal the 2022 law's cap on what Medicare patients pay for insulin.",
+    'H.R. 191|119|econ_corp_account':
+      "Would repeal the 15% corporate minimum tax and the 1% stock buyback tax from the 2022 law.",
+    'H.R. 191|119|lower_taxes':
+      "Would repeal the 2022 law's corporate minimum tax and buyback tax, and also its energy and vehicle tax credits.",
+    'H.R. 191|119|energy_production':
+      "Would repeal the 2022 law's required oil and gas lease sales, and also its higher royalty rates.",
+    'H.R. 191|119|national_debt':
+      "Would repeal the 2022 law's \"Deficit Reduction\" subtitle: corporate minimum tax, buyback tax and IRS funding.",
+    'H.R. 191|119|irs_funding':
+      "Would repeal the 2022 law's added IRS funding and take back its unspent balance.",
+    'H.R. 191|119|ev_mandates':
+      "Would repeal the 2022 law's clean vehicle tax credit for electric cars and trucks.",
+    'H.R. 6665|119|nuclear_waste_storage':
+      "Would bar the NRC from licensing private spent-fuel storage away from reactors and cancel current licenses.",
+    'H.R. 10143|119|nuclear_waste_storage':
+      "Would end the Yucca Mountain licensing proceeding and bar the Energy Department from considering the site again.",
+    'H.R. 10225|119|immigrant_benefits':
+      "Would bar federal money for housing help, such as rental aid and vouchers, to people unlawfully present in the U.S.",
+    'H.R. 10225|119|housing_support':
+      "Would bar federal housing aid, such as rental aid and vouchers, for people unlawfully present in the U.S.",
     // Key sweep, batch 1 (119th, plus H.R. 192 of the 118th). Lines are from each bill's official
     // title or CRS summary (GovInfo BILLSTATUS).
     'H.R. 192|118|dc_home_rule':
@@ -19187,6 +19218,58 @@
       "Would renew farm commodity programs, dairy support and crop insurance through fiscal year 2031.",
     'H.R. 1|119|farm_programs':
       "Raised farm reference prices and crop insurance support, and extended Dairy Margin Coverage.",
+    // Big-bill deep mapping, batch 1A (119th). Lines are from each bill's own sections (GovInfo
+    // BILLS-119hr8800eh, BILLS-119s2296es).
+    'H.R. 8800|119|military_pay_families':
+      "Would raise special and incentive pays, change the housing allowance and raise the death gratuity for service members.",
+    'H.R. 8800|119|child_care':
+      "Would add child care grants and in-home child care help for military families.",
+    'H.R. 8800|119|end_dei':
+      "Would require military promotions and assignments to rest only on merit and bar considering race.",
+    'H.R. 8800|119|religious_liberty':
+      "Would write protections for military chaplains into law.",
+    'H.R. 8800|119|taiwan_support':
+      "Would make up to $1 billion available for Taiwan security cooperation and start joint defense work with Taiwan.",
+    'H.R. 8800|119|china_policy':
+      "Would bar the Pentagon from buying certain Chinese-made goods and widen reporting on Chinese military companies.",
+    'H.R. 8800|119|border_security':
+      "Would make military support at the southwest border a named operation.",
+    'H.R. 8800|119|cybersecurity':
+      "Would reauthorize the Cybersecurity Act of 2015 and add cyber incident reporting for key defense contractors.",
+    'H.R. 8800|119|military_cyber_ai':
+      "Would speed up how the military adopts artificial intelligence.",
+    'H.R. 8800|119|nuclear_weapons':
+      "Would authorize funds for the nuclear weapons program and set rules for U.S. nuclear forces.",
+    'H.R. 8800|119|proof_of_citizenship':
+      "Would require documentary proof of U.S. citizenship, such as a passport, to register to vote in federal elections.",
+    'H.R. 8800|119|voter_id':
+      "Would require photo identification to vote in federal elections.",
+    'H.R. 8800|119|lgbtq_rights':
+      "Would bar TRICARE from covering gender-related medical treatment and bar males from female sports at Defense Department schools.",
+    'H.R. 8800|119|trans_athletes':
+      "Would bar males from taking part in female sports at Defense Department schools.",
+    'H.R. 8800|119|gun_rights':
+      "Would let service members and defense civilians carry firearms on bases with a commander's permission, denied only for individual reasons.",
+    'H.R. 8800|119|union_rights':
+      "Would bar Defense Department funds from carrying out the executive order that ended collective bargaining for many federal workers.",
+    'S. 2296|119|ukraine_aid':
+      "Would have extended the Ukraine Security Assistance Initiative and intelligence support for Ukraine.",
+    'S. 2296|119|ukraine_policy':
+      "Would have kept U.S. security help for Ukraine going and barred funds that recognize Russian control of Ukrainian land.",
+    'S. 2296|119|taiwan_support':
+      "Would have widened Taiwan security cooperation and started a joint drone program with Taiwan.",
+    'S. 2296|119|china_policy':
+      "Would have allowed sanctions on Chinese military-linked companies and limited some U.S. investment in Chinese technology.",
+    'S. 2296|119|nuclear_weapons':
+      "Would have set a 2033 deadline for the Sentinel missile and authorized funds for the nuclear weapons program.",
+    'S. 2296|119|military_cyber_ai':
+      "Would have built up Cyber Command and set rules for bringing AI into the military.",
+    'S. 2296|119|cybersecurity':
+      "Would have strengthened cybersecurity for Defense Department networks.",
+    'S. 2296|119|child_care':
+      "Would have supported more child care options and child care workers for military families.",
+    'S. 2296|119|military_pay_families':
+      "Would have set a floor so the enlisted food allowance cannot go down from one year to the next.",
     // Tagger audit batch 8 (119th). Lines are from each bill's official title or CRS
     // summary (GovInfo BILLSTATUS).
     'H.R. 7909|119|medicare':
@@ -23800,6 +23883,9 @@
     // The one stance store, read one way (see statedStance). The person-file
     // "Said" list, Word vs Action and the issue drawer all print these entries.
     statedStance: statedStance,
+    // Home record card: the sources behind a stated position, the same list the
+    // issue drawer's Evidence section lists (see _gapEvidence). Read-only.
+    statedStanceSources: _gapEvidence,
     stanceCoverage: stanceCoverage,
     stanceCoverageChipHtml: stanceCoverageChipHtml,
     stanceCoverageLineHtml: stanceCoverageLineHtml,
