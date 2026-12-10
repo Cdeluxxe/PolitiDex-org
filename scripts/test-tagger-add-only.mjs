@@ -565,6 +565,37 @@ section("per-topic loop, batch 11");
   y("2. Office Each agency shall have an Office of Minority and Women Inclusion and diversity, equity, and inclusion training.", "end_dei", "…but an Office of Minority and Women Inclusion tags end_dei");
 }
 
+// ── 19. per-topic loop, batch 12 ────────────────────────────────────────────
+section("per-topic loop, batch 12");
+{
+  const tags = (sec) => C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: sec }).tags;
+  const t = (sec, k, msg) => { const r = tags(sec); ok(!r.includes(k), `${msg} (got ${r})`); };
+  const y = (sec, k, msg) => { const r = tags(sec); ok(r.includes(k), `${msg} (got ${r})`); };
+  t("2. Threats The report shall cover the Russian Federation, the Islamic Republic of Iran, the People’s Republic of China, and the Democratic People’s Republic of Korea, and the Armed Forces.", "iran_hostilities", "an adversary list does not tag iran_hostilities");
+  y("2. Report The Secretary shall submit a report on the cost of United States military operations in Iran.", "iran_hostilities", "…but military operations in Iran do");
+  t("2. Records The records shall describe all civil or criminal liabilities, prosecutions, judgments, sentences, orders, and decrees, and the crime of the day.", "tough_on_crime", "a savings-clause list and a bare crime word do not tag tough_on_crime");
+  y("2. Penalties The Attorney General shall target repeat violent crime, and mandatory minimum sentences apply to gang members.", "tough_on_crime", "…but violent crime and mandatory minimums do");
+  t("2. Review Any final action of the Secretary shall be subject to judicial review in the Federal courts under chapter 7.", "judicial_check", "a routine judicial review line does not tag judicial_check");
+  y("2. Courts No court shall have jurisdiction to review a determination by the President, and universal injunctions are barred.", "judicial_check", "…but court-stripping and injunction limits do");
+  t("2. Study The study covers cybersecurity, technology companies, and Semiconductors, and the technology industry in general.", "tech_innovation", "technology industry and semiconductor lines do not tag tech_innovation");
+  y("2. Labels A person that owns AI-generated content shall label it, and frontier AI models must be tested.", "tech_innovation", "…but AI-generated content and frontier AI do");
+  t("2. Equipment The list includes Mk48 machine guns and handguns, and a valid gun license or concealed carry permit is accepted.", "gun_safety", "machine guns and a gun license as ID do not tag gun_safety");
+  y("2. Storage The Secretary shall run a pilot program on safe storage of personally owned firearms and require background checks for all firearm sales.", "gun_safety", "…but safe storage of firearms does");
+  t("2. Board Voting rights of participants and the Board are set out; the John Lewis class oiler is funded; election officials report on free and fair elections abroad.", "voting_access", "board voting rights and a ship class do not tag voting_access");
+  y("2. Access Each State shall protect the right to vote, expand early voting, and enforce the Voting Rights Act.", "voting_access", "…but the right to vote does");
+  t("2. Plan The program may cover prescription drug benefits, a pharmacy, a pharmacist, and most-favored-nation treatment in trade.", "health_drug_prices", "pharmacy words and trade MFN treatment do not tag health_drug_prices");
+  y("2. Prices The Secretary shall lower prescription drug prices through drug price negotiation and pharmacy benefit manager reform.", "health_drug_prices", "…but prescription drug prices do");
+  t("2. Parts The subparagraph covers drilling, boring, milling machines and a Krieghoff Drilling rifle, and mining by hand.", "lands_energy", "drilling machines and rifle names do not tag lands_energy");
+  y("2. Leasing The Secretary shall hold oil and gas leasing on Federal land and review mining claims.", "lands_energy", "…but oil and gas leasing does");
+  t("2. Findings The study covers the People’s Republic of China and export controls on sensitive technology.", "china_policy", "a bare PRC mention and export controls do not tag china_policy");
+  y("2. Trade The President shall withdraw normal trade relations treatment from China and counter the Chinese Communist Party.", "china_policy", "…but withdrawing trade relations and countering the CCP do");
+  t("2. Appraisal The land shall follow Uniform Appraisal Standards for Federal Land Acquisitions, and parks and reserves in Venezuela are listed as national parks and reserves in Venezuela.", "lands_keep_public", "an appraisal standard and Venezuelan parks do not tag lands_keep_public");
+  y("2. Withdrawal The Secretary shall order the withdrawal and reservation of public land and protect national monuments.", "lands_keep_public", "…but withdrawal of public land does");
+  t("2. Grants The grant is scaled to population density, stand density and manufacturing density of the region.", "housing_build", "density words do not tag housing_build");
+  y("2. Homes The State shall pursue zoning reform and increase the housing supply with accessory dwelling units.", "housing_build", "…but zoning reform and housing supply do");
+  y("2. Credit The Secretary shall extend the premium tax credit and enhanced premium tax credits.", "aca_subsidies", "premium tax credits still tag aca_subsidies");
+}
+
 console.log(failures.length ? `✗ ${failures.length} failed, ${passed} passed` : `✓ tagger add-only: ${passed} checks passed`);
 for (const f of failures) console.log(`  ✗ ${f}`);
 process.exit(failures.length ? 1 : 0);
