@@ -336,6 +336,92 @@
       '</div>';
   }
 
+  // ── EACH ROW, A SMALL SUMMARY OF THIS PERSON ON THIS TOPIC ─────────────────
+  // Two lines per row. Line one: the topic, and their STATED side ("Says:
+  // Supports" / "Says: Opposes" / "Says: Mixed"), read from the one stance store
+  // the profile prints (PDXConsistency.statedStance). No stated side prints a
+  // muted "No stated side" — never a side read off the record.
+  // Line two: compact chips — how many sources back the stated position (the
+  // same list the issue drawer's Evidence section lists, via
+  // PDXConsistency.statedStanceSources), how many votes/acts are on file, and the
+  // record word / 🏛 RECORD badge the row already carried. A zero is printed,
+  // muted, rather than left off, so a blank is visible as a blank.
+  // Display only: nothing here feeds a verdict, a count or a score.
+  var SAID_SIDE = {
+    support: { lb: 'Supports', cls: 'is-support' },
+    oppose:  { lb: 'Opposes',  cls: 'is-oppose' },
+    mixed:   { lb: 'Mixed',    cls: 'is-mixed' }
+  };
+  function statedEntry(pid, key) {
+    try {
+      var CS = window.PDXConsistency;
+      if (!CS || typeof CS.statedStance !== 'function' || !pid || !key) return null;
+      return CS.statedStance(pid, key) || null;
+    } catch (e) { return null; }
+  }
+  function statedSideHtml(pid, key) {
+    var s = statedEntry(pid, key);
+    var m = s && SAID_SIDE[s.side];
+    if (!m) return '<span class="pdx-hs-said is-none">No stated side</span>';
+    return '<span class="pdx-hs-said ' + m.cls + '" data-pdx-stance-side="' + esc(s.side) + '">' +
+      '<span class="pdx-hs-said-k">Says:</span> ' + esc(s.sideLabel || m.lb) + '</span>';
+  }
+  function sourcesChipHtml(pid, key) {
+    var n = 0;
+    try {
+      var CS = window.PDXConsistency;
+      var s = statedEntry(pid, key);
+      if (s && CS && typeof CS.statedStanceSources === 'function') {
+        n = (CS.statedStanceSources(pid, key, s) || []).length;
+      }
+    } catch (e) { n = 0; }
+    return '<span class="pdx-hs-n' + (n ? '' : ' is-zero') + '">' + n + ' source' + (n === 1 ? '' : 's') + '</span>';
+  }
+  function votesChipHtml(x, lane) {
+    var n = (x && typeof x.acts === 'number') ? x.acts : null;
+    var noun = (x && x.noun) || (lane === 'exec' ? { one: 'act', many: 'acts' } : { one: 'vote', many: 'votes' });
+    if (n === null) {
+      // No integer travelled with the chip: fall back to the depth string the
+      // row already printed, and to a muted 0 when there was none.
+      if (x && x.depth) return '<span class="pdx-hs-n">' + esc(x.depth) + '</span>';
+      n = 0;
+    }
+    return '<span class="pdx-hs-n' + (n ? '' : ' is-zero') + '">' + n + ' ' +
+      esc(n === 1 ? (noun.one || 'vote') : (noun.many || 'votes')) + '</span>';
+  }
+  function rowTopHtml(labelHtml, sideHtml) {
+    return '<span class="pdx-hs-row-top"><span class="pdx-hs-fm-iss">' + labelHtml + '</span>' + sideHtml + '</span>';
+  }
+
+  // Styles for the row summary (scoped to the card). Injected here so the
+  // precached shell (index.html) does not change for this display-only addition.
+  var ROW_CSS = '' +
+    '.pdx-hs-fm-chip{flex-direction:column;align-items:stretch;gap:.18rem}' +
+    '.pdx-hs-row-top{display:flex;align-items:baseline;justify-content:space-between;gap:.15rem .5rem;flex-wrap:wrap;width:100%;min-width:0}' +
+    '.pdx-hs-said{flex:none;margin-left:auto;font-weight:800;font-size:.78rem;white-space:nowrap}' +
+    '.pdx-hs-said-k{font-weight:600;opacity:.8}' +
+    '.pdx-hs-said.is-support{color:#4ade80}.pdx-hs-said.is-oppose{color:#f87171}.pdx-hs-said.is-mixed{color:#f5c842}' +
+    '.pdx-hs-said.is-none{color:#7f92ad;font-weight:600;font-style:italic}' +
+    '.pdx-hs-sum{display:flex;align-items:center;flex-wrap:wrap;gap:.18rem .35rem;width:100%;min-width:0}' +
+    '.pdx-hs-n{display:inline-flex;align-items:center;font-size:.64rem;font-weight:700;line-height:1.3;' +
+      'padding:.04rem .4rem;border-radius:999px;color:#c3d0e4;border:1px solid rgba(159,180,212,.28);' +
+      'background:rgba(159,180,212,.08);white-space:nowrap;font-variant-numeric:tabular-nums}' +
+    '.pdx-hs-n.is-zero{color:#6b7c96;border-color:rgba(159,180,212,.16);background:transparent;font-weight:600}' +
+    '.pdx-hs-sum .pdx-hs-fm-v{font-size:.68rem;color:#9fb4d4}' +
+    '.pdx-hs-sum .pdx-hs-fm-b{flex:0 1 auto;margin-top:0}' +
+    '.pdx-hs-sum .pdx-hs-fm-d{margin-left:0}' +
+    '.pdx-hs-rec-none{font-style:italic}';
+  function injectRowCss() {
+    try {
+      if (document.getElementById('pdx-hs-row-css')) return;
+      var st = document.createElement('style');
+      st.id = 'pdx-hs-row-css';
+      st.textContent = ROW_CSS;
+      (document.head || document.documentElement).appendChild(st);
+    } catch (e) {}
+  }
+  injectRowCss();
+
   // ── THE FORMAL RECORD, IN ITS OWN LANE'S WORDS · THE CARD'S LEAD ──
   // Headed and worded by the lane doing the testing: roll calls for a member,
   // signed and ordered instruments for a president. Neither can print the other's
@@ -387,10 +473,15 @@
       // Issue-scoped chip, issue-scoped door — see openIssue().
       return '<button type="button" class="pdx-hs-fm-chip" data-pid="' + esc(d.pid) + '" ' +
           'data-iss="' + esc(x.key) + '"' + icAttr(x.key) + ' aria-label="' + esc(say) + '">' +
-          '<span class="pdx-hs-fm-iss">' + esc(x.label) + '</span>' +
-          '<span class="pdx-hs-fm-v">' + esc(x.word) + '</span>' +
-          (x.depth ? '<span class="pdx-hs-fm-d">' + esc(x.depth) + '</span>' : '') +
-          badgeHtml(b) +
+          rowTopHtml(esc(x.label), statedSideHtml(d.pid, x.key)) +
+          '<span class="pdx-hs-sum">' +
+            sourcesChipHtml(d.pid, x.key) +
+            votesChipHtml(x, f.lane) +
+            // The engine's own side word, kept on the row beside the badge as
+            // before (scripts/test-homepage-card-lane.mjs pins it).
+            '<span class="pdx-hs-fm-v">' + esc(x.word) + '</span>' +
+            badgeHtml(b) +
+          '</span>' +
         '</button>';
     }).join('');
     var inv = (f.inventory || []).join(' · ');
@@ -527,9 +618,13 @@
       try { var m = /^\S+/.exec(String(window.ISSUE_MAP[k].label)); return m && !/^\w/.test(m[0]) ? m[0] + ' ' : ''; } catch (e) { return ''; }
     };
     var chips = shown.map(function (x) {
-      return '<span class="pdx-hs-fm-chip"' + icAttr(x.key) + '><span class="pdx-hs-fm-iss">' +
-        ico(x.key) + esc(x.label) + '</span>' +
-        '<span class="pdx-hs-fm-d">No record yet</span></span>';
+      return '<span class="pdx-hs-fm-chip"' + icAttr(x.key) + '>' +
+        rowTopHtml(ico(x.key) + esc(x.label), statedSideHtml(d.pid, x.key)) +
+        '<span class="pdx-hs-sum">' +
+          sourcesChipHtml(d.pid, x.key) +
+          '<span class="pdx-hs-n is-zero">0 votes</span>' +
+          '<span class="pdx-hs-fm-d pdx-hs-rec-none">No record yet</span>' +
+        '</span></span>';
     }).join('');
     var more = all.length - shown.length;
     return '<div class="pdx-hs-stated">' + headHtml(c, d) +
