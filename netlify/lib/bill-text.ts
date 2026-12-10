@@ -223,6 +223,16 @@ const AGENCY_NAMES: RegExp[] = [
   // FOIA-style privacy exemptions and "consistent with privacy laws" lines.
   /\b(?:clearly )?unwarranted invasion of (?:personal )?privacy\b|\bconsistent with (?:applicable )?(?:Federal )?privacy (?:and security )?(?:laws?|regulations?|requirements|protections)\b|\bHIPAA privacy(?: and security)?(?: rules?| regulations?)?\b|\bPrivacy Act of 1974\b/gi,
   /\bElectoral College\b/g,
+  // Batch 11 name and list strips.
+  /\b(?:a )?(?:pardons?,? )?(?:and |or )?commutations? of (?:a )?sentences?\b|\b(?:pardons?|clemency)(?: and|,|, and|, or| or) commutations?\b|\bcommutations?,? (?:reprieve|or remission)\b|\bcommutators?\b/gi,
+  /\btransit zones?\b|\btransit (?:of|through) (?:illicit|drug)\b/gi,
+  /\bice (?:roads?|modeling|cap|sheets?|breaking|loss)\b|\bState Border Guard Service\b|\bborder of a State\b/gi,
+  /\bSubstance Abuse and Mental Health Services Administration\b|\b(?:Illegal )?Immigration Reform and Immigrant Responsibility Act\b|\bwithout legal immigration status\b/gi,
+  /\bCommunity Oriented Policing Services(?: Programs?)?\b/gi,
+  /\bhealthcare and child care services\b|\bhealth care facilities; \([ivx]+\) child care services\b/gi,
+  /\bBureau of Prisons\b|\bPrison Labor Products\b|\bpolitical prisoners?\b|\bcriminal justice (?:agency|agencies|professionals?|information|purposes?)\b|\bdata reentry\b|\bimprove a prison, jail,? or other place of incarceration\b|\bhas been expunged or set aside\b|\bfamily members were incarcerated\b|\bentry and re-entry\b/gi,
+  /\b(?:preceding|following|foregoing|first|second|third|last|next)(?: two| three)? sentences?\b|\bsentences? (?:of|in) (?:this|that) (?:paragraph|subparagraph|subsection|clause)\b/gi,
+  /\bcommemorative work on Federal land\b|\bFederal land management agenc(?:y|ies)\b|\bbenefitting from being located on Federal land\b|\bProposed Land Transfer\b/gi,
   // Batch 10 name and list strips.
   /\b(?:active|light|heavy|dual) duty\b|\b(?:duty|duties) (?:of|and responsibilities|described|established|assigned|prescribed|under)\b|\b(?:powers|functions|rights|authorities),? (?:and|or) duties\b|\bduties,? (?:powers|functions)\b/gi,
   /(?<!(?:customs|import|additional|countervailing|antidumping|anti-dumping|trade|ad valorem|tariffs?|taxes|fees|and) )\bduties\b(?! (?:on|imposed|levied|collected|assessed|under (?:section|title|chapter|the Tariff))\b)/gi,
@@ -355,7 +365,6 @@ export function stripForTopics(section: string): string {
 // bill text, titles, summary and subject terms, and only ever ADD a key. The
 // stance vocabulary (statement scoring) is unchanged.
 export const TOPIC_PHRASES: Record<string, RegExp> = {
-  border_security: /\bimmigration officers?\b/i,
   war_powers: /\b(?:[Rr]emov\w+|[Ii]ntroduc\w+|[Ww]ithdraw\w*) (?:of )?(?:the )?United States Armed Forces (?:from|into) hostilities\b|\bhostilities (?:against|with|in|within) (?!the United States)(?:the )?(?:Islamic Republic of )?[A-Z][a-z]/,
   restraint: /\b(?:remov\w+|withdraw\w*) (?:of )?(?:the )?United States Armed Forces from hostilities\b|\bno (?:Federal )?funds .{0,80}\b(?:military force|hostilities|war)\b|\bprohibit\w* .{0,60}\buse of (?:military )?force against\b/i,
   election_security: /\bproof of (?:United States )?citizenship\b|\bnoncitizen voting\b|\bindividuals? who (?:are|is) not (?:a )?citizens?.{0,60}\bvot|\bnot (?:a )?citizens? of the United States .{0,40}\bvot/i,
@@ -411,6 +420,18 @@ export const TOPIC_PHRASES: Record<string, RegExp> = {
   housing: /\baffordable (?:housing|homes?)\b|\bhousing (?:trust fund|units?|supply|affordability|vouchers?|construction|market)\b|\brental housing\b|\bsingle-family (?:homes?|residences?)\b|\bmortgage (?:interest|loans?|insurance|lenders?)\b|\bhome ?buyers?\b|\bhomeownership\b|\blow-income housing\b|\bpublic housing\b/i,
   states_federal_power: /\bpreclearance\b[^.;]{0,120}\b(?:voting|elections?)\b|\b(?:voting|elections?)\b[^.;]{0,120}\bpreclearance\b|\bfull faith and credit\b|\b(?:restor\w*|cooperative) federalism\b|(?<!United )\bStates? (?:shall|may) (?:have|retain) (?:the )?(?:sole|exclusive|primary) authority\b/i,
   audit_spending: /\bOffice of (?:the )?Inspector General\b[^.;]{0,30}\b(?:necessary expenses|additional amount)\b|\bInspector General\b[^.;]{0,15}\bFor an additional amount\b|\bInspectors? General(?: Act of 1978)?\b[^.;]{0,40}\baudits?\b|\b(?:funds|costs)\b[^.;]{0,80}\breviewed by the Inspectors? General\b|\baudit\w* of (?:the )?(?:[A-Z][\w,]* ){0,8}(?:Federal Reserve|Board of Governors|Department of Defense)\b|\baudit\w* of (?:the )?(?:financial statements|improper payments|expenditures|use of (?:the )?funds)\b|\b(?:Federal Reserve|Board of Governors)\b[^.;]{0,80}\baudit\w*\b|\baudit the Fed\b/i,
+  // Batch 11 (per-topic loop).
+  immig_balance: /\bcomprehensive immigration reform\b|\bwork visas?\b|\bpath(?:way)?s? to (?:citizenship|legal status)\b|\bguest worker\b|\b(?<!illegal )immigration reform\b(?! and immigrant)/i,
+  health_mental: /\b(?:mental|behavioral) health (?:services?|care|treatment|programs?|professionals?|providers?|consult\w+|needs|crisis|parity|support|access|conditions?|disorders?)\b|\bsuicide (?:prevention|hotline|crisis|rates?)\b|\bprevention of suicide\b|\b(?:substance|opioid) use disorders?\b|\baddiction (?:treatment|services|recovery)\b|\b988\b|\bcrisis (?:line|hotline)\b|\bencourages,? promotes,? or coerces suicide\b/i,
+  child_care: /\b(?:expand\w*|expansion of|fund\w*|provid\w+|subsid\w+|promote|access to|affordable|supplemental|military) (?:the )?(?:affordable |quality )?child ?care\b|\bchild ?care (?:assistance|programs?|providers?|subsid\w+|costs?|centers?|workers?|development block grant|facilit\w+|tax credit|access|affordab\w+|services)\b|\baffordable child care\b|\bearly childhood education programs?\b|\bhead start\b|\buniversal pre-?k\b/i,
+  border_security: /\bimmigration officers?\b|\bborder (?:security|wall|patrol|agents?|barriers?|enforcement|crisis)\b|\b(?:Customs and Border Protection|Immigration and Customs Enforcement)\b|\b(?:southwest|southern|northern) border\b|\billegal (?:crossings?|immigration|entry|aliens)\b|\bsecur(?:e|es|ed|ing) (?:the |our |U\.S\. )?(?:southern |southwest |northern )?borders?\b|\bE-?Verify\b|\bdeportation\b|\bsmuggling\b[^.;]{0,60}\bborder\b|\basylum\b[^.;]{0,100}\bports? of entry\b/i,
+  lands_local: /\b(?:transfer\w*|convey\w*|dispos\w+|sell\w*|sale of) (?:title to |of )?(?:the )?(?:Federal|public) lands?\b|\b(?:Federal|public) lands? (?:to|in) (?:the )?(?:States?|local|counties)\b|\b(?:Federal|public) lands? (?:management|transfers?|disposal|sales?|ownership)\b|\b(?:State|local) (?:management|control|ownership|input) (?:of|over) (?:the )?(?:Federal|public) lands?\b|\bpublic lands? (?:policy|access|use)\b|\bhazardous fuel reduction on Federal land\b/i,
+  justice_reform: /\bqualified immunity\b|\bsentencing (?:reform|guidelines)\b|\bmandatory minimums?\b|\bre-?entry (?:services?|programs?|support)\b|\bexpungement\b[^.;]{0,60}\b(?:records?|convictions?|offenses?)\b|\bprohibit\w* the imposition of the death penalty\b|\bmilitary justice reform\b|\bjustice reform\b/i,
+  federal_workforce_cuts: /\b(?:reduc\w+|cut\w*|eliminat\w+|terminat\w+|remov\w+|separat\w+|fir\w+|layoffs? of) (?:in |of )?(?:the )?(?:Federal (?:employees?|workforce|positions?|jobs)|career (?:Federal )?employees)\b|\breduction in force\b|\breductions in force\b|\bhiring freeze\b|\bprobationary (?:career )?(?:Federal )?employees?\b|\breinstatement (?:of|for) [\w ]{0,30}Federal employees\b|\bremoval of veterans\b|\bcontract out or privatize any functions\b|\bworkforce reductions?\b|\bSchedule F\b|\bdeferred resignation\b/i,
+  postal_service: /\b(?:appropriated to|funds? for) the United States Postal Service\b|\bUnited States Postal Service (?:shall|may|must)\b|\bPostal Service (?:reform|delivery|workers?|employees?|rates?|operations|finances|retirees?)\b|\bpost offices?\b|\bmail delivery\b|\bpostal (?:rates?|workers?|employees?|delivery|facilities)\b/i,
+  transit: /\b(?:public|mass) transit\b|\btransit (?:systems?|agenc(?:y|ies)|funding|riders?|services?|projects?|authorit(?:y|ies)|lines?)\b|\bFederal Transit\b|\bpassenger rail\b|\bAmtrak\b|\blight rail\b|\bcommuter rail\b|\bhigh-speed rail\b|\bbus (?:service|routes?|rapid transit|fleets?)\b|\bschool buses\b|\bsubway (?:systems?|stations?|lines?|cars?)\b/i,
+  broadband: /\bbroadband (?:access|deployment|service|infrastructure|providers?|internet|adoption|expansion|connectivity|networks?)\b|\bhigh[- ]speed (?:internet|broadband)\b|\binternet access (?:service|providers?)\b|\bE[–-]Rate\b|\bHomework Gap\b|\bdigital divide\b|\bconnectivity (?:to|for) (?:rural|unserved|underserved)\b|\bunserved (?:areas|locations|households)\b/i,
+  end_dei: /\bOffices? of Minority and Women Inclusion\b|\bdiversity,? equity,? (?:and )?inclusion (?:offices?|programs?|training|initiatives?)\b|\bDEI (?:offices?|programs?|training)\b/i,
   // Batch 10 (per-topic loop).
   edu_parental: /\bparents?[’']? (?:right|rights) to (?:know|review|opt|direct|decide|inspect)\w*\b|\bparental (?:consent|notification|choice)\b|\bcurriculum (?:transparency|review|opt[- ]outs?)\b|\b(?:review|inspect|access) (?:the |their |a )?(?:school |instructional )?(?:curriculum|curricula|instructional materials)\b|\binstructional and library materials\b/i,
   tariffs_china: /\b(?:tariffs?|dut(?:y|ies)|taxes) on (?:goods|imports?|products|articles|steel|aluminum|[\w ]{1,30}) (?:from|of|originating in) (?:the )?(?:People[’']s Republic of )?China\b|\btariffs? on (?:the )?Chin(?:a|ese)\b|\bChinese (?:imports?|goods|products)\b|\bimports? of [\w ,-]{1,60} from (?:the )?People[’']s Republic of China\b|\bsection 301\b[^.;]{0,80}\bChina\b|\b(?:antidumping|countervailing) dut(?:y|ies)\b[^.;]{0,80}\bChin(?:a|ese)\b|\btrade (?:war|deal|agreement|relations?|deficit) with China\b/i,
@@ -490,7 +511,6 @@ export const TEXT_KEY_WEAK_TERMS: Record<string, Set<string>> = {
   strong_defense: new Set(["national security", "military", "defense", "armed forces", "troops"]),
   asylum_rules: new Set(["asylum"]),
   back_police: new Set(["law enforcement", "law enforcement agency", "law enforcement agencies", "law enforcement information", "law enforcement officials", "officers", "officer"]),
-  child_care: new Set(["childcare"]),
   audit_spending: new Set(["audit", "audits", "federal reserve", "the fed", "inspector general", "inspectors general"]),
   bail_reform: new Set(["pretrial detention"]),
   // Batch 1 (per-topic loop).
@@ -511,6 +531,18 @@ export const TEXT_KEY_WEAK_TERMS: Record<string, Set<string>> = {
   econ_trade: new Set(["import", "imports", "imported", "export", "exports", "exported", "duties", "trade agreement", "trade agreements", "american manufacturing", "manufacturing", "offshore"]),
   infrastructure: new Set(["infrastructure", "roads", "bridges", "highways"]),
   edu_college_cost: new Set(["higher education", "college", "tuition"]),
+  // Batch 11 (per-topic loop).
+  immig_balance: new Set(["border security", "immigration", "border"]),
+  econ_balance: new Set(["overtime"]),
+  health_mental: new Set(["mental health", "suicide", "opioids", "opioid", "substance use", "addiction", "behavioral health", "substance abuse"]),
+  child_care: new Set(["childcare", "child care", "prek", "early childhood", "early learning"]),
+  border_security: new Set(["ice", "border", "borders", "asylum"]),
+  lands_local: new Set(["federal land", "federal lands", "land transfer", "state control", "states' rights", "blm"]),
+  justice_reform: new Set(["reentry", "re-entry", "sentencing", "criminal justice", "prison", "prisons", "prisoners", "incarcerated", "sentences", "sentence", "expungement"]),
+  federal_workforce_cuts: new Set(["federal employees", "federal workforce"]),
+  postal_service: new Set(["postal service", "postal"]),
+  transit: new Set(["transit", "rail", "buses", "bus"]),
+  broadband: new Set(["broadband", "internet access", "high-speed internet"]),
   // Batch 10 (per-topic loop).
   edu_parental: new Set(["curriculum", "curricula", "library materials"]),
   tariffs_china: new Set(["china", "chinese", "tariff", "tariffs", "ccp"]),

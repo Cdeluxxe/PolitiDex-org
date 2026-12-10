@@ -533,6 +533,38 @@ section("per-topic loop, batch 10");
   y("2. Care The Secretary shall cover in vitro fertilization and fertility treatment.", "ivf_access", "in vitro fertilization still tags ivf_access");
 }
 
+// ── 18. per-topic loop, batch 11 ────────────────────────────────────────────
+section("per-topic loop, batch 11");
+{
+  const tags = (sec) => C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: sec }).tags;
+  const t = (sec, k, msg) => { const r = tags(sec); ok(!r.includes(k), `${msg} (got ${r})`); };
+  const y = (sec, k, msg) => { const r = tags(sec); ok(r.includes(k), `${msg} (got ${r})`); };
+  t("2. Pardons The issuance of a grant of executive clemency, in the form of a pardon, commutation of sentence, reprieve, or remission, shall be reported.", "transit", "commutation of sentence does not tag transit");
+  y("2. Funding The Secretary shall fund public transit systems, mass transit riders, and passenger rail service.", "transit", "…but public transit systems do");
+  t("2. Drug zones Funds shall be prioritized for countries within the transit zones of illicit drug shipments, and for ice roads and rail cars.", "transit", "transit zones of drug shipments and ice roads do not tag transit");
+  t("2. Plan Individuals in the custody of the Bureau of Prisons shall receive release dates, and the program shall end after the preceding two sentences apply.", "justice_reform", "the Bureau of Prisons name and preceding sentences do not tag justice_reform");
+  y("2. Immunity It shall not be a defense or immunity that the officer had qualified immunity under section 1979, and sentencing reform applies.", "justice_reform", "…but qualified immunity does");
+  t("2. Certification The applicant certifies that no family members were incarcerated, and the Secretary shall end the program and reduce release time for the political prisoners of the regime.", "justice_reform", "incarcerated family members and political prisoners do not tag justice_reform");
+  t("2. Grants Grants may serve children, including health care services, behavioral and mental health, and the Substance Abuse and Mental Health Services Administration shall consult.", "health_mental", "a bare mental health mention and the SAMHSA name do not tag health_mental");
+  y("2. Care The Secretary shall fund mental health services, suicide prevention, and substance use disorder treatment.", "health_mental", "…but mental health services do");
+  t("2. Travel Costs associated with travel, child care, or time off work, and (iii) child care, transportation, and emergency financial aid, may be paid.", "child_care", "child care in a list of costs does not tag child_care");
+  y("2. Care The Secretary shall expand child care assistance and affordable child care programs for military families.", "child_care", "…but expanding child care assistance does");
+  t("2. Roads Funds may be used for ice roads and ice modeling, and a border of a State may be crossed by the National Guard.", "border_security", "ice roads, ice modeling and a State border do not tag border_security");
+  y("2. Enforcement The Secretary shall increase border security staffing, Customs and Border Protection agents and E-Verify use.", "border_security", "…but border security staffing does");
+  t("2. Memorial The Secretary may establish a commemorative work on Federal land owned by the United States in the District of Columbia.", "lands_local", "a memorial on Federal land does not tag lands_local");
+  y("2. Transfer The Secretary may not carry out the transferring of title to Federal land to a non-Federal entity, and Federal land management shall be local.", "lands_local", "…but transferring title to Federal land does");
+  t("2. Study The agency shall report on Federal employees, the Federal workforce development plan and the employees of the Senate.", "federal_workforce_cuts", "bare Federal employees and workforce development do not tag federal_workforce_cuts");
+  y("2. Reinstatement The agency shall order the reinstatement of probationary career Federal employees and report any reduction in force and hiring freeze.", "federal_workforce_cuts", "…but probationary employee reinstatement does");
+  t("2. List The agency includes the United States Postal Service and the Postal Regulatory Commission, and may use a postal service in limited areas.", "postal_service", "a Postal Service named in a list does not tag postal_service");
+  y("2. Funding There is appropriated to the United States Postal Service for fiscal year 2027 amounts for clean delivery fleets and post offices.", "postal_service", "…but appropriating to the Postal Service does");
+  t("2. Connectivity Priorities include roads, bridges, and a broadband study for students and access to broadband for spouses.", "broadband", "a bare broadband mention in a list does not tag broadband");
+  y("2. Rule Congress disapproves the rule relating to Addressing the Homework Gap Through the E–Rate Program, and funds broadband deployment to unserved areas.", "broadband", "…but the E-Rate Program and broadband deployment do");
+  t("2. Pay The Act of 1996 is amended, and the Illegal Immigration Reform and Immigrant Responsibility Act applies; overtime pay authority applies to naval employees.", "immig_balance", "the 1996 immigration act name does not tag immig_balance");
+  y("2. Visas The Secretary shall expand work visas and comprehensive immigration reform and guest worker programs.", "immig_balance", "…but work visas and immigration reform do");
+  t("2. Pay The employee shall be coded and paid overtime as if the exemption status is the same as at the permanent duty station.", "econ_balance", "overtime pay coding does not tag econ_balance");
+  y("2. Office Each agency shall have an Office of Minority and Women Inclusion and diversity, equity, and inclusion training.", "end_dei", "…but an Office of Minority and Women Inclusion tags end_dei");
+}
+
 console.log(failures.length ? `✗ ${failures.length} failed, ${passed} passed` : `✓ tagger add-only: ${passed} checks passed`);
 for (const f of failures) console.log(`  ✗ ${f}`);
 process.exit(failures.length ? 1 : 0);
