@@ -474,6 +474,36 @@ section("per-topic loop, batch 8");
   y("2. Lands The Secretary shall protect national monuments and wilderness areas and may not sell public lands managed by the Bureau of Land Management.", "lands_preserve", "…but national monuments and wilderness areas do");
 }
 
+// ── 16. per-topic loop, batch 9 ─────────────────────────────────────────────
+section("per-topic loop, batch 9");
+{
+  const tags = (sec) => C.tagMeasure({ measureType: "bill", title: "Zzz Act", text: sec }).tags;
+  const t = (sec, k, msg) => { const r = tags(sec); ok(!r.includes(k), `${msg} (got ${r})`); };
+  const y = (sec, k, msg) => { const r = tags(sec); ok(r.includes(k), `${msg} (got ${r})`); };
+  t("2. Survey Members shall be surveyed on the use of Federal nutrition assistance programs, including the supplemental nutrition assistance program and school meals.", "snap_benefits", "a SNAP name in a list of programs does not tag snap_benefits");
+  y("2. Work rules Elimination of work requirement under supplemental nutrition assistance program (a) In general Section 6 is amended by striking subsection (o).", "snap_benefits", "…but a SNAP program section does");
+  t("2. Intelligence The Secretary may share information, including with United States partners and allies, and report on the findings.", "foreign_balance", "partners and allies in a sharing list do not tag foreign_balance");
+  y("2. Policy The President shall strengthen collective defense and alliance commitments under the North Atlantic Treaty.", "foreign_balance", "…but NATO commitments do");
+  t("2. Records The Secretary shall hold intellectual property rights and may convey the F-14 manuals.", "property_rights", "intellectual property rights do not tag property_rights");
+  t("2. Draft The Secretary shall publish a draft of the rule and a draft plan for public comment.", "military_draft", "a draft of a rule does not tag military_draft");
+  y("2. Registration The Military Selective Service Act is amended to require registration with the Selective Service System for all persons.", "military_draft", "…but Selective Service registration does");
+  y("2. Takings A State shall pay just compensation when eminent domain is used to take private property.", "property_rights", "…but eminent domain and just compensation do");
+  t("2. Appeals The model Remington 7615 Ranch Carbine and the hearing for the Agricultural Research Service are listed.", "rural_ag", "a rifle model and a research service name do not tag rural_ag");
+  t("2. Outreach Efforts shall reach underserved communities, (G) rural communities, and (H) tribal communities.", "rural_ag", "rural communities in a lettered list does not tag rural_ag");
+  y("2. Programs The Secretary of Agriculture shall support family farms, crop insurance, and rural development.", "rural_ag", "…but family farms and crop insurance do");
+  t("2. Board Members shall be appointed who have experience operating small businesses and managing funds.", "econ_smallbiz", "an appointment qualification does not tag econ_smallbiz");
+  y("2. Support The Administrator shall provide small business loans and fund small business development centers.", "econ_smallbiz", "…but small business loans do");
+  t("2. Income A person qualifies when monthly income is at least equal to the Federal minimum wage under section 6, and shall report wages on a form.", "econ_workers", "a minimum wage income threshold and a wage line do not tag econ_workers");
+  t("2. Records The agency may inspect the records of a labor union and the Bureau of Labor Statistics data.", "econ_workers", "a labor union record and a statistics bureau do not tag econ_workers");
+  y("2. Pay Employers shall pay prevailing wage and overtime pay, and respect the right to organize and collective bargaining rights.", "econ_workers", "…but prevailing wage and bargaining rights do");
+  t("2. Plan Agencies may discuss cybersecurity, robotics and quantum research in the areas listed.", "cybersecurity", "cybersecurity in a list of fields does not tag cybersecurity");
+  y("2. Duties The Director shall assess cybersecurity threats and cyber attacks against critical infrastructure and apply zero trust.", "cybersecurity", "…but cybersecurity threats and cyber attacks do");
+  t("2. Coverage Postal Service annuitants enrolled under VA coverage, and persons by veteran status, shall be listed.", "veterans", "VA coverage and veteran status in a list do not tag veterans");
+  y("2. Benefits The Department of Veterans Affairs shall improve veterans' health care and disability benefits and the GI Bill.", "veterans", "…but Veterans Affairs benefits do");
+  t("2. Visits Officials may travel to long-term care facilities and use long-term care insurance contracts in a list.", "long_term_care", "a facility or insurance mention does not tag long_term_care");
+  y("2. Funds The Secretary shall fund home and community-based services and the long-term care ombudsman and direct care workers.", "long_term_care", "…but home and community-based services do");
+}
+
 console.log(failures.length ? `✗ ${failures.length} failed, ${passed} passed` : `✓ tagger add-only: ${passed} checks passed`);
 for (const f of failures) console.log(`  ✗ ${f}`);
 process.exit(failures.length ? 1 : 0);
