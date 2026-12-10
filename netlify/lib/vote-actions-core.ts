@@ -70,9 +70,11 @@ import { runQuality, pctText } from "./vote-actions-quality.js";
 import { type PageBill, PAGES_PER_RUN, PAGE_REFRESH_DAYS, PAGE_REFRESH_MOVING_DAYS, PAGE_MOVING_STATUS, PAGE_MAX_ATTEMPTS, buildBillPage, pageSignature, pageStoreKey, billPageUrl, docKey, wantsPage, pageTags, effectLineOk } from "./vote-actions-pages.js";
 import coreCategories from "../../db/issue-core-categories.json" with { type: "json" };
 import tagCorrectionsFile from "../../db/vote-actions-tag-corrections.json" with { type: "json" };
+import { BODY_SECTION_SEP, stripBoilerplate, sectionsNeeded, SHORT_BILL_SECTIONS, LONG_BILL_MIN_SECTIONS, LONG_BILL_SHARE, TEXT_MAX_CHARS, billTextFromXml, bodySections, pickTextVersion, govinfoXmlUrl, textFromResponses } from "./bill-text.js";
+export { BODY_SECTION_SEP, stripBoilerplate, sectionsNeeded, SHORT_BILL_SECTIONS, LONG_BILL_MIN_SECTIONS, LONG_BILL_SHARE, TEXT_MAX_CHARS, billTextFromXml, bodySections, pickTextVersion, govinfoXmlUrl, textFromResponses };
 
 // ── Knobs ────────────────────────────────────────────────────────────────────
-export const TAGGER_VERSION = "va-tagger-v15"; // v15: key-sweep batch 1 (new keys dc_home_rule, pesticide_rules, farm_programs, food_drug_safety; vote rows on measures already on file, no topic-key corrections) · v14: batch-9 sides on new 119th bills (the batch 8 close calls) and the new doge key (data rows, no topic-key corrections) · v13: batch-8 Opposes-first sides on new 119th bills, plus Medicare and Healthcare Supports for H.R. 7909 and S. 5700 (data rows, no topic-key corrections) · v12: batch-7 Opposes and Supports on new 119th bills (data rows, no topic-key corrections) · v11: batch-6 Opposes and Supports on new 119th bills (data rows, no topic-key corrections) · v10: batch-5 reviewed topic-key corrections (stock trading bans, health price transparency, S. 1096, S. 154) · v10: batch-5 reviewed topic-key corrections (stock trading bans, health price transparency, S. 1096, S. 154) · v9: batch-4 corrections · v8: batch-3 reviewed topic-key corrections (mandate-card bills: campaign-finance amendments, term limits, SAVE Act, REINS, DISCLOSE and others) · v7: batch-2 reviewed topic-key corrections (omnibus, defense and foreign-policy bills, China bills) · v6: 55 reviewed wrong-key corrections (db/vote-actions-tag-corrections.json) · v2: no tag-count cap · v3: presence-only · v4: high / low impact tiers · v5: whole-word keywords, measure stoplist, amendments inherit the parent bill, one subject term no longer forces high, reviewed corrections
+export const TAGGER_VERSION = "va-tagger-v16"; // v16: text first: topics come from the bill's own text (GovInfo XML, a key must appear in enough sections, legal boilerplate ignored) plus the CRS summary; the official / display title only when neither gives a topic; rolls out a few text reads per run · v15: key-sweep batch 1 (new keys dc_home_rule, pesticide_rules, farm_programs, food_drug_safety; vote rows on measures already on file, no topic-key corrections) · v14: batch-9 sides on new 119th bills (the batch 8 close calls) and the new doge key (data rows, no topic-key corrections) · v13: batch-8 Opposes-first sides on new 119th bills, plus Medicare and Healthcare Supports for H.R. 7909 and S. 5700 (data rows, no topic-key corrections) · v12: batch-7 Opposes and Supports on new 119th bills (data rows, no topic-key corrections) · v11: batch-6 Opposes and Supports on new 119th bills (data rows, no topic-key corrections) · v10: batch-5 reviewed topic-key corrections (stock trading bans, health price transparency, S. 1096, S. 154) · v10: batch-5 reviewed topic-key corrections (stock trading bans, health price transparency, S. 1096, S. 154) · v9: batch-4 corrections · v8: batch-3 reviewed topic-key corrections (mandate-card bills: campaign-finance amendments, term limits, SAVE Act, REINS, DISCLOSE and others) · v7: batch-2 reviewed topic-key corrections (omnibus, defense and foreign-policy bills, China bills) · v6: 55 reviewed wrong-key corrections (db/vote-actions-tag-corrections.json) · v2: no tag-count cap · v3: presence-only · v4: high / low impact tiers · v5: whole-word keywords, measure stoplist, amendments inherit the parent bill, one subject term no longer forces high, reviewed corrections
 export const STATE_STORE_NAME = "vote-actions-state";
 export const STATE_KEY = "state.json";
 export const RUN_BUDGET_MS = 22_000;          // scheduled functions stop at ~30 s
@@ -84,6 +86,8 @@ export const META_REFRESH_PER_RUN = 3;        // bills refetched for a late summ
 export const META_REFRESH_AFTER_DAYS = 3;
 export const META_MAX_ATTEMPTS = 6;
 export const RETAG_PER_RUN = 200;             // local re-tags after a tagger version bump
+export const TEXT_BACKFILL_PER_RUN = 4;       // bills whose text is read (and stored) per run during a v16+ re-tag
+export const TEXT_READ_MIN_LEFT_MS = 12_000;  // start a text read only with this much run budget left
 export const LIS_INDEX_MAX_AGE_DAYS = 7;
 export const MULTI_TOPIC_CATEGORIES = 3;
 // A roll with no linked bill is re-fetched later: the House list often names
@@ -155,6 +159,14 @@ export type BillMeta = {
   sourceUrl: string;
   metaSource: "congress_gov" | "senate_xml" | "vote_feed";
   parentBillKey?: string | null;
+  // TEXT FIRST (va-tagger-v16). The bill's own operative text (the newest text
+  // version GovInfo publishes, sections joined by BODY_SECTION_SEP; short-title
+  // and table-of-contents sections left out) and its newest official long title.
+  // Read from the stored raw payload, never written to a table column.
+  text?: string | null;
+  textVersion?: string | null;
+  officialTitle?: string | null;
+  textRead?: boolean;   // true once a text read was tried (found or not) for this payload
 };
 export type ImpactTier = "high" | "low";
 // confidence is used ONLY to pick the tier; it never drops or ranks a tag.
@@ -560,7 +572,7 @@ export function suggestIssue(text: string): string | null {
 }
 
 let _rules: Record<string, RegExp> | null = null;
-function mentionRules(): Record<string, RegExp> {
+export function mentionRules(): Record<string, RegExp> {
   if (_rules) return _rules;
   const out: Record<string, RegExp> = {};
   for (const [k, r] of Object.entries({ ...buildTopicRules(ISSUE_TOPIC_VOCAB), ...buildDirectionalTopicRules(DIRECTIONAL_TOPIC_VOCAB) }) as Array<[string, any]>) {
@@ -601,7 +613,24 @@ export type TagInput = {
   measureType: string; title?: string | null; shortTitle?: string | null; summary?: string | null;
   policyArea?: string | null; subjects?: string[] | null;
   billKey?: string | null; // only used to look up a reviewed correction
+  text?: string | null;          // the bill's own operative text (billTextFromXml), sections joined by BODY_SECTION_SEP
+  officialTitle?: string | null; // the newest official long title ("To amend …"), the title fallback
 };
+
+// ── The bill's own text (va-tagger-v16, text first) ─────────────────────────
+// WHAT A BILL IS ABOUT IS WHAT ITS TEXT DOES. A short name ("… Home Rule Act")
+// is a label, and a CRS summary is a digest; the whole operative text is the
+// bill. So topics are read, in order, from:
+//   1. the bill's own text — the newest text version GovInfo publishes, read
+//      SECTION BY SECTION (a pattern's subject and instrument must sit in the same
+//      section, so two words from far-apart sections never make a topic);
+//   2. only when there is no text: the CRS summary;
+//   3. only when there is neither: the newest official long title (then the
+//      display title, the vote document's own words).
+// The short title, the table of contents and any "may be cited as" sentence are
+// left out of the text, so a bill's name never tags it from inside its own text.
+// Legislative subject terms tag on their own only in modes 2 and 3; with text
+// they only confirm a key the text already names.
 
 // ── Impact tiers ─────────────────────────────────────────────────────────────
 // Every matched key is still a tag (topic_tags holds them all and vote rows copy
@@ -628,17 +657,23 @@ export const HIGH_TIER_MIN_CONFIDENCE = 25;
 export const SIGNAL_POINTS: Record<string, number> = {
   "pattern:title": 40, "pattern:text": 30, "keyword:title": 20, "keyword:text": 15,
   "vocab:title": 15, "vocab:summary": 10, subject: 20, correction: 40, parent: 0,
+  // v16 text first: the bill's own text (section by section), else the summary alone.
+  "pattern:body": 40, "vocab:body": 15,
+  "pattern:summary": 30, "keyword:summary": 15, "body-sections": 0,
 };
+// A key the text names in this many separate sections gets EXTRA_LOCATION_POINTS more.
+export const BODY_SECTIONS_FOR_BONUS = 3;
 export const SUBJECT_TERMS_FOR_HIGH = 2;
 export const EXTRA_LOCATION_POINTS = 10;
 export const SCALE_DOLLARS_MIN = 10_000_000;
 
-const signalKind = (sig: string) => (sig.startsWith("subject:") ? "subject" : sig.startsWith("correction:") ? "correction" : sig.startsWith("parent:") ? "parent" : sig);
+const signalKind = (sig: string) => (sig.startsWith("subject:") ? "subject" : sig.startsWith("correction:") ? "correction" : sig.startsWith("parent:") ? "parent" : sig.startsWith("body-sections:") ? "body-sections" : sig);
 const signalLocations = (sig: string): string[] => {
   if (sig.startsWith("subject:")) return ["subjects"];
-  if (sig.startsWith("correction:") || sig.startsWith("parent:")) return [];
+  if (sig.startsWith("correction:") || sig.startsWith("parent:") || sig.startsWith("body-sections:")) return [];
   if (sig.endsWith(":title")) return ["title"];
-  if (sig === "vocab:summary") return ["summary"];
+  if (sig.endsWith(":body")) return ["body"];
+  if (sig.endsWith(":summary")) return ["summary"];
   return ["title", "summary"]; // pattern:text / keyword:text read both
 };
 export function signalConfidence(signals: string[]): number {
@@ -650,7 +685,9 @@ export function signalConfidence(signals: string[]): number {
     if (sig === "pattern:text" || sig === "keyword:text") locs.add("text"); else signalLocations(sig).forEach((l) => locs.add(l));
   }
   if (locs.has("text")) { locs.delete("text"); if (!locs.has("title") && !locs.has("summary")) locs.add("summary"); }
-  return Math.min(100, best + EXTRA_LOCATION_POINTS * Math.max(0, locs.size - 1));
+  const sections = Number((signals.find((x) => x.startsWith("body-sections:")) || "").split(":")[1] || 0);
+  const spread = sections >= BODY_SECTIONS_FOR_BONUS ? EXTRA_LOCATION_POINTS : 0;
+  return Math.min(100, best + spread + EXTRA_LOCATION_POINTS * Math.max(0, locs.size - 1));
 }
 
 export const MAJOR_BILL = [
@@ -695,6 +732,25 @@ export function minorBillKind(title: string): string | null {
   return null;
 }
 
+// ── Bill text: boilerplate and how many sections must name a topic ─────────
+// Statute text is full of words that mean something ordinary in law ("as
+// appropriate", "regulations", "Secretary of Defense", "section 8"). These are
+// removed / ignored before topic matching on body text only.
+export const TEXT_STOP_TERMS = new Set<string>([
+  "appropriate", "appropriately", "appropriation", "appropriations", "appropriated",
+  "regulation", "regulations", "regulatory", "sentence", "exceptions", "removal",
+  "accessible", "article i", "partners", "permit", "permits", "audits", "competition",
+  "coverage", "investment", "oversight", "fraud", "section 8", "faith",
+]);
+export function textMentionHit(re: RegExp, text: string): boolean {
+  if (!text) return false;
+  re.lastIndex = 0;
+  for (const m of String(text).matchAll(re)) {
+    const term = String(m[0]).toLowerCase().replace(/\s+/g, " ");
+    if (!VOCAB_MEASURE_STOP_TERMS.has(term) && !TEXT_STOP_TERMS.has(term)) return true;
+  }
+  return false;
+}
 // Every key any signal matches becomes a tag; detail lists the signals per key,
 // a confidence and the impact tier. Tags that span 3+ topic categories mark the
 // bill multi_topic (unchanged — counted over all tags).
@@ -709,26 +765,81 @@ export function tagMeasure(m: TagInput): TagResult {
   };
 
   const title = [m.title, m.shortTitle].map(str).filter(Boolean).join(" — ");
+  const officialTitle = str(m.officialTitle);
   const summary = str(m.summary);
   const full = [title, summary].filter(Boolean).join(" — ");
+  const sections = m.measureType === "amendment" ? [] : bodySections(m.text);
+  const mode: "body" | "summary" | "title" = sections.length ? "body" : summary ? "summary" : "title";
 
-  // 1. Bill-key patterns, over title alone and over the whole text.
-  for (const k of patternHits(title)) hit(k, "pattern:title");
-  for (const k of patternHits(full)) hit(k, summary ? "pattern:text" : "pattern:title");
-  // 2. The existing keyword matcher.
-  hit(suggestIssue(title), "keyword:title");
-  if (summary) hit(suggestIssue(full), "keyword:text");
-  // 3. Topic vocabulary mentions.
-  for (const [k, re] of Object.entries(mentionRules())) {
-    if (title && mentionHit(re, title)) hit(k, "vocab:title");
-    if (summary && mentionHit(re, summary)) hit(k, "vocab:summary");
+  if (mode === "body") {
+    // 1. The bill's own text, one section at a time, after legal boilerplate
+    //    (agency and committee names, section numbers, stock phrases) is removed.
+    //    A key counts only when enough sections name it (sectionsNeeded), so a
+    //    passing mention in a long bill is not a topic. Statement keywords are
+    //    not read here: they are built for short headlines, not statute text.
+    const clean = sections.map(stripBoilerplate);
+    const whole = clean.join(" ");
+    const rules = Object.entries(mentionRules()).filter(([, re]) => textMentionHit(re, whole));
+    const perKey = new Map<string, Set<string>>();
+    const count = new Map<string, number>();
+    for (const sec of clean) {
+      const inSec = new Map<string, string>();
+      for (const k of patternHits(sec)) inSec.set(k, "pattern:body");
+      for (const [k, re] of rules) if (!inSec.has(k) && textMentionHit(re, sec)) inSec.set(k, "vocab:body");
+      for (const [k, sig] of inSec) {
+        if (!perKey.has(k)) perKey.set(k, new Set());
+        perKey.get(k)!.add(sig);
+        count.set(k, (count.get(k) || 0) + 1);
+      }
+    }
+    const need = sectionsNeeded(sections.length);
+    for (const [k, n] of count) {
+      if (n < need) continue;
+      for (const sig of perKey.get(k)!) hit(k, sig);
+      if (found.has(k)) found.get(k)!.add(`body-sections:${n}`);
+    }
+    // The CRS summary's topics count too (it describes the whole bill).
+    if (summary) {
+      for (const k of patternHits(summary)) hit(k, "pattern:summary");
+      hit(suggestIssue(summary), "keyword:summary");
+      for (const [k, re] of Object.entries(mentionRules())) if (mentionHit(re, summary)) hit(k, "vocab:summary");
+    }
+    // Nothing from text or summary: fall back to the official title, then the
+    // display title, so a bill whose wording our vocabulary misses keeps a topic.
+    // Still nothing: the key(s) the text names most, even below the bar.
+    if (!found.size) {
+      for (const read of [officialTitle, title].filter(Boolean)) {
+        for (const k of patternHits(read)) hit(k, "pattern:title");
+        hit(suggestIssue(read), "keyword:title");
+        for (const [k, re] of Object.entries(mentionRules())) if (mentionHit(re, read)) hit(k, "vocab:title");
+      }
+    }
+    if (!found.size && count.size) {
+      const top = Math.max(...count.values());
+      for (const [k, n] of count) if (n === top) { for (const sig of perKey.get(k)!) hit(k, sig); if (found.has(k)) found.get(k)!.add(`body-sections:${n}`); }
+    }
+    // Subject terms confirm a key already found; they tag on their own only when
+    // text, summary and titles gave nothing (as they did before v16).
+    const alone = !found.size;
+    for (const term of (m.subjects || []).map(str).filter(Boolean)) {
+      const ks = new Set<string>([suggestIssue(term) || ""].filter(Boolean));
+      for (const [k, re] of Object.entries(mentionRules())) if (mentionHit(re, term)) ks.add(k);
+      for (const k of ks) if (alone || found.has(k)) hit(k, `subject:${term}`);
+    }
+  } else {
+    // 2. No text: the CRS summary alone. 3. Neither: the official long title,
+    //    then the display title.
+    const read = mode === "summary" ? summary : (officialTitle || title);
+    const loc = mode === "summary" ? "summary" : "title";
+    for (const k of patternHits(read)) hit(k, `pattern:${loc}`);
+    hit(suggestIssue(read), `keyword:${loc}`);
+    for (const [k, re] of Object.entries(mentionRules())) if (read && mentionHit(re, read)) hit(k, `vocab:${loc}`);
+    for (const term of (m.subjects || []).map(str).filter(Boolean)) {
+      hit(suggestIssue(term), `subject:${term}`);
+      for (const [k, re] of Object.entries(mentionRules())) if (mentionHit(re, term)) hit(k, `subject:${term}`);
+    }
   }
-  // 4. Legislative subject terms, one term at a time.
-  for (const term of (m.subjects || []).map(str).filter(Boolean)) {
-    hit(suggestIssue(term), `subject:${term}`);
-    for (const [k, re] of Object.entries(mentionRules())) if (mentionHit(re, term)) hit(k, `subject:${term}`);
-  }
-  // 5. A reviewed correction for this bill, if one is on file.
+  // A reviewed correction for this bill, if one is on file.
   const fix = m.billKey ? TAG_CORRECTIONS[m.billKey] : undefined;
   if (fix) {
     for (const k of fix.drop || []) found.delete(k);
@@ -736,9 +847,11 @@ export function tagMeasure(m: TagInput): TagResult {
   }
 
   const tags = [...found.keys()].sort();
-  const majorBill = majorBillKind(title);
-  const scale = scaleSignal(full);
-  const minorBill = minorBillKind(title);
+  // Tiers only (never a tag): the bill's kind from its titles, scale from its summary / titles.
+  const kindText = [title, officialTitle].filter(Boolean).join(" — ");
+  const majorBill = majorBillKind(kindText);
+  const scale = scaleSignal([full, officialTitle].filter(Boolean).join(" — "));
+  const minorBill = minorBillKind(officialTitle || title) || minorBillKind(title);
   const detail: TagDetail[] = tags.map((key) => {
     const signals = [...found.get(key)!];
     const confidence = signalConfidence(signals);
@@ -759,7 +872,7 @@ export function tagMeasure(m: TagInput): TagResult {
     lowTags: detail.filter((d) => d.impactTier === "low").map((d) => d.key),
     detail, multiTopic: cats.size >= MULTI_TOPIC_CATEGORIES,
     billImpact: { majorBill, scale, minorBill },
-    ...(tags.length ? {} : { untagged: title || summary || (m.subjects || []).length ? "no-signal" : "no-text" }),
+    ...(tags.length ? {} : { untagged: sections.length || title || officialTitle || summary || (m.subjects || []).length ? "no-signal" : "no-text" }),
   };
 }
 
@@ -795,14 +908,29 @@ export function inheritParentTags(own: TagResult, parent: TagResult | null | und
 }
 
 type TaggableRow = Pick<BillRow, "billKey" | "measureType" | "title" | "shortTitle" | "summary" | "policyArea" | "officialSubjects" | "parentBillKey">;
-export const tagRow = (b: TaggableRow): TagResult =>
-  tagMeasure({ billKey: b.billKey, measureType: b.measureType, title: b.title, shortTitle: b.shortTitle, summary: b.summary, policyArea: b.policyArea, subjects: b.officialSubjects });
+export const tagRow = (b: TaggableRow, own?: { text?: string | null; officialTitle?: string | null } | null): TagResult =>
+  tagMeasure({ billKey: b.billKey, measureType: b.measureType, title: b.title, shortTitle: b.shortTitle, summary: b.summary, policyArea: b.policyArea, subjects: b.officialSubjects, text: own?.text ?? null, officialTitle: own?.officialTitle ?? null });
+// A stored row's tags as a TagResult, when they were made by THIS tagger version
+// (so a parent tagged from its own text is inherited as tagged, not re-tagged
+// from its row, which holds no text). Null for a row tagged by an older version.
+export function storedTags(b: (TaggableRow & { topicTags?: string[]; tagDetail?: TagDetail[]; taggerVersion?: string; multiTopic?: boolean }) | null | undefined): TagResult | null {
+  if (!b || b.taggerVersion !== TAGGER_VERSION || !Array.isArray(b.tagDetail)) return null;
+  const detail = b.tagDetail;
+  const minor = detail.flatMap((d) => d.tierReasons || []).find((r) => r.startsWith("minor-bill:"));
+  return {
+    version: TAGGER_VERSION, tags: [...(b.topicTags || detail.map((d) => d.key))], detail,
+    highTags: detail.filter((d) => d.impactTier === "high").map((d) => d.key),
+    lowTags: detail.filter((d) => d.impactTier === "low").map((d) => d.key),
+    multiTopic: !!b.multiTopic, billImpact: { majorBill: null, scale: null, minorBill: minor ? minor.slice("minor-bill:".length) : null },
+  };
+}
+const parentTags = (p: TaggableRow) => storedTags(p as any) || tagRow(p);
 // A stored row's tags, with its parent's when it is an amendment. The parent is
 // tagged afresh from ITS stored text (not its stored tags, which may be from an
 // older tagger version).
 export function tagBillRow(b: TaggableRow, parent?: TaggableRow | null): TagResult {
   const own = tagRow(b);
-  return b.measureType === "amendment" && parent && b.parentBillKey === parent.billKey ? inheritParentTags(own, tagRow(parent), parent.billKey) : own;
+  return b.measureType === "amendment" && parent && b.parentBillKey === parent.billKey ? inheritParentTags(own, parentTags(parent), parent.billKey) : own;
 }
 // ── Effect lines for a generated page ───────────────────────────────────────
 // Per page key, the first sentence of the bill's OWN official text that names
@@ -962,6 +1090,42 @@ export async function fetchBillMetaRaw(fetchFn: typeof fetch, apiKey: string | n
   if (!b) return out;
   await pull("subjects", `${base}/subjects`);
   await pull("summaries", `${base}/summaries`);
+  out.push(...(await fetchBillTextRaw(fetchFn, apiKey, congress, m)));
+  return out;
+}
+
+// TEXT FIRST: the parts the tagger reads the bill's own words from — its title
+// list (for the newest official long title), its text-version list, and the
+// newest version's bill XML from GovInfo (public, no key; the Congress.gov list
+// names the file, GovInfo serves it). Stored raw with the other parts, so a
+// re-tag re-reads them instead of refetching. A bill with no text yet keeps the
+// "text" part (an empty list), which marks the read as tried.
+export const TEXT_FETCH_TIMEOUT_MS = 8_000;
+export async function fetchBillTextRaw(fetchFn: typeof fetch, apiKey: string | null | undefined, congress: number, m: MeasureRef): Promise<RawResponse[]> {
+  const out: RawResponse[] = [];
+  if (!apiKey || m.measureType === "amendment" || m.measureType === "nomination") return out;
+  const base = `${CONGRESS_API}/bill/${congress}/${m.billType}/${m.num}`;
+  const pull = async (part: string, url: string, keyed: boolean): Promise<RawFetch | null> => {
+    const full = keyed ? withKey(url, apiKey) : url;
+    try {
+      const res = await fetchFn(full, { headers: { accept: keyed ? JSON_ACCEPT : XML_ACCEPT, "user-agent": UA }, signal: AbortSignal.timeout(keyed ? FETCH_TIMEOUT_MS : TEXT_FETCH_TIMEOUT_MS) });
+      if (res.status === 429) throw new RateLimited(`429 from ${new URL(full).hostname}`);
+      const r: RawFetch = { ok: !!res.ok, status: res.status, contentType: res.headers?.get?.("content-type") || null, body: res.ok ? await res.text() : null };
+      out.push({ part, url: publicUrl(full), http_status: r.status, content_type: r.contentType, body: r.body });
+      return r;
+    } catch (e: any) {
+      if (e instanceof RateLimited) throw e;
+      out.push({ part, url: publicUrl(full), http_status: null, content_type: null, body: null, error: String(e?.message || e).slice(0, 200) });
+      return null;
+    }
+  };
+  await pull("titles", `${base}/titles`, true);
+  const list = await pull("text", `${base}/text`, true);
+  let parsed: any = null;
+  try { parsed = list?.ok && list.body ? JSON.parse(list.body) : null; } catch { parsed = null; }
+  const v = pickTextVersion(parsed);
+  const xml = v ? govinfoXmlUrl(v.xmlUrl) : null;
+  if (xml) await pull("text_xml", xml, false);
   return out;
 }
 
@@ -996,6 +1160,7 @@ export function billMetaFromResponses(responses: RawResponse[] | null | undefine
     if (!b) return fallback;
     const subj = json("subjects");
     const sums = json("summaries");
+    const text = textFromResponses(responses);
     const summaries: any[] = Array.isArray(sums?.summaries) ? sums.summaries : [];
     summaries.sort((x, y) => str(y.updateDate || y.actionDate).localeCompare(str(x.updateDate || x.actionDate)));
     const subjects: string[] = (subj?.subjects?.legislativeSubjects || []).map((s: any) => str(s?.name)).filter(Boolean);
@@ -1006,6 +1171,7 @@ export function billMetaFromResponses(responses: RawResponse[] | null | undefine
       policyArea: str(b.policyArea?.name || subj?.subjects?.policyArea?.name) || null,
       subjects,
       sourceUrl: page, metaSource: "congress_gov",
+      ...text,
     };
   } catch {
     return fallback;
@@ -1052,7 +1218,7 @@ export function buildVoteRows(r: RollRecord, bill: BillRow, ids: { memberMap: Re
 // envelope's fetched_at), so a replay rebuilds the identical row.
 export function billFromMeta(rec: RollRecord, meta: BillMeta, at: Date, rawRef: string | null): { bill: BillRow; tags: TagResult } {
   const m = rec.measure!;
-  const tags = tagMeasure({ billKey: m.billKey, measureType: m.measureType, title: meta.title, shortTitle: meta.shortTitle, summary: meta.summary, policyArea: meta.policyArea, subjects: meta.subjects });
+  const tags = tagMeasure({ billKey: m.billKey, measureType: m.measureType, title: meta.title, shortTitle: meta.shortTitle, summary: meta.summary, policyArea: meta.policyArea, subjects: meta.subjects, text: meta.text, officialTitle: meta.officialTitle });
   if (!m.parentBillKey && isRuleResolution(m.billType, meta.title)) m.parentBillKey = ruleTarget(rec.congress, meta.title);
   const bill = { ...buildBillRow(rec.congress, m, meta, tags, null, at), rawRef };
   // An amendment whose own text names no topic is finished by inheriting its
@@ -1300,7 +1466,7 @@ export type RunReport = {
   votesWritten: number; votesKindKnown: number; votesProcedural: number;
   membersRemapped: number;   // rows given a politician by the roster catch-up
   pagesGenerated: number; pagesFailed: number; pagesRefreshed: number;
-  metaRefreshed: number; retagged: number; rateLimited: boolean; budgetHit: boolean; errors: string[];
+  metaRefreshed: number; retagged: number; textRead?: number; rateLimited: boolean; budgetHit: boolean; errors: string[];
   tagCounts: Record<string, number>; houseConfigured: boolean;
 };
 
@@ -1530,7 +1696,7 @@ export async function runVoteActions(deps: RunDeps): Promise<{ report: RunReport
         if (bill.measureType === "amendment" && bill.parentBillKey) {
           const parent = await deps.repo.getBill(bill.parentBillKey);
           if (parent) {
-            tags = inheritParentTags(tags, tagRow(parent), parent.billKey);
+            tags = inheritParentTags(tags, parentTags(parent), parent.billKey);
             bill = { ...bill, topicTags: tags.tags, tagDetail: tags.detail, multiTopic: tags.multiTopic, taggerVersion: tags.version };
           }
         }
@@ -1753,9 +1919,9 @@ export async function runVoteActions(deps: RunDeps): Promise<{ report: RunReport
             } satisfies BillEnvelope, log)
           : null;
         const meta = billMetaFromResponses(responses, b.congress, m);
-        const own = tagMeasure({ billKey: b.billKey, measureType: b.measureType, title: meta.title, shortTitle: meta.shortTitle, summary: meta.summary, policyArea: meta.policyArea, subjects: meta.subjects });
+        const own = tagMeasure({ billKey: b.billKey, measureType: b.measureType, title: meta.title, shortTitle: meta.shortTitle, summary: meta.summary, policyArea: meta.policyArea, subjects: meta.subjects, text: meta.text, officialTitle: meta.officialTitle });
         const parentRow = b.measureType === "amendment" && b.parentBillKey ? await deps.repo.getBill(b.parentBillKey) : null;
-        const tags = parentRow ? inheritParentTags(own, tagRow(parentRow), parentRow.billKey) : own;
+        const tags = parentRow ? inheritParentTags(own, parentTags(parentRow), parentRow.billKey) : own;
         // The row keeps its old text when the refetch found nothing, so it keeps its old raw_ref too.
         const fresh = meta.metaSource === "congress_gov";
         const row = { ...buildBillRow(b.congress, m, fresh ? meta : { ...meta, title: b.title, summary: b.summary }, tags, b, new Date(at)), rawRef: fresh ? metaRef : b.rawRef ?? null };
@@ -1765,15 +1931,49 @@ export async function runVoteActions(deps: RunDeps): Promise<{ report: RunReport
       }
     }
 
-    // 6. Tagger version bump: re-tag stored bills from their stored text (no fetch).
+    // 6. Tagger version bump: re-tag stored bills from their stored payload.
+    //    v16 (text first) reads the bill's own text from the payload. A payload
+    //    stored before v16 has no text part, so that bill's title list, text list
+    //    and GovInfo XML are read once (TEXT_BACKFILL_PER_RUN per run) and stored
+    //    as a new payload beside the old one; a bill past this run's read budget
+    //    keeps its old tags until a later run reaches it, so a version bump rolls
+    //    across the catalog a few bills an hour instead of re-tagging every bill
+    //    from its summary at once. An amendment waits for its parent bill, so it
+    //    inherits the parent's text-read tags.
     if (!overBudget()) {
+      let textReads = 0;
       for (const b of await deps.repo.billsWithStaleTags(TAGGER_VERSION, RETAG_PER_RUN)) {
         // A version bump re-tags every stored bill; stop inside the run budget
         // and let the next run continue (the rest still carry the old version).
         if (overBudget()) { report.budgetHit = true; break; }
         const parent = b.measureType === "amendment" && b.parentBillKey ? await deps.repo.getBill(b.parentBillKey) : null;
-        const tags = tagBillRow(b, parent);
-        await deps.repo.upsertBill({ ...b, topicTags: tags.tags, tagDetail: tags.detail, multiTopic: tags.multiTopic, taggerVersion: tags.version });
+        if (parent && parent.taggerVersion !== TAGGER_VERSION) continue;
+        let row: BillRow = b;
+        let responses: RawResponse[] | null = null;
+        let env: BillEnvelope | null = null;
+        if (b.measureType !== "amendment" && b.measureType !== "nomination" && b.rawRef && deps.rawStore) {
+          try { env = (await deps.rawStore.get(b.rawRef, { type: "json" })) as BillEnvelope | null; } catch { env = null; }
+          responses = env?.responses || null;
+          const hasBill = !!responses?.some((x) => x.part === "bill" && x.http_status && x.http_status >= 200 && x.http_status < 300);
+          if (hasBill && !responses!.some((x) => x.part === "text" && x.http_status != null) && deps.apiKey) {
+            if (textReads >= TEXT_BACKFILL_PER_RUN || budget - (clock() - started) < TEXT_READ_MIN_LEFT_MS) continue;
+            textReads++;
+            const m = measureRef(b.congress, b.billType, billNumFromKey(b), null);
+            if (m) {
+              const at = (deps.now || (() => new Date()))().toISOString();
+              responses = [...responses!, ...(await fetchBillTextRaw(deps.fetch, deps.apiKey, b.congress, m))];
+              const ref = await putRaw(deps.rawStore, billRawKey(b.billKey, at), {
+                kind: "bill_meta", bill_key: b.billKey, congress: b.congress, measure: env?.measure || { ...m }, fetched_at: at,
+                source_type: "Congress.gov bill metadata + GovInfo bill text", responses,
+              } satisfies BillEnvelope, log);
+              if (ref) row = { ...b, rawRef: ref };
+              report.textRead = (report.textRead || 0) + 1;
+            }
+          }
+        }
+        const own = textFromResponses(responses);
+        const tags = parent ? inheritParentTags(tagRow(b, own), parentTags(parent), parent.billKey) : tagRow(b, own);
+        await deps.repo.upsertBill({ ...row, topicTags: tags.tags, tagDetail: tags.detail, multiTopic: tags.multiTopic, taggerVersion: tags.version });
         await deps.repo.retagVotes(b.billKey, tags.tags, tags.version);
         report.retagged++;
       }

@@ -57,6 +57,7 @@
 
 import { BILL_KEY_PATTERNS, MAPPED_KEYS, PATTERNS_VERSION } from "./bill-key-patterns.mjs";
 import { ISSUE_KEYS, suggestIssue } from "./vr-normalize.js";
+import { bodySections, sectionsNeeded, stripBoilerplate } from "./bill-text.js";
 import { REVIEW_STATUS } from "./vr-review-status.js";
 import { AUTO_REVIEWER as SHARED_AUTO_REVIEWER, autoApproveMinConfidence } from "./vr-auto-approve.js";
 
@@ -87,6 +88,10 @@ export type MeasureLite = {
   shortTitle?: string | null;
   summary?: string | null;
   sourceUrl?: string | null;
+  // TEXT FIRST: the bill's own operative text (bill-text.ts billTextFromXml) and
+  // its newest official long title, when the repo could read them.
+  text?: string | null;
+  officialTitle?: string | null;
 };
 
 export type ProposalCandidate = {
@@ -128,6 +133,17 @@ export type ProposalCandidate = {
 //                issue. Without a cue: 'yea_supports'. A strong match is
 //                auto-approved in whichever direction the rule picks; a weak match
 //                stays proposed either way, and a human sets the final direction.
+// TEXT FIRST (owner-approved, Dec 2026). Where the bill's own text is on hand
+// the keys come from the TEXT, section by section (subject + instrument in one
+// section), ranked by how many sections name them:
+//                read in the text → 60, +10 when it is the only key the text
+//                  fits, +10 when the text names ≥ 3 distinct terms of the key;
+//                  a text reading that is not both is capped at 65, so a long
+//                  bill that touches many keys never auto-approves one alone
+//                the summary also fits it on its own → +10 (agreement)
+// Without text the summary leads as above. A TITLE is the last fallback and is
+// never enough alone: a title match is 50, and a key read only in the title is
+// capped at 65 and is never auto-approved, whatever the cutoff is set to.
 // Bands: high ≥ 70, medium 60–69, low < 60. Scores ≥ AUTO_APPROVE_CUTOFF (70 by
 // default, so: high) are auto-approved — review_status 'reviewed', reviewed_by
 // 'auto' — and everything below it (medium and low, at the default) stays
@@ -141,7 +157,11 @@ export const HIGH_CONFIDENCE = 70;
 export const MEDIUM_CONFIDENCE = 60;
 export const AUTO_REVIEWER = SHARED_AUTO_REVIEWER;
 export const CONF = {
-  titleMatch: 75,
+  titleMatch: 50,
+  textMatch: 60,
+  textUnambiguous: 10,
+  textClear: 10,
+  textAndSummary: 10,
   summaryMatch: 55,
   summaryUnambiguous: 10,
   summaryClear: 10,
@@ -156,6 +176,9 @@ export const CONF = {
 // A summary reading that is not both unambiguous and clear never scores above
 // this, whatever bonuses fire — it stays below the default cutoff of 70.
 export const WEAK_SUMMARY_CAP = 65;
+// A key read only in a title never scores above this and is never auto-approved.
+export const TITLE_ONLY_CAP = 65;
+export const TITLE_ONLY_SIGNAL = "title-only";
 // Distinct subject/instrument terms a summary must name for a "clear" reading.
 export const SUMMARY_CLEAR_TERMS = 3;
 
@@ -243,43 +266,89 @@ export function proposeIssueKeys(m: MeasureLite): {
   const accepted: ProposalCandidate[] = [];
   const rejected: Array<{ issueKey: string; basis: string }> = [];
   if (PATTERN_MEASURE_TYPES_SKIPPED.has(String(m.measureType || ""))) return { accepted, rejected };
+  const sections = String(m.measureType || "") === "amendment" ? [] : bodySections(m.text);
   const text = measureText(m);
-  if (!text) return { accepted, rejected };
+  if (!text && !sections.length) return { accepted, rejected };
 
-  const titleHits = new Set(patternHits(titleText(m)));
+  // The title fallback reads the official long title when there is one.
+  const titleRead = str(m.officialTitle) || titleText(m);
+  const titleHits = new Set(patternHits(titleRead));
   const summary = str(m.summary);
   const summaryHits = new Set(summary ? patternHits(summary) : []);
-  const allHits = patternHits(text);
-  const kw = suggestIssue(text);
+  const kw = suggestIssue(summary || titleRead);
+  // Direction reads the same title + summary it always has (unchanged rule).
   const supportMeaning = directionFor(text);
   const directionClear = supportMeaning === "yea_supports";
 
-  const known = allHits.filter((k) => {
+  const guard = (keys: string[]) => keys.filter((k) => {
     if (ISSUE_KEYS.has(k)) return true;
     rejected.push({ issueKey: k, basis: PATTERNS_VERSION });
     return false;
   });
 
+  if (sections.length) {
+    // 1. Text: keys the bill's own sections fit, most sections first.
+    const perKey = new Map<string, number>();
+    const termText: Record<string, string[]> = {};
+    // Legal boilerplate is ignored, and a key counts only when enough sections
+    // name it (the tagger's bar), so a passing mention in a long bill is not a match.
+    for (const sec of sections.map(stripBoilerplate)) for (const k of patternHits(sec)) {
+      perKey.set(k, (perKey.get(k) || 0) + 1);
+      (termText[k] ||= []).push(sec);
+    }
+    const need = sectionsNeeded(sections.length);
+    for (const [k, n] of perKey) if (n < need) perKey.delete(k);
+    const order = [...perKey.keys()];
+    const known = guard(order.slice().sort((a, b) => (perKey.get(b)! - perKey.get(a)!) || order.indexOf(a) - order.indexOf(b)));
+    known.slice(0, PROPOSAL_MAX_PER_MEASURE).forEach((key, rank) => {
+      const P: any = (BILL_KEY_PATTERNS as any)[key];
+      const signals: string[] = ["text-match", `text-sections:${perKey.get(key)}`];
+      let c: number = CONF.textMatch;
+      const unambiguous = known.length === 1;
+      const clear = distinctPatternTerms(key, termText[key].join(" ")) >= SUMMARY_CLEAR_TERMS;
+      if (unambiguous) { c += CONF.textUnambiguous; signals.push("text-unambiguous"); }
+      if (clear) { c += CONF.textClear; signals.push("text-clear"); }
+      // Text alone stays below the cutoff (review queue); it can auto-approve only
+      // when the CRS summary names the same key — two separate readings agree.
+      const capped = !summaryHits.has(key);
+      if (P && P.facet) { c += CONF.facet; signals.push("facet"); }
+      if (summaryHits.has(key)) { c += CONF.textAndSummary; signals.push("text+summary-agree"); }
+      if (kw === key) { c += CONF.keywordAgrees; signals.push("keyword-agrees"); }
+      if (known.length > 1) { c -= CONF.competing; signals.push("competing-keys"); }
+      if (rank > 0) { c -= CONF.secondaryRank; signals.push("secondary-key"); }
+      if (capped && c > WEAK_SUMMARY_CAP) { c = WEAK_SUMMARY_CAP; signals.push("weak-text-cap"); }
+      if (!directionClear) signals.push("reversal-cue");
+      accepted.push({ issueKey: key, weight: rank === 0 ? PROPOSAL_PRIMARY_WEIGHT : PROPOSAL_SECONDARY_WEIGHT, basis: `${PATTERNS_VERSION}+text`, confidence: clamp(c), directionClear, supportMeaning, signals });
+    });
+    // No key passes the text bar: fall through to the summary, then the title.
+    if (accepted.length) return { accepted, rejected };
+  }
+
+  // 2. No text: the summary leads; 3. the title is the last fallback.
+  const allHits = patternHits([titleRead, summary].filter(Boolean).join(" — "));
+  const known = guard(allHits);
   known.slice(0, PROPOSAL_MAX_PER_MEASURE).forEach((key, rank) => {
     const P: any = (BILL_KEY_PATTERNS as any)[key];
     const signals: string[] = [];
     let c: number;
     let capped = false;
-    if (titleHits.has(key)) { c = CONF.titleMatch; signals.push("title-match"); }
-    else if (summaryHits.has(key)) {
+    let titleOnly = false;
+    if (summaryHits.has(key)) {
       c = CONF.summaryMatch; signals.push("summary-match");
       const unambiguous = known.length === 1;
       const clear = distinctPatternTerms(key, summary) >= SUMMARY_CLEAR_TERMS;
       if (unambiguous) { c += CONF.summaryUnambiguous; signals.push("summary-unambiguous"); }
       if (clear) { c += CONF.summaryClear; signals.push("summary-clear"); }
       capped = !(unambiguous && clear);
-    } else { c = CONF.combinedOnly; signals.push("combined-match"); capped = true; }
+    } else if (titleHits.has(key)) { c = CONF.titleMatch; signals.push("title-match", TITLE_ONLY_SIGNAL); titleOnly = true; }
+    else { c = CONF.combinedOnly; signals.push("combined-match"); capped = true; }
     if (P && P.facet) { c += CONF.facet; signals.push("facet"); }
     if (titleHits.has(key) && summaryHits.has(key)) { c += CONF.titleAndSummary; signals.push("title+summary-agree"); }
     if (kw === key) { c += CONF.keywordAgrees; signals.push("keyword-agrees"); }
     if (known.length > 1) { c -= CONF.competing; signals.push("competing-keys"); }
     if (rank > 0) { c -= CONF.secondaryRank; signals.push("secondary-key"); }
     if (capped && c > WEAK_SUMMARY_CAP) { c = WEAK_SUMMARY_CAP; signals.push("weak-summary-cap"); }
+    if (titleOnly && c > TITLE_ONLY_CAP) { c = TITLE_ONLY_CAP; signals.push("title-only-cap"); }
     if (!directionClear) signals.push("reversal-cue");
     accepted.push({
       issueKey: key,
@@ -294,6 +363,7 @@ export function proposeIssueKeys(m: MeasureLite): {
 
   if (!accepted.length && kw && ISSUE_KEYS.has(kw)) {
     const signals = ["keyword-only"];
+    if (!summary) signals.push(TITLE_ONLY_SIGNAL);
     if (!directionClear) signals.push("reversal-cue");
     accepted.push({ issueKey: kw, weight: PROPOSAL_KEYWORD_WEIGHT, basis: "keyword-suggester", confidence: clamp(CONF.keywordOnly), directionClear, supportMeaning, signals });
   }
@@ -303,7 +373,9 @@ export function proposeIssueKeys(m: MeasureLite): {
 // Should this scored candidate be promoted without a human? Never for a key the
 // allow-list lacks, never below the cutoff. Direction does not gate it — the
 // direction rule only chooses the support_meaning the promotion writes.
-export function shouldAutoApprove(c: Pick<ProposalCandidate, "issueKey" | "confidence">): boolean {
+export function shouldAutoApprove(c: Pick<ProposalCandidate, "issueKey" | "confidence"> & { signals?: string[] }): boolean {
+  // A title alone is never enough, whatever the cutoff is tuned to.
+  if ((c.signals || []).includes(TITLE_ONLY_SIGNAL)) return false;
   return ISSUE_KEYS.has(c.issueKey) && c.confidence >= AUTO_APPROVE_CUTOFF;
 }
 

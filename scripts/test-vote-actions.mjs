@@ -324,7 +324,7 @@ eq([h300.kind, h300.http_status, h300.roll, h300.fetched_at], ["house_vote", 200
 ok(h300.list_row && Number(h300.list_row.rollCallNumber) === 300, "House envelope keeps its vote-list row");
 eq(rs.m.get(`senate/119/2/roll-00500/${tsPart}.json`).body, senateVote, "Senate XML stored exactly as served");
 const b5000 = rs.m.get(`bills/us-119-hr-5000/${tsPart}.json`);
-eq(b5000.responses.map((r) => r.part), ["bill", "subjects", "summaries"], "bill envelope keeps every response in order");
+eq(b5000.responses.map((r) => r.part), ["bill", "subjects", "summaries", "titles", "text"], "bill envelope keeps every response in order (v16: titles + text list; the GovInfo XML only when a version has one)");
 ok(!JSON.stringify([...rs.m.values()]).includes("secret-key"), "no API key in any stored payload or URL");
 const rv = [...rr.votes.values()];
 ok(rv.length > 0 && rv.every((r) => r.rawRef && rs.m.has(r.rawRef)), "every vote row records the payload key it came from");
